@@ -176,6 +176,7 @@ public static class Constants
     public const int VARIANT_POLICE_STATION = 1053;
     public const int VARIANT_SOLAR_PLANT = 1054;
     public const int VARIANT_SUBSTATION = 1062;
+    public const int VARIANT_STADIUM = 1093;
     public const int VARIANT_APARTMENT = 2001;
     public const int VARIANT_INTERCITY_GATEWAY_OUTSIDE = 1069;
     public const int VARIANT_GRADING_LAND = 3006;
@@ -515,6 +516,11 @@ public static class Constants
     public const int PATH_SHELTER_FULL = 2;
     public const int PATH_APPEARANCE_STANDARD = 0;
     public const int VARIANT_BORDER_CHECKPOINT = 4;
+
+    public static readonly Dictionary<int, float> DIRECT_SITE_MARGIN_MAP = new Dictionary<int, float>
+    {
+        { VARIANT_STADIUM, 30.0f }
+    };
 
     public static readonly Dictionary<int, int> VEHICLE_TO_TRAFFIC = new Dictionary<int, int>
     {

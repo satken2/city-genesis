@@ -16,6 +16,12 @@ The same area and preview rules apply to commercial buildings, business hotels, 
 - Shopping malls favor a large front parking lot. Where space permits, a driveway runs past the garden center on the side to the rooftop ramp at the back.
 - Small office buildings and small shops use `SHAPE_SETBACK` to sit toward the rear of the site, leaving the front yard for parking.
 
+## Facilities with fixed building dimensions
+
+The stadium (1093) has a rectangular `polygon` measuring 300 m across the front and 240 m deep, centered on the parcel. It can occupy a polygonal parcel when an orientation fits on the graded site. The space available for the grounds does not affect the dimensions of the building.
+
+In direct placement, the player can change site width and depth for facilities in `DIRECT_SITE_MARGIN_MAP` even with `resizable=false`. The initial site adds the specified margin on each side. For the stadium, a 30 m margin gives a 360 × 300 m site. In `preview-direct`, `width`, `depth`, and `resizable` describe site dimensions and whether they can change. The `polygon` and `area` fields describe the building footprint and its area.
+
 ## Shape categories (`building_shape`)
 
 Master `building_shape` describes the footprint category, separately from `model_type`, which describes mesh assembly. `SHAPE_FULL` uses the entire parcel as its footprint and also affects Unity rendering ([building mesh methods](F1_building-mesh-methods.md)). Do not infer a specific footprint from the category; use the returned `polygon` for every category.

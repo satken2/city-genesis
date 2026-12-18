@@ -171,6 +171,7 @@ export const VARIANT_FIRE_STATION: number = 1052;
 export const VARIANT_POLICE_STATION: number = 1053;
 export const VARIANT_SOLAR_PLANT: number = 1054;
 export const VARIANT_SUBSTATION: number = 1062;
+export const VARIANT_STADIUM: number = 1093;
 export const VARIANT_APARTMENT: number = 2001;
 export const VARIANT_INTERCITY_GATEWAY_OUTSIDE: number = 1069;
 export const VARIANT_GRADING_LAND: number = 3006;
@@ -510,6 +511,10 @@ export const PATH_SHELTER_SIMPLE: number = 1;
 export const PATH_SHELTER_FULL: number = 2;
 export const PATH_APPEARANCE_STANDARD: number = 0;
 export const VARIANT_BORDER_CHECKPOINT: number = 4;
+
+export const DIRECT_SITE_MARGIN_MAP: Record<number, number> = {
+  1093: 30.0,
+};
 
 export const VEHICLE_TO_TRAFFIC: Record<number, number> = {
   0: 0,

@@ -507,20 +507,22 @@ public partial class BuildingPlanManager : MonoBehaviour
             return;
         }
 
-        // Cache the preview geometry. Rebuild from this polygon when visual variants change.
-        cachedPolygon = polygon;
-        cachedCenterPoint = centerPoint;
-        cachedHeight = height;
-        cachedBerthLine = berthLine;
-
         // When receiving the authoritative direct placement preview (phase B, from preview-direct),
         // retain its center so middle-button rotation can rotate the rectangle locally around it.
         if (directCommitted && centerPoint != null && centerPoint.Length >= 2)
         {
             directCenter = new Vector3(centerPoint[0], 0f, centerPoint[1]);
             directPreviewVisible = true;
+            // 区画をまだ取得できない直接配置では、固定モデルの外構に仮の敷地が必要。
+            // コアから届く本体の矩形に置き換えると、移動を止めたときに外構が縮む。
+            if (Constants.DIRECT_SITE_MARGIN_MAP.ContainsKey(agentVariant))
+                polygon = DirectSitePolygon();
         }
 
+        cachedPolygon = polygon;
+        cachedCenterPoint = centerPoint;
+        cachedHeight = height;
+        cachedBerthLine = berthLine;
         BuildAndShowPreviewMesh(polygon, floors, centerPoint, height, berthLine);
     }
 
@@ -812,6 +814,21 @@ public partial class BuildingPlanManager : MonoBehaviour
 
         float cx = directCenter.x;
         float cz = directCenter.z;
+        float[][] polygon = DirectSitePolygon();
+        // BuildingMeshBuilder recalculates height from floors, so height can be an approximate reference value.
+        float heightEstimate = Mathf.Max(1, currentFloors) * 3.0f;
+        cachedPolygon = polygon;
+        cachedCenterPoint = new float[] { cx, cz };
+        cachedHeight = heightEstimate;
+        cachedBerthLine = null;
+        BuildAndShowPreviewMesh(polygon, currentFloors, cachedCenterPoint, heightEstimate, null);
+        directPreviewVisible = true;
+        lastGhostCenter = directCenter;
+        lastGhostAngle = directAngle;
+    }
+
+    private float[][] DirectSitePolygon()
+    {
         float halfW = directWidth * 0.5f;
         float halfD = directDepth * 0.5f;
         float rad = directAngle * Mathf.Deg2Rad;
@@ -834,17 +851,7 @@ public partial class BuildingPlanManager : MonoBehaviour
             polygon[i] = new float[] { rx, rz };
         }
 
-        // BuildingMeshBuilder recalculates height from floors, so height can be an approximate reference value.
-        float heightEstimate = Mathf.Max(1, currentFloors) * 3.0f;
-        cachedPolygon = polygon;
-        cachedCenterPoint = new float[] { cx, cz };
-        cachedHeight = heightEstimate;
-        cachedBerthLine = null;
-        BuildAndShowPreviewMesh(polygon, currentFloors, new float[] { cx, cz }, heightEstimate, null);
-
-        directPreviewVisible = true;
-        lastGhostCenter = directCenter;
-        lastGhostAngle = directAngle;
+        return polygon;
     }
 
     /// <summary>

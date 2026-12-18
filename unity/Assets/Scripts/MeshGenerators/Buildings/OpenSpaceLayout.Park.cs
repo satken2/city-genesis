@@ -187,7 +187,7 @@ public static partial class OpenSpaceLayout
     }
 
     static void Park(Plan p, uint seed, float density, IReadOnlyDictionary<string, Vector2> sizes,
-        IReadOnlyList<Vector2[]> wings = null, bool elementary = false)
+        IReadOnlyList<Vector2[]> wings = null, bool elementary = false, Vector2[] stadium = null)
     {
         Vector2 u = (p.Polygon[1] - p.Polygon[0]).normalized;
         if (u.sqrMagnitude < .5f) u = Vector2.right;
@@ -198,12 +198,12 @@ public static partial class OpenSpaceLayout
         bool campus = wings != null;
         var pavedParts = new List<Geometry>();
         var entrances = new List<Coordinate>();
-        if (campus)
-        {
-            site = CampusYard(site, f, wings, pavedParts, entrances);
-            if (site == null || site.Area < 1) return;
-        }
-        var courts = campus
+        if (stadium != null) site = StadiumYard(p, site, f, stadium, pavedParts, entrances);
+        else if (campus) site = CampusYard(site, f, wings, pavedParts, entrances);
+        if (site == null || site.Area < 1) return;
+        // 退場する人が広場を横切るため、周回広場と四方の通路の上にはベンチや車止めを置かない。
+        Geometry furnitureSite = stadium == null ? site : Minus(site, OverlayNGRobust.Union(pavedParts));
+        var courts = stadium != null ? new List<ParkCourt>() : campus
             ? ParkCourts(site, seed, sizes, elementary ? SchoolFields.Value : UniversityFields.Value, 1)
             : ParkCourts(site, seed, sizes);
         if (courts.Count > 0)
@@ -230,7 +230,7 @@ public static partial class OpenSpaceLayout
             if (lane == null || lane.Area < 4) continue;
             laneInset = setting[0] + mainWidth * .5;
             var anchors = CourtEntrances(courts, lane, laneInset);
-            if (campus)
+            if (entrances.Count > 0)
             {
                 anchors ??= new List<Coordinate>();
                 var inside = new IndexedPointInAreaLocator(lane);
@@ -285,7 +285,7 @@ public static partial class OpenSpaceLayout
 
         if (sizes == null || sizes.Count == 0) return;
         DrawCourts(p, f, courts, sizes);
-        var placer = new ParkPlacer { Plan = p, F = f, Sizes = sizes, Site = PreparedGeometryFactory.Prepare(site.Buffer(-.15)),
+        var placer = new ParkPlacer { Plan = p, F = f, Sizes = sizes, Site = PreparedGeometryFactory.Prepare(furnitureSite.Buffer(-.15)),
             Hard = hard != null ? PreparedGeometryFactory.Prepare(hard) : null, HardArea = hard != null ? new IndexedPointInAreaLocator(hard) : null,
             HardEdges = hard != null ? new ParkEdgeIndex(hard, 4) : null, SiteEdges = new ParkEdgeIndex(site, Math.Max(8, scale)), Crowns = new ParkDiscs(6), Objects = new ParkDiscs(4) };
         ParkFurniture(placer, nodes, edges, mainWidth, seed, sand);

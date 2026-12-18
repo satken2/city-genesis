@@ -6,6 +6,49 @@ using UnityEngine;
 
 public static partial class OpenSpaceLayout
 {
+    public static Plan CreateStadium(Vector2[] site, Vector2[] footprint, float visualVariant2, float visualVariant3,
+        IReadOnlyDictionary<string, Vector2> sizes)
+    {
+        var plan = new Plan { Polygon = site };
+        if (site == null || site.Length < 3 || footprint == null || footprint.Length != 4) return plan;
+        uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2) * 1000000f);
+        Park(plan, seed, Mathf.Lerp(.1f, .38f, visualVariant3), sizes, stadium: footprint);
+        foreach (var prop in plan.Props) prop.NoCollider = true;
+        return plan;
+    }
+
+    // 屋根の水平投影に沿う周回広場。四隅は矩形の占有範囲の中でも園路と木に使える。
+    static Geometry StadiumYard(Plan plan, Geometry site, Frame f, Vector2[] footprint,
+        List<Geometry> paving, List<Coordinate> entrances)
+    {
+        var along = (footprint[1] - footprint[0]) * .5f;
+        var across = (footprint[2] - footprint[1]) * .5f;
+        var points = new Vector2[48]; // 本体の屋根外周と同じ分割数・曲線を使う。
+        for (int i = 0; i < points.Length; i++)
+        {
+            float angle = i * (2 * Mathf.PI / points.Length);
+            float x = Mathf.Cos(angle), y = Mathf.Sin(angle);
+            points[i] = along * (x * (1 + .27f * y * y)) + across * (y * (1 + .27f * x * x));
+        }
+        // 地上の入口から軒先までを舗装し、軒下には園路の小物を置かない。
+        Geometry roof = LocalSite(new Plan { Polygon = points }, f);
+        if (roof == null) return null;
+        var apron = roof.Buffer(-1, Round());
+        Emit(plan, f, And(site, Minus(apron, roof.Buffer(-29, Round()))), "site_paving", .014f);
+        paving.Add(roof.Buffer(7, Round()));
+        for (int i = 0; i < 4; i++)
+        {
+            Vector2 door = (footprint[i] + footprint[(i + 1) % 4]) * .5f;
+            Coordinate at = f.Local(door);
+            Vector2 dir = door.normalized;
+            double ds = Vector2.Dot(dir, f.U), dt = Vector2.Dot(dir, f.V);
+            if (FacingEdge(plan.Polygon, door, dir, out float reach) < 0) continue;
+            paving.Add(Strip(at.X - 2*ds, at.Y - 2*dt, ds, dt, reach + 2, i == 0 ? 16 : 10));
+            entrances.Add(new Coordinate(at.X + ds * 5, at.Y + dt * 5));
+        }
+        return Largest(Minus(site, apron));
+    }
+
     /// <summary>棟の外形は頂点0→1が玄関側。棟を移動しても、校庭と通路はその外形を避けて作り直す。</summary>
     public static Plan CreateCampus(Vector2[] site, IReadOnlyList<Vector2[]> wings, bool elementary,
         float visualVariant2, float visualVariant3, IReadOnlyDictionary<string, Vector2> sizes)

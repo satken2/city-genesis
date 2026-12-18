@@ -51,9 +51,52 @@ public static class OpenSpaceQA
         return sizes;
     }
     static object Plan(Vector2[] polygon,int model,float seed,Dictionary<string,GameObject> parts,float density=.5f)
-        =>layout.GetMethod("Create").Invoke(null,new object[]{polygon,model,seed,density,model==12?Sizes(parts):null,null});
+        =>layout.GetMethod("Create").Invoke(null,new object[]{polygon,model,seed,density,model==12?Sizes(parts):null,null,null});
     static object Build(object plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain)
-        =>builder.GetMethod("Build").Invoke(null,new object[]{plan,parts,center,terrain,null,null,null,null});
+        =>builder.GetMethod("Build").Invoke(null,new object[]{plan,parts,center,terrain,null,null,null,null,null});
+
+    static void CheckStadium(Dictionary<string,GameObject> sports, string output)
+    {
+        var sizes = Sizes(sports);
+        foreach (var key in sizes.Keys.Where(k=>k.StartsWith("site_play") || k.StartsWith("site_feature")).ToList())
+            sizes.Remove(key);
+        var stadium = LoadParts(1093);
+        var models = Sizes(stadium);
+        foreach (var name in new[]{"top-prebuilt", "top-prebuilt_close", "far"})
+            Require(Vector2.Distance(models[name], new Vector2(240,300)) < .05f, "Stadium dimensions "+name);
+        var create = layout.GetMethod("CreateStadium");
+        Vector2[] Box(float x,float y)=>new[]{new Vector2(-x,-y),new Vector2(x,-y),new Vector2(x,y),new Vector2(-x,y)};
+        var body = Box(150,120);
+        var irregular = new[]{new Vector2(-223,-180),new Vector2(180,-180),new Vector2(220,65),
+            new Vector2(175,175),new Vector2(-90,190),new Vector2(-90,143),new Vector2(-212,143)};
+        foreach (var site in new[]{Box(150,120), Box(164,134), irregular})
+        {
+            object Generate()=>create.Invoke(null,new object[]{site,body,.23f,.45f,sizes});
+            var plan = Generate();
+            var sample = Export(plan);
+            Require(JsonUtility.ToJson(sample)==JsonUtility.ToJson(Export(Generate())),"Stadium reproducibility");
+            Require(sample.surfaces.All(s=>s.polygon.All(v=>ContainsPoint(site,v))),"Path outside stadium grounds");
+            Require(sample.props.All(p=>ContainsPoint(site,p.position) && !ContainsPoint(Box(112,88),p.position)),"Prop outside stadium grounds");
+            Require(sample.props.All(p=>Mathf.Abs(p.position.x) >= 5 && Mathf.Abs(p.position.y) >= 5),"Blocked stadium access");
+            Require(!sample.surfaces.Any(s=>s.material=="site_track" || s.material=="site_pitch"),"Extra field");
+            foreach (var door in new[]{new Vector2(0,-117),new Vector2(0,117),new Vector2(-147,0),new Vector2(147,0)})
+                Require(sample.surfaces.Any(s=>s.material=="site_paving" && ContainsPoint(s.polygon,door)
+                    && !s.holes.Any(h=>ContainsPoint(h.points,door))),"Missing entrance apron");
+            if (site == irregular)
+            {
+                Require(sample.props.Any(p=>p.part.StartsWith("site_tree")) && sample.props.Any(p=>p.part=="site_bench"),"Stadium planting or furniture missing");
+                File.WriteAllText(output+"/a1093.json",JsonUtility.ToJson(sample));
+                var result=Build(plan,sports,Vector3.zero,false);
+                var model=UnityEngine.Object.Instantiate(stadium["top-prebuilt_close"]);
+                model.transform.rotation=Quaternion.Euler(0,90,0);
+                var mesh=(Mesh)Field(result,"Mesh");
+                Render(mesh,(Material[])Field(result,"Materials"),output+"/1093.png",250,2);
+                UnityEngine.Object.DestroyImmediate(model);
+                UnityEngine.Object.Destroy(mesh);
+                UnityEngine.Object.Destroy((Mesh)Field(result,"ColliderMesh"));
+            }
+        }
+    }
 
     static void CheckCampus(Dictionary<string,GameObject> sports)
     {
@@ -209,6 +252,7 @@ public static class OpenSpaceQA
             }
             // The sports park (3008) uses the park layout with courts: each court is laid out only where it fits, largest first, and the rest of the site stays a park.
             var sports=LoadParts(3008);
+            CheckStadium(sports,output);
             CheckCampus(sports);
             Vector2[] Box(float w,float h)=>new[]{new Vector2(-w/2,-h/2),new Vector2(w/2,-h/2),new Vector2(w/2,h/2),new Vector2(-w/2,h/2)};
             var courtSurfaces=new[]{"site_diamond","site_track","site_pitch","site_court"};
@@ -348,7 +392,7 @@ public static class OpenSpaceQA
         var camera=new GameObject("Camera").AddComponent<Camera>();camera.orthographic=true;camera.orthographicSize=size;camera.farClipPlane=4000;camera.backgroundColor=new Color(.19f,.22f,.26f);camera.clearFlags=CameraClearFlags.SolidColor;
         camera.transform.position=new Vector3(40,65,-65)*(size/34);camera.transform.LookAt(Vector3.zero);
         int width=1000*scale,height=800*scale;
-        var rt=new RenderTexture(width,height,24);camera.targetTexture=rt;camera.Render();
+        var rt=new RenderTexture(width,height,24){antiAliasing=4};camera.targetTexture=rt;camera.Render();
         RenderTexture.active=rt;var image=new Texture2D(width,height,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,width,height),0,0);image.Apply();File.WriteAllBytes(file,image.EncodeToPNG());RenderTexture.active=null;
         camera.targetTexture=null;
         UnityEngine.Object.DestroyImmediate(image);UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(go);UnityEngine.Object.DestroyImmediate(light.gameObject);UnityEngine.Object.DestroyImmediate(camera.gameObject);foreach(var mat in mats)UnityEngine.Object.DestroyImmediate(mat);

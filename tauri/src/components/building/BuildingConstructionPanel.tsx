@@ -109,6 +109,7 @@ import {
   PARCEL_LAND,
   PARCEL_TEMPORARY,
   VARIANT_CITY,
+  DIRECT_SITE_MARGIN_MAP,
 } from "../../constants";
 import { isGradingVariant } from "../grading/grading";
 import copyIcon from "../../assets/images/ui/copy.png";
@@ -626,6 +627,7 @@ export function BuildingConstructionPanel({
  * Landmarks always use fixed footprints because each landmark defines its site dimensions.
  */
   const isResizable = (selectedVariantData?.resizable ?? true) && selectedLandmarkData === null;
+  const siteResizable = isResizable || (selectedVariant !== null && selectedVariant in DIRECT_SITE_MARGIN_MAP);
   /** Whether the footprint on the selected parcel can be drawn instead of generated (where the coverage ratio applies). */
   const canDrawFootprint = selectedVariantData !== null && parcelId !== null && !isDirectMode && isResizable && !isCopyMode;
   /** Whether a drawn footprint is being edited. Its preview, cost, and confirmation send the drawing instead of the coverage ratio. */
@@ -961,8 +963,7 @@ export function BuildingConstructionPanel({
  * In direct placement mode (non-null pickedPosition), request a preview of the footprint built on the rectangular site
  * whenever variant, point, size, rotation, or floors change. Send the returned polygon to Unity's
  * 3D preview (edit_building:update_shape) and update buildingPreview for the 2D canvas.
- * Keep valid/invalid_reason. For resizable=false variants, the backend forces width/depth to
- * default_width, so reflect the returned effective size in the inputs.
+ * Keep valid/invalid_reason and reflect the effective site dimensions in the inputs.
  */
   useEffect(() => {
     if (selectedVariant === null || pickedPosition === null) return;
@@ -1043,8 +1044,7 @@ export function BuildingConstructionPanel({
         } else {
           void sendClearHighlights(HIGHLIGHT_SOURCE).catch(() => {});
         }
-        // For resizable=false, the requested size is forced to default_width; update the inputs accordingly
-        // only when values actually differ, to avoid an infinite loop.
+        // 固定の敷地で寸法が補正されたときだけ入力欄に反映し、再取得のループを防ぐ。
         if (Math.abs(data.width - rectWidth) > 1e-6) setRectWidth(data.width);
         if (Math.abs(data.depth - rectDepth) > 1e-6) setRectDepth(data.depth);
         // Send the footprint shape to Unity's 3D preview.
@@ -1558,8 +1558,9 @@ export function BuildingConstructionPanel({
     // (square if default_height is unset).
     const initialWidth = landmarkEntry?.width ?? entry?.default_width ?? DEFAULT_BUILDING_WIDTH;
     const initialDepth = landmarkEntry?.depth ?? entry?.default_height ?? initialWidth;
-    setRectWidth(initialWidth);
-    setRectDepth(initialDepth);
+    const margin = DIRECT_SITE_MARGIN_MAP[variantId] ?? 0;
+    setRectWidth(initialWidth + 2 * margin);
+    setRectDepth(initialDepth + 2 * margin);
     setRectAngle(0);
     // Initial appearance variants and colors for new construction. In edit mode, a separate useEffect loads and overrides with existing values.
     setVisualVariant(Math.random());
@@ -2257,9 +2258,7 @@ export function BuildingConstructionPanel({
 
       {/*
  * Direct-placement settings: floors plus frontage/depth/rotation, shown before point selection.
- * The rectangle is the site; the core builds the footprint on it at the district's coverage ratio, so there is no
- * coverage ratio input. For resizable=false variants,
- * fix width/depth (inputs disabled) and allow only rotation editing.
+ * 直接配置の幅と奥行きは敷地の寸法。外構のある固定モデルでは本体の寸法だけが固定される。
  */}
       {selectedVariantData && isDirectMode && (
         <div className="bc-section">
@@ -2305,7 +2304,7 @@ export function BuildingConstructionPanel({
                   max={500}
                   step={1}
                   integerOnly={false}
-                  disabled={!isResizable}
+                  disabled={!siteResizable}
                 />
                 <span className="bc-stepper-unit">{t("building_construction.unitMeter")}</span>
               </div>
@@ -2320,13 +2319,13 @@ export function BuildingConstructionPanel({
                   max={500}
                   step={1}
                   integerOnly={false}
-                  disabled={!isResizable}
+                  disabled={!siteResizable}
                 />
                 <span className="bc-stepper-unit">{t("building_construction.unitMeter")}</span>
               </div>
             </div>
           </div>
-          {!isResizable && (
+          {!siteResizable && (
             <div className="bc-muted" style={{ marginTop: 6 }}>
               {t("building_construction.fixedFootprintNote", { width: defaultWidth, height: defaultHeight })}
             </div>

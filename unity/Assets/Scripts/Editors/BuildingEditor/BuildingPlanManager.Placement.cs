@@ -13,7 +13,8 @@ public partial class BuildingPlanManager
     public bool DirectAllowed { get; set; } = true;
     public bool IsDirectPlacement => PlacementActive && DirectAllowed && PlacementMode != BuildingPlacementMode.Parcel;
     public bool HasRoadAnchor => roadAnchorActive;
-    public bool SizeEditable => MasterDataStore.Instance?.GetAgentMaster(agentVariant)?.resizable ?? true;
+    public bool SizeEditable => Constants.DIRECT_SITE_MARGIN_MAP.ContainsKey(agentVariant)
+        || MasterDataStore.Instance?.GetAgentMaster(agentVariant)?.resizable != false;
     public float PlacementWidth => directWidth;
     public float PlacementDepth => directDepth;
     public float PlacementAngle => directAngle;
@@ -75,6 +76,11 @@ public partial class BuildingPlanManager
         var landmark = currentLandmark > 0 ? MasterDataStore.Instance?.GetLandmarkMaster(currentLandmark) : null;
         directWidth = Mathf.Clamp(landmark?.width ?? master?.default_width ?? 20f, 1f, 500f);
         directDepth = Mathf.Clamp(landmark?.depth ?? master?.default_height ?? directWidth, 1f, 500f);
+        if (Constants.DIRECT_SITE_MARGIN_MAP.TryGetValue(agentVariant, out float margin))
+        {
+            directWidth += 2 * margin;
+            directDepth += 2 * margin;
+        }
         currentFloors = landmark?.floors ?? master?.min_floors ?? 1;
         hasDirectParams = true;
     }

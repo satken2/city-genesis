@@ -104,7 +104,6 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         }
         Vector2[] parcelFootprint = BuildingMeshUtils.ResolveParcelContext(
             buildingData, out ParcelSummary parcel, out Vector3 centerPointWorld);
-        Vector2[] fenceFootprint = parcelFootprint;
         Vector3 planScale = SiteGrading.PrebuiltScale(buildingData, footprint);
 
         // fitHeight=null means actual size without scaling (base/top). Only mid Y-scales to floor height.
@@ -138,17 +137,25 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         // via a{variant}→b{bd_type}→common (draw only for non-null floorMaterial).
         // Prebuilt buildings rest at center terrain elevation (excluded from slope handling),
         // so ultra-near (isDynamic) fences/tiles/ground panels follow terrain. On a graded site they stand on the flat ground instead.
-        Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, fenceFootprint, centerPointWorld);
-        if (flatGround != null) fenceFootprint = flatGround;
-        Vector2[] sitePolygon = (fenceFootprint != null && fenceFootprint.Length >= 3) ? fenceFootprint : footprint;
-        Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
-        ModularBodyBuilder.GenerateSiteDecorations(
-            glbPrefix, 0,
-            fenceFootprint, sitePolygon, sitePolygon,
-            floorMaterial,
-            centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
-            combineInstances, materials, temporaryMeshes,
-            scatterFootprint: footprint, scatterSeed: buildingData.visual_variant2, frontFootprint: footprint);
+        if (buildingData.variant == Constants.VARIANT_STADIUM && footprint != null)
+        {
+            OpenSpaceBuildingMeshBuilder.AppendGrounds(buildingData, Constants.MODEL_PREBUILT,
+                centerPointWorld, combineInstances, materials, temporaryMeshes);
+        }
+        else
+        {
+            Vector2[] flatGround = SiteGrading.Flat(buildingData, parcel, parcelFootprint, centerPointWorld);
+            Vector2[] fenceFootprint = flatGround ?? parcelFootprint;
+            Vector2[] sitePolygon = fenceFootprint is { Length: >= 3 } ? fenceFootprint : footprint;
+            Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, glbPrefix);
+            ModularBodyBuilder.GenerateSiteDecorations(
+                glbPrefix, 0,
+                fenceFootprint, sitePolygon, sitePolygon,
+                floorMaterial,
+                centerPointWorld, deformToTerrain: isDynamic && flatGround == null,
+                combineInstances, materials, temporaryMeshes,
+                scatterFootprint: footprint, scatterSeed: buildingData.visual_variant2, frontFootprint: footprint);
+        }
 
         if (combineInstances.Count == 0 && !BuildingExteriorRenderer.HasCapturedWork)
         {

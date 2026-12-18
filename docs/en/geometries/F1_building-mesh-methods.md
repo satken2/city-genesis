@@ -59,6 +59,8 @@ Wings stack parts such as `mashup-{model_prefix}-base-prebuilt`, but keep each t
 
 For new elementary schools and universities, the initial layout accounts for the field and the required wings together. Only the wing layout is saved, and the player can freely edit it later. Unity uses the sports park (`a3008`) parts and layout rules to place the largest single field that fits outside the actual wing footprints. Elementary schools get a dirt field and universities get an athletics track with an infield. Paths lead to wing entrances and field access points, with planting on the remaining lawn. Paths and planting also appear where no field fits. Unity regenerates the grounds when the player edits the wings.
 
+The stadium (1093) uses one prebuilt model for the pitch, running track, stands, and roof. The grounds use the same sports park parts and placement rules as schools. A plaza follows the roof outline, with paths from entrances on all four sides to the first site boundary in each direction. The remaining land, including the corners of the rectangular footprint, accommodates paths, planting, benches, and other park furniture.
+
 ## Ground assets and open spaces
 
 Ground assets (`MODEL_MODULAR_GROUND`) serve solar farms, gardens, and paved squares without a building body. Fences and ground panels cover the parcel, actual-size tiles fill the positions that fit inside it on a grid along the footprint's front edge, and the parcel also supplies selection geometry. Tiles take the same heading as the distant model. The building footprint is used when the parcel is unavailable.

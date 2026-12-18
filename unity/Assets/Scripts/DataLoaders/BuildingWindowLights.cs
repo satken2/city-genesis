@@ -10,7 +10,6 @@ internal static class BuildingWindowLights
 {
     private const int Width = 1024;
     private const int RowBytes = Width * 2; // R は窓の点灯率、G は入居率に依存しない施設照明の通電状態。
-    private const int Stadium = 1093;
     private const int SportsPark = 3008;
     private const float GroundLight = 0.25f;
     private static readonly int RatesId = Shader.PropertyToID("_BuildingWindowRates");
@@ -101,7 +100,7 @@ internal static class BuildingWindowLights
         if (result.Materials != null)
             foreach (var material in result.Materials)
                 if (NightLights.IsWindow(material)) { glass = true; break; }
-        bool stadium = building.variant == Stadium;
+        bool stadium = building.variant == Constants.VARIANT_STADIUM;
         bool parkGround = far && building.variant == SportsPark;
         bool hasWindows = glass || (far && pattern != 4);
         bool surfaceLights = hasWindows || stadium || parkGround;
@@ -197,18 +196,20 @@ internal static class BuildingWindowLights
         }
     }
 
-    // a1093 はピッチと場外の四隅で芝を共用する。中心からの距離で分けると建物の回転に依存しない。
+    // 投光器の光は場内だけに届く。中心からの距離で分けると建物の回転に依存しない。
     private static void LightStadium(BuildingMeshResult result, int sub, string material, int slot)
     {
-        const float innerRadius = 90f;
+        const float innerRadius = 110f; // 芝の四隅 (94m, 54m) と屋根内縁まで。
         Mesh mesh = result.Mesh;
         switch (material)
         {
             case "BD_GRASS":
+            case "MAT_SPORT_TURF":
             case "BD_WHITE_WALL":
                 LightSurface(mesh, sub, slot, 1.75f, innerRadius);
                 break;
             case "BD_RED":
+            case "MAT_TRACK_RED":
             case "BD_GREY":
                 LightSurface(mesh, sub, slot, .72f);
                 break;

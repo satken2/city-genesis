@@ -30,7 +30,7 @@ foreach ($name in 'BD_MALL_ADS','BD_SIGN_ATLAS') {
     Copy-Item "$unityRoot/Assets/Models/Buildings/Textures/$name.png*" "$qaRoot/Assets/Models/Buildings/Textures" -Force
     if (Test-Path "$unityRoot/Assets/Models/Buildings/Materials/$name.mat") { Copy-Item "$unityRoot/Assets/Models/Buildings/Materials/$name.mat*" "$qaRoot/Assets/Models/Buildings/Materials" -Force }
 }
-foreach ($id in 3001,3002,3003,3004,3008) {
+foreach ($id in 1093,3001,3002,3003,3004,3008) {
     New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Buildings/a$id/0" -Force | Out-Null
     Get-ChildItem "$unityRoot/Assets/Models/Buildings/a$id/0" -File | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination "$qaRoot/Assets/Models/Buildings/a$id/0/$($_.Name)" -Force

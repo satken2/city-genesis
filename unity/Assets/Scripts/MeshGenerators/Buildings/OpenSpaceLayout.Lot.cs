@@ -48,8 +48,18 @@ public static partial class OpenSpaceLayout
     {
         if (parcel == null || parcel.Length < 3 || footprint == null || footprint.Length < 3) return footprint;
         Vector2 edge = footprint[1] - footprint[0], outward = new Vector2(edge.y, -edge.x).normalized, origin = (footprint[0] + footprint[1]) * .5f;
+        int first = FacingEdge(parcel, origin, outward, out _);
+        if (first < 0) return footprint;
+        var lot = new Vector2[parcel.Length];
+        for (int i = 0; i < lot.Length; i++) lot[i] = parcel[(first + i) % parcel.Length];
+        return lot;
+    }
+
+    // 凹んだ区画の向こう岸を選ばないよう、出入口から外向きに最初に当たる境界を使う。
+    static int FacingEdge(Vector2[] parcel, Vector2 origin, Vector2 outward, out float nearest)
+    {
         int first = -1;
-        float nearest = float.MaxValue;
+        nearest = float.MaxValue;
         for (int i = 0; i < parcel.Length; i++)
         {
             Vector2 a = parcel[i], side = parcel[(i + 1) % parcel.Length] - a;
@@ -59,10 +69,7 @@ public static partial class OpenSpaceLayout
             if (along < -.05f || across < 0f || across > 1f || along >= nearest) continue;
             nearest = along; first = i;
         }
-        if (first < 0) return footprint;
-        var lot = new Vector2[parcel.Length];
-        for (int i = 0; i < lot.Length; i++) lot[i] = parcel[(first + i) % parcel.Length];
-        return lot;
+        return first;
     }
 
     /// <summary>

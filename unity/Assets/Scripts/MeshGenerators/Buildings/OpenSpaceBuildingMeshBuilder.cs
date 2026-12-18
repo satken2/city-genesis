@@ -102,14 +102,20 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>The site the plan covers, without placing the plan (for the distant mesh, which draws its ground).</summary>
     public static Vector2[] GroundSite(BuildingSummary data,int modelType)=>Sized(modelType)?Site(data,modelType,false):BuildingMeshUtils.GetFootprint(data);
 
-    /// <summary>校庭の地面・白線・植栽の部品は運動公園と共有し、棟は学校のモデルをそのまま使う。</summary>
-    internal static BuildingMeshResult BuildCampus(BuildingSummary data, Vector3 center, out Vector2[] site)
+    /// <summary>校庭とスタジアムの外構は運動公園の部品を共有する。選択には本体側の区画の押し出しを使う。</summary>
+    internal static Vector2[] AppendGrounds(BuildingSummary data, int modelType, Vector3 center,
+        List<CombineInstance> instances, List<Material> materials, List<Mesh> temporary)
     {
         var parts = new Dictionary<string, GameObject>();
         var paths = CollectFrom("a3008", data.visual_variant, parts, false, Parts, CampusSeries);
-        var plan = SizedPlan(data, Constants.MODEL_MASHUP, paths);
-        site = plan.Polygon;
-        return Build(plan, parts, center, true, paths: paths);
+        var plan = SizedPlan(data, modelType, paths);
+        var grounds = Build(plan, parts, center, true, paths: paths);
+        if (grounds.ColliderMesh != null) temporary.Add(grounds.ColliderMesh);
+        temporary.Add(grounds.Mesh);
+        if (grounds.Mesh.vertexCount > 0)
+            BuildingMeshUtils.AddSubMeshInstances(grounds.Mesh, Matrix4x4.identity, grounds.Materials,
+                instances, materials, temporary);
+        return plan.Polygon;
     }
     /// <summary>
     /// site_marking を持つモジュラー建物の外構。街の表示では敷地の当たり判定を返して配置を後回しにし、
@@ -227,7 +233,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         Vector2[] site=BuildingMeshUtils.GetFootprint(data);
         Vector2[] parcel=BuildingMeshUtils.ResolveParcelContext(data,out GeneratedModels.ParcelSummary summary,out Vector3 center);
-        bool coversParcel=modelType==Constants.MODEL_MASHUP || lot || OpenSpaceLayout.CoversParcel(modelType);
+        bool coversParcel=modelType is Constants.MODEL_MASHUP or Constants.MODEL_PREBUILT || lot || OpenSpaceLayout.CoversParcel(modelType);
         if(coversParcel)site=OpenSpaceLayout.LotFacingRoad(parcel,site);
         // 区画そのものを敷地にする計画と敷地いっぱいの形の建物は、整地した敷地では平らな地盤の上だけに置く。
         var master=MasterDataStore.Instance!=null && MasterDataStore.Instance.IsInitialized?MasterDataStore.Instance.GetAgentMaster(data.variant):null;
@@ -251,6 +257,16 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if (emergency) { Add(data.variant); Add(appearance); Add(data.floors ?? 1); Add(storey); }
         Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=Site(data,modelType,lot);
         bool campus=modelType==Constants.MODEL_MASHUP;
+        bool stadium=data.variant==Constants.VARIANT_STADIUM;
+        if (stadium && footprint.Length == 4 &&
+            MasterDataStore.Instance?.GetAgentMaster(data.variant) is { default_width: float width, default_height: float depth })
+        {
+            // 直接配置のプレビューと旧セーブでは polygon が敷地を表す。本体の実寸で外構をくり抜く。
+            Vector2 u = (footprint[1] - footprint[0]).normalized;
+            Vector2 v = new Vector2(-u.y, u.x) * (depth * .5f);
+            u *= width * .5f;
+            footprint = new[] { -u-v, u-v, u+v, -u+v };
+        }
         var wings = campus ? MashupBuildingMeshBuilder.CampusWings(data) : null;
         if (campus)
         {
@@ -268,7 +284,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             if(layout!=null)foreach(Vector2 point in layout.Body){Add(point.x);Add(point.y);}
         }
         foreach(Vector2 point in site){Add(point.x);Add(point.y);}
-        if(lot)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
+        if(lot || stadium)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         // A waterside plan follows the shore, which moves when land is reclaimed.
         bool waterside=OpenSpaceLayout.IsWatersideModel(modelType);
         if(waterside)Add(CoastlineStore.Version);
@@ -295,6 +311,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if (lot)
             entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind);
         else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
+            :stadium?OpenSpaceLayout.CreateStadium(site,footprint,data.visual_variant2,data.visual_variant3,sizes)
             :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
             :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights,waterside?ResolveShore(site,data):null);
         if (cached != null) recentPlans.Remove(cached);

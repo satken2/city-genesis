@@ -85,13 +85,8 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
             : null;
         if (footprint != null && (buildingData.variant is Constants.VARIANT_ELEMENRATY_SCHOOL or 201))
         {
-            var campus = OpenSpaceBuildingMeshBuilder.BuildCampus(buildingData, centerPointWorld, out sitePolygon);
-            // クリック判定には全棟を含む敷地の押し出しを使う。地面と植栽は街の表示では別に描く。
-            if (campus.ColliderMesh != null) temporaryMeshes.Add(campus.ColliderMesh);
-            temporaryMeshes.Add(campus.Mesh);
-            if (campus.Mesh.vertexCount > 0)
-                BuildingMeshUtils.AddSubMeshInstances(campus.Mesh, Matrix4x4.identity, campus.Materials,
-                    combineInstances, materials, temporaryMeshes);
+            sitePolygon = OpenSpaceBuildingMeshBuilder.AppendGrounds(buildingData, Constants.MODEL_MASHUP,
+                centerPointWorld, combineInstances, materials, temporaryMeshes);
         }
         else
         {
