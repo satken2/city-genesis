@@ -91,10 +91,6 @@
         "label": "Extra yta per barn (m²)",
         "desc": "Bostadsyta som tillkommer för varje barn i hushållet."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Hyra i förhållande till inkomst (max)",
-        "desc": "Största andel av hushållets inkomst som kan gå till hyra. 0,3 betyder upp till 30 % av inkomsten."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Restidens vikt vid val av bostad",
         "desc": "När hushåll väljer bostad: hur tungt varje minut av resor fram och tillbaka till arbete, skola och affärer väger, som en multipel av stadens genomsnittslön. 1 betyder lika mycket som lönen. Högre värden gynnar bostäder nära arbetsplatser och affärer."
@@ -107,13 +103,13 @@
         "label": "Avskrivningstakt för utrustning",
         "desc": "Hur stor del av kapitalet från utrustningsinvesteringar som skrivs av varje omgång."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Ålder vid skolstart",
-        "desc": "Ålder då barn börjar grundläggande utbildning (motsvarar grundskola)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "År av grundutbildning",
+        "desc": "Antal år innan grundfärdigheterna hos ett skolbarn når sitt maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Ålder när grundutbildningen slutar",
-        "desc": "Ålder då den grundläggande utbildningen avslutas (motsvarar examen från gymnasiet)."
+        "desc": "Standardålder då barn slutar skolan i en ny stad. Varje stad kan ändra den som utbildningspolitik."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Ålder för examen och utflyttning",

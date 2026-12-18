@@ -199,10 +199,6 @@
         "title": "Có khách du lịch không tìm được chỗ ở",
         "evidence": "Khách du lịch đang chờ chỗ ở: {{count}} người"
       },
-      "tourism_lodging_costly": {
-        "title": "Giá lưu trú cao so với chi phí chuyến đi",
-        "evidence": "Lượng khách du lịch mới đăng ký bằng {{percent}}% mức bình thường"
-      },
       "tourists_dissatisfied": {
         "title": "Mức hài lòng của khách du lịch thấp",
         "evidence": "Khách mới đăng ký bằng {{percent}}% mức bình thường · {{count}} người không hài lòng và đã về nước"

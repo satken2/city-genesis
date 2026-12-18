@@ -91,10 +91,6 @@
         "label": "Extra ruimte per kind (m²)",
         "desc": "Extra woonoppervlakte per kind in het huishouden."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Huur-inkomensverhouding (max.)",
-        "desc": "Maximaal deel van het huishoudinkomen dat aan huur kan opgaan. Bij 0.3 is dat tot 30% van het inkomen."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Gewicht reistijd bij woningkeuze",
         "desc": "Hoe zwaar elke minuut heen-en-weer reizen naar werk, school en winkels weegt bij het kiezen van een woning, als veelvoud van het gemiddelde loon in de stad. Bij 1 telt het als het loon zelf. Hoe hoger, hoe vaker woningen dicht bij werk en winkels worden gekozen."
@@ -107,13 +103,13 @@
         "label": "Afschrijving bedrijfsmiddelen",
         "desc": "Percentage waarmee de kapitaalvoorraad uit investeringen elke beurt wordt afgeschreven."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Beginleeftijd basisonderwijs",
-        "desc": "Leeftijd waarop kinderen met het basisonderwijs (lagere school) beginnen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Jaren basisonderwijs",
+        "desc": "Aantal jaren voordat de basisvaardigheden van een schoolkind hun maximum bereiken."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Eindleeftijd basisonderwijs",
-        "desc": "Leeftijd waarop het basisonderwijs eindigt (vergelijkbaar met het einde van de middelbare school)."
+        "desc": "Standaardleeftijd waarop kinderen in een nieuwe stad van school gaan. Elke stad kan deze als onderwijsbeleid aanpassen."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Leeftijd afstuderen en zelfstandig worden",

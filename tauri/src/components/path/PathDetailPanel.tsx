@@ -21,7 +21,8 @@ import { describeError } from "../../utils/errors";
  * When nearby_zones is included in the API response, district membership can be changed through a dropdown.
  * Only districts of adjacent paths are selectable, maintaining district continuity.
  */
-import { PATH_APPEARANCE_STANDARD, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
+import { CONSTRUCTION_START_NEVER, PATH_APPEARANCE_STANDARD, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
+import { resolveIntlLocale } from "../../utils/locale";
 
 
 import { useCallback, useEffect, useState, type MouseEvent } from "react";
@@ -51,7 +52,7 @@ import {
 } from "../../constants";
 import { InfoHeader } from "../common/InfoHeader";
 import { TagRow } from "../common/TagRow";
-import { isTaggable } from "../../utils/constructionTags";
+import { constructionWaitText, isConstructionStopped, isTaggable } from "../../utils/constructionTags";
 import { RoadMembershipRow, useRoadList, type PathRoadFields } from "../road/RoadMembershipRow";
 import { hasRoad, isNamedRoadPathType, notifyRoadsChanged, roadDisplayName, ROADS_CHANGED_EVENT } from "../road/roadApi";
 import { ZoneLink } from "../common/ZoneLink";
@@ -97,7 +98,7 @@ export function PathDetailPanel({
   initialEntityId,
   silentOpen = false,
 }: PathDetailPanelProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   useHintbarText(t("hint.pathDetail"));
   const masterData = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
@@ -190,6 +191,7 @@ export function PathDetailPanel({
 
   const isPreConstruction = pathData?.status === STATUS_SCHEDULED_CONSTRUCTION || pathData?.status === STATUS_PENDING;
   const isConstructing = pathData?.status === STATUS_CONSTRUCTING;
+  const constructionStopped = !!pathData && isConstructionStopped(pathData.status, pathData.construction_start_date);
   const showConstructionInfo = pathData && [
     STATUS_PENDING,
     STATUS_SCHEDULED_CONSTRUCTION,
@@ -263,16 +265,15 @@ export function PathDetailPanel({
     setRefreshKey((k) => k + 1);
   }, [pathData, apiBaseUrl]);
 
-  /** Handler that toggles between starting construction and holding it. */
+  /** Start (or resume) the work now, or hold it with an undetermined start date. */
   const handleStatusToggle = useCallback((checked: boolean) => {
     if (!pathData || statusSaving || !canEdit) return;
     setStatusSaving(true);
-    const newStatus = checked ? STATUS_SCHEDULED_CONSTRUCTION : STATUS_PENDING;
     const base = apiBaseUrl.replace(/\/+$/, "");
     fetch(`${base}/api/v1/paths/${pathData.path_id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
+      body: JSON.stringify({ construction_start_date: checked ? 0 : CONSTRUCTION_START_NEVER }),
     })
       .then(async (res) => {
         await requireApiSuccess(res);
@@ -538,11 +539,15 @@ export function PathDetailPanel({
         disabled={!canEdit}
       />
 
-      {/* Warning banner for construction not started (on hold). */}
-      {pathData.status === STATUS_PENDING && (
+      {/* Banner for a waiting work: on hold before construction, or stopped during it. */}
+      {(pathData.status === STATUS_PENDING || constructionStopped) && (
         <div className="pending-banner pending-banner--active">
           <span className="pending-banner__text">
-            {t("path.pendingWarning", "この道路は計画中です。着工を指示してください。")}
+            {constructionWaitText(
+              t, pathData.status, pathData.construction_start_date ?? 0,
+              t("path.pendingWarning", "この道路は計画中です。着工を指示してください。"),
+              resolveIntlLocale(i18n.language),
+            )}
           </span>
           <button
             className="pending-banner__btn"
@@ -551,7 +556,7 @@ export function PathDetailPanel({
             onClick={() => handleStatusToggle(true)}
           >
             <img src={rocketIcon} alt="rocket" />
-            {t("path.action.startConstruction", "着工")}
+            {constructionStopped ? t("construction.resume") : t("path.action.startConstruction", "着工")}
           </button>
         </div>
       )}
@@ -570,7 +575,7 @@ export function PathDetailPanel({
           <div className="agent-detail-utilization-target-slider-container">
             <input
               type="range"
-              min="0"
+              min="1"
               max="500"
               value={constructionSpeed}
               disabled={!canEdit}

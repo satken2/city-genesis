@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "1턴당 철거 비용",
     "remainingConstruction": "남은 건설 기간",
     "remainingDemolition": "남은 철거 기간",
-    "remainingEpochs": "약 {{n}}턴"
+    "remainingEpochs": "약 {{n}}턴",
+    "startsOn": "{{date}}에 착공합니다.",
+    "resumesOn": "{{date}}에 공사를 재개합니다.",
+    "stopped": "공사를 중지했습니다.",
+    "resume": "재개"
   },
   "building_construction": {
     "placement": {

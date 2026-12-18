@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Náklady na demolici za kolo",
     "remainingConstruction": "Zbývající doba výstavby",
     "remainingDemolition": "Zbývající doba demolice",
-    "remainingEpochs": "kol: cca {{n}}"
+    "remainingEpochs": "kol: cca {{n}}",
+    "startsOn": "Stavba začne {{date}}.",
+    "resumesOn": "Stavba bude obnovena {{date}}.",
+    "stopped": "Stavba je pozastavena.",
+    "resume": "Obnovit"
   },
   "building_construction": {
     "placement": {

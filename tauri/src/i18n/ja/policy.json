@@ -199,10 +199,6 @@
         "title": "宿泊先が見つからない観光客がいる",
         "evidence": "宿泊先を待つ観光客：{{count}}人"
       },
-      "tourism_lodging_costly": {
-        "title": "宿泊費が旅費に比べて高い",
-        "evidence": "新しい観光客の応募は本来の {{percent}}%"
-      },
       "tourists_dissatisfied": {
         "title": "観光客の満足度が低い",
         "evidence": "新しい観光客の応募は本来の {{percent}}%・満足できずに帰国 {{count}}人"

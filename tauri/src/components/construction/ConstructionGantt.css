@@ -1,0 +1,240 @@
+/*
+ * Construction projects Gantt chart. A display well scrolled both ways: the name column sticks to the left, the
+ * undetermined column to the right, the turn header to the top, and the per-turn totals to the bottom. Bars sit
+ * on each row's baseline so the totals strip reads as their stack.
+ */
+.cpg {
+  --cpg-label: 15rem;
+  --cpg-undetermined: 7.5rem;
+  flex: 1 1 auto;
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
+  padding: 8px;
+}
+
+.cpg-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  box-shadow: var(--ui-well-edge);
+}
+
+.cpg-scroll--saving {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.cpg-canvas {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  font-size: 1rem;
+}
+
+.cpg-head,
+.cpg-row,
+.cpg-foot,
+.cpg-group-title {
+  display: flex;
+}
+
+.cpg-label {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--cpg-label);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  background: var(--ui-plate-bg);
+  color: var(--ui-text-body);
+}
+
+.cpg-track {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.cpg-undetermined {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  flex: none;
+  width: var(--cpg-undetermined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ui-plate-bg);
+  box-shadow: -1px 0 0 var(--ui-line);
+  color: var(--ui-text-label);
+}
+
+.cpg-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 1.8rem;
+  background: var(--ui-table-head-bg);
+}
+
+.cpg-head .cpg-label,
+.cpg-head .cpg-undetermined {
+  background: var(--ui-table-head-bg);
+  color: var(--ui-table-head-fg);
+}
+
+.cpg-tick {
+  position: absolute;
+  top: 0.3rem;
+  padding-left: 4px;
+  white-space: nowrap;
+  color: var(--ui-table-head-fg);
+  border-left: 1px solid var(--ui-line);
+}
+
+/* Year boundaries across every row, behind the bars. */
+.cpg-years {
+  position: absolute;
+  top: 1.8rem;
+  bottom: 0;
+  left: var(--cpg-label);
+  pointer-events: none;
+}
+
+.cpg-years span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ui-line);
+}
+
+.cpg-group-title {
+  height: 1.7rem;
+}
+
+.cpg-group-title .cpg-label {
+  display: block;
+  line-height: 1.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ui-heading-fg);
+  font-weight: 600;
+}
+
+.cpg-row .cpg-label {
+  justify-content: space-between;
+}
+
+.cpg-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cpg-speed {
+  flex: none;
+  color: var(--ui-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cpg-bar {
+  position: absolute;
+  bottom: 4px;
+  z-index: 1;
+  box-sizing: border-box;
+  border-radius: 2px 2px 0 0;
+  background: var(--ui-accent);
+}
+
+.cpg-bar--editable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cpg-row--dragging .cpg-bar {
+  cursor: grabbing;
+  box-shadow: 0 0 0 1px var(--ui-text);
+}
+
+/* Right-end handle; wider than its visible edge so it is easy to catch. */
+.cpg-bar-end {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.cpg-bar-end::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 3px;
+  width: 2px;
+  background: var(--ui-text);
+  opacity: 0;
+}
+
+.cpg-bar:hover .cpg-bar-end::after,
+.cpg-row--dragging .cpg-bar-end::after {
+  opacity: 0.8;
+}
+
+.cpg-hold {
+  padding: 1px 8px;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  white-space: nowrap;
+}
+
+.cpg-hold--editable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.cpg-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--ui-plate-bg);
+  box-shadow: 0 -1px 0 var(--ui-line);
+}
+
+.cpg-foot-label {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  color: var(--ui-text-label);
+}
+
+.cpg-peak {
+  color: var(--ui-figure-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* One column per turn; a 1px gap keeps neighbouring turns apart. */
+.cpg-total {
+  position: absolute;
+  bottom: 0;
+  width: calc(var(--cpg-turn) - 1px);
+  border-radius: 2px 2px 0 0;
+  background: var(--ui-accent);
+}

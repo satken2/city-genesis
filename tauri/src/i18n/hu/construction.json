@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Bontási költség / kör",
     "remainingConstruction": "Hátralévő építési idő",
     "remainingDemolition": "Hátralévő bontási idő",
-    "remainingEpochs": "kb. {{n}} kör"
+    "remainingEpochs": "kb. {{n}} kör",
+    "startsOn": "Az építés kezdete: {{date}}.",
+    "resumesOn": "Az építés folytatása: {{date}}.",
+    "stopped": "Az építés szünetel.",
+    "resume": "Folytatás"
   },
   "building_construction": {
     "placement": {

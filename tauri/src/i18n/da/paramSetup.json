@@ -91,10 +91,6 @@
         "label": "Ekstra areal pr. barn (m²)",
         "desc": "Det boligareal, der lægges til for hvert barn i husstanden."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Husleje i forhold til indkomst (maks.)",
-        "desc": "Den største andel af husstandens indkomst, der kan gå til husleje. 0,3 betyder op til 30 % af indkomsten."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Vægt af rejsetid ved boligvalg",
         "desc": "Når en husstand vælger bolig: hvor tungt hvert minut på ture frem og tilbage til arbejde, skole og indkøb vejer, som et multiplum af byens gennemsnitsløn. 1 svarer til lønnen. Jo højere, desto oftere vælges boliger tæt på arbejdspladser og butikker."
@@ -107,13 +103,13 @@
         "label": "Afskrivningsrate for udstyr",
         "desc": "Den rate, som kapitalbeholdningen fra investeringer i udstyr afskrives med hver runde."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Skolestartsalder",
-        "desc": "Den alder, hvor børn begynder i grundskolen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "År med grunduddannelse",
+        "desc": "Antal år, før et skolebarns grundlæggende færdigheder når deres maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alder ved afsluttet skolegang",
-        "desc": "Den alder, hvor den grundlæggende skolegang slutter (svarer til studentereksamen)."
+        "desc": "Standardalder, hvor børn forlader skolen i en ny by. Hver by kan ændre den som uddannelsespolitik."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Alder ved kandidateksamen og udflytning",

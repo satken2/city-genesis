@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Chi phí phá dỡ mỗi lượt",
     "remainingConstruction": "Thời gian thi công còn lại",
     "remainingDemolition": "Thời gian phá dỡ còn lại",
-    "remainingEpochs": "Khoảng {{n}} lượt"
+    "remainingEpochs": "Khoảng {{n}} lượt",
+    "startsOn": "Khởi công vào {{date}}.",
+    "resumesOn": "Tiếp tục thi công vào {{date}}.",
+    "stopped": "Đang tạm dừng thi công.",
+    "resume": "Tiếp tục"
   },
   "building_construction": {
     "placement": {

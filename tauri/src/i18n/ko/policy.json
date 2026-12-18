@@ -199,10 +199,6 @@
         "title": "숙박처를 찾지 못한 관광객이 있음",
         "evidence": "숙박처를 기다리는 관광객: {{count}}명"
       },
-      "tourism_lodging_costly": {
-        "title": "숙박비가 여비에 비해 비쌈",
-        "evidence": "새 관광객의 응모는 본래의 {{percent}}%"
-      },
       "tourists_dissatisfied": {
         "title": "관광객의 만족도가 낮음",
         "evidence": "새 관광객의 응모는 본래의 {{percent}}% · 불만족으로 귀국 {{count}}명"

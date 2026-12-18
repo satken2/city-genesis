@@ -91,10 +91,6 @@
         "label": "Espaço adicional por filho (m²)",
         "desc": "Área de moradia acrescentada para cada filho."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Relação aluguel/renda (limite máximo)",
-        "desc": "Proporção máxima da renda do domicílio que pode ser gasta com aluguel. Com 0.3, até 30% da renda."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso do tempo de deslocamento na escolha da moradia",
         "desc": "Ao escolher a moradia, quanto pesa cada minuto de ida e volta ao trabalho, à escola e às compras, como múltiplo do salário médio da cidade. 1 = valor igual ao salário. Quanto maior, mais se preferem moradias perto do trabalho e das lojas."
@@ -107,13 +103,13 @@
         "label": "Taxa de depreciação de equipamentos",
         "desc": "Taxa de depreciação, a cada turno, do estoque de capital gerado pelo investimento em equipamentos."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Idade de início da educação básica",
-        "desc": "Idade em que as crianças começam a educação básica (equivalente ao ensino fundamental)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Anos de educação básica",
+        "desc": "Anos necessários para que as habilidades básicas de uma criança na escola cheguem ao máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de término da educação básica",
-        "desc": "Idade em que a educação básica termina (equivalente à conclusão do ensino médio)."
+        "desc": "Idade padrão em que as crianças concluem a escola em uma cidade nova. Cada cidade pode alterá-la como política de educação."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Idade de formatura na universidade / independência",

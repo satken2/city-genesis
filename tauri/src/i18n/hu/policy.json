@@ -199,10 +199,6 @@
         "title": "Egyes turisták nem találnak szállást",
         "evidence": "Szállásra váró turisták: {{count}} fő"
       },
-      "tourism_lodging_costly": {
-        "title": "A szállás drága az utazási kerethez képest",
-        "evidence": "Az új turisták jelentkezése a szokásos {{percent}}%-a"
-      },
       "tourists_dissatisfied": {
         "title": "Alacsony a turisták elégedettsége",
         "evidence": "Új jelentkezések: a szokásos {{percent}}%-a · elégedetlenül hazautazott: {{count}} fő"

@@ -199,10 +199,6 @@
         "title": "Some tourists cannot find lodging",
         "evidence": "Tourists waiting for lodging: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Lodging is expensive relative to travel budgets",
-        "evidence": "New tourist applications are at {{percent}}% of normal"
-      },
       "tourists_dissatisfied": {
         "title": "Tourist satisfaction is low",
         "evidence": "New applications at {{percent}}% of normal · {{count}} went home dissatisfied"

@@ -9,6 +9,7 @@
 //   - 本シェーダーは "Offset -1, -1" で手前に寄せる。
 //   - この差(2,2)により、Far/Near/Dynamicいずれのティアでも海面のZ-fightingが解消される。
 //   - 陸地(地形が海面より高い)では地形が自然に手前に描画され、海岸線が正しく表現される。
+// 描画・影・深度のパスは、建物の差し替えの網点(Assets/Shaders/RendererFade.hlsl)を受ける。
 Shader "Custom/DepthOffsetLit"
 {
     Properties
@@ -87,10 +88,10 @@ Shader "Custom/DepthOffsetLit"
     }
 
     HLSLINCLUDE
-    // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途。
+    // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途(0 は窓の無い壁)。
     // z が 0 なら消灯、負なら競技面の照明の強さ。遠景で結合しても点灯範囲が残る。
     float _NightLightLevel;
-    Texture2D<float2> _BuildingWindowRates;
+    Texture2D<float4> _BuildingWindowRates;
 
     float WindowRandom(float3 key)
     {
@@ -101,7 +102,7 @@ Shader "Custom/DepthOffsetLit"
 
     float3 WindowLight(float4 data)
     {
-        if (_NightLightLevel <= 0 || data.z < 0.5) return 0;
+        if (_NightLightLevel <= 0 || data.z < 0.5 || data.w == 0) return 0;
         int slot = (int)round(data.z);
         float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).r;
         if (occupancy <= 0) return 0;
@@ -133,6 +134,16 @@ Shader "Custom/DepthOffsetLit"
             intensity *= mask.x * mask.y;
         }
         return color * (intensity * _NightLightLevel);
+    }
+
+    // 人通りの多い通りの路面に落ちた光が、壁を足元から照らす。壁の色に掛ける光で、上の階ほど弱い。
+    // 色は道路の街灯(RoadLightBatch)の光と同じ。
+    float3 StreetGlow(float4 data)
+    {
+        if (_NightLightLevel <= 0 || data.z < 0.5) return 0;
+        int slot = (int)round(data.z);
+        float street = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).b;
+        return float3(1.0, 0.74, 0.43) * (street * 0.4 * exp2(-max(data.y, 0) / 1.2) * _NightLightLevel);
     }
     ENDHLSL
 
@@ -240,6 +251,7 @@ Shader "Custom/DepthOffsetLit"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
 
             Varyings CityLitVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD4)
             {
@@ -253,6 +265,8 @@ Shader "Custom/DepthOffsetLit"
             #endif
             )
             {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
             #ifdef _WRITE_RENDERING_LAYERS
                 LitPassFragment(input, color, layers);
             #else
@@ -266,15 +280,15 @@ Shader "Custom/DepthOffsetLit"
                 half fog = input.fogFactor;
             #endif
                 fog = InitializeInputDataFog(float4(input.positionWS, 1.0), fog);
+                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
                 half3 light;
                 if (pane.z < 0)
                 {
-                    half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb;
                     int slot = (int)round(pane.w);
                     half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
-                    light = (albedo + 0.035h) * (-pane.z * _NightLightLevel * power);
+                    light = albedo * (-pane.z * _NightLightLevel * power);
                 }
-                else light = WindowLight(pane);
+                else light = WindowLight(pane) + albedo * StreetGlow(pane);
                 color.rgb += MixFogColor(light, half3(0,0,0), fog);
             }
             ENDHLSL
@@ -301,7 +315,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex ShadowPassVertex
-            #pragma fragment ShadowPassFragment
+            #pragma fragment CityShadowFragment
 
             // -------------------------------------
             // Material Keywords
@@ -327,6 +341,14 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            half4 CityShadowFragment(Varyings input) : SV_TARGET
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+                return ShadowPassFragment(input);
+            }
             ENDHLSL
         }
 
@@ -417,6 +439,7 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitGBufferPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
 
             Varyings CityGBufferVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD10)
             {
@@ -426,8 +449,12 @@ Shader "Custom/DepthOffsetLit"
 
             GBufferFragOutput CityGBufferFragment(Varyings input, float4 pane : TEXCOORD10)
             {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
                 GBufferFragOutput output = LitGBufferPassFragment(input);
-                output.color.rgb += WindowLight(pane);
+                if (_NightLightLevel <= 0 || pane.z < 0.5) return output;
+                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
+                output.color.rgb += WindowLight(pane) + albedo * StreetGlow(pane);
                 return output;
             }
             ENDHLSL
@@ -453,7 +480,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex DepthOnlyVertex
-            #pragma fragment DepthOnlyFragment
+            #pragma fragment CityDepthOnlyFragment
 
             // -------------------------------------
             // Material Keywords
@@ -473,6 +500,14 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            half CityDepthOnlyFragment(Varyings input) : SV_TARGET
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+                return DepthOnlyFragment(input);
+            }
             ENDHLSL
         }
 
@@ -496,7 +531,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex DepthNormalsVertex
-            #pragma fragment DepthNormalsFragment
+            #pragma fragment CityDepthNormalsFragment
 
             // -------------------------------------
             // Material Keywords
@@ -523,6 +558,22 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitDepthNormalsPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            void CityDepthNormalsFragment(Varyings input, out half4 outNormalWS : SV_Target0
+            #ifdef _WRITE_RENDERING_LAYERS
+                , out uint outRenderingLayers : SV_Target1
+            #endif
+            )
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+            #ifdef _WRITE_RENDERING_LAYERS
+                DepthNormalsFragment(input, outNormalWS, outRenderingLayers);
+            #else
+                DepthNormalsFragment(input, outNormalWS);
+            #endif
+            }
             ENDHLSL
         }
 

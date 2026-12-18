@@ -199,10 +199,6 @@
         "title": "Vissa turister hittar inget boende",
         "evidence": "Turister som väntar på boende: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Boendet är dyrt i förhållande till resebudgeten",
-        "evidence": "Nya turistansökningar ligger på {{percent}} % av det normala"
-      },
       "tourists_dissatisfied": {
         "title": "Turisternas nöjdhet är låg",
         "evidence": "Nya ansökningar på {{percent}} % av det normala · {{count}} åkte hem missnöjda"

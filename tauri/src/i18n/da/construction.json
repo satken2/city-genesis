@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Nedrivningsomkostninger pr. runde",
     "remainingConstruction": "Resterende byggetid",
     "remainingDemolition": "Resterende nedrivningstid",
-    "remainingEpochs": "ca. {{n}} runder"
+    "remainingEpochs": "ca. {{n}} runder",
+    "startsOn": "Byggeriet påbegyndes {{date}}.",
+    "resumesOn": "Byggeriet genoptages {{date}}.",
+    "stopped": "Byggeriet er sat i bero.",
+    "resume": "Genoptag"
   },
   "building_construction": {
     "placement": {

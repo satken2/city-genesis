@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Разходи за събаряне/ход",
     "remainingConstruction": "Оставащ срок на строежа",
     "remainingDemolition": "Оставащ срок на събарянето",
-    "remainingEpochs": "ок. {{n}} хода"
+    "remainingEpochs": "ок. {{n}} хода",
+    "startsOn": "Строежът започва на {{date}}.",
+    "resumesOn": "Строежът се възобновява на {{date}}.",
+    "stopped": "Строежът е спрян.",
+    "resume": "Възобнови"
   },
   "building_construction": {
     "placement": {

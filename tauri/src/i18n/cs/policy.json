@@ -199,10 +199,6 @@
         "title": "Někteří turisté nemohou najít ubytování",
         "evidence": "Turisté čekající na ubytování: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Ubytování je drahé vzhledem k cestovnímu rozpočtu",
-        "evidence": "Zájem nových turistů je na {{percent}} % běžné úrovně"
-      },
       "tourists_dissatisfied": {
         "title": "Nízká spokojenost turistů",
         "evidence": "Zájem nových turistů na {{percent}} % běžné úrovně · nespokojeně odjeli: {{count}}"

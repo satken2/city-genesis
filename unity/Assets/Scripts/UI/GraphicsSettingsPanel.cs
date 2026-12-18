@@ -33,6 +33,7 @@ public class GraphicsSettingsPanel : MonoBehaviour
         ("Close-up models", () => GraphicsConfig.CloseModels, v => { GraphicsConfig.CloseModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Detailed models", () => GraphicsConfig.DetailModels, v => { GraphicsConfig.DetailModels = v; GraphicsConfig.ApplyDistances(); }),
         ("Building animations", () => GraphicsConfig.BuildingAnimations, v => GraphicsConfig.BuildingAnimations = v),
+        ("Building fade-in", () => GraphicsConfig.BuildingFade, v => GraphicsConfig.BuildingFade = v),
         ("Cars", () => GraphicsConfig.Vehicles, v => GraphicsConfig.Vehicles = v),
         ("Pedestrians", () => GraphicsConfig.Pedestrians, v => GraphicsConfig.Pedestrians = v),
         ("Sign text", () => GraphicsConfig.SignText, v => { GraphicsConfig.SignText = v; if (!v) SignBoards.Clear(); }),

@@ -52,7 +52,7 @@
     "citizenList": "Tìm công dân theo tên hoặc tuổi và thêm vào danh sách theo dõi. Nút camera để camera đi theo công dân đó.",
     "citizenDetail": "Xem hộ gia đình, việc làm, đời sống và hoạt động của công dân. Có thể theo dõi bằng camera, hoặc tác động đến họ như trao tiền thưởng hay buộc chuyển đi.",
     "cityBudget": "Đặt ngân sách y tế, giáo dục… và thuế suất. Nhấn “Sửa” để đặt từng khoản theo tỷ lệ so với mức cần; giảm thì cơ sở đó hoạt động hạn chế. Khi thiếu tiền, mục ưu tiên thấp bị cắt trước.",
-    "constructionProjects": "Công trình gom theo dự án, kèm tổng chi phí, thời gian còn lại và tiến độ. Biểu tượng con mắt để hiện/ẩn trong chế độ xem 3D.",
+    "constructionProjects": "Công trình gom theo dự án, kèm tổng chi phí, thời gian còn lại và tiến độ. Biểu tượng con mắt để hiện/ẩn trong chế độ xem 3D. Trong biểu đồ Gantt, kéo thanh để đổi thời điểm bắt đầu, kéo đầu bên phải để đổi thời điểm kết thúc.",
     "cityRegulation": "Đặt quy định về lao động và an sinh xã hội, giao thông, xây dựng, nhập cư; nút “Lưu” áp dụng thay đổi trên mọi thẻ.",
     "cityStatistics": "Xem thống kê theo lĩnh vực như dân số, kinh tế, việc làm, đi lại. Chuyển lĩnh vực bằng các thẻ bên trái.",
     "publicFacilities": "Đặt giá bán dịch vụ công như điện, nước; xem nhu cầu, công suất và phạm vi cung cấp.",

@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "تكلفة الهدم لكل جولة",
     "remainingConstruction": "مدة البناء المتبقية",
     "remainingDemolition": "مدة الهدم المتبقية",
-    "remainingEpochs": "نحو {{n}} جولة"
+    "remainingEpochs": "نحو {{n}} جولة",
+    "startsOn": "يبدأ البناء في {{date}}.",
+    "resumesOn": "يُستأنف البناء في {{date}}.",
+    "stopped": "البناء معلّق.",
+    "resume": "استئناف"
   },
   "building_construction": {
     "placement": {

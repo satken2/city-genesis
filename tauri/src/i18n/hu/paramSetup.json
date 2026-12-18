@@ -91,10 +91,6 @@
         "label": "Többlet lakótér gyermekenként (m²)",
         "desc": "Ennyivel nő a szükséges lakóterület minden gyermek után."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Lakbér a jövedelem arányában (max.)",
-        "desc": "A háztartás jövedelmének lakbérre fordítható legnagyobb hányada. 0,3 esetén a jövedelem legfeljebb 30%-a."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Utazási idő súlya a lakásválasztásban",
         "desc": "Lakásválasztáskor a munkába, iskolába és vásárolni járás oda-vissza útjának minden perce a városi átlagbér hányszorosának megfelelő tehernek számít. 1 esetén éppen a bérrel egyenlő. Minél nagyobb, annál inkább a munkahelyhez és üzletekhez közeli lakásokat választják."
@@ -107,13 +103,13 @@
         "label": "Eszközök értékcsökkenési rátája",
         "desc": "A beruházásokból származó tőkeállomány körönkénti értékcsökkenési rátája."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Alapfokú oktatás kezdőkora",
-        "desc": "Az életkor, amelyben a gyermekek megkezdik az alapfokú (általános iskolai) oktatást."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Alapfokú oktatás évei",
+        "desc": "Ennyi év alatt érik el egy iskolás alapkészségei a maximumot."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alapfokú oktatás befejezési kora",
-        "desc": "Az életkor, amelyben az alapfokú oktatás véget ér (a középiskola elvégzésének felel meg)."
+        "desc": "Az alapértelmezett életkor, amikor a gyerekek egy új városban befejezik az iskolát. Minden város módosíthatja oktatáspolitikaként."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Egyetem elvégzésének és önállósodásnak kora",

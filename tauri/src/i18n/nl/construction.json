@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Sloopkosten per beurt",
     "remainingConstruction": "Resterende bouwtijd",
     "remainingDemolition": "Resterende sloopduur",
-    "remainingEpochs": "ca. {{n}} beurt(en)"
+    "remainingEpochs": "ca. {{n}} beurt(en)",
+    "startsOn": "De bouw start op {{date}}.",
+    "resumesOn": "De bouw wordt hervat op {{date}}.",
+    "stopped": "De bouw is stilgelegd.",
+    "resume": "Hervatten"
   },
   "building_construction": {
     "placement": {

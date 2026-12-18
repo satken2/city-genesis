@@ -91,10 +91,6 @@
         "label": "Ruang tambahan bagi setiap anak (m²)",
         "desc": "Keluasan kediaman yang bertambah bagi setiap seorang anak."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Nisbah sewa kepada pendapatan (maks.)",
-        "desc": "Bahagian maksimum pendapatan isi rumah yang boleh digunakan untuk sewa. 0.3 bermaksud sehingga 30% pendapatan."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Pemberat masa perjalanan dalam memilih kediaman",
         "desc": "Semasa memilih kediaman, setiap minit perjalanan pergi balik ke tempat kerja, sekolah dan kedai dikira sebagai beban sebanyak berapa kali ganda gaji purata bandar. 1 bermaksud sama dengan gaji. Lebih tinggi, lebih cenderung memilih kediaman berhampiran tempat kerja dan kedai."
@@ -107,13 +103,13 @@
         "label": "Kadar susut nilai peralatan",
         "desc": "Kadar susut nilai stok modal daripada pelaburan peralatan bagi setiap giliran."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Umur mula pendidikan asas",
-        "desc": "Umur kanak-kanak mula menerima pendidikan asas (setara sekolah rendah)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Tahun pendidikan asas",
+        "desc": "Bilangan tahun yang diperlukan supaya kemahiran asas murid sekolah mencapai tahap maksimum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Umur tamat pendidikan asas",
-        "desc": "Umur pendidikan asas tamat (setara tamat sekolah menengah)."
+        "desc": "Umur lalai kanak-kanak tamat sekolah di bandar baharu. Setiap bandar boleh mengubahnya sebagai dasar pendidikan."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Umur tamat universiti dan berdikari",

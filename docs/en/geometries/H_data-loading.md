@@ -41,7 +41,7 @@ Objects compare the terrain signature of the area whose heights they read (`Terr
 
 ## Rendering lifetime and time budget
 
-Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. When regenerating a visible road or building, keep the old one visible until the new road or building body is ready. Ground panels and site decorations appear progressively after the building body is replaced.
+Generation and retirement progress within the shared [frame budget](E_lod.md). Departing roads and similar objects are hidden and retained, restoring when their rendering key matches. Buildings retain outlines nearby even after detail is retired. When regenerating a visible road, keep the old one visible until the new road is ready; when replacing a building's detail with new detail, keep the old building visible until the new one's ground panels and site decorations are complete, then swap them at once. Buildings detailed from a distant box or shown for the first time display their body first and add ground panels and site decorations progressively. A graphics setting turns building swaps and parts added later into a dithered cross-fade. Shaders drawing building surfaces take the dither; surfaces drawn by other shaders switch at the end of the cross-fade.
 
 ## Session switching
 

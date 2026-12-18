@@ -247,8 +247,10 @@ export type AgentData = {
   income_tier?: number;
   /** Utilization rate (most recent epoch's slot). */
   utilization?: number[];
-  /** Player-defined target utilization rate (0.0 to 1.5). */
+  /** Target utilization (0.0 to 1.0) of a public facility. Before and during construction, the construction speed (1.0 = 100%). */
   utilization_target?: number;
+  /** Day (days since January 1, 1800) construction starts, or resumes if already under construction. Work neither starts nor progresses before it. CONSTRUCTION_START_NEVER means undetermined. */
+  construction_start_date: number;
   /** Wage rate in yen per unit of effective labor per day. A worker's daily pay is this rate multiplied by their effective labor. */
   wage?: number;
   /** Target quantity of goods to produce or services to provide per epoch. */
@@ -460,6 +462,10 @@ export type PathData = {
   durability: number;
   /** Construction progress (0% to 100%). (Computed on the server. The type may vary.) */
   construction_progress?: any;
+  /** Construction speed before and during construction (1.0 = 100%). */
+  utilization_target?: number;
+  /** Day (days since January 1, 1800) construction starts, or resumes if already under construction. Work neither starts nor progresses before it. CONSTRUCTION_START_NEVER means undetermined. */
+  construction_start_date: number;
   /** List of districts to which adjacent streets sharing a node belong. (Computed on the server. The type may vary.) */
   nearby_zones?: any;
   /** Start node ID. */

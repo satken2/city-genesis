@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Rivekostnad per runde",
     "remainingConstruction": "Gjenstående byggetid",
     "remainingDemolition": "Gjenstående rivetid",
-    "remainingEpochs": "ca. {{n}} runder"
+    "remainingEpochs": "ca. {{n}} runder",
+    "startsOn": "Byggingen starter {{date}}.",
+    "resumesOn": "Byggingen gjenopptas {{date}}.",
+    "stopped": "Byggingen er utsatt.",
+    "resume": "Gjenoppta"
   },
   "building_construction": {
     "placement": {

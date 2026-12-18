@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Abrisskosten pro Runde",
     "remainingConstruction": "Verbleibende Bauzeit",
     "remainingDemolition": "Verbleibende Abrisszeit",
-    "remainingEpochs": "ca. {{n}} Runden"
+    "remainingEpochs": "ca. {{n}} Runden",
+    "startsOn": "Baubeginn am {{date}}.",
+    "resumesOn": "Die Bauarbeiten werden am {{date}} fortgesetzt.",
+    "stopped": "Die Bauarbeiten ruhen.",
+    "resume": "Fortsetzen"
   },
   "building_construction": {
     "placement": {

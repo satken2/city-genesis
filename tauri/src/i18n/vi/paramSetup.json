@@ -91,10 +91,6 @@
         "label": "Diện tích thêm cho mỗi con (m²)",
         "desc": "Diện tích ở tăng thêm với mỗi người con trong hộ."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Tỷ lệ tiền thuê trên thu nhập (mức tối đa)",
-        "desc": "Tỷ lệ tối đa của thu nhập hộ gia đình có thể dùng để trả tiền thuê nhà. 0,3 nghĩa là tối đa 30% thu nhập."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Trọng số thời gian đi lại khi chọn nhà",
         "desc": "Khi chọn nhà, mỗi phút đi về để đi làm, đi học và mua sắm được tính là gánh nặng bằng bao nhiêu lần mức lương trung bình của thành phố. 1 là đúng bằng mức lương. Càng lớn thì nhà gần nơi làm việc và cửa hàng càng được ưu tiên."
@@ -107,13 +103,13 @@
         "label": "Tỷ lệ khấu hao thiết bị",
         "desc": "Tỷ lệ khấu hao mỗi lượt của vốn tích lũy từ đầu tư thiết bị."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Tuổi bắt đầu giáo dục phổ thông",
-        "desc": "Độ tuổi trẻ em bắt đầu giáo dục phổ thông (tương đương tiểu học)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Số năm giáo dục cơ bản",
+        "desc": "Số năm để kỹ năng cơ bản của một học sinh đạt mức tối đa."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Tuổi kết thúc giáo dục phổ thông",
-        "desc": "Độ tuổi kết thúc giáo dục phổ thông (tương đương tốt nghiệp trung học phổ thông)."
+        "desc": "Độ tuổi mặc định trẻ em tốt nghiệp ở một thành phố mới. Mỗi thành phố có thể thay đổi như một chính sách giáo dục."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Tuổi tốt nghiệp đại học và ra ở riêng",

@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Κόστος κατεδάφισης ανά γύρο",
     "remainingConstruction": "Υπολειπόμενη διάρκεια κατασκευής",
     "remainingDemolition": "Υπολειπόμενη διάρκεια κατεδάφισης",
-    "remainingEpochs": "Περίπου {{n}} γύροι"
+    "remainingEpochs": "Περίπου {{n}} γύροι",
+    "startsOn": "Η κατασκευή ξεκινά στις {{date}}.",
+    "resumesOn": "Η κατασκευή συνεχίζεται στις {{date}}.",
+    "stopped": "Η κατασκευή έχει διακοπεί.",
+    "resume": "Επανέναρξη"
   },
   "building_construction": {
     "placement": {

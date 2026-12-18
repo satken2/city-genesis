@@ -26,6 +26,7 @@ public static class GraphicsConfig
     public static bool CloseModels = true;        // Close-up drawing LOD. Takes effect through ApplyDistances.
     public static bool DetailModels = true;       // オフで接写を止め、差し替えに対応する物体を遠景相当の形状で描く。ApplyDistances で反映する。
     public static bool BuildingAnimations = true; // Motion of buildings (BuildingAnimation). Off leaves every animation at rest.
+    public static bool BuildingFade = true;       // 建物の入れ替えと後から出る部品を網点で徐々に出す(BuildingPresentation)。オフでは一度に切り替える。
     public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
     public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.
     public static bool SignText = true;           // District and firm names on placed signs at close range (SignBoards). Off keeps each model's fixed image.
@@ -58,6 +59,7 @@ public static class GraphicsConfig
         public bool CloseModels = GraphicsConfig.CloseModels;
         public bool DetailModels = GraphicsConfig.DetailModels;
         public bool BuildingAnimations = GraphicsConfig.BuildingAnimations;
+        public bool BuildingFade = GraphicsConfig.BuildingFade;
         public bool Vehicles = GraphicsConfig.Vehicles;
         public bool Pedestrians = GraphicsConfig.Pedestrians;
         public bool SignText = GraphicsConfig.SignText;
@@ -87,6 +89,7 @@ public static class GraphicsConfig
             CloseModels = saved.CloseModels;
             DetailModels = saved.DetailModels;
             BuildingAnimations = saved.BuildingAnimations;
+            BuildingFade = saved.BuildingFade;
             Vehicles = saved.Vehicles;
             Pedestrians = saved.Pedestrians;
             SignText = saved.SignText;

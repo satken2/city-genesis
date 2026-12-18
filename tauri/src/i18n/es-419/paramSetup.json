@@ -91,10 +91,6 @@
         "label": "Espacio adicional por hijo (m²)",
         "desc": "Superficie habitable que se suma por cada hijo."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Proporción alquiler/ingreso (tope pagable)",
-        "desc": "Proporción máxima del ingreso del hogar que puede destinarse al alquiler. Con 0.3, hasta el 30 % del ingreso."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso del tiempo de viaje al elegir vivienda",
         "desc": "Al elegir vivienda, cuánto pesa cada minuto de los viajes de ida y vuelta al trabajo, la escuela y las compras, como múltiplo del salario promedio de la ciudad. Con 1, se valora al salario. Cuanto mayor, más se prefieren las viviendas cerca del trabajo y las tiendas."
@@ -107,13 +103,13 @@
         "label": "Tasa de depreciación del equipo",
         "desc": "Tasa de depreciación por turno sobre el stock de capital invertido en equipo."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Edad de inicio de la educación básica",
-        "desc": "Edad a la que los niños comienzan la educación básica (equivalente a la primaria)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Años de educación básica",
+        "desc": "Años que tardan las habilidades básicas de un niño escolarizado en llegar a su máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Edad de término de la educación básica",
-        "desc": "Edad a la que termina la educación básica (equivalente al fin del bachillerato)."
+        "desc": "Edad predeterminada a la que los niños terminan la escuela en una ciudad nueva. Cada ciudad puede cambiarla como política educativa."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Edad de egreso universitario e independencia",

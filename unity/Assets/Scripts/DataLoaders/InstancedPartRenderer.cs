@@ -26,7 +26,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
         internal RoadLightBatch.Kind lamp;
         internal bool NeedsPower => lamp is RoadLightBatch.Kind.Park or RoadLightBatch.Kind.Floodlight
-            or RoadLightBatch.Kind.Stadium or RoadLightBatch.Kind.Rooftop;
+            or RoadLightBatch.Kind.Stadium or RoadLightBatch.Kind.Rooftop or RoadLightBatch.Kind.SiteLamp;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>
@@ -421,8 +421,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
 
 /// <summary>
 /// 持ち主1つぶんの部品を持ち、その寿命・表示・移動を <see cref="InstancedPartRenderer"/> へ伝える。
-/// 建物の部品は建物自身のレンダラーが有効な間、道路の部品は道路の表示(<see cref="VisualModeObject.IsVisualVisible"/>)が有効で
-/// 差し替え待ち(<see cref="PathPresentation"/>)でない間だけ描く。
+/// 建物の部品は建物自身のレンダラーが有効で差し替え待ち(<see cref="BuildingPresentation"/>)でない間、
+/// 道路の部品は道路の表示(<see cref="VisualModeObject.IsVisualVisible"/>)が有効で差し替え待ち(<see cref="PathPresentation"/>)でない間だけ描く。
 /// これらの状態や持ち主の Transform を変えるコードが RefreshObject を呼ぶ。毎フレームの監視はしない。
 /// </summary>
 public sealed class InstancedPartMember : MonoBehaviour
@@ -502,7 +502,8 @@ public sealed class InstancedPartMember : MonoBehaviour
         return true;
     }
 
-    private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0) && (road ? RoadShown : source != null && source.enabled);
+    private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0)
+        && (road ? RoadShown : source != null && source.enabled && !BuildingPresentation.IsPending(gameObject));
 
     /// <summary>表示管理や差し替え待ちは生成の後から道路に付くので、その都度親から探す。どちらも無い道路(プレビューなど)は描く。</summary>
     private bool RoadShown

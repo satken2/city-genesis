@@ -19,7 +19,8 @@ export type CityData = {
 
 /**
  * Response type for GET /api/v1/city/regulations.
- * Includes building regulations (parking requirement), immigration regulations, and social security policies.
+ * Includes building regulations (parking requirement), immigration regulations, social security policies, and
+ * education policy.
  */
 export type RegulationsData = {
   work_hours: number;
@@ -41,6 +42,9 @@ export type RegulationsData = {
   pension_benefit_ratio: number;
   cash_payment_ratio: number;
   livelihood_assistance_ratio: number;
+  // Education policy
+  school_graduation_age: number;
+  school_seats_needed: Record<string, number>; // selectable graduation age (string) → school capacity needed at that age
   // Register end-of-epoch proposals without asking
   auto_approve_expansion: boolean;
   auto_approve_facilities: Record<string, boolean>; // category key (product ID string or "education") → auto-approve

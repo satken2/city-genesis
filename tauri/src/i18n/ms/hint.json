@@ -52,7 +52,7 @@
     "citizenList": "Cari warga kota mengikut nama atau umur dan tambahkan ke senarai jejakan. Butang kamera mengikuti warga kota.",
     "citizenDetail": "Lihat isi rumah, pekerjaan, kehidupan dan aktiviti warga kota. Ikuti mereka dengan kamera, atau ambil tindakan seperti ganjaran atau pengusiran.",
     "cityBudget": "Tetapkan belanjawan kesihatan, pendidikan dsb. serta kadar cukai. Tekan “Edit” untuk menetapkan peratusan daripada keperluan; belanjawan lebih rendah mengehadkan operasi kemudahan. Jika dana tidak cukup, keutamaan terendah dipotong dahulu.",
-    "constructionProjects": "Kerja pembinaan mengikut projek, dengan jumlah kos, baki tempoh dan kemajuan. Ikon mata menunjukkan atau menyembunyikannya dalam paparan 3D.",
+    "constructionProjects": "Kerja pembinaan mengikut projek, dengan jumlah kos, baki tempoh dan kemajuan. Ikon mata menunjukkan atau menyembunyikannya dalam paparan 3D. Dalam carta Gantt, seret bar untuk menukar masa mula, dan seret hujung kanannya untuk menukar masa tamat.",
     "cityRegulation": "Tetapkan peraturan buruh dan keselamatan sosial, lalu lintas, bangunan dan imigresen; Simpan mengguna pakai perubahan semua tab.",
     "cityStatistics": "Statistik mengikut topik seperti penduduk, ekonomi, pekerjaan dan perjalanan. Tukar topik dengan tab di sebelah kiri.",
     "publicFacilities": "Tetapkan harga perkhidmatan awam seperti elektrik dan air, dan semak permintaan, kapasiti serta kawasan liputan.",

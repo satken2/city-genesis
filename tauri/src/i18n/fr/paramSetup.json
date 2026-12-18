@@ -91,10 +91,6 @@
         "label": "Surface supplémentaire par enfant (m²)",
         "desc": "Surface habitable ajoutée pour chaque enfant."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Taux d'effort maximal pour le loyer",
-        "desc": "Part maximale du revenu du ménage pouvant être consacrée au loyer. À 0,3, jusqu'à 30 % du revenu."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Poids du temps de trajet dans le choix du logement",
         "desc": "Lors du choix d'un logement, poids de chaque minute d'aller-retour pour le travail, l'école et les courses, en multiple du salaire moyen de la ville. À 1, valorisée au salaire. Plus la valeur est élevée, plus les logements proches du travail et des commerces sont privilégiés."
@@ -107,13 +103,13 @@
         "label": "Taux d'amortissement des équipements",
         "desc": "Taux d'amortissement par tour du capital investi en équipements."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Âge d'entrée dans l'enseignement primaire",
-        "desc": "Âge auquel les enfants commencent l'enseignement primaire."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Années d'éducation de base",
+        "desc": "Nombre d'années nécessaires pour que les compétences de base d'un enfant scolarisé atteignent leur maximum."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Âge de fin de l'enseignement primaire",
-        "desc": "Âge auquel se termine l'enseignement primaire (équivalent de la fin du lycée)."
+        "desc": "Âge par défaut auquel les enfants quittent l'école dans une nouvelle ville. Chaque ville peut le modifier dans sa politique d'éducation."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Âge de sortie de l'université et d'indépendance",

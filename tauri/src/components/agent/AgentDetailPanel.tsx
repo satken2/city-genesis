@@ -13,7 +13,7 @@ import { describeError } from "../../utils/errors";
  * Future extensions:
  * Type-specific details are intended below the basic information, according to agent.type and agent.is_bd.
  */
-import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
+import { CONSTRUCTION_START_NEVER, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -58,7 +58,7 @@ import { resolveAgentIcon } from "../../utils/agentIcon";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { InfoHeader } from "../common/InfoHeader";
 import { TagRow } from "../common/TagRow";
-import { isTaggable } from "../../utils/constructionTags";
+import { constructionWaitText, isConstructionStopped, isTaggable } from "../../utils/constructionTags";
 import { SupplyChainSection } from "../supply/SupplyChainSection";
 import { supportsSupplyGraph } from "../supply/supplyGraph";
 import { useSupplyGraph } from "../../hooks/useSupplyGraph";
@@ -267,11 +267,10 @@ export function AgentDetailPanel({
     await sendCameraFocus("agent_detail", parcel.polygon);
   };
 
-  /** Handler that toggles between starting construction and holding it. */
+  /** Start (or resume) the work now, or hold it with an undetermined start date. */
   const handleStatusToggle = async (checked: boolean) => {
     if (!agentData || statusSaving || !canEdit) return;
     setStatusSaving(true);
-    const newStatus = checked ? STATUS_SCHEDULED_CONSTRUCTION : STATUS_PENDING;
     const url = buildApiUrl(apiBaseUrl, pathTemplate, currentEntityId);
     try {
       const updated = await fetchApi<AgentResponse>(url, {
@@ -280,7 +279,7 @@ export function AgentDetailPanel({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          status: newStatus,
+          construction_start_date: checked ? 0 : CONSTRUCTION_START_NEVER,
         }),
       });
       setAgentData(updated.economic_agent);
@@ -447,6 +446,7 @@ export function AgentDetailPanel({
   const isImportOrExport = agentData.type === TYPE_TRADE;
 
   const isPreConstruction = agentData.status === STATUS_SCHEDULED_CONSTRUCTION || agentData.status === STATUS_PENDING;
+  const constructionStopped = isConstructionStopped(agentData.status, agentData.construction_start_date);
 
   /**
    * Whether the city is negotiating to acquire the agent (a player purchase) or its parcel (land acquisition).
@@ -688,11 +688,15 @@ export function AgentDetailPanel({
         <TagRow apiBaseUrl={apiBaseUrl} kind="agent" entityId={agentData.agent_id} disabled={!canEdit} />
       )}
 
-      {/* Warning banner for construction not started (on hold). */}
-      {agentData.is_bd && agentData.status === STATUS_PENDING && (
+      {/* Banner for a waiting work: on hold before construction, or stopped during it. */}
+      {agentData.is_bd && (agentData.status === STATUS_PENDING || constructionStopped) && (
         <div className="pending-banner pending-banner--active">
           <span className="pending-banner__text">
-            {t("agent.pendingWarning", "この建物は計画中です。着工を指示してください。")}
+            {constructionWaitText(
+              t, agentData.status, agentData.construction_start_date ?? 0,
+              t("agent.pendingWarning", "この建物は計画中です。着工を指示してください。"),
+              resolveIntlLocale(i18n.language),
+            )}
           </span>
           <button
             className="pending-banner__btn"
@@ -701,7 +705,7 @@ export function AgentDetailPanel({
             onClick={() => void handleStatusToggle(true)}
           >
             <img src={rocketIcon} alt="rocket" />
-            {t("agent.action.startConstruction", "着工")}
+            {constructionStopped ? t("construction.resume") : t("agent.action.startConstruction", "着工")}
           </button>
         </div>
       )}

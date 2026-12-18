@@ -91,10 +91,6 @@
         "label": "Zusätzliche Fläche pro Kind (m²)",
         "desc": "Zusätzliche Wohnfläche je Kind im Haushalt."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Mietbelastungsquote (Obergrenze)",
-        "desc": "Maximaler Anteil des Haushaltseinkommens, der für Miete aufgewendet werden kann. Bei 0.3 bis zu 30% des Einkommens."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Gewichtung der Wegezeit bei der Wohnungswahl",
         "desc": "Wie stark bei der Wohnungswahl jede Minute für Hin- und Rückweg zu Arbeit, Schule und Einkauf als Belastung zählt, als Vielfaches des durchschnittlichen Lohns der Stadt. 1 entspricht genau dem Lohn. Je größer, desto eher werden Wohnungen nahe Arbeitsplätzen und Geschäften gewählt."
@@ -107,13 +103,13 @@
         "label": "Abschreibungsrate für Anlagen",
         "desc": "Abschreibungsrate des Kapitalstocks aus Anlageinvestitionen pro Runde."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Alter bei Beginn der Grundbildung",
-        "desc": "Alter, in dem Kinder mit der Grundbildung (entspricht der Grundschule) beginnen."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Jahre der Grundbildung",
+        "desc": "Jahre, bis die Grundfertigkeiten eines Schulkinds ihr Maximum erreichen."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alter bei Ende der Grundbildung",
-        "desc": "Alter, in dem die Grundbildung endet (entspricht dem Abschluss der Oberstufe)."
+        "desc": "Standardalter, mit dem Kinder in einer neuen Stadt die Schule verlassen. Jede Stadt kann es als Bildungspolitik ändern."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Alter bei Hochschulabschluss / Auszug",

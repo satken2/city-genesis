@@ -91,10 +91,6 @@
         "label": "Espaço adicional por filho (m²)",
         "desc": "Área habitacional acrescentada por cada filho do agregado."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Taxa de esforço com a renda (máx.)",
-        "desc": "Fração máxima do rendimento do agregado que pode ir para a renda. Com 0,3, até 30% do rendimento."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Peso do tempo de deslocação na escolha da casa",
         "desc": "Ao escolher casa, quanto pesa cada minuto das deslocações de ida e volta para o trabalho, a escola e as compras, expresso como múltiplo do salário médio da cidade. Com 1, vale o próprio salário. Quanto maior, mais se preferem casas perto dos locais de trabalho e das lojas."
@@ -107,13 +103,13 @@
         "label": "Taxa de amortização dos equipamentos",
         "desc": "Taxa a que o capital acumulado com o investimento em equipamentos se deprecia em cada turno."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Idade de início do ensino básico",
-        "desc": "Idade em que as crianças começam o ensino básico (equivalente à escola primária)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Anos de ensino básico",
+        "desc": "Anos necessários para que as competências básicas de uma criança na escola atinjam o máximo."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de fim do ensino básico",
-        "desc": "Idade em que termina o ensino básico (equivalente à conclusão do secundário)."
+        "desc": "Idade predefinida em que as crianças concluem a escola numa cidade nova. Cada cidade pode alterá-la como política de educação."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Idade de licenciatura e independência",

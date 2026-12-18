@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Purkukustannus / vuoro",
     "remainingConstruction": "Rakennusaikaa jäljellä",
     "remainingDemolition": "Purkuaikaa jäljellä",
-    "remainingEpochs": "n. {{n}} vuoroa"
+    "remainingEpochs": "n. {{n}} vuoroa",
+    "startsOn": "Rakentaminen alkaa {{date}}.",
+    "resumesOn": "Rakentaminen jatkuu {{date}}.",
+    "stopped": "Rakentaminen on keskeytetty.",
+    "resume": "Jatka"
   },
   "building_construction": {
     "placement": {

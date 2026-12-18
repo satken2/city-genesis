@@ -913,7 +913,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     private static bool Walkable(PathSummary p) => p != null && p.status == Constants.STATUS_ACTIVE &&
         (p.path_type == Constants.PATH_STREET || p.path_type == Constants.PATH_WALKWAY);
-    private static float Traffic(PathSummary p)
+    internal static float Traffic(PathSummary p)
         => p.path_traffic != null && p.path_traffic.TryGetValue(Constants.VEHICLE_PEDESTRIAN.ToString(), out float value)
             && !float.IsNaN(value) && !float.IsInfinity(value) ? Mathf.Max(0, value) : 0;
 

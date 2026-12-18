@@ -15,7 +15,14 @@
 
 .cp-toolbar {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* The Gantt chart fills the window and scrolls inside itself, keeping its header and totals in view. */
+.cp-root--gantt {
+  overflow: hidden;
 }
 
 .cp-showall-btn {

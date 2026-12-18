@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Egy telek ellenőrzése",
-        "description": "A kerületben meghatározott szabályozás a kerület összes telkére érvényes. Kattints a piros jelölővel ellátott telekre, és nyisd meg az adatlapját."
+        "description": "A kerületben meghatározott szabályozás a kerület összes telkére érvényes. A képernyő bal alsó sarkában lévő ikonnal jelenítsd meg a telkeket, majd kattints a piros jelölővel ellátott telekre, és nyisd meg az adatlapját."
       },
       "step14": {
         "title": "A szabályozás érvénybe lépett",

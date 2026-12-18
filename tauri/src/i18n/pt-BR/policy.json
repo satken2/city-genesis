@@ -199,10 +199,6 @@
         "title": "Há turistas que não encontram hospedagem",
         "evidence": "Turistas aguardando hospedagem: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "A hospedagem é cara em relação ao orçamento de viagem",
-        "evidence": "Novos turistas interessados: {{percent}}% do normal"
-      },
       "tourists_dissatisfied": {
         "title": "A satisfação dos turistas está baixa",
         "evidence": "Novos turistas interessados: {{percent}}% do normal · voltaram insatisfeitos: {{count}}"

@@ -199,10 +199,6 @@
         "title": "Osa matkailijoista ei löydä majoitusta",
         "evidence": "Majoitusta odottavia matkailijoita: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Majoitus on kallista matkabudjetteihin nähden",
-        "evidence": "Uusia matkailijahakemuksia {{percent}} % tavallisesta"
-      },
       "tourists_dissatisfied": {
         "title": "Matkailijoiden tyytyväisyys on heikko",
         "evidence": "Uusia hakemuksia {{percent}} % tavallisesta · tyytymättöminä palanneita {{count}}"

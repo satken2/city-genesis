@@ -18,6 +18,7 @@ Shader "CityGenesis/Foliage"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         #include "Assets/Shaders/Foliage.hlsl"
+        #include "Assets/Shaders/RendererFade.hlsl"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_LeafMap); SAMPLER(sampler_LeafMap);
         CBUFFER_START(UnityPerMaterial)
@@ -45,6 +46,7 @@ Shader "CityGenesis/Foliage"
         }
         half4 FoliageFragment(Varyings input) : SV_Target
         {
+            RendererFadeClip(input.positionCS);
             half3 leaf = FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
             InputData lighting = FoliageInputData(input.positionWS,input.normalWS,input.positionCS);
             half3 albedo = FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS) * _BaseColor.rgb * leaf;
@@ -55,16 +57,19 @@ Shader "CityGenesis/Foliage"
         }
         half4 DepthFragment(Varyings input) : SV_Target
         {
+            RendererFadeClip(input.positionCS);
             FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
             return 0;
         }
         half4 NormalFragment(Varyings input) : SV_Target
         {
+            RendererFadeClip(input.positionCS);
             FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
             return half4(normalize(input.normalWS),0);
         }
         half4 ShadowFragment(Varyings input) : SV_Target
         {
+            RendererFadeClip(input.positionCS);
             FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
             return 0;
         }

@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "Kos perobohan / giliran",
     "remainingConstruction": "Baki tempoh pembinaan",
     "remainingDemolition": "Baki tempoh perobohan",
-    "remainingEpochs": "Kira-kira {{n}} giliran"
+    "remainingEpochs": "Kira-kira {{n}} giliran",
+    "startsOn": "Pembinaan bermula pada {{date}}.",
+    "resumesOn": "Pembinaan disambung semula pada {{date}}.",
+    "stopped": "Pembinaan ditangguhkan.",
+    "resume": "Sambung semula"
   },
   "building_construction": {
     "placement": {

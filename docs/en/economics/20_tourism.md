@@ -16,5 +16,5 @@ Attracting tourists requires both attractions and gateways. Accommodation demand
 
 ## 20.3. Reputation and city income
 
-Attraction and gateway capacity and hotel vacancies limit visitor numbers. Experiences and accommodation costs affect satisfaction, reputation, and changes in tourist numbers. Tourists' travel funds are income from outside the city. Tourism both increases local demand and brings external money into the economy ([finance](12_finance.md)).
+Attraction and gateway capacity and hotel vacancies limit visitor numbers. Experiences affect satisfaction, reputation, and changes in tourist numbers. Tourists' travel funds are income from outside the city. Tourism both increases local demand and brings external money into the economy ([finance](12_finance.md)).
 

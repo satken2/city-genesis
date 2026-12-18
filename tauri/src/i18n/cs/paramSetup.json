@@ -91,10 +91,6 @@
         "label": "Plocha navíc na dítě (m²)",
         "desc": "O kolik se obytná plocha zvětší s každým dítětem."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Podíl nájmu na příjmu (max.)",
-        "desc": "Maximální podíl příjmu domácnosti, který může jít na nájem. Hodnota 0,3 znamená až 30 % příjmu."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Váha doby cesty při výběru bydlení",
         "desc": "Jak velkou zátěž při výběru bydlení představuje každá minuta cesty tam a zpět do práce, do školy a na nákup, vyjádřeno jako násobek průměrné mzdy ve městě. 1 = ocenění přesně mzdou. Čím vyšší, tím spíš se volí bydlení blízko pracovišť a obchodů."
@@ -107,13 +103,13 @@
         "label": "Míra odpisů zařízení",
         "desc": "Míra, jakou se kapitál z investic do zařízení odepisuje každé kolo."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "Věk zahájení základního vzdělávání",
-        "desc": "Věk, kdy děti nastupují do základního vzdělávání (obdoba základní školy)."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Roky základního vzdělávání",
+        "desc": "Počet let, za které základní dovednosti školáka dosáhnou maxima."
       },
       "ELEMENTARY_END_AGE": {
         "label": "Věk ukončení základního vzdělávání",
-        "desc": "Věk, kdy základní vzdělávání končí (obdoba maturity)."
+        "desc": "Výchozí věk, ve kterém děti v novém městě končí školu. Každé město ho může změnit v rámci vzdělávací politiky."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Věk absolvování VŠ a osamostatnění",

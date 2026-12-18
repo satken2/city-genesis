@@ -95,7 +95,7 @@ export function IconPanel() {
   const icons = MENU_ICONS.filter((icon) => (scenarioMode || !icon.scenarioOnly) && !(readOnly && icon.hiddenWhenReadOnly));
 
   return (
-    <nav ref={panelRef} className={`icon-panel ${epochExecuting ? "hud-disabled" : ""}`}>
+    <nav ref={panelRef} className="icon-panel">
       {icons.map((icon, index) => {
         // Add a separator before author controls to distinguish them visually from normal gameplay menus.
         const startsScenarioGroup = icon.scenarioOnly && !icons[index - 1]?.scenarioOnly;
@@ -107,7 +107,8 @@ export function IconPanel() {
               className="hud-icon-btn icon-panel-slot"
               type="button"
               title={t(icon.tooltipKey)}
-              disabled={(isLocked && !icon.enabledWhenLocked) || Boolean(inInterior && icon.disabledInInterior)}
+              disabled={(isLocked && !icon.enabledWhenLocked) || Boolean(inInterior && icon.disabledInInterior)
+                || (epochExecuting && !icon.enabledDuringEpoch)}
               onClick={() => void handleIconClick(icon)}
             >
               <img src={resolveIconSrc(icon)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />

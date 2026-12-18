@@ -199,10 +199,6 @@
         "title": "Ada wisatawan yang tidak menemukan penginapan",
         "evidence": "Wisatawan yang menunggu penginapan: {{count}} orang"
       },
-      "tourism_lodging_costly": {
-        "title": "Biaya penginapan mahal dibandingkan biaya perjalanan",
-        "evidence": "Pendaftaran wisatawan baru hanya {{percent}}% dari biasanya"
-      },
       "tourists_dissatisfied": {
         "title": "Kepuasan wisatawan rendah",
         "evidence": "Pendaftaran wisatawan baru hanya {{percent}}% dari biasanya · {{count}} orang pulang karena tidak puas"

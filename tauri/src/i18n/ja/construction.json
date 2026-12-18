@@ -25,7 +25,11 @@
     "demolitionCostPerEpoch": "1ターンの解体コスト",
     "remainingConstruction": "残り建設期間",
     "remainingDemolition": "残り解体期間",
-    "remainingEpochs": "約{{n}}ターン"
+    "remainingEpochs": "約{{n}}ターン",
+    "startsOn": "{{date}}に着工します。",
+    "resumesOn": "{{date}}に工事を再開します。",
+    "stopped": "工事を止めています。",
+    "resume": "再開"
   },
   "building_construction": {
     "placement": {

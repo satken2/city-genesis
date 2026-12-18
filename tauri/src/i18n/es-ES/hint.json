@@ -52,7 +52,7 @@
     "citizenList": "Busca ciudadanos por nombre o edad y añádelos a la lista de seguimiento. El botón de cámara sigue al ciudadano.",
     "citizenDetail": "Revisa el hogar, el trabajo, las condiciones de vida y la actividad del ciudadano. Síguelo con la cámara o actúa sobre él, desde recompensas hasta el desalojo.",
     "cityBudget": "Fija los presupuestos de sanidad, educación, etc. y los tipos impositivos. Con «Editar», fija cada uno en % de lo necesario; bajarlo reduce la actividad de esas instalaciones. Si falta dinero, se recorta primero lo de menor prioridad.",
-    "constructionProjects": "Obras agrupadas por proyecto, con coste total, tiempo restante y avance. Los iconos de ojo las muestran u ocultan en la vista 3D.",
+    "constructionProjects": "Obras agrupadas por proyecto, con coste total, tiempo restante y avance. Los iconos de ojo las muestran u ocultan en la vista 3D. En el diagrama de Gantt, al arrastrar una barra cambia su inicio, y al arrastrar su extremo derecho, su final.",
     "cityRegulation": "Regula trabajo y seguridad social, tráfico, construcción e inmigración; «Guardar» aplica todas las pestañas.",
     "cityStatistics": "Estadísticas por área: población, economía, empleo, desplazamientos, etc. Cambia de área con las pestañas de la izquierda.",
     "publicFacilities": "Fija los precios de servicios públicos como electricidad y agua, y revisa la demanda, la capacidad y las zonas de servicio.",

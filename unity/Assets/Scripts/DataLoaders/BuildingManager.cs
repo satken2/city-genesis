@@ -400,7 +400,10 @@ public class BuildingManager : BaseApiDataManager
         Debug.Log("BuildingManager: 全建物データをクリア");
         foreach (var obj in buildingObjectsCache.Values)
         {
-            if (obj != null) Destroy(obj);
+            if (obj == null) continue;
+            // 入れ替え中の古い描画物をここで破棄させ、網点の終わりに片付け後の退避先へ戻させない。
+            obj.SetActive(false);
+            Destroy(obj);
         }
 
         lodCache.Clear();
@@ -1908,9 +1911,9 @@ public class BuildingManager : BaseApiDataManager
         {
             DrawLodStats.OnDrawLodChanged(DrawLodStats.Category.Building,
                 old != null ? DrawLodInfo.GetDrawLod(old, DrawLod.Normal) : (DrawLod?)null, lod);
-            lodCache.Park(old);
         }
         ready.SetActive(true);
+        if (ready != old) BuildingPresentation.Replace(ready, old, lodCache);
         // The hidden set may change while parked or before reuse; resolve the filter again as during generation.
         ObjectVisibilityFilter.ApplyToObject(ready, InputObjectType.BUILDING, data.agent_id);
         FarBuildingMember.RefreshObject(ready);
@@ -2049,11 +2052,7 @@ public class BuildingManager : BaseApiDataManager
         buildingLastVisibleFrame.Remove(buildingData.agent_id);
         FinishDeferredDetail(buildingData.agent_id);
 
-        // Delay only destruction of the old object by a few frames.
-        if (oldBuilding != null)
-        {
-            lodCache.Park(oldBuilding);
-        }
+        BuildingPresentation.Replace(buildingGO, oldBuilding, lodCache);
     }
 
     /// <summary>Add IDs of buildings displaying actual objects (Far, Normal, or Close) to result, for exclusion from the citywide overview.</summary>
@@ -2835,11 +2834,7 @@ public class BuildingManager : BaseApiDataManager
         // The detail mesh is generated, so remaining deferred requests are unnecessary.
         FinishDeferredDetail(buildingData.agent_id);
 
-        // Delay only destruction of the old object by a few frames.
-        if (oldBuilding != null)
-        {
-            lodCache.Park(oldBuilding);
-        }
+        BuildingPresentation.Replace(buildingGO, oldBuilding, lodCache);
     }
 
     /// <summary>

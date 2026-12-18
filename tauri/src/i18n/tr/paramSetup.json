@@ -91,10 +91,6 @@
         "label": "Çocuk başına ek alan (m²)",
         "desc": "Her çocuk için eklenen yaşam alanı."
       },
-      "HOUSEHOLD_RENT_INCOME_RATIO": {
-        "label": "Kira / gelir oranı (ödenebilir üst sınır)",
-        "desc": "Hane gelirine göre ödenebilecek azami kira oranı. 0.3 ise gelirin %30'una kadar kiraya ayrılabilir."
-      },
       "HOUSEHOLD_TRIP_TIME_VALUE_RATIO": {
         "label": "Konut seçiminde yolculuk süresinin ağırlığı",
         "desc": "Konut seçerken işe, okula ve alışverişe gidiş-dönüşte harcanan her 1 dakikanın, şehrin ortalama ücretinin kaç katı bir yük sayılacağı. 1 ise ücretle aynıdır. Büyüdükçe iş yerlerine ve dükkânlara yakın konutlar daha çok tercih edilir."
@@ -107,13 +103,13 @@
         "label": "Ekipman amortisman oranı",
         "desc": "Ekipman yatırımından oluşan sermaye stokunun tur başına amortisman oranı."
       },
-      "ELEMENTARY_START_AGE": {
-        "label": "İlköğretime başlama yaşı",
-        "desc": "Çocukların ilköğretime (ilkokula denk) başladığı yaş."
+      "ELEMENTARY_EDUCATION_YEARS": {
+        "label": "Temel eğitim yılı",
+        "desc": "Okuldaki bir çocuğun temel becerilerinin en üst düzeye ulaşması için gereken yıl sayısı."
       },
       "ELEMENTARY_END_AGE": {
         "label": "İlköğretimin bitiş yaşı",
-        "desc": "İlköğretimin sona erdiği yaş (lise mezuniyetine denk)."
+        "desc": "Yeni bir şehirde çocukların okulu bitirdiği varsayılan yaş. Her şehir bunu eğitim politikası olarak değiştirebilir."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Üniversite mezuniyeti / bağımsızlık yaşı",

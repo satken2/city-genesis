@@ -82,6 +82,8 @@ public sealed class CityDataCache : MonoBehaviour
     {
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
+        paths.Updated = _ => BuildingWindowLights.StreetsChanged();
+        parcels.Updated = _ => BuildingWindowLights.StreetsChanged();
         parcels.Removed = id => parcelObstacles.Remove(id);
         paths.Removed = id => pathObstacles.Remove(id);
     }
@@ -210,6 +212,7 @@ public sealed class CityDataCache : MonoBehaviour
 
     public bool TryGetBuilding(int agentId, out BuildingSummary building) => buildings.TryGet(agentId, out building);
     public bool TryGetPath(int pathId, out ConstructionPathSummary path) => paths.TryGet(pathId, out path);
+    public bool TryGetParcel(int parcelId, out ParcelSummary parcel) => parcels.TryGet(parcelId, out parcel);
     public bool TryGetNode(int nodeId, out NodeData node) => nodes.TryGet(nodeId, out node);
     public bool TryGetMotion(int pathId, out RoadMotionData data) => motion.TryGetValue(pathId, out data);
 

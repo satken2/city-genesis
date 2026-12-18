@@ -3,20 +3,24 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// 窓の位置は建物メッシュに、エポックで変わる入居率と通電状態は全棟共通のテクスチャに持つ。
-/// 結合済みの遠景と退避中のメッシュも同じ画素を参照するので、入居率だけの変化で作り直さない。
+/// 窓の位置は建物メッシュに、エポックで変わる入居率・通電状態・前面道路の人通りは全棟共通のテクスチャに持つ。
+/// 結合済みの遠景と退避中のメッシュも同じ画素を参照するので、これらの変化だけで作り直さない。
 /// </summary>
 internal static class BuildingWindowLights
 {
     private const int Width = 1024;
-    private const int RowBytes = Width * 2; // R は窓の点灯率、G は入居率に依存しない施設照明の通電状態。
+    private const int Stride = 4; // R は窓の点灯率、G は入居率に依存しない施設照明の通電状態、B は壁を足元から照らす強さ。
+    private const int RowBytes = Width * Stride;
     private const int SportsPark = 3008;
     private const float GroundLight = 0.25f;
+    // 前面道路の歩行者の1日の通過数で、壁を足元から照らし始める値と最大になる値。住宅地の通りは照らし始めに届かない。
+    private const float StreetGlowFrom = 150f;
+    private const float StreetGlowFull = 900f;
     private static readonly int RatesId = Shader.PropertyToID("_BuildingWindowRates");
     private static readonly Dictionary<int, int> slots = new();
     private static byte[] rates = new byte[RowBytes];
     private static Texture2D texture;
-    private static bool dirty;
+    private static bool dirty, streetsDirty;
 
     // 頂点を組み立てるときだけ使う作業領域。共有メッシュやコライダーの形状は変更しない。
     private static readonly List<Vector3> vertices = new();
@@ -27,7 +31,7 @@ internal static class BuildingWindowLights
     {
         slots.Clear();
         if (rates.Length > RowBytes) rates = new byte[RowBytes];
-        dirty = false;
+        dirty = streetsDirty = false;
         if (texture != null) Object.Destroy(texture);
         texture = null;
         Shader.SetGlobalTexture(RatesId, Texture2D.blackTexture);
@@ -38,8 +42,8 @@ internal static class BuildingWindowLights
         if (slots.TryGetValue(id, out int slot)) return slot;
         slot = slots.Count + 1;
         slots.Add(id, slot);
-        if (slot * 2 >= rates.Length) System.Array.Resize(ref rates, rates.Length * 2);
-        rates[slot * 2] = rates[slot * 2 + 1] = 0;
+        if (slot * Stride >= rates.Length) System.Array.Resize(ref rates, rates.Length * 2);
+        System.Array.Clear(rates, slot * Stride, Stride);
         dirty = true;
         // 超遠景は一覧の同期より先に生成される場合がある。後着のレコードも Refresh に届く。
         if (CityDataCache.Instance != null && CityDataCache.Instance.TryGetBuilding(id, out var latest))
@@ -52,22 +56,51 @@ internal static class BuildingWindowLights
     public static void Refresh(BuildingSummary building)
     {
         if (!slots.TryGetValue(building.agent_id, out int slot)) return;
-        int index = slot * 2;
+        int index = slot * Stride;
         byte power = building.has_power ? byte.MaxValue : (byte)0;
         byte rate = (byte)Mathf.RoundToInt(power * BuildingMotion.OperationRate(building));
-        if (rates[index] == rate && rates[index + 1] == power) return;
+        byte street = StreetGlow(building);
+        if (rates[index] == rate && rates[index + 1] == power && rates[index + 2] == street) return;
         rates[index] = rate;
         rates[index + 1] = power;
+        rates[index + 2] = street;
         dirty = true;
+    }
+
+    /// <summary>道路の交通量か区画の前面道路が変わった。照らす強さは次の Upload でまとめて計算し直す。</summary>
+    public static void StreetsChanged() => streetsDirty = true;
+
+    // 路面に落ちた街灯や店先の明かりの照り返しで、建物の受電とは関係しない。
+    private static byte StreetGlow(BuildingSummary building)
+    {
+        var cache = CityDataCache.Instance;
+        if (cache == null || !cache.TryGetParcel(building.parcel_id, out var parcel)
+            || !cache.TryGetPath(parcel.front_path_id, out var street)) return 0;
+        return (byte)Mathf.RoundToInt(byte.MaxValue * Mathf.InverseLerp(StreetGlowFrom, StreetGlowFull, PedestrianManager.Traffic(street)));
     }
 
     public static void Upload()
     {
+        if (streetsDirty)
+        {
+            streetsDirty = false;
+            var cache = CityDataCache.Instance;
+            if (cache != null)
+                foreach (var pair in slots)
+                {
+                    if (!cache.TryGetBuilding(pair.Key, out var building)) continue;
+                    int index = pair.Value * Stride + 2;
+                    byte street = StreetGlow(building);
+                    if (rates[index] == street) continue;
+                    rates[index] = street;
+                    dirty = true;
+                }
+        }
         if (!dirty) return;
         if (texture == null || texture.height != rates.Length / RowBytes)
         {
             if (texture != null) Object.Destroy(texture);
-            texture = new Texture2D(Width, rates.Length / RowBytes, TextureFormat.RG16, false, true)
+            texture = new Texture2D(Width, rates.Length / RowBytes, TextureFormat.RGBA32, false, true)
                 { name = "Window occupancy", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             Shader.SetGlobalTexture(RatesId, texture);
         }
@@ -115,20 +148,50 @@ internal static class BuildingWindowLights
         int slot = Slot(building.agent_id, building);
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
-        for (int sub = 0; sub < mesh.subMeshCount; sub++)
-        {
-            var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
-            if (!hasWindows || (glass && !NightLights.IsWindow(material)))
+        // ガラス以外の壁は窓パターン 0 とし、窓を灯さず足元からの照り返しだけを受ける。
+        // 境界で頂点を共有する窓ガラスの値が残るよう、窓は2周目に書く。
+        for (int pass = 0; pass < 2; pass++)
+            for (int sub = 0; sub < mesh.subMeshCount; sub++)
             {
+                var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
+                bool window = hasWindows && (!glass || NightLights.IsWindow(material));
+                if (window != (pass == 1)) continue;
+                if (hasWindows)
+                {
+                    mesh.GetTriangles(indices, sub);
+                    for (int i = 0; i < indices.Count; i += 3)
+                        SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot,
+                            window ? pattern : 0, floorHeight, !window || !glass);
+                }
+                if (window) continue;
                 if (stadium) LightStadium(result, sub, material?.name, slot);
                 if (parkGround && material?.name == "BD_GRASS") LightSurface(mesh, sub, slot, GroundLight);
-                continue;
             }
-            mesh.GetTriangles(indices, sub);
-            for (int i = 0; i < indices.Count; i += 3)
-                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass);
-        }
         mesh.SetUVs(4, windows);
+    }
+
+    /// <summary>
+    /// 部品モデルの子の Empty `lamp_*` を敷地の街灯の光源として置く。部品の原点の高さを地面とみなし、真下へ光を落とす。
+    /// place は部品の頂点に掛ける配置で、表示中の建物を組み立てるとき(<see cref="InstancedPartRenderer.Sink"/> がある間)だけ集める。
+    /// </summary>
+    internal static void CollectLamps(GameObject prefab, Matrix4x4 place)
+    {
+        var sink = InstancedPartRenderer.Sink;
+        if (sink == null || prefab == null) return;
+        Transform frame = prefab.transform;
+        foreach (Transform node in prefab.GetComponentsInChildren<Transform>(true))
+        {
+            if (!node.name.StartsWith("lamp_", System.StringComparison.Ordinal) || node.GetComponent<MeshFilter>() != null) continue;
+            Vector3 local = frame.InverseTransformPoint(node.position);
+            Vector3 foot = place.MultiplyPoint3x4(new Vector3(local.x, 0f, local.z));
+            float height = place.MultiplyPoint3x4(local).y - foot.y;
+            if (height <= .1f) continue;
+            sink.Add(new InstancedPartRenderer.Instance
+            {
+                lamp = RoadLightBatch.Kind.SiteLamp,
+                local = RoadLightBatch.LampPose(RoadLightBatch.Kind.SiteLamp, foot, height),
+            });
+        }
     }
 
     // 実際に組み上がった屋上を四方の斜めから見て最も外側の頂点を選ぶ。

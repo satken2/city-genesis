@@ -2,8 +2,9 @@ import { describeError } from "../../utils/errors";
 /**
  * Regulations window component
  *
- * Manages citywide regulations and policies across five tabs: labor and social security, traffic regulations,
- * building regulations (including repair settings), immigration policy, and auto-approval of end-of-epoch proposals.
+ * Manages citywide regulations and policies across six tabs: labor and social security, education, traffic
+ * regulations, building regulations (including repair settings), immigration policy, and auto-approval of end-of-epoch
+ * proposals.
  * This component handles data retrieval, draft values, saving, and tab switching; components under `tabs/`
  * render each tab as a stack of sections.
  *
@@ -13,7 +14,7 @@ import { describeError } from "../../utils/errors";
  * Two save destinations:
  * - PATCH /api/v1/city: speed limits (max_speed), repair thresholds (repair_threshold*), and rooftop beacon height.
  * - PATCH /api/v1/city/regulations: working hours, building regulations, immigration regulations, social
- *   security policies, and auto-approval settings.
+ *   security policies, education policy, and auto-approval settings.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -39,11 +40,13 @@ import { BUILDING_REG_KEYS, BuildingRegulationTab, type RepairTarget } from "./t
 import { IMMIGRATION_SCALAR_KEYS, ImmigrationTab } from "./tabs/ImmigrationTab";
 import { LaborTab, WELFARE_KEYS, type WelfareKey } from "./tabs/LaborTab";
 import { AutomationTab } from "./tabs/AutomationTab";
+import { EducationTab } from "./tabs/EducationTab";
 import "./CityRegulationWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
 
 const TABS = [
   { id: "labor", labelKey: "regulation.laborWelfareTitle" },
+  { id: "education", labelKey: "regulation.educationTitle" },
   { id: "traffic", labelKey: "regulation.trafficTitle" },
   { id: "building", labelKey: "regulation.buildingRegulationTitle" },
   { id: "immigration", labelKey: "regulation.immigrationTitle" },
@@ -113,6 +116,7 @@ export function CityRegulationWindow({
   const [pendingWelfare, setPendingWelfare] = useState<Partial<WelfareRegulations>>({});
 
   const [pendingWorkHours, setPendingWorkHours] = useState<number | null>(null);
+  const [pendingGraduationAge, setPendingGraduationAge] = useState<number | null>(null);
 
   const [cityAutoApproval, setCityAutoApproval] = useState<AutoApprovalRegulations | null>(null);
   const [pendingAutoApproval, setPendingAutoApproval] = useState<Partial<AutoApprovalRegulations>>({});
@@ -350,8 +354,10 @@ export function CityRegulationWindow({
     }
 
     const workHours = pendingWorkHours != null && pendingWorkHours !== cityRegulations?.work_hours;
+    const graduationAge = pendingGraduationAge != null && pendingGraduationAge !== cityRegulations?.school_graduation_age;
     return {
       labor: workHours || welfare,
+      education: graduationAge,
       traffic: speed,
       building: building || repair || lightHeightModified,
       immigration,
@@ -359,6 +365,7 @@ export function CityRegulationWindow({
     };
   }, [
     pendingWorkHours,
+    pendingGraduationAge,
     pendingSpeeds,
     cityMaxSpeed,
     lightHeightModified,
@@ -407,6 +414,7 @@ export function CityRegulationWindow({
       // Record<string, unknown> rather than Partial<RegulationsData>.
       const regulationPayload: Record<string, unknown> = {};
       if (pendingWorkHours != null) regulationPayload.work_hours = pendingWorkHours;
+      if (dirtyTabs.education) regulationPayload.school_graduation_age = pendingGraduationAge;
       if (cityRegulations) {
         for (const key of BUILDING_REG_KEYS) {
           if (pendingRegulations[key] != null) regulationPayload[key] = pendingRegulations[key];
@@ -461,6 +469,7 @@ export function CityRegulationWindow({
     lightHeight,
     lightHeightModified,
     pendingWorkHours,
+    pendingGraduationAge,
     pathVariants,
     pendingSpeeds,
     pendingRepair,
@@ -519,6 +528,13 @@ export function CityRegulationWindow({
             cityWelfare={cityWelfare}
             pendingWelfare={pendingWelfare}
             onWelfareChange={handleWelfareChange}
+          />
+        )}
+        {activeTab === "education" && (
+          <EducationTab
+            graduationAge={pendingGraduationAge ?? cityRegulations.school_graduation_age}
+            seatsNeeded={cityRegulations.school_seats_needed}
+            onGraduationAgeChange={setPendingGraduationAge}
           />
         )}
         {activeTab === "traffic" && (

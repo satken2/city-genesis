@@ -199,10 +199,6 @@
         "title": "Hay turistas que no encuentran alojamiento",
         "evidence": "Turistas esperando alojamiento: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "El alojamiento es caro frente al presupuesto de viaje",
-        "evidence": "Las nuevas solicitudes de turistas están al {{percent}}% de lo normal"
-      },
       "tourists_dissatisfied": {
         "title": "La satisfacción de los turistas es baja",
         "evidence": "Nuevas solicitudes al {{percent}}% de lo normal · {{count}} regresaron insatisfechos"

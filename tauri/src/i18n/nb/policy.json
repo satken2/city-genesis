@@ -199,10 +199,6 @@
         "title": "Noen turister finner ikke overnatting",
         "evidence": "Turister som venter på overnatting: {{count}}"
       },
-      "tourism_lodging_costly": {
-        "title": "Overnatting er dyrt i forhold til reisebudsjettet",
-        "evidence": "Nye turistsøknader ligger på {{percent}}% av normalt"
-      },
       "tourists_dissatisfied": {
         "title": "Turistene er lite fornøyde",
         "evidence": "Nye søknader på {{percent}}% av normalt · reist hjem misfornøyde: {{count}}"
