@@ -519,7 +519,11 @@ public sealed class WeatherController : MonoBehaviour
         sun.color = Color.Lerp(sunlight, MoonLight, moon);
         // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
         float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
-        sun.intensity = look.Intensity * lowSun * daylight * adaptation + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
+        // 快晴の高い太陽だけを強める。順応と照り返しには元の光量を使い、日陰と曇天の色を保つ。
+        float clearNoon = Mathf.InverseLerp(0.8f, 1f, look.Shadow) * daylight *
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, elevation));
+        float direct = Mathf.Lerp(look.Intensity * adaptation, 4.6f, clearNoon);
+        sun.intensity = direct * lowSun * daylight + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
         if (sun.shadows != shadows) sun.shadows = shadows;
@@ -546,6 +550,8 @@ public sealed class WeatherController : MonoBehaviour
         skylight = Color.Lerp(skylight, new Color(0.128f, 0.178f, 0.276f) * nightScale, darkness);
         float irradiance = look.Intensity * adaptation * daylight * lowSun * Mathf.Max(0f, Mathf.Sin(elevation * Mathf.Deg2Rad));
         Color bounce = skylight * GroundAlbedo + sunlight.linear * new Color(0.38f, 0.32f, 0.26f) * irradiance;
+        skylight *= 1f - 0.06f * clearNoon;
+        bounce *= 1f - 0.35f * clearNoon;
         var ambient = new SphericalHarmonicsL2();
         for (int c = 0; c < 3; c++)
         {
