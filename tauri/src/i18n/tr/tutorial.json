@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Bir parseli inceleyin",
-        "description": "Mahallede belirlediğiniz yönetmelikler o mahalledeki tüm parsellere uygulanır. Kırmızı işaretli parsele tıklayarak parsel ayrıntılarını açın."
+        "description": "Mahallede belirlediğiniz yönetmelikler o mahalledeki tüm parsellere uygulanır. Ekranın sol altındaki simgeyle parselleri görüntüleyin, ardından kırmızı işaretli parsele tıklayarak parsel ayrıntılarını açın."
       },
       "step14": {
         "title": "Yönetmelikler uygulandı",

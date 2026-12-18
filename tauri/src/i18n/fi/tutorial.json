@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Tarkista tontti",
-        "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Napsauta punaisella merkillä merkittyä tonttia ja avaa sen tiedot."
+        "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Tuo tontit näkyviin näytön vasemman alakulman kuvakkeesta, napsauta punaisella merkillä merkittyä tonttia ja avaa sen tiedot."
       },
       "step14": {
         "title": "Määräykset ovat voimassa",

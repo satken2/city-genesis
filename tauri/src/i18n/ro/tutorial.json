@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Verifică parcelele",
-        "description": "Reglementările stabilite pentru cartier se aplică tuturor parcelelor din el. Fă clic pe parcela cu marcaj roșu ca să-i deschizi detaliile."
+        "description": "Reglementările stabilite pentru cartier se aplică tuturor parcelelor din el. Afișează parcelele cu pictograma din stânga jos a ecranului, apoi fă clic pe parcela cu marcaj roșu ca să-i deschizi detaliile."
       },
       "step14": {
         "title": "Reglementarea a fost aplicată",

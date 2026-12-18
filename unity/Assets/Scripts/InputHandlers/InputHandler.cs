@@ -795,6 +795,10 @@ public class InputHandler : MonoBehaviour
         int mode = GetModeForObjectType(objectType);
         if (obj == null || mode == InputMode.MODE_NONE) return false;
         if (IsEpochExecuting && mode != InputMode.MODE_NORMAL) return false;
+        // 区画は枠線を表示しているときだけ選べる。見えない区画にクリックを取らせない。
+        if (objectType == InputObjectType.PARCEL
+            && VisualModeHandler.Instance != null
+            && VisualModeHandler.Instance.GetMode(InputObjectType.PARCEL) == VisualMode.MODE_HIDDEN) return false;
         if (!UndergroundView.IsActive) return true;
         // Keep surface models as location guides, but exclude them from hover, clicks, and pending drags.
         if (objectType == InputObjectType.BUILDING || objectType == InputObjectType.PARCEL) return false;

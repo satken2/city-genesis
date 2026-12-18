@@ -988,9 +988,12 @@
           "ui": {
             "policy": "highlight",
             "allow": [
-              "hud.district"
+              "hud.district",
+              "hud.displayTray:parcel"
             ],
-            "highlight": []
+            "highlight": [
+              "hud.displayTray:parcel"
+            ]
           },
           "world": {
             "mode": "observe",

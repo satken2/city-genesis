@@ -62,7 +62,7 @@
       },
       "step13": {
         "title": "Verifique um lote",
-        "description": "Os regulamentos definidos no bairro aplicam-se a todos os lotes desse bairro. Clique no lote com o marcador vermelho para abrir os respetivos detalhes."
+        "description": "Os regulamentos definidos no bairro aplicam-se a todos os lotes desse bairro. Mostre os lotes com o ícone no canto inferior esquerdo do ecrã e clique no lote com o marcador vermelho para abrir os respetivos detalhes."
       },
       "step14": {
         "title": "Os regulamentos foram aplicados",
