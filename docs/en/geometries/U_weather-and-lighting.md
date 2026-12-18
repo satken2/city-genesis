@@ -27,6 +27,8 @@ A procedural URP skybox, `Resources/Weather/Atmosphere.shader`, and one scene Di
 - The skybox generates stars from the viewing direction. Their positions stay fixed as the weather changes, while darkness and cloud cover determine their brightness. The same clouds that cover the blue sky by day hide stars at night. Stars remain visible through gaps and disappear under an overcast sky.
 - Global `_SunScatterFraction` passes the cloud-diffused sunlight fraction to water rendering ([LOD](E_lod.md)).
 - The darkness determined by the time of day and the night view setting (0 by day, 1 at night) controls the brightness of windows, streetlights and headlights ([material resolution](R_material-resolution.md)). Lights come on as it grows dark after sunset and are out by sunrise. Exposure is fixed, so even a faint glow while the sun is up washes dark glass out to white.
+- Daytime ambient light approximates cloud-dependent skylight in the upper hemisphere and warm light reflected by pavement and walls in the lower hemisphere. The warm contribution fades as the sun gets lower and is absent at night.
+- With detailed models enabled during the day, a dedicated probe near the camera captures the city and sky for windows. All buildings share it, with at least 0.5 seconds between updates. Interior mode and aerial photo capture disable it.
 - Sky reflections use a realtime reflection probe. Enable Realtime Reflection Probes at every quality level; otherwise water and buildings reflect default blue sky regardless of weather.
 - Rain and snow particles appear only near the camera to keep cost independent of city size. `CameraAmbience` plays rain and environmental audio ([sound](../programs/sound.md)).
 

@@ -113,7 +113,7 @@ public static class NightLights
 }
 public static class GraphicsConfig
 {
-    public static bool SunShadows = true, SoftShadows = true;
+    public static bool SunShadows = true, SoftShadows = true, DetailModels = true;
 }
 public sealed class WeatherQaHost : MonoBehaviour
 {
@@ -325,7 +325,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(4);
         Check(ipc.ClockStates == clockStates, "a steady countdown sends nothing");
         IpcStateCoordinator.Apply("STATE_EDIT_PATH");
-        controller.Clock.Step(12f);
+        // 日没後の待ち時間も含めて周期の末尾まで送る。
+        controller.Clock.Step(12f / WeatherClock.NightFraction);
         yield return Frames(2);
         Check(ipc.Dues == 0 && !ipc.ClockRunning && ipc.ClockRemaining == 0f, "the cycle's end waits while editing");
         IpcStateCoordinator.Apply("STATE_NORMAL");
