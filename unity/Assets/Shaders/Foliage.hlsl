@@ -2,17 +2,16 @@
 #define CITY_GENESIS_FOLIAGE_INCLUDED
 
 // 樹木・植え込みの葉の陰影。Forest(範囲散布の森)と Foliage(それ以外の木)が共有する。
-// モデルは樹冠全体へ寄せた法線と、樹冠の奥・下ほど暗い明るさの倍率(頂点色R)を持つ(genesis-gallery の foliage.py が焼く)。
+// モデルは樹冠に沿う法線と、奥・下ほど暗くなる明るさの倍率(頂点色R)を持つ。個々の葉は傾きと明るさに差を持たせる。
 // 葉群の凹凸・光の回り込み・逆光の透け・1本ごとの色むらは、頂点を増やさず画素の計算で足す。
-// 凹凸と色むらの倍率は平均が1になるようにし、遠景の森の色と近景の木の平均の明るさを揃える。
 // 葉の板(頂点色Aが0の面。塊は1)は、葉の房の抜き画像の A で抜き、RGB を葉の色へ掛ける。影も同じ抜き画像で抜く。
 // 板は通常・接写のモデルだけが持つ。小さく映る遠景は抜きの縁がちらつくので、板の無い専用の遠景モデルに任せる。
 
 static const float FoliageClumpSize = .7;    // 葉群の大きさ(m)
-static const half FoliageClumpShade = .26;   // 葉群の山と谷の明るさの差
+static const half FoliageClumpShade = .46;   // 葉群の山と谷の明るさの差
 static const half FoliageWrap = .5;          // 光が影の側へ回り込む量
-static const half FoliageTranslucency = .35; // 逆光で外側の葉が透ける強さ
-static const half FoliageTint = .16;         // 1本ごとの明るさと色合いのばらつき
+static const half FoliageTranslucency = .52; // 逆光で外側の葉が透ける強さ
+static const half FoliageTint = .42;         // 1本ごとの明るさと色合いのばらつき
 static const float FoliageTextureTile = 2;   // 葉の色画像1枚の大きさ(m)
 static const half FoliageCardCutoff = .5;    // 板を抜く A のしきい値。抜き画像の取り込み設定(縮小時に抜きの面積を保つ基準値)と揃える
 
@@ -88,14 +87,21 @@ half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metal
     float detail = saturate((FoliageClumpSize / max(max(length(dpdx), length(dpdy)), 1e-5) - 3) / 6);
 
     albedo *= lerp(1, shade * (1 + 2 * FoliageClumpShade * (lerp(.5, clump, detail) - .5)) * (1 + tint * FoliageTint * (seed.x - .5)), amount);
-    albedo.r *= 1 + amount * tint * FoliageTint * (seed.y - .5);
+    half3 hue = lerp(half3(1.03,.85,1.05), half3(1.81,1.26,.71), seed.y);
+    albedo *= lerp(1, hue, amount * tint);
     half3 color = FoliageLit(lighting, albedo, smoothness, metallic);
 
     Light light = GetMainLight(lighting.shadowCoord, lighting.positionWS, lighting.shadowMask);
     half nl = dot(lighting.normalWS, light.direction);
     half wrap = saturate((nl + FoliageWrap) / (1 + FoliageWrap)) - saturate(nl);
     half back = FoliageTranslucency * shade * pow(saturate(dot(lighting.viewDirectionWS, -light.direction)), 4);
-    return color + amount * albedo * light.color * light.distanceAttenuation * (wrap * light.shadowAttenuation + back);
+    // 葉の層の奥では空からの青みを残し、露出した枝先には薄い葉を通る黄緑の光を足す。
+    half sun = saturate(nl);
+    half edge = smoothstep(.22,.89,shade);
+    half transmitted = back + tint * edge * (.31 + 1.24 * sun) * light.shadowAttenuation;
+    color *= lerp(1, half3(.91,1.05,1.31), amount * tint * (1 - sun * light.shadowAttenuation));
+    return color + amount * albedo * light.color * light.distanceAttenuation
+        * (wrap * light.shadowAttenuation + half3(1.37,1,.38) * transmitted);
 }
 
 #endif

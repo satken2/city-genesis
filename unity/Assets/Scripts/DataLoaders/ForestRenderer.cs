@@ -173,7 +173,11 @@ public sealed class ForestRenderer : IDisposable
         catch { p.Dispose(); throw; }
         var groupKey = (cell, p.sourceId, p.type);
         if (!groups.TryGetValue(groupKey, out var group))
+        {
             groups.Add(groupKey, group = new Group(cell, model, g => { groups.Remove(groupKey); g.Dispose(); }));
+            // 同じ個体の幹と葉、通常と遠景には共通の倍率を掛ける。岩などの散布物は変形しない。
+            group.properties.SetFloat("_VaryTreeShape", model.normal.Exists(part => part.material.shader == foliageShader) ? 1f : 0f);
+        }
         group.capacity = cellPoints;
         group.Attach(p);
         return p;

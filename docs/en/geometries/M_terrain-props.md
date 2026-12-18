@@ -16,6 +16,8 @@ Reflect added, changed, and removed placements using reloaded prop data. Disting
 
 ## Rendering
 
+Normal and Close models of broadleaf tree 2 place individual leaves along twigs. The Far model retains the silhouette of each main branch's crown. GPU-scattered trees use position and rotation to vary height and spread within their placement bounds. The trunk, leaves, Normal and Far models, and shadows share the same scale. Placement points and exclusion tests stay unchanged.
+
 `PropManager` subdivides resident terrain cells and creates candidates, exclusions, and rendering batches per subarea. Except for near-only types (grass), `ForestRenderer` scatters area placements on the GPU using the same grid and `seed`. GPU-placed points are gathered into one buffer per terrain cell and scatter; Far models are drawn per that unit, and Normal models per subarea within the switching distance. Neither creates GameObjects or Colliders per prop. Shared models use GPU instancing. GPU-rendered forests choose the Normal or Far model for each tree by camera distance. During fast movement, trees use Normal if they were close to the camera when movement began and are still close. Trees that come into range during the move switch to Normal once the camera slows down.
 
 Grass candidates are generated when the ground at the horizontally closest point in the subarea lies within the 3D residency range. Fast motion suspends grass generation. CPU-placed props use screen coverage for Close and physical distance for Normal, Far, and Hidden. `PropRenderModel` measures the Normal model for placement and loads a dedicated `_close` model on first use. Scattered building parts and roadside equipment share this loading behavior.

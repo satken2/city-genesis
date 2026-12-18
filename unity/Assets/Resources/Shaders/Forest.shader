@@ -29,7 +29,7 @@ Shader "CityGenesis/Forest"
         float4x4 _PartLocal, _PartNormal;
         float3 _ForestCamera;
         float4 _ForestDetailStart; // xyz は移動前の位置、w は高速移動中だけ 1。
-        float _DetailDistance, _TransitionWidth, _MaxDistance;
+        float _DetailDistance, _TransitionWidth, _MaxDistance, _VaryTreeShape;
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
@@ -60,8 +60,13 @@ Shader "CityGenesis/Forest"
                 return o;
             }
             o.clumpPosition = mul(_PartLocal,float4(input.positionOS,1)).xyz;
-            o.positionWS = p.positionScale.xyz + Rotate(o.clumpPosition * p.positionScale.w,p.rotationVisible.x);
-            o.normalWS = normalize(Rotate(mul((float3x3)_PartNormal,input.normalOS),p.rotationVisible.x));
+            // 配置判定で確保した範囲内で若木と成木を混ぜる。接地点を軸に、背丈と枝張りを独立して変える。
+            float3 seed = float3(p.positionScale.xz, p.rotationVisible.x);
+            float youth = pow(FoliageHash(seed), 2.0);
+            float narrow = FoliageHash(seed + 21.4);
+            float3 shape = 1 - _VaryTreeShape * float3(.12 * youth + .23 * narrow * narrow, .42 * youth + .12 * (1 - narrow), .20 * youth + .06 * narrow);
+            o.positionWS = p.positionScale.xyz + Rotate(o.clumpPosition * shape * p.positionScale.w,p.rotationVisible.x);
+            o.normalWS = normalize(Rotate(mul((float3x3)_PartNormal,input.normalOS) / shape,p.rotationVisible.x));
             o.positionCS = TransformWorldToHClip(o.positionWS);
             o.uv = input.uv * _BaseMap_ST.xy + _BaseMap_ST.zw;
             o.origin = p.positionScale.xyz;

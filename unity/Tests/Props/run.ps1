@@ -19,7 +19,10 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'PropsQA.cs') -Destination "$qaR
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'ForestQA.cs') -Destination "$qaRoot/Assets/Editor/ForestQA.cs" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
-Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/ForestCoverage.hlsl", "$unityRoot/Assets/Shaders/Foliage.hlsl" -Destination "$qaRoot/Assets/Shaders" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/ForestCoverage.hlsl", "$unityRoot/Assets/Shaders/Foliage.hlsl", "$unityRoot/Assets/Shaders/RendererFade.hlsl" -Destination "$qaRoot/Assets/Shaders" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Resources/MAT_BROADLEAF_BARK.mat", "$unityRoot/Assets/Resources/MAT_BROADLEAF_BARK.mat.meta" -Destination "$qaRoot/Assets/Resources" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Paths/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Models/Paths/Textures/MAT_BROADLEAF_BARK_*.png*" -Destination "$qaRoot/Assets/Models/Paths/Textures" -Force
 foreach ($name in @('TerrainSurfaceAppearance.hlsl', 'DepthOffsetTerrainLitMacroVariation.hlsl', 'TerrainCliffRock.hlsl', 'TerrainRiverBank.hlsl', 'UltraFarTerrainSink.hlsl', 'TerrainTunnelCut.hlsl', 'TerrainTunnelCutPasses.hlsl')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/$name" -Destination "$qaRoot/Assets/Shaders" -Force
 }
