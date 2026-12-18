@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Bevölkerung sowie Angebot und Nachfrage an Grundstücken prüfen; Name, Farbe und Bauvorschriften ändern. Die Grenzen des Stadtbezirks ändert man unter „Stadtbezirke bearbeiten“.",
     "cityDevelopmentArea": "Bereich per Strg+Ziehen übermalen, Straßen- und Grundstücksplan mit „Vorschau“ prüfen, dann bestätigen. Ziehen verschiebt die Karte, Mausrad zoomt.",
-    "cityDevelopmentAutoGrowth": "Wachstumsbereich per Strg+Ziehen übermalen, vom Straßennetz ausgehende Hauptstraßen und Blöcke mit „Vorschau“ prüfen, dann bestätigen. Ziehen verschiebt die Karte, Mausrad zoomt.",
+    "cityDevelopmentAutoGrowth": "Erweiterungsumfang festlegen, den Plan per Vorschau prüfen und bestätigen. Optional mit Strg+Ziehen über bestehende Straßen den Bereich eingrenzen. Ziehen zum Verschieben, Mausrad zum Zoomen.",
     "cityMap": "Karte der ganzen Stadt. Ziehen verschiebt die Karte, Mausrad zoomt. Ebenen und Heatmaps umschalten; links Orte suchen, Routen finden und Pins setzen.",
     "bulldozer": "Klick löscht leere Grundstücke, geplante Gebäude, Straßen und Gleise sowie Dekorationsobjekte im Gelände. Flächig gesetzte Objekte verschwinden nach Rückfrage mit der Fläche. Erneuter Klick auf die Schaltfläche beendet.",
     "bulldozerInstant": "Klick löscht Gebäude, Straßen, leere Grundstücke und Dekorationsobjekte im Gelände ohne Rückfrage und endgültig, Gebäude samt Mietern und Bürgern. Rathaus, Grenzübergänge und ÖV-Abschnitte sind geschützt.",

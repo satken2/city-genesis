@@ -28,22 +28,18 @@
       "areaFill": "Rozvoj oblasti"
     },
     "autoGrowth": {
-      "style": "Rozvržení ulic",
-      "styles": {
-        "blocks": "Městské bloky",
-        "ribbon": "Pás podél silnice",
-        "sprawl_1": "Rozptýlené 1",
-        "sprawl_2": "Rozptýlené 2",
-        "sprawl_3": "Rozptýlené 3"
-      },
-      "arterialVariant": "Hlavní silnice",
-      "laneVariant": "Místní ulice",
-      "variantAuto": "Automaticky (dle okolí)",
       "blocks": "Rozsah rozšíření",
       "blocksUnit": "bloků",
+      "scopeCity": "Bez vyznačené oblasti: místo rozšíření se vybere automaticky z celého města (Ctrl+tažením oblast omezíte).",
+      "scopeArea": "Místo rozšíření se vybere automaticky ve vyznačené oblasti (tlačítkem Vymazat se vrátíte k celému městu).",
       "noCandidate": "V označené oblasti nebylo nalezeno vhodné místo pro rozšíření.",
+      "noCandidateCity": "Ve městě nebylo nalezeno vhodné místo k rozšíření.",
       "previewed": "Lze rozšířit o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, odhad {{cost}}, {{rejected}} zamítnuto)",
-      "created": "Rozšířeno o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, {{rejected}} zamítnuto)"
+      "created": "Rozšířeno o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, {{rejected}} zamítnuto)",
+      "reliefPreviewed": "Prodlouží {{roads}} hlavní silnici pro uvolnění nového prostoru (odhad {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Prodlouží {{roads}} hlavní silnici pro uvolnění nového prostoru (výkup pozemků: {{acquisitions}} parcel, odhad {{cost}})",
+      "reliefCreated": "Naplánována {{roads}} hlavní silnice pro uvolnění nového prostoru",
+      "reliefCreatedWithAcquisitions": "Naplánována {{roads}} hlavní silnice pro uvolnění nového prostoru (výkup pozemků: {{acquisitions}} parcel)"
     },
     "proposal": {
       "message": "Dochází místo pro výstavbu. Chcete město rozšířit podle následujícího plánu?",

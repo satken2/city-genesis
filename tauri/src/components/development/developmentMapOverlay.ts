@@ -3,7 +3,7 @@
  */
 import { useCallback, useRef, useState } from "react";
 import type { MasterData } from "../../types";
-import type { CityMapPointerEvent, CityMapViewState } from "../map/CityMapCanvas";
+import type { CityMapBounds, CityMapPointerEvent, CityMapViewState } from "../map/CityMapCanvas";
 import { paintThroughScratch } from "../map/paintThroughScratch";
 
 export type WorldPoint = { x: number; z: number };
@@ -22,6 +22,19 @@ export type PreviewPlanOverlay = {
   roads: PreviewRoad[];
   parcels: [number, number][][];
 };
+
+/** Add context margin around planned expansion bounds before fitting the 2D map. */
+export function paddedBounds(bounds: [number, number, number, number]): CityMapBounds {
+  const [x1, z1, x2, z2] = bounds;
+  const span = Math.max(x2 - x1, z2 - z1);
+  const pad = Math.max(80, span * 0.2);
+  return {
+    x1: x1 - pad,
+    z1: z1 - pad,
+    x2: x2 + pad,
+    z2: z2 + pad,
+  };
+}
 
 /** ブラシの半径(画面のピクセル) */
 export const BRUSH_RADIUS_PX = 30;

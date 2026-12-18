@@ -28,22 +28,18 @@
       "areaFill": "Területfejlesztés"
     },
     "autoGrowth": {
-      "style": "Utcahálózat",
-      "styles": {
-        "blocks": "Várostömbök",
-        "ribbon": "Útmenti sáv",
-        "sprawl_1": "Szórt 1",
-        "sprawl_2": "Szórt 2",
-        "sprawl_3": "Szórt 3"
-      },
-      "arterialVariant": "Főút",
-      "laneVariant": "Mellékutca",
-      "variantAuto": "Automatikus (környezet szerint)",
       "blocks": "Bővítés mértéke",
       "blocksUnit": "tömb",
+      "scopeCity": "Nincs kijelölt terület: automatikusan az egész városból választ bővítési helyet (Ctrl+húzással szűkíthető).",
+      "scopeArea": "Automatikusan a kijelölt területen belül választ bővítési helyet (Törlés gombbal visszaáll az egész városra).",
       "noCandidate": "Nem található megfelelő bővítési hely a kijelölt területen.",
+      "noCandidateCity": "Nem található megfelelő hely a bővítéshez a városban.",
       "previewed": "{{blocks}} tömb bővíthető ({{roads}} útszakasz, {{parcels}} telek, becs. {{cost}}, {{rejected}} elutasítva)",
-      "created": "{{blocks}} tömb bővítve ({{roads}} útszakasz, {{parcels}} telek, {{rejected}} elutasítva)"
+      "created": "{{blocks}} tömb bővítve ({{roads}} útszakasz, {{parcels}} telek, {{rejected}} elutasítva)",
+      "reliefPreviewed": "{{roads}} főút meghosszabbítása új terület megnyitásához (becsült költség: {{cost}})",
+      "reliefPreviewedWithAcquisitions": "{{roads}} főút meghosszabbítása új terület megnyitásához (kisajátítás: {{acquisitions}} telek, becsült költség: {{cost}})",
+      "reliefCreated": "{{roads}} főút betervezve új terület megnyitásához",
+      "reliefCreatedWithAcquisitions": "{{roads}} főút betervezve új terület megnyitásához (kisajátítás: {{acquisitions}} telek)"
     },
     "proposal": {
       "message": "Kevés a beépíthető hely. Szeretné bővíteni a várost az alábbi terv alapján?",

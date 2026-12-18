@@ -28,22 +28,18 @@
       "areaFill": "Area Fill"
     },
     "autoGrowth": {
-      "style": "Street layout",
-      "styles": {
-        "blocks": "City blocks",
-        "ribbon": "Roadside ribbon",
-        "sprawl_1": "Sprawl 1",
-        "sprawl_2": "Sprawl 2",
-        "sprawl_3": "Sprawl 3"
-      },
-      "arterialVariant": "Arterial road",
-      "laneVariant": "Local street",
-      "variantAuto": "Auto (match nearby)",
       "blocks": "Expansion size",
       "blocksUnit": "blocks",
+      "scopeCity": "No area painted: chooses where to expand across the whole city (Ctrl+drag to limit the area).",
+      "scopeArea": "Chooses where to expand within the painted area (click Clear to search the whole city).",
       "noCandidate": "No suitable place to expand was found in the painted area.",
+      "noCandidateCity": "No suitable place to expand was found in the city.",
       "previewed": "Can expand by {{blocks}} blocks ({{roads}} road segments, {{parcels}} parcels, est. {{cost}}, {{rejected}} rejected)",
-      "created": "Expanded by {{blocks}} blocks ({{roads}} road segments, {{parcels}} parcels, {{rejected}} rejected)"
+      "created": "Expanded by {{blocks}} blocks ({{roads}} road segments, {{parcels}} parcels, {{rejected}} rejected)",
+      "reliefPreviewed": "Will extend {{roads}} arterial road to open new space (est. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Will extend {{roads}} arterial road to open new space (land acquisition: {{acquisitions}} parcels, est. {{cost}})",
+      "reliefCreated": "Planned {{roads}} arterial road to open new space",
+      "reliefCreatedWithAcquisitions": "Planned {{roads}} arterial road to open new space (land acquisition: {{acquisitions}} parcels)"
     },
     "proposal": {
       "message": "Buildable space is running low. Would you like to expand the city with the plan below?",

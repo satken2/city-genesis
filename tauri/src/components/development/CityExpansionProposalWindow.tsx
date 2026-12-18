@@ -16,8 +16,8 @@ import { describeError } from "../../utils/errors";
 import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
-import { CityMapCanvas, type CityMapBounds, type CityMapViewState } from "../map/CityMapCanvas";
-import { drawDevelopmentOverlay, type PreviewRoad } from "./developmentMapOverlay";
+import { CityMapCanvas, type CityMapViewState } from "../map/CityMapCanvas";
+import { drawDevelopmentOverlay, paddedBounds, type PreviewRoad } from "./developmentMapOverlay";
 import "./CityExpansionProposalWindow.css";
 
 export type ExpansionProposal = {
@@ -45,18 +45,6 @@ const PROPOSAL_MAP_LAYERS = {
   buildings: true,
   allRoads: true,
 };
-
-function paddedBounds(bounds: [number, number, number, number]): CityMapBounds {
-  const [x1, z1, x2, z2] = bounds;
-  const span = Math.max(x2 - x1, z2 - z1);
-  const pad = Math.max(80, span * 0.2);
-  return {
-    x1: x1 - pad,
-    z1: z1 - pad,
-    x2: x2 + pad,
-    z2: z2 + pad,
-  };
-}
 
 export function CityExpansionProposalWindow({ apiBaseUrl, proposal, onClose }: Props) {
   const { t, i18n } = useTranslation();

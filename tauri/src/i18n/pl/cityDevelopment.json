@@ -28,22 +28,18 @@
       "areaFill": "Zabudowa obszaru"
     },
     "autoGrowth": {
-      "style": "Układ ulic",
-      "styles": {
-        "blocks": "Kwartały miejskie",
-        "ribbon": "Pas przy drodze",
-        "sprawl_1": "Rozproszony 1",
-        "sprawl_2": "Rozproszony 2",
-        "sprawl_3": "Rozproszony 3"
-      },
-      "arterialVariant": "Droga główna",
-      "laneVariant": "Ulica lokalna",
-      "variantAuto": "Automatycznie (jak w okolicy)",
       "blocks": "Skala rozbudowy",
       "blocksUnit": "kwartały",
+      "scopeCity": "Brak zaznaczonego obszaru: automatycznie wybiera miejsce rozbudowy w całym mieście (Ctrl+przeciągnięcie zawęża obszar).",
+      "scopeArea": "Automatycznie wybiera miejsce rozbudowy w zaznaczonym obszarze (kliknij Wyczyść, aby wrócić do całego miasta).",
       "noCandidate": "Nie znaleziono odpowiedniego miejsca do rozbudowy w zaznaczonym obszarze.",
+      "noCandidateCity": "Nie znaleziono odpowiedniego miejsca na rozbudowę w mieście.",
       "previewed": "Można rozbudować o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, szac. {{cost}}, {{rejected}} odrzuconych)",
-      "created": "Rozbudowano o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, {{rejected}} odrzuconych)"
+      "created": "Rozbudowano o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, {{rejected}} odrzuconych)",
+      "reliefPreviewed": "Przedłuży {{roads}} drogę główną, aby otworzyć nową przestrzeń (szac. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Przedłuży {{roads}} drogę główną, aby otworzyć nową przestrzeń (wykup gruntów: {{acquisitions}} działek, szac. {{cost}})",
+      "reliefCreated": "Zaplanowano {{roads}} drogę główną, aby otworzyć nową przestrzeń",
+      "reliefCreatedWithAcquisitions": "Zaplanowano {{roads}} drogę główną, aby otworzyć nową przestrzeń (wykup gruntów: {{acquisitions}} działek)"
     },
     "proposal": {
       "message": "Kończy się miejsce pod zabudowę. Czy chcesz rozbudować miasto według poniższego planu?",

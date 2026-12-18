@@ -28,22 +28,18 @@
       "areaFill": "Aluekehitys"
     },
     "autoGrowth": {
-      "style": "Katutyyppi",
-      "styles": {
-        "blocks": "Korttelit",
-        "ribbon": "Tienvarsinauha",
-        "sprawl_1": "Haja-asutus 1",
-        "sprawl_2": "Haja-asutus 2",
-        "sprawl_3": "Haja-asutus 3"
-      },
-      "arterialVariant": "Pääkatu",
-      "laneVariant": "Paikalliskatu",
-      "variantAuto": "Automaattinen (ympäristön mukaan)",
       "blocks": "Laajennuksen määrä",
       "blocksUnit": "korttelia",
+      "scopeCity": "Aluetta ei rajattu: valitsee laajennuspaikan automaattisesti koko kaupungista (Ctrl+veto rajaa aluetta).",
+      "scopeArea": "Valitsee laajennuspaikan automaattisesti maalatulta alueelta (Tyhjennä palauttaa koko kaupungin).",
       "noCandidate": "Maalatulta alueelta ei löytynyt sopivaa laajennuskohtaa.",
+      "noCandidateCity": "Kaupungista ei löytynyt sopivaa paikkaa laajennukselle.",
       "previewed": "Voidaan laajentaa {{blocks}} korttelia ({{roads}} tieosuutta, {{parcels}} tonttia, arvio {{cost}}, {{rejected}} hylätty)",
-      "created": "Laajennettiin {{blocks}} korttelia ({{roads}} tieosuutta, {{parcels}} tonttia, {{rejected}} hylätty)"
+      "created": "Laajennettiin {{blocks}} korttelia ({{roads}} tieosuutta, {{parcels}} tonttia, {{rejected}} hylätty)",
+      "reliefPreviewed": "Jatketaan {{roads}} pääkatua uuden tilan avaamiseksi (arvio {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Jatketaan {{roads}} pääkatua uuden tilan avaamiseksi (maanlunastus: {{acquisitions}} tonttia, arvio {{cost}})",
+      "reliefCreated": "Suunniteltiin {{roads}} pääkatu uuden tilan avaamiseksi",
+      "reliefCreatedWithAcquisitions": "Suunniteltiin {{roads}} pääkatu uuden tilan avaamiseksi (maanlunastus: {{acquisitions}} tonttia)"
     },
     "proposal": {
       "message": "Rakennuskelpoinen tila on vähissä. Haluatko laajentaa kaupunkia alla olevan suunnitelman mukaan?",

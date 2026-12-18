@@ -28,22 +28,18 @@
       "areaFill": "Alan Geliştirme"
     },
     "autoGrowth": {
-      "style": "Sokak düzeni",
-      "styles": {
-        "blocks": "Şehir blokları",
-        "ribbon": "Yol boyu şerit",
-        "sprawl_1": "Yayılma 1",
-        "sprawl_2": "Yayılma 2",
-        "sprawl_3": "Yayılma 3"
-      },
-      "arterialVariant": "Ana cadde",
-      "laneVariant": "Ara sokak",
-      "variantAuto": "Otomatik (çevreye uygun)",
       "blocks": "Genişletme miktarı",
       "blocksUnit": "blok",
+      "scopeCity": "Alan boyanmadı: genişleme konumu tüm şehirden otomatik seçilir (alanı sınırlamak için Ctrl+sürükle).",
+      "scopeArea": "Genişleme konumu boyanan alan içinden otomatik seçilir (tüm şehir için Temizle'ye tıklayın).",
       "noCandidate": "Boyanan alanda genişletmeye uygun yer bulunamadı.",
+      "noCandidateCity": "Şehirde genişletmeye uygun bir yer bulunamadı.",
       "previewed": "{{blocks}} blok genişletilebilir ({{roads}} yol parçası, {{parcels}} parsel, tahm. {{cost}}, {{rejected}} reddedildi)",
-      "created": "{{blocks}} blok genişletildi ({{roads}} yol parçası, {{parcels}} parsel, {{rejected}} reddedildi)"
+      "created": "{{blocks}} blok genişletildi ({{roads}} yol parçası, {{parcels}} parsel, {{rejected}} reddedildi)",
+      "reliefPreviewed": "Yeni alan açmak için {{roads}} ana cadde uzatılacak (tahmini {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Yeni alan açmak için {{roads}} ana cadde uzatılacak (kamulaştırma: {{acquisitions}} parsel, tahmini {{cost}})",
+      "reliefCreated": "Yeni alan açmak için {{roads}} ana cadde planlandı",
+      "reliefCreatedWithAcquisitions": "Yeni alan açmak için {{roads}} ana cadde planlandı (kamulaştırma: {{acquisitions}} parsel)"
     },
     "proposal": {
       "message": "İnşa edilebilir alan azaldı. Şehri aşağıdaki planla genişletmek ister misiniz?",

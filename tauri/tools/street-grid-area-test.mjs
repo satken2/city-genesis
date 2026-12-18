@@ -43,15 +43,30 @@ globalThis.fetch = async (url, init) => {
   if (url.includes("/city-development/auto-growth")) {
     const body = JSON.parse(init.body);
     requests.push({ url, body });
+    if (body.blocks === 1) {
+      return Response.json(url.endsWith("/preview") ? {
+        roads: [{ path_variant: 221, points: [[0, 0], [120, 0]], is_arterial: true }],
+        parcels: [],
+        rejected: {},
+        blocks_added: 0,
+        area_m2: 0,
+        estimated_cost: 150000,
+        bounds: [0, 0, 120, 0],
+        is_relief: true,
+        acquisitions: 2,
+      } : { path_ids: [1], parcels: 0, rejected: {}, blocks_added: 0, is_relief: true, acquisitions: 2 });
+    }
     return Response.json(url.endsWith("/preview") ? {
-      roads: [{ path_variant: body.arterial_variant ?? 221, points: [[0, 0], [100, 0]], is_arterial: true }],
+      roads: [{ path_variant: 221, points: [[0, 0], [100, 0]], is_arterial: true }],
       parcels: [[[0, 10], [20, 10], [20, 30], [0, 30]]],
       rejected: {},
       blocks_added: body.blocks,
       area_m2: 10000,
       estimated_cost: 50000,
       bounds: [0, 0, 100, 30],
-    } : { path_ids: [1], parcel_ids: [10], rejected: {}, blocks_added: body.blocks });
+      is_relief: false,
+      acquisitions: 0,
+    } : { path_ids: [1], parcels: 1, rejected: {}, blocks_added: body.blocks, is_relief: false, acquisitions: 0 });
   }
   if (url.includes("/city-development/expansion-proposal/")) {
     const body = JSON.parse(init.body);
@@ -103,25 +118,48 @@ try {
     input.dispatchEvent(new window.Event("change", { bubbles: true }));
   });
 
-  // 1枚目のタブは「自動拡張」。幹線・路地は既定で自動選択、拡張量の既定値は8街区。
+  // 1枚目のタブは「自動拡張」。入力は拡張する街区数のみ（既定値6）で、範囲を塗らなくてもプレビュー・確定できる。
   const autoTab = host.querySelector("#city-development-tab-auto_growth");
   const areaTab = host.querySelector("#city-development-tab-area_fill");
   assert.equal(autoTab.getAttribute("aria-selected"), "true");
   assert.equal(areaTab.getAttribute("aria-selected"), "false");
-  assert.equal(guide("growth_style").value, "blocks");
-  assert.equal(guide("arterial_variant").value, "");
-  assert.equal(guide("lane_variant").value, "");
-  assert.equal(guide("blocks").value, "8");
+  assert.equal(guide("growth_style"), null);
+  assert.equal(guide("arterial_variant"), null);
+  assert.equal(guide("lane_variant"), null);
+  assert.equal(guide("blocks").value, "6");
+  assert.ok(!actionButtons()[1].disabled);
+  assert.ok(actionButtons()[2].disabled);
 
+  // 範囲未指定のままプレビュー・確定できる。
+  await act(async () => actionButtons()[1].click());
+  const citywideReq = requests.at(-1);
+  assert.ok(citywideReq.url.endsWith("/city-development/auto-growth/preview"));
+  assert.deepEqual(citywideReq.body, { blocks: 6, strokes: [] });
+  assert.ok(!actionButtons()[2].disabled);
+  await act(async () => actionButtons()[2].click());
+  assert.ok(requests.at(-1).url.endsWith("/city-development/auto-growth"));
+  assert.deepEqual(requests.at(-1).body, { blocks: 6, strokes: [] });
+  assert.ok(actionButtons()[2].disabled);
+
+  // 行き詰まり解消の救済幹線プレビューでは用地買収件数を含めたメッセージが出る。
+  await act(async () => {
+    const blocksInput = guide("blocks");
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(blocksInput, "1");
+    blocksInput.dispatchEvent(new window.Event("input", { bubbles: true }));
+    blocksInput.dispatchEvent(new window.Event("change", { bubbles: true }));
+  });
+  await act(async () => actionButtons()[1].click());
+  assert.ok(host.querySelector(".city-development__message")?.textContent?.includes("用地買収 2 区画"));
+
+  // 任意で範囲を塗ると、その範囲を指定してプレビューできる。
   await paint(50, 50);
   await act(async () => actionButtons()[1].click());
   const growthReq = requests.at(-1);
   assert.ok(growthReq.url.endsWith("/city-development/auto-growth/preview"));
-  assert.equal(growthReq.body.style, "blocks");
-  assert.equal(growthReq.body.blocks, 8);
-  assert.equal(growthReq.body.arterial_variant, null);
-  assert.equal(growthReq.body.lane_variant, null);
+  assert.equal(growthReq.body.blocks, 1);
   assert.equal(growthReq.body.strokes.length, 1);
+  // 範囲未指定のプレビューで計画範囲へ自動ズームしたため、同じ画面座標の筆跡でも初期原点基準の [50, -50] から動いている。
+  assert.notDeepEqual(growthReq.body.strokes[0].points[0], [50, -50]);
   assert.ok(!actionButtons()[2].disabled);
 
   // タブ2「範囲開発」へ切り替えても塗った範囲は維持される。
@@ -144,7 +182,7 @@ try {
   const first = requests.at(-1).body;
   assert.equal(first.pattern, "planned_city_1");
   assert.equal(first.strokes.length, 1);
-  assert.deepEqual(first.strokes[0].points[0], [50, -50]);
+  assert.deepEqual(first.strokes[0].points[0], growthReq.body.strokes[0].points[0]);
   assert.equal(first.create_parcels, true);
   assert.equal(first.parcel_area, 600);
   assert.equal(first.block_length, undefined);

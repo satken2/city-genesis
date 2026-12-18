@@ -28,22 +28,18 @@
       "areaFill": "範囲開発"
     },
     "autoGrowth": {
-      "style": "路地の形式",
-      "styles": {
-        "blocks": "街区型",
-        "ribbon": "沿道一列型",
-        "sprawl_1": "スプロール風1",
-        "sprawl_2": "スプロール風2",
-        "sprawl_3": "スプロール風3"
-      },
-      "arterialVariant": "幹線道路",
-      "laneVariant": "路地",
-      "variantAuto": "自動（周辺に合わせる）",
       "blocks": "拡張する量",
       "blocksUnit": "街区",
+      "scopeCity": "範囲未指定：都市全体から拡張場所を自動で選びます（Ctrl+ドラッグで範囲を絞れます）",
+      "scopeArea": "指定範囲内から拡張場所を自動で選びます（「クリア」で都市全体に戻ります）",
       "noCandidate": "指定した範囲には拡張できる場所がありませんでした",
+      "noCandidateCity": "都市内に拡張できる場所がありませんでした",
       "previewed": "{{blocks}} 街区を拡張できます（道路 {{roads}} 本・土地区画 {{parcels}} 件・推定費用 {{cost}}・棄却 {{rejected}} 本）",
-      "created": "{{blocks}} 街区を拡張しました（道路 {{roads}} 本・土地区画 {{parcels}} 件・棄却 {{rejected}} 本）"
+      "created": "{{blocks}} 街区を拡張しました（道路 {{roads}} 本・土地区画 {{parcels}} 件・棄却 {{rejected}} 本）",
+      "reliefPreviewed": "行き詰まり解消のため幹線道路を {{roads}} 本延ばします（推定費用 {{cost}}）",
+      "reliefPreviewedWithAcquisitions": "行き詰まり解消のため幹線道路を {{roads}} 本延ばします（用地買収 {{acquisitions}} 区画・推定費用 {{cost}}）",
+      "reliefCreated": "行き詰まり解消のため幹線道路を {{roads}} 本計画しました",
+      "reliefCreatedWithAcquisitions": "行き詰まり解消のため幹線道路を {{roads}} 本計画しました（用地買収 {{acquisitions}} 区画）"
     },
     "proposal": {
       "message": "建物を建てられる余地が少なくなっています。以下の計画で都市を拡張しませんか？",

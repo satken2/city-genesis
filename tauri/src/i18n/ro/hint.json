@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Verifică populația cartierului și cererea și oferta de parcele; schimbă numele, culoarea și reglementările de construcție. Limitele se schimbă din „Editarea cartierelor”.",
     "cityDevelopmentArea": "Cu Ctrl+tragere, colorează zona de dezvoltat, verifică drumurile și parcelele propuse cu „Previzualizare” și confirmă. Trage ca să muți harta; rotița face zoom.",
-    "cityDevelopmentAutoGrowth": "Cu Ctrl+tragere, colorează unde se poate extinde orașul, verifică cu „Previzualizare” arterele și cvartalele prelungite din rețeaua actuală și confirmă. Trage ca să muți harta; rotița face zoom.",
+    "cityDevelopmentAutoGrowth": "Setați dimensiunea extinderii, verificați planul cu Previzualizare, apoi confirmați. Opțional, folosiți Ctrl+tragere peste drumurile existente pentru a limita zona. Trageți pentru a muta harta; derulați pentru zoom.",
     "cityMap": "Harta întregului oraș. Trage ca să muți harta; rotița face zoom. Comută straturile și hărțile termice, iar din panoul din stânga cauți locuri, afli cum ajungi și pui pioneze.",
     "bulldozer": "Dă clic ca să ștergi parcele libere, clădiri, drumuri și căi ferate planificate și elemente decorative de teren. Cele plasate pe o zonă dispar cu toată zona, după confirmare. Apasă din nou butonul ca să termini.",
     "bulldozerInstant": "Clic ca să ștergi pe loc, fără confirmare sau anulare, clădiri, drumuri, parcele libere și elemente decorative de teren; clădirile dispar cu tot cu ocupanți. Primăria, punctele de trecere a frontierei și tronsoanele de transport public sunt protejate.",

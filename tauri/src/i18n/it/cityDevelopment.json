@@ -28,22 +28,18 @@
       "areaFill": "Sviluppo area"
     },
     "autoGrowth": {
-      "style": "Disposizione strade",
-      "styles": {
-        "blocks": "Isolati urbani",
-        "ribbon": "Fascia lineare",
-        "sprawl_1": "Espansione 1",
-        "sprawl_2": "Espansione 2",
-        "sprawl_3": "Espansione 3"
-      },
-      "arterialVariant": "Arteria principale",
-      "laneVariant": "Strada locale",
-      "variantAuto": "Automatico (come dintorni)",
       "blocks": "Ampiezza espansione",
       "blocksUnit": "isolati",
+      "scopeCity": "Nessuna area selezionata: sceglie automaticamente dove espandere nell'intera città (Ctrl+trascina per limitare l'area).",
+      "scopeArea": "Sceglie automaticamente dove espandere nell'area selezionata (fai clic su Cancella per tutta la città).",
       "noCandidate": "Nessun punto adatto all'espansione trovato nell'area selezionata.",
+      "noCandidateCity": "Non è stato trovato alcun luogo adatto per espandere la città.",
       "previewed": "Espansione possibile di {{blocks}} isolati ({{roads}} tratti, {{parcels}} lotti, stima {{cost}}, {{rejected}} scartati)",
-      "created": "Espansi {{blocks}} isolati ({{roads}} tratti, {{parcels}} lotti, {{rejected}} scartati)"
+      "created": "Espansi {{blocks}} isolati ({{roads}} tratti, {{parcels}} lotti, {{rejected}} scartati)",
+      "reliefPreviewed": "Estenderà {{roads}} arteria stradale per aprire nuovo spazio (stima {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Estenderà {{roads}} arteria stradale per aprire nuovo spazio (esproprio: {{acquisitions}} lotti, stima {{cost}})",
+      "reliefCreated": "Pianificata {{roads}} arteria stradale per aprire nuovo spazio",
+      "reliefCreatedWithAcquisitions": "Pianificata {{roads}} arteria stradale per aprire nuovo spazio (esproprio: {{acquisitions}} lotti)"
     },
     "proposal": {
       "message": "Lo spazio edificabile sta per esaurirsi. Vuoi espandere la città con il piano seguente?",

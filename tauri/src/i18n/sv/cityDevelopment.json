@@ -28,22 +28,18 @@
       "areaFill": "Områdesutveckling"
     },
     "autoGrowth": {
-      "style": "Gatumönster",
-      "styles": {
-        "blocks": "Stadskvarter",
-        "ribbon": "Vägband",
-        "sprawl_1": "Spridning 1",
-        "sprawl_2": "Spridning 2",
-        "sprawl_3": "Spridning 3"
-      },
-      "arterialVariant": "Huvudgata",
-      "laneVariant": "Lokalgata",
-      "variantAuto": "Automatiskt (som omgivning)",
       "blocks": "Utbyggnadsmängd",
       "blocksUnit": "kvarter",
+      "scopeCity": "Inget område målat: väljer automatiskt utvidgningsplats i hela staden (Ctrl+dra för att begränsa området).",
+      "scopeArea": "Väljer automatiskt utvidgningsplats inom det målade området (klicka Rensa för hela staden).",
       "noCandidate": "Ingen lämplig plats att bygga ut hittades i det målade området.",
+      "noCandidateCity": "Ingen lämplig plats att utvidga hittades i staden.",
       "previewed": "Kan bygga ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, ca {{cost}}, {{rejected}} avvisade)",
-      "created": "Byggde ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, {{rejected}} avvisade)"
+      "created": "Byggde ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, {{rejected}} avvisade)",
+      "reliefPreviewed": "Förlänger {{roads}} huvudgata för att öppna ny yta (uppsk. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Förlänger {{roads}} huvudgata för att öppna ny yta (markinlösen: {{acquisitions}} tomter, uppsk. {{cost}})",
+      "reliefCreated": "Planerade {{roads}} huvudgata för att öppna ny yta",
+      "reliefCreatedWithAcquisitions": "Planerade {{roads}} huvudgata för att öppna ny yta (markinlösen: {{acquisitions}} tomter)"
     },
     "proposal": {
       "message": "Byggbar mark börjar ta slut. Vill du bygga ut staden enligt planen nedan?",
