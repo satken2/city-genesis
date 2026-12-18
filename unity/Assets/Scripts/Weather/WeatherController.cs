@@ -522,7 +522,7 @@ public sealed class WeatherController : MonoBehaviour
         // 快晴の高い太陽だけを強める。順応と照り返しには元の光量を使い、日陰と曇天の色を保つ。
         float clearNoon = Mathf.InverseLerp(0.8f, 1f, look.Shadow) * daylight *
             Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, elevation));
-        float direct = Mathf.Lerp(look.Intensity * adaptation, 4.6f, clearNoon);
+        float direct = Mathf.Lerp(look.Intensity * adaptation, 2.8f, clearNoon);
         sun.intensity = direct * lowSun * daylight + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;

@@ -651,6 +651,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         for (int i=0; i<presetCount; i++)
         {
             controller.SelectWeather(i, true, true);
+            if (i == Index("clear"))
+                Check(Mathf.Approximately(sun.intensity, 2.8f), "clear midday sunlight");
             Vector3 expectedSun = new Vector3(Mathf.Sin(controller.Clock.Azimuth * Mathf.Deg2Rad), 0, Mathf.Cos(controller.Clock.Azimuth * Mathf.Deg2Rad));
             Vector3 actualSun = Vector3.ProjectOnPlane(-sun.transform.forward, Vector3.up).normalized;
             Check(Vector3.Dot(expectedSun, actualSun) > 0.999f, "sun position matches the time of day");

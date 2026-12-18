@@ -131,8 +131,16 @@ half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metal
         color = lerp(color, color * half3(.56,.66,.75) + bounce * diffuse, .71);
         transmitted *= .208;
     }
-    return color + amount * albedo * light.color * light.distanceAttenuation
+    color += amount * albedo * light.color * light.distanceAttenuation
         * (wrap * light.shadowAttenuation + half3(1.37,1,.38) * transmitted);
+    // 房と遠景の樹冠に共通の苔色を使い、光が届いた葉先ほど黄みを残す。
+    if (twigs > .5)
+    {
+        half sunlit = smoothstep(.035, .24, dot(color, half3(.2126,.7152,.0722)));
+        half3 moss = half3(.79,.60,.48);
+        color *= lerp(.68 * lerp(moss, moss.ggg, .79), moss, sunlit);
+    }
+    return color;
 }
 
 #endif
