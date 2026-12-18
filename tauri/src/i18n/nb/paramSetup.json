@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alder ved fullført grunnopplæring",
-        "desc": "Alderen da grunnopplæringen avsluttes (tilsvarer fullført videregående)."
+        "desc": "Standardalder da barn går ut av skolen i en ny by. Hver by kan endre den som utdanningspolitikk."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Alder ved fullført studium og utflytting",

@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Perusopetuksen päättymisikä",
-        "desc": "Ikä, jolloin perusopetus päättyy (vastaa toisen asteen valmistumista)."
+        "desc": "Oletusikä, jolloin lapset päättävät koulun uudessa kaupungissa. Jokainen kaupunki voi muuttaa sitä koulutuspolitiikkana."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Valmistumis- ja itsenäistymisikä",

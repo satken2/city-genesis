@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Věk ukončení základního vzdělávání",
-        "desc": "Věk, kdy základní vzdělávání končí (obdoba maturity)."
+        "desc": "Výchozí věk, ve kterém děti v novém městě končí školu. Každé město ho může změnit v rámci vzdělávací politiky."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Věk absolvování VŠ a osamostatnění",

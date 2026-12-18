@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Tuổi kết thúc giáo dục phổ thông",
-        "desc": "Độ tuổi kết thúc giáo dục phổ thông (tương đương tốt nghiệp trung học phổ thông)."
+        "desc": "Độ tuổi mặc định trẻ em tốt nghiệp ở một thành phố mới. Mỗi thành phố có thể thay đổi như một chính sách giáo dục."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Tuổi tốt nghiệp đại học và ra ở riêng",

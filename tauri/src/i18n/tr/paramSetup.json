@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "İlköğretimin bitiş yaşı",
-        "desc": "İlköğretimin sona erdiği yaş (lise mezuniyetine denk)."
+        "desc": "Yeni bir şehirde çocukların okulu bitirdiği varsayılan yaş. Her şehir bunu eğitim politikası olarak değiştirebilir."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Üniversite mezuniyeti / bağımsızlık yaşı",

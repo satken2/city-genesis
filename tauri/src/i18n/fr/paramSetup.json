@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Âge de fin de l'enseignement primaire",
-        "desc": "Âge auquel se termine l'enseignement primaire (équivalent de la fin du lycée)."
+        "desc": "Âge par défaut auquel les enfants quittent l'école dans une nouvelle ville. Chaque ville peut le modifier dans sa politique d'éducation."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Âge de sortie de l'université et d'indépendance",

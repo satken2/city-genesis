@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alder ved afsluttet skolegang",
-        "desc": "Den alder, hvor den grundlæggende skolegang slutter (svarer til studentereksamen)."
+        "desc": "Standardalder, hvor børn forlader skolen i en ny by. Hver by kan ændre den som uddannelsespolitik."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Alder ved kandidateksamen og udflytning",

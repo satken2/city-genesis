@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Ålder när grundutbildningen slutar",
-        "desc": "Ålder då den grundläggande utbildningen avslutas (motsvarar examen från gymnasiet)."
+        "desc": "Standardålder då barn slutar skolan i en ny stad. Varje stad kan ändra den som utbildningspolitik."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Ålder för examen och utflyttning",

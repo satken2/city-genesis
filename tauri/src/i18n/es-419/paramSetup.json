@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Edad de término de la educación básica",
-        "desc": "Edad a la que termina la educación básica (equivalente al fin del bachillerato)."
+        "desc": "Edad predeterminada a la que los niños terminan la escuela en una ciudad nueva. Cada ciudad puede cambiarla como política educativa."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Edad de egreso universitario e independencia",

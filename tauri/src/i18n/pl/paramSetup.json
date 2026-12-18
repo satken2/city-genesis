@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Wiek zakończenia edukacji podstawowej",
-        "desc": "Wiek, w którym kończy się edukacja podstawowa (odpowiednik ukończenia szkoły średniej)."
+        "desc": "Domyślny wiek, w którym dzieci kończą szkołę w nowym mieście. Każde miasto może go zmienić w ramach polityki edukacyjnej."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Wiek ukończenia studiów i usamodzielnienia",

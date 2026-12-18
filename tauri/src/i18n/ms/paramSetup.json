@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Umur tamat pendidikan asas",
-        "desc": "Umur pendidikan asas tamat (setara tamat sekolah menengah)."
+        "desc": "Umur lalai kanak-kanak tamat sekolah di bandar baharu. Setiap bandar boleh mengubahnya sebagai dasar pendidikan."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Umur tamat universiti dan berdikari",

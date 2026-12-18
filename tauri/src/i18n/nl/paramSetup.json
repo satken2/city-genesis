@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Eindleeftijd basisonderwijs",
-        "desc": "Leeftijd waarop het basisonderwijs eindigt (vergelijkbaar met het einde van de middelbare school)."
+        "desc": "Standaardleeftijd waarop kinderen in een nieuwe stad van school gaan. Elke stad kan deze als onderwijsbeleid aanpassen."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Leeftijd afstuderen en zelfstandig worden",

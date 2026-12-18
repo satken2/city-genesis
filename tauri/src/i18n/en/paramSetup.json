@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Elementary Education End Age",
-        "desc": "Age at which elementary education ends (equivalent to high school graduation)."
+        "desc": "Default age at which children leave school in a new city. Each city can change it as an education policy."
       },
       "UNIVERSITY_END_AGE": {
         "label": "University Graduation / Independence Age",

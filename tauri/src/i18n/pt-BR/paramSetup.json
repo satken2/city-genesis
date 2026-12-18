@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de término da educação básica",
-        "desc": "Idade em que a educação básica termina (equivalente à conclusão do ensino médio)."
+        "desc": "Idade padrão em que as crianças concluem a escola em uma cidade nova. Cada cidade pode alterá-la como política de educação."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Idade de formatura na universidade / independência",

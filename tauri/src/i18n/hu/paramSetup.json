@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alapfokú oktatás befejezési kora",
-        "desc": "Az életkor, amelyben az alapfokú oktatás véget ér (a középiskola elvégzésének felel meg)."
+        "desc": "Az alapértelmezett életkor, amikor a gyerekek egy új városban befejezik az iskolát. Minden város módosíthatja oktatáspolitikaként."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Egyetem elvégzésének és önállósodásnak kora",

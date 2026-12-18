@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Età di fine dell'istruzione di base",
-        "desc": "Età in cui termina l'istruzione di base (equivalente al diploma di scuola superiore)."
+        "desc": "Età predefinita in cui i bambini finiscono la scuola in una nuova città. Ogni città può cambiarla come politica dell'istruzione."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Età di laurea e indipendenza",

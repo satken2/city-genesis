@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Alter bei Ende der Grundbildung",
-        "desc": "Alter, in dem die Grundbildung endet (entspricht dem Abschluss der Oberstufe)."
+        "desc": "Standardalter, mit dem Kinder in einer neuen Stadt die Schule verlassen. Jede Stadt kann es als Bildungspolitik ändern."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Alter bei Hochschulabschluss / Auszug",

@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Idade de fim do ensino básico",
-        "desc": "Idade em que termina o ensino básico (equivalente à conclusão do secundário)."
+        "desc": "Idade predefinida em que as crianças concluem a escola numa cidade nova. Cada cidade pode alterá-la como política de educação."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Idade de licenciatura e independência",

@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Vârsta de încheiere a educației de bază",
-        "desc": "Vârsta la care se încheie educația de bază (echivalentul absolvirii liceului)."
+        "desc": "Vârsta implicită la care copiii termină școala într-un oraș nou. Fiecare oraș o poate schimba ca politică educațională."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Vârsta de absolvire a facultății și de independență",

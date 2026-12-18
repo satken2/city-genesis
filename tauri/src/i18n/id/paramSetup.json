@@ -113,7 +113,7 @@
       },
       "ELEMENTARY_END_AGE": {
         "label": "Usia selesai pendidikan dasar",
-        "desc": "Usia saat pendidikan dasar berakhir (setara lulus SMA)."
+        "desc": "Usia bawaan saat anak-anak lulus sekolah di kota baru. Setiap kota dapat mengubahnya sebagai kebijakan pendidikan."
       },
       "UNIVERSITY_END_AGE": {
         "label": "Usia lulus universitas & mandiri",
