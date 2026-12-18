@@ -542,8 +542,8 @@ public sealed class AerialPhotoCapture : MonoBehaviour
             float cornerDist = Mathf.Sqrt(2f * half * half + vertical * vertical);
             if (cornerDist > maxCornerDist) maxCornerDist = cornerDist;
         }
-        // ForestRenderer has the tightest Normal threshold (200 m * FarDistanceScale + half TransitionWidth), so sizing for it covers buildings and paths too.
-        float requiredFarScale = Mathf.Max(2.5f, (maxCornerDist + 100f) / 200f);
+        // 撮影範囲の端まで通常モデルを使えるよう、切り替え距離が最も短い木を基準に倍率を決める。
+        float requiredFarScale = Mathf.Max(2.5f, (maxCornerDist + 100f) / GraphicsConfig.TreeDetailDistance);
         float requiredPropScale = Mathf.Max(1f, (maxCornerDist + 100f) / 1350f);
         GraphicsConfig.FarDistanceScale = Mathf.Max(savedFarDistanceScale, requiredFarScale);
         GraphicsConfig.PropDistanceScale = Mathf.Max(savedPropDistanceScale, requiredPropScale);

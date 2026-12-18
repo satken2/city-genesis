@@ -114,6 +114,7 @@ public static class NightLights
 public static class GraphicsConfig
 {
     public static bool SunShadows = true, SoftShadows = true;
+    public static (int resolution, float interval, bool spreadFaces) WindowReflections = (256, 1.5f, true);
 }
 public sealed class WeatherQaHost : MonoBehaviour
 {
@@ -325,7 +326,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(4);
         Check(ipc.ClockStates == clockStates, "a steady countdown sends nothing");
         IpcStateCoordinator.Apply("STATE_EDIT_PATH");
-        controller.Clock.Step(12f);
+        // 日没後の待ち時間も含めて周期の末尾まで送る。
+        controller.Clock.Step(12f / WeatherClock.NightFraction);
         yield return Frames(2);
         Check(ipc.Dues == 0 && !ipc.ClockRunning && ipc.ClockRemaining == 0f, "the cycle's end waits while editing");
         IpcStateCoordinator.Apply("STATE_NORMAL");
@@ -650,6 +652,8 @@ public sealed class WeatherQaHost : MonoBehaviour
         for (int i=0; i<presetCount; i++)
         {
             controller.SelectWeather(i, true, true);
+            if (i == Index("clear"))
+                Check(Mathf.Approximately(sun.intensity, 2.8f), "clear midday sunlight");
             Vector3 expectedSun = new Vector3(Mathf.Sin(controller.Clock.Azimuth * Mathf.Deg2Rad), 0, Mathf.Cos(controller.Clock.Azimuth * Mathf.Deg2Rad));
             Vector3 actualSun = Vector3.ProjectOnPlane(-sun.transform.forward, Vector3.up).normalized;
             Check(Vector3.Dot(expectedSun, actualSun) > 0.999f, "sun position matches the time of day");
@@ -666,6 +670,24 @@ public sealed class WeatherQaHost : MonoBehaviour
             Capture(camera, $"{i:00}");
         }
         controller.SelectWeather(Index("clear"), true, true);
+        // 本体の画質設定を順に読み、プローブの設定値だけでなく窓が実際に受け取る画像の大きさを確かめる。
+        var config = runtime.GetType("GraphicsConfig");
+        var quality = config.GetField("Quality");
+        var detail = runtime.GetType("ForestRenderer").GetProperty("DetailDistance");
+        var savedQuality = quality.GetValue(null);
+        bool savedProbes = QualitySettings.realtimeReflectionProbes;
+        QualitySettings.realtimeReflectionProbes = true;
+        foreach (var (level, trees, size) in new[] { ("Standard", 100f, 256), ("High", 200f, 512), ("Low", 50f, 0), ("Standard", 100f, 256) })
+        {
+            quality.SetValue(null, Enum.Parse(quality.FieldType, level));
+            Check((float)detail.GetValue(null) == trees, $"tree detail distance at {level}");
+            GraphicsConfig.WindowReflections = ((int, float, bool))config.GetProperty("WindowReflections").GetValue(null);
+            yield return Until(() => (Shader.GetGlobalTexture("_GlassCity")?.width ?? 0) == size, 10f, $"window reflection at {level}");
+            Check((Shader.GetGlobalVector("_GlassLight").w > 0f) == (size > 0), $"window shading at {level}");
+            Check(Mathf.Approximately(sun.intensity, 2.8f), $"clear midday sunlight at {level}");
+        }
+        quality.SetValue(null, savedQuality);
+        QualitySettings.realtimeReflectionProbes = savedProbes;
         controller.Clock.StartMorning();
         yield return Frames(8);
         Check(sun.intensity > 0f && sun.intensity < WeatherPreset.All[Index("clear")].Intensity, "low morning sun is weaker");

@@ -28,7 +28,7 @@ public class AppRoot : MonoBehaviour
         GraphicsConfig.Load();
         GraphicsConfig.ApplyAmbientOcclusion();
         GraphicsConfig.ApplyAntiAliasing();
-        GraphicsConfig.ApplyDistances();
+        GraphicsConfig.ApplyQuality();
         DontDestroyOnLoad(gameObject); 
     }
 

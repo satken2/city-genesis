@@ -253,6 +253,65 @@ Shader "Custom/DepthOffsetLit"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
 
+            TEXTURECUBE(_GlassCity);
+            SAMPLER(sampler_GlassCity);
+            float4 _GlassLight;
+
+            // 昼の窓。ガラス面の向きで映り込みを決め、室内の布と日よけは窓の奥に置く。
+            // 部屋の選択は壁に固定し、視点が移動してもカーテンの種類や開き具合が変わらないようにする。
+            half3 DayGlass(float4 pane, float3 positionWS, float3 normalWS, half3 baseColor, half fog)
+            {
+                float kind = abs(round(pane.w));
+                bool home = kind == 1;
+                float row = floor(pane.y);
+                float span = home ? 3.2 : (kind == 2 ? 7.0 : 5.0);
+                float col = floor(pane.x / span + WindowRandom(float3(pane.z, row, 1.37)));
+                float3 key = float3(col, row, pane.z);
+                float style = WindowRandom(key + 2.1);
+                float opening = WindowRandom(key + 13.7);
+                float dye = WindowRandom(key + 27.5);
+                float3 n = normalize(normalWS);
+                float3 v = GetWorldSpaceNormalizeViewDir(positionWS);
+                float facing = saturate(dot(v,n));
+                float3 tangent = float3(n.z,0,-n.x);
+                float2 view = float2(dot(v,tangent), v.y) / max(.25, facing);
+                float x = dot(positionWS, tangent) - .18 * view.x;
+                float y = frac(pane.y) - .06 * view.y;
+                float folds = x * 6.0;
+                float slats = y * 17.0;
+                float fabric = .84 + .16 * sin(6.28318 * folds) * saturate(1 - 2 * fwidth(folds));
+                float blind = .82 + .18 * sin(6.28318 * slats) * saturate(1 - 2 * fwidth(slats));
+                float cover = smoothstep(opening - .06, opening + .02, y);
+                if (home)
+                {
+                    float edge = abs(frac(x / 2.7 + dye) - .5) * 2;
+                    cover = smoothstep(opening - .1, opening + .1, edge);
+                }
+                float3 cloth = lerp(float3(.52,.64,.72),float3(.91,.78,.60),dye);
+                float3 room = lerp(float3(.026,.038,.052), cloth * (home ? fabric : blind), cover * smoothstep(.12,.45,style));
+                // ガラスのわずかな傾きと粗さには区画差を持たせ、斜めからほど映り込みを強くする。
+                float3 ray = reflect(-v,n);
+                ray.y += .012 * (style - .5);
+                float3 city = SAMPLE_TEXTURECUBE_LOD(_GlassCity, sampler_GlassCity, ray, .35 + dye * .95).rgb;
+                // 草地を見下ろす角度でもガラスの色が残るよう、反射側の彩度を抑える。
+                city = lerp(dot(city, float3(.213,.715,.072)), city, .56);
+                float fresnel = pow(1 - facing, 5);
+                float gloss = lerp(home ? .18 : .34, .88, fresnel);
+                float3 glass = lerp(_GlassLight.rgb * room * .65, city * float3(.69,.88,1.09), gloss);
+                // 既存の材質の色、日光のハイライトと選択時の発光は残す。霧は元の面と同じ距離で一度だけ掛ける。
+                float mask = 1;
+                if (pane.w < 0)
+                {
+                    float2 uv = float2(pane.x / (kind == 2 ? 2.0 : 3.2), pane.y);
+                    float2 edge = abs(frac(uv) - .5);
+                    float2 border = kind == 2 ? float2(.46,.34) : float2(.34,.28);
+                    float2 aa = max(fwidth(uv), .025);
+                    float2 inside = 1 - smoothstep(border-aa, border+aa, edge);
+                    mask = inside.x * inside.y * saturate(2 - 2 * max(aa.x,aa.y));
+                }
+                return lerp(baseColor, MixFog(half3(glass * 1.65), fog), .6 * _GlassLight.w * mask);
+            }
+
             Varyings CityLitVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD4)
             {
                 pane = window;
@@ -272,7 +331,7 @@ Shader "Custom/DepthOffsetLit"
             #else
                 LitPassFragment(input, color);
             #endif
-                if (_NightLightLevel <= 0 || pane.z == 0) return;
+                if (pane.z == 0) return;
                 // URP が合成済みの霧の色はそのままに、窓の光だけを同じ透過率で加算する。
             #ifdef _ADDITIONAL_LIGHTS_VERTEX
                 half fog = input.fogFactorAndVertexLight.x;
@@ -280,6 +339,9 @@ Shader "Custom/DepthOffsetLit"
                 half fog = input.fogFactor;
             #endif
                 fog = InitializeInputDataFog(float4(input.positionWS, 1.0), fog);
+                if (_GlassLight.w > 0 && pane.z > 0 && pane.w != 0)
+                    color.rgb = DayGlass(pane, input.positionWS, input.normalWS.xyz, color.rgb, fog);
+                if (_NightLightLevel <= 0) return;
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
                 half3 light;
                 if (pane.z < 0)

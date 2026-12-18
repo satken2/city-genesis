@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 /// <summary>Generate area-placed props on the GPU. Retain only areas and patches on the CPU.</summary>
 public sealed class ForestRenderer : IDisposable
 {
-    public static float DetailDistance => GraphicsConfig.DetailModels ? 200f * GraphicsConfig.FarDistanceScale : 0f;
+    public static float DetailDistance => GraphicsConfig.DetailModels ? GraphicsConfig.TreeDetailDistance * GraphicsConfig.FarDistanceScale : 0f;
     public const float TransitionWidth = 30f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
@@ -173,7 +173,11 @@ public sealed class ForestRenderer : IDisposable
         catch { p.Dispose(); throw; }
         var groupKey = (cell, p.sourceId, p.type);
         if (!groups.TryGetValue(groupKey, out var group))
+        {
             groups.Add(groupKey, group = new Group(cell, model, g => { groups.Remove(groupKey); g.Dispose(); }));
+            // 同じ個体の幹と葉、通常と遠景には共通の倍率を掛ける。岩などの散布物は変形しない。
+            group.properties.SetFloat("_VaryTreeShape", model.normal.Exists(part => part.material.shader == foliageShader) ? 1f : 0f);
+        }
         group.capacity = cellPoints;
         group.Attach(p);
         return p;
@@ -295,6 +299,7 @@ public sealed class ForestRenderer : IDisposable
         result.SetFloat("_Metallic", source.HasProperty("_Metallic") ? source.GetFloat("_Metallic") : 0f);
         result.SetFloat("_Foliage", source.shader == foliageShader ? 1f : 0f);
         result.SetTexture("_BaseMap", source.mainTexture != null ? source.mainTexture : Texture2D.whiteTexture);
+        if (source.HasProperty("_BroadleafTwigs")) result.SetFloat("_BroadleafTwigs", source.GetFloat("_BroadleafTwigs"));
         if (source.HasProperty("_LeafMap")) result.SetTexture("_LeafMap", source.GetTexture("_LeafMap"));
         result.SetVector("_BaseMap_ST", new Vector4(source.mainTextureScale.x, source.mainTextureScale.y,
             source.mainTextureOffset.x, source.mainTextureOffset.y));
@@ -343,7 +348,7 @@ public sealed class ForestRenderer : IDisposable
         properties.SetVector("_ForestDetailStart", new Vector4(start.x, start.y, start.z, LodCamera.Fast ? 1f : 0f));
         float distance = DetailDistance;
         // 遠景だけを送るときはシェーダー側にも近景へ振り分ける帯を残さない。
-        float transition = distance > 0f ? TransitionWidth : 0f;
+        float transition = Mathf.Min(TransitionWidth, distance);
         properties.SetFloat("_DetailDistance", distance);
         properties.SetFloat("_TransitionWidth", transition);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);

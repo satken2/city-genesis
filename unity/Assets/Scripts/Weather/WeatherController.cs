@@ -51,6 +51,12 @@ public sealed class WeatherController : MonoBehaviour
     private GUIStyle panelStyle;
 #endif
     private ReflectionProbe reflection;
+    private ReflectionProbe glassProbe;
+    private int glassRender = -1;
+    private bool glassReady;
+    private float glassUpdateAt;
+    private static readonly int GlassCityId = Shader.PropertyToID("_GlassCity");
+    private static readonly int GlassLightId = Shader.PropertyToID("_GlassLight");
     private WeatherPrecipitation precipitation;
     private bool aerialLook;
     // 夜景は時計とは独立した表示指定。
@@ -499,7 +505,11 @@ public sealed class WeatherController : MonoBehaviour
         sun.color = Color.Lerp(sunlight, MoonLight, moon);
         // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
         float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
-        sun.intensity = look.Intensity * lowSun * daylight * adaptation + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
+        // 快晴の高い太陽だけを強める。順応と照り返しには元の光量を使い、日陰と曇天の色を保つ。
+        float clearNoon = Mathf.InverseLerp(0.8f, 1f, look.Shadow) * daylight *
+            Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, elevation));
+        float direct = Mathf.Lerp(look.Intensity * adaptation, 2.8f, clearNoon);
+        sun.intensity = direct * lowSun * daylight + moon * nightScale * Mathf.Lerp(0.17f, 0.045f, look.Coverage);
         NightLights.SetLevel(darkness);
         var shadows = !GraphicsConfig.SunShadows ? LightShadows.None : GraphicsConfig.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
         if (sun.shadows != shadows) sun.shadows = shadows;
@@ -518,12 +528,16 @@ public sealed class WeatherController : MonoBehaviour
         RenderSettings.ambientEquatorColor = horizon * 0.48f;
         RenderSettings.ambientGroundColor = horizon * 0.22f;
         // Explicitly provide SH for URP dynamic meshes to reflect overcast diffuse lighting without waiting for a sky rebake.
-        // Skylight comes from the upper hemisphere and the ground returns only skylight from below: ambient light shows only in shadow,
-        // where the surrounding ground is shaded too. A hemisphere of value S on upward faces evaluates to S(1+n.y)/2, which SH L0 and L1y represent exactly.
+        // 空からの青い拡散光と、舗装や外壁が返す暖かい日差しを上下の半球に分ける。
+        // 太陽が低いと地面の受ける光が減る。夜の月光は日中の照り返しに含めない。
         Color skylight = (horizon.linear * Mathf.Lerp(0.28f, 0.48f, look.Coverage) + zenith.linear * 0.12f) * adaptation;
+        skylight *= 1f + daylight * Mathf.Lerp(0.85f, 0.32f, look.Coverage);
         // 夜空と環境光の明るさを分け、無灯火の土地でも斜面や日陰の壁を見分けられるようにする。
         skylight = Color.Lerp(skylight, new Color(0.128f, 0.178f, 0.276f) * nightScale, darkness);
-        Color bounce = skylight * GroundAlbedo;
+        float irradiance = look.Intensity * adaptation * daylight * lowSun * Mathf.Max(0f, Mathf.Sin(elevation * Mathf.Deg2Rad));
+        Color bounce = skylight * GroundAlbedo + sunlight.linear * new Color(0.38f, 0.32f, 0.26f) * irradiance;
+        skylight *= 1f - 0.06f * clearNoon;
+        bounce *= 1f - 0.35f * clearNoon;
         var ambient = new SphericalHarmonicsL2();
         for (int c = 0; c < 3; c++)
         {
@@ -531,6 +545,7 @@ public sealed class WeatherController : MonoBehaviour
             ambient[c, 1] = (skylight[c] - bounce[c]) * 0.5f;
         }
         RenderSettings.ambientProbe = ambient;
+        UpdateWindowReflections(daylight * lowSun, skylight, bounce);
         // Scale visibility exponentially with haze and extend it with camera altitude so high views keep the ground clear while blending the horizon.
         float clearness = 1f - look.Haze;
         float altitude = Camera.main != null ? Mathf.Max(0f, Camera.main.transform.position.y) : 0f;
@@ -543,6 +558,62 @@ public sealed class WeatherController : MonoBehaviour
         RenderSettings.fogStartDistance = fogStart;
         RenderSettings.fogEndDistance = fogEnd;
         precipitation.SetLevels(look.Rain, look.Snow, Mathf.Lerp(1f, 0.42f, darkness));
+    }
+
+    private void CreateWindowProbe(int resolution, bool spreadFaces)
+    {
+        // 水面や一般の材質は空を参照し、街並みは窓だけが明示的に読む。
+        var glassObject = new GameObject("Window reflections");
+        glassObject.transform.SetParent(transform, false);
+        glassProbe = glassObject.AddComponent<ReflectionProbe>();
+        glassProbe.mode = ReflectionProbeMode.Realtime;
+        glassProbe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
+        glassProbe.clearFlags = ReflectionProbeClearFlags.Skybox;
+        glassProbe.cullingMask = LayerMask.GetMask("Default", "Ground", "Water");
+        glassProbe.size = Vector3.zero;
+        glassProbe.nearClipPlane = 1f;
+        glassProbe.farClipPlane = 1200f;
+        glassProbe.hdr = true;
+        glassProbe.resolution = resolution;
+        glassProbe.timeSlicingMode = spreadFaces ? ReflectionProbeTimeSlicingMode.IndividualFaces : ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
+    }
+
+    private void ReleaseWindowProbe()
+    {
+        Shader.SetGlobalVector(GlassLightId, Vector4.zero);
+        Shader.SetGlobalTexture(GlassCityId, null);
+        if (glassProbe != null) Destroy(glassProbe.gameObject);
+        glassProbe = null;
+        glassRender = -1;
+        glassReady = false;
+        glassUpdateAt = 0f;
+    }
+
+    private void UpdateWindowReflections(float daylight, Color skyLight, Color bounce)
+    {
+        var camera = Camera.main;
+        var settings = GraphicsConfig.WindowReflections;
+        bool visible = daylight > 0f && !aerialLook && !InteriorMode.IsActive && camera != null
+            && (state == null || state.IsWorldVisible) && QualitySettings.realtimeReflectionProbes;
+        int resolution = visible ? settings.resolution : 0;
+        // Unity は撮影済みのプローブの解像度を変えても元の描画先を再利用する。サイズの切り替え時に作り直す。
+        if (glassProbe != null && glassProbe.resolution != resolution) ReleaseWindowProbe();
+        if (resolution == 0) return;
+        if (glassProbe == null) CreateWindowProbe(resolution, settings.spreadFaces);
+        if (glassRender >= 0 && glassProbe.IsFinishedRendering(glassRender))
+        {
+            Shader.SetGlobalTexture(GlassCityId, glassProbe.texture);
+            glassReady = true;
+            glassRender = -1;
+        }
+        // 直射の届かない窓でもカーテンには外の光が回り込む。初回の撮影中は元の窓材を見せる。
+        Color room = (skyLight + bounce) * 0.5f;
+        Shader.SetGlobalVector(GlassLightId, new Vector4(room.r, room.g, room.b, glassReady ? daylight : 0f));
+        // 街全体で一組を共有する。標準では六面の撮影を別フレームに分散し、高品質では同じ瞬間の街を映す。
+        if (glassRender >= 0 || Time.unscaledTime < glassUpdateAt) return;
+        glassProbe.transform.position = camera.transform.position;
+        glassRender = glassProbe.RenderProbe();
+        glassUpdateAt = Time.unscaledTime + settings.interval;
     }
 
     /// <summary>Sky reflections and cloud shadows are expensive to rebuild, so update only after sufficient change and at fixed intervals.</summary>
@@ -661,6 +732,7 @@ public sealed class WeatherController : MonoBehaviour
         if (original != null) original.Restore(sun, sunData);
         NightLights.SetLevel(0f);
         if (reflection != null) reflection.enabled = false;
+        ReleaseWindowProbe();
         if (precipitation != null) precipitation.enabled = false;
     }
 

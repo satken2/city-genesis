@@ -4,6 +4,7 @@ Shader "CityGenesis/Forest"
     {
         _BaseMap("Color", 2D) = "white" {}
         _BaseColor("Tint", Color) = (1,1,1,1)
+        [ToggleUI] _BroadleafTwigs("Broadleaf twigs", Float) = 0
         _LeafMap("Leaf cards (RGB brightness x0.5, A cutout)", 2D) = "white" {}
         _Smoothness("Smoothness", Range(0,1)) = 0.1
         _Metallic("Metallic", Range(0,1)) = 0
@@ -25,11 +26,11 @@ Shader "CityGenesis/Forest"
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_LeafMap); SAMPLER(sampler_LeafMap);
         float4 _BaseColor, _BaseMap_ST;
-        half _Smoothness, _Metallic, _UndergroundAlpha, _Foliage;
+        half _BroadleafTwigs, _Smoothness, _Metallic, _UndergroundAlpha, _Foliage;
         float4x4 _PartLocal, _PartNormal;
         float3 _ForestCamera;
         float4 _ForestDetailStart; // xyz は移動前の位置、w は高速移動中だけ 1。
-        float _DetailDistance, _TransitionWidth, _MaxDistance;
+        float _DetailDistance, _TransitionWidth, _MaxDistance, _VaryTreeShape;
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
@@ -60,12 +61,28 @@ Shader "CityGenesis/Forest"
                 return o;
             }
             o.clumpPosition = mul(_PartLocal,float4(input.positionOS,1)).xyz;
-            o.positionWS = p.positionScale.xyz + Rotate(o.clumpPosition * p.positionScale.w,p.rotationVisible.x);
-            o.normalWS = normalize(Rotate(mul((float3x3)_PartNormal,input.normalOS),p.rotationVisible.x));
+            // 配置判定で確保した範囲内で若木と成木を混ぜる。接地点を軸に、背丈と枝張りを独立して変える。
+            float3 seed = float3(p.positionScale.xz, p.rotationVisible.x);
+            float youth = pow(FoliageHash(seed), 2.0);
+            float narrow = FoliageHash(seed + 21.4);
+            float3 shape = 1 - _VaryTreeShape * float3(.12 * youth + .23 * narrow * narrow, .42 * youth + .12 * (1 - narrow), .20 * youth + .06 * narrow);
+            // 遠景の主枝ごとの面を樹冠全体になじませる。頂点のずれは木に固定し、影にも同じ輪郭を使う。
+            float3 normal = mul((float3x3)_PartNormal,input.normalOS);
+            o.shade = input.color.r;
+            if (_BroadleafTwigs > .5 && _ForestLod > 0)
+            {
+                float3 core = o.clumpPosition - float3(0,6.1,0);
+                float3 whole = SafeNormalize(core);
+                float3 ripple = float3(FoliageHash(o.clumpPosition), FoliageHash(o.clumpPosition + 9.5), FoliageHash(o.clumpPosition - 5.7)) - .5;
+                o.clumpPosition += .4134 * (ripple - whole * saturate(1 - length(core) * .34));
+                normal = lerp(normalize(normal), whole, .78);
+                o.shade = lerp(input.color.r, .62 + core.y * .107, .78);
+            }
+            o.positionWS = p.positionScale.xyz + Rotate(o.clumpPosition * shape * p.positionScale.w,p.rotationVisible.x);
+            o.normalWS = normalize(Rotate(normal / shape,p.rotationVisible.x));
             o.positionCS = TransformWorldToHClip(o.positionWS);
             o.uv = input.uv * _BaseMap_ST.xy + _BaseMap_ST.zw;
             o.origin = p.positionScale.xyz;
-            o.shade = input.color.r;
             // xy=葉の房の抜き画像のUV、z=板なら1。葉の材質だけが板を持つ。
             o.card = float3(input.uv, (1 - input.color.a) * _Foliage);
             return o;
@@ -74,10 +91,11 @@ Shader "CityGenesis/Forest"
         {
             // 配置だけを独自処理とし、陰影は本編のURP Litと、葉は他の木の Foliage と共通にする。
             half3 leaf = FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            leaf = TwigColor(leaf, _BroadleafTwigs);
             InputData lighting = FoliageInputData(input.positionWS,input.normalWS,input.positionCS);
             half3 albedo = lerp(SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,input.uv).rgb,
-                FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS) * leaf,_Foliage) * _BaseColor.rgb;
-            half3 color = FoliageShade(lighting,albedo,_Smoothness,_Metallic,input.shade,input.clumpPosition,input.origin,_Foliage,1);
+                FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS,_BroadleafTwigs) * leaf,_Foliage) * _BaseColor.rgb;
+            half3 color = FoliageShade(lighting,albedo,_Smoothness,_Metallic,input.shade,input.clumpPosition,input.origin,_Foliage,1,_BroadleafTwigs,input.card.z);
             // Terrain/Litと同じビュー空間距離を使い、正投影でも霧の濃さを揃える。
             float fog = InitializeInputDataFog(float4(input.positionWS,1),0);
             return half4(MixFog(color,fog),_UndergroundAlpha);
