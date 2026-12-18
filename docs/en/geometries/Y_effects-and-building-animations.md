@@ -6,6 +6,16 @@ Everything that moves in Unity (building animations, cars, pedestrians, aircraft
 
 Visual effects take no part in the city's results, so the city develops the same way however many of them are reduced or switched off. To let the game run on weak PCs, effects and detailed rendering can be switched off in the player's graphics settings (`GraphicsConfig`). Rendering features such as shadows, camera motion blur, Close models, detailed models, building animations, building swap cross-fades, cars, pedestrians, and sign text each have their own switch.
 
+The `Graphics` panel saves the quality level in `graphics_settings.json`. The default is Standard. Switching levels preserves individual toggles and distance multipliers. Sunlight intensity and leaf colors are the same at all levels.
+
+| Quality | Base tree detail distance | Daytime window reflections (face width and minimum update interval) | Sun shadow map width |
+| --- | ---: | --- | ---: |
+| Low | 50 m | No capture | 1024 px |
+| Standard | 100 m | 256 px every 1.5 seconds | 2048 px |
+| High | 200 m | 512 px every 0.5 seconds | 4096 px |
+
+The `Far model distance` multiplier scales the tree distance. With `Detailed models` off, trees use Far models and windows omit daytime reflections, curtains and blinds. The active render pipeline sets the upper limit on shadow resolution.
+
 A new effect either follows one of the existing settings or adds one. Operations such as selecting and building must work the same with effects switched off. What the player asked to see (the car being ridden, the citizen being followed) is drawn even when its setting is off.
 
 ## Building animations

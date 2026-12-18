@@ -993,6 +993,7 @@ public class PropManager : BaseApiDataManager
         bool changed = false;
         // XZ distance to the patch rectangle bounds actual point distances below; hide all points without individual checks beyond the entry threshold.
         bool beyond = ChunkDistance(chunk, cameraPosition) >= DrawLodConfig.PropHiddenEnterDistance;
+        float treeDetail = ForestRenderer.DetailDistance;
         int hiddenCount = 0;
         // Retain the starting array so budget truncation or near-scatter replacement midway cannot write LOD to different points.
         var points = chunk.points;
@@ -1015,6 +1016,9 @@ public class PropManager : BaseApiDataManager
                         ? p.lod
                         : DrawLodEvaluator.EvaluateBySize(radius, distance, projection, p.lod, true, cam.orthographic);
                     lod = DrawLodEvaluator.LimitDetail(desired);
+                    // 個別配置とCPU散布の木も群生林と同じ距離で樹冠に切り替える。境界では往復によるちらつきを避ける。
+                    if (model.distant.Count > 0 && distance > treeDetail * (p.lod >= DrawLod.Normal ? 1.05f : .95f))
+                        lod = DrawLod.Far;
                     // Retain instance counts within residency; replace props below 1% of screen height with square pyramids.
                     // Use 1.2% for returning to prevent boundary oscillation from flickering models.
                     distant = lod == DrawLod.Far && model.distant.Count > 0

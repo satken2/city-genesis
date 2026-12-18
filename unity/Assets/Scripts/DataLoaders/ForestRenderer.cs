@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 /// <summary>Generate area-placed props on the GPU. Retain only areas and patches on the CPU.</summary>
 public sealed class ForestRenderer : IDisposable
 {
-    public static float DetailDistance => GraphicsConfig.DetailModels ? 200f * GraphicsConfig.FarDistanceScale : 0f;
+    public static float DetailDistance => GraphicsConfig.DetailModels ? GraphicsConfig.TreeDetailDistance * GraphicsConfig.FarDistanceScale : 0f;
     public const float TransitionWidth = 30f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
@@ -348,7 +348,7 @@ public sealed class ForestRenderer : IDisposable
         properties.SetVector("_ForestDetailStart", new Vector4(start.x, start.y, start.z, LodCamera.Fast ? 1f : 0f));
         float distance = DetailDistance;
         // 遠景だけを送るときはシェーダー側にも近景へ振り分ける帯を残さない。
-        float transition = distance > 0f ? TransitionWidth : 0f;
+        float transition = Mathf.Min(TransitionWidth, distance);
         properties.SetFloat("_DetailDistance", distance);
         properties.SetFloat("_TransitionWidth", transition);
         properties.SetFloat("_MaxDistance", DrawLodConfig.PropHiddenEnterDistance);

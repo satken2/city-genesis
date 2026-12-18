@@ -5,17 +5,30 @@ using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
+public enum GraphicsQuality { Low, Standard, High }
+
 /// <summary>
-/// Player graphics settings: on/off switches for costly rendering features and visual effects, and multipliers on render distances.
-/// Everything here changes only what is drawn. The city's results come from the core, so no combination of these values changes them.
-/// Defaults keep full quality and the standard distances.
-/// GraphicsSettingsPanel writes these values and saves them to graphics_settings.json in the user directory; AppRoot loads them at startup.
-/// Values without an Apply method are read where they apply.
+/// 描画だけに使う設定。GraphicsSettingsPanel で変更した値を graphics_settings.json に保存し、起動時に AppRoot で読み込む。
+/// 画質を切り替えても各機能のスイッチと距離倍率は保持する。
 /// </summary>
 public static class GraphicsConfig
 {
+    public static GraphicsQuality Quality = GraphicsQuality.Standard;
+
+    // 木の詳細距離(m)、太陽の影の解像度(px)、窓の反射の解像度(px)・更新間隔(秒)・複数フレームへの分散。
+    private static (float trees, int shadows, (int resolution, float interval, bool spreadFaces) windows) Profile => Quality switch
+    {
+        GraphicsQuality.Low => (50f, 1024, default),
+        GraphicsQuality.Standard => (100f, 2048, (256, 1.5f, true)),
+        GraphicsQuality.High => (200f, 4096, (512, 0.5f, false)),
+        _ => throw new ArgumentOutOfRangeException(nameof(Quality)),
+    };
+
+    public static float TreeDetailDistance => Profile.trees;
+    public static (int resolution, float interval, bool spreadFaces) WindowReflections => DetailModels ? Profile.windows : default;
+
     public static bool SunShadows = true;       // Sun shadow maps: four cascades drawing every shadow caster.
-    public static bool SoftShadows = true;      // 7x7 filtering of sun shadow edges.
+    public static bool SoftShadows = true;      // 太陽の影の輪郭をぼかす。
     public static bool PropShadows = true;      // Tree and prop shadows within the shadow distance.
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
     public static bool Smaa = true;             // Post-processing SMAA on the scene camera. Takes effect through ApplyAntiAliasing.
@@ -40,6 +53,7 @@ public static class GraphicsConfig
 
     private static readonly Dictionary<ScriptableRendererFeature, bool> originalAmbientOcclusion = new Dictionary<ScriptableRendererFeature, bool>();
     private static readonly Dictionary<UniversalRenderPipelineAsset, int> originalMsaa = new Dictionary<UniversalRenderPipelineAsset, int>();
+    private static readonly Dictionary<UniversalRenderPipelineAsset, int> originalShadowResolution = new Dictionary<UniversalRenderPipelineAsset, int>();
     private static float? originalLodBias;
 
     /// <summary>
@@ -47,6 +61,7 @@ public static class GraphicsConfig
     /// </summary>
     private sealed class Snapshot
     {
+        public GraphicsQuality Quality = GraphicsConfig.Quality;
         public bool SunShadows = GraphicsConfig.SunShadows;
         public bool SoftShadows = GraphicsConfig.SoftShadows;
         public bool PropShadows = GraphicsConfig.PropShadows;
@@ -77,6 +92,7 @@ public static class GraphicsConfig
         {
             var saved = JsonConvert.DeserializeObject<Snapshot>(File.ReadAllText(path));
             if (saved == null) return;
+            Quality = Enum.IsDefined(typeof(GraphicsQuality), saved.Quality) ? saved.Quality : GraphicsQuality.Standard;
             SunShadows = saved.SunShadows;
             SoftShadows = saved.SoftShadows;
             PropShadows = saved.PropShadows;
@@ -113,6 +129,27 @@ public static class GraphicsConfig
         {
             Debug.LogWarning($"GraphicsConfig: {path} に保存できません: {e.Message}");
         }
+    }
+
+    // パイプラインごとの上限を守り、エディターの再生終了時にアセットの値を戻す。
+    public static void ApplyQuality()
+    {
+        var asset = UniversalRenderPipeline.asset;
+        if (asset != null)
+        {
+            if (originalShadowResolution.Count == 0) Application.quitting += RestoreShadowResolution;
+            if (!originalShadowResolution.ContainsKey(asset)) originalShadowResolution.Add(asset, asset.mainLightShadowmapResolution);
+            asset.mainLightShadowmapResolution = Mathf.Min(originalShadowResolution[asset], Profile.shadows);
+        }
+        ApplyDistances();
+    }
+
+    private static void RestoreShadowResolution()
+    {
+        Application.quitting -= RestoreShadowResolution;
+        foreach (var pair in originalShadowResolution)
+            if (pair.Key != null) pair.Key.mainLightShadowmapResolution = pair.Value;
+        originalShadowResolution.Clear();
     }
 
     /// <summary>

@@ -156,20 +156,6 @@ public sealed class WeatherController : MonoBehaviour
         reflection.resolution = 64;
         reflection.size = Vector3.one * 1000000f;
         reflection.importance = 0;    // Give scene-placed local reflection probes priority.
-        // 水面や一般の材質は空を参照し、街並みは窓だけが明示的に読む。
-        var glassObject = new GameObject("Window reflections");
-        glassObject.transform.SetParent(transform, false);
-        glassProbe = glassObject.AddComponent<ReflectionProbe>();
-        glassProbe.mode = ReflectionProbeMode.Realtime;
-        glassProbe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
-        glassProbe.timeSlicingMode = ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
-        glassProbe.clearFlags = ReflectionProbeClearFlags.Skybox;
-        glassProbe.cullingMask = LayerMask.GetMask("Default", "Ground", "Water");
-        glassProbe.size = Vector3.zero;
-        glassProbe.nearClipPlane = 1f;
-        glassProbe.farClipPlane = 1200f;
-        glassProbe.resolution = 512;
-        glassProbe.hdr = true;
         precipitation = gameObject.AddComponent<WeatherPrecipitation>();
         cloudSeed = NewSeed();
         StartWeather(WeatherChain.Sample(random, weights));
@@ -574,18 +560,46 @@ public sealed class WeatherController : MonoBehaviour
         precipitation.SetLevels(look.Rain, look.Snow, Mathf.Lerp(1f, 0.42f, darkness));
     }
 
+    private void CreateWindowProbe(int resolution, bool spreadFaces)
+    {
+        // 水面や一般の材質は空を参照し、街並みは窓だけが明示的に読む。
+        var glassObject = new GameObject("Window reflections");
+        glassObject.transform.SetParent(transform, false);
+        glassProbe = glassObject.AddComponent<ReflectionProbe>();
+        glassProbe.mode = ReflectionProbeMode.Realtime;
+        glassProbe.refreshMode = ReflectionProbeRefreshMode.ViaScripting;
+        glassProbe.clearFlags = ReflectionProbeClearFlags.Skybox;
+        glassProbe.cullingMask = LayerMask.GetMask("Default", "Ground", "Water");
+        glassProbe.size = Vector3.zero;
+        glassProbe.nearClipPlane = 1f;
+        glassProbe.farClipPlane = 1200f;
+        glassProbe.hdr = true;
+        glassProbe.resolution = resolution;
+        glassProbe.timeSlicingMode = spreadFaces ? ReflectionProbeTimeSlicingMode.IndividualFaces : ReflectionProbeTimeSlicingMode.AllFacesAtOnce;
+    }
+
+    private void ReleaseWindowProbe()
+    {
+        Shader.SetGlobalVector(GlassLightId, Vector4.zero);
+        Shader.SetGlobalTexture(GlassCityId, null);
+        if (glassProbe != null) Destroy(glassProbe.gameObject);
+        glassProbe = null;
+        glassRender = -1;
+        glassReady = false;
+        glassUpdateAt = 0f;
+    }
+
     private void UpdateWindowReflections(float daylight, Color skyLight, Color bounce)
     {
         var camera = Camera.main;
-        if (daylight <= 0f || aerialLook || InteriorMode.IsActive || camera == null || (state != null && !state.IsWorldVisible)
-            || !GraphicsConfig.DetailModels || !QualitySettings.realtimeReflectionProbes)
-        {
-            Shader.SetGlobalVector(GlassLightId, Vector4.zero);
-            Shader.SetGlobalTexture(GlassCityId, null);
-            glassReady = false;
-            glassUpdateAt = 0f;
-            return;
-        }
+        var settings = GraphicsConfig.WindowReflections;
+        bool visible = daylight > 0f && !aerialLook && !InteriorMode.IsActive && camera != null
+            && (state == null || state.IsWorldVisible) && QualitySettings.realtimeReflectionProbes;
+        int resolution = visible ? settings.resolution : 0;
+        // Unity は撮影済みのプローブの解像度を変えても元の描画先を再利用する。サイズの切り替え時に作り直す。
+        if (glassProbe != null && glassProbe.resolution != resolution) ReleaseWindowProbe();
+        if (resolution == 0) return;
+        if (glassProbe == null) CreateWindowProbe(resolution, settings.spreadFaces);
         if (glassRender >= 0 && glassProbe.IsFinishedRendering(glassRender))
         {
             Shader.SetGlobalTexture(GlassCityId, glassProbe.texture);
@@ -595,11 +609,11 @@ public sealed class WeatherController : MonoBehaviour
         // 直射の届かない窓でもカーテンには外の光が回り込む。初回の撮影中は元の窓材を見せる。
         Color room = (skyLight + bounce) * 0.5f;
         Shader.SetGlobalVector(GlassLightId, new Vector4(room.r, room.g, room.b, glassReady ? daylight : 0f));
-        // 視点近くの一組を街全体で共有する。六面は同じ瞬間に撮り、反射のぼかしが済むまで次の撮影を待つ。
+        // 街全体で一組を共有する。標準では六面の撮影を別フレームに分散し、高品質では同じ瞬間の街を映す。
         if (glassRender >= 0 || Time.unscaledTime < glassUpdateAt) return;
         glassProbe.transform.position = camera.transform.position;
         glassRender = glassProbe.RenderProbe();
-        glassUpdateAt = Time.unscaledTime + 0.5f;
+        glassUpdateAt = Time.unscaledTime + settings.interval;
     }
 
     /// <summary>Sky reflections and cloud shadows are expensive to rebuild, so update only after sufficient change and at fixed intervals.</summary>
@@ -718,12 +732,7 @@ public sealed class WeatherController : MonoBehaviour
         if (original != null) original.Restore(sun, sunData);
         NightLights.SetLevel(0f);
         if (reflection != null) reflection.enabled = false;
-        if (glassProbe != null) glassProbe.enabled = false;
-        glassRender = -1;
-        glassReady = false;
-        glassUpdateAt = 0f;
-        Shader.SetGlobalTexture(GlassCityId, null);
-        Shader.SetGlobalVector(GlassLightId, Vector4.zero);
+        ReleaseWindowProbe();
         if (precipitation != null) precipitation.enabled = false;
     }
 
@@ -739,7 +748,6 @@ public sealed class WeatherController : MonoBehaviour
         sunData.lightCookieSize = new Vector2(2600, 2600);
         sun.cookie = cookie;
         reflection.enabled = true;
-        glassProbe.enabled = true;
         if (precipitation != null) precipitation.enabled = true;
         ApplyEnvironment();
         RefreshSky(true);
@@ -752,7 +760,6 @@ public sealed class WeatherController : MonoBehaviour
         if (sky != null) Destroy(sky);
         if (cookie != null) Destroy(cookie);
         if (reflection != null) Destroy(reflection.gameObject);
-        if (glassProbe != null) Destroy(glassProbe.gameObject);
         if (precipitation != null) Destroy(precipitation);
     }
 

@@ -12,7 +12,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Button))]
 public class GraphicsSettingsPanel : MonoBehaviour
 {
-    private const float Width = 210f;
+    private const float Width = 238f;
     private const float Padding = 8f;
     private const float RowHeight = 24f;
     private const float BoxSize = 16f;
@@ -86,11 +86,12 @@ public class GraphicsSettingsPanel : MonoBehaviour
         panel.SetSiblingIndex(buttonRow.GetSiblingIndex() + 1);
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
         panel.anchoredPosition = Vector2.zero;
-        panel.sizeDelta = new Vector2(Width, Padding * 2f + RowHeight * (1 + Toggles.Length + Sliders.Length * 2));
+        panel.sizeDelta = new Vector2(Width, Padding * 2f + RowHeight * (2 + Toggles.Length + Sliders.Length * 2));
         panel.gameObject.AddComponent<Image>().color = new Color(0.1f, 0.1f, 0.1f, 0.85f);
 
         int row = 0;
         NewText("Title", Row(row++), "Graphics", FontStyle.Bold);
+        AddQuality(Row(row++));
         foreach (var item in Toggles)
             AddToggle(Row(row++), item.label, item.get(), item.set);
         foreach (var item in Sliders)
@@ -104,6 +105,42 @@ public class GraphicsSettingsPanel : MonoBehaviour
         row.anchoredPosition = new Vector2(Padding, -Padding - RowHeight * index);
         row.sizeDelta = new Vector2(Width - Padding * 2f, RowHeight);
         return row;
+    }
+
+    private static void AddQuality(RectTransform row)
+    {
+        var levels = (GraphicsQuality[])Enum.GetValues(typeof(GraphicsQuality));
+        var buttons = new Image[levels.Length];
+        void Refresh()
+        {
+            for (int i = 0; i < levels.Length; i++)
+                buttons[i].color = levels[i] == GraphicsConfig.Quality
+                    ? new Color(0.16f, 0.44f, 0.65f) : new Color(1f, 1f, 1f, 0.14f);
+        }
+
+        for (int i = 0; i < levels.Length; i++)
+        {
+            var level = levels[i];
+            var rect = NewRect(level.ToString(), row);
+            rect.anchorMin = new Vector2((float)i / levels.Length, 0f);
+            rect.anchorMax = new Vector2((float)(i + 1) / levels.Length, 1f);
+            rect.offsetMin = new Vector2(1f, 1f);
+            rect.offsetMax = new Vector2(-1f, -1f);
+            buttons[i] = rect.gameObject.AddComponent<Image>();
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = buttons[i];
+            NewText("Label", rect, level.ToString(), FontStyle.Normal).alignment = TextAnchor.MiddleCenter;
+            button.onClick.AddListener(() =>
+            {
+                EventSystem.current?.SetSelectedGameObject(null);
+                if (GraphicsConfig.Quality == level) return;
+                GraphicsConfig.Quality = level;
+                GraphicsConfig.ApplyQuality();
+                GraphicsConfig.Save();
+                Refresh();
+            });
+        }
+        Refresh();
     }
 
     private static void AddToggle(RectTransform row, string label, bool isOn, Action<bool> set)

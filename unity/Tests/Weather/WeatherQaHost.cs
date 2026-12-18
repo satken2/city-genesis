@@ -113,7 +113,8 @@ public static class NightLights
 }
 public static class GraphicsConfig
 {
-    public static bool SunShadows = true, SoftShadows = true, DetailModels = true;
+    public static bool SunShadows = true, SoftShadows = true;
+    public static (int resolution, float interval, bool spreadFaces) WindowReflections = (256, 1.5f, true);
 }
 public sealed class WeatherQaHost : MonoBehaviour
 {
@@ -669,6 +670,24 @@ public sealed class WeatherQaHost : MonoBehaviour
             Capture(camera, $"{i:00}");
         }
         controller.SelectWeather(Index("clear"), true, true);
+        // 本体の画質設定を順に読み、プローブの設定値だけでなく窓が実際に受け取る画像の大きさを確かめる。
+        var config = runtime.GetType("GraphicsConfig");
+        var quality = config.GetField("Quality");
+        var detail = runtime.GetType("ForestRenderer").GetProperty("DetailDistance");
+        var savedQuality = quality.GetValue(null);
+        bool savedProbes = QualitySettings.realtimeReflectionProbes;
+        QualitySettings.realtimeReflectionProbes = true;
+        foreach (var (level, trees, size) in new[] { ("Standard", 100f, 256), ("High", 200f, 512), ("Low", 50f, 0), ("Standard", 100f, 256) })
+        {
+            quality.SetValue(null, Enum.Parse(quality.FieldType, level));
+            Check((float)detail.GetValue(null) == trees, $"tree detail distance at {level}");
+            GraphicsConfig.WindowReflections = ((int, float, bool))config.GetProperty("WindowReflections").GetValue(null);
+            yield return Until(() => (Shader.GetGlobalTexture("_GlassCity")?.width ?? 0) == size, 10f, $"window reflection at {level}");
+            Check((Shader.GetGlobalVector("_GlassLight").w > 0f) == (size > 0), $"window shading at {level}");
+            Check(Mathf.Approximately(sun.intensity, 2.8f), $"clear midday sunlight at {level}");
+        }
+        quality.SetValue(null, savedQuality);
+        QualitySettings.realtimeReflectionProbes = savedProbes;
         controller.Clock.StartMorning();
         yield return Frames(8);
         Check(sun.intensity > 0f && sun.intensity < WeatherPreset.All[Index("clear")].Intensity, "low morning sun is weaker");
