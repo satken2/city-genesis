@@ -50,7 +50,14 @@ function loadModule(path, sandbox) {
     "../../utils/locale": { resolveIntlLocale: () => "ja-JP" },
     "../../utils/money": { formatExactAmount: (value) => String(value) },
     "../map/CityMapCanvas": { CityMapCanvas },
-    "./developmentMapOverlay": { drawDevelopmentOverlay() {} },
+    "./developmentMapOverlay": {
+      drawDevelopmentOverlay() {},
+      paddedBounds(bounds) {
+        const [x1, z1, x2, z2] = bounds;
+        const pad = Math.max(80, Math.max(x2 - x1, z2 - z1) * 0.2);
+        return { x1: x1 - pad, z1: z1 - pad, x2: x2 + pad, z2: z2 + pad };
+      },
+    },
     "./CityExpansionProposalWindow.css": {},
   };
   const { CityExpansionProposalWindow } = loadModule("../src/components/development/CityExpansionProposalWindow.tsx", {

@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Se bydelens befolkning og udbuddet af parceller, og skift navn, farve og byggebestemmelser. Grænserne ændrer du under »Rediger bydele«.",
     "cityDevelopmentArea": "Mal området med Ctrl+træk, tjek planlagte veje og parceller med »Forhåndsvisning«, og bekræft. Træk for at panorere, scroll for at zoome.",
-    "cityDevelopmentAutoGrowth": "Mal med Ctrl+træk, hvor byen må vokse, tjek hovedveje og karréer, der bygges ud fra vejnettet, med »Forhåndsvisning«, og bekræft. Træk for at panorere, scroll for at zoome.",
+    "cityDevelopmentAutoGrowth": "Angiv udvidelsesstørrelsen, tjek planen med Forhåndsvisning, og bekræft. Du kan valgfrit Ctrl+trække over eksisterende veje for at afgrænse området. Træk for at panorere; rul for at zoome.",
     "cityMap": "Kort over hele byen. Træk for at panorere, scroll for at zoome. Skift lag og varmekort, og søg efter steder, få rutevejledning og sæt nåle i feltet til venstre.",
     "bulldozer": "Klik for at slette tomme parceller, planlagte bygninger, veje og spor samt dekorationsobjekter i terrænet. Objekter, der er spredt over et område, fjernes samlet efter bekræftelse. Tryk på knappen igen for at stoppe.",
     "bulldozerInstant": "Klik for at slette bygninger, veje, tomme parceller og dekorationsobjekter med det samme, uden bekræftelse og uden fortryd. Bygninger forsvinder med lejere og borgere. Rådhus, grænseposter og kollektive trafikstrækninger er beskyttet.",

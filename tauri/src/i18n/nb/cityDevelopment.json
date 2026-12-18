@@ -28,22 +28,18 @@
       "areaFill": "Områdeutvikling"
     },
     "autoGrowth": {
-      "style": "Gatemønster",
-      "styles": {
-        "blocks": "Bykvartaler",
-        "ribbon": "Veistripe",
-        "sprawl_1": "Spredning 1",
-        "sprawl_2": "Spredning 2",
-        "sprawl_3": "Spredning 3"
-      },
-      "arterialVariant": "Hovedvei",
-      "laneVariant": "Lokalgate",
-      "variantAuto": "Automatisk (som omgivelser)",
       "blocks": "Utvidelsesmengde",
       "blocksUnit": "kvartaler",
+      "scopeCity": "Ingen område malt: velger automatisk utvidelsessted i hele byen (Ctrl+dra for å begrense området).",
+      "scopeArea": "Velger automatisk utvidelsessted innenfor det malte området (klikk Tøm for hele byen).",
       "noCandidate": "Fant ingen egnet plass å utvide i det malte området.",
+      "noCandidateCity": "Fant ikke noe egnet sted å utvide i byen.",
       "previewed": "Kan utvide med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, ca. {{cost}}, {{rejected}} avvist)",
-      "created": "Utvidet med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, {{rejected}} avvist)"
+      "created": "Utvidet med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, {{rejected}} avvist)",
+      "reliefPreviewed": "Forlenger {{roads}} hovedvei for å åpne ny plass (ca. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Forlenger {{roads}} hovedvei for å åpne ny plass (grunnerverv: {{acquisitions}} tomter, ca. {{cost}})",
+      "reliefCreated": "Planla {{roads}} hovedvei for å åpne ny plass",
+      "reliefCreatedWithAcquisitions": "Planla {{roads}} hovedvei for å åpne ny plass (grunnerverv: {{acquisitions}} tomter)"
     },
     "proposal": {
       "message": "Det er lite byggbar plass igjen. Vil du utvide byen med planen nedenfor?",

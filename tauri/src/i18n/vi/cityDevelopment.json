@@ -28,22 +28,18 @@
       "areaFill": "Phát triển vùng"
     },
     "autoGrowth": {
-      "style": "Kiểu đường nội bộ",
-      "styles": {
-        "blocks": "Khối phố",
-        "ribbon": "Dải ven đường",
-        "sprawl_1": "Lan tỏa 1",
-        "sprawl_2": "Lan tỏa 2",
-        "sprawl_3": "Lan tỏa 3"
-      },
-      "arterialVariant": "Đường trục chính",
-      "laneVariant": "Đường nhánh",
-      "variantAuto": "Tự động (theo xung quanh)",
       "blocks": "Quy mô mở rộng",
       "blocksUnit": "khối",
+      "scopeCity": "Chưa tô vùng: tự động chọn vị trí mở rộng trên toàn thành phố (Ctrl+kéo để giới hạn vùng).",
+      "scopeArea": "Tự động chọn vị trí mở rộng trong vùng đã tô (nhấn Xóa để quay lại toàn thành phố).",
       "noCandidate": "Không tìm thấy vị trí phù hợp để mở rộng trong vùng đã tô.",
+      "noCandidateCity": "Không tìm thấy vị trí phù hợp để mở rộng trong thành phố.",
       "previewed": "Có thể mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, ước tính {{cost}}, bỏ qua {{rejected}})",
-      "created": "Đã mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, bỏ qua {{rejected}})"
+      "created": "Đã mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, bỏ qua {{rejected}})",
+      "reliefPreviewed": "Sẽ kéo dài {{roads}} đường trục chính để mở không gian mới (ước tính {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Sẽ kéo dài {{roads}} đường trục chính để mở không gian mới (thu hồi đất: {{acquisitions}} lô, ước tính {{cost}})",
+      "reliefCreated": "Đã lập kế hoạch {{roads}} đường trục chính để mở không gian mới",
+      "reliefCreatedWithAcquisitions": "Đã lập kế hoạch {{roads}} đường trục chính để mở không gian mới (thu hồi đất: {{acquisitions}} lô)"
     },
     "proposal": {
       "message": "Quỹ đất có thể xây dựng đang cạn dần. Bạn có muốn mở rộng thành phố theo kế hoạch dưới đây không?",

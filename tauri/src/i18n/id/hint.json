@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Periksa populasi distrik serta penawaran dan permintaan kavling, lalu ubah nama, warna, dan peraturan bangunannya. Area distrik diubah di Edit distrik.",
     "cityDevelopmentArea": "Ctrl+seret untuk mewarnai area pengembangan, periksa rencana jalan dan kavling di Pratinjau, lalu konfirmasi. Seret untuk menggeser peta, gulir untuk zoom.",
-    "cityDevelopmentAutoGrowth": "Ctrl+seret untuk mewarnai area tempat kota boleh tumbuh, periksa jalan utama dan blok yang diperluas dari jaringan jalan di Pratinjau, lalu konfirmasi. Seret untuk menggeser peta, gulir untuk zoom.",
+    "cityDevelopmentAutoGrowth": "Atur ukuran perluasan, periksa rencana dengan Pratinjau, lalu konfirmasi. Opsional: Ctrl+seret di atas jalan yang ada untuk membatasi area perluasan. Seret untuk menggeser peta; gulir untuk memperbesar/memperkecil.",
     "cityMap": "Peta seluruh kota. Seret untuk menggeser peta, gulir untuk zoom. Ganti lapisan dan peta panas, dan gunakan panel samping untuk mencari tempat, melihat rute, dan memasang pin.",
     "bulldozer": "Klik untuk menghapus lahan kosong, bangunan dan jalan yang direncanakan, rel, dan objek dekoratif medan. Objek yang ditempatkan per area dihapus bersama areanya setelah konfirmasi. Tekan tombol lagi untuk berhenti.",
     "bulldozerInstant": "Klik untuk menghapus permanen bangunan, jalan, lahan kosong, dan objek dekoratif medan tanpa konfirmasi. Bangunan hilang beserta penyewa dan warganya, dan tidak dapat dikembalikan. Balai kota, pos pemeriksaan perbatasan, dan segmen transportasi umum tidak bisa dihapus.",

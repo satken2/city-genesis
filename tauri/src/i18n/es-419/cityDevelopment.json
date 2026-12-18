@@ -28,22 +28,18 @@
       "areaFill": "Desarrollo de área"
     },
     "autoGrowth": {
-      "style": "Diseño de calles",
-      "styles": {
-        "blocks": "Manzanas urbanas",
-        "ribbon": "Franja vial",
-        "sprawl_1": "Expansión 1",
-        "sprawl_2": "Expansión 2",
-        "sprawl_3": "Expansión 3"
-      },
-      "arterialVariant": "Vía arterial",
-      "laneVariant": "Calle local",
-      "variantAuto": "Automático (según entorno)",
       "blocks": "Cantidad de expansión",
       "blocksUnit": "manzanas",
+      "scopeCity": "Sin área pintada: elige automáticamente dónde expandir en toda la ciudad (Ctrl+arrastrar para limitar el área).",
+      "scopeArea": "Elige automáticamente dónde expandir dentro del área pintada (pulsa Limpiar para buscar en toda la ciudad).",
       "noCandidate": "No se encontró un lugar adecuado para expandir dentro del área pintada.",
+      "noCandidateCity": "No se encontró un lugar adecuado para expandir en la ciudad.",
       "previewed": "Se pueden expandir {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, est. {{cost}}, {{rejected}} rechazados)",
-      "created": "Se expandieron {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, {{rejected}} rechazados)"
+      "created": "Se expandieron {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, {{rejected}} rechazados)",
+      "reliefPreviewed": "Se extenderá {{roads}} vía arterial para abrir nuevo espacio (est. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Se extenderá {{roads}} vía arterial para abrir nuevo espacio (adquisición de terrenos: {{acquisitions}} parcelas, est. {{cost}})",
+      "reliefCreated": "Se planificó {{roads}} vía arterial para abrir nuevo espacio",
+      "reliefCreatedWithAcquisitions": "Se planificó {{roads}} vía arterial para abrir nuevo espacio (adquisición de terrenos: {{acquisitions}} parcelas)"
     },
     "proposal": {
       "message": "Queda poco espacio edificable. ¿Deseas expandir la ciudad con el siguiente plan?",

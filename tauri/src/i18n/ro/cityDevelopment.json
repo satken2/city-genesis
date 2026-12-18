@@ -28,22 +28,18 @@
       "areaFill": "Dezvoltare zonă"
     },
     "autoGrowth": {
-      "style": "Stilul străzilor",
-      "styles": {
-        "blocks": "Cvadrate urbane",
-        "ribbon": "Fâșie rutieră",
-        "sprawl_1": "Extindere 1",
-        "sprawl_2": "Extindere 2",
-        "sprawl_3": "Extindere 3"
-      },
-      "arterialVariant": "Arteră principală",
-      "laneVariant": "Stradă locală",
-      "variantAuto": "Automat (ca în jur)",
       "blocks": "Volum de extindere",
       "blocksUnit": "cvartale",
+      "scopeCity": "Nicio zonă marcată: alege automat unde să extindă în întregul oraș (Ctrl+tragere pentru a limita zona).",
+      "scopeArea": "Alege automat unde să extindă în zona marcată (apăsați Șterge pentru întregul oraș).",
       "noCandidate": "Nu s-a găsit niciun loc potrivit pentru extindere în zona marcată.",
+      "noCandidateCity": "Nu a fost găsit niciun loc potrivit pentru extindere în oraș.",
       "previewed": "Se pot extinde {{blocks}} cvartale ({{roads}} segmente, {{parcels}} parcele, est. {{cost}}, {{rejected}} respinse)",
-      "created": "S-au extins {{blocks}} cvartale ({{roads}} segmente, {{parcels}} parcele, {{rejected}} respinse)"
+      "created": "S-au extins {{blocks}} cvartale ({{roads}} segmente, {{parcels}} parcele, {{rejected}} respinse)",
+      "reliefPreviewed": "Va prelungi {{roads}} arteră principală pentru a deschide spațiu nou (est. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Va prelungi {{roads}} arteră principală pentru a deschide spațiu nou (expropriere: {{acquisitions}} parcele, est. {{cost}})",
+      "reliefCreated": "A fost planificată {{roads}} arteră principală pentru a deschide spațiu nou",
+      "reliefCreatedWithAcquisitions": "A fost planificată {{roads}} arteră principală pentru a deschide spațiu nou (expropriere: {{acquisitions}} parcele)"
     },
     "proposal": {
       "message": "Spațiul construibil este pe terminate. Doriți să extindeți orașul după planul de mai jos?",

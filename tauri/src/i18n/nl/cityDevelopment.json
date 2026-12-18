@@ -28,22 +28,18 @@
       "areaFill": "Gebiedsontwikkeling"
     },
     "autoGrowth": {
-      "style": "Stratenpatroon",
-      "styles": {
-        "blocks": "Stadsblokken",
-        "ribbon": "Lintbebouwing",
-        "sprawl_1": "Uitwaaierend 1",
-        "sprawl_2": "Uitwaaierend 2",
-        "sprawl_3": "Uitwaaierend 3"
-      },
-      "arterialVariant": "Hoofdweg",
-      "laneVariant": "Lokale straat",
-      "variantAuto": "Automatisch (zoals omgeving)",
       "blocks": "Uitbreidingsomvang",
       "blocksUnit": "blokken",
+      "scopeCity": "Geen gebied geschilderd: kiest automatisch een uitbreidingslocatie in de hele stad (Ctrl+slepen om te beperken).",
+      "scopeArea": "Kiest automatisch een uitbreidingslocatie binnen het geschilderde gebied (klik op Wissen voor de hele stad).",
       "noCandidate": "Geen geschikte plek gevonden om uit te breiden binnen het gemarkeerde gebied.",
+      "noCandidateCity": "Er is geen geschikte plek om uit te breiden gevonden in de stad.",
       "previewed": "Kan uitbreiden met {{blocks}} blokken ({{roads}} wegdelen, {{parcels}} kavels, ca. {{cost}}, {{rejected}} afgewezen)",
-      "created": "Uitgebreid met {{blocks}} blokken ({{roads}} wegdelen, {{parcels}} kavels, {{rejected}} afgewezen)"
+      "created": "Uitgebreid met {{blocks}} blokken ({{roads}} wegdelen, {{parcels}} kavels, {{rejected}} afgewezen)",
+      "reliefPreviewed": "Verlengt {{roads}} hoofdweg om nieuwe ruimte te openen (geschat {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Verlengt {{roads}} hoofdweg om nieuwe ruimte te openen (grondverwerving: {{acquisitions}} percelen, geschat {{cost}})",
+      "reliefCreated": "{{roads}} hoofdweg gepland om nieuwe ruimte te openen",
+      "reliefCreatedWithAcquisitions": "{{roads}} hoofdweg gepland om nieuwe ruimte te openen (grondverwerving: {{acquisitions}} percelen)"
     },
     "proposal": {
       "message": "Er is weinig bouwruimte over. Wilt u de stad uitbreiden volgens het onderstaande plan?",

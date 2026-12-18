@@ -13,7 +13,7 @@ import { buildablePathMaster, buildCategoryVariants, type PathVariantOption } fr
 import { useHintbarText } from "../../utils/hintbar";
 import { IPC_EVENT_CAMERA_STATE, sendCameraQueryState, sendSessionReload } from "../../utils/ipc";
 import { FlatTabs, type FlatTab } from "../common/FlatTabs";
-import { CityMapCanvas, type CityMapCanvasHandle } from "../map/CityMapCanvas";
+import { CityMapCanvas, type CityMapBounds, type CityMapCanvasHandle } from "../map/CityMapCanvas";
 import { useBrushStrokes } from "./developmentMapOverlay";
 import { useAutoGrowthWorkflow } from "./useAutoGrowthWorkflow";
 import { DEVELOPMENT_PATTERNS, useDevelopmentBrush, type DevelopmentPattern } from "./useDevelopmentBrush";
@@ -41,6 +41,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const mapRef = useRef<CityMapCanvasHandle>(null);
+  const fittedRef = useRef(false);
   const [activeTab, setActiveTab] = useState<DevelopmentTab>("auto_growth");
   const [pattern, setPattern] = useState<DevelopmentPattern>("planned_city_1");
   const [overlayVersion, setOverlayVersion] = useState(0);
@@ -72,15 +73,20 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     mapRef.current?.reload();
   }, []);
 
+  const fitBounds = useCallback((bounds: CityMapBounds) => {
+    fittedRef.current = true;
+    mapRef.current?.fitBounds(bounds);
+  }, []);
+
   const clearMessagesRef = useRef<() => void>(() => {});
   const brush = useBrushStrokes(isBusy, () => clearMessagesRef.current());
 
   const autoGrowth = useAutoGrowthWorkflow({
     apiBaseUrl,
-    choices,
     strokes: brush.strokes,
     clearArea: brush.clearArea,
     reload,
+    fitBounds,
   });
 
   const areaFill = useDevelopmentBrush(pattern, {
@@ -123,11 +129,10 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   useEffect(() => {
     let disposed = false;
-    let fitted = false;
     const subscription = listen<{ position?: number[] }>(IPC_EVENT_CAMERA_STATE, ({ payload }) => {
       const pos = payload?.position;
-      if (disposed || fitted || !pos || pos.length < 3) return;
-      fitted = true;
+      if (disposed || fittedRef.current || !pos || pos.length < 3) return;
+      fittedRef.current = true;
       mapRef.current?.fitBounds({
         x1: pos[0] - CAMERA_HALF_EXTENT_M,
         z1: pos[2] - CAMERA_HALF_EXTENT_M,

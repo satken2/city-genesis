@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Veja a população do bairro e a oferta de lotes, e mude o nome, a cor e os regulamentos de construção. A área do bairro altera-se em «Editar bairros».",
     "cityDevelopmentArea": "Com Ctrl+arrastar, pinte a área a urbanizar, veja as estradas e lotes previstos em «Pré-visualizar» e confirme. Arraste para deslocar; roda para zoom.",
-    "cityDevelopmentAutoGrowth": "Com Ctrl+arrastar, pinte onde a cidade pode crescer, veja em «Pré-visualizar» as vias arteriais e quarteirões que prolongam a rede atual e confirme. Arraste para deslocar; roda para zoom.",
+    "cityDevelopmentAutoGrowth": "Defina a dimensão da expansão, verifique o plano com Pré-visualizar e confirme. Opcionalmente, use Ctrl+arrastar sobre vias existentes para limitar a área. Arraste para mover o mapa; use a roda para fazer zoom.",
     "cityMap": "Mapa de toda a cidade. Arraste para deslocar; roda para zoom. Mude camadas e mapas de calor e, no painel da esquerda, procure locais, veja como chegar e coloque pinos.",
     "bulldozer": "Clique para eliminar lotes vazios, edifícios, estradas e vias férreas planeados e elementos decorativos do terreno. Os colocados por área saem com a área toda, após confirmação. Prima o botão de novo para terminar.",
     "bulldozerInstant": "Clique para eliminar, sem confirmação nem volta atrás, edifícios, estradas, lotes vazios e elementos decorativos do terreno; os edifícios levam ocupantes e cidadãos. Câmara Municipal, postos fronteiriços e troços de transportes públicos ficam protegidos.",

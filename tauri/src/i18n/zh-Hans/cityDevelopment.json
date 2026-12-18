@@ -28,22 +28,18 @@
       "areaFill": "区域开发"
     },
     "autoGrowth": {
-      "style": "街巷样式",
-      "styles": {
-        "blocks": "街区型",
-        "ribbon": "沿路单排型",
-        "sprawl_1": "蔓延风格1",
-        "sprawl_2": "蔓延风格2",
-        "sprawl_3": "蔓延风格3"
-      },
-      "arterialVariant": "主干道",
-      "laneVariant": "支路",
-      "variantAuto": "自动（匹配周边）",
       "blocks": "扩展规模",
       "blocksUnit": "个街区",
+      "scopeCity": "未指定区域：自动从整座城市选择扩展位置（按住 Ctrl+拖动可限定范围）。",
+      "scopeArea": "自动从指定区域内选择扩展位置（点击“清除”恢复为整座城市）。",
       "noCandidate": "指定区域内未找到适合扩展的位置",
+      "noCandidateCity": "城市内未找到适合扩展的位置。",
       "previewed": "可扩展 {{blocks}} 个街区（道路 {{roads}} 段、地块 {{parcels}} 块、预估费用 {{cost}}、忽略 {{rejected}} 段）",
-      "created": "已扩展 {{blocks}} 个街区（道路 {{roads}} 段、地块 {{parcels}} 块、忽略 {{rejected}} 段）"
+      "created": "已扩展 {{blocks}} 个街区（道路 {{roads}} 段、地块 {{parcels}} 块、忽略 {{rejected}} 段）",
+      "reliefPreviewed": "将延伸 {{roads}} 条主干道以打开新空间（预估费用 {{cost}}）",
+      "reliefPreviewedWithAcquisitions": "将延伸 {{roads}} 条主干道以打开新空间（征地 {{acquisitions}} 块地块、预估费用 {{cost}}）",
+      "reliefCreated": "已规划 {{roads}} 条主干道以打开新空间",
+      "reliefCreatedWithAcquisitions": "已规划 {{roads}} 条主干道以打开新空间（征地 {{acquisitions}} 块地块）"
     },
     "proposal": {
       "message": "可供建设的空地已不多。是否按以下方案扩展城市？",

@@ -28,22 +28,18 @@
       "areaFill": "Flächenentwicklung"
     },
     "autoGrowth": {
-      "style": "Straßenmuster",
-      "styles": {
-        "blocks": "Stadtblöcke",
-        "ribbon": "Straßendorf-Band",
-        "sprawl_1": "Zersiedelung 1",
-        "sprawl_2": "Zersiedelung 2",
-        "sprawl_3": "Zersiedelung 3"
-      },
-      "arterialVariant": "Hauptstraße",
-      "laneVariant": "Nebenstraße",
-      "variantAuto": "Automatisch (wie Umgebung)",
       "blocks": "Erweiterungsumfang",
       "blocksUnit": "Blöcke",
+      "scopeCity": "Kein Bereich markiert: wählt den Erweiterungsort automatisch in der gesamten Stadt (Strg+Ziehen zum Eingrenzen).",
+      "scopeArea": "Wählt den Erweiterungsort automatisch im markierten Bereich (mit Leeren wieder gesamte Stadt).",
       "noCandidate": "Im markierten Bereich wurde kein geeigneter Platz zum Erweitern gefunden.",
+      "noCandidateCity": "In der Stadt wurde kein geeigneter Platz zum Erweitern gefunden.",
       "previewed": "Kann um {{blocks}} Blöcke erweitern ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, ca. {{cost}}, {{rejected}} verworfen)",
-      "created": "Um {{blocks}} Blöcke erweitert ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, {{rejected}} verworfen)"
+      "created": "Um {{blocks}} Blöcke erweitert ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, {{rejected}} verworfen)",
+      "reliefPreviewed": "Verlängert {{roads}} Hauptstraße, um neuen Raum zu öffnen (ca. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Verlängert {{roads}} Hauptstraße, um neuen Raum zu öffnen (Grunderwerb: {{acquisitions}} Grundstücke, ca. {{cost}})",
+      "reliefCreated": "{{roads}} Hauptstraße zum Öffnen von neuem Raum geplant",
+      "reliefCreatedWithAcquisitions": "{{roads}} Hauptstraße zum Öffnen von neuem Raum geplant (Grunderwerb: {{acquisitions}} Grundstücke)"
     },
     "proposal": {
       "message": "Bauland wird knapp. Möchten Sie die Stadt mit folgendem Plan erweitern?",

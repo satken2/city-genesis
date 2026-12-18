@@ -28,22 +28,18 @@
       "areaFill": "Pengembangan Area"
     },
     "autoGrowth": {
-      "style": "Pola jalan",
-      "styles": {
-        "blocks": "Blok kota",
-        "ribbon": "Deret tepi jalan",
-        "sprawl_1": "Menyebar 1",
-        "sprawl_2": "Menyebar 2",
-        "sprawl_3": "Menyebar 3"
-      },
-      "arterialVariant": "Jalan utama",
-      "laneVariant": "Jalan lokal",
-      "variantAuto": "Otomatis (ikuti sekitar)",
       "blocks": "Ukuran perluasan",
       "blocksUnit": "blok",
+      "scopeCity": "Tanpa area yang ditandai: memilih lokasi perluasan otomatis di seluruh kota (Ctrl+seret untuk membatasi area).",
+      "scopeArea": "Memilih lokasi perluasan otomatis di dalam area yang ditandai (klik Hapus untuk seluruh kota).",
       "noCandidate": "Tidak ditemukan lokasi yang cocok untuk diperluas di area tersebut.",
+      "noCandidateCity": "Tidak ditemukan lokasi yang cocok untuk diperluas di kota.",
       "previewed": "Dapat memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, perk. {{cost}}, {{rejected}} ditolak)",
-      "created": "Memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, {{rejected}} ditolak)"
+      "created": "Memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, {{rejected}} ditolak)",
+      "reliefPreviewed": "Akan memperpanjang {{roads}} jalan arteri untuk membuka ruang baru (est. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Akan memperpanjang {{roads}} jalan arteri untuk membuka ruang baru (pembebasan lahan: {{acquisitions}} persil, est. {{cost}})",
+      "reliefCreated": "Merencanakan {{roads}} jalan arteri untuk membuka ruang baru",
+      "reliefCreatedWithAcquisitions": "Merencanakan {{roads}} jalan arteri untuk membuka ruang baru (pembebasan lahan: {{acquisitions}} persil)"
     },
     "proposal": {
       "message": "Lahan siap bangun semakin menipis. Ingin memperluas kota dengan rencana di bawah ini?",

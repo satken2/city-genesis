@@ -28,22 +28,18 @@
       "areaFill": "Desenvolvimento de área"
     },
     "autoGrowth": {
-      "style": "Estilo das ruas",
-      "styles": {
-        "blocks": "Quarteirões",
-        "ribbon": "Faixa linear",
-        "sprawl_1": "Expansão 1",
-        "sprawl_2": "Expansão 2",
-        "sprawl_3": "Expansão 3"
-      },
-      "arterialVariant": "Via arterial",
-      "laneVariant": "Rua local",
-      "variantAuto": "Automático (seguir entorno)",
       "blocks": "Tamanho da expansão",
       "blocksUnit": "quarteirões",
+      "scopeCity": "Nenhuma área pintada: escolhe automaticamente onde expandir na cidade inteira (Ctrl+arrastar para limitar a área).",
+      "scopeArea": "Escolhe automaticamente onde expandir dentro da área pintada (clique em Limpar para a cidade inteira).",
       "noCandidate": "Não foi encontrado um local adequado para expandir na área pintada.",
+      "noCandidateCity": "Nenhum local adequado para expansão foi encontrado na cidade.",
       "previewed": "Pode expandir {{blocks}} quarteirões ({{roads}} trechos, {{parcels}} lotes, est. {{cost}}, {{rejected}} rejeitados)",
-      "created": "Expandido em {{blocks}} quarteirões ({{roads}} trechos, {{parcels}} lotes, {{rejected}} rejeitados)"
+      "created": "Expandido em {{blocks}} quarteirões ({{roads}} trechos, {{parcels}} lotes, {{rejected}} rejeitados)",
+      "reliefPreviewed": "Estenderá {{roads}} via arterial para abrir novo espaço (est. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Estenderá {{roads}} via arterial para abrir novo espaço (desapropriação: {{acquisitions}} lotes, est. {{cost}})",
+      "reliefCreated": "Planejada {{roads}} via arterial para abrir novo espaço",
+      "reliefCreatedWithAcquisitions": "Planejada {{roads}} via arterial para abrir novo espaço (desapropriação: {{acquisitions}} lotes)"
     },
     "proposal": {
       "message": "Há pouco espaço livre para construir. Deseja expandir a cidade com o plano abaixo?",

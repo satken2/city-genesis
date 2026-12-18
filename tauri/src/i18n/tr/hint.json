@@ -41,7 +41,7 @@
     },
     "zoneDetail": "Mahallenin nüfusunu ve parsel arz-talebini kontrol edin; adını, rengini ve yapı yönetmeliklerini değiştirin. Sınırlar “Mahalleleri düzenle” ile değiştirilir.",
     "cityDevelopmentArea": "Ctrl+sürükle ile geliştirme alanını boyayın, planlanan yol ve parselleri “Önizleme” ile görüp onaylayın. Sürükleyerek kaydırın, tekerlekle yakınlaştırın.",
-    "cityDevelopmentAutoGrowth": "Ctrl+sürükle ile büyümeye açık alanı boyayın, mevcut yol ağından uzatılan ana yol ve blokları “Önizleme” ile kontrol edip onaylayın. Sürükleyerek kaydırın, tekerlekle yakınlaştırın.",
+    "cityDevelopmentAutoGrowth": "Genişleme miktarını belirleyin, Önizleme ile planı kontrol edip onaylayın. İsteğe bağlı olarak mevcut yolların üzerine Ctrl+sürükleyip alanı sınırlayabilirsiniz. Haritayı kaydırmak için sürükleyin, yakınlaştırmak için kaydırın.",
     "cityMap": "Tüm şehrin haritası. Sürükleyerek kaydırın, tekerlekle yakınlaştırın. Katmanları ve ısı haritalarını değiştirin; soldaki panelden yer arayın, yol tarifi alın ve raptiye koyun.",
     "bulldozer": "Tıkladığınız boş parselleri, planlanan bina, yol ve hatları ve arazi dekor nesnelerini siler. Alana yerleştirilen nesneler onaydan sonra alanla birlikte silinir. Bitirmek için düğmeye yeniden basın.",
     "bulldozerInstant": "Tıkladığınız bina, yol, boş parsel ve arazi dekor nesnelerini onaysız siler. Binalar kiracı ve vatandaşlarıyla birlikte yok olur, geri alınamaz. Belediye binası, sınır kontrol noktaları ve toplu taşıma kesimleri silinemez.",

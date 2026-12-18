@@ -28,22 +28,18 @@
       "areaFill": "Pembangunan Kawasan"
     },
     "autoGrowth": {
-      "style": "Susun atur jalan",
-      "styles": {
-        "blocks": "Blok bandar",
-        "ribbon": "Jalur tepi jalan",
-        "sprawl_1": "Serakan 1",
-        "sprawl_2": "Serakan 2",
-        "sprawl_3": "Serakan 3"
-      },
-      "arterialVariant": "Jalan utama",
-      "laneVariant": "Jalan tempatan",
-      "variantAuto": "Auto (ikut sekitar)",
       "blocks": "Saiz peluasan",
       "blocksUnit": "blok",
+      "scopeCity": "Tiada kawasan diwarnakan: memilih lokasi pengembangan secara automatik di seluruh bandar (Ctrl+seret untuk hadkan kawasan).",
+      "scopeArea": "Memilih lokasi pengembangan secara automatik dalam kawasan yang diwarnakan (klik Kosongkan untuk seluruh bandar).",
       "noCandidate": "Tiada lokasi sesuai ditemui untuk peluasan di kawasan bertanda.",
+      "noCandidateCity": "Tiada lokasi yang sesuai untuk pengembangan ditemui di bandar.",
       "previewed": "Boleh meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, angg. {{cost}}, {{rejected}} ditolak)",
-      "created": "Meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, {{rejected}} ditolak)"
+      "created": "Meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, {{rejected}} ditolak)",
+      "reliefPreviewed": "Akan memanjangkan {{roads}} jalan arteri untuk membuka ruang baharu (angg. {{cost}})",
+      "reliefPreviewedWithAcquisitions": "Akan memanjangkan {{roads}} jalan arteri untuk membuka ruang baharu (pengambilan tanah: {{acquisitions}} lot, angg. {{cost}})",
+      "reliefCreated": "Merancang {{roads}} jalan arteri untuk membuka ruang baharu",
+      "reliefCreatedWithAcquisitions": "Merancang {{roads}} jalan arteri untuk membuka ruang baharu (pengambilan tanah: {{acquisitions}} lot)"
     },
     "proposal": {
       "message": "Ruang untuk membina semakin terhad. Adakah anda ingin meluaskan bandar mengikut pelan di bawah?",
