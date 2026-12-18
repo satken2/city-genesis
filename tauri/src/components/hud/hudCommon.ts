@@ -49,6 +49,8 @@ export type HudIconDef = {
   hiddenWhenReadOnly?: boolean;
   /** Disabled while visiting an interior room (controls that require 3D world editing or transit overlays) */
   disabledInInterior?: boolean;
+  /** Usable during epoch execution. The core rejects edits made in the window until the epoch finishes. */
+  enabledDuringEpoch?: boolean;
 };
 
 /**
@@ -69,8 +71,8 @@ export const MENU_ICONS: HudIconDef[] = [
   { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "city_development", src: "menu_city_development.png", tooltipKey: "taskbar.menuCityDevelopment", windowType: "city_development", hiddenWhenReadOnly: true },
   { id: "construction_projects", src: "menu_construction.png", tooltipKey: "taskbar.menuConstructionProjects", windowType: "construction_projects" },
-  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation" },
-  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics" },
+  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation", enabledDuringEpoch: true },
+  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics", enabledDuringEpoch: true },
 ];
 
 /**

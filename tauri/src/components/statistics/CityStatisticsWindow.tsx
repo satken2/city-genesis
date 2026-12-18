@@ -32,6 +32,7 @@ import { DebugAgentSpawnTab } from "./tabs/DebugAgentSpawnTab";
 import { DebugBuildingSpawnTab } from "./tabs/DebugBuildingSpawnTab";
 import "./CityStatisticsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 
 type TabDef = {
   id: string;
@@ -292,6 +293,10 @@ export function CityStatisticsWindow({ apiBaseUrl, initialTab, initialSubTab }: 
   useHintbarText(t("hint.cityStatistics"));
   // 再表示時は App の open_seq で再マウントされ、渡された通常タブから開き直す。
   const [activeTab, setActiveTab] = useState(() => TABS.find(tab => tab.id === initialTab)?.id ?? TABS[0].id);
+  // The window can be opened during an epoch, when the core serves the previous epoch's values.
+  // Remount the tab content once the epoch finishes so it fetches the new values.
+  const [refreshKey, setRefreshKey] = useState(0);
+  useEpochExecuting(() => setRefreshKey((key) => key + 1));
 
   // Whether developer-only debug tabs are visible.
   // Check the backend's debug_execution (true only in development runs) once on mount.
@@ -339,7 +344,7 @@ export function CityStatisticsWindow({ apiBaseUrl, initialTab, initialSubTab }: 
         ))}
       </nav>
 
-      <div className="stats-window__content">
+      <div className="stats-window__content" key={refreshKey}>
         {["satisfaction", "leisure", "comfort"].includes(activeTab) && <WellbeingTab apiBaseUrl={apiBaseUrl} view={activeTab as "satisfaction" | "leisure" | "comfort"} />}
         {activeTab === "population" && <PopulationTab apiBaseUrl={apiBaseUrl} />}
         {activeTab === "income" && <IncomeTab apiBaseUrl={apiBaseUrl} />}

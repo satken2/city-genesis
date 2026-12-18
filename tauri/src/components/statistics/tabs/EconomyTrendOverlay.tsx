@@ -53,7 +53,7 @@ type MarketPriceProduct = {
 };
 
 /** Complete /api/v1/stats/market_price response. */
-type MarketPriceStats = {
+export type MarketPriceStats = {
   epoch: number;
   epochs: number[];
   products: MarketPriceProduct[];

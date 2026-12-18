@@ -1,36 +1,27 @@
 import { resolveIntlLocale } from "../../../utils/locale";
 import { formatExactAmount } from "../../../utils/money";
-import { describeError } from "../../../utils/errors";
 /**
  * Economy tab component.
  *
  * Content of the statistics window's "Economy" tab.
- * Fetches current city data from GET /api/v1/city and displays average prices, production,
- * consumption, exports, and imports for each unregulated good defined in the product master.
+ * Shows the latest completed epoch of GET /api/v1/stats/market_price (the history the trend overlay also uses):
+ * average prices, production, consumption, exports, and imports for each unregulated good in the product master.
  * Splits the table into retail products and industrial materials; omits goods in neither category
  * (services, infrastructure, transport, etc.). Bars in quantity cells scale with monetary value
  * (quantity × average price), relative to the active tab's maximum amount and colored by column.
  * Displayed values remain quantities. Clicking a row opens that good's economic trends over the tab.
  */
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { buildApiUrl, fetchApi } from "../../../utils/api";
 import { useMasterData } from "../../../contexts/MasterDataContext";
 import { GOODS_MATERIAL, GOODS_RETAIL } from "../../../constants";
 import { FlatTabs } from "../../common/FlatTabs";
-import { EconomyTrendOverlay } from "./EconomyTrendOverlay";
+import { useEpochCachedStats } from "../useEpochCache";
+import { EconomyTrendOverlay, type MarketPriceStats } from "./EconomyTrendOverlay";
 import "./EconomyTab.css";
 
-type CityResponse = {
-  city: {
-    average_prices?: Record<string, number>;
-    total_production?: Record<string, number>;
-    total_consumption?: Record<string, number>;
-    total_exports?: Record<string, any>;
-    total_imports?: Record<string, any>;
-  };
-};
+const latest = (values: number[] | undefined): number => values?.[values.length - 1] ?? 0;
 
 type GoodsTab = "retail" | "material";
 
@@ -43,59 +34,19 @@ export function EconomyTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
-  const [cityData, setCityData] = useState<CityResponse["city"] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<GoodsTab>("retail");
   const [trendProduct, setTrendProduct] = useState<{ id: number; name: string } | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function load() {
-      try {
-        const res = await fetchApi<CityResponse>(
-          buildApiUrl(apiBaseUrl, "/api/v1/city/"),
-          { signal: controller.signal }
-        );
-        setCityData(res.city);
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setError(describeError(err));
-        }
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    load();
-    return () => controller.abort();
-  }, [apiBaseUrl]);
+  const { data, loading, error } = useEpochCachedStats<MarketPriceStats>(apiBaseUrl, "/api/v1/stats/market_price");
 
   if (loading) {
     return <div className="econ-tab__loading">{t("common.loading")}</div>;
   }
 
-  if (error || !cityData || !masterData) {
+  if (error || !data || !masterData) {
     return <div className="econ-tab__error">{t("common.fetchError")}: {error || "No data"}</div>;
   }
 
-  // Generic value accessor.
-  const getAmount = (obj: any, id: number): number => {
-    if (!obj) return 0;
-    const val = obj[id] !== undefined ? obj[id] : obj[String(id)];
-    if (val === undefined || val === null) return 0;
-    if (typeof val === "object" && "amount" in val) {
-      return Number(val.amount);
-    }
-    return Number(val);
-  };
-
-  const getPrice = (obj: any, id: number): number => {
-    if (!obj) return 0;
-    const val = obj[id] !== undefined ? obj[id] : obj[String(id)];
-    return val !== undefined && val !== null ? Number(val) : 0;
-  };
+  const series = new Map(data.products.map((product) => [product.product_id, product]));
 
   // Exclude regulated products with controlled prices from economic scale comparisons.
   const goodsType = GOODS_TABS.find((tab) => tab.id === activeTab)!.goodsType;
@@ -113,19 +64,14 @@ export function EconomyTab({ apiBaseUrl }: { apiBaseUrl: string }) {
   let maxValue = 0;
   const tableRows = products
     .map((p) => {
-      const price = getPrice(cityData.average_prices, p.id);
-      const production = getAmount(cityData.total_production, p.id);
-      const consumption = getAmount(cityData.total_consumption, p.id);
-      const exports = getAmount(cityData.total_exports, p.id);
-      const imports = getAmount(cityData.total_imports, p.id);
-
+      const history = series.get(p.id);
       return {
         ...p,
-        price,
-        production,
-        consumption,
-        exports,
-        imports,
+        price: latest(history?.average_prices),
+        production: latest(history?.total_production),
+        consumption: latest(history?.total_consumption),
+        exports: latest(history?.total_exports),
+        imports: latest(history?.total_imports),
       };
     })
     .filter(
