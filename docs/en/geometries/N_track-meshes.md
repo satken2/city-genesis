@@ -13,6 +13,7 @@ Prefabs are searched in the same order as for roads ([road meshes](G_road-meshes
 | `body` | Track bed; elevated beds include girders and slabs |
 | `track` | One track's rails and sleepers, or monorail beam |
 | `rail` | Rails for turnouts and flat crossings |
+| `level_crossing` | Level crossing deck and rails for one track |
 | `wire`, `pole`, `beam` | Overhead wires, poles, and portal beams |
 | `wall` | Elevated parapets and noise barriers, or bridge trusses |
 | `arcade` | Continuous support such as viaduct arches |
@@ -36,6 +37,16 @@ Track positions derive from path `width` and master `lanes` and `center_width`, 
 ## Nodes
 
 Rail nodes form turnouts or flat crossings. Perimeters use the road intersection mechanism but show track-bed surfaces. Rails are drawn only for direction pairs trains can actually traverse, using routing's turning-angle constraints and each path's `travel_direction`. Railway track ends unused by connecting rails receive buffer stops.
+
+### Level crossings
+
+A level crossing appears where an active street or walkway crosses a railway at a shared node. `LevelCrossingLayout` joins the centers of the road cut sections and tests the resulting lines against the rails connecting active tracks. Dedicated LRT tracks qualify. Embedded tram tracks, monorails, and grade-separated crossings without a shared node are excluded.
+
+Each crossed track receives a `level_crossing` deck. The pavement and the paths of [vehicles](O_vehicle-rendering.md) and pedestrians rise smoothly to deck height. Between two tracks, the height interpolates between the two track surfaces.
+
+Each incoming approach receives a warning signal (`level_crossing_jp_warning`) and a barrier drive (`level_crossing_jp_gate`) placed according to the city's traffic hand. The lenses (`level_crossing_jp_lens`) and barrier arms (`level_crossing_jp_arm`) operate independently. Arm length follows the road width including sidewalks. Where the posts are more than 8 m apart, two arms meet at the center with an 8 cm gap between their tips. Elsewhere one arm reaches the opposite edge. All five parts, including the deck, switch between close (`_close`), normal, and far (`_far`) models.
+
+`LevelCrossingCycle` uses each train's running clock on the connecting tracks to determine when the front enters and the rear clears the crossing. At least 20 seconds before entry, the red lights start alternating every 0.5 seconds and approaching [vehicles](T_traffic-and-rendering.md) and [pedestrians](W_pedestrian-rendering.md) stop entering. Longer crossings receive earlier warnings. Once the warning has run for at least 5 seconds and pedestrians already crossing have cleared the exit, the arms lower over 5 seconds. After the rear clears, the arms take 5 seconds to open fully. The lights then go out and traffic resumes. If the next warning would start before the arms open fully, they stay down.
 
 ## Station paths and platforms
 

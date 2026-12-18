@@ -9,7 +9,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 // Use the main assembly and actual FBXs to check intersection signal placement eligibility, positioning, ground contact, and combined meshes, then output images.
-public static class TrafficSignalsQA
+public static partial class TrafficSignalsQA
 {
     const BindingFlags Any = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
     const int Node = 1;
@@ -34,6 +34,12 @@ public static class TrafficSignalsQA
         [221] = new[] { 12f, 2, 2.5f, .5f, 0, 0, 1 },
         [231] = new[] { 24f, 4, 3, .5f, 0, 0, 1 },
         [241] = new[] { 32f, 6, 3, .5f, 3, 0, 1 },
+        [222] = new[] { 24f, 4, 3, .5f, 0, 0, 1 },
+        [301] = new[] { 3f, 1, 0, 0, 0, 0, 3 },
+        [411] = new[] { 5f, 1, 0, 0, 0, 0, 4 },
+        [421] = new[] { 10f, 2, 0, 0, 0, 0, 4 },
+        [431] = new[] { 7f, 2, 0, 0, 0, 0, 4 },
+        [501] = new[] { 5f, 1, 0, 0, 0, 0, 5 },
     };
 
     // Expected lateral distance from the outgoing road centerline to the signal head (for two-way roads, the center of the outgoing lane group; for a one-lane two-way road, the center of the half used by traffic).
@@ -107,7 +113,7 @@ public static class TrafficSignalsQA
                 masters[pair.Key] = item;
             }
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            ground.name = "Ground"; ground.transform.localScale = new Vector3(30f, 1f, 30f);
+            ground.name = "Ground"; ground.transform.localScale = new Vector3(60f, 1f, 60f);
             ground.GetComponent<MeshRenderer>().sharedMaterial = Flat(new Color(.33f, .36f, .3f));
 
             Scenario("cross-221", new[] { A(1, 221, 0), A(2, 221, 90), A(3, 221, 180), A(4, 221, 270) }, 4, 4, "cross");
@@ -133,6 +139,7 @@ public static class TrafficSignalsQA
             Scenario("cross-221-right", new[] { A(1, 221, 0), A(2, 221, 90), A(3, 221, 180), A(4, 221, 270) }, 4, 4, "cross-right");
             Scenario("tee-221-right", new[] { A(1, 221, 0), A(2, 221, 180), A(3, 221, 270) }, 3, 3);
             SetTrafficHand(0);
+            CheckCrossings();
             File.WriteAllText(output + "/result.txt", "PASS " + checks + " checks: " + string.Join(", ", report));
             EditorApplication.Exit(0);
         }
@@ -222,7 +229,9 @@ public static class TrafficSignalsQA
         foreach (var arm in arms)
         {
             var line = new List<Vector3>();
-            for (float s = 0; s <= 60f + 1e-3f; s += 1f) line.Add(arm.Outward * s + Vector3.up * .1f);
+            // 列車が画角に入る範囲まで軌道を延ばす。EditModeでは長いスプラインの区間LODを毎フレーム更新しない。
+            float length = Array.Exists(arms, a => a.Variant == 411) ? (arm.Variant == 411 ? 240f : 200f) : 60f;
+            for (float s = 0; s <= length + 1e-3f; s += 1f) line.Add(arm.Outward * s + Vector3.up * .1f);
             if (arm.EndsAtNode) line.Reverse();
             points[arm.Id] = line;
             var path = Activator.CreateInstance(pathType);
@@ -238,13 +247,18 @@ public static class TrafficSignalsQA
         return list;
     }
 
-    static void Scenario(string name, Arm[] arms, int expectedSignals, int expectedPoles, string image = null)
+    static object Generate(Arm[] arms, out IList paths)
     {
-        var paths = Paths(arms);
+        paths = Paths(arms);
         var provider = Delegate.CreateDelegate(typeof(Func<,>).MakeGenericType(pathType, typeof(List<Vector3>)),
             typeof(TrafficSignalsQA).GetMethod("Samples", Any).MakeGenericMethod(pathType));
         var generator = Activator.CreateInstance(asm.GetType("RoadIntersectionMeshGenerator"));
-        var result = generator.GetType().GetMethod("GenerateWithSections").Invoke(generator, new object[] { Node, Vector3.zero, paths, 0f, provider, null });
+        return generator.GetType().GetMethod("GenerateWithSections").Invoke(generator, new object[] { Node, Vector3.zero, paths, 0f, provider, null });
+    }
+
+    static void Scenario(string name, Arm[] arms, int expectedSignals, int expectedPoles, string image = null)
+    {
+        var result = Generate(arms, out var paths);
         Check(result != null, name + ": intersection mesh missing");
         var signals = (IList)Get(result, "TrafficSignals");
         int count = signals?.Count ?? 0;
@@ -254,6 +268,139 @@ public static class TrafficSignalsQA
         if (image != null) Shoot(image, arms);
         Object.DestroyImmediate(scene);
         report.Add(name + "=" + count);
+    }
+
+    static void CheckCrossings()
+    {
+        var storeType = asm.GetType("MasterDataStore");
+        var store = storeType.GetProperty("Instance").GetValue(null);
+        var values = Activator.CreateInstance(asm.GetType("MasterDataStore+GeneralParamsItem"));
+        Set(values, "RAIL_MAX_TURN_ANGLE_DEG", 45f);
+        Set(values, "PEDESTRIAN_SPEED", 4f);
+        Set(values, "PATH_ACTIVE_HOURS", 15f);
+        storeType.GetField("backendGeneralParams", Any).SetValue(store, values);
+        var tram = Activator.CreateInstance(asm.GetType("MasterDataStore+TransitMasterItem"));
+        Set(tram, "vehicle_type", 14);
+        Set(tram, "route_path_variants", new List<int> {222, 431});
+        ((IDictionary)storeType.GetField("transitMasterById", Any).GetValue(store))[1] = tram;
+        foreach (int variant in new[] {411, 421, 431}) Set(masters[variant], "wire_spacing", 35f);
+        foreach (int variant in new[] {212, 221}) Set(masters[variant], "body_material", "PATH_ASPHALT");
+        foreach (var part in new[] { "Props/level_crossing_jp_warning", "Props/level_crossing_jp_gate",
+            "Props/level_crossing_jp_arm", "Props/level_crossing_jp_lens", "Paths/p4/level_crossing" })
+        {
+            int previous = int.MaxValue;
+            foreach (var suffix in new[] {"_close", "", "_far"})
+            {
+                string asset = "Models/" + part + suffix;
+                var prefab = Resources.Load<GameObject>(asset);
+                Check(prefab != null && prefab.GetComponent<MeshFilter>().sharedMesh.isReadable, asset);
+                var mesh = prefab.GetComponent<MeshFilter>().sharedMesh;
+                Check(mesh.vertexCount < previous, "LOD " + asset);
+                previous = mesh.vertexCount;
+                if (part.StartsWith("Paths"))
+                    Check(Mathf.Abs(ModelBounds(prefab).max.y - .355f) < .001f && Mathf.Abs(mesh.bounds.size.x - 2.72f) < .001f, "deck " + asset);
+                if (part.EndsWith("lens"))
+                {
+                    int red = Array.FindIndex(prefab.GetComponent<MeshRenderer>().sharedMaterials, m => m.name.StartsWith("PROP_SIGNAL_RED"));
+                    Check(red >= 0 && mesh.GetTriangles(red).Any(i => mesh.normals[i].z > .98f), "lens " + asset);
+                }
+            }
+        }
+        void Crossing(string name, int road, int track, int expected, float angle = 0, int status = 1, int direction = 0)
+        {
+            var arms = new[] {A(1, road, 90, direction), A(2, road, 270, direction, true), A(3, track, angle), A(4, track, 180+angle, status:status)};
+            var result = Generate(arms, out var paths);
+            Check(result != null, name + " surface");
+            var crossing = Get(result, "LevelCrossing");
+            Check((crossing != null) == (expected > 0), name + " eligibility");
+            if (crossing == null) return;
+            var placements = (IList)Get(crossing, "Placements");
+            Check(placements.Count == expected, name + " placements " + placements.Count);
+            bool left = (int)asm.GetType("CityInfoStore").GetProperty("TrafficHand").GetValue(null) == 0;
+            foreach (var pair in placements)
+            {
+                var warning = (Vector3)Get(pair, "Item1");
+                var gate = (Vector3)Get(pair, "Item2");
+                var facing = (Quaternion)Get(pair, "Item3") * Vector3.forward;
+                Check(Vector3.Dot(facing, warning - gate) > 1 && warning.z * facing.z > 0, name + " direction");
+                Check((warning.x * facing.z > 0) == left, name + " traffic hand");
+            }
+            var scene = BuildScene(paths, result);
+            var groups = scene.transform.Find("NodeMesh_1").GetComponentsInChildren<LODGroup>();
+            Check(groups.Length == 1 + (int)sections[track][1], name + " equipment and deck count " + groups.Length);
+            var equipment = (Component)Get(crossing, "Equipment");
+            var animate = equipment.GetType().GetMethod("Animate");
+            foreach (int side in new[] { 0, 1, -1 })
+            {
+                animate.Invoke(equipment, new object[] {side == -1 ? 0f : 1f, side});
+                var lamps = equipment.GetComponentsInChildren<MeshRenderer>().Where(r => r.name.StartsWith("Lens")).ToArray();
+                Check(lamps.Length == 6 && lamps.All(r => r.sharedMaterial.IsKeywordEnabled("_EMISSION") ==
+                    (r.name == "Lens" + side)), name + " LOD lamps " + side);
+                var poles = equipment.GetComponentsInChildren<Transform>().Where(t => t.name == "Arm").ToArray();
+                int perEntry = sections[road][0] > 8 ? 2 : 1;
+                Check(poles.Length == 3 * expected * perEntry && poles.All(p => side == -1 ? p.up.y > .999f :
+                    Mathf.Abs(p.up.y) < .001f && p.up.x * p.position.x < 0f), name + " arm directions");
+                if (side != -1) foreach (var pole in poles)
+                {
+                    float end = pole.TransformPoint(Vector3.up * 4.56f).x * Mathf.Sign(pole.position.x);
+                    Check(end <= (perEntry == 2 ? .05f : -sections[road][0] * .5f + .01f), name + " full width " + end);
+                }
+            }
+            foreach (var lod in groups)
+            {
+                Check(lod.lodCount == 3, name + " levels");
+                int previous = int.MaxValue;
+                foreach (var level in lod.GetLODs())
+                {
+                    int count = level.renderers.Sum(r => r.GetComponent<MeshFilter>().sharedMesh.vertexCount);
+                    Check(count > 0 && count < previous, name + " generated vertices " + count);
+                    if (lod.name == "CrossingDeck")
+                    {
+                        float railTop = level.renderers.Max(r => r.bounds.max.y);
+                        Check(Mathf.Abs(railTop-.575f)<.002f, name + " rail seam " + railTop);
+                    }
+                    previous = count;
+                }
+            }
+            if (name == "level-single" || name == "level-double")
+            {
+                var connector = asm.GetType("VehiclePolyline").GetMethod("Connector").Invoke(null, new object[]
+                    {new Vector3(0,.2f,-9), Vector3.forward, new Vector3(0,.2f,9), Vector3.forward, .33f, crossing});
+                var samples = (Vector3[])Get(connector, "points");
+                Check(Mathf.Abs(samples[16].y-.565f)<.001f && Mathf.Abs(samples[0].y-.2f)<.001f, name + " wheel height");
+            }
+            if (name == "level-single")
+            {
+                var config = asm.GetType("GraphicsConfig");
+                var builder = asm.GetType("LevelCrossingBuilder");
+                // EditMode では MonoBehaviour の有効化を明示し、ゲームと同じ設定通知で切り替える。
+                foreach (var group in groups) builder.GetMethod("OnEnable", Any).Invoke(group.GetComponent(builder), null);
+                foreach (int levels in new[] {2, 1, 3})
+                {
+                    config.GetField("CloseModels").SetValue(null, levels == 3);
+                    config.GetField("DetailModels").SetValue(null, levels != 1);
+                    config.GetMethod("ApplyDistances").Invoke(null, null);
+                    foreach (var group in groups) Check(group.lodCount == levels, "detail setting " + levels);
+                }
+                foreach (var group in groups) builder.GetMethod("OnDisable", Any).Invoke(group.GetComponent(builder), null);
+            }
+            Shoot(name, arms, crossing);
+            if (name == "level-single") ExerciseTraffic(scene,paths,result,crossing);
+            Object.DestroyImmediate(scene);
+            report.Add(name + "=" + placements.Count);
+        }
+        Crossing("level-single", 221, 411, 2);
+        Crossing("level-double", 221, 421, 2, 23);
+        Crossing("level-walk", 301, 411, 2);
+        Crossing("level-tram", 212, 431, 2);
+        Crossing("embedded", 221, 222, 0);
+        Crossing("monorail", 221, 501, 0);
+        Crossing("construction", 221, 411, 0, status:2);
+        var deadEnd = Generate(new[] { A(1,221,90), A(3,411,0), A(4,411,180) }, out _);
+        Check(deadEnd != null && Get(deadEnd, "LevelCrossing") == null, "dead end");
+        SetTrafficHand(1);
+        Crossing("level-right", 212, 411, 1, direction:1);
+        SetTrafficHand(0);
     }
 
     static GameObject BuildScene(IList paths, object result)
@@ -270,6 +417,7 @@ public static class TrafficSignalsQA
         if (specs != null) for (int i = 0; i < specs.Count; i++) connector.Invoke(null, new object[] { sidewalk.transform, specs[i], i });
         var cuts = (IDictionary)Get(result, "ConnectionPoints");
         var road = Activator.CreateInstance(asm.GetType("RoadPath"));
+        var track = Activator.CreateInstance(asm.GetType("TrackPath"));
         var setback = Activator.CreateInstance(asm.GetType("SidewalkSetback"));
         foreach (var path in paths)
         {
@@ -279,7 +427,8 @@ public static class TrafficSignalsQA
             Vector3 cut = (Vector3)cuts[id];
             bool endsAtNode = (int)Get(path, "end_node_id") == Node;
             var piece = endsAtNode ? new List<Vector3> { line[0], cut } : new List<Vector3> { cut, line[line.Count - 1] };
-            var generated = road.GetType().GetMethod("Generate").Invoke(road, new object[] { path, piece, setback, setback });
+            var generator = (int)Get(path, "path_type") == 4 ? track : road;
+            var generated = generator.GetType().GetMethod("Generate").Invoke(generator, new object[] { path, piece, setback, setback });
             var go = (GameObject)Get(generated, "GeneratedObject");
             go.transform.SetParent(scene.transform, true);
         }
@@ -290,6 +439,16 @@ public static class TrafficSignalsQA
             rebuild.Invoke(component, rebuild.GetParameters().Length == 0 ? null : new object[] { true });
         }
         asm.GetType("TrafficSignalBuilder").GetMethod("Apply").Invoke(null, new object[] { node, Get(result, "TrafficSignals") });
+        if (Get(result, "LevelCrossing") is object crossing)
+        {
+            var rails = (IList)Get(result, "RailConnectors");
+            var rail = new GameObject("Rail");
+            rail.transform.SetParent(node.transform, false);
+            for (int i = 0; i < rails.Count; i++)
+                track.GetType().GetMethod("CreateRailConnectorObject").Invoke(null, new object[] { rail.transform, rails[i], i });
+            asm.GetType("LevelCrossingBuilder").GetMethod("Apply").Invoke(null, new object[] { node, crossing });
+            return scene;
+        }
         foreach (var filter in scene.GetComponentsInChildren<MeshFilter>())
             if (filter.sharedMesh != null && filter.name != "Signals") filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
         Physics.SyncTransforms();
@@ -366,18 +525,18 @@ public static class TrafficSignalsQA
         Check(child.GetComponent(asm.GetType("IntersectionMeshOwner")) != null, name + ": generated mesh owner");
     }
 
-    static void Shoot(string image, Arm[] arms)
+    static void Shoot(string image, Arm[] arms, object crossing = null)
     {
         var camera = new GameObject("Camera").AddComponent<Camera>();
         var light = new GameObject("Sun").AddComponent<Light>();
         light.type = LightType.Directional;
-        light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+        light.transform.rotation = image.StartsWith("level-") ? Quaternion.Euler(40f, 150f, 0f) : Quaternion.Euler(50f, -30f, 0f);
         light.shadows = LightShadows.Soft;
         camera.clearFlags = CameraClearFlags.SolidColor;
         camera.backgroundColor = new Color(.55f, .66f, .8f);
         camera.fieldOfView = 40f;
         camera.farClipPlane = 500f;
-        var texture = new RenderTexture(1400, 900, 24);
+        var texture = new RenderTexture(1400, 900, 24) { antiAliasing = 4 };
         camera.targetTexture = texture;
         void Save(string suffix, Vector3 position, Vector3 target)
         {
@@ -393,6 +552,44 @@ public static class TrafficSignalsQA
             Object.DestroyImmediate(pixels);
         }
         Save("overview", new Vector3(-34f, 30f, -40f), new Vector3(0f, 2f, 0f));
+        if (image.StartsWith("level-"))
+        {
+            Save("isometric", new Vector3(-14f, 16f, 23f), new Vector3(0f, 1.6f, 0f));
+            if (image == "level-single")
+            {
+                var groups = GameObject.Find("NodeMesh_1").GetComponentsInChildren<LODGroup>();
+                int index = 0;
+                foreach (string level in new[] { "close", "normal", "far" })
+                {
+                    foreach (var group in groups) group.ForceLOD(index);
+                    Save(level, new Vector3(-1.1f, 3.5f, 19.5f), new Vector3(5.6f, 3.6f, 9.9f));
+                    index++;
+                }
+                foreach (var group in groups) group.ForceLOD(-1);
+                var rig = GameObject.Find("NodeMesh_1/LevelCrossing").GetComponent(asm.GetType("LevelCrossingBuilder"));
+                var animate = rig.GetType().GetMethod("Animate");
+                foreach (var (suffix, closed, lamp) in new[] { ("warning", 0f, 0), ("lowering", .5f, 1), ("closed", 1f, 0) })
+                {
+                    animate.Invoke(rig, new object[] {closed, lamp});
+                    Save(suffix, new Vector3(-1.1f, 3.75f, 20.25f), new Vector3(3.6f, 3.3f, 9.9f));
+                }
+                Save("blocked", new Vector3(-11f, 10f, 23f), new Vector3(0f, 1.5f, 0f));
+                Save("front", new Vector3(0, 3.2f, 24.5f), new Vector3(0, 2.5f, 9.9f));
+                if (Environment.GetEnvironmentVariable("GENESIS_CROSSING_FRAMES") == "1")
+                {
+                    var cycle = Make("LevelCrossingCycle", crossing);
+                    for (int frame = 0; frame < 180; frame++)
+                    {
+                        double t = frame / 15d;
+                        Call(cycle,"Begin"); Call(cycle,"Include",t,100d,21d,26d,20d); Call(cycle,"Apply",t);
+                        Save($"intro-{frame:D4}", new Vector3(0, 3.8f, 27f), new Vector3(0, 3.15f, 9.9f));
+                    }
+                }
+                animate.Invoke(rig, new object[] {0f, -1});
+            }
+            Save("track", new Vector3(-14f, 1.15f, .2f), new Vector3(0, 1, .2f));
+            Save("plates", new Vector3(-2f, 2.55f, 3f), new Vector3(0, .35f, 0));
+        }
         // Driver's-eye view approaching the intersection from the first arm. Place it in the traffic-side lane.
         bool left = (int)asm.GetType("CityInfoStore").GetProperty("TrafficHand").GetValue(null) == 0;
         Vector3 from = arms[0].Outward * 32f + Vector3.up * 1.4f;

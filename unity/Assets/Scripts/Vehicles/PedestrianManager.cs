@@ -8,7 +8,7 @@ using GeneratedModels;
 /// Rendering-only manager moving pedestrians along sidewalks and shoulders near the camera.
 /// Counts follow VehicleManager: use a total cap from pedestrian traffic and per-road time-averaged density
 /// to regulate spawning and roadside arrivals. Do not remove at path ends.
-/// No following, signals, or collision checks; pedestrians pass through each other and vehicles.
+/// 遮断中の踏切の手前で待つ。歩行者同士の追従や衝突判定は行わない。
 /// Entities have no GameObjects; each frame their placement and gait phase go to the Pedestrian shader, which moves the limbs.
 /// </summary>
 public sealed partial class PedestrianManager : MonoBehaviour
@@ -36,6 +36,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     /// <summary>Average walking speed (m/s): the city's PEDESTRIAN_SPEED, given in km/h.</summary>
     public static float WalkSpeed => MasterDataStore.Instance.GeneralParams.PEDESTRIAN_SPEED / 3.6f;
+    internal static float SlowWalkSpeed { get; private set; } = .8f;
 
     private readonly List<Pedestrian> active = new List<Pedestrian>();
     private readonly Dictionary<int, Walk> walks = new Dictionary<int, Walk>();
@@ -166,6 +167,9 @@ public sealed partial class PedestrianManager : MonoBehaviour
             scanTimer = Mathf.Max(.1f, rangeScanInterval);
         }
         if (TrafficClock.Paused) return;
+        dt *= DriveMode.SpeedMultiplier;
+        if (MasterDataStore.Instance?.GeneralParams != null)
+            SlowWalkSpeed = Mathf.Max(.1f, WalkSpeed * (1 - walkSpeedJitter));
         MovePedestrians(dt, center);
         UpdateTransit(dt);
         densityTimer += dt;
@@ -698,6 +702,19 @@ public sealed partial class PedestrianManager : MonoBehaviour
                     }
                     else { p.arrivalDistance = -1; p.destinationParcel = 0; }
                 }
+                if (!p.InConnector)
+                {
+                    var road = p.pathId == data.path_id ? data : pathManager.GetPathData(p.pathId);
+                    if (road == null) { invalid = true; break; }
+                    int node = p.forward ? road.end_node_id : road.start_node_id;
+                    if (p.Remaining >= .28f && TransitVehicleManager.Crossing(node,p.pathId)?.Blocked == true)
+                    {
+                        float untilGate = Mathf.Max(0,p.Remaining - LevelCrossingCycle.StopOffset);
+                        if (p.arrivalDistance < 0 || p.arrivalDistance >= untilGate)
+                            remaining = Mathf.Min(remaining,untilGate / Mathf.Max(.1f,p.speed));
+                        if (remaining <= .00001f) break;
+                    }
+                }
                 remaining = p.Advance(remaining);
                 if (!p.InConnector && p.arrivalDistance >= 0 && p.arrivalDistance < .001f)
                 {
@@ -785,7 +802,13 @@ public sealed partial class PedestrianManager : MonoBehaviour
         if (next.centered) { p.side = 0; p.lateral = Random.Range(-next.outer, next.outer); }
         else { p.side = travelSide * (nextForward ? 1 : -1); p.lateral = p.side * Random.Range(next.inner, next.outer); }
         p.Sample(out Vector3 p1, out Vector3 t1);
-        p.connector = VehiclePolyline.Connector(p0, t0, p1, t1, connectorTension);
+        int node = nextForward ? next.data.start_node_id : next.data.end_node_id;
+        var crossing = pathManager.GetLevelCrossing(node);
+        p.connector = VehiclePolyline.Connector(p0, t0, p1, t1, connectorTension, crossing);
+        // 予告直前に入った人が出口の桿を通り過ぎるまで、入口での警報を続けたまま降下を待つ。
+        if (crossing != null && TransitVehicleManager.Instance != null)
+            crossing.WalkClearAt = System.Math.Max(crossing.WalkClearAt,
+                TransitVehicleManager.Instance.Clock + (p.connector.Length + 1f) / Mathf.Max(.1f, p.speed));
         p.connectorS = 0;
     }
 

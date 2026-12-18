@@ -13,8 +13,20 @@ New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/Assets/Mode
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destination "$qaRoot/ProjectSettings" -Force
 Copy-Item -LiteralPath "$PSScriptRoot/TrafficSignalsQA.cs", "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" -Destination "$qaRoot/Assets/Editor" -Force
 Get-ChildItem -LiteralPath "$unityRoot/Assets/Models/Props" -Filter 'traffic_signal_*.fbx' | Copy-Item -Destination "$qaRoot/Assets/Models/Props" -Force
+Copy-Item -LiteralPath "$PSScriptRoot/CrossingTrafficQA.cs" -Destination "$qaRoot/Assets/Editor" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Models/Props/pedestrian_0.fbx" -Destination "$qaRoot/Assets/Models/Props" -Force
+foreach ($type in @('10','12','20')) {
+    $target = "$qaRoot/Assets/Models/Vehicles/$type"
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Copy-Item -LiteralPath "$unityRoot/Assets/Models/Vehicles/$type/0.fbx" -Destination $target -Force
+}
+foreach ($dir in @('Props', 'Paths/p4')) {
+    $target = "$qaRoot/Assets/Models/$dir"
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Get-ChildItem -LiteralPath "$unityRoot/Assets/Models/$dir" -Filter 'level_crossing*.fbx*' | Copy-Item -Destination $target -Force
+}
 # Copy only the components used by roads in the actual master (variant-specific and shared by type).
-foreach ($folder in @('p1', 'p2', 'p211', 'p212', 'p221', 'p231', 'p241')) {
+foreach ($folder in @('p1', 'p2', 'p211', 'p212', 'p221', 'p231', 'p241', 'p411', 'p421', 'p431', 'p222', 'p301')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/$folder" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
 }
 Remove-Item -LiteralPath "$qaRoot/*.png" -Force -ErrorAction SilentlyContinue

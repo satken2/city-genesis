@@ -44,10 +44,10 @@ public static class IntersectionQA
    // The renderer reads these from the city's master; use the standard GENERAL_PARAMS.
    var cityValues=Activator.CreateInstance(asm.GetType("MasterDataStore+GeneralParamsItem"));
    foreach(var (field,value) in new[]{("RAIL_MAX_TURN_ANGLE_DEG",45f),("PEDESTRIAN_SPEED",4f),("PATH_ACTIVE_HOURS",15f)}) cityValues.GetType().GetField(field).SetValue(cityValues,value);
-   masterType.GetField("<GeneralParams>k__BackingField",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(master,cityValues);
+   masterType.GetField("backendGeneralParams",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(master,cityValues);
    Type itemType=asm.GetType("PathMasterItem");
    var dict=(IDictionary)masterType.GetField("pathMasterById",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(master);
-   masterType.GetProperty("IsInitialized").SetValue(master,true);
+   masterType.GetField("backendInitialized",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(master,true);
    var modelType=asm.GetType("ModelManager"); var model=new GameObject("Models").AddComponent(modelType);
    modelType.GetField("<Instance>k__BackingField",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,model);
    var cache=(IDictionary)modelType.GetField("_modelCache",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(model);
@@ -367,7 +367,9 @@ public static class IntersectionQA
    if (id == 12 || id == 20 || id == 1101 || id == 1102 || id >= 2000 && id < 2100) continue;
    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\\','/'));
    var source=prefab.GetComponent<MeshFilter>().sharedMesh;
-   if (Mathf.Abs(source.bounds.max.y)>.0001f) throw new Exception("Source surface is not at origin: "+file);
+   // 桟橋は水面が原点で、係船岸の天端はその2m上にある。
+   float surface = id == 702 ? 2f : 0f;
+   if (Mathf.Abs(source.bounds.max.y-surface)>.0001f) throw new Exception("Unexpected source surface height: "+file);
   }
   foreach(int variant in new[]{100,101})foreach(string part in new[]{"sidewalk","line"})
   {

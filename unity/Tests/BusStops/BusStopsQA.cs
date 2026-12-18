@@ -24,23 +24,24 @@ public static class BusStopsQA
                 return null;
             };
             var asm = Assembly.LoadFrom(root + "/Temp/bin/Debug/Assembly-CSharp.dll");
-            var place = asm.GetType("BusStopManager").GetMethod("TryPlace");
+            var place = asm.GetType("BusStopManager").GetMethod("TryPlace",new[]{ typeof(Vector3),typeof(List<Vector3>),
+                typeof(float),typeof(float),typeof(bool),typeof(Vector3).MakeByRefType(),typeof(Quaternion).MakeByRefType() });
             var road = new List<Vector3> {new Vector3(0, 10, 0), new Vector3(0, 14, 20)};
             foreach (int side in new[] {-1, 1})
             {
-                object[] values = {new Vector3(side, 0, 10), road, 12f, 2.5f, null, null};
+                object[] values = {new Vector3(side, 0, 10), road, 12f, 2.5f, true, null, null};
                 Check((bool)place.Invoke(null, values), "road placement failed");
-                var position = (Vector3)values[4]; var rotation = (Quaternion)values[5];
+                var position = (Vector3)values[5]; var rotation = (Quaternion)values[6];
                 Check(Mathf.Abs(position.x - side * 4.8f) < .001f, "shelter must fit inside sidewalk");
                 Check(Mathf.Abs(position.y - 12.3f) < .001f, "sloped road height lost");
                 Check(Vector3.Dot(rotation * Vector3.forward, Vector3.left * side) > .999f, "bench faces away from road");
                 Check(Vector3.Dot(rotation * Vector3.up, Vector3.up) > .999f, "roof must remain level");
                 road.Reverse();
             }
-            object[] narrow = {new Vector3(1, 0, 10), road, 4f, 0f, null, null};
-            Check((bool)place.Invoke(null, narrow) && Mathf.Abs(((Vector3)narrow[4]).x - 3.2f) < .001f,
+            object[] narrow = {new Vector3(1, 0, 10), road, 4f, 0f, false, null, null};
+            Check((bool)place.Invoke(null, narrow) && Mathf.Abs(((Vector3)narrow[5]).x - 3.2f) < .001f,
                 "narrow road shelter obstructs carriageway");
-            object[] empty = {Vector3.zero, new List<Vector3> {Vector3.zero, Vector3.zero}, 4f, 0f, null, null};
+            object[] empty = {Vector3.zero, new List<Vector3> {Vector3.zero, Vector3.zero}, 4f, 0f, true, null, null};
             Check(!(bool)place.Invoke(null, empty), "degenerate geometry accepted");
             ModelImportSettings.EnableReadWriteAll();
             ModelPrefabGenerator.SyncAll();

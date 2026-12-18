@@ -22,9 +22,11 @@ Rendering-limit thinning samples the display without changing economic traffic. 
 
 ## Rendering approximations
 
-Ordinary cars follow preceding cars in the same road, direction, and lane, capped by mean free-flow speed. Congestion delay appears as waiting before intersections instead of uniform slowing. Cars travel at free-flow speed and wait before the next intersection while ahead of cumulative congested travel time across roads. More congested roads therefore show longer queues, with overflow extending into intersections. Cars still unable to move after their allotted time are removed to break mutual waiting across intersections.
+Ordinary cars and route buses share a queue for each road, direction, and lane. Each follows the vehicle ahead, accounting for its length. Mean free-flow speed caps ordinary car speeds. Congestion delay appears as waiting before intersections instead of uniform slowing. Cars travel at free-flow speed and wait before the next intersection while ahead of cumulative congested travel time across roads. More congested roads therefore show longer queues, with overflow extending into intersections. Cars still unable to move after their allotted time are removed to break mutual waiting across intersections. Vehicles waiting at crossings or behind stopped buses are exempt.
 
-Boundary spawning and removal and following delays mean exact passage counts and mean times are not guaranteed. Intersection conflicts, railway block signaling, passing on single tracks, and mutual following between buses and ordinary cars are not rendered.
+Route buses follow the core's travel times including congestion. When a preceding vehicle or a crossing prevents progress, the individual bus clock falls behind. Boarding and alighting follow the same clock. Buses can recover delay from the difference between scheduled and free-flow running times and from slack between cycles, while preserving stop dwell times. At [level crossings](N_track-meshes.md#level-crossings), vehicles wait at the entrance from the start of the warning until the arms open fully, or whenever there is insufficient room for them at the exit. Vehicles already past the barrier continue across.
+
+Boundary spawning and removal and following delays mean exact passage counts and mean times are not guaranteed. Intersection conflicts, railway block signaling, and passing on single tracks are not rendered.
 
 See [vehicle rendering](O_vehicle-rendering.md) for routes, trains, and clocks, and [public transport](../economics/18_public-transport.md) for economic operating conditions.
 

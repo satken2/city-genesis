@@ -75,10 +75,9 @@ public partial class VehicleManager : MonoBehaviour
     private static long State(int path, bool forward) => ((long)path << 1) | (forward ? 1L : 0L);
     private Transform container;
     private float scanTimer, densityTimer;
-    private readonly Dictionary<Vehicle,float> gaps = new();
-    private readonly Dictionary<(int,bool,int),List<(Vehicle v,float progress)>> followGroups = new();
-    private readonly Stack<List<(Vehicle v,float progress)>> followListPool = new();
-    private static readonly System.Comparison<(Vehicle v,float progress)> ByProgress = (a,b)=>a.progress.CompareTo(b.progress);
+    private readonly RoadQueue queue = new();
+    internal static VehicleManager Instance { get; private set; }
+    internal List<Vehicle> ActiveCars => active;
     private const float SpawnClearance = 8f;   // Do not spawn in lanes without this much clearance ahead/behind; overlapping spawns would stop following cars immediately.
     private const float StuckSeconds = 10f;    // Remove cars immobile for this long past their deadline, resolving mutual waits across intersections.
     private Vector3 lastCenter;
@@ -117,6 +116,7 @@ public partial class VehicleManager : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         if (pathManager == null) pathManager = FindAnyObjectByType<PathManager>();
         if (cameraCellChecker == null) cameraCellChecker = CameraCellChecker.Instance ?? FindAnyObjectByType<CameraCellChecker>();
         container = new GameObject("VehicleContainer").transform;
@@ -132,6 +132,7 @@ public partial class VehicleManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance == this) Instance = null;
         AssetPackStore.CityChanging -= ForgetModels;
         headlights.Dispose();
     }
@@ -694,37 +695,7 @@ public partial class VehicleManager : MonoBehaviour
         var path=pathManager.GetPathData(v.pathId);
         v.holdAtEnd=path!=null && pathManager.GetPathsConnectedToNode(v.AheadNodeId(path.start_node_id,path.end_node_id)).Count!=2;
     }
-    /// <summary>
-    /// Find the gap to the immediate leader on the same road, direction, and lane. Cars inside intersections also count as leaders of their previous lanes.
-    /// Cars on the approaching road then queue behind a car stopped inside the intersection by downstream congestion.
-    /// </summary>
-    private void BuildFollowingGaps()
-    {
-        gaps.Clear();
-        foreach(var list in followGroups.Values){list.Clear();followListPool.Push(list);}
-        followGroups.Clear();
-        foreach(var v in active)
-        {
-            if(v.ExitingRoad || v.fading)continue;
-            AddFollower((v.pathId,v.forward,v.lane),v,Progress(v));
-            if(v.InIntersection && v.entryPath>=0)AddFollower((v.entryPath,v.entryForward,v.entryLane),v,v.entryLength+v.connectorS);
-        }
-        foreach(var list in followGroups.Values)
-        {
-            list.Sort(ByProgress);
-            for(int i=0;i+1<list.Count;i++)
-            {
-                float gap=Mathf.Max(0,list[i+1].progress-list[i].progress-RoadMotionControl.CarLength);
-                gaps[list[i].v]=gaps.TryGetValue(list[i].v,out float other)?Mathf.Min(other,gap):gap;
-            }
-        }
-    }
-    private void AddFollower((int,bool,int) key,Vehicle v,float progress)
-    {
-        if(!followGroups.TryGetValue(key,out var list)){list=followListPool.Count>0?followListPool.Pop():new();followGroups[key]=list;}
-        list.Add((v,progress));
-    }
-    private static float Progress(Vehicle v)=>v.InIntersection ? -(v.connector.Length-v.connectorS) : v.forward?v.s:v.TotalLength-v.s;
+    private void BuildFollowingGaps() => queue.Build(active,TransitVehicleManager.Instance?.Buses);
 
     /// <summary>
     /// Spawn one car, trying lanes from a random choice onward. If a same-lane car lies within SpawnClearance ahead/behind, try another lane.
@@ -753,6 +724,9 @@ public partial class VehicleManager : MonoBehaviour
         }
         s = Mathf.Clamp(s, 0, road.line.Length);
         float progress = forward ? s : road.line.Length - s;
+        int node = forward ? road.data.end_node_id : road.data.start_node_id;
+        if (TransitVehicleManager.Crossing(node,road.data.path_id)?.Blocked == true &&
+            road.line.Length - progress < SpawnClearance) return false;
         int laneCount = Mathf.Max(1, road.lanes.Count), first = ChooseLane(b.type, road), lane = -1;
         for (int k = 0; k < laneCount && lane < 0; k++)
         {
@@ -786,7 +760,10 @@ public partial class VehicleManager : MonoBehaviour
     {
         foreach (var o in active)
             if (o.pathId == path && o.forward == forward && o.lane == lane && !o.ExitingRoad && !o.fading
-                && Mathf.Abs(Progress(o) - progress) < SpawnClearance) return false;
+                && Mathf.Abs(o.Progress - progress) < SpawnClearance) return false;
+        var buses = TransitVehicleManager.Instance?.Buses;
+        if (buses != null) foreach (var bus in buses)
+            if (bus.Occupies(path, forward, lane, progress, SpawnClearance)) return false;
         return true;
     }
 
@@ -814,8 +791,23 @@ public partial class VehicleManager : MonoBehaviour
             if (!v.ExitingRoad && !v.fading)
             {
                 float free=TryGetMotion(v.pathId,out var timing)?timing.FreeSpeed:v.motionFreeSpeed;
-                float gap=gaps.TryGetValue(v,out float ahead)?ahead:float.PositiveInfinity;
-                if(v.holdAtEnd && !v.InIntersection)gap=Mathf.Min(gap,RoadMotionControl.StopLineGap(v.Remaining,v.motionRemaining,free));
+                float gap = v.queue.Gap;
+                if (!v.InIntersection)
+                {
+                    int node = v.AheadNodeId(data.start_node_id,data.end_node_id);
+                    var crossing = TransitVehicleManager.Crossing(node,v.pathId);
+                    if (crossing != null && crossing.MustWait(queue,v.pathId,v.lane,v.Remaining,v.queue))
+                    {
+                        v.queue.Waiting = true;
+                        gap = Mathf.Min(gap, v.Remaining - v.queue.Length*.5f
+                            - LevelCrossingCycle.StopOffset + RoadMotionControl.StopMargin);
+                    }
+                    if (v.holdAtEnd && (crossing == null || v.Remaining > v.queue.Length*.5f + .28f))
+                    {
+                        float stop = v.Remaining - (crossing == null ? 0 : LevelCrossingCycle.StopOffset);
+                        gap = Mathf.Min(gap,RoadMotionControl.StopLineGap(stop,v.motionRemaining,free));
+                    }
+                }
                 v.speed=RoadMotionControl.FollowingSpeed(free,v.speed,gap,dt);
                 v.connectorSpeed=v.speed;
                 v.motionRemaining-=dt;
@@ -892,7 +884,7 @@ public partial class VehicleManager : MonoBehaviour
             // Do not count pre-deadline stop-line waiting, preserving long queues with sparse traffic and isolated waiting cars.
             if (!v.ExitingRoad && !v.fading)
             {
-                bool stuck = v.motionRemaining < 0 && Utils.XZDistanceSquared(before, v.go.transform.position) < 1e-6f;
+                bool stuck = !v.queue.Waiting && v.motionRemaining < 0 && Utils.XZDistanceSquared(before, v.go.transform.position) < 1e-6f;
                 v.stuckSeconds = stuck ? v.stuckSeconds + dt : 0;
                 if (v.stuckSeconds >= StuckSeconds && v != DrivenVehicle && v != FollowedVehicle) v.fading = true;
             }
@@ -953,7 +945,7 @@ public partial class VehicleManager : MonoBehaviour
         v.spawnBlendRemaining = 0; v.arrivalDistance = -1; v.destinationParcel = 0;
         SetLane(v, next, false);
         v.Sample(out Vector3 p1, out Vector3 t1);
-        v.connector = VehiclePolyline.Connector(p0, t0, p1, t1, intersectionCurveTension);
+        v.connector = VehiclePolyline.Connector(p0, t0, p1, t1, intersectionCurveTension, pathManager.GetLevelCrossing(node));
         v.connectorS = 0;
         v.connectorSpeed = v.speed;
         // Carry deadlines across roads. Unused delay at joints waits at the next intersection; lateness shortens the next wait to catch up.

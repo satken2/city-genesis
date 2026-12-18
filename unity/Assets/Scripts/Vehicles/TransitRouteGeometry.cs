@@ -57,6 +57,20 @@ public sealed class TransitRouteGeometry
     public TransitRouteGeometry(PathManager paths) { this.paths = paths; }
     public void Clear() { geometry.Clear(); railConnectors.Clear(); }
     public bool HasPath(int path) => geometry.ContainsKey(path);
+    internal IEnumerable<int> NearbyPaths => geometry.Keys;
+
+    internal bool TryRailEnd(Run run, bool exit, out int node, out double cut)
+    {
+        node = 0;
+        cut = 0;
+        if (!geometry.TryGetValue(run.path, out var g) || g.data.path_type != Constants.PATH_TRACK) return false;
+        bool end = run.Forward == exit;
+        node = end ? g.data.end_node_id : g.data.start_node_id;
+        // 経路の距離はコアの水平長、切断位置は描画用の点列上の距離なので、同じパスの比率を介して換算する。
+        double scale = (run.end - run.start) / Math.Max(.001, Math.Abs(run.to - run.from) * g.full.Length);
+        cut = (end ? g.full.Length - g.trimEnd : g.trimStart) * scale;
+        return true;
+    }
     public float GetOffset(int path) => geometry.TryGetValue(path, out var g) ? g.offset : 0;
     public static void BuildRuns(Route line)
     {
@@ -260,7 +274,7 @@ public sealed class TransitRouteGeometry
                 if (!FindRailConnector(node,q0,q1,out connector,out reverse)) return false;
             }
         }
-        else connector = VehiclePolyline.Connector(p0,t0,p1,t1,1f/3f);
+        else connector = VehiclePolyline.Connector(p0,t0,p1,t1,1f/3f,paths?.GetLevelCrossing(node));
         float progress = Mathf.Clamp01(along/Math.Max(.001f,tail+head));
         connector.Sample((reverse?1-progress:progress)*connector.Length,!reverse,out position,out tangent);
         // Rail-connector splines lie at the track-part origin height, so add the tread height. Connections involving embedded track render with lrt_track.
@@ -422,26 +436,78 @@ public sealed class TransitRouteGeometry
     /// <summary>Height from track-part origin to wheel contact: rail head for railways, beam top for straddle monorails.</summary>
     private static float RunningSurface(Geometry g) => g.data.path_type == Constants.PATH_MONORAIL ? RoadPartHeights.MONORAIL_BEAM_TOP_ABOVE_TRACK : .2f;
 
+    internal bool LocateBus(Route route, double time, double cycle, BusMotion bus)
+    {
+        int step = route.motion.AtTime(route.motion.Schedule(time,cycle),out double distance,out _);
+        if (step < 0 || route.runs.Count == 0) return false;
+        int index = FindRun(route.runs,distance);
+        var piece = route.motion.Steps[step];
+        if (index > 0 && route.runs[index].Forward != (piece.to_fraction > piece.from_fraction)
+            && Math.Abs(route.runs[index].start-distance)<.001) index--;
+        var run = route.runs[index];
+        if (!geometry.TryGetValue(run.path,out var g)) return false;
+        float fraction = run.from + (float)((distance-run.start)/Math.Max(.001,run.end-run.start))*(run.to-run.from);
+        float s = fraction * g.full.Length;
+        float progress = run.Forward ? s-g.trimStart : g.trimEnd-s;
+        float remaining = run.Forward ? g.trimEnd-s : s-g.trimStart;
+        int target = TurnLane(route,index,g);
+        float blend = LaneBlend(g,remaining);
+        int lane = Mathf.RoundToInt(target * blend);
+        bus.Lane = new RoadQueue.Lane(run.path,run.Forward,lane,progress);
+        bus.Node = run.Forward ? g.data.end_node_id : g.data.start_node_id;
+        bus.Remaining = remaining;
+        bus.Adjacent = null;
+        // 車体が接続部をまたぐ間は前後両方の道路の車列に載せる。
+        float reach = bus.Body.Length * .5f + RoadMotionControl.StopMargin;
+        bool exit = remaining < reach;
+        int neighbor = exit ? index+1 : index-1;
+        if ((exit || progress < reach) && neighbor >= 0 && neighbor < route.runs.Count)
+        {
+            var other = route.runs[neighbor];
+            if (other.path != run.path && geometry.TryGetValue(other.path,out var adjacent))
+            {
+                float toNode = run.Forward == exit ? g.full.Length - s : s;
+                float cut = other.Forward == exit ? adjacent.trimStart : adjacent.full.Length - adjacent.trimEnd;
+                float otherS = exit ? -toNode - cut : adjacent.trimmed.Length + toNode + cut;
+                bus.Adjacent = new RoadQueue.Lane(other.path,other.Forward,exit ? 0 : TurnLane(route,neighbor,adjacent),otherS);
+            }
+        }
+        if (bus.Adjacent == null && target != 0 && blend > .05f && blend < .95f)
+            bus.Adjacent = new RoadQueue.Lane(run.path,run.Forward,lane == 0 ? target : 0,progress);
+        return true;
+    }
+
+    private int TurnLane(Route route, int index, Geometry g)
+    {
+        if (index + 1 >= route.runs.Count) return 0;
+        var run = route.runs[index];
+        var available = run.Forward ? g.endTurns : g.startTurns;
+        if (available == RoadMarkingTurns.None) return 0;
+        var nextRun = route.runs[index + 1];
+        if (!geometry.TryGetValue(nextRun.path, out var next) || nextRun.path == run.path) return 0;
+        int node = run.Forward ? g.data.end_node_id : g.data.start_node_id;
+        if (node != (nextRun.Forward ? next.data.start_node_id : next.data.end_node_id)) return 0;
+        Vector2 outgoing = -(nextRun.Forward ? next.startIncoming : next.endIncoming);
+        if (outgoing.sqrMagnitude < .1f) outgoing = RoadMarkingRules.Outward(next.data, node);
+        var turn = RoadMarkingRules.Turn(run.Forward ? g.endIncoming : g.startIncoming, outgoing);
+        return RoadMarkingRules.LaneForTurn(available, turn, g.lanes.Count, CityInfoStore.TrafficHand);
+    }
+
+    private static float LaneBlend(Geometry g, float remaining) =>
+        Mathf.SmoothStep(0f, 1f, 1f - Mathf.Clamp01((remaining - 12f) / Mathf.Max(1f, Mathf.Min(30f, g.trimmed.Length * .4f))));
+
     private void SampleRun(Route route, int index, float s, bool tram, bool arrivalTrack, out Vector3 position, out Vector3 tangent)
     {
         var run = route.runs[index]; var g = geometry[run.path];
         SampleTrack(g, run.Forward, s, tram, arrivalTrack, out position, out tangent);
-        if (g.rail || tram || index + 1 >= route.runs.Count) return;
-        var available = run.Forward ? g.endTurns : g.startTurns;
-        if (available == RoadMarkingTurns.None) return;
-        var nextRun = route.runs[index + 1];
-        if (!geometry.TryGetValue(nextRun.path, out var next) || nextRun.path == run.path) return;
-        int node = run.Forward ? g.data.end_node_id : g.data.start_node_id;
-        if (node != (nextRun.Forward ? next.data.start_node_id : next.data.end_node_id)) return;
-        Vector2 outgoing = -(nextRun.Forward ? next.startIncoming : next.endIncoming);
-        if (outgoing.sqrMagnitude < .1f) outgoing = RoadMarkingRules.Outward(next.data, node);
-        var turn = RoadMarkingRules.Turn(run.Forward ? g.endIncoming : g.startIncoming, outgoing);
-        int lane = RoadMarkingRules.LaneForTurn(available, turn, g.lanes.Count, CityInfoStore.TrafficHand);
+        if (g.rail || tram) return;
+        int lane = TurnLane(route,index,g);
+        if (lane == 0) return;
         float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth, run.Forward, g.parkingWidth);
         float original = g.BusOffset(run.Forward);
         float remaining = run.Forward ? g.trimEnd - s : s - g.trimStart;
         float length = Mathf.Min(30f, g.trimmed.Length * .4f);
-        float blend = Mathf.SmoothStep(0f, 1f, 1f - Mathf.Clamp01((remaining - 12f) / Mathf.Max(1f, length)));
+        float blend = LaneBlend(g,remaining);
         // Also interpolate lane offsets on vertex cross-sections to prevent lateral jumps at centerline segment transitions.
         g.full.SampleOffset(s,run.Forward,Mathf.Lerp(original,target,blend),out position,out tangent);
         position.y += RoadPartHeights.BODY_ABOVE_SPLINE;

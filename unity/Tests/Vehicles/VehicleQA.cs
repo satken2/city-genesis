@@ -129,7 +129,7 @@ public static partial class VehicleQA
         {
             Vector3 t0=Vector3.forward,t1=Quaternion.Euler(0,angle,0)*t0;
             Vector3 p0=new Vector3(0,2,-10),p1=new Vector3(8,3,0);
-            var curve=game.GetType("VehiclePolyline").GetMethod("Connector").Invoke(null,new object[]{p0,t0,p1,t1,.4f});
+            var curve=game.GetType("VehiclePolyline").GetMethod("Connector").Invoke(null,new object[]{p0,t0,p1,t1,.4f,null});
             Sample(curve,0,true,out var start,out var startT);
             Sample(curve,Property(curve,"Length"),true,out var end,out var endT);
             Near(Vector3.Distance(start,p0),0,.001f,"Connector start"); Near(Vector3.Distance(end,p1),0,.001f,"Connector end");
@@ -837,7 +837,7 @@ public static partial class VehicleQA
         Check((bool)Call(manager,"Transition",leader),"Leader could not enter the junction");
         var follower=car(1,length(1)-10,false);
         Call(manager,"BuildFollowingGaps");
-        Near((float)((IDictionary)Get(manager,"gaps"))[follower],5.5f,.01f,"Car behind does not follow the car inside the junction");
+        Near((float)Get(Get(follower,"queue"),"Gap"),5.5f,.01f,"Car behind does not follow the car inside the junction");
         active.Clear();
 
         var joined=car(4,length(4),false);

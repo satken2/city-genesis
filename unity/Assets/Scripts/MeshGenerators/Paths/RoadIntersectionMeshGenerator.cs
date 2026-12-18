@@ -83,7 +83,19 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             Dictionary<int, Vector3> connectionPoints = BuildSectionPoints(roadResult.Sections, nodePosition, horizontalPlane, pointResolver != null);
             // Nodes containing only bedless tracks (monorail, etc.) omit plates, retaining rail connectors/attached parts.
             bool railsOnly = paths.TrueForAll(p => TrackIntersectionMeshGenerator.IsTrackType(p.path_type) && !HasSurfaceSource(p));
-            Mesh roadMesh = railsOnly ? null : BuildSurfaceMesh(roadResult.Geometry, nodePosition, roadResult.Sections, mainLine, "RoadIntersection");
+            var railConnectors = TrackIntersectionMeshGenerator.BuildRailConnectorSpecs(nodeId, nodePosition, horizontalPlane, paths, roadResult.ConnectionPoints, roadResult.Sections);
+            if (railConnectors != null) foreach (var connector in railConnectors)
+            {
+                AdjustConnectorHeight(connector.Points, nodePosition, roadResult.Sections, RoadPartHeights.TRACK_ABOVE_SPLINE, mainLine);
+                if (connector.EmbeddedLrt)
+                    for (int i = 0; i < connector.Points.Count; i++)
+                    {
+                        float t = (float)i / (connector.Points.Count - 1);
+                        connector.Points[i] += Vector3.up * (Mathf.Lerp(connector.StartRailBase, connector.EndRailBase, t * t * (3 - 2 * t)) - RoadPartHeights.TRACK_ABOVE_SPLINE);
+                    }
+            }
+            var crossing = LevelCrossingLayout.Build(nodeId, nodePosition, paths, roadResult.Sections, railConnectors);
+            Mesh roadMesh = railsOnly ? null : BuildSurfaceMesh(roadResult.Geometry, nodePosition, roadResult.Sections, mainLine, "RoadIntersection", crossing);
             if (!railsOnly && roadMesh == null)
             {
                 return null;
@@ -114,11 +126,6 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
 
             sidewalkConnectors ??= new List<SidewalkConnectorSpec>();
             BuildBoundaryParts(nodeId, nodePosition, horizontalPlane, elevatedNode, paths, roadResult.Sections, sidewalkConnectors, roadResult.Corners);
-            // For nodes connecting at least two track paths (PATH_TRACK/PATH_MONORAIL),
-            // represent switches/at-grade crossings by joining direction-selected track ends with rail connectors
-            // for every movement satisfying turn constraints and traffic direction (see TrackIntersectionMeshGenerator).
-            List<RailConnectorSpec> railConnectors = TrackIntersectionMeshGenerator.BuildRailConnectorSpecs(nodeId, nodePosition, horizontalPlane, paths, roadResult.ConnectionPoints, roadResult.Sections);
-
             sidewalkConnectors.RemoveAll(spec => spec.Part == "wall" && WallBlocksRail(spec, railConnectors));
             int surfaceVertexCount = roadMesh != null ? roadMesh.vertexCount : 0;
             if (roadMesh != null) AddBodyShell(roadMesh, nodePosition, roadResult.Sections);
@@ -144,19 +151,9 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                 connector.EndNormal = ClosestSectionNormal(connector.Points[connector.Points.Count - 1] + nodePosition, roadResult.Sections);
                 AdjustConnectorHeight(connector.Points, nodePosition, roadResult.Sections, connector.Part == "line" ? RoadPartHeights.LINE_ABOVE_SPLINE : RoadPartHeights.SIDEWALK_ABOVE_SPLINE, mainLine);
             }
-            if (railConnectors != null) foreach (var connector in railConnectors)
-            {
-                AdjustConnectorHeight(connector.Points, nodePosition, roadResult.Sections, RoadPartHeights.TRACK_ABOVE_SPLINE, mainLine);
-                if (connector.EmbeddedLrt)
-                    for (int i = 0; i < connector.Points.Count; i++)
-                    {
-                        float t = (float)i / (connector.Points.Count - 1);
-                        connector.Points[i] += Vector3.up * (Mathf.Lerp(connector.StartRailBase, connector.EndRailBase, t * t * (3 - 2 * t)) - RoadPartHeights.TRACK_ABOVE_SPLINE);
-                    }
-            }
             var trafficSignals = TrafficSignalLayout.Build(nodeId, horizontalPlane, paths, roadResult.Sections, roadResult.Corners,
                 sidewalkSetbacks, mainLine, TrafficSignalStyle.Current.MinReach);
-            return new NodeMeshResult(roadMesh, roadMaterial, connectionPoints, sidewalkConnectors, railConnectors, sidewalkSetbacks) { MotorwayMerge = merge, Markings = markings, TrafficSignals = trafficSignals, RailsOnly = railsOnly };
+            return new NodeMeshResult(roadMesh, roadMaterial, connectionPoints, sidewalkConnectors, railConnectors, sidewalkSetbacks) { MotorwayMerge = merge, Markings = markings, TrafficSignals = trafficSignals, LevelCrossing = crossing, RailsOnly = railsOnly };
         }
         catch (Exception ex)
         {
@@ -1004,7 +1001,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
     /// <summary>
     /// Create intersection top-surface mesh. Derive height from <see cref="SectionSurfacePoint"/>, normals from <see cref="SurfaceNormal"/>.
     /// </summary>
-    private static Mesh BuildSurfaceMesh(Geometry geometry, Vector3 center, Dictionary<int, PathEndSection> sections, MainLineSurface mainLine, string meshName)
+    private static Mesh BuildSurfaceMesh(Geometry geometry, Vector3 center, Dictionary<int, PathEndSection> sections, MainLineSurface mainLine, string meshName, LevelCrossingLayout crossing)
     {
         if (geometry == null || geometry.IsEmpty)
         {
@@ -1012,7 +1009,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         }
 
         var points = new List<Vector2>();
-        List<int> surface = TriangulateSurface(geometry, points, mainLine != null || !IsLevel(sections));
+        List<int> surface = crossing == null ? TriangulateSurface(geometry, points, mainLine != null || !IsLevel(sections))
+            : TriangulateWithSpacing(geometry, points, true, .55f);
         if (points.Count < 3 || surface.Count < 3)
         {
             return null;
@@ -1025,8 +1023,9 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             // At cut sections, surface height matches ordinary road top (spline + BODY_ABOVE_SPLINE).
             // Roads are trimmed to intersection edges at cut points, so no overlapping-region Z-fighting occurs.
             Vector3 world = SectionSurfacePoint(new Vector3(point.x, 0f, point.y), sections, RoadPartHeights.BODY_ABOVE_SPLINE, mainLine);
+            if (crossing != null) world.y = crossing.SurfaceY(world, true);
             vertices.Add(world - center);
-            normals.Add(SurfaceNormal(world, sections, mainLine));
+            if (crossing == null) normals.Add(SurfaceNormal(world, sections, mainLine));
         }
 
         // On Unity's XZ plane, directly placed 2D-counterclockwise triangles have downward normals.
@@ -1050,7 +1049,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         Color[] colors = new Color[vertices.Count];
         Array.Fill(colors, Color.white);
         mesh.SetColors(colors);
-        mesh.SetNormals(normals);
+        if (crossing == null) mesh.SetNormals(normals);
+        else mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         mesh.RecalculateTangents();
         return mesh;
@@ -1064,23 +1064,26 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
     /// Append world-XZ vertices to points; return XZ-counterclockwise triangle indices.
     /// </summary>
     internal static List<int> TriangulateSurface(Geometry geometry, List<Vector2> points, bool refine)
+        => TriangulateWithSpacing(geometry, points, refine, LocalConstants.INTERSECTION_SURFACE_VERTEX_SPACING);
+
+    private static List<int> TriangulateWithSpacing(Geometry geometry, List<Vector2> points, bool refine, float spacing)
     {
         var triangles = new List<int>();
         if (geometry is Polygon polygon)
         {
-            AppendPolygonSurface(polygon, points, triangles, refine);
+            AppendPolygonSurface(polygon, points, triangles, refine, spacing);
         }
         else if (geometry is MultiPolygon || geometry is GeometryCollection)
         {
             for (int i = 0; i < geometry.NumGeometries; i++)
             {
-                triangles.AddRange(TriangulateSurface(geometry.GetGeometryN(i), points, refine));
+                triangles.AddRange(TriangulateWithSpacing(geometry.GetGeometryN(i), points, refine, spacing));
             }
         }
         return triangles;
     }
 
-    private static void AppendPolygonSurface(Polygon polygon, List<Vector2> points, List<int> triangles, bool refine)
+    private static void AppendPolygonSurface(Polygon polygon, List<Vector2> points, List<int> triangles, bool refine, float spacing)
     {
         Coordinate[] coords = polygon.ExteriorRing.Coordinates;
         if (coords == null || coords.Length < 4)
@@ -1103,7 +1106,6 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         {
             throw new InvalidOperationException("交差点の輪郭を三角形化できません。");
         }
-        const float spacing = LocalConstants.INTERSECTION_SURFACE_VERTEX_SPACING;
         var local = new List<Vector2>(ring);
         var coarse = new List<(int a, int b, int c)>(earClip.Count / 3);
         for (int i = 0; i < earClip.Count; i += 3) coarse.Add((earClip[i], earClip[i + 1], earClip[i + 2]));

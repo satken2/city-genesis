@@ -1816,8 +1816,9 @@ public class TrackPath : IPathMeshGenerator
             return;
         }
         // Preserve authored sleeper thickness/period like main tracks; split at vertex limits without reducing tile count.
-        RoadPath.CreateSplineMesh(go, spline, $"{connector.PrefabFolder}/{railPart}", 1f, 0f, 0f,
-            fallbackPrefabName: $"Models/Paths/p{connector.FallbackType}/{railPart}", stretchToWidth: false, maxTileLength: 0f);
+        if (!connector.LevelCrossing || !LevelCrossingBuilder.TryBuildDeck(go, spline, connector))
+            RoadPath.CreateSplineMesh(go, spline, $"{connector.PrefabFolder}/{railPart}", 1f, 0f, 0f,
+                fallbackPrefabName: $"Models/Paths/p{connector.FallbackType}/{railPart}", stretchToWidth: false, maxTileLength: 0f);
         if (connector.HasWire)
             RoadPath.CreateSplineMesh(go, spline, $"{connector.PrefabFolder}/wire", 1f, 0f, 0f,
                 fallbackPrefabName: $"Models/Paths/p{connector.FallbackType}/wire", stretchToWidth: false);

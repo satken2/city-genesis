@@ -343,7 +343,7 @@ public static partial class VehicleQA
         var p = new Vector3[3]; var t = new Vector3[3];
         Check(!(bool)Call(geometry,"SampleConsist",route,50.0,true,20f,p,t),"Missing connector bridged");
         var curve = game.GetType("VehiclePolyline").GetMethod("Connector").Invoke(null,
-            new object[]{new Vector3(0,.1f,80),Vector3.forward,new Vector3(20,1.1f,100),Vector3.right,1f/3f});
+            new object[]{new Vector3(0,.1f,80),Vector3.forward,new Vector3(20,1.1f,100),Vector3.right,1f/3f,null});
         var connectors = (IDictionary)Get(geometry,"railConnectors");
         var options = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(curve.GetType()));
         options.Add(curve); connectors[2] = options;

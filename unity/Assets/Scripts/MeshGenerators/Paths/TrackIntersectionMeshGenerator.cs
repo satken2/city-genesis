@@ -306,6 +306,9 @@ public static class TrackIntersectionMeshGenerator
         specs.Add(new RailConnectorSpec(points, PathParts.Folder(prefabSource.Path), prefabSource.Path.path_type) {
             StartDirection = travelIn, EndDirection = travelOut, StartSlope = -from.Slope, EndSlope = to.Slope,
             EmbeddedLrt = embedded,
+            StartPathId = from.Path.path_id, EndPathId = to.Path.path_id,
+            ActiveDedicatedTrack = from.Path.path_type == Constants.PATH_TRACK && to.Path.path_type == Constants.PATH_TRACK
+                && from.Path.status == Constants.STATUS_ACTIVE && to.Path.status == Constants.STATUS_ACTIVE,
             HasWire = HasOverheadWire(fromVariant) && HasOverheadWire(toVariant),
             StartRailBase = embedded ? LrtRoadParts.RailTopAboveSpline(fromVariant) - LrtRoadParts.EMBEDDED_RAIL_TOP : RoadPartHeights.BODY_ABOVE_SPLINE,
             EndRailBase = embedded ? LrtRoadParts.RailTopAboveSpline(toVariant) - LrtRoadParts.EMBEDDED_RAIL_TOP : RoadPartHeights.BODY_ABOVE_SPLINE,

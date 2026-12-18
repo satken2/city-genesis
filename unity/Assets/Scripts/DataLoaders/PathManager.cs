@@ -3049,6 +3049,9 @@ public partial class PathManager : BaseApiDataManager
         return nodeIntersectionMeshes.TryGetValue(nodeId, out GameObject obj) && obj != null ? obj : null;
     }
 
+    public LevelCrossingLayout GetLevelCrossing(int nodeId) =>
+        GetNodeIntersectionObject(nodeId)?.GetComponent<IntersectionMeshOwner>()?.LevelCrossing;
+
     /// <summary>
     /// Revision of the clipped rendering centerline (TryGetPathPolyline(trim=true) result). Always changes when the centerline changes.
     /// -1 if uncached; callers must fall back to comparing point sequences. Main thread only.
@@ -6057,6 +6060,7 @@ public partial class PathManager : BaseApiDataManager
         if (owner == null) owner = meshGO.AddComponent<IntersectionMeshOwner>();
         if (owner.OwnedMesh != meshResult.Mesh) MeshBakeService.Release(owner.OwnedMesh);
         owner.OwnedMesh = meshResult.Mesh;
+        owner.LevelCrossing = meshResult.LevelCrossing;
         mf.sharedMesh = meshResult.Mesh;
 
         MeshRenderer mr = meshGO.GetComponent<MeshRenderer>();
@@ -6078,6 +6082,7 @@ public partial class PathManager : BaseApiDataManager
         UpdateNodeSidewalkMesh(meshGO, meshResult);
         UpdateNodeRailMesh(meshGO, meshResult);
         TrafficSignalBuilder.Apply(meshGO, meshResult.TrafficSignals);
+        LevelCrossingBuilder.Apply(meshGO, meshResult.LevelCrossing);
         var visual = meshGO.GetComponent<VisualModeObject>();
         visual.InitializeMaterials();
         visual.ApplyVisualMode(VisualModeHandler.Instance != null ? VisualModeHandler.Instance.GetMode(InputObjectType.PATH) : VisualMode.MODE_NORMAL);

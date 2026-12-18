@@ -21,7 +21,7 @@ public class RoadMotionResponse { public List<RoadMotionData> paths; public floa
 public static class RoadMotionControl
 {
     public const float CarLength = 4.5f;   // Reference vehicle length for following and stop-line checks.
-    private const float StopMargin = 2f;   // Gap retained to the car ahead when stopped.
+    public const float StopMargin = 2f;   // Gap retained to the car ahead when stopped.
 
     /// <summary>While free-flow travel to the end would beat the deadline, treat the road-end position of the front bumper as a leading vehicle.</summary>
     public static float StopLineGap(float distanceToEnd,float remainingSeconds,float freeSpeed)

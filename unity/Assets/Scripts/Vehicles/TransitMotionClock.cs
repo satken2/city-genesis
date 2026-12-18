@@ -107,6 +107,27 @@ public sealed class TransitMotionClock
 
     public int AtDistance(double distance) => Steps.Count == 0 ? -1 : Find(Distances, Math.Clamp(distance, 0, Length));
 
+    /// <summary>走行距離から周回内の時刻を逆算する。停留所の前後で停車時間を飛び越さない。</summary>
+    public double TimeAtDistance(double distance, double cycle)
+    {
+        if (Length <= 0) return 0;
+        if (!Closed) distance = Math.Clamp(distance, 0, Length);
+        double lap = Math.Floor(distance / Length);
+        distance -= lap * Length;
+        int i = AtDistance(distance);
+        return lap * cycle + TimeOnStep(i, distance - Distances[i]);
+    }
+
+    public double TimeOnStep(int index, double meters)
+    {
+        var step = Steps[index];
+        if (meters <= 0) return Times[index];
+        if (meters >= step.length_m) return Times[index] + step.duration_seconds;
+        double a = (step.end_speed_mps - step.start_speed_mps) / step.duration_seconds;
+        double v = Math.Sqrt(Math.Max(0, (double)step.start_speed_mps * step.start_speed_mps + 2 * a * meters));
+        return Times[index] + Math.Min(step.duration_seconds, 2 * meters / Math.Max(.000001, step.start_speed_mps + v));
+    }
+
     private static int Find(List<double> values, double value)
     {
         int lo = 0, hi = values.Count - 1;

@@ -6,6 +6,7 @@ using GeneratedModels;
 
 
 /// <summary>Place trains using the established line clock, reproducing off-screen progress and dwell with the same clock.</summary>
+[DefaultExecutionOrder(-10)]
 public sealed partial class TransitVehicleManager : MonoBehaviour
 {
     public static TransitVehicleManager Instance { get; private set; }
@@ -16,7 +17,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     private void LateUpdate() => headlights.Draw();
     private void OnDestroy() { headlights.Dispose(); if (Instance == this) Instance = null; }
     // Iterators disposed before their first step skip finally, so clear the handle here to allow prewarming after re-enabling.
-    private void OnDisable() { RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1; }
+    private void OnDisable() { Buses.Clear(); ClearCrossings(); RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1; scanTimer = 0; }
 
     /// <summary>Select only rendered bodies. Vehicles behind buildings or terrain cannot be selected in normal view.</summary>
     public bool TryPick(Ray ray, out int lineId)
@@ -71,6 +72,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     {
         public TransitLineSummary data;
         public int type;
+        public BusMotion[] buses;
         public Vector3[] positions, directions;
         public string[] keys, modelKeys;   // Working array where DrawLine places one train's vehicle keys, sized to car count.
         public VehicleModelConfig.TransitCarModel[] models;
@@ -91,6 +93,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         if (session != store.Session)
         {
             StopDrive();
+            ClearCrossings();
             RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1;
             session = store.Session; clock = 0; revision = -1; lines.Clear(); lineById.Clear(); routePaths.Clear(); routeGeometry?.Clear();
             HideUnused(true);
@@ -101,7 +104,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             VehicleAmbience.Clear(VehicleAmbience.Kind.Train);
         }
         if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
-        { HideUnused(true); return; }
+        { Buses.Clear(); ClearCrossings(); scanTimer = 0; HideUnused(true); return; }
         if (paths == null) paths = FindAnyObjectByType<PathManager>();
         if (paths == null || CameraCellChecker.Instance == null) return;
         driveDelta = Time.deltaTime * DriveMode.SpeedMultiplier * TrafficClock.Scale;
@@ -118,6 +121,8 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         if (DriveMode.TryGetLoadCenter(out var rideCenter)) center = rideCenter;
         scanTimer -= Time.deltaTime;
         if (scanTimer <= 0) { scanTimer = .5f; RefreshGeometry(center); }
+        UpdateCrossings();
+        UpdateBuses();
         used.Clear();
         foreach (var line in lines) if (line.data.line_agent_id == DrivenLineId) DrawLine(line, center);
         foreach (var line in lines) if (line.data.line_agent_id != DrivenLineId) DrawLine(line, center);
@@ -126,6 +131,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
 
     private void RebuildLines(List<TransitLineSummary> source)
     {
+        railRuns.Clear();
         lines.Clear();
         lineById.Clear();
         routePaths.Clear();
@@ -141,6 +147,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             line.keys = new string[line.positions.Length]; line.modelKeys = new string[line.positions.Length];
             line.models = new VehicleModelConfig.TransitCarModel[line.positions.Length];
             TransitRouteGeometry.BuildRuns(line);
+            IndexRailRuns(line);
             lines.Add(line);
             lineById[data.line_agent_id] = line;
             foreach (var run in line.runs) routePaths.Add(run.path);
@@ -186,7 +193,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         {
             bool driven = line.data.line_agent_id == DrivenLineId && train == drivenTrain;
             if (!driven && train % stride != 0) continue;
-            double time = clock + headway*train + (driven ? driveOffset : 0);
+            double time = TrainTime(line,train,headway);
             phases.Add(((time % cycle) + cycle) % cycle);
         }
         return phases.Count > 0;
@@ -222,10 +229,11 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     private void RefreshGeometry(Vector3 center)
     {
         routeGeometry ??= new TransitRouteGeometry(paths);
-        if (routePaths.Count == 0) { routeGeometry.Clear(); return; }
+        if (routePaths.Count == 0) { routeGeometry.Clear(); ClearCrossings(); return; }
         float margin = 0;
         foreach (var l in lines) margin = Mathf.Max(margin, l.data.cars_per_train*Mathf.Max(1,l.data.length_per_vehicle));
         routeGeometry.Refresh(routePaths, paths.GetPathsNearCircle(center, renderRadius + margin));
+        RefreshCrossings();
     }
 
     /// <summary>
@@ -247,7 +255,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             if (!driven && train % stride != 0) continue;
             // Use the line's selected appearance for every train; only invalid selections fall back deterministically by line ID/train index. Keep all cars consistent across reversals and pool reuse.
             int variant = VehicleModelResolver.PickTransitVariantId(line.type, line.data.vehicle_model, unchecked(line.data.line_agent_id * 397 + train));
-            double trainTime = clock + headway*train + (driven ? driveOffset : 0);
+            double trainTime = TrainTime(line,train,headway);
             double runTime = line.motion.Schedule(trainTime, cycle);
             int step = line.motion.AtTime(runTime, out double distance, out bool stopped);
             if (step < 0) continue;
@@ -324,7 +332,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
                 Vector3 bodyForward = directions[car] * (reversed && line.type != Constants.VEHICLE_BUS ? -1 : 1);
                 if (model.ReverseBody) bodyForward = -bodyForward;
                 go.transform.SetPositionAndRotation(positions[car],Quaternion.LookRotation(bodyForward,Vector3.up));
-                if (bus) headlights.Place(go, !stopped);
+                if (bus) headlights.Place(go, !stopped && line.buses?[train]?.Waiting != true);
                 if (driven && car == 0) DriveBody = go;
             }
             if (created) trainCreationsThisFrame++;

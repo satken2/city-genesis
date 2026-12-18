@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static IntersectionEquipmentMesh;
 
 /// <summary>
 /// Instantiate traffic signal placement (<see cref="TrafficSignalLayout"/>) as one mesh under intersection GO (NodeMesh_*) child "Signals".
@@ -9,16 +10,6 @@ using UnityEngine;
 public static class TrafficSignalBuilder
 {
     public const string ChildName = "Signals";
-
-    /// <summary>One component-model mesh. Vertices transformed relative to model root; material per submesh.</summary>
-    private sealed class Part
-    {
-        public Vector3[] Vertices;
-        public Vector3[] Normals;
-        public Vector2[] Uv;
-        public int[][] Triangles;
-        public Material[] Materials;
-    }
 
     private sealed class Model
     {
@@ -50,11 +41,7 @@ public static class TrafficSignalBuilder
         Model model = Resolve(TrafficSignalStyle.Current);
         if (model == null) return;
 
-        var vertices = new List<Vector3>();
-        var normals = new List<Vector3>();
-        var uv = new List<Vector2>();
-        var triangles = new Dictionary<Material, List<int>>();
-        var materials = new List<Material>();
+        var batch = new IntersectionEquipmentMesh();
         Vector3 origin = nodeMesh.transform.position;
         foreach (var placement in placements)
         {
@@ -69,54 +56,14 @@ public static class TrafficSignalBuilder
             float length = placement.Reach + tip;
             // All three parts use origin at post ground-contact height, with mounting height in geometry. Post origin is at shaft foot; arm origin at center of a
             // unit-length beam (+Z toward tip); head origin below its hanger (display toward +Z). Scale only arm length.
-            if (placement.OwnsPole) Append(model.Pole, Matrix4x4.TRS(foot, armRotation, Vector3.one));
-            Append(model.Arm, Matrix4x4.TRS(foot + arm * (length * 0.5f), armRotation, new Vector3(1f, 1f, length)));
-            Append(model.Head, Matrix4x4.TRS(foot + arm * placement.Reach, headRotation, Vector3.one));
+            if (placement.OwnsPole) batch.Append(model.Pole, Matrix4x4.TRS(foot, armRotation, Vector3.one));
+            batch.Append(model.Arm, Matrix4x4.TRS(foot + arm * (length * 0.5f), armRotation, new Vector3(1f, 1f, length)));
+            batch.Append(model.Head, Matrix4x4.TRS(foot + arm * placement.Reach, headRotation, Vector3.one));
         }
 
-        void Append(List<Part> parts, Matrix4x4 matrix)
-        {
-            // Arms scale only lengthwise; transform normals with inverse-transpose matrices.
-            Matrix4x4 normalMatrix = matrix.inverse.transpose;
-            foreach (var part in parts)
-            {
-                int start = vertices.Count;
-                for (int i = 0; i < part.Vertices.Length; i++)
-                {
-                    vertices.Add(matrix.MultiplyPoint3x4(part.Vertices[i]));
-                    normals.Add(part.Normals.Length == part.Vertices.Length ? normalMatrix.MultiplyVector(part.Normals[i]).normalized : Vector3.up);
-                    uv.Add(part.Uv.Length == part.Vertices.Length ? part.Uv[i] : Vector2.zero);
-                }
-                for (int sub = 0; sub < part.Triangles.Length; sub++)
-                {
-                    Material material = part.Materials[sub];
-                    if (!triangles.TryGetValue(material, out var list))
-                    {
-                        triangles[material] = list = new List<int>();
-                        materials.Add(material);
-                    }
-                    foreach (int index in part.Triangles[sub]) list.Add(start + index);
-                }
-            }
-        }
-
-        var mesh = new Mesh { name = "TrafficSignals" };
-        if (vertices.Count > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
-        mesh.SetVertices(vertices);
-        mesh.SetNormals(normals);
-        mesh.SetUVs(0, uv);
-        mesh.subMeshCount = materials.Count;
-        for (int i = 0; i < materials.Count; i++) mesh.SetTriangles(triangles[materials[i]], i);
-        mesh.RecalculateBounds();
-
-        var go = new GameObject(ChildName);
-        go.transform.SetParent(nodeMesh.transform, false);
-        go.AddComponent<MeshFilter>().sharedMesh = mesh;
-        var renderer = go.AddComponent<MeshRenderer>();
-        renderer.sharedMaterials = materials.ToArray();
-        go.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;
+        var renderer = batch.Create(nodeMesh.transform, ChildName);
         // Omit distant signals like road equipment, based on each intersection signal group's vertical screen fraction.
-        var lod = go.AddComponent<LODGroup>();
+        var lod = renderer.gameObject.AddComponent<LODGroup>();
         lod.SetLODs(new[] { new LOD(0.03f, new Renderer[] { renderer }) });
         lod.RecalculateBounds();
     }
@@ -149,41 +96,5 @@ public static class TrafficSignalBuilder
         model.HeadHalfDepth = Mathf.Max(Mathf.Abs(bounds.min.z), Mathf.Abs(bounds.max.z));
         Models[style.Key] = model;
         return model;
-    }
-
-    private static bool Extract(string path, List<Part> parts)
-    {
-        GameObject prefab = ModelManager.Instance.GetModel(path);
-        if (prefab == null) return false;
-        Matrix4x4 rootInverse = prefab.transform.worldToLocalMatrix;
-        foreach (var filter in prefab.GetComponentsInChildren<MeshFilter>(true))
-        {
-            Mesh mesh = filter.sharedMesh;
-            var renderer = filter.GetComponent<MeshRenderer>();
-            if (mesh == null || renderer == null) continue;
-            if (!mesh.isReadable)
-            {
-                Debug.LogWarning($"[TrafficSignalBuilder] {path} のメッシュが Read/Write 無効のため読めません。");
-                return false;
-            }
-            Matrix4x4 local = rootInverse * filter.transform.localToWorldMatrix;
-            Matrix4x4 normalLocal = local.inverse.transpose;
-            Vector3[] vertices = mesh.vertices, normals = mesh.normals;
-            Vector2[] uv = mesh.uv;
-            for (int i = 0; i < vertices.Length; i++) vertices[i] = local.MultiplyPoint3x4(vertices[i]);
-            for (int i = 0; i < normals.Length; i++) normals[i] = normalLocal.MultiplyVector(normals[i]).normalized;
-            Material[] source = renderer.sharedMaterials;
-            var submeshes = new List<int[]>();
-            var materials = new List<Material>();
-            for (int sub = 0; sub < mesh.subMeshCount && sub < source.Length; sub++)
-            {
-                if (source[sub] == null) continue;
-                submeshes.Add(mesh.GetTriangles(sub));
-                materials.Add(RoadPath.GetOrCreateRoadMaterial(source[sub]));
-            }
-            if (submeshes.Count == 0) continue;
-            parts.Add(new Part { Vertices = vertices, Normals = normals, Uv = uv, Triangles = submeshes.ToArray(), Materials = materials.ToArray() });
-        }
-        return parts.Count > 0;
     }
 }

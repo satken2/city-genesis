@@ -2,7 +2,9 @@
 
 Unity renders pedestrians only near the camera as visual effects without influence on simulation or persistent core data. Counts derive from daily passages in `path_traffic` under `VEHICLE_PEDESTRIAN`.
 
-As with ordinary [vehicles](O_vehicle-rendering.md), motion and count adjustment are separate. Pedestrians share `RoadsideAccess` entrances and the managed-range center with cars. Differences are bidirectional walking on `PATH_STREET` and `PATH_WALKWAY` sidewalk strips even on one-way roads, constant speeds averaging the core walking speed without travel-time retrieval, and no signals or collisions, allowing people and cars to pass through each other. `PedestrianManager` implements this.
+As with ordinary [vehicles](O_vehicle-rendering.md), motion and count adjustment are separate. Pedestrians share `RoadsideAccess` entrances and the managed-range center with cars. Differences are bidirectional walking on `PATH_STREET` and `PATH_WALKWAY` sidewalk strips even on one-way roads, constant speeds averaging the core walking speed without travel-time retrieval, and no modeling of road intersection signals or collisions with people or vehicles. `PedestrianManager` implements this.
+
+At [level crossings](N_track-meshes.md#level-crossings), pedestrians wait outside from the start of the warning until the arms open fully. Those already crossing continue walking. Their walking speed and remaining distance determine the exit time passed to the barrier controller.
 
 Newly managed sections distribute people across their entire length once road-data scanning completes, rather than waiting for normal entrance or boundary inflow.
 

@@ -32,6 +32,7 @@ public static class GraphicsConfig
 
     /// <summary>Advanced by ApplyDistances when a value deciding drawing LOD changed. LOD workers that wait for camera movement also reevaluate when it changes.</summary>
     public static int DistanceVersion { get; private set; }
+    public static event Action DistancesChanged;
 
     private const string FILE_NAME = "graphics_settings.json";
     private const int MsaaSamples = 4;
@@ -184,6 +185,7 @@ public static class GraphicsConfig
             Application.quitting += RestoreLodBias;
         }
         QualitySettings.lodBias = originalLodBias.Value * FarDistanceScale;
+        DistancesChanged?.Invoke();
     }
 
     private static void RestoreLodBias()

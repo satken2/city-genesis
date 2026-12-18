@@ -193,6 +193,15 @@ public static class MotorwayMergeQA
                     var generated = road.GetType().GetMethod("Generate").Invoke(road, new object[] { path, points, setback, setback });
                     var go = (GameObject)Get(generated, "GeneratedObject");
                     go.transform.SetParent(preview.transform, false);
+                    // EditMode では描画ワーカーが動かないので、長い本線も各区間をカメラの近くに置いて生成する。
+                    var lod = asm.GetType("SplinePartLod");
+                    const BindingFlags local = BindingFlags.NonPublic | BindingFlags.Instance;
+                    foreach (var part in go.GetComponentsInChildren(lod))
+                    foreach (var segment in (System.Collections.IEnumerable)lod.GetField("segments", local).GetValue(part))
+                    {
+                        var bounds = (Bounds)segment.GetType().GetField("bounds").GetValue(segment);
+                        lod.GetMethod("Apply", local).Invoke(part, new object[] { segment, part.transform.TransformPoint(bounds.center) });
+                    }
                     objects[id] = go;
                 }
                 // The wall on the right side of the main line (the ramp side) disappears over the parallel and merge sections, and returns after the ramp surface has fully moved inside the main-line edge.

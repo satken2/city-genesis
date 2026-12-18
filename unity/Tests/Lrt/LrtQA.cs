@@ -21,7 +21,7 @@ public static class LrtQA
         var type = asm.GetType(name);
         var component = new GameObject(name).AddComponent(type);
         type.GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, component);
-        if (name == "MasterDataStore") type.GetProperty("IsInitialized").SetValue(component, true);
+        if (name == "MasterDataStore") type.GetField("backendInitialized", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(component, true);
         return (IDictionary)type.GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(component);
     }
     // The renderer reads these from the city's master: the standard GENERAL_PARAMS and transit_master's LRT type (vehicle type and underlying paths).
@@ -32,7 +32,7 @@ public static class LrtQA
         var values = Activator.CreateInstance(asm.GetType("MasterDataStore+GeneralParamsItem"));
         foreach (var (field, value) in new[] { ("RAIL_MAX_TURN_ANGLE_DEG", 45f), ("PEDESTRIAN_SPEED", 4f), ("PATH_ACTIVE_HOURS", 15f) })
             Set(values, field, value);
-        type.GetField("<GeneralParams>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(store, values);
+        type.GetField("backendGeneralParams", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(store, values);
         var lrt = Activator.CreateInstance(asm.GetType("MasterDataStore+TransitMasterItem"));
         Set(lrt, "transit_path_id", 1003); Set(lrt, "vehicle_type", 14);
         Set(lrt, "route_path_variants", new List<int> { 222, 242, 303, 431 });
@@ -317,6 +317,7 @@ public static class LrtQA
     }
     static void Mall(int id)
     {
+        bool IsPart(string name, string part) => name.StartsWith(part + "(") || name.StartsWith(part + "_far(");
         Master(id);
         float width = id == 305 ? 20f : 12f;
         var m = masters[id];
@@ -337,7 +338,7 @@ public static class LrtQA
             var go = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
             foreach (string part in new[] { "bench", "bin", "planter", "advert", "tree" })
             {
-                var placed = go.GetComponentsInChildren<MeshFilter>().Where(f => f.name.StartsWith(part + "(")).ToArray();
+                var placed = go.GetComponentsInChildren<MeshFilter>().Where(f => IsPart(f.name, part)).ToArray();
                 Check(placed.Length > 0, "mall part present " + id + " " + part);
                 foreach (var f in placed)
                 {
@@ -376,7 +377,7 @@ public static class LrtQA
                 for (int i = 0; i <= 20; i++) points.Add(new Vector3(0, 0, i * 4));
                 var go = Generate(303, path, points);
                 string[] equipment = { "bench", "bin", "planter", "advert", "tree", "streetlight" };
-                var placed = go.GetComponentsInChildren<Transform>().Where(t => equipment.Any(e => t.name.StartsWith(e + "("))).ToArray();
+                var placed = go.GetComponentsInChildren<Transform>().Where(t => equipment.Any(e => IsPart(t.name, e))).ToArray();
                 Check(placed.Length > 0, "mall equipment outside platform");
                 Check(placed.All(t => t.position.z < 25f || t.position.z > 55f), "mall equipment kept clear of platform");
                 Check(go.GetComponentsInChildren<Transform>().Count(t => t.name == "LrtShelter") == 2, "mall platform shelters");
@@ -386,7 +387,7 @@ public static class LrtQA
                 go = Generate(303, path, points);
                 var decks = go.GetComponentsInChildren<MeshRenderer>().Where(r => r.name.EndsWith("/lrt_platform")).ToArray();
                 Check(decks.Length == 2 && decks.All(d => Mathf.Abs(d.bounds.min.z - 61) < .1f && Mathf.Abs(d.bounds.max.z - 80) < .1f), "mall platform clamped to cut end");
-                placed = go.GetComponentsInChildren<Transform>().Where(t => equipment.Any(e => t.name.StartsWith(e + "("))).ToArray();
+                placed = go.GetComponentsInChildren<Transform>().Where(t => equipment.Any(e => IsPart(t.name, e))).ToArray();
                 Check(placed.Length > 0 && placed.All(t => t.position.z < 57f), "mall equipment kept clear of clamped platform");
                 UnityEngine.Object.DestroyImmediate(go);
             }

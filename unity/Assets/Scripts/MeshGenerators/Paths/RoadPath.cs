@@ -2554,6 +2554,7 @@ public class RoadPath : IPathMeshGenerator
 public sealed class IntersectionMeshOwner : MonoBehaviour
 {
     public Mesh OwnedMesh;
+    public LevelCrossingLayout LevelCrossing;
     private void OnDestroy()
     {
         MeshBakeService.Release(OwnedMesh);

@@ -48,7 +48,7 @@ public sealed partial class TransitVehicleManager
         int trains = Trains(line);
         if (train < 0 || train >= trains) return false;
         double headway = Headway(line, trains);
-        if (!PoseDrive(line, line.motion.Schedule(clock + headway * train, headway * trains))) return false;
+        if (!PoseDrive(line, line.motion.Schedule(TrainTime(line,train,headway), headway * trains))) return false;
         DrivenLineId = lineId; drivenTrain = train;
         driveOffset = 0;
         return true;
@@ -84,15 +84,7 @@ public sealed partial class TransitVehicleManager
             float span = step.to_fraction - step.from_fraction;
             if (Mathf.Abs(span) < .000001f) continue;
             double target = step.length_m * Mathf.Clamp01((fraction - step.from_fraction) / span);
-            double acceleration = (step.end_speed_mps - step.start_speed_mps) / step.duration_seconds;
-            double low = 0, high = step.duration_seconds;
-            for (int iteration = 0; iteration < 40; iteration++)
-            {
-                double middle = (low + high) * .5;
-                if (step.start_speed_mps * middle + .5 * acceleration * middle * middle < target) low = middle;
-                else high = middle;
-            }
-            time = motion.Times[i] + (low + high) * .5;
+            time = motion.TimeOnStep(i, target);
             return true;
         }
         return false;

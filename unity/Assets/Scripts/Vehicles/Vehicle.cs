@@ -184,7 +184,7 @@ public sealed class VehiclePolyline
         return result;
     }
 
-    public static VehiclePolyline Connector(Vector3 p0, Vector3 t0, Vector3 p1, Vector3 t1, float tension)
+    public static VehiclePolyline Connector(Vector3 p0, Vector3 t0, Vector3 p1, Vector3 t1, float tension, LevelCrossingLayout crossing = null)
     {
         float d = Vector3.Distance(p0, p1) * Mathf.Clamp(tension, .1f, .6f);
         var points = new Vector3[33];
@@ -192,6 +192,8 @@ public sealed class VehiclePolyline
         {
             float t = (float)i / (points.Length - 1);
             points[i] = PolylineUtils.CubicBezierPoint(p0, p0 + t0 * d, p1 - t1 * d, p1, t);
+            if (crossing != null && i > 0 && i < points.Length - 1)
+                points[i].y = crossing.SurfaceY(points[i], false);
         }
         return new VehiclePolyline(points);
     }
@@ -275,6 +277,8 @@ public class Vehicle
     private Vector3 exitStart, exitForward, exitSide;
     private float exitRotationElapsed, exitTravelled, exitLength;
     public bool InIntersection => connector != null;
+    internal readonly RoadQueue.Body queue = new();
+    internal float Progress => InIntersection ? connectorS - connector.Length : forward ? s : TotalLength - s;
     public float TotalLength => road.Length;
     public float Remaining => forward ? TotalLength - s : s;
     /// <summary>Lane-to-shoulder blend for a scheduled arrival (0 to 1); 0 without an arrival.</summary>

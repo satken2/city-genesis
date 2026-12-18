@@ -318,6 +318,7 @@ public class NodeMeshResult
 
     /// <summary>Intersection traffic signals (TrafficSignalLayout). Null where omitted. Instantiated by TrafficSignalBuilder.Apply.</summary>
     public List<TrafficSignalPlacement> TrafficSignals { get; set; }
+    public LevelCrossingLayout LevelCrossing { get; set; }
 
     /// <summary>
     /// path_id → sidewalk setbacks. Used to terminate sidewalks of roads crossing sidewalk-free roads
@@ -386,6 +387,9 @@ public class SidewalkConnectorSpec
 public class RailConnectorSpec
 {
     public bool EmbeddedLrt;
+    public bool ActiveDedicatedTrack;
+    public int StartPathId, EndPathId;
+    public bool LevelCrossing;
     /// <summary>Add overhead wire only when both connected tracks are electrified.</summary>
     public bool HasWire;
     public float StartRailBase;
