@@ -33,6 +33,7 @@ Shader "Custom/PathTriplanarLit"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+        #include "Assets/Shaders/RendererFade.hlsl"
 
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
@@ -165,6 +166,7 @@ Shader "Custom/PathTriplanarLit"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                RendererFadeClip(input.positionCS);
 
                 half3 geomNormalWS = normalize(input.normalWS);
                 half3 weights = TriplanarWeights(geomNormalWS);
@@ -200,8 +202,8 @@ Shader "Custom/PathTriplanarLit"
             ENDHLSL
         }
 
-        UsePass "Universal Render Pipeline/Lit/ShadowCaster"
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
+        UsePass "Custom/DepthOffsetLit/ShadowCaster"
+        UsePass "Custom/DepthOffsetLit/DepthOnly"
 
         Pass
         {
@@ -252,6 +254,7 @@ Shader "Custom/PathTriplanarLit"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                RendererFadeClip(input.positionCS);
 
                 half3 geomNormalWS = normalize(input.normalWS);
                 half3 weights = TriplanarWeights(geomNormalWS);

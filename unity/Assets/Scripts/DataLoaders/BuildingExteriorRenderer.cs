@@ -39,6 +39,8 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     private OpenSpaceBuildingMeshBuilder.DeferredLot lot;
     private int completed;
     private Vector3 position;
+    /// <summary>すべての仕事が済んだか。建物の入れ替え(<see cref="BuildingPresentation"/>)はこれを待つ。</summary>
+    public bool IsComplete => jobs == null;
     private bool HasGround => jobs is Jobs queue && completed < queue.GroundCount;
     private LotPass Stage => HasGround ? LotPass.Paving : lot?.Pass ?? LotPass.Details;
 
@@ -202,6 +204,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
                 go.AddComponent<RenderCacheIdentity>().mesh = mesh;
                 mesh = null;
                 GetComponent<VisualModeObject>()?.RefreshMaterials();
+                BuildingPresentation.ShowPart(go);
             }
             InstancedPartMember.Add(gameObject, scatter);
         }
@@ -223,6 +226,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         {
             jobs = null;
             pending.Remove(this);
+            BuildingPresentation.OnExteriorComplete(gameObject);
         }
     }
 

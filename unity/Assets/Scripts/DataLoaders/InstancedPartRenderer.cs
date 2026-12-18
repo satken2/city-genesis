@@ -421,8 +421,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
 
 /// <summary>
 /// 持ち主1つぶんの部品を持ち、その寿命・表示・移動を <see cref="InstancedPartRenderer"/> へ伝える。
-/// 建物の部品は建物自身のレンダラーが有効な間、道路の部品は道路の表示(<see cref="VisualModeObject.IsVisualVisible"/>)が有効で
-/// 差し替え待ち(<see cref="PathPresentation"/>)でない間だけ描く。
+/// 建物の部品は建物自身のレンダラーが有効で差し替え待ち(<see cref="BuildingPresentation"/>)でない間、
+/// 道路の部品は道路の表示(<see cref="VisualModeObject.IsVisualVisible"/>)が有効で差し替え待ち(<see cref="PathPresentation"/>)でない間だけ描く。
 /// これらの状態や持ち主の Transform を変えるコードが RefreshObject を呼ぶ。毎フレームの監視はしない。
 /// </summary>
 public sealed class InstancedPartMember : MonoBehaviour
@@ -502,7 +502,8 @@ public sealed class InstancedPartMember : MonoBehaviour
         return true;
     }
 
-    private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0) && (road ? RoadShown : source != null && source.enabled);
+    private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0)
+        && (road ? RoadShown : source != null && source.enabled && !BuildingPresentation.IsPending(gameObject));
 
     /// <summary>表示管理や差し替え待ちは生成の後から道路に付くので、その都度親から探す。どちらも無い道路(プレビューなど)は描く。</summary>
     private bool RoadShown

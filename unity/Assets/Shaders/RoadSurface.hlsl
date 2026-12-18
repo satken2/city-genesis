@@ -2,6 +2,7 @@
 #define CITY_ROAD_SURFACE_INCLUDED
 #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include "Assets/Shaders/RendererFade.hlsl"
 
 TEXTURE2D(_RoadPageTable); SAMPLER(sampler_RoadPageTable);
 TEXTURE2D_ARRAY(_RoadMarkingAtlas0); SAMPLER(sampler_RoadMarkingAtlas0);
@@ -135,6 +136,7 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(input);
     UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+    RendererFadeClip(input.positionCS);
     half3 geomNormalWS = normalize(input.normalWS);
     half3 weights = RoadTriplanarWeights(geomNormalWS);
 

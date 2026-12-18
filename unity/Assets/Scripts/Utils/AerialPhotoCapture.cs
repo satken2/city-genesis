@@ -91,6 +91,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
     private float savedFarDistanceScale;
     private float savedPropDistanceScale;
     private bool savedDetailModels;
+    private bool savedBuildingFade;
     private bool waterMaterialOverridden;
     private readonly List<(Renderer renderer, Material original)> savedWaterMaterials = new List<(Renderer, Material)>();
     private readonly List<Material> aerialWaterClones = new List<Material>();
@@ -520,12 +521,14 @@ public sealed class AerialPhotoCapture : MonoBehaviour
     }
 
     // Keep Normal detail models active out to the farthest corner of any shot regardless of elevation span or player graphics settings.
+    // 網点の途中の建物を写さないよう、撮影中は入れ替えを一度に済ませる。
     private void ApplyGraphicsOverrides()
     {
         if (graphicsOverridden) return;
         savedFarDistanceScale = GraphicsConfig.FarDistanceScale;
         savedPropDistanceScale = GraphicsConfig.PropDistanceScale;
         savedDetailModels = GraphicsConfig.DetailModels;
+        savedBuildingFade = GraphicsConfig.BuildingFade;
         float half = ShotMeters * .5f;
         float maxCornerDist = Mathf.Sqrt(3f * half * half);
         Level shots = manifest.levels[ShotLevel];
@@ -545,6 +548,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         GraphicsConfig.FarDistanceScale = Mathf.Max(savedFarDistanceScale, requiredFarScale);
         GraphicsConfig.PropDistanceScale = Mathf.Max(savedPropDistanceScale, requiredPropScale);
         GraphicsConfig.DetailModels = true;
+        GraphicsConfig.BuildingFade = false;
         GraphicsConfig.ApplyDistances();
         graphicsOverridden = true;
     }
@@ -555,6 +559,7 @@ public sealed class AerialPhotoCapture : MonoBehaviour
         GraphicsConfig.FarDistanceScale = savedFarDistanceScale;
         GraphicsConfig.PropDistanceScale = savedPropDistanceScale;
         GraphicsConfig.DetailModels = savedDetailModels;
+        GraphicsConfig.BuildingFade = savedBuildingFade;
         GraphicsConfig.ApplyDistances();
         graphicsOverridden = false;
     }

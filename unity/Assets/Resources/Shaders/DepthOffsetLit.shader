@@ -9,6 +9,7 @@
 //   - 本シェーダーは "Offset -1, -1" で手前に寄せる。
 //   - この差(2,2)により、Far/Near/Dynamicいずれのティアでも海面のZ-fightingが解消される。
 //   - 陸地(地形が海面より高い)では地形が自然に手前に描画され、海岸線が正しく表現される。
+// 描画・影・深度のパスは、建物の差し替えの網点(Assets/Shaders/RendererFade.hlsl)を受ける。
 Shader "Custom/DepthOffsetLit"
 {
     Properties
@@ -240,6 +241,7 @@ Shader "Custom/DepthOffsetLit"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
 
             Varyings CityLitVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD4)
             {
@@ -253,6 +255,8 @@ Shader "Custom/DepthOffsetLit"
             #endif
             )
             {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
             #ifdef _WRITE_RENDERING_LAYERS
                 LitPassFragment(input, color, layers);
             #else
@@ -301,7 +305,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex ShadowPassVertex
-            #pragma fragment ShadowPassFragment
+            #pragma fragment CityShadowFragment
 
             // -------------------------------------
             // Material Keywords
@@ -327,6 +331,14 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            half4 CityShadowFragment(Varyings input) : SV_TARGET
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+                return ShadowPassFragment(input);
+            }
             ENDHLSL
         }
 
@@ -417,6 +429,7 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitGBufferPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
 
             Varyings CityGBufferVertex(Attributes input, float4 window : TEXCOORD4, out float4 pane : TEXCOORD10)
             {
@@ -426,6 +439,8 @@ Shader "Custom/DepthOffsetLit"
 
             GBufferFragOutput CityGBufferFragment(Varyings input, float4 pane : TEXCOORD10)
             {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
                 GBufferFragOutput output = LitGBufferPassFragment(input);
                 output.color.rgb += WindowLight(pane);
                 return output;
@@ -453,7 +468,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex DepthOnlyVertex
-            #pragma fragment DepthOnlyFragment
+            #pragma fragment CityDepthOnlyFragment
 
             // -------------------------------------
             // Material Keywords
@@ -473,6 +488,14 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            half CityDepthOnlyFragment(Varyings input) : SV_TARGET
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+                return DepthOnlyFragment(input);
+            }
             ENDHLSL
         }
 
@@ -496,7 +519,7 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Shader Stages
             #pragma vertex DepthNormalsVertex
-            #pragma fragment DepthNormalsFragment
+            #pragma fragment CityDepthNormalsFragment
 
             // -------------------------------------
             // Material Keywords
@@ -523,6 +546,22 @@ Shader "Custom/DepthOffsetLit"
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitDepthNormalsPass.hlsl"
+            #include "Assets/Shaders/RendererFade.hlsl"
+
+            void CityDepthNormalsFragment(Varyings input, out half4 outNormalWS : SV_Target0
+            #ifdef _WRITE_RENDERING_LAYERS
+                , out uint outRenderingLayers : SV_Target1
+            #endif
+            )
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                RendererFadeClip(input.positionCS);
+            #ifdef _WRITE_RENDERING_LAYERS
+                DepthNormalsFragment(input, outNormalWS, outRenderingLayers);
+            #else
+                DepthNormalsFragment(input, outNormalWS);
+            #endif
+            }
             ENDHLSL
         }
 
