@@ -86,7 +86,7 @@ half3 TwigColor(half3 leaf, half twigs)
 // tint は1本ごとの色むらの割合。同じモデルを隙間なく並べる植え込みは0にして、継ぎ目に色の段を作らない。
 half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metallic, half shade, float3 clumpPosition, float3 origin, half amount, half tint, half twigs, half card)
 {
-    // 縮小時に板を使わない広葉樹も、葉のまとまりの細かさと色を近景に合わせる。
+    // 縮小時に板を使わない樹木も、葉のまとまりの細かさと色を近景に合わせる。
     if (twigs > .5 && card < .5)
     {
         float fine = FoliageNoise(clumpPosition * 6.23 + 7.4);

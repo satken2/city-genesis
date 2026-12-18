@@ -38,7 +38,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: PROP_LEAF_GREEN
-    second: {fileID: 2100000, guid: 56da84475fd84598900d0903bbc956ce, type: 2}
+    second: {fileID: 2100000, guid: cb213fbc70b947d8a61dd07b51769204, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

@@ -5,7 +5,8 @@ Shader "CityGenesis/Foliage"
     {
         [MainTexture] _BaseMap("Color", 2D) = "white" {}
         [MainColor] _BaseColor("Tint", Color) = (1,1,1,1)
-        [ToggleUI] _BroadleafTwigs("Broadleaf twigs", Float) = 0
+        [ToggleUI] _BroadleafTwigs("Detailed foliage", Float) = 0
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
         _LeafMap("Leaf cards (RGB brightness x0.5, A cutout)", 2D) = "white" {}
         _Tint("Per-tree colour variation", Range(0,1)) = 1
         _Smoothness("Smoothness", Range(0,1)) = 0.05
@@ -14,6 +15,8 @@ Shader "CityGenesis/Foliage"
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry" }
+        // 樹冠に沿った同じ法線で表裏を照らす。深度と影も葉の材質の両面設定に従う。
+        Cull [_Cull]
         HLSLINCLUDE
         #pragma target 3.5
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"

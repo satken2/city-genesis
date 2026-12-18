@@ -34,6 +34,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BroadleafTwigs: 1
+    - _Cull: 0
     - _Metallic: 0
     - _Smoothness: 0.05
     m_Colors:

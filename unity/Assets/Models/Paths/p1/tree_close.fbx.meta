@@ -3,7 +3,12 @@ guid: 2b7af85db1b0de94fa9ab3b07855edb9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PATH_STREET_LEAVES
+    second: {fileID: 2100000, guid: cb213fbc70b947d8a61dd07b51769204, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
