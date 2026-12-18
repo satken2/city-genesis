@@ -1328,6 +1328,7 @@ const EDIT_MODE_WINDOW_TYPES: &[&str] = &[
     // Building selection overrides the input preset (MODE_PICK_BUILDING). Restore it even when closed while awaiting a selection.
     "agent_creation",
     "grading",
+    "suburb_edit",
 ];
 
 /// 都市を切り替えたら同期・花火の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。

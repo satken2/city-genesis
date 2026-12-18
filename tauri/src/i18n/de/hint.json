@@ -67,6 +67,8 @@
     "cityInsignia": "Motiv und Farben von Wappen und Stadtflagge wählen. „Übernehmen“ speichert; auch die Flaggen an Gebäuden ändern sich.",
     "scenarioTools": "Szenariostadt gesammelt bearbeiten: Straßen und Gebäude sofort fertigstellen, Ressourcen und Wirtschaftsakteure anlegen, Qualifikationen der Bürger anpassen.",
     "questEdit": "Bedingungen, Frist, Belohnungen und Namen eines Erfolgs bearbeiten.",
-    "propertyEdit": "Werte einer Entität direkt ändern und speichern."
+    "propertyEdit": "Werte einer Entität direkt ändern und speichern.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

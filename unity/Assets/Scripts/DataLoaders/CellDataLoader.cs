@@ -568,6 +568,7 @@ public class CellDataLoader : MonoBehaviour
             StartCoroutine(CityInsignia.Refresh());
             StartCoroutine(CityInfoStore.Refresh());
             AlertManager.Instance?.Refresh();
+            SuburbLockOverlayManager.Ensure().Refresh();
             CameraCellChecker.Instance?.ResetViewState();
             return;
         }
@@ -578,6 +579,7 @@ public class CellDataLoader : MonoBehaviour
     {
         while (!CityDataCache.Instance.IsSyncedThrough(ticket)) yield return null;
         reloadAfterSync = null;
+        SuburbLockOverlayManager.Ensure().Refresh();
         ApplyReload();
     }
 
@@ -776,6 +778,7 @@ public class CellDataLoader : MonoBehaviour
         {
             AlertManager.Instance.ClearAll();
         }
+        SuburbLockOverlayManager.Instance?.ClearAll();
     }
 
     public void FetchBuilding(int agentId, bool playExplosion = false)

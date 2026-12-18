@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Propuesta de expansión urbana",
     "mayor_office_letter": "Despacho del Alcalde",
     "mayor_office_name": "Nombre de la ciudad",
-    "city_facility_proposal": "Propuesta de instalaciones públicas"
+    "city_facility_proposal": "Propuesta de instalaciones públicas",
+    "suburb_detail": "Detalles del suburbio",
+    "suburb_edit": "Crear suburbio"
   },
   "cityMap": {
     "layers": {

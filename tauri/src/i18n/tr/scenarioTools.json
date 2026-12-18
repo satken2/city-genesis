@@ -84,7 +84,8 @@
       "masterReloaded": "Ana veri yeniden okundu ve şehir yeniden açıldı",
       "reloadParameters": "Parametreleri yeniden yükle",
       "parametersReloaded": "Parametreler yeniden okundu ve şehir yeniden açıldı",
-      "masterTab": "Ana veri"
+      "masterTab": "Ana veri",
+      "createSuburb": "Create Suburban Area"
     },
     "masterOverride": {
       "help": "Açık senaryonun ana veri geçersiz kılmalarını düzenler. Değerler YAML ile yazılır. Kaydedilen geçersiz kılmalar, senaryoyu kaydedip yeniden açtığınızda yürürlüğe girer (binalar, yollar vb. oluşturulurken ana verideki değerleri kopyaladığından, geçersiz kılmaları önce belirleyip sonra oluşturun).",

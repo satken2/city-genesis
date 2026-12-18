@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Návrh rozšíření města",
     "mayor_office_letter": "Kancelář starosty",
     "mayor_office_name": "Název města",
-    "city_facility_proposal": "Návrh veřejných zařízení"
+    "city_facility_proposal": "Návrh veřejných zařízení",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

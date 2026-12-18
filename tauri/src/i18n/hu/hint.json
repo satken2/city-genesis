@@ -67,6 +67,8 @@
     "cityInsignia": "Válaszd ki a címer és a városzászló motívumát és színeit. „Alkalmaz” után az épületek zászlói is frissülnek.",
     "scenarioTools": "A forgatókönyv városának tömeges szerkesztése: utak és épületek befejezése egy lépésben, erőforrások és gazdasági szereplők létrehozása, képzettségek állítása.",
     "questEdit": "Teljesítmény szerkesztése: feltételek, határidő, jutalmak, név.",
-    "propertyEdit": "Entitásértékek közvetlen szerkesztése és mentése."
+    "propertyEdit": "Entitásértékek közvetlen szerkesztése és mentése.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

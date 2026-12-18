@@ -1,0 +1,258 @@
+.suburb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: var(--ui-text-body);
+  font-size: 1rem;
+  overflow-y: auto;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.suburb-detail__message {
+  padding: 16px;
+  color: var(--ui-text-muted);
+  text-align: center;
+}
+
+.suburb-detail__message--error {
+  color: var(--ui-danger);
+}
+
+.suburb-detail__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.suburb-detail__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ui-text);
+}
+
+.suburb-detail__badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--ui-well-radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--ui-well-edge);
+}
+
+.suburb-detail__badge--annexed {
+  background: var(--ui-well-bg);
+  color: var(--ui-good);
+}
+
+.suburb-detail__badge--locked {
+  background: var(--ui-warn-bg);
+  color: var(--ui-warn-fg);
+  border-color: var(--ui-warn-edge);
+}
+
+.suburb-detail__card {
+  background: var(--ui-plate-bg);
+  border: 1px solid var(--ui-plate-edge);
+  border-radius: var(--ui-card-radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suburb-detail__heading {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ui-heading-fg);
+  border-block-end: 1px solid var(--ui-rule);
+  padding-block-end: 4px;
+}
+
+.suburb-detail__grid {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suburb-detail__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.suburb-detail__row dt {
+  color: var(--ui-text-label);
+  margin: 0;
+}
+
+.suburb-detail__row dd {
+  margin: 0;
+  color: var(--ui-figure-fg);
+  text-align: end;
+  font-weight: 600;
+}
+
+.suburb-detail__figure {
+  color: var(--ui-accent);
+}
+
+.suburb-detail__ok {
+  color: var(--ui-good);
+}
+
+.suburb-detail__warn {
+  color: var(--ui-warn);
+}
+
+.suburb-detail__danger {
+  color: var(--ui-danger);
+}
+
+.suburb-detail__note {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  color: var(--ui-text-muted);
+}
+
+.suburb-detail__note--warn {
+  padding: 6px 8px;
+  background: var(--ui-warn-bg);
+  border: 1px solid var(--ui-warn-edge);
+  border-radius: var(--ui-radius);
+  color: var(--ui-warn-fg);
+}
+
+.suburb-detail__note--danger {
+  padding: 6px 8px;
+  background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-edge);
+  border-radius: var(--ui-radius);
+  color: var(--ui-danger-fg);
+}
+
+.suburb-detail__alert {
+  padding: 8px 10px;
+  border-radius: var(--ui-radius);
+  font-size: 0.93rem;
+}
+
+.suburb-detail__alert--danger {
+  background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-edge);
+  color: var(--ui-danger-fg);
+}
+
+.suburb-detail__skills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suburb-detail__skill-row {
+  display: grid;
+  grid-template-columns: minmax(72px, 110px) 1fr 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.suburb-detail__skill-label {
+  color: var(--ui-text-label);
+  font-size: 0.93rem;
+}
+
+.suburb-detail__meter {
+  height: 10px;
+  background: var(--ui-meter-bg);
+  border: 1px solid var(--ui-meter-edge);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+
+.suburb-detail__meter-fill {
+  height: 100%;
+  background: var(--ui-accent);
+}
+
+.suburb-detail__skill-val {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-figure-fg);
+  font-size: 0.93rem;
+}
+
+.suburb-detail__field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.suburb-detail__field label {
+  color: var(--ui-text-label);
+}
+
+.suburb-detail__field select,
+.suburb-detail__field input {
+  width: 180px;
+  padding: 4px 8px;
+  font-size: 1rem;
+  background: var(--ui-field-bg);
+  border: 1px solid var(--ui-field-edge);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+}
+
+.suburb-detail__actions {
+  display: flex;
+  gap: 10px;
+  margin-block-start: 4px;
+}
+
+.suburb-detail__btn {
+  flex: 1;
+  padding: 7px 10px;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.suburb-detail__btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
+}
+
+.suburb-detail__btn--primary {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+  font-weight: 600;
+}
+
+.suburb-detail__btn--primary:hover:not(:disabled) {
+  background: var(--ui-key-on-hover);
+}
+
+.suburb-detail__btn--danger {
+  background: var(--ui-key-danger-bg);
+  color: var(--ui-key-danger-fg);
+}
+
+.suburb-detail__btn--danger:hover:not(:disabled) {
+  background: var(--ui-key-danger-hover);
+}
+
+.suburb-detail__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

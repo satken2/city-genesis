@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Forslag til byudvidelse",
     "mayor_office_letter": "Borgmesterens kontor",
     "mayor_office_name": "Bynavn",
-    "city_facility_proposal": "Forslag om offentlige anlæg"
+    "city_facility_proposal": "Forslag om offentlige anlæg",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

@@ -67,7 +67,9 @@
     "city_expansion_proposal": "城市扩展建议",
     "mayor_office_letter": "市长办公室",
     "mayor_office_name": "更改城市名称",
-    "city_facility_proposal": "公共设施建设建议"
+    "city_facility_proposal": "公共设施建设建议",
+    "suburb_detail": "郊区住宅区详情",
+    "suburb_edit": "创建郊区住宅区"
   },
   "cityMap": {
     "layers": {

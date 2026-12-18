@@ -67,6 +67,8 @@
     "cityInsignia": "Pilih motif dan warna lambang serta bendera bandar. Simpan dengan “Guna”; bendera pada bangunan turut berubah.",
     "scenarioTools": "Sunting bandar senario secara pukal: siapkan jalan dan bangunan sekali gus, cipta sumber dan entiti ekonomi, serta laraskan kemahiran warga kota.",
     "questEdit": "Sunting syarat, tarikh akhir, ganjaran dan nama pencapaian.",
-    "propertyEdit": "Sunting nilai entiti secara terus dan simpan."
+    "propertyEdit": "Sunting nilai entiti secara terus dan simpan.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

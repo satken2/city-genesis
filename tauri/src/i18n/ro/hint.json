@@ -67,6 +67,8 @@
     "cityInsignia": "Alege modelele și culorile stemei și ale drapelului orașului. Salvează cu „Aplică”; se schimbă și steagurile de pe clădiri.",
     "scenarioTools": "Editează în bloc orașul scenariului: finalizează drumuri și clădiri dintr-odată, creează resurse și agenți economici și ajustează calificările cetățenilor.",
     "questEdit": "Editează condițiile, termenul, recompensele și numele unei realizări.",
-    "propertyEdit": "Editează direct valorile unei entități și salvează-le."
+    "propertyEdit": "Editează direct valorile unei entități și salvează-le.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

@@ -91,11 +91,16 @@ public class BuildingInputHandler : MonoBehaviour, IInputHandler
 
     private void HandleNormalClick()
     {
-        // Open agent_detail when a building is clicked.
-        // BuildingManager sets buildingId to agent_id, so use it directly as the entity ID.
+        // Open suburb_detail for suburban blocks, and agent_detail for regular buildings.
         if (IpcClient.Instance != null)
         {
-            IpcClient.Instance.EmitSelectObject("agent_detail", "agent", buildingId.ToString());
+            var summary = BuildingManager.Instance != null
+                ? BuildingManager.Instance.GetBuildingSummary(buildingId)
+                : null;
+            string panel = (summary != null && summary.variant == Constants.VARIANT_SUBURB_BLOCK)
+                ? "suburb_detail"
+                : "agent_detail";
+            IpcClient.Instance.EmitSelectObject(panel, "agent", buildingId.ToString());
         }
     }
 

@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Förslag på stadsutbyggnad",
     "mayor_office_letter": "Borgmästarens kontor",
     "mayor_office_name": "Stadsnamn",
-    "city_facility_proposal": "Förslag på offentliga anläggningar"
+    "city_facility_proposal": "Förslag på offentliga anläggningar",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

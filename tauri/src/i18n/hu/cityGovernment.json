@@ -46,6 +46,7 @@
       "cars": "{{value}} db",
       "createdDateHint": "Az épület létrehozásának dátuma.",
       "railwayLengthHint": "A vasúti és monorailvágányok teljes hossza. A kétvágányú szakaszok kétszer számítanak, az úttesten futó közös vágányok nem."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

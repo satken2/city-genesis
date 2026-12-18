@@ -115,6 +115,7 @@ public partial class CameraController : MonoBehaviour
     private RoadPlanManager roadPlanManagerRef;
     private TransitPlanManager transitPlanManagerRef;
     private GradingAreaEditManager gradingAreaEditManagerRef;
+    private SuburbBlockEditManager suburbBlockEditManagerRef;
     private ResourceAreaEditManager resourceAreaEditManagerRef;
 
     // Expose whether fly mode is active to other systems.
@@ -1542,6 +1543,14 @@ public partial class CameraController : MonoBehaviour
         if (gradingAreaEditManagerRef == null) gradingAreaEditManagerRef = FindAnyObjectByType<GradingAreaEditManager>();
         if (gradingAreaEditManagerRef != null && gradingAreaEditManagerRef.IsEditMode
             && gradingAreaEditManagerRef.IsMouseOverVertex(mouseScreen, cam))
+        {
+            return true;
+        }
+
+        // SuburbBlockEditManager vertex hit test for drawing suburban block polygons.
+        if (suburbBlockEditManagerRef == null) suburbBlockEditManagerRef = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbBlockEditManagerRef != null && suburbBlockEditManagerRef.IsEditMode
+            && suburbBlockEditManagerRef.IsMouseOverVertex(mouseScreen, cam))
         {
             return true;
         }

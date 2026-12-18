@@ -291,7 +291,8 @@ export type GraphicState =
   | "STATE_MERGE_PATH"
   | "STATE_SPLIT_PATH"
   | "STATE_EDIT_ROAD_MEMBERS"
-  | "STATE_EDIT_GRADING";
+  | "STATE_EDIT_GRADING"
+  | "STATE_EDIT_SUBURB";
 
 /* ---- ui -> graphic sends ---- */
 
@@ -854,6 +855,34 @@ export async function sendEditGradingPreviewHeight(height: number | null): Promi
     entity: null,
     action: "edit_grading:preview_height",
     params: { height },
+  });
+}
+
+/**
+ * `edit_suburb:finish`
+ * End suburban block polygon drawing after successful creation. Unity cleans up overlay geometry,
+ * returns to STATE_NORMAL, and reloads city data including suburb_visuals.
+ */
+export async function sendEditSuburbFinish(): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "suburb_edit",
+    entity: null,
+    action: "edit_suburb:finish",
+    params: {},
+  });
+}
+
+/**
+ * `edit_suburb:set_tool`
+ * Switch Unity's SuburbBlockEditManager between polygon vertex drawing ("polygon") and perimeter
+ * entrance node placement ("entrances").
+ */
+export async function sendEditSuburbSetTool(tool: "polygon" | "entrances"): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "suburb_edit",
+    entity: null,
+    action: "edit_suburb:set_tool",
+    params: { tool },
   });
 }
 
@@ -1726,6 +1755,12 @@ export const IPC_EVENT_EDIT_RESOURCE_UPDATE_SHAPE = "edit_resource:update_shape"
  * editing; GradingPanel requests an estimate only then.
  */
 export const IPC_EVENT_EDIT_GRADING_UPDATE_SHAPE = "edit_grading:update_shape";
+
+/**
+ * The suburban block polygon and perimeter entrances changed during drawing (Unity → UI).
+ * Payload: { polygon: number[][], entrances: number[][], finalized: boolean } with [x, z] points.
+ */
+export const IPC_EVENT_EDIT_SUBURB_UPDATE_SHAPE = "edit_suburb:update_shape";
 
 /**
  * Line tour points (stops/waypoints) changed during public transport placement (Unity → UI). Payload: { points:

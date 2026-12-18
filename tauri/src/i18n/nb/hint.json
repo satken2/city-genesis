@@ -67,6 +67,8 @@
     "cityInsignia": "Velg motiv og farger for byvåpen og byflagg. Lagre med «Bruk»; flaggene på bygninger oppdateres også.",
     "scenarioTools": "Rediger scenarioets by samlet: fullfør veier og bygninger med en gang, opprett ressurser og økonomiske aktører, og juster innbyggernes kompetanse.",
     "questEdit": "Rediger vilkår, frist, belønninger og navn for en prestasjon.",
-    "propertyEdit": "Endre verdiene til en entitet direkte og lagre dem."
+    "propertyEdit": "Endre verdiene til en entitet direkte og lagre dem.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

@@ -84,7 +84,8 @@
       "masterReloaded": "Os dados mestre foram recarregados e a cidade foi reaberta",
       "reloadParameters": "Recarregar parâmetros",
       "parametersReloaded": "Os parâmetros foram recarregados e a cidade foi reaberta",
-      "masterTab": "Dados mestre"
+      "masterTab": "Dados mestre",
+      "createSuburb": "Criar subúrbio"
     },
     "masterOverride": {
       "help": "Edita a substituição dos dados mestre guardada no cenário aberto. Os valores escrevem-se em YAML. A substituição guardada entra em vigor quando guardar e reabrir o cenário (edifícios, estradas e afins copiam os valores dos dados mestre ao serem criados, por isso defina a substituição antes de os criar).",

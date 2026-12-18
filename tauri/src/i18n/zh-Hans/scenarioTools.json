@@ -84,7 +84,8 @@
       "masterReloaded": "已重新读取主数据并重新打开城市",
       "reloadParameters": "重新读取参数",
       "parametersReloaded": "已重新读取参数并重新打开城市",
-      "masterTab": "主数据"
+      "masterTab": "主数据",
+      "createSuburb": "创建郊区住宅区"
     },
     "masterOverride": {
       "help": "编辑当前打开的场景所带的主数据覆盖。值以 YAML 书写。保存的覆盖会在保存并重新打开场景后生效（建筑、道路等在创建时会复制主数据的值，请先确定覆盖再创建）。",

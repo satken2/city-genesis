@@ -84,7 +84,8 @@
       "masterReloaded": "Đã tải lại dữ liệu gốc và mở lại thành phố",
       "reloadParameters": "Tải lại tham số",
       "parametersReloaded": "Đã tải lại tham số và mở lại thành phố",
-      "masterTab": "Dữ liệu gốc"
+      "masterTab": "Dữ liệu gốc",
+      "createSuburb": "Create Suburban Area"
     },
     "masterOverride": {
       "help": "Chỉnh sửa phần ghi đè dữ liệu gốc của kịch bản đang mở. Giá trị được viết bằng YAML. Phần ghi đè đã lưu sẽ có hiệu lực khi bạn lưu rồi mở lại kịch bản (tòa nhà, đường… sao chép giá trị gốc lúc được tạo, nên hãy đặt ghi đè trước khi tạo chúng).",

@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Proposition d'extension urbaine",
     "mayor_office_letter": "Bureau du maire",
     "mayor_office_name": "Nom de la ville",
-    "city_facility_proposal": "Proposition d'équipements publics"
+    "city_facility_proposal": "Proposition d'équipements publics",
+    "suburb_detail": "Détails de la banlieue",
+    "suburb_edit": "Créer une banlieue"
   },
   "cityMap": {
     "layers": {

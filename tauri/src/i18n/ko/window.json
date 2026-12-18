@@ -67,7 +67,9 @@
     "city_expansion_proposal": "도시 확장 제안",
     "mayor_office_letter": "시장실",
     "mayor_office_name": "도시 이름 변경",
-    "city_facility_proposal": "공공시설 건설 제안"
+    "city_facility_proposal": "공공시설 건설 제안",
+    "suburb_detail": "교외 주거지 상세",
+    "suburb_edit": "교외 주거지 생성"
   },
   "cityMap": {
     "layers": {

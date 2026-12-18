@@ -46,6 +46,7 @@
       "cars": "{{value}}",
       "createdDateHint": "Mostra a data de criação do edifício.",
       "railwayLengthHint": "Extensão total das vias férreas e de monotrilho. A via dupla conta como duas, e os trilhos instalados sobre vias rodoviárias não entram no total."
-    }
+    },
+    "suburbPoints": "Pontos de anexação suburbana"
   }
 }

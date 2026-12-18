@@ -67,7 +67,9 @@
     "city_expansion_proposal": "Cadangan Peluasan Bandar",
     "mayor_office_letter": "Pejabat Datuk Bandar",
     "mayor_office_name": "Nama Bandar",
-    "city_facility_proposal": "Cadangan Kemudahan Awam"
+    "city_facility_proposal": "Cadangan Kemudahan Awam",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

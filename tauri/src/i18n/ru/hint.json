@@ -67,6 +67,8 @@
     "cityInsignia": "Выберите рисунок и цвета герба и флага города. После «Применить» флаг сменится и на зданиях.",
     "scenarioTools": "Массовая правка города сценария: завершить все дороги и здания, создать ресурсы и экономические субъекты, настроить квалификацию граждан.",
     "questEdit": "Правка условий, срока, наград и названия достижения.",
-    "propertyEdit": "Прямая правка значений сущности с сохранением."
+    "propertyEdit": "Прямая правка значений сущности с сохранением.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

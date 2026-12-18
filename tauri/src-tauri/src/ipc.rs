@@ -763,6 +763,9 @@ pub fn handle_incoming_message(
         "edit_grading:update_shape" => {
             let _ = app.emit("edit_grading:update_shape", envelope.payload);
         }
+        "edit_suburb:update_shape" => {
+            let _ = app.emit("edit_suburb:update_shape", envelope.payload);
+        }
         "edit_transit:update_points" => {
             let _ = app.emit("edit_transit:update_points", envelope.payload);
         }

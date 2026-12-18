@@ -790,6 +790,12 @@ public class BuildingManager : BaseApiDataManager
     private void PrepareBuildingRepresentation(BuildingSummary data, bool isDynamic, DrawLod lod)
     {
         RegisterBuildingDataToCache(data);
+        // Logical suburb block container has no building mesh of its own; individual frozen houses render instead.
+        if (data.variant == Constants.VARIANT_SUBURB_BLOCK)
+        {
+            buildingVersionCache[data.agent_id] = data.version;
+            return;
+        }
         if (lod != DrawLod.Far && RestoreBuildingDetail(data, lod, keepCurrentNormal: true)) return;
         // A kept detailed object still draws the previous version, so leave it unrecorded: a request dropped before generation
         // is queued again when the cell is next loaded.
@@ -1934,6 +1940,11 @@ public class BuildingManager : BaseApiDataManager
 
     internal void CreateFarBuildingObject(BuildingSummary buildingData)
     {
+        if (buildingData.variant == Constants.VARIANT_SUBURB_BLOCK)
+        {
+            RegisterBuildingDataToCache(buildingData);
+            return;
+        }
         using var scope = createFarMarker.Auto();
         string renderKey = BuildingRenderKey(buildingData, DrawLod.Far);
         if (RestoreBuildingLod(buildingData, DrawLod.Far, renderKey)) return;
@@ -2006,6 +2017,17 @@ public class BuildingManager : BaseApiDataManager
         }
 
         mr.sharedMaterials = GetSharedDepthOffsetMaterials(meshResult?.Materials) ?? new[] { GetFarBuildingMaterial() };
+        if (status == Constants.STATUS_SCHEDULED_CONSTRUCTION || status == Constants.STATUS_PENDING)
+        {
+            var plannedMat = Resources.Load<Material>(status == Constants.STATUS_PENDING ? "PendingMaterial" : "PlannedMaterial");
+            if (plannedMat != null)
+            {
+                int subCount = Mathf.Max(1, meshResult?.Mesh != null ? meshResult.Mesh.subMeshCount : 1);
+                var plannedMats = new Material[subCount];
+                for (int i = 0; i < subCount; i++) plannedMats[i] = plannedMat;
+                mr.sharedMaterials = plannedMats;
+            }
+        }
         DrawLodInfo.Ensure(buildingGO).drawLod = DrawLod.Far;
 
         // Far LOD buildings have no VisualModeObject (FarBuildingBatcher combines outline meshes),
@@ -2648,6 +2670,11 @@ public class BuildingManager : BaseApiDataManager
     /// <param name="drawLod">Render LOD (Normal / Close). CreateFarBuildingObject handles Far.</param>
     internal void CreateOrUpdateBuildingObject(BuildingSummary buildingData, bool isDynamic, bool forceRebuild = false, DrawLod drawLod = DrawLod.Normal)
     {
+        if (buildingData.variant == Constants.VARIANT_SUBURB_BLOCK)
+        {
+            RegisterBuildingDataToCache(buildingData);
+            return;
+        }
         using var scope = createDetailedMarker.Auto();
         if (drawLod == DrawLod.Far || drawLod == DrawLod.Hidden) drawLod = DrawLod.Normal;
         string renderKey = BuildingRenderKey(buildingData, drawLod);
@@ -2709,9 +2736,13 @@ public class BuildingManager : BaseApiDataManager
         buildingGO.tag = BUILDING_TAG;
 
         MeshFilter mf = buildingGO.AddComponent<MeshFilter>();
-        // Add while the MeshFilter is still empty. A MeshCollider added later copies the MeshFilter's render mesh and cooks it
-        // on the main thread, only to be replaced by the baked collider mesh (SetColliderAsync).
-        buildingGO.AddComponent<MeshCollider>();
+        bool isSyntheticSuburbHouse = buildingData.agent_id < 0;
+        if (!isSyntheticSuburbHouse)
+        {
+            // Add while the MeshFilter is still empty. A MeshCollider added later copies the MeshFilter's render mesh and cooks it
+            // on the main thread, only to be replaced by the baked collider mesh (SetColliderAsync).
+            buildingGO.AddComponent<MeshCollider>();
+        }
         MeshRenderer mr = buildingGO.AddComponent<MeshRenderer>();
 
         var genWatch = System.Diagnostics.Stopwatch.StartNew();
@@ -2790,13 +2821,16 @@ public class BuildingManager : BaseApiDataManager
 
         UpdatePlannedIcon(buildingGO, buildingData);
 
-        if (colliderMesh != null)
+        if (!isSyntheticSuburbHouse)
         {
-            // Collider physics data generation (PhysX baking) is expensive, so run it asynchronously on another thread.
-            RenderWorkScheduler.Start(this, SetColliderAsync(buildingGO, colliderMesh), "BuildingManager");
+            if (colliderMesh != null)
+            {
+                // Collider physics data generation (PhysX baking) is expensive, so run it asynchronously on another thread.
+                RenderWorkScheduler.Start(this, SetColliderAsync(buildingGO, colliderMesh), "BuildingManager");
+            }
+            BuildingInputHandler inputHandler = buildingGO.AddComponent<BuildingInputHandler>();
+            inputHandler.buildingId = buildingData.agent_id;
         }
-        BuildingInputHandler inputHandler = buildingGO.AddComponent<BuildingInputHandler>();
-        inputHandler.buildingId = buildingData.agent_id;
 
         using (visualModeMarker.Auto())
         {

@@ -120,6 +120,7 @@ const BROADCAST_EVENTS = new Set([
   "edit_parcel:update_rotation",
   "edit_resource:update_shape",
   "edit_grading:update_shape",
+  "edit_suburb:update_shape",
   "edit_transit:update_points",
   "edit_prop:update_instances",
   "edit_prop:update_shape",

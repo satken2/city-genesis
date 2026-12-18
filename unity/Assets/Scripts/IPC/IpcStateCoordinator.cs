@@ -45,6 +45,8 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditRoadCancel += HandleEditRoadCancel;
             IpcClient.Instance.OnEditGradingFinish += HandleEditGradingFinish;
             IpcClient.Instance.OnEditGradingPreviewHeight += HandleEditGradingPreviewHeight;
+            IpcClient.Instance.OnEditSuburbFinish += HandleEditSuburbFinish;
+            IpcClient.Instance.OnEditSuburbSetTool += HandleEditSuburbSetTool;
             IpcClient.Instance.OnEpochPrepare += HandleEpochPrepare;
         }
     }
@@ -74,6 +76,8 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditRoadCancel -= HandleEditRoadCancel;
             IpcClient.Instance.OnEditGradingFinish -= HandleEditGradingFinish;
             IpcClient.Instance.OnEditGradingPreviewHeight -= HandleEditGradingPreviewHeight;
+            IpcClient.Instance.OnEditSuburbFinish -= HandleEditSuburbFinish;
+            IpcClient.Instance.OnEditSuburbSetTool -= HandleEditSuburbSetTool;
             IpcClient.Instance.OnEpochPrepare -= HandleEpochPrepare;
         }
     }
@@ -164,6 +168,11 @@ public class IpcStateCoordinator : MonoBehaviour
             FindAnyObjectByType<GradingAreaEditManager>()?.FinishEditMode();
         }
 
+        if (state != "STATE_EDIT_SUBURB")
+        {
+            FindAnyObjectByType<SuburbBlockEditManager>()?.FinishEditMode();
+        }
+
         // On direct transitions from connector editing, stop accepting terminal drags and return
         // to read-only highlighting. edit_connector:hide uses this flag to detect editing,
         // so it must be cleared even when bypassing STATE_NORMAL.
@@ -214,6 +223,11 @@ public class IpcStateCoordinator : MonoBehaviour
 
             case "STATE_EDIT_GRADING":
                 ApplyStateEditGrading(ipcParams);
+                WindowUtil.BringToForeground();
+                break;
+
+            case "STATE_EDIT_SUBURB":
+                ApplyStateEditSuburb(ipcParams);
                 WindowUtil.BringToForeground();
                 break;
 
@@ -343,6 +357,13 @@ public class IpcStateCoordinator : MonoBehaviour
         if (gradingAreaEditManager != null)
         {
             gradingAreaEditManager.FinishEditMode();
+        }
+
+        // End suburb block drawing.
+        var suburbBlockEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbBlockEditManager != null)
+        {
+            suburbBlockEditManager.FinishEditMode();
         }
 
         // End public transport line placement.
@@ -933,6 +954,44 @@ public class IpcStateCoordinator : MonoBehaviour
         if (gradingAreaEditManager != null && gradingAreaEditManager.IsEditMode)
         {
             gradingAreaEditManager.SetPreviewHeight(height);
+        }
+    }
+
+    private void ApplyStateEditSuburb(Dictionary<string, object> ipcParams)
+    {
+        if (InputSystemManager.Instance != null)
+        {
+            InputSystemManager.Instance.SetModePreset(InputModePreset.EDIT_SUBURB);
+        }
+
+        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbEditManager == null)
+        {
+            var go = new GameObject("SuburbBlockEditManager");
+            suburbEditManager = go.AddComponent<SuburbBlockEditManager>();
+        }
+        suburbEditManager.InitializeCreateMode();
+
+        Debug.Log("IpcStateCoordinator: 郊外住宅地の作図モードを適用しました");
+    }
+
+    private void HandleEditSuburbFinish()
+    {
+        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbEditManager != null && suburbEditManager.IsEditMode)
+        {
+            suburbEditManager.FinishEditMode();
+            ReturnToNormalState();
+        }
+        CellDataLoader.Instance?.ReloadAllData();
+    }
+
+    private void HandleEditSuburbSetTool(string tool)
+    {
+        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbEditManager != null && suburbEditManager.IsEditMode)
+        {
+            suburbEditManager.SetTool(tool);
         }
     }
 

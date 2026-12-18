@@ -46,6 +46,7 @@
       "cars": "{{value}}",
       "createdDateHint": "Mostra a data de criação do edifício.",
       "railwayLengthHint": "Extensão total de via férrea e de monocarril. A via dupla conta a dobrar; não inclui as vias partilhadas com estradas."
-    }
+    },
+    "suburbPoints": "Pontos de anexação suburbana"
   }
 }

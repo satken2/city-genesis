@@ -67,7 +67,9 @@
     "city_expansion_proposal": "都市の拡張提案",
     "mayor_office_letter": "市長室",
     "mayor_office_name": "都市名の変更",
-    "city_facility_proposal": "公共施設の建設提案"
+    "city_facility_proposal": "公共施設の建設提案",
+    "suburb_detail": "郊外住宅地の詳細",
+    "suburb_edit": "郊外住宅地の作成"
   },
   "cityMap": {
     "layers": {

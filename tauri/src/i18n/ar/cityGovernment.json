@@ -46,6 +46,7 @@
       "cars": "{{value}} سيارة",
       "createdDateHint": "يعرض تاريخ إنشاء المبنى.",
       "railwayLengthHint": "الطول الإجمالي لسكك القطارات والمونوريل. يُحتسب الخط المزدوج سكتين، ولا تدخل فيه السكك المشتركة مع الطرق."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }
