@@ -5,6 +5,7 @@ Shader "CityGenesis/Foliage"
     {
         [MainTexture] _BaseMap("Color", 2D) = "white" {}
         [MainColor] _BaseColor("Tint", Color) = (1,1,1,1)
+        [ToggleUI] _BroadleafTwigs("Broadleaf twigs", Float) = 0
         _LeafMap("Leaf cards (RGB brightness x0.5, A cutout)", 2D) = "white" {}
         _Tint("Per-tree colour variation", Range(0,1)) = 1
         _Smoothness("Smoothness", Range(0,1)) = 0.05
@@ -24,7 +25,7 @@ Shader "CityGenesis/Foliage"
         CBUFFER_START(UnityPerMaterial)
         float4 _BaseMap_ST;
         half4 _BaseColor;
-        half _Smoothness, _Metallic, _Tint;
+        half _BroadleafTwigs, _Smoothness, _Metallic, _Tint;
         CBUFFER_END
         float3 _LightDirection, _LightPosition;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
@@ -48,9 +49,10 @@ Shader "CityGenesis/Foliage"
         {
             RendererFadeClip(input.positionCS);
             half3 leaf = FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            leaf = TwigColor(leaf, _BroadleafTwigs);
             InputData lighting = FoliageInputData(input.positionWS,input.normalWS,input.positionCS);
-            half3 albedo = FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS) * _BaseColor.rgb * leaf;
-            half3 color = FoliageShade(lighting,albedo,_Smoothness,_Metallic,input.shade,input.positionOS,input.origin,1,_Tint);
+            half3 albedo = FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS,_BroadleafTwigs) * _BaseColor.rgb * leaf;
+            half3 color = FoliageShade(lighting,albedo,_Smoothness,_Metallic,input.shade,input.positionOS,input.origin,1,_Tint,_BroadleafTwigs,input.card.z);
             // Terrain/Litと同じビュー空間距離を使い、正投影でも霧の濃さを揃える。
             float fog = InitializeInputDataFog(float4(input.positionWS,1),0);
             return half4(MixFog(color,fog),1);

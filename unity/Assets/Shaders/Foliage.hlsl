@@ -42,10 +42,10 @@ half3 FoliageLit(InputData lighting, half3 albedo, half smoothness, half metalli
 
 // 葉の色画像は位置から3方向に貼る。葉塊の UV は継ぎ目を作らないためだけの平行投影で、そのまま貼ると斜めに伸びる。
 // normalWS は正規化済みで、重み(各成分の2乗)の和が1になる。
-half3 FoliageAlbedo(TEXTURE2D_PARAM(map, mapSampler), float3 positionWS, float3 normalWS)
+half3 FoliageAlbedo(TEXTURE2D_PARAM(map, mapSampler), float3 positionWS, float3 normalWS, half twigs)
 {
     float3 weight = normalWS * normalWS;
-    float3 p = positionWS / FoliageTextureTile;
+    float3 p = positionWS / lerp(FoliageTextureTile, .64, twigs);
     return SAMPLE_TEXTURE2D(map, mapSampler, p.zy).rgb * weight.x + SAMPLE_TEXTURE2D(map, mapSampler, p.xz).rgb * weight.y
         + SAMPLE_TEXTURE2D(map, mapSampler, p.xy).rgb * weight.z;
 }
@@ -74,19 +74,39 @@ float FoliageNoise(float3 p)
                      lerp(FoliageHash(i + float3(0,1,1)), FoliageHash(i + float3(1,1,1)), f.x), f.y), f.z);
 }
 
+// 小枝を描いた画像では、葉ごとの明るさを残して房の中にも濃淡を付ける。
+half3 TwigColor(half3 leaf, half twigs)
+{
+    half micro = lerp(.43, 1.25, saturate((leaf.g * .5 - .19) * 2.1));
+    return leaf * lerp(1, micro, .71 * twigs);
+}
+
 // clumpPosition は木に固定した座標(m。葉群が木と一緒に回る)、origin は木の置き場所で色むらと葉群の配置の種になる。
 // shade は頂点色R、amount は葉の陰影を掛ける割合(葉は1、幹は0)。分岐せず割合で混ぜ、画面微分を分岐の外に保つ。
 // tint は1本ごとの色むらの割合。同じモデルを隙間なく並べる植え込みは0にして、継ぎ目に色の段を作らない。
-half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metallic, half shade, float3 clumpPosition, float3 origin, half amount, half tint)
+half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metallic, half shade, float3 clumpPosition, float3 origin, half amount, half tint, half twigs, half card)
 {
+    // 縮小時に板を使わない広葉樹も、葉のまとまりの細かさと色を近景に合わせる。
+    if (twigs > .5 && card < .5)
+    {
+        float fine = FoliageNoise(clumpPosition * 6.23 + 7.4);
+        float medium = FoliageNoise(clumpPosition * 3.06);
+        float width = max(length(ddx(clumpPosition)), length(ddy(clumpPosition)));
+        float detailWeight = 1 - smoothstep(.17, .55, width);
+        float fleck = saturate(.5 + 1.84 * (lerp(medium, fine, .68) - .5) * detailWeight);
+        albedo *= half3(.82,.92,.94) * (.23 + 1.02 * fleck);
+        lighting.normalWS = normalize(lighting.normalWS + float3(fine-.5, medium-.5, .5-fine) * (.77 * detailWeight));
+    }
+    float clumpSize = lerp(FoliageClumpSize, .21, twigs);
+    half clumpShade = lerp(FoliageClumpShade, .32, twigs);
     float3 seed = float3(FoliageHash(origin), FoliageHash(origin + 31.7), FoliageHash(origin + 57.3));
-    float3 p = clumpPosition / FoliageClumpSize + seed * 64;
+    float3 p = clumpPosition / clumpSize + seed * 64;
     float clump = .65 * FoliageNoise(p) + .35 * FoliageNoise(p * 2.3 + 17);
     float3 dpdx = ddx(lighting.positionWS), dpdy = ddy(lighting.positionWS);
     // 葉群が画面上で数画素まで縮んだら濃淡を消す。画面微分で法線を揺らすと2x2画素の粒状ノイズになるため色濃淡だけを使う。
-    float detail = saturate((FoliageClumpSize / max(max(length(dpdx), length(dpdy)), 1e-5) - 3) / 6);
+    float detail = saturate((clumpSize / max(max(length(dpdx), length(dpdy)), 1e-5) - 3) / 6);
 
-    albedo *= lerp(1, shade * (1 + 2 * FoliageClumpShade * (lerp(.5, clump, detail) - .5)) * (1 + tint * FoliageTint * (seed.x - .5)), amount);
+    albedo *= lerp(1, shade * (1 + 2 * clumpShade * (lerp(.5, clump, detail) - .5)) * (1 + tint * FoliageTint * (seed.x - .5)), amount);
     half3 hue = lerp(half3(1.03,.85,1.05), half3(1.81,1.26,.71), seed.y);
     albedo *= lerp(1, hue, amount * tint);
     half3 color = FoliageLit(lighting, albedo, smoothness, metallic);
@@ -100,6 +120,17 @@ half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metal
     half edge = smoothstep(.22,.89,shade);
     half transmitted = back + tint * edge * (.31 + 1.24 * sun) * light.shadowAttenuation;
     color *= lerp(1, half3(.91,1.05,1.31), amount * tint * (1 - sun * light.shadowAttenuation));
+    // 房全体が同じ黄緑に光らないよう、表の透過光を抑えて葉の層を通る拡散光を残す。
+    if (twigs > .5)
+    {
+        half up = lighting.normalWS.y;
+        half3 canopy = half3(.76,.95,.65) * (.10 + .19 * edge) * (.32 + .68 * saturate(up + .35));
+        half3 bounce = half3(.57,.93,.80) * (.15 + .28 * shade) * (.40 + .60 * saturate(up + .5));
+        half3 diffuse = albedo * light.color;
+        color = lerp(color, .84 * color + canopy * diffuse, .68);
+        color = lerp(color, color * half3(.56,.66,.75) + bounce * diffuse, .71);
+        transmitted *= .208;
+    }
     return color + amount * albedo * light.color * light.distanceAttenuation
         * (wrap * light.shadowAttenuation + half3(1.37,1,.38) * transmitted);
 }
