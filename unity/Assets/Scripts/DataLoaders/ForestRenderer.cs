@@ -177,6 +177,14 @@ public sealed class ForestRenderer : IDisposable
             groups.Add(groupKey, group = new Group(cell, model, g => { groups.Remove(groupKey); g.Dispose(); }));
             // 同じ個体の幹と葉、通常と遠景には共通の倍率を掛ける。岩などの散布物は変形しない。
             group.properties.SetFloat("_VaryTreeShape", model.normal.Exists(part => part.material.shader == foliageShader) ? 1f : 0f);
+            // 幹の長さや樹高に左右されないよう、遠景の葉だけの範囲で陰影の中心と高さを決める。
+            var leaves = model.far.Find(part => part.material.shader == foliageShader);
+            if (leaves != null)
+            {
+                var crown = Utils.TransformBounds(leaves.mesh.GetSubMesh(leaves.submesh).bounds, leaves.local);
+                Vector3 center = crown.center;
+                group.properties.SetVector("_ForestCrown", new Vector4(center.x, center.y, center.z, 1f / Mathf.Max(.01f, crown.extents.y)));
+            }
         }
         group.capacity = cellPoints;
         group.Attach(p);
@@ -299,6 +307,7 @@ public sealed class ForestRenderer : IDisposable
         result.SetFloat("_Metallic", source.HasProperty("_Metallic") ? source.GetFloat("_Metallic") : 0f);
         result.SetFloat("_Foliage", source.shader == foliageShader ? 1f : 0f);
         result.SetTexture("_BaseMap", source.mainTexture != null ? source.mainTexture : Texture2D.whiteTexture);
+        if (source.shader == foliageShader) result.SetFloat("_Cull", source.GetFloat("_Cull"));
         if (source.HasProperty("_BroadleafTwigs")) result.SetFloat("_BroadleafTwigs", source.GetFloat("_BroadleafTwigs"));
         if (source.HasProperty("_LeafMap")) result.SetTexture("_LeafMap", source.GetTexture("_LeafMap"));
         result.SetVector("_BaseMap_ST", new Vector4(source.mainTextureScale.x, source.mainTextureScale.y,

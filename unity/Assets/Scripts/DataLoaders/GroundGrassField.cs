@@ -1,0 +1,121 @@
+using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+/// <summary>草の根元で読む小区画の地表。外周を生え際の幅だけ重ね、隣の区画の障害物も反映する。</summary>
+internal sealed class GroundGrassField
+{
+    internal const int Size = GroundGrassMesh.Size * 4;
+    const int Samples = 4;
+    const int Border = 5;
+    const int Resolution = Size * Samples + 1 + Border * 2;
+    const float Margin = (Border + .5f) / Samples;
+    internal readonly Rect area;
+    internal readonly Vector3 center;
+    internal Material material;
+    internal Bounds bounds;
+    internal Texture2D texture;
+    internal int revision = -1;
+    internal long surfaceRevision = -1;
+    long terrainStamp;
+    int obstacleStamp;
+    bool ready;
+
+    internal GroundGrassField(Vector2Int key)
+    {
+        area = new Rect(key.x * Size - Margin, key.y * Size - Margin, Size + 2 * Margin, Size + 2 * Margin);
+        center = new Vector3(area.center.x, 0, area.center.y);
+    }
+
+    internal void Refresh(TerrainManager terrain, CityDataCache cache, int cover, Shader shader)
+    {
+        if (!terrain.HasCurrentSurface(area)) return;
+        long surface = terrain.GetTerrainSignature(area);
+        var obstacles = cache.ObstaclesIn(area, forGrass: true);
+        int stamp = 0;
+        foreach (var obstacle in obstacles)
+            stamp = unchecked(stamp * 31 + System.HashCode.Combine(obstacle.key, obstacle.signature));
+        if (!ready || surface != terrainStamp || stamp != obstacleStamp)
+        {
+            if (!Bake(terrain, obstacles, cover, shader)) return;
+            terrainStamp = surface;
+            obstacleStamp = stamp;
+            ready = true;
+        }
+        revision = cache.Revision;
+        surfaceRevision = terrain.SignatureRevision;
+    }
+
+    bool Bake(TerrainManager terrain, List<PropObstacleItem> obstacles, int cover, Shader shader)
+    {
+        var reference = new Vector3(Clamp(center.x, -terrain.GetMapWidth() * .5f + 1, terrain.GetMapWidth() * .5f - 1), 0,
+            Clamp(center.z, -terrain.GetMapHeight() * .5f + 1, terrain.GetMapHeight() * .5f - 1));
+        if (!Utils.TryGetTerrainGrid(reference, out var origin, out var step)) return false;
+        int x0 = FloorToInt((area.xMin - origin.x) / step.x);
+        int z0 = FloorToInt((area.yMin - origin.y) / step.y);
+        int nx = CeilToInt(area.width / step.x) + 3, nz = CeilToInt(area.height / step.y) + 3;
+        var heights = new float[nx * nz];
+        Utils.ReadGroundHeightGrid(reference, x0, z0, nx, nz, heights);
+        var raster = new ForestOverview.Raster { bounds = area, width = Resolution, height = Resolution };
+        var land = new bool[Resolution * Resolution];
+        System.Array.Fill(land, true);
+        foreach (var obstacle in obstacles)
+            if (obstacle.polygon != null && obstacle.polygon.Count >= 3)
+                ForestOverview.FillObstacle(raster, obstacle, default, i => land[i] = false);
+
+        float baseHeight = Utils.GetGroundHeight(reference);
+        float min = float.PositiveInfinity, max = float.NegativeInfinity;
+        var pixels = new Color[land.Length];
+        for (int z = 0; z < Resolution; z++)
+        for (int x = 0; x < Resolution; x++)
+        {
+            int i = z * Resolution + x;
+            float wx = area.xMin + (x + .5f) / Samples, wz = area.yMin + (z + .5f) / Samples;
+            float u = (wx - origin.x) / step.x - x0, v = (wz - origin.y) / step.y - z0;
+            int k = (int)v * nx + (int)u;
+            float a = heights[k], b = heights[k + 1], c = heights[k + nx], d = heights[k + nx + 1];
+            u -= (int)u; v -= (int)v;
+            // 沿面パネルと同じ対角線で補間する。標高は小区画の中心からの差にし、高地でも半精度で葉が浮かないようにする。
+            float h = u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (b - d) * (1 - v) + (c - d) * (1 - u);
+            float slope = Max(Abs(a - d), Abs(b - c)) / step.x;
+            land[i] &= h > .05f && slope < 1.23f && Abs(wx) < terrain.GetMapWidth() * .5f && Abs(wz) < terrain.GetMapHeight() * .5f;
+            pixels[i].r = h - baseHeight;
+            if (!land[i]) continue;
+            min = Min(min, h); max = Max(max, h);
+            float patch = PerlinNoise(wx * .47f + 121.71f, wz * .47f + 225.47f);
+            float tuft = PerlinNoise(wx * 1.82f + 121.71f, wz * 1.82f + 225.47f);
+            float clump = SmoothStep(0, 1, InverseLerp(.31f, .72f, patch * .75f + tuft * .25f));
+            float amount = cover == Constants.GROUND_COVER_LUSH ? Lerp(.36f, 1.38f, clump)
+                : cover == Constants.GROUND_COVER_SEMI_ARID ? Lerp(.04f, 1.12f, clump) : Lerp(.39f, 1.09f, clump);
+            pixels[i].g = amount * (1 - SmoothStep(0, 1, InverseLerp(.55f, 1.23f, slope)));
+            pixels[i].b = PerlinNoise(wx * .176f + 7, wz * .176f + 13);
+            pixels[i].a = tuft;
+        }
+        if (min > max)
+        {
+            Dispose();
+            return true;
+        }
+
+        var weights = ForestOverview.EdgeWeights(raster, land, .85f, default);
+        for (int i = 0; i < pixels.Length; i++) pixels[i].g *= weights[i];
+        if (texture == null)
+            texture = new Texture2D(Resolution, Resolution, TextureFormat.RGBAHalf, false, true)
+                { name = "Grass field", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+        texture.SetPixels(pixels);
+        texture.Apply(false);
+        if (material == null) material = new Material(shader) { enableInstancing = SystemInfo.supportsInstancing };
+        material.SetTexture("_GrassField", texture);
+        material.SetVector("_GrassArea", new Vector4(area.xMin, area.yMin, 1 / area.width, baseHeight));
+        bounds = new Bounds(center + Vector3.up * ((min + max) * .5f), new Vector3(Size + 2, max - min + 3, Size + 2));
+        return true;
+    }
+
+    internal void Dispose()
+    {
+        if (texture != null) Object.Destroy(texture);
+        texture = null;
+        if (material != null) Object.Destroy(material);
+        material = null;
+    }
+}

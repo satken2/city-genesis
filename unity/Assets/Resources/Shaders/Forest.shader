@@ -4,7 +4,8 @@ Shader "CityGenesis/Forest"
     {
         _BaseMap("Color", 2D) = "white" {}
         _BaseColor("Tint", Color) = (1,1,1,1)
-        [ToggleUI] _BroadleafTwigs("Broadleaf twigs", Float) = 0
+        [ToggleUI] _BroadleafTwigs("Detailed foliage", Float) = 0
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
         _LeafMap("Leaf cards (RGB brightness x0.5, A cutout)", 2D) = "white" {}
         _Smoothness("Smoothness", Range(0,1)) = 0.1
         _Metallic("Metallic", Range(0,1)) = 0
@@ -15,6 +16,8 @@ Shader "CityGenesis/Forest"
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "Queue"="Geometry" }
+        // 樹冠に沿った同じ法線で表裏を照らす。深度と影も葉の材質の両面設定に従う。
+        Cull [_Cull]
         HLSLINCLUDE
         #pragma target 4.5
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -29,6 +32,7 @@ Shader "CityGenesis/Forest"
         half _BroadleafTwigs, _Smoothness, _Metallic, _UndergroundAlpha, _Foliage;
         float4x4 _PartLocal, _PartNormal;
         float3 _ForestCamera;
+        float4 _ForestCrown; // xyz は遠景の葉の中心、w は樹冠の半分の高さの逆数。
         float4 _ForestDetailStart; // xyz は移動前の位置、w は高速移動中だけ 1。
         float _DetailDistance, _TransitionWidth, _MaxDistance, _VaryTreeShape;
         int _ForestLod, _ForestPointOffset;
@@ -71,12 +75,12 @@ Shader "CityGenesis/Forest"
             o.shade = input.color.r;
             if (_BroadleafTwigs > .5 && _ForestLod > 0)
             {
-                float3 core = o.clumpPosition - float3(0,6.1,0);
+                float3 core = (o.clumpPosition - _ForestCrown.xyz) * _ForestCrown.w;
                 float3 whole = SafeNormalize(core);
                 float3 ripple = float3(FoliageHash(o.clumpPosition), FoliageHash(o.clumpPosition + 9.5), FoliageHash(o.clumpPosition - 5.7)) - .5;
-                o.clumpPosition += .4134 * (ripple - whole * saturate(1 - length(core) * .34));
+                o.clumpPosition += .4134 * (ripple - whole * saturate(1 - length(core)));
                 normal = lerp(normalize(normal), whole, .78);
-                o.shade = lerp(input.color.r, .62 + core.y * .107, .78);
+                o.shade = lerp(input.color.r, .62 + core.y * .31, .78);
             }
             o.positionWS = p.positionScale.xyz + Rotate(o.clumpPosition * shape * p.positionScale.w,p.rotationVisible.x);
             o.normalWS = normalize(Rotate(normal / shape,p.rotationVisible.x));

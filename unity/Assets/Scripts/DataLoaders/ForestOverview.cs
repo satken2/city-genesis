@@ -77,7 +77,7 @@ public sealed class ForestOverview : IDisposable
                 }
             }
         }
-        float[] waterWeights = land != null ? WaterWeights(raster, land, cancel) : null;
+        float[] waterWeights = land != null ? EdgeWeights(raster, land, PropGeometry.WaterFadeWidth, cancel) : null;
         foreach (var item in regions)
             Fill(raster, item.region, cancel, index => {
                 if (!item.allowWater && land != null && !land[index]) return;
@@ -95,27 +95,33 @@ public sealed class ForestOverview : IDisposable
         foreach (var obstacle in response.obstacles ?? new List<PropObstacleItem>())
         {
             if (obstacle.polygon == null || obstacle.polygon.Count < 3) continue;
-            var region = new PropGeometry.Region();
-            region.rings.Add(obstacle.polygon.ConvertAll(p => new Vector2(p[0], p[1])).ToArray());
-            region.bounds = PropGeometry.Bounds(region.rings[0]);
-            foreach (var hole in obstacle.holes ?? new List<List<List<float>>>())
-                if (hole.Count >= 3) region.rings.Add(hole.ConvertAll(p => new Vector2(p[0], p[1])).ToArray());
-            Fill(raster, region, cancel, index => raster.pixels[index] = default);
+            FillObstacle(raster, obstacle, cancel, index => raster.pixels[index] = default);
         }
         cancel.ThrowIfCancellationRequested();
         raster.hash = Hash(raster);
         return raster;
     }
 
-    // 遠景は個体を持たないため、水域マスクから距離を近似して密度へ反映する。
+    internal static void FillObstacle(Raster raster, PropObstacleItem obstacle, CancellationToken cancel, Action<int> write)
+    {
+        var region = new PropGeometry.Region();
+        region.rings.Add(obstacle.polygon.ConvertAll(p => new Vector2(p[0], p[1])).ToArray());
+        region.bounds = PropGeometry.Bounds(region.rings[0]);
+        if (obstacle.holes != null)
+            foreach (var hole in obstacle.holes)
+                if (hole.Count >= 3) region.rings.Add(hole.ConvertAll(p => new Vector2(p[0], p[1])).ToArray());
+        Fill(raster, region, cancel, write);
+    }
+
+    // 同じ距離場を森林の水際と草の生え際に使う。幅はワールド座標のメートルで指定する。
     // 二方向の走査で求め、画素ごとに海岸線全体を調べる処理を避ける。
-    private static float[] WaterWeights(Raster raster, bool[] land, CancellationToken cancel)
+    internal static float[] EdgeWeights(Raster raster, bool[] land, float fadeWidth, CancellationToken cancel)
     {
         int width = raster.width, height = raster.height;
         float dx = raster.bounds.width / width, dz = raster.bounds.height / height;
         float diagonal = Mathf.Sqrt(dx * dx + dz * dz), halfPixel = Mathf.Min(dx, dz) * .5f;
         var distances = new float[land.Length];
-        for (int i = 0; i < distances.Length; i++) distances[i] = land[i] ? PropGeometry.WaterFadeWidth + halfPixel : 0f;
+        for (int i = 0; i < distances.Length; i++) distances[i] = land[i] ? fadeWidth + halfPixel : 0f;
         for (int pass = 0; pass < 2; pass++)
         {
             int step = pass == 0 ? 1 : -1;
@@ -140,7 +146,7 @@ public sealed class ForestOverview : IDisposable
         }
         for (int i = 0; i < distances.Length; i++)
         {
-            float t = Mathf.Clamp01((distances[i] - halfPixel) / PropGeometry.WaterFadeWidth);
+            float t = Mathf.Clamp01((distances[i] - halfPixel) / fadeWidth);
             distances[i] = t * t * (3 - 2 * t);
         }
         return distances;

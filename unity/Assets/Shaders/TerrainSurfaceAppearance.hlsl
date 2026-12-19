@@ -42,6 +42,9 @@ float4 _TerrainGroundColorC;    // 明色(細かい斑で薄く混ぜる)
 float _GroundTextureColorWeight; // 1=色をそのまま, 0=濃淡だけ
 float _GroundTextureLuminance;   // テクスチャの平均輝度(リニア)。濃淡の基準
 float _GroundTextureContrast;    // 濃淡の強調倍率(色の差が小さい砂のテクスチャで上げる)
+TEXTURE2D(_GroundGrainMap);
+SAMPLER(sampler_GroundGrainMap);
+float _GroundGrainStrength;
 
 // --- 風紋(砂漠など。0で無効) ---
 float _GroundRippleStrength;
@@ -323,6 +326,21 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
     // 平地の手続きディテール法線と風紋を先に乗せてから崖ブレンドする。
     // (崖マスクが高い箇所は ApplyCliffRock の lerp でこれらの法線から岩法線へ移る)
     ApplyGroundDetailNormal(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
+    // 草の根元の粒と葉のかたまりを地表にも残す。立体の草を省く距離でも同じ模様が続く。
+    float2 groundXZ = inputData.positionWS.xz;
+    float grainWeight = _GroundGrainStrength * smoothstep(.62, .95, cliffGeoNormalWS.y)
+        * (1 - smoothstep(50, 145, distance(inputData.positionWS, _WorldSpaceCameraPos)));
+    float2 dx = ddx(groundXZ), dy = ddy(groundXZ);
+    if (grainWeight > .001)
+    {
+        half3 grain = SAMPLE_TEXTURE2D_GRAD(_GroundGrainMap, sampler_GroundGrainMap, groundXZ * .5, dx * .5, dy * .5).rgb - .5;
+        half3 fineGrain = SAMPLE_TEXTURE2D_GRAD(_GroundGrainMap, sampler_GroundGrainMap, groundXZ * 1.84, dx * 1.84, dy * 1.84).rgb - .5;
+        float patch = TerrainMacroNoise(groundXZ * .85) * .66 + TerrainMacroNoise(groundXZ * 3.17) * .34;
+        half shade = max(.32, .82 + .39 * (patch - .5) + grain.b * 1.18 + fineGrain.b * .9);
+        albedo *= lerp(1, shade, grainWeight);
+        float2 relief = (grain.rg * .73 + fineGrain.rg * .39) * grainWeight;
+        inputData.normalWS = normalize(inputData.normalWS + float3(relief.x, 0, relief.y));
+    }
     ApplyGroundRipples(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
     // 川岸の砂地はベース色へ、川床は岩ブレンドへ合流させ、岩化後に濡れの暗色を乗せる
     // (TerrainRiverBank.hlsl。川マスク未生成なら何も変えない)。

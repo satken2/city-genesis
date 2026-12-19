@@ -42,6 +42,7 @@ CBUFFER_END
 
 TEXTURE2D(_DirtDetailMap);
 SAMPLER(sampler_DirtDetailMap);
+float4 _DirtVergeColor;
 
 // URP がシャドウキャスター描画時に設定する光源パラメータ(ShadowCaster パス専用)。
 float3 _LightDirection;
@@ -91,15 +92,15 @@ void PathDirtClip(float vertexAlpha, float3 positionWS)
     float dissolve = (1.0 - band) * _EdgeErosion;
 
     // 遠景ではノイズの粒がピクセル以下になりチラつくため、距離でノイズを平均値(0.5)へ
-    // 寄せて縁を滑らかな線に戻す(このプロジェクトはMSAA無効でクリップ境界が
-    // アンチエイリアスされない)。平均へ寄せる方式なら縁の平均位置が変わらないので、
+    // 寄せて縁を滑らかな線に戻す。平均へ寄せる方式なら縁の平均位置が変わらないので、
     // 遠近で道路幅が太った/痩せたように見えるポップが起きない。
     float dist = distance(positionWS, GetCameraPositionWS());
     float fadeStart = _EdgeDetailFadeDistance * 0.5;
     float detail = 1.0 - saturate((dist - fadeStart) / max(_EdgeDetailFadeDistance - fadeStart, 0.001));
 
     float noise = lerp(0.5, PathDirtFbm(positionWS.xz * _EdgeNoiseScale), detail);
-    clip(noise - dissolve);
+    // 端を高い位置で抜くと地面との間に段差が見えるため、地面に潜り始める外側まで土を残す。
+    clip(lerp(.46, .94, noise) - dissolve);
 }
 
 // ---------------- 土の色と凹凸 ----------------
@@ -110,23 +111,39 @@ float3 PathDirtRoadCoordinates(float across, float2 uv)
     return float3(across, uv.x * uv.y, uv.x * (1.0 - uv.y));
 }
 
-void PathDirtSurface(float3 positionWS, float3 road, inout float3 normalWS, out float3 albedo)
+void PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 normalWS, out float3 albedo, out half polish)
 {
     float macro = PathDirtFbm(positionWS.xz * _MacroNoiseScale);
-    float track = 0.0;
+    float2 p = positionWS.xz;
+    float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
+    polish = _Smoothness;
 #if defined(_DIRT_WHEEL_TRACKS)
-    float trackOffset = abs(road.x - 0.5 + (macro - 0.5) * 0.20);
-    track = 1.0 - smoothstep(0.035, 0.115, abs(trackOffset - 0.245));
-    track *= smoothstep(0.0, 2.0, min(road.y, road.z)) * smoothstep(0.33, 0.58, macro);
+    // 土の粒は地形と同じ向きに置き、車輪の筋だけをスプラインに沿わせる。
+    float3 stones = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, mul(float2x2(.88,-.49,.49,.88),p) * .176).rgb - .5;
+    float3 grit = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * 1.84).rgb - .5;
+    float grain = detail.b * .83 + stones.b * .64 + grit.b * .58;
+    float close = 1 - smoothstep(20, 70, distance(positionWS, GetCameraPositionWS()));
+    float dust = PathDirtFbm(p * 1.13) - .5;
+    float brush = PathDirtGradNoise(float2(road.x * 53, road.y * 3.4) + dust) * close;
+    float drift = (macro - .5) * .14 + dust * .072;
+    float rut = abs(abs(road.x - .5 + drift) - .25) + grain * .044;
+    float track = (1 - smoothstep(.018, .106, rut)) * smoothstep(0, 1.8, min(road.y, road.z));
+    track *= saturate(.74 + dust * 1.65 + brush * .66 + grain * .72);
+    float loose = 1 - track * .54;
+    float shoulder = 1 - smoothstep(.20, .98, edge + grain * .74 + dust * .83);
+    float wet = smoothstep(.24, .88, (macro + dust) * track);
+    float bank = saturate(.13 + .24 * macro + .37 * shoulder + .48 * track + .26 * wet - dust * .66);
+    albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, bank);
+    albedo *= max(.19, .98 + dust * .56 + grain * loose * 1.42 + brush * track * .36 - wet * .2);
+    albedo = lerp(albedo, _DirtVergeColor.rgb * max(.42, .94 + grain * 1.4), _DirtVergeColor.a * shoulder * .86);
+    polish += track * .1 + wet * .24;
+    float2 bumps = (detail.rg * 1.48 + stones.rg * .87 + grit.rg * .46) * (1 + loose * 1.21);
+#else
+    albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro) * (1 + detail.b * .85);
+    float2 bumps = detail.rg * 2;
 #endif
-
-    // 2m周期の線形データ。色と傾きを一緒にフィルタするので、遠景では細粒の陰影も平均化される。
-    float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, positionWS.xz * 0.5).rgb;
-    float loose = 1.0 - 0.65 * track;
-    albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro)
-           * (1.0 - 0.16 * track + (detail.b - 0.5) * 0.85 * loose);
-    float3 slope = float3(detail.r * 2.0 - 1.0, 0.0, detail.g * 2.0 - 1.0);
-    normalWS = normalize(normalWS + (slope - normalWS * dot(normalWS, slope)) * (_NormalStrength * loose));
+    float3 slope = float3(bumps.x, 0, bumps.y);
+    normalWS = normalize(normalWS + (slope - normalWS * dot(normalWS, slope)) * _NormalStrength);
 }
 
 // ---------------- ForwardLit ----------------
@@ -178,12 +195,13 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
 
     float3 albedo;
     float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
-    PathDirtSurface(positionWS, IN.road, normalWS, albedo);
+    half polish;
+    PathDirtSurface(positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
 
     SurfaceData surfaceData = (SurfaceData)0;
     surfaceData.albedo = albedo;
     surfaceData.metallic = _Metallic;
-    surfaceData.smoothness = _Smoothness;
+    surfaceData.smoothness = polish;
     surfaceData.occlusion = 1.0;
     surfaceData.alpha = 1.0;
     surfaceData.normalTS = float3(0.0, 0.0, 1.0);
@@ -291,7 +309,8 @@ half4 PathDirtDepthNormalsFragment(DepthVaryings IN) : SV_Target
 
     float3 albedo;
     float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
-    PathDirtSurface(IN.positionWS, IN.road, normalWS, albedo);
+    half polish;
+    PathDirtSurface(IN.positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
     return half4(normalWS, 0.0);
 }
 

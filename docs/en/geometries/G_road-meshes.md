@@ -17,6 +17,8 @@ Rendering does not modify saved data. Intersection trimming, ramp height blendin
 
 For paths shown in the city, copies of the same part split between left and right or by roadside entrances, such as sidewalks and walls, are combined into one render object. Thin parts laid on the ground, such as road surfaces and sidewalks, and intersection surfaces cast no shadows; only sections away from the ground, such as viaducts and bridges, cast them.
 
+Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
+
 ## Cross-sections and height
 
 Path `width`, copied from the variant when the core creates the path, is total road width. Sidewalks lie inside its edges, walls and guardrails outside, and medians at the center. Master fields such as `sidewalk_width`, `wall_width`, and `center_width` size the parts. Height has two layers: the spline floats slightly above terrain, and parts sit at fixed offsets from it. `RoadPartHeights` centralizes these values for intersections, vehicles, and pedestrians too. Models are authored with this placement position as their origin, and rendering uses vertex heights relative to that origin directly. Road surfaces and track beds place their top at the origin; structures rising above ground, such as water conduits, place their geometry above it.

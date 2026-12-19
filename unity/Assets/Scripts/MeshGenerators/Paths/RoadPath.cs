@@ -429,6 +429,7 @@ public class RoadPath : IPathMeshGenerator
         MeshFilter mf = prefab.GetComponent<MeshFilter>();
         MeshRenderer mr = prefab.GetComponent<MeshRenderer>();
         SplineMesh.Channel channel = null;
+        bool dirtShoulder = false;
         float scaleX = stretchToWidth ? width : 1f;
         // Correction when mesh pivot is not centered.
         // SplineMesh adds pivot-relative vertices directly to offsets,
@@ -490,6 +491,7 @@ public class RoadPath : IPathMeshGenerator
                 {
                     // 轍の横位置は元タイルの頂点だけで決める。UVにはスプライン全長と全体での位置を渡し、LOD区間の境界でも轍をつなぐ。
                     var tile = channel.GetMesh(0);
+                    dirtShoulder = true;
                     for (int i = 0; i < tile.vertices.Length; i++)
                         tile.colors[i].r = Mathf.InverseLerp(fittingBounds.min.x, fittingBounds.max.x, tile.vertices[i].x);
                     channel.overrideUVs = SplineMesh.Channel.UVOverride.ClampV;
@@ -691,6 +693,7 @@ public class RoadPath : IPathMeshGenerator
             Debug.LogError($"[RoadPath] SplineMesh Rebuild失敗 '{prefabName}': {ex}");
         }
         SealSplineMesh(splineMesh);
+        if (dirtShoulder) GroundDirtShoulder(go.GetComponent<MeshFilter>());
 
         if (!singleSpan && !isDashed && (prefabName.EndsWith("/body", StringComparison.Ordinal)
             || prefabName.EndsWith("/body_elevated", StringComparison.Ordinal)
@@ -709,6 +712,29 @@ public class RoadPath : IPathMeshGenerator
             ApplyGroundSurfaceShadow(go.GetComponent<MeshRenderer>(),
                 SamplePositions(spline, channel.clipFrom, channel.clipTo, offsetY + mf.sharedMesh.bounds.min.y));
         return go;
+    }
+
+    // スプライン変形後の外端だけを地形に埋める。中央の走行面と交差点の切断高さは維持し、
+    // 高架など地形から離れた部分は地面まで引き延ばさない。
+    internal static void GroundDirtShoulder(MeshFilter filter)
+    {
+        var mesh = filter != null ? filter.sharedMesh : null;
+        if (mesh == null || !mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.Color)) return;
+        var vertices = mesh.vertices;
+        var colors = mesh.colors32;
+        var toWorld = filter.transform.localToWorldMatrix;
+        var toLocal = filter.transform.worldToLocalMatrix;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            if (colors[i].a != 0) continue;
+            Vector3 p = toWorld.MultiplyPoint3x4(vertices[i]);
+            float ground = Utils.GetGroundHeight(p);
+            if (Mathf.Abs(p.y - ground) > .45f) continue;
+            p.y = ground - Mathf.Lerp(.014f, .06f, Mathf.PerlinNoise(p.x * .83f, p.z * .83f));
+            vertices[i] = toLocal.MultiplyPoint3x4(p);
+        }
+        mesh.vertices = vertices;
+        mesh.RecalculateBounds();
     }
 
     /// <summary>部品を固定区間に分けて区間ごとに描画LODを選ぶ、スプラインの長さの下限(m)。</summary>
