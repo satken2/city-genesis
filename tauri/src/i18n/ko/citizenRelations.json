@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "인간관계",
+    "parent": "부모·자녀",
+    "spouse": "부부",
+    "coworker": "동료",
+    "classmate": "동급생",
+    "neighbor": "이웃"
+  }
+}

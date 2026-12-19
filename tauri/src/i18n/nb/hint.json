@@ -51,6 +51,7 @@
     "transitDetail": "Se linjens passasjerer og økonomi. Endre billettpris, avgangsintervall, kjøretøy og farge i fanen «Innstillinger» og lagre; der kan du også redigere ruten eller legge ned linjen.",
     "citizenList": "Finn innbyggere etter navn eller alder og legg dem i følgelisten. Kameraknappen lar kameraet følge en innbygger.",
     "citizenDetail": "Se innbyggerens husholdning, arbeid, levekår og aktiviteter. Følg med kameraet eller grip inn, fra belønning til utkastelse.",
+    "citizenRelations": "Klikk på en person for å vise foreldre, barn og ektefelle. Kolleger, Klassekamerater og Naboer viser personer fra jobben, skolen og nabolaget. En prikket ramme omslutter én husholdning. Opptil 20 personer vises, og de eldste forsvinner først.",
     "cityBudget": "Fastsett budsjetter for helse, utdanning m.m. og skattesatser. Trykk «Rediger» for å sette hvert budsjett som andel av behovet; lavere budsjett struper anleggene. Ved pengemangel kuttes lavest prioritet først.",
     "constructionProjects": "Byggearbeid per prosjekt, med totalkostnad, gjenstående byggetid og fremdrift. Øyeikonene viser eller skjuler dem i 3D-visningen. I Gantt-diagrammet drar du en stolpe for å endre når den starter, og den høyre enden for å endre når den slutter.",
     "cityRegulation": "Fastsett regler for arbeid og velferd, trafikk, bygging og innvandring; «Lagre» tar i bruk endringene i alle faner.",

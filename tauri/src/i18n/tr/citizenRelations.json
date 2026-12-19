@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "İlişkiler",
+    "parent": "Ebeveyn-çocuk",
+    "spouse": "Eşler",
+    "coworker": "İş arkadaşları",
+    "classmate": "Sınıf arkadaşları",
+    "neighbor": "Komşular"
+  }
+}

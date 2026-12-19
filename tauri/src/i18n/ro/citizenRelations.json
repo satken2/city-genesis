@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Relații",
+    "parent": "Părinte–copil",
+    "spouse": "Soți",
+    "coworker": "Colegi de muncă",
+    "classmate": "Colegi de clasă",
+    "neighbor": "Vecini"
+  }
+}

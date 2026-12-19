@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Kapcsolatok",
+    "parent": "Szülő–gyermek",
+    "spouse": "Házastársak",
+    "coworker": "Munkatársak",
+    "classmate": "Osztálytársak",
+    "neighbor": "Szomszédok"
+  }
+}

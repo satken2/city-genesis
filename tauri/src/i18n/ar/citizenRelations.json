@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "العلاقات",
+    "parent": "الوالدان والأبناء",
+    "spouse": "الزوجان",
+    "coworker": "الزملاء",
+    "classmate": "زملاء الصف",
+    "neighbor": "الجيران"
+  }
+}

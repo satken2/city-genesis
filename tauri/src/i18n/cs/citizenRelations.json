@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Vztahy",
+    "parent": "Rodič a dítě",
+    "spouse": "Manželé",
+    "coworker": "Kolegové",
+    "classmate": "Spolužáci",
+    "neighbor": "Sousedé"
+  }
+}

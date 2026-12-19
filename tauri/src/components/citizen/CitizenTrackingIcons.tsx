@@ -1,5 +1,5 @@
 /**
- * Original SVG icons for citizen tracking (no external assets, so no asset credits are required).
+ * Original SVG icons for the citizen panels (no external assets, so no asset credits are required).
  * Stroke color uses currentColor to follow the button text color.
  */
 
@@ -27,6 +27,18 @@ export function RemoveIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
       <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
+/** Open the relationship view (people joined by lines). */
+export function RelationsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="5.5" r="2.5" />
+      <circle cx="5.5" cy="18" r="2.5" />
+      <circle cx="18.5" cy="18" r="2.5" />
+      <path d="M10.8 7.7l-4 8M13.2 7.7l4 8M8 18h8" />
     </svg>
   );
 }
