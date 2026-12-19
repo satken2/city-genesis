@@ -68,6 +68,8 @@
     "cityInsignia": "เลือกลวดลายและสีของตราประจำเมืองและธงประจำเมือง กด “ตกลง” เพื่อบันทึก ธงบนอาคารก็จะเปลี่ยนตามด้วย",
     "scenarioTools": "แก้ไขเมืองของฉากแบบรวดเดียว ทำให้ถนนและอาคารสร้างเสร็จทั้งหมดทันที สร้างทรัพยากรและหน่วยเศรษฐกิจ และปรับทักษะของชาวเมืองได้",
     "questEdit": "แก้ไขเงื่อนไข กำหนดเวลา รางวัล และชื่อของเป้าหมาย",
-    "propertyEdit": "แก้ไขค่าของเอนทิตีโดยตรงแล้วบันทึก"
+    "propertyEdit": "แก้ไขค่าของเอนทิตีโดยตรงแล้วบันทึก",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

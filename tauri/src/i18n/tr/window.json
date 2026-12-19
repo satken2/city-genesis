@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Şehir Genişletme Önerisi",
     "mayor_office_letter": "Belediye Başkanı Makamı",
     "mayor_office_name": "Şehir Adı",
-    "city_facility_proposal": "Kamu Tesisi Önerisi"
+    "city_facility_proposal": "Kamu Tesisi Önerisi",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

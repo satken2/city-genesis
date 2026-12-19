@@ -130,6 +130,7 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       })}>{t("scenarioTools.editor.privatize")}</button>
       <button type="button" disabled={!enabled} onClick={() => void openTool("resource_edit")}>{t("taskbar.menuResourceEdit")}</button>
       <button type="button" disabled={!enabled} onClick={() => void openTool("agent_creation")}>{t("taskbar.menuAgentCreation")}</button>
+      <button type="button" disabled={!enabled} onClick={() => void openTool("suburb_edit")}>{t("scenarioTools.editor.createSuburb")}</button>
       <button type="button" disabled={!enabled} onClick={() => {
         void invoke("open_parameter_edit_window").catch(error => setMessage({ text: errorMessage(error), error: true }));
       }}>{t("taskbar.menuParameterEdit")}</button>

@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Предложение по расширению города",
     "mayor_office_letter": "Кабинет мэра",
     "mayor_office_name": "Название города",
-    "city_facility_proposal": "Предложение по муниципальным объектам"
+    "city_facility_proposal": "Предложение по муниципальным объектам",
+    "suburb_detail": "Сведения о пригороде",
+    "suburb_edit": "Создать пригород"
   },
   "cityMap": {
     "layers": {

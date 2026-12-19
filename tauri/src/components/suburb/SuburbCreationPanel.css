@@ -1,0 +1,190 @@
+.suburb-create {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--ui-text-body);
+  font-size: 1rem;
+}
+
+.suburb-create__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.suburb-create__card {
+  background: var(--ui-plate-bg);
+  border: 1px solid var(--ui-plate-edge);
+  border-radius: var(--ui-card-radius);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suburb-create__heading {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ui-heading-fg);
+  border-block-end: 1px solid var(--ui-rule);
+  padding-block-end: 4px;
+}
+
+.suburb-create__tool-row {
+  display: flex;
+  gap: 8px;
+}
+
+.suburb-create__tool-btn {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+}
+
+.suburb-create__tool-btn.is-active {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+  font-weight: 600;
+}
+
+.suburb-create__tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.suburb-create__hint {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--ui-text-muted);
+}
+
+.suburb-create__stats {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.suburb-create__stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.suburb-create__stat-row dt {
+  margin: 0;
+  color: var(--ui-text-label);
+}
+
+.suburb-create__stat-row dd {
+  margin: 0;
+  color: var(--ui-figure-fg);
+  font-weight: 600;
+  text-align: end;
+}
+
+.suburb-create__field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.suburb-create__field label {
+  color: var(--ui-text-label);
+}
+
+.suburb-create__field input,
+.suburb-create__field select {
+  width: 176px;
+  padding: 4px 8px;
+  font-size: 1rem;
+  background: var(--ui-field-bg);
+  border: 1px solid var(--ui-field-edge);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  box-sizing: border-box;
+}
+
+.suburb-create__seed-group {
+  display: flex;
+  gap: 6px;
+  width: 176px;
+}
+
+.suburb-create__seed-group input {
+  width: 0;
+  flex: 1;
+}
+
+.suburb-create__mini-btn {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.suburb-create__error {
+  padding: 6px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-edge);
+  color: var(--ui-danger-fg);
+  font-size: 0.92rem;
+}
+
+.suburb-create__footer {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--ui-window-fill);
+  border-block-start: 1px solid var(--ui-rule);
+}
+
+.suburb-create__btn {
+  flex: 1;
+  padding: 7px 10px;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  cursor: pointer;
+}
+
+.suburb-create__btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
+}
+
+.suburb-create__btn--primary {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+  font-weight: 600;
+}
+
+.suburb-create__btn--primary:hover:not(:disabled) {
+  background: var(--ui-key-on-hover);
+}
+
+.suburb-create__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -75,6 +75,8 @@ public static class InputMode
     public const int MODE_EDIT_ROAD_MEMBERS = 22;
     // Earthworks area drawing mode. Terrain clicks and vertex dragging match resource areas; GradingAreaEditManager handles it.
     public const int MODE_EDIT_GRADING = 23;
+    // Scenario-mode suburb block polygon & perimeter entrance editor. SuburbBlockEditManager handles it.
+    public const int MODE_EDIT_SUBURB = 24;
 }
 
 /// <summary>
@@ -109,6 +111,8 @@ public static class InputModePreset
     public const int ROAD_MEMBER_EDIT = 21;
     // Earthworks area drawing preset. Only terrain is clickable (same as resource area drawing).
     public const int EDIT_GRADING = 22;
+    // Scenario-mode suburb block polygon & entrance editor preset. Only terrain is clickable.
+    public const int EDIT_SUBURB = 23;
 }
 
 /// <summary>
@@ -984,6 +988,22 @@ public class InputHandler : MonoBehaviour
                 }
             }
         }
+        else if (currentMode == InputMode.MODE_EDIT_SUBURB)
+        {
+            var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+            if (suburbEditManager != null && suburbEditManager.IsEditingPhase)
+            {
+                if (suburbEditManager.IsMouseOverVertex(InputUtil.MousePosition, Camera.main))
+                {
+                    isDragging = true;
+                    dragStartPosition = new Vector3(posX, 0, posZ);
+                    draggedObject = null;
+                    draggedObjectType = InputObjectType.TERRAIN;
+                    suburbEditManager.StartDrag(InputUtil.MousePosition);
+                    return;
+                }
+            }
+        }
         else if (currentMode == InputMode.MODE_EDIT_TRANSIT)
         {
             var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
@@ -1051,6 +1071,11 @@ public class InputHandler : MonoBehaviour
                 var gradingEditManager = FindAnyObjectByType<GradingAreaEditManager>();
                 gradingEditManager?.ProcessMouseDrag(currentPosition);
             }
+            else if (terrainMode == InputMode.MODE_EDIT_SUBURB)
+            {
+                var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+                suburbEditManager?.ProcessMouseDrag(currentPosition);
+            }
             else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
             {
                 var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
@@ -1108,6 +1133,11 @@ public class InputHandler : MonoBehaviour
                 {
                     var gradingEditManager = FindAnyObjectByType<GradingAreaEditManager>();
                     gradingEditManager?.ProcessMouseDragEnd(endPosition);
+                }
+                else if (terrainMode == InputMode.MODE_EDIT_SUBURB)
+                {
+                    var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+                    suburbEditManager?.ProcessMouseDragEnd(endPosition);
                 }
                 else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
                 {
@@ -1293,6 +1323,16 @@ public class InputHandler : MonoBehaviour
                 Debug.Log("InputHandler: 造成範囲の作図モードプリセットを設定しました");
                 break;
 
+            case InputModePreset.EDIT_SUBURB:
+                SetMode(InputObjectType.TERRAIN, InputMode.MODE_EDIT_SUBURB);
+                SetMode(InputObjectType.BUILDING, InputMode.MODE_NONE);
+                SetMode(InputObjectType.PATH, InputMode.MODE_NONE);
+                SetMode(InputObjectType.NODE, InputMode.MODE_NONE);
+                SetMode(InputObjectType.PARCEL, InputMode.MODE_NONE);
+                SetMode(InputObjectType.ZONE, InputMode.MODE_NONE);
+                Debug.Log("InputHandler: 郊外住宅地の作図モードプリセットを設定しました");
+                break;
+
 
             case InputModePreset.TRANSIT_CONSTRUCTION:
                 // Stop placement uses terrain clicks. Pass through underlying road/station paths
@@ -1442,6 +1482,7 @@ public class InputHandler : MonoBehaviour
             case InputMode.MODE_EDIT_CONNECTOR: return "接続点編集";
             case InputMode.MODE_EDIT_ROAD_MEMBERS: return "道路の区間編集";
             case InputMode.MODE_EDIT_GRADING: return "造成範囲の作図";
+            case InputMode.MODE_EDIT_SUBURB: return "郊外住宅地の作図";
             default: return "UNKNOWN";
         }
     }

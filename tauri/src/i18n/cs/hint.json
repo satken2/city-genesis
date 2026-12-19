@@ -68,6 +68,8 @@
     "cityInsignia": "Vyberte motiv a barvy znaku a městské vlajky. Po „Použít“ se nová vlajka objeví i na budovách.",
     "scenarioTools": "Hromadné úpravy města ve scénáři: dokončení silnic a budov, vytváření zdrojů a ekonomických subjektů, úprava kvalifikace občanů.",
     "questEdit": "Úprava podmínek, termínu, odměn a názvu úspěchu.",
-    "propertyEdit": "Přímá úprava hodnot entity s uložením."
+    "propertyEdit": "Přímá úprava hodnot entity s uložením.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

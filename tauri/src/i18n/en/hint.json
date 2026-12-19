@@ -68,6 +68,8 @@
     "cityInsignia": "Choose the designs and colors of the emblem and the flag. Saving with “Apply” also updates the flags on buildings.",
     "scenarioTools": "Edit the scenario's city in bulk: complete roads and buildings at once, create resources and economic agents, and adjust citizens' skills.",
     "questEdit": "Edit an objective's conditions, deadline, rewards and name.",
-    "propertyEdit": "Edit an entity's values directly and save them."
+    "propertyEdit": "Edit an entity's values directly and save them.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

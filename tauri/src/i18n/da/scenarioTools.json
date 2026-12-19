@@ -84,7 +84,8 @@
       "masterReloaded": "Stamdata er genindlæst, og byen er åbnet igen",
       "reloadParameters": "Genindlæs parametre",
       "parametersReloaded": "Parametrene er genindlæst, og byen er åbnet igen",
-      "masterTab": "Stamdata"
+      "masterTab": "Stamdata",
+      "createSuburb": "Create Suburban Area"
     },
     "masterOverride": {
       "help": "Rediger de tilsidesættelser af stamdata, som det åbne scenarie indeholder. Værdierne skrives i YAML. En gemt tilsidesættelse træder i kraft, når du gemmer og åbner scenariet igen (bygninger, veje og lignende kopierer stamdataværdierne, når de oprettes, så fastlæg tilsidesættelsen, før du opretter dem).",

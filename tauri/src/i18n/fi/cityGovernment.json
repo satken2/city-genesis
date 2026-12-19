@@ -46,6 +46,7 @@
       "cars": "{{value}} kpl",
       "createdDateHint": "Näyttää rakennuksen luontipäivän.",
       "railwayLengthHint": "Rautatie- ja monorail-raiteiden kokonaispituus. Kaksoisraide lasketaan kahdesti; teiden kanssa jaettuja raiteita ei lasketa."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

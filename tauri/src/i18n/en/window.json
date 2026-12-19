@@ -68,7 +68,9 @@
     "city_expansion_proposal": "City Expansion Proposal",
     "mayor_office_letter": "Mayor's Office",
     "mayor_office_name": "City Name",
-    "city_facility_proposal": "Public Facility Proposal"
+    "city_facility_proposal": "Public Facility Proposal",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

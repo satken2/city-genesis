@@ -169,6 +169,7 @@ public static class Constants
     public const int VARIANT_ELEMENRATY_SCHOOL = 200;
     public const int VARIANT_HOUSEHOLD = 300;
     public const int VARIANT_TOURIST = 302;
+    public const int VARIANT_SUBURB_HOUSEHOLD = 303;
     public const int VARIANT_IMPORT = 400;
     public const int VARIANT_INDUSTRY_DIVISION = 1099;
     public const int VARIANT_CONSTRUCTION_DIVISION = 1100;
@@ -178,6 +179,7 @@ public static class Constants
     public const int VARIANT_SUBSTATION = 1062;
     public const int VARIANT_STADIUM = 1093;
     public const int VARIANT_APARTMENT = 2001;
+    public const int VARIANT_SUBURB_BLOCK = 2021;
     public const int VARIANT_INTERCITY_GATEWAY_OUTSIDE = 1069;
     public const int VARIANT_GRADING_LAND = 3006;
     public const int VARIANT_GRADING_SHORE = 3007;
@@ -457,6 +459,16 @@ public static class Constants
     public const int SPACE_FACTORY = 8;
     public const int SPACE_OFFICE = 16;
     public const int SPACE_LODGING = 64;
+    public const int SPACE_SUBURB = 128;
+    public const int SUBURB_INITIAL_POINTS = 1000;
+    public const int SUBURB_VISUAL_ID_BASE = -1000000;
+    public const string SUBURB_PROFILE_LOW_SKILL = "low_skill";
+    public const string SUBURB_PROFILE_STANDARD = "standard";
+    public const string SUBURB_PROFILE_HIGH_SKILL = "high_skill";
+    public const string SUBURB_PROFILE_MEDICAL = "medical";
+    public const string SUBURB_PROFILE_TECHNOLOGY = "technology";
+    public const string SUBURB_PROFILE_OFFICE = "office";
+    public const string SUBURB_PROFILE_RETAIL = "retail";
     public const string DATA_AGENT = "EA";
     public const string DATA_BUILDING = "BD";
     public const string DATA_PARCEL = "PC";
@@ -610,6 +622,8 @@ public static class Constants
     public static readonly string[] ROAD_COLOR_PALETTE = new string[] { "#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D" };
 
     public static readonly int[] PATH_TYPES_GRID_BUILD = new int[] { PATH_STREET };
+
+    public static readonly string[] SUBURB_PROFILES = new string[] { SUBURB_PROFILE_LOW_SKILL, SUBURB_PROFILE_STANDARD, SUBURB_PROFILE_HIGH_SKILL, SUBURB_PROFILE_MEDICAL, SUBURB_PROFILE_TECHNOLOGY, SUBURB_PROFILE_OFFICE, SUBURB_PROFILE_RETAIL };
 
     public static readonly int[] TENANT_TYPES = new int[] { SPACE_RESIDENCE, SPACE_RETAIL, SPACE_FACTORY, SPACE_OFFICE, SPACE_LODGING };
 

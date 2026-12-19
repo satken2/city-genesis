@@ -257,6 +257,7 @@ public class IpcViewCoordinator : MonoBehaviour
             case "STATE_SPLIT_PATH":
             case "STATE_EDIT_ROAD_MEMBERS":
             case "STATE_EDIT_GRADING":
+            case "STATE_EDIT_SUBURB":
                 ApplyConstructionPreset("border", null);
                 break;
 

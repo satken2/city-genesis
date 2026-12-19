@@ -84,7 +84,8 @@
       "masterReloaded": "Masterdata har lästs in igen och staden har öppnats på nytt",
       "reloadParameters": "Läs in parametrar igen",
       "parametersReloaded": "Parametrarna har lästs in igen och staden har öppnats på nytt",
-      "masterTab": "Masterdata"
+      "masterTab": "Masterdata",
+      "createSuburb": "Create Suburban Area"
     },
     "masterOverride": {
       "help": "Redigera de åsidosättningar av masterdata som det öppna scenariot har. Värdena skrivs i YAML. En sparad åsidosättning börjar gälla när du sparar och öppnar scenariot igen (byggnader, vägar och liknande kopierar masterdatans värden när de skapas, så bestäm åsidosättningen innan du skapar dem).",

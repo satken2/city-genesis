@@ -84,7 +84,8 @@
       "masterReloaded": "已重新讀取主資料並重新開啟城市",
       "reloadParameters": "重新讀取參數",
       "parametersReloaded": "已重新讀取參數並重新開啟城市",
-      "masterTab": "主資料"
+      "masterTab": "主資料",
+      "createSuburb": "建立郊區住宅區"
     },
     "masterOverride": {
       "help": "編輯目前開啟的場景所帶的主資料覆寫。值以 YAML 撰寫。儲存的覆寫會在儲存並重新開啟場景後生效（建築、道路等在建立時會複製主資料的值，請先確定覆寫再建立）。",

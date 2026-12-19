@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Предложение за разширяване на града",
     "mayor_office_letter": "Кабинет на кмета",
     "mayor_office_name": "Име на града",
-    "city_facility_proposal": "Предложение за обществени обекти"
+    "city_facility_proposal": "Предложение за обществени обекти",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

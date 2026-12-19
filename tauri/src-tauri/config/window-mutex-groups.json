@@ -22,6 +22,9 @@
   "agent_detail": [
     "agent_detail"
   ],
+  "suburb_detail": [
+    "suburb_detail"
+  ],
   "citizen_detail": [
     "citizen_detail"
   ],
@@ -43,7 +46,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "agent_creation": [
     "parcel_creation",
@@ -54,7 +58,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "city_budget": [
     "city_budget"
@@ -74,7 +79,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "natural_resources": [
     "natural_resources"
@@ -94,7 +100,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "transit_management": [
     "parcel_creation",
@@ -105,7 +112,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "transit_creation": [
     "parcel_creation",
@@ -116,7 +124,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "prop_placement": [
     "parcel_creation",
@@ -127,7 +136,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "resource_edit": [
     "parcel_creation",
@@ -138,7 +148,8 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
   ],
   "grading": [
     "parcel_creation",
@@ -149,7 +160,20 @@
     "transit_management",
     "transit_creation",
     "agent_creation",
-    "grading"
+    "grading",
+    "suburb_edit"
+  ],
+  "suburb_edit": [
+    "parcel_creation",
+    "path_build",
+    "building_construction",
+    "resource_edit",
+    "prop_placement",
+    "transit_management",
+    "transit_creation",
+    "agent_creation",
+    "grading",
+    "suburb_edit"
   ],
   "save_load": [
     "save_load"

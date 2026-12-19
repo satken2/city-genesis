@@ -84,7 +84,8 @@
       "masterReloaded": "A törzsadatok újratöltődtek, a város újra megnyílt",
       "reloadParameters": "Paraméterek újratöltése",
       "parametersReloaded": "A paraméterek újratöltődtek, a város újra megnyílt",
-      "masterTab": "Törzsadatok"
+      "masterTab": "Törzsadatok",
+      "createSuburb": "Create Suburban Area"
     },
     "masterOverride": {
       "help": "A megnyitott forgatókönyvhöz tartozó törzsadat-felülírások szerkesztése. Az értékeket YAML formátumban kell megadni. A mentett felülírás akkor lép életbe, ha a forgatókönyvet mentés után újra megnyitod (az épületek, utak és hasonlók létrehozáskor átmásolják a törzsadatok értékeit, ezért előbb állítsd be a felülírást, és csak utána hozd létre őket).",

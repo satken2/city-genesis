@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Πρόταση επέκτασης πόλης",
     "mayor_office_letter": "Γραφείο Δημάρχου",
     "mayor_office_name": "Όνομα πόλης",
-    "city_facility_proposal": "Πρόταση δημόσιων εγκαταστάσεων"
+    "city_facility_proposal": "Πρόταση δημόσιων εγκαταστάσεων",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

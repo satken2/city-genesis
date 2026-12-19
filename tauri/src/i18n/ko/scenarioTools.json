@@ -84,7 +84,8 @@
       "masterReloaded": "마스터를 다시 읽고 도시를 다시 열었습니다",
       "reloadParameters": "파라미터 다시 읽기",
       "parametersReloaded": "파라미터를 다시 읽고 도시를 다시 열었습니다",
-      "masterTab": "마스터"
+      "masterTab": "마스터",
+      "createSuburb": "교외 주거지 생성"
     },
     "masterOverride": {
       "help": "열려 있는 시나리오가 가진 마스터 덮어쓰기를 편집합니다. 값은 YAML로 작성합니다. 저장한 덮어쓰기는 시나리오를 저장하고 다시 열면 적용됩니다(건물·도로 등은 만들 때 마스터 값을 복사하므로, 덮어쓰기를 정한 뒤에 만드세요).",

@@ -46,6 +46,7 @@
       "cars": "{{value}} unit",
       "createdDateHint": "Memaparkan tarikh bangunan itu dibina.",
       "railwayLengthHint": "Jumlah panjang landasan kereta api dan monorel. Landasan berkembar dikira dua kali, dan landasan yang dikongsi dengan jalan tidak termasuk."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

@@ -84,7 +84,8 @@
       "masterReloaded": "Stammdaten neu geladen und Stadt erneut geöffnet",
       "reloadParameters": "Parameter neu laden",
       "parametersReloaded": "Parameter neu geladen und Stadt erneut geöffnet",
-      "masterTab": "Stammdaten"
+      "masterTab": "Stammdaten",
+      "createSuburb": "Vorort erstellen"
     },
     "masterOverride": {
       "help": "Bearbeitet die Stammdatenüberschreibung des geöffneten Szenarios. Werte werden in YAML geschrieben. Eine gespeicherte Überschreibung wird wirksam, wenn Sie das Szenario speichern und erneut öffnen (Gebäude, Straßen usw. übernehmen die Stammdatenwerte bei ihrer Erstellung – legen Sie die Überschreibung also fest, bevor Sie sie erstellen).",

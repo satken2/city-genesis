@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Forslag til byutvidelse",
     "mayor_office_letter": "Ordførerens kontor",
     "mayor_office_name": "Bynavn",
-    "city_facility_proposal": "Forslag om offentlige anlegg"
+    "city_facility_proposal": "Forslag om offentlige anlegg",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

@@ -46,6 +46,7 @@
       "cars": "{{value}} auto's",
       "createdDateHint": "Toont de datum waarop het gebouw is aangemaakt.",
       "railwayLengthHint": "Totale lengte van spoor- en monorailbanen. Dubbelspoor telt twee keer; spoor dat in de weg ligt, telt niet mee."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

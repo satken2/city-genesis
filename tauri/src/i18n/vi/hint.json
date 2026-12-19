@@ -68,6 +68,8 @@
     "cityInsignia": "Chọn hình và màu cho huy hiệu và cờ thành phố. Lưu bằng “Áp dụng”; cờ trên các tòa nhà cũng đổi theo.",
     "scenarioTools": "Sửa hàng loạt thành phố của kịch bản: hoàn thành ngay đường và tòa nhà, tạo tài nguyên và chủ thể kinh tế, chỉnh kỹ năng công dân.",
     "questEdit": "Sửa điều kiện, thời hạn, phần thưởng và tên của mục tiêu.",
-    "propertyEdit": "Sửa trực tiếp giá trị của thực thể rồi lưu."
+    "propertyEdit": "Sửa trực tiếp giá trị của thực thể rồi lưu.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

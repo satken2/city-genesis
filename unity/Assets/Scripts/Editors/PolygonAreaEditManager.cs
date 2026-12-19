@@ -191,7 +191,7 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
     /// Placing: append a vertex.
     /// Editing: start dragging a vertex or insert a vertex on an edge.
     /// </summary>
-    public void OnTerrainLeftClick(Vector3 worldPos)
+    public virtual void OnTerrainLeftClick(Vector3 worldPos)
     {
         if (!IsEditMode) return;
 
@@ -232,7 +232,7 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
     /// Placing: finalize the polygon and enter Editing if there are at least 3 vertices.
     /// Editing: delete a vertex (retain at least 3).
     /// </summary>
-    public void OnTerrainRightClick(Vector3 worldPos)
+    public virtual void OnTerrainRightClick(Vector3 worldPos)
     {
         if (!IsEditMode) return;
 
@@ -495,8 +495,12 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
             DrawHoverHighlight(cam);
         }
 
+        DrawExtraOverlay(cam);
+
         overlayRenderer.EndFrame();
     }
+
+    protected virtual void DrawExtraOverlay(Camera cam) { }
 
     /// <summary>
     /// Draws polygon edges.

@@ -46,6 +46,7 @@
       "cars": "{{value}}台",
       "createdDateHint": "建物の作成日を表示します。",
       "railwayLengthHint": "線路・モノレールの軌道の総延長。複線は2本分とし、道路上の併用軌道は含みません。"
-    }
+    },
+    "suburbPoints": "郊外編入ポイント"
   }
 }

@@ -67,6 +67,7 @@ const EDIT_MODE_WINDOW_TYPES = [
   "transit_creation",
   "agent_creation",
   "grading",
+  "suburb_edit",
 ];
 
 let nextWindowId = 1;

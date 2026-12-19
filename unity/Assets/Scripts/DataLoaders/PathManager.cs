@@ -4078,21 +4078,28 @@ public partial class PathManager : BaseApiDataManager
         mf.mesh = meshResult?.Mesh;
         bool modulesCreated = meshResult?.ModulesCreated ?? false;
 
-        if (meshResult != null && meshResult.Mesh != null)
+        bool isSyntheticSuburbStreet = path.path_id < 0;
+        if (!isSyntheticSuburbStreet)
         {
-            // Collider physics data generation (PhysX baking) is expensive, so run asynchronously on another thread.
-            RenderWorkScheduler.Start(this, SetColliderAsync(pathGO, meshResult.Mesh), "PathManager");
+            if (meshResult != null && meshResult.Mesh != null)
+            {
+                // Collider physics data generation (PhysX baking) is expensive, so run asynchronously on another thread.
+                RenderWorkScheduler.Start(this, SetColliderAsync(pathGO, meshResult.Mesh), "PathManager");
+            }
+            PathInputHandler inputHandler = pathGO.AddComponent<PathInputHandler>();
+            inputHandler.pathId = path.path_id;
         }
-        PathInputHandler inputHandler = pathGO.AddComponent<PathInputHandler>();
-        inputHandler.pathId = path.path_id;
 
         UpdatePlannedIcon(pathGO, path, path.status == Constants.STATUS_PENDING);
 
         SetupVisuals(pathGO, path, status, modulesCreated);
 
-        SetupWaypoints(pathGO, path.path_id, points);
+        if (!isSyntheticSuburbStreet)
+        {
+            SetupWaypoints(pathGO, path.path_id, points);
 
-        RegisterPathSegments(path, points);
+            RegisterPathSegments(path, points);
+        }
 
         if (updateIntersections)
         {
@@ -6084,7 +6091,22 @@ public partial class PathManager : BaseApiDataManager
         TrafficSignalBuilder.Apply(meshGO, meshResult.TrafficSignals);
         LevelCrossingBuilder.Apply(meshGO, meshResult.LevelCrossing);
         var visual = meshGO.GetComponent<VisualModeObject>();
+        var connectedPaths = GetPathsConnectedToNode(nodeId);
+        bool allPlanned = connectedPaths != null && connectedPaths.Count > 0;
+        if (allPlanned)
+        {
+            foreach (var cp in connectedPaths)
+            {
+                if (cp.status != Constants.STATUS_SCHEDULED_CONSTRUCTION && cp.status != Constants.STATUS_PENDING)
+                {
+                    allPlanned = false;
+                    break;
+                }
+            }
+        }
+        visual.preventMaterialChange = !allPlanned;
         visual.InitializeMaterials();
+        visual.SetStatus(allPlanned ? Constants.STATUS_SCHEDULED_CONSTRUCTION : Constants.STATUS_ACTIVE);
         visual.ApplyVisualMode(VisualModeHandler.Instance != null ? VisualModeHandler.Instance.GetMode(InputObjectType.PATH) : VisualMode.MODE_NORMAL);
     }
 

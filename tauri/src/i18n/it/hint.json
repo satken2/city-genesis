@@ -68,6 +68,8 @@
     "cityInsignia": "Scegli figure e colori di stemma e bandiera. Salvando con “Applica”, la bandiera cambia anche sugli edifici.",
     "scenarioTools": "Modifica in blocco la città dello scenario: completa subito strade ed edifici, crea risorse e agenti economici, regola le competenze dei cittadini.",
     "questEdit": "Modifica condizioni, scadenza, premi e nome di un obiettivo.",
-    "propertyEdit": "Modifica direttamente i valori di un'entità e salvali."
+    "propertyEdit": "Modifica direttamente i valori di un'entità e salvali.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

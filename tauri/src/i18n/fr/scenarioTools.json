@@ -84,7 +84,8 @@
       "masterReloaded": "Données maîtres rechargées et ville rouverte",
       "reloadParameters": "Recharger les paramètres",
       "parametersReloaded": "Paramètres rechargés et ville rouverte",
-      "masterTab": "Données maîtres"
+      "masterTab": "Données maîtres",
+      "createSuburb": "Créer une banlieue"
     },
     "masterOverride": {
       "help": "Modifie la surcharge des données maîtres que contient le scénario ouvert. Les valeurs s’écrivent en YAML. Une surcharge enregistrée s’applique après avoir enregistré puis rouvert le scénario (bâtiments, voies, etc. copient les valeurs maîtres à leur création : définissez la surcharge avant de les créer).",

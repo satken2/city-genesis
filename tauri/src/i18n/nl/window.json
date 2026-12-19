@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Voorstel voor stadsuitbreiding",
     "mayor_office_letter": "Kantoor van de burgemeester",
     "mayor_office_name": "Stadsnaam",
-    "city_facility_proposal": "Voorstel voor openbare voorzieningen"
+    "city_facility_proposal": "Voorstel voor openbare voorzieningen",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

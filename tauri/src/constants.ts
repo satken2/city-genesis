@@ -164,6 +164,7 @@ export const VARIANT_CENTRAL_BANK: number = 101;
 export const VARIANT_ELEMENRATY_SCHOOL: number = 200;
 export const VARIANT_HOUSEHOLD: number = 300;
 export const VARIANT_TOURIST: number = 302;
+export const VARIANT_SUBURB_HOUSEHOLD: number = 303;
 export const VARIANT_IMPORT: number = 400;
 export const VARIANT_INDUSTRY_DIVISION: number = 1099;
 export const VARIANT_CONSTRUCTION_DIVISION: number = 1100;
@@ -173,6 +174,7 @@ export const VARIANT_SOLAR_PLANT: number = 1054;
 export const VARIANT_SUBSTATION: number = 1062;
 export const VARIANT_STADIUM: number = 1093;
 export const VARIANT_APARTMENT: number = 2001;
+export const VARIANT_SUBURB_BLOCK: number = 2021;
 export const VARIANT_INTERCITY_GATEWAY_OUTSIDE: number = 1069;
 export const VARIANT_GRADING_LAND: number = 3006;
 export const VARIANT_GRADING_SHORE: number = 3007;
@@ -452,6 +454,16 @@ export const SPACE_RETAIL: number = 4;
 export const SPACE_FACTORY: number = 8;
 export const SPACE_OFFICE: number = 16;
 export const SPACE_LODGING: number = 64;
+export const SPACE_SUBURB: number = 128;
+export const SUBURB_INITIAL_POINTS: number = 1000;
+export const SUBURB_VISUAL_ID_BASE: number = -1000000;
+export const SUBURB_PROFILE_LOW_SKILL: string = "low_skill";
+export const SUBURB_PROFILE_STANDARD: string = "standard";
+export const SUBURB_PROFILE_HIGH_SKILL: string = "high_skill";
+export const SUBURB_PROFILE_MEDICAL: string = "medical";
+export const SUBURB_PROFILE_TECHNOLOGY: string = "technology";
+export const SUBURB_PROFILE_OFFICE: string = "office";
+export const SUBURB_PROFILE_RETAIL: string = "retail";
 export const DATA_AGENT: string = "EA";
 export const DATA_BUILDING: string = "BD";
 export const DATA_PARCEL: string = "PC";
@@ -601,6 +613,8 @@ export const PATH_TYPES_SECTION_OFFSET: number[] = [1, 2];
 export const ROAD_COLOR_PALETTE: string[] = ["#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D"];
 
 export const PATH_TYPES_GRID_BUILD: number[] = [1];
+
+export const SUBURB_PROFILES: string[] = ["low_skill", "standard", "high_skill", "medical", "technology", "office", "retail"];
 
 export const TENANT_TYPES: number[] = [2, 4, 8, 16, 64];
 

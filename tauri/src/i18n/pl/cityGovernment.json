@@ -46,6 +46,7 @@
       "cars": "{{value}}",
       "createdDateHint": "Pokazuje datę utworzenia budynku.",
       "railwayLengthHint": "Łączna długość torów kolejowych i kolei jednoszynowej. Odcinki dwutorowe liczone są podwójnie; nie obejmuje torów biegnących w jezdni."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

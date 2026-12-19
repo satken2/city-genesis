@@ -94,6 +94,8 @@ public class IpcClient : MonoBehaviour
     public event Action OnEditGradingFinish;
     // Reclamation preview plane height (m above sea level). null hides the plane.
     public event Action<float?> OnEditGradingPreviewHeight;
+    public event Action OnEditSuburbFinish;
+    public event Action<string> OnEditSuburbSetTool;
     public event Action OnEditTransitFinish;
     // Prop placement. change_settings passes (rotation?, scale?, density?, seed?) as a dictionary.
     public event Action<Dictionary<string, object>> OnEditPropChangeSettings;
@@ -561,6 +563,21 @@ public class IpcClient : MonoBehaviour
                         float? height = (float?)GetParamToken(payload, "height");
                         Debug.Log($"IpcClient: edit_grading:preview_height -> {height}");
                         OnEditGradingPreviewHeight?.Invoke(height);
+                    }
+                    break;
+
+                case "edit_suburb:finish":
+                    {
+                        Debug.Log("IpcClient: edit_suburb:finish received");
+                        OnEditSuburbFinish?.Invoke();
+                    }
+                    break;
+
+                case "edit_suburb:set_tool":
+                    {
+                        string tool = (string)GetParamToken(payload, "tool") ?? "polygon";
+                        Debug.Log($"IpcClient: edit_suburb:set_tool -> {tool}");
+                        OnEditSuburbSetTool?.Invoke(tool);
                     }
                     break;
 
@@ -1579,6 +1596,22 @@ public class IpcClient : MonoBehaviour
         };
 
         SendEnvelope("edit_grading:update_shape", payload);
+    }
+
+    /// <summary>
+    /// Sends edit_suburb:update_shape.
+    /// Reports suburb block polygon and perimeter entrance nodes during scenario creation.
+    /// </summary>
+    public void EmitEditSuburbUpdateShape(List<List<float>> polygon, List<List<float>> entrances, bool finalized)
+    {
+        var payload = new Dictionary<string, object>
+        {
+            ["polygon"] = polygon,
+            ["entrances"] = entrances,
+            ["finalized"] = finalized
+        };
+
+        SendEnvelope("edit_suburb:update_shape", payload);
     }
 
     /// <summary>

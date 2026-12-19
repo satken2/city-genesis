@@ -125,6 +125,11 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         return FindAnyObjectByType<GradingAreaEditManager>();
     }
 
+    private SuburbBlockEditManager GetSuburbBlockEditManager()
+    {
+        return FindAnyObjectByType<SuburbBlockEditManager>();
+    }
+
 
     /// <summary>
     /// Dynamically finds TransitPlanManager.
@@ -159,7 +164,8 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
             && mode != InputMode.MODE_BUILDING_CONSTRUCTION && mode != InputMode.MODE_EDIT_PROP
             && mode != InputMode.MODE_PARCEL_SHAPE_EDIT
             && mode != InputMode.MODE_EDIT_RESOURCE
-            && mode != InputMode.MODE_EDIT_GRADING)
+            && mode != InputMode.MODE_EDIT_GRADING
+            && mode != InputMode.MODE_EDIT_SUBURB)
         {
             clickPosition = ApplySnapping(clickPosition);
         }
@@ -214,6 +220,9 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
             case InputMode.MODE_EDIT_GRADING:
                 GetGradingAreaEditManager()?.OnTerrainLeftClick(clickPosition);
                 break;
+            case InputMode.MODE_EDIT_SUBURB:
+                GetSuburbBlockEditManager()?.OnTerrainLeftClick(clickPosition);
+                break;
             case InputMode.MODE_EDIT_TRANSIT:
                 {
                     var transitPlanManager = GetTransitPlanManager();
@@ -261,7 +270,8 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         // (same reason as onClick: double snapping would make that radius ineffective).
         if (mode != InputMode.MODE_ROAD_CONSTRUCTION && mode != InputMode.MODE_PARCEL_SHAPE_EDIT
             && mode != InputMode.MODE_EDIT_RESOURCE
-            && mode != InputMode.MODE_EDIT_GRADING)
+            && mode != InputMode.MODE_EDIT_GRADING
+            && mode != InputMode.MODE_EDIT_SUBURB)
         {
             clickPosition = ApplySnapping(clickPosition);
         }
@@ -292,6 +302,9 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 break;
             case InputMode.MODE_EDIT_GRADING:
                 GetGradingAreaEditManager()?.OnTerrainRightClick(clickPosition);
+                break;
+            case InputMode.MODE_EDIT_SUBURB:
+                GetSuburbBlockEditManager()?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
                 {
@@ -346,6 +359,10 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         {
             GetGradingAreaEditManager()?.OnTerrainHoverEnd();
         }
+        else if (mode == InputMode.MODE_EDIT_SUBURB)
+        {
+            GetSuburbBlockEditManager()?.OnTerrainHoverEnd();
+        }
     }
 
     public void onHover(int mode)
@@ -368,6 +385,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                      || mode == InputMode.MODE_PARCEL_SHAPE_EDIT
                      || mode == InputMode.MODE_EDIT_RESOURCE
                      || mode == InputMode.MODE_EDIT_GRADING
+                     || mode == InputMode.MODE_EDIT_SUBURB
                      || mode == InputMode.MODE_EDIT_PROP
                      || mode == InputMode.MODE_BUILDING_CONSTRUCTION
                      || mode == InputMode.MODE_ROAD_CONSTRUCTION
@@ -418,6 +436,9 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 break;
             case InputMode.MODE_EDIT_GRADING:
                 GetGradingAreaEditManager()?.OnTerrainHover(finalPosition);
+                break;
+            case InputMode.MODE_EDIT_SUBURB:
+                GetSuburbBlockEditManager()?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
                 {

@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Usulan Perluasan Kota",
     "mayor_office_letter": "Ruang Wali Kota",
     "mayor_office_name": "Nama Kota",
-    "city_facility_proposal": "Usulan Fasilitas Umum"
+    "city_facility_proposal": "Usulan Fasilitas Umum",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {

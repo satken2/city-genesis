@@ -46,6 +46,7 @@
       "cars": "{{value}}",
       "createdDateHint": "Viser datoen bygningen ble opprettet.",
       "railwayLengthHint": "Samlet sporlengde for jernbane og monorail. Dobbeltspor telles dobbelt, og spor i gate som deles med veitrafikk, er ikke med."
-    }
+    },
+    "suburbPoints": "Suburb Annexation Points"
   }
 }

@@ -738,5 +738,33 @@
     "policy": "single",
     "empty_shell": true,
     "actions": []
+  },
+  "suburb_detail": {
+    "title": "Suburb Details",
+    "width": 460,
+    "height": 600,
+    "resizable": true,
+    "policy": "single_per_entity",
+    "entity_type": "agent",
+    "layout": "right_panel",
+    "fetch": {
+      "method": "GET",
+      "path_template": "/api/v1/suburbs/{id}"
+    },
+    "actions": [
+      {
+        "id": "camera.move_to_entity",
+        "label": "Move Camera"
+      }
+    ]
+  },
+  "suburb_edit": {
+    "title": "郊外住宅地の作成",
+    "width": 420,
+    "height": 660,
+    "resizable": true,
+    "policy": "single",
+    "layout": "left_panel_narrow",
+    "actions": []
   }
 }

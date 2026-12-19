@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Proposta de expansão urbana",
     "mayor_office_letter": "Gabinete do Prefeito",
     "mayor_office_name": "Nome da cidade",
-    "city_facility_proposal": "Proposta de instalações públicas"
+    "city_facility_proposal": "Proposta de instalações públicas",
+    "suburb_detail": "Detalhes do subúrbio",
+    "suburb_edit": "Criar subúrbio"
   },
   "cityMap": {
     "layers": {

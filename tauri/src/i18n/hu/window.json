@@ -68,7 +68,9 @@
     "city_expansion_proposal": "Városbővítési javaslat",
     "mayor_office_letter": "Polgármesteri iroda",
     "mayor_office_name": "Város neve",
-    "city_facility_proposal": "Közlétesítmény-javaslat"
+    "city_facility_proposal": "Közlétesítmény-javaslat",
+    "suburb_detail": "Suburban Area Details",
+    "suburb_edit": "Create Suburban Area"
   },
   "cityMap": {
     "layers": {
