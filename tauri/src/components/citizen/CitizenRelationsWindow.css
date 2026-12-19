@@ -1,0 +1,135 @@
+/* 人間関係ウィンドウ。図は物理的な座標で描くので、右から左に書く言語でも反転させない。
+   人の寸法は CitizenRelationsWindow.tsx の NODE_HALF_WIDTH・NODE_TOP・NODE_BOTTOM と揃える。 */
+.citizen-relations {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  direction: ltr;
+  user-select: none;
+}
+
+.citizen-relations-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.citizen-relations-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+
+.citizen-relations-box {
+  fill: none;
+  stroke: var(--ui-text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+
+.citizen-relations-link line {
+  stroke: var(--ui-text-label);
+  stroke-width: 1.5;
+}
+
+.citizen-relations-link--neighbor line {
+  stroke-dasharray: 8 6;
+}
+
+.citizen-relations-link text {
+  fill: var(--ui-text-label);
+  font-size: 0.8rem;
+  paint-order: stroke;
+  stroke: var(--ui-window-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.citizen-relations-person {
+  position: absolute;
+  width: 116px;
+  margin-left: -58px;
+  margin-top: -30px;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  animation: citizen-relations-pop 0.25s ease-out;
+}
+
+@keyframes citizen-relations-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+.citizen-relations-face {
+  width: 48px;
+  height: 48px;
+}
+
+.citizen-relations-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--ui-text);
+  font-size: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.citizen-relations-age {
+  color: var(--ui-text-label);
+  font-size: 0.8rem;
+}
+
+.citizen-relations-departed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ui-well-bg);
+  color: var(--ui-text-muted);
+  font-size: 0.8rem;
+}
+
+.citizen-relations-keys {
+  display: flex;
+  gap: 4px;
+}
+
+.citizen-relations-key {
+  padding: 1px 6px;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.citizen-relations-key:hover {
+  background: var(--ui-key-hover);
+}
+
+.citizen-relations-neighbor-key {
+  position: absolute;
+  transform: translate(-100%, -50%);
+}
+
+.citizen-relations-leaving {
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}

@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Ihmissuhteet",
+    "parent": "Vanhempi–lapsi",
+    "spouse": "Puolisot",
+    "coworker": "Työtoverit",
+    "classmate": "Luokkatoverit",
+    "neighbor": "Naapurit"
+  }
+}

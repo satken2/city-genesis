@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Hubungan",
+    "parent": "Orang tua-anak",
+    "spouse": "Pasangan",
+    "coworker": "Rekan kerja",
+    "classmate": "Teman sekelas",
+    "neighbor": "Tetangga"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Σχέσεις",
+    "parent": "Γονέας–παιδί",
+    "spouse": "Σύζυγοι",
+    "coworker": "Συνάδελφοι",
+    "classmate": "Συμμαθητές",
+    "neighbor": "Γείτονες"
+  }
+}

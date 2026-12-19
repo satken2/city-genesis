@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Relasjoner",
+    "parent": "Forelder–barn",
+    "spouse": "Ektefeller",
+    "coworker": "Kolleger",
+    "classmate": "Klassekamerater",
+    "neighbor": "Naboer"
+  }
+}

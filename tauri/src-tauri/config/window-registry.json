@@ -524,6 +524,15 @@
     "policy": "single",
     "actions": []
   },
+  "citizen_relations": {
+    "title": "人間関係",
+    "width": 900,
+    "height": 640,
+    "resizable": true,
+    "policy": "single",
+    "empty_shell": true,
+    "actions": []
+  },
   "system_stats": {
     "title": "システム統計",
     "width": 1120,

@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "人間関係",
+    "parent": "親子",
+    "spouse": "夫婦",
+    "coworker": "同僚",
+    "classmate": "クラスメイト",
+    "neighbor": "ご近所"
+  }
+}

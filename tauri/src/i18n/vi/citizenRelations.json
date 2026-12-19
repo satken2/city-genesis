@@ -1,0 +1,10 @@
+{
+  "citizenRelations": {
+    "open": "Quan hệ",
+    "parent": "Cha mẹ - con",
+    "spouse": "Vợ chồng",
+    "coworker": "Đồng nghiệp",
+    "classmate": "Bạn cùng lớp",
+    "neighbor": "Hàng xóm"
+  }
+}

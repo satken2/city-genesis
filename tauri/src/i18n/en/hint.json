@@ -51,6 +51,7 @@
     "transitDetail": "Check the line's ridership and finances. Change the fare, frequency, cars and color in the Settings tab and save; the route editor and closing the line are there too.",
     "citizenList": "Find citizens by name or age and add them to your tracking list. The camera button follows a citizen.",
     "citizenDetail": "See the citizen's household, work, living conditions and activities. Follow them with the camera, or take actions such as giving a reward or evicting them.",
+    "citizenRelations": "Click a person to show their parents, children, and spouse. Coworkers, Classmates, and Neighbors show people from their workplace, school, and neighborhood. A dotted frame marks one household. Up to 20 people are shown, and the oldest disappear first.",
     "cityBudget": "Set budgets for healthcare, education and more, and tax rates. Press Edit to set each as a share of what is needed; lower budgets throttle those facilities. When funds run short, the lowest priorities are cut first.",
     "constructionProjects": "Construction grouped by project, with total cost, time left and progress. The eye icons show or hide them in the 3D view. In the Gantt chart, drag a bar to change when it starts and its right end to change when it ends.",
     "cityRegulation": "Set labor and welfare, traffic, building and immigration rules; Save applies the changes on every tab.",

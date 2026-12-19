@@ -72,7 +72,7 @@ import {
 import { CitizenActivityPanel } from "./CitizenActivityPanel";
 import { CITIZEN_ACTIONS, runCitizenAction, type CitizenActionId } from "./citizenActions";
 import { composeRemark, remarkText, type Voice, type VoiceRemark } from "./citizenVoiceRemark";
-import { CameraIcon, TrackIcon } from "./CitizenTrackingIcons";
+import { CameraIcon, RelationsIcon, TrackIcon } from "./CitizenTrackingIcons";
 import { citizenFaceUrl, citySkinTone } from "../../utils/citizenFace";
 import trafficPedestrian from "../../assets/images/traffics/traffic_pedestrian.png";
 import trafficRoad from "../../assets/images/traffics/traffic_road.png";
@@ -427,6 +427,18 @@ export function CitizenDetailPanel({
           onClick={() => void toggleTracked()}
         >
           <TrackIcon />
+        </button>
+        <button
+          className="operation-btn"
+          type="button"
+          title={t("citizenRelations.open")}
+          data-guide="citizen.relations"
+          onClick={() => void invoke("open_registered_window", {
+            windowType: "citizen_relations",
+            params: { extra: { citizenId: citizenData.citizen_id } },
+          }).catch(console.error)}
+        >
+          <RelationsIcon />
         </button>
         <button
           className="operation-btn"
