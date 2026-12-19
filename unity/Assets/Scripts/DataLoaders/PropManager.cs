@@ -194,6 +194,7 @@ public class PropManager : BaseApiDataManager
     public int PreviewRevision { get { ExtendPreviewDemand(); return previewRevision; } }
     private void ExtendPreviewDemand() => previewDemandUntil = Time.unscaledTime + PreviewDemandHoldSeconds;
     public Vector3 SceneOffset => Offset;
+    internal bool IsVisible => visible;
     public int CandidateBudget => maxResidentCandidates + PropRenderPolicy.DetailCandidateBudget;
     public int ResidentCandidateCount => candidateCount;
     public int ResidentChunkCount => chunks.Count;

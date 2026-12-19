@@ -30,6 +30,7 @@ public static class GraphicsConfig
     public static bool SunShadows = true;       // Sun shadow maps: four cascades drawing every shadow caster.
     public static bool SoftShadows = true;      // 太陽の影の輪郭をぼかす。
     public static bool PropShadows = true;      // Tree and prop shadows within the shadow distance.
+    public static bool Grass = true;
     public static bool AmbientOcclusion = true; // SSAO and its depth-normals prepass. Takes effect through ApplyAmbientOcclusion.
     public static bool Smaa = true;             // Post-processing SMAA on the scene camera. Takes effect through ApplyAntiAliasing.
     public static bool Msaa = true;             // 4x MSAA outdoors. Takes effect through ApplyAntiAliasing; InteriorMode forces it on while a room is shown.
@@ -65,6 +66,7 @@ public static class GraphicsConfig
         public bool SunShadows = GraphicsConfig.SunShadows;
         public bool SoftShadows = GraphicsConfig.SoftShadows;
         public bool PropShadows = GraphicsConfig.PropShadows;
+        public bool Grass = GraphicsConfig.Grass;
         public bool AmbientOcclusion = GraphicsConfig.AmbientOcclusion;
         public bool Smaa = GraphicsConfig.Smaa;
         public bool Msaa = GraphicsConfig.Msaa;
@@ -96,6 +98,7 @@ public static class GraphicsConfig
             SunShadows = saved.SunShadows;
             SoftShadows = saved.SoftShadows;
             PropShadows = saved.PropShadows;
+            Grass = saved.Grass;
             AmbientOcclusion = saved.AmbientOcclusion;
             Smaa = saved.Smaa;
             Msaa = saved.Msaa;

@@ -49,6 +49,8 @@ public class GroundCoverProfile
 {
     [Tooltip("地表種別(Constants.GROUND_COVER_*)")]
     public int groundCover = Constants.GROUND_COVER_GRASSLAND;
+    public bool HasGrass => groundCover == Constants.GROUND_COVER_GRASSLAND ||
+        groundCover == Constants.GROUND_COVER_LUSH || groundCover == Constants.GROUND_COVER_SEMI_ARID;
 
     [Header("Ground Texture")]
     [Tooltip("Resources 基準の地面テクスチャのパス。見つからなければ下地色Aの単色で描く")]

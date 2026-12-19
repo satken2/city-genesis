@@ -155,12 +155,33 @@ public sealed class CityDataCache : MonoBehaviour
     public PropListResponse PropsIn(Rect rect, float obstacleMargin)
     {
         var expanded = Rect.MinMaxRect(rect.xMin - obstacleMargin, rect.yMin - obstacleMargin, rect.xMax + obstacleMargin, rect.yMax + obstacleMargin);
-        var response = new PropListResponse { scatters = scatters.Query(rect), instances = instances.Query(rect), obstacles = new List<PropObstacleItem>() };
-        foreach (ParcelSummary parcel in parcels.Query(expanded)) AddDeveloped(response.obstacles, parcel);
-        foreach (ConstructionPathSummary path in paths.Query(expanded)) AddDeveloped(response.obstacles, path);
+        return new PropListResponse { scatters = scatters.Query(rect), instances = instances.Query(rect), obstacles = ObstaclesIn(expanded, forGrass: false) };
+    }
+
+    // 地表の草と樹木で道路・水域の除外範囲を共有し、区画の扱いだけを変える。
+    internal List<PropObstacleItem> ObstaclesIn(Rect area, bool forGrass)
+    {
+        var result = new List<PropObstacleItem>();
+        foreach (ParcelSummary parcel in parcels.Query(area))
+            if (!forGrass || !KeepsGroundGrass(parcel)) AddDeveloped(result, parcel);
+        foreach (ConstructionPathSummary path in paths.Query(area)) AddDeveloped(result, path);
         foreach (var (item, bounds) in water)
-            if (SpatialTable<PropObstacleItem>.Overlaps(bounds, expanded)) response.obstacles.Add(item);
-        return response;
+            if (SpatialTable<PropObstacleItem>.Overlaps(bounds, area)) result.Add(item);
+        return result;
+    }
+
+    private bool KeepsGroundGrass(ParcelSummary parcel)
+    {
+        if (parcel.usage_id == Constants.VALUE_NONE) return true;
+        if (!TryGetBuilding(parcel.usage_id, out var building)) return false;
+        if (building.status is not (Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED or Constants.STATUS_SCHEDULED_DEMOLITION))
+            return false;
+
+        // 地面パネルの指定だけで敷地全体を判定する。建物の部品や描画LODには依存しない。
+        var masters = MasterDataStore.Instance;
+        return masters != null && masters.IsInitialized &&
+            masters.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) &&
+            master != null && master.draw_floor != true;
     }
 
     /// <summary>Developed land of the whole city, for the distant forest mask.</summary>

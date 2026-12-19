@@ -32,6 +32,10 @@ Outside resident cells, one citywide overview land mesh covers only the core coa
 
 Tiles, overview land, and external background terrain share surface rendering: procedural colors, cliff rock, beaches, elevation and slope colors, and contours. Adjust each ground cover's colors and surface qualities in `GroundCoverPalette` without changing the shared shader. `TerrainManager` applies identical values to all three material types.
 
+Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Individual building parts and rendering LOD do not affect grass coverage. Construction sites and parcels with ground panels have no grass.
+
+Each patch stores terrain elevation and grass coverage. Patches share blade meshes and omit undergrowth and blade detail with distance. Grass has no saved prop records or selection targets. Hiding it preserves the surface and shoulder textures.
+
 ## Grounding
 
 Use `Utils.GetGroundHeight` for CPU ground queries. It returns visible tile height, otherwise citywide current elevation inside the city or background height outside. Reclamation bands use the higher of terrain and quay top ([terrain](D_terrain.md)). Objects provisionally grounded on citywide elevation are repositioned when detailed tiles arrive. GPU terrain-following overlays such as parcel fills use a moving height-texture window around the camera.

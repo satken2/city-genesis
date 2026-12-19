@@ -245,6 +245,7 @@ public partial class TerrainManager : BaseApiDataManager
 
     /// <summary>Flag resolving Resources rock and sand texture fallbacks only once.</summary>
     private bool cliffTexturesResolved = false;
+    private Texture2D groundGrain;
 
     /// <summary>City ground cover type (GET /api/v1/city ground_cover), fetched by FetchCoastline at session start.</summary>
     private int cityGroundCover = Constants.GROUND_COVER_GRASSLAND;
@@ -583,6 +584,7 @@ public partial class TerrainManager : BaseApiDataManager
         // This makes thousands of GetGroundHeight calls per frame O(1).
         Utils.RegisterTerrainManager(this);
         GroundCoverPalette.Changed += MarkGroundCoverMaterialsDirty;
+        if (GetComponent<GroundGrassRenderer>() == null) gameObject.AddComponent<GroundGrassRenderer>();
         if (GetComponent<CityBoundaryOverlay>() == null) gameObject.AddComponent<CityBoundaryOverlay>();
     }
 
@@ -3126,7 +3128,14 @@ public partial class TerrainManager : BaseApiDataManager
         if (material == null) return;
 
         // Ground-cover-dependent values (base colors, relief, post-lighting overlays, rock tint and slope angles, shoreline)
-        ActiveGroundCover.ApplyTo(material);
+        var ground = ActiveGroundCover;
+        ground.ApplyTo(material);
+        if (groundGrain == null) groundGrain = Resources.Load<Texture2D>("Textures/path-dirt-detail");
+        material.SetTexture("_GroundGrainMap", groundGrain != null ? groundGrain : Texture2D.grayTexture);
+        material.SetFloat("_GroundGrainStrength", ground.HasGrass && groundGrain != null ? 1f : 0f);
+        // 都市の地表種別は一つ。路肩には全道路で共有する地表の代表色を渡す。
+        var verge = Color.Lerp(ground.groundColorA, ground.groundColorB, .4f);
+        Shader.SetGlobalVector("_DirtVergeColor", verge);
 
         // The following values are shared and independent of ground cover type.
         material.SetFloat(TerrainMacroVariationScaleId, Mathf.Max(1f, terrainMacroVariationScale));
@@ -3262,7 +3271,7 @@ public partial class TerrainManager : BaseApiDataManager
     /// Profile for the currently rendered ground cover. Prioritize Inspector groundCoverPreview when nonzero.
     /// Use code defaults for types absent from the palette and grassland for unknown types.
     /// </summary>
-    private GroundCoverProfile ActiveGroundCover
+    internal GroundCoverProfile ActiveGroundCover
     {
         get
         {
