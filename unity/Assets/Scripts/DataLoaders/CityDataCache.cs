@@ -174,6 +174,8 @@ public sealed class CityDataCache : MonoBehaviour
 
     private void AddDeveloped(List<PropObstacleItem> result, ParcelSummary parcel)
     {
+        // 暫定利用区画は建物が建つまでの空き地のあいだ未開発として扱い、森を残す。
+        if (parcel.parcel_type == Constants.PARCEL_TEMPORARY && parcel.usage_id == Constants.VALUE_NONE) return;
         if (!parcelObstacles.TryGetValue(parcel.parcel_id, out PropObstacleItem item))
             parcelObstacles[parcel.parcel_id] = item = DevelopedObstacle($"parcel:{parcel.parcel_id}", parcel.GetPolygonArray());
         if (item.polygon != null) result.Add(item);

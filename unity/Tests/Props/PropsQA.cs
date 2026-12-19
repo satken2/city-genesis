@@ -239,6 +239,7 @@ public static partial class PropsQA
             UnityEngine.Object.DestroyImmediate(terrain);UnityEngine.Object.DestroyImmediate(terrainData);
             Drain((IEnumerator)managerType.GetMethod("AdjustPropHeightsForCellsCoroutine").Invoke(manager,new object[]{cells}));
             // Spread rendering across Editor frames so draw registrations do not accumulate within a single frame.
+            CheckTemporaryParcelObstacles();
             CheckGpuForest();
             if (args.Contains("-propsPlacementOnly"))
             {
@@ -330,6 +331,60 @@ public static partial class PropsQA
         camera.orthographic = false;
         camera.transform.position = originalCamera;
         results.Add("grass: near streaming/reentry, resident budget, road exclusion, 100m/90m hysteresis, orthographic projection and no shadows passed");
+    }
+    static void CheckTemporaryParcelObstacles()
+    {
+        var cacheType = asm.GetType("CityDataCache");
+        var constants = asm.GetType("Constants");
+        var parcelType = asm.GetType("GeneratedModels.ParcelSummary");
+        int land = (int)constants.GetField("PARCEL_LAND").GetValue(null);
+        int temporary = (int)constants.GetField("PARCEL_TEMPORARY").GetValue(null);
+        int none = (int)constants.GetField("VALUE_NONE").GetValue(null);
+        var cache = new GameObject("CityDataCache").AddComponent(cacheType);
+        var register = cacheType.GetMethod("Register", new[] { parcelType });
+        var propsIn = cacheType.GetMethod("PropsIn");
+        var developed = cacheType.GetMethod("DevelopedObstacles");
+        object MakeParcel(int id, int version, int kind, int usage, float x0)
+        {
+            var p = Activator.CreateInstance(parcelType);
+            Set(p, "parcel_id", id);
+            Set(p, "version", version);
+            Set(p, "parcel_type", kind);
+            Set(p, "usage_id", usage);
+            Set(p, "polygon", new List<object> {
+                new List<object> { x0, 0f }, new List<object> { x0 + 40f, 0f },
+                new List<object> { x0 + 40f, 40f }, new List<object> { x0, 40f },
+            });
+            return p;
+        }
+        HashSet<string> Keys(IList items) => items.Cast<object>().Select(o => (string)Field(o, "key")).ToHashSet();
+        try
+        {
+            register.Invoke(cache, new[] { MakeParcel(1, 1, land, none, 0f) });
+            register.Invoke(cache, new[] { MakeParcel(2, 1, temporary, none, 60f) });
+            register.Invoke(cache, new[] { MakeParcel(3, 1, temporary, 500, 120f) });
+            var rect = new Rect(-10f, -10f, 200f, 80f);
+            var near = Keys((IList)Field(propsIn.Invoke(cache, new object[] { rect, 0f }), "obstacles"));
+            var far = Keys((IList)developed.Invoke(cache, null));
+            Check(near.Contains("parcel:1") && far.Contains("parcel:1"), "normal land parcel must exclude forest");
+            Check(!near.Contains("parcel:2") && !far.Contains("parcel:2"), "vacant temporary parcel must not exclude forest");
+            Check(near.Contains("parcel:3") && far.Contains("parcel:3"), "occupied temporary parcel must exclude forest");
+            // 建物が着工して usage_id が付いたら障害物へ入り、解体で戻ったら再び外れる。
+            register.Invoke(cache, new[] { MakeParcel(2, 2, temporary, 501, 60f) });
+            near = Keys((IList)Field(propsIn.Invoke(cache, new object[] { rect, 0f }), "obstacles"));
+            far = Keys((IList)developed.Invoke(cache, null));
+            Check(near.Contains("parcel:2") && far.Contains("parcel:2"), "temporary parcel did not exclude forest after building construction");
+            register.Invoke(cache, new[] { MakeParcel(2, 3, temporary, none, 60f) });
+            near = Keys((IList)Field(propsIn.Invoke(cache, new object[] { rect, 0f }), "obstacles"));
+            far = Keys((IList)developed.Invoke(cache, null));
+            Check(!near.Contains("parcel:2") && !far.Contains("parcel:2"), "temporary parcel did not restore forest after demolition");
+            results.Add("temporary parcel forest exclusion: vacant kept, occupied excluded (near + overview)");
+        }
+        finally
+        {
+            cacheType.GetMethod("Clear").Invoke(cache, null);
+            UnityEngine.Object.DestroyImmediate(cache.gameObject);
+        }
     }
     static void CheckGeometry()
     {

@@ -15,7 +15,7 @@ The living environment describes how suitable land is for households. A parcel's
 | Nature | How much forest remains nearby, and how many parks with green space there are |
 
 Noise, air pollution, and public safety effects spread beyond individual parcels. Residential and industrial placement, congestion, and density shape local living conditions.
-Forest is lost when land is developed. Nature counts the parts of scattered tree regions that remain undeveloped, plus parks; individually placed trees are not counted ([terrain props](../geometries/M_terrain-props.md)).
+Forest is lost when land is developed. Nature counts the parts of scattered tree regions that remain undeveloped, plus parks; individually placed trees are not counted ([terrain props](../geometries/M_terrain-props.md)). Temporary use parcels are treated as undeveloped until a building stands on them, so the forest remains while they are vacant.
 
 ## 13.3. Sanitation
 
