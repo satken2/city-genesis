@@ -24,6 +24,8 @@
     "undetermined": "Nincs ütemezve",
     "ganttTotal": "Költség / kör (összesen)",
     "ganttPeak": "Csúcs {{value}}",
+    "zoomIn": "Nagyítás",
+    "zoomOut": "Kicsinyítés",
     "unnamed": "#{{id}}",
     "showAll": "Minden megjelenítése újra ({{count}})",
     "showTag": "A projekt megjelenítése a 3D nézetben",

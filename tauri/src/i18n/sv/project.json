@@ -24,6 +24,8 @@
     "undetermined": "Ej planerad",
     "ganttTotal": "Kostnad per omgång (totalt)",
     "ganttPeak": "Topp {{value}}",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
     "unnamed": "#{{id}}",
     "showAll": "Visa allt igen ({{count}})",
     "showTag": "Visa det här projektet i 3D-vyn",

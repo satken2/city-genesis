@@ -24,6 +24,8 @@
     "undetermined": "Не призначено",
     "ganttTotal": "Вартість за хід (усього)",
     "ganttPeak": "Пік {{value}}",
+    "zoomIn": "Збільшити",
+    "zoomOut": "Зменшити",
     "unnamed": "#{{id}}",
     "showAll": "Знову показати все ({{count}})",
     "showTag": "Показати цей проєкт у 3D-виді",

@@ -15,8 +15,10 @@
  *   from the backend, so no cost formula is repeated here.
  * - Turns run left to right in every reading direction (a physical chart; see tauri/AGENTS.md).
  * - Bar heights share one scale fixed from the loaded rows, so stretching a bar visibly lowers it.
+ * - The bottom-right corner provides zoom controls shared across project cards so long works fit on screen and
+ *   their ends remain reachable.
  */
-import { useMemo, useRef, type PointerEvent as ReactPointerEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { TagProjectItem } from "../../utils/constructionTags";
@@ -44,6 +46,9 @@ const MIN_SPAN_DAYS = 3 * 360;
 const MAX_SPAN_DAYS = 30 * 360;
 /** Pointer travel (px) before a press counts as a drag. */
 const DRAG_THRESHOLD_PX = 3;
+/** Available horizontal zoom factors; 1 keeps the default per-turn width. */
+export const GANTT_ZOOM_LEVELS = [0.05, 0.1, 0.25, 0.5, 1, 2] as const;
+export const DEFAULT_GANTT_ZOOM_INDEX = GANTT_ZOOM_LEVELS.indexOf(1);
 
 export type GanttDraft = { key: string; start: number | null; turns: number | null };
 
@@ -100,6 +105,9 @@ type ConstructionGanttProps = {
   simulationDays: number;
   /** Shared horizon across project cards so time axes align vertically. */
   sharedHorizon: number;
+  /** Index into GANTT_ZOOM_LEVELS, shared across project cards so time axes stay aligned. */
+  zoomIndex: number;
+  onZoomIndexChange: (index: number) => void;
   locale: string;
   editable: boolean;
   saving: boolean;
@@ -117,6 +125,8 @@ export function ConstructionGantt({
   currentDate,
   simulationDays,
   sharedHorizon,
+  zoomIndex,
+  onZoomIndexChange,
   locale,
   editable,
   saving,
@@ -131,10 +141,24 @@ export function ConstructionGantt({
   const { t } = useTranslation();
   const dragRef = useRef<DragState | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollLeftRef = useRef(0);
   const timelineRef = useRef<HTMLDivElement>(null);
   const undeterminedRef = useRef<HTMLDivElement>(null);
   const days = Math.max(1, simulationDays);
-  const turnPx = days >= 30 ? 24 : 10;
+  const clampedZoomIndex = Math.min(GANTT_ZOOM_LEVELS.length - 1, Math.max(0, zoomIndex));
+  const zoom = GANTT_ZOOM_LEVELS[clampedZoomIndex];
+  const prevZoomRef = useRef(zoom);
+  const turnPx = (days >= 30 ? 24 : 10) * zoom;
+
+  // Keep the visible turn at the left edge when zooming so a scrolled chart does not jump to a different period.
+  useLayoutEffect(() => {
+    const prev = prevZoomRef.current;
+    prevZoomRef.current = zoom;
+    if (prev === zoom || !scrollRef.current) return;
+    scrollRef.current.scrollLeft = scrollLeftRef.current * (zoom / prev);
+    scrollLeftRef.current = scrollRef.current.scrollLeft;
+  }, [zoom]);
 
   const rows = useMemo<Row[]>(
     () => items.map((item) => ({
@@ -381,7 +405,13 @@ export function ConstructionGantt({
       onPointerUp={() => void endDrag()}
       onPointerCancel={cancelDrag}
     >
-      <div className={`cpg-scroll${saving ? " cpg-scroll--saving" : ""}`}>
+      <div
+        className={`cpg-scroll${saving ? " cpg-scroll--saving" : ""}`}
+        ref={scrollRef}
+        onScroll={() => {
+          if (scrollRef.current) scrollLeftRef.current = scrollRef.current.scrollLeft;
+        }}
+      >
         <div className="cpg-canvas">
           <div className="cpg-head">
             <div className="cpg-left">
@@ -423,7 +453,31 @@ export function ConstructionGantt({
                   />
                 ))}
               </div>
-              <div className="cpg-undetermined" />
+              <div className="cpg-undetermined cpg-zoom">
+                <div className="cpg-zoom-buttons">
+                  <button
+                    type="button"
+                    className="cpg-zoom-btn"
+                    disabled={clampedZoomIndex <= 0}
+                    title={t("constructionProjects.zoomOut")}
+                    aria-label={t("constructionProjects.zoomOut")}
+                    onClick={() => onZoomIndexChange(clampedZoomIndex - 1)}
+                  >
+                    −
+                  </button>
+                  <button
+                    type="button"
+                    className="cpg-zoom-btn"
+                    disabled={clampedZoomIndex >= GANTT_ZOOM_LEVELS.length - 1}
+                    title={t("constructionProjects.zoomIn")}
+                    aria-label={t("constructionProjects.zoomIn")}
+                    onClick={() => onZoomIndexChange(clampedZoomIndex + 1)}
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="cpg-zoom-label">{Math.round(zoom * 100)}%</span>
+              </div>
             </div>
           )}
         </div>

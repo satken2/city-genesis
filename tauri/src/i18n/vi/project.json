@@ -24,6 +24,8 @@
     "undetermined": "Chưa định",
     "ganttTotal": "Chi phí mỗi lượt (tổng)",
     "ganttPeak": "Cao nhất {{value}}",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
     "unnamed": "#{{id}}",
     "showAll": "Hiện lại tất cả ({{count}})",
     "showTag": "Hiện dự án này trong chế độ xem 3D",

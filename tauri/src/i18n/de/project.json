@@ -24,6 +24,8 @@
     "undetermined": "Offen",
     "ganttTotal": "Baukosten / Runde (gesamt)",
     "ganttPeak": "Spitze {{value}}",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
     "unnamed": "#{{id}}",
     "showAll": "Wieder alles anzeigen ({{count}})",
     "showTag": "Dieses Projekt in der 3D-Ansicht anzeigen",

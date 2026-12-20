@@ -24,6 +24,8 @@
     "undetermined": "Ikke fastlagt",
     "ganttTotal": "Omkostning pr. runde (i alt)",
     "ganttPeak": "Top {{value}}",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud",
     "unnamed": "#{{id}}",
     "showAll": "Vis alt igen ({{count}})",
     "showTag": "Vis dette projekt i 3D-visningen",

@@ -24,6 +24,8 @@
     "undetermined": "Sin fecha",
     "ganttTotal": "Coste por turno (total)",
     "ganttPeak": "Máximo {{value}}",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
     "unnamed": "#{{id}}",
     "showAll": "Volver a mostrar todo ({{count}})",
     "showTag": "Mostrar este proyecto en la vista 3D",

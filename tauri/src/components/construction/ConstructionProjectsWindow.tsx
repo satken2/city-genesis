@@ -46,6 +46,7 @@ import { resolveIntlLocale } from "../../utils/locale";
 import { requestConfirm } from "../../utils/confirmDialog";
 import {
   ConstructionGantt,
+  DEFAULT_GANTT_ZOOM_INDEX,
   computeGanttHorizon,
   type GanttDraft,
   type GanttSchedulePatch,
@@ -72,6 +73,7 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
   const [loadFailed, setLoadFailed] = useState(false);
   const [draft, setDraft] = useState<GanttDraft | null>(null);
   const [saving, setSaving] = useState(false);
+  const [zoomIndex, setZoomIndex] = useState(DEFAULT_GANTT_ZOOM_INDEX);
   const visibility = useObjectVisibility(WINDOW_TYPE);
   const playMode = usePlayMode(apiBaseUrl);
 
@@ -252,6 +254,8 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
           currentDate={currentDate}
           simulationDays={simulationDays}
           sharedHorizon={sharedHorizon}
+          zoomIndex={zoomIndex}
+          onZoomIndexChange={setZoomIndex}
           locale={locale}
           editable={editable}
           saving={saving}

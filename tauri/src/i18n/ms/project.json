@@ -24,6 +24,8 @@
     "undetermined": "Tiada jadual",
     "ganttTotal": "Kos setiap giliran (jumlah)",
     "ganttPeak": "Puncak {{value}}",
+    "zoomIn": "Zum masuk",
+    "zoomOut": "Zum keluar",
     "unnamed": "#{{id}}",
     "showAll": "Tunjukkan semua semula ({{count}})",
     "showTag": "Tunjukkan projek ini dalam paparan 3D",

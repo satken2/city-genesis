@@ -24,6 +24,8 @@
     "undetermined": "Neurčeno",
     "ganttTotal": "Náklady za kolo (celkem)",
     "ganttPeak": "Maximum {{value}}",
+    "zoomIn": "Přiblížit",
+    "zoomOut": "Oddálit",
     "unnamed": "#{{id}}",
     "showAll": "Znovu zobrazit vše ({{count}})",
     "showTag": "Zobrazit tento projekt ve 3D zobrazení",

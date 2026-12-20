@@ -24,6 +24,8 @@
     "undetermined": "Неопределено",
     "ganttTotal": "Разходи за ход (общо)",
     "ganttPeak": "Връх {{value}}",
+    "zoomIn": "Увеличи",
+    "zoomOut": "Намали",
     "unnamed": "№{{id}}",
     "showAll": "Покажи всичко отново ({{count}})",
     "showTag": "Покажи този проект в 3D изгледа",

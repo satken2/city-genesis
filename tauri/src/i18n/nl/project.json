@@ -24,6 +24,8 @@
     "undetermined": "Niet gepland",
     "ganttTotal": "Kosten per beurt (totaal)",
     "ganttPeak": "Piek {{value}}",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen",
     "unnamed": "#{{id}}",
     "showAll": "Alles weer tonen ({{count}})",
     "showTag": "Dit project tonen in de 3D-weergave",

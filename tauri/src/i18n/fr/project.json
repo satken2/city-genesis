@@ -24,6 +24,8 @@
     "undetermined": "Non planifié",
     "ganttTotal": "Coût par tour (total)",
     "ganttPeak": "Pic {{value}}",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
     "unnamed": "#{{id}}",
     "showAll": "Tout réafficher ({{count}})",
     "showTag": "Afficher ce projet dans la vue 3D",

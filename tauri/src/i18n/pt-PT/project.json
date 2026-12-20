@@ -24,6 +24,8 @@
     "undetermined": "Sem data",
     "ganttTotal": "Custo por turno (total)",
     "ganttPeak": "Pico {{value}}",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
     "unnamed": "n.º {{id}}",
     "showAll": "Voltar a mostrar tudo ({{count}})",
     "showTag": "Mostrar este projeto na vista 3D",

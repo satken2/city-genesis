@@ -24,6 +24,8 @@
     "undetermined": "ยังไม่กำหนด",
     "ganttTotal": "ค่าก่อสร้างต่อเทิร์น (รวม)",
     "ganttPeak": "สูงสุด {{value}}",
+    "zoomIn": "ขยาย",
+    "zoomOut": "ย่อ",
     "unnamed": "#{{id}}",
     "showAll": "กลับไปแสดงทั้งหมด ({{count}})",
     "showTag": "แสดงโครงการนี้ในมุมมอง 3D",

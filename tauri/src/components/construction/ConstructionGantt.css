@@ -321,13 +321,55 @@
   pointer-events: none;
 }
 
-/* One column per turn; a 1px gap keeps neighbouring turns apart. */
+/* One column per turn; keep a 1px gap when wide enough, and at least 1px wide when zoomed out. */
 .cpg-total {
   position: absolute;
   bottom: 0;
-  width: calc(var(--cpg-turn) - 1px);
+  width: max(1px, calc(var(--cpg-turn) - 1px));
   border-radius: 2px 2px 0 0;
   background: var(--ui-accent);
+}
+
+.cpg-zoom {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cpg-zoom-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.cpg-zoom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cpg-zoom-btn:hover:not(:disabled) {
+  background: var(--ui-key-hover);
+}
+
+.cpg-zoom-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cpg-zoom-label {
+  font-size: 0.89rem;
+  color: var(--ui-text-label);
+  font-variant-numeric: tabular-nums;
 }
 
 /* On narrow windows, unpin the left/right columns so the timeline remains visible when scrolling horizontally. */

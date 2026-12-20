@@ -24,6 +24,8 @@
     "undetermined": "Bez terminu",
     "ganttTotal": "Koszt na turę (łącznie)",
     "ganttPeak": "Szczyt {{value}}",
+    "zoomIn": "Przybliż",
+    "zoomOut": "Oddal",
     "unnamed": "#{{id}}",
     "showAll": "Pokaż znów wszystko ({{count}})",
     "showTag": "Pokaż ten projekt w widoku 3D",

@@ -24,6 +24,8 @@
     "undetermined": "미정",
     "ganttTotal": "1턴당 건설비(합계)",
     "ganttPeak": "최대 {{value}}",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
     "unnamed": "#{{id}}",
     "showAll": "모두 다시 표시 ({{count}})",
     "showTag": "이 프로젝트를 3D 뷰에 표시",

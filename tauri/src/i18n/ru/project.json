@@ -24,6 +24,8 @@
     "undetermined": "Не назначено",
     "ganttTotal": "Стоимость за ход (всего)",
     "ganttPeak": "Пик {{value}}",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить",
     "unnamed": "#{{id}}",
     "showAll": "Снова показать всё ({{count}})",
     "showTag": "Показать этот проект в 3D-виде",

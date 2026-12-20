@@ -24,6 +24,8 @@
     "undetermined": "Unscheduled",
     "ganttTotal": "Cost / turn (total)",
     "ganttPeak": "Peak {{value}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
     "unnamed": "#{{id}}",
     "showAll": "Show everything again ({{count}})",
     "showTag": "Show this project in the 3D view",

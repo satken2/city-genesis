@@ -24,6 +24,8 @@
     "undetermined": "未定",
     "ganttTotal": "1ターンの建設費（合計）",
     "ganttPeak": "最大 {{value}}",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
     "unnamed": "#{{id}}",
     "showAll": "すべて表示に戻す（{{count}}）",
     "showTag": "このプロジェクトを3Dビューに表示する",

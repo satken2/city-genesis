@@ -24,6 +24,8 @@
     "undetermined": "Tanpa jadwal",
     "ganttTotal": "Biaya per giliran (total)",
     "ganttPeak": "Puncak {{value}}",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
     "unnamed": "#{{id}}",
     "showAll": "Kembali tampilkan semua ({{count}})",
     "showTag": "Tampilkan proyek ini di tampilan 3D",

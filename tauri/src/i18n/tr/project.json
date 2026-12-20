@@ -24,6 +24,8 @@
     "undetermined": "Belirsiz",
     "ganttTotal": "Tur başına maliyet (toplam)",
     "ganttPeak": "Zirve {{value}}",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
     "unnamed": "#{{id}}",
     "showAll": "Tümünü yeniden göster ({{count}})",
     "showTag": "Bu projeyi 3D görünümde göster",

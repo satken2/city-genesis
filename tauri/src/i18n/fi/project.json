@@ -24,6 +24,8 @@
     "undetermined": "Ajoittamaton",
     "ganttTotal": "Kustannus / vuoro (yht.)",
     "ganttPeak": "Huippu {{value}}",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
     "unnamed": "#{{id}}",
     "showAll": "Näytä taas kaikki ({{count}})",
     "showTag": "Näytä tämä projekti 3D-näkymässä",

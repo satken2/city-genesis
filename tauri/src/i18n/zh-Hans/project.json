@@ -24,6 +24,8 @@
     "undetermined": "未定",
     "ganttTotal": "每回合费用（合计）",
     "ganttPeak": "最高 {{value}}",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
     "unnamed": "#{{id}}",
     "showAll": "全部恢复显示（{{count}}）",
     "showTag": "在3D视图中显示该项目",

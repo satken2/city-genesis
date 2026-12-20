@@ -24,6 +24,8 @@
     "undetermined": "Neprogramat",
     "ganttTotal": "Cost pe tură (total)",
     "ganttPeak": "Vârf {{value}}",
+    "zoomIn": "Mărește",
+    "zoomOut": "Micșorează",
     "unnamed": "#{{id}}",
     "showAll": "Afișează din nou tot ({{count}})",
     "showTag": "Afișează acest proiect în vizualizarea 3D",
