@@ -14,6 +14,9 @@ float4 _RoadBandSpans[32];
 float4 _RoadDistances;
 float4 _RoadApproaches;
 float _RoadBandCount, _RoadPaintEnabled;
+TEXTURE2D(_RoadGrain); SAMPLER(sampler_RoadGrain);
+float4 _RoadWheelCenters, _RoadWearLimits, _DirtVergeColor;
+float _RoadAsphalt;
 
 struct RoadAttributes
 {
@@ -31,7 +34,7 @@ struct RoadVaryings
     half3 normalWS : TEXCOORD1;
     half4 tangentWS : TEXCOORD2;
     float2 uv : TEXCOORD3;
-    float3 paint : TEXCOORD4;
+    float4 paint : TEXCOORD4;
     UNITY_VERTEX_INPUT_INSTANCE_ID
     UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -48,7 +51,7 @@ RoadVaryings RoadVertex(RoadAttributes input)
     output.normalWS = normal.normalWS;
     output.tangentWS = half4(normal.tangentWS, input.tangentOS.w * GetOddNegativeScale());
     output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
-    output.paint = input.paint.xyz;
+    output.paint = input.paint;
     return output;
 }
 
@@ -132,6 +135,45 @@ half3 SampleRoadTriplanarNormalWS(float3 posWS, half3 normalWS, half3 weights)
     return normalize(wX * weights.x + wY * weights.y + wZ * weights.z);
 }
 
+// 舗装の粒・色むらは交差点と同じワールド座標。車線に沿う摩耗だけをスプライン座標で求める。
+void RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceData surface, inout half3 normalWS)
+{
+    float detail = 1 - smoothstep(65, 190, distanceToCamera);
+    float2 p = position.xz;
+    float3 grit = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, p * .53).rgb - .5;
+    float2 rotated = mul(float2x2(.8,-.6,.6,.8), p);
+    float scatter = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, rotated * .085).b - .5;
+    float patch = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, p * .0093).b - .5;
+    if (st.w > 0 && _RoadDistances.z > 0)
+    {
+        float soil = saturate(st.w * 1.65 + scatter * 1.6 + grit.b * .85);
+        half3 earth = half3(.155,.117,.080) * (1 + scatter * 1.8 + grit.b * 1.65);
+        half3 verge = _DirtVergeColor.rgb * max(.4, 1 + scatter + grit.b * 2.4);
+        surface.albedo = lerp(earth, verge, soil * .93 * _DirtVergeColor.a);
+        surface.smoothness = .095;
+        normalWS = normalize(normalWS + float3(grit.r,0,grit.g) * .9 * detail);
+        return;
+    }
+    if (_RoadAsphalt < .5) return;
+    surface.albedo *= max(.5, 1 + patch * .48 + (scatter * .48 + grit.b * .76) * detail);
+    surface.smoothness = saturate(surface.smoothness + patch * .18 + scatter * .11);
+    if (_RoadDistances.z <= 0 || st.z < .99) return;
+
+    // 路面はへこませず、左右の車輪の通る部分だけ少し暗く滑らかにする。
+    float across = abs(st.y);
+    float drift = patch * .22 + scatter * .045;
+    float4 wheel = abs(abs(across - _RoadWheelCenters + drift) - .74);
+    float d = min(min(wheel.x, wheel.y), min(wheel.z, wheel.w));
+    float wear = 1 - smoothstep(.045, .39, d + grit.b * .075);
+    float approach = min(st.x - _RoadWearLimits.x, _RoadWearLimits.y - st.x);
+    float streak = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, float2(st.y * .63, (st.x + _RoadDistances.y) * .022)).b - .5;
+    wear *= smoothstep(0, 5, approach) * detail * saturate(.82 + patch * 1.3 + scatter + streak * 1.8);
+    float dust = 1 - smoothstep(.02, .36, _RoadDistances.z - across + grit.b * .24 + scatter * .38);
+    surface.albedo *= 1 - wear * .38;
+    surface.albedo = lerp(surface.albedo, half3(.205,.172,.126) * (1 + grit.b * 1.65), dust * .58 * detail);
+    surface.smoothness = saturate(surface.smoothness + wear * .055 - dust * .08 * detail);
+}
+
 half4 RoadFragment(RoadVaryings input) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(input);
@@ -152,6 +194,8 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     half3 normalWS = SampleRoadTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
 
     float distanceToCamera = distance(input.positionWS, GetCameraPositionWS());
+    if (_RoadAsphalt > .5 || input.paint.w > 0)
+        RoadWear(input.positionWS, input.paint, distanceToCamera, surface, normalWS);
     float fade = 1 - smoothstep(400, 540, distanceToCamera);
     float paint = 0;
     if (_RoadPaintEnabled > .5 && input.paint.z > .99)

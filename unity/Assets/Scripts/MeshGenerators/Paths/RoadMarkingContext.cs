@@ -13,6 +13,10 @@ public sealed class RoadMarkingContext : MonoBehaviour
     public float Length { get; private set; }
     public float Phase { get; private set; }
     public Vector4 Approaches { get; private set; }
+    public Vector4 WheelCenters { get; private set; }
+    public Vector4 WearLimits { get; private set; } = new(-Unbounded, Unbounded, 0, 0);
+    public float PavedHalfWidth { get; private set; }
+    private bool groundVerge;
     public Vector4[] Bands { get; private set; }
 
     /// <summary>Rendering intervals indexed like Bands (x=start, y=end spline distance, m). Omit each line outside its interval.</summary>
@@ -43,6 +47,17 @@ public sealed class RoadMarkingContext : MonoBehaviour
         RoadPath.GetPathMasterParams(path, out float width, out float sidewalk, out float side, out _, out int lanes,
             out _, out float center, out _, out _, out _, out _);
         context.Lanes = new RoadLaneLayout(width, sidewalk, side, center, lanes, path.travel_direction);
+        context.PavedHalfWidth = width * .5f - sidewalk;
+        context.groundVerge = sidewalk <= 0 && PathManager.IsGroundedPath(path)
+            && MasterDataStore.Instance.GetPathMaster(path.path_variant)?.body_material == "PATH_ASPHALT";
+        // 駐車や個々の車幅で摩耗帯を動かさず、標準的な乗用車の通過位置を左右対称に渡す。
+        // すれ違う余裕のない細街路では両方向が同じ帯を通る。
+        var centers = Vector4.one * 1000f;
+        int slots = context.Lanes.OneWay ? (context.Lanes.Count + 1) / 2 : context.Lanes.Count;
+        for (int i = 0; i < Mathf.Min(4, slots); i++)
+            centers[i] = context.PavedHalfWidth < 1.8f ? 0f : Mathf.Abs(context.Lanes.VehicleCenter(
+                i, CityInfoStore.TrafficHand, path.path_type, .9f, true, 0f));
+        context.WheelCenters = centers;
         context.LineWidth = Mathf.Max(.1f, side * .3f);
         int count = Mathf.Clamp(Mathf.CeilToInt(spline.CalculateLength()), 2, 32768);
         float distance = 0;
@@ -140,6 +155,8 @@ public sealed class RoadMarkingContext : MonoBehaviour
     {
         // Do not treat tunnel-section rendering endpoints or internal polyline endpoints as intersections.
         if (RoadMarkingRules.IsApproachEndpoint != null && !RoadMarkingRules.IsApproachEndpoint(path, start, start ? points[0] : points[points.Count - 1])) return;
+        // 交差点で走行位置が分散する。停止線の有無にかかわらず接続口で薄め、描画区間の途中では途切れさせない。
+        WearLimits = start ? new Vector4(0, WearLimits.y, 0, 0) : new Vector4(WearLimits.x, Length, 0, 0);
         int node = start ? path.start_node_id : path.end_node_id;
         var turns = RoadMarkingRules.Available(path, node);
         if (turns == RoadMarkingTurns.None || Length < 16f) return;
@@ -209,11 +226,14 @@ public sealed class RoadMarkingContext : MonoBehaviour
     /// Starts from the previous vertex's segment (hint) and skips segments whose bounding sphere lies beyond the current best plus BoundMargin;
     /// ties go to the lower segment index, so the result equals a full scan of the cell in index order.
     /// </summary>
-    private Vector4 Coordinate(Vector3 world, Vector3 normal, ref CellSegments hintCell, ref int hintSlot)
+    private Vector4 Coordinate(Vector3 world, Vector3 normal, ref CellSegments hintCell, ref int hintSlot,
+        out Vector3 outward, out float height)
     {
+        outward = Vector3.zero;
+        height = 0f;
         if (!cells.TryGetValue(Cell(world), out var cell)) return Vector4.zero;
         float[] bounds = cell.Bounds ?? PackBounds(cell);
-        float best = float.PositiveInfinity, reach = float.PositiveInfinity, s = 0f, t = 0f, height = 0f;
+        float best = float.PositiveInfinity, reach = float.PositiveInfinity, s = 0f, t = 0f;
         int bestIndex = -1, bestSlot = -1, count = cell.Indices.Count;
         int first = ReferenceEquals(hintCell, cell) && hintSlot >= 0 && hintSlot < count ? hintSlot : 0;
         for (int n = 0; n < count; n++)
@@ -235,6 +255,12 @@ public sealed class RoadMarkingContext : MonoBehaviour
         }
         hintCell = cell;
         hintSlot = bestSlot;
+        if (groundVerge && bestIndex >= 0 && Mathf.Abs(t) > PavedHalfWidth - .06f && Mathf.Abs(normal.y) < .25f)
+        {
+            Vector3 right = Vector3.Cross(Vector3.up, points[bestIndex + 1] - points[bestIndex]).normalized;
+            Vector3 side = right * Mathf.Sign(t);
+            if (Vector3.Dot(normal, side) > .9f) outward = side;
+        }
         float top = normal.y > .35f && world.y >= height - .08f ? 1f : 0f;
         return new Vector4(s, t, top, 0f);
     }
@@ -256,8 +282,38 @@ public sealed class RoadMarkingContext : MonoBehaviour
         var vertices = mesh.vertices; var normals = mesh.normals; var uv = new List<Vector4>(vertices.Length);
         CellSegments hintCell = null;
         int hintSlot = -1;
-        for (int i = 0; i < vertices.Length; i++) uv.Add(Coordinate(body.transform.TransformPoint(vertices[i]),
-            normals.Length == vertices.Length ? body.transform.TransformDirection(normals[i]) : Vector3.up, ref hintCell, ref hintSlot));
+        bool reshaped = false;
+        var toWorld = body.transform.localToWorldMatrix;
+        var toLocal = body.transform.worldToLocalMatrix;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            var p = toWorld.MultiplyPoint3x4(vertices[i]);
+            var normal = normals.Length == vertices.Length ? toWorld.MultiplyVector(normals[i]) : Vector3.up;
+            var st = Coordinate(p, normal, ref hintCell, ref hintSlot, out var outward, out float top);
+            // 歩道のない舗装の側面を土の路肩に使う。上端は走行面に残し、下端だけ地面へ潜らせる。
+            // UV3.w は路肩の内端から外端への重み。白線とタイヤ跡は上面だけに描く。
+            if (outward != Vector3.zero)
+            {
+                float width = .32f + .23f * Mathf.PerlinNoise(p.x * .72f, p.z * .72f);
+                Vector3 end = p + outward * width;
+                end.y = Utils.GetGroundHeight(end) - .035f;
+                if (Mathf.Abs(top - end.y) < .5f)
+                {
+                    bool lower = p.y < top - .08f;
+                    if (lower) vertices[i] = toLocal.MultiplyPoint3x4(end);
+                    normals[i] = toLocal.MultiplyVector(Vector3.up * width + outward * (top - end.y)).normalized;
+                    st.w = lower ? 1f : .01f;
+                    reshaped = true;
+                }
+            }
+            uv.Add(st);
+        }
+        if (reshaped)
+        {
+            mesh.vertices = vertices;
+            mesh.normals = normals;
+            mesh.RecalculateBounds();
+        }
         mesh.SetUVs(3, uv);
         var surface = body.GetComponent<RoadMarkingSurface>();
         if (surface == null) surface = body.AddComponent<RoadMarkingSurface>();

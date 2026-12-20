@@ -56,7 +56,11 @@ public sealed class RoadMarkingSurface : MonoBehaviour
     {
         if (source == null) return null;
         if (shader == null) shader = Resources.Load<Shader>("Shaders/RoadSurface");
-        return shader == null ? null : new Material(source) { shader = shader, name = source.name + " (road surface)" };
+        if (shader == null) return null;
+        var surface = new Material(source) { shader = shader, name = source.name + " (road surface)" };
+        surface.SetFloat("_RoadAsphalt", source.name == "PATH_ASPHALT" ? 1f : 0f);
+        surface.SetTexture("_RoadGrain", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
+        return surface;
     }
 
     public void EnsureTable()
@@ -119,7 +123,9 @@ public sealed class RoadMarkingSurface : MonoBehaviour
         {
             properties.SetVectorArray("_RoadBands", Context.Bands);
             properties.SetVectorArray("_RoadBandSpans", Context.BandSpans);
-            properties.SetVector("_RoadDistances", new Vector4(Context.Length, Context.Phase, 0, 0));
+            properties.SetVector("_RoadDistances", new Vector4(Context.Length, Context.Phase, Context.PavedHalfWidth, 0));
+            properties.SetVector("_RoadWheelCenters", Context.WheelCenters);
+            properties.SetVector("_RoadWearLimits", Context.WearLimits);
             properties.SetVector("_RoadApproaches", Context.Approaches);
         }
         properties.SetTexture("_RoadPageTable", table != null ? table : Texture2D.blackTexture);

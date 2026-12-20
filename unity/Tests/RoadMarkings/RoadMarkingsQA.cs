@@ -100,7 +100,7 @@ public static class RoadMarkingsQA
             // In Editor verification, the game's frameCount does not advance, so update the budget as a separate update frame.
             var atlas = Type("RoadMarkingAtlas").GetField("instance",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
             atlas.GetType().GetField("frame",BindingFlags.NonPublic|BindingFlags.Instance).SetValue(atlas,-1);
-            Call("RoadMarkingAtlas","Refresh",camera);
+            Call("RoadMarkingAtlas","Refresh",camera,false);
             if (++step < 12) return;
             if (step == 12)
             {
@@ -274,6 +274,7 @@ public static class RoadMarkingsQA
         path.GetType().GetField("end_point").SetValue(path,new List<object>{0f,0f,70f});
         var generator=Activator.CreateInstance(Type("RoadPath"));
         var setback=Activator.CreateInstance(Type("SidewalkSetback"));
+        CheckPavement(dictionary, models, generator, setback);
         var result=Method(generator,"Generate",path,new List<Vector3>{new Vector3(0,0,-70),new Vector3(0,8,0),new Vector3(0,0,70)},setback,setback);
         var road=(GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
         roads.Add(road);
@@ -281,6 +282,66 @@ public static class RoadMarkingsQA
         Require(road.GetComponentsInChildren(Type("RoadMarkingSurface")).Length>0,"Road surface hook");
         camera.transform.position=new Vector3(0,120,0);camera.orthographicSize=80;
         report.Add("PASS: real road generator with FBX body, slope, no line objects");
+    }
+
+    static void CheckPavement(IDictionary masters, IDictionary models, object generator, object setback)
+    {
+        var master = Activator.CreateInstance(Type("PathMasterItem"));
+        var path = Activator.CreateInstance(Type("GeneratedModels.PathSummary"));
+        void Set(object target, string key, object value) => target.GetType().GetField(key).SetValue(target, value);
+        Set(master, "width", 6f); Set(master, "side_width", .5f); Set(master, "sidewalk_width", 0f); Set(master, "lanes", 1);
+        Set(master, "follow_terrain", true); Set(master, "body_material", "PATH_ASPHALT");
+        masters.Add(212, master);
+        models.Add("Models/Paths/p212/body", models["Models/Paths/p101/body"]);
+        Set(path,"path_id",20); Set(path,"path_variant",212); Set(path,"path_type",1); Set(path,"width",6f);
+        Set(path,"follow_terrain",1); Set(path,"start_point",new List<object>{0f,0f,-25f});
+        Set(path,"end_point",new List<object>{0f,0f,25f});
+        // 17cm掘った路床の上のスプライン。検証用の地表は高さ0m。
+        var points = new List<Vector3>{new(0,-.07f,-25),new(0,-.07f,0),new(0,-.07f,25)};
+        var result = Method(generator,"Generate",path,points,setback,setback);
+        var road = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
+        var body = road.GetComponentInChildren(Type("RoadMarkingSurface"));
+        var mesh = body.GetComponent<MeshFilter>().sharedMesh;
+        var uv = new List<Vector4>(); mesh.GetUVs(3,uv);
+        var vertices = mesh.vertices.Select(body.transform.TransformPoint).ToArray();
+        var edge = vertices.Where((v,i)=>uv[i].w > .99f).ToArray();
+        Require(edge.Length > 0 && edge.All(p => p.y < 0 && Mathf.Abs(p.x) > 3), $"Shoulder buried outside pavement ({edge.Length}, {mesh.bounds})");
+        Require(vertices.Where((v,i)=>uv[i].z > .99f).All(p=>Mathf.Abs(p.y-.03f)<.003f), "Top stays at 3cm");
+        var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
+        ground.transform.localScale = Vector3.one * 6;
+        var grass = new Color(.31f,.42f,.16f);
+        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        mat.SetTexture("_BaseMap",Resources.Load<Texture2D>("Textures/site-grass-albedo"));
+        mat.SetTextureScale("_BaseMap",Vector2.one * 15); mat.SetFloat("_Smoothness",.06f);
+        ground.GetComponent<Renderer>().sharedMaterial = mat;
+        Shader.SetGlobalVector("_DirtVergeColor",grass.linear);
+        camera.transform.position = new Vector3(0,12,0); camera.orthographicSize = 4;
+        var top = Capture("pavement.png");
+        double Brightness(float x) => top.Where((p,i) => Mathf.Abs(Mathf.Abs(i%768-384)/96f-x)<.075f).Average(p=>(double)p.g);
+        var props = new MaterialPropertyBlock();
+        var renderer = body.GetComponent<Renderer>(); renderer.GetPropertyBlock(props);
+        var centers = props.GetVector("_RoadWheelCenters");
+        double track = Brightness(centers.x-.74f), gap = Brightness(centers.x);
+        props.SetVector("_RoadWheelCenters",Vector4.one*1000); renderer.SetPropertyBlock(props);
+        var unworn = Capture("pavement-unworn.png");
+        props.SetVector("_RoadWheelCenters",centers); renderer.SetPropertyBlock(props);
+        camera.transform.position = new Vector3(5,2,-3); camera.transform.LookAt(new Vector3(2.4f,0,0));
+        camera.orthographicSize = 1.6f; Capture("pavement-edge.png");
+        Require(centers.x > 0 && track < gap-1 && !top.SequenceEqual(unworn),
+            $"Wheel wear should be darker than lane interior ({track:F1}, {gap:F1}, {centers}, {props.GetVector("_RoadDistances")})");
+        road.SetActive(false);
+        var bend = Enumerable.Range(-24,49).Select(i =>
+            new Vector3(24 * (1 - Mathf.Cos(i/24f)), -.07f, 24 * Mathf.Sin(i/24f))).ToList();
+        Set(path, "curved", true);
+        Set(path, "start_point", new List<object>{bend[0].x,0f,bend[0].z});
+        Set(path, "end_point", new List<object>{bend[^1].x,0f,bend[^1].z});
+        result = Method(generator,"Generate",path,bend,setback,setback);
+        road = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
+        camera.transform.position = new Vector3(-4,6,-9); camera.transform.LookAt(new Vector3(.2f,0,1));
+        camera.orthographicSize = 5.4f; Capture("pavement-bend.png");
+        camera.transform.rotation = Quaternion.Euler(90,0,0);
+        road.SetActive(false); ground.SetActive(false);
+        report.Add($"PASS: 3cm exposure, grounded verges, wheel tracks {track:F1} vs {gap:F1}");
     }
 
     static void CheckJunction()
@@ -347,9 +408,9 @@ public static class RoadMarkingsQA
         camera.orthographicSize=12;camera.transform.position=new Vector3(0,50,0);
         var atlas=Type("RoadMarkingAtlas").GetField("instance",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
         var frame=atlas.GetType().GetField("frame",BindingFlags.NonPublic|BindingFlags.Instance);
-        for(int i=0;i<70;i++) { frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera); }
+        for(int i=0;i<70;i++) { frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera,false); }
         int bakes=(int)Property("RoadMarkingAtlas","BakedPages");
-        for(int i=0;i<5;i++) { frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera); }
+        for(int i=0;i<5;i++) { frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera,false); }
         Require((int)Property("RoadMarkingAtlas","BakedPages")==bakes,"No continuous rebaking under high-tier overflow");
         foreach(var s in active) Require(((IList)s.GetType().GetField("Tiles").GetValue(s)).Count>0,"Visible mask tiles");
         long memory=(long)Property("RoadMarkingAtlas","ReservedBytes")+(long)Property("RoadMarkingAtlas","TableBytes");
@@ -373,7 +434,7 @@ public static class RoadMarkingsQA
             Method(plan,"Strip",new Vector2(3+i*.013f,2),new Vector2(21,20),.3f);
             CreateSurface("Replacement"+i,plan,Vector3.zero);
         }
-        for(int i=0;i<40;i++){frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera);}
+        for(int i=0;i<40;i++){frame.SetValue(atlas,-1);Call("RoadMarkingAtlas","Refresh",camera,false);}
         Require((int)Property("RoadMarkingAtlas","Evictions")>evictions,"Unseen live pages can be evicted");
         Require(oldHighTiles.All(t=>t.GetType().GetField("Page").GetValue(t)==null),"Eviction clears live references before slot reuse");
         report.Add("PASS: live offscreen eviction invalidates old page references");

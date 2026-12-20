@@ -11,7 +11,7 @@ Copy-Item -LiteralPath "$PSScriptRoot/RoadMarkingsQA.cs" -Destination "$qaRoot/A
 foreach ($name in @('RoadSurface.shader','RoadMarkingBake.shader','DepthOffsetLit.shader','PathTriplanarLit.shader')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Shaders/$name", "$unityRoot/Assets/Resources/Shaders/$name.meta" -Destination "$qaRoot/Assets/Resources/Shaders" -Force
 }
-foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-concrete-albedo.png','path-concrete-normal.png')) {
+foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-concrete-albedo.png','path-concrete-normal.png','path-dirt-detail.png','site-grass-albedo.png')) {
     if (Test-Path -LiteralPath "$unityRoot/Assets/Resources/Textures/$name") {
         Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Textures/$name", "$unityRoot/Assets/Resources/Textures/$name.meta" -Destination "$qaRoot/Assets/Resources/Textures" -Force
     }
@@ -19,7 +19,7 @@ foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-co
 foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/$name.mat", "$unityRoot/Assets/Resources/$name.mat.meta" -Destination "$qaRoot/Assets/Resources" -Force
 }
-Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/RoadSurface.hlsl" -Destination "$qaRoot/Assets/Shaders" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/RoadSurface.hlsl","$unityRoot/Assets/Shaders/RendererFade.hlsl" -Destination "$qaRoot/Assets/Shaders" -Force
 foreach ($name in @('PC_RPAsset.asset','PC_Renderer.asset','DefaultVolumeProfile.asset','UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }

@@ -22,6 +22,8 @@ Shader "Custom/RoadSurface"
         [HideInInspector] _SlopeOffset("Slope Offset", Float) = 0
         _RoadPageTable("Marking Page Table", 2D) = "black" {}
         _RoadPaintEnabled("Paint Enabled", Float) = 0
+        [HideInInspector] _RoadAsphalt("Asphalt", Float) = 0
+        [HideInInspector] _RoadGrain("Grain", 2D) = "gray" {}
     }
     SubShader
     {

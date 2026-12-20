@@ -19,6 +19,10 @@ For paths shown in the city, copies of the same part split between left and righ
 
 Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
 
+For asphalt roads that follow the terrain, the core grades the roadbed 17 cm below the shoulder. The road surface sits 20 cm above the roadbed, leaving a 3 cm step on level ground. On sections without sidewalks, Unity extends the sides of the pavement outward to form earthen shoulders. The outer edges dip into the terrain and blend with the ground color. The driving surface keeps its designed width and height.
+
+Asphalt grain and color variations use world coordinates so the pattern continues across intersections. In each lane, the shader follows the spline to draw slightly darker, smoother strips where a car's left and right tires would run. This wear pattern comes from the lane layout. It leaves the surface geometry unchanged and uses no vehicle history.
+
 ## Cross-sections and height
 
 Path `width`, copied from the variant when the core creates the path, is total road width. Sidewalks lie inside its edges, walls and guardrails outside, and medians at the center. Master fields such as `sidewalk_width`, `wall_width`, and `center_width` size the parts. Height has two layers: the spline floats slightly above terrain, and parts sit at fixed offsets from it. `RoadPartHeights` centralizes these values for intersections, vehicles, and pedestrians too. Models are authored with this placement position as their origin, and rendering uses vertex heights relative to that origin directly. Road surfaces and track beds place their top at the origin; structures rising above ground, such as water conduits, place their geometry above it.
