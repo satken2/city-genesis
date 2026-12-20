@@ -553,24 +553,6 @@
     "startError": "Jocul nu a putut porni. Încearcă din nou.",
     "todaysTips": "Sfatul zilei",
     "gotIt": "Închide",
-    "training": {
-      "label": "Instruire obligatorie",
-      "prev": "Înapoi",
-      "pages": {
-        "turnBased": {
-          "title": "Acest joc este pe ture",
-          "description": "Plasarea drumurilor și clădirilor nu schimbă orașul imediat. Lucrările și economia avansează dintr-odată când se execută o tură. Turele încep automat, dar poți opri timpul oricând pentru a planifica în liniște sau poți începe imediat tura următoare."
-        },
-        "permanent": {
-          "title": "Clădirile și drumurile construite nu pot fi șterse",
-          "description": "Buldozerul șterge doar planurile a căror construcție nu a început. Ca să elimini o clădire sau un drum după începerea lucrărilor, dă comanda „Dărâmă”: demolarea costă bani și timp, la fel ca construcția. Verifică bine amplasarea și forma înainte de începerea lucrărilor."
-        },
-        "moneyConserved": {
-          "title": "Banii nu se creează și nu dispar",
-          "description": "Costurile lucrărilor și salariile plătite de oraș nu dispar: devin venituri ale firmelor și cetățenilor și circulă prin oraș. Și impozitele se încasează din aceste venituri. Banii orașului cresc când acesta câștigă din exterior prin exporturi sau turism și ies când importă."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Banii circulă",

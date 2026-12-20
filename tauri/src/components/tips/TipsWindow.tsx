@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type AnimationEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type AnimationEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { getInitialLoadingReady, startGameFromTips } from "../../utils/ipc";
 import { iconUrl } from "../hud/hudCommon";
@@ -138,137 +138,15 @@ function pickTip(currentIndex: number | null): ShownTip {
   return { index, introPos: null };
 }
 
-/** 初回のロードで Tips の代わりに見せる必須研修のページ。よくある都市開発ゲームに慣れた人が戸惑う前提を先に伝える。 */
-const TRAINING_PAGES = ["turnBased", "permanent", "moneyConserved"] as const;
-/** 必須研修からゲームを開始したかを保存する localStorage のキー。 */
-const TRAINING_DONE_KEY = "tips_training_done";
-
-type FooterEnd = (canStart: boolean) => ReactNode;
-
 export function TipsWindow() {
-  const { t } = useTranslation();
-  const [training] = useState(() => localStorage.getItem(TRAINING_DONE_KEY) === null);
-  const [ready, setReady] = useState(false);
-  const [starting, setStarting] = useState(false);
-  const [error, setError] = useState(false);
-  const startButtonRef = useRef<HTMLButtonElement>(null);
-
-  // Keep checking whether rendering is ready so the Start button appears.
-  useEffect(() => {
-    let disposed = false;
-    let timer: ReturnType<typeof setTimeout>;
-    const refresh = async () => {
-      try {
-        const value = await getInitialLoadingReady();
-        if (!disposed) setReady(value);
-      } catch (e) {
-        console.error("Failed to read loading state:", e);
-      } finally {
-        if (!disposed) timer = setTimeout(refresh, 300);
-      }
-    };
-    void refresh();
-    return () => { disposed = true; clearTimeout(timer); };
-  }, []);
-
-  const handleStart = async () => {
-    if (!ready || starting) return;
-    setStarting(true);
-    setError(false);
-    localStorage.setItem(TRAINING_DONE_KEY, "1");
-    try {
-      await startGameFromTips();
-    } catch (e) {
-      console.error("Failed to start game:", e);
-      setError(true);
-      setStarting(false);
-    }
-  };
-
-  // Start on Enter or Space once ready, capturing so a previously focused reload button does not fire instead.
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.key !== "Enter" && event.key !== " ") || event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
-      const button = startButtonRef.current;
-      if (!button || button.closest("[inert]")) return;
-      event.preventDefault();
-      if (!event.repeat) button.click();
-    };
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, []);
-
-  /** 読み込み中はどのページでも Now Loading を出し、読み込み後は開始できるページだけ開始ボタンを出す。 */
-  const footerEnd: FooterEnd = (canStart) => (
-    <div className="tips-footer-right">
-      {error && <span role="alert">{t("tips.startError")}</span>}
-      {!ready ? (
-        <span className="tips-loading" role="status" aria-live="polite">
-          <span className="tips-loading-spinner" aria-hidden="true" />
-          <span className="tips-loading-text">{t("tips.nowLoading")}</span>
-        </span>
-      ) : canStart && (
-        <button ref={startButtonRef} className="tips-btn tips-btn--primary" onClick={handleStart} disabled={starting} type="button">
-          {t("tips.startGame")}
-        </button>
-      )}
-    </div>
-  );
-
-  return (
-    <div className="tips-window" data-tauri-drag-region>
-      <div className="tips-header" data-tauri-drag-region>
-        <span className="tips-fixed-label" data-tauri-drag-region>
-          {t(training ? "tips.training.label" : "tips.todaysTips")}
-        </span>
-      </div>
-      {training ? <TrainingPages footerEnd={footerEnd} /> : <TipsCarousel footerEnd={footerEnd} />}
-    </div>
-  );
-}
-
-/** 必須研修。プレイヤーが自分でページをめくり、最後のページでだけゲームを開始できる。 */
-function TrainingPages({ footerEnd }: { footerEnd: FooterEnd }) {
-  const { t } = useTranslation();
-  const [page, setPage] = useState(0);
-  const lastPage = TRAINING_PAGES.length - 1;
-  const pageId = TRAINING_PAGES[page];
-
-  return (
-    <>
-      <div className="tips-content" data-tauri-drag-region>
-        <div className="tips-text-container" data-tauri-drag-region>
-          <h2 className="tips-title" data-tauri-drag-region>
-            {t(`tips.training.pages.${pageId}.title`)}
-          </h2>
-          <p className="tips-description" data-tauri-drag-region>
-            {t(`tips.training.pages.${pageId}.description`)}
-          </p>
-        </div>
-      </div>
-
-      <div className="tips-footer">
-        <div className="tips-pager">
-          <button type="button" className="tips-btn tips-btn--secondary" onClick={() => setPage(page - 1)} disabled={page === 0}>
-            {t("tips.training.prev")}
-          </button>
-          <span className="tips-page-count">{page + 1} / {TRAINING_PAGES.length}</span>
-          <button type="button" className="tips-btn tips-btn--secondary" onClick={() => setPage(page + 1)} disabled={page === lastPage}>
-            {t("common.next")}
-          </button>
-        </div>
-        {footerEnd(page === lastPage)}
-      </div>
-    </>
-  );
-}
-
-/** 2回目以降のロードで見せる Tips。一定時間ごとに次の Tips へ切り替わる。 */
-function TipsCarousel({ footerEnd }: { footerEnd: FooterEnd }) {
   const { t } = useTranslation();
   const [shown, setShown] = useState(() => pickTip(null));
   const [fadePhase, setFadePhase] = useState<"visible" | "out" | "loading" | "in">("visible");
+  const [ready, setReady] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState(false);
   const [autoSwitchResetKey, setAutoSwitchResetKey] = useState(0);
+  const startButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleReload = useCallback(() => {
     if (TIPS_LIST.length <= 1 || document.hidden) return;
@@ -306,10 +184,60 @@ function TipsCarousel({ footerEnd }: { footerEnd: FooterEnd }) {
     setFadePhase((phase) => phase === "loading" ? "in" : phase);
   };
 
+  // Keep checking whether rendering is ready so the Start button appears.
+  useEffect(() => {
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = async () => {
+      try {
+        const value = await getInitialLoadingReady();
+        if (!disposed) setReady(value);
+      } catch (e) {
+        console.error("Failed to read loading state:", e);
+      } finally {
+        if (!disposed) timer = setTimeout(refresh, 300);
+      }
+    };
+    void refresh();
+    return () => { disposed = true; clearTimeout(timer); };
+  }, []);
+
+  const handleStart = async () => {
+    if (!ready || starting) return;
+    setStarting(true);
+    setError(false);
+    try {
+      await startGameFromTips();
+    } catch (e) {
+      console.error("Failed to start game:", e);
+      setError(true);
+      setStarting(false);
+    }
+  };
+
+  // Start on Enter or Space once ready, capturing so a previously focused reload button does not fire instead.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.key !== "Enter" && event.key !== " ") || event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+      const button = startButtonRef.current;
+      if (!button || button.closest("[inert]")) return;
+      event.preventDefault();
+      if (!event.repeat) button.click();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, []);
+
   const currentTip = TIPS_LIST[shown.index];
 
   return (
-    <>
+    <div className="tips-window" data-tauri-drag-region>
+      <div className="tips-header" data-tauri-drag-region>
+        <span className="tips-fixed-label" data-tauri-drag-region>
+          {t("tips.todaysTips")}
+        </span>
+      </div>
+
       <div
         className={`tips-content tips-content--${fadePhase}`}
         onAnimationEnd={handleFadeEnd}
@@ -347,8 +275,20 @@ function TipsCarousel({ footerEnd }: { footerEnd: FooterEnd }) {
             <img src={iconUrl("tray_reload.png")} alt="Reload" className="tips-reload-icon" draggable={false} />
           </button>
         )}
-        {footerEnd(true)}
+        <div className="tips-footer-right">
+          {error && <span role="alert">{t("tips.startError")}</span>}
+          {ready ? (
+            <button ref={startButtonRef} className="tips-btn tips-btn--primary" onClick={handleStart} disabled={starting} type="button">
+              {t("tips.startGame")}
+            </button>
+          ) : (
+            <span className="tips-loading" role="status" aria-live="polite">
+              <span className="tips-loading-spinner" aria-hidden="true" />
+              <span className="tips-loading-text">{t("tips.nowLoading")}</span>
+            </span>
+          )}
+        </div>
       </div>
-    </>
+    </div>
   );
 }

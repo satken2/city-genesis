@@ -553,24 +553,6 @@
     "startError": "Tidak dapat memulai. Silakan coba lagi.",
     "todaysTips": "Today's Tips",
     "gotIt": "Tutup",
-    "training": {
-      "label": "Pelatihan Wajib",
-      "prev": "Sebelumnya",
-      "pages": {
-        "turnBased": {
-          "title": "Game ini berbasis giliran",
-          "description": "Menempatkan jalan dan bangunan tidak langsung mengubah kota. Pembangunan dan ekonomi bergerak maju sekaligus saat satu giliran dijalankan. Giliran dimulai secara otomatis, tetapi Anda bisa menghentikan waktu kapan saja untuk merencanakan dengan tenang, atau langsung memulai giliran berikutnya."
-        },
-        "permanent": {
-          "title": "Bangunan dan jalan yang sudah dibangun tidak bisa dihapus",
-          "description": "Buldoser hanya menghapus rencana yang pembangunannya belum dimulai. Untuk menyingkirkan bangunan atau jalan yang pembangunannya sudah dimulai, perintahkan “Bongkar”: pembongkaran memakan biaya dan waktu, sama seperti membangun. Periksa lokasi dan bentuknya baik-baik sebelum pembangunan dimulai."
-        },
-        "moneyConserved": {
-          "title": "Uang tidak tercipta dan tidak lenyap",
-          "description": "Biaya pembangunan dan gaji yang dibayar kota tidak lenyap: semuanya menjadi pendapatan perusahaan dan warga lalu beredar di kota. Pajak juga dipungut dari pendapatan itu. Uang kota bertambah saat kota menghasilkan uang dari luar lewat ekspor atau pariwisata, dan mengalir keluar saat kota mengimpor."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Uang itu berputar",

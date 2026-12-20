@@ -553,24 +553,6 @@
     "startError": "Unable to start. Please try again.",
     "todaysTips": "Today's Tips",
     "gotIt": "Close",
-    "training": {
-      "label": "Mandatory Training",
-      "prev": "Back",
-      "pages": {
-        "turnBased": {
-          "title": "This Game Is Turn-Based",
-          "description": "Placing roads and buildings doesn't change the city right away. Construction and the economy move forward all at once when a turn runs. Turns start automatically, but you can stop time whenever you like to plan carefully, or start the next turn right away."
-        },
-        "permanent": {
-          "title": "Buildings and Roads Can't Be Erased",
-          "description": "The bulldozer only removes plans that haven't started construction. To remove a building or road after construction starts, order “Bulldoze”: demolition costs money and takes time, just like building. Check the location and shape carefully before construction starts."
-        },
-        "moneyConserved": {
-          "title": "Money Is Never Created or Destroyed",
-          "description": "Construction costs and wages paid by the city don't vanish. They become income for businesses and citizens and circulate through the city, and taxes are collected from that income. The city's money grows when it earns from outside through exports or tourism, and flows out when it imports."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Money Makes the City Go Round",

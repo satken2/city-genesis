@@ -553,24 +553,6 @@
     "startError": "Tidak dapat dimulakan. Sila cuba lagi.",
     "todaysTips": "Tip hari ini",
     "gotIt": "Tutup",
-    "training": {
-      "label": "Latihan Wajib",
-      "prev": "Kembali",
-      "pages": {
-        "turnBased": {
-          "title": "Permainan ini berasaskan giliran",
-          "description": "Meletakkan jalan dan bangunan tidak mengubah bandar serta-merta. Pembinaan dan ekonomi bergerak serentak apabila satu giliran dijalankan. Giliran bermula secara automatik, tetapi anda boleh menghentikan masa bila-bila sahaja untuk merancang dengan tenang, atau terus memulakan giliran seterusnya."
-        },
-        "permanent": {
-          "title": "Bangunan dan jalan yang telah dibina tidak boleh dipadam",
-          "description": "Jentolak hanya memadam rancangan yang pembinaannya belum bermula. Untuk membuang bangunan atau jalan selepas pembinaan bermula, arahkan “Robohkan”: perobohan memerlukan kos dan masa, sama seperti membina. Semak lokasi dan bentuknya dengan teliti sebelum pembinaan bermula."
-        },
-        "moneyConserved": {
-          "title": "Wang tidak tercipta dan tidak lenyap",
-          "description": "Kos pembinaan dan gaji yang dibayar oleh bandar tidak lenyap, sebaliknya menjadi pendapatan syarikat dan warga kota lalu beredar di dalam bandar. Cukai juga dikutip daripada pendapatan itu. Wang bandar bertambah apabila bandar memperoleh pendapatan dari luar melalui eksport atau pelancongan, dan mengalir keluar apabila bandar mengimport."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Wang yang berputar",

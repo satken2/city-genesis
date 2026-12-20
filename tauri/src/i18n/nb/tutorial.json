@@ -553,24 +553,6 @@
     "startError": "Kunne ikke starte. Prøv igjen.",
     "todaysTips": "Dagens tips",
     "gotIt": "Lukk",
-    "training": {
-      "label": "Obligatorisk opplæring",
-      "prev": "Forrige",
-      "pages": {
-        "turnBased": {
-          "title": "Dette spillet er turbasert",
-          "description": "Å plassere veier og bygninger endrer ikke byen med en gang. Bygging og økonomi går fremover samlet når en runde kjøres. Rundene starter automatisk, men du kan når som helst stoppe tiden for å planlegge i ro og mak, eller starte neste runde med en gang."
-        },
-        "permanent": {
-          "title": "Bygde bygninger og veier kan ikke slettes",
-          "description": "Bulldoseren fjerner bare planer der byggingen ikke har startet. For å fjerne en bygning eller vei etter byggestart gir du ordren «Riv»: rivingen koster penger og tid, akkurat som byggingen. Sjekk plassering og form nøye før byggestart."
-        },
-        "moneyConserved": {
-          "title": "Penger verken oppstår eller forsvinner",
-          "description": "Byggekostnader og lønninger som byen betaler, forsvinner ikke: de blir inntekt for bedrifter og innbyggere og sirkulerer i byen. Skattene kreves også inn fra den inntekten. Byens penger øker når den tjener fra utsiden gjennom eksport eller turisme, og strømmer ut når den importerer."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Pengene går rundt",

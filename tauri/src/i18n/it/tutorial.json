@@ -553,24 +553,6 @@
     "startError": "Impossibile iniziare. Riprova.",
     "todaysTips": "Today's Tips",
     "gotIt": "Chiudi",
-    "training": {
-      "label": "Formazione obbligatoria",
-      "prev": "Indietro",
-      "pages": {
-        "turnBased": {
-          "title": "Questo gioco è a turni",
-          "description": "Piazzare strade ed edifici non cambia subito la città. I cantieri e l'economia avanzano tutti insieme quando viene eseguito un turno. I turni partono da soli, ma puoi fermare il tempo quando vuoi per pianificare con calma, oppure avviare subito il turno successivo."
-        },
-        "permanent": {
-          "title": "Edifici e strade costruiti non si possono cancellare",
-          "description": "Il bulldozer rimuove solo i progetti il cui cantiere non è ancora iniziato. Per eliminare un edificio o una strada dopo l'avvio dei lavori, ordina “Demolisci”: la demolizione costa denaro e tempo, proprio come costruire. Controlla bene posizione e forma prima di avviare la costruzione."
-        },
-        "moneyConserved": {
-          "title": "Il denaro non si crea né si distrugge",
-          "description": "I costi dei cantieri e gli stipendi pagati dalla città non svaniscono: diventano reddito di imprese e cittadini e circolano in città. Anche le tasse vengono riscosse da quel reddito. Il denaro della città aumenta quando guadagna dall'esterno con esportazioni o turismo, ed esce quando importa."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Il denaro circola",

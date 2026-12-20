@@ -553,24 +553,6 @@
     "startError": "Impossible de démarrer. Veuillez réessayer.",
     "todaysTips": "Astuce du jour",
     "gotIt": "Fermer",
-    "training": {
-      "label": "Formation obligatoire",
-      "prev": "Précédent",
-      "pages": {
-        "turnBased": {
-          "title": "Ce jeu se joue au tour par tour",
-          "description": "Placer des routes et des bâtiments ne change pas la ville tout de suite. Les chantiers et l'économie avancent d'un coup lorsqu'un tour s'exécute. Les tours démarrent automatiquement, mais vous pouvez arrêter le temps à tout moment pour planifier tranquillement, ou lancer le tour suivant sans attendre."
-        },
-        "permanent": {
-          "title": "Les bâtiments et routes construits ne s'effacent pas",
-          "description": "Le bulldozer ne supprime que les projets dont le chantier n'a pas commencé. Pour retirer un bâtiment ou une route dont le chantier est lancé, ordonnez « Démolir » : la démolition coûte de l'argent et du temps, comme la construction. Vérifiez bien l'emplacement et la forme avant de lancer le chantier."
-        },
-        "moneyConserved": {
-          "title": "L'argent ne se crée ni ne se détruit",
-          "description": "Les coûts des chantiers et les salaires payés par la ville ne disparaissent pas : ils deviennent les revenus des entreprises et des citoyens et circulent dans la ville. Les impôts sont prélevés sur ces revenus. L'argent de la ville augmente quand elle gagne de l'extérieur grâce aux exportations ou au tourisme, et sort quand elle importe."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Faites tourner !",

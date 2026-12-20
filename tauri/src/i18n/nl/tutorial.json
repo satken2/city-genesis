@@ -553,24 +553,6 @@
     "startError": "Starten is mislukt. Probeer het opnieuw.",
     "todaysTips": "Tip van de dag",
     "gotIt": "Sluiten",
-    "training": {
-      "label": "Verplichte training",
-      "prev": "Vorige",
-      "pages": {
-        "turnBased": {
-          "title": "Dit spel werkt met beurten",
-          "description": "Wegen en gebouwen plaatsen verandert de stad niet meteen. Bouw en economie gaan in één keer vooruit wanneer een beurt wordt uitgevoerd. Beurten starten automatisch, maar je kunt de tijd altijd stilzetten om rustig te plannen, of meteen de volgende beurt starten."
-        },
-        "permanent": {
-          "title": "Gebouwde gebouwen en wegen kun je niet wissen",
-          "description": "De bulldozer verwijdert alleen plannen waarvan de bouw nog niet is begonnen. Wil je een gebouw of weg weghalen nadat de bouw is gestart, geef dan de opdracht “Slopen”: slopen kost net als bouwen geld en tijd. Controleer de plek en vorm daarom goed voordat de bouw start."
-        },
-        "moneyConserved": {
-          "title": "Geld ontstaat niet en verdwijnt niet",
-          "description": "Bouwkosten en lonen die de stad betaalt, verdwijnen niet: ze worden inkomen van bedrijven en burgers en blijven door de stad circuleren. Ook belastingen worden uit dat inkomen geheven. Het geld van de stad groeit als ze van buitenaf verdient met export of toerisme, en stroomt weg als ze importeert."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "Geld moet rollen",

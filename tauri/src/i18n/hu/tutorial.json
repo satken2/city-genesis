@@ -553,24 +553,6 @@
     "startError": "Nem sikerült elindítani. Próbáld újra.",
     "todaysTips": "Today's Tips",
     "gotIt": "Bezárás",
-    "training": {
-      "label": "Kötelező képzés",
-      "prev": "Vissza",
-      "pages": {
-        "turnBased": {
-          "title": "Ez a játék körökre osztott",
-          "description": "Az utak és épületek lerakása nem változtatja meg azonnal a várost. Az építkezések és a gazdaság egyszerre haladnak előre, amikor lefut egy kör. A körök maguktól indulnak, de bármikor megállíthatod az időt, hogy nyugodtan tervezz, vagy azonnal elindíthatod a következő kört."
-        },
-        "permanent": {
-          "title": "A megépült épületek és utak nem törölhetők",
-          "description": "A buldózer csak azokat a terveket törli, amelyek építése még nem kezdődött el. Ha az építés megkezdése után akarsz eltüntetni egy épületet vagy utat, add ki a „Lebontás” utasítást: a bontás az építéshez hasonlóan pénzbe és időbe kerül. Az építés megkezdése előtt alaposan ellenőrizd a helyet és az alakot."
-        },
-        "moneyConserved": {
-          "title": "A pénz nem keletkezik és nem tűnik el",
-          "description": "A város által fizetett építési költségek és bérek nem tűnnek el: a vállalatok és a polgárok jövedelmévé válnak, és a városban keringenek. Az adókat is ebből a jövedelemből szedik. A város pénze akkor nő, amikor kívülről keres exporttal vagy turizmussal, és kiáramlik, amikor importál."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "A pénz körbejár",

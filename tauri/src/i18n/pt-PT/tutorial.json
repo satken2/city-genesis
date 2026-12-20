@@ -553,24 +553,6 @@
     "startError": "Não foi possível iniciar. Tente novamente.",
     "todaysTips": "Dica do dia",
     "gotIt": "Fechar",
-    "training": {
-      "label": "Formação obrigatória",
-      "prev": "Anterior",
-      "pages": {
-        "turnBased": {
-          "title": "Este jogo é por turnos",
-          "description": "Colocar estradas e edifícios não muda a cidade de imediato. As obras e a economia avançam de uma só vez quando um turno é executado. Os turnos começam automaticamente, mas pode parar o tempo quando quiser para planear com calma ou iniciar já o turno seguinte."
-        },
-        "permanent": {
-          "title": "Edifícios e estradas construídos não podem ser apagados",
-          "description": "O bulldozer só apaga planos cuja obra ainda não começou. Para remover um edifício ou uma estrada depois do início da obra, ordene «Demolir»: a demolição custa dinheiro e tempo, tal como construir. Confirme bem o local e a forma antes de iniciar a obra."
-        },
-        "moneyConserved": {
-          "title": "O dinheiro não se cria nem se destrói",
-          "description": "Os custos das obras e os salários pagos pela cidade não desaparecem: tornam-se rendimento de empresas e cidadãos e circulam pela cidade. Os impostos também são cobrados sobre esse rendimento. O dinheiro da cidade aumenta quando ganha do exterior com exportações ou turismo, e sai quando importa."
-        }
-      }
-    },
     "items": {
       "tip1": {
         "title": "O dinheiro circula",
