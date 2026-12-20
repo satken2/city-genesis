@@ -437,6 +437,10 @@ public static class BuildingMeshUtils
         return null;
     }
 
+    // 勾配屋根では2mをUVの1単位とする。Uを軒と平行に、Vを勾配に沿った実長にすると、屋根を回してもはぜが水の流れる向きに通る。
+    internal static Vector2 PitchedRoofUV(float alongEave, float slopeDistance)
+        => new Vector2(alongEave, slopeDistance) * 0.5f;
+
     /// <summary>
     /// Select a roof material.
     /// Get it from the ceiling part in the specified prefix/model-number folder;

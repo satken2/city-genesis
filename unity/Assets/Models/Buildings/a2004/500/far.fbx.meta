@@ -3,7 +3,12 @@ guid: 4d51735fee6543eb840f3370e7aa69b4
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_COLOR2_ROOF_OCHRE
+    second: {fileID: 2100000, guid: f8d77fe6be55675b693f89e3eae2bb4c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

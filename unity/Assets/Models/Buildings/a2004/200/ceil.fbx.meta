@@ -3,7 +3,12 @@ guid: 66dabdde942e4be594eba38b4aa9eeac
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_COLOR2_ROOF_CHARCOAL
+    second: {fileID: 2100000, guid: bfa0e666764f346e929ac11220fba4cc, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

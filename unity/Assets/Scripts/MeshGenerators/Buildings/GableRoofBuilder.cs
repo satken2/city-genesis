@@ -30,8 +30,7 @@ public static class GableRoofBuilder
     /// </summary>
     private const float RiseFloorHeightRatio = 0.5f;
 
-    /// <summary>World-coordinate UV scale (UV units per 1m).</summary>
-    private const float UvScale = 0.2f;
+    private const float WallUvScale = 0.2f;
 
     /// <summary>Distance threshold from the ridge line for treating a point as on the ridge (m).</summary>
     private const float RidgeEpsilon = 1e-4f;
@@ -344,9 +343,15 @@ public static class GableRoofBuilder
         Vector2 planar = new Vector2(position.x, position.z) - frame.Center;
         float alongRidge = Vector2.Dot(planar, frame.RidgeDir);
         float acrossRidge = Vector2.Dot(planar, frame.WidthDir);
-        // Distance along the descending slope from ridge to eave. Include height difference to remain continuous across gable walls.
+        if (faceNormal.y != 0f)
+        {
+            // 棟を起点にする。板の厚みや軒の高さは勾配面の長さに含めない。
+            float distance = Mathf.Abs(acrossRidge) * Mathf.Sqrt(1f + frame.Slope * frame.Slope);
+            buffers.Uvs.Add(BuildingMeshUtils.PitchedRoofUV(alongRidge, distance));
+            return;
+        }
         float slopeDistance = Mathf.Sqrt(acrossRidge * acrossRidge +
             (position.y - frame.BaseHeight) * (position.y - frame.BaseHeight));
-        buffers.Uvs.Add(new Vector2(alongRidge * UvScale, slopeDistance * UvScale));
+        buffers.Uvs.Add(new Vector2(alongRidge, slopeDistance) * WallUvScale);
     }
 }

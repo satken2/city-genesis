@@ -101,6 +101,7 @@ public static class HouseRoofBuilder
         List<Vector3> vertices = new List<Vector3>(baseVertexCount * 6);
         List<int> triangles = new List<int>(baseVertexCount * 6);
         List<Vector3> normals = new List<Vector3>(baseVertexCount * 6);
+        List<Vector2> uvs = new List<Vector2>(baseVertexCount * 6);
 
         // Generate panels connecting the footprint to the ridge.
         for (int i = 0; i < baseVertexCount; i++)
@@ -112,19 +113,36 @@ public static class HouseRoofBuilder
             Vector3 ridgeCurr = ridgePositions[i];
             Vector3 ridgeNext = ridgePositions[next];
 
-            // Form a quad with two triangles.
+            // 台形やL字でも、同じ軒から張る2枚の三角形は座標を共有して対角線で模様をつなぐ。
+            Vector3 edge = bottomNext - bottomCurr;
+            Vector3 along = edge.normalized;
+            Vector2 uv0 = RidgeUV(ridgeCurr - bottomCurr, along);
+            Vector2 uv1 = RidgeUV(ridgeNext - bottomCurr, along);
             AddLinearFace(bottomCurr, ridgeCurr, ridgeNext, vertices, triangles, normals);
+            uvs.Add(Vector2.zero);
+            uvs.Add(uv0);
+            uvs.Add(uv1);
             AddLinearFace(bottomCurr, ridgeNext, bottomNext, vertices, triangles, normals);
+            uvs.Add(Vector2.zero);
+            uvs.Add(uv1);
+            uvs.Add(BuildingMeshUtils.PitchedRoofUV(edge.magnitude, 0f));
         }
 
         Mesh roofMesh = new Mesh();
         roofMesh.vertices = vertices.ToArray();
         roofMesh.triangles = triangles.ToArray();
         roofMesh.normals = normals.ToArray();
+        roofMesh.SetUVs(0, uvs);
         roofMesh.RecalculateBounds();
 
         Material roofMaterial = BuildingMeshUtils.SelectRoofMaterial(prefix, resolvedSuffix, fallbackMaterials);
         return new BuildingMeshResult(roofMesh, roofMaterial != null ? new[] { roofMaterial } : null);
+    }
+
+    private static Vector2 RidgeUV(Vector3 offset, Vector3 along)
+    {
+        float u = Vector3.Dot(offset, along);
+        return BuildingMeshUtils.PitchedRoofUV(u, (offset - along * u).magnitude);
     }
 
     // Set back only the two endpoints of the ridge polyline inward.

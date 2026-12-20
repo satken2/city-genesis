@@ -14,6 +14,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: BD_RUST_RIB
     second: {fileID: 2100000, guid: ab9482be6dcf5f67cbf59e36a8be1a1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_TIN_RUST
+    second: {fileID: 2100000, guid: 5ebd3cf207b7b2519f8eb39418e24066, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

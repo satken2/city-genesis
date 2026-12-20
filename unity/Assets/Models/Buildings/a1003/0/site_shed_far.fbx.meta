@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_HAY_BALE
     second: {fileID: 2100000, guid: 6b746a9cd8175c744eb63e206c19e5d8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_METAL
+    second: {fileID: 2100000, guid: 1902cf665d022fc7ba6ad2a0e284d209, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

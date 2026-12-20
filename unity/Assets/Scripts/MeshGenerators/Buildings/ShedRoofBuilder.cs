@@ -34,8 +34,7 @@ public static class ShedRoofBuilder
     /// </summary>
     private const float RiseFloorHeightRatio = 0.35f;
 
-    /// <summary>World-coordinate UV scale (UV units per 1m).</summary>
-    private const float UvScale = 0.2f;
+    private const float WallUvScale = 0.2f;
 
     /// <summary>Omit gable walls below this height (m).</summary>
     private const float MinGableWallHeight = 1e-3f;
@@ -314,10 +313,16 @@ public static class ShedRoofBuilder
 
         Vector2 planar = new Vector2(position.x, position.z);
         float alongEave = Vector2.Dot(planar - frame.Center, frame.EaveDir);
-        // Distance uphill along the slope from low eaves to high side. Include height difference for gable-wall continuity.
         float acrossSlope = frame.Along(planar);
+        if (faceNormal.y != 0f)
+        {
+            // 低い側の壁を越えて張り出す軒では負の距離を保ち、模様を折り返さない。
+            float distance = acrossSlope * Mathf.Sqrt(1f + frame.Slope * frame.Slope);
+            buffers.Uvs.Add(BuildingMeshUtils.PitchedRoofUV(alongEave, distance));
+            return;
+        }
         float slopeDistance = Mathf.Sqrt(acrossSlope * acrossSlope +
             (position.y - frame.BaseHeight) * (position.y - frame.BaseHeight));
-        buffers.Uvs.Add(new Vector2(alongEave * UvScale, slopeDistance * UvScale));
+        buffers.Uvs.Add(new Vector2(alongEave, slopeDistance) * WallUvScale);
     }
 }

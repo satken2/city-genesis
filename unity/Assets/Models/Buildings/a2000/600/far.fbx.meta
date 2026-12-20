@@ -3,7 +3,12 @@ guid: 70ca2b58468049c7819b96850d8aea09
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_COLOR2_ROOF_BLUE
+    second: {fileID: 2100000, guid: 6381054c70c508676a065e20e9570f55, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

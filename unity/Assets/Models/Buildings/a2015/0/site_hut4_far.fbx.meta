@@ -3,7 +3,12 @@ guid: 063d1951bb49f0d4fb5f43ef8adce128
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_CHARCOAL
+    second: {fileID: 2100000, guid: b82b3b33a500c567cb6101000f560f9c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

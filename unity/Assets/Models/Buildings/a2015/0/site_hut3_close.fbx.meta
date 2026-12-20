@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: BD_WOOD_LOG
     second: {fileID: 2100000, guid: 166225c70b42ec7f1f26cf255d06a715, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_GREEN
+    second: {fileID: 2100000, guid: f9e8799a644131dc7816ae773c010b06, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

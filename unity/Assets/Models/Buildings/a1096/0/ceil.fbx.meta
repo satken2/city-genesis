@@ -3,7 +3,12 @@ guid: b8bc9d16ae034019ab04f1483826aa95
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_GREEN
+    second: {fileID: 2100000, guid: f9e8799a644131dc7816ae773c010b06, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
