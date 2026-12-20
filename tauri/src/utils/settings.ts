@@ -29,6 +29,8 @@ export type AppSettings = {
   opening_presented_edition: number;
   /** Whether the player has read the first-time guide to the cockpit and icon panel to the end. */
   hud_guide_presented: boolean;
+  /** ヘルプを一度自動で開いたウィンドウ種別(`components/help/windowHelp.ts`)。 */
+  window_help_seen: string[];
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
 };
@@ -55,3 +57,12 @@ export async function saveAppSettings(settings: AppSettings): Promise<void> {
   await emit("settings-updated", settings);
 }
 
+/**
+ * ウィンドウ種別のヘルプを見た記録を付け、初めてなら true を返す。記録の変化を表示に使う窓は無いので settings-updated は送らない。
+ */
+export async function markWindowHelpSeen(windowType: string): Promise<boolean> {
+  const settings = await loadAppSettings();
+  if (settings.window_help_seen.includes(windowType)) return false;
+  await invoke("save_app_settings", { settings: { ...settings, window_help_seen: [...settings.window_help_seen, windowType] } });
+  return true;
+}

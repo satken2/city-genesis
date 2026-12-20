@@ -775,6 +775,28 @@ td {
   filter: brightness(0) invert(1);
 }
 
+.titlebar-help-button {
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.85;
+  margin-inline-end: 6px;
+}
+
+.titlebar-help-button:hover {
+  opacity: 1;
+}
+
+.titlebar-help-button img {
+  width: 18px;
+  height: 18px;
+}
+
 .ghost-button {
   padding: 0.5rem 0.97rem;
   font-size: 1rem;

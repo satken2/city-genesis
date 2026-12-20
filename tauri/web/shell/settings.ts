@@ -19,6 +19,7 @@ export interface AppSettings {
   popup_monitor_index: number;
   first_launch_presented: boolean;
   hud_guide_presented: boolean;
+  window_help_seen: string[];
   autosave: boolean;
 }
 
@@ -39,6 +40,7 @@ function defaults(): AppSettings {
     popup_monitor_index: 0,
     first_launch_presented: false,
     hud_guide_presented: false,
+    window_help_seen: [],
     autosave: true,
   };
 }
@@ -65,6 +67,7 @@ function normalize(raw: unknown): AppSettings {
     popup_monitor_index: pick("popup_monitor_index", isNumber),
     first_launch_presented: value.first_launch_presented === true || value.first_launch_tutorial_prompted === true,
     hud_guide_presented: pick("hud_guide_presented", (v) => typeof v === "boolean"),
+    window_help_seen: pick("window_help_seen", (v) => Array.isArray(v) && v.every((item) => typeof item === "string")),
     autosave: pick("autosave", (v) => typeof v === "boolean"),
   };
 }
