@@ -18,11 +18,12 @@ Copy-Item "$root/$models/approach_*.fbx*" "$qa/$models" -Force
 Copy-Item "$root/$mirror/approach_*.prefab*" "$qa/$mirror" -Force
 Copy-Item "$root/Assets/Settings/*.asset*" "$qa/Assets/Settings" -Force
 Copy-Item "$root/Assets/Shaders/*.hlsl" "$qa/Assets/Shaders" -Force
-foreach ($shader in 'RoadLights', 'PathTriplanarLit', 'DepthOffsetLit') {
+foreach ($shader in 'RoadLights', 'PathTriplanarLit', 'DepthOffsetLit', 'RunwayRubber') {
     Copy-Item "$root/Assets/Resources/Shaders/$shader.shader*" "$qa/Assets/Resources/Shaders" -Force
 }
 Copy-Item "$root/Assets/Resources/BuildingMaterial.mat*", "$root/Assets/Resources/PATH_CONCRETE.mat*", "$root/Assets/Resources/MAT_STEEL_LIGHT.mat*" "$qa/Assets/Resources" -Force
-Copy-Item "$root/Assets/Resources/Textures/path-concrete-*" "$qa/Assets/Resources/Textures" -Force
+Copy-Item "$root/Assets/Resources/PATH_ASPHALT.mat*", "$root/Assets/Resources/PATH_RAIL_METAL.mat*" "$qa/Assets/Resources" -Force
+Copy-Item "$root/Assets/Resources/Textures/path-concrete-*", "$root/Assets/Resources/Textures/path-asphalt-*" "$qa/Assets/Resources/Textures" -Force
 Set-Content "$qa/result.txt" 'RUNNING'
 $arguments = @('-batchmode', '-projectPath', ('"' + $qa + '"'), '-executeMethod', 'RunwayQA.Run', '-logFile', ('"' + "$qa/qa.log" + '"'))
 if ($Capture) { $arguments += '-captureRunway' }

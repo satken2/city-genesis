@@ -7,26 +7,28 @@ using GeneratedModels;
 /// <summary>
 /// 滑走路(model_type="runway")の描画。
 ///
-/// 路面はバリアントの body モデル、無ければパスの幅の板を body_material で描く。標識(縁の線・両端の末端標識と目標点標識・
-/// 末端の間の中心線の破線)は平らな四角形で路面の上に塗る。寸法は幅45mの滑走路のもので、パスの幅のうち PavedWidth の外は路肩。
+/// 敷地の幅は整地と選択に使う。路肩込みの本体と誘導路は RunwayGround で近景と遠景を揃える。
+/// 標識と灯火は敷地内の離着陸軸に沿わせる。幅45mの外は路肩。
 /// 灯火(縁・末端・進入灯)は稼働中の滑走路だけに付け、<see cref="RunwayLights"/> が光点で描く。
-/// 滑走路は全体が見える遠景で眺めることが多いので、遠景でも路面の板(PathFarModel)に標識と灯火を重ねる(<see cref="GenerateFar"/>)。
+/// 滑走路は全体が見える遠景で眺めることが多いので、遠景でも標識と灯火を重ねる(<see cref="GenerateFar"/>)。
 /// 滑走路は直線(curve_allowed=false)なので、標識と灯火は中心線の折れ線に沿って置く。
 /// </summary>
 public class RunwayPath : IPathMeshGenerator
 {
-    private const float PavedWidth = 45f;
+    internal const float PavedWidth = 45f;
     private const float LineWidth = 0.9f;
     private const float ThresholdSetback = 6f;       // 滑走路の端から末端標識まで(m)
-    private const float ThresholdLength = 30f;
-    private const float ThresholdStripe = 1.8f;      // 末端標識の縞の幅と縞の間隔(m)
+    private const float ThresholdLength = 28f;
+    private const float ThresholdStripe = 1.65f;     // 末端標識の縞の幅と縞の間隔(m)
     private const float AimingPointFrom = 300f;      // 滑走路の端から目標点標識まで(m)
     private const float AimingLength = 45f;
     private const float AimingInner = 9f;            // 中心線から目標点標識の内側の縁まで(m)
     private const float AimingWidth = 9f;
     private const float CentreDash = 30f;
     private const float CentreGap = 20f;
-    private const float CentreClearance = 12f;       // 末端標識から最初の中心線の破線まで(m)
+    private const float NumberFrom = 48f;
+    private const float NumberLength = 28f;
+    private const float CentreFrom = NumberFrom + NumberLength + 15f;
     private const float MarkingSegment = 10f;        // 標識の四角形を区切る最大の長さ。縦断勾配に沿わせる(m)
     private const float SampleSpacing = 2f;
     private const float FarPaintLift = 0.3f;         // 遠景の標識を路面の板から浮かせる高さ。遠景の深度の粗さで板に埋もれないようにする(m)
@@ -54,38 +56,47 @@ public class RunwayPath : IPathMeshGenerator
 
         var centre = SampleCentreline(spline);
         float[] along = Along(centre);
-        GameObject body = RoadPath.CreateSplineMesh(container, spline, $"{PathParts.Folder(pathData)}/body", width, 0f,
-            RoadPartHeights.BODY_ABOVE_SPLINE, false, $"Models/Paths/p{pathData.path_type}/body");
-        if (body == null)
-        {
-            Material concrete = RoadPath.ResolveBodyMaterial(pathData.path_variant, pathData.appearance, pathData.path_type);
-            AddMesh(container, "RunwayBody", Strip(centre, along, width, RoadPartHeights.BODY_ABOVE_SPLINE), concrete, true);
-        }
-        AddDressing(container, pathData, centre, along, width, RoadPartHeights.LINE_ABOVE_SPLINE, false);
+        AddGround(container, spline, pathData, centre);
+        AddDressing(container, pathData, centre, along, width, RoadPartHeights.LINE_ABOVE_SPLINE);
 
         Mesh colliderMesh = RoadPath.BuildColliderMeshFromSpline(spline, width);
         if (colliderMesh != null) colliderMesh.name = $"RunwayCollider_{pathData.path_id}";
         return new PathMeshResult(colliderMesh, true, container);
     }
 
-    /// <summary>遠景の滑走路に標識と灯火を足す。路面は PathFarModel の板が描く。points は遠景の中心線。</summary>
+    internal static void AddGround(GameObject container, SplineComputer spline, PathSummary path, List<Vector3> centre)
+    {
+        string variant = $"{PathParts.Folder(path)}/body", type = $"Models/Paths/p{path.path_type}/body";
+        GameObject body = null;
+        if (ModelManager.Instance?.GetModel(variant, true) != null || ModelManager.Instance?.GetModel(type, true) != null)
+            body = RoadPath.CreateSplineMesh(container, spline, variant, Constants.RUNWAY_BODY_WIDTH_M,
+                RunwayLayout.Axis(path.path_variant), RoadPartHeights.BODY_ABOVE_SPLINE, false, type);
+        var ground = RunwayGround.Build(path, centre, false, out var materials, body == null);
+        if (ground != null) AddMesh(container, "RunwayBody", ground, materials, true);
+    }
+
+    /// <summary>遠景の滑走路に標識と灯火を足す。points は遠景の敷地中心線。</summary>
     public static void GenerateFar(GameObject parent, List<Vector3> points, PathSummary path)
     {
         if (PathMeshFactory.GetModelType(path) != "runway" || points == null || points.Count < 2) return;
         RoadPath.GetPathMasterParams(path, out float width, out _, out _, out _, out _, out _, out _,
             out _, out _, out _, out _);
         var centre = new List<Vector3>(points);
-        AddDressing(parent, path, centre, Along(centre), width, FarPaintLift, true);
+        AddDressing(parent, path, centre, Along(centre), width, FarPaintLift);
     }
 
     // 工事中は中心線が建設済みの部分だけなので、末端標識と灯火は完成した滑走路にだけ付ける。
-    private static void AddDressing(GameObject parent, PathSummary path, List<Vector3> centre, float[] along, float width, float lift, bool far)
+    private static void AddDressing(GameObject parent, PathSummary path, List<Vector3> centre, float[] along, float width, float lift)
     {
         if (path.status == Constants.STATUS_CONSTRUCTING) return;
+        Vector3 right = Vector3.Cross(Vector3.up, centre[^1] - centre[0]).normalized;
+        Vector3 offset = right * RunwayLayout.Axis(path.path_variant);
+        for (int i = 0; i < centre.Count; i++) centre[i] += offset;
         float paved = Mathf.Min(width, PavedWidth);
         Material paint = RoadPath.GetOrCreateRoadMaterialByName("BuildingMaterial");
-        if (far && paint != null) paint = BuildingManager.GetSharedDepthOffsetMaterials(new[] { paint })[0];
-        AddMesh(parent, "RunwayMarkings", Markings(centre, along, paved, lift), paint, false);
+        if (paint != null) paint = BuildingManager.GetSharedDepthOffsetMaterials(new[] { paint })[0];
+        AddMesh(parent, "RunwayMarkings", Markings(centre, along, paved, lift), new[] { paint }, false);
+        AddRubber(parent, centre, along, lift);
         if (path.status != Constants.STATUS_ACTIVE) return;
         var lights = parent.AddComponent<RunwayLights>();
         AddLights(lights, centre, along, paved);
@@ -112,8 +123,8 @@ public class RunwayPath : IPathMeshGenerator
     private static void Sample(List<Vector3> centre, float[] along, float s, out Vector3 position, out Vector3 right)
     {
         int last = centre.Count - 1;
-        int i = 1;
-        while (i < last && along[i] < s) i++;
+        int index = System.Array.BinarySearch(along, s);
+        int i = Mathf.Clamp(index >= 0 ? index : ~index, 1, last);
         Vector3 forward = centre[i] - centre[i - 1];
         forward.y = 0f;
         forward.Normalize();
@@ -127,13 +138,6 @@ public class RunwayPath : IPathMeshGenerator
         }
     }
 
-    private static Mesh Strip(List<Vector3> centre, float[] along, float width, float lift)
-    {
-        float length = along[along.Length - 1];
-        var quads = new List<(float, float, float, float)> { (0f, length, -width * 0.5f, width * 0.5f) };
-        return Quads(centre, along, quads, lift, length);
-    }
-
     /// <summary>塗装の四角形(始点の端からの距離の始め・終わり、中心線からの横の距離の始め・終わり)。</summary>
     private static Mesh Markings(List<Vector3> centre, float[] along, float paved, float lift)
     {
@@ -144,7 +148,7 @@ public class RunwayPath : IPathMeshGenerator
             (0f, length, -half, -half + LineWidth),
             (0f, length, half - LineWidth, half),
         };
-        int stripes = Mathf.Max(0, Mathf.FloorToInt((half - LineWidth - ThresholdStripe) / (2f * ThresholdStripe)));
+        int stripes = Mathf.FloorToInt((half - LineWidth) / (2f * ThresholdStripe));
         bool aiming = length >= 2f * (AimingPointFrom + AimingLength);
         foreach (bool fromStart in new[] { true, false })
         {
@@ -162,9 +166,22 @@ public class RunwayPath : IPathMeshGenerator
                 Add(AimingPointFrom, AimingPointFrom + AimingLength, AimingInner, AimingInner + AimingWidth);
                 Add(AimingPointFrom, AimingPointFrom + AimingLength, -AimingInner - AimingWidth, -AimingInner);
             }
+            // 150mごとの接地帯。300mの位置は目標点標識が兼ね、中央付近は両方向の列を離す。
+            for (int group = 1; group <= 6; group++)
+            {
+                float s = group * 150f;
+                if (s + 23f > length * .5f - 270f) break;
+                if (s == AimingPointFrom) continue;
+                int bars = 3 - (group - 1) / 2;
+                for (int k = 0; k < bars; k++)
+                {
+                    float inner = AimingInner + k * 3f;
+                    Add(s, s + 23f, inner, inner + 1.5f);
+                    Add(s, s + 23f, -inner - 1.5f, -inner);
+                }
+            }
         }
-        float dashEnd = length - (ThresholdSetback + ThresholdLength + CentreClearance);
-        for (float s = ThresholdSetback + ThresholdLength + CentreClearance; s + CentreDash <= dashEnd; s += CentreDash + CentreGap)
+        for (float s = CentreFrom; s + CentreDash <= length - CentreFrom; s += CentreDash + CentreGap)
             quads.Add((s, s + CentreDash, -LineWidth * 0.5f, LineWidth * 0.5f));
         return Quads(centre, along, quads, lift, length);
     }
@@ -206,6 +223,25 @@ public class RunwayPath : IPathMeshGenerator
         var vertices = new List<Vector3>();
         var triangles = new List<int>();
         Vector3 up = Vector3.up * lift;
+        if (length >= CentreFrom * 2)
+        {
+            foreach (int direction in new[] { 1, -1 })
+            {
+                string number = RunwayLettering.Number((centre[^1] - centre[0]) * direction);
+                Vector3 Point(float x, float y)
+                {
+                    float s = NumberFrom + NumberLength * y;
+                    Sample(centre, along, direction > 0 ? s : length - s, out Vector3 p, out Vector3 right);
+                    return p + right * ((x - .5f) * 20f * direction) + up;
+                }
+                RunwayLettering.Write(number, Point, (a, b, c, d) =>
+                {
+                    int i = vertices.Count;
+                    vertices.Add(a); vertices.Add(b); vertices.Add(c); vertices.Add(d);
+                    triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
+                });
+            }
+        }
         foreach (var (s0, s1, l0, l1) in quads)
         {
             float from = Mathf.Max(0f, s0), to = Mathf.Min(length, s1);
@@ -233,7 +269,51 @@ public class RunwayPath : IPathMeshGenerator
         return mesh;
     }
 
-    private static void AddMesh(GameObject parent, string name, Mesh mesh, Material material, bool castShadows)
+    private static Material rubber;
+
+    // タイヤ跡は路面の陰影を残して重ねる。短い滑走路でも両端の帯が重ならないようにする。
+    private static void AddRubber(GameObject parent, List<Vector3> centre, float[] along, float lift)
+    {
+        float span = Mathf.Min(900f, along[^1] * .5f);
+        if (span < CentreFrom) return;
+        if (rubber == null)
+        {
+            var shader = Resources.Load<Shader>("Shaders/RunwayRubber");
+            if (shader == null) return;
+            rubber = new Material(shader) { name = "RunwayRubber" };
+        }
+        int steps = Mathf.CeilToInt(span / MarkingSegment);
+        var vertices = new Vector3[4 * (steps + 1)];
+        var uv = new Vector3[vertices.Length];
+        var triangles = new int[12 * steps];
+        int i = 0, t = 0;
+        foreach (int direction in new[] { 1, -1 })
+        {
+            for (int j = 0; j <= steps; j++)
+            {
+                float y = (float)j / steps;
+                float s = direction > 0 ? y * span : along[^1] - y * span;
+                Sample(centre, along, s, out Vector3 p, out Vector3 right);
+                p += Vector3.up * (lift - .005f);
+                Vector3 side = right * (15f * direction);
+                vertices[i] = p - side;
+                vertices[i + 1] = p + side;
+                uv[i] = new Vector3(-15, y, direction);
+                uv[i + 1] = new Vector3(15, y, direction);
+                if (j < steps)
+                {
+                    triangles[t++] = i; triangles[t++] = i+2; triangles[t++] = i+1;
+                    triangles[t++] = i+1; triangles[t++] = i+2; triangles[t++] = i+3;
+                }
+                i += 2;
+            }
+        }
+        var mesh = new Mesh { vertices = vertices, triangles = triangles };
+        mesh.SetUVs(0, uv);
+        AddMesh(parent, "RunwayRubber", mesh, new[] { rubber }, false);
+    }
+
+    private static void AddMesh(GameObject parent, string name, Mesh mesh, Material[] materials, bool castShadows)
     {
         if (mesh == null) return;
         mesh.name = name;
@@ -242,7 +322,7 @@ public class RunwayPath : IPathMeshGenerator
         go.AddComponent<MeshFilter>().sharedMesh = mesh;
         go.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;
         var renderer = go.AddComponent<MeshRenderer>();
-        renderer.sharedMaterial = material;
+        renderer.sharedMaterials = materials;
         renderer.shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
     }
 }

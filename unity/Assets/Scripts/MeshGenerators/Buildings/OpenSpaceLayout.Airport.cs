@@ -44,7 +44,7 @@ public static partial class OpenSpaceLayout
     }
 
     static Plan Airport(Plan plan, Vector2[] footprint, Vector2[] wall, float doorWidth, uint seed,
-        IReadOnlyDictionary<string, Vector2> sizes)
+        IReadOnlyDictionary<string, Vector2> sizes, (Vector2 a, Vector2 b)? frontage)
     {
         // 正面の中点から道路へ向かって t、壁に沿って s。区画の道路境界が斜めでも乗降帯は玄関と平行にする。
         Vector2 u = (wall[1] - wall[0]).normalized;
@@ -76,7 +76,14 @@ public static partial class OpenSpaceLayout
                 Vector2.Dot(f.U, rear.V), Vector2.Dot(f.V, rear.V), offset.Y);
             var airside = And(site.Buffer(-.6, Mitre()), Rect(box.MinX - 1, box.MinY - 1, box.MaxX + 1, -.35)).Buffer(0);
             var perimeter = Minus(airside.Boundary, building.Buffer(.12, Mitre()));
-            AirportApron(plan, rear, transform.Transform(apron), transform.Transform(perimeter), bridges, sizes);
+            Coordinate outlet = null;
+            if (frontage is { } edge)
+            {
+                var contact = Nts.CreateLineString(new[] { f.Local(edge.a), f.Local(edge.b) });
+                perimeter = Minus(perimeter, contact.Buffer(Constants.RUNWAY_FACE_TOLERANCE + 1.5));
+                outlet = rear.Local((edge.a + edge.b) * .5f);
+            }
+            AirportApron(plan, rear, transform.Transform(apron), transform.Transform(perimeter), bridges, sizes, outlet);
         }
         if (!front.IsEmpty)
             AirportDrive(plan, f, front, Vector2.Distance(wall[0], wall[1]) * .5, doorWidth, seed, sizes);
@@ -154,7 +161,7 @@ public static partial class OpenSpaceLayout
     }
 
     static void AirportApron(Plan plan, Frame f, Geometry apron, Geometry perimeter, bool bridges,
-        IReadOnlyDictionary<string, Vector2> sizes)
+        IReadOnlyDictionary<string, Vector2> sizes, Coordinate outlet)
     {
         if (apron.IsEmpty) return;
         var box = apron.EnvelopeInternal;
@@ -169,7 +176,7 @@ public static partial class OpenSpaceLayout
         // 共通誘導路の両端を開けても奥の柵が途切れないよう、外周まで翼幅の半分を空ける。
         double taxi = Math.Min(52, box.MaxY - 15);
         double first = bridges ? StandPitch * .5 - 5.8 : box.MinX + 17;
-        double exit = taxi >= 26 && box.Width > 40 ? box.MaxX - 17 : box.MaxX;
+        double exit = outlet != null ? outlet.X : taxi >= 26 && box.Width > 40 ? box.MaxX - 17 : box.MaxX;
         ApronPerimeter(plan, f, perimeter, apron, taxi, exit, first, bridges, sizes);
         if (box.MaxY < .1 || (!bridges && box.Width < 34)) return;
 
@@ -204,7 +211,11 @@ public static partial class OpenSpaceLayout
                 if (exit == box.MaxX || x < exit - 18 || x > exit + 7)
                     InsetLight(RoadLightBatch.Kind.ApronEdge, x, taxi + 6.5);
         }
-        if (exit < box.MaxX)
+        if (outlet != null && (outlet.Y - taxi < 13 || taxi < 26))
+        {
+            Guide(Nts.CreateLineString(new[] { new Coordinate(exit, Math.Max(0, taxi)), outlet }));
+        }
+        else if (exit < box.MaxX)
         {
             // 外周までの15mに、半径13mの曲線と出口の直線を収める。
             for (double y = taxi + 14; y < box.MaxY; y += 8)
@@ -216,7 +227,7 @@ public static partial class OpenSpaceLayout
                 double a = j * Math.PI / 24;
                 points.Add(new Coordinate(exit - 13 + 13 * Math.Sin(a), taxi + 13 * (1 - Math.Cos(a))));
             }
-            points.Add(new Coordinate(exit, box.MaxY));
+            points.Add(outlet ?? new Coordinate(exit, box.MaxY));
             Guide(Nts.CreateLineString(points.ToArray()));
         }
         double end = taxi >= 26 ? taxi : box.MaxY;

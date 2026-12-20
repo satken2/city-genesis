@@ -98,6 +98,15 @@ public static class RunwayQA
 
     static void Verify(GameObject runway, List<Vector3> points)
     {
+        Vector3 along = (points[1] - points[0]).normalized;
+        Vector3 across = Vector3.Cross(Vector3.up, along).normalized;
+        var marks = runway.transform.Find("RunwayMarkings").GetComponent<MeshFilter>().sharedMesh.vertices;
+        var rubber = runway.transform.Find("RunwayRubber").GetComponent<MeshFilter>().sharedMesh;
+        Check(rubber.vertices.All(p => Mathf.Abs(Vector3.Dot(p - points[0], across)) < 15.01f), "Tire marks on runway axis");
+        foreach (var end in points)
+            Check(marks.Any(p => Mathf.Abs(Vector3.Dot(p - end, across)) < 10f &&
+                Mathf.Abs(Vector3.Dot(p - end, along)) is > 48f and < 76f), "Runway number at both ends");
+
         var lights = runway.GetComponent(T("RunwayLights"));
         var local = (IDictionary)Field(lights, "local");
         List<Matrix4x4> Positions(string kind) => (List<Matrix4x4>)local[Enum.Parse(T("RoadLightBatch+Kind"), kind)];
@@ -145,6 +154,7 @@ public static class RunwayQA
         terrain.GetComponent<Terrain>().drawHeightmap = false;
         Set(path, "status", T("Constants").GetField("STATUS_CONSTRUCTING").GetValue(null));
         var construction = Build(path, points, false);
+        Check(!construction.transform.Find("RunwayMarkings") && !construction.transform.Find("RunwayRubber"), "No markings during construction");
         Check(construction.GetComponent(T("RunwayLights")) == null && construction.GetComponent(T("InstancedPartMember")) == null, "Construction");
         Object.DestroyImmediate(construction);
         Set(path, "status", T("Constants").GetField("STATUS_ACTIVE").GetValue(null));
@@ -152,6 +162,17 @@ public static class RunwayQA
         var far = Build(path, skew, true);
         Verify(far, skew);
         Object.DestroyImmediate(far);
+        // 誘導路付きでは敷地の左へ寄せた離着陸軸に沿う。逆向きに引いた場合も同じ設備を共有する。
+        var parallel = Activator.CreateInstance(T("PathMasterItem"));
+        Set(parallel, "model_type", "runway"); Set(parallel, "width", 200f);
+        ((IDictionary)Field(master, "pathMasterById"))[802] = parallel;
+        Set(path, "path_variant", 802); Set(path, "width", 200f);
+        Vector3 left = Vector3.Cross((skew[1] - skew[0]).normalized, Vector3.up);
+        float shift = (float)T("Constants").GetField("RUNWAY_AXIS_LEFT_M").GetValue(null);
+        var offset = Build(path, skew, true);
+        Verify(offset, skew.Select(p => p + left * shift).ToList());
+        Object.DestroyImmediate(offset);
+        Set(path, "path_variant", 801); Set(path, "width", 60f);
         var cam = Camera.main ?? new GameObject("Main").AddComponent<Camera>();
         cam.tag = "MainCamera";
         cam.transform.position = new Vector3(3, 2.8f, 2706);

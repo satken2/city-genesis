@@ -373,6 +373,12 @@ public static class Constants
     public const float NOISE_SATURATION_LEVEL = 400.0f;
     public const float POLLUTION_SATURATION_LEVEL = 380.0f;
     public const float ENV_SCORE_DECADES = 2.0f;
+    public const int RUNWAY_SIMPLE = 801;
+    public const int RUNWAY_WITH_TAXIWAY = 802;
+    public const float RUNWAY_AXIS_LEFT_M = 35.0f;
+    public const float RUNWAY_TAXIWAY_RIGHT_M = 75.0f;
+    public const float RUNWAY_BODY_WIDTH_M = 60.0f;
+    public const float RUNWAY_TAXIWAY_WIDTH_M = 30.0f;
     public const float RUNWAY_NOISE_SIDE_M = 600.0f;
     public const float RUNWAY_NOISE_FAN_LENGTH_M = 5000.0f;
     public const float RUNWAY_NOISE_FAN_HALF_ANGLE_DEG = 15.0f;

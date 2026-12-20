@@ -32,7 +32,9 @@ Outside resident cells, one citywide overview land mesh covers only the core coa
 
 Tiles, overview land, and external background terrain share surface rendering: procedural colors, cliff rock, beaches, elevation and slope colors, and contours. Adjust each ground cover's colors and surface qualities in `GroundCoverPalette` without changing the shared shader. `TerrainManager` applies identical values to all three material types.
 
-Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Farm exteriors with a crop, including stubble, exclude wild grass from the parcel. Construction sites and parcels with ground panels also have no grass. Rendering LOD does not affect grass coverage.
+Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). The entire [runway](A_path-geometry.md) site excludes trees. Once construction is complete, grass grows on the unpaved ground, clear of the runway, shoulders and taxiways.
+
+Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Farm exteriors with a crop, including stubble, exclude wild grass from the parcel. Construction sites and parcels with ground panels also have no grass. Rendering LOD does not affect grass coverage.
 
 Each patch stores terrain elevation and grass coverage. Patches share blade meshes and omit undergrowth and blade detail with distance. Grass has no saved prop records or selection targets. Hiding it preserves the surface and shoulder textures.
 

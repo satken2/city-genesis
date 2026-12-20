@@ -480,7 +480,9 @@ public class CityOverviewManager : MonoBehaviour
                     SuspensionBridgeGenerator.GenerateFar(structures, points, path);
                 }
             }
-            Mesh mesh = PathFarModel.Build(variant, appearance, width, points, elevated, out Material[] materials);
+            Mesh mesh = known && path.path_type == Constants.PATH_RUNWAY
+                ? RunwayGround.Build(path, points, true, out Material[] materials)
+                : PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
             if (mesh == null) continue;
             temporary.Add(mesh);
             for (int sub = 0; sub < mesh.subMeshCount; sub++)

@@ -397,6 +397,13 @@ public static class RoadEquipmentGenerator
         resource = $"{PathParts.Folder(path)}/{part}";
         var prefab = ModelManager.Instance?.GetModel(resource, true);
         if (prefab != null) return prefab;
+        // 共通の進入灯は簡易型のパーツを使い、誘導路付きにも外観固有の差し替えを許す。
+        if (path.path_variant == Constants.RUNWAY_WITH_TAXIWAY && part.StartsWith("approach_", System.StringComparison.Ordinal))
+        {
+            resource = $"Models/Paths/p{Constants.RUNWAY_SIMPLE}/{part}";
+            prefab = ModelManager.Instance?.GetModel(resource, true);
+            if (prefab != null) return prefab;
+        }
         resource = $"Models/Paths/p{path.path_type}/{part}";
         return ModelManager.Instance?.GetModel(resource, true);
     }

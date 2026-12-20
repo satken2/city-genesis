@@ -61,7 +61,8 @@ public partial class PathManager : BaseApiDataManager
     {
         geometryRevisions.TryGetValue(path.path_id, out int revision);
         if (invalidate) geometryRevisions[path.path_id] = ++revision;
-        return path.path_id + ":" + path.version + ":" + path.status + ":" + revision + ":" + lod + ":" + ConstructionPathBuilder.Progress(path) + ":" + UndergroundView.IsActive + (farShape ? ":far" : "");
+        string access = path.path_type == Constants.PATH_RUNWAY ? RunwayAccess.Key(path) : "";
+        return path.path_id + ":" + path.version + ":" + path.status + ":" + revision + ":" + lod + ":" + ConstructionPathBuilder.Progress(path) + ":" + UndergroundView.IsActive + (farShape ? ":far" : "") + access;
     }
 
     private void OnUndergroundChanged()
@@ -1939,6 +1940,8 @@ public partial class PathManager : BaseApiDataManager
                     : oldStatuses.TryGetValue(p.path_id, out int cachedStatus) ? cachedStatus : (int?)null;
                 if (oldVersions.TryGetValue(p.path_id, out int cachedVersion) && cachedVersion == p.version && HasPathRepresentation(p)
                     && renderedStatus == p.status
+                    && (p.path_type != Constants.PATH_RUNWAY || renderedPath != null &&
+                        renderedPath.GetComponent<RenderCacheIdentity>()?.key?.EndsWith(RunwayAccess.Key(p), System.StringComparison.Ordinal) == true)
                     && (p.status != Constants.STATUS_CONSTRUCTING || (oldProgress.TryGetValue(p.path_id, out float previousProgress)
                         && previousProgress == ConstructionPathBuilder.Progress(p))))
                 {
@@ -2736,7 +2739,9 @@ public partial class PathManager : BaseApiDataManager
         }
         else
         {
-            mesh = PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out Material[] farMaterials);
+            mesh = path.path_type == Constants.PATH_RUNWAY
+                ? RunwayGround.Build(path, points, true, out Material[] farMaterials)
+                : PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out farMaterials);
             if (mesh != null)
             {
                 pathGO.AddComponent<MeshFilter>().mesh = mesh;

@@ -283,6 +283,49 @@ public sealed class GroundGrassQA : MonoBehaviour
         log.Add("Parcel grass, road and tree masks passed through construction, floor changes and demolition");
     }
 
+    void CheckRunwayGrass()
+    {
+        var shader = Resources.Load<Shader>("Shaders/GroundGrass");
+        float Amount(float x, float z)
+        {
+            var field = new GroundGrassField(new Vector3(x, 0, z), 8);
+            field.Refresh(terrain, city, Constants.GROUND_COVER_GRASSLAND, shader);
+            float amount = field.texture == null ? 0 : field.texture.GetPixelBilinear(.5f, .5f).g;
+            field.Dispose();
+            return amount;
+        }
+        List<object> Point(float x, float z) => new() { x, z };
+        void Runway(int variant, float half, int version, int status = Constants.STATUS_ACTIVE)
+        {
+            city.Register(new ConstructionPathSummary {
+                path_id = 8, version = version, path_type = Constants.PATH_RUNWAY, path_variant = variant,
+                status = status, width = half * 2, start_point = new List<object> { 160f, 0f, -950f },
+                end_point = new List<object> { 160f, 0f, 850f },
+                polygon = new List<object> { Point(160-half,-950), Point(160+half,-950), Point(160+half,850), Point(160-half,850) }
+            });
+        }
+        float verge = Amount(200, 100);
+        Runway(Constants.RUNWAY_SIMPLE, 75, 1);
+        Check(verge > .05f && Amount(200, 100) == verge && Amount(187, 100) == 0, "Runway verge and shoulder");
+        Runway(Constants.RUNWAY_WITH_TAXIWAY, 135, 2, Constants.STATUS_CONSTRUCTING);
+        Check(Amount(200, 100) == 0, "Runway earthworks");
+        Runway(Constants.RUNWAY_WITH_TAXIWAY, 135, 3);
+        Check(Amount(200, 100) == verge && Amount(260, 100) > .05f, "Runway infield and verge");
+        Check(Amount(125, 100) == 0 && Amount(235, 100) == 0 && Amount(180, 212.5f) == 0, "Runway and taxiways");
+        Check(city.DevelopedObstacles().Exists(o => o.key == "path:8" && o.polygon[0][0] == 25 && o.polygon[1][0] == 295),
+            "Runway forest exclusion");
+        float before = Amount(270, 350);
+        city.Register(new BuildingSummary { agent_id = 13, variant = 1101, status = Constants.STATUS_ACTIVE,
+            center_point = Point(350, 350), parcel_id = 8 });
+        void Terminal(int usage, int version) => city.Register(new ParcelSummary { parcel_id = 8, usage_id = usage,
+            version = version, polygon = new List<object> { Point(295,300), Point(295,400), Point(405,400), Point(405,300) } });
+        Terminal(13, 1);
+        Check(before > .05f && Amount(270, 350) == 0, "Apron connection");
+        Terminal(Constants.VALUE_NONE, 2);
+        Check(Amount(270, 350) == before, "Removed apron connection");
+        log.Add("Runway grass, taxiways, apron and forest masks passed");
+    }
+
     // 同じ位置の株を、傾斜角が同じで向きだけが異なる斜面に置いて比較する。
     void CheckGrassSlope()
     {
@@ -382,6 +425,7 @@ public sealed class GroundGrassQA : MonoBehaviour
         yield return null; yield return null;
         Check(Read<Dictionary<Vector2Int, GroundGrassField>>(grass, "fields").Count == 0, "release");
         CheckGrassSlope();
+        CheckRunwayGrass();
         foreach (var name in new[] { "GroundGrass", "PathDirt", "DepthOffsetTerrainLit", "DepthOffsetSimpleLitFar" })
         {
             var shader = Resources.Load<Shader>("Shaders/" + name);

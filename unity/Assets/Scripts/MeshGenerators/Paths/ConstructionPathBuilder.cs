@@ -150,8 +150,12 @@ public static class ConstructionPathBuilder
             complete.transform.SetParent(root.transform, false);
             complete.AddComponent<PathSection>().IsUnderground = section.IsUnderground;
             var roadSpline = RoadPath.BuildSpline(complete, run, false);
-            bool track = PathMeshFactory.GetModelType(path) == "track";
-            if (track)
+            string model = PathMeshFactory.GetModelType(path);
+            if (model == "runway")
+            {
+                RunwayPath.AddGround(complete, roadSpline, path, run);
+            }
+            else if (model == "track")
             {
                 TrackPath.CreateConstructionParts(complete, roadSpline, run, path);
             }

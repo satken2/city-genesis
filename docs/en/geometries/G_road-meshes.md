@@ -19,6 +19,8 @@ For paths shown in the city, copies of the same part split between left and righ
 
 Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
 
+For runways, the site centerline determines the positions of the runway axis and taxiways. The terrain remains visible outside the pavement. Pavement markings and touchdown tire marks follow the runway and taxiway geometry even at far LOD. Near views add signs. Both pavement markings and signs use runway numbers derived from the approach heading on the map.
+
 For asphalt roads that follow the terrain, the core grades the roadbed 17 cm below the shoulder. The road surface sits 20 cm above the roadbed, leaving a 3 cm step on level ground. On sections without sidewalks, Unity extends the sides of the pavement outward to form earthen shoulders. The outer edges dip into the terrain and blend with the ground color. The driving surface keeps its designed width and height.
 
 Asphalt grain and color variations use world coordinates so the pattern continues across intersections. In each lane, the shader follows the spline to draw slightly darker, smoother strips where a car's left and right tires would run. This wear pattern comes from the lane layout. It leaves the surface geometry unchanged and uses no vehicle history.
@@ -51,7 +53,7 @@ Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/
 
 Dedicated structures such as suspension bridges, on-street LRT, and ropeway stations keep generator-specific parts in the same folders. Structures drawn only when their part exists, such as suspension bridge towers, can differ per appearance by placing them in appearance folders. Materials are shared by name ([material resolution](R_material-resolution.md)). Master `body_material` names the material for surfaces without models, such as intersections and far strips.
 
-On active runways, approach lights extend along the runway centerline from 60 to 900 m beyond each threshold at 30 m intervals. Extra assemblies on both sides form a crossbar at 300 m. Piles reach the ground or seabed, and an inspection walkway connects elevated sections. At night, steady white lights remain on while sequenced flashing lights sweep inward toward each threshold twice per second.
+On active runways, approach lights extend along the runway centerline from 60 to 900 m beyond each threshold at 30 m intervals. Extra assemblies on both sides form a crossbar at 300 m. Piles reach the ground or seabed, and an inspection walkway connects elevated sections. At night, steady white lights remain on while sequenced flashing lights sweep inward toward each threshold twice per second. A runway with a taxiway uses the simple runway’s approach light parts when its own are missing.
 
 ## Fallback and LOD
 

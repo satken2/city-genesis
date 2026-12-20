@@ -299,6 +299,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             key.Append('|');
         }
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
+        var frontage = kind == OpenSpaceLayout.EntranceSite.Airport ? RunwayAccess.Frontage(data, site) : null;
+        if (frontage is { } edge) { Add(edge.a.x); Add(edge.a.y); Add(edge.b.x); Add(edge.b.y); }
         if(entranceLot)
         {
             key.Append("entrance:").Append((int)kind).Append(':');
@@ -335,7 +337,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         }
         var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = site };
         if (lot)
-            entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind);
+            entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind, frontage);
         else if (beach)
             entry.Plan = OpenSpaceLayout.Beach(site, appearance, data.visual_variant2, data.visual_variant3, sizes, ResolveShore(site, data));
         else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
@@ -354,12 +356,13 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
 
     // ワーカーには座標と寸法だけを渡す。プレハブ・地形・都市キャッシュの参照はメインスレッドに閉じる。
     static System.Func<OpenSpaceLayout.Plan> LotCalculation(Vector2[] site, Vector2[] footprint, Vector2[] facade,
-        float width, float seed, Dictionary<string, Vector2> sizes, OpenSpaceLayout.EntranceSite kind)
+        float width, float seed, Dictionary<string, Vector2> sizes, OpenSpaceLayout.EntranceSite kind,
+        (Vector2 a, Vector2 b)? frontage)
         => () =>
         {
             var plan = kind == OpenSpaceLayout.EntranceSite.None
                 ? OpenSpaceLayout.CreateLot(site, footprint, seed, sizes)
-                : OpenSpaceLayout.CreateEntranceLot(site, footprint, facade, width, seed, sizes, kind);
+                : OpenSpaceLayout.EntranceLot(site, footprint, facade, width, seed, sizes, kind, frontage);
             foreach (var surface in plan.Surfaces)
                 Triangulate(surface, out surface.Points, out surface.Triangles);
             return plan;

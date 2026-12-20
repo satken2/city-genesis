@@ -30,6 +30,10 @@ A design profile (`station_grade_profile`) is a road-surface reference independe
 
 `length` is the straight-line start–end distance, or the anchor polyline length when `curved` is false, rather than curve length. `polygon` represents the path's horizontal occupancy for overlaps and interference. The road surface is drawn with master dimensions around the path line itself as the roadway center. A road widened on one side keeps its nodes in place and shifts its own centerline sideways, so its endpoint coordinates can differ from the connected node's coordinates within half the roadway width. Junction cuts, lanes, and connection snapping all use the path's own endpoints as their reference.
 
+A runway path covers the whole site, including the grass. Its endpoints define the site centerline. With a parallel taxiway, the runway axis lies to the left in the direction of construction and the taxiway lies to the right. Terminals adjoin the right long edge. Without a taxiway, the runway axis coincides with the site centerline and terminals can adjoin either long edge. Markings, lights, airspace restrictions, noise and aircraft approaches use the runway axis as their reference.
+
+Grading and forest exclusion cover the full width, including the grass. Where a terminal parcel adjoins the site, both fences open along the shared boundary. A paved connection runs from the midpoint of that boundary to the parallel taxiway or, if there is none, directly to the runway. The parallel taxiway joins the runway at both ends, with diagonal exits in between where length permits.
+
 ## Valid shapes
 
 Unity editing uses master constraints on curves, gradients, heights, and similar properties to aid interaction. Final eligibility follows core validation results. See [path intersections](J_path-intersections.md) for validation and preview responsibilities and [terrain](D_terrain.md) for city bounds.

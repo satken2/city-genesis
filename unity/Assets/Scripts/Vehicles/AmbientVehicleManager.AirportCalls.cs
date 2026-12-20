@@ -6,11 +6,8 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 
 /// <summary>
-/// Airliners at airport terminals: buildings whose agent_master has a runway_length. Once per epoch, sample each active
-/// terminal. For a selected terminal, an airliner lands on the nearest runway, taxis to a stand on the apron between the
-/// runway and the terminal, stays, then back-taxis to the landing end and takes off. Runways have no taxiways, so the
-/// aircraft use the runway itself as small airports do. Aircraft join the cycle at a random point (or parked), so a city
-/// shows aircraft as soon as it loads.
+/// エポックごとに稼働中のターミナルで発着を抽選する。離着陸する滑走路と地上の経路は
+/// エプロンの接続路と共通にし、近くに別の滑走路があっても敷地を横切らない。
 /// </summary>
 public sealed partial class AmbientVehicleManager
 {
@@ -33,7 +30,6 @@ public sealed partial class AmbientVehicleManager
     private const float AirportCallChance = .8f;        // Probability of an airliner visiting an active terminal, per terminal and epoch.
     private const float StartParkedChance = .5f;         // Probability that a visit starts parked at the stand.
     private const float MinStayHours = 1f, MaxStayHours = 3f;
-    private const float MaxTerminalDistance = 2000f;     // Furthest runway centreline from a terminal's centre [m].
     private const float MinRunwayLength = 800f;
     private const float StandFromEdge = 45f;             // Runway edge to the stand [m], clear of the runway for a 60 m airliner.
     private const float TouchdownFrom = 300f;            // Runway end to the touchdown point [m].
@@ -64,7 +60,7 @@ public sealed partial class AmbientVehicleManager
     /// <summary>Reload terminals on the same signal as port calls: data refetches after epochs, edits and city loading.</summary>
     private void UpdateAirportCalls()
     {
-        if (airportRefreshing || airportVersion == TerrainManager.ShoreDataVersion) return;
+        if (airportRefreshing || airportVersion == TerrainManager.ShoreDataVersion || CityDataCache.Instance?.IsSettled != true) return;
         StartCoroutine(RefreshAirportCalls());
     }
 
@@ -121,10 +117,20 @@ public sealed partial class AmbientVehicleManager
             RemoveVehicles(v => v.flight != null && !active.Contains(v.flight.agentId));
             rolledTerminals.RemoveWhere(id => !active.Contains(id));
 
+            var connections = new Dictionary<int, (PathSummary path, RunwayLayout.Gate gate, float length)>();
+            foreach (var path in runways)
+            {
+                if (!RunwayLayout.TryFrame(path, out var a, out var b)) continue;
+                float length = Vector2.Distance(a, b);
+                foreach (var gate in RunwayAccess.Gates(path))
+                    if (!connections.TryGetValue(gate.Agent, out var other) || length > other.length)
+                        connections[gate.Agent] = (path, gate, length);
+            }
             foreach (var terminal in terminals)
             {
+                if (!connections.TryGetValue(terminal.agent_id, out var connection)) continue;
                 if (!rolledTerminals.Add(terminal.agent_id) || Random.value >= AirportCallChance) continue;
-                Flight flight = PlanFlight(terminal, runways);
+                Flight flight = PlanFlight(connection.path, connection.gate, Random.value < .5f);
                 if (flight != null) LaunchFlight(flight);
             }
         }
@@ -134,62 +140,80 @@ public sealed partial class AmbientVehicleManager
         }
     }
 
-    private static Vector2 PointXZ(List<object> point)
+    private static Flight PlanFlight(PathSummary path, RunwayLayout.Gate gate, bool reverse)
     {
-        float[] p = GeneratedModelUtils.ToFloatArray(point);
-        return p == null || p.Length < 2 ? new Vector2(float.NaN, float.NaN) : new Vector2(p[0], p[p.Length - 1]);
-    }
-
-    private static float Ground(Vector2 p) => Utils.GetGroundHeight(new Vector3(p.x, 1000f, p.y));
-
-    /// <summary>Visit of an airliner to the terminal along its nearest runway; null if no runway is near enough.</summary>
-    private static Flight PlanFlight(BuildingSummary terminal, List<PathSummary> runways)
-    {
-        float[] c = terminal.centerPointArray;
-        if (c == null || c.Length < 2) return null;
-        var centre = new Vector2(c[0], c[1]);
-        PathSummary runway = null;
-        Vector2 a = default, b = default;
-        float nearest = MaxTerminalDistance;
-        foreach (var path in runways)
-        {
-            Vector2 p = PointXZ(path.start_point), q = PointXZ(path.end_point);
-            if (float.IsNaN(p.x) || float.IsNaN(q.x) || Vector2.Distance(p, q) < MinRunwayLength) continue;
-            Vector2 d = q - p;
-            float t = Mathf.Clamp01(Vector2.Dot(centre - p, d) / d.sqrMagnitude);
-            float distance = Vector2.Distance(centre, p + d * t);
-            if (distance < nearest) { nearest = distance; runway = path; a = p; b = q; }
-        }
-        if (runway == null) return null;
-
+        if (!RunwayLayout.TryFrame(path, out Vector2 a, out Vector2 b)) return null;
         float length = Vector2.Distance(a, b);
-        Vector2 u = (b - a) / length;
-        Vector2 n = new Vector2(-u.y, u.x);
-        if (Vector2.Dot(centre - a, n) < 0f) n = -n;
-        float halfWidth = (MasterDataStore.Instance?.GetPathMaster(runway.path_variant)?.width ?? 60f) * .5f;
-        Vector2 exit = a + u * Mathf.Clamp(Vector2.Dot(centre - a, u), 0f, length);
-        Vector2 stand = exit + n * (halfWidth + StandFromEdge);
-        if (Random.value < .5f) { (a, b) = (b, a); u = -u; }
-
-        Vector2 touchdown = a + u * TouchdownFrom;
-        Vector2 rollEnd = a + u * Mathf.Min(length - 100f, TouchdownFrom + RolloutLength);
-        Vector2 liftOff = a + u * Mathf.Min(length - 100f, LiftOffFrom);
-        Vector2 approach = touchdown - u * ApproachLength;
-        Vector2 climb = liftOff + u * ClimbLength;
-        float touchdownY = Ground(touchdown), liftOffY = Ground(liftOff);
-        Vector3 At(Vector2 p) => new Vector3(p.x, Ground(p), p.y);
-        var points = new[]
+        if (length < MinRunwayLength) return null;
+        var site = new RunwayLayout(path.path_variant, path.width, length);
+        Vector2 u = (b - a).normalized, right = new Vector2(u.y, -u.x);
+        Vector2 Local(Vector2 p) => reverse ? site.Mirror(p) : p;
+        Vector2 OnRunway(float s) => new(s, site.Runway);
+        Vector3 At(Vector2 local)
         {
-            new Vector3(approach.x, touchdownY + ApproachLength * Mathf.Tan(GlideSlopeDeg * Mathf.Deg2Rad), approach.y),
-            At(touchdown), At(rollEnd), At(exit), At(stand), At(exit), At(a), At(liftOff),
-            new Vector3(climb.x, liftOffY + ClimbLength * Mathf.Tan(ClimbSlopeDeg * Mathf.Deg2Rad), climb.y),
-        };
-        var speeds = new[] { ApproachSpeed, TouchdownSpeed, TaxiSpeed * 1.5f, TaxiSpeed, MinFlightSpeed, TaxiSpeed, MinFlightSpeed, LiftOffSpeed, ClimbSpeed };
-        var along = new float[points.Length];
-        for (int i = 1; i < points.Length; i++) along[i] = along[i - 1] + Vector3.Distance(points[i - 1], points[i]);
+            Vector2 p = a + u * Local(local).x + right * local.y;
+            var world = new Vector3(p.x, 1000f, p.y);
+            world.y = Utils.GetGroundHeight(world);
+            return world;
+        }
+        var points = new List<Vector3>();
+        var speeds = new List<float>();
+        void Add(Vector2 p, float speed)
+        {
+            var world = At(p);
+            if (points.Count > 0 && (points[^1] - world).sqrMagnitude < .0001f) return;
+            points.Add(world);
+            speeds.Add(speed);
+        }
+        Vector3 heading = new Vector3(u.x, 0, u.y) * (reverse ? -1 : 1);
+        var touchdown = OnRunway(TouchdownFrom);
+        points.Add(At(touchdown) - heading * ApproachLength + Vector3.up * (ApproachLength * Mathf.Tan(GlideSlopeDeg * Mathf.Deg2Rad)));
+        speeds.Add(ApproachSpeed);
+        Add(touchdown, TouchdownSpeed);
+        Vector2 junction = Local(site.Junction(gate));
+        Vector2 boundary = Local(site.Boundary(gate));
+        Vector2 stand = boundary + Vector2.up * (gate.Side * StandFromEdge);
+        if (site.Parallel)
+        {
+            // 斜めの出口を抜けてそのまま前進できる便だけが使う。それ以外は終端で曲がって戻る。
+            bool useExit = site.Exit.Count > 0 && junction.x >= site.Exit[^1].x;
+            float leave = useExit ? site.Exit[0].x : length - site.Turn;
+            Add(OnRunway(Mathf.Min(TouchdownFrom + RolloutLength, leave)), TaxiSpeed * 1.5f);
+            if (useExit)
+            {
+                foreach (var p in site.Exit) Add(p, TaxiSpeed);
+            }
+            else
+            {
+                foreach (var p in site.Spine)
+                {
+                    Vector2 q = site.Mirror(p);
+                    if (q.x < junction.x) break;
+                    Add(q, TaxiSpeed);
+                }
+            }
+        }
+        else
+        {
+            Add(OnRunway(Mathf.Min(length - 100f, TouchdownFrom + RolloutLength)), TaxiSpeed * 1.5f);
+        }
+        Add(junction, TaxiSpeed);
+        Add(boundary, TaxiSpeed);
+        Add(stand, MinFlightSpeed);
+        int parked = points.Count - 1;
+        Add(boundary, TaxiSpeed);
+        Add(junction, TaxiSpeed);
+        for (int i = site.Spine.Count - 1; i >= 0; i--)
+            if (site.Spine[i].x < junction.x) Add(site.Spine[i], TaxiSpeed);
+        Add(OnRunway(site.Turn), MinFlightSpeed);
+        Add(OnRunway(Mathf.Min(length - 100f, LiftOffFrom)), LiftOffSpeed);
+        points.Add(points[^1] + heading * ClimbLength + Vector3.up * (ClimbLength * Mathf.Tan(ClimbSlopeDeg * Mathf.Deg2Rad)));
+        speeds.Add(ClimbSpeed);
+        var along = new float[points.Count];
+        for (int i = 1; i < points.Count; i++) along[i] = along[i - 1] + Vector3.Distance(points[i - 1], points[i]);
         return new Flight
         {
-            agentId = terminal.agent_id, points = points, speeds = speeds, along = along, parkIndex = 4,
+            agentId = gate.Agent, points = points.ToArray(), speeds = speeds.ToArray(), along = along, parkIndex = parked,
             stay = Random.Range(MinStayHours, MaxStayHours) * 3600f,
         };
     }

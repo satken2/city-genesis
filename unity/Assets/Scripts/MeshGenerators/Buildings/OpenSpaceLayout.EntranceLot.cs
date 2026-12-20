@@ -27,12 +27,16 @@ public static partial class OpenSpaceLayout
     // s は接道辺に沿う方向、t は敷地の奥。両者の原点は接道辺の中央。
     public static Plan CreateEntranceLot(Vector2[] lot, Vector2[] footprint, Vector2[] facade, float doorWidth,
         float visualVariant2, IReadOnlyDictionary<string, Vector2> sizes, EntranceSite kind)
+        => EntranceLot(lot, footprint, facade, doorWidth, visualVariant2, sizes, kind, null);
+
+    internal static Plan EntranceLot(Vector2[] lot, Vector2[] footprint, Vector2[] facade, float doorWidth,
+        float visualVariant2, IReadOnlyDictionary<string, Vector2> sizes, EntranceSite kind, (Vector2 a, Vector2 b)? runway)
     {
         var plan = new Plan { Polygon = lot };
         if (lot == null || lot.Length < 3 || footprint == null || footprint.Length < 3 || sizes == null) return plan;
         uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2) * 1000000f);
         if (kind == EntranceSite.Airport)
-            return Airport(plan, footprint, facade ?? footprint, doorWidth, seed, sizes);
+            return Airport(plan, footprint, facade ?? footprint, doorWidth, seed, sizes, runway);
         Frame f = FacilityFrame(plan, seed);
         Geometry site = LocalSite(plan, f), body = LocalSite(new Plan { Polygon = footprint }, f);
         if (site == null || body == null) return plan;

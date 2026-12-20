@@ -154,6 +154,16 @@ public class RoadPath : IPathMeshGenerator
         }
     }
 
+    internal static Material MarkingColor(string key, Color color)
+    {
+        if (MaterialCache.TryGetValue(key, out Material cached)) return cached;
+        var source = GetFallbackRoadMaterial();
+        if (source == null) return null;
+        var paint = new Material(source) { name = key, color = color };
+        MaterialCache[key] = paint;
+        return paint;
+    }
+
     private static Material GetFallbackRoadMaterial()
     {
         // Use URP-compatible assets through the shared pool, preserving shader references in builds.

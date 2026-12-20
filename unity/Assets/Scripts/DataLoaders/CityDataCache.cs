@@ -55,6 +55,7 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly List<(PropObstacleItem item, Rect bounds)> water = new();
     /// <summary>Obstacles made from parcel and path records, by ID. Dropped when the record is refetched or removed (its shape may differ).</summary>
     private readonly Dictionary<int, PropObstacleItem> parcelObstacles = new(), pathObstacles = new();
+    private readonly Dictionary<int, (int revision, List<PropObstacleItem> strips)> runwayPavement = new();
     private readonly Dictionary<int, RoadMotionData> motion = new();
     /// <summary>Paths whose records were refreshed but whose travel times were not fetched yet. Kept across failed synchronizations.</summary>
     private readonly HashSet<int> motionPending = new();
@@ -93,7 +94,7 @@ public sealed class CityDataCache : MonoBehaviour
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
         parcels.Removed = id => parcelObstacles.Remove(id);
-        paths.Removed = id => pathObstacles.Remove(id);
+        paths.Removed = id => { pathObstacles.Remove(id); runwayPavement.Remove(id); };
     }
 
     private void OnDestroy()
@@ -136,7 +137,7 @@ public sealed class CityDataCache : MonoBehaviour
         // 通常の建物だけを再描画するときには、超遠景のメッシュが引き続き同じ画素を参照する。
         BuildingWindowLights.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
-        water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); motion.Clear(); motionPending.Clear();
+        water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
         suburbVisualBlocks.Clear(); unannexedSuburbParcelIds.Clear();
         suburbSyntheticBuildingIds.Clear(); suburbSyntheticPathIds.Clear(); suburbSyntheticNodeIds.Clear();
         suburbVisualsLoaded = false;
@@ -169,13 +170,13 @@ public sealed class CityDataCache : MonoBehaviour
         return new PropListResponse { scatters = scatters.Query(rect), instances = instances.Query(rect), obstacles = ObstaclesIn(expanded, forGrass: false) };
     }
 
-    // 地表の草と樹木で道路・水域の除外範囲を共有し、区画の扱いだけを変える。
+    // 未舗装の区画と滑走路の余白には地表の草を残す。樹木は用地全体から除外する。
     internal List<PropObstacleItem> ObstaclesIn(Rect area, bool forGrass)
     {
         var result = new List<PropObstacleItem>();
         foreach (ParcelSummary parcel in parcels.Query(area))
             if (!forGrass || !KeepsGroundGrass(parcel)) AddDeveloped(result, parcel);
-        foreach (ConstructionPathSummary path in paths.Query(area)) AddDeveloped(result, path);
+        foreach (ConstructionPathSummary path in paths.Query(area)) AddDeveloped(result, path, forGrass);
         foreach (var (item, bounds) in water)
             if (SpatialTable<PropObstacleItem>.Overlaps(bounds, area)) result.Add(item);
         return result;
@@ -218,13 +219,48 @@ public sealed class CityDataCache : MonoBehaviour
         if (item.polygon != null) result.Add(item);
     }
 
-    private void AddDeveloped(List<PropObstacleItem> result, ConstructionPathSummary path)
+    private void AddDeveloped(List<PropObstacleItem> result, ConstructionPathSummary path, bool forGrass = false)
     {
         if (path.is_underground != 0 || path.path_type == Constants.PATH_TRANSPORT) return;
         if (path.path_id < 0 && path.status != Constants.STATUS_ACTIVE) return;
+        if (forGrass && path.path_type == Constants.PATH_RUNWAY && path.status != Constants.STATUS_CONSTRUCTING)
+        {
+            // ターミナルの増減でも接続路が変わる。都市の写しが同じ間は全ての草の小区画で輪郭を共有する。
+            if (!runwayPavement.TryGetValue(path.path_id, out var cached) || cached.revision != Revision)
+                runwayPavement[path.path_id] = cached = (Revision, RunwayPavement(path));
+            result.AddRange(cached.strips);
+            return;
+        }
         if (!pathObstacles.TryGetValue(path.path_id, out PropObstacleItem item))
             pathObstacles[path.path_id] = item = DevelopedObstacle($"path:{path.path_id}", GeneratedModelUtils.ToFloatJaggedArray(path.polygon));
         if (item.polygon != null) result.Add(item);
+    }
+
+    private static List<PropObstacleItem> RunwayPavement(ConstructionPathSummary path)
+    {
+        var result = new List<PropObstacleItem>();
+        if (!RunwayLayout.TryFrame(path, out var a, out var b)) return result;
+        var site = new RunwayLayout(path.path_variant, path.width, Vector2.Distance(a, b));
+        Vector2 forward = (b - a).normalized, right = new(forward.y, -forward.x);
+        float[] World(Vector2 p)
+        {
+            Vector2 point = a + forward * p.x + right * p.y;
+            return new[] { point.x, point.y };
+        }
+        void Add(IList<Vector2> axis, float width)
+        {
+            var ring = new float[2 * axis.Count][];
+            for (int i = 0; i < axis.Count; i++)
+            {
+                Vector2 offset = RunwayLayout.EdgeOffset(axis, i, width);
+                ring[i] = World(axis[i] - offset);
+                ring[ring.Length - 1 - i] = World(axis[i] + offset);
+            }
+            result.Add(DevelopedObstacle($"path:{path.path_id}:pavement:{result.Count}", ring));
+        }
+        Add(new[] { new Vector2(0, site.Runway), new Vector2(site.Length, site.Runway) }, Constants.RUNWAY_BODY_WIDTH_M);
+        foreach (var axis in site.Taxiways(RunwayAccess.Gates(path))) Add(axis, Constants.RUNWAY_TAXIWAY_WIDTH_M);
+        return result;
     }
 
     /// <summary>

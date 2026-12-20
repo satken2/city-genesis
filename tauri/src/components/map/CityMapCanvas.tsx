@@ -122,6 +122,11 @@ import {
   PATH_WALKWAY,
   PATH_TRACK,
   PATH_RUNWAY,
+  RUNWAY_WITH_TAXIWAY,
+  RUNWAY_AXIS_LEFT_M,
+  RUNWAY_TAXIWAY_RIGHT_M,
+  RUNWAY_BODY_WIDTH_M,
+  RUNWAY_TAXIWAY_WIDTH_M,
   MODEL_PARK,
   MODEL_MODULAR_GROUND,
   ROAD_COLOR_PALETTE,
@@ -516,8 +521,8 @@ type VectorState = {
   roadBands: RoadBand[];
   railPath: Path2D | null;
   railSourceBands: { path: Path2D; color: string }[];
-  /** Runway pavement surfaces and centrelines with the narrowest runway width (m), drawn with the arterial roads. */
-  runways: { surface: Path2D; centerline: Path2D; width: number } | null;
+  /** 敷地は芝生を含む。滑走路と誘導路はそれぞれの中心線から実幅で描く。 */
+  runways: { field: Path2D; centerline: Path2D; taxiway: Path2D } | null;
   /** Building footprints grouped by fill color (normal light gray, source colors, or inside/outside coverage). */
   buildingBands: { path: Path2D; color: string }[];
   /** Buildings extruded into simple 3D (excluding parks). */
@@ -1993,13 +1998,14 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           }
         }
         if (shown.trunkRoads && vec.runways) {
-          ctx.fillStyle = COLOR_RUNWAY;
-          ctx.fill(vec.runways.surface);
-          if (vec.runways.width * z < 1) {
-            ctx.strokeStyle = COLOR_RUNWAY;
-            ctx.lineWidth = px(1);
-            ctx.stroke(vec.runways.centerline);
-          } else {
+          ctx.fillStyle = "#a3ba88";
+          ctx.fill(vec.runways.field);
+          ctx.strokeStyle = COLOR_RUNWAY;
+          ctx.lineWidth = RUNWAY_TAXIWAY_WIDTH_M;
+          ctx.stroke(vec.runways.taxiway);
+          ctx.lineWidth = Math.max(RUNWAY_BODY_WIDTH_M, px(1));
+          ctx.stroke(vec.runways.centerline);
+          if (RUNWAY_BODY_WIDTH_M * z >= 1) {
             // Centreline dashes at actual size, kept at least 1 px wide so they stay visible when zoomed out.
             ctx.strokeStyle = COLOR_RUNWAY_MARKING;
             ctx.lineWidth = Math.max(1, px(1));
@@ -2655,16 +2661,27 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             }
             hasRail = true;
           } else if (p.path_type === PATH_RUNWAY) {
+            const [x, z] = pts[0], [endX, endZ] = pts[pts.length - 1];
+            const length = Math.hypot(endX - x, endZ - z);
+            if (length < 0.01) continue;
+            const ux = (endX - x) / length, uz = (endZ - z) / length;
+            const at = (s: number, right: number): [number, number] =>
+              [x + ux * s + uz * right, z + uz * s - ux * right];
+            runways ??= { field: new Path2D(), centerline: new Path2D(), taxiway: new Path2D() };
+            const parallel = p.path_variant === RUNWAY_WITH_TAXIWAY;
+            const axis = parallel ? -RUNWAY_AXIS_LEFT_M : 0;
             const width = widthOf(p);
-            runways ??= { surface: new Path2D(), centerline: new Path2D(), width };
-            runways.width = Math.min(runways.width, width);
-            append(runways.centerline, pts);
-            if (p.polygon && p.polygon.length >= 3) {
-              runways.surface.addPath(buildPolygonPath([p], false));
-            } else {
-              const centerline = new RoadCenterline();
-              append(centerline, pts);
-              runways.surface.addPath(buildPolygonPath([{ polygon: roadSurface(centerline.points, width, width, width) }], false));
+            const polygon = p.polygon && p.polygon.length >= 3 ? p.polygon : roadSurface(pts, width, width, width);
+            runways.field.addPath(buildPolygonPath([{ polygon }], false));
+            appendPolyline(runways.centerline, [at(0, axis), at(length, axis)]);
+            if (parallel && length > 3 * RUNWAY_TAXIWAY_WIDTH_M) {
+              const taxi = RUNWAY_TAXIWAY_RIGHT_M, turn = Math.min(35, length * .22);
+              appendPolyline(runways.taxiway, [at(turn, axis), at(turn, taxi), at(length - turn, taxi), at(length - turn, axis)]);
+              const begin = length * .6, end = begin + (taxi - axis) * 1.5;
+              if (end + 50 <= length - turn - Math.min(turn, 30)) {
+                appendPolyline(runways.taxiway, [at(begin, axis), at(end, taxi)]);
+                appendPolyline(runways.taxiway, [at(length - begin, axis), at(length - end, taxi)]);
+              }
             }
           } else if (
             p.path_type === PATH_STREET ||
