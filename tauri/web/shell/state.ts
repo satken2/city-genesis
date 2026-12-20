@@ -5,6 +5,7 @@
 import registryJson from "../../src-tauri/config/window-registry.json";
 import mutexGroupsJson from "../../src-tauri/config/window-mutex-groups.json";
 import { CORE_API_URL } from "./config";
+import type { WindowHelp } from "./hudGuide";
 
 export type WindowLayout =
   | "default"
@@ -139,6 +140,7 @@ export const state = {
   pendingNoticeWindow: false,
   tutorialPendingShow: false,
   hudGuide: "idle" as "idle" | "waiting" | "showing",
+  windowHelp: null as WindowHelp | null,
   parameterSetupEditMode: false,
   notificationQueue: [] as NotificationPayload[],
   notificationShowing: false,

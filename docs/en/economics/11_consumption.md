@@ -29,10 +29,13 @@ Satisfaction measures how well needs for goods and services were met.
 | Nutrition (`satis_nutrition`) | Whether sufficient food is available |
 | Healthcare (`satis_healthcare`) | Whether necessary medical care is received |
 | Tourism experience (`satis_tourism`) | Whether tourism experience demand is met |
+| Exercise (`satis_exercise`) | Whether residents get enough exercise |
 | Entertainment and leisure (`satis_leisure`) | Whether entertainment and leisure can be enjoyed |
 | Material well-being (`satis_wealth`) | Whether goods enriching daily life are available |
 
-Nutrition and healthcare affect health; entertainment and material well-being affect quality of life ([scores and achievements](16_scores-and-achievements.md)).
+Nutrition, healthcare, and exercise affect health; entertainment and material well-being affect quality of life ([scores and achievements](16_scores-and-achievements.md)).
+
+Exercise counts walking to work, school, and shops first, and residents get the rest at parks, sports parks, and community gymnasiums. Whatever is still missing is covered by paid fitness services.
 
 ## 11.4. Car use
 

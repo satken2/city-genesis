@@ -9,6 +9,7 @@
     "history": "History",
     "daysSinceEpoch": "{{days}} days since Jan 1, 1800",
     "close": "Close",
+    "help": "Help",
     "next": "Next",
     "sqm": "{{value}} m²",
     "save": "Save",

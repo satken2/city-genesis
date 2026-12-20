@@ -597,14 +597,6 @@
     "policy": "single",
     "actions": []
   },
-  "window_help": {
-    "title": "ヘルプ",
-    "width": 760,
-    "height": 420,
-    "resizable": false,
-    "policy": "single",
-    "actions": []
-  },
   "development_notice": {
     "title": "お知らせ",
     "width": 520,

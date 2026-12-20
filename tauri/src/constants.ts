@@ -212,6 +212,7 @@ export const PRODUCT_NURSING_CARE_SERVICE: number = 216;
 export const PRODUCT_MEDICAL_SERVICES: number = 217;
 export const PRODUCT_TOURISM_EXPERIENCE: number = 218;
 export const PRODUCT_INTERCITY_TRAVEL: number = 219;
+export const PRODUCT_EXERCISE: number = 222;
 export const PRODUCT_SOFTWARE: number = 301;
 export const PRODUCT_WATER_SUPPLY: number = 302;
 export const PRODUCT_ELECTRICITY: number = 303;

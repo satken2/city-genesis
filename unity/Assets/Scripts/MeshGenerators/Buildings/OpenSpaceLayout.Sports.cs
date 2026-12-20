@@ -64,7 +64,7 @@ public static partial class OpenSpaceLayout
     }
 
     // 広い順。先に置いた競技場が場所を取るので、この並びが割り当ての優先順になる。
-    static readonly Lazy<CourtKind[]> CourtKinds = new Lazy<CourtKind[]>(() => new[] { Baseball(), Track(), Soccer(), Tennis() });
+    static readonly Lazy<CourtKind[]> CourtKinds = new Lazy<CourtKind[]>(() => new[] { Baseball(), Track(), Soccer(), Tennis(), Basketball() });
 
     static BufferParameters Smooth() => new BufferParameters { JoinStyle = JoinStyle.Round, QuadrantSegments = 12 };
     static BufferParameters Mitre() => new BufferParameters { JoinStyle = JoinStyle.Mitre };
@@ -205,6 +205,36 @@ public static partial class OpenSpaceLayout
         } };
     }
 
+    /// <summary>バスケットボールコート1面(28×15m)。フェンスで囲わず、両端にゴールを置く。</summary>
+    static CourtKind Basketball()
+    {
+        const double halfLength = 14, halfWidth = 7.5, runoff = 2, circle = 1.8, arc = 6.75, corner = 6.6, basket = 1.575, ring = .225, lane = 5.8, laneHalf = 2.45;
+        var outline = Rect(-halfLength - runoff, -halfWidth - runoff, halfLength + runoff, halfWidth + runoff);
+        return new CourtKind { Surface = "site_court", Outline = outline, Turns = 2, Doors = new[] { (0, -1), (1, 0), (-1, 0), (0, 1) }, Draw = pen =>
+        {
+            pen.Fill(outline, "site_court");
+            var lines = new List<Geometry> {
+                Stroke(Rect(-halfLength, -halfWidth, halfLength, halfWidth)), LineY(0, -halfWidth, halfWidth),
+                Stroke(Disc(0, 0, circle))
+            };
+            foreach (int side in new[] { -1, 1 })
+            {
+                double edge = side * halfLength, hoop = side * (halfLength - basket), free = side * (halfLength - lane);
+                // スリーポイントラインは、リングの真下を中心とする円弧と、サイドラインから0.9m内側をエンドラインまで延びる直線からなる。
+                var three = Union(Disc(hoop, 0, arc), Rect(Math.Min(edge, hoop), -corner, Math.Max(edge, hoop), corner));
+                lines.Add(Stroke(And(three, Rect(Math.Min(edge, 0), -corner, Math.Max(edge, 0), corner))));
+                lines.Add(Stroke(Rect(Math.Min(edge, free), -laneHalf, Math.Max(edge, free), laneHalf)));
+                lines.Add(Stroke(Disc(free, 0, circle)));
+                // ゴールは手前の端をリングの手前の縁に合わせ、奥行きの分だけエンドラインの外へ伸ばす。
+                if (pen.Sizes.TryGetValue("site_hoop", out var hoopSize)) pen.Put("site_hoop", hoop - side * (ring - hoopSize.y * .5), 0, -side, 0);
+            }
+            pen.Lines(lines);
+            foreach (int sx in new[] { -1, 1 })
+                foreach (int sy in new[] { -1, 1 })
+                    pen.Light(sx * (halfLength + runoff - 1), sy * (halfWidth + runoff - 1), 0, 0);
+        } };
+    }
+
     /// <summary>
     /// 競技場の割り当て。境界から CourtMargin 内側・ほかの競技場から CourtGap 離れた所に輪郭が収まる種類だけを置く。
     /// 置き場は接道辺からいちばん奥に寄せ、手前に公園の部分をまとめて残す。左右のどちらへ寄せるかは seed で決まる。
@@ -278,6 +308,29 @@ public static partial class OpenSpaceLayout
             taken.Add(best.Outline.Buffer(CourtGap));
         }
         return courts;
+    }
+
+    /// <summary>
+    /// 公園の部分を作らない敷地では、奥に寄せた競技場をまとめて敷地の外接箱の中央へ移し、まわりの芝を均等に残す。
+    /// 移した先が敷地から出るときは動かさない。
+    /// </summary>
+    static void CenterCourts(List<ParkCourt> courts, Geometry site)
+    {
+        var group = new Envelope();
+        foreach (var court in courts) group.ExpandToInclude(court.Outline.EnvelopeInternal);
+        var box = site.EnvelopeInternal;
+        double ds = box.Centre.X - group.Centre.X, dt = box.Centre.Y - group.Centre.Y;
+        var move = AffineTransformation.TranslationInstance(ds, dt);
+        var room = PreparedGeometryFactory.Prepare(site.Buffer(-CourtMargin));
+        var moved = courts.ConvertAll(court => move.Transform(court.Outline));
+        if (!moved.TrueForAll(room.Covers)) return;
+        for (int i = 0; i < courts.Count; i++)
+        {
+            var court = courts[i];
+            court.S += ds; court.T += dt; court.Outline = moved[i];
+            court.Doors = CourtDoors(court);
+            court.Door = court.Doors[0];
+        }
     }
 
     /// <summary>出入口の候補。競技場の中心から向きごとに輪郭まで進んだ点。</summary>

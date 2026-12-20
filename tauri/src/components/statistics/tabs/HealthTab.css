@@ -1,10 +1,11 @@
 /**
  * Health and sanitation tab styles.
  *
- * A scope dropdown at the top, followed by two equal-width columns in the middle (life
- * expectancy line chart and stacked horizontal death-age distribution bars by cause and age
- * band), and two equal-width columns at the bottom (nutrition and healthcare fulfillment
- * distributions). Charts are not enclosed in cards and use the population tab's styles.
+ * A scope dropdown at the top and a thin bar of exercise sources, followed by two equal-width
+ * columns in the middle (life expectancy line chart and stacked horizontal death-age distribution
+ * bars by cause and age band), and three equal-width columns at the bottom (sanitation, healthcare
+ * and exercise fulfillment distributions). Charts are not enclosed in cards and use the population
+ * tab's styles.
  */
 
 .health-tab {
@@ -104,6 +105,48 @@
   height: 100%;
   color: var(--ui-text-muted);
   font-size: 1rem;
+}
+
+/* ========== Exercise sources ========== */
+
+.health-exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+}
+
+.health-exercise__bar {
+  display: flex;
+  height: 14px;
+  background: var(--ui-well-bg);
+}
+
+.health-exercise__segment {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.health-exercise__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--ui-text-label);
+}
+
+.health-exercise__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.health-exercise__swatch {
+  width: 10px;
+  height: 10px;
 }
 
 /* ========== Loading and errors ========== */

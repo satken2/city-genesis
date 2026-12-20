@@ -256,13 +256,15 @@ public static class OpenSpaceQA
             CheckCampus(sports);
             Vector2[] Box(float w,float h)=>new[]{new Vector2(-w/2,-h/2),new Vector2(w/2,-h/2),new Vector2(w/2,h/2),new Vector2(-w/2,h/2)};
             var courtSurfaces=new[]{"site_diamond","site_track","site_pitch","site_court"};
-            var sportsCases=new (string name,Vector2[] polygon,string[] courts)[] {
-                ("tennis",Box(60,50),new[]{"site_court"}),
-                ("default",Box(150,100),new[]{"site_diamond","site_pitch"}),
-                ("large",Box(260,200),courtSurfaces),
-                ("trapezoid",new[]{new Vector2(-90,-65),new Vector2(90,-65),new Vector2(60,65),new Vector2(-50,65)},new[]{"site_diamond","site_court"}),
-                ("concave",new[]{new Vector2(-100,-85),new Vector2(100,-85),new Vector2(100,-15),new Vector2(10,-15),new Vector2(10,85),new Vector2(-100,85)},new[]{"site_diamond","site_track","site_pitch"}),
-                ("narrow",Box(30,200),new string[0])};
+            // nets はテニスコートのネットの数(テニス1か所に2枚)。バスケットボールコートも面は site_court なので、テニスはネットで見分ける。
+            var sportsCases=new (string name,Vector2[] polygon,string[] courts,int nets,bool paths)[] {
+                ("tennis",Box(60,50),new[]{"site_court"},2,true),
+                ("default",Box(150,100),new[]{"site_diamond","site_pitch"},0,true),
+                ("large",Box(260,200),courtSurfaces,2,true),
+                ("trapezoid",new[]{new Vector2(-90,-65),new Vector2(90,-65),new Vector2(60,65),new Vector2(-50,65)},new[]{"site_diamond","site_court"},2,true),
+                ("concave",new[]{new Vector2(-100,-85),new Vector2(100,-85),new Vector2(100,-15),new Vector2(10,-15),new Vector2(10,85),new Vector2(-100,85)},new[]{"site_diamond","site_track","site_pitch"},0,true),
+                ("narrow",Box(30,200),new[]{"site_court"},0,true),
+                ("courts only",Box(40,30),new[]{"site_court"},0,false)};
             foreach(var item in sportsCases)
             {
                 object plan=Plan(item.polygon,12,.5f,sports);
@@ -273,12 +275,12 @@ public static class OpenSpaceQA
                 string[] Courts(Snapshot s)=>courtSurfaces.Where(n=>s.surfaces.Any(x=>x.material==n)).ToArray();
                 int Count(string part)=>snapshot.props.Count(x=>x.part==part);
                 Require(Courts(snapshot).SequenceEqual(courtSurfaces.Where(n=>item.courts.Contains(n))),"Unexpected courts in "+item.name+": "+string.Join(",",Courts(snapshot)));
-                Require(snapshot.surfaces.Any(x=>x.material=="site_paving"),"Sports park without paths "+item.name);
+                Require(snapshot.surfaces.Any(x=>x.material=="site_paving")==item.paths,(item.paths?"Sports park without paths ":"Paths around courts only ")+item.name);
                 if(item.courts.Length>0)Require(snapshot.surfaces.Any(x=>x.material=="site_marking") && Count("site_floodlight")>=4,"Court without lines or lights "+item.name);
                 Require(!item.courts.Contains("site_diamond") || (Count("site_backstop")==1 && Count("site_fence")>20),"Baseball field furniture "+item.name);
                 Require(!item.courts.Contains("site_track") || Count("site_stand")>=1,"Track stands "+item.name);
                 Require(!item.courts.Contains("site_pitch") || Count("site_goal")==2,"Soccer goals "+item.name);
-                Require(!item.courts.Contains("site_court") || (Count("site_net")==2 && Count("site_fence")>20),"Tennis court furniture "+item.name);
+                Require(Count("site_net")==item.nets && (item.nets==0 || Count("site_fence")>20),"Tennis court furniture "+item.name);
                 // Courts are placed in the local coordinates of the roadside edge, so a rotated and moved site gets the same courts.
                 var rotated=new Vector2[item.polygon.Length];var q=Quaternion.Euler(0,0,37);
                 for(int i=0;i<rotated.Length;i++){var v=q*(Vector3)item.polygon[i];rotated[i]=new Vector2(v.x+100,v.y-55);}

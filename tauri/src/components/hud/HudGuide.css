@@ -31,6 +31,10 @@
   transform: translate(-50%, -50%);
 }
 
+.hud-guide-bubble--wide {
+  width: min(48rem, 90vw);
+}
+
 /* Clip the bordered tail to the outer half, then cover the seam with an unbordered fill so the border wraps seamlessly. */
 .hud-guide-bubble[data-side]::before,
 .hud-guide-bubble[data-side]::after {

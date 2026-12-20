@@ -9,6 +9,7 @@
     "history": "Historique",
     "daysSinceEpoch": "{{days}} jours depuis le 1er janvier 1800",
     "close": "Fermer",
+    "help": "Aide",
     "next": "Suivant",
     "sqm": "{{value}} m²",
     "save": "Enregistrer",

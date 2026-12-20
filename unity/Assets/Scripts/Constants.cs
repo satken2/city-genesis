@@ -217,6 +217,7 @@ public static class Constants
     public const int PRODUCT_MEDICAL_SERVICES = 217;
     public const int PRODUCT_TOURISM_EXPERIENCE = 218;
     public const int PRODUCT_INTERCITY_TRAVEL = 219;
+    public const int PRODUCT_EXERCISE = 222;
     public const int PRODUCT_SOFTWARE = 301;
     public const int PRODUCT_WATER_SUPPLY = 302;
     public const int PRODUCT_ELECTRICITY = 303;

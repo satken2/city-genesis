@@ -7,14 +7,14 @@
  * (cached by useEpochCachedStats).
  *
  * Layout:
- * - Top: scope dropdown (entire city / individual Districts).
+ * - Top: scope dropdown (entire city / individual Districts), then a thin bar showing how Households'
+ *   exercise need is covered (walking, parks and gymnasiums, fitness services, shortfall).
  * - Middle (upper half): two columns.
  *     - Left (50%): life expectancy line chart, showing the average age of deceased Citizens.
  *     - Right (50%): death-age distribution (stacked horizontal bars by five-year age band and
  *       cause of death). Aggregated only city-wide, so show guidance when a District is selected.
- * - Bottom (lower half): two columns.
- *     - Left (50%): sanitation fulfillment (Household sanitation distribution, horizontal bars with no gaps).
- *     - Right (50%): healthcare fulfillment (Household healthcare distribution, horizontal bars with no gaps).
+ * - Bottom (lower half): three columns of Household fulfillment distributions (horizontal bars with no gaps):
+ *   sanitation, healthcare and exercise.
  */
 
 import { useMemo, useState } from "react";
@@ -72,6 +72,16 @@ type Scope = {
   healthcare_distribution: DistributionPoint[];
   /** Death counts by cause and age band. Available only city-wide; null for District scopes. */
   death_age_distribution: DeathAgeDistribution | null;
+  exercise_distribution: DistributionPoint[];
+  exercise_sources: ExerciseSources;
+};
+
+/** Exercise Households got in the latest Epoch (sessions), and what they need in total. */
+type ExerciseSources = {
+  walk: number;
+  facilities: number;
+  fitness: number;
+  need: number;
 };
 
 type HealthStats = {
@@ -88,6 +98,24 @@ const DEATH_CAUSES = [
   { key: "collapse", labelKey: "statistics.deathCauseCollapse", color: "var(--flat-series-5)" },
 ] as const;
 
+/** Sources of exercise in the order Households use them: walking first, then public facilities, then fitness services. */
+const EXERCISE_SOURCES = [
+  { key: "walk", labelKey: "statistics.exerciseWalk", color: "var(--flat-series-1)" },
+  { key: "facilities", labelKey: "statistics.exerciseFacilities", color: "var(--flat-series-2)" },
+  { key: "fitness", labelKey: "statistics.exerciseFitness", color: "var(--flat-series-3)" },
+] as const;
+
+/** Share of the exercise need covered by each source, filling the need in the order Households use them. */
+function exerciseShares(sources: ExerciseSources): { key: string; labelKey: string; color: string; share: number }[] {
+  let rest = sources.need;
+  const shares = EXERCISE_SOURCES.map((source) => {
+    const used = Math.min(Math.max(sources[source.key], 0), rest);
+    rest -= used;
+    return { ...source, share: used / sources.need };
+  });
+  return [...shares, { key: "shortfall", labelKey: "statistics.exerciseShortfall", color: "var(--ui-well-bg)", share: rest / sources.need }];
+}
+
 /** Dividers between stacked segments. Match the window background behind the chart. */
 const STACK_STROKE = "var(--ui-window-bg)";
 
@@ -101,6 +129,44 @@ const TOOLTIP_STYLE = {
   boxShadow: "var(--ui-pop-edge)",
   fontSize: "1rem",
 };
+
+/** Household fulfillment distribution (horizontal bars with no gaps). */
+function DistributionChart({ title, data }: { title: string; data: DistributionPoint[] }) {
+  const { t } = useTranslation();
+  const remPx = useRemPx();
+  return (
+    <section className="health-chart health-chart--half">
+      <h3 className="agent-detail-section-title health-chart__title">{title}</h3>
+      <div className="health-chart__area">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart layout="vertical" data={data} barCategoryGap={0} margin={{ top: 5, right: 15, left: 15, bottom: 5 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
+            <XAxis
+              type="number"
+              tick={AXIS_TICK}
+              tickLine={false}
+              tickFormatter={(v: number) => `${v.toLocaleString()}`}
+            />
+            <YAxis
+              type="category"
+              dataKey="bin"
+              width={remPx(5.56)}
+              tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
+              tickLine={false}
+              interval={0}
+            />
+            <Tooltip
+              contentStyle={TOOLTIP_STYLE}
+              labelStyle={{ color: "var(--ui-text)" }}
+              formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, title]}
+            />
+            <Bar dataKey="count" fill="var(--flat-series-1)" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </section>
+  );
+}
 
 function scopeKey(scope: Scope): string {
   return scope.zone_id == null ? "city" : String(scope.zone_id);
@@ -148,6 +214,7 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
       : s.name || `${t("statistics.tabPopulation")} #${s.zone_id}`;
 
   const hasHistory = scope.history.length > 0;
+  const exercise = scope.exercise_sources.need > 0 ? exerciseShares(scope.exercise_sources) : null;
 
   return (
     <div className="health-tab">
@@ -171,6 +238,30 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
           </select>
         </div>
       </header>
+
+      {/* ===== Exercise sources: share of the need covered by each source ===== */}
+      <section className="health-exercise">
+        <h3 className="agent-detail-section-title health-chart__title">{t("statistics.exerciseSources")}</h3>
+        {exercise ? (
+          <>
+            <div className="health-exercise__bar">
+              {exercise.map((s) => (
+                <span key={s.key} className="health-exercise__segment" style={{ flexGrow: s.share, background: s.color }} />
+              ))}
+            </div>
+            <ul className="health-exercise__legend">
+              {exercise.map((s) => (
+                <li key={s.key}>
+                  <span className="health-exercise__swatch" style={{ background: s.color }} />
+                  {t(s.labelKey)} {Math.round(s.share * 100)}%
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <div className="health-chart__empty">{t("statistics.noData")}</div>
+        )}
+      </section>
 
       {/* ===== Middle: life expectancy history (left) + death-age distribution (right) ===== */}
       <div className="health-tab__top-row">
@@ -296,81 +387,11 @@ export function HealthTab({ apiBaseUrl }: { apiBaseUrl: string }) {
         </section>
       </div>
 
-      {/* ===== Bottom: fulfillment distributions (lower half, two columns) ===== */}
+      {/* ===== Bottom: fulfillment distributions (lower half, three columns) ===== */}
       <div className="health-tab__bottom-row">
-        {/* Left half: sanitation fulfillment distribution */}
-        <section className="health-chart health-chart--half">
-          <h3 className="agent-detail-section-title health-chart__title">{t("statistics.sanitationSatisfaction")}</h3>
-          <div className="health-chart__area">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                layout="vertical"
-                data={scope.sanitation_distribution}
-                barCategoryGap={0}
-                margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
-                <XAxis
-                  type="number"
-                  tick={AXIS_TICK}
-                  tickLine={false}
-                  tickFormatter={(v: number) => `${v.toLocaleString()}`}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="bin"
-                  width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
-                  tickLine={false}
-                  interval={0}
-                />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "var(--ui-text)" }}
-                  formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.sanitationSatisfaction")]}
-                />
-                <Bar dataKey="count" fill="var(--flat-series-1)" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
-
-        {/* Right half: healthcare fulfillment distribution */}
-        <section className="health-chart health-chart--half">
-          <h3 className="agent-detail-section-title health-chart__title">{t("statistics.healthcareSatisfaction")}</h3>
-          <div className="health-chart__area">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                layout="vertical"
-                data={scope.healthcare_distribution}
-                barCategoryGap={0}
-                margin={{ top: 5, right: 15, left: 15, bottom: 5 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--ui-line)" />
-                <XAxis
-                  type="number"
-                  tick={AXIS_TICK}
-                  tickLine={false}
-                  tickFormatter={(v: number) => `${v.toLocaleString()}`}
-                />
-                <YAxis
-                  type="category"
-                  dataKey="bin"
-                  width={remPx(5.56)}
-                  tick={{ fontSize: "0.74rem", fill: "var(--ui-text-label)" }}
-                  tickLine={false}
-                  interval={0}
-                />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  labelStyle={{ color: "var(--ui-text)" }}
-                  formatter={(value: any) => [`${value} ${t("statistics.householdsUnit")}`, t("statistics.healthcareSatisfaction")]}
-                />
-                <Bar dataKey="count" fill="var(--flat-series-1)" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
+        <DistributionChart title={t("statistics.sanitationSatisfaction")} data={scope.sanitation_distribution} />
+        <DistributionChart title={t("statistics.healthcareSatisfaction")} data={scope.healthcare_distribution} />
+        <DistributionChart title={t("statistics.exerciseSatisfaction")} data={scope.exercise_distribution} />
       </div>
     </div>
   );
