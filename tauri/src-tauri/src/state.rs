@@ -84,8 +84,8 @@ pub struct AppState {
     /// True while a tutorial waits for startup windows and the mayor's office exit to finish before showing.
     pub tutorial_pending_show: bool,
     pub hud_guide: crate::hud_guide::Phase,
-    /// The window type whose help the overlay of `hud_guide` shows.
-    pub window_help: Option<String>,
+    /// The help the overlay of `hud_guide` shows.
+    pub window_help: Option<crate::hud_guide::WindowHelp>,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on
     /// completion. true: reopened from Taskbar during scenario authoring; only close

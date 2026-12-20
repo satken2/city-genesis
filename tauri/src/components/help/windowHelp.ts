@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { markWindowHelpSeen } from "../../utils/settings";
+import type { HudGuideRect } from "../hud/useHudGuide";
 
 /**
  * ヘルプを持つウィンドウ種別。タイトルバーにヘルプボタンが付き、その種別を初めて開いたときにヘルプが自動で開く。
@@ -16,12 +17,16 @@ export const WINDOW_HELP_TYPES: ReadonlySet<string> = new Set([
 
 const WINDOW_HELP_TARGET = "window-help:target";
 
+/** 暗幕が出しているヘルプ。説明するウィンドウの範囲は暗幕の CSS ピクセル、`left_docked` はアイコンパネルの右に寄せる配置か。 */
+export type WindowHelpState = { target: string; rect: HudGuideRect | null; left_docked: boolean };
+
 const helpImages = import.meta.glob<string>("../../assets/images/help/*.jpg", { eager: true, import: "default" });
 
 export function windowHelpImage(windowType: string): string | undefined {
   return helpImages[`../../assets/images/help/${windowType}.jpg`];
 }
 
+/** 説明するウィンドウ自身から呼ぶ。呼んだウィンドウの範囲が暗幕の穴になる。 */
 export function openWindowHelp(windowType: string): Promise<void> {
   return invoke("open_window_help", { target: windowType });
 }
@@ -30,22 +35,22 @@ export function closeWindowHelp(): Promise<void> {
   return invoke("close_window_help");
 }
 
-/** 暗幕が出しているヘルプのウィンドウ種別。閉じていれば null。 */
-export function useWindowHelpTarget(): string | null {
-  const [target, setTarget] = useState<string | null>(null);
+/** 暗幕が出しているヘルプ。閉じていれば null。 */
+export function useWindowHelp(): WindowHelpState | null {
+  const [help, setHelp] = useState<WindowHelpState | null>(null);
   useEffect(() => {
     let disposed = false, heard = false;
     let stop: (() => void) | undefined;
-    void listen<string | null>(WINDOW_HELP_TARGET, ({ payload }) => { heard = true; setTarget(payload); }).then((fn) => {
+    void listen<WindowHelpState | null>(WINDOW_HELP_TARGET, ({ payload }) => { heard = true; setHelp(payload); }).then((fn) => {
       if (disposed) { fn(); return; }
       stop = fn;
-      void invoke<string | null>("window_help_target")
-        .then((value) => { if (!disposed && !heard) setTarget(value); })
+      void invoke<WindowHelpState | null>("window_help_target")
+        .then((value) => { if (!disposed && !heard) setHelp(value); })
         .catch(console.error);
     });
     return () => { disposed = true; stop?.(); };
   }, []);
-  return target;
+  return help;
 }
 
 /** 見た記録の無い種別だけヘルプを開く。どこから開いたかによらず、その種別で一度だけ出す。 */

@@ -11,6 +11,7 @@
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, WebviewUrl, WebviewWindowBuilder};
 
+use crate::messages::WindowLayout;
 use crate::state::SharedState;
 use crate::{settings, window};
 
@@ -19,7 +20,7 @@ pub const LABEL: &str = "hud-guide";
 const EVENT_ACTIVE: &str = "hud-guide:active";
 /// A HUD window's answer to `hud-guide:locate`, converted to the overlay's CSS pixels.
 const EVENT_TARGET: &str = "hud-guide:target";
-/// The window type whose help the overlay shows (string, or null when closed).
+/// The help the overlay shows (`WindowHelp`, or null when closed).
 const EVENT_WINDOW_HELP: &str = "window-help:target";
 const STARTUP_WINDOW_TYPES: [&str; 3] = ["development_notice", "scenario_start", "mayor_office_letter"];
 
@@ -42,6 +43,16 @@ pub struct GuideRect {
     y: f64,
     width: f64,
     height: f64,
+}
+
+/// The overlay's window help. The overlay opens its hole from the explained window's area and docking side.
+#[derive(Debug, Clone, Serialize)]
+pub struct WindowHelp {
+    target: String,
+    /// The explained window's area in the overlay's CSS pixels.
+    rect: Option<GuideRect>,
+    /// Whether the window's layout anchors it to the left edge beside the icon panel.
+    left_docked: bool,
 }
 
 /// Cover the whole HUD monitor.
@@ -121,10 +132,24 @@ fn end_guide(app: &AppHandle, state: &SharedState) {
     }
 }
 
-fn set_window_help(app: &AppHandle, state: &SharedState, target: Option<String>) {
-    state.lock().window_help = target.clone();
-    let _ = app.emit_to(LABEL, EVENT_WINDOW_HELP, target);
+fn set_window_help(app: &AppHandle, state: &SharedState, help: Option<WindowHelp>) {
+    state.lock().window_help = help.clone();
+    let _ = app.emit_to(LABEL, EVENT_WINDOW_HELP, help);
     refresh(app, state);
+}
+
+/// Convert a rectangle in `caller`'s CSS pixels to the overlay's.
+fn to_overlay_rect(caller: &tauri::Window, overlay: &tauri::WebviewWindow, rect: GuideRect) -> Result<GuideRect, String> {
+    let from = caller.inner_position().map_err(|e| e.to_string())?;
+    let from_scale = caller.scale_factor().map_err(|e| e.to_string())?;
+    let to = overlay.inner_position().map_err(|e| e.to_string())?;
+    let to_scale = overlay.scale_factor().map_err(|e| e.to_string())?;
+    Ok(GuideRect {
+        x: (from.x as f64 + rect.x * from_scale - to.x as f64) / to_scale,
+        y: (from.y as f64 + rect.y * from_scale - to.y as f64) / to_scale,
+        width: rect.width * from_scale / to_scale,
+        height: rect.height * from_scale / to_scale,
+    })
 }
 
 /// Withdraw the guide and the help when the city closes or another one starts loading; an unfinished guide waits again
@@ -154,13 +179,27 @@ pub fn finish_hud_guide(app: AppHandle, state: tauri::State<'_, SharedState>) ->
 }
 
 #[tauri::command]
-pub fn window_help_target(state: tauri::State<'_, SharedState>) -> Option<String> {
+pub fn window_help_target(state: tauri::State<'_, SharedState>) -> Option<WindowHelp> {
     state.lock().window_help.clone()
 }
 
+/// Called by the explained popup itself, so the caller's area is the window to show through the hole.
 #[tauri::command]
-pub fn open_window_help(app: AppHandle, state: tauri::State<'_, SharedState>, target: String) {
-    set_window_help(&app, state.inner(), Some(target));
+pub fn open_window_help(caller: tauri::Window, app: AppHandle, state: tauri::State<'_, SharedState>, target: String) -> Result<(), String> {
+    let rect = match app.get_webview_window(LABEL) {
+        Some(overlay) => {
+            let scale = caller.scale_factor().map_err(|e| e.to_string())?;
+            let size = caller.inner_size().map_err(|e| e.to_string())?.to_logical::<f64>(scale);
+            Some(to_overlay_rect(&caller, &overlay, GuideRect { x: 0.0, y: 0.0, width: size.width, height: size.height })?)
+        }
+        None => None,
+    };
+    let left_docked = matches!(
+        state.lock().registry.get(&target).map(|definition| &definition.layout),
+        Some(WindowLayout::LeftPanel | WindowLayout::LeftPanelNarrow | WindowLayout::LeftTop)
+    );
+    set_window_help(&app, state.inner(), Some(WindowHelp { target, rect, left_docked }));
+    Ok(())
 }
 
 /// OK on the help card.
@@ -173,18 +212,7 @@ pub fn close_window_help(app: AppHandle, state: tauri::State<'_, SharedState>) {
 #[tauri::command]
 pub fn report_hud_guide_target(caller: tauri::Window, app: AppHandle, page: u32, rect: Option<GuideRect>) -> Result<(), String> {
     let converted = match (rect, app.get_webview_window(LABEL)) {
-        (Some(rect), Some(overlay)) => {
-            let from = caller.inner_position().map_err(|e| e.to_string())?;
-            let from_scale = caller.scale_factor().map_err(|e| e.to_string())?;
-            let to = overlay.inner_position().map_err(|e| e.to_string())?;
-            let to_scale = overlay.scale_factor().map_err(|e| e.to_string())?;
-            Some(GuideRect {
-                x: (from.x as f64 + rect.x * from_scale - to.x as f64) / to_scale,
-                y: (from.y as f64 + rect.y * from_scale - to.y as f64) / to_scale,
-                width: rect.width * from_scale / to_scale,
-                height: rect.height * from_scale / to_scale,
-            })
-        }
+        (Some(rect), Some(overlay)) => Some(to_overlay_rect(&caller, &overlay, rect)?),
         _ => None,
     };
     app.emit_to(LABEL, EVENT_TARGET, serde_json::json!({ "page": page, "rect": converted })).map_err(|e| e.to_string())

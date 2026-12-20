@@ -11,6 +11,10 @@ export const LABEL = "hud-guide";
 const STARTUP_WINDOW_TYPES = ["development_notice", "scenario_start", "mayor_office_letter"];
 
 export type GuideRect = { x: number; y: number; width: number; height: number };
+/** The overlay's window help: the explained window type, its area in the overlay's pixels, and whether it docks left. */
+export type WindowHelp = { target: string; rect: GuideRect | null; left_docked: boolean };
+
+const LEFT_DOCKED_LAYOUTS = ["left_panel", "left_panel_narrow", "left_top"];
 
 export function createHudGuideWindow(url: string): void {
   host.createWindow(LABEL, { url, placement: host.monitor(), visible: false, title: "Guide" });
@@ -59,10 +63,17 @@ function endGuide(): void {
   if (wasShowing) emit("hud-guide:active", false);
 }
 
-export function setWindowHelp(target: string | null): void {
-  state.windowHelp = target;
-  emitTo(LABEL, "window-help:target", target);
+export function setWindowHelp(help: WindowHelp | null): void {
+  state.windowHelp = help;
+  emitTo(LABEL, "window-help:target", help);
   refresh();
+}
+
+/** Called by the explained popup itself, so the caller's area is the window to show through the hole. */
+export function openWindowHelp(caller: string, target: string): void {
+  const from = host.rect(caller), to = host.rect(LABEL);
+  const rect = from && to ? { x: from.x - to.x, y: from.y - to.y, width: from.width, height: from.height } : null;
+  setWindowHelp({ target, rect, left_docked: LEFT_DOCKED_LAYOUTS.includes(state.registry[target]?.layout ?? "") });
 }
 
 /** Withdraw the guide and the help when the city closes or another one starts loading. */
