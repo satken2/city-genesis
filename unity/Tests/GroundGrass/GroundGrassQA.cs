@@ -243,6 +243,8 @@ public sealed class GroundGrassQA : MonoBehaviour
         agents[1] = new MasterDataStore.AgentMasterItem { draw_floor = true };
         agents[2] = new MasterDataStore.AgentMasterItem { draw_floor = false };
         agents[3] = new MasterDataStore.AgentMasterItem { model_type = Constants.MODEL_FARM };
+        agents[1002] = new MasterDataStore.AgentMasterItem { model_type = Constants.MODEL_FARM };
+        Read<Dictionary<string, GameObject>>(ModelManager.Instance, "_modelCache")["Models/Buildings/a1002/0/site_crop"] = tile.gameObject;
         var polygon = new List<object> { new List<object> { 251.5f, 243 }, new List<object> { 263, 243 },
             new List<object> { 263, 249 }, new List<object> { 251.5f, 249 }, new List<object> { 251.5f, 243 } };
         var field = Read<Dictionary<Vector2Int, GroundGrassField>>(grass, "fields")[new Vector2Int(15, 15)];
@@ -259,6 +261,7 @@ public sealed class GroundGrassQA : MonoBehaviour
             ("bare", 2, Constants.STATUS_ACTIVE, true),
             ("panel", 1, Constants.STATUS_ACTIVE, false),
             ("farm", 3, Constants.STATUS_ACTIVE, true),
+            ("crop", 1002, Constants.STATUS_ACTIVE, false),
             ("paused", 3, Constants.STATUS_PAUSED, true),
             ("demolition", 3, Constants.STATUS_DEMOLISHING, false),
             ("cleared", 0, 0, true)

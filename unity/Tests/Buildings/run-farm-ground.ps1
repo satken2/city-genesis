@@ -29,6 +29,14 @@ foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfi
 Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettings" -Force
 # The game's depth offsets: buildings use Custom/DepthOffsetLit (-1,-1); the same shader with (1,1) stands in for the terrain shader.
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl" "$qaRoot/Assets/Shaders" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Resources/Shaders/GroundGrass.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Resources/Shaders/FarmGround.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.*" "$qaRoot/Assets/Resources/Textures" -Force
+Copy-Item "$unityRoot/Assets/Resources/COMMON_CONCRETE.mat*" "$qaRoot/Assets/Resources" -Force
 $offsetShader = Get-Content -LiteralPath "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" -Raw -Encoding UTF8
 Set-Content -LiteralPath "$qaRoot/Assets/Shaders/DepthOffsetLit.shader" -Value $offsetShader -Encoding UTF8
 # The ears' cutout materials name this shader by its GUID.

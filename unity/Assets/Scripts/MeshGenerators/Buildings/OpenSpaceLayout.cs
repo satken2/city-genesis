@@ -24,6 +24,8 @@ public static partial class OpenSpaceLayout
         public string Side;        // Side (curb) material from ground to top. Null gives a flat surface without sides.
         public Vector2? Rows;      // Direction a crop's rows run. The top's UVs then run u across the rows and v along them (1 m = 1) from RowOrigin, and the distant mesh draws the top.
         public Vector2 RowOrigin;
+        public float RowPitch;
+        public float CropHeight;   // 土の面とは独立した株の高さ。刈り跡は 0。
     }
     public class Prop
     {
@@ -70,7 +72,6 @@ public static partial class OpenSpaceLayout
         public bool Bare;          // The site keeps its terrain: no ground panel, only a surface to click on.
         public bool Waterside;     // Heights are read at the water's surface where the plan lies over water, so units stand in the water.
         public readonly List<(Vector2 a, Vector2 b)> Lanes = new List<(Vector2, Vector2)>();  // Runs the building's lane part is tiled along.
-        public readonly List<(Vector2 a, Vector2 b)> Ears = new List<(Vector2, Vector2)>();   // Rows of a crop that the ears part (site_ears) stands along at close-up.
     }
     sealed class Grid
     {

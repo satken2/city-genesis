@@ -190,11 +190,15 @@ public sealed class CityDataCache : MonoBehaviour
         if (building.status is not (Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED or Constants.STATUS_SCHEDULED_DEMOLITION))
             return false;
 
-        // 地面パネルの指定だけで敷地全体を判定する。建物の部品や描画LODには依存しない。
         var masters = MasterDataStore.Instance;
-        return masters != null && masters.IsInitialized &&
-            masters.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) &&
-            master != null && master.draw_floor != true;
+        if (masters == null || !masters.IsInitialized ||
+            !masters.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) ||
+            master == null || master.draw_floor == true) return false;
+        // 耕した農地は床がなくても野草を生やさない。刈り跡も含め、遠景でも外観自身の部品で判定する。
+        if (master.model_type != Constants.MODEL_FARM) return true;
+        string prefix = BuildingMeshUtils.GetGlbPrefix1(building);
+        int model = BuildingMeshUtils.ResolveModelId(prefix, building.visual_variant);
+        return !BuildingMeshUtils.HasModelAtPath(BuildingMeshUtils.PartPath(prefix, "site_crop", model));
     }
 
     /// <summary>Developed land of the whole city, for the distant forest mask.</summary>

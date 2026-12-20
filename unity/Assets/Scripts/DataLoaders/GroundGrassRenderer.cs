@@ -13,7 +13,7 @@ public sealed class GroundGrassRenderer : MonoBehaviour
     readonly List<Vector2Int> expired = new();
     readonly List<GroundGrassField> pending = new();
     readonly Plane[] planes = new Plane[6];
-    readonly List<(MeshFilter filter, MeshRenderer renderer)> pool = new();
+    readonly GroundPlantPool pool = new();
     int used;
     TerrainManager terrain;
     GroundGrassMesh blades;
@@ -37,12 +37,6 @@ public sealed class GroundGrassRenderer : MonoBehaviour
         if (worker != null) RenderWorkScheduler.Stop(this, worker);
         worker = null;
         building = false;
-        foreach (var part in pool)
-        {
-            if (part.renderer == null) continue;
-            part.renderer.enabled = false;
-            Destroy(part.filter.gameObject);
-        }
         pool.Clear();
         used = 0;
         foreach (var field in fields.Values) field.Dispose();
@@ -58,7 +52,7 @@ public sealed class GroundGrassRenderer : MonoBehaviour
         int last = used;
         used = 0;
         RenderGrass(last);
-        for (int i = used; i < last && i < pool.Count; i++) pool[i].renderer.enabled = false;
+        pool.HideUnused(used, last);
     }
 
     void RenderGrass(int last)
@@ -195,25 +189,53 @@ public sealed class GroundGrassRenderer : MonoBehaviour
             if (!GeometryUtility.TestPlanesAABB(planes, new Bounds(center, new Vector3(width, field.bounds.size.y, width)))) continue;
             int level = blades.Level(camera.orthographic ? 1 : distance, projection);
             while (blades.meshes[level] == null) level++;
-            if (used == pool.Count)
-            {
-                var obj = new GameObject("Grass");
-                obj.transform.SetParent(transform, false);
-                pool.Add((obj.AddComponent<MeshFilter>(), obj.AddComponent<MeshRenderer>()));
-            }
-            var (filter, renderer) = pool[used++];
-            if (filter.transform.position != center)
-            {
-                int turn = (int)(StableSample<int>.Rank(center.x, center.z, 17) & 3);
-                filter.transform.SetPositionAndRotation(center, Quaternion.Euler(0, turn * 90, 0));
-            }
-            if (filter.sharedMesh != blades.meshes[level]) filter.sharedMesh = blades.meshes[level];
-            if (renderer.sharedMaterial != field.material) renderer.sharedMaterial = field.material;
-            // 頂点で接地するため、高低差もカリング範囲に入れる。
-            renderer.localBounds = new Bounds(Vector3.zero, new Vector3(Tile + 2, field.bounds.size.y, Tile + 2));
-            var mode = shadows ? ShadowCastingMode.TwoSided : ShadowCastingMode.Off;
-            if (renderer.shadowCastingMode != mode) renderer.shadowCastingMode = mode;
-            if (!renderer.enabled) renderer.enabled = true;
+            int turn = (int)(StableSample<int>.Rank(center.x, center.z, 17) & 3);
+            pool.Draw(transform, used++, field, blades.meshes[level], center, Quaternion.Euler(0, turn * 90, 0),
+                Vector3.one, Tile, shadows);
         }
+    }
+}
+
+/// <summary>草と作物は視野に入った小区画の分だけ描画枠を使い回す。メッシュと材質は呼び出し側が持つ。</summary>
+internal sealed class GroundPlantPool
+{
+    readonly List<(MeshFilter filter, MeshRenderer renderer)> pool = new();
+
+    internal void Draw(Transform parent, int index, GroundGrassField field, Mesh mesh, Vector3 center, Quaternion rotation,
+        Vector3 scale, float tile, bool shadows)
+    {
+        if (index == pool.Count)
+        {
+            var obj = new GameObject("Grass");
+            obj.transform.SetParent(parent, false);
+            pool.Add((obj.AddComponent<MeshFilter>(), obj.AddComponent<MeshRenderer>()));
+        }
+        var (filter, renderer) = pool[index];
+        var t = filter.transform;
+        if (t.position != center || t.rotation != rotation) t.SetPositionAndRotation(center, rotation);
+        if (t.localScale != scale) t.localScale = scale;
+        if (filter.sharedMesh != mesh) filter.sharedMesh = mesh;
+        if (renderer.sharedMaterial != field.material) renderer.sharedMaterial = field.material;
+        // 頂点で接地するため、高低差もカリング範囲に入れる。
+        renderer.localBounds = new Bounds(Vector3.zero, new Vector3(tile + 2, field.bounds.size.y / scale.y, tile + 2));
+        var mode = shadows ? ShadowCastingMode.TwoSided : ShadowCastingMode.Off;
+        if (renderer.shadowCastingMode != mode) renderer.shadowCastingMode = mode;
+        if (!renderer.enabled) renderer.enabled = true;
+    }
+
+    internal void HideUnused(int used, int last)
+    {
+        for (int i = used; i < last && i < pool.Count; i++) pool[i].renderer.enabled = false;
+    }
+
+    internal void Clear()
+    {
+        foreach (var part in pool)
+        {
+            if (part.renderer == null) continue;
+            part.renderer.enabled = false;
+            Object.Destroy(part.filter.gameObject);
+        }
+        pool.Clear();
     }
 }

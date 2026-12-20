@@ -107,13 +107,17 @@ Grain farms, vegetable fields, and ranches (`MODEL_FARM`) take the whole parcel 
 | --- | --- |
 | `site_house1`… | Houses (greenhouses, cattle barns). They stand in rows from the street inward, gables to the street. The numbers run from the largest house down, and each slot of a row takes the largest house that fits. The ground the houses stand on takes the `site_yard` material |
 | `site_machine1`… / `site_clutter1`… | Farm machines and clutter on the working yard between the street and the first row, turned loosely |
-| `site_crop` / `site_crop_side` / `site_ears` | The crop. It covers the site outside the houses and the yard, cut to the parcel's shape |
+| `site_crop` / `site_ears` | Crop rows follow the site outside the houses and the yard |
 | `site_animal1`… / `site_bale1`… | Herds of animals grazing and bales lying on the open ground |
 | `gate` / `fence-w` / `site_shed` | With a gate, a fence encloses the site, the gate opens at the middle of the road-facing edge, and a shed stands beside it |
 
-The crop is drawn as a surface cut to the parcel's shape instead of repeated parts. `site_crop` is a sample whose shape is not drawn: its top material covers the crop, its height is the crop's height, and its width is the row pitch. A crop with height gets sides in the `site_crop_side` material along its edge, and a low one, such as stubble, is only a surface on the ground. Rows run the longer way of the site, and the surface's UVs are in meters with U across the rows and V along them. At close-up, `site_ears` (a card with a cutout image) stands along the rows and the crop's edge.
+The building layout determines the planted area and the row positions. Rows run along the longer dimension of the site, with equal margins on both sides. The surface follows the terrain. Its UVs are in meters, with U across the rows and V along them. The building handles selection for the site.
 
-Houses, the gate, and the shed are combined into the building mesh. Machines, clutter, animals, and bales are drawn with shared models like park trees. The distant view draws only the crop's surface and the `_far` models of the houses and the shed.
+The width of the `site_crop` sample sets the row spacing. Its top material identifies the crop and supplies the distant texture. Plant height follows the taller of `site_crop` and `site_ears` when both are present. Exteriors with a low `site_crop`, such as stubble, use only the surface texture.
+
+Up close, the standard wheat and vegetable fields show individual plants on ridges of soil. Each patch samples the terrain height and the planted area, thinning out the plants toward the boundary. The soil also has a finely irregular edge. Close-ups show wheat leaves and ears and the overlapping leaves of vegetables. [Graphics quality and distance](E_lod.md) determine how much detail remains as the camera moves away.
+
+Houses, the gate, and the shed are combined into the building mesh. Machines, clutter, animals, and bales are drawn with shared models like park trees. The distant view draws only the crop's surface and the `_far` models of the houses and the shed. To keep large fields continuous over uneven ground, the distant crop surface samples terrain height at half the spacing used for other sites.
 
 ## Works whose units connect
 

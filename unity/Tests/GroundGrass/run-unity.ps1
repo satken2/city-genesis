@@ -10,7 +10,7 @@ $qa = Join-Path $root 'Temp/GroundGrassQA'
 foreach ($folder in @('Assets/Resources/Shaders','Assets/Models/Paths/p201','Packages','ProjectSettings')) {
     New-Item -ItemType Directory -Path "$qa/$folder" -Force | Out-Null
 }
-foreach ($folder in @('Scripts','Plugins','Shaders','Settings','Resources/Textures','Resources/Terrain')) {
+foreach ($folder in @('Scripts','Plugins','Shaders','Settings','Resources/Textures','Resources/Terrain','Resources/Config')) {
     Copy-Item -LiteralPath "$root/Assets/$folder" -Destination "$qa/Assets/$(Split-Path $folder -Parent)" -Recurse -Force
 }
 foreach ($name in @('GroundGrass','PathDirt','DepthOffsetTerrainLit','DepthOffsetSimpleLitFar','OverlayLine')) {

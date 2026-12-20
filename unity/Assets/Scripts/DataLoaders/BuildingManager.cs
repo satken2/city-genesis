@@ -2832,6 +2832,12 @@ public class BuildingManager : BaseApiDataManager
             inputHandler.buildingId = buildingData.agent_id;
         }
 
+        if (meshResult?.ExteriorJobs is BuildingExteriorRenderer.Jobs { Crops: { } crops })
+        {
+            if (!TryGetComponent(out FarmCropRenderer fields)) fields = gameObject.AddComponent<FarmCropRenderer>();
+            fields.Attach(mr, crops.plan, crops.material, meshResult.Materials, drawLod);
+        }
+
         using (visualModeMarker.Auto())
         {
             VisualModeObject visualModeObject = buildingGO.AddComponent<VisualModeObject>();

@@ -14,6 +14,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     internal sealed class Jobs : List<Build>
     {
         internal OpenSpaceBuildingMeshBuilder.DeferredLot Lot;
+        internal (OpenSpaceLayout.Plan plan, Material material)? Crops;
         internal int GroundCount;
     }
 

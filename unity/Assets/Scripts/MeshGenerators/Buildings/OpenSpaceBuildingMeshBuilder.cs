@@ -488,26 +488,22 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 RowUvs(mesh,surface);
                 return mesh;
             }
-            // A bare plan has no panel to lay its flat surfaces on (a farm's yard, a cut crop).
+            // 農地には下地のパネルがないため、作業場と作付けの面を直接地形に沿わせる。
             if(plan.Bare)foreach(var (surface,mat) in flush)
             {
                 Mesh mesh=Follow(surface);
                 if(mesh==null)continue;
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
+                if(surface.CropHeight>0 && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
+                    jobs.Crops=(plan,mat);
             }
             // A raised surface meets its sides, which read the terrain, so it is cut by the terrain grid instead of lying on the panel.
-            // A crop covers whole fields, so it takes the fewer triangles of a surface that follows the terrain within the panel's tolerance.
             if (!propsOnly) foreach(var surface in plan.Surfaces)
             {
                 if(surface.Side==null)continue;
                 Material mat=Resolve(surface.Material);if(mat==null)continue;
-                Mesh mesh;
-                if(surface.Rows.HasValue)mesh=Follow(surface);
-                else
-                {
-                    Triangulate(surface,out var points,out var triangles);
-                    mesh=TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
-                }
+                Triangulate(surface,out var points,out var triangles);
+                Mesh mesh=TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
                 if(mesh==null)continue;
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
                 Mesh side=SideMesh(surface,center,terrain);
@@ -665,12 +661,6 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(BuildingExteriorRenderer.Capture!=null && BuildingExteriorRenderer.DeferSiteDecorations)BuildingExteriorRenderer.Capture.Add(Lanes);
                 else Lanes(instances,materials,owned);
             }
-            // A crop's ears stand only at close-up.
-            if(BuildingMeshUtils.CurrentDrawLod==DrawLod.Close && plan.Ears.Count>0 && parts.TryGetValue("site_ears",out var ears))
-            {
-                Mesh mesh=EarsMesh(plan.Ears,ears,center,terrain);
-                if(mesh!=null){owned.Add(mesh);Append(mesh,BuildingMeshUtils.GetModuleMaterials(ears),Matrix4x4.identity);}
-            }
             // The fence follows the site edge and opens at the gate, as the shared site decorations place it for other buildings.
             if(!propsOnly && fencePrefix!=null && plan.Gate.HasValue)
                 ModularBodyBuilder.GenerateSiteDecorations(fencePrefix,0,plan.Polygon,null,null,null,center,terrain,instances,materials,owned,
@@ -695,54 +685,27 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if(mesh==null || !surface.Rows.HasValue)return;
         Vector2 along=surface.Rows.Value,across=new Vector2(along.y,-along.x);
         var uv=mesh.uv;
+        var edge=surface.CropHeight>0?new Vector2[uv.Length]:null;
         for(int i=0;i<uv.Length;i++)
         {
+            // 境界に接する地面は地形格子まで分割されている。輪郭までの距離を補間し、土の縁だけを細かく崩す。
+            if(edge!=null)
+            {
+                float distance=4f;
+                void Measure(Vector2[] ring)
+                {
+                    for(int a=0,b=ring.Length-1;a<ring.Length;b=a++)
+                        distance=Mathf.Min(distance,PolylineUtils.DistanceToSegmentSq(uv[i],ring[a],ring[b]));
+                }
+                Measure(surface.Polygon);
+                if(surface.Holes!=null)foreach(var hole in surface.Holes)Measure(hole);
+                edge[i].x=Mathf.Sqrt(distance);
+            }
             Vector2 offset=uv[i]-surface.RowOrigin;
             uv[i]=new Vector2(Vector2.Dot(offset,across),Vector2.Dot(offset,along));
         }
         mesh.uv=uv;
-    }
-    const float EarStep=4f; // Longest piece of a row of ears between two readings of the ground (m).
-    /// <summary>
-    /// Cards of a crop's ears along runs. The ears part is one upright card along its X: its length is one repeat of its image,
-    /// and its bottom and top are the heights the cards span above the ground. Each card is one quad drawn from both sides by its
-    /// material, with normals pointing up so it is lit like the crop's top whichever way it faces.
-    /// </summary>
-    static Mesh EarsMesh(List<(Vector2 a,Vector2 b)> runs,GameObject part,Vector3 center,bool terrain)
-    {
-        Mesh card=BuildingMeshUtils.CombineModuleMeshes(part,out _);
-        if(card==null)return null;
-        Bounds b=card.bounds;
-        Object.Destroy(card);
-        float repeat=Mathf.Max(b.size.x,.1f);
-        var vertices=new List<Vector3>();var normals=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
-        float Ground(Vector2 p)=>terrain?Utils.GetGroundHeight(new Vector3(center.x+p.x,1000,center.z+p.y))-center.y:0f;
-        for(int r=0;r<runs.Count;r++)
-        {
-            Vector2 a=runs[r].a,end=runs[r].b;
-            float length=Vector2.Distance(a,end);
-            if(length<.05f)continue;
-            int steps=Mathf.Max(1,Mathf.CeilToInt(length/EarStep));
-            // Neighboring rows start their image at different points, so the ears do not line up across rows.
-            float shift=CollapsedBuildingMeshBuilder.Hash01(r,Mathf.RoundToInt(a.x),Mathf.RoundToInt(a.y),7);
-            for(int k=0;k<steps;k++)
-            {
-                Vector2 p0=Vector2.Lerp(a,end,k/(float)steps),p1=Vector2.Lerp(a,end,(k+1)/(float)steps);
-                float g0=Ground(p0),g1=Ground(p1),u0=shift+length*k/steps/repeat,u1=shift+length*(k+1)/steps/repeat;
-                int start=vertices.Count;
-                vertices.Add(new Vector3(p0.x,g0+b.min.y,p0.y));vertices.Add(new Vector3(p0.x,g0+b.max.y,p0.y));
-                vertices.Add(new Vector3(p1.x,g1+b.max.y,p1.y));vertices.Add(new Vector3(p1.x,g1+b.min.y,p1.y));
-                uv.Add(new Vector2(u0,0));uv.Add(new Vector2(u0,1));uv.Add(new Vector2(u1,1));uv.Add(new Vector2(u1,0));
-                for(int i=0;i<4;i++)normals.Add(Vector3.up);
-                indices.Add(start);indices.Add(start+1);indices.Add(start+2);
-                indices.Add(start);indices.Add(start+2);indices.Add(start+3);
-            }
-        }
-        if(indices.Count==0)return null;
-        var mesh=new Mesh {indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
-        mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);
-        mesh.RecalculateBounds();
-        return mesh;
+        if(edge!=null)mesh.uv2=edge;
     }
     /// <summary>
     /// Transforms, relative to the building, of a span's pieces and of the legs under its joints (see <see cref="OpenSpaceLayout.Span"/>).

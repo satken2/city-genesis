@@ -32,11 +32,13 @@ Outside resident cells, one citywide overview land mesh covers only the core coa
 
 Tiles, overview land, and external background terrain share surface rendering: procedural colors, cliff rock, beaches, elevation and slope colors, and contours. Adjust each ground cover's colors and surface qualities in `GroundCoverPalette` without changing the shared shader. `TerrainManager` applies identical values to all three material types.
 
-Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Individual building parts and rendering LOD do not affect grass coverage. Construction sites and parcels with ground panels have no grass.
+Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Farm exteriors with a crop, including stubble, exclude wild grass from the parcel. Construction sites and parcels with ground panels also have no grass. Rendering LOD does not affect grass coverage.
 
 Each patch stores terrain elevation and grass coverage. Patches share blade meshes and omit undergrowth and blade detail with distance. Grass has no saved prop records or selection targets. Hiding it preserves the surface and shoulder textures.
 
 As 3D grass thins out, the ground takes on the color and pattern of the blades. A texture records the light and dark areas of the close-up grass viewed from above for each ground cover type. The terrain shader uses it at two scales, for individual blades and for clumps. The grass looks darker under denser tree canopies.
+
+[Farm crops](F1_building-mesh-methods.md) follow the visibility of the building. Hiding grass leaves crops visible. Overall graphics quality controls the range and detail of 3D plants. Even within one field, camera distance and projected size determine how much detail the ears and leaves retain. At a distance or with detailed models disabled, the terrain-following surface keeps the crop texture.
 
 ## Grounding
 

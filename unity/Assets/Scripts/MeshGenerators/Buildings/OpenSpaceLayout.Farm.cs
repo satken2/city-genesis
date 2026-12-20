@@ -11,9 +11,7 @@ using UnityEngine;
 ///   the street. Each slot takes the largest house that fits, so a small or irregular site still gets the smaller ones.
 /// - The ground the houses stand on is the working yard (site_yard), with a strip before the first row where machines
 ///   (site_machine1…) and clutter (site_clutter1…) stand.
-/// - The crop (site_crop) covers all the ground left, cut to the site's shape. The part is a sample block: its top material
-///   covers the crop, its height is the crop's height, and its width (X) is the row pitch. site_crop_side is the material of
-///   the crop's edge. At close-up the ears part (site_ears) stands along the rows and around the crop's edge.
+/// - 作付けは残りの土地に沿う地表と、その範囲にだけ生える株。畝の向きと起点を全ての描画段階で共有する。
 /// - Animals (site_animal1…) graze in herds and bales (site_bale1…) lie over the open ground, off a standing crop.
 /// - With a gate part the site is fenced, with the gate at the middle of the road-facing edge and a shelter (site_shed) beside it.
 /// The site keeps its terrain: nothing is paved, and the pasture is the terrain itself.
@@ -26,7 +24,6 @@ public static partial class OpenSpaceLayout
     const double FarmHouseGap = .25;     // Gap between houses in a row, as a share of the house's width.
     const double FarmCropMargin = .4;    // Bare strip between the site edge and the crop (m).
     const double FarmFlushCrop = .15;    // A crop lower than this (stubble) lies flush on the ground without an edge (m).
-    const double FarmEarRun = 24000;     // Most total length of ear rows at close-up (m). A larger crop stands only every n-th row.
     const double FarmHerdPitch = 30;     // One herd per square of this side of open ground (m).
     const double FarmHerdReach = 6;      // Animals of a herd graze within this far of its middle (m).
     const double FarmBalePitch = 14;     // One draw of a bale per square of this side (m).
@@ -91,13 +88,22 @@ public static partial class OpenSpaceLayout
             // Rows run the longer way of the site.
             bool inward = y.Env.Height >= y.Env.Width;
             int before = p.Surfaces.Count;
-            Emit(p, y.F, crop, "site_crop", raised ? height : .02f, raised && y.Has("site_crop_side") ? "site_crop_side" : null);
+            Emit(p, y.F, crop, "site_crop", .02f);
+            float tip = raised && heights.TryGetValue("site_ears", out float ears) ? Mathf.Max(height, ears) : height;
+            float pitch = sizes["site_crop"].x;
+            // 整形の畑では端に半端な畝を残さず、列に入りきらない幅を左右の余白に分ける。
+            var bounds = crop.EnvelopeInternal;
+            double width = inward ? bounds.Width : bounds.Height;
+            double extra = pitch > 0 ? width - Math.Floor(width / pitch + .0001) * pitch : 0;
+            double start = (inward ? bounds.MinX : bounds.MinY) + extra * .5;
+            Vector2 origin = inward ? y.F.World(start, 0) : y.F.World(0, start);
             for (int i = before; i < p.Surfaces.Count; i++)
             {
                 p.Surfaces[i].Rows = inward ? y.F.Dir(0, 1) : y.F.Dir(1, 0);
-                p.Surfaces[i].RowOrigin = y.F.O;
+                p.Surfaces[i].RowOrigin = origin;
+                p.Surfaces[i].RowPitch = pitch;
+                p.Surfaces[i].CropHeight = raised ? tip : 0;
             }
-            if (y.Has("site_ears")) FarmEars(p, y.F, crop, inward, sizes["site_crop"].x);
             if (raised) standing = crop;
         }
 
@@ -134,45 +140,6 @@ public static partial class OpenSpaceLayout
             s += step;
         }
         return depth;
-    }
-
-    /// <summary>
-    /// Rows the ears stand along at close-up: the crop's rows (centered in each pitch from the frame's origin, as the top's UVs
-    /// place them) and the crop's edge, which hides the edge's flat side.
-    /// </summary>
-    static void FarmEars(Plan p, Frame f, Geometry crop, bool inward, double pitch)
-    {
-        Geometry inner = crop.Buffer(-.05);
-        if (inner.IsEmpty || pitch < .1) return;
-        Envelope e = inner.EnvelopeInternal;
-        int stride = Math.Max(1, (int)Math.Ceiling(inner.Area / pitch / FarmEarRun));
-        double lo = inward ? e.MinX : e.MinY, hi = inward ? e.MaxX : e.MaxY;
-        var lines = new List<LineString>();
-        for (long k = (long)Math.Floor(lo / pitch); (k + .5) * pitch < hi; k++)
-        {
-            double c = (k + .5) * pitch;
-            if (c <= lo || ((k % stride) + stride) % stride != 0) continue;
-            lines.Add(Nts.CreateLineString(inward
-                ? new[] { new Coordinate(c, e.MinY - 1), new Coordinate(c, e.MaxY + 1) }
-                : new[] { new Coordinate(e.MinX - 1, c), new Coordinate(e.MaxX + 1, c) }));
-        }
-        void Run(Coordinate[] line)
-        {
-            for (int i = 0; i + 1 < line.Length; i++)
-                p.Ears.Add((f.World(line[i].X, line[i].Y), f.World(line[i + 1].X, line[i + 1].Y)));
-        }
-        void Collect(Geometry g)
-        {
-            if (g is LineString line) { if (line.Length > .5) Run(line.Coordinates); }
-            else if (g is GeometryCollection group)
-                for (int i = 0; i < group.NumGeometries; i++) Collect(group.GetGeometryN(i));
-        }
-        if (lines.Count > 0) Collect(And(inner, Nts.CreateMultiLineString(lines.ToArray())));
-        foreach (var poly in Polygons(inner))
-        {
-            Run(poly.ExteriorRing.Coordinates);
-            for (int i = 0; i < poly.NumInteriorRings; i++) Run(poly.GetInteriorRingN(i).Coordinates);
-        }
     }
 
     /// <summary>

@@ -5,6 +5,7 @@ Shader "CityGenesis/GroundGrass"
         [NoScaleOffset] _GrassField("Height and cover", 2D) = "black" {}
         _GrassArea("Field origin, scale and height", Vector) = (0,0,1,0)
         _GrassView("Camera and distance", Vector) = (0,0,0,0)
+        _Crop("Cultivated plants", Float) = 0
     }
     SubShader
     {
@@ -20,6 +21,7 @@ Shader "CityGenesis/GroundGrass"
         CBUFFER_START(UnityPerMaterial)
             float4 _GrassArea;
             float4 _GrassView;
+            float _Crop;
         CBUFFER_END
         float3 _LightDirection, _LightPosition;
         struct Attributes
@@ -52,7 +54,14 @@ Shader "CityGenesis/GroundGrass"
             float fade = smoothstep(.51, 1, range / _GrassView.w + (field.b - .5) * .3);
             float size = field.g * (1 - fade);
             float3 delta = TransformObjectToWorldDir(input.positionOS - float3(input.root.x, 0, input.root.y), false);
-            delta.xz *= saturate(size * 2.5) * (1 - fade);
+            // 畝の端は株単位で間引く。高さだけ縮めると外葉が地面にめり込み、穂先だけが残る。
+            if (_Crop > .5)
+            {
+                float rank = frac(dot(input.root, float2(139.7, 71.3)));
+                size = step(.17 + rank * .4, field.g) * (.51 + .49 * field.g) * (1 - fade);
+                root.y += .033;
+            }
+            delta.xz *= saturate(size * lerp(2.5, 1.14, _Crop)) * (1 - fade);
             delta.y *= size;
             o.positionWS = root + delta;
             o.positionCS = TransformWorldToHClip(o.positionWS);

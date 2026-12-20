@@ -14,7 +14,7 @@ using UnityEngine;
 /// - Site that draws its ground (<see cref="BuildingMeshBuilder.HasGroundSite"/>): the floor of master draw_floor over the site the detailed mesh covers,
 ///   laid on the terrain as a crop is, under everything else. A park also stands plain pyramids on it so it does not read as a flat board.
 ///   Such a site with nothing to show from afar is the terrain itself, never a box.
-/// - A farm's crop: its top over the surface the plan gives it (<see cref="OpenSpaceLayout.Surface.Rows"/>), since the crop is what a field is from afar.
+/// - 農地は地形に沿う作付けの面に畝の模様を残す。株のメッシュは遠景では使わない。
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
@@ -281,7 +281,7 @@ public static class FarBuildingMeshBuilder
     private const float SurfaceStep = 24f;  // Longest edge of a distant surface's triangles between two readings of the ground (m).
 
     /// <summary>
-    /// A surface from afar (a site's ground, a crop's top): its outline at its height above the ground read at each vertex, without the edge's side.
+    /// 遠景の敷地や作付けの面を、頂点ごとに地形の高さに合わせる。
     /// 作付けは畝に沿って、その他はローカルの XZ に沿って UV を取る。工事現場の土は詳細と同じ縮尺に合わせる。
     /// </summary>
     private static void AddSurface(OpenSpaceLayout.Surface surface, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts, float uvScale = 1f)
@@ -290,7 +290,9 @@ public static class FarBuildingMeshBuilder
         Vector2 along = (surface.Rows ?? Vector2.up) * uvScale, across = new Vector2(along.y, -along.x);
         int first = parts.vertices.Count;
         List<int> triangles = parts.TrianglesFor(material);
-        foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, SurfaceStep))
+        // 広い農地を地面すれすれで覆うため、畝のある面は地形を細かく読み、起伏で途切れるのを防ぐ。
+        float step = surface.Rows.HasValue ? SurfaceStep * .5f : SurfaceStep;
+        foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, step))
         {
             // Plan triangles are counterclockwise in XZ, which faces down; reverse them to face up.
             triangles.Add(first + a);

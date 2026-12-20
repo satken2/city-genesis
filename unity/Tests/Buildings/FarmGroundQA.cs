@@ -10,8 +10,7 @@ using UnityEngine.Rendering;
 
 // Use the main DLL, the farms' actual FBXs, and the URP in an isolated project to verify and render every farm exterior (standing and
 // cut grain, ridges, greenhouses, pasture, cattle barns) on sloped terrain at the normal and close-up levels: each exterior takes the
-// parts of its own folder alone, the crop is a surface cut to the parcel, houses stand even on the smallest parcel, a close-up crop
-// stands its ears, and the textured materials carry their images.
+// parts of its own folder alone, the crop follows the ground, and houses stand even on the smallest parcel.
 [InitializeOnLoad]
 public static class FarmGroundQA
 {
@@ -19,6 +18,8 @@ public static class FarmGroundQA
     static Assembly assembly;
     static int checks;
     static string output;
+    static Component fieldRenderer;
+    const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
     static readonly List<string> stats = new List<string>();
 
     static FarmGroundQA()
@@ -100,7 +101,10 @@ public static class FarmGroundQA
     {
         var lit = Shader.Find("Custom/DepthOffsetLit");
         var terrainShader = Shader.Find("Tests/DepthOffsetTerrainQA");
+        ShaderUtil.allowAsyncCompilation = false;
         Require(lit != null && terrainShader != null, "Missing depth-offset shaders");
+        var plants = Resources.Load<Shader>("Shaders/GroundGrass");
+        Require(plants != null && !ShaderUtil.ShaderHasError(plants), "GroundGrass shader");
         var converted = new Dictionary<Material, Material>();
         Material Offset(Material source)
         {
@@ -148,6 +152,7 @@ public static class FarmGroundQA
 
         var layout = assembly.GetType("OpenSpaceLayout");
         var builder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
+        var capture = assembly.GetType("BuildingExteriorRenderer").GetField("Capture", BindingFlags.Static | BindingFlags.NonPublic);
         var utils = assembly.GetType("BuildingMeshUtils");
         Type lodType = assembly.GetType("DrawLod");
         var ground = assembly.GetType("Utils").GetMethod("GetGroundHeight");
@@ -194,14 +199,14 @@ public static class FarmGroundQA
                 if (pair.Key.StartsWith("site_house") || pair.Key == "site_shed")
                     Require(File.Exists($"Assets/Models/Buildings/{farm.folder}/{pair.Key}_far.fbx"), $"{farm.name}: {pair.Key} has no distant model");
 
-            object plan = layout.GetMethod("Create").Invoke(null, new object[] { farm.parcel, MODEL_FARM, .3f, .5f, sizes, tops });
+            object plan = layout.GetMethod("Create").Invoke(null, new object[] { farm.parcel, MODEL_FARM, .3f, .5f, sizes, tops, null });
             Require((bool)Field(plan, "Bare"), farm.name + ": a farm keeps its terrain");
             var props = ((IEnumerable)Field(plan, "Props")).Cast<object>().ToList();
             string Part(object prop) => (string)Field(prop, "Part");
             foreach (object prop in props) Require(Inside(farm.parcel, (Vector2)Field(prop, "Position")), $"{farm.name}: {Part(prop)} lies off the parcel");
             var surfaces = ((IEnumerable)Field(plan, "Surfaces")).Cast<object>().ToList();
             var crops = surfaces.Where(surface => Field(surface, "Rows") != null).ToList();
-            var ears = (ICollection)Field(plan, "Ears");
+            bool standing = parts.ContainsKey("site_ears");
             int houses = props.Count(p => Part(p).StartsWith("site_house")), animals = props.Count(p => Part(p).StartsWith("site_animal"));
             int bales = props.Count(p => Part(p).StartsWith("site_bale"));
             Require((crops.Count > 0) == farm.crop, $"{farm.name}: {crops.Count} crop surfaces");
@@ -209,26 +214,47 @@ public static class FarmGroundQA
             Require((Field(plan, "Gate") != null) == farm.fenced, farm.name + ": gate");
             if (farm.crop)
             {
-                // The crop covers the parcel up to its margin, and a crop with height has an edge and ears.
+                // 壁と浮いた天面を作らず、刈り跡には株を置かない。
                 float covered = crops.Sum(surface => Area((Vector2[])Field(surface, "Polygon")));
                 Require(covered > .9f * Area(farm.parcel), $"{farm.name}: the crop covers {covered:F0} m2 of {Area(farm.parcel):F0} m2");
-                bool raised = tops["site_crop"] >= .15f;
-                Require(crops.All(surface => (Field(surface, "Side") != null) == raised), farm.name + ": crop edge");
-                Require((ears.Count > 0) == parts.ContainsKey("site_ears"), $"{farm.name}: {ears.Count} runs of ears");
+                Require(crops.All(s => Field(s, "Side") == null && (float)Field(s, "Lift") < .03f), farm.name + ": crop edge");
+                Require(crops.All(s => ((float)Field(s, "CropHeight") > 0) == standing &&
+                    (float)Field(s, "RowPitch") == sizes["site_crop"].x), farm.name + ": crop dimensions");
                 var top = parts["site_crop"].GetComponentInChildren<Renderer>().sharedMaterial;
                 Require(top.GetTexture("_BaseMap") != null, farm.name + ": the crop's material has no image");
-                if (parts.TryGetValue("site_ears", out GameObject card))
-                {
-                    var cut = card.GetComponentInChildren<Renderer>().sharedMaterial;
-                    Require(cut.shader == lit && cut.IsKeywordEnabled("_ALPHATEST_ON") && cut.GetFloat("_Cull") == 0f && cut.GetTexture("_BaseMap") != null,
-                        farm.name + ": the ears' material does not cut its image out on both faces");
-                }
             }
 
             var center = new Vector3(0, Ground(0, 0), 0);
             float radius = farm.parcel.Max(p => p.magnitude);
             Vector2 u = (farm.parcel[1] - farm.parcel[0]).normalized, v = new Vector2(-u.y, u.x);
             float inward = Mathf.Atan2(v.x, v.y) * Mathf.Rad2Deg;
+            if (standing)
+            {
+                // 遠景専用の面でも、頂点の間で地形に埋もれて作付けが途切れないかを調べる。
+                var farParts = Activator.CreateInstance(assembly.GetType("BuildingMeshParts"), true);
+                var surface = assembly.GetType("FarBuildingMeshBuilder").GetMethod("AddSurface", BindingFlags.Static | BindingFlags.NonPublic);
+                Func<Vector2, float> height = p => Ground(p.x, p.y) - center.y;
+                var top = parts["site_crop"].GetComponentInChildren<Renderer>().sharedMaterial;
+                foreach (var area in crops) surface.Invoke(null, new object[] { area, top, height, farParts, 1f });
+                var distant = (Mesh)farParts.GetType().GetMethod("ToMesh").Invoke(farParts, null);
+                var points = distant.vertices;
+                var indices = distant.triangles;
+                float depth = 0;
+                for (int i = 0; i < indices.Length; i += 3)
+                {
+                    Vector3 p = (points[indices[i]] + points[indices[i + 1]] + points[indices[i + 2]]) / 3;
+                    depth = Mathf.Max(depth, height(new Vector2(p.x, p.z)) - p.y);
+                }
+                var farObject = new GameObject("Far");
+                farObject.transform.position = center;
+                farObject.AddComponent<MeshFilter>().sharedMesh = distant;
+                farObject.AddComponent<MeshRenderer>().sharedMaterial = Offset(top);
+                Capture(farm.name + "-far", center, radius * .8f, 42f, inward + 25f);
+                stats.Add($"{farm.name}: far crop {points.Length} vertices, maximum burial {depth:F3} m");
+                Require(indices.Length > 0 && depth < .01f, $"{farm.name}: far crop below terrain by {depth:F3} m");
+                UnityEngine.Object.DestroyImmediate(farObject);
+                UnityEngine.Object.DestroyImmediate(distant);
+            }
             var counts = new Dictionary<string, int>();
             foreach (string level in new[] { "Normal", "Close" })
             {
@@ -236,11 +262,19 @@ public static class FarmGroundQA
                 var used = new Dictionary<string, GameObject>(parts);
                 if (level == "Close") foreach (var pair in close) used[pair.Key] = pair.Value;
                 object result;
+                var jobs = Activator.CreateInstance(assembly.GetType("BuildingExteriorRenderer+Jobs"), true);
                 try
                 {
-                    result = builder.GetMethod("Build").Invoke(null, new object[] { plan, used, center, true, null, null, farm.fenced ? farm.folder.Split('/')[0] : null, null });
+                    capture.SetValue(null, jobs);
+                    result = builder.GetMethod("Build").Invoke(null, new object[] { plan, used, center, true, null, null, farm.fenced ? farm.folder.Split('/')[0] : null, null, null });
                 }
-                finally { utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(lodType, "Normal")); }
+                finally
+                {
+                    capture.SetValue(null, null);
+                    utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(lodType, "Normal"));
+                }
+                var crop = jobs.GetType().GetField("Crops", Private).GetValue(jobs);
+                Require((crop != null) == standing, $"{farm.name} {level}: crop registration");
                 var mesh = (Mesh)Field(result, "Mesh");
                 var materials = (Material[])Field(result, "Materials");
                 Require(mesh != null && mesh.vertexCount > 0 && materials.All(m => m != null), $"{farm.name} {level}: empty mesh or missing material");
@@ -249,19 +283,96 @@ public static class FarmGroundQA
                 var go = new GameObject("Farm");
                 go.transform.position = center;
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterials = materials.Select(Offset).ToArray();
+                var owner = go.AddComponent<MeshRenderer>();
+                owner.sharedMaterials = materials.Select(Offset).ToArray();
+                if (standing)
+                {
+                    fieldRenderer = new GameObject("Crops").AddComponent(assembly.GetType("FarmCropRenderer"));
+                    fieldRenderer.GetType().GetMethod("Attach", Private).Invoke(fieldRenderer,
+                        new object[] { owner, Field(crop, "Item1"), Field(crop, "Item2"), materials, Enum.Parse(lodType, level) });
+                    Require(owner.sharedMaterial.shader.name == "CityGenesis/FarmGround" && !ShaderUtil.ShaderHasError(owner.sharedMaterial.shader),
+                        farm.name + ": farm soil shader");
+                }
                 string tag = farm.name + (level == "Close" ? "-close" : "");
-                Capture(tag, center, radius * .8f, 42f, inward + 25f);
-                Capture(tag + "-low", center + new Vector3(u.x, 0, u.y) * 4f - new Vector3(v.x, 0, v.y) * (radius * .35f), Mathf.Min(radius * .35f, 14f), 13f, inward - 30f);
+                int far = Capture(tag, center, radius * .8f, 42f, inward + 25f);
+                int middle = Capture(tag + "-low", center + new Vector3(u.x, 0, u.y) * 4f - new Vector3(v.x, 0, v.y) * (radius * .35f), Mathf.Min(radius * .35f, 14f), 13f, inward - 30f);
+                if (standing)
+                {
+                    Vector2 edge = (farm.parcel[0] + farm.parcel[1]) / 2 + v;
+                    var target = new Vector3(edge.x, Ground(edge.x, edge.y) + .3f, edge.y);
+                    int standard = Capture(tag + "-edge", target, 1.65f, 17f, inward + 42f);
+                    Require(standard > 0, tag + ": no crop detail");
+                    CheckHover(owner, Offset(materials[0]), tag, standard, suffix => Capture(tag + suffix, target, 1.65f, 17f, inward + 42f));
+                    if (farm.parcel == wedge) Require(far == 0 && middle > 0, tag + ": crop LOD at a distance");
+                    if (level == "Close")
+                    {
+                        var quality = assembly.GetType("GraphicsConfig").GetField("Quality");
+                        void SetQuality(string q) => quality.SetValue(null, Enum.Parse(quality.FieldType, q));
+                        SetQuality("High");
+                        int high = Capture(tag + "-high", target, 1.65f, 17f, inward + 42f);
+                        Capture(tag + "-rows", target + new Vector3(v.x, .16f, v.y) * 2.4f, 2.5f, 29f, inward + 68f);
+                        SetQuality("Low");
+                        int low = Capture(tag + "-budget", target, 1.65f, 17f, inward + 42f);
+                        SetQuality("Standard");
+                        Require(high > standard && standard > low, $"{tag}: {high}, {standard}, {low} crop vertices");
+                        var detail = assembly.GetType("GraphicsConfig").GetField("DetailModels");
+                        detail.SetValue(null, false);
+                        Require(Capture(tag + "-off", target, 1.65f, 17f, inward + 42f) == 0, tag + ": detail disabled");
+                        detail.SetValue(null, true);
+                        go.SetActive(false);
+                        Require(Capture(tag + "-parked", target, 1.65f, 17f, inward + 42f) == 0, tag + ": parked crops");
+                        go.SetActive(true);
+                        Require(Capture(tag + "-restored", target, 1.65f, 17f, inward + 42f) == standard, tag + ": restored crops");
+                        owner.enabled = false;
+                        Require(Capture(tag + "-hidden", target, 1.65f, 17f, inward + 42f) == 0, tag + ": hidden crops");
+                        stats.Add($"{farm.name}: crop vertices {low} low / {standard} standard / {high} high");
+                    }
+                    UnityEngine.Object.DestroyImmediate(fieldRenderer.gameObject);
+                    fieldRenderer = null;
+                }
                 UnityEngine.Object.DestroyImmediate(go);
                 UnityEngine.Object.DestroyImmediate(mesh);
                 UnityEngine.Object.DestroyImmediate((Mesh)Field(result, "ColliderMesh"));
             }
-            if (ears.Count > 0) Require(counts["Close"] > counts["Normal"], farm.name + ": the close-up crop stands no ears");
-            stats.Add($"{farm.name}: {houses} houses, {animals} animals, {bales} bales, {props.Count} props, {crops.Count} crops, {ears.Count} runs of ears, "
+            stats.Add($"{farm.name}: {houses} houses, {animals} animals, {bales} bales, {props.Count} props, {crops.Count} crops, "
                 + $"vertices {counts["Normal"]} normal / {counts["Close"]} close");
         }
         UnityEngine.Object.DestroyImmediate(terrainObject);
+    }
+
+    // カメラのドラッグ中はホバーが外れ、離すと同じ視点のまま足元の畑がホバー対象になる。
+    static void CheckHover(MeshRenderer owner, Material overlay, string tag, int standard, Func<string, int> draw)
+    {
+        var visual = owner.gameObject.AddComponent(assembly.GetType("VisualModeObject"));
+        var type = visual.GetType();
+        type.GetField("objectType").SetValue(visual, assembly.GetType("InputObjectType").GetField("BUILDING").GetRawConstantValue());
+        type.GetField("buildingColorMaterial", Private).SetValue(visual, overlay);
+        var input = owner.gameObject.AddComponent(assembly.GetType("BuildingInputHandler"));
+        input.GetType().GetMethod("Start", Private).Invoke(input, null);
+        var mode = assembly.GetType("InputMode").GetField("MODE_NORMAL").GetRawConstantValue();
+        var original = owner.sharedMaterial;
+        input.GetType().GetMethod("onHoverStart").Invoke(input, new[] { mode });
+        Require(owner.sharedMaterial != original, tag + ": hover material missing");
+        int hovered = draw("-hover");
+        Require(hovered == standard, $"{tag}: hover changed crop vertices from {standard} to {hovered}");
+        var filter = type.GetMethod("SetFilterHidden");
+        filter.Invoke(visual, new object[] { true });
+        Require(draw("-filtered") == 0, tag + ": filtered while hovered");
+        filter.Invoke(visual, new object[] { false });
+        Require(draw("-unfiltered") == standard, tag + ": visible while hovered");
+        var highlight = type.GetMethod("SetInterferenceHighlight");
+        highlight.Invoke(visual, new object[] { Color.red });
+        Require(draw("-overlay") == 0, tag + ": crop obscures overlay");
+        highlight.Invoke(visual, new object[] { null });
+        Require(draw("-overlay-cleared") == standard, tag + ": return to hover");
+        var detail = assembly.GetType("GraphicsConfig").GetField("DetailModels");
+        detail.SetValue(null, false);
+        Require(draw("-hover-off") == 0 && owner.sharedMaterial.GetFloat("_Range") == 0, tag + ": hover detail off");
+        detail.SetValue(null, true);
+        Require(draw("-hover-on") == standard && owner.sharedMaterial.GetFloat("_Range") == original.GetFloat("_Range"),
+            tag + ": hover detail restored");
+        input.GetType().GetMethod("onHoverEnd").Invoke(input, new[] { mode });
+        Require(owner.sharedMaterial == original && draw("-unhover") == standard, tag + ": drag cleared hover");
     }
 
     static float Area(Vector2[] polygon)
@@ -275,7 +386,7 @@ public static class FarmGroundQA
         return Mathf.Abs(area) * .5f;
     }
 
-    static void Capture(string name, Vector3 target, float radius, float elevation, float azimuth)
+    static int Capture(string name, Vector3 target, float radius, float elevation, float azimuth)
     {
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional; sun.intensity = 1.4f; sun.shadows = LightShadows.Soft;
@@ -288,14 +399,32 @@ public static class FarmGroundQA
         float distance = radius / Mathf.Sin(20f * Mathf.Deg2Rad) * 1.05f;
         camera.transform.position = target + Quaternion.Euler(elevation, azimuth, 0) * Vector3.back * distance;
         camera.transform.LookAt(target);
-        var rt = new RenderTexture(1600, 1000, 24);
-        camera.targetTexture = rt; camera.Render();
+        var rt = new RenderTexture(1600, 1000, 24) { antiAliasing = 4 };
+        camera.targetTexture = rt;
+        int vertices = 0;
+        if (fieldRenderer != null)
+        {
+            var type = fieldRenderer.GetType();
+            void Render() => type.GetMethod("Render", Private).Invoke(fieldRenderer, new object[] { camera });
+            Render();
+            // 同じフレームで撮影するため、通常はスケジューラが分割する生成をここで待つ。
+            var prepare = (IEnumerator)type.GetMethod("Prepare", Private).Invoke(fieldRenderer, null);
+            while (prepare.MoveNext() && prepare.Current != null) { }
+            Render();
+            vertices = fieldRenderer.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled)
+                .Sum(r => r.GetComponent<MeshFilter>().sharedMesh.vertexCount);
+        }
+        camera.Render();
         RenderTexture.active = rt;
         var image = new Texture2D(1600, 1000, TextureFormat.RGB24, false);
         image.ReadPixels(new UnityEngine.Rect(0, 0, 1600, 1000), 0, 0); image.Apply();
+        // 日中の農地で距離の切り替え位置に黒い線が出ていないことを確かめる。
+        if (fieldRenderer != null && name.EndsWith("-low"))
+            Require(!image.GetPixels32().Any(c => c.r == 0 && c.g == 0 && c.b == 0), name + ": black pixels in soil");
         File.WriteAllBytes(output + "/Captures/" + name + ".png", image.EncodeToPNG());
         RenderTexture.active = null; camera.targetTexture = null;
         UnityEngine.Object.DestroyImmediate(image); UnityEngine.Object.DestroyImmediate(rt);
         UnityEngine.Object.DestroyImmediate(camera.gameObject); UnityEngine.Object.DestroyImmediate(sun.gameObject);
+        return vertices;
     }
 }

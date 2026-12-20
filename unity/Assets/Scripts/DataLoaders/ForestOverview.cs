@@ -167,7 +167,7 @@ public sealed class ForestOverview : IDisposable
     private static Rect Union(Rect a, Rect b) => Rect.MinMaxRect(Mathf.Min(a.xMin,b.xMin), Mathf.Min(a.yMin,b.yMin), Mathf.Max(a.xMax,b.xMax), Mathf.Max(a.yMax,b.yMax));
 
     // Pair scanline intersections to fill polygons including holes with cost independent of tree count.
-    private static void Fill(Raster r, PropGeometry.Region region, CancellationToken cancel, Action<int> write)
+    internal static void Fill(Raster r, PropGeometry.Region region, CancellationToken cancel, Action<int> write)
     {
         var intersections = new List<float>();
         float dx = r.bounds.width / r.width, dz = r.bounds.height / r.height;
