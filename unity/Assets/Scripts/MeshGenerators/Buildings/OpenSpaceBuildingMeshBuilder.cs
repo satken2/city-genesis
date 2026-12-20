@@ -100,11 +100,14 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             : CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts,OpenSpaceLayout.OwnFolderParts(modelType));
         bool sized=beach || Sized(modelType);
         var plan=sized?SizedPlan(data,modelType,paths):BuildingRoadAccessIndex.GetOpenSpacePlan(data);
-        // 撮影・プレビューではインスタンシングを介さないため、棟の遠景を直接組み込む。
-        if (beach && InstancedPartRenderer.Sink == null && BuildingMeshUtils.CurrentDrawLod is DrawLod.Far or DrawLod.Hidden)
+        if (beach && BuildingMeshUtils.CurrentDrawLod is DrawLod.Far or DrawLod.Hidden)
         {
-            parts.Remove("site_feature1");
-            parts.Remove("site_tree1");
+            // 小物は個別に表示距離を判定する。撮影・プレビューの一括メッシュでは省く。
+            if (InstancedPartRenderer.Sink == null)
+            {
+                parts.Remove("site_feature1");
+                parts.Remove("site_tree1");
+            }
             foreach (string name in new[] { "site_store", "site_hut1" })
                 if (paths.TryGetValue(name, out string path) && BuildingMeshUtils.GetPartAtPath(path + "_far") is GameObject far)
                     parts[name] = far;

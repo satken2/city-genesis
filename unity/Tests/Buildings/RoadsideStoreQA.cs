@@ -392,7 +392,7 @@ public static partial class RoadsideStoreQA
         Require(unexpected.Count == 0, string.Join("; ", unexpected));
     }
 
-    static void Capture(string name, Vector3 target, float radius, float elevation, float azimuth)
+    static void Capture(string name, Vector3 target, float radius, float elevation, float azimuth, bool night = false)
     {
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional; sun.intensity = 1.4f; sun.shadows = LightShadows.Soft;
@@ -404,6 +404,13 @@ public static partial class RoadsideStoreQA
         var camera = new GameObject("Camera").AddComponent<Camera>();
         camera.fieldOfView = 40f; camera.nearClipPlane = 0.3f; camera.farClipPlane = 4000f;
         camera.backgroundColor = new Color(0.55f, 0.66f, 0.78f); camera.clearFlags = CameraClearFlags.SolidColor;
+        if (night)
+        {
+            sun.intensity = .09f;
+            sun.color = new Color(.55f,.72f,1f);
+            RenderSettings.ambientLight = new Color(.10f,.14f,.22f);
+            camera.backgroundColor = new Color(.055f,.092f,.17f);
+        }
         float distance = radius / Mathf.Sin(20f * Mathf.Deg2Rad) * 1.05f;
         camera.transform.position = target + Quaternion.Euler(elevation, azimuth, 0) * Vector3.back * distance;
         camera.transform.LookAt(target);

@@ -78,11 +78,13 @@ internal static class BuildingWindowLights
     }
 
     // DepthOffsetLit の窓パターン。負の値は窓枠を省略した遠景で、壁に開口部の模様も描く。
-    private static int Pattern(int? type) => type switch
+    private const int Resort = 5;
+    private static int Pattern(int? type, int variant) => (variant, type) switch
     {
-        Constants.BUILDING_APARTMENT or Constants.BUILDING_HOUSE => 1,
-        Constants.BUILDING_OFFICE => 2,
-        Constants.BUILDING_RETAIL => 3,
+        (OpenSpaceLayout.BeachResort or OpenSpaceLayout.ResortHotel, _) => Resort,
+        (_, Constants.BUILDING_APARTMENT or Constants.BUILDING_HOUSE) => 1,
+        (_, Constants.BUILDING_OFFICE) => 2,
+        (_, Constants.BUILDING_RETAIL) => 3,
         _ => 4,
     };
 
@@ -96,14 +98,15 @@ internal static class BuildingWindowLights
     {
         Mesh mesh = result?.Mesh;
         if (mesh == null || mesh.vertexCount == 0 || building.status != Constants.STATUS_ACTIVE) return;
-        int pattern = Pattern(building.bd_type);
+        int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
             foreach (var material in result.Materials)
                 if (NightLights.IsWindow(material)) { glass = true; break; }
         bool stadium = building.variant == Constants.VARIANT_STADIUM;
         bool parkGround = far && building.variant == SportsPark;
-        bool hasWindows = glass || (far && pattern != 4);
+        // 棟が収まらない砂浜には、窓を省略した遠景の代わりになる壁もない。
+        bool hasWindows = glass || (far && pattern != 4 && building.variant != OpenSpaceLayout.BeachResort);
         bool surfaceLights = hasWindows || stadium || parkGround;
         float? roofHeight = BeaconRoofHeight(building);
         bool beacons = roofHeight >= CityInfoStore.ObstructionLightHeight;
@@ -114,6 +117,8 @@ internal static class BuildingWindowLights
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
         int slot = Slot(building.agent_id, building);
+        // カフェと屋上ラウンジの大窓は一室分。ホテルの遠景だけが複数の客室を一枚のガラスで表す。
+        bool splitStrips = pattern != Resort || (far && building.variant == OpenSpaceLayout.ResortHotel);
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
@@ -127,7 +132,7 @@ internal static class BuildingWindowLights
             }
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
-                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass);
+                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips);
         }
         mesh.SetUVs(4, windows);
     }
@@ -268,20 +273,20 @@ internal static class BuildingWindowLights
     }
 
     // 超遠景はセル内の建物を初めから一枚にまとめる。屋根・底面には窓を付けない。
-    public static void AppendOverview(int id, int? type, int status, Vector3 center, float floorHeight,
+    public static void AppendOverview(int id, int? type, int variant, int status, Vector3 center, float floorHeight,
         List<Vector3> points, List<int> triangles, int firstTriangle, List<Vector4> data)
     {
         while (data.Count < points.Count) data.Add(default);
         if (status != Constants.STATUS_ACTIVE) return;
-        int pattern = Pattern(type);
+        int pattern = Pattern(type, variant);
         if (pattern == 4) return;
         int slot = Slot(id);
         for (int i = firstTriangle; i < triangles.Count; i += 3)
-            SetFace(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, pattern, floorHeight, true, center);
+            SetFace(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, pattern, floorHeight, true, true, center);
     }
 
     private static void SetFace(List<Vector3> points, List<Vector4> data, int a, int b, int c,
-        int slot, int pattern, float floorHeight, bool wall, Vector3 origin = default)
+        int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default)
     {
         Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
         Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
@@ -292,12 +297,15 @@ internal static class BuildingWindowLights
         float bottom = Mathf.Min(p.y, Mathf.Min(q.y, r.y)), top = Mathf.Max(p.y, Mathf.Max(q.y, r.y));
         // 単窓は対角線で分かれた両三角形を同じ室内として扱う。連続窓と遠景は面内を区切る。
         bool grid = wall || top - bottom > floorHeight * 1.15f;
-        bool strip = grid || right - left > 6.5f;
+        bool strip = grid || (splitStrips && right - left > 6.5f);
         float floor = Mathf.Floor((bottom + top) * 0.5f / floorHeight);
-        // バルコニーの腰壁には窓と同じガラスを使う外観がある。床付近だけを覆う板は発光させない。
-        if (!strip && top < (floor + 0.49f) * floorHeight) return;
-        // 住宅の連続ガラスにも住戸の間隔を残す。
-        bool drawFrames = grid || (strip && pattern == 1);
+        // 浜では各棟の地盤が異なる。基準階からの高さでなくガラス自体の丈で手すりや瓶を除く。
+        if (pattern == Resort && !wall)
+        {
+            if (top - bottom < .9f) return;
+        }
+        else if (!strip && top < (floor + 0.49f) * floorHeight) return;
+        bool drawFrames = grid || (strip && pattern is 1 or Resort);
         float side = Mathf.Round(normal.x * 13f + normal.z * 7f) * 144f;
         Vector4 Window(float x, float y) => new Vector4(
             (strip ? x : (left + right) * 0.5f) + side,

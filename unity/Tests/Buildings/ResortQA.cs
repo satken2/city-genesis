@@ -33,6 +33,48 @@ public static partial class RoadsideStoreQA
         var shore = assembly.GetType("CoastlineStore").GetMethod("SetFromGeoJson");
         var resolve = assembly.GetType("BuildingManager").GetMethod("GetSharedDepthOffsetMaterials", hidden);
         var utils = assembly.GetType("BuildingMeshUtils");
+        var siteBuilder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
+        object BeachPlan(int agentId)
+        {
+            var plans = (IDictionary)siteBuilder.GetField("sizedPlans", hidden).GetValue(null);
+            var entry = Field(plans[agentId], "Value");
+            return entry.GetType().GetField("Plan", instance).GetValue(entry);
+        }
+        var lights = assembly.GetType("BuildingWindowLights");
+        var levelSetter = assembly.GetType("NightLights").GetMethod("SetLevel");
+        void Night(bool on) => levelSetter.Invoke(null, new object[] { on ? 1f : 0f });
+        void CheckWindows(object result, object data, bool far, string key)
+        {
+            lights.GetMethod("Prepare").Invoke(null, new[] { result, data, far });
+            var mesh = (Mesh)Field(result,"Mesh");
+            var uv = new List<Vector4>();
+            mesh.GetUVs(4,uv);
+            var glass = uv.Where(v=>v.z>0).ToArray();
+            Require(glass.Length>0 && glass.All(v=>Mathf.Abs(v.w)==5), key+" resort windows");
+            Require(glass.Select(v=>v.x).Distinct().Count()>3, key+" room positions");
+            var materials = (Material[])Field(result,"Materials");
+            for (int sub=0; sub<materials.Length; sub++)
+            {
+                string name = materials[sub].name;
+                if (name.Contains("WINDOW") || name.Contains("GLASS")) continue;
+                Require(mesh.GetIndices(sub).All(i=>uv[i].z==0),key+" unexpected emission on "+name);
+            }
+            void CheckRate(bool power, float utilization)
+            {
+                Set(data,"has_power",power);
+                Set(data,"utilization",new List<float> { utilization });
+                lights.GetMethod("Refresh").Invoke(null,new[] { data });
+                lights.GetMethod("Upload").Invoke(null,null);
+                var rates = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
+                int slot = (int)glass[0].z;
+                float value = rates.GetPixel(slot%rates.width,slot/rates.width).r;
+                Require(Mathf.Abs(value-(power ? utilization : 0)) < .005f,key+" window rate");
+            }
+            CheckRate(false,1);
+            CheckRate(true,0);
+            CheckRate(true,.35f);
+            CheckRate(true,1);
+        }
         var sizeByPath = new Dictionary<string, Vector2>();
         var body = assembly.GetType("ModularBuildingMeshBuilder").GetMethod("ResolveBodyOutline");
         Vector2[] Outline(object data,Vector2[] polygon)
@@ -94,13 +136,14 @@ public static partial class RoadsideStoreQA
             Vector2 cafe = default;
             foreach (int id in new[] { 1102, 2022 })
             {
+                int agentId = id + 10000*style;
                 string prefix = "a" + id;
                 int folder = (int)utils.GetMethod("ResolveModelId").Invoke(null, new object[] { prefix, appearance });
                 Require(folder == style*300, "appearance " + prefix + "/" + folder);
                 object Building(Vector2[] poly, int floors, float z = 0)
                 {
                     object owner = Activator.CreateInstance(assembly.GetType("GeneratedModels.BuildingSummary"));
-                    Set(owner, "agent_id", id);
+                    Set(owner, "agent_id", agentId);
                     Set(owner, "variant", id);
                     Set(owner, "bd_type", 4);
                     Set(owner, "status", 1);
@@ -121,11 +164,7 @@ public static partial class RoadsideStoreQA
                     var result = Generate(owner,level);
                     if (level == "Normal" && id == 1102)
                     {
-                        var siteBuilder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
-                        var plans = (IDictionary)siteBuilder.GetField("sizedPlans", hidden).GetValue(null);
-                        var entry = Field(plans[id], "Value");
-                        object plan = entry.GetType().GetField("Plan", instance).GetValue(entry);
-                        var snapshot = OpenSpaceQA.Export(plan, siteBuilder);
+                        var snapshot = OpenSpaceQA.Export(BeachPlan(agentId), siteBuilder);
                         Require(snapshot.surfaces.Any(s=>s.material=="site_foam"), "breaking waves");
                         Require(snapshot.surfaces.Any(s=>s.material=="site_paving"), "boardwalks");
                         cafe = snapshot.props.Single(p=>p.part=="site_store").position;
@@ -158,9 +197,16 @@ public static partial class RoadsideStoreQA
                         Require(mesh.bounds.max.z > 11 && mesh.bounds.min.z >= -10.02f, key+" balconies "+mesh.bounds);
                     }
                     var go = new GameObject(key);
+                    // 本編では小物を別に描く。撮影用の一括メッシュにだけ窓が出ていないか確かめる。
+                    var live = Generate(owner,level,true);
+                    CheckWindows(live,owner,level=="Far",key);
+                    lights.GetMethod("Prepare").Invoke(null,new[] { result,owner,level=="Far" });
                     go.AddComponent<MeshFilter>().sharedMesh = mesh;
                     go.AddComponent<MeshRenderer>().sharedMaterials = (Material[])resolve.Invoke(null,new object[] { materials });
                     Capture(key, Vector3.up*(id == 1102 ? 0 : 13), id == 1102 ? 38 : 26, id == 1102 ? 48 : 19, 160);
+                    Night(true);
+                    Capture(key+"-night", Vector3.up*(id == 1102 ? 2 : 13), id == 1102 ? 32 : 24, id == 1102 ? 26 : 11, 167, true);
+                    Night(false);
                     if (level == "Close")
                     {
                         if (id == 2022)
@@ -227,18 +273,26 @@ public static partial class RoadsideStoreQA
                     var poly = shapes[k];
                     var result = Generate(Building(poly,1),k==0 ? "Close" : "Normal",true);
                     if (k==0) CheckGround(result,true);
-                    var parts = ((IEnumerable)Field(result,"Scatter")).Cast<object>().ToList();
+                    var parts = ((IEnumerable)Field(result,"Scatter")).Cast<object>()
+                        .Select(p => (path:(string)Field(p,"path"), local:(Matrix4x4)Field(p,"local"))).ToList();
                     string key = prefix+"-"+folder+"-shape"+k;
-                    var names = parts.Select(p => (string)Field(p,"path")).ToList();
+                    Require(!parts.Any(p=>p.path.EndsWith("site_store") || p.path.EndsWith("site_hut1")),key+" instanced glass");
+                    foreach (var unit in ((IEnumerable)Field(BeachPlan(agentId),"Props")).Cast<object>().Where(p=>(bool)Field(p,"Unit")))
+                    {
+                        var pos = (Vector2)Field(unit,"Position");
+                        var face = (Vector2)Field(unit,"Forward");
+                        var rotation = Quaternion.LookRotation(new Vector3(face.x,0,face.y));
+                        parts.Add(($"Models/Buildings/{prefix}/{folder}/{Field(unit,"Part")}",
+                            Matrix4x4.TRS(new Vector3(pos.x,0,pos.y),rotation,(Vector3)Field(unit,"Scale"))));
+                    }
+                    var names = parts.Select(p => p.path).ToList();
                     stats.Add(key+" props="+names.Count+" huts="+names.Count(n=>n.EndsWith("site_hut1")));
                     Require(parts.Count > 0 && Field(result, "ColliderMesh") != null, key+" props or collider");
                     if (k != 2)
                         foreach (string part in new[] { "site_store", "site_hut1", "site_feature1" })
                             Require(names.Any(n=>n.EndsWith("/"+part)), key+" "+part);
-                    foreach (object part in parts)
+                    foreach (var (path,matrix) in parts)
                     {
-                        Matrix4x4 matrix = (Matrix4x4)Field(part, "local");
-                        string path = (string)Field(part, "path");
                         if (!sizeByPath.TryGetValue(path, out var size))
                         {
                             var model = (GameObject)utils.GetMethod("GetPartAtPath").Invoke(null, new object[] { path });
@@ -267,6 +321,10 @@ public static partial class RoadsideStoreQA
             Capture("path-"+style, new Vector3(cafe.x,0,cafe.y+7), 5.9f, 55, 164);
             Capture("pool-"+style, new Vector3(0,0,0), 11, 57, 175);
             Capture("resorts-"+style, new Vector3(0,3,-11), 45, 32, 162);
+            Night(true);
+            Capture("resorts-"+style+"-night",new Vector3(0,4,-14),40,20,164,true);
+            Capture("cafe-"+style+"-night",new Vector3(cafe.x,2.25f,cafe.y),6.1f,16,180,true);
+            Night(false);
             foreach (var go in pair) UnityEngine.Object.DestroyImmediate(go);
         }
     }

@@ -108,15 +108,16 @@ Shader "Custom/DepthOffsetLit"
         if (occupancy <= 0) return 0;
 
         float kind = round(abs(data.w));
-        bool home = kind == 1, office = kind == 2;
+        bool home = kind == 1, office = kind == 2, resort = kind == 5;
         float row = floor(data.y);
         float seed = slot;
         // 同じ階でも執務区画ごとに照明を分け、階ごとに区切りの位置をずらす。
-        float span = office ? 13.0 : (home ? 3.2 : 6.0);
-        float offset = WindowRandom(float3(seed, row, 1.37));
+        float span = office ? 13.0 : (home || resort ? 3.2 : 6.0);
+        // 遠景の客室は下の窓枠と同じ位置で明暗を区切る。
+        float offset = resort && data.w < 0 ? 0 : WindowRandom(float3(seed, row, 1.37));
         float col = floor(data.x / span + offset);
         float3 key = float3(col, row, seed);
-        float chance = home ? 0.60 : (office ? 0.30 : (kind == 3 ? 0.70 : 0.48));
+        float chance = home ? 0.60 : (office ? 0.30 : (kind == 3 || resort ? 0.70 : 0.48));
         if (WindowRandom(key) >= occupancy * chance) return 0;
         // 色温度は棟ごとに決め、同じ棟の部屋どうしにはわずかな色差を残す。
         float tint = lerp(WindowRandom(float3(seed, 5.29, 2.61)), WindowRandom(key + 7.71), 0.24);
@@ -124,7 +125,8 @@ Shader "Custom/DepthOffsetLit"
         float intensity = (0.34 + WindowRandom(key + 3.17) * 0.72) * lerp(0.42, 1.25, frac(data.y));
         float3 warm = lerp(float3(1.0, 0.38, 0.10), float3(1.0, 0.72, 0.38), tint);
         float3 white = lerp(float3(0.68, 0.84, 1.0), float3(1.0, 0.96, 0.86), tint);
-        float3 color = home ? warm : white;
+        float3 golden = lerp(float3(1.0, 0.52, 0.12), float3(1.0, 0.76, 0.32), tint);
+        float3 color = resort ? golden : (home ? warm : white);
         if (data.w < 0)
         {
             // 高さに合わせて引き伸ばしたガラスや、窓を省略した遠景の壁には階の境と窓枠を残す。

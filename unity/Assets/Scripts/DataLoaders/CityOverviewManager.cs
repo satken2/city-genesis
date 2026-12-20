@@ -388,7 +388,7 @@ public class CityOverviewManager : MonoBehaviour
             var center = new Vector3(x, baseY, z);
             int firstTriangle = triangles.Count;
             BuildingMeshBuilder.AppendExtrudedFootprint(footprint, height, center, vertices, triangles);
-            BuildingWindowLights.AppendOverview(id, master?.bd_type, s.statuses[i], center, height / Mathf.Max(1, s.floors[i]),
+            BuildingWindowLights.AppendOverview(id, master?.bd_type, s.variants[i], s.statuses[i], center, height / Mathf.Max(1, s.floors[i]),
                 vertices, triangles, firstTriangle, windows);
             if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
             {

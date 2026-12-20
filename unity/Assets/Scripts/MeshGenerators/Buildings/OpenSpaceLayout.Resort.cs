@@ -195,7 +195,8 @@ public static partial class OpenSpaceLayout
             anchors.Add(new Coordinate(s, t-d/2-1.65));
             paving.Add(Strip(s, t-d/2+.16, 0, -1, 2.12, name == "site_store" ? 4.8 : 2.05));
             garden.Add(ParkBox(s, t+.5, 0, -1, w, d-1).Buffer(2.25, Round()));
-            plan.Props.Add(new Prop { Part = name, Position = f.World(s, t), Forward = -f.V, Fitted = true });
+            // 窓のある棟は建物メッシュに含め、配置した位置ごとに点灯用の UV を割り当てる。
+            plan.Props.Add(new Prop { Part = name, Position = f.World(s, t), Forward = -f.V, Fitted = true, Unit = true });
         }
 
         double side = random.Next() > .5 ? .32 : .68;
