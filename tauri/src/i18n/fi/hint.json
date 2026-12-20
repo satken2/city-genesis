@@ -22,6 +22,7 @@
     "parcelCreation": "Valitse tapa Ctrl-valikosta tai paneelista ja napsauta kohdetta 3D-näkymässä (tien varteen: tietä, jaossa: tonttia, muuten: kohtaa). Säädä mitat paneelissa; Enter vahvistaa, Esc valitsee uudelleen.",
     "parcelDetail": "Tarkista tontin maan hinta, liittymätie ja ympäristö. Voit vaihtaa liittymätien, sallia yksityisen rakentamisen, asettaa omat määräykset sekä poistaa, muotoilla tai laajentaa tyhjän tontin.",
     "parcelDetailShape": "Veto siirtää kärkipistettä, sivun napsautus lisää uuden ja oikea napsautus poistaa. Vahvista lopuksi paneelissa.",
+    "householdDemand": "Valitse tekijä, tarve tai vaihtoehto nähdäksesi tulevien tilausten syyt.",
     "agentDetail": "Tarkista laitoksen toiminta, työpaikat ja kauppa, ja määrää rakentamisen aloitus, keskeytys, korjaus, raivaus tai osto. Liitäntäpisteitä voi vetää tontin sisällä 3D-näkymässä.",
     "agentCreation": "Sijoita toimiva yksityinen yritys tai tuonti- ja vientikeskus olemassa olevaan rakennukseen. Valitse tyyppi, paina ”Valitse rakennus” ja napsauta rakennusta 3D-näkymässä.",
     "grading": "Piirrä maanrakennusalue: maalla tehdään maantasaus, rantaan ulottuvalla alueella täyttö. Vasen napsautus lisää kärkipisteen, oikea sulkee alueen. Sen jälkeen veto siirtää kärkipistettä, sivun napsautus lisää uuden ja oikea napsautus poistaa.",

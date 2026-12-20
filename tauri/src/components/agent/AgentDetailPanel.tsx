@@ -35,6 +35,7 @@ import {
   TYPE_CITY,
   TYPE_HOUSEHOLD,
   VARIANT_HOUSEHOLD,
+  VARIANT_TOURIST,
   BUILDING_HOUSE,
   BUILDING_APARTMENT,
   TYPE_TRADE,
@@ -68,6 +69,7 @@ import { AgentBasicInfoPanel } from "./AgentBasicInfoPanel";
 import { BuildingInfo } from "./BuildingInfo";
 import { BuildingInfoPanel } from "./BuildingInfoPanel";
 import { ParkingInfoPanel } from "./ParkingInfoPanel";
+import { HouseholdDemandPanel } from "./HouseholdDemandPanel";
 import { HouseholdInfoPanel } from "./HouseholdInfoPanel";
 import { DemandInfoPanel } from "./DemandInfoPanel";
 import { SupplyInfoPanel } from "./SupplyInfoPanel";
@@ -343,6 +345,8 @@ export function AgentDetailPanel({
     };
   }, [apiBaseUrl, pathTemplate, currentEntityId, refreshKey]);
 
+  const hasDemandTab = agentData?.type === TYPE_HOUSEHOLD && agentData.variant !== VARIANT_TOURIST;
+
   // Correct and initialize activeTab according to the current agent type.
   useEffect(() => {
     if (!agentData) return;
@@ -395,6 +399,7 @@ export function AgentDetailPanel({
       if (showConstructionTab) availableIds.push("construction");
     } else {
       if (hasBasicInfoTab) availableIds.push("basic");
+      if (hasDemandTab) availableIds.push("demand");
       if (hasEducationInfoTab) availableIds.push("education");
       if (hasCargoInfoTab) availableIds.push("cargo");
       if (hasBuildingInfoTab) availableIds.push("building");
@@ -410,7 +415,7 @@ export function AgentDetailPanel({
         setActiveTab(availableIds[0]);
       }
     }
-  }, [agentData, activeTab]);
+  }, [agentData, activeTab, hasDemandTab]);
 
   /**
  * Navigate to another agent.
@@ -540,6 +545,9 @@ export function AgentDetailPanel({
   } else {
     if (hasBasicInfoTab) {
       tabs.push({ id: "basic", label: t("agent.tabBasicInfo", "基本情報") });
+    }
+    if (hasDemandTab) {
+      tabs.push({ id: "demand", label: t("householdDemand.tab") });
     }
     if (hasEducationInfoTab) {
       tabs.push({ id: "education", label: t("agent.tabEducationInfo", "教育") });
@@ -816,6 +824,16 @@ export function AgentDetailPanel({
               />
               {showHouseholdInfo && <HouseholdInfoPanel agent={agentData} />}
             </>
+          )}
+
+          {activeTab === "demand" && hasDemandTab && !isPreConstruction && (
+            <HouseholdDemandPanel
+              key={agentData.agent_id}
+              apiBaseUrl={apiBaseUrl}
+              agentId={String(agentData.agent_id)}
+              refreshKey={refreshKey}
+              executing={epochExecuting}
+            />
           )}
 
           {activeTab === "education" && hasEducationInfoTab && !isPreConstruction && (

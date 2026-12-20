@@ -22,6 +22,7 @@
     "parcelCreation": "Scegli un metodo dal menu Ctrl o dal pannello, poi clicca nella vista 3D una strada, un lotto da dividere o un punto, secondo il metodo. Regola dimensioni e altro nel pannello; Invio: conferma, Esc: riseleziona.",
     "parcelDetail": "Prezzo del terreno, strada di accesso e ambiente del lotto. Cambia la strada di accesso, consenti la costruzione privata, imposta norme specifiche; un lotto vuoto si può eliminare, rimodellare o ampliare.",
     "parcelDetailShape": "Trascina: sposta un vertice, clic su un lato: aggiungi un vertice, clic destro: elimina un vertice. Poi conferma nel pannello.",
+    "householdDemand": "Seleziona un fattore, un bisogno o un’opzione per capire i prossimi ordini.",
     "agentDetail": "Controlla gestione, occupati e scambi della struttura e ordina avvio dei lavori, fermo, riparazione, demolizione, acquisizione ecc. I punti di allaccio si trascinano dentro il lotto nella vista 3D.",
     "agentCreation": "Insedia in un edificio esistente una struttura privata o un polo di import-export già in attività. Scegli il tipo, premi “Scegli edificio” e clicca su un edificio nella vista 3D.",
     "grading": "Disegna l'area del movimento terra: livellamento sulla terraferma, colmata se tocca la costa. Clic sinistro: posiziona i vertici, clic destro: chiudi. Poi, trascina: sposta un vertice, clic su un lato: aggiungi un vertice, clic destro: elimina.",

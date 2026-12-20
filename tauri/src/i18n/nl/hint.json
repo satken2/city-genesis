@@ -22,6 +22,7 @@
     "parcelCreation": "Kies een methode via het Ctrl-menu of het paneel en klik op het doel in de 3D-weergave (een weg bij “Langs weg”, een perceel bij splitsen, anders een punt). Stel afmetingen e.d. in het paneel in; Enter bevestigt, Esc kiest opnieuw.",
     "parcelDetail": "Bekijk grondprijs, ontsluitingsweg en omgeving van het perceel. Wijzig de ontsluitingsweg, sta private bouw toe, stel voorschriften apart in, en verwijder, hervorm of vergroot een leeg perceel.",
     "parcelDetailShape": "Slepen verplaatst hoekpunten, een klik op een zijde voegt er een toe, rechtsklik op een hoekpunt verwijdert het. Bevestig in het paneel.",
+    "householdDemand": "Kies een factor, behoefte of optie om de volgende bestellingen te begrijpen.",
     "agentDetail": "Bekijk bedrijfsvoering, banen en handel van de voorziening en geef opdracht tot bouwstart, pauze, herstel, slopen, aankoop enz. Aansluitpunten versleep je in de 3D-weergave binnen het perceel.",
     "agentCreation": "Zet een draaiend privaat bedrijf of handelsknooppunt in een bestaand gebouw. Kies het type, klik op “Gebouw kiezen” en dan op een gebouw in de 3D-weergave.",
     "grading": "Teken het gebied voor grondwerk: op land wordt geëgaliseerd, aan de kust land aangewonnen. Linksklik plaatst hoekpunten, rechtsklik sluit de vorm. Daarna: slepen verplaatst hoekpunten, een klik op een zijde voegt er een toe, rechtsklik verwijdert.",

@@ -22,6 +22,7 @@
     "parcelCreation": "Válaszd ki a módot a Ctrl menüben vagy a panelen, majd kattints a célra a 3D nézetben (út menti módnál útra, felosztásnál telekre, máskor egy pontra). Állítsd be a panelen a méreteket; az Enter jóváhagy, az Esc újraválaszt.",
     "parcelDetail": "Telekár, csatlakozó út és környezet. Cserélheted a csatlakozó utat, engedélyezheted a magánépítkezést, egyedi szabályokat adhatsz meg, az üres telket pedig törölheted, átalakíthatod vagy bővítheted.",
     "parcelDetailShape": "Húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj. Ha kész, hagyd jóvá a panelen.",
+    "householdDemand": "Válassz tényezőt, igényt vagy lehetőséget a következő rendelések megértéséhez.",
     "agentDetail": "A létesítmény működése, munkahelyei és kereskedelme; elrendelheted az építést, leállítást, felújítást, lebontást vagy felvásárlást. A csatlakozási pontok a 3D nézetben a telken belül elhúzhatók.",
     "agentCreation": "Működő magánvállalkozás vagy kereskedelmi csomópont beköltöztetése meglévő épületbe. Válassz fajtát, nyomd meg az „Épület kiválasztása” gombot, és kattints egy épületre a 3D nézetben.",
     "grading": "Rajzold meg a földmunka területét: szárazföldön tereprendezés, a partot érintve feltöltés lesz. Bal gombbal tegyél le csúcsokat, jobb gombbal zárd le a területet. Ezután húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj.",

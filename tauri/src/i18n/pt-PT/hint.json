@@ -22,6 +22,7 @@
     "parcelCreation": "Escolha o método no menu Ctrl ou no painel e clique num alvo na vista 3D (estrada para «Ao longo da estrada», lote para dividir, ponto nos outros). Ajuste as medidas no painel e confirme com Enter; Esc para voltar a escolher.",
     "parcelDetail": "Veja o preço do terreno, a estrada de acesso e o ambiente do lote. Mude a estrada de acesso, autorize construção privada, defina regulamentos próprios e elimine, altere ou expanda um lote vazio.",
     "parcelDetailShape": "Arraste vértices para mover, clique num lado para adicionar, clique direito num vértice para eliminar. No fim, confirme no painel.",
+    "householdDemand": "Selecione um fator, necessidade ou opção para entender os próximos pedidos.",
     "agentDetail": "Veja o funcionamento, o emprego e o comércio do equipamento e ordene obra, suspensão, reparação, demolição ou aquisição. Os pontos de ligação podem ser arrastados dentro do lote na vista 3D.",
     "agentCreation": "Instale num edifício existente um «Estabelecimento privado» ou «Entreposto comercial» já a funcionar. Escolha o tipo, prima «Escolher edifício» e clique num edifício na vista 3D.",
     "grading": "Desenhe a área de terraplenagem: em terra nivela-se, na costa faz-se aterro. Clique esquerdo para colocar vértices, direito para fechar. Depois, arraste vértices para mover, clique num lado para adicionar, clique direito para eliminar.",

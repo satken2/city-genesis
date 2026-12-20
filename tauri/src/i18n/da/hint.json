@@ -22,6 +22,7 @@
     "parcelCreation": "Vælg metode i Ctrl-menuen eller panelet, og klik på målet i 3D-visningen (en vej ved »Langs vej«, en parcel ved opdeling, ellers et punkt). Indstil størrelse o.l. i panelet; Enter bekræfter, Esc vælger igen.",
     "parcelDetail": "Se parcellens grundpris, adgangsvej og miljø. Skift adgangsvej, tillad privat byggeri, fastsæt egne bestemmelser, og slet, omform eller udvid en tom parcel.",
     "parcelDetailShape": "Træk punkter for at flytte dem, klik på en side for at tilføje et, højreklik på et punkt for at slette det. Bekræft så i panelet.",
+    "householdDemand": "Vælg en faktor, et behov eller en mulighed for at forstå de næste bestillinger.",
     "agentDetail": "Se anlæggets drift, job og handel, og giv ordre om byggestart, pause, reparation, nedrivning, opkøb m.m. Tilslutningspunkter kan trækkes inden for parcellen i 3D-visningen.",
     "agentCreation": "Flyt en privat virksomhed eller et handelsknudepunkt i drift ind i en eksisterende bygning. Vælg type, tryk på »Vælg bygning«, og klik på en bygning i 3D-visningen.",
     "grading": "Tegn området til jordarbejde: På land planeres der, ved kysten bliver det opfyldning. Venstreklik sætter punkter, højreklik lukker formen. Derefter: træk punkter for at flytte dem, klik på en side for at tilføje et, højreklik for at slette.",

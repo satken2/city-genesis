@@ -22,6 +22,7 @@
     "parcelCreation": "Elige un método en el menú de Ctrl o en el panel y haz clic en la vista 3D en una calle, una parcela a dividir o un punto, según el método. Ajusta las medidas en el panel; Enter: confirmar, Esc: volver a elegir.",
     "parcelDetail": "Revisa el valor del suelo, la vía de acceso y el entorno de la parcela. Cambia la vía de acceso, permite la construcción privada, fija normas propias y elimina, edita o amplía una parcela vacía.",
     "parcelDetailShape": "Arrastrar: mover un vértice, clic en un lado: agregar un vértice, clic derecho: eliminar un vértice. Al terminar, confirma en el panel.",
+    "householdDemand": "Elige un factor, necesidad u opción para ver los motivos de los próximos pedidos.",
     "agentDetail": "Revisa la gestión, el empleo y el comercio de la instalación, y ordena iniciar obra, detener, reparar, demoler, comprar, etc. Sus terminales se arrastran dentro de la parcela en la vista 3D.",
     "agentCreation": "Instala en un edificio existente un negocio privado o un centro de comercio exterior ya activo. Elige el tipo, presiona «Seleccionar edificio» y haz clic en un edificio de la vista 3D.",
     "grading": "Dibuja el área de movimiento de tierras: en tierra se nivela y, si toca la costa, se rellena. Clic izquierdo: colocar vértices; clic derecho: cerrar. Después, arrastrar: mover un vértice, clic en un lado: agregar un vértice, clic derecho: eliminar.",

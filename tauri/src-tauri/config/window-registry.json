@@ -60,6 +60,15 @@
       }
     ]
   },
+  "household_demand": {
+    "title": "Household demand",
+    "width": 820,
+    "height": 650,
+    "resizable": true,
+    "policy": "single_per_entity",
+    "entity_type": "agent",
+    "actions": []
+  },
   "citizen_detail": {
     "title": "Citizen Details",
     "width": 460,

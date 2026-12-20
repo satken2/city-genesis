@@ -22,6 +22,7 @@
     "parcelCreation": "Choisissez une méthode (menu Ctrl ou panneau) et cliquez sur la cible dans la vue 3D (une route, une parcelle à diviser ou un point selon la méthode). Réglez les dimensions dans le panneau, Entrée : valider, Échap : resélectionner.",
     "parcelDetail": "Prix du terrain, voie de desserte et environnement de la parcelle. Changez la desserte, autorisez la construction privée, fixez des règles propres ; un terrain vide peut être supprimé, remodelé ou agrandi.",
     "parcelDetailShape": "Glisser : déplacer un sommet, clic sur un côté : ajouter un sommet, clic droit : supprimer un sommet. Validez ensuite dans le panneau.",
+    "householdDemand": "Sélectionnez un facteur, un besoin ou une option pour comprendre les prochaines commandes.",
     "agentDetail": "Activité, emplois et échanges de l'installation ; ordonnez lancement du chantier, arrêt, réparation, démolition, acquisition, etc. Ses bornes de raccordement se glissent dans la parcelle depuis la vue 3D.",
     "agentCreation": "Installez dans un bâtiment existant une entreprise privée ou une plateforme d’import-export déjà active. Choisissez le type, cliquez sur « Choisir un bâtiment », puis sur un bâtiment en 3D.",
     "grading": "Dessinez la zone à terrasser : nivellement sur terre, remblaiement au contact du rivage. Clic gauche : poser des sommets, clic droit : fermer. Ensuite, glisser : déplacer un sommet, clic sur un côté : ajouter un sommet, clic droit : supprimer.",

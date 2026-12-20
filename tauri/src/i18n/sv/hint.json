@@ -22,6 +22,7 @@
     "parcelCreation": "Välj metod i Ctrl-menyn eller panelen och klicka på ett mål i 3D-vyn (en väg för ”Längs väg”, en tomt för delning, annars en punkt). Ställ in mått m.m. i panelen; Enter bekräftar, Esc väljer om.",
     "parcelDetail": "Se tomtens markpris, gatuanslutning och miljö. Byt gatuanslutning, tillåt privat byggande, ange egna regler för tomten, och ta bort, ändra form på eller utöka en tom tomt.",
     "parcelDetailShape": "Dra hörn för att flytta, klicka på en sida för att lägga till, högerklicka på ett hörn för att ta bort det. Bekräfta sedan i panelen.",
+    "householdDemand": "Välj en faktor, ett behov eller ett alternativ för att förstå kommande beställningar.",
     "agentDetail": "Se anläggningens drift, jobb och handel, och beordra byggstart, paus, reparation, rivning, uppköp m.m. Anslutningspunkter kan dras inom tomten i 3D-vyn.",
     "agentCreation": "Flytta in en privat verksamhet eller ett handelsnav i drift i en befintlig byggnad. Välj typ, tryck på ”Välj byggnad” och klicka på en byggnad i 3D-vyn.",
     "grading": "Rita området för markarbeten: på land planeras marken, vid kusten blir det utfyllnad. Vänsterklick placerar hörn, högerklick stänger formen. Sedan: dra hörn för att flytta, klicka på en sida för att lägga till, högerklicka för att ta bort.",

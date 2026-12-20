@@ -22,6 +22,7 @@
     "parcelCreation": "Yöntemi Ctrl menüsünden veya panelden seçip 3D görünümde hedefe tıklayın (“Yol boyunca” için yol, bölme için parsel, diğerlerinde nokta). Boyutları panelde ayarlayıp Enter ile onaylayın; yeniden seçmek için Esc.",
     "parcelDetail": "Parselin arsa fiyatını, cephe yolunu ve çevresini kontrol edin. Cephe yolunu değiştirin, özel inşaata izin verin, yönetmelikleri tek tek belirleyin; boş parseli silin, şeklini düzenleyin veya genişletin.",
     "parcelDetailShape": "Köşe noktalarını sürükleyerek taşıyın, kenara tıklayarak nokta ekleyin, noktaya sağ tıklayarak silin. Bitince panelde onaylayın.",
+    "householdDemand": "Sonraki siparişlerin nedenlerini görmek için bir etken, ihtiyaç veya seçenek seçin.",
     "agentDetail": "Tesisin işletmesini, istihdamını ve ticaretini kontrol edin; inşaata başlama, durdurma, onarım, yıkım veya satın alma talimatı verin. Bağlantı noktaları 3D görünümde parsel içinde sürüklenebilir.",
     "agentCreation": "Mevcut bir binaya faal durumda bir “Özel tesis” veya “Dış ticaret merkezi” yerleştirin. Türü seçin, “Bina seç” düğmesine basıp 3D görünümde bir binaya tıklayın.",
     "grading": "Toprak işleri alanını çizin; karada arazi tesviyesi, kıyıya taşan kısımda dolgu yapılır. Köşe noktalarını sol tıkla yerleştirin, sağ tıkla kapatın. Ardından noktaları sürükleyerek taşıyın, kenara tıklayarak nokta ekleyin, sağ tıkla silin.",

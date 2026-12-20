@@ -22,6 +22,7 @@
     "parcelCreation": "Pick a method with the Ctrl menu or the panel, then click a target in the 3D view (a road for roadside, a parcel for splitting, a point otherwise). Adjust the panel settings and press Enter to confirm; Esc to reselect.",
     "parcelDetail": "Check the parcel's land price, road access and environment. Change its access road, allow private construction, override regulations, and delete, reshape or expand an empty lot.",
     "parcelDetailShape": "Drag a point to move it, click an edge to add one, right-click a point to delete it. Confirm in the panel when done.",
+    "householdDemand": "Select a household condition, need or option to see what drove the next orders.",
     "agentDetail": "Check the facility's operations, jobs and trade, and order construction, pauses, repairs, demolition or purchase. Connection points can be dragged within the parcel in the 3D view.",
     "agentCreation": "Move a private facility or trade hub, already operating, into an existing building. Choose its type, press “Pick building”, then click a building in the 3D view.",
     "grading": "Draw the area to grade; land is leveled, and areas touching the shore are reclaimed. Left-click to place points, right-click to close. Then drag a point to move it, click an edge to add one, right-click to delete.",

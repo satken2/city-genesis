@@ -22,6 +22,9 @@
   "agent_detail": [
     "agent_detail"
   ],
+  "household_demand": [
+    "household_demand"
+  ],
   "suburb_detail": [
     "suburb_detail"
   ],

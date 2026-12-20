@@ -22,6 +22,7 @@
     "parcelCreation": "Zvolte způsob v nabídce Ctrl nebo v panelu a klikněte ve 3D zobrazení na cíl: silnici („Podél silnice“), parcelu (dělení) nebo bod (ostatní). V panelu nastavte rozměry aj., Enter potvrdí, Esc – nový výběr.",
     "parcelDetail": "Cena pozemku, přístupová silnice a prostředí parcely. Lze změnit přístupovou silnici, povolit soukromou výstavbu, nastavit vlastní regulace a prázdnou parcelu smazat, přetvarovat či rozšířit.",
     "parcelDetailShape": "Tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím na vrchol ho smažete. Nakonec potvrďte v panelu.",
+    "householdDemand": "Vyberte faktor, potřebu nebo možnost a zjistěte důvody příštích objednávek.",
     "agentDetail": "Provoz zařízení, zaměstnanost a obchod; pokyny k zahájení stavby, zastavení, opravě, zbourání, výkupu aj. Přípojné body lze ve 3D zobrazení přetahovat v rámci parcely.",
     "agentCreation": "Nastěhujte do existující budovy již fungující soukromé zařízení nebo obchodní uzel. Vyberte typ, stiskněte „Vybrat budovu“ a klikněte na budovu ve 3D zobrazení.",
     "grading": "Nakreslete plochu zemních prací: na souši jde o srovnání terénu, u pobřeží o navážku. Levým kliknutím pokládáte vrcholy, pravým plochu uzavřete. Pak tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím smažete.",

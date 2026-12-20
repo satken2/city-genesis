@@ -22,6 +22,7 @@
     "parcelCreation": "Pilih metode lewat menu Ctrl atau panel, lalu klik target di tampilan 3D (jalan untuk di sepanjang jalan, kavling untuk pembagian, titik untuk lainnya). Atur ukuran di panel; Enter mengonfirmasi, Esc memilih ulang.",
     "parcelDetail": "Periksa harga tanah, jalan akses, dan lingkungan kavling. Ganti jalan akses, izinkan pembangunan swasta, atur peraturan khusus, serta hapus, ubah bentuk, atau perluas kavling kosong.",
     "parcelDetailShape": "Seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus. Konfirmasi di panel setelah selesai.",
+    "householdDemand": "Pilih faktor, kebutuhan, atau cara untuk melihat alasan pesanan berikutnya.",
     "agentDetail": "Periksa operasi, lapangan kerja, dan transaksi fasilitas, lalu perintahkan pembangunan, penghentian, perbaikan, pembongkaran, atau pembelian. Titik sambung dapat diseret di dalam kavling di tampilan 3D.",
     "agentCreation": "Tempatkan fasilitas swasta atau pusat ekspor-impor yang sudah beroperasi ke bangunan yang ada. Pilih jenisnya, tekan “Pilih bangunan”, lalu klik bangunan di tampilan 3D.",
     "grading": "Gambar area pekerjaan tanah; daratan diratakan, area yang menyentuh pantai direklamasi. Klik kiri menaruh titik sudut, klik kanan menutup area. Lalu seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus.",

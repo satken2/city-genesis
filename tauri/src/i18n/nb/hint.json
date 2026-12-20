@@ -22,6 +22,7 @@
     "parcelCreation": "Velg metode i Ctrl-menyen eller panelet, og klikk på målet i 3D-visningen (en vei for «Langs vei», en parsell for deling, ellers et punkt). Still inn størrelse o.l. i panelet; Enter bekrefter, Esc velger på nytt.",
     "parcelDetail": "Se parsellens tomtepris, adkomstvei og miljø. Bytt adkomstvei, tillat privat bygging, sett egne regler, og slett, endre formen på eller utvid en tom parsell.",
     "parcelDetailShape": "Dra hjørner for å flytte, klikk på en side for å legge til, høyreklikk på et hjørne for å slette det. Bekreft i panelet etterpå.",
+    "householdDemand": "Velg en faktor, et behov eller et alternativ for å forstå de neste bestillingene.",
     "agentDetail": "Se anleggets drift, arbeidsplasser og handel, og gi ordre om byggestart, pause, reparasjon, riving, kjøp m.m. Tilkoblingspunkter kan dras innenfor parsellen i 3D-visningen.",
     "agentCreation": "Flytt en privat virksomhet eller et handelsknutepunkt i drift inn i en eksisterende bygning. Velg type, trykk «Velg bygning» og klikk på en bygning i 3D-visningen.",
     "grading": "Tegn området for grunnarbeid: på land planeres det, ved kysten blir det utfylling. Venstreklikk plasserer hjørner, høyreklikk lukker formen. Deretter: dra hjørner for å flytte, klikk på en side for å legge til, høyreklikk for å slette.",

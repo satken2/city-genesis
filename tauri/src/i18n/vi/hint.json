@@ -22,6 +22,7 @@
     "parcelCreation": "Chọn cách tạo bằng menu Ctrl hoặc bảng, rồi nhấp mục tiêu trong chế độ xem 3D (đường nếu dọc đường, lô đất nếu chia lô, còn lại là một điểm). Chỉnh kích thước… trong bảng, nhấn Enter để xác nhận; Esc để chọn lại.",
     "parcelDetail": "Xem giá đất, đường tiếp giáp và môi trường của lô đất. Có thể đổi đường tiếp giáp, cho phép tư nhân xây dựng, đặt quy định riêng, và xóa, sửa hình dạng hoặc mở rộng lô đất trống.",
     "parcelDetailShape": "Kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh. Xong thì xác nhận trong bảng.",
+    "householdDemand": "Chọn yếu tố, nhu cầu hoặc phương án để xem lý do đặt hàng kỳ tới.",
     "agentDetail": "Xem hoạt động, việc làm và giao dịch của cơ sở; ra lệnh khởi công, tạm dừng, sửa chữa, giải tỏa, thu mua… Với cơ sở có điểm đấu nối, có thể kéo điểm đấu nối trong chế độ xem 3D để dời trong phạm vi lô đất.",
     "agentCreation": "Đưa một cơ sở tư nhân hoặc đầu mối xuất nhập khẩu đang hoạt động vào tòa nhà có sẵn. Chọn loại, nhấn “Chọn tòa nhà”, rồi nhấp một tòa nhà trong chế độ xem 3D.",
     "grading": "Vẽ vùng san lấp mặt bằng: đất liền được san nền, phần chạm bờ biển được lấn biển. Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để khép vùng. Sau đó kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh.",

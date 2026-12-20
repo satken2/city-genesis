@@ -22,6 +22,7 @@
     "parcelCreation": "Escolha um método no menu do Ctrl ou no painel e clique, na visualização 3D, em uma via, um lote a dividir ou um ponto, conforme o método. Ajuste as medidas no painel e confirme com Enter; Esc volta à escolha do método.",
     "parcelDetail": "Confira preço do terreno, via de acesso e meio ambiente do lote. Troque a via de acesso, permita a construção privada, defina regras próprias e exclua, edite ou amplie um lote vazio.",
     "parcelDetailShape": "Arraste vértices para movê-los, clique em um lado para adicionar um vértice e clique com o direito em um vértice para excluí-lo. Ao terminar, confirme no painel.",
+    "householdDemand": "Selecione um fator, necessidade ou opção para entender os próximos pedidos.",
     "agentDetail": "Confira operação, empregos e comércio da instalação e ordene início da obra, pausa, reparo, demolição, aquisição etc. Os pontos de conexão podem ser arrastados dentro do lote na visualização 3D.",
     "agentCreation": "Instale em um edifício existente uma instalação privada ou um polo de comércio exterior já em operação. Escolha o tipo, clique em “Selecionar edifício” e em um edifício na visualização 3D.",
     "grading": "Desenhe a área de terraplenagem. Em terra, o terreno é nivelado; se a área tocar a costa, vira aterro. Clique com o botão esquerdo para colocar vértices e com o direito para fechar. Depois, arraste vértices para movê-los, clique em um lado para adicionar e clique com o direito para excluir.",

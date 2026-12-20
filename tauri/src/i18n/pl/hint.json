@@ -22,6 +22,7 @@
     "parcelCreation": "Wybierz sposób w menu Ctrl lub w panelu i kliknij cel w widoku 3D: drogę („Wzdłuż drogi”), działkę (podział) lub punkt (pozostałe). Ustaw wymiary itp. w panelu, Enter zatwierdza, Esc – wybór od nowa.",
     "parcelDetail": "Sprawdź cenę gruntu, drogę dojazdową i otoczenie działki. Możesz zmienić drogę dojazdową, zezwolić na budowę prywatną, ustalić osobne przepisy, a pustą działkę usunąć, przekształcić lub powiększyć.",
     "parcelDetailShape": "Przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM na wierzchołku usuwa. Na koniec zatwierdź w panelu.",
+    "householdDemand": "Wybierz czynnik, potrzebę lub opcję, aby poznać powody kolejnych zamówień.",
     "agentDetail": "Sprawdź działalność obiektu, zatrudnienie i handel; zlecaj budowę, wstrzymanie, naprawę, wyburzenie, wykup itp. Przyłącza możesz przeciągać w widoku 3D w obrębie działki.",
     "agentCreation": "Wprowadź do istniejącego budynku działający już obiekt prywatny lub węzeł handlowy. Wybierz rodzaj, naciśnij „Wybierz budynek” i kliknij budynek w widoku 3D.",
     "grading": "Narysuj obszar robót ziemnych: na lądzie to niwelacja terenu, przy brzegu – zasypywanie akwenu. LPM stawia wierzchołki, PPM zamyka obszar. Potem przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM usuwa.",

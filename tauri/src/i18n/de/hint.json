@@ -22,6 +22,7 @@
     "parcelCreation": "Methode im Strg-Menü oder Panel wählen, dann das Ziel in der 3D-Ansicht anklicken (Straße bei „Entlang der Straße“, Grundstück beim Teilen, sonst einen Punkt). Maße usw. im Panel festlegen, Enter bestätigt, Esc wählt neu.",
     "parcelDetail": "Grundstückspreis, Erschließungsstraße und Umfeld prüfen. Erschließungsstraße ändern, privaten Bau erlauben, Vorschriften einzeln festlegen; leere Grundstücke löschen, umformen oder erweitern.",
     "parcelDetailShape": "Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick auf Eckpunkt löscht ihn. Danach im Panel bestätigen.",
+    "householdDemand": "Wähle einen Faktor, Bedarf oder eine Option, um die nächsten Bestellungen nachzuvollziehen.",
     "agentDetail": "Betrieb, Beschäftigung und Handel prüfen und Baubeginn, Pause, Reparatur, Abreißen, Erwerb u. a. veranlassen. Anschlüsse lassen sich in der 3D-Ansicht innerhalb des Grundstücks ziehen.",
     "agentCreation": "Eine private Einrichtung oder einen Handelsstützpunkt in Betrieb in ein bestehendes Gebäude setzen. Typ wählen, „Gebäude auswählen“ drücken und ein Gebäude in der 3D-Ansicht anklicken.",
     "grading": "Bereich für Erdarbeiten zeichnen: An Land wird nivelliert, an der Küste Land gewonnen. Linksklick setzt Eckpunkte, Rechtsklick schließt die Form. Danach: Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick löscht.",

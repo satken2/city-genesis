@@ -22,6 +22,7 @@
     "parcelCreation": "Alege metoda din meniul Ctrl sau din panou și dă clic pe o țintă în vizualizarea 3D (un drum pentru „De-a lungul drumului”, o parcelă pentru împărțire, altfel un punct). Setează dimensiunile în panou și confirmă cu Enter; Esc ca să alegi din nou.",
     "parcelDetail": "Verifică prețul terenului, accesul la drum și mediul parcelei. Schimbă drumul de acces, permite construcția privată, setează reglementări proprii și șterge, remodelează sau extinde o parcelă liberă.",
     "parcelDetailShape": "Trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta pe un vârf ca să-l ștergi. La final, confirmă în panou.",
+    "householdDemand": "Alege un factor, o nevoie sau o opțiune pentru a înțelege comenzile următoare.",
     "agentDetail": "Verifică funcționarea, angajații și comerțul facilității și dă comenzi: începerea lucrărilor, oprire, reparare, dărâmare sau cumpărare. Punctele de racord se pot trage în parcelă, în vizualizarea 3D.",
     "agentCreation": "Mută într-o clădire existentă o „Facilitate privată” sau un „Nod de import-export” deja în funcțiune. Alege tipul, apasă „Alege clădirea”, apoi dă clic pe o clădire în vizualizarea 3D.",
     "grading": "Desenează zona de terasamente: pe uscat se nivelează, iar lângă țărm se face umplere. Clic stânga ca să plasezi vârfuri, clic dreapta ca să închizi. Apoi trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta ca să ștergi.",

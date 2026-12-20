@@ -22,6 +22,7 @@
     "parcelCreation": "Pilih kaedah melalui menu Ctrl atau panel, kemudian klik sasaran dalam paparan 3D (jalan untuk sepanjang jalan, lot untuk pecahan, titik untuk yang lain). Tetapkan saiz dalam panel; Enter mengesahkan, Esc memilih semula.",
     "parcelDetail": "Semak harga tanah, jalan hadapan dan persekitaran lot. Tukar jalan hadapan, benarkan pembinaan swasta, tetapkan peraturan khusus, serta padam, ubah bentuk atau besarkan lot kosong.",
     "parcelDetailShape": "Seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam. Sahkan dalam panel apabila selesai.",
+    "householdDemand": "Pilih faktor, keperluan atau cara untuk melihat sebab pesanan seterusnya.",
     "agentDetail": "Semak operasi, pekerjaan dan dagangan kemudahan, dan arahkan pembinaan, penghentian, pembaikan, perobohan atau pembelian. Titik sambungan boleh diseret dalam lot di paparan 3D.",
     "agentCreation": "Masukkan kemudahan swasta atau hab perdagangan yang sudah beroperasi ke bangunan sedia ada. Pilih jenis, tekan “Pilih bangunan”, kemudian klik bangunan dalam paparan 3D.",
     "grading": "Lukis kawasan kerja tanah; daratan diratakan, dan kawasan yang menyentuh pantai ditebus guna. Klik kiri meletakkan bucu, klik kanan menutup kawasan. Kemudian seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam.",

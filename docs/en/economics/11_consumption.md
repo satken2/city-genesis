@@ -29,6 +29,10 @@ Demand for entertainment and luxuries grows gradually as households have more mo
 
 A household's standard of living (income tier) shows how far its income reaches along the cost of living. A household whose income falls short of the minimum cost of living is 0, one that reaches it is 1, one that can fully meet its necessities is 2, and one that can also fully meet ordinary consumer goods is 3.
 
+The **Household plan** tab for a resident household breaks down its plan for the next epoch into meals, housework, recovery, and clothing. Any shortfall in meals or clothing appears as **Unordered**. Housework done by hand and natural recovery meet needs without a market order.
+
+**View details** opens a separate window. Select a household condition to trace its links to the needs it affects. Select a need to see order quantities by option, then select an option to compare its extra cost with benefits such as time savings. You can also select options with zero orders.
+
 ## 11.3. Satisfaction
 
 Satisfaction measures how well the goods and services actually obtained meet household needs. If no company can take a housekeeping order, the household does the work at home and gains no free time.
