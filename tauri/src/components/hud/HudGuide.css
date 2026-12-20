@@ -13,6 +13,17 @@
   );
 }
 
+/*
+ * Window help leaves the popups at their initial positions visible through a hole 2.5 times the screen height across,
+ * centered far off the left edge. The hole's right side follows the screen width so it contains the left panels
+ * (20% of the screen width beside the icon panel) on any aspect ratio.
+ */
+.hud-guide--help {
+  --hud-guide-x: calc(20vw - 105vh);
+  --hud-guide-y: 50%;
+  --hud-guide-r: 125vh;
+}
+
 .hud-guide-bubble {
   position: absolute;
   z-index: 0;

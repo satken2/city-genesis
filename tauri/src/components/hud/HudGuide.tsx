@@ -189,7 +189,7 @@ export function HudGuide() {
   if (index === null || !page) {
     if (helpTarget === null) return null;
     return (
-      <div className="hud-guide">
+      <div className="hud-guide hud-guide--help">
         <div className="hud-guide-bubble hud-guide-bubble--center hud-guide-bubble--wide">
           <WindowHelp target={helpTarget} />
           <div className="hud-guide-actions">
