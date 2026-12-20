@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Semua",
-    "viewTable": "Jadual",
-    "viewGantt": "Carta Gantt",
     "empty": "Belum ada kerja pembinaan. Pilih tag semasa meletakkan sesuatu dari panel pembinaan, atau tambah tag dari panel butiran kemudahan awam atau jalan yang belum dimulakan atau sedang dibina, untuk melihat kerja mengikut projek.",
     "loadFailed": "Gagal mendapatkan projek pembinaan",
     "totalCost": "Kos pembinaan (anggaran)",
@@ -26,7 +24,6 @@
     "undetermined": "Tiada jadual",
     "ganttTotal": "Kos setiap giliran (jumlah)",
     "ganttPeak": "Puncak {{value}}",
-    "done": "Selesai",
     "unnamed": "#{{id}}",
     "showAll": "Tunjukkan semua semula ({{count}})",
     "showTag": "Tunjukkan projek ini dalam paparan 3D",
@@ -40,7 +37,6 @@
       "status": "Status",
       "cost": "Baki kos pembinaan",
       "costPerEpoch": "Kos setiap giliran",
-      "remaining": "Baki tempoh pembinaan",
       "speed": "Kelajuan pembinaan"
     }
   }

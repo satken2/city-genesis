@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Wszystkie",
-    "viewTable": "Tabela",
-    "viewGantt": "Wykres Gantta",
     "empty": "Brak robót. Wybierz tag podczas stawiania obiektu w panelu budowy albo dodaj go w panelu szczegółów planowanego lub budowanego obiektu publicznego czy drogi, aby przeglądać roboty pogrupowane w projekty.",
     "loadFailed": "Nie udało się wczytać projektów budowlanych",
     "totalCost": "Koszt budowy (szacunkowy)",
@@ -26,7 +24,6 @@
     "undetermined": "Bez terminu",
     "ganttTotal": "Koszt na turę (łącznie)",
     "ganttPeak": "Szczyt {{value}}",
-    "done": "Ukończone",
     "unnamed": "#{{id}}",
     "showAll": "Pokaż znów wszystko ({{count}})",
     "showTag": "Pokaż ten projekt w widoku 3D",
@@ -40,7 +37,6 @@
       "status": "Stan",
       "cost": "Pozostały koszt",
       "costPerEpoch": "Koszt na turę",
-      "remaining": "Pozostały czas",
       "speed": "Tempo budowy"
     }
   }

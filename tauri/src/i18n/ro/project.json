@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Toate",
-    "viewTable": "Tabel",
-    "viewGantt": "Diagramă Gantt",
     "empty": "Nu există lucrări. Alege o etichetă când amplasezi ceva dintr-un panou de construcție sau adaugă una din panoul de detalii al unei facilități publice ori al unui drum planificat sau în construcție, ca să vezi lucrările grupate pe proiecte.",
     "loadFailed": "Proiectele de construcție nu au putut fi încărcate",
     "totalCost": "Cost estimat",
@@ -26,7 +24,6 @@
     "undetermined": "Neprogramat",
     "ganttTotal": "Cost pe tură (total)",
     "ganttPeak": "Vârf {{value}}",
-    "done": "Finalizat",
     "unnamed": "#{{id}}",
     "showAll": "Afișează din nou tot ({{count}})",
     "showTag": "Afișează acest proiect în vizualizarea 3D",
@@ -40,7 +37,6 @@
       "status": "Stare",
       "cost": "Cost rămas",
       "costPerEpoch": "Cost pe tură",
-      "remaining": "Durată rămasă",
       "speed": "Viteza construcției"
     }
   }

@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "すべて",
-    "viewTable": "表",
-    "viewGantt": "ガントチャート",
     "empty": "工事がありません。建設パネルで設置するときにタグを選ぶか、着工前・建設中の公共施設や道路の詳細パネルからタグを付けると、プロジェクトごとにまとめて確認できます。",
     "loadFailed": "建設プロジェクトの取得に失敗しました",
     "totalCost": "建設費（見込み）",
@@ -26,7 +24,6 @@
     "undetermined": "未定",
     "ganttTotal": "1ターンの建設費（合計）",
     "ganttPeak": "最大 {{value}}",
-    "done": "完了",
     "unnamed": "#{{id}}",
     "showAll": "すべて表示に戻す（{{count}}）",
     "showTag": "このプロジェクトを3Dビューに表示する",
@@ -40,7 +37,6 @@
       "status": "状態",
       "cost": "残り建設費",
       "costPerEpoch": "1ターンの建設費",
-      "remaining": "残り工期",
       "speed": "建設スピード"
     }
   }

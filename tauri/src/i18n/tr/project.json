@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Tümü",
-    "viewTable": "Tablo",
-    "viewGantt": "Gantt şeması",
     "empty": "Henüz iş yok. İnşaat panelinden yerleştirirken bir etiket seçerseniz veya inşaatı başlamamış ya da sürmekte olan kamu tesislerinin ve yolların ayrıntı panelinden etiket eklerseniz, işleri projelere göre gruplayarak görebilirsiniz.",
     "loadFailed": "İnşaat projeleri yüklenemedi",
     "totalCost": "İnşaat maliyeti (tahmini)",
@@ -26,7 +24,6 @@
     "undetermined": "Belirsiz",
     "ganttTotal": "Tur başına maliyet (toplam)",
     "ganttPeak": "Zirve {{value}}",
-    "done": "Tamamlandı",
     "unnamed": "#{{id}}",
     "showAll": "Tümünü yeniden göster ({{count}})",
     "showTag": "Bu projeyi 3D görünümde göster",
@@ -40,7 +37,6 @@
       "status": "Durum",
       "cost": "Kalan maliyet",
       "costPerEpoch": "Tur başına maliyet",
-      "remaining": "Kalan süre",
       "speed": "İnşaat hızı"
     }
   }

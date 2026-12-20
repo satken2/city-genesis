@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Kaikki",
-    "viewTable": "Taulukko",
-    "viewGantt": "Gantt-kaavio",
     "empty": "Työmaita ei vielä ole. Valitse tunniste, kun sijoitat kohteen rakennuspaneelista, tai lisää se suunnitteilla tai rakenteilla olevan julkisen laitoksen tai tien tietopaneelista, niin voit tarkastella töitä projekteittain.",
     "loadFailed": "Rakennusprojektien lataaminen epäonnistui",
     "totalCost": "Arvioidut kustannukset",
@@ -26,7 +24,6 @@
     "undetermined": "Ajoittamaton",
     "ganttTotal": "Kustannus / vuoro (yht.)",
     "ganttPeak": "Huippu {{value}}",
-    "done": "Valmis",
     "unnamed": "#{{id}}",
     "showAll": "Näytä taas kaikki ({{count}})",
     "showTag": "Näytä tämä projekti 3D-näkymässä",
@@ -40,7 +37,6 @@
       "status": "Tila",
       "cost": "Kustannuksia jäljellä",
       "costPerEpoch": "Kustannus / vuoro",
-      "remaining": "Aikaa jäljellä",
       "speed": "Rakennusnopeus"
     }
   }

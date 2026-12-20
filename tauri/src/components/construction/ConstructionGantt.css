@@ -1,25 +1,30 @@
 /*
- * Construction projects Gantt chart. A display well scrolled both ways: the name column sticks to the left, the
- * undetermined column to the right, the turn header to the top, and the per-turn totals to the bottom. Bars sit
- * on each row's baseline so the totals strip reads as their stack.
+ * Combined construction project table and Gantt chart. A display well scrolled both ways: the compact 5-column
+ * table sticks to the left, the undetermined column to the right, the header to the top, and the per-turn cost
+ * totals strip to the bottom. Bars sit on each row's baseline so the totals strip reads as their stack.
  */
 .cpg {
-  --cpg-label: 15rem;
+  --cpg-col-eye: 1.9rem;
+  --cpg-col-name: 12.5rem;
+  --cpg-col-status: 7.2rem;
+  --cpg-col-cost: 5.6rem;
+  --cpg-col-per-turn: 8rem;
+  --cpg-col-gap: 0.35rem;
+  --cpg-pad-x: 0.45rem;
+  --cpg-left: calc(
+    var(--cpg-col-eye) + var(--cpg-col-name) + var(--cpg-col-status) +
+    var(--cpg-col-cost) + var(--cpg-col-per-turn) +
+    var(--cpg-col-gap) * 4 + var(--cpg-pad-x) * 2
+  );
   --cpg-undetermined: 7.5rem;
-  flex: 1 1 auto;
-  min-height: 14rem;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--ui-radius);
-  background: var(--ui-plate-bg);
-  box-shadow: var(--ui-plate-edge);
-  padding: 8px;
+  --cpg-head-h: 2rem;
+  margin-top: 8px;
 }
 
+/* Fit short projects tightly; cap tall ones to one viewport so the header and bottom cost strip stay visible while dragging. */
 .cpg-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
   overflow: auto;
+  max-height: max(14rem, calc(100vh - 9.5rem));
   border-radius: var(--ui-well-radius);
   background: var(--ui-well-bg);
   box-shadow: var(--ui-well-edge);
@@ -39,29 +44,40 @@
 
 .cpg-head,
 .cpg-row,
-.cpg-foot,
-.cpg-group-title {
+.cpg-foot {
   display: flex;
 }
 
-.cpg-label {
+.cpg-row {
+  border-bottom: 1px solid var(--ui-line);
+}
+
+/* Sticky left table block; width matches --cpg-left so year gridlines align cleanly with the timeline start. */
+.cpg-left {
   position: sticky;
   left: 0;
   z-index: 2;
   flex: none;
-  width: var(--cpg-label);
+  width: var(--cpg-left);
   box-sizing: border-box;
-  display: flex;
+  display: grid;
+  grid-template-columns:
+    var(--cpg-col-eye)
+    var(--cpg-col-name)
+    var(--cpg-col-status)
+    var(--cpg-col-cost)
+    var(--cpg-col-per-turn);
+  column-gap: var(--cpg-col-gap);
   align-items: center;
-  gap: 6px;
-  padding: 0 8px;
+  padding: 2px var(--cpg-pad-x);
   background: var(--ui-plate-bg);
+  box-shadow: 1px 0 0 var(--ui-line);
   color: var(--ui-text-body);
 }
 
 .cpg-track {
   position: relative;
-  flex: none;
+  flex: 1 0 auto;
   overflow: hidden;
 }
 
@@ -79,23 +95,46 @@
   color: var(--ui-text-label);
 }
 
+/* Layer --ui-table-head-bg over opaque --ui-plate-bg so sticky headers never turn transparent in signage/capsule themes. */
 .cpg-head {
   position: sticky;
   top: 0;
   z-index: 3;
-  height: 1.8rem;
-  background: var(--ui-table-head-bg);
+  height: var(--cpg-head-h);
+  background-color: var(--ui-plate-bg);
+  background-image: linear-gradient(var(--ui-table-head-bg), var(--ui-table-head-bg));
+  box-shadow: var(--ui-table-head-edge);
+  color: var(--ui-table-head-fg);
 }
 
-.cpg-head .cpg-label,
+.cpg-head .cpg-left,
 .cpg-head .cpg-undetermined {
-  background: var(--ui-table-head-bg);
+  background-color: var(--ui-plate-bg);
+  background-image: linear-gradient(var(--ui-table-head-bg), var(--ui-table-head-bg));
   color: var(--ui-table-head-fg);
+}
+
+.cpg-head .cpg-left {
+  padding-top: 0;
+  padding-bottom: 0;
+  box-shadow: var(--ui-table-head-edge), 1px 0 0 var(--ui-line);
+}
+
+.cpg-head .cpg-undetermined {
+  box-shadow: var(--ui-table-head-edge), -1px 0 0 var(--ui-line);
+}
+
+.cpg-head-cell {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
 }
 
 .cpg-tick {
   position: absolute;
-  top: 0.3rem;
+  top: 0.35rem;
   padding-left: 4px;
   white-space: nowrap;
   color: var(--ui-table-head-fg);
@@ -105,10 +144,11 @@
 /* Year boundaries across every row, behind the bars. */
 .cpg-years {
   position: absolute;
-  top: 1.8rem;
+  top: var(--cpg-head-h);
   bottom: 0;
-  left: var(--cpg-label);
+  left: var(--cpg-left);
   pointer-events: none;
+  z-index: 0;
 }
 
 .cpg-years span {
@@ -119,35 +159,75 @@
   background: var(--ui-line);
 }
 
-.cpg-group-title {
-  height: 1.7rem;
+.cpg-col-eye {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.cpg-group-title .cpg-label {
-  display: block;
-  line-height: 1.7rem;
+.cpg-col-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--ui-heading-fg);
-  font-weight: 600;
 }
 
-.cpg-row .cpg-label {
-  justify-content: space-between;
-}
-
-.cpg-name {
+.cpg-col-name .entity-link {
+  flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.cpg-speed {
-  flex: none;
+.cpg-variant {
+  flex: 0 2 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
   color: var(--ui-text-muted);
+}
+
+.cpg-col-status {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cpg-col-status .status-badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cpg-col-cost,
+.cpg-col-per-turn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tone down completed rows without making sticky backgrounds translucent. */
+.cpg-row--done .cpg-left > * {
+  opacity: 0.55;
+}
+
+/* Make rows hidden in the 3D view immediately recognizable in both the table and the chart. */
+.cpg-row--hidden .cpg-col-name,
+.cpg-row--hidden .cpg-col-cost,
+.cpg-row--hidden .cpg-col-per-turn {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.cpg-row--hidden .cpg-bar,
+.cpg-row--hidden .cpg-hold {
+  opacity: 0.45;
 }
 
 .cpg-bar {
@@ -219,15 +299,26 @@
 }
 
 .cpg-foot-label {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   color: var(--ui-text-label);
 }
 
 .cpg-peak {
   color: var(--ui-figure-fg);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cpg-foot-year {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ui-line);
+  pointer-events: none;
 }
 
 /* One column per turn; a 1px gap keeps neighbouring turns apart. */
@@ -237,4 +328,12 @@
   width: calc(var(--cpg-turn) - 1px);
   border-radius: 2px 2px 0 0;
   background: var(--ui-accent);
+}
+
+/* On narrow windows, unpin the left/right columns so the timeline remains visible when scrolling horizontally. */
+@media (max-width: 720px) {
+  .cpg-left,
+  .cpg-undetermined {
+    position: static;
+  }
 }

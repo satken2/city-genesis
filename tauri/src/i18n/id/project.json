@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Semua",
-    "viewTable": "Tabel",
-    "viewGantt": "Bagan Gantt",
     "empty": "Belum ada pekerjaan konstruksi. Pilih tag saat menempatkan dari panel pembangunan, atau beri tag dari panel detail fasilitas umum atau jalan yang belum dimulai atau sedang dibangun, agar Anda dapat memeriksanya per proyek.",
     "loadFailed": "Gagal memuat proyek konstruksi",
     "totalCost": "Biaya pembangunan (perkiraan)",
@@ -26,7 +24,6 @@
     "undetermined": "Tanpa jadwal",
     "ganttTotal": "Biaya per giliran (total)",
     "ganttPeak": "Puncak {{value}}",
-    "done": "Selesai",
     "unnamed": "#{{id}}",
     "showAll": "Kembali tampilkan semua ({{count}})",
     "showTag": "Tampilkan proyek ini di tampilan 3D",
@@ -40,7 +37,6 @@
       "status": "Status",
       "cost": "Sisa biaya pembangunan",
       "costPerEpoch": "Biaya per giliran",
-      "remaining": "Sisa durasi pembangunan",
       "speed": "Kecepatan pembangunan"
     }
   }

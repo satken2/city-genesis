@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Alle",
-    "viewTable": "Tabel",
-    "viewGantt": "Gantt-diagram",
     "empty": "Der er ingen byggearbejder endnu. Vælg et mærke, når du placerer fra et byggepanel, eller tilføj et fra detaljepanelet for et offentligt anlæg eller en vej, der er planlagt eller under opførelse, så kan du se arbejderne samlet pr. projekt.",
     "loadFailed": "Byggeprojekterne kunne ikke hentes",
     "totalCost": "Byggeomkostning (anslået)",
@@ -26,7 +24,6 @@
     "undetermined": "Ikke fastlagt",
     "ganttTotal": "Omkostning pr. runde (i alt)",
     "ganttPeak": "Top {{value}}",
-    "done": "Færdig",
     "unnamed": "#{{id}}",
     "showAll": "Vis alt igen ({{count}})",
     "showTag": "Vis dette projekt i 3D-visningen",
@@ -40,7 +37,6 @@
       "status": "Status",
       "cost": "Resterende omkostning",
       "costPerEpoch": "Omkostning pr. runde",
-      "remaining": "Resterende byggetid",
       "speed": "Byggetempo"
     }
   }

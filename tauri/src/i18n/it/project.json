@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Tutti",
-    "viewTable": "Tabella",
-    "viewGantt": "Diagramma di Gantt",
     "empty": "Nessun lavoro. Scegli un tag quando posizioni qualcosa da un pannello di costruzione, oppure aggiungilo dal pannello dei dettagli di una struttura pubblica o di una strada non ancora avviata o in costruzione: potrai controllare i lavori raggruppati per progetto.",
     "loadFailed": "Impossibile caricare i progetti di costruzione",
     "totalCost": "Costo di costruzione (stimato)",
@@ -26,7 +24,6 @@
     "undetermined": "Non pianificato",
     "ganttTotal": "Costo per turno (totale)",
     "ganttPeak": "Picco {{value}}",
-    "done": "Completato",
     "unnamed": "#{{id}}",
     "showAll": "Mostra di nuovo tutto ({{count}})",
     "showTag": "Mostra questo progetto nella vista 3D",
@@ -40,7 +37,6 @@
       "status": "Stato",
       "cost": "Costo residuo",
       "costPerEpoch": "Costo per turno",
-      "remaining": "Tempo residuo",
       "speed": "Velocità di costruzione"
     }
   }

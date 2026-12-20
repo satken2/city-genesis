@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Vše",
-    "viewTable": "Tabulka",
-    "viewGantt": "Ganttův diagram",
     "empty": "Zatím žádné stavby. Zvolte štítek při umisťování ve stavebním panelu nebo ho přidejte v panelu podrobností plánovaného či rozestavěného veřejného zařízení nebo silnice. Stavby se pak seskupí do projektů.",
     "loadFailed": "Stavební projekty se nepodařilo načíst",
     "totalCost": "Stavební náklady (odhad)",
@@ -26,7 +24,6 @@
     "undetermined": "Neurčeno",
     "ganttTotal": "Náklady za kolo (celkem)",
     "ganttPeak": "Maximum {{value}}",
-    "done": "Dokončeno",
     "unnamed": "#{{id}}",
     "showAll": "Znovu zobrazit vše ({{count}})",
     "showTag": "Zobrazit tento projekt ve 3D zobrazení",
@@ -40,7 +37,6 @@
       "status": "Stav",
       "cost": "Zbývající náklady",
       "costPerEpoch": "Náklady za kolo",
-      "remaining": "Zbývající doba",
       "speed": "Rychlost výstavby"
     }
   }

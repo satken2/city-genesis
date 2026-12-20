@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Todos",
-    "viewTable": "Tabela",
-    "viewGantt": "Gráfico de Gantt",
     "empty": "Não há obras. Escolha uma tag ao posicionar algo no painel de construção, ou adicione uma no painel de detalhes de uma instalação pública ou via que ainda não começou ou está em construção, para ver as obras agrupadas por projeto.",
     "loadFailed": "Falha ao carregar os projetos de construção",
     "totalCost": "Custo de construção (estimado)",
@@ -26,7 +24,6 @@
     "undetermined": "Sem data",
     "ganttTotal": "Custo por turno (total)",
     "ganttPeak": "Pico {{value}}",
-    "done": "Concluído",
     "unnamed": "#{{id}}",
     "showAll": "Mostrar tudo novamente ({{count}})",
     "showTag": "Mostrar este projeto na visualização 3D",
@@ -40,7 +37,6 @@
       "status": "Situação",
       "cost": "Custo restante",
       "costPerEpoch": "Custo por turno",
-      "remaining": "Prazo restante",
       "speed": "Velocidade de construção"
     }
   }

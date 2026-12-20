@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "Alla",
-    "viewTable": "Tabell",
-    "viewGantt": "Gantt-schema",
     "empty": "Inga byggarbeten ännu. Välj en tagg när du placerar något från en byggpanel, eller lägg till en i detaljpanelen för en offentlig anläggning eller väg som är planerad eller under byggnad, så samlas arbetena per projekt.",
     "loadFailed": "Kunde inte hämta byggprojekten",
     "totalCost": "Byggkostnad (uppskattad)",
@@ -26,7 +24,6 @@
     "undetermined": "Ej planerad",
     "ganttTotal": "Kostnad per omgång (totalt)",
     "ganttPeak": "Topp {{value}}",
-    "done": "Klar",
     "unnamed": "#{{id}}",
     "showAll": "Visa allt igen ({{count}})",
     "showTag": "Visa det här projektet i 3D-vyn",
@@ -40,7 +37,6 @@
       "status": "Status",
       "cost": "Återstående kostnad",
       "costPerEpoch": "Kostnad per omgång",
-      "remaining": "Återstående tid",
       "speed": "Bygghastighet"
     }
   }

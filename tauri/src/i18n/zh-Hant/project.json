@@ -12,8 +12,6 @@
   },
   "constructionProjects": {
     "all": "全部",
-    "viewTable": "表格",
-    "viewGantt": "甘特圖",
     "empty": "尚未有工程。在建設面板中放置時選擇標籤，或在計畫中、建設中的公共設施或道路的詳細面板中加上標籤，即可依專案彙整檢視。",
     "loadFailed": "建設專案載入失敗",
     "totalCost": "預估建設費",
@@ -26,7 +24,6 @@
     "undetermined": "未定",
     "ganttTotal": "每回合費用（合計）",
     "ganttPeak": "最高 {{value}}",
-    "done": "已完成",
     "unnamed": "#{{id}}",
     "showAll": "全部恢復顯示（{{count}}）",
     "showTag": "在3D檢視中顯示此專案",
@@ -40,7 +37,6 @@
       "status": "狀態",
       "cost": "剩餘費用",
       "costPerEpoch": "每回合費用",
-      "remaining": "剩餘工期",
       "speed": "建設速度"
     }
   }

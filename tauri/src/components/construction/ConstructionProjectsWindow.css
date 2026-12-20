@@ -1,5 +1,5 @@
 /*
- * Construction projects window. One card per tag, with totals in the heading and a construction table inside.
+ * Construction projects window. One card per tag, with totals in the heading and a combined table/Gantt view inside.
  * Visibility eye icons appear in the heading (per tag) and in each row (per object).
  * Looks use the App.css UI theme role tokens: cards are plates and buttons are keys.
  */
@@ -16,13 +16,8 @@
 .cp-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
-}
-
-/* The Gantt chart fills the window and scrolls inside itself, keeping its header and totals in view. */
-.cp-root--gantt {
-  overflow: hidden;
 }
 
 .cp-showall-btn {
@@ -119,94 +114,6 @@
   margin: 8px 0 0;
   font-size: 1rem;
   color: var(--ui-warn);
-}
-
-.cp-table {
-  width: 100%;
-  margin-top: 8px;
-  border-collapse: collapse;
-  font-size: 1rem;
-}
-
-.cp-table th {
-  text-align: start;
-  font-weight: normal;
-  font-size: 1rem;
-  color: var(--ui-table-head-fg);
-  background: var(--ui-table-head-bg);
-  box-shadow: var(--ui-table-head-edge);
-  padding: 2px 6px;
-}
-
-.cp-table td {
-  padding: 3px 6px;
-  border-bottom: var(--ui-rule);
-  background: var(--ui-field-bg);
-  background-clip: padding-box;
-  vertical-align: middle;
-}
-
-.cp-col-eye {
-  width: 26px;
-}
-
-.cp-col-cost,
-.cp-col-cost-per-epoch,
-.cp-col-epochs {
-  text-align: start;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.cp-col-speed {
-  width: 11rem;
-  text-align: start;
-  white-space: nowrap;
-}
-
-/* Scale construction speed meters over 0-500% with the exact percentage beside the bar. */
-.cp-speed-cell {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cp-speed-cell .meter {
-  flex: 1;
-  min-width: 60px;
-}
-
-.cp-speed-value {
-  flex-shrink: 0;
-  min-width: 3.4rem;
-  font-variant-numeric: tabular-nums;
-  text-align: start;
-  color: var(--ui-text-body);
-}
-
-.cp-col-status {
-  width: 96px;
-}
-
-/* Completed construction is excluded from totals; tone down its rows as well. */
-.cp-row--done {
-  opacity: 0.55;
-}
-
-/* Make rows hidden in the 3D view immediately recognizable in the table too. */
-.cp-row--hidden .cp-col-name,
-.cp-row--hidden .cp-col-cost,
-.cp-row--hidden .cp-col-cost-per-epoch,
-.cp-row--hidden .cp-col-epochs,
-.cp-row--hidden .cp-col-speed {
-  opacity: 0.45;
-  text-decoration: line-through;
-}
-
-.cp-variant {
-  margin-inline-start: 6px;
-  font-size: 1rem;
-  color: var(--ui-text-muted);
 }
 
 .cp-eye {

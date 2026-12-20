@@ -13,20 +13,20 @@
  *   (`simulation_days`), then divide by 30 days per month to display months.
  * - Select tags when placing construction in its panel, or add/remove them in detail panels before or during
  *   construction (`common/TagSelect`). Completed work retains its tags and appears as completed rows.
- *   This window handles viewing, visibility toggles, and tag deletion only.
+ * - Each project card renders a compact table on the left paired directly with a Gantt chart on the right and a
+ *   per-turn cost total strip underneath (`ConstructionGantt`). Dragging bars reschedules start dates and
+ *   construction speeds; editing is disabled during an epoch and in read-only play.
  * - Visibility has two levels: per tag (heading eye icon) and per row (row eye icon). Unity keeps this state
  *   within the session (`useObjectVisibility`); it is not saved in the backend.
- * - The Gantt view (`ConstructionGantt`) lays out the "All" works over time and reschedules them: start dates and
- *   construction speeds. It is read-only during an epoch and in read-only play.
  */
 
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 
-import { DAYS_PER_MONTH, MAX_CONSTRUCTION_SPEED_FACTOR, PLAY_MODE_READ_ONLY } from "../../constants";
+import { DAYS_PER_MONTH, PLAY_MODE_READ_ONLY } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useObjectVisibility } from "../../hooks/useObjectVisibility";
@@ -36,6 +36,7 @@ import {
   TAGS_CHANGED_EVENT,
   deleteTag,
   fetchTagProjects,
+  scheduleWork,
   type TagProject,
   type TagProjectItem,
   type TagProjects,
@@ -43,10 +44,12 @@ import {
 import { formatCompactAmount, formatExactAmount } from "../../utils/money";
 import { resolveIntlLocale } from "../../utils/locale";
 import { requestConfirm } from "../../utils/confirmDialog";
-import { FlatTabs } from "../common/FlatTabs";
-import { Meter } from "../common/Meter";
-import { StatusBadge } from "../common/StatusBadge";
-import { ConstructionGantt } from "./ConstructionGantt";
+import {
+  ConstructionGantt,
+  computeGanttHorizon,
+  type GanttDraft,
+  type GanttSchedulePatch,
+} from "./ConstructionGantt";
 import "./ConstructionProjectsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
 
@@ -67,7 +70,8 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
   const [simulationDays, setSimulationDays] = useState(0);
   const [currentDate, setCurrentDate] = useState(0);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [view, setView] = useState<"table" | "gantt">("table");
+  const [draft, setDraft] = useState<GanttDraft | null>(null);
+  const [saving, setSaving] = useState(false);
   const visibility = useObjectVisibility(WINDOW_TYPE);
   const playMode = usePlayMode(apiBaseUrl);
 
@@ -114,6 +118,29 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
     };
   }, [reload]);
   const epochExecuting = useEpochExecuting(() => void reload());
+
+  const editable = !epochExecuting && playMode !== null && playMode !== PLAY_MODE_READ_ONLY;
+
+  const sharedHorizon = useMemo(
+    () => (data ? computeGanttHorizon(data.all.items, draft, currentDate, simulationDays) : 0),
+    [data, draft, currentDate, simulationDays],
+  );
+
+  /** Save a rescheduled start date and/or speed from the Gantt chart, then reload every card. */
+  async function handleSchedule(item: TagProjectItem, schedule: GanttSchedulePatch) {
+    setSaving(true);
+    try {
+      await scheduleWork(apiBaseUrl, item.kind, item.id, schedule);
+    } catch (error) {
+      console.error("failed to reschedule construction", error);
+    }
+    try {
+      await reload();
+    } finally {
+      setDraft(null);
+      setSaving(false);
+    }
+  }
 
   /** Open the detail window for the construction target (building or road). */
   async function openItemDetail(item: TagProjectItem) {
@@ -220,120 +247,38 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
           </p>
         )}
 
-        <table className="cp-table">
-          <thead>
-            <tr>
-              <th className="cp-col-eye" />
-              <th className="cp-col-name">{t("constructionProjects.columns.name")}</th>
-              <th className="cp-col-status">{t("constructionProjects.columns.status")}</th>
-              <th className="cp-col-cost">{t("constructionProjects.columns.cost")}</th>
-              <th className="cp-col-cost-per-epoch">{t("constructionProjects.columns.costPerEpoch")}</th>
-              <th className="cp-col-epochs">{t("constructionProjects.columns.remaining")}</th>
-              <th className="cp-col-speed">{t("constructionProjects.columns.speed")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {project.items.map((item) => {
-              const hidden = visibility.isHidden(item.kind, item.id);
-              return (
-                <tr
-                  key={`${item.kind}-${item.id}`}
-                  className={`${item.completed ? "cp-row--done" : ""}${hidden ? " cp-row--hidden" : ""}`}
-                >
-                  <td className="cp-col-eye">
-                    <button
-                      type="button"
-                      className={`cp-eye${hidden ? " cp-eye--hidden" : ""}`}
-                      title={hidden ? t("constructionProjects.showObject") : t("constructionProjects.hideObject")}
-                      onClick={() => visibility.toggleObject(item.kind, item.id)}
-                    >
-                      {hidden ? "🚫" : "👁"}
-                    </button>
-                  </td>
-                  <td className="cp-col-name">
-                    <button
-                      type="button"
-                      className="entity-link"
-                      onClick={() => void openItemDetail(item)}
-                    >
-                      {item.name || t("constructionProjects.unnamed", { id: item.id })}
-                    </button>
-                    <span className="cp-variant">{variantName(item)}</span>
-                  </td>
-                  <td className="cp-col-status">
-                    <StatusBadge status={item.status} />
-                  </td>
-                  <td
-                    className="cp-col-cost"
-                    title={item.completed ? undefined : formatExactAmount(item.remaining_cost, locale, true)}
-                  >
-                    {item.completed ? "-" : formatCompactAmount(item.remaining_cost, locale, true)}
-                  </td>
-                  <td
-                    className="cp-col-cost-per-epoch"
-                    title={item.completed ? undefined : formatExactAmount(item.cost_per_epoch, locale, true)}
-                  >
-                    {item.completed ? "-" : formatCompactAmount(item.cost_per_epoch, locale, true)}
-                  </td>
-                  <td className="cp-col-epochs">
-                    {item.completed ? t("constructionProjects.done") : formatRemaining(item.remaining_epochs)}
-                  </td>
-                  <td className="cp-col-speed">
-                    {item.completed || item.utilization_target == null ? (
-                      "-"
-                    ) : (
-                      <div className="cp-speed-cell">
-                        <Meter
-                          value={item.utilization_target / MAX_CONSTRUCTION_SPEED_FACTOR}
-                          color="var(--ui-accent)"
-                        />
-                        <span className="cp-speed-value">
-                          {`${Math.round(item.utilization_target * 100)}%`}
-                        </span>
-                      </div>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <ConstructionGantt
+          items={project.items}
+          currentDate={currentDate}
+          simulationDays={simulationDays}
+          sharedHorizon={sharedHorizon}
+          locale={locale}
+          editable={editable}
+          saving={saving}
+          draft={draft}
+          onDraftChange={setDraft}
+          onSchedule={handleSchedule}
+          variantName={variantName}
+          isHidden={visibility.isHidden}
+          onToggleVisibility={visibility.toggleObject}
+          onOpenItem={(item) => void openItemDetail(item)}
+        />
       </section>
     );
   }
 
   return (
-    <div className={`cp-root${view === "gantt" ? " cp-root--gantt" : ""}`}>
-      <div className="cp-toolbar">
-        <FlatTabs
-          tabs={[
-            { id: "table", label: t("constructionProjects.viewTable") },
-            { id: "gantt", label: t("constructionProjects.viewGantt") },
-          ]}
-          active={view}
-          onChange={setView}
-        />
-        {visibility.hiddenCount > 0 && (
+    <div className="cp-root">
+      {visibility.hiddenCount > 0 && (
+        <div className="cp-toolbar">
           <button type="button" className="cp-showall-btn" onClick={visibility.showAll}>
             {t("constructionProjects.showAll", { count: visibility.hiddenCount })}
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {data === null ? (
         <p className="cp-empty">{loadFailed ? t("constructionProjects.loadFailed") : "…"}</p>
-      ) : view === "gantt" ? (
-        <ConstructionGantt
-          apiBaseUrl={apiBaseUrl}
-          items={data.all.items}
-          tagOrder={data.projects.map((project) => project.tag)}
-          currentDate={currentDate}
-          simulationDays={simulationDays}
-          locale={locale}
-          editable={!epochExecuting && playMode !== null && playMode !== PLAY_MODE_READ_ONLY}
-          onChanged={() => reload()}
-          onOpenItem={(item) => void openItemDetail(item)}
-        />
       ) : data.all.items.length === 0 && data.projects.length === 0 ? (
         <p className="cp-empty">{t("constructionProjects.empty")}</p>
       ) : (

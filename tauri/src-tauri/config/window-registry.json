@@ -168,10 +168,10 @@
   },
   "construction_projects": {
     "title": "建設プロジェクト",
-    "width": 900,
-    "height": 620,
-    "width_ratio": 0.6,
-    "height_ratio": 0.7,
+    "width": 1280,
+    "height": 820,
+    "width_ratio": 0.85,
+    "height_ratio": 0.85,
     "resizable": true,
     "policy": "single",
     "actions": []

@@ -1,23 +1,25 @@
 /**
- * Gantt chart of every unfinished city work, grouped by project tag.
+ * Combined construction project table and Gantt chart.
  *
- * Width is the period and height the construction cost per turn, so a bar's area is its remaining cost and stays
- * the same however it is stretched. Drag a bar to change when it starts; dragging a work under construction to the
- * right stops it until then. Drag its right end to change when it ends, which sets the construction speed (whole
- * turns between MIN_ and MAX_CONSTRUCTION_SPEED_FACTOR). The undetermined column at the right end holds works whose
- * start date is undetermined: drop a bar there to hold the work, drag it out to schedule it. The strip at the
- * bottom sums the construction cost of each turn.
+ * The left columns show each work's visibility toggle, target name/type, status, remaining cost, and cost per turn
+ * (stuck to the left while scrolling horizontally). Immediately to the right sits the Gantt chart, followed by the
+ * undetermined column stuck to the right, and a per-turn cost total strip stuck to the bottom.
  *
- * - Each change is saved when the pointer is released; the dragged bar keeps its new shape until the list reloads.
+ * - Bar width is the period and bar height is the construction cost per turn, so a bar's area stays equal to its
+ *   remaining cost however it is stretched. Drag a bar to change when it starts; dragging a work under construction
+ *   to the right stops it until then. Drag its right end to change when it ends, which sets the construction speed
+ *   (whole turns between MIN_ and MAX_CONSTRUCTION_SPEED_FACTOR). Drop a bar on the undetermined column to hold it,
+ *   or drag it out to schedule it.
+ * - Each change is saved when the pointer is released; the draft stays shared across cards until the list reloads.
  * - Turns, durations, and speeds come from `utils/constructionGantt`; costs and turn counts at 100% speed come
  *   from the backend, so no cost formula is repeated here.
  * - Turns run left to right in every reading direction (a physical chart; see tauri/AGENTS.md).
- * - Bar heights share one scale fixed when the list loads, so stretching a bar visibly lowers it.
+ * - Bar heights share one scale fixed from the loaded rows, so stretching a bar visibly lowers it.
  */
-import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useMemo, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import { scheduleWork, type TagProjectItem } from "../../utils/constructionTags";
+import type { TagProjectItem } from "../../utils/constructionTags";
 import {
   runningTurns,
   speedForTurns,
@@ -27,7 +29,8 @@ import {
   turnTotals,
 } from "../../utils/constructionGantt";
 import { formatEpochDateRange, formatEpochMonth } from "../../utils/date";
-import { formatCompactAmount } from "../../utils/money";
+import { formatCompactAmount, formatExactAmount } from "../../utils/money";
+import { StatusBadge } from "../common/StatusBadge";
 import "./ConstructionGantt.css";
 
 /** Bar height for the costliest work per turn, and the limits that keep cheap works visible and rows bounded. */
@@ -42,16 +45,18 @@ const MAX_SPAN_DAYS = 30 * 360;
 /** Pointer travel (px) before a press counts as a drag. */
 const DRAG_THRESHOLD_PX = 3;
 
+export type GanttDraft = { key: string; start: number | null; turns: number | null };
+
+export type GanttSchedulePatch = { construction_start_date?: number; utilization_target?: number };
+
 type Row = {
   item: TagProjectItem;
   key: string;
-  /** Turn the work starts or resumes; null when undetermined. */
+  /** Turn the work starts or resumes; null when completed or undetermined. */
   start: number | null;
-  /** Turns to finish at the current speed; null when it cannot progress. */
+  /** Turns to finish at the current speed; null when completed or when it cannot progress. */
   turns: number | null;
 };
-
-type Draft = { key: string; start: number | null; turns: number | null };
 
 type DragState = {
   row: Row;
@@ -59,82 +64,114 @@ type DragState = {
   originX: number;
   moved: boolean;
   /** Latest shape, read on release (the rendered draft state may not have caught up yet). */
-  draft: Draft | null;
+  draft: GanttDraft | null;
 };
 
+/** Compute the visible turn span covering all scheduled works (including an active drag draft). */
+export function computeGanttHorizon(
+  items: TagProjectItem[],
+  draft: GanttDraft | null,
+  currentDate: number,
+  simulationDays: number,
+): number {
+  const days = Math.max(1, simulationDays);
+  const maxTurns = Math.ceil(MAX_SPAN_DAYS / days);
+  const minTurns = Math.ceil(MIN_SPAN_DAYS / days);
+  let horizon = minTurns;
+  for (const item of items) {
+    if (item.completed) continue;
+    const key = `${item.kind}-${item.id}`;
+    const baseStart = startTurnOf(item.start_date, currentDate, days);
+    const baseTurns = item.full_speed_epochs == null || item.utilization_target == null
+      ? null
+      : runningTurns(item.full_speed_epochs, item.utilization_target);
+    const start = draft && draft.key === key ? draft.start : baseStart;
+    const turns = draft && draft.key === key ? draft.turns : baseTurns;
+    if (start !== null && turns) {
+      horizon = Math.max(horizon, Math.ceil(start + turns) + TRAILING_TURNS);
+    }
+  }
+  return Math.min(maxTurns, horizon);
+}
+
 type ConstructionGanttProps = {
-  apiBaseUrl: string;
-  /** Unfinished city works (the "All" project). */
   items: TagProjectItem[];
-  /** Tag order of the project cards; untagged works come last. */
-  tagOrder: string[];
   currentDate: number;
   simulationDays: number;
+  /** Shared horizon across project cards so time axes align vertically. */
+  sharedHorizon: number;
   locale: string;
   editable: boolean;
-  /** Reload the project list after a change. */
-  onChanged: () => Promise<void>;
+  saving: boolean;
+  draft: GanttDraft | null;
+  onDraftChange: (draft: GanttDraft | null) => void;
+  onSchedule: (item: TagProjectItem, schedule: GanttSchedulePatch) => Promise<void>;
+  variantName: (item: TagProjectItem) => string;
+  isHidden: (kind: "agent" | "path", id: number) => boolean;
+  onToggleVisibility: (kind: "agent" | "path", id: number) => void;
   onOpenItem: (item: TagProjectItem) => void;
 };
 
 export function ConstructionGantt({
-  apiBaseUrl,
   items,
-  tagOrder,
   currentDate,
   simulationDays,
+  sharedHorizon,
   locale,
   editable,
-  onChanged,
+  saving,
+  draft,
+  onDraftChange,
+  onSchedule,
+  variantName,
+  isHidden,
+  onToggleVisibility,
   onOpenItem,
 }: ConstructionGanttProps) {
   const { t } = useTranslation();
-  const [draft, setDraft] = useState<Draft | null>(null);
-  const [saving, setSaving] = useState(false);
   const dragRef = useRef<DragState | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const undeterminedRef = useRef<HTMLDivElement>(null);
-  const turnPx = simulationDays >= 30 ? 24 : 10;
+  const days = Math.max(1, simulationDays);
+  const turnPx = days >= 30 ? 24 : 10;
 
-  const groups = useMemo(() => {
-    const rows: Row[] = items
-      .filter((item) => !item.completed)
-      .map((item) => ({
-        item,
-        key: `${item.kind}-${item.id}`,
-        start: startTurnOf(item.start_date, currentDate, simulationDays),
-        turns: item.full_speed_epochs == null || item.utilization_target == null
-          ? null
-          : runningTurns(item.full_speed_epochs, item.utilization_target),
-      }));
-    rows.sort((a, b) => (a.start ?? Infinity) - (b.start ?? Infinity)
-      || (a.start ?? 0) + (a.turns ?? 0) - ((b.start ?? 0) + (b.turns ?? 0))
-      || a.key.localeCompare(b.key));
-    const names = [...tagOrder.filter((tag) => rows.some((row) => row.item.tag === tag)), ""];
-    return names
-      .map((tag) => ({ tag, rows: rows.filter((row) => row.item.tag === tag) }))
-      .filter((group) => group.rows.length > 0);
-  }, [items, tagOrder, currentDate, simulationDays]);
+  const rows = useMemo<Row[]>(
+    () => items.map((item) => ({
+      item,
+      key: `${item.kind}-${item.id}`,
+      start: item.completed ? null : startTurnOf(item.start_date, currentDate, days),
+      turns: item.completed || item.full_speed_epochs == null || item.utilization_target == null
+        ? null
+        : runningTurns(item.full_speed_epochs, item.utilization_target),
+    })),
+    [items, currentDate, days],
+  );
 
-  const allRows = useMemo(() => groups.flatMap((group) => group.rows), [groups]);
-  const shown = (row: Row): Row => (draft && draft.key === row.key ? { ...row, start: draft.start, turns: draft.turns } : row);
+  const shown = (row: Row): Row => (
+    !row.item.completed && draft && draft.key === row.key
+      ? { ...row, start: draft.start, turns: draft.turns }
+      : row
+  );
   const costPerTurn = (row: Row) => (row.turns ? row.item.remaining_cost / row.turns : 0);
-  const bars = (rows: Row[]) => rows
-    .filter((row) => row.start !== null && row.turns)
+  const bars = (list: Row[]) => list
+    .filter((row) => !row.item.completed && row.start !== null && row.turns)
     .map((row) => ({ start: row.start as number, turns: row.turns as number, costPerTurn: costPerTurn(row) }));
 
-  const maxTurns = Math.ceil(MAX_SPAN_DAYS / simulationDays);
-  const horizon = Math.min(maxTurns, Math.max(
-    Math.ceil(MIN_SPAN_DAYS / simulationDays),
-    ...bars(allRows.map(shown)).map((bar) => Math.ceil(bar.start + bar.turns) + TRAILING_TURNS),
-  ));
-  const barScale = BAR_BASE_PX / Math.max(1, ...bars(allRows).map((bar) => bar.costPerTurn));
-  const totals = turnTotals(bars(allRows.map(shown)), horizon);
-  const stripScale = STRIP_PX / Math.max(1, ...turnTotals(bars(allRows), horizon), ...totals);
+  const maxTurns = Math.ceil(MAX_SPAN_DAYS / days);
+  const localHorizon = computeGanttHorizon(items, draft, currentDate, days);
+  const horizon = Math.min(maxTurns, Math.max(sharedHorizon, localHorizon));
+  // Include unscheduled unfinished works in the bar height scale so placing one onto the timeline keeps a stable scale.
+  const barScale = BAR_BASE_PX / Math.max(
+    1,
+    ...rows.filter((row) => !row.item.completed && row.turns).map(costPerTurn),
+  );
+  const hasUnfinished = rows.some((row) => !row.item.completed);
+  const totals = turnTotals(bars(rows.map(shown)), horizon);
+  const stripScale = STRIP_PX / Math.max(1, ...turnTotals(bars(rows), horizon), ...totals);
   const peak = Math.max(0, ...totals);
-  const dayOf = (turn: number) => currentDate + turn * simulationDays;
-  const dateOptions = { hideDay: true, simulationDays };
+  const dayOf = (turn: number) => currentDate + turn * days;
+  const dateOptions = { hideDay: true, simulationDays: days };
 
   const yearStarts: number[] = [];
   for (let turn = 1; turn < horizon; turn++) {
@@ -157,16 +194,16 @@ export function ConstructionGantt({
   }
 
   function beginDrag(event: ReactPointerEvent<HTMLElement>, row: Row, mode: DragState["mode"]) {
-    if (!editable || saving || row.turns === null || event.button !== 0) return;
+    if (!editable || saving || row.item.completed || row.turns === null || event.button !== 0) return;
     event.stopPropagation();
     // Capture on the chart root: the pressed bar or undetermined label is replaced while dragging between them.
     rootRef.current?.setPointerCapture(event.pointerId);
     dragRef.current = { row, mode, originX: event.clientX, moved: false, draft: null };
   }
 
-  function updateDraft(drag: DragState, next: Draft) {
+  function updateDraft(drag: DragState, next: GanttDraft) {
     drag.draft = next;
-    setDraft(next);
+    onDraftChange(next);
   }
 
   function moveDrag(event: ReactPointerEvent<HTMLElement>) {
@@ -195,40 +232,29 @@ export function ConstructionGantt({
   async function endDrag() {
     const drag = dragRef.current;
     dragRef.current = null;
-    const draft = drag?.draft;
-    if (!drag || !drag.moved || !draft) {
-      setDraft(null);
+    const nextDraft = drag?.draft;
+    if (!drag || !drag.moved || !nextDraft) {
+      onDraftChange(null);
       return;
     }
     const { row } = drag;
-    const schedule: { construction_start_date?: number; utilization_target?: number } = {};
-    if (draft.start !== row.start) {
-      schedule.construction_start_date = startDateOfTurn(draft.start, currentDate, simulationDays);
+    const schedule: GanttSchedulePatch = {};
+    if (nextDraft.start !== row.start) {
+      schedule.construction_start_date = startDateOfTurn(nextDraft.start, currentDate, days);
     }
-    if (draft.turns !== row.turns && draft.turns !== null && row.item.full_speed_epochs != null) {
-      schedule.utilization_target = speedForTurns(row.item.full_speed_epochs, draft.turns);
+    if (nextDraft.turns !== row.turns && nextDraft.turns !== null && row.item.full_speed_epochs != null) {
+      schedule.utilization_target = speedForTurns(row.item.full_speed_epochs, nextDraft.turns);
     }
     if (Object.keys(schedule).length === 0) {
-      setDraft(null);
+      onDraftChange(null);
       return;
     }
-    setSaving(true);
-    try {
-      await scheduleWork(apiBaseUrl, row.item.kind, row.item.id, schedule);
-    } catch (error) {
-      console.error("failed to reschedule construction", error);
-    }
-    try {
-      await onChanged();
-    } finally {
-      setDraft(null);
-      setSaving(false);
-    }
+    await onSchedule(row.item, schedule);
   }
 
   function cancelDrag() {
     dragRef.current = null;
-    setDraft(null);
+    onDraftChange(null);
   }
 
   /** Speed of a loaded row; while its end is dragged, the speed the new duration would set. */
@@ -254,24 +280,71 @@ export function ConstructionGantt({
 
   function renderRow(base: Row) {
     const row = shown(base);
+    const { item } = row;
+    const hidden = isHidden(item.kind, item.id);
     const cost = costPerTurn(row);
-    const barPx = Math.min(BAR_MAX_PX, Math.max(BAR_MIN_PX, cost * barScale));
-    const speed = speedOf(base);
-    const dragging = draft?.key === row.key;
+    const hasBar = !item.completed && row.start !== null && row.turns !== null;
+    const barPx = hasBar ? Math.min(BAR_MAX_PX, Math.max(BAR_MIN_PX, cost * barScale)) : 0;
+    const dragging = !item.completed && draft?.key === row.key;
+    const displayName = item.name || t("constructionProjects.unnamed", { id: item.id });
+    const variant = variantName(item);
+    const nameTitle = variant ? `${displayName} (${variant})` : displayName;
+
+    const rowClass = [
+      "cpg-row",
+      item.completed ? "cpg-row--done" : "",
+      hidden ? "cpg-row--hidden" : "",
+      dragging ? "cpg-row--dragging" : "",
+    ].filter(Boolean).join(" ");
+
     return (
-      <div className={`cpg-row${dragging ? " cpg-row--dragging" : ""}`} key={row.key}
-        style={{ height: `calc(${Math.max(barPx, 22)}px + 0.5rem)` }}>
-        <div className="cpg-label">
-          <button type="button" className="entity-link cpg-name" onClick={() => onOpenItem(row.item)}>
-            {row.item.name || t("constructionProjects.unnamed", { id: row.item.id })}
-          </button>
-          <span className="cpg-speed">{speed == null ? "-" : `${Math.round(speed * 100)}%`}</span>
+      <div
+        className={rowClass}
+        key={row.key}
+        style={{ minHeight: `calc(${Math.max(barPx, 24)}px + 0.5rem)` }}
+      >
+        <div className="cpg-left">
+          <div className="cpg-col-eye">
+            <button
+              type="button"
+              className={`cp-eye${hidden ? " cp-eye--hidden" : ""}`}
+              title={hidden ? t("constructionProjects.showObject") : t("constructionProjects.hideObject")}
+              onClick={() => onToggleVisibility(item.kind, item.id)}
+            >
+              {hidden ? "🚫" : "👁"}
+            </button>
+          </div>
+          <div className="cpg-col-name" title={nameTitle}>
+            <button
+              type="button"
+              className="entity-link"
+              onClick={() => onOpenItem(item)}
+            >
+              {displayName}
+            </button>
+            {variant && <span className="cpg-variant">{variant}</span>}
+          </div>
+          <div className="cpg-col-status">
+            <StatusBadge status={item.status} />
+          </div>
+          <div
+            className="cpg-col-cost"
+            title={item.completed ? undefined : formatExactAmount(item.remaining_cost, locale, true)}
+          >
+            {item.completed ? "-" : formatCompactAmount(item.remaining_cost, locale, true)}
+          </div>
+          <div
+            className="cpg-col-per-turn"
+            title={item.completed ? undefined : formatExactAmount(item.cost_per_epoch, locale, true)}
+          >
+            {item.completed ? "-" : formatCompactAmount(item.cost_per_epoch, locale, true)}
+          </div>
         </div>
-        <div className="cpg-track" style={{ width: horizon * turnPx }}>
-          {row.start !== null && row.turns !== null && (
+        <div className="cpg-track" style={{ minWidth: horizon * turnPx }}>
+          {hasBar && (
             <div
               className={`cpg-bar${editable ? " cpg-bar--editable" : ""}`}
-              style={{ left: row.start * turnPx, width: Math.max(2, row.turns * turnPx), height: barPx }}
+              style={{ left: (row.start as number) * turnPx, width: Math.max(2, (row.turns as number) * turnPx), height: barPx }}
               title={barTitle(base, row, cost)}
               onPointerDown={(event) => beginDrag(event, base, "move")}
             >
@@ -280,7 +353,7 @@ export function ConstructionGantt({
           )}
         </div>
         <div className="cpg-undetermined">
-          {row.start === null && (
+          {!item.completed && row.start === null && (
             <span
               className={`cpg-hold${editable && row.turns !== null ? " cpg-hold--editable" : ""}`}
               onPointerDown={(event) => beginDrag(event, base, "place")}
@@ -293,9 +366,10 @@ export function ConstructionGantt({
     );
   }
 
-  if (allRows.length === 0) {
-    return <p className="cp-empty">{t("constructionProjects.empty")}</p>;
-  }
+  const colName = t("constructionProjects.columns.name");
+  const colStatus = t("constructionProjects.columns.status");
+  const colCost = t("constructionProjects.columns.cost");
+  const colPerTurn = t("constructionProjects.columns.costPerEpoch");
 
   return (
     <div
@@ -310,8 +384,14 @@ export function ConstructionGantt({
       <div className={`cpg-scroll${saving ? " cpg-scroll--saving" : ""}`}>
         <div className="cpg-canvas">
           <div className="cpg-head">
-            <div className="cpg-label" />
-            <div className="cpg-track" ref={timelineRef} style={{ width: horizon * turnPx }}>
+            <div className="cpg-left">
+              <span className="cpg-col-eye" />
+              <span className="cpg-head-cell" title={colName}>{colName}</span>
+              <span className="cpg-head-cell" title={colStatus}>{colStatus}</span>
+              <span className="cpg-head-cell" title={colCost}>{colCost}</span>
+              <span className="cpg-head-cell" title={colPerTurn}>{colPerTurn}</span>
+            </div>
+            <div className="cpg-track" ref={timelineRef} style={{ minWidth: horizon * turnPx }}>
               {labels.map((turn) => (
                 <span key={turn} className="cpg-tick" style={{ left: turn * turnPx }}>
                   {formatEpochMonth(dayOf(turn), locale)}
@@ -323,33 +403,29 @@ export function ConstructionGantt({
           <div className="cpg-years" style={{ width: horizon * turnPx }} aria-hidden="true">
             {yearStarts.map((turn) => <span key={turn} style={{ left: turn * turnPx }} />)}
           </div>
-          {groups.map((group) => (
-            <div className="cpg-group" key={group.tag || "\u0000"}>
-              <div className="cpg-group-title">
-                <span className="cpg-label">{group.tag || t("tag.none")}</span>
-                <div className="cpg-track" style={{ width: horizon * turnPx }} />
-                <div className="cpg-undetermined" />
+          {rows.map(renderRow)}
+          {hasUnfinished && (
+            <div className="cpg-foot">
+              <div className="cpg-left cpg-foot-label">
+                <span>{t("constructionProjects.ganttTotal")}</span>
+                <span className="cpg-peak">{t("constructionProjects.ganttPeak", { value: formatCompactAmount(peak, locale, true) })}</span>
               </div>
-              {group.rows.map(renderRow)}
+              <div className="cpg-track" style={{ minWidth: horizon * turnPx, height: STRIP_PX }}>
+                {yearStarts.map((turn) => (
+                  <span key={`y-${turn}`} className="cpg-foot-year" style={{ left: turn * turnPx }} aria-hidden="true" />
+                ))}
+                {totals.map((total, turn) => total > 0 && (
+                  <span
+                    key={turn}
+                    className="cpg-total"
+                    style={{ left: turn * turnPx, height: Math.max(1, total * stripScale) }}
+                    title={`${formatEpochMonth(dayOf(turn), locale)}: ${formatCompactAmount(total, locale, true)}`}
+                  />
+                ))}
+              </div>
+              <div className="cpg-undetermined" />
             </div>
-          ))}
-          <div className="cpg-foot">
-            <div className="cpg-label cpg-foot-label">
-              <span>{t("constructionProjects.ganttTotal")}</span>
-              <span className="cpg-peak">{t("constructionProjects.ganttPeak", { value: formatCompactAmount(peak, locale, true) })}</span>
-            </div>
-            <div className="cpg-track" style={{ width: horizon * turnPx, height: STRIP_PX }}>
-              {totals.map((total, turn) => total > 0 && (
-                <span
-                  key={turn}
-                  className="cpg-total"
-                  style={{ left: turn * turnPx, height: Math.max(1, total * stripScale) }}
-                  title={`${formatEpochMonth(dayOf(turn), locale)}: ${formatCompactAmount(total, locale, true)}`}
-                />
-              ))}
-            </div>
-            <div className="cpg-undetermined" />
-          </div>
+          )}
         </div>
       </div>
     </div>
