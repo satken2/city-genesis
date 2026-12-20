@@ -2509,9 +2509,12 @@ public class BuildingManager : BaseApiDataManager
         if (drawLod == DrawLod.Close && shared != null)
         {
             shared = (Material[])shared.Clone();
+            // 高層ビルの工事中は、基礎と同じコンクリートが地上の床と柱にも露出する。
+            bool tower = System.Array.Exists(source, TowerConstructionMesh.IsSafetyMaterial);
             for (int i = 0; i < shared.Length; i++)
             {
-                if (source[i] != null && source[i].name == CONCRETE_MATERIAL) shared[i] = GetCloseConcreteMaterial(source[i]) ?? shared[i];
+                if (source[i] != null && (source[i].name == CONCRETE_MATERIAL || (tower && source[i].name == "COMMON_CONCRETE")))
+                    shared[i] = GetCloseConcreteMaterial(source[i]) ?? shared[i];
             }
         }
         renderer.sharedMaterials = shared;
@@ -2640,8 +2643,8 @@ public class BuildingManager : BaseApiDataManager
                 result[i] = replacement;
                 continue;
             }
-            // 建物に組み込んだ樹木も、頂点色のAと葉の抜き画像を使って描画・影の両方を切り抜く。
-            if (src == null || src.shader == depthOffsetShader || UsesFoliageShader(src))
+            // 樹木の葉の切り抜きと工事中の防護ネットの透過は、それぞれ専用のシェーダーで描く。
+            if (src == null || src.shader == depthOffsetShader || UsesFoliageShader(src) || TowerConstructionMesh.IsSafetyMaterial(src))
             {
                 result[i] = src;
                 continue;

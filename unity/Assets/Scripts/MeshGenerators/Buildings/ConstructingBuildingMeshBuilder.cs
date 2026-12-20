@@ -19,9 +19,8 @@ using GeneratedModels;
 ///   whole site, the footprint included. Where a structure is to stand (every kind but <see cref="SiteKind.Earthwork"/>), pile
 ///   drivers stand on the footprint.
 /// - <see cref="SiteKind.Building"/> / <see cref="SiteKind.Tower"/>: bottom to top, the finished floors of the building's own body
-///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished), scaffolding rings
-///   around the floors above them with one actual-size ring on top, the top closed by a panel, and the steel frame
-///   on it (one level per frame floor at the floor height; the parts keep their actual height below the roof). Cranes stand on that top.
+///   (ModularBuildingMeshBuilder.GenerateShell; the whole body with its roof once all floors are finished).
+///   上部の施工階は高層ビルではコンクリートの床と柱、それ以外では足場と鉄骨を積み上げる。
 ///   All of these stand on the outline of the body's walls, which is set back from the footprint for the entrance and exterior stairs.
 ///   Machinery and materials are scattered over the parcel outside the scaffolding.
 /// - <see cref="SiteKind.Facility"/>: the share of the completed plan's units (OpenSpaceBuildingMeshBuilder.BuildStanding) or wings
@@ -171,7 +170,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             }
             else if (footprint != null && BuildingMeshBuilder.IsOneStructure(modelType))
             {
-                AddStructure(buildingData, stage, footprint, parcelFootprint, floors, floorHeight, centerPointWorld, isDynamic, site);
+                AddStructure(buildingData, stage, footprint, parcelFootprint, floorHeight, centerPointWorld, isDynamic, site);
             }
         }
         else if (footprint != null)
@@ -207,7 +206,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
                     if (shell?.ColliderMesh != null) Object.Destroy(shell.ColliderMesh);
                     hasBody = shell != null;
                 }
-                AddStructure(buildingData, stage, footprint, parcelFootprint, floors, floorHeight, centerPointWorld, isDynamic, site);
+                AddStructure(buildingData, stage, footprint, parcelFootprint, floorHeight, centerPointWorld, isDynamic, site);
             }
         }
 
@@ -266,7 +265,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// 遠景でも土は敷地全体に敷く。建物の底面は工事中の階を囲む足場の範囲で、施設では敷地自体に高さを持たせない。
+    /// 遠景でも土は敷地全体に敷く。施設では敷地自体に高さを持たせない。
     /// </summary>
     public BuildingMeshResult GenerateFar(BuildingSummary buildingData, bool separateExterior = false)
     {
@@ -297,7 +296,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        Mesh collider = BuildingMeshBuilder.GenerateColliderMesh(footprint ?? ground, Mathf.Max(1, stage.ScaffoldTop) * floorHeight);
+        Mesh collider = BuildingMeshBuilder.GenerateColliderMesh(footprint ?? ground, Mathf.Max(1, stage.DeckFloor) * floorHeight);
         return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray(), collider) { Scatter = site.Lights });
     }
 
@@ -319,9 +318,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
         if (!stage.Cranes && stage.FrameLevels == 0) return;
         Vector2[] body = ModularBuildingMeshBuilder.ResolveBodyOutline(data, footprint);
-        float topY = stage.ScaffoldTop * floorHeight;
-        AddFrame(body, prefix, data.visual_variant, topY, stage.FrameLevels, floorHeight, (data.floors ?? 1) * floorHeight, site);
-        if (stage.Cranes) AddBuildingCranes(data, body, topY, site);
+        AddUpperStructure(data, stage, body, prefix, floorHeight, site);
     }
 
     // 遠景では細いパイプが消えるため、足場の暗い色を側面に広げ、シートの色で階の境と天面を示す。
@@ -492,7 +489,7 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
     /// floors below it; the scatter keeps clear of the whole footprint, where the entrance and exterior stairs stand.
     /// </summary>
     private void AddStructure(BuildingSummary buildingData, ConstructionSiteStage stage, Vector2[] footprint, Vector2[] parcelFootprint,
-        int floors, float floorHeight, Vector3 centerPointWorld, bool isDynamic, Site site)
+        float floorHeight, Vector3 centerPointWorld, bool isDynamic, Site site)
     {
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
         float visualVariant = buildingData.visual_variant;
@@ -506,18 +503,37 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             buildingData.visual_variant2, centerPointWorld, isDynamic, site.Instances, site.Materials, site.Temporary);
 
         float topY = (profile.BreaksTopFloor ? stage.ScaffoldTop - 1 : stage.ScaffoldTop) * floorHeight;
-        site.Top = Mathf.Max(stage.FinishedFloors, stage.ScaffoldTop + stage.FrameLevels) * floorHeight;
+        site.Top = stage.TopFloor * floorHeight;
         if (profile.BreaksTopFloor)
         {
             float debrisBed = AddFloorDebris(body, floorHeight, buildingData.agent_id, topY, site);
             AddRoofMachine(body, prefix, visualVariant, buildingData.visual_variant2, topY + debrisBed, profile.RoofMachinePart, site);
         }
-        AddFrame(body, prefix, visualVariant, topY, stage.FrameLevels, floorHeight, floors * floorHeight, site);
-        if (stage.Cranes) AddBuildingCranes(buildingData, body, topY, site);
+        AddUpperStructure(buildingData, stage, body, prefix, floorHeight, site);
 
         // Close the site top with a panel shaped like the body's outline (ceil material).
         // Scaffolding rings are hollow; without this, the interior is visible from above.
         if (stage.HasScaffold) AddConstructionCeil(body, topY, profile.CeilPart, site);
+    }
+
+    // クレーンの設置面は鉄骨の下、高層ビルでは最上段の床。遠景も同じ高さで組み立てる。
+    private void AddUpperStructure(BuildingSummary data, ConstructionSiteStage stage, Vector2[] body, string prefix,
+        float floorHeight, Site site)
+    {
+        if (stage.FrameLevels == 0 && !stage.Cranes) return;
+        float topY = stage.DeckFloor * floorHeight;
+        if (stage.Kind == SiteKind.Tower)
+        {
+            using var scope = frameMarker.Auto();
+            var parts = site.FarParts ?? new BuildingMeshParts();
+            TowerConstructionMesh.Append(body, stage, floorHeight, site.FarParts != null, parts, site.Lights);
+            if (site.FarParts == null) site.Append(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
+        }
+        else
+        {
+            AddFrame(body, prefix, data.visual_variant, topY, stage.FrameLevels, floorHeight, (data.floors ?? 1) * floorHeight, site);
+        }
+        if (stage.Cranes) AddBuildingCranes(data, body, topY, site);
     }
 
     // ------------------------------------------------------------------
@@ -589,27 +605,6 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         var beam = FramePart(profile.FrameBeamPart, out Bounds beamBounds);
         if (column == null || beam == null) return;
 
-        CollapsedBuildingMeshBuilder.LongestEdgeFrame(footprint, out Vector2 along, out Vector2 across,
-            out float minA, out float maxA, out float minB, out float maxB);
-        float bay = beamBounds.size.x;
-        float inset = Mathf.Max(columnBounds.extents.x, columnBounds.extents.z);
-        float spanA = maxA - minA - 2f * inset, spanB = maxB - minB - 2f * inset;
-        if (bay <= 0f || spanA <= 0f || spanB <= 0f) return;
-        int maxBays = site.FarParts != null ? FAR_FRAME_BAYS : MAX_FRAME_BAYS;
-        int baysA = Mathf.Clamp(Mathf.RoundToInt(spanA / bay), 1, maxBays);
-        int baysB = Mathf.Clamp(Mathf.RoundToInt(spanB / bay), 1, maxBays);
-
-        var points = new Vector2[baysA + 1, baysB + 1];
-        var stands = new bool[baysA + 1, baysB + 1];
-        for (int ia = 0; ia <= baysA; ia++)
-        {
-            for (int ib = 0; ib <= baysB; ib++)
-            {
-                points[ia, ib] = along * (minA + inset + spanA * ia / baysA) + across * (minB + inset + spanB * ib / baysB);
-                stands[ia, ib] = PolygonUtils.Contains(footprint, points[ia, ib]);
-            }
-        }
-
         void Place(System.Action<Matrix4x4> append, float height, Vector2 position, Vector2 direction, float lengthScale)
         {
             for (int level = 0; level < levels; level++)
@@ -623,16 +618,41 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
+        float inset = Mathf.Max(columnBounds.extents.x, columnBounds.extents.z);
+        PlaceFrameGrid(footprint, beamBounds.size.x, inset, site.FarParts != null,
+            (p, axis) => Place(column, columnBounds.max.y, p, axis, 1f),
+            (p, axis, scale) => Place(beam, beamBounds.max.y, p, axis, scale));
+    }
+
+    // 鉄骨もコンクリート柱も最長辺にそろえる。床が梁を兼ねるときは柱の位置だけを使う。
+    internal static void PlaceFrameGrid(Vector2[] footprint, float bay, float inset, bool far,
+        System.Action<Vector2, Vector2> column, System.Action<Vector2, Vector2, float> beam = null)
+    {
+        CollapsedBuildingMeshBuilder.LongestEdgeFrame(footprint, out Vector2 along, out Vector2 across,
+            out float minA, out float maxA, out float minB, out float maxB);
+        float spanA = maxA - minA - 2f * inset, spanB = maxB - minB - 2f * inset;
+        if (bay <= 0f || spanA <= 0f || spanB <= 0f) return;
+        int maxBays = far ? FAR_FRAME_BAYS : MAX_FRAME_BAYS;
+        int baysA = Mathf.Clamp(Mathf.RoundToInt(spanA / bay), 1, maxBays);
+        int baysB = Mathf.Clamp(Mathf.RoundToInt(spanB / bay), 1, maxBays);
+        var points = new Vector2?[baysA + 1, baysB + 1];
+        for (int ia = 0; ia <= baysA; ia++)
+        for (int ib = 0; ib <= baysB; ib++)
+        {
+            Vector2 p = along * (minA + inset + spanA * ia / baysA) + across * (minB + inset + spanB * ib / baysB);
+            if (PolygonUtils.Contains(footprint, p)) points[ia, ib] = p;
+        }
         for (int ia = 0; ia <= baysA; ia++)
         {
             for (int ib = 0; ib <= baysB; ib++)
             {
-                if (!stands[ia, ib]) continue;
-                Place(column, columnBounds.max.y, points[ia, ib], along, 1f);
-                if (ia < baysA && stands[ia + 1, ib])
-                    Place(beam, beamBounds.max.y, (points[ia, ib] + points[ia + 1, ib]) * 0.5f, along, spanA / baysA / bay);
-                if (ib < baysB && stands[ia, ib + 1])
-                    Place(beam, beamBounds.max.y, (points[ia, ib] + points[ia, ib + 1]) * 0.5f, across, spanB / baysB / bay);
+                if (points[ia, ib] is not Vector2 p) continue;
+                column(p, along);
+                if (beam == null) continue;
+                if (ia < baysA && points[ia + 1, ib] is Vector2 nextA)
+                    beam((p + nextA) * .5f, along, spanA / baysA / bay);
+                if (ib < baysB && points[ia, ib + 1] is Vector2 nextB)
+                    beam((p + nextB) * .5f, across, spanB / baysB / bay);
             }
         }
     }
@@ -776,43 +796,50 @@ public class ConstructingBuildingMeshBuilder : IBuildingMeshGenerator
         }
     }
 
-    // 仮囲いの内側に、囲いを少し越える高さの投光器を並べる。辺の分割数にかかわらず周長で台数を決める。
-    private static void AddWorkLights(List<InstancedPartRenderer.Instance> lights, Vector2[] ground, Vector3 center)
+    // 短い辺の連なる輪郭でも、辺の分割数にかかわらず外周の長さで仮設灯の台数を決める。
+    internal static IEnumerable<(Vector2 point, Vector2 inward)> LightPositions(Vector2[] outline,
+        float interval, int limit, float inset, float cornerMargin, float minEdge = 0f)
     {
-        if (lights == null || ground.Length < 3) return;
         float perimeter = 0;
-        for (int i = 0; i < ground.Length; i++)
-            perimeter += Vector2.Distance(ground[i], ground[(i + 1) % ground.Length]);
-        if (perimeter < 10f) return;
-        string path = BuildingMeshUtils.PartPath("a3008", "site_floodlight", 0);
-        var model = InstancedPartRenderer.GetModel(path);
-        if (model?.render == null || model.layout.max.y < .1f) return;
-        float spacing = perimeter / Mathf.Clamp(Mathf.RoundToInt(perimeter / 36f), 2, 10);
+        for (int i = 0; i < outline.Length; i++)
+            perimeter += Vector2.Distance(outline[i], outline[(i + 1) % outline.Length]);
+        if (perimeter < 10f) yield break;
+        float spacing = perimeter / Mathf.Clamp(Mathf.RoundToInt(perimeter / interval), 2, limit);
         float next = spacing * .5f;
-        float winding = Mathf.Sign(PolygonUtils.SignedArea(ground));
-        Vector3 scale = Vector3.one * (3.8f / model.layout.max.y);
-        for (int i = 0; i < ground.Length; i++)
+        float winding = Mathf.Sign(PolygonUtils.SignedArea(outline));
+        for (int i = 0; i < outline.Length; i++)
         {
-            Vector2 edge = ground[(i + 1) % ground.Length] - ground[i];
+            Vector2 edge = outline[(i + 1) % outline.Length] - outline[i];
             float length = edge.magnitude;
             if (length < .001f) continue;
             var inward = new Vector2(-edge.y, edge.x) * (winding / length);
-            var heading = Quaternion.LookRotation(new Vector3(inward.x, 0, inward.y));
             for (; next < length; next += spacing)
             {
-                if (length < 2f) continue;
-                // 角のすぐ横では、光の横幅が隣の仮囲いを越える。短い辺は中央に寄せる。
-                float margin = Mathf.Min(8f, length * .5f);
-                var at = ground[i] + edge * (Mathf.Clamp(next, margin, length - margin) / length) + inward * .85f;
-                if (!PolygonUtils.Contains(ground, at)) continue;
-                float y = Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
-                lights.Add(new InstancedPartRenderer.Instance
-                {
-                    path = path, local = Matrix4x4.TRS(new Vector3(at.x, y, at.y), heading, scale),
-                    lamp = RoadLightBatch.Kind.WorkLight,
-                });
+                if (length < minEdge) continue;
+                float margin = Mathf.Min(cornerMargin, length * .5f);
+                var at = outline[i] + edge * (Mathf.Clamp(next, margin, length - margin) / length) + inward * inset;
+                if (PolygonUtils.Contains(outline, at)) yield return (at, inward);
             }
             next -= length;
+        }
+    }
+
+    private static void AddWorkLights(List<InstancedPartRenderer.Instance> lights, Vector2[] ground, Vector3 center)
+    {
+        if (lights == null || ground.Length < 3) return;
+        string path = BuildingMeshUtils.PartPath("a3008", "site_floodlight", 0);
+        var model = InstancedPartRenderer.GetModel(path);
+        if (model?.render == null || model.layout.max.y < .1f) return;
+        Vector3 scale = Vector3.one * (3.8f / model.layout.max.y);
+        foreach (var (at, inward) in LightPositions(ground, 36f, 10, .85f, 8f, minEdge: 2f))
+        {
+            var heading = Quaternion.LookRotation(new Vector3(inward.x, 0, inward.y));
+            float y = Utils.GetGroundHeight(new Vector3(center.x + at.x, 1000f, center.z + at.y)) - center.y;
+            lights.Add(new InstancedPartRenderer.Instance
+            {
+                path = path, local = Matrix4x4.TRS(new Vector3(at.x, y, at.y), heading, scale),
+                lamp = RoadLightBatch.Kind.WorkLight,
+            });
         }
     }
 

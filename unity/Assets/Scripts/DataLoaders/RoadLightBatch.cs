@@ -10,7 +10,7 @@ internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
         RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
-        ObstructionFlash, WingtipFlash, RunwayFlash }
+        ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -36,6 +36,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.SiteLamp => new Vector4(.95f, .98f, 1.04f, 1.1f),
             Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
             Kind.WorkLight => new Vector4(1.25f, 1.31f, 1.38f, 1.15f),
+            Kind.DeckLight => new Vector4(.65f, .69f, .74f, .86f),
             Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
             Kind.ObstructionFlash => new Vector4(4f, 4f, 4f, 1.35f),
             Kind.WingtipFlash => new Vector4(2.4f, 2.55f, 2.8f, 1.05f),
@@ -56,6 +57,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.Park => new Vector3(.23f, .095f, .019f),
             Kind.SiteLamp => new Vector3(.1f, .104f, .112f),
             Kind.WorkLight => new Vector3(.27f, .17f, .105f),
+            Kind.DeckLight => new Vector3(.09f, .095f, .105f),
             Kind.Floodlight => new Vector3(.115f, .128f, .145f),
             _ => new Vector3(.135f, .093f, .051f),
         };
@@ -136,7 +138,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
-        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight or Kind.SiteLamp)
+        if (kind is Kind.Street or Kind.Park or Kind.Floodlight or Kind.WorkLight or Kind.SiteLamp or Kind.DeckLight)
         {
             // 深度から路面を復元する範囲。内側の面を描き、運転席が範囲内に入っても光を残す。
             for (int i = 0; i < 8; i++)

@@ -19,15 +19,13 @@ public enum SiteKind
     /// <summary>One building: scaffolding up the whole body as it rises, then the finished body on bare ground.</summary>
     Building,
 
-    /// <summary>One tall building: scaffolding only around the floors under work, climbing above the finished floors.</summary>
+    /// <summary>高層ビル。仕上がった階の上にコンクリートの躯体が立つ。</summary>
     Tower,
 }
 
 /// <summary>
-/// What stands on a construction site at a given progress. One building is described by three heights in floors, bottom to top:
-/// the finished body (0 to <see cref="FinishedFloors"/>), scaffolding (up to <see cref="ScaffoldTop"/>), and the bare steel frame
-/// (<see cref="FrameLevels"/> more). The kinds differ only in how progress moves those heights.
-/// 詳細と遠景で、工事中の階や建った設備の数がずれないように共有する。
+/// 詳細と遠景で工事の段階を共有する。仕上がった階から足場の上端まで（高層ビルでは同じ高さ）と、
+/// その上の骨組みを分けておくと、屋上に達した後も仕上げだけを進められる。
 /// </summary>
 public readonly struct ConstructionSiteStage
 {
@@ -43,6 +41,8 @@ public readonly struct ConstructionSiteStage
     public readonly bool Cranes;
 
     public bool HasScaffold => ScaffoldTop > FinishedFloors;
+    public int TopFloor => ScaffoldTop + FrameLevels;
+    public int DeckFloor => Kind == SiteKind.Tower ? TopFloor : ScaffoldTop;
 
     private ConstructionSiteStage(SiteKind kind, bool groundwork, int finishedFloors, int scaffoldTop, int frameLevels, float standingShare, bool cranes)
     {
@@ -95,13 +95,10 @@ public readonly struct ConstructionSiteStage
         }
         if (kind == SiteKind.Tower)
         {
-            // The leading floor runs past the roof until the scaffolding's lower end reaches it, which completes the building.
-            int scaffold = LocalConstants.CONSTRUCTION_TOWER_SCAFFOLD_FLOORS, frame = LocalConstants.CONSTRUCTION_TOWER_FRAME_FLOORS;
-            int lead = Mathf.Clamp(Mathf.CeilToInt(rising * (floors + scaffold + frame)), 1, floors + scaffold + frame);
-            int scaffoldTop = Mathf.Clamp(lead - frame, 0, floors);
-            int finished = Mathf.Clamp(lead - frame - scaffold, 0, floors);
-            // The cranes leave with the last of the scaffolding.
-            return new ConstructionSiteStage(kind, false, finished, scaffoldTop, Mathf.Min(lead, floors) - scaffoldTop, 0f, finished < floors);
+            int frame = LocalConstants.CONSTRUCTION_TOWER_FRAME_FLOORS;
+            int lead = Mathf.Clamp(Mathf.CeilToInt(rising * (floors + frame)), 1, floors + frame);
+            int finished = Mathf.Max(0, lead - frame);
+            return new ConstructionSiteStage(kind, false, finished, finished, Mathf.Min(lead, floors) - finished, 0f, finished < floors);
         }
         return new ConstructionSiteStage(kind, false, 0, 0, 0, rising, kind == SiteKind.Facility);
     }

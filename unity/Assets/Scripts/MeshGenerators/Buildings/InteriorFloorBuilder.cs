@@ -50,16 +50,29 @@ public static class InteriorFloorBuilder
         var uv = new List<Vector2>();
         var top = new List<int>();
         var shell = new List<int>();
+        AppendSlab(footprint, triangles, 0f, thickness, vertices, uv, top, shell);
+        var mesh = new Mesh { name = "InteriorFloorSlab" };
+        mesh.SetVertices(vertices); mesh.SetUVs(0, uv); mesh.subMeshCount = 2;
+        mesh.SetTriangles(top, 0); mesh.SetTriangles(shell, 1);
+        mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        return mesh;
+    }
+
+    // 工事中は床ごとの一時メッシュを作らず、同じ三角形分割を各階の高さに移して書き込む。
+    internal static void AppendSlab(Vector2[] footprint, List<int> triangles, float y, float thickness,
+        List<Vector3> vertices, List<Vector2> uv, List<int> top, List<int> shell)
+    {
+        int first = vertices.Count;
         int n = footprint.Length;
         for (int side = 0; side < 2; side++)
             foreach (Vector2 p in footprint)
             {
-                vertices.Add(new Vector3(p.x, side == 0 ? 0f : -thickness, p.y));
+                vertices.Add(new Vector3(p.x, side == 0 ? y : y - thickness, p.y));
                 uv.Add(p * .2f);
             }
         for (int i = 0; i < triangles.Count; i += 3)
         {
-            int a = triangles[i], b = triangles[i + 1], c = triangles[i + 2];
+            int a = first + triangles[i], b = first + triangles[i + 1], c = first + triangles[i + 2];
             top.Add(a); top.Add(c); top.Add(b);
             shell.Add(n + a); shell.Add(n + b); shell.Add(n + c);
         }
@@ -67,20 +80,15 @@ public static class InteriorFloorBuilder
         {
             Vector2 a = footprint[i], b = footprint[(i + 1) % n];
             int start = vertices.Count;
-            vertices.Add(new Vector3(a.x, 0, a.y));
-            vertices.Add(new Vector3(a.x, -thickness, a.y));
-            vertices.Add(new Vector3(b.x, -thickness, b.y));
-            vertices.Add(new Vector3(b.x, 0, b.y));
+            vertices.Add(new Vector3(a.x, y, a.y));
+            vertices.Add(new Vector3(a.x, y - thickness, a.y));
+            vertices.Add(new Vector3(b.x, y - thickness, b.y));
+            vertices.Add(new Vector3(b.x, y, b.y));
             float length = Vector2.Distance(a, b);
             uv.Add(Vector2.zero); uv.Add(new Vector2(0, thickness) * .2f);
             uv.Add(new Vector2(length, thickness) * .2f); uv.Add(new Vector2(length, 0) * .2f);
             shell.Add(start); shell.Add(start + 2); shell.Add(start + 1);
             shell.Add(start); shell.Add(start + 3); shell.Add(start + 2);
         }
-        var mesh = new Mesh { name = "InteriorFloorSlab" };
-        mesh.SetVertices(vertices); mesh.SetUVs(0, uv); mesh.subMeshCount = 2;
-        mesh.SetTriangles(top, 0); mesh.SetTriangles(shell, 1);
-        mesh.RecalculateNormals(); mesh.RecalculateBounds();
-        return mesh;
     }
 }

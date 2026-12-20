@@ -111,14 +111,12 @@ public static class LocalConstants
     /// </summary>
     public const float CONSTRUCTION_CRANE_MIN_SCALE = 0.5f;
 
-    /// <summary>Minimum floor count built as a tower: scaffolding only around the floors under work, above the finished floors.</summary>
+    /// <summary>外壁の仕上げに先行してコンクリートの躯体を積み上げる高層ビルの最低階数。</summary>
     public const int CONSTRUCTION_TOWER_MIN_FLOORS = 20;
 
-    /// <summary>Floors a tower's scaffolding covers below the steel frame.</summary>
-    public const int CONSTRUCTION_TOWER_SCAFFOLD_FLOORS = 10;
-
-    /// <summary>Floors of bare steel frame a tower's structure leads its scaffolding by.</summary>
-    public const int CONSTRUCTION_TOWER_FRAME_FLOORS = 2;
+    /// <summary>高層ビルで外壁の仕上げに先行する階数と、そのうち上端を防護ネットで覆う階数。</summary>
+    public const int CONSTRUCTION_TOWER_FRAME_FLOORS = 12;
+    public const int CONSTRUCTION_TOWER_NET_FLOORS = 3;
 
     /// <summary>Footprint area (m²) per crane on a building's top, and the most cranes one building gets.</summary>
     public const float CONSTRUCTION_BUILDING_CRANE_AREA = 1500f;
