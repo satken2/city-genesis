@@ -21,7 +21,6 @@ export type PathValidationResult = PathInterferenceHighlight & {
   colliding_grading_site_ids?: number[]; // parcel_id of the parcel undergoing earthworks.
   colliding_slum_parcel_ids?: number[]; // parcel_id of slum parcels.
   airspace_terrain_violation?: boolean; // Terrain rises above a runway's obstacle limitation surface.
-  airspace_building_ids?: number[]; // agent_id of buildings reaching above a runway's obstacle limitation surface.
   junction_violations?: Array<{ code: string; position: number[] }>; // Track branching/merging violation. position is the connection [x, absolute road elevation, z].
   alignments?: PathAlignmentResponse[];
   alignment_violations?: Array<{

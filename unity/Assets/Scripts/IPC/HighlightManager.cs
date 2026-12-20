@@ -57,24 +57,34 @@ public class HighlightManager
         // Compose parcel classifications across sources (priority: blocking > removable > shavable).
         var parcelColors = new Dictionary<int, Color>();
         var buildingIds = new HashSet<int>();
+        var airspaceBuildingIds = new HashSet<int>();
         var pathIds = new HashSet<int>();
         var riverIds = new HashSet<string>();
+        var airspaceTerrainCells = new Dictionary<(float x, float z), Vector3>();
         foreach (var interference in bySource.Values)
         {
             foreach (int id in interference.ShavableParcels) parcelColors[id] = ShavableParcelColor;
             foreach (int id in interference.RemovableParcels) parcelColors[id] = RemovableParcelColor;
             foreach (int id in interference.BlockingParcels) parcelColors[id] = BlockingParcelColor;
             foreach (int id in interference.BuildingIds) buildingIds.Add(id);
+            foreach (int id in interference.AirspaceBuildingIds) airspaceBuildingIds.Add(id);
             foreach (int id in interference.CollidingPathIds) pathIds.Add(id);
             foreach (string id in interference.CollidingRiverIds) riverIds.Add(id);
+            foreach (var cell in interference.AirspaceTerrainCells)
+                airspaceTerrainCells[(cell.x, cell.z)] = cell;
         }
 
         GetParcelManager()?.SetInterferenceParcels(parcelColors);
 
         var buildings = new OccupancyVolumeUtil.BuildingVolumes();
         if (BuildingManager.Instance != null)
+        {
+            foreach (int id in airspaceBuildingIds)
+                buildings.AddBlocking(BuildingManager.Instance.GetBuildingSummary(id));
             foreach (int id in buildingIds)
-                buildings.Add(BuildingManager.Instance.GetBuildingSummary(id));
+                if (!airspaceBuildingIds.Contains(id))
+                    buildings.Add(BuildingManager.Instance.GetBuildingSummary(id));
+        }
         var triangles = new List<Vector3>();
         var pm = GetPathManager();
         if (pm != null)
@@ -84,14 +94,18 @@ public class HighlightManager
         // During construction, RoadPlanManager overlays local boxes only near the crossing.
         foreach (string id in riverIds)
             RiverStore.AddOccupancyBox(triangles, RiverStore.FindById(id), null, 0f);
-        // Depth-test occupied boxes for natural 3D occlusion by buildings/terrain.
-        bool hasVolume = triangles.Count > 0 || !buildings.IsEmpty;
+        var airspaceTerrainTriangles = new List<Vector3>();
+        foreach (var cell in airspaceTerrainCells.Values)
+            OccupancyVolumeUtil.AddTerrainCell(airspaceTerrainTriangles, cell.x, cell.z, Constants.RUNWAY_AIRSPACE_TERRAIN_CELL_M);
+        // Depth-test occupied boxes and terrain patches for natural 3D occlusion by buildings/terrain.
+        bool hasVolume = triangles.Count > 0 || airspaceTerrainTriangles.Count > 0 || !buildings.IsEmpty;
         if (occupancyOverlay == null && hasVolume)
             occupancyOverlay = OverlayMeshRenderer.Create("InterferenceOccupancy", alwaysOnTop: false);
         if (occupancyOverlay != null)
         {
             occupancyOverlay.BeginFrame();
             occupancyOverlay.AddPreTriangulated(triangles, OccupancyVolumeUtil.WarningColor);
+            occupancyOverlay.AddPreTriangulated(airspaceTerrainTriangles, OccupancyVolumeUtil.AirspaceTerrainColor);
             buildings.Draw(occupancyOverlay);
             occupancyOverlay.EndFrame(Camera.main);
             occupancyOverlay.gameObject.SetActive(hasVolume);

@@ -39,6 +39,7 @@ public partial class RoadPlanManager
         if (cam == null) return;
 
         UpdateBackgroundOverlay(cam);
+        UpdateAirspaceOverlay(cam);
 
         overlayRenderer.BeginFrame();
         DrawLotOutlines(cam);

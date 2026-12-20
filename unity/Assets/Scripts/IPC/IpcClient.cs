@@ -799,14 +799,19 @@ public class IpcClient : MonoBehaviour
                         int[] buildingIds = GetParamInt1D(payload, "building_ids");
                         int[] collidingPathIds = GetParamInt1D(payload, "colliding_path_ids");
                         var riverIdsToken = GetParamToken(payload, "colliding_river_ids");
+                        int[] airspaceBuildingIds = GetParamInt1D(payload, "airspace_building_ids");
+                        var airspaceTerrainCellsToken = GetParamToken(payload, "airspace_terrain_cells");
                         var interference = PathInterferencePayload.FromParams(
-                            parcelsToken, buildingIds, collidingPathIds, riverIdsToken);
+                            parcelsToken, buildingIds, collidingPathIds, riverIdsToken,
+                            airspaceBuildingIds, airspaceTerrainCellsToken);
                         Debug.Log(
                             $"IpcClient: world:highlight_objects [{source}] -> " +
                             $"parcels(b={interference.BlockingParcels.Count},r={interference.RemovableParcels.Count}," +
                             $"s={interference.ShavableParcels.Count},e={interference.ExemptParcels.Count}), " +
                             $"buildings={interference.BuildingIds.Count}, paths={interference.CollidingPathIds.Count}, " +
-                            $"rivers={interference.CollidingRiverIds.Count}");
+                            $"rivers={interference.CollidingRiverIds.Count}, " +
+                            $"airspaceBuildings={interference.AirspaceBuildingIds.Count}, " +
+                            $"airspaceTerrain={interference.AirspaceTerrainCells.Count}");
                         OnWorldHighlightObjects?.Invoke(source, interference);
                     }
                     break;

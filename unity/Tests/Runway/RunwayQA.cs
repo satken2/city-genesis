@@ -132,6 +132,40 @@ public static class RunwayQA
         }
     }
 
+    static void CheckAirspace(Camera cam)
+    {
+        var editor = new GameObject("RunwayEditor");
+        var manager = editor.AddComponent(T("RoadPlanManager"));
+        var earthwork = editor.AddComponent(T("RoadEarthworkPreview"));
+        Set(manager, "PathType", 8);
+        Set(manager, "PathSubtype", 802);
+        Set(manager, "phase", Enum.Parse(T("RoadEditorPhase"), "Editing"));
+        Set(manager, "earthworkPreview", earthwork);
+        var alignment = manager.GetType().GetField("authoritativeAlignments", Fields).FieldType.GetElementType();
+        Set(manager, "authoritativeAlignments", Array.CreateInstance(alignment, 0));
+        var points = (IList)Field(manager, "points");
+        object Anchor(float z, string role) => Activator.CreateInstance(T("PathBuildPoint"),
+            new Vector3(0, 10, z), Enum.Parse(T("PathPointRole"), role));
+        points.Add(Anchor(-1500, "Start"));
+        points.Add(Anchor(1500, "End"));
+
+        // 不等間隔の設計縦断。中点の標高は16mで、離着陸軸は敷地中心の35m左。
+        var profile = new List<Vector3> { new(0, 10, -1500), new(0, 12, -1000), new(0, 22, 1500) };
+        earthwork.GetType().GetProperty("PathProfiles").SetValue(earthwork, new List<List<Vector3>> { profile });
+        var update = manager.GetType().GetMethod("UpdateAirspaceOverlay", Fields);
+        update.Invoke(manager, new object[] { cam });
+        var overlay = (Component)Field(manager, "airspaceRenderer");
+        var mesh = overlay.GetComponent<MeshFilter>().sharedMesh;
+        var vertices = mesh.vertices;
+        foreach (float x in new[] { -3035f, -35f, 2965f })
+            Check(vertices.Any(v => Vector3.Distance(v, new Vector3(x, 76f, 0)) < .01f),
+                "Incorrect runway horizontal surface at X=" + x);
+        Set(manager, "PathType", 1);
+        update.Invoke(manager, new object[] { cam });
+        Check(mesh.vertexCount == 0 && !overlay.gameObject.activeSelf, "Runway airspace remained after switching tools");
+        Object.DestroyImmediate(editor);
+    }
+
     static IEnumerator Suite()
     {
         var master = new GameObject("Master").AddComponent(T("MasterDataStore"));
@@ -180,6 +214,7 @@ public static class RunwayQA
         Set(path, "path_variant", 801); Set(path, "width", 60f);
         var cam = Camera.main ?? new GameObject("Main").AddComponent<Camera>();
         cam.tag = "MainCamera";
+        CheckAirspace(cam);
         cam.transform.position = new Vector3(3, 2.8f, 2706);
         var runway = Build(path, points, false);
         Verify(runway, points);

@@ -663,9 +663,11 @@ export async function sendHideParcelFrontPath(): Promise<void> {
 
 /**
  * Path interference highlight payload, matching backend `compute_path_interference` / `GET|POST
- * /api/v1/paths/interference`. Parcels have four construction eligibility classes; buildings are agent_ids on
- * those parcels; paths are existing path_ids at grade-separated crossings; rivers are string IDs of rivers
- * crossed at ground level.
+ * /api/v1/paths/interference` and `POST /api/v1/paths/validate`. Parcels have four construction eligibility
+ * classes; buildings are agent_ids on those parcels; paths are existing path_ids at grade-separated crossings;
+ * rivers are string IDs of rivers crossed at ground level; airspace_building_ids / airspace_terrain_cells are
+ * buildings and aggregated world terrain cells `[center_x, max_y, center_z]` exceeding a runway's obstacle
+ * limitation surface.
  */
 export type PathInterferenceHighlight = {
   parcels: {
@@ -677,14 +679,16 @@ export type PathInterferenceHighlight = {
   building_ids: number[];
   colliding_path_ids: number[];
   colliding_river_ids?: string[];
+  airspace_building_ids?: number[];
+  airspace_terrain_cells?: number[][];
 };
 
 /**
  * `world:highlight_objects`
- * Highlight parcels, buildings, and existing paths affected by a planned path in Unity's 3D view. Parcel colors:
- * blocking=red / removable=orange / shavable=yellow / exempt=none. Buildings/paths use warning colors. Send both
- * when placement geometry is finalized or confirmed (windowType="path_build") and when opening pre-construction
- * path details (windowType="path_detail").
+ * Highlight parcels, buildings, existing paths, and runway airspace obstacles affected by a planned path in
+ * Unity's 3D view. Parcel colors: blocking=red / removable=orange / shavable=yellow / exempt=none.
+ * Buildings/paths/airspace obstacles use warning colors. Send both when placement geometry is finalized or
+ * confirmed (windowType="path_build") and when opening pre-construction path details (windowType="path_detail").
  */
 export async function sendHighlightObjects(
   interference: PathInterferenceHighlight,
@@ -702,6 +706,8 @@ export async function sendHighlightObjects(
       building_ids: interference.building_ids,
       colliding_path_ids: interference.colliding_path_ids,
       colliding_river_ids: interference.colliding_river_ids ?? [],
+      airspace_building_ids: interference.airspace_building_ids ?? [],
+      airspace_terrain_cells: interference.airspace_terrain_cells ?? [],
     },
   });
 }

@@ -18,7 +18,7 @@ Copy-Item "$root/$models/approach_*.fbx*" "$qa/$models" -Force
 Copy-Item "$root/$mirror/approach_*.prefab*" "$qa/$mirror" -Force
 Copy-Item "$root/Assets/Settings/*.asset*" "$qa/Assets/Settings" -Force
 Copy-Item "$root/Assets/Shaders/*.hlsl" "$qa/Assets/Shaders" -Force
-foreach ($shader in 'RoadLights', 'PathTriplanarLit', 'DepthOffsetLit', 'RunwayRubber') {
+foreach ($shader in 'RoadLights', 'PathTriplanarLit', 'DepthOffsetLit', 'RunwayRubber', 'OverlayLine') {
     Copy-Item "$root/Assets/Resources/Shaders/$shader.shader*" "$qa/Assets/Resources/Shaders" -Force
 }
 Copy-Item "$root/Assets/Resources/BuildingMaterial.mat*", "$root/Assets/Resources/PATH_CONCRETE.mat*", "$root/Assets/Resources/MAT_STEEL_LIGHT.mat*" "$qa/Assets/Resources" -Force

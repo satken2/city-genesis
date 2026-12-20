@@ -8,6 +8,8 @@ public static class OccupancyVolumeUtil
     public static readonly Color WarningColor = new Color(1f, 0.12f, 0.12f, 0.1f);
     // Color for private buildings demolished by the city through automatic land acquisition, using the same orange as parcels allowing construction after deletion.
     public static readonly Color AcquiredBuildingColor = new Color(1f, 0.55f, 0.1f, 0.1f);
+    // Translucent red for single-layer terrain patches exceeding a runway's obstacle limitation surface.
+    public static readonly Color AirspaceTerrainColor = new Color(1f, 0.14f, 0.12f, 0.48f);
 
     /// <summary>
     /// Collect interfering-building occupancy boxes, colored by demolition handling.
@@ -25,6 +27,13 @@ public static class OccupancyVolumeUtil
         {
             if (building == null) return;
             AddBuilding(building.public_facility || IsSlum(building.variant) ? blockingBuildings : acquiredBuildings, building);
+        }
+
+        /// <summary>Always mark as a blocking obstacle in red (e.g. buildings protruding above runway airspace).</summary>
+        public void AddBlocking(BuildingSummary building)
+        {
+            if (building == null) return;
+            AddBuilding(blockingBuildings, building);
         }
 
         public void Draw(OverlayMeshRenderer renderer)
@@ -82,6 +91,27 @@ public static class OccupancyVolumeUtil
     {
         triangles.Add(a); triangles.Add(b); triangles.Add(c);
         triangles.Add(a); triangles.Add(c); triangles.Add(d);
+    }
+
+    /// <summary>
+    /// Add a terrain-conforming 2x2 subdivided red patch for one world grid cell exceeding runway airspace.
+    /// Sampling Unity's rendered ground surface with a small lift keeps the patch visible on both loaded near tiles
+    /// and coarse far overview terrain without floating off steep slopes.
+    /// </summary>
+    public static void AddTerrainCell(List<Vector3> triangles, float centerX, float centerZ, float cellSize, float lift = 1.0f)
+    {
+        if (cellSize <= 0f) return;
+        float half = cellSize * 0.5f;
+        float x0 = centerX - half, x1 = centerX, x2 = centerX + half;
+        float z0 = centerZ - half, z1 = centerZ, z2 = centerZ + half;
+        Vector3 P(float x, float z) => new Vector3(x, Utils.GetGroundHeight(new Vector3(x, 0f, z)) + lift, z);
+        Vector3 p00 = P(x0, z0), p10 = P(x1, z0), p20 = P(x2, z0);
+        Vector3 p01 = P(x0, z1), p11 = P(x1, z1), p21 = P(x2, z1);
+        Vector3 p02 = P(x0, z2), p12 = P(x1, z2), p22 = P(x2, z2);
+        AddQuad(triangles, p00, p10, p11, p01);
+        AddQuad(triangles, p10, p20, p21, p11);
+        AddQuad(triangles, p01, p11, p12, p02);
+        AddQuad(triangles, p11, p21, p22, p12);
     }
 
     private static void AddBuilding(List<Vector3> triangles, BuildingSummary building)

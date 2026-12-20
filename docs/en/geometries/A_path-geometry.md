@@ -32,6 +32,8 @@ A design profile (`station_grade_profile`) is a road-surface reference independe
 
 A runway path covers the whole site, including the grass. Its endpoints define the site centerline. With a parallel taxiway, the runway axis lies to the left in the direction of construction and the taxiway lies to the right. Terminals adjoin the right long edge. Without a taxiway, the runway axis coincides with the site centerline and terminals can adjoin either long edge. Markings, lights, airspace restrictions, noise and aircraft approaches use the runway axis as their reference.
 
+The approach surfaces beyond the runway ends and the transitional surfaces rising to each side use the local design elevation of the runway. A circular horizontal surface centered on the midpoint of the runway axis also applies to nearby buildings. Its elevation is constant across the circle and uses the design elevation at the midpoint as its reference. Where surfaces overlap, the lowest one sets the upper limit for buildings. Terrain checks during runway placement use only the approach and transitional surfaces.
+
 Grading and forest exclusion cover the full width, including the grass. Where a terminal parcel adjoins the site, both fences open along the shared boundary. A paved connection runs from the midpoint of that boundary to the parallel taxiway or, if there is none, directly to the runway. The parallel taxiway joins the runway at both ends, with diagonal exits in between where length permits.
 
 ## Valid shapes

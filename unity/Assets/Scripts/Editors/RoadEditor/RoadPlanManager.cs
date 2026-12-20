@@ -187,6 +187,7 @@ public partial class RoadPlanManager : MonoBehaviour
         cachedAlignmentViolations = null;
         alignmentLabels.Clear();
         junctionLabels.Clear();
+        InvalidateAirspaceCache();
     }
 
     public bool IsEditMode => phase == RoadEditorPhase.Editing;
@@ -330,6 +331,15 @@ public partial class RoadPlanManager : MonoBehaviour
         UpdateOverlay();
     }
 
+    private void OnDestroy()
+    {
+        if (airspaceRenderer != null)
+        {
+            Destroy(airspaceRenderer.gameObject);
+            airspaceRenderer = null;
+        }
+    }
+
     // =====================================================================
     // Canvas / Overlay setup
     // =====================================================================
@@ -359,6 +369,7 @@ public partial class RoadPlanManager : MonoBehaviour
     public void SetPathType(int pathType)
     {
         PathType = pathType;
+        InvalidateAirspaceCache();
         bgDirty = true;
     }
     public void SetPathSubtype(int pathSubtype)
@@ -732,6 +743,7 @@ public partial class RoadPlanManager : MonoBehaviour
             backgroundRenderer.ClearMesh();
             bgDirty = true;
         }
+        ClearAirspaceOverlay();
         if (roadRenderer != null)
         {
             roadRenderer.ResetPreview();
