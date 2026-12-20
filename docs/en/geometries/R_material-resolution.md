@@ -34,7 +34,7 @@ Building materials whose names contain `WINDOW` or `GLASS` are treated as window
 
 A building’s `has_power` flag indicates whether the building itself received electricity in the latest epoch, including free supply. Without power, windows, red rooftop beacons, park lamps, site lamps around buildings, stadium lights and playing surfaces go dark regardless of occupancy. Road streetlights, vehicle headlights and temporary construction lights operate independently of building power.
 
-On lit surfaces in sports parks and stadiums, the same fifth UV channel stores nighttime brightness. This lets the field light up even when it shares its grass material with the grounds outside the stadium.
+On lit surfaces in sports parks and stadiums, the same fifth UV channel stores nighttime brightness. This lets the field light up even when it shares its grass material with the grounds outside the stadium. Airport terminal signs use the same mechanism on `BD_LABEL_ATLAS` to light up at night whenever the building has power, regardless of utilization. Interior lighting applies only to `MAT_GLASS_CURTAIN`, leaving decorative roof glazing and service vehicle windows unlit.
 
 The minimum height for rooftop aircraft warning lights is a night view setting saved with each city. It has no effect on the economy. Building height excludes rooftop equipment. When the threshold changes, Unity updates only buildings that gain or lose beacons and applies the same rule when switching levels of detail. On powered buildings the red beacons blink at night at the same rate as the crane lights, regardless of occupancy.
 

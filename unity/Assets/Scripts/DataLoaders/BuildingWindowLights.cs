@@ -124,6 +124,12 @@ internal static class BuildingWindowLights
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
             var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
+            // 空港の室内照明はカーテンウォールに限る。屋根の飾りガラスや作業車の窓には室内がない。
+            if (building.variant == OpenSpaceLayout.AirportTerminal && material?.name != "MAT_GLASS_CURTAIN")
+            {
+                if (material?.name == "BD_LABEL_ATLAS") LightSurface(mesh, sub, slot, 1.15f);
+                continue;
+            }
             if (!hasWindows || (glass && !NightLights.IsWindow(material)))
             {
                 if (stadium) LightStadium(result, sub, material?.name, slot);

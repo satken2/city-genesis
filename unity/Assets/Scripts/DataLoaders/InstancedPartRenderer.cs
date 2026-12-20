@@ -26,7 +26,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
         internal RoadLightBatch.Kind lamp;
         internal bool NeedsPower => lamp is RoadLightBatch.Kind.Park or RoadLightBatch.Kind.Floodlight
-            or RoadLightBatch.Kind.Stadium or RoadLightBatch.Kind.Rooftop or RoadLightBatch.Kind.SiteLamp;
+            or RoadLightBatch.Kind.Stadium or RoadLightBatch.Kind.Rooftop or RoadLightBatch.Kind.SiteLamp
+            or RoadLightBatch.Kind.ApronCenter or RoadLightBatch.Kind.ApronEdge or RoadLightBatch.Kind.ApronStop;
     }
 
     /// <summary>Shared part model. layout is the placement bounding box, measured as when combining into a building mesh. render is null without meshes.</summary>

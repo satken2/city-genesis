@@ -9,7 +9,7 @@ using UnityEngine.Rendering;
 internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
-        RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach }
+        RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -31,6 +31,9 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.RunwayThreshold => new Vector4(.08f, 1.45f, .38f, 1.2f),
             Kind.RunwayEnd => new Vector4(1.6f, .05f, .03f, 1.2f),
             Kind.RunwayApproach => new Vector4(1.5f, 1.5f, 1.42f, 1.4f),
+            Kind.ApronCenter => new Vector4(.045f, 1.62f, .53f, .86f),
+            Kind.ApronEdge => new Vector4(.06f, .34f, 2.15f, 1.08f),
+            Kind.ApronStop => new Vector4(1.82f, .64f, .035f, .84f),
             _ => new Vector4(1f, .74f, .43f, 1.1f),
         };
         Vector3 pool = kind switch
@@ -130,7 +133,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             else Glow(Vector3.up);
         }
         else if (kind is Kind.Stadium or Kind.Crane or Kind.Rooftop or Kind.RunwayEdge or Kind.RunwayThreshold
-                 or Kind.RunwayEnd or Kind.RunwayApproach) Glow(Vector3.zero);
+                 or Kind.RunwayEnd or Kind.RunwayApproach or Kind.ApronCenter or Kind.ApronEdge or Kind.ApronStop)
+            Glow(Vector3.zero);
         else
         {
             Glow(Vector3.left);

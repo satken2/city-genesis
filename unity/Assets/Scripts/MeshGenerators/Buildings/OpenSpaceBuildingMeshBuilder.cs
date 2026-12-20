@@ -20,7 +20,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_grass","site_curb","site_marking","site_yellow","site_red",
-        "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter","site_hedge"};
+        "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter","site_hedge",
+        "site_fence","site_shed","site_clutter1","site_floodlight"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
     // 同じ建物の通常表示と近景は、計算中の配置も共有する。参照順の更新はメインスレッドに限る。
     const int SizedPlanCacheSize = 1024;
@@ -584,6 +585,16 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 var world=new Vector3(center.x+at.x,1000,center.z+at.y);
                 return (plan.Waterside?Utils.GetPathSurfaceHeight(world):Utils.GetGroundHeight(world))-center.y;
             }
+            // 外構を分割生成する場合も、地面に沿う光点と柵は舗装の段階で一度だけ登録する。
+            if (!propsOnly && sink != null && plan.Lights != null)
+                foreach (var (kind, at, height) in plan.Lights)
+                {
+                    var foot = new Vector3(at.x, HeightAt(at), at.y);
+                    var pose = kind == RoadLightBatch.Kind.SiteLamp
+                        ? RoadLightBatch.LampPose(kind, foot, height)
+                        : Matrix4x4.Translate(foot + Vector3.up * height);
+                    sink.Add(new InstancedPartRenderer.Instance { lamp = kind, local = pose });
+                }
             var raised=new List<OpenSpaceLayout.Surface>();
             foreach(var surface in plan.Surfaces)if(surface.Side!=null)raised.Add(surface);
             var props=plan.Props;
@@ -656,9 +667,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 var matrix=Matrix4x4.TRS(position,rotation,prop.Scale);
                 if (mesh == null)
                 {
-                    var lamp = plan.IsPark ? prop.Part switch
+                    var lamp = plan.IsPark || plan.Lights != null ? prop.Part switch
                     {
-                        "site_light" => RoadLightBatch.Kind.Park,
+                        "site_light" => plan.IsPark ? RoadLightBatch.Kind.Park : RoadLightBatch.Kind.SiteLamp,
                         "site_floodlight" => RoadLightBatch.Kind.Floodlight,
                         _ => RoadLightBatch.Kind.None,
                     } : RoadLightBatch.Kind.None;
@@ -685,7 +696,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             // Spans: pieces and legs go the way props do, combined for units and instanced for the rest. They take no collider; a click passes to the ground under them.
             float GroundAt(Vector2 at)=>HeightAt(at)+.02f;
             var pieces=new List<Matrix4x4>();var legs=new List<Matrix4x4>();
-            foreach(var span in plan.Spans)
+            if (!propsOnly) foreach(var span in plan.Spans)
             {
                 // Returns the part's extent, or null when the model folder lacks it.
                 Bounds? Extent(string part,out Mesh mesh,out string path)

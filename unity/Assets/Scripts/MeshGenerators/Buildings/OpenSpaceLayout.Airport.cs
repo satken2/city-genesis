@@ -5,6 +5,26 @@ using UnityEngine;
 
 public static partial class OpenSpaceLayout
 {
+    internal const int AirportTerminal = 1101;
+    internal const string AirportPrefix = "a1101";
+
+    // 正面と背面の両端を同じ比率で詰め、台形でも取付辺の向きと左右の通路を保つ。
+    // 両端に3.5mずつ通路を取れる間口では、背面の搭乗橋の取付部までの63mを確保する。
+    internal static Vector2[] AirportFootprint(Vector2[] outline)
+    {
+        if (outline == null || outline.Length != 4) return outline;
+        float width = Vector2.Distance(outline[0], outline[1]);
+        float rear = Vector2.Distance(outline[3], outline[2]);
+        float span = Mathf.Min(width, rear);
+        if (span <= 32f) return outline;
+        float inset = Mathf.Min(.12f, 16f / span, (span - 32f) / (2 * span));
+        if (rear >= 70f) inset = Mathf.Min(inset, (rear - 63f) / (2 * rear));
+        return new[] {
+            Vector2.Lerp(outline[0], outline[1], inset), Vector2.Lerp(outline[1], outline[0], inset),
+            Vector2.Lerp(outline[2], outline[3], inset), Vector2.Lerp(outline[3], outline[2], inset)
+        };
+    }
+
     // 接道辺近くまで建つターミナルでは、搭乗橋と天窓の奥行きを先に残し、車寄せの分だけ正面を後退させる。
     // 玄関と搭乗橋の採否・外周の内包判定は通常の外付け部品と揃える。
     internal static void ReserveAirportDrive(Vector2[] footprint, ExteriorStairBuilder.Layout layout)
@@ -32,6 +52,8 @@ public static partial class OpenSpaceLayout
         var site = LocalSite(plan, f);
         var building = LocalSite(new Plan { Polygon = wall }, f);
         if (site == null || building == null) return plan;
+        plan.Lights = new();
+        footprint = AirportFootprint(footprint);
         var box = site.EnvelopeInternal;
         var yard = Minus(site, building);
         var front = And(yard, Rect(box.MinX - 1, 0, box.MaxX + 1, Math.Max(1, box.MaxY + 1))).Buffer(0);
@@ -52,14 +74,87 @@ public static partial class OpenSpaceLayout
             var transform = new NetTopologySuite.Geometries.Utilities.AffineTransformation(
                 Vector2.Dot(f.U, rear.U), Vector2.Dot(f.V, rear.U), offset.X,
                 Vector2.Dot(f.U, rear.V), Vector2.Dot(f.V, rear.V), offset.Y);
-            AirportApron(plan, rear, transform.Transform(apron), bridges);
+            var airside = And(site.Buffer(-.6, Mitre()), Rect(box.MinX - 1, box.MinY - 1, box.MaxX + 1, -.35)).Buffer(0);
+            var perimeter = Minus(airside.Boundary, building.Buffer(.12, Mitre()));
+            AirportApron(plan, rear, transform.Transform(apron), transform.Transform(perimeter), bridges, sizes);
         }
         if (!front.IsEmpty)
             AirportDrive(plan, f, front, Vector2.Distance(wall[0], wall[1]) * .5, doorWidth, seed, sizes);
         return plan;
     }
 
-    static void AirportApron(Plan plan, Frame f, Geometry apron, bool bridges)
+    const double StandPitch = 36;
+
+    static void ApronPerimeter(Plan plan, Frame f, Geometry boundary, Geometry apron, double taxi, double exit,
+        double first, bool bridges, IReadOnlyDictionary<string, Vector2> sizes)
+    {
+        var box = apron.EnvelopeInternal;
+        // 保安柵は両脇で建物まで折り返す。誘導路と敷地境界が交わる区間では翼幅分を開口する。
+        if (taxi >= 26)
+            boundary = Minus(boundary, Rect(box.MinX - 1, taxi - 14, box.MaxX + 1, taxi + 14));
+        else if (box.MaxY > 9)
+            for (double x = first; x + 16 <= box.MaxX; x += StandPitch)
+                boundary = Minus(boundary, Rect(x - 14, 8, x + 14, box.MaxY + 1));
+        if (exit < box.MaxX)
+            boundary = Minus(boundary, Rect(exit - 14, taxi, exit + 14, box.MaxY + 1));
+        for (int i = 0; i < boundary.NumGeometries; i++)
+        {
+            if (boundary.GetGeometryN(i) is not LineString line) continue;
+            var ring = line.Coordinates;
+            for (int j = 1; j < ring.Length; j++)
+            {
+                if (ring[j-1].Distance(ring[j]) < .3) continue;
+                plan.Spans.Add(new Span { Part = "site_fence", Follow = true,
+                    A = f.World(ring[j-1].X, ring[j-1].Y), B = f.World(ring[j].X, ring[j].Y) });
+            }
+        }
+
+        var placer = new Placer { Plan = plan, F = f };
+        var safe = apron.Buffer(-1.2, Mitre());
+        bool Put(string name, double x, double y, double dx, double dy)
+            => sizes.TryGetValue(name, out var size) && placer.Put(name, x, y, dx, dy, size.x, size.y, safe);
+
+        // 作業車通路を挟んで機体を照らす。可動橋と荷さばき口の正面を避ける。
+        if (bridges)
+        {
+            for (double x = 0; x < box.MaxX - 2; x += StandPitch)
+                Put("site_floodlight", x, -1.75, 0, 1);
+        }
+        else
+        {
+            Put("site_floodlight", box.MinX + 2.5, -1.75, 0, 1);
+            Put("site_floodlight", box.MaxX - 2.5, -1.75, 0, 1);
+        }
+
+        // 倉庫はシャッターをエプロンに向ける。荷物の待機枠まで含めて置ける平場を選ぶ。
+        void Cargo(double x, double y, double dx, double dy)
+        {
+            if (!Put("site_clutter1", x, y, dx, dy)) return;
+            var bay = ParkBox(x, y, dx, dy, 7.5, 2.8);
+            Emit(plan, f, bay.Boundary.Buffer(.075, LotRound()), "site_yellow", .044f);
+        }
+        Cargo(box.MinX + 3.4, -9, 1, 0);
+        double side = box.MaxX - 5.8;
+        if (bridges && side > 68 && Put("site_shed", side, -12, -1, 0))
+        {
+            Cargo(side + 2.3, -24, -1, 0);
+            Cargo(side - 1.4, -24, -1, 0);
+            Put("site_floodlight", side - 2.2, -3.6, -1, 0);
+        }
+        if (box.MaxY < taxi + 31 || taxi < 26) return;
+        double rear = box.MaxY - 6;
+        for (double x = box.MinX + 13; x + 25 < exit - 14; x += 78)
+        {
+            if (!Put("site_shed", x, rear, 0, -1)) continue;
+            Cargo(x + 12.5, rear + 2, 0, -1);
+            Cargo(x + 12.5, rear - 1.6, 0, -1);
+            Cargo(x + 21, rear + 2, 0, -1);
+            Put("site_floodlight", x + 18, rear - 4, 0, -1);
+        }
+    }
+
+    static void AirportApron(Plan plan, Frame f, Geometry apron, Geometry perimeter, bool bridges,
+        IReadOnlyDictionary<string, Vector2> sizes)
     {
         if (apron.IsEmpty) return;
         var box = apron.EnvelopeInternal;
@@ -71,6 +166,11 @@ public static partial class OpenSpaceLayout
             Paint(Rect(s - .018, box.MinY, s + .018, box.MaxY), "site_asphalt", .024f);
         for (double t = Math.Ceiling(box.MinY / slab) * slab; t < box.MaxY; t += slab)
             Paint(Rect(box.MinX, t - .018, box.MaxX, t + .018), "site_asphalt", .024f);
+        // 共通誘導路の両端を開けても奥の柵が途切れないよう、外周まで翼幅の半分を空ける。
+        double taxi = Math.Min(52, box.MaxY - 15);
+        double first = bridges ? StandPitch * .5 - 5.8 : box.MinX + 17;
+        double exit = taxi >= 26 && box.Width > 40 ? box.MaxX - 17 : box.MaxX;
+        ApronPerimeter(plan, f, perimeter, apron, taxi, exit, first, bridges, sizes);
         if (box.MaxY < .1 || (!bridges && box.Width < 34)) return;
 
         for (int side = 0; side < 2; side++)
@@ -82,35 +182,49 @@ public static partial class OpenSpaceLayout
             Paint(Rect(s, 3.98, s + 2.4, 4.1), "site_marking", .036f);
 
         // 機首を壁に向けて止める。最初の2区画を搭乗橋の蛇腹に寄せ、余地があれば同じ間隔で沖止めの区画を続ける。
-        double taxi = Math.Min(52, box.MaxY - 3);
-        void Guide(LineString axis)
+        var inside = NetTopologySuite.Geometries.Prepared.PreparedGeometryFactory.Prepare(apron);
+        void InsetLight(RoadLightBatch.Kind kind, double x, double y)
+        {
+            if (inside.Contains(Nts.CreatePoint(new Coordinate(x, y))))
+                plan.Lights.Add((kind, f.World(x, y), .105f));
+        }
+        void Guide(LineString axis, bool trunk = false)
         {
             Paint(axis.Buffer(.235, LotRound()), "site_asphalt", .048f);
             Paint(axis.Buffer(.115, LotRound()), "site_yellow", .054f);
+            // 塗装と同じ折れ線を弧長でたどり、曲線部でも光点の間隔を揃える。
+            foreach (var p in Walk(axis.Coordinates, 2.6, 5.5))
+                if (trunk || taxi < 26 || Math.Abs(p.t - taxi) >= 2)
+                    InsetLight(RoadLightBatch.Kind.ApronCenter, p.s, p.t);
         }
         if (taxi >= 26)
-            Guide(Nts.CreateLineString(new[] { new Coordinate(box.MinX, taxi), new Coordinate(box.MaxX, taxi) }));
-        if (box.MaxY > taxi + 21)
         {
-            // 奥行きのある敷地は、共通誘導路から滑走路側への出口をつなぐ。
-            double branch = box.MaxX - 17;
+            Guide(Nts.CreateLineString(new[] { new Coordinate(box.MinX, taxi), new Coordinate(box.MaxX, taxi) }), trunk: true);
+            for (double x = box.MinX + 2; x < box.MaxX; x += 8)
+                if (exit == box.MaxX || x < exit - 18 || x > exit + 7)
+                    InsetLight(RoadLightBatch.Kind.ApronEdge, x, taxi + 6.5);
+        }
+        if (exit < box.MaxX)
+        {
+            // 外周までの15mに、半径13mの曲線と出口の直線を収める。
+            for (double y = taxi + 14; y < box.MaxY; y += 8)
+                foreach (int side in new[] { -1, 1 })
+                    InsetLight(RoadLightBatch.Kind.ApronEdge, exit + side * 7, y);
             var points = new List<Coordinate>();
             for (int j = 0; j <= 12; j++)
             {
                 double a = j * Math.PI / 24;
-                points.Add(new Coordinate(branch - 13 + 13 * Math.Sin(a), taxi + 13 * (1 - Math.Cos(a))));
+                points.Add(new Coordinate(exit - 13 + 13 * Math.Sin(a), taxi + 13 * (1 - Math.Cos(a))));
             }
-            points.Add(new Coordinate(branch, box.MaxY));
+            points.Add(new Coordinate(exit, box.MaxY));
             Guide(Nts.CreateLineString(points.ToArray()));
         }
-        const double pitch = 36;
-        double first = bridges ? pitch * .5 - 5.8 : box.MinX + 17;
         double end = taxi >= 26 ? taxi : box.MaxY;
         double radius = taxi >= 26 ? Math.Min(13, taxi - 14) : 0;
-        for (double x = first; x + 16 <= box.MaxX; x += pitch)
+        for (double x = first; x + 16 <= box.MaxX; x += StandPitch)
         {
             // 搭乗橋のない区画にも、建物側に地上支援車両の待機枠を残す。
-            if (bridges && x >= first + pitch * 2)
+            if (bridges && x >= first + StandPitch * 2)
             {
                 Paint(Rect(x - 7, -11.8, x + 7, -11.62), "site_marking", .036f);
                 for (int j = -2; j <= 2; j++)
@@ -125,6 +239,8 @@ public static partial class OpenSpaceLayout
                     points.Add(new Coordinate(x + radius * (1 - Math.Cos(a)), end - radius + radius * Math.Sin(a)));
                 }
                 Guide(Nts.CreateLineString(points.ToArray()));
+                foreach (int side in new[] { -1, 1 })
+                    InsetLight(RoadLightBatch.Kind.ApronStop, x + side * 1.6, 8.41);
                 for (int j = 0; j < 3; j++)
                 {
                     double t = 8.3 + 1.6 * j;
@@ -133,7 +249,9 @@ public static partial class OpenSpaceLayout
             }
             double limit = Math.Min(38, end - 3);
             if (limit <= 14) continue;
-            double left = Math.Max(box.MinX + .65, x - 16);
+            double left = Math.Max(box.MinX + 1.2, x - 16);
+            InsetLight(RoadLightBatch.Kind.ApronEdge, left, limit);
+            InsetLight(RoadLightBatch.Kind.ApronEdge, x + 16, limit);
             var edge = Nts.CreateLineString(new[] { new Coordinate(left, limit), new Coordinate(left, 14),
                 new Coordinate(x - 9, 7.65), new Coordinate(x + 9, 7.65), new Coordinate(x + 16, 14), new Coordinate(x + 16, limit) });
             Paint(edge.Buffer(.12, LotRound()), "site_red", .042f);
@@ -147,7 +265,7 @@ public static partial class OpenSpaceLayout
     {
         const double curb = 6.2, roadside = curb + LaneWidth;
         var box = front.EnvelopeInternal;
-        double reach = Math.Min(half, 76);
+        double reach = Math.Min(Math.Max(half, Math.Min(25, box.Width * .5 - 1)), 76);
         double end = box.MaxY + 1;
         var placer = new Placer { Plan = plan, F = f };
         bool Put(string name, double x, double y, Geometry area, double dx = 0, double dy = 1)
@@ -201,6 +319,10 @@ public static partial class OpenSpaceLayout
                 plan.Props[plan.Props.Count - 1].Use = Mathf.Max(draw / chance, 1e-4f);
         }
 
+        if (doorWidth > 0)
+            for (int i = -2; i <= 2; i++)
+                plan.Lights.Add((RoadLightBatch.Kind.SiteLamp, f.World(i * doorWidth / 5, 4.5), 4.46f));
+
         // 中央横断部を挟み、バス停とタクシーの列を分ける。乗り場の前は横断歩道まで一直線に通す。
         for (int i = 0; 21 + 17*i < reach; i++)
         {
@@ -236,6 +358,8 @@ public static partial class OpenSpaceLayout
         // 植栽帯を歩道で分け、縁石を回り込む部分と動線は空ける。
         if (garden.IsEmpty) return;
         var beds = garden.Buffer(-.45, LotRound());
+        foreach (int side in new[] { -1, 1 })
+            Put("site_light", 3.45 * side, roadside + 2, beds);
         double wings = Math.Min(120, half);
         for (double x = reach + 5; x < wings; x += 8)
             foreach (int sign in new[] { -1, 1 })

@@ -171,9 +171,13 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         if ((buildingShape != Constants.SHAPE_FULL || floors == 1)
             && BuildingMeshBuilder.TryGetEntranceBounds(prefix, partSuffix, out Bounds entranceBounds))
             entrance = entranceBounds;
-        var layout = ExteriorStairBuilder.Create(footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
-        if (prefix == "a1101" && layout?.Entrance != null)
-            OpenSpaceLayout.ReserveAirportDrive(footprint, layout);
+        bool airport = prefix == OpenSpaceLayout.AirportPrefix;
+        var bounds = airport ? OpenSpaceLayout.AirportFootprint(footprint) : footprint;
+        var layout = ExteriorStairBuilder.Create(bounds, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
+        // 玄関も搭乗橋も入らない変形地でも、建物の両脇は作業通路として空ける。
+        if (layout == null && bounds != footprint) return new ExteriorStairBuilder.Layout { Body = bounds };
+        if (airport && layout?.Entrance != null)
+            OpenSpaceLayout.ReserveAirportDrive(bounds, layout);
         return layout;
     }
 

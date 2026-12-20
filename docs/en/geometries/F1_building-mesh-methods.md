@@ -51,6 +51,10 @@ After fitting the front entrance and the passenger boarding bridges on the third
 
 The apron behind the building uses the concrete material from `floor`, with white service roads, red equipment restraint lines and yellow aircraft guidance lines. Aircraft stands align with the boarding bridges when present, with further stands at 36 m intervals where the frontage allows. Driveways and guidance lines are clipped to the site boundary and play no part in routing in the simulation.
 
+On quadrilateral footprints, the side walls also move inward to leave service passages where the frontage allows. At normal and close range, a security fence follows the apron boundary with openings for taxiways. Equipment sheds and marked bays for cargo dollies occupy spare space along the sides or rear.
+
+At night, green inset lights follow the guidance lines. Blue lights mark the edges of taxiways and aircraft stands, and amber lights mark stopping positions. These lights, the floodlights, the drop-off lighting and the signs depend on the building’s power supply. The terminal’s utilization determines how many windows light up.
+
 #### Other buildings
 
 The whole site is paved. A planted strip with a curb runs around its edge and opens for driveways on the road-facing edge. Parking stalls are drawn in front of the walk along the building's front, in facing rows on open ground, and along the site's edges, each with a drive aisle left clear behind it. On a shallow site, a driveway and the road beyond it serve as the aisle. The items in front of the shop `site_clutter1`… stand on the front walk near the entrance, and the planted strip holds the sign `site_sign`, lights `site_light`, shrubs `site_shrub1`…, and trees `site_tree1`….

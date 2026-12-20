@@ -62,6 +62,7 @@ public static partial class OpenSpaceLayout
         public readonly List<Surface> Surfaces = new List<Surface>();
         public readonly List<Prop> Props = new List<Prop>();
         public readonly List<Span> Spans = new List<Span>();
+        internal List<(RoadLightBatch.Kind kind, Vector2 position, float height)> Lights;
         public readonly List<Vector2[]> ParkingBays = new List<Vector2[]>();
         public readonly List<Vector2> AccessCells = new List<Vector2>();
         public readonly List<BuildingRoadOpening> Openings = new List<BuildingRoadOpening>();

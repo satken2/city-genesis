@@ -10,7 +10,7 @@ public static partial class OpenSpaceLayout
     // 同じ商業用途でもロードサイド店は看板・照明を持つ専用の駐車場を使う。
     public static EntranceSite EntranceKind(int? type, int variant) => type switch
     {
-        _ when variant == 1101 => EntranceSite.Airport,
+        _ when variant == AirportTerminal => EntranceSite.Airport,
         Constants.BUILDING_APARTMENT => EntranceSite.Apartment,
         Constants.BUILDING_OFFICE => EntranceSite.Office,
         Constants.BUILDING_RETAIL => variant switch
