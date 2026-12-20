@@ -45,6 +45,12 @@ Shopping malls favor parking in front. The depth of the yard determines how many
 
 Business hotels have a driveway under the entrance canopy that meets the street on either side of the walkway. The walkway remains even if the driveway cannot fit.
 
+#### Airport terminals
+
+After fitting the front entrance and the passenger boarding bridges on the third edge at the rear, the front wall can move back up to another 16 m, leaving at least 20 m of building depth. This extra setback applies only to rendering. A walkway and crosswalk lead from the center of the entrance to the road. Covered bus stops and a taxi stand flank the crossing along the drop-off drive. Planting stays clear of the driveway and walks.
+
+The apron behind the building uses the concrete material from `floor`, with white service roads, red equipment restraint lines and yellow aircraft guidance lines. Aircraft stands align with the boarding bridges when present, with further stands at 36 m intervals where the frontage allows. Driveways and guidance lines are clipped to the site boundary and play no part in routing in the simulation.
+
 #### Other buildings
 
 The whole site is paved. A planted strip with a curb runs around its edge and opens for driveways on the road-facing edge. Parking stalls are drawn in front of the walk along the building's front, in facing rows on open ground, and along the site's edges, each with a drive aisle left clear behind it. On a shallow site, a driveway and the road beyond it serve as the aisle. The items in front of the shop `site_clutter1`… stand on the front walk near the entrance, and the planted strip holds the sign `site_sign`, lights `site_light`, shrubs `site_shrub1`…, and trees `site_tree1`….

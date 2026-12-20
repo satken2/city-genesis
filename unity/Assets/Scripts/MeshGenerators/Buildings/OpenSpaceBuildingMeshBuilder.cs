@@ -17,6 +17,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     static readonly string[] CampusSeries={"site_tree","site_shrub","site_flower"};
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
+    static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_grass","site_curb","site_marking","site_yellow","site_red",
+        "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter","site_hedge"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
     // 同じ建物の通常表示と近景は、計算中の配置も共有する。参照順の更新はメインスレッドに限る。
     const int SizedPlanCacheSize = 1024;
@@ -135,7 +137,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             {
                 modules.parts = new Dictionary<string, GameObject>();
                 modules.paths = entranceLot
-                    ? CollectFrom(prefix, data.visual_variant, modules.parts, false, EntranceLotParts, EntranceLotSeries)
+                    ? CollectFrom(prefix, data.visual_variant, modules.parts, false,
+                        kind == OpenSpaceLayout.EntranceSite.Airport ? AirportParts : EntranceLotParts, EntranceLotSeries)
                     : CollectParts(prefix, data.visual_variant, true, modules.parts);
             }
             lotParts.Add(key, modules);

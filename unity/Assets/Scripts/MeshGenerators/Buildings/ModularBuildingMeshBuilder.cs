@@ -109,7 +109,10 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         if ((buildingShape != Constants.SHAPE_FULL || floors == 1)
             && BuildingMeshBuilder.TryGetEntranceBounds(prefix, partSuffix, out Bounds entranceBounds))
             entrance = entranceBounds;
-        return ExteriorStairBuilder.Create(footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
+        var layout = ExteriorStairBuilder.Create(footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
+        if (prefix == "a1101" && layout?.Entrance != null)
+            OpenSpaceLayout.ReserveAirportDrive(footprint, layout);
+        return layout;
     }
 
     /// <summary>

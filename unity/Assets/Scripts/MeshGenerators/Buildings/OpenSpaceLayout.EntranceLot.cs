@@ -5,11 +5,12 @@ using UnityEngine;
 
 public static partial class OpenSpaceLayout
 {
-    public enum EntranceSite { None, Apartment, Office, Shopfront, Mall, Hotel }
+    public enum EntranceSite { None, Apartment, Office, Shopfront, Mall, Hotel, Airport }
 
     // 同じ商業用途でもロードサイド店は看板・照明を持つ専用の駐車場を使う。
     public static EntranceSite EntranceKind(int? type, int variant) => type switch
     {
+        _ when variant == 1101 => EntranceSite.Airport,
         Constants.BUILDING_APARTMENT => EntranceSite.Apartment,
         Constants.BUILDING_OFFICE => EntranceSite.Office,
         Constants.BUILDING_RETAIL => variant switch
@@ -30,6 +31,8 @@ public static partial class OpenSpaceLayout
         var plan = new Plan { Polygon = lot };
         if (lot == null || lot.Length < 3 || footprint == null || footprint.Length < 3 || sizes == null) return plan;
         uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2) * 1000000f);
+        if (kind == EntranceSite.Airport)
+            return Airport(plan, footprint, facade ?? footprint, doorWidth, seed, sizes);
         Frame f = FacilityFrame(plan, seed);
         Geometry site = LocalSite(plan, f), body = LocalSite(new Plan { Polygon = footprint }, f);
         if (site == null || body == null) return plan;
