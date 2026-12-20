@@ -3,7 +3,7 @@
     "startButton": "Rozpocznij",
     "controls": {
       "title": "Podstawy obsługi",
-      "description": "Dowiesz się, do jakiego miasta dążysz jako burmistrz, i poznasz styl gry, w którym najpierw planujesz, a dopiero potem przesuwasz czas do przodu. Gdy sprawdzisz, jak sterować kamerą, spróbujesz w praktyce przedłużyć drogę, stworzyć nowe osiedle mieszkaniowe i zapewnić mu mieszkania, prąd oraz wodę.",
+      "description": "Poznasz cele burmistrza i zasady planowania przed uruchomieniem upływu czasu. Po opanowaniu kamery przedłużysz drogę, utworzysz nową dzielnicę mieszkaniową, zapewnisz mieszkania, prąd i wodę oraz przyłączysz podmiejskie osiedle.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
         "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest tworzenie warunków, które sprzyjają życiu mieszkańców i działalności firm. Naciśnij „Dalej”, aby kontynuować.",
@@ -125,8 +125,17 @@
         "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do pompy wód podziemnych zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
       "step28": {
+        "title": "Podłącz drogę do przedmieścia",
+        "description": "Woda dotarła do przepompowni, więc podstawowe media są gotowe. Na koniec przyłączmy do miasta pobliskie „Suburban Residential Area”. Zanim przyłączysz nieprzyłączone przedmieście, musisz podłączyć drogę do wjazdu na jego obrzeżu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon i przedłuż drogę z zachodniego końca wcześniej dobudowanej ulicy do wjazdu na zachodnie przedmieście. Ponieważ to samouczek, zatwierdzenie drogi i naciśnięcie „Dalej” pominie czas budowy."
+      },
+      "step29": {
+        "title": "Przyłącz podmiejskie osiedle",
+        "description": "Droga jest już gotowa, więc możesz przyłączyć zachodnie przedmieście. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
+        "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
+      },
+      "step30": {
         "title": "Podstawy budowy miasta opanowane",
-        "description": "Woda dotarła do przepompowni, więc okoliczne domy mogą już korzystać z wodociągu. Wytyczenie dróg, przygotowanie działek, ustalenie zasad dla dzielnic, budowa mieszkań i doprowadzenie prądu oraz wody – tak wygląda podstawowy przebieg budowy miasta. Naciśnij „Dalej”, aby ukończyć samouczek „Podstawy obsługi”."
+        "description": "Podmiejskie osiedle zostało przyłączone do miasta. Na północy znajduje się kolejne przedmieście o innym profilu mieszkańców — podczas dalszej gry spróbuj doprowadzić do niego drogę i również je przyłączyć. Budowa dróg, przygotowanie działek, ustalenie zasad dzielnicy, budowa mieszkań, doprowadzenie prądu i wody oraz przyłączanie przedmieść to podstawowy rytm rozwoju miasta. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }
     },
     "hudGuideSkip": "Pomiń samouczek",

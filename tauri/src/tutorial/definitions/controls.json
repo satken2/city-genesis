@@ -2308,12 +2308,494 @@
       }
     },
     {
-      "id": "controls.summary",
+      "id": "controls.suburb_road",
       "legacyStep": 28,
       "phases": [
         {
-          "id": "perform",
+          "id": "open",
           "textKey": "tutorial.controls.step28.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road"
+            ],
+            "highlight": [
+              "hud.road"
+            ]
+          },
+          "world": {
+            "mode": "blocked",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "window",
+            "window": "path_build"
+          }
+        },
+        {
+          "id": "variant",
+          "textKey": "tutorial.guide.selectRoad",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road",
+              "path.type",
+              "path.variant"
+            ],
+            "highlight": [
+              "path.type",
+              "path.variant"
+            ]
+          },
+          "world": {
+            "mode": "blocked",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "pathVariant",
+            "value": {
+              "$constant": "TUTORIAL_STREET"
+            }
+          }
+        },
+        {
+          "id": "start",
+          "textKey": "tutorial.guide.placeStart",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road",
+              "path.cancel"
+            ],
+            "highlight": []
+          },
+          "world": {
+            "mode": "path",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "pathPoints",
+            "count": 1
+          }
+        },
+        {
+          "id": "end",
+          "textKey": "tutorial.guide.placeEnd",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road",
+              "path.cancel"
+            ],
+            "highlight": []
+          },
+          "world": {
+            "mode": "path",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "pathPoints",
+            "count": 2
+          }
+        },
+        {
+          "id": "finalize",
+          "textKey": "tutorial.guide.finalizeRoad",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road",
+              "path.cancel"
+            ],
+            "highlight": []
+          },
+          "world": {
+            "mode": "path",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "pathPoints",
+            "count": 2,
+            "phase": "editing"
+          }
+        },
+        {
+          "id": "confirm",
+          "textKey": "tutorial.guide.confirmRoad",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.road",
+              "path.cancel",
+              "path.confirm"
+            ],
+            "highlight": [
+              "path.confirm"
+            ]
+          },
+          "world": {
+            "mode": "path",
+            "markers": [
+              [
+                -40,
+                0,
+                -180
+              ],
+              [
+                -100,
+                0,
+                -180
+              ]
+            ],
+            "path": {
+              "points": [
+                [
+                  -40,
+                  0,
+                  -180
+                ],
+                [
+                  -100,
+                  0,
+                  -180
+                ]
+              ],
+              "radius": 12,
+              "variant": {
+                "$constant": "TUTORIAL_STREET"
+              },
+              "bind": "controls.suburb_road"
+            },
+            "camera": {
+              "target": [
+                -110,
+                0,
+                -180
+              ],
+              "distance": 210,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.suburb_road",
+            "equals": true
+          }
+        ]
+      },
+      "afterCheck": [
+        {
+          "type": "scenarioAction",
+          "scenario": "controls",
+          "action": "commission_suburb_road"
+        },
+        {
+          "type": "reload"
+        }
+      ]
+    },
+    {
+      "id": "controls.suburb_annex",
+      "legacyStep": 29,
+      "phases": [
+        {
+          "id": "open",
+          "textKey": "tutorial.controls.step29.description",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                -169.4,
+                0,
+                -178.1
+              ]
+            ],
+            "camera": {
+              "target": [
+                -169.4,
+                0,
+                -178.1
+              ],
+              "distance": 200,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "window",
+            "window": "suburb_detail",
+            "target": "lesson.suburb_west"
+          }
+        },
+        {
+          "id": "annex",
+          "textKey": "tutorial.controls.step29.annex",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "suburb.annex"
+            ],
+            "highlight": [
+              "suburb.annex"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                -169.4,
+                0,
+                -178.1
+              ]
+            ],
+            "camera": {
+              "target": [
+                -169.4,
+                0,
+                -178.1
+              ],
+              "distance": 200,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.suburb_annexed",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "controls.summary",
+      "legacyStep": 30,
+      "phases": [
+        {
+          "id": "perform",
+          "textKey": "tutorial.controls.step30.description",
           "ui": {
             "policy": "highlight",
             "allow": [],

@@ -41,7 +41,7 @@ Shader "Custom/PathTriplanarLit"
         SAMPLER(sampler_BumpMap);
 
         float _NightLightLevel;
-        Texture2D<float4> _BuildingWindowRates;
+        Texture2D<float2> _BuildingWindowRates;
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;

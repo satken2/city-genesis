@@ -3,7 +3,7 @@
     "startButton": "Starten",
     "controls": {
       "title": "Grundlagen der Bedienung",
-      "description": "Lernen Sie, welche Stadt Sie als Bürgermeister anstreben und wie das Spiel abläuft: erst planen, dann die Zeit voranschreiten lassen. Wenn Sie die Kamerasteuerung kennengelernt haben, verlängern Sie eine Straße, legen ein neues Wohngebiet an und versorgen es mit Wohnraum, Strom und Wasser.",
+      "description": "Lernen Sie Ihre Ziele als Bürgermeister und das Planen vor dem Fortschreiten der Zeit kennen. Nachdem Sie die Kamerasteuerung ausprobiert haben, verlängern Sie eine Straße für ein neues Wohngebiet, richten Wohnungen, Strom und Wasser ein und gemeinden ein Vorort-Wohngebiet ein.",
       "step1": {
         "title": "Als Bürgermeister mit dem Städtebau beginnen",
         "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung.",
@@ -125,8 +125,17 @@
         "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Grundwasserpumpe Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
       "step28": {
+        "title": "Straße zum Vorort verbinden",
+        "description": "Das Wasser hat die Wasserpumpstation erreicht und die Grundversorgung steht. Zum Abschluss gemeinden wir ein nahegelegenes „Vorort-Wohngebiet“ ein. Bevor ein noch nicht eingemeindeter Vorort angeschlossen werden kann, muss eine Straße mit einem Eingang an seinem äußeren Rand verbunden werden. Öffnen Sie „Straßen, Bahnen und Infrastruktur“ in der Symbolleiste und ziehen Sie eine Straße vom westlichen Ende Ihrer verlängerten Straße zum Eingang des westlichen Vororts. Da dies ein Tutorial ist, wird die Bauzeit nach dem Bestätigen mit „Weiter“ übersprungen."
+      },
+      "step29": {
+        "title": "Vorort-Wohngebiet eingemeinden",
+        "description": "Die Straße ist fertiggestellt, sodass der westliche Vorort nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
+        "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
+      },
+      "step30": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
-        "description": "Das Wasser hat das Wasserpumpwerk erreicht, also können nun auch die umliegenden Haushalte Leitungswasser nutzen. Straßen anlegen, Grundstücke vorbereiten, Leitlinien für Stadtbezirke festlegen, Wohnraum bauen sowie Strom und Wasser liefern: Das ist der grundlegende Ablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial „Grundlagen der Bedienung“ abzuschließen."
+        "description": "Sie haben das Vorort-Wohngebiet erfolgreich eingemeindet. Im Norden der Karte liegt ein weiterer Vorort mit anderem Bewohnerprofil, den Sie im weiteren Verlauf ebenfalls per Straße anschließen und eingemeinden können. Straßen anlegen, Grundstücke vorbereiten, Bezirksvorgaben festlegen, Wohnraum sowie Strom und Wasser sichern und Vororte einbinden – das ist der Grundablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }
     },
     "hudGuideSkip": "Tutorial überspringen",

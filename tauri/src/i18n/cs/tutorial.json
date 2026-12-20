@@ -3,7 +3,7 @@
     "startButton": "Začít",
     "controls": {
       "title": "Základní ovládání",
-      "description": "Seznámíte se s tím, o co jako starosta usilujete a jak se hraje: nejdřív plánujete, potom necháte plynout čas. Projdete si, jak se ovládá kamera. Pak sami prodloužíte silnici, založíte novou obytnou čtvrť a zajistíte v ní bydlení, elektřinu a vodu.",
+      "description": "Seznámíte se s cíli starosty i se způsobem hraní, kdy nejprve plánujete a teprve pak posouváte čas. Po vyzkoušení ovládání kamery prodloužíte silnici, založíte novou obytnou čtvrť, zajistíte bydlení, elektřinu a vodu a připojíte příměstskou obytnou oblast.",
       "step1": {
         "title": "Začněte budovat město jako starosta",
         "role": "V City Genesis vedete město jako jeho starosta. Plánujete stavbu silnic a zařízení, rozhodujete o využití pozemků, o daních a o rozpočtu na veřejné služby. Vaším úkolem je vytvářet podmínky, ve kterých se obyvatelům i firmám dobře žije a daří. Ve čtení pokračujte tlačítkem „Další“.",
@@ -125,8 +125,17 @@
         "description": "Posuňte čas tlačítkem „Spustit“, klikněte na vodárenskou čerpací stanici, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u čerpadla podzemní vody sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
       "step28": {
+        "title": "Připojte silnici k předměstí",
+        "description": "Voda dorazila do vodárny a základní inženýrské sítě jsou připravené. Nakonec zkusme k městu připojit blízkou „Suburban Residential Area“. Než lze nepřipojené předměstí začlenit, musíte přivést silnici ke vstupu na jeho okraji. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“ a protáhněte silnici ze západního konce dříve prodloužené ulice ke vstupu západního předměstí. Protože jde o výuku, potvrzení a stisknutí „Další“ přeskočí dobu výstavby."
+      },
+      "step29": {
+        "title": "Připojte příměstskou obytnou oblast",
+        "description": "Silnice je zprovozněná a západní předměstí už lze připojit. Příměstské obytné oblasti se po napojení na silnici začleňují do města pomocí bodů připojení. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
+        "annex": "V panelu podrobností si můžete prohlédnout zaměření dovedností obyvatel, očekávaný počet obyvatel, odhadovanou spotřebu elektřiny a vody i potřebné body. Všechny podmínky jsou splněny, proto stiskněte „Annex Suburb“ a po dokončení připojení stiskněte „Další“."
+      },
+      "step30": {
         "title": "Základy budování města jsou hotové",
-        "description": "Voda dorazila do vodárenské čerpací stanice, takže ji teď mohou používat i okolní domácnosti. Postavit silnice, připravit parcely, určit zaměření čtvrtí, postavit bydlení a zavést elektřinu a vodu – to je základní postup při budování města. Stiskněte „Další“ a dokončete tutoriál Základní ovládání."
+        "description": "Příměstská obytná oblast byla připojena k městu. Na severu mapy leží ještě jedno předměstí s jiným profilem obyvatel, takže ho můžete při dalším rozvoji také napojit silnicí a připojit. Vést silnice, připravit parcely, určit zaměření čtvrti, postavit domy, zajistit elektřinu s vodou a připojovat předměstí – to je základní postup budování města. Stiskněte „Další“ a dokončete výuku základního ovládání."
       }
     },
     "hudGuideSkip": "Přeskočit tutoriál",

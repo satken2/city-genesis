@@ -3,7 +3,7 @@
     "startButton": "Börja",
     "controls": {
       "title": "Grunderna",
-      "description": "Lär dig vad du som borgmästare strävar efter och hur spelet går till: först planerar du, sedan låter du tiden gå. När du har sett hur kameran styrs, får du på riktigt förlänga en väg, anlägga ett nytt bostadsområde och förse det med bostäder, el och vatten.",
+      "description": "Lär dig dina mål som borgmästare och hur du planerar innan tiden går vidare. Efter att ha provat kameran förlänger du en väg för att skapa ett nytt bostadsområde, ordnar bostäder, el och vatten och införlivar ett förortsbostadsområde.",
       "step1": {
         "title": "Bygg en stad som borgmästare",
         "role": "I City Genesis låter du en stad växa som dess borgmästare. Du planerar vägar och anläggningar och bestämmer hur marken ska användas, vilka skatter som gäller och hur mycket pengar den offentliga servicen får. Ditt jobb är att skapa förutsättningar för invånarnas liv och företagens verksamhet. Tryck på ”Nästa” för att läsa vidare.",
@@ -125,8 +125,17 @@
         "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattenpumpstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högtrycksvatten inte är 0. Det kan ta några månader innan grundvattenpumpen får personal och vattnet når fram."
       },
       "step28": {
+        "title": "Anslut en väg till förorten",
+        "description": "Vattnet har nått pumpstationen så den grundläggande försörjningen är på plats. Till sist ska vi införliva ett närliggande ”Suburban Residential Area” i staden. Innan en oinförlivad förort kan tas med måste du ansluta en väg till en infart längs dess ytterkant. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och dra en väg från västra änden av gatan du förlängde till infarten till den västra förorten. Eftersom det här är en handledning hoppar bekräftelsen och ”Nästa” över byggtiden."
+      },
+      "step29": {
+        "title": "Införliva förortsbostadsområdet",
+        "description": "Vägen är nu öppen och du kan införliva den västra förorten. Förortsbostadsområden tas in i staden med införlivningspoäng när de är anslutna med väg. Klicka på hänglåsikonen ovanför den röda markören för att öppna detaljpanelen.",
+        "annex": "I detaljpanelen kan du se invånarnas kompetensprofil, uppskattad befolkning, förväntat el- och vattenbehov samt poängkostnaden. Alla villkor är uppfyllda, så tryck på ”Annex Suburb” för att ta in området i staden och tryck sedan på ”Nästa”."
+      },
+      "step30": {
         "title": "Grunderna är på plats",
-        "description": "Vattnet har nått vattenpumpstationen, så hemmen runt omkring kan nu använda kranvatten. Dra vägar, förbered tomter, bestäm stadsdelens inriktning, bygg bostäder och se till att el och vatten når fram – så ser grunderna i stadsbyggandet ut. Tryck på ”Nästa” för att avsluta handledningen om grunderna."
+        "description": "Du har införlivat förortsbostadsområdet i din stad. Norrut finns ytterligare en förort med en annan invånarprofil, så prova gärna att dra dit en väg och införliva den när du bygger vidare. Dra vägar, skapa tomter, ställ in stadsdelsregler, bygg bostäder, ordna el och vatten och införliva förorter – det är grundflödet i stadsbyggande. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
       }
     },
     "hudGuideSkip": "Hoppa över handledningen",

@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controlos básicos",
-      "description": "Conheça os objetivos do presidente da câmara e a forma de jogar: primeiro planear, depois avançar no tempo. Depois de ver como se move a câmara, vai prolongar uma estrada para criar um novo bairro residencial e dotá-lo de habitação, eletricidade e água.",
+      "description": "Aprenda os seus objetivos como presidente da câmara e como planear antes de avançar o tempo. Depois de experimentar a câmara, prolongará uma estrada para criar um novo bairro residencial, garantirá habitação, eletricidade e água e anexará uma área residencial suburbana.",
       "step1": {
         "title": "Comece a construir a cidade como presidente da câmara",
         "role": "Em City Genesis, faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos, decide como se usa o solo e define os impostos e o orçamento dos serviços públicos. A sua missão é criar as condições para a vida dos moradores e a atividade das empresas. Clique em «Seguinte» para continuar.",
@@ -125,8 +125,17 @@
         "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a bomba de água subterrânea reunir trabalhadores e a água chegar."
       },
       "step28": {
+        "title": "Ligue uma estrada ao subúrbio",
+        "description": "A água chegou à estação elevatória e as infraestruturas básicas estão prontas. Por fim, vamos anexar à cidade uma «Área residencial suburbana» próxima. Antes de poder anexar um subúrbio por anexar, tem de ligar uma estrada a uma entrada no seu perímetro exterior. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e prolongue uma estrada desde a extremidade oeste da rua que prolongou até à entrada do subúrbio a oeste. Por se tratar de um tutorial, confirmar a estrada e clicar em «Seguinte» salta o tempo de construção."
+      },
+      "step29": {
+        "title": "Anexe a área residencial suburbana",
+        "description": "A estrada já está concluída e pode agora anexar o subúrbio oeste. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
+        "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
+      },
+      "step30": {
         "title": "As bases da cidade estão lançadas",
-        "description": "A água chegou à estação elevatória, por isso as casas em redor já podem usar a água da rede. Traçar estradas, preparar lotes, definir a orientação dos bairros, construir habitação e levar eletricidade e água: este é o processo básico da construção de uma cidade. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
+        "description": "Anexou a área residencial suburbana à sua cidade. A norte existe outro subúrbio com um perfil de residentes diferente; experimente ligá-lo por estrada e anexá-lo à medida que continua a construir. Traçar estradas, preparar parcelas, definir as regras do distrito, construir habitação, levar eletricidade e água e anexar subúrbios: este é o ciclo básico da construção urbana. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }
     },
     "hudGuideSkip": "Saltar tutorial",

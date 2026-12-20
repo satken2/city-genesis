@@ -3,7 +3,7 @@
     "startButton": "Aloita",
     "controls": {
       "title": "Perusohjaus",
-      "description": "Opi, millaista kaupunkia pormestarina rakennat ja miten peliä pelataan: ensin suunnitellaan, sitten aika etenee. Tutustu kameran ohjaukseen. Sen jälkeen jatkat tietä, luot uuden asuinalueen ja hankit sille asunnot, sähkön ja veden.",
+      "description": "Opit pormestarin tavoitteet ja sen, miten suunnittelu tehdään ennen ajan etenemistä. Kameran hallinnan jälkeen jatkat tietä uudeksi asuinalueeksi, järjestät kodit, sähkön ja veden sekä liität kaupunkiin esikaupunkiasuinalueen.",
       "step1": {
         "title": "Aloita kaupunkirakentaminen pormestarina",
         "role": "City Genesisissä kasvatat kaupunkia sen pormestarina. Suunnittelet teiden ja laitosten rakentamisen ja päätät maankäytöstä, veroista sekä julkisten palvelujen budjeteista. Pormestarin tehtävä on luoda edellytykset asukkaiden elämälle ja yritysten toiminnalle. Jatka painamalla ”Seuraava”.",
@@ -125,8 +125,17 @@
         "description": "Anna ajan edetä ”Aloita”-painikkeella, napsauta vesipumppaamoa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu runkovesi ei ole 0. Ennen kuin pohjavesipumppu saa työntekijät ja vesi tulee perille, voi kulua useita kuukausia."
       },
       "step28": {
+        "title": "Yhdistä tie esikaupunkialueeseen",
+        "description": "Vesi on saapunut vesipumppaamolle ja peruspalvelut ovat kunnossa. Lopuksi liitetään kaupunkiin läheinen ”Suburban Residential Area”. Liittämättömän esikaupunkialueen liittäminen edellyttää ensin tien yhdistämistä sen ulkoreunan sisäänkäyntiin. Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja jatka tietä aiemmin rakentamasi kadun länsipäästä läntisen esikaupunkialueen sisäänkäyntiin. Koska tämä on opetusohjelma, vahvistaminen ja ”Seuraava”-painike ohittavat rakennusajan."
+      },
+      "step29": {
+        "title": "Liitä esikaupunkiasuinalue",
+        "description": "Tie on nyt valmis ja voit liittää läntisen esikaupunkialueen. Esikaupunkiasuinalueet liitetään kaupunkiin liittämispisteillä, kun tieyhteys on valmis. Avaa tietopaneeli napsauttamalla punaisen merkin yläpuolella olevaa lukkokuvaketta.",
+        "annex": "Tietopaneelissa näet asukkaiden taitoprofiilin, arvioidun väkiluvun, arvioidun sähkön ja veden tarpeen sekä tarvittavat pisteet. Kaikki ehdot täyttyvät, joten paina ”Annex Suburb” liittääksesi alueen kaupunkiin ja paina sitten ”Seuraava”."
+      },
+      "step30": {
         "title": "Kaupunkirakentamisen perusteet hallussa",
-        "description": "Vesi on tullut vesipumppaamolle, joten ympäröivissä kodeissa voi nyt käyttää vesijohtovettä. Rakenna tie, valmistele tontit, linjaa kaupunginosa, rakenna asunnot ja tuo sähkö ja vesi. Tämä on kaupunkirakentamisen perusrunko. Suorita perusohjauksen opetusohjelma loppuun painamalla ”Seuraava”."
+        "description": "Olet liittänyt esikaupunkiasuinalueen kaupunkiisi. Kartan pohjoisosassa on toinen esikaupunkialue erilaisella asukasprofiililla — kokeile yhdistää sinne tie ja liittää se jatkaessasi rakentamista. Rakenna teitä, luo tontteja, määritä kaupunginosan säännöt, rakenna asuntoja, tuo sähkö ja vesi ja liitä esikaupunkialueita. Tämä on kaupunkirakentamisen peruskulku. Viimeistele perusohjauksen opetusohjelma painamalla ”Seuraava”."
       }
     },
     "hudGuideSkip": "Ohita opetusohjelma",

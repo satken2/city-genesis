@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Conheça seus objetivos como prefeito e o jeito de jogar: planejar primeiro e só depois avançar o tempo. Depois de conferir como mover a câmera, você vai prolongar uma via para criar uma nova área residencial e levá-la até ter moradias, eletricidade e água.",
+      "description": "Aprenda seus objetivos como prefeito e como planejar antes de avançar o tempo. Depois de testar a câmera, você prolongará uma via para criar uma nova área residencial, fornecerá moradias, eletricidade e água e anexará uma área residencial suburbana.",
       "step1": {
         "title": "Comece a construir sua cidade como prefeito",
         "role": "City Genesis é um jogo em que você desenvolve uma cidade como prefeito. Você planeja a construção de vias e instalações e decide o uso do solo, os impostos e o orçamento dos serviços públicos. O trabalho do prefeito é criar as condições que sustentam a vida dos moradores e as atividades das empresas. Clique em “Próximo” para continuar lendo.",
@@ -125,8 +125,17 @@
         "description": "Avance o tempo com “Iniciar”, clique na estação de bombeamento de água para abrir os detalhes e, na aba “Oferta, demanda e comércio”, confirme que a quantidade recebida de água de alta pressão não é 0. Pode levar alguns meses até que a estação de água subterrânea reúna trabalhadores e a água chegue."
       },
       "step28": {
+        "title": "Conecte uma via ao subúrbio",
+        "description": "A água chegou à estação de bombeamento e a infraestrutura básica está pronta. Por fim, vamos anexar uma “Área residencial suburbana” próxima à cidade. Antes de anexar um subúrbio ainda não anexado, você precisa conectar uma via a uma entrada em sua borda externa. Abra “Vias, ferrovias e infraestrutura” no painel de ícones e prolongue uma via da extremidade oeste da rua que você estendeu até a entrada do subúrbio a oeste. Como este é um tutorial, confirmar a via e clicar em “Próximo” pula o prazo de obra."
+      },
+      "step29": {
+        "title": "Anexe a área residencial suburbana",
+        "description": "A via já está liberada e você pode anexar o subúrbio oeste. As áreas residenciais suburbanas são incorporadas à cidade com pontos de anexação depois de conectadas por via. Clique no ícone de cadeado acima do marcador vermelho para abrir o painel de detalhes.",
+        "annex": "No painel de detalhes, você pode conferir o perfil de habilidades dos moradores, a população prevista, a demanda estimada de eletricidade e água e os pontos necessários. Tudo está pronto: clique em “Anexar subúrbio” para trazê-lo à cidade e depois clique em “Próximo”."
+      },
+      "step30": {
         "title": "O básico da construção da cidade está pronto",
-        "description": "A água chegou à estação de bombeamento, então as casas ao redor também poderão usar água encanada. Traçar vias, preparar lotes, definir as diretrizes do bairro, construir moradias e levar eletricidade e água: esse é o fluxo básico da construção de uma cidade. Clique em “Próximo” para concluir o tutorial de controles básicos."
+        "description": "Você anexou a área residencial suburbana à sua cidade. Ao norte do mapa há outro subúrbio com um perfil diferente de moradores; tente conectar uma via e anexá-lo ao continuar construindo. Traçar vias, preparar lotes, definir regras do distrito, construir moradias, levar luz e água e anexar subúrbios: esse é o fluxo básico de construir uma cidade. Clique em “Próximo” para concluir o tutorial de controles básicos."
       }
     },
     "hudGuideSkip": "Pular tutorial",

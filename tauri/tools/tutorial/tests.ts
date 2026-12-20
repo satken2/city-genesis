@@ -301,8 +301,29 @@ menuOnly();
   const trayStep11 = installUiGuide(step11.phases[0].ui, "display-tray");
   check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "step 11 highlights and unlocks only the district tray button");
   trayStep11();
-  const step28 = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([step28.phases[0].world.markers, step28.phases[0].world.camera], [undefined, undefined], "step 28 summary shows no marker and does not move the camera");
+  const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera], [30, undefined, undefined], "summary step shows no marker and does not move the camera");
+  // 郊外住宅地への接続・編入ステップ: 道路接続は西端から出入口までを誘導し、編入段階は対象ブロックの詳細で編入ボタンだけを許可・強調する。
+  const suburbRoad = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_road")!;
+  const suburbRoadPhase = suburbRoad.phases.find(p => p.id === "start")!;
+  const suburbRoadState: Snapshot = { ...state, stepId: suburbRoad.id, phaseId: "start", ui: suburbRoadPhase.ui, world: { ...suburbRoadPhase.world, path: { ...suburbRoadPhase.world.path!, variant: 221 } } };
+  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-40, 0, -180], end_point: [-100, 0, -180] }] }, suburbRoadState), true, "suburb road accepts the guided west-end to entrance segment");
+  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-40, 0, -180], end_point: [-120, 0, -180] }] }, suburbRoadState), false, "suburb road rejects endpoints outside the entrance");
+  const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
+  const suburbEnv = fake();
+  suburbEnv.bindings["lesson.suburb_west"] = { kind: "agents", id: 14 };
+  check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "open", "suburb annexation waits for suburb_detail first");
+  suburbEnv.facts.windows.suburb = { visible: true, window: "suburb_detail", entity: 15 };
+  check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "open", "another suburb block does not open the annex phase");
+  suburbEnv.facts.windows.suburb.entity = 14;
+  check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "annex", "target suburb detail advances to the annex button");
+  document.body.innerHTML = '<div class="suburb-detail"><input id="rename"><button data-guide="suburb.annex">Annex</button></div>';
+  const releaseSuburb = installUiGuide(suburbAnnex.phases[1].ui, "suburb_detail");
+  check([(document.getElementById("rename") as HTMLElement).inert, document.querySelector<HTMLElement>("[data-guide='suburb.annex']")!.inert, document.querySelector<HTMLElement>("[data-guide='suburb.annex']")!.hasAttribute("data-tutorial-highlight")], [true, false, true], "suburb annex phase allows and highlights only the annex button");
+  releaseSuburb();
+  suburbEnv.facts.windows.suburb.visible = false;
+  suburbEnv.read = async () => [{ checks: { suburb_annexed: true } }];
+  check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "annex", "completed annexation stays at the last phase even if the panel closes");
 }
 {
   document.body.innerHTML = '<button data-guide="path.variant" data-guide-value="221">Street</button><button data-guide="path.variant" data-guide-value="222" disabled>Lane</button>'

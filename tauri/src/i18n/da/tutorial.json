@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grundlæggende styring",
-      "description": "Lær, hvad du som borgmester arbejder hen imod, og hvordan du planlægger, før tiden går. Når du har set, hvordan du styrer kameraet, forlænger du en vej, anlægger et nyt boligområde og sørger for boliger, el og vand.",
+      "description": "Lær dine mål som borgmester, og hvordan du planlægger, før du lader tiden gå. Når du har prøvet kameraet, forlænger du en vej for at skabe et nyt boligområde, sørger for boliger, el og vand og indlemmer et forstadsboligområde.",
       "step1": {
         "title": "Byg en by som borgmester",
         "role": "I City Genesis får du en by til at vokse som dens borgmester. Du planlægger veje og anlæg, bestemmer, hvordan jorden bruges, og fastsætter skatter og budgetter til offentlig service. Din opgave er at skabe gode rammer for indbyggernes liv og virksomhedernes aktiviteter. Tryk på »Næste« for at læse videre.",
@@ -125,8 +125,17 @@
         "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til grundvandspumpen, og vandet når frem."
       },
       "step28": {
+        "title": "Forbind en vej til forstaden",
+        "description": "Vandet er nået frem til vandpumpestationen, så den grundlæggende forsyning er på plads. Til sidst indlemmer vi et nærliggende »Suburban Residential Area« i byen. Før en ikke-indlemmet forstad kan indlemmes, skal du forbinde en vej til en indgang langs dens yderkant. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og træk en vej fra den vestlige ende af gaden, du forlængede, til indgangen ved den vestlige forstad. Da dette er en vejledning, springer bekræftelse og »Næste« anlægsperioden over."
+      },
+      "step29": {
+        "title": "Indlem forstadsboligområdet",
+        "description": "Vejen er åben, så du nu kan indlemme den vestlige forstad. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
+        "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
+      },
+      "step30": {
         "title": "Grundstenene er lagt",
-        "description": "Vandet er nået frem til vandværket, så boligerne omkring det kan nu bruge vand fra hanen. Anlæg veje, klargør parceller, giv bydelene en retning, byg boliger, og før el og vand frem – det er den grundlæggende gang i at bygge en by. Tryk på »Næste« for at afslutte tutorialen om grundlæggende styring."
+        "description": "Du har indlemmet forstadsboligområdet i din by. Mod nord ligger endnu en forstad med en anden beboerprofil, som du kan forbinde med vej og indlemme, når du bygger videre. Anlæg veje, klargør grunde, fastlæg bydelens regler, byg boliger, skaf el og vand, og indlem forstæder. Det er grundrytmen i byplanlægning. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
       }
     },
     "hudGuideSkip": "Spring tutorialen over",

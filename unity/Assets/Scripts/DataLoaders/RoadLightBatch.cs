@@ -40,7 +40,8 @@ internal sealed class RoadLightBatch : System.IDisposable
         if (kind == Kind.WorkLight)
             target.SetTexture("_DirtDetailMap", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
         target.SetVector("_Glow", glow);
-        target.SetVector("_Pool", pool);
+        // 道路の街灯だけ、路面の光の一部を近くの壁に返す。
+        target.SetVector("_Pool", new Vector4(pool.x, pool.y, pool.z, kind == Kind.Street ? .2f : 0f));
         target.SetVector("_Aim", kind == Kind.Street ? new Vector3(-.17f, 0, 0)
             : kind == Kind.WorkLight ? new Vector3(0, .52f, 1)
             : kind == Kind.Floodlight ? new Vector3(0, .48f, 0) : Vector3.zero);

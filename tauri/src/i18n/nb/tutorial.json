@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grunnleggende kontroller",
-      "description": "Lær hva du skal oppnå som ordfører, og hvordan du planlegger før du lar tiden gå. Når du har sett hvordan du styrer kameraet, forlenger du en vei, lager et nytt boligområde og sørger for boliger, strøm og vann der.",
+      "description": "Lær målene dine som borgermester og hvordan du planlegger før du fører tiden frem. Etter å ha testet kameraet forlenger du en vei til et nytt boligområde, ordner boliger, strøm og vann, og innlemmer et forstadsboligområde.",
       "step1": {
         "title": "Bygg en by som ordfører",
         "role": "I City Genesis får du en by til å vokse som ordfører. Du planlegger veier og anlegg, bestemmer hvordan arealene skal brukes, fastsetter skatter og fordeler penger til offentlige tjenester. Jobben din er å skape forhold som gir beboere og bedrifter et godt grunnlag for liv og virksomhet. Trykk på «Neste» for å lese videre.",
@@ -125,8 +125,17 @@
         "description": "Trykk på «Start» for å la tiden gå, klikk på vannpumpestasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde «Høytrykksvann» ikke er 0. Det kan ta noen måneder før det kommer arbeidere til grunnvannspumpen og vannet kommer frem."
       },
       "step28": {
+        "title": "Koble en vei til forstaden",
+        "description": "Vannet har nådd vannpumpestasjonen, så den grunnleggende infrastrukturen er på plass. Til slutt skal vi innlemme et nærliggende «Suburban Residential Area» i byen. Før en uinnlemmet forstad kan tas inn, må du koble en vei til en innkjørsel langs ytterkanten. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet og forleng en vei fra vestenden av gaten du bygget til innkjørselen til den vestlige forstaden. Siden dette er en opplæring, hoppes byggetiden over når du bekrefter veien og trykker «Neste»."
+      },
+      "step29": {
+        "title": "Innlem forstadsboligområdet",
+        "description": "Veien er nå åpen, så du kan innlemme den vestlige forstaden. Forstadsboligområder tas inn i byen ved hjelp av innlemmelsespoeng når de har veiforbindelse. Klikk på hengelåsikonet over den røde markøren for å åpne detaljpanelet.",
+        "annex": "I detaljpanelet kan du se innbyggernes ferdighetsprofil, anslått folketall, forventet behov for strøm og vann samt nødvendige poeng. Alt er klart, så trykk på «Annex Suburb» for å ta området inn i byen, og trykk deretter «Neste»."
+      },
+      "step30": {
         "title": "Grunnlaget for byen er på plass",
-        "description": "Vannet har nådd vannpumpestasjonen, så nå kan også hjemmene rundt den bruke vann fra springen. Legg veier, klargjør parseller, bestem retningen for hver bydel, bygg boliger og sørg for strøm og vann – det er grunnflyten i byggingen av en by. Trykk på «Neste» for å fullføre opplæringen i grunnleggende kontroller."
+        "description": "Du har innlemmet forstadsboligområdet i byen din. Mot nord ligger enda en forstad med en annen innbyggerprofil, så prøv å koble til en vei og innlemme den mens du bygger videre. Legg veier, opprett tomter, sett regler for bydelen, bygg boliger, skaff strøm og vann og innlem forsteder. Det er grunnflyten i byutvikling. Trykk på «Neste» for å fullføre opplæringen i grunnleggende styring."
       }
     },
     "hudGuideSkip": "Hopp over opplæringen",

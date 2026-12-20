@@ -3,7 +3,7 @@
     "startButton": "Beginnen",
     "controls": {
       "title": "Basisbediening",
-      "description": "Ontdek wat je als burgemeester wilt bereiken en hoe je eerst plant en daarna de tijd laat lopen. Na een kennismaking met de camerabediening verleng je een weg, leg je een nieuwe woonwijk aan en zorg je voor woningen, stroom en water.",
+      "description": "Leer je doelen als burgemeester en hoe je plant voordat je de tijd vooruitzet. Nadat je de camera hebt uitgeprobeerd, verleng je een weg voor een nieuwe woonwijk, regel je woningen, stroom en water en lijf je een buitenwijk in.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
         "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant wegen en voorzieningen, bepaalt hoe de grond wordt gebruikt en stelt de belastingen en het budget voor openbare diensten vast. Jouw taak is een omgeving te scheppen waarin inwoners en bedrijven kunnen leven en werken. Klik op “Volgende” om verder te lezen.",
@@ -125,8 +125,17 @@
         "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de grondwaterpomp werkt en het water aankomt."
       },
       "step28": {
+        "title": "Sluit een weg aan op de buitenwijk",
+        "description": "Het water heeft het pompstation bereikt, dus de basisvoorzieningen zijn klaar. Tot slot gaan we een nabijgelegen “Suburban Residential Area” inlijven bij de stad. Voordat je een niet-ingelijfde buitenwijk kunt inlijven, moet je een weg aansluiten op een toegang aan de buitenrand. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en trek een weg vanaf het westelijke uiteinde van je verlengde straat naar de toegang van de westelijke buitenwijk. Omdat dit een tutorial is, sla je de bouwtijd over door te bevestigen en op “Volgende” te drukken."
+      },
+      "step29": {
+        "title": "Lijf de buitenwijk in",
+        "description": "De weg is nu open, zodat je de westelijke buitenwijk kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
+        "annex": "In het detailpaneel bekijk je het vaardigheidsprofiel van de bewoners, het verwachte aantal inwoners, de geschatte vraag naar stroom en water en de benodigde punten. Aan alle voorwaarden is voldaan, dus druk op “Annex Suburb” om de wijk in te lijven en klik daarna op “Volgende”."
+      },
+      "step30": {
         "title": "De basis staat",
-        "description": "Het water heeft het waterpompstation bereikt, dus de huishoudens in de buurt hebben nu ook leidingwater. Wegen aanleggen, percelen klaarmaken, de koers van wijken bepalen, woningen bouwen en stroom en water leveren: zo gaat stadsbouw in de basis. Klik op “Volgende” om de tutorial Basisbediening af te ronden."
+        "description": "Je hebt de buitenwijk bij je stad ingelijfd. Ten noorden ligt nog een buitenwijk met een ander bewonersprofiel; sluit daar straks gerust ook een weg op aan en lijf die in. Wegen aanleggen, kavels maken, wijkregels instellen, woningen bouwen, stroom en water regelen en buitenwijken inlijven: dat is de basis van stedenbouw. Druk op “Volgende” om de tutorial Basisbediening af te ronden."
       }
     },
     "hudGuideSkip": "Tutorial overslaan",

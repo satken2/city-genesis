@@ -885,6 +885,20 @@ public sealed class WeatherQaHost : MonoBehaviour
         float unlit = Brightness(road), parked = Brightness(front);
         for (int i = 0; i < 8; i++) { draw.Invoke(batch, new object[] {camera, lamps}); yield return null; }
         Check(Brightness(road) > unlit + .05f, "streetlight illuminates the road");
+        // 同じ壁の手前と奥に街灯を置く。路面の光の範囲内でも、背を向けた面には光を返さない。
+        var wall = MakeBox(new Vector3(-1.5f, 1.5f, 2.1f), new Vector3(3, 3, .2f), Color.gray);
+        Vector3 foot = new Vector3(-1.5f, .5f, 2), upper = new Vector3(-1.5f, 2.5f, 2);
+        yield return Frames(2);
+        float lowDark = Brightness(foot), highDark = Brightness(upper);
+        draw.Invoke(batch, new object[] {camera, lamps});
+        yield return null;
+        Check(Brightness(foot) > lowDark + .02f, "streetlight reaches the facing wall at ground level");
+        Check(Mathf.Abs(Brightness(upper) - highDark) < .02f, "streetlight fades above the ground");
+        lamps[0] = Matrix4x4.Translate(Vector3.forward * 4) * lamps[0];
+        draw.Invoke(batch, new object[] {camera, lamps});
+        yield return null;
+        Check(Mathf.Abs(Brightness(foot) - lowDark) < .02f, "streetlight behind the wall leaves it dark");
+        Destroy(wall);
         place.Invoke(headlights, new object[] {car, true});
         for (int i = 0; i < 8; i++) { drawCars.Invoke(headlights, null); yield return null; }
         Check(Brightness(front) > parked + .2f, "moving car headlights");

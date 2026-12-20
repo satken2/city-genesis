@@ -3,7 +3,7 @@
     "startButton": "Începe",
     "controls": {
       "title": "Comenzi de bază",
-      "description": "Află ce fel de oraș urmărești să construiești ca primar și cum se joacă: întâi planifici, apoi dai timpul înainte. După ce afli cum se mișcă camera, vei prelungi un drum, vei crea o zonă rezidențială nouă și îi vei asigura locuințe, curent și apă.",
+      "description": "Vei învăța obiectivele tale ca primar și modul de planificare înainte de a avansa timpul. După ce testezi camera, vei prelungi un drum pentru a crea o nouă zonă rezidențială, vei asigura locuințe, electricitate și apă și vei anexa o zonă rezidențială suburbană.",
       "step1": {
         "title": "Începe să construiești orașul ca primar",
         "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua.",
@@ -125,8 +125,17 @@
         "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la pompa de apă subterană și ajunge apa."
       },
       "step28": {
+        "title": "Conectează un drum la suburbie",
+        "description": "Apa a ajuns la stația de pompare, așa că utilitățile de bază sunt pregătite. În final, hai să anexăm la oraș o „Suburban Residential Area” din apropiere. Înainte să poți anexa o suburbie neanexată, trebuie să conectezi un drum la o intrare de pe marginea ei exterioară. Deschide „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme și prelungește un drum din capătul vestic al străzii pe care ai extins-o până la intrarea suburbiei din vest. Fiind un tutorial, confirmarea drumului și apăsarea pe „Următorul” sar peste durata construcției."
+      },
+      "step29": {
+        "title": "Anexează zona rezidențială suburbană",
+        "description": "Drumul este acum deschis și poți anexa suburbia vestică. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
+        "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
+      },
+      "step30": {
         "title": "Ai învățat bazele construirii orașului",
-        "description": "Apa a ajuns la stația de pompare, așa că și locuințele din jur au acum apă curentă. Tragi drumuri, pregătești parcele, stabilești politica cartierului, construiești locuințe și aduci curent și apă: acesta e fluxul de bază al construirii orașului. Apasă „Următorul” ca să închei tutorialul de comenzi de bază."
+        "description": "Ai anexat zona rezidențială suburbană la orașul tău. În partea de nord mai există o suburbie cu un profil diferit de locuitori, așa că încearcă să o conectezi cu un drum și să o anexezi pe măsură ce continui dezvoltarea. Construirea drumurilor, pregătirea parcelelor, stabilirea regulilor de cartier, construirea locuințelor, asigurarea curentului și apei și anexarea suburbiilor: acesta este fluxul de bază al dezvoltării urbane. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }
     },
     "hudGuideSkip": "Sari peste tutorial",

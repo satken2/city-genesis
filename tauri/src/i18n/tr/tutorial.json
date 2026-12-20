@@ -3,7 +3,7 @@
     "startButton": "Başla",
     "controls": {
       "title": "Temel kontroller",
-      "description": "Belediye başkanı olarak nasıl bir şehir hedeflediğinizi ve önce planlayıp sonra zamanı ilerlettiğiniz oyun tarzını öğrenin. Kamera kontrollerini inceledikten sonra bir yolu uzatıp yeni bir konut bölgesi kuracak, konutları, elektriği ve suyu sağlayana kadar adım adım ilerleyeceksiniz.",
+      "description": "Belediye başkanı olarak hedeflerinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Kamerayı denedikten sonra yeni bir konut bölgesi için yolu uzatacak, konut, elektrik ve su sağlayacak ve bir banliyö konut bölgesini şehre katacaksınız.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
         "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Sakinlerin ve şirketlerin yaşamını ve faaliyetlerini destekleyecek ortamı hazırlamak belediye başkanının görevidir. Açıklamaları okumaya devam etmek için “İleri” düğmesine basın.",
@@ -125,8 +125,17 @@
         "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Yeraltı suyu pompasına çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
       "step28": {
+        "title": "Banliyöye Yol Bağlayın",
+        "description": "Su pompa istasyonuna ulaştı ve temel altyapı hazır. Son olarak yakınlardaki bir “Suburban Residential Area” bölgesini şehre katalım. Henüz katılmamış bir banliyöyü şehre katmak için önce dış sınırındaki girişe bir yol bağlamanız gerekir. Simge panelinden “Yol, demiryolu ve altyapı” menüsünü açın ve az önce uzattığınız caddenin batı ucundan batıdaki banliyönün girişine bir yol bağlayın. Bu bir eğitim olduğu için yolu onaylayıp “İleri” düğmesine bastığınızda inşaat süresi atlanır."
+      },
+      "step29": {
+        "title": "Banliyö Konut Bölgesini Şehre Katın",
+        "description": "Yol açıldı, artık batıdaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
+        "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
+      },
+      "step30": {
         "title": "Şehir kurmanın temelleri tamam",
-        "description": "Su pompa istasyonuna su ulaştığı için çevredeki evler de artık şebeke suyunu kullanabilir. Yol döşemek, parsel hazırlamak, mahallenin politikasını belirlemek, konut inşa etmek, elektrik ve su ulaştırmak: şehir kurmanın temel akışı budur. “İleri” düğmesine basarak temel kontroller eğitimini tamamlayın."
+        "description": "Banliyö konut bölgesini şehrinize kattınız. Haritanın kuzeyinde farklı sakin profiline sahip bir banliyö daha bulunuyor; şehri geliştirirken oraya da yol bağlayıp katmayı deneyin. Yol döşemek, parsel hazırlamak, bölge kurallarını belirlemek, konut inşa etmek, elektrik ile su getirmek ve banliyöleri katmak şehir kurmanın temel akışıdır. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
       }
     },
     "hudGuideSkip": "Eğitimi atla",

@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Apprenez quelle ville viser en tant que maire et comment planifier avant de faire avancer le temps. Après avoir vu comment déplacer la caméra, vous prolongerez une route pour créer un nouveau quartier résidentiel et y apporterez logements, électricité et eau.",
+      "description": "Découvrez vos objectifs de maire et comment planifier avant de faire avancer le temps. Après avoir pris la caméra en main, vous prolongerez une route pour créer un nouveau quartier résidentiel, installerez logements, électricité et eau, puis annexerez une zone résidentielle de banlieue.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant ».",
@@ -125,8 +125,17 @@
         "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la pompe souterraine trouve des travailleurs et que l’eau arrive."
       },
       "step28": {
+        "title": "Relier une route à la banlieue",
+        "description": "L'eau est arrivée à la station de pompage et les infrastructures de base sont prêtes. Pour finir, annexons une « Zone résidentielle de banlieue » voisine à la ville. Pour annexer une banlieue non annexée, il faut d'abord relier une route à une entrée sur son pourtour. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et prolongez la route depuis l'extrémité ouest de votre rue jusqu'à l'entrée de la banlieue ouest. Comme il s'agit d'un tutoriel, confirmer la route puis appuyer sur « Suivant » passe le délai de construction."
+      },
+      "step29": {
+        "title": "Annexer la zone résidentielle de banlieue",
+        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue ouest. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
+        "annex": "Dans le panneau de détails, vous pouvez consulter les compétences des habitants, la population prévue, les besoins estimés en électricité et en eau ainsi que les points requis. Toutes les conditions sont réunies : cliquez sur « Annexer la banlieue » pour l'intégrer à la ville, puis appuyez sur « Suivant »."
+      },
+      "step30": {
         "title": "Les bases sont en place",
-        "description": "L’eau est arrivée à la station de pompage : les foyers alentour peuvent désormais utiliser l’eau courante. Tracer des routes, préparer des parcelles, fixer l’orientation de chaque quartier, construire des logements, puis apporter l’électricité et l’eau : voilà le déroulement de base de l’aménagement d’une ville. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
+        "description": "Vous avez annexé la zone résidentielle de banlieue à votre ville. Une autre banlieue au profil d'habitants différent se trouve au nord : essayez de la relier par route et de l'annexer en poursuivant votre développement. Tracer des routes, préparer des parcelles, définir les règles d'un quartier, bâtir des logements, amener l'électricité et l'eau et annexer des banlieues : voilà le rythme de base de la construction urbaine. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }
     },
     "hudGuideSkip": "Passer le tutoriel",

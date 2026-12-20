@@ -3,7 +3,7 @@
     "startButton": "Mula",
     "controls": {
       "title": "Kawalan asas",
-      "description": "Pelajari matlamat anda sebagai datuk bandar dan cara bermain dengan merancang dahulu sebelum memajukan masa. Selepas meneliti cara menggerakkan kamera, anda akan memanjangkan jalan untuk membuka kawasan kediaman baharu, lalu menyediakan rumah, elektrik dan bekalan air untuknya.",
+      "description": "Pelajari matlamat anda sebagai datuk bandar dan cara merancang sebelum memajukan masa. Selepas mencuba kawalan kamera, anda akan memanjangkan jalan untuk membina kawasan kediaman baharu, menyediakan rumah, elektrik dan air, serta menggabungkan kawasan kediaman pinggir bandar.",
       "step1": {
         "title": "Mulakan pembinaan bandar sebagai datuk bandar",
         "role": "City Genesis ialah permainan membangunkan bandar sebagai datuk bandar. Anda merancang pembinaan jalan dan kemudahan, menentukan kegunaan tanah, cukai serta belanjawan perkhidmatan awam. Tugas datuk bandar ialah mewujudkan persekitaran yang menyokong kehidupan dan aktiviti penduduk serta syarikat. Tekan “Seterusnya” untuk meneruskan.",
@@ -125,8 +125,17 @@
         "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di pam air bawah tanah dan air sampai."
       },
       "step28": {
+        "title": "Sambungkan Jalan ke Pinggir Bandar",
+        "description": "Air telah sampai ke stesen pam dan utiliti asas kini sedia. Akhir sekali, mari gabungkan “Suburban Residential Area” berhampiran ke dalam bandar. Sebelum menggabungkan pinggir bandar yang belum digabungkan, anda mesti menyambungkan jalan ke pintu masuk di pinggir luarnya. Buka “Jalan, kereta api & infrastruktur” pada panel ikon dan sambungkan jalan dari hujung barat jalan yang anda panjangkan tadi ke pintu masuk pinggir bandar barat. Memandangkan ini tutorial, mengesahkan jalan dan menekan “Seterusnya” akan melangkau tempoh pembinaan."
+      },
+      "step29": {
+        "title": "Gabungkan Kawasan Pinggir Bandar",
+        "description": "Jalan telah dibuka dan kini anda boleh menggabungkan pinggir bandar barat. Kawasan kediaman pinggir bandar digabungkan ke dalam bandar menggunakan mata penggabungan selepas disambungkan dengan jalan. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
+        "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran penduduk, anggaran populasi, jangkaan permintaan elektrik dan air serta mata yang diperlukan. Semua syarat telah dipenuhi, jadi tekan “Annex Suburb” untuk membawanya ke dalam bandar, kemudian tekan “Seterusnya”."
+      },
+      "step30": {
         "title": "Asas pembinaan bandar sudah sedia",
-        "description": "Air telah sampai ke stesen pam air, jadi rumah di sekitarnya kini boleh menggunakan air paip. Bina jalan, sediakan lot, tentukan hala tuju daerah, bina kediaman, dan salurkan elektrik serta air. Itulah aliran asas pembinaan bandar. Tekan “Seterusnya” untuk menamatkan tutorial kawalan asas."
+        "description": "Anda telah menggabungkan kawasan kediaman pinggir bandar ke dalam bandar anda. Terdapat satu lagi pinggir bandar di utara dengan profil penduduk berbeza, jadi cubalah sambungkan jalan dan gabungkannya sambil terus membina. Bina jalan, sediakan lot tanah, tetapkan dasar daerah, bina rumah, bekalkan elektrik dan air serta gabungkan pinggir bandar—itulah aliran asas pembinaan bandar. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
       }
     },
     "hudGuideSkip": "Langkau tutorial",

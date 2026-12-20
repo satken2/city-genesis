@@ -26,7 +26,7 @@ Shader "Custom/RoadLights"
             SAMPLER(sampler_DirtDetailMap);
             float _NightLightLevel;
             float4 _Glow;
-            float3 _Pool;
+            float4 _Pool;
             float3 _Aim;
             struct Attributes
             {
@@ -158,8 +158,17 @@ Shader "Custom/RoadLights"
                         float diffuse = saturate(dot(soil, toLamp));
                         falloff *= (.35 + 1.18 * diffuse) * (1 + (dirt.b - .5) * 1.25);
                     }
-                    // 壁・屋根・別の高さを通る道路を除き、歩道の段差と道路の傾きには追従する。
-                    color = _Pool * (falloff * smoothstep(.55, .9, normal.y));
+                    float receive = smoothstep(.55, .9, normal.y);
+                    // 路面と同じ光の範囲と減衰を使い、光だまりを向いた壁の足元だけに照り返しを重ねる。
+                    // 深度から求めた法線は上向きにそろえてあるので、垂直な面の表裏は視線で決める。
+                    UNITY_BRANCH
+                    if (_Pool.w > 0 && falloff > 0 && normal.y < .55)
+                    {
+                        float3 toPool = SafeNormalize(TransformObjectToWorld(float3(_Aim.x, 0, _Aim.y)) - surface);
+                        if (dot(normal, GetWorldSpaceViewDir(surface)) < 0) normal = -normal;
+                        receive = _Pool.w * saturate(dot(normal.xz, toPool.xz)) * (1 - smoothstep(.15, .55, abs(normal.y)));
+                    }
+                    color = _Pool.rgb * (falloff * receive);
                     distanceToEye = -TransformWorldToView(surface).z;
                 }
                 half fog = ComputeFogFactorZ0ToFar(max(0, distanceToEye - _ProjectionParams.y));

@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Basic Controls",
-      "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will extend a road to create a new residential area and provide it with homes, electricity and water.",
+      "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will extend a road to create a new residential area, provide homes, electricity and water, and annex a suburban residential area.",
       "step1": {
         "title": "Start Building Your City as Mayor",
         "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue.",
@@ -125,8 +125,17 @@
         "description": "Press “Start” to advance time, click the water pumping station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the groundwater pump and for the water to arrive."
       },
       "step28": {
+        "title": "Connect a Road to the Suburb",
+        "description": "Water has reached the pumping station, so the basic utilities are ready. Finally, let's annex a nearby “Suburban Residential Area” into the city. Before you can annex an un-annexed suburb, you must connect a road to an entrance on its outer edge. Open “Roads, Rail & Infrastructure” on the icon panel and extend a road from the west end of your street to the western suburb's entrance. Since this is a tutorial, confirming the road and pressing “Next” skips the construction period."
+      },
+      "step29": {
+        "title": "Annex the Suburban Residential Area",
+        "description": "The road is now open, so you can annex the western suburb. Suburban residential areas are brought into the city using annexation points once connected by road. Click the padlock icon above the red marker to open its details panel.",
+        "annex": "In the details panel, you can check the residents' skill profile, estimated population, expected electricity and water demand, and the required points. Everything is ready, so press “Annex Suburb” to bring the neighborhood into the city, then press “Next” once it is annexed."
+      },
+      "step30": {
         "title": "The Basics Are in Place",
-        "description": "Water has reached the pumping station, so homes around it can now use tap water. Lay roads, prepare parcels, set each district's policy, build homes, and bring in electricity and water. That is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
+        "description": "You have annexed the suburban residential area into your city. There is another suburb with a different resident profile to the north, so try connecting a road and annexing it as you keep building. Lay roads, prepare parcels, set each district's policy, build homes, bring in electricity and water, and annex suburbs. That is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
       }
     },
     "hudGuideSkip": "Skip tutorial",

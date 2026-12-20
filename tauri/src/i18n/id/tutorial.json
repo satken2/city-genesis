@@ -3,7 +3,7 @@
     "startButton": "Mulai",
     "controls": {
       "title": "Kontrol Dasar",
-      "description": "Pelajari kota seperti apa yang ingin Anda wujudkan sebagai wali kota, serta cara bermain dengan merencanakan dulu sebelum memajukan waktu. Setelah memahami cara menggerakkan kamera, Anda akan langsung mencoba memperpanjang jalan, membuat kawasan perumahan baru, lalu menyediakan tempat tinggal serta listrik dan air bersih.",
+      "description": "Pelajari tujuan Anda sebagai wali kota dan cara merencanakan sebelum memajukan waktu. Setelah mencoba kendali kamera, Anda akan memperpanjang jalan untuk membuat kawasan perumahan baru, menyediakan hunian, listrik, dan air, lalu menggabungkan kawasan perumahan pinggiran kota.",
       "step1": {
         "title": "Mulai membangun kota sebagai wali kota",
         "role": "City Genesis adalah game tempat Anda mengembangkan kota sebagai wali kota. Anda merencanakan pembangunan jalan dan fasilitas, serta menentukan penggunaan lahan, pajak, dan anggaran untuk layanan publik. Tugas wali kota adalah menciptakan lingkungan yang mendukung kehidupan dan kegiatan penduduk serta perusahaan. Tekan “Berikutnya” untuk melanjutkan penjelasan.",
@@ -125,8 +125,17 @@
         "description": "Majukan waktu dengan “Mulai”, klik stasiun pompa air untuk membuka detailnya, lalu di tab “Pasar & transaksi” pastikan jumlah air bertekanan tinggi yang diterima bukan 0. Butuh beberapa bulan hingga pekerja berkumpul di pompa air tanah dan air sampai."
       },
       "step28": {
+        "title": "Hubungkan Jalan ke Pinggiran Kota",
+        "description": "Air sudah mencapai stasiun pompa sehingga utilitas dasar telah siap. Terakhir, mari gabungkan “Suburban Residential Area” terdekat ke dalam kota. Sebelum menggabungkan pinggiran kota yang belum digabung, Anda harus menghubungkan jalan ke pintu masuk di tepi luarnya. Buka “Jalan, rel, dan infrastruktur” di panel ikon dan tarik jalan dari ujung barat jalan yang tadi Anda perpanjang menuju pintu masuk pinggiran kota di barat. Karena ini tutorial, mengonfirmasi jalan dan menekan “Berikutnya” akan melewati masa konstruksi."
+      },
+      "step29": {
+        "title": "Gabungkan Kawasan Pinggiran Kota",
+        "description": "Jalan sudah terbuka sehingga Anda dapat menggabungkan pinggiran kota bagian barat. Kawasan perumahan pinggiran kota dimasukkan ke kota menggunakan poin penggabungan setelah terhubung jalan. Klik ikon gembok di atas penanda merah untuk membuka panel detailnya.",
+        "annex": "Di panel detail, Anda dapat melihat profil keahlian penduduk, perkiraan populasi, perkiraan kebutuhan listrik dan air, serta poin yang dibutuhkan. Semua syarat sudah terpenuhi, jadi tekan “Annex Suburb” untuk memasukkannya ke kota, lalu tekan “Berikutnya” setelah selesai."
+      },
+      "step30": {
         "title": "Dasar pembangunan kota sudah siap",
-        "description": "Air telah sampai ke stasiun pompa air, sehingga rumah tangga di sekitarnya kini dapat menggunakan air bersih. Membangun jalan, menyiapkan kavling, menentukan arahan distrik, mendirikan tempat tinggal, serta mengalirkan listrik dan air: inilah alur dasar pembangunan kota. Tekan “Berikutnya” untuk menyelesaikan tutorial Kontrol Dasar."
+        "description": "Anda telah menggabungkan kawasan perumahan pinggiran kota ke dalam kota. Di sisi utara peta ada satu pinggiran kota lagi dengan profil penduduk berbeda, jadi cobalah hubungkan jalan dan gabungkan saat melanjutkan pembangunan. Membangun jalan, menyiapkan persil, mengatur kebijakan distrik, membangun hunian, menghadirkan listrik dan air, serta menggabungkan pinggiran kota—itulah alur dasar membangun kota. Tekan “Berikutnya” untuk menyelesaikan tutorial Kontrol Dasar."
       }
     },
     "hudGuideSkip": "Lewati tutorial",

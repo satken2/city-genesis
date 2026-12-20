@@ -3,7 +3,7 @@
     "startButton": "Empezar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Aprende qué ciudad aspiras a construir como alcalde y cómo se juega: primero planificas y luego avanzas el tiempo. Tras probar la cámara, prolongarás una calle para crear un nuevo barrio residencial y lo dotarás de viviendas, electricidad y agua.",
+      "description": "Aprende tus objetivos como alcalde y cómo planificar antes de avanzar el tiempo. Tras probar la cámara, prolongarás una vía para crear una nueva zona residencial, dotarla de viviendas, electricidad y agua, y anexar una zona residencial suburbana.",
       "step1": {
         "title": "Empieza a construir como alcalde",
         "role": "En City Genesis desarrollas una ciudad como su alcalde. Planeas vías e instalaciones, decides el uso del suelo, estableces impuestos y asignas recursos a los servicios públicos. Tu trabajo es crear un entorno que apoye a los habitantes y las empresas. Pulsa «Siguiente» para continuar.",
@@ -125,8 +125,17 @@
         "description": "Pulsa «Iniciar» para avanzar el tiempo, haz clic en la estación de bombeo para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la estación de aguas subterráneas reúna trabajadores y llegue el agua."
       },
       "step28": {
+        "title": "Conecta una vía al suburbio",
+        "description": "El agua ya ha llegado a la estación de bombeo y los suministros básicos están listos. Por último, vamos a anexar una «Zona residencial suburbana» cercana a la ciudad. Para anexar un suburbio sin anexar, primero debes conectar una vía a una entrada en su perímetro. Abre «Vías, ferrocarril e infraestructura» en el panel de iconos y prolonga una vía desde el extremo oeste de la calle que construiste hasta la entrada del suburbio occidental. Al ser un tutorial, al confirmar y pulsar «Siguiente» se omitirá el plazo de obra."
+      },
+      "step29": {
+        "title": "Anexa la zona residencial suburbana",
+        "description": "La vía ya está abierta y puedes anexar el suburbio occidental. Las zonas residenciales suburbanas se incorporan a la ciudad usando puntos de anexión una vez conectadas por carretera. Haz clic en el icono del candado sobre el marcador rojo para abrir su panel de detalles.",
+        "annex": "En el panel de detalles puedes consultar el perfil de habilidades de los residentes, la población prevista, la demanda estimada de electricidad y agua y los puntos necesarios. Se cumplen todos los requisitos, así que pulsa «Anexar suburbio» para incorporarlo a la ciudad y después pulsa «Siguiente»."
+      },
+      "step30": {
         "title": "Las bases están listas",
-        "description": "El agua llegó a la estación de bombeo, así que los hogares de alrededor ya pueden usar agua corriente. Trazar vías, preparar parcelas, decidir la orientación de cada distrito, construir viviendas y llevar electricidad y agua: ese es el flujo básico para construir una ciudad. Pulsa «Siguiente» para terminar el tutorial de controles básicos."
+        "description": "Has anexado la zona residencial suburbana a tu ciudad. Al norte del mapa hay otro suburbio con un perfil de residentes distinto; prueba a conectarlo por carretera y anexarlo cuando sigas construyendo. Trazar vías, preparar parcelas, definir la normativa del distrito, construir viviendas, suministrar luz y agua y anexar suburbios: ese es el flujo básico del desarrollo urbano. Pulsa «Siguiente» para completar el tutorial de controles básicos."
       }
     },
     "hudGuideSkip": "Saltar tutorial",

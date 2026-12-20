@@ -3,7 +3,7 @@
     "startButton": "Bắt đầu",
     "controls": {
       "title": "Thao tác cơ bản",
-      "description": "Tìm hiểu mục tiêu xây dựng thành phố của một thị trưởng và cách chơi lập kế hoạch trước rồi mới cho thời gian trôi. Sau khi nắm cách điều khiển camera, bạn sẽ thực hành kéo dài một con đường để tạo khu dân cư mới, rồi xây nhà ở và đưa điện, nước đến đó.",
+      "description": "Tìm hiểu mục tiêu của thị trưởng và cách lập kế hoạch trước khi cho thời gian trôi. Sau khi làm quen với camera, bạn sẽ kéo dài đường để tạo khu dân cư mới, cung cấp nhà ở, điện và nước rồi sáp nhập một khu dân cư ngoại ô.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
         "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “$t(tutorial.nextButton)” để đọc tiếp.",
@@ -125,8 +125,17 @@
         "description": "Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm bơm cấp nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng nước cao áp nhận vào khác 0. Có thể mất vài tháng để trạm bơm nước ngầm tuyển đủ người làm và nước đến nơi."
       },
       "step28": {
+        "title": "Nối đường tới khu ngoại ô",
+        "description": "Nước đã chảy tới trạm bơm và hạ tầng cơ bản đã sẵn sàng. Cuối cùng, hãy thử sáp nhập một “Suburban Residential Area” gần đó vào thành phố. Trước khi sáp nhập khu ngoại ô chưa sáp nhập, bạn cần nối đường tới lối vào ở rìa ngoài của khu đó. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng và kéo dài một con đường từ đầu phía tây của con phố vừa mở tới lối vào của khu ngoại ô phía tây. Vì đây là hướng dẫn, xác nhận đường rồi nhấn “Tiếp” sẽ bỏ qua thời gian thi công."
+      },
+      "step29": {
+        "title": "Sáp nhập khu dân cư ngoại ô",
+        "description": "Con đường đã thông xe nên bạn có thể sáp nhập khu ngoại ô phía tây. Khu dân cư ngoại ô được đưa vào thành phố bằng điểm sáp nhập sau khi đã kết nối đường bộ. Nhấp vào biểu tượng ổ khóa phía trên dấu đỏ để mở bảng chi tiết.",
+        "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng cư dân, dân số dự kiến, nhu cầu điện nước ước tính và số điểm cần thiết. Mọi điều kiện đã đủ, hãy nhấn “Annex Suburb” để đưa khu này vào thành phố, sau đó nhấn “Tiếp”."
+      },
+      "step30": {
         "title": "Đã nắm được những điều cơ bản",
-        "description": "Nước đã đến trạm bơm cấp nước, nên các hộ gia đình xung quanh cũng có thể dùng nước máy. Làm đường, chuẩn bị lô đất, đặt định hướng cho khu vực, xây nhà ở, rồi đưa điện và nước đến. Đó là trình tự cơ bản của việc xây dựng thành phố. Nhấn “$t(tutorial.nextButton)” để hoàn tất phần hướng dẫn thao tác cơ bản."
+        "description": "Bạn đã sáp nhập khu dân cư ngoại ô vào thành phố. Ở phía bắc bản đồ còn một khu ngoại ô khác với đặc điểm cư dân khác biệt; hãy thử nối đường và sáp nhập khi tiếp tục xây dựng. Làm đường, chuẩn bị lô đất, đặt quy định quận, xây nhà, cấp điện nước và sáp nhập ngoại ô—đó là quy trình cơ bản để xây dựng thành phố. Nhấn “Tiếp” để hoàn tất hướng dẫn điều khiển cơ bản."
       }
     },
     "hudGuideSkip": "Bỏ qua hướng dẫn",

@@ -3,7 +3,7 @@
     "startButton": "Kezdés",
     "controls": {
       "title": "Alapok",
-      "description": "Megismered, milyen várost építhetsz polgármesterként, és hogyan zajlik a játék: előbb tervezel, aztán telik az idő. Miután megnézted, hogyan mozog a kamera, a gyakorlatban is meghosszabbítasz egy utat, új lakóterületet hozol létre, és ellátod lakásokkal, árammal és vízzel.",
+      "description": "Megismerheted polgármesteri céljaidat és a tervezés utáni időleptetés működését. A kamera kipróbálása után meghosszabbítasz egy utat egy új lakóövezethez, kiépíted a lakásokat, az áramot és a vizet, majd bekebelezel egy elővárosi lakóövezetet.",
       "step1": {
         "title": "Városépítés polgármesterként",
         "role": "A City Genesisben polgármesterként fejleszted a városodat. Te tervezed meg az utak és létesítmények építését, és te döntesz a területhasználatról, az adókról és a közszolgáltatások költségvetéséről. A polgármester dolga, hogy megteremtse a lakók és a vállalkozások életéhez és működéséhez szükséges feltételeket. A „Tovább” gombbal olvashatsz tovább.",
@@ -125,8 +125,17 @@
         "description": "Az „Indítás” gombbal léptesd az időt, kattints a vízellátó szivattyútelepre az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a nagynyomású víz fogadott mennyisége nem 0. Néhány hónapba is beletelhet, mire a talajvízszivattyúhoz elég dolgozó érkezik, és megjön a víz."
       },
       "step28": {
+        "title": "Köss utat az elővároshoz",
+        "description": "A víz megérkezett a szivattyúállomáshoz, így az alapvető közművek készen állnak. Végül csatoljunk a városhoz egy közeli „Suburban Residential Area” területet. A még nem csatolt előváros felvételéhez először utat kell kötni a külső határán lévő bejáratához. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, és vezesd tovább az utat a korábban meghosszabbított utca nyugati végétől a nyugati előváros bejáratáig. Mivel ez oktatóanyag, a megerősítés és a „Tovább” gomb átugorja az építési időt."
+      },
+      "step29": {
+        "title": "Csatold be az elővárosi lakóövezetet",
+        "description": "Az út elkészült, így most már becsatolhatod a nyugati elővárost. Az elővárosi lakóövezetek az út bekötése után csatolási pontok felhasználásával vehetők fel a városba. Kattints a piros jelölő feletti lakat ikonra a részletek panel megnyitásához.",
+        "annex": "A részletek panelen láthatod a lakók képességprofilját, a várható lakosságszámot, a becsült áram- és vízigényt, valamint a szükséges pontokat. Minden feltétel adott, ezért nyomd meg az „Annex Suburb” gombot a becsatoláshoz, majd utána a „Tovább” gombot."
+      },
+      "step30": {
         "title": "Megvannak az alapok",
-        "description": "A víz eljutott a vízellátó szivattyútelephez, így a környező háztartásokban is lesz vezetékes víz. Utat építeni, telkeket előkészíteni, megszabni a kerületek irányát, lakásokat építeni, áramot és vizet juttatni el – ez a városépítés alapvető menete. Nyomd meg a „Tovább” gombot az alapokat bemutató oktatóanyag befejezéséhez."
+        "description": "Sikerült a városhoz csatolnod az elővárosi lakóövezetet. A térkép északi részén található még egy eltérő lakóprofillal rendelkező előváros, amelyet a későbbi építkezés során szintén beköthetsz és becsatolhatsz. Utak építése, telkek kialakítása, kerületi szabályok beállítása, lakások, áram és víz biztosítása, majd elővárosok becsatolása – ez a városépítés alapmenete. Nyomd meg a „Tovább” gombot az alapkezelési oktatóanyag befejezéséhez."
       }
     },
     "hudGuideSkip": "Oktatóanyag kihagyása",

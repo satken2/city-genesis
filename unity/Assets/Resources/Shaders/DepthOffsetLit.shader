@@ -91,7 +91,7 @@ Shader "Custom/DepthOffsetLit"
     // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途(0 は窓の無い壁)。
     // z が 0 なら消灯、負なら競技面の照明の強さ。遠景で結合しても点灯範囲が残る。
     float _NightLightLevel;
-    Texture2D<float4> _BuildingWindowRates;
+    Texture2D<float2> _BuildingWindowRates;
 
     float WindowRandom(float3 key)
     {
@@ -134,16 +134,6 @@ Shader "Custom/DepthOffsetLit"
             intensity *= mask.x * mask.y;
         }
         return color * (intensity * _NightLightLevel);
-    }
-
-    // 人通りの多い通りの路面に落ちた光が、壁を足元から照らす。壁の色に掛ける光で、上の階ほど弱い。
-    // 色は道路の街灯(RoadLightBatch)の光と同じ。
-    float3 StreetGlow(float4 data)
-    {
-        if (_NightLightLevel <= 0 || data.z < 0.5) return 0;
-        int slot = (int)round(data.z);
-        float street = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).b;
-        return float3(1.0, 0.74, 0.43) * (street * 0.4 * exp2(-max(data.y, 0) / 1.2) * _NightLightLevel);
     }
     ENDHLSL
 
@@ -342,15 +332,15 @@ Shader "Custom/DepthOffsetLit"
                 if (_GlassLight.w > 0 && pane.z > 0 && pane.w != 0)
                     color.rgb = DayGlass(pane, input.positionWS, input.normalWS.xyz, color.rgb, fog);
                 if (_NightLightLevel <= 0) return;
-                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
                 half3 light;
                 if (pane.z < 0)
                 {
+                    half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
                     int slot = (int)round(pane.w);
                     half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
                     light = albedo * (-pane.z * _NightLightLevel * power);
                 }
-                else light = WindowLight(pane) + albedo * StreetGlow(pane);
+                else light = WindowLight(pane);
                 color.rgb += MixFogColor(light, half3(0,0,0), fog);
             }
             ENDHLSL
@@ -514,9 +504,7 @@ Shader "Custom/DepthOffsetLit"
                 UNITY_SETUP_INSTANCE_ID(input);
                 RendererFadeClip(input.positionCS);
                 GBufferFragOutput output = LitGBufferPassFragment(input);
-                if (_NightLightLevel <= 0 || pane.z < 0.5) return output;
-                half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
-                output.color.rgb += WindowLight(pane) + albedo * StreetGlow(pane);
+                output.color.rgb += WindowLight(pane);
                 return output;
             }
             ENDHLSL
