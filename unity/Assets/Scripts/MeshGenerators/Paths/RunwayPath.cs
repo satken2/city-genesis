@@ -33,13 +33,9 @@ public class RunwayPath : IPathMeshGenerator
 
     private const float EdgeLightSpacing = 60f;
     private const float EdgeLightOutside = 1f;       // 舗装の縁から縁灯まで(m)
-    private const float BarLightSpacing = 3f;        // 末端灯・終端灯・進入灯の横の列の間隔(m)
+    private const float BarLightSpacing = 3f;        // 末端灯・終端灯の横の列の間隔(m)
     private const float BarLightFromEnd = 3f;        // 滑走路の端から末端灯(外側・緑)と終端灯(内側・赤)まで(m)
-    private const float ApproachFrom = 60f, ApproachTo = 900f, ApproachSpacing = 30f;   // 進入灯の中心線の列(m)
-    private const float ApproachCrossbarAt = 300f, ApproachCrossbarHalf = 15f;
-    private const int ApproachBarrette = 5;          // 進入灯の各列の灯の数(1m間隔で横に並ぶ)
     private const float LightHeight = 0.4f;          // 路面からの灯の高さ(m)
-    private const float ApproachLightHeight = 1f;    // 地面・水面からの進入灯の高さ(m)
 
     public PathMeshResult Generate(PathSummary pathData, List<Vector3> points, SidewalkSetback startSidewalkSetback = default, SidewalkSetback endSidewalkSetback = default)
     {
@@ -90,7 +86,10 @@ public class RunwayPath : IPathMeshGenerator
         Material paint = RoadPath.GetOrCreateRoadMaterialByName("BuildingMaterial");
         if (far && paint != null) paint = BuildingManager.GetSharedDepthOffsetMaterials(new[] { paint })[0];
         AddMesh(parent, "RunwayMarkings", Markings(centre, along, paved, lift), paint, false);
-        if (path.status == Constants.STATUS_ACTIVE) RunwayLights.Attach(parent, Lights(centre, along, paved));
+        if (path.status != Constants.STATUS_ACTIVE) return;
+        var lights = parent.AddComponent<RunwayLights>();
+        AddLights(lights, centre, along, paved);
+        RunwayApproach.Attach(parent, path, centre, lights);
     }
 
     private static List<Vector3> SampleCentreline(SplineComputer spline)
@@ -171,27 +170,16 @@ public class RunwayPath : IPathMeshGenerator
     }
 
     /// <summary>
-    /// 灯火の位置(親の座標)と種類。縁灯は両側に一定間隔、両端に末端灯(外側・緑)と終端灯(内側・赤)の横の列、
-    /// 両端の延長線上に進入灯の列と横の棒を置く。滑走路はどちら向きにも使うので両端とも同じにする。
-    /// 進入灯は滑走路の外なので、高さは整地していない地面(水の上は水面)から取る。
+    /// 縁灯は両側に一定間隔、両端に末端灯(外側・緑)と終端灯(内側・赤)の横の列を置く。
     /// </summary>
-    private static List<(RoadLightBatch.Kind kind, Vector3 position)> Lights(List<Vector3> centre, float[] along, float paved)
+    private static void AddLights(RunwayLights lights, List<Vector3> centre, float[] along, float paved)
     {
         float length = along[along.Length - 1];
         float half = paved * 0.5f;
-        var lights = new List<(RoadLightBatch.Kind, Vector3)>();
         void OnRunway(RoadLightBatch.Kind kind, float s, float lateral)
         {
-            Sample(centre, along, Mathf.Clamp(s, 0f, length), out Vector3 position, out Vector3 right);
-            Sample(centre, along, s, out Vector3 extended, out _);
-            lights.Add((kind, new Vector3(extended.x, position.y, extended.z) + right * lateral + Vector3.up * LightHeight));
-        }
-        void Approach(float s, float lateral)
-        {
             Sample(centre, along, s, out Vector3 position, out Vector3 right);
-            position += right * lateral;
-            position.y = Utils.GetPathSurfaceHeight(new Vector3(position.x, 1000f, position.z)) + ApproachLightHeight;
-            lights.Add((RoadLightBatch.Kind.RunwayApproach, position));
+            lights.Add(kind, Matrix4x4.Translate(position + right * lateral + Vector3.up * LightHeight));
         }
 
         int edges = Mathf.Max(1, Mathf.RoundToInt(length / EdgeLightSpacing));
@@ -210,13 +198,7 @@ public class RunwayPath : IPathMeshGenerator
                 OnRunway(RoadLightBatch.Kind.RunwayThreshold, End(BarLightFromEnd), k * BarLightSpacing);
                 OnRunway(RoadLightBatch.Kind.RunwayEnd, End(-BarLightFromEnd), k * BarLightSpacing);
             }
-            for (float d = ApproachFrom; d <= ApproachTo; d += ApproachSpacing)
-                for (int k = 0; k < ApproachBarrette; k++)
-                    Approach(End(d), k - (ApproachBarrette - 1) * 0.5f);
-            for (float lateral = -ApproachCrossbarHalf; lateral <= ApproachCrossbarHalf; lateral += BarLightSpacing * 0.5f)
-                if (Mathf.Abs(lateral) > ApproachBarrette * 0.5f) Approach(End(ApproachCrossbarAt), lateral);
         }
-        return lights;
     }
 
     private static Mesh Quads(List<Vector3> centre, float[] along, List<(float, float, float, float)> quads, float lift, float length)

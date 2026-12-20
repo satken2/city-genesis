@@ -66,14 +66,27 @@ Shader "Custom/RoadLights"
                     float radius = _Glow.w;
                     float minSize = 2.0 * clip.w / (_ScaledScreenParams.y * abs(UNITY_MATRIX_P._m11));
                     // 航空用の閃光は数km先でも芯が残るよう、画面上の最小径では減光しない。
-                    bool flash = input.glow.z == 4;
-                    float size = flash ? clamp(radius, minSize * 7, minSize * 36) : max(radius, minSize * 3.2);
-                    if (flash) output.strength = 1;
+                    bool flash = input.glow.z == 4 || input.glow.z == 5;
+                    bool approach = input.glow.z >= 5;
+                    float size = max(radius, minSize * 3.2);
+                    if (flash)
+                    {
+                        size = approach ? clamp(radius, minSize * 12, max(1.7, minSize * 36))
+                                        : clamp(radius, minSize * 7, minSize * 36);
+                        if (!approach) output.strength = 1;
+                    }
                     else output.strength *= min(1, radius * 2 / size);
-                    float3 view = TransformWorldToView(center);
+                    // 進入機に正対する方向を最も明るくし、俯瞰では列を読める程度に光を残す。
+                    if (approach)
+                    {
+                        float facing = dot(TransformObjectToWorldDir(float3(0,0,1)), eye);
+                        output.strength *= smoothstep(-.85, .9, facing);
+                    }
+                    // 進入灯はレンズ面が斜めに見える接写でも、光の芯が縁に隠れたり横へずれたりしないよう視線に沿って手前へ出す。
+                    float3 view = TransformWorldToView(approach ? center + eye * clamp(minSize * 2, .26, 2) : center);
                     view.xy += input.glow.xy * size;
                     // 灯具の表面に光点を出し、手前の車や建物による遮蔽は深度テストに任せる。
-                    view.z += car ? .065 : .34;
+                    if (!approach) view.z += car ? .065 : .34;
                     clip = mul(UNITY_MATRIX_P, float4(view, 1));
                 }
                 else
@@ -122,10 +135,11 @@ Shader "Custom/RoadLights"
                     float halo = exp2(-6.5 * dot(p,p)) * saturate(1 - dot(p,p));
                     p.y *= car ? 1.8 : 1.25;
                     float core = exp2(-64 * dot(p,p));
+                    bool flash = input.glow.z > 3.5 && input.glow.z < 5.5;
                     color = _Glow.rgb * (core * 2.9 + halo * .25);
                     distanceToEye = -TransformWorldToView(TransformObjectToWorld(float3(0,0,0))).z;
                     // 市街の霞より遠くまで光を通し、視程の外では消す。手前の物による遮蔽は通常の深度テストに従う。
-                    if (input.glow.z > 3.5) distanceToEye *= .33;
+                    if (flash) distanceToEye *= .33;
                 }
                 else
                 {

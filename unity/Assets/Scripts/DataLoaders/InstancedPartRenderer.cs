@@ -507,17 +507,14 @@ public sealed class InstancedPartMember : MonoBehaviour
     }
 
     private bool Visible => isActiveAndEnabled && (craneLights != null || instances.Count > 0)
-        && (road ? RoadShown : source != null && source.enabled && !BuildingPresentation.IsPending(gameObject));
+        && (road ? RoadShown(this) : source != null && source.enabled && !BuildingPresentation.IsPending(gameObject));
 
     /// <summary>表示管理や差し替え待ちは生成の後から道路に付くので、その都度親から探す。どちらも無い道路(プレビューなど)は描く。</summary>
-    private bool RoadShown
+    internal static bool RoadShown(Component owner)
     {
-        get
-        {
-            var visual = GetComponentInParent<VisualModeObject>();
-            var presentation = GetComponentInParent<PathPresentation>();
-            return (visual == null || visual.IsVisualVisible) && (presentation == null || presentation.IsReady);
-        }
+        var visual = owner.GetComponentInParent<VisualModeObject>();
+        var presentation = owner.GetComponentInParent<PathPresentation>();
+        return (visual == null || visual.IsVisualVisible) && (presentation == null || presentation.IsReady);
     }
 
     private void OnEnable()

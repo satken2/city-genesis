@@ -392,7 +392,7 @@ public static class RoadEquipmentGenerator
         return new Vector2(Mathf.Max(-min.x, max.x) * Mathf.Abs(scale.x), Mathf.Max(-min.z, max.z) * Mathf.Abs(scale.z)).magnitude;
     }
 
-    private static GameObject Resolve(PathSummary path, string part, out string resource)
+    internal static GameObject Resolve(PathSummary path, string part, out string resource)
     {
         resource = $"{PathParts.Folder(path)}/{part}";
         var prefab = ModelManager.Instance?.GetModel(resource, true);

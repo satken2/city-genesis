@@ -10,7 +10,7 @@ internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
         RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
-        ObstructionFlash, WingtipFlash }
+        ObstructionFlash, WingtipFlash, RunwayFlash }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -44,7 +44,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.RunwayEdge => new Vector4(1.3f, 1.22f, 1.05f, 1.2f),
             Kind.RunwayThreshold => new Vector4(.08f, 1.45f, .38f, 1.2f),
             Kind.RunwayEnd => new Vector4(1.6f, .05f, .03f, 1.2f),
-            Kind.RunwayApproach => new Vector4(1.5f, 1.5f, 1.42f, 1.4f),
+            Kind.RunwayApproach => new Vector4(1.5f, 1.5f, 1.35f, .95f),
+            Kind.RunwayFlash => new Vector4(3.4f, 4.3f, 5.6f, 3.2f),
             Kind.ApronCenter => new Vector4(.045f, 1.62f, .53f, .86f),
             Kind.ApronEdge => new Vector4(.06f, .34f, 2.15f, 1.08f),
             Kind.ApronStop => new Vector4(1.82f, .64f, .035f, .84f),
@@ -123,6 +124,8 @@ internal sealed class RoadLightBatch : System.IDisposable
                 Kind.Headlights => 2,
                 Kind.Crane or Kind.Rooftop => 3,
                 Kind.ObstructionFlash or Kind.WingtipFlash => 4,
+                Kind.RunwayFlash => 5,
+                Kind.RunwayApproach => 6,
                 _ => 1,
             };
             int i = vertices.Count;

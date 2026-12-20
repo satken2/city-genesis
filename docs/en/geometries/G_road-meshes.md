@@ -6,12 +6,12 @@ Unity assembles path models for roads, tracks, power lines, ropeways, and simila
 
 ## Generation flow
 
-1. **Select a generator.** Master `model_type` chooses `default` roads, `track` railways, `station_house` station buildings, `pier` ferry piers, `outline` paths with no physical form such as waterways, drawn as dashed lines along both edges of their width, `power_line` power-line towers and wires, `runway` runway pavement and markings, or `none` for no rendering. Missing values use `default`.
+1. **Select a generator.** Master `model_type` chooses `default` roads, `track` railways, `station_house` station buildings, `pier` ferry piers, `outline` paths with no physical form such as waterways, drawn as dashed lines along both edges of their width, `power_line` power-line towers and wires, `runway` runway pavement, markings, and lighting equipment, or `none` for no rendering. Missing values use `default`.
 2. **Create a centerline.** Sample saved cubic Béziers using shared geometry calculations. Follow [path geometry](A_path-geometry.md) for control completion, terrain following, and design profiles. Use retrieved terrain elevations after earthworks and keep rendered road cross-sections horizontal.
 3. **Connect and trim.** Nodes continuing an identical cross-section straight ahead connect paths directly at the node. Other nodes trim centerlines at cut sections and fill the perimeter with intersection surfaces, connecting sidewalks and walls using matching models ([path intersections](J_path-intersections.md)). Logical public transit paths do not participate in intersection generation; only the underlying roads and tracks determine junction geometry. Ropeways, power lines, and pipelines without surfaces render to anchors without intersections.
 4. **Build splines.** Create splines from trimmed points. Straight paths with waypoint corners omit waypoints inside the intersection and split the remaining spans into separate splines. Preserve the remaining corners and each span's height settings, filling corners like intersections.
 5. **Place parts.** Dreamteck Splines SplineMesh bends repeated model parts along the spline.
-6. **Create selection geometry.** A separate road-width ribbon along the spline supplies the collider.
+6. **Create selection geometry.** A separate road-width ribbon along the spline supplies the collider. Equipment drawn beyond a path, such as the approach lights extending from both runway ends, lies outside both its occupied area and its selection collider.
 
 Rendering does not modify saved data. Intersection trimming, ramp height blending, and pillar omission are visual adjustments that do not alter saved geometry, connectivity, or traffic. Changing street-parked cars and ropeway cabins are rendered separately by [vehicle rendering](O_vehicle-rendering.md). Placement previews use the same generators.
 
@@ -44,11 +44,14 @@ Models use `Models/Paths/p{path_variant}/{part}`, falling back to `Models/Paths/
 | `pillar`, `pillar_cap` | Elevated support and cap |
 | `pillar_leg`, `pillar_crossbeam`, `pillar_arm` | Legs assembled where a pillar cannot stand, with the portal-frame beam or the ㄱ-shaped arm |
 | `span` | Bridge structure stretched across each span between piers (trusses, arches, and the like) |
+| `approach_bar`, `approach_side`, `approach_pile`, `approach_walk` | Runway approach light assemblies along the centerline and on either side of the crossbar, support piles, and inspection walkway |
 | `tree`, `center_tree`, `streetlight`, `utility_pole`, `utility_box`, `fence`, `bench`, `bin`, `planter`, `hedge`, `center_hedge`, `advert` | Roadside equipment |
 | `far`, `far_elevated` | Far models (variants with `far_elevated` switch to it on elevated spans) |
 | `{part}_close` | Close-up model |
 
 Dedicated structures such as suspension bridges, on-street LRT, and ropeway stations keep generator-specific parts in the same folders. Structures drawn only when their part exists, such as suspension bridge towers, can differ per appearance by placing them in appearance folders. Materials are shared by name ([material resolution](R_material-resolution.md)). Master `body_material` names the material for surfaces without models, such as intersections and far strips.
+
+On active runways, approach lights extend along the runway centerline from 60 to 900 m beyond each threshold at 30 m intervals. Extra assemblies on both sides form a crossbar at 300 m. Piles reach the ground or seabed, and an inspection walkway connects elevated sections. At night, steady white lights remain on while sequenced flashing lights sweep inward toward each threshold twice per second.
 
 ## Fallback and LOD
 

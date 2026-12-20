@@ -1,0 +1,253 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+[InitializeOnLoad]
+public static class RunwayQA
+{
+    const BindingFlags Fields = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+    static Assembly runtime;
+    static string output;
+    static int checks;
+    static Type T(string type) => runtime.GetType(type, true);
+    static object Field(object obj, string name) => obj.GetType().GetField(name, Fields).GetValue(obj);
+    static void Set(object obj, string name, object value) => obj.GetType().GetField(name, Fields).SetValue(obj, value);
+    static void Check(bool ok, string message) { checks++; if (!ok) throw new Exception(message); }
+
+    static RunwayQA()
+    {
+        if (SessionState.GetBool("RunwayQA", false)) EditorApplication.delayCall += Start;
+    }
+
+    public static void Run()
+    {
+        GraphicsSettings.defaultRenderPipeline = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
+        QualitySettings.renderPipeline = GraphicsSettings.defaultRenderPipeline;
+        PlayerSettings.colorSpace = ColorSpace.Linear;
+        ModelPrefabGenerator.SyncAll();
+        SessionState.SetBool("RunwayQA", true);
+        EditorApplication.EnterPlaymode();
+    }
+
+    static void Start()
+    {
+        if (!EditorApplication.isPlaying) { EditorApplication.delayCall += Start; return; }
+        SessionState.SetBool("RunwayQA", false);
+        output = Directory.GetParent(Application.dataPath).FullName;
+        string root = Path.GetFullPath(output + "/../..");
+        try
+        {
+            AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+            {
+                foreach (var dir in new[] { "Temp/bin/Debug", "Library/ScriptAssemblies", "Assets/Plugins" })
+                {
+                    var file = Path.Combine(root, dir, new AssemblyName(e.Name).Name + ".dll");
+                    if (File.Exists(file)) return Assembly.LoadFrom(file);
+                }
+                return null;
+            };
+            runtime = Assembly.LoadFrom(root + "/Temp/bin/Debug/Assembly-CSharp.dll");
+            var models = (MonoBehaviour)new GameObject("Models").AddComponent(T("ModelManager"));
+            models.StartCoroutine(Guard(Suite()));
+        }
+        catch (Exception ex) { Finish(ex); }
+    }
+
+    static IEnumerator Guard(IEnumerator suite)
+    {
+        while (true)
+        {
+            try { if (!suite.MoveNext()) break; }
+            catch (Exception ex) { Finish(ex); yield break; }
+            yield return suite.Current;
+        }
+        Finish(null);
+    }
+
+    static void Finish(Exception ex)
+    {
+        File.WriteAllText(output + "/result.txt", ex == null ? "PASS checks=" + checks : "FAIL " + ex);
+        EditorApplication.Exit(ex == null ? 0 : 1);
+    }
+
+    static GameObject Build(object path, List<Vector3> points, bool far)
+    {
+        if (far)
+        {
+            var parent = new GameObject("Far");
+            T("RunwayPath").GetMethod("GenerateFar").Invoke(null, new object[] { parent, points, path });
+            return parent;
+        }
+        var setback = Activator.CreateInstance(T("SidewalkSetback"));
+        var result = T("RunwayPath").GetMethod("Generate").Invoke(Activator.CreateInstance(T("RunwayPath")),
+            new[] { path, points, setback, setback });
+        var collider = (Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
+        Vector3 axis = (points[1] - points[0]).normalized;
+        Check(collider.vertices.All(v => Vector3.Dot(v - points[0], axis) >= -.01f &&
+            Vector3.Dot(v - points[1], axis) <= .01f), "Collider exceeds the thresholds");
+        Object.DestroyImmediate(collider);
+        return (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
+    }
+
+    static void Verify(GameObject runway, List<Vector3> points)
+    {
+        var lights = runway.GetComponent(T("RunwayLights"));
+        var local = (IDictionary)Field(lights, "local");
+        List<Matrix4x4> Positions(string kind) => (List<Matrix4x4>)local[Enum.Parse(T("RoadLightBatch+Kind"), kind)];
+        var flashes = Positions("RunwayFlash");
+        var parts = ((IList)Field(runway.GetComponent(T("InstancedPartMember")), "instances")).Cast<object>().ToArray();
+        var bars = parts.Where(p => ((string)Field(p, "path")).EndsWith("/approach_bar")).ToArray();
+        Check(bars.Length == 58 && flashes.Count == 58 && Positions("RunwayApproach").Count == 326, "Lamp count");
+        Check(runway.GetComponentsInChildren<Collider>().Length == 0, "Equipment colliders");
+        for (int i = 0; i < bars.Length; i++)
+        {
+            int end = i / 29;
+            Vector3 heading = (points[end] - points[1 - end]).normalized;
+            Matrix4x4 pose = (Matrix4x4)Field(bars[i], "local");
+            var expected = points[end] + heading * (60 + i % 29 * 30);
+            Check(Vector3.ProjectOnPlane(pose.MultiplyPoint3x4(Vector3.zero) - expected, Vector3.up).magnitude < .05f, "Spacing");
+            Check(Vector3.Dot(pose.MultiplyVector(Vector3.forward), heading) > .999f, "Lens facing");
+            Check(Vector3.Distance(flashes[i].GetColumn(3), pose.MultiplyPoint3x4(new Vector3(0, .83f, .225f))) < .001f, "Flash alignment");
+        }
+        foreach (var part in parts.Where(p => ((string)Field(p, "path")).EndsWith("/approach_pile")))
+        {
+            var foot = ((Matrix4x4)Field(part, "local")).MultiplyPoint3x4(Vector3.down);
+            Check(foot.y < (float)T("Utils").GetMethod("GetGroundHeight").Invoke(null, new object[] { foot }), "Floating pile");
+        }
+    }
+
+    static IEnumerator Suite()
+    {
+        var master = new GameObject("Master").AddComponent(T("MasterDataStore"));
+        var row = Activator.CreateInstance(T("PathMasterItem"));
+        Set(row, "model_type", "runway"); Set(row, "body_material", "PATH_CONCRETE"); Set(row, "width", 60f);
+        ((IDictionary)Field(master, "pathMasterById"))[801] = row;
+        Set(master, "backendInitialized", true);
+        var path = Activator.CreateInstance(T("GeneratedModels.PathSummary"));
+        Set(path, "path_id", 1); Set(path, "path_variant", 801); Set(path, "path_type", 8); Set(path, "width", 60f);
+        var points = new List<Vector3> { new Vector3(0, 4.1f, 0), new Vector3(0, 4.1f, 1800) };
+        // 始端は平地、終端は海へ下る岸。地中に延びる杭の長さと通路の有無を同じ滑走路で検査する。
+        var data = new TerrainData { heightmapResolution = 513, size = new Vector3(4096, 32, 4096) };
+        var heights = new float[513, 513];
+        for (int z = 0; z <= 512; z++)
+            for (int x = 0; x <= 512; x++)
+                heights[z, x] = Mathf.Lerp(12, 3, Mathf.InverseLerp(1860, 1880, z * 8 - 1024)) / 32;
+        data.SetHeights(0, 0, heights);
+        var terrain = Terrain.CreateTerrainGameObject(data);
+        terrain.transform.position = new Vector3(-2048, -8, -1024);
+        terrain.GetComponent<Terrain>().drawHeightmap = false;
+        Set(path, "status", T("Constants").GetField("STATUS_CONSTRUCTING").GetValue(null));
+        var construction = Build(path, points, false);
+        Check(construction.GetComponent(T("RunwayLights")) == null && construction.GetComponent(T("InstancedPartMember")) == null, "Construction");
+        Object.DestroyImmediate(construction);
+        Set(path, "status", T("Constants").GetField("STATUS_ACTIVE").GetValue(null));
+        var skew = points.Select(p => Quaternion.Euler(0, 38, 0) * p).Reverse().ToList();
+        var far = Build(path, skew, true);
+        Verify(far, skew);
+        Object.DestroyImmediate(far);
+        var cam = Camera.main ?? new GameObject("Main").AddComponent<Camera>();
+        cam.tag = "MainCamera";
+        cam.transform.position = new Vector3(3, 2.8f, 2706);
+        var runway = Build(path, points, false);
+        Verify(runway, points);
+        var items = ((IList)Field(runway.GetComponent(T("InstancedPartMember")), "instances")).Cast<object>();
+        var walk = items.Where(p => ((string)Field(p, "path")).EndsWith("/approach_walk")).ToList();
+        Check(walk.Count > 0 && walk.All(p => ((Matrix4x4)Field(p, "local")).m23 > 1800), "Shoreline spans");
+        var index = T("RunwayLights").GetMethod("FlashIndex", Fields);
+        for (int cycle = 0; cycle < 2; cycle++)
+        {
+            for (int i = 0; i < 29; i++)
+                Check((int)index.Invoke(null, new object[] { cycle * .5f + (i + .5f) * .014f }) == 28 - i, "Flash order");
+            Check((int)index.Invoke(null, new object[] { cycle * .5f + .46f }) < 0, "Dark gap");
+        }
+        var shader = Resources.Load<Shader>("Shaders/RoadLights");
+        Check(shader != null && !ShaderUtil.ShaderHasError(shader), "Road lights shader");
+        if (!Environment.GetCommandLineArgs().Contains("-captureRunway")) yield break;
+
+        // 検証シーンの海面と敷地。滑走路の描画には本編の生成器と灯火のバッチをそのまま使う。
+        void Surface(Vector3 center, Vector3 size, Color color)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.transform.position = center;
+            go.transform.localScale = size;
+            var surface = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = color };
+            surface.SetFloat("_Smoothness", 0f);
+            surface.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+            go.GetComponent<Renderer>().sharedMaterial = surface;
+        }
+        Surface(new Vector3(0, 1.5f, 420), new Vector3(780, 5, 2880), new Color(.42f, .49f, .28f));
+        Surface(new Vector3(0, -.5f, 0), new Vector3(12000, 1, 12000), new Color(.09f, .25f, .36f));
+        var sun = Object.FindAnyObjectByType<Light>() ?? new GameObject("Sun").AddComponent<Light>();
+        sun.type = LightType.Directional;
+        sun.transform.rotation = Quaternion.Euler(41, 210, 0);
+        sun.shadows = LightShadows.Soft;
+        cam.clearFlags = CameraClearFlags.SolidColor;
+        cam.fieldOfView = 39;
+        cam.nearClipPlane = .15f;
+        cam.farClipPlane = 8000;
+        cam.targetTexture = new RenderTexture(1600, 900, 24);
+        var pixels = new Texture2D(1600, 900, TextureFormat.RGB24, false);
+        T("TrafficClock").GetMethod("SetManualPaused").Invoke(null, new object[] { true });
+        void View(Vector3 position, Vector3 focus, bool night)
+        {
+            cam.transform.position = position;
+            cam.transform.LookAt(focus);
+            cam.backgroundColor = night ? new Color(.025f,.045f,.095f) : new Color(.7f,.82f,.88f);
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = night ? new Color(.035f,.055f,.10f) : new Color(.38f,.42f,.49f);
+            sun.intensity = night ? .035f : 1.15f;
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = cam.backgroundColor;
+            RenderSettings.fogStartDistance = night ? 1050 : 60;
+            RenderSettings.fogEndDistance = night ? 4500 : 1700;
+            T("NightLights").GetMethod("SetLevel").Invoke(null, new object[] { night ? 1f : 0f });
+        }
+        void Save(string name)
+        {
+            RenderTexture.active = cam.targetTexture;
+            pixels.ReadPixels(new Rect(0, 0, 1600, 900), 0, 0);
+            pixels.Apply();
+            File.WriteAllBytes(output + "/Captures/" + name + ".png", pixels.EncodeToPNG());
+            RenderTexture.active = null;
+        }
+        int settle = (int)T("DrawLodConfig").GetField("REEVALUATE_INTERVAL_FRAMES").GetValue(null) + 3;
+        View(new Vector3(3, 6.5f, 2705), new Vector3(0, 5, 2700), false);
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("day");
+        View(new Vector3(19, 13, 2127), new Vector3(0, 5, 2100), false);
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("crossbar");
+        View(new Vector3(-3, 6.4f, -908), new Vector3(0, 5, -900), false);
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("land");
+        View(new Vector3(3, 6.5f, 2705), new Vector3(0, 5, 2700), true);
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("lens");
+        View(new Vector3(341, 232, 2972), new Vector3(0, 4, 2200), true);
+        for (int j = 0; j < settle; j++) yield return null;
+        var lights = runway.GetComponent(T("RunwayLights"));
+        var selected = (List<Matrix4x4>)Field(lights, "flashes");
+        for (int i = 0; i < 30; i++)
+        {
+            T("TrafficClock").GetField("pausedAt", Fields).SetValue(null, i / 60f);
+            yield return null;
+            if (i == 0 || i == 12 || i == 24)
+            {
+                int station = (int)index.Invoke(null, new object[] { i / 60f });
+                float distance = 60 + station * 30 + .225f;
+                Check(selected.Count == 2 && Mathf.Abs(selected[0].m23 + distance) < .002f
+                    && Mathf.Abs(selected[1].m23 - 1800 - distance) < .002f, "Both ends in phase");
+            }
+            Save("night" + i.ToString("D2"));
+        }
+        Check(!ShaderUtil.ShaderHasError(shader), "Rendered shader");
+    }
+}

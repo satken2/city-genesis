@@ -9,32 +9,32 @@ using UnityEngine;
 public sealed class RunwayLights : MonoBehaviour
 {
     private static readonly Dictionary<RoadLightBatch.Kind, RoadLightBatch> batches = new();
-    private readonly Dictionary<RoadLightBatch.Kind, List<Vector3>> local = new();
+    private readonly Dictionary<RoadLightBatch.Kind, List<Matrix4x4>> local = new();
     private readonly Dictionary<RoadLightBatch.Kind, List<Matrix4x4>> poses = new();
+    private readonly List<Matrix4x4> flashes = new(2);
     private readonly Plane[] planes = new Plane[6];
     private Bounds localBounds;
     private bool hasBounds;
     private Matrix4x4 posedWith;
 
-    /// <summary>parent の座標の灯の位置を登録する。同じ親に何度呼んでも追記になる。</summary>
-    internal static void Attach(GameObject parent, List<(RoadLightBatch.Kind kind, Vector3 position)> lights)
+    /// <summary>親の座標で登録する。進入灯は配光に使うレンズの向きも保つ。</summary>
+    internal void Add(RoadLightBatch.Kind kind, Matrix4x4 pose)
     {
-        if (parent == null || lights == null || lights.Count == 0) return;
-        if (!parent.TryGetComponent(out RunwayLights owner)) owner = parent.AddComponent<RunwayLights>();
-        foreach (var (kind, position) in lights)
-        {
-            if (!owner.local.TryGetValue(kind, out var list)) owner.local.Add(kind, list = new List<Vector3>());
-            if (owner.hasBounds) owner.localBounds.Encapsulate(position);
-            else owner.localBounds = new Bounds(position, Vector3.zero);
-            owner.hasBounds = true;
-            list.Add(position);
-        }
-        owner.posedWith = default;
+        if (!local.TryGetValue(kind, out var list)) local.Add(kind, list = new List<Matrix4x4>());
+        Vector3 position = pose.GetColumn(3);
+        if (hasBounds) localBounds.Encapsulate(position);
+        else localBounds = new Bounds(position, Vector3.zero);
+        hasBounds = true;
+        list.Add(pose);
+        posedWith = default;
     }
+
+    // 毎秒2巡。外側から1灯ずつ進み、次の巡回まで消灯する。低いフレームレートでも巡回時間は保つ。
+    private static int FlashIndex(float time) => RunwayApproach.Stations - 1 - Mathf.FloorToInt(time % .5f / .014f);
 
     private void LateUpdate()
     {
-        if (NightLights.Level <= 0f || local.Count == 0) return;
+        if (NightLights.Level <= 0f || local.Count == 0 || !InstancedPartMember.RoadShown(this)) return;
         var camera = Camera.main;
         if (camera == null) return;
         Matrix4x4 matrix = transform.localToWorldMatrix;
@@ -44,17 +44,26 @@ public sealed class RunwayLights : MonoBehaviour
         if (matrix != posedWith)
         {
             posedWith = matrix;
-            foreach (var (kind, positions) in local)
+            foreach (var (kind, lamps) in local)
             {
-                if (!poses.TryGetValue(kind, out var list)) poses.Add(kind, list = new List<Matrix4x4>(positions.Count));
+                if (!poses.TryGetValue(kind, out var list)) poses.Add(kind, list = new List<Matrix4x4>(lamps.Count));
                 list.Clear();
-                foreach (var position in positions) list.Add(Matrix4x4.Translate(matrix.MultiplyPoint3x4(position)));
+                foreach (var lamp in lamps) list.Add(matrix * lamp);
             }
         }
         foreach (var (kind, list) in poses)
         {
             if (!batches.TryGetValue(kind, out var batch)) batches.Add(kind, batch = new RoadLightBatch(kind));
-            batch.Draw(camera, list);
+            if (kind == RoadLightBatch.Kind.RunwayFlash)
+            {
+                if (!GraphicsConfig.BuildingAnimations) continue;
+                int index = FlashIndex(TrafficClock.Time);
+                if (index < 0) continue;
+                flashes.Clear();
+                for (int i = index; i < list.Count; i += RunwayApproach.Stations) flashes.Add(list[i]);
+                batch.Draw(camera, flashes);
+            }
+            else batch.Draw(camera, list);
         }
     }
 }
