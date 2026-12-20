@@ -10,7 +10,7 @@ internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
         RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
-        ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight }
+        ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight, RunwayCenter, RunwayTouchdown, TaxiwayCenter, TaxiwayEdge }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -42,10 +42,14 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.WingtipFlash => new Vector4(2.4f, 2.55f, 2.8f, 1.05f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
-            Kind.RunwayEdge => new Vector4(1.3f, 1.22f, 1.05f, 1.2f),
-            Kind.RunwayThreshold => new Vector4(.08f, 1.45f, .38f, 1.2f),
-            Kind.RunwayEnd => new Vector4(1.6f, .05f, .03f, 1.2f),
-            Kind.RunwayApproach => new Vector4(1.5f, 1.5f, 1.35f, .95f),
+            Kind.RunwayEdge => new Vector4(2.45f, 1.85f, 1.18f, 1.55f),
+            Kind.RunwayCenter => new Vector4(1.75f, 1.78f, 1.85f, 1.14f),
+            Kind.RunwayTouchdown => new Vector4(1.9f, 1.7f, 1.32f, 1f),
+            Kind.RunwayThreshold => new Vector4(.035f, 2.25f, .39f, 1.32f),
+            Kind.RunwayEnd => new Vector4(2.75f, .012f, .006f, 1.15f),
+            Kind.RunwayApproach => new Vector4(1.85f, 1.78f, 1.55f, 1.08f),
+            Kind.TaxiwayCenter => new Vector4(.015f, 1.35f, .32f, .82f),
+            Kind.TaxiwayEdge => new Vector4(.045f, .20f, 2.2f, .94f),
             Kind.RunwayFlash => new Vector4(3.4f, 4.3f, 5.6f, 3.2f),
             Kind.ApronCenter => new Vector4(.045f, 1.62f, .53f, .86f),
             Kind.ApronEdge => new Vector4(.06f, .34f, 2.15f, 1.08f),
@@ -128,6 +132,8 @@ internal sealed class RoadLightBatch : System.IDisposable
                 Kind.ObstructionFlash or Kind.WingtipFlash => 4,
                 Kind.RunwayFlash => 5,
                 Kind.RunwayApproach => 6,
+                Kind.RunwayThreshold or Kind.RunwayEnd or Kind.RunwayCenter or Kind.RunwayTouchdown => 7,
+                Kind.RunwayEdge or Kind.TaxiwayCenter or Kind.TaxiwayEdge => 8,
                 _ => 1,
             };
             int i = vertices.Count;

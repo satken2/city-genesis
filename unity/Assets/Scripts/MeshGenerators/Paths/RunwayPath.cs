@@ -9,7 +9,7 @@ using GeneratedModels;
 ///
 /// 敷地の幅は整地と選択に使う。路肩込みの本体と誘導路は RunwayGround で近景と遠景を揃える。
 /// 標識と灯火は敷地内の離着陸軸に沿わせる。幅45mの外は路肩。
-/// 灯火(縁・末端・進入灯)は稼働中の滑走路だけに付け、<see cref="RunwayLights"/> が光点で描く。
+/// 滑走路・誘導路・進入灯の光点は稼働中だけ <see cref="RunwayLights"/> でまとめて描く。
 /// 滑走路は全体が見える遠景で眺めることが多いので、遠景でも標識と灯火を重ねる(<see cref="GenerateFar"/>)。
 /// 滑走路は直線(curve_allowed=false)なので、標識と灯火は中心線の折れ線に沿って置く。
 /// </summary>
@@ -34,6 +34,8 @@ public class RunwayPath : IPathMeshGenerator
     private const float FarPaintLift = 0.3f;         // 遠景の標識を路面の板から浮かせる高さ。遠景の深度の粗さで板に埋もれないようにする(m)
 
     private const float EdgeLightSpacing = 60f;
+    private const float CentreLightSpacing = 15f;
+    private const float TouchdownSpacing = 30f;
     private const float EdgeLightOutside = 1f;       // 舗装の縁から縁灯まで(m)
     private const float BarLightSpacing = 3f;        // 末端灯・終端灯の横の列の間隔(m)
     private const float BarLightFromEnd = 3f;        // 滑走路の端から末端灯(外側・緑)と終端灯(内側・赤)まで(m)
@@ -56,37 +58,46 @@ public class RunwayPath : IPathMeshGenerator
 
         var centre = SampleCentreline(spline);
         float[] along = Along(centre);
-        AddGround(container, spline, pathData, centre);
-        AddDressing(container, pathData, centre, along, width, RoadPartHeights.LINE_ABOVE_SPLINE);
+        var lights = CreateLights(container, pathData);
+        AddGround(container, spline, pathData, centre, lights);
+        AddDressing(container, pathData, centre, along, width, RoadPartHeights.LINE_ABOVE_SPLINE, lights);
 
         Mesh colliderMesh = RoadPath.BuildColliderMeshFromSpline(spline, width);
         if (colliderMesh != null) colliderMesh.name = $"RunwayCollider_{pathData.path_id}";
         return new PathMeshResult(colliderMesh, true, container);
     }
 
-    internal static void AddGround(GameObject container, SplineComputer spline, PathSummary path, List<Vector3> centre)
+    private static RunwayLights CreateLights(GameObject parent, PathSummary path) =>
+        path.status == Constants.STATUS_ACTIVE ? parent.AddComponent<RunwayLights>() : null;
+
+    internal static void AddGround(GameObject container, SplineComputer spline, PathSummary path, List<Vector3> centre,
+        RunwayLights lights = null)
     {
         string variant = $"{PathParts.Folder(path)}/body", type = $"Models/Paths/p{path.path_type}/body";
         GameObject body = null;
         if (ModelManager.Instance?.GetModel(variant, true) != null || ModelManager.Instance?.GetModel(type, true) != null)
             body = RoadPath.CreateSplineMesh(container, spline, variant, Constants.RUNWAY_BODY_WIDTH_M,
                 RunwayLayout.Axis(path.path_variant), RoadPartHeights.BODY_ABOVE_SPLINE, false, type);
-        var ground = RunwayGround.Build(path, centre, false, out var materials, body == null);
+        var ground = RunwayGround.Build(path, centre, false, out var materials, body == null, lights);
         if (ground != null) AddMesh(container, "RunwayBody", ground, materials, true);
     }
 
-    /// <summary>遠景の滑走路に標識と灯火を足す。points は遠景の敷地中心線。</summary>
-    public static void GenerateFar(GameObject parent, List<Vector3> points, PathSummary path)
+    /// <summary>遠景の舗装も標識も同じ敷地中心線を使い、誘導路と滑走路の灯火を一緒に登録する。</summary>
+    public static Mesh GenerateFar(GameObject parent, List<Vector3> points, PathSummary path, out Material[] materials)
     {
-        if (PathMeshFactory.GetModelType(path) != "runway" || points == null || points.Count < 2) return;
+        var lights = CreateLights(parent, path);
+        var ground = RunwayGround.Build(path, points, true, out materials, lights: lights);
+        if (ground == null) return null;
         RoadPath.GetPathMasterParams(path, out float width, out _, out _, out _, out _, out _, out _,
             out _, out _, out _, out _);
         var centre = new List<Vector3>(points);
-        AddDressing(parent, path, centre, Along(centre), width, FarPaintLift);
+        AddDressing(parent, path, centre, Along(centre), width, FarPaintLift, lights);
+        return ground;
     }
 
     // 工事中は中心線が建設済みの部分だけなので、末端標識と灯火は完成した滑走路にだけ付ける。
-    private static void AddDressing(GameObject parent, PathSummary path, List<Vector3> centre, float[] along, float width, float lift)
+    private static void AddDressing(GameObject parent, PathSummary path, List<Vector3> centre, float[] along, float width,
+        float lift, RunwayLights lights)
     {
         if (path.status == Constants.STATUS_CONSTRUCTING) return;
         Vector3 right = Vector3.Cross(Vector3.up, centre[^1] - centre[0]).normalized;
@@ -97,9 +108,8 @@ public class RunwayPath : IPathMeshGenerator
         if (paint != null) paint = BuildingManager.GetSharedDepthOffsetMaterials(new[] { paint })[0];
         AddMesh(parent, "RunwayMarkings", Markings(centre, along, paved, lift), new[] { paint }, false);
         AddRubber(parent, centre, along, lift);
-        if (path.status != Constants.STATUS_ACTIVE) return;
-        var lights = parent.AddComponent<RunwayLights>();
-        AddLights(lights, centre, along, paved);
+        if (lights == null) return;
+        AddLights(lights, centre, along, paved, lift);
         RunwayApproach.Attach(parent, path, centre, lights);
     }
 
@@ -187,33 +197,60 @@ public class RunwayPath : IPathMeshGenerator
     }
 
     /// <summary>
-    /// 縁灯は両側に一定間隔、両端に末端灯(外側・緑)と終端灯(内側・赤)の横の列を置く。
+    /// 中心線灯と接地帯灯は標示のすぐ上に埋め込む。接地帯と緑の末端灯は進入機に、赤の終端灯は滑走路内に向ける。
     /// </summary>
-    private static void AddLights(RunwayLights lights, List<Vector3> centre, float[] along, float paved)
+    private static void AddLights(RunwayLights lights, List<Vector3> centre, float[] along, float paved, float lift)
     {
         float length = along[along.Length - 1];
         float half = paved * 0.5f;
-        void OnRunway(RoadLightBatch.Kind kind, float s, float lateral)
+        float inset = lift + .04f;
+        void OnRunway(RoadLightBatch.Kind kind, float s, float lateral, float height, Quaternion facing)
         {
             Sample(centre, along, s, out Vector3 position, out Vector3 right);
-            lights.Add(kind, Matrix4x4.Translate(position + right * lateral + Vector3.up * LightHeight));
+            lights.Add(kind, Matrix4x4.TRS(position + right * lateral + Vector3.up * height, facing, Vector3.one));
         }
 
         int edges = Mathf.Max(1, Mathf.RoundToInt(length / EdgeLightSpacing));
         for (int k = 0; k <= edges; k++)
         {
             float s = length * k / edges;
-            OnRunway(RoadLightBatch.Kind.RunwayEdge, s, -half - EdgeLightOutside);
-            OnRunway(RoadLightBatch.Kind.RunwayEdge, s, half + EdgeLightOutside);
+            OnRunway(RoadLightBatch.Kind.RunwayEdge, s, -half - EdgeLightOutside, LightHeight, Quaternion.identity);
+            OnRunway(RoadLightBatch.Kind.RunwayEdge, s, half + EdgeLightOutside, LightHeight, Quaternion.identity);
         }
+        Vector3 forward = Vector3.ProjectOnPlane(centre[^1] - centre[0], Vector3.up);
+        if (forward == Vector3.zero) return;
+        int intervals = Mathf.RoundToInt(length / CentreLightSpacing);
         int bar = Mathf.FloorToInt(half / BarLightSpacing);
         foreach (bool fromStart in new[] { true, false })
         {
-            float End(float distance) => fromStart ? -distance : length + distance;
+            float End(float distance) => fromStart ? distance : length - distance;
+            Quaternion outward = Quaternion.LookRotation(fromStart ? -forward : forward);
+            Quaternion inward = Quaternion.LookRotation(fromStart ? forward : -forward);
             for (int k = -bar; k <= bar; k++)
             {
-                OnRunway(RoadLightBatch.Kind.RunwayThreshold, End(BarLightFromEnd), k * BarLightSpacing);
-                OnRunway(RoadLightBatch.Kind.RunwayEnd, End(-BarLightFromEnd), k * BarLightSpacing);
+                OnRunway(RoadLightBatch.Kind.RunwayThreshold, End(-BarLightFromEnd), k * BarLightSpacing, LightHeight, outward);
+                OnRunway(RoadLightBatch.Kind.RunwayEnd, End(BarLightFromEnd), k * BarLightSpacing, LightHeight, inward);
+            }
+            // 中心線の同じ位置に逆向きのレンズを置く。進行先の終端までの距離で白、赤白交互、赤と変わる。
+            float warning = Mathf.Min(900f, length * .5f);
+            for (int k = 1; k < intervals; k++)
+            {
+                float remaining = length * k / intervals;
+                bool red = remaining <= warning / 3f || (remaining <= warning && k % 2 == 0);
+                OnRunway(red ? RoadLightBatch.Kind.RunwayEnd : RoadLightBatch.Kind.RunwayCenter,
+                    End(remaining), 0f, inset, inward);
+            }
+
+            // 両端から並べる3灯の横列。短い滑走路でも中央で反対側の列と重ねない。
+            float limit = Mathf.Min(900f, (length - TouchdownSpacing) * .5f);
+            for (float d = TouchdownSpacing; d <= limit; d += TouchdownSpacing)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    float x = AimingInner + i * 1.5f;
+                    OnRunway(RoadLightBatch.Kind.RunwayTouchdown, End(d), -x, inset, outward);
+                    OnRunway(RoadLightBatch.Kind.RunwayTouchdown, End(d), x, inset, outward);
+                }
             }
         }
     }

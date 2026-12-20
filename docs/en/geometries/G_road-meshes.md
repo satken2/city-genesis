@@ -19,7 +19,7 @@ For paths shown in the city, copies of the same part split between left and righ
 
 Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
 
-For runways, the site centerline determines the positions of the runway axis and taxiways. The terrain remains visible outside the pavement. Pavement markings and touchdown tire marks follow the runway and taxiway geometry even at far LOD. Near views add signs. Both pavement markings and signs use runway numbers derived from the approach heading on the map.
+For runways, the site centerline determines the positions of the runway axis and taxiways. The terrain remains visible outside the pavement. Pavement markings and touchdown tire marks follow the runway and taxiway geometry even at far LOD. Near views add signs. At night, rows of lights on active runways and their taxiways also follow the pavement at far LOD. Both pavement markings and signs use runway numbers derived from the approach heading on the map.
 
 For asphalt roads that follow the terrain, the core grades the roadbed 17 cm below the shoulder. The road surface sits 20 cm above the roadbed, leaving a 3 cm step on level ground. On sections without sidewalks, Unity extends the sides of the pavement outward to form earthen shoulders. The outer edges dip into the terrain and blend with the ground color. The driving surface keeps its designed width and height.
 

@@ -2740,7 +2740,7 @@ public partial class PathManager : BaseApiDataManager
         else
         {
             mesh = path.path_type == Constants.PATH_RUNWAY
-                ? RunwayGround.Build(path, points, true, out Material[] farMaterials)
+                ? RunwayPath.GenerateFar(pathGO, points, path, out Material[] farMaterials)
                 : PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out farMaterials);
             if (mesh != null)
             {
@@ -2750,7 +2750,6 @@ public partial class PathManager : BaseApiDataManager
                 mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             SuspensionBridgeGenerator.GenerateFar(pathGO, points, path);
-            RunwayPath.GenerateFar(pathGO, points, path);
         }
 
         var identity = pathGO.AddComponent<RenderCacheIdentity>();

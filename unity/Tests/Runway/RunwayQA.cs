@@ -82,7 +82,9 @@ public static class RunwayQA
         if (far)
         {
             var parent = new GameObject("Far");
-            T("RunwayPath").GetMethod("GenerateFar").Invoke(null, new object[] { parent, points, path });
+            var ground = (Mesh)T("RunwayPath").GetMethod("GenerateFar").Invoke(null, new object[] { parent, points, path, null });
+            Check(ground != null, "Far runway surface");
+            Object.DestroyImmediate(ground);
             return parent;
         }
         var setback = Activator.CreateInstance(T("SidewalkSetback"));
@@ -96,7 +98,7 @@ public static class RunwayQA
         return (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
     }
 
-    static void Verify(GameObject runway, List<Vector3> points)
+    static void Verify(GameObject runway, List<Vector3> points, bool parallel = false)
     {
         Vector3 along = (points[1] - points[0]).normalized;
         Vector3 across = Vector3.Cross(Vector3.up, along).normalized;
@@ -110,6 +112,29 @@ public static class RunwayQA
         var lights = runway.GetComponent(T("RunwayLights"));
         var local = (IDictionary)Field(lights, "local");
         List<Matrix4x4> Positions(string kind) => (List<Matrix4x4>)local[Enum.Parse(T("RoadLightBatch+Kind"), kind)];
+        float Station(Matrix4x4 m) => Vector3.Dot((Vector3)m.GetColumn(3) - points[0], along);
+        float Lateral(Matrix4x4 m) => Vector3.Dot((Vector3)m.GetColumn(3) - points[0], across);
+        float Facing(Matrix4x4 m) => Vector3.Dot(m.MultiplyVector(Vector3.forward), along);
+        var white = Positions("RunwayCenter");
+        var red = Positions("RunwayEnd");
+        Check(white.All(m => Mathf.Abs(Lateral(m)) < .05f), "Centerline on runway axis");
+        foreach (int sign in new[] { 1, -1 })
+        {
+            float FromEnd(Matrix4x4 m) => sign > 0 ? Station(m) : 1800f - Station(m);
+            Check(white.Any(m => Mathf.Abs(FromEnd(m) - 15) < .05f && Facing(m) * sign < -.99f) &&
+                red.Any(m => Mathf.Abs(FromEnd(m) - 15) < .05f && Facing(m) * sign > .99f),
+                "Centerline color by direction");
+            var barsAtEnd = Positions("RunwayTouchdown").Where(m => Facing(m) * sign < -.99f).ToList();
+            Check(barsAtEnd.Count == 29 * 6 && barsAtEnd.All(m => FromEnd(m) is > 29f and < 900f) &&
+                barsAtEnd.Count(m => Lateral(m) > 0) == 29 * 3, "Paired touchdown lights");
+        }
+        Check(new[] { "TaxiwayCenter", "TaxiwayEdge" }.All(kind =>
+            local.Contains(Enum.Parse(T("RoadLightBatch+Kind"), kind)) == parallel), "Taxiway lights match pavement");
+        if (parallel)
+        {
+            Check(Positions("TaxiwayCenter").Any(m => Mathf.Abs(Lateral(m) - 110f) < .05f), "Parallel taxiway center");
+            Check(Positions("TaxiwayEdge").All(m => Lateral(m) >= 29.95f), "Taxiway edge crosses runway");
+        }
         var flashes = Positions("RunwayFlash");
         var parts = ((IList)Field(runway.GetComponent(T("InstancedPartMember")), "instances")).Cast<object>().ToArray();
         var bars = parts.Where(p => ((string)Field(p, "path")).EndsWith("/approach_bar")).ToArray();
@@ -204,9 +229,11 @@ public static class RunwayQA
         Vector3 left = Vector3.Cross((skew[1] - skew[0]).normalized, Vector3.up);
         float shift = (float)T("Constants").GetField("RUNWAY_AXIS_LEFT_M").GetValue(null);
         var offset = Build(path, skew, true);
-        Verify(offset, skew.Select(p => p + left * shift).ToList());
+        var shifted = skew.Select(p => p + left * shift).ToList();
+        Verify(offset, shifted, true);
         Object.DestroyImmediate(offset);
         var detailed = Build(path, skew, false);
+        Verify(detailed, shifted, true);
         var ground = detailed.transform.Find("RunwayBody").GetComponent<MeshFilter>().sharedMesh;
         int invalid = ground.normals.Count(n => !(n.sqrMagnitude > .99f && n.sqrMagnitude < 1.01f));
         Check(invalid == 0, $"Invalid runway surface and fence normals: {invalid}/{ground.vertexCount}");
@@ -309,6 +336,26 @@ public static class RunwayQA
             }
             Save("night" + i.ToString("D2"));
         }
+
+        // 夜間の霞の中で、閃光が消えている間も滑走路と平行誘導路をたどれるかを同じ構図で確認する。
+        runway.SetActive(false);
+        Set(path, "path_variant", 802); Set(path, "width", 200f);
+        Build(path, new List<Vector3> { points[1], points[0] }, false);
+        void NightView(Vector3 position, Vector3 focus)
+        {
+            View(position, focus, true);
+            RenderSettings.fogStartDistance = 60f + position.y;
+            RenderSettings.fogEndDistance = 2300f + position.y * 4f;
+        }
+        NightView(new Vector3(73, 49, -225), new Vector3(27, 1, 0));
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("threshold");
+        NightView(new Vector3(40, 39, -720), new Vector3(35, 4, 130));
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("final");
+        NightView(new Vector3(490, 495, -130), new Vector3(-10, 4, 650));
+        for (int j = 0; j < settle; j++) yield return null;
+        Save("field");
         Check(!ShaderUtil.ShaderHasError(shader), "Rendered shader");
     }
 }

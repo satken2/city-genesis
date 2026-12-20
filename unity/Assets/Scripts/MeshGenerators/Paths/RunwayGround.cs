@@ -18,13 +18,14 @@ internal sealed class RunwayGround
     readonly int asphalt, yellow, metal, red, black, white;
     readonly List<IList<Vector2>> taxiways;
 
-    internal static Mesh Build(PathSummary path, List<Vector3> points, bool far, out Material[] materials, bool body = true)
+    internal static Mesh Build(PathSummary path, List<Vector3> points, bool far, out Material[] materials,
+        bool body = true, RunwayLights lights = null)
     {
         materials = null;
         if (points == null || points.Count < 2 || path.width <= 0) return null;
         Vector3 delta = Vector3.ProjectOnPlane(points[^1] - points[0], Vector3.up);
         if (delta.sqrMagnitude < .01f) return null;
-        var field = new RunwayGround(path, points, delta, far, body);
+        var field = new RunwayGround(path, points, delta, far, body, lights);
         var mesh = new Mesh { name = "RunwayGround", indexFormat = field.vertices.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
         mesh.SetVertices(field.vertices);
         mesh.SetUVs(0, field.uv);
@@ -45,7 +46,7 @@ internal sealed class RunwayGround
         return materials.Count - 1;
     }
 
-    RunwayGround(PathSummary path, List<Vector3> points, Vector3 delta, bool far, bool body)
+    RunwayGround(PathSummary path, List<Vector3> points, Vector3 delta, bool far, bool body, RunwayLights lights)
     {
         profile = points;
         forward = delta.normalized;
@@ -77,7 +78,11 @@ internal sealed class RunwayGround
         black = Slot(RoadPath.MarkingColor("RunwayBlack", new Color(.055f, .06f, .07f)) ?? concrete);
         white = Slot(RoadPath.MarkingColor("RunwayWhite", Color.white) ?? concrete);
         red = Slot(RoadPath.MarkingColor("RunwayRed", new Color(.87f, .055f, .055f)) ?? concrete);
-        foreach (var axis in taxiways) Taxiway(axis);
+        foreach (var axis in taxiways)
+        {
+            Taxiway(axis);
+            if (lights != null) TaxiwayLights(axis, lights);
+        }
         HoldingPositions(far);
         if (!far && site.Half > Constants.RUNWAY_BODY_WIDTH_M * .5f) Perimeter(gates);
     }
@@ -143,6 +148,33 @@ internal sealed class RunwayGround
             float edge = side * (Constants.RUNWAY_TAXIWAY_WIDTH_M * .5f - .9f);
             Strip(axis, .38f, paintLift, yellow, edge - .4f);
             Strip(axis, .38f, paintLift, yellow, edge + .4f);
+        }
+    }
+
+    // 折れ線の弧長で灯間を揃え、曲線部は舗装と同じ横断を補間する。合流先を横切る青い縁灯は置かない。
+    void TaxiwayLights(IList<Vector2> axis, RunwayLights lights)
+    {
+        const float spacing = 15f;
+        float next = spacing * .5f;
+        Vector2 Edge(int i) => RunwayLayout.EdgeOffset(axis, i, Constants.RUNWAY_TAXIWAY_WIDTH_M);
+        for (int i = 1; i < axis.Count; i++)
+        {
+            float length = Vector2.Distance(axis[i - 1], axis[i]);
+            for (; next < length; next += spacing)
+            {
+                float t = next / length;
+                Vector2 p = Vector2.Lerp(axis[i - 1], axis[i], t);
+                if (Mathf.Abs(p.y - site.Runway) < Constants.RUNWAY_BODY_WIDTH_M * .5f) continue;
+                lights.Add(RoadLightBatch.Kind.TaxiwayCenter, Matrix4x4.Translate(At(p, paintLift + .04f)));
+                Vector2 offset = Vector2.Lerp(Edge(i - 1), Edge(i), t);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    Vector2 edge = p + side * offset;
+                    if (!OnPavement(edge, axis))
+                        lights.Add(RoadLightBatch.Kind.TaxiwayEdge, Matrix4x4.Translate(At(edge, .4f)));
+                }
+            }
+            next -= length;
         }
     }
 
