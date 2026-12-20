@@ -45,7 +45,7 @@ pub struct AppSettings {
     pub opening_presented_edition: u32,
     /// Whether the player has read the first-time guide to the cockpit and icon panel to the end.
     pub hud_guide_presented: bool,
-    /// ヘルプを一度自動で開いたウィンドウ種別(UI の components/help/windowHelp.ts)。
+    /// ヘルプを一度自動で開いたウィンドウ種別(UI の components/help/WindowHelp.tsx)。
     pub window_help_seen: Vec<String>,
     /// ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。
     pub autosave: bool,

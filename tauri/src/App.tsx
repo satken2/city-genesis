@@ -11,7 +11,7 @@ import helpIcon from "./assets/images/ui/help.png";
 import type { QueryState, QuestNotification, WindowContext, WindowDefinition } from "./types";
 import { buildApiUrl } from "./utils/api";
 import { IPC_EVENT_WORLD_CONFIRM_KEY } from "./utils/ipc";
-import { WINDOW_HELP_TYPES, openWindowHelp, presentWindowHelpOnce } from "./components/help/windowHelp";
+import { WINDOW_HELP_TYPES, openWindowHelp, presentWindowHelpOnce } from "./components/help/WindowHelp";
 
 /** 文字を打つ欄。ここでの Enter は欄の値を決める操作なので、確定ボタンには回さない。 */
 const TEXT_ENTRY_SELECTOR = "textarea, input:not([type=checkbox], [type=radio], [type=range], [type=color])";

@@ -29,7 +29,7 @@ export type AppSettings = {
   opening_presented_edition: number;
   /** Whether the player has read the first-time guide to the cockpit and icon panel to the end. */
   hud_guide_presented: boolean;
-  /** ヘルプを一度自動で開いたウィンドウ種別(`components/help/windowHelp.ts`)。 */
+  /** ヘルプを一度自動で開いたウィンドウ種別(`components/help/WindowHelp.tsx`)。 */
   window_help_seen: string[];
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
