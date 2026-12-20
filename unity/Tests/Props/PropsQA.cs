@@ -68,6 +68,7 @@ public static partial class PropsQA
         output=root+"/Temp/PropsUnityQA";
         try
         {
+            PlayerSettings.colorSpace = ColorSpace.Linear;
             AppDomain.CurrentDomain.AssemblyResolve+=(o,e)=>{
                 string name=new AssemblyName(e.Name).Name+".dll";
                 foreach(string dir in new[]{"Temp/bin/Debug","Library/ScriptAssemblies","Assets/Plugins"})
@@ -100,7 +101,14 @@ public static partial class PropsQA
                     var mats=r.sharedMaterials;
                     for(int i=0;i<mats.Length;i++)
                     {
-                        var source=mats[i]; var mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                        var source=mats[i];
+                        // 森と地表の色を比較するため、葉は本編の材質と陰影をそのまま使う。
+                        if(source!=null && source.shader.name=="CityGenesis/Foliage")
+                        {
+                            Check(source.mainTexture!=null && source.GetFloat("_Smoothness")<=.15f, "foliage material: "+id);
+                            continue;
+                        }
+                        var mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));
                         if(source!=null && source.HasProperty("_Color")) mat.SetColor("_BaseColor",source.color);
                         if(source!=null)
                         {

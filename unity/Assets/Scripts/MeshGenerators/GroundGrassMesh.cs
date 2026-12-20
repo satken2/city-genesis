@@ -43,9 +43,9 @@ internal sealed class GroundGrassMesh
 
     static (Color dark, Color green, Color straw) Palette(int cover) => cover switch
     {
-        Constants.GROUND_COVER_LUSH => (Linear(0x284c2b), Linear(0x60863d), Linear(0xb1a440)),
-        Constants.GROUND_COVER_SEMI_ARID => (Linear(0x644a2e), Linear(0xb67e29), Linear(0xe7bd56)),
-        _ => (Linear(0x435729), Linear(0x859835), Linear(0xd1b66a))
+        Constants.GROUND_COVER_LUSH => (Linear(0x234426), Linear(0x567836), Linear(0x9f9339)),
+        Constants.GROUND_COVER_SEMI_ARID => (Linear(0x594228), Linear(0xa47124), Linear(0xd0aa4d)),
+        _ => (Linear(0x3b4e24), Linear(0x77882f), Linear(0xbca45f))
     };
 
     static float StrawMix(bool dry) => dry ? .96f : .55f;

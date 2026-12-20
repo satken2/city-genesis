@@ -283,6 +283,29 @@ public sealed class GroundGrassQA : MonoBehaviour
         log.Add("Parcel grass, road and tree masks passed through construction, floor changes and demolition");
     }
 
+    // 同じ位置の株を、傾斜角が同じで向きだけが異なる斜面に置いて比較する。
+    void CheckGrassSlope()
+    {
+        var data = tile.terrainData;
+        float Amount(Vector2 gradient)
+        {
+            var heights = new float[33, 33];
+            for (int z = 0; z < 33; z++)
+            for (int x = 0; x < 33; x++)
+                heights[z, x] = .5f + ((x - 16) * gradient.x + (z - 16) * gradient.y) * data.heightmapScale.x / data.size.y;
+            data.SetHeights(272, 240, heights);
+            var field = new GroundGrassField(new Vector3(281.25f, 0, 250), 8);
+            field.Refresh(terrain, city, Constants.GROUND_COVER_GRASSLAND, Resources.Load<Shader>("Shaders/GroundGrass"));
+            float amount = field.texture == null ? 0 : field.texture.GetPixelBilinear(.5f, .5f).g;
+            field.Dispose();
+            return amount;
+        }
+        float axis = Amount(Vector2.right), diagonal = Amount(Vector2.one.normalized);
+        Check(axis > .05f && Abs(axis - diagonal) < .01f, $"grass on 45° slopes {axis} / {diagonal}");
+        Check(Amount(Vector2.right * 1.6f) == 0, "grass on cliff");
+        log.Add($"Grass on 45° slopes, axis {axis:F3}, diagonal {diagonal:F3}");
+    }
+
     IEnumerator Test()
     {
         // 設定保存の確認先は検証プロジェクト。本物のユーザー設定には触れない。
@@ -358,6 +381,7 @@ public sealed class GroundGrassQA : MonoBehaviour
         SetCover(Constants.GROUND_COVER_GRASSLAND);
         yield return null; yield return null;
         Check(Read<Dictionary<Vector2Int, GroundGrassField>>(grass, "fields").Count == 0, "release");
+        CheckGrassSlope();
         foreach (var name in new[] { "GroundGrass", "PathDirt", "DepthOffsetTerrainLit", "DepthOffsetSimpleLitFar" })
         {
             var shader = Resources.Load<Shader>("Shaders/" + name);

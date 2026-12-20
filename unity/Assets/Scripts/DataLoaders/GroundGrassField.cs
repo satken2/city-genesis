@@ -89,10 +89,17 @@ internal sealed class GroundGrassField
             float a = heights[k], b = heights[k + 1], c = heights[k + nx], d = heights[k + nx + 1];
             u -= (int)u; v -= (int)v;
             // 沿面パネルと同じ対角線で補間する。標高は小区画の中心からの差にし、高地でも半精度で葉が浮かないようにする。
-            float h = u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (b - d) * (1 - v) + (c - d) * (1 - u);
-            float slope = Max(Abs(a - d), Abs(b - c)) / step.x;
+            bool lower = u + v <= 1;
+            float h = lower ? a + (b - a) * u + (c - a) * v : d + (b - d) * (1 - v) + (c - d) * (1 - u);
+            float slope = 0;
             if (crop == null)
+            {
+                // 根元が乗る三角形の勾配を使い、斜面の向きで草丈が変わらないようにする。
+                float dx = (lower ? b - a : d - c) / step.x;
+                float dz = (lower ? c - a : d - b) / step.y;
+                slope = Sqrt(dx * dx + dz * dz);
                 land[i] &= h > .05f && slope < 1.23f && Abs(wx) < terrain.GetMapWidth() * .5f && Abs(wz) < terrain.GetMapHeight() * .5f;
+            }
             pixels[i].r = h - baseHeight;
             if (!land[i]) continue;
             min = Min(min, h); max = Max(max, h);

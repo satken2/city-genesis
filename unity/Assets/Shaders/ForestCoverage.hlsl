@@ -5,6 +5,7 @@ TEXTURE2D(_ForestDetail); SAMPLER(sampler_ForestDetail);
 float4 _ForestCoverageRect, _ForestDetailRect;
 float4 _ForestPineColor, _ForestLeafColor;
 float _ForestOverviewEnabled;
+float _ForestModelDistance;
 
 float ForestDetailAt(float2 position)
 {
@@ -18,7 +19,8 @@ float ForestModelWeight(float3 position, float3 camera)
 {
     if (_ForestOverviewEnabled < .5) return 1;
     float support = smoothstep(0,.65,ForestDetailAt(position.xz));
-    return support * (1 - smoothstep(1200,1500,distance(position,camera)));
+    float limit = _ForestModelDistance > 0 ? _ForestModelDistance : 1500;
+    return support * (1 - smoothstep(.8 * limit, limit, distance(position,camera)));
 }
 
 float2 ForestCoverageAt(float3 position)
@@ -31,11 +33,7 @@ float2 ForestCoverageAt(float3 position)
 
 float ForestOverviewBlend(float3 position)
 {
-    // 下地が薄いまま木を間引くと、両方の被覆が不足して明るい帯になる。
-    // 距離・常駐境界ともに、樹冠の下地を完成させてからモデルを減らす。
-    float distanceWeight = smoothstep(800, 1100, distance(position, _WorldSpaceCameraPos));
-    float boundaryWeight = 1 - smoothstep(.7, 1, ForestDetailAt(position.xz));
-    return max(distanceWeight, boundaryWeight);
+    return 1 - ForestModelWeight(position, _WorldSpaceCameraPos);
 }
 
 float ForestSurfaceWeight(float3 position, float3 normalWS, float2 coverage)
@@ -44,7 +42,8 @@ float ForestSurfaceWeight(float3 position, float3 normalWS, float2 coverage)
     // 水平に近い浅い角度や疎林で地面全体が緑に塗り潰れないよう、倍率に上限を設ける。
     float open = saturate((1 - coverage.r) * (1 - coverage.g));
     float viewCos = max(abs(dot(normalWS, GetWorldSpaceNormalizeViewDir(position))), .35);
-    return (1 - pow(max(open, 1e-5), 1 / viewCos)) * ForestOverviewBlend(position);
+    // 間引いた本数だけを地表で補う。重なりを含む被覆率なので、割合は密度に相当する指数へ掛ける。
+    return 1 - pow(max(open, 1e-5), ForestOverviewBlend(position) / viewCos);
 }
 
 float ForestSurfaceWeight(float3 position, float3 normalWS)

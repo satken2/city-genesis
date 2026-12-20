@@ -228,6 +228,8 @@ public static class GraphicsConfig
             Application.quitting += RestoreLodBias;
         }
         QualitySettings.lodBias = originalLodBias.Value * FarDistanceScale;
+        // 地表の森も、立体の木が非表示になる距離までに切り替えを終える。
+        Shader.SetGlobalFloat("_ForestModelDistance", DrawLodConfig.PropHiddenEnterDistance);
         DistancesChanged?.Invoke();
     }
 

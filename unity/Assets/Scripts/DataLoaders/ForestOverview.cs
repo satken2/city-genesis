@@ -85,8 +85,8 @@ public sealed class ForestOverview : IDisposable
                     bounds.yMin + (index / raster.width + .5f) * bounds.height / raster.height);
                 float density = item.density * PropGeometry.EdgeWeight(position, item.region, item.fadeWidth);
                 if (!item.allowWater && waterWeights != null) density *= waterWeights[index];
-                // Estimate coverage from projected canopy area, reflecting sparse boundary forests in terrain rendering too.
-                byte amount = (byte)Mathf.RoundToInt(255 * (1 - Mathf.Exp(-Mathf.Max(0, density) * (item.type == 1 ? 16 : 36) / 10000)));
+                // 若木も含む樹冠の平均投影面積から、木の隙間に見える地面の割合を求める。
+                byte amount = (byte)Mathf.RoundToInt(255 * (1 - Mathf.Exp(-Mathf.Max(0, density) * (item.type == 1 ? 16 : 24) / 10000)));
                 var p = raster.pixels[index];
                 if (item.type == 1) p.r = (byte)(255 - (255 - p.r) * (255 - amount) / 255);
                 else p.g = (byte)(255 - (255 - p.g) * (255 - amount) / 255);
@@ -271,8 +271,8 @@ public sealed class ForestOverview : IDisposable
         if (model.far.Count == 0) return;
         var material = model.far[0].material;
         string prop = type == 1 ? "_ForestPineColor" : "_ForestLeafColor";
-        var baseColor = (material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor").linear : Color.white)
-            * PropRenderModel.MeanShade(model.far);
+        // 地表では見下ろした樹冠の高さから陰影を付ける。葉の裏側まで含む頂点色の平均は掛けない。
+        var baseColor = material.HasProperty("_BaseColor") ? material.GetColor("_BaseColor").linear : Color.white;
         // Set base color immediately so terrain does not render black before async GPU readback completes.
         Shader.SetGlobalVector(prop, (Vector4)baseColor);
         var map = material.HasProperty("_BaseMap") ? material.GetTexture("_BaseMap") : null;

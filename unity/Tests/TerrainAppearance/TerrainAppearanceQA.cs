@@ -121,7 +121,9 @@ public static class TerrainAppearanceQA
             layer.tileSize = profile.textureTileSize;
             layer.smoothness = profile.smoothness;
             farGround.SetTexture("_BaseMap", layer.diffuseTexture);
-            farGround.SetVector("_BaseMap_ST", new Vector4(1 / profile.textureTileSize.x, 1 / profile.textureTileSize.y, 0, 0));
+            // 比較用の Plane の UV は全面で 0〜1。地形と同じ実寸でテクスチャを繰り返す。
+            var size = terrain.terrainData.size;
+            farGround.SetTextureScale("_BaseMap", new Vector2(size.x / profile.textureTileSize.x, size.z / profile.textureTileSize.y));
             farGround.SetFloat("_Smoothness", profile.smoothness);
             profile.ApplyTo(nearGround);
             profile.ApplyTo(farGround);
@@ -215,16 +217,23 @@ public static class TerrainAppearanceQA
         camera.farClipPlane=3000;
         var averages=new double[4];
         int index=0;
-        foreach(float height in new[]{800f,950f,1120f,1520f})
+        // 地面は標高20m。立体の木の間引き前、移行中、移行直後、その先の順で地表だけを比べる。
+        foreach(float height in new[]{1150f,1280f,1520f,1700f})
         {
             camera.transform.position=new Vector3(0,height,0);
             var pixels=Capture(camera,root+$"/forest-transition-{index}.png");
             averages[index++]=pixels.Average(p=>(double)p.g);
         }
-        if(Math.Abs(averages[0]-averages[3])<10 || averages[1]>averages[0]+2 || averages[2]>averages[1]+2)
+        if(Math.Abs(averages[0]-averages[3])<10 || averages[1]>=averages[0] || averages[2]>=averages[1])
             throw new Exception("Forest transition discontinuity: "+string.Join(",",averages));
         if(Math.Abs(averages[2]-averages[3])>2)
-            throw new Exception("Forest backdrop changed while models fade: "+string.Join(",",averages));
+            throw new Exception("Forest backdrop changed after models faded: "+string.Join(",",averages));
+        Shader.SetGlobalFloat("_ForestModelDistance",750);
+        camera.transform.position=new Vector3(0,770,0);
+        var shorter=Capture(camera,root+"/forest-short-distance.png");
+        if(Math.Abs(shorter.Average(p=>(double)p.g)-averages[3])>2)
+            throw new Exception("Forest backdrop missing at reduced draw distance");
+        Shader.SetGlobalFloat("_ForestModelDistance",0);
         Shader.SetGlobalFloat("_ForestOverviewEnabled",0);
         camera.transform.position=new Vector3(0,220,0);
         return $"forest: Terrain/UltraFar mean error={error:F3}/255; replacement contrast={change:F1}; transition green={string.Join(",",averages.Select(x=>x.ToString("F1")))}\n";

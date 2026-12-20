@@ -81,6 +81,19 @@ half3 TwigColor(half3 leaf, half twigs)
     return leaf * lerp(1, micro, .71 * twigs);
 }
 
+// 地表に描く森では、画素より小さい葉の斑と個体差にそれぞれの平均値を使う。
+half3 FoliageCrownTint(half fleck)
+{
+    return half3(.82,.92,.94) * (.23 + 1.02 * fleck);
+}
+
+half3 FoliageHue(half seed)
+{
+    return lerp(half3(1.03,.85,1.05), half3(1.81,1.26,.71), seed);
+}
+
+half3 FoliageLighting(InputData lighting, Light light, half3 color, half3 albedo, half shade, half amount, half tint, half twigs);
+
 // clumpPosition は木に固定した座標(m。葉群が木と一緒に回る)、origin は木の置き場所で色むらと葉群の配置の種になる。
 // shade は頂点色R、amount は葉の陰影を掛ける割合(葉は1、幹は0)。分岐せず割合で混ぜ、画面微分を分岐の外に保つ。
 // tint は1本ごとの色むらの割合。同じモデルを隙間なく並べる植え込みは0にして、継ぎ目に色の段を作らない。
@@ -94,7 +107,7 @@ half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metal
         float width = max(length(ddx(clumpPosition)), length(ddy(clumpPosition)));
         float detailWeight = 1 - smoothstep(.17, .55, width);
         float fleck = saturate(.5 + 1.84 * (lerp(medium, fine, .68) - .5) * detailWeight);
-        albedo *= half3(.82,.92,.94) * (.23 + 1.02 * fleck);
+        albedo *= FoliageCrownTint(fleck);
         lighting.normalWS = normalize(lighting.normalWS + float3(fine-.5, medium-.5, .5-fine) * (.77 * detailWeight));
     }
     float clumpSize = lerp(FoliageClumpSize, .21, twigs);
@@ -107,11 +120,15 @@ half3 FoliageShade(InputData lighting, half3 albedo, half smoothness, half metal
     float detail = saturate((clumpSize / max(max(length(dpdx), length(dpdy)), 1e-5) - 3) / 6);
 
     albedo *= lerp(1, shade * (1 + 2 * clumpShade * (lerp(.5, clump, detail) - .5)) * (1 + tint * FoliageTint * (seed.x - .5)), amount);
-    half3 hue = lerp(half3(1.03,.85,1.05), half3(1.81,1.26,.71), seed.y);
-    albedo *= lerp(1, hue, amount * tint);
+    albedo *= lerp(1, FoliageHue(seed.y), amount * tint);
     half3 color = FoliageLit(lighting, albedo, smoothness, metallic);
 
     Light light = GetMainLight(lighting.shadowCoord, lighting.positionWS, lighting.shadowMask);
+    return FoliageLighting(lighting, light, color, albedo, shade, amount, tint, twigs);
+}
+
+half3 FoliageLighting(InputData lighting, Light light, half3 color, half3 albedo, half shade, half amount, half tint, half twigs)
+{
     half nl = dot(lighting.normalWS, light.direction);
     half wrap = saturate((nl + FoliageWrap) / (1 + FoliageWrap)) - saturate(nl);
     half back = FoliageTranslucency * shade * pow(saturate(dot(lighting.viewDirectionWS, -light.direction)), 4);

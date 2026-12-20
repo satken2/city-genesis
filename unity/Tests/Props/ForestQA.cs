@@ -278,7 +278,8 @@ public static partial class PropsQA
             for(int z=0;z<33;z++)for(int x=0;x<33;x++)
                 heights[z,x]=.15f + .22f*Mathf.Pow(Mathf.Sin(x*.14f),2) + .3f*Mathf.Pow(Mathf.Sin(z*.11f),2);
             forestTerrain.terrainData.SetHeights(0,0,heights);
-            var tex=new Texture2D(1,1);tex.SetPixel(0,0,new Color(.29f,.35f,.18f));tex.Apply();
+            // 日照の比較では緑の画素から葉を選ぶため、木の隙間に見える地面には無彩色を使う。
+            var tex=new Texture2D(1,1);tex.SetPixel(0,0,Color.gray);tex.Apply();
             forestTerrain.terrainData.terrainLayers=new[]{new TerrainLayer{diffuseTexture=tex,tileSize=Vector2.one*20}};
             forestTerrain.materialTemplate=new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit"));
             forestTerrain.drawHeightmap=true;

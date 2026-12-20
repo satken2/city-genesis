@@ -205,7 +205,7 @@ void ApplyGroundRipples(float3 positionWS, float3 geoNormalWS, inout float3 norm
 /// 単調さを崩す。texAlbedo(TerrainLayer由来のサンプル色)とは _ProceduralGroundBlend で混合し、
 /// 1で完全に手続き色へ置き換わる(=拾い物テクスチャの反復が完全に消える)。
 /// テクスチャ側の寄与は _GroundTextureColorWeight に従い、色そのものか濃淡だけかを選ぶ。
-/// 立体の草がまばらになる距離から、緩い斜面にだけ葉の色と下草の陰りを残す。
+/// 距離や傾斜で立体の草がまばらになる場所に、葉の色と下草の陰りを残す。
 /// </summary>
 half3 ComputeProceduralGroundAlbedo(float3 positionWS, half3 texAlbedo, float cover, float2 trees)
 {
@@ -322,6 +322,7 @@ half3 ApplyContourLines(half3 color, float3 positionWS)
 // GIは呼出し前の法線で計算済み。ディテール法線は直接光へ反映され、
 // DepthNormalsと未使用のGBufferには反映されない。
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include "Assets/Shaders/Foliage.hlsl"
 #include "Assets/Shaders/TerrainCliffRock.hlsl"
 #include "Assets/Shaders/TerrainRiverBank.hlsl"
 
@@ -344,16 +345,17 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
     // 地面のベースアルベドを手続き生成で置き換える(テクスチャ反復を消す)。
     // 崖ブレンドはこの手続きベース色の上に岩を lerp するので、崖の非退行が保たれる。
     float groundDistance = distance(inputData.positionWS, _WorldSpaceCameraPos);
-    float grassSlope = smoothstep(.62, .95, cliffGeoNormalWS.y);
-    float grassFade = _DistantGrassTint.a * smoothstep(5, 21, groundDistance);
+    // 草丈が低くなる斜面は近くから葉の模様を使う。岩や砂への移行は地表の処理に任せる。
+    float standingGrass = smoothstep(.62, .95, cliffGeoNormalWS.y) * (1 - smoothstep(5, 21, groundDistance));
+    float grassFade = _DistantGrassTint.a * (1 - standingGrass);
     float2 coverage = ForestCoverageAt(inputData.positionWS);
-    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, albedo, grassSlope * grassFade, coverage);
+    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, albedo, grassFade, coverage);
     // 平地の手続きディテール法線と風紋を先に乗せてから崖ブレンドする。
     // (崖マスクが高い箇所は ApplyCliffRock の lerp でこれらの法線から岩法線へ移る)
     ApplyGroundDetailNormal(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
     // 草の根元の粒と葉のかたまりを地表にも残す。立体の草を省く距離でも同じ模様が続く。
     float2 groundXZ = inputData.positionWS.xz;
-    float grainStrength = _GroundGrainStrength * grassSlope;
+    float grainStrength = _GroundGrainStrength;
     float grainFade = 1 - smoothstep(50, 145, groundDistance);
     // 細かな凹凸を省いても、葉の重なりによる平均的な暗さは残す。
     const half meanShade = .82;
@@ -384,14 +386,18 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
 #endif
     ApplySeabedShade(inputData.positionWS, albedo);
     float forest = ForestSurfaceWeight(inputData.positionWS, cliffGeoNormalWS, coverage) * (1 - riverBed);
-    half3 forestLeaf = 0;
+    float2 uv = inputData.positionWS.xz / 3.4;
+    float width = max(length(ddx(uv)), length(ddy(uv)));
+    half4 color = UniversalFragmentPBR(inputData, albedo, metallic, specular, smoothness, occlusion, emission, alpha);
     if (forest > .001)
     {
         // 樹冠の隙間から見える地面は葉の色に置き換えず、元の地表色のまま木の影で暗くする。
         float groundShade = lerp(1, ForestGroundShadow(coverage, inputData.positionWS, cliffGeoNormalWS), 1 - riverBed);
-        albedo *= (half)groundShade;
+        color.rgb *= (half)groundShade;
         half3 leaf = lerp(_ForestPineColor.rgb, _ForestLeafColor.rgb, coverage.g / max(.001, coverage.r + coverage.g));
-        float2 uv = inputData.positionWS.xz / 5;
+        // 枝先の凹凸で樹冠の縁も崩す。画素より小さくなるときは色と輪郭を一緒に平均化する。
+        float fleck = (TerrainMacroNoise(mul(float2x2(4, -5, 5, 4), uv)) - .5) * (1 - smoothstep(.1, .4, width));
+        uv += fleck * float2(.28, -.21);
         float2 cell = floor(uv), offset = 0;
         float closest = 10;
         // 樹冠の丸みを法線に与え、画面上で小さくなった凹凸だけを平均化する。
@@ -403,30 +409,23 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
             float d = dot(delta,delta);
             if (d < closest) { closest = d; offset = delta; }
         }
-        float detail = 1 - smoothstep(.35,1.5,max(length(ddx(uv)),length(ddy(uv))));
-        float crown = saturate(1 - closest);
+        float detail = 1 - smoothstep(.35,1.5,width);
+        float crown = saturate(1 - 1.95 * closest);
         float macro = TerrainMacroNoise(inputData.positionWS.xz / 55);
-        // _Forest*Color には MeanShade が織り込み済みのため、凹凸・色むらの平均倍率は1に揃える(Foliage.hlsl と同じ規則)。
-        leaf *= lerp(1.0, lerp(.76, 1.10, crown), detail) * lerp(.93, 1.07, macro);
+        // 樹冠の上側を照らし、縮小時は葉の斑から先に平均色へ戻す。
+        half shade = lerp(.74, .51 + .35 * crown, detail);
+        half hue = lerp(.5, TerrainMacroHash(floor(uv - offset) + 13), detail);
+        leaf *= FoliageCrownTint(.5 + .5 * fleck) * FoliageHue(hue) * shade * lerp(.93, 1.07, macro);
         // 平面に描いた凹凸はどの向きからも同じ面が見えるが、立体の樹冠はカメラ側の上部が見え、隣の木が下側を隠す。
         // 軸をカメラ方向へ適度に寄せる(倒しすぎると低角度の逆光で法線が太陽と真逆を向いて黒潰れする)。
         float3 crownAxis = normalize(float3(0,1,0) + inputData.viewDirectionWS * .45);
         float3 crownNormal = normalize(crownAxis + float3(offset.x * .85 * detail,0,offset.y * .85 * detail));
-        inputData.normalWS = normalize(lerp(inputData.normalWS,crownNormal,forest));
-        inputData.bakedGI = lerp(inputData.bakedGI,SampleSH(inputData.normalWS),forest);
-        albedo = lerp(albedo,leaf,forest);
-        smoothness = lerp(smoothness,.1,forest);
-        forestLeaf = leaf;
-    }
-    half4 color = UniversalFragmentPBR(inputData, albedo, metallic, specular, smoothness, occlusion, emission, alpha);
-    if (forest > .001)
-    {
-        // 3Dの木(Foliage.hlsl)と同じ回り込み光と逆光透過を足し、低い角度や逆光で地面の森だけ暗く沈むのを防ぐ。
+        // 葉だけに立体の木と同じ色補正と透過光を掛ける。地面の照明は隙間に残し、樹冠は環境光と主光の拡散光で近似する。
+        inputData.normalWS = crownNormal;
         Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, inputData.shadowMask);
-        half nl = dot(inputData.normalWS, mainLight.direction);
-        half wrap = saturate((nl + 0.5) / 1.5) - saturate(nl);
-        half back = 0.25 * pow(saturate(dot(inputData.viewDirectionWS, -mainLight.direction)), 4);
-        color.rgb += (half)forest * forestLeaf * mainLight.color * mainLight.distanceAttenuation * (wrap * mainLight.shadowAttenuation + back);
+        half3 direct = mainLight.color * mainLight.distanceAttenuation * mainLight.shadowAttenuation * saturate(dot(crownNormal, mainLight.direction));
+        half3 lit = leaf * (SampleSH(crownNormal) + direct);
+        color.rgb = lerp(color.rgb, FoliageLighting(inputData, mainLight, lit, leaf, shade, 1, 1, 1), forest);
     }
     return color;
 }
