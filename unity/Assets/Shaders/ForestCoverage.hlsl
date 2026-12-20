@@ -38,14 +38,18 @@ float ForestOverviewBlend(float3 position)
     return max(distanceWeight, boundaryWeight);
 }
 
-float ForestSurfaceWeight(float3 position, float3 normalWS)
+float ForestSurfaceWeight(float3 position, float3 normalWS, float2 coverage)
 {
-    float2 coverage = ForestCoverageAt(position);
     // 視線が樹冠の層を通る長さを地形法線に対する角度から求め、実際に葉で見える割合だけを返す。
     // 水平に近い浅い角度や疎林で地面全体が緑に塗り潰れないよう、倍率に上限を設ける。
     float open = saturate((1 - coverage.r) * (1 - coverage.g));
     float viewCos = max(abs(dot(normalWS, GetWorldSpaceNormalizeViewDir(position))), .35);
     return (1 - pow(max(open, 1e-5), 1 / viewCos)) * ForestOverviewBlend(position);
+}
+
+float ForestSurfaceWeight(float3 position, float3 normalWS)
+{
+    return ForestSurfaceWeight(position, normalWS, ForestCoverageAt(position));
 }
 
 float ForestSurfaceWeight(float3 position)

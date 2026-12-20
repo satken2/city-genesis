@@ -45,6 +45,9 @@ float _GroundTextureContrast;    // 濃淡の強調倍率(色の差が小さい�
 TEXTURE2D(_GroundGrainMap);
 SAMPLER(sampler_GroundGrainMap);
 float _GroundGrainStrength;
+float4 _DistantGrassTint; // 線形の葉色と地表に占める割合
+TEXTURE2D(_GrassBlades);
+float3 _GrassBladeChannel; // 接写用の株を投影した明暗。R は草原、G は湿潤、B は半乾燥。
 
 // --- 風紋(砂漠など。0で無効) ---
 float _GroundRippleStrength;
@@ -202,10 +205,9 @@ void ApplyGroundRipples(float3 positionWS, float3 geoNormalWS, inout float3 norm
 /// 単調さを崩す。texAlbedo(TerrainLayer由来のサンプル色)とは _ProceduralGroundBlend で混合し、
 /// 1で完全に手続き色へ置き換わる(=拾い物テクスチャの反復が完全に消える)。
 /// テクスチャ側の寄与は _GroundTextureColorWeight に従い、色そのものか濃淡だけかを選ぶ。
-/// geoNormalWS は将来の傾斜連動用に受けるが、標高/傾斜の色被せは ApplyTerrainColorGrade が
-/// 担うためここでは使わない(役割の二重掛け回避)。
+/// 立体の草がまばらになる距離から、緩い斜面にだけ葉の色と下草の陰りを残す。
 /// </summary>
-half3 ComputeProceduralGroundAlbedo(float3 positionWS, float3 geoNormalWS, half3 texAlbedo)
+half3 ComputeProceduralGroundAlbedo(float3 positionWS, half3 texAlbedo, float cover, float2 trees)
 {
     float blend = saturate(_ProceduralGroundBlend);
     if (blend <= 0.0001)
@@ -232,7 +234,26 @@ half3 ComputeProceduralGroundAlbedo(float3 positionWS, float3 geoNormalWS, half3
         texTerm = lerp(ground * max(ratio, (half)0.0), texAlbedo, (half)saturate(_GroundTextureColorWeight));
     }
 
-    return lerp(texTerm, ground, (half)blend);
+    half3 soil = lerp(texTerm, ground, (half)blend);
+    float2 uv = positionWS.xz * .25;
+    float2 dx = ddx(uv), dy = ddy(uv);
+    if (cover > .001)
+    {
+        // 4m の株を実寸と拡大の二層で読む。葉が縮小で平均化されても株の輪郭を残す。
+        // 下地の斑に沿って位置をずらし、同じ株が格子状に並ぶのを避ける。
+        float2 offset = float2(detail, macro) - .5;
+        const float2x2 turn = float2x2(.14, -.10, .10, .14);
+        half3 blades = SAMPLE_TEXTURE2D_GRAD(_GrassBlades, sampler_GroundGrainMap, uv + offset * .37, dx, dy).rgb;
+        half3 tufts = SAMPLE_TEXTURE2D_GRAD(_GrassBlades, sampler_GroundGrainMap, mul(turn, uv) + offset * .2, mul(turn, dx), mul(turn, dy)).rgb;
+        half relief = dot(1.85 * (blades - .5) + 1.1 * (tufts - .5), _GrassBladeChannel);
+        half patch = clamp(relief + .43 * offset.x + .28 * offset.y, -.68, 1.1);
+        half3 grass = _DistantGrassTint.rgb * (half3(.78, .72, .49) + patch * half3(1.05, .83, .45));
+        // 針葉樹と広葉樹が重なる分を除いた被覆率で、林内の下草の色を落ち着かせる。
+        half canopy = 1 - (1 - trees.r) * (1 - trees.g);
+        half3 shade = lerp(1, half3(.83, .75, .82), canopy);
+        soil = lerp(soil, grass * shade, cover);
+    }
+    return soil;
 }
 
 // ピクセル幅の芯とアンチエイリアスを持つ線。水平面の全面着色と密集時の塗り潰しを防ぐ。
@@ -322,25 +343,33 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
 #endif
     // 地面のベースアルベドを手続き生成で置き換える(テクスチャ反復を消す)。
     // 崖ブレンドはこの手続きベース色の上に岩を lerp するので、崖の非退行が保たれる。
-    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, cliffGeoNormalWS, albedo);
+    float groundDistance = distance(inputData.positionWS, _WorldSpaceCameraPos);
+    float grassSlope = smoothstep(.62, .95, cliffGeoNormalWS.y);
+    float grassFade = _DistantGrassTint.a * smoothstep(5, 21, groundDistance);
+    float2 coverage = ForestCoverageAt(inputData.positionWS);
+    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, albedo, grassSlope * grassFade, coverage);
     // 平地の手続きディテール法線と風紋を先に乗せてから崖ブレンドする。
     // (崖マスクが高い箇所は ApplyCliffRock の lerp でこれらの法線から岩法線へ移る)
     ApplyGroundDetailNormal(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
     // 草の根元の粒と葉のかたまりを地表にも残す。立体の草を省く距離でも同じ模様が続く。
     float2 groundXZ = inputData.positionWS.xz;
-    float grainWeight = _GroundGrainStrength * smoothstep(.62, .95, cliffGeoNormalWS.y)
-        * (1 - smoothstep(50, 145, distance(inputData.positionWS, _WorldSpaceCameraPos)));
+    float grainStrength = _GroundGrainStrength * grassSlope;
+    float grainFade = 1 - smoothstep(50, 145, groundDistance);
+    // 細かな凹凸を省いても、葉の重なりによる平均的な暗さは残す。
+    const half meanShade = .82;
+    half grassShade = lerp(1, meanShade, _DistantGrassTint.a);
     float2 dx = ddx(groundXZ), dy = ddy(groundXZ);
-    if (grainWeight > .001)
+    if (grainStrength * grainFade > .001)
     {
         half3 grain = SAMPLE_TEXTURE2D_GRAD(_GroundGrainMap, sampler_GroundGrainMap, groundXZ * .5, dx * .5, dy * .5).rgb - .5;
         half3 fineGrain = SAMPLE_TEXTURE2D_GRAD(_GroundGrainMap, sampler_GroundGrainMap, groundXZ * 1.84, dx * 1.84, dy * 1.84).rgb - .5;
         float patch = TerrainMacroNoise(groundXZ * .85) * .66 + TerrainMacroNoise(groundXZ * 3.17) * .34;
-        half shade = max(.32, .82 + .39 * (patch - .5) + grain.b * 1.18 + fineGrain.b * .9);
-        albedo *= lerp(1, shade, grainWeight);
-        float2 relief = (grain.rg * .73 + fineGrain.rg * .39) * grainWeight;
+        half shade = max(.32, meanShade + .39 * (patch - .5) + grain.b * 1.18 + fineGrain.b * .9);
+        grassShade = lerp(grassShade, shade, grainFade);
+        float2 relief = (grain.rg * .73 + fineGrain.rg * .39) * (grainStrength * grainFade);
         inputData.normalWS = normalize(inputData.normalWS + float3(relief.x, 0, relief.y));
     }
+    albedo *= lerp(1, grassShade, grainStrength);
     ApplyGroundRipples(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
     // 川岸の砂地はベース色へ、川床は岩ブレンドへ合流させ、岩化後に濡れの暗色を乗せる
     // (TerrainRiverBank.hlsl。川マスク未生成なら何も変えない)。
@@ -354,11 +383,10 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
     ApplyRiverBedWet(riverBed, albedo, smoothness);
 #endif
     ApplySeabedShade(inputData.positionWS, albedo);
-    float forest = ForestSurfaceWeight(inputData.positionWS, cliffGeoNormalWS) * (1 - riverBed);
+    float forest = ForestSurfaceWeight(inputData.positionWS, cliffGeoNormalWS, coverage) * (1 - riverBed);
     half3 forestLeaf = 0;
     if (forest > .001)
     {
-        float2 coverage = ForestCoverageAt(inputData.positionWS);
         // 樹冠の隙間から見える地面は葉の色に置き換えず、元の地表色のまま木の影で暗くする。
         float groundShade = lerp(1, ForestGroundShadow(coverage, inputData.positionWS, cliffGeoNormalWS), 1 - riverBed);
         albedo *= (half)groundShade;

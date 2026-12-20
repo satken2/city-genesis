@@ -36,12 +36,31 @@ internal sealed class GroundGrassMesh
         (reach, shadowDistance, distance) = fine ? (1.16f, 25f, 65f) : low ? (.62f, 9f, 46f) : (.90f, 16f, 57f);
         lush = cover == Constants.GROUND_COVER_LUSH;
         dry = cover == Constants.GROUND_COVER_SEMI_ARID;
-        dark = Linear(lush ? 0x284c2b : dry ? 0x644a2e : 0x435729);
-        green = Linear(lush ? 0x60863d : dry ? 0xb67e29 : 0x859835);
-        straw = Linear(lush ? 0xb1a440 : dry ? 0xe7bd56 : 0xd1b66a);
+        (dark, green, straw) = Palette(cover);
     }
 
     static Color Linear(int rgb) => ((Color)new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255)).linear;
+
+    static (Color dark, Color green, Color straw) Palette(int cover) => cover switch
+    {
+        Constants.GROUND_COVER_LUSH => (Linear(0x284c2b), Linear(0x60863d), Linear(0xb1a440)),
+        Constants.GROUND_COVER_SEMI_ARID => (Linear(0x644a2e), Linear(0xb67e29), Linear(0xe7bd56)),
+        _ => (Linear(0x435729), Linear(0x859835), Linear(0xd1b66a))
+    };
+
+    static float StrawMix(bool dry) => dry ? .96f : .55f;
+
+    // 株ごとの黄みは一様乱数の3乗で重み付けするため、遠景ではその期待値 1/4 を使う。
+    // 半乾燥地は株の間に土が多く露出する。
+    internal static Vector4 DistantTint(GroundCoverProfile ground)
+    {
+        if (!ground.HasGrass) return Vector4.zero;
+        bool dry = ground.groundCover == Constants.GROUND_COVER_SEMI_ARID;
+        var (dark, green, straw) = Palette(ground.groundCover);
+        var color = Color.Lerp(Color.Lerp(dark, green, .5f), straw, .25f * StrawMix(dry));
+        color.a = dry ? .25f : 1f;
+        return color;
+    }
 
     internal int Level(float meters, float projection)
     {
@@ -98,7 +117,7 @@ internal sealed class GroundGrassMesh
         float height = (small ? .123f : lush ? .247f : dry ? .48f : .43f) * Lerp(.72f, 1.24f, Next());
         bool broad = Next() < (lush ? .55f : small ? .18f : .0f);
         bool seeds = Next() < (dry ? .24f : .095f) && !lush && !small;
-        var color = Color.Lerp(Color.Lerp(dark, green, Next()), straw, Pow(Next(), 3) * (dry ? .96f : .55f));
+        var color = Color.Lerp(Color.Lerp(dark, green, Next()), straw, Pow(Next(), 3) * StrawMix(dry));
         float radius = small ? .055f : lush ? .127f : .071f;
         int blades = small ? 6 : lush ? 18 : 14;
         for (int j = 0; j < blades; j++)

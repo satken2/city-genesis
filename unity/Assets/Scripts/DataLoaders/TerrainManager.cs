@@ -246,6 +246,7 @@ public partial class TerrainManager : BaseApiDataManager
     /// <summary>Flag resolving Resources rock and sand texture fallbacks only once.</summary>
     private bool cliffTexturesResolved = false;
     private Texture2D groundGrain;
+    private Texture2D grassBlades;
 
     /// <summary>City ground cover type (GET /api/v1/city ground_cover), fetched by FetchCoastline at session start.</summary>
     private int cityGroundCover = Constants.GROUND_COVER_GRASSLAND;
@@ -3130,6 +3131,16 @@ public partial class TerrainManager : BaseApiDataManager
         // Ground-cover-dependent values (base colors, relief, post-lighting overlays, rock tint and slope angles, shoreline)
         var ground = ActiveGroundCover;
         ground.ApplyTo(material);
+        material.SetVector("_DistantGrassTint", GroundGrassMesh.DistantTint(ground));
+        if (ground.HasGrass && grassBlades == null) grassBlades = Resources.Load<Texture2D>("Textures/grass-blades");
+        material.SetTexture("_GrassBlades", grassBlades != null ? grassBlades : Texture2D.grayTexture);
+        material.SetVector("_GrassBladeChannel", ground.groundCover switch
+        {
+            Constants.GROUND_COVER_GRASSLAND => Vector3.right,
+            Constants.GROUND_COVER_LUSH => Vector3.up,
+            Constants.GROUND_COVER_SEMI_ARID => Vector3.forward,
+            _ => Vector3.zero
+        });
         if (groundGrain == null) groundGrain = Resources.Load<Texture2D>("Textures/path-dirt-detail");
         material.SetTexture("_GroundGrainMap", groundGrain != null ? groundGrain : Texture2D.grayTexture);
         material.SetFloat("_GroundGrainStrength", ground.HasGrass && groundGrain != null ? 1f : 0f);
