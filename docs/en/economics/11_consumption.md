@@ -4,11 +4,22 @@ Households obtain goods and services for daily life through the product market. 
 
 ## 11.1. Consumption budget
 
-Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. The budget is based on income, plus a small part of any savings beyond the household's basic security. It never exceeds the cash on hand after rent and that basic security are set aside. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
+Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. Households set rent aside and give priority to basic needs. The budget comes from income and a small share of savings above an emergency reserve. Households can also draw on that reserve to pay for essentials. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
 
 ## 11.2. Demand categories
 
-Demand has three tiers according to priority in daily life.
+Households choose how to meet needs such as meals and housework. For example, eating one of three daily meals out leaves two to prepare at home. Enjoying a meal out also reduces the need for other entertainment.
+
+| Need | Options |
+| --- | --- |
+| Meals | Cook from ingredients, use processed food, dine out, or choose fine dining |
+| Clothing | Buy ordinary or luxury clothing |
+| Housework | Do it at home, use appliances, or hire a housekeeping service |
+| Recovery | Allow time to recover, take medication, or see a doctor |
+
+Households weigh the extra cost against the time they can save and the enjoyment they can gain. Those with more money to spare and less free time are more likely to hire help or see a doctor to recover sooner. A long round trip to the hospital reduces the benefit of a visit.
+
+Demand for entertainment and luxuries grows gradually as households have more money to spare. They keep any money left after buying what they want. Products fall into three tiers. Households can choose products in a higher tier before buying everything in a lower tier.
 
 | Tier | Meaning |
 | --- | --- |
@@ -16,13 +27,11 @@ Demand has three tiers according to priority in daily life.
 | `DEMAND_TIER2` | Ordinary consumer goods |
 | `DEMAND_TIER3` | Entertainment and luxuries |
 
-Households prioritize basic needs and expand consumption as resources permit. Demand depends on household size, age, health, and available leisure.
-
 A household's standard of living (income tier) shows how far its income reaches along the cost of living. A household whose income falls short of the minimum cost of living is 0, one that reaches it is 1, one that can fully meet its necessities is 2, and one that can also fully meet ordinary consumer goods is 3.
 
 ## 11.3. Satisfaction
 
-Satisfaction measures how well needs for goods and services were met.
+Satisfaction measures how well the goods and services actually obtained meet household needs. If no company can take a housekeeping order, the household does the work at home and gains no free time.
 
 | Measure | Meaning |
 | --- | --- |
@@ -33,7 +42,7 @@ Satisfaction measures how well needs for goods and services were met.
 | Entertainment and leisure (`satis_leisure`) | Whether entertainment and leisure can be enjoyed |
 | Material well-being (`satis_wealth`) | Whether goods enriching daily life are available |
 
-Nutrition, healthcare, and exercise affect health; entertainment and material well-being affect quality of life ([scores and achievements](16_scores-and-achievements.md)).
+Nutrition, healthcare, and exercise affect health. Entertainment and material well-being affect quality of life ([scores and achievements](16_scores-and-achievements.md)).
 
 Exercise counts walking to work, school, and shops first, and residents get the rest at parks, sports parks, and community gymnasiums. Whatever is still missing is covered by paid fitness services.
 
