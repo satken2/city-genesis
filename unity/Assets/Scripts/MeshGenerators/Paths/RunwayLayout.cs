@@ -121,20 +121,30 @@ internal sealed class RunwayLayout
         for (int side = 1; side >= (Parallel ? 1 : -1); side -= 2)
         {
             spans.Clear();
+            float low = side * Half - Constants.RUNWAY_FACE_TOLERANCE;
+            float high = side * Half + Constants.RUNWAY_FACE_TOLERANCE;
             Vector2 p = Local(ring[^1]);
             foreach (var pt in ring)
             {
                 Vector2 q = Local(pt);
-                if (Mathf.Abs(p.y - side * Half) <= Constants.RUNWAY_FACE_TOLERANCE &&
-                    Mathf.Abs(q.y - side * Half) <= Constants.RUNWAY_FACE_TOLERANCE)
+                // 斜めの辺は許容帯で切り取ってから、長辺に沿った長さを測る。
+                Vector2 a = p, b = q;
+                if (a.y > b.y) (a, b) = (b, a);
+                if (b.y >= low && a.y <= high)
                 {
-                    float from = Mathf.Max(0, Mathf.Min(p.x, q.x));
-                    float to = Mathf.Min(Length, Mathf.Max(p.x, q.x));
+                    if (a.y < low || b.y > high)
+                    {
+                        float slope = (b.x - a.x) / (b.y - a.y);
+                        a.x += Mathf.Max(0f, low - a.y) * slope;
+                        b.x -= Mathf.Max(0f, b.y - high) * slope;
+                    }
+                    float from = Mathf.Max(0, Mathf.Min(a.x, b.x));
+                    float to = Mathf.Min(Length, Mathf.Max(a.x, b.x));
                     if (to > from) spans.Add((from, to));
                 }
                 p = q;
             }
-            // コアの has_frontage と同様に、連続した間口だけをまとめる。接続路は最も広い間口に置く。
+            // コアの frontage_side と同様に、連続した間口だけをまとめる。接続路は最も広い間口に置く。
             spans.Sort();
             float start = -1, end = -1;
             foreach (var span in spans)

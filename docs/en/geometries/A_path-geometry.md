@@ -34,7 +34,9 @@ A runway path covers the whole site, including the grass. Its endpoints define t
 
 The approach surfaces beyond the runway ends and the transitional surfaces rising to each side use the local design elevation of the runway. A circular horizontal surface centered on the midpoint of the runway axis also applies to nearby buildings. Its elevation is constant across the circle and uses the design elevation at the midpoint as its reference. Where surfaces overlap, the lowest one sets the upper limit for buildings. Terrain checks during runway placement use only the approach and transitional surfaces.
 
-Grading and forest exclusion cover the full width, including the grass. Where a terminal parcel adjoins the site, both fences open along the shared boundary. A paved connection runs from the midpoint of that boundary to the parallel taxiway or, if there is none, directly to the runway. The parallel taxiway joins the runway at both ends, with diagonal exits in between where length permits.
+A runway follows the design profile joining the absolute elevations of its endpoints, regardless of the terrain between them. Grading covers the full width of the site, including the grass. Rendering uses the same profile even when an endpoint lies outside the resident cells. Forest exclusion also covers the full width.
+
+Terminal frontage is the length of the parcel boundary projected onto the long edge of the site within the allowed distance. Only the portion of an angled edge within that distance counts. Separate intervals are measured independently. Both fences open along the shared frontage. A paved connection runs from its midpoint to the parallel taxiway or, if there is none, directly to the runway. The parallel taxiway joins the runway at both ends, with diagonal exits in between where length permits.
 
 ## Valid shapes
 

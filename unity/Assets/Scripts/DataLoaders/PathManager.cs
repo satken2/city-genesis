@@ -69,7 +69,7 @@ public partial class PathManager : BaseApiDataManager
     {
         // Pass only paths whose visible sections change to the existing queue. Out-of-range paths generate during normal reloading.
         foreach (var path in pathDataCache.Values)
-            if (TunnelSectionUtil.IsUndergroundPath(path) || !GetPathFollowTerrain(path))
+            if (TunnelSectionUtil.IsUndergroundPath(path) || !GradesBaseSpans(path))
                 EnqueueTerrainFollowPath(path.path_id, pathBuildSerialCounter, TerrainFollowQueueReason.Other);
     }
 
@@ -2860,14 +2860,18 @@ public partial class PathManager : BaseApiDataManager
         return waypoints == null || waypoints.TrueForAll(wp => wp.GetRelativeHeight() == baseHeight);
     }
 
+    // 滑走路は地形に追従せず、地面を設計縦断に合わせる。
+    private static bool GradesBaseSpans(PathSummary path)
+        => path != null && (path.path_type == Constants.PATH_RUNWAY || GetPathFollowTerrain(path));
+
     /// <summary>
-    /// パス全体が地形追従の地表パス（盛土・切土の造成対象）か。
+    /// パス全体が地表パス（盛土・切土の造成対象）か。
     /// コアの geo_path_depth.path_is_grounded と同一定義で、保存縦断(station_grade_profile)の有無には依らない。
     /// 造成前のプレビューや計画中でも、盛土対象の地表パスを高架・橋として描かないために使う。
     /// </summary>
     public static bool IsGroundedPath(PathSummary path)
     {
-        if (path == null || !GetPathFollowTerrain(path)) return false;
+        if (!GradesBaseSpans(path)) return false;
         float baseHeight = GetPathBaseHeight(path.path_variant);
         var start = path.GetStartPointList();
         var end = path.GetEndPointList();
@@ -2879,12 +2883,11 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Whether the path has at least one span lying on terrain (terrain-following with both span endpoints at base_height).
-    /// Mirrors backend geo_path_depth.path_has_grounded_span.
+    /// パスに地表を造成するスパンがあるか。コアの geo_path_depth.path_has_grounded_span と揃える。
     /// </summary>
     public static bool HasGroundedSpan(PathSummary path)
     {
-        if (path == null || !GetPathFollowTerrain(path)) return false;
+        if (!GradesBaseSpans(path)) return false;
         float baseHeight = GetPathBaseHeight(path.path_variant);
         var start = path.GetStartPointList();
         var end = path.GetEndPointList();
@@ -4168,7 +4171,7 @@ public partial class PathManager : BaseApiDataManager
         string modelType = PathMeshFactory.GetModelType(path);
         if (modelType == "station_house" || modelType == "pier") return false;
         if (TunnelSectionUtil.IsUndergroundPath(path)) return true;
-        if (GetPathFollowTerrain(path)) return false;
+        if (GradesBaseSpans(path)) return false;
         float clearance = TunnelSectionUtil.GetClearanceHeight(path.path_variant);
         return TunnelSectionUtil.HasTunnelSection(points, clearance, pathFollowsTerrain: false);
     }
@@ -4258,7 +4261,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private bool FarPathHasHiddenTunnel(PathSummary path)
     {
-        if (GetPathFollowTerrain(path)) return false;
+        if (GradesBaseSpans(path)) return false;
         var startList = path.GetStartPointList();
         var endList = path.GetEndPointList();
         if (startList == null || endList == null) return false;

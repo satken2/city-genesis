@@ -91,9 +91,9 @@ public static class RunwayQA
         var result = T("RunwayPath").GetMethod("Generate").Invoke(Activator.CreateInstance(T("RunwayPath")),
             new[] { path, points, setback, setback });
         var collider = (Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
-        Vector3 axis = (points[1] - points[0]).normalized;
+        Vector3 axis = (points[^1] - points[0]).normalized;
         Check(collider.vertices.All(v => Vector3.Dot(v - points[0], axis) >= -.01f &&
-            Vector3.Dot(v - points[1], axis) <= .01f), "Collider exceeds the thresholds");
+            Vector3.Dot(v - points[^1], axis) <= .01f), "Collider exceeds the thresholds");
         Object.DestroyImmediate(collider);
         return (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
     }
@@ -191,6 +191,73 @@ public static class RunwayQA
         Object.DestroyImmediate(editor);
     }
 
+    static void CheckGradeAndFrontage()
+    {
+        // カメラを中央から片端へ移して反対端の地形が遠景に切り替わっても、路面の勾配は変わらない。
+        var path = Activator.CreateInstance(T("GeneratedModels.PathSummary"));
+        Set(path, "path_type", 8); Set(path, "path_variant", 802); Set(path, "width", 270f);
+        Set(path, "follow_terrain", -1);
+        Set(path, "start_point", new List<object> { 0f, 0f, 0f });
+        Set(path, "end_point", new List<object> { 3000f, 0f, 0f });
+        Set(path, "station_grade_profile", new List<object> { new[] { 0f, 3f, 0f }, new[] { 3000f, 1.5f, 0f } });
+        var manager = new GameObject("RunwayGrade").AddComponent(T("PathManager"));
+        var type = manager.GetType();
+        Check((bool)type.GetMethod("IsGroundedPath").Invoke(null, new[] { path }), "Runway requires grading");
+        var terrain = new GameObject("RunwayTiles").AddComponent(T("TerrainManager"));
+        var settings = Activator.CreateInstance(T("TerrainSettingsData"));
+        Set(settings, "map_width", 10000); Set(settings, "map_height", 10000); Set(settings, "cell_size", 500);
+        Set(terrain, "terrainSettings", settings);
+        Set(terrain, "farTerrainHeights", new float[51, 51]);
+        var tiles = (IDictionary)Field(terrain, "terrainTiles");
+        var flat = new TerrainData { heightmapResolution = 33, size = new Vector3(500, 32, 500) };
+        GameObject Tile(int x, float elevation)
+        {
+            var tile = Terrain.CreateTerrainGameObject(flat);
+            tile.transform.position = new Vector3(x, elevation, 0);
+            tiles[new Vector2Int(x / 500, 0)] = tile.GetComponent<Terrain>();
+            return tile;
+        }
+        var start = Tile(0, 3f);
+        var end = Tile(3000, 1.5f);
+        float lift = (float)T("RoadPartHeights").GetField("ROAD_SPLINE_OFFSET").GetValue(null);
+        List<Vector3> near = null;
+        foreach (var hidden in new[] { null, start, end })
+        {
+            start.SetActive(hidden != start);
+            end.SetActive(hidden != end);
+            T("Utils").GetMethod("InvalidateHeightCache").Invoke(null, null);
+            near = (List<Vector3>)type.GetMethod("CalculatePathPoints").Invoke(manager, new object[] { path, false });
+            var far = (List<Vector3>)type.GetMethod("CalculateFarPoints").Invoke(manager, new[] { path });
+            Check(near.Count > 2 && far.Count == 2 && near.Concat(far).All(p =>
+                Mathf.Abs(p.y - (3f - p.x / 2000f + lift)) < .001f), "Runway design elevations across LODs");
+        }
+        Object.DestroyImmediate(start);
+        Object.DestroyImmediate(end);
+        Object.DestroyImmediate(flat);
+        Object.DestroyImmediate(terrain.gameObject);
+        T("Utils").GetMethod("InvalidateHeightCache").Invoke(null, null);
+        var detailed = Build(path, near, false);
+        var mesh = detailed.transform.Find("RunwayBody").GetComponent<MeshFilter>().sharedMesh;
+        var vertices = mesh.vertices;
+        var pavement = mesh.GetIndices(0).Select(i => vertices[i]).ToArray();
+        Check(pavement.Any(v => v.z > 0) && pavement.Any(v => v.z < 0) &&
+            pavement.All(v => v.y > 3f - v.x / 2000f), "Runway and taxiway above the graded surface");
+        Object.DestroyImmediate(detailed);
+        Object.DestroyImmediate(manager.gameObject);
+
+        var layout = Activator.CreateInstance(T("RunwayLayout"), Fields, null, new object[] { 802, 270f, 3000f }, null);
+        bool Contact(float length, float gap, float expected)
+        {
+            float[][] ring = { new[] { 0f, -135f }, new[] { length, -135f - gap }, new[] { length, -240f }, new[] { 0f, -240f } };
+            object[] args = { ring, Vector2.zero, Vector2.right, 1, null };
+            bool hit = (bool)layout.GetType().GetMethod("Contact", Fields).Invoke(layout, args);
+            if (hit) Check(Mathf.Abs((float)Field(args[4], "To") - expected) < .01f, "Clipped gate end");
+            return hit;
+        }
+        Check(Contact(292, 2.004f, 292 * 2 / 2.004f) && Contact(60, 4, 30) && !Contact(58, 4, 0),
+            "Runway frontage within the tolerance band");
+    }
+
     static IEnumerator Suite()
     {
         var master = new GameObject("Master").AddComponent(T("MasterDataStore"));
@@ -225,6 +292,8 @@ public static class RunwayQA
         var parallel = Activator.CreateInstance(T("PathMasterItem"));
         Set(parallel, "model_type", "runway"); Set(parallel, "body_material", "PATH_CONCRETE"); Set(parallel, "width", 200f);
         ((IDictionary)Field(master, "pathMasterById"))[802] = parallel;
+        Set(parallel, "follow_terrain", false);
+        CheckGradeAndFrontage();
         Set(path, "path_variant", 802); Set(path, "width", 200f);
         Vector3 left = Vector3.Cross((skew[1] - skew[0]).normalized, Vector3.up);
         float shift = (float)T("Constants").GetField("RUNWAY_AXIS_LEFT_M").GetValue(null);

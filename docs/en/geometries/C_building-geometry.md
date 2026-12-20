@@ -8,6 +8,8 @@ Building rendering uses the `polygon` returned by the core as the horizontal foo
 
 In the construction panel, the player can also draw the footprint of a building placed on a parcel. The front end sends the drawn vertices to the core in the same relative coordinates, and the core validates them and returns a `polygon` whose vertex order follows the convention above. Render this `polygon`, not the drawn vertices.
 
+An airport terminal faces away from the runway site adjoining its parcel. Unity places the passenger drop-off area in front and the apron behind the terminal. Where the runway has a parallel taxiway, the apron faces the taxiway. The parcel’s street frontage stays unchanged.
+
 For automatic placement, the core shifts the building to leave a continuous area accessible to cars from the street, provided the footprint area stays the same. This applies to apartment buildings, apartment buildings with shops, high-rise housing, luxury condominiums, office buildings with shops, office buildings with shops and housing, and large office buildings. The preview shows this position. Player-drawn footprints are exempt, and changing only the floor count leaves the building in place.
 
 The same area and preview rules apply to commercial buildings, business hotels, and shopping malls. The preferred location of parking depends on the use of the building.
