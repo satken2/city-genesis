@@ -68,10 +68,9 @@ public class BuildingManager : BaseApiDataManager
     private Dictionary<int, HashSet<int>> buildingIdsByParcel = new Dictionary<int, HashSet<int>>();
 
     /// <summary>
-    /// Set of building agent_ids for ports (MODEL_PORT). Finds ports to rebuild when reclaimed land contents change without scanning every building.
-    /// Follow the same rules as buildingIdByInfraNodeId (register through RegisterBuildingDataToCache; remove in SyncBuildingsInCells / ClearAllCells).
+    /// 埋立時に全棟を走査せず、岸壁・砂浜・客室の向きが変わり得る建物だけを更新する。
     /// </summary>
-    private readonly HashSet<int> portBuildingIds = new HashSet<int>();
+    private readonly HashSet<int> coastalBuildingIds = new HashSet<int>();
 
     /// <summary>
     /// Cache building versions fetched from the backend.
@@ -344,7 +343,7 @@ public class BuildingManager : BaseApiDataManager
             UpdateBuildingHeight(obj);
             // A shape that does not follow the terrain needs only the height adjustment, even in Dynamic cells.
             DrawLod currentDrawLod = DrawLodInfo.GetDrawLod(obj, DrawLod.Normal);
-            if (isDynamic && FollowsTerrain(currentDrawLod, BuildingMeshBuilder.GetModelType(buildingData), buildingData.status))
+            if (isDynamic && FollowsTerrain(currentDrawLod, BuildingMeshBuilder.GetModelType(buildingData), buildingData))
                 QueueDeferredDetail(buildingId, buildingData, true, currentDrawLod);
 
             if (known) buildingTerrainSignatures[buildingId] = signature;
@@ -416,7 +415,7 @@ public class BuildingManager : BaseApiDataManager
         buildingIdByInfraNodeId.Clear();
         buildingIdByDepotNodeId.Clear();
         buildingIdsByParcel.Clear();
-        portBuildingIds.Clear();
+        coastalBuildingIds.Clear();
         buildingIdsByCell.Clear();
         buildingCellById.Clear();
         loadedCells.Clear();
@@ -944,7 +943,7 @@ public class BuildingManager : BaseApiDataManager
                     if (byParcel.Count == 0) buildingIdsByParcel.Remove(removedData.parcel_id);
                 }
             }
-            portBuildingIds.Remove(id);
+            coastalBuildingIds.Remove(id);
             buildingDataCache.Remove(id);
             BuildingRoadAccessIndex.Remove(id);
             ConstructionAmbience.Unregister(ConstructionAmbience.Kind.Building, id);
@@ -1867,7 +1866,7 @@ public class BuildingManager : BaseApiDataManager
         ParcelSummary parcel = GetParcelManager()?.GetParcelSummary(data.parcel_id);
         var terrain = Utils.CachedTerrainManager;
         int modelType = BuildingMeshBuilder.GetModelType(data);
-        string surface = !FollowsTerrain(lod, modelType, data.status) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
+        string surface = !FollowsTerrain(lod, modelType, data) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
         buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
         string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
@@ -1887,14 +1886,14 @@ public class BuildingManager : BaseApiDataManager
     /// <summary>
     /// 建設中は完成時の形式にかかわらず遠景でも敷地に土を敷くので、中心以外の地形が変わっても作り直す。
     /// </summary>
-    private static bool FollowsTerrain(DrawLod lod, int modelType, int status) => lod != DrawLod.Far
-        || status == Constants.STATUS_CONSTRUCTING || BuildingMeshBuilder.HasGroundSite(modelType);
+    private static bool FollowsTerrain(DrawLod lod, int modelType, BuildingSummary data) => lod != DrawLod.Far
+        || data.status == Constants.STATUS_CONSTRUCTING || data.variant == OpenSpaceLayout.BeachResort || BuildingMeshBuilder.HasGroundSite(modelType);
 
     /// <summary>Keep objects generated using overview grounding separate from geometry built with complete terrain.</summary>
     private string BuildingGenerationKey(BuildingSummary data, DrawLod lod, string key)
     {
         var terrain = Utils.CachedTerrainManager;
-        if (terrain == null || !FollowsTerrain(lod, BuildingMeshBuilder.GetModelType(data), data.status)) return key;
+        if (terrain == null || !FollowsTerrain(lod, BuildingMeshBuilder.GetModelType(data), data)) return key;
         Rect bounds = GetBuildingTerrainBounds(data, GetParcelManager()?.GetParcelSummary(data.parcel_id));
         return terrain.HasCurrentSurface(bounds) ? key : key + ":sampling:" + terrain.GetTerrainSignature(bounds).ToString(CultureInfo.InvariantCulture);
     }
@@ -2226,8 +2225,9 @@ public class BuildingManager : BaseApiDataManager
         buildingDimensions.Remove(buildingData.agent_id);
         SyncConstructionSound(buildingData);
 
-        if (BuildingMeshBuilder.GetModelType(buildingData) == Constants.MODEL_PORT) portBuildingIds.Add(buildingData.agent_id);
-        else portBuildingIds.Remove(buildingData.agent_id);
+        if (BuildingMeshBuilder.GetModelType(buildingData) == Constants.MODEL_PORT || buildingData.variant == OpenSpaceLayout.ResortHotel)
+            coastalBuildingIds.Add(buildingData.agent_id);
+        else coastalBuildingIds.Remove(buildingData.agent_id);
 
         if (buildingData.infra_node_id > 0)
         {
@@ -2335,25 +2335,22 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Called when reclaimed land contents (<see cref="ReclaimedLandStore.ContentVersion"/>) change
-    /// by <see cref="ReclaimedLandManager.OnContentChanged"/>. Port (MODEL_PORT) geometry depends on whether the parcel faces a reclaimed land quay,
-    /// but reclamation does not change the port's version, so rebuild visible ports here.
-    /// Far geometry is independent of reclaimed land and remains unchanged; rebuild detail immediately in view or enqueue it outside the view.
-    /// Parked or ungenerated ports include the revision in their reuse key and take the new shape on next generation.
+    /// 埋立だけでは建物の版が変わらないため、表示中の沿岸施設を再生成する。
+    /// 遠景にも海岸線が反映されるのは砂浜だけ。退避中の建物は再利用キーで変更を検出する。
     /// </summary>
     public void OnReclaimedLandsChanged()
     {
-        if (portBuildingIds.Count == 0) return;
+        if (coastalBuildingIds.Count == 0) return;
         // Rebuilding may modify the set through RegisterBuildingDataToCache, so copy before iterating.
-        foreach (int id in new List<int>(portBuildingIds))
+        foreach (int id in new List<int>(coastalBuildingIds))
         {
             if (!buildingObjectsCache.TryGetValue(id, out GameObject obj) || obj == null || !obj.activeSelf) continue;
             if (!buildingDataCache.TryGetValue(id, out BuildingSummary building)) continue;
             DrawLod lod = DrawLodInfo.GetDrawLod(obj, DrawLod.Normal);
-            // A single building generation failure must not stop rebuilding the remaining ports.
+            // 1棟の生成失敗で残りの沿岸施設の更新を止めない。
             try
             {
-                if (lod == DrawLod.Far) continue;
+                if (lod == DrawLod.Far && building.variant != OpenSpaceLayout.BeachResort) continue;
                 bool isDynamic = IsBuildingInDynamicCell(building);
                 if (!LodCamera.Fast && InGenerationView(id, obj.transform.position))
                     CreateOrUpdateBuildingObject(building, isDynamic, forceRebuild: true, drawLod: lod);
@@ -2362,7 +2359,7 @@ public class BuildingManager : BaseApiDataManager
             }
             catch (Exception e)
             {
-                Debug.LogError($"BuildingManager: 埋立地の変更に伴う港の作り直しに失敗 agent_id={id}: {e}");
+                Debug.LogError($"BuildingManager: 埋立地の変更に伴う沿岸施設の作り直しに失敗 agent_id={id}: {e}");
             }
         }
     }
@@ -2545,12 +2542,47 @@ public class BuildingManager : BaseApiDataManager
     }
 
     private static Material siteAsphalt, siteGrass;
+    private static readonly Dictionary<(Material, string),Material> gardenMaterials = new();
+
+    // 下地を先に描き、芝、砂、舗装の順に縁だけをなじませる。屋根や柱と同じ材質でも地面だけに適用する。
+    internal static Material GardenMaterial(Material source, string layer)
+    {
+        if (source == null) return null;
+        var key = (source,layer);
+        if (gardenMaterials.TryGetValue(key,out var cached)) return cached;
+        bool grass = layer == "site_grass" || layer == "floor" && source.name == "BD_GRASS";
+        var template = AssetPackStore.LoadNamedMaterial(grass ? "BD_GRASS" : PATH_CONCRETE_MATERIAL);
+        if (template == null || !template.HasProperty("_GardenPattern")) return source;
+        int pattern = grass ? 1 : layer switch
+        {
+            "site_paving" => source.name is "BD_WOOD" or "BD_WOOD_CUT" ? 3 : 2,
+            "site_gravel" => 4,
+            _ => 5
+        };
+        var mat = new Material(template) { name = source.name + " (Garden)" };
+        mat.SetFloat("_GardenPattern",pattern);
+        mat.SetFloat("_BumpScale",grass ? 1.28f : .82f);
+        if (!grass)
+        {
+            Color c = source.color.linear;
+            mat.color = new Color(c.r/PATH_CONCRETE_MEAN.r,c.g/PATH_CONCRETE_MEAN.g,c.b/PATH_CONCRETE_MEAN.b,1).gamma;
+        }
+        if (layer != "floor")
+        {
+            mat.renderQueue = layer == "site_grass" ? 2501 : layer == "site_paving" ? 2503 : 2502;
+            mat.SetFloat("_SrcBlend",(int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend",(int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        }
+        gardenMaterials.Add(key,mat);
+        return mat;
+    }
 
     // 敷地全体の床と部分舗装は同じ地表を使う。どちらもワールド投影と深度補正を持つので
     // 汎用の DepthOffsetLit へ差し替えず、地形に沿って分割した面でも模様を連続させる。
     internal static Material GetSiteMaterial(Material source)
     {
         if (source == null || source == siteAsphalt || source == siteGrass) return source;
+        if (source.HasProperty("_GardenPattern") && source.GetFloat("_GardenPattern") > 0) return source;
         switch (source.name)
         {
             case "PATH_ASPHALT":
@@ -2640,6 +2672,8 @@ public class BuildingManager : BaseApiDataManager
     {
         farBuildingMaterial = null;
         if (siteAsphalt != null) Destroy(siteAsphalt);
+        foreach (var mat in gardenMaterials.Values) if (mat != null) Destroy(mat);
+        gardenMaterials.Clear();
         siteAsphalt = siteGrass = null;
     };
 

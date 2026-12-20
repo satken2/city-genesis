@@ -14,6 +14,65 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
     private static readonly StageMarker normalsMarker = new StageMarker("Building.Normals");
     private static readonly StageMarker destroyTemporaryMarker = new StageMarker("Building.DestroyTemporary");
 
+    // 客室棟の長辺にラウンジを沿わせる。細い棟や凹形では外周に収まるものだけを残す。
+    static void HotelRoof(FlatRoofBuilder.PropPlacement placement, OpenSpaceLayout.HotelPlan hotel,
+        List<CombineInstance> instances, List<Material> materials, List<Mesh> temporary)
+    {
+        var mesh = placement.Part?.GetComponentInChildren<MeshFilter>()?.sharedMesh;
+        if (mesh == null) return;
+        Vector2[] outline = hotel.Outline;
+        Vector2 axis = hotel.Axis;
+        Vector2 across = new Vector2(-axis.y, axis.x);
+        var bounds = new Bounds();
+        foreach (var p in outline)
+            bounds.Encapsulate(new Vector3(Vector2.Dot(p-outline[0], axis), 0, Vector2.Dot(p-outline[0], across)));
+        float width = mesh.bounds.size.x, depth = mesh.bounds.size.z;
+        float span = bounds.size.x - 2, available = bounds.size.z - 2;
+        if (width <= 0 || depth <= 0 || span < width || available < depth) return;
+        Vector2 center = outline[0] + axis*bounds.center.x + across*bounds.center.z;
+        float scale = Mathf.Min(1.7f, span/width, available/depth);
+        void Place(float offset, float size)
+        {
+            Vector2 at = center + axis*offset;
+            Vector2 normal = across;
+            if (hotel.Projections != null)
+            {
+                // 屋根を横断する線分の中点を通し、棟の両端でもラウンジを客室の列に沿わせる。
+                Vector2 Middle(float x)
+                {
+                    float sum = 0;
+                    for (int i = 0; i < outline.Length; i++)
+                    {
+                        Vector2 a = outline[i]-center, b = outline[(i+1)%outline.Length]-center;
+                        float from = Vector2.Dot(a,axis), to = Vector2.Dot(b,axis);
+                        if ((from > x) == (to > x)) continue;
+                        sum += Vector2.Dot(Vector2.Lerp(a,b,(x-from)/(to-from)),across);
+                    }
+                    return center+axis*x+across*(sum*.5f);
+                }
+                at = Middle(offset);
+                float reach = width*size*.4f;
+                Vector2 tangent = (Middle(offset+reach)-Middle(offset-reach)).normalized;
+                normal = new Vector2(-tangent.y,tangent.x);
+            }
+            var rotation = Quaternion.LookRotation(new Vector3(normal.x, 0, normal.y));
+            while (!OpenSpaceLayout.ContainsPolygon(outline, PortLayout.RotatedRect(at, rotation,
+                new Bounds(mesh.bounds.center*size, mesh.bounds.size*size))))
+            {
+                if (size <= 1) return;
+                size = Mathf.Max(1,size-.1f);
+            }
+            var transform = Matrix4x4.TRS(new Vector3(at.x, placement.Height, at.y), rotation, new Vector3(size, 1, size));
+            BuildingMeshUtils.AddSubMeshInstances(mesh, transform, placement.Materials, instances, materials, temporary);
+        }
+        Place(0, scale);
+        if (span >= width*(scale+2)+10)
+        {
+            Place((span-width)*.5f-2.5f, 1);
+            Place(-(span-width)*.5f+2.5f, 1);
+        }
+    }
+
     public BuildingMeshResult Generate(BuildingSummary buildingData, bool isDynamic = false)
     {
         if (buildingData.polygonArray == null || buildingData.polygonArray.Length < 3)
@@ -89,11 +148,14 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
     {
         int modelType = GetModelType(buildingData);
         if (footprint == null || !BuildingMeshBuilder.IsApplicableModelType(modelType)) return footprint;
-        var layout = CreateLayout(footprint, Mathf.Max(1, buildingData.floors ?? 1), BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
+        var prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        var layout = CreateLayout(footprint, Mathf.Max(1, buildingData.floors ?? 1), prefix,
             BuildingMeshUtils.GetFloorHeight(buildingData), buildingData.visual_variant, modelType, GetBuildingShape(buildingData));
-        if (layout == null) return footprint;
-        layout.Release();
-        return layout.Body;
+        Vector2[] body = layout?.Body ?? footprint;
+        layout?.Release();
+        if (prefix != OpenSpaceLayout.ResortHotelPrefix) return body;
+        BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 center);
+        return OpenSpaceLayout.Hotel(body, BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant), center).Outline;
     }
 
     /// <summary>
@@ -160,6 +222,9 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         Vector2[] occupiedFootprint = footprint;
         var layout = CreateLayout(footprint, floors, prefix, floorHeight, visual_variant, modelType, buildingShape);
         if (layout != null) footprint = layout.Body;
+        var hotel = prefix == OpenSpaceLayout.ResortHotelPrefix
+            ? OpenSpaceLayout.Hotel(footprint, BuildingMeshUtils.ResolveModelId(prefix, visual_variant), centerPointWorld) : null;
+        if (hotel != null) footprint = hotel.Outline;
 
         // 台形では玄関のために壁を後退させると辺の中点も動く。玄関の採否と位置を確定してから通路を引く。
         if (siteOwner != null && !isGroundModel && fenceFootprint != null)
@@ -176,7 +241,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         var bodyData = ModularBodyBuilder.GenerateBody(
             footprint, floors, prefix, floorHeight, visual_variant, buildingShape,
             modelType, fenceFootprint, centerPointWorld, isDynamic, floorMaterial, layout,
-            occupiedFootprint, visual_variant2, fillFringe, builtFloors, siteDecorations);
+            occupiedFootprint, visual_variant2, fillFringe, builtFloors, siteDecorations, hotel);
 
         var combineInstances = bodyData.CombineInstances;
         var allMaterials = bodyData.Materials;
@@ -263,7 +328,9 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             }
 
             // 3. Rooftop props.
-            if (complete)
+            if (complete && hotel != null)
+                HotelRoof(placement, hotel, combineInstances, allMaterials, temporaryMeshes);
+            else if (complete)
             {
                 BuildingMeshBuilder.GenerateRoofprop(placement, visual_variant2, footprint,
                     combineInstances, allMaterials, temporaryMeshes);

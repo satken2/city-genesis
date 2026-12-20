@@ -200,7 +200,8 @@ public static class ModularBodyBuilder
         float visual_variant2 = 0f,
         Vector2[] fillFringe = null,
         int builtFloors = int.MaxValue,
-        bool siteDecorations = true)
+        bool siteDecorations = true,
+        OpenSpaceLayout.HotelPlan hotel = null)
     {
         using var scope = bodyMarker.Auto();
         int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, visual_variant);
@@ -230,9 +231,11 @@ public static class ModularBodyBuilder
         float resolvedBuildingHeight = floors * floorHeight;
 
         // --- Building body (base / mid / top) ---
+        string oceanWalls = hotel?.Windows;
         string key = !isGroundModel && builtFloors >= floors && occupiedFootprint != null
             && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs
-            ? WallKey(prefix, resolvedSuffix, floors, floorHeight, building_shape, modelType, occupiedFootprint) : null;
+            ? WallKey(prefix, resolvedSuffix, floors, floorHeight, building_shape, modelType, hotel?.Outline ?? occupiedFootprint) : null;
+        if (key != null && oceanWalls != null) key += "|" + oceanWalls;
         if (key != null && walls.TryGetValue(key, out var cached))
         {
             recentWalls.Remove(cached);
@@ -290,7 +293,8 @@ public static class ModularBodyBuilder
                     Vector2 p1 = footprint[i];
                     Vector2 p2 = footprint[(i + 1) % n];
 
-                    GameObject wallModule = LoadPartWithFallback(prefix, level, "w", position, resolvedSuffix, out Material[] wallMaterials);
+                    int wallPosition = oceanWalls == null ? position : oceanWalls[i] - '0';
+                    GameObject wallModule = LoadPartWithFallback(prefix, level, "w", wallPosition, resolvedSuffix, out Material[] wallMaterials);
                     GameObject cornerModule = LoadPartWithFallback(prefix, level, "c", position, resolvedSuffix, out Material[] cornerMaterials);
                     if (stairs != null && stairs.OmitsCorner(i))
                         cornerModule = null;
@@ -328,7 +332,15 @@ public static class ModularBodyBuilder
                         {
                             if (wallSegment.IsValid)
                             {
-                                AddSegmentToCombineList(wallSegment, combineInstances, allMaterials, temporaryMeshes);
+                                // 湾曲した外壁でも、隣室との境界では同じ向きに床や手すりを張り出す。
+                                var segment = wallSegment;
+                                if (hotel?.Projections != null && segment.Transform is Matrix4x4 matrix)
+                                {
+                                    var normal = hotel.Projections[i];
+                                    matrix.SetColumn(2, new Vector4(normal.x, 0, normal.y, 0));
+                                    segment.Transform = matrix;
+                                }
+                                AddSegmentToCombineList(segment, combineInstances, allMaterials, temporaryMeshes);
                             }
                         }
                     }

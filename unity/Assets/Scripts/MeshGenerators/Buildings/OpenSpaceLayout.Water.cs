@@ -24,6 +24,7 @@ public static partial class OpenSpaceLayout
     {
         public Vector2 A, B;      // Ends of the water's edge across the site. The water is on the left of A→B.
         public Vector2[][] Land;  // Outlines of the site's land.
+        public Vector2[][] Waterlines; // 湾の入り組みや離れた岸を保つため、波打ち際には区間ごとの折れ線を使う。
     }
 
     const int IntakeTrainsMost = 12;         // Most intake towers of one site.

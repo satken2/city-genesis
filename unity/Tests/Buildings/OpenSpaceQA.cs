@@ -21,10 +21,10 @@ public static class OpenSpaceQA
     [Serializable] public class Prop {public string part;public Vector2 position;public Vector2 forward;public float scale;}
     [Serializable] public class Snapshot {public Vector2[] polygon;public List<Surface> surfaces=new List<Surface>();public List<Prop> props=new List<Prop>();}
     // The gallery renders faces using the same triangulation as the main assembly, so export the triangulated vertices and indices for faces with holes as well.
-    static Snapshot Export(object plan)
+    internal static Snapshot Export(object plan, Type meshBuilder = null)
     {
         var s=new Snapshot {polygon=(Vector2[])Field(plan,"Polygon")};
-        var triangulate=builder.GetMethod("Triangulate");
+        var triangulate=(meshBuilder ?? builder).GetMethod("Triangulate");
         foreach(var item in (IEnumerable)Field(plan,"Surfaces"))
         {
             var surface=new Surface {material=(string)Field(item,"Material"),polygon=(Vector2[])Field(item,"Polygon"),lift=(float)Field(item,"Lift"),side=(string)Optional(item,"Side")};

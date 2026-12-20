@@ -15,6 +15,9 @@ Shader "Custom/PathTriplanarLit"
         [HideInInspector] _ZWrite("ZWrite", Float) = 1
         [HideInInspector] _Cutoff("Cutoff", Float) = 0.5
         [HideInInspector] _Surface("Surface", Float) = 0
+        [HideInInspector] _GardenPattern("Garden surface", Float) = 0
+        [HideInInspector] _SrcBlend("Source blend", Float) = 1
+        [HideInInspector] _DstBlend("Destination blend", Float) = 0
     }
 
     SubShader
@@ -51,6 +54,7 @@ Shader "Custom/PathTriplanarLit"
             half _Metallic;
             half _Cutoff;
             half _Surface;
+            half _GardenPattern;
         CBUFFER_END
 
         half3 TriplanarWeights(half3 normalWS)
@@ -92,6 +96,7 @@ Shader "Custom/PathTriplanarLit"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
+            Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha
             ZWrite On
             Cull Back
             Offset -1, -1
@@ -122,6 +127,7 @@ Shader "Custom/PathTriplanarLit"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                float2 margin : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -133,6 +139,7 @@ Shader "Custom/PathTriplanarLit"
                 half fogFactor : TEXCOORD2;
                 half3 vertexSH : TEXCOORD3;
                 half fieldLight : TEXCOORD4;
+                half margin : TEXCOORD5;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -148,6 +155,7 @@ Shader "Custom/PathTriplanarLit"
                 VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
                 output.positionCS = posInputs.positionCS;
                 output.positionWS = posInputs.positionWS;
+                output.margin = saturate(input.margin.x);
                 output.normalWS = normInputs.normalWS;
                 output.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 output.vertexSH = SampleSHVertex(normInputs.normalWS);
@@ -162,6 +170,65 @@ Shader "Custom/PathTriplanarLit"
                 return output;
             }
 
+            float GardenHash(float2 p)
+            {
+                float3 q = frac(p.xyx * float3(.1031, .1030, .0973));
+                q += dot(q, q.yzx + 33.33);
+                return frac((q.x + q.y) * q.z);
+            }
+
+            float GardenNoise(float2 p)
+            {
+                float2 i = floor(p), f = frac(p);
+                f = f*f*(3-2*f);
+                return lerp(lerp(GardenHash(i),GardenHash(i+float2(1,0)),f.x),
+                            lerp(GardenHash(i+float2(0,1)),GardenHash(i+1),f.x), f.y)-.5;
+            }
+
+            // 距離は外周と穴の輪郭からの補間値。草の束と細かい粒の二つの縮尺で縁を崩す。
+            half Garden(float2 p, float margin, inout half3 color, inout half3 normal)
+            {
+                float pixel = max(length(fwidth(p)),.001);
+                float detail = 1-smoothstep(.025,.14,pixel);
+                float patches = GardenNoise(p*.37);
+                float tufts = GardenNoise(p*4.8);
+                float grain = GardenNoise(p*26)*detail;
+                float edge = 1-margin;
+                float coverage = smoothstep(.02,.94,edge+(tufts*.67+grain*.86)*saturate(4*edge*(1-edge)));
+                if (_GardenPattern < 1.5)
+                {
+                    half3 grass = SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,float2(-p.y,p.x)*.84).rgb;
+                    color = lerp(color,grass,.33)*lerp(half3(1.25,1.09,.85),half3(.64,.92,.82),.5+patches);
+                    color *= 1+.42*tufts+.5*grain;
+                }
+                else if (_GardenPattern < 3.5)
+                {
+                    // 馬目地の石畳と、長手に木目が通るデッキ。目地が画素より細くなるときは凹凸も弱める。
+                    bool timber = _GardenPattern > 2.5;
+                    float2 module = timber ? float2(2.15,.18) : float2(.76,.42);
+                    float2 uv = p/module;
+                    uv.x += floor(uv.y)*(timber ? .37 : .5);
+                    float2 offset = frac(uv)-.5;
+                    float2 dist = (.5-abs(offset))*module;
+                    float joint = min(dist.x,dist.y);
+                    float groove = (1-smoothstep(.002,.012+pixel*.55,joint))*saturate(.028/pixel);
+                    float variation = GardenHash(floor(uv))-.5;
+                    float2 bevel = dist.x < dist.y ? float2(sign(offset.x),0) : float2(0,sign(offset.y));
+                    normal.xz += bevel*groove*.48;
+                    normal = normalize(normal);
+                    float figure = timber ? GardenNoise(float2(p.x*1.9,p.y*55+tufts))*detail : grain;
+                    color *= (1 + .24*variation + .15*patches + (timber ? .33 : .14)*figure)*(1-.54*groove);
+                }
+                else
+                {
+                    float sand = _GardenPattern > 4.5;
+                    float ripple = sin(p.y*36+patches*8+tufts)*detail;
+                    color *= 1+.17*patches+lerp(.24,.09,sand)*tufts+lerp(.48,.19,sand)*grain+.036*sand*ripple;
+                }
+                color *= 1-.19*margin;
+                return coverage;
+            }
+
             half4 TriplanarFrag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -172,6 +239,8 @@ Shader "Custom/PathTriplanarLit"
                 half3 weights = TriplanarWeights(geomNormalWS);
                 half3 albedo = SampleTriplanarAlbedo(input.positionWS, weights) * _BaseColor.rgb;
                 half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
+                half coverage = 1;
+                [branch] if (_GardenPattern > 0) coverage = Garden(input.positionWS.xz,input.margin,albedo,normalWS);
 
                 SurfaceData surfaceData = (SurfaceData)0;
                 surfaceData.albedo = albedo;
@@ -197,6 +266,7 @@ Shader "Custom/PathTriplanarLit"
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
                 color.rgb = MixFog(color.rgb, inputData.fogCoord);
+                color.a = coverage;
                 return color;
             }
             ENDHLSL

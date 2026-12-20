@@ -134,9 +134,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// Whether Far keeps the ordinary assembly (flat ground panel, no `_close`) instead of the distant model: buildings whose selected
-    /// model folder has fill parts, outside construction, demolition, and collapse. One stretched model cannot show a site tiled with
-    /// small parts, and the parts already pick their own render LOD by distance.
+    /// 小さな部品を敷き詰める建物と、海岸線に沿う砂浜は、遠景でも敷地ごとの配置を保つ。
+    /// 建設中・解体中・倒壊時は、それぞれの状態に応じた遠景を使う。
     /// </summary>
     private static bool AssemblesAtFar(BuildingSummary buildingData)
     {
@@ -145,15 +144,18 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         {
             return false;
         }
+        if (buildingData.variant == OpenSpaceLayout.BeachResort) return true;
         string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
         return ModularBodyBuilder.HasFillParts(prefix, BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant));
     }
 
-    /// <summary>Reuse key fragment of what a construction or demolition site stands at its progress ("-" for other states).</summary>
+    /// <summary>工事の進捗や海岸線の更新で外観が変わる建物の再利用キー。</summary>
     public static string SiteKey(BuildingSummary buildingData, DrawLod lod)
     {
         if (buildingData.status == Constants.STATUS_CONSTRUCTING) return constructingGenerator.SiteKey(buildingData, lod);
         if (buildingData.status == Constants.STATUS_DEMOLISHING) return demolishingGenerator.SiteKey(buildingData, lod);
+        if (buildingData.variant is OpenSpaceLayout.BeachResort or OpenSpaceLayout.ResortHotel)
+            return CoastlineStore.Version.ToString(System.Globalization.CultureInfo.InvariantCulture);
         return "-";
     }
 
@@ -213,7 +215,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
 
         int modelType = GetModelType(buildingData);
 
-        if (UsesPlacementPlan(modelType))
+        if (UsesPlacementPlan(modelType) || buildingData.variant == OpenSpaceLayout.BeachResort)
         {
             using (openSpaceMarker.Auto())
                 return EnsureMaterials(openSpaceGenerator.Generate(buildingData, isDynamic));

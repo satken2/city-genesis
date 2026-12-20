@@ -17,6 +17,7 @@ public static partial class OpenSpaceLayout
         // 敷地の配置と一緒に計算する平面の分割。地形に合わせる前の座標を通常表示と接写で共有する。
         internal List<Vector2> Points;
         internal List<int> Triangles;
+        internal Func<Vector2, float> Coverage;
         public string Material;
         public Vector2[] Polygon;
         public Vector2[][] Holes;  // Inner ring (e.g. loop road around an island). Null if absent.

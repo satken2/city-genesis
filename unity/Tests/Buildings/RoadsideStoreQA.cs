@@ -72,7 +72,7 @@ public static partial class RoadsideStoreQA
         var args = Environment.GetCommandLineArgs();
         string root = args[Array.IndexOf(args, "-sourceRoot") + 1].Replace('\\', '/');
         output = Directory.GetParent(Application.dataPath).FullName.Replace('\\', '/');
-        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA" && output != root + "/Temp/OfficeQA" && output != root + "/Temp/RetailQA")
+        if (output != root + "/Temp/RoadsideStoreQA" && output != root + "/Temp/ApartmentQA" && output != root + "/Temp/OfficeQA" && output != root + "/Temp/RetailQA" && output != root + "/Temp/ResortQA")
         {
             EditorApplication.Exit(1);
             return;
@@ -91,7 +91,7 @@ public static partial class RoadsideStoreQA
                 return null;
             };
             assembly = Assembly.LoadFrom(root + "/Temp/bin/Debug/Assembly-CSharp.dll");
-            Suite();
+            if (output.EndsWith("/ResortQA")) Resorts(); else Suite();
             File.WriteAllText(output + "/result.txt", "PASS checks=" + checks + "\n" + string.Join("\n", stats));
             EditorApplication.Exit(0);
         }
@@ -396,7 +396,9 @@ public static partial class RoadsideStoreQA
     {
         var sun = new GameObject("Sun").AddComponent<Light>();
         sun.type = LightType.Directional; sun.intensity = 1.4f; sun.shadows = LightShadows.Soft;
-        sun.transform.rotation = Quaternion.Euler(48, !output.EndsWith("/RoadsideStoreQA") && name.EndsWith("-rear") ? 150 : -30, 0);
+        bool ocean = output.EndsWith("/ResortQA") && !name.EndsWith("-road");
+        sun.transform.rotation = Quaternion.Euler(48, ocean || !output.EndsWith("/RoadsideStoreQA") && name.EndsWith("-rear") ? 140 : -30, 0);
+        if (ocean) sun.intensity = 1.03f;
         RenderSettings.ambientMode = AmbientMode.Flat;
         RenderSettings.ambientLight = new Color(0.45f, 0.48f, 0.52f);
         var camera = new GameObject("Camera").AddComponent<Camera>();

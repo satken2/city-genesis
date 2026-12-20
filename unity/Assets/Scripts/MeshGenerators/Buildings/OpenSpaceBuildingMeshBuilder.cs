@@ -15,6 +15,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     // 番号付きの部品。1から連番である分だけ使う。
     static readonly string[] Series={"site_tree","site_shrub","site_feature","site_play","site_flower"};
     static readonly string[] CampusSeries={"site_tree","site_shrub","site_flower"};
+    static readonly string[] BeachParts = { "floor", "site_sand", "site_foam", "site_pool", "site_curb", "site_grass", "site_paving",
+        "site_store", "site_hut1", "site_tree1", "site_feature1" };
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_grass","site_curb","site_marking","site_yellow","site_red",
@@ -93,9 +95,20 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var naming=BuildingMeshUtils.ResolveModelNaming(data);
         int modelType=MasterDataStore.Instance?.GetAgentMaster(data.variant)?.model_type??Constants.MODEL_PARKING;
         var parts=new Dictionary<string,GameObject>();
-        var paths=CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts,OpenSpaceLayout.OwnFolderParts(modelType));
-        bool sized=Sized(modelType);
+        bool beach = data.variant == OpenSpaceLayout.BeachResort;
+        var paths = beach ? CollectFrom(naming.Prefix, data.visual_variant, parts, false, BeachParts, System.Array.Empty<string>())
+            : CollectParts(naming.Prefix,data.visual_variant,OpenSpaceLayout.IsFacilityModel(modelType),parts,OpenSpaceLayout.OwnFolderParts(modelType));
+        bool sized=beach || Sized(modelType);
         var plan=sized?SizedPlan(data,modelType,paths):BuildingRoadAccessIndex.GetOpenSpacePlan(data);
+        // 撮影・プレビューではインスタンシングを介さないため、棟の遠景を直接組み込む。
+        if (beach && InstancedPartRenderer.Sink == null && BuildingMeshUtils.CurrentDrawLod is DrawLod.Far or DrawLod.Hidden)
+        {
+            parts.Remove("site_feature1");
+            parts.Remove("site_tree1");
+            foreach (string name in new[] { "site_store", "site_hut1" })
+                if (paths.TryGetValue(name, out string path) && BuildingMeshUtils.GetPartAtPath(path + "_far") is GameObject far)
+                    parts[name] = far;
+        }
         // Parks draw their thousands of trees and shrubs by instancing, plants their pipes and lights, open pits the machines in the pit. Parking lots and rotaries combine everything.
         return Build(plan,parts,center,true,BuildingMeshUtils.ResolveFloorMaterialFromMaster(data,naming.Prefix),sized?paths:null,naming.Prefix,owner:data);
     }
@@ -255,10 +268,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         void Add(float value)=>key.Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(':');
         Add(modelType);Add(lot?1:0);Add(data.visual_variant2);Add(data.visual_variant3);
         bool emergency = modelType == Constants.MODEL_EMERGENCY_SERVICES;
-        int appearance = emergency ? BuildingMeshUtils.ResolveModelId(BuildingMeshUtils.GetGlbPrefix1(data), data.visual_variant) : 0;
+        int appearance = emergency || data.variant == OpenSpaceLayout.BeachResort
+            ? BuildingMeshUtils.ResolveModelId(BuildingMeshUtils.GetGlbPrefix1(data), data.visual_variant) : 0;
         float storey = emergency ? BuildingMeshUtils.GetFloorHeight(data) : 0;
         if (emergency) { Add(data.variant); Add(appearance); Add(data.floors ?? 1); Add(storey); }
-        Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=Site(data,modelType,lot);
+        bool beach = data.variant == OpenSpaceLayout.BeachResort;
+        Vector2[] footprint=BuildingMeshUtils.GetFootprint(data),site=beach ? footprint : Site(data,modelType,lot);
         bool campus=modelType==Constants.MODEL_MASHUP;
         bool stadium=data.variant==Constants.VARIANT_STADIUM;
         if (stadium && footprint.Length == 4 &&
@@ -290,7 +305,11 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if(lot || stadium)foreach(Vector2 point in footprint){Add(point.x);Add(point.y);}
         // A waterside plan follows the shore, which moves when land is reclaimed.
         bool waterside=OpenSpaceLayout.IsWatersideModel(modelType);
-        if(waterside)Add(CoastlineStore.Version);
+        if (waterside || beach)
+        {
+            Add(CoastlineStore.Version);
+            if (data.centerPointArray is { Length: >= 2 }) { Add(data.centerPointArray[0]); Add(data.centerPointArray[1]); }
+        }
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
         string signature=key.ToString();
         if (sizedPlans.TryGetValue(data.agent_id, out var cached) && cached.Value.Signature == signature)
@@ -313,6 +332,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = site };
         if (lot)
             entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind);
+        else if (beach)
+            entry.Plan = OpenSpaceLayout.Beach(site, appearance, data.visual_variant2, data.visual_variant3, sizes, ResolveShore(site, data));
         else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
             :stadium?OpenSpaceLayout.CreateStadium(site,footprint,data.visual_variant2,data.visual_variant3,sizes)
             :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
@@ -357,7 +378,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             for(int i=0;i<site.Length;i++)ring[i]=new Coordinate(center.x+site[i].x,center.z+site[i].y);
             ring[site.Length]=ring[0].Copy();
             Geometry parcel=factory.CreatePolygon(ring).Buffer(0);
-            Coordinate[] coast=land.Boundary.Intersection(parcel.Buffer(ShoreReach)).Coordinates;
+            Geometry shoreline = land.Boundary.Intersection(parcel.Buffer(ShoreReach));
+            Coordinate[] coast=shoreline.Coordinates;
             int a=-1,b=-1;
             double farthest=1;
             for(int i=0;i<coast.Length;i++)for(int j=i+1;j<coast.Length;j++)
@@ -368,6 +390,14 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             if(a<0)return null;
             Vector2 Local(Coordinate c)=>new Vector2((float)c.X-center.x,(float)c.Y-center.z);
             var shore=new OpenSpaceLayout.Shore {A=Local(coast[a]),B=Local(coast[b])};
+            if (data.variant == OpenSpaceLayout.BeachResort)
+            {
+                var lines = new List<Vector2[]>();
+                for (int i = 0; i < shoreline.NumGeometries; i++)
+                    if (shoreline.GetGeometryN(i) is LineString line && line.NumPoints >= 2)
+                        lines.Add(System.Array.ConvertAll(line.Coordinates, Local));
+                shore.Waterlines = lines.ToArray();
+            }
             Geometry ground=parcel.Intersection(land);
             var outlines=new List<Vector2[]>();
             for(int i=0;i<ground.NumGeometries;i++)
@@ -433,11 +463,39 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             float tolerance=BuildingMeshUtils.CurrentDrawLod==DrawLod.Close?ModularBodyBuilder.GROUND_PANEL_EXACT:ModularBodyBuilder.GROUND_PANEL_TOLERANCE;
             Material floorMaterial=floorOverride??Resolve("floor")??BuildingMeshBuilder.GetCommonConcreteMaterial();
             bool sportsPark = plan.IsPark && parts.ContainsKey("site_floodlight");
+            bool detailed = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close && (plan.IsPark || parts.ContainsKey("site_foam"));
+            if (detailed && plan.IsPark && floorMaterial?.name == "BD_GRASS")
+                floorMaterial = BuildingManager.GardenMaterial(floorMaterial,"floor");
+            void Edge(Mesh mesh, OpenSpaceLayout.Surface layer, Material mat)
+            {
+                if (!detailed || mat == null || !mat.HasProperty("_GardenPattern")) return;
+                // 結合時に欠けた第2UVが第1UVで埋まるため、縁のない面も明示的にゼロを渡す。
+                var uv = new Vector2[mesh.vertexCount];
+                if (layer?.Coverage != null)
+                {
+                    var vertices = mesh.vertices;
+                    for (int i=0;i<vertices.Length;i++)
+                        uv[i].x = 1-layer.Coverage(new Vector2(vertices[i].x,vertices[i].z));
+                }
+                mesh.uv2 = uv;
+            }
             var flush=new List<(OpenSpaceLayout.Surface surface,Material material)>();
             if (!propsOnly) foreach(var surface in plan.Surfaces)
             {
                 if(surface.Side!=null)continue;
                 Material mat=Resolve(surface.Material);
+                if (detailed && mat != null)
+                {
+                    // 園路の縁石の代わりに材質内で縁を表す。プールの縁と競技面は元の形を保つ。
+                    if (plan.IsPark && surface.Material == "site_curb") continue;
+                    if (surface.Material is "site_paving" or "site_gravel" or "site_grass" or "site_sand")
+                    {
+                        mat = BuildingManager.GardenMaterial(mat,surface.Material);
+                        foreach (var layer in OpenSpaceLayout.SoftEdges(surface)) flush.Add((layer,mat));
+                        continue;
+                    }
+                    if (surface.Material == "floor") mat = BuildingManager.GardenMaterial(mat,"floor");
+                }
                 if(mat!=null)flush.Add((surface,mat));
             }
             // The ground: the panel, and the surfaces flush with it laid on the panel's own triangles. Returns the panel.
@@ -454,13 +512,14 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 Mesh floor=terrain?ModularBodyBuilder.GenerateTerrainConformingFloorMesh(plan.Polygon,center,tolerance):BuildingMeshBuilder.GenerateHorizontalPolygonMesh(plan.Polygon,0f);
                 if(floor==null)return null;
+                Edge(floor,null,floorMaterial);
                 Add(floor,floorMaterial);
                 PanelIndex panel=terrain?new PanelIndex(floor):null;
                 foreach(var (surface,mat) in flush)
                 {
                     Triangulate(surface,out var points,out var triangles);
                     Mesh mesh=panel!=null?panel.Drape(points,triangles,surface.Lift):TriangleSurfaceMesh(points,triangles,center,terrain,surface.Lift);
-                    if(mesh!=null)Add(mesh,mat);
+                    if(mesh!=null){ Edge(mesh,surface,mat); Add(mesh,mat); }
                 }
                 return floor;
             }
@@ -491,11 +550,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 RowUvs(mesh,surface);
                 return mesh;
             }
-            // 農地には下地のパネルがないため、作業場と作付けの面を直接地形に沿わせる。
+            // 農地や砂浜は敷地全体の下地がないため、それぞれの面を直接地形に沿わせる。
             if(plan.Bare)foreach(var (surface,mat) in flush)
             {
                 Mesh mesh=Follow(surface);
                 if(mesh==null)continue;
+                Edge(mesh,surface,mat);
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
                 if(surface.CropHeight>0 && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
                     jobs.Crops=(plan,mat);
@@ -927,7 +987,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         bool plain=surface.Holes==null || surface.Holes.Length==0;
         // 丸めた縁石を端から順に切ると、角の頂点ごとに敷地を横断する細長い三角形ができる。
         // 地形との交点が増えないよう、近い頂点同士を結ぶ制約付きドロネー分割に回す。
-        bool lotEdge=surface.Material=="site_curb" || surface.Side=="site_curb";
+        bool lotEdge=surface.Coverage!=null || surface.Material=="site_curb" || surface.Side=="site_curb";
         if(plain && (!lotEdge || surface.Polygon.Length<=4))
         {
             var outer=Oriented(surface.Polygon,true);

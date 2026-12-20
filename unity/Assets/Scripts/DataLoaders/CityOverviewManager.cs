@@ -376,7 +376,7 @@ public class CityOverviewManager : MonoBehaviour
             int id = s.buildingIds[i];
             if (shownBuildings.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, id)) continue;
             var master = masters != null && masters.IsInitialized ? masters.GetAgentMaster(s.variants[i]) : null;
-            if (master?.model_type is int type && BuildingMeshBuilder.IsGroundFromAfar(type)) continue;
+            if (s.variants[i] == OpenSpaceLayout.BeachResort || master?.model_type is int type && BuildingMeshBuilder.IsGroundFromAfar(type)) continue;
             int start = s.polygonOffsets[i], end = s.polygonOffsets[i + 1];
             if (end - start < 3) continue;
             var footprint = new Vector2[end - start];

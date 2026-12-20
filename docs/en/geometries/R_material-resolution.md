@@ -16,6 +16,8 @@ When combining meshes, buildings use the first material instance found for each 
 
 Ground panels and paved areas use the same surface materials even when drawn separately from the building. Both `PATH_ASPHALT` and `BD_ASPHALT_FLOOR` use a building-specific copy of the road's `PATH_ASPHALT` with the same road surface shader, color and texture scale. The copy omits road markings. The lot draws its own stall lines. Lawns use the named material `BD_GRASS`. Both surfaces project color and normal maps in world space so the textures stay continuous across faces split to follow the terrain.
 
+At Close, parks, sports parks, and beach resorts copy `BD_GRASS` and `PATH_CONCRETE` for their ground surfaces. Faces with the same source material and surface type share a copy, which is released when the city changes. The second UV set controls blending with the ground beneath path and lawn edges. Night lighting on sports fields continues to use the fifth UV set.
+
 Trees embedded in buildings keep their shared `CityGenesis/Foliage` leaf materials. The shader uses vertex color alpha to identify leaf cards and the cutout texture to shape both the leaves and their shadows. When combining prebuilt buildings that include foliage, Unity also preserves the normals authored to follow the curvature of the canopy.
 
 Paths always use a shared pool keyed by material name. A same-named material looked up by name takes precedence. Otherwise the pool clones the part material and shifts render order one step later to avoid Z-fighting, sharing one instance per name. Intersection and sidewalk joins also use this pool instead of prefab materials directly.

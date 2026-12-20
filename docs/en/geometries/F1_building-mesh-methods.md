@@ -77,6 +77,8 @@ Parking (`MODEL_PARKING`), station rotaries (`MODEL_ROTARY`), parks (`MODEL_PARK
 
 Layout depends on the parcel shape relative to its frontage edge and `visual_variant2`, independently of building ID, load order, and draw LOD. Parks connect entrances and plazas with curved paths, and larger sites get more entrances, plazas, and paths. When the model folder has court surface materials (`site_diamond`, `site_track`, `site_pitch`, `site_court`), the courts that fit the site are placed first, largest first, and the rest of the site becomes the park. Objects are placed to fit their actual model sizes, and `visual_variant3` changes the tree density. Civic squares lay slab joints and bands square to the frontage edge, stand the flagpole `site_flagpole` at the point farthest from the site edge, and line the perimeter with planters, benches, and lamps. The flagpole carries the city flag material, so it is combined into the building mesh rather than drawn as a shared model ([material resolution](R_material-resolution.md)). Parking bays, paths, and planting are visual only and do not simulate parking or passage; parks remain traversable across the entire parcel ([districts and parcels](../economics/04_districts-and-parcels.md)). Rotary frontages are intersections of planned paving with frontage edges.
 
+At Close, parks, sports parks, and beach resorts use a narrow strip along the outer edges and holes of lawns and paths. The second UV set stores a value based on distance from the edge. The ground materials blend across the strip with variations on the scale of grass tufts and grains of sand. World coordinates keep grass tones, paving joints, and deck boards continuous across mesh boundaries.
+
 ## Utility plants
 
 Substations (`MODEL_SUBSTATION`), water pumping stations (`MODEL_WATER_STATION`), sewage treatment plants (`MODEL_SEWAGE_PLANT`), and waste treatment plants (`MODEL_WASTE_PLANT`) build a placement plan from the parcel shape, as open spaces do. The core does not send the placement of their equipment, and the player cannot edit it.
@@ -166,6 +168,14 @@ The desalination plant places one such set at the middle of the water's edge and
 The well pump has a pump house `site_pump`, a tank `site_tank`, and a control panel `site_panel` behind the gate, and rows of wells `site_well` behind them. The number of wells is capped: a larger site sets the wells wider apart and turns the ground between them into lawn. The gate and the perimeter fence are the same as for utility plants.
 
 ## Facilities connected to terrain or tracks
+
+### Seaside resorts
+
+Beach resorts (1102) share `MODEL_PORT` with ports. The coastline splits the parcel, and white sand covers the land. Wet sand and foam follow the waterline. A restaurant and cottages fit at their actual sizes clear of the surf, with a pool where space permits. The park path generator connects the midpoint of the road-facing edge to the buildings and the beach. Parasols and palms avoid paths and buildings.
+
+Resort hotels (2022) keep the first footprint edge as the front and select guest room walls by the direction of the surrounding sea. Sea-facing edges use windows with balconies (`w2`). Other edges use windows (`w1`). If the sea direction is unknown, all sides use `w2`.
+
+At Normal and Close, the long sides of the rectangle left after the entrance setback are divided into guest room bays. Depending on the exterior variant, the walls and roof form two wings embracing the waterfront, an arc projecting toward the sea at the center, or an S-shaped curve. Rooftop lounges follow the local direction of the building and fit within its roof. Small or shallow rectangles and nonrectangular footprints retain their original outline. The saved footprint and selection area stay unchanged.
 
 ### Ports
 

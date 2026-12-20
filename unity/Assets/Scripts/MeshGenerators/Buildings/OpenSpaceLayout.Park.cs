@@ -15,6 +15,56 @@ using UnityEngine;
 /// </summary>
 public static partial class OpenSpaceLayout
 {
+    // 広い平面は地形に沿わせても頂点が縁にしかないことがある。接写でだけ内周を切り、
+    // 道幅によらず一定の距離で下の芝や砂へ移るようにする。中庭などの穴も同じ扱い。
+    internal static List<Surface> SoftEdges(Surface source)
+    {
+        float width = source.Material == "site_grass" ? .68f : .36f;
+        var cells = new Dictionary<Vector2Int,List<(Vector2 a,Vector2 v,float inverse)>>();
+        Vector2Int Cell(Vector2 p) => Vector2Int.FloorToInt(p*.5f);
+        LinearRing Ring(Vector2[] ring)
+        {
+            var coords = new Coordinate[ring.Length+1];
+            for (int i=0; i<ring.Length; i++)
+            {
+                Vector2 a = ring[i], b = ring[(i+1)%ring.Length], v = b-a;
+                coords[i] = new Coordinate(a.x,a.y);
+                if (v.sqrMagnitude < 1e-10f) continue;
+                var lo = Cell(Vector2.Min(a,b)-Vector2.one*width);
+                var hi = Cell(Vector2.Max(a,b)+Vector2.one*width);
+                for (int y=lo.y; y<=hi.y; y++)
+                for (int x=lo.x; x<=hi.x; x++)
+                {
+                    var key = new Vector2Int(x,y);
+                    if (!cells.TryGetValue(key,out var list)) cells[key] = list = new();
+                    list.Add((a,v,1/v.sqrMagnitude));
+                }
+            }
+            coords[ring.Length] = coords[0].Copy();
+            return Nts.CreateLinearRing(coords);
+        }
+        float Coverage(Vector2 p)
+        {
+            float distance = width*width;
+            if (cells.TryGetValue(Cell(p),out var near))
+                foreach (var (a,v,inverse) in near)
+                {
+                    Vector2 delta = p-a;
+                    distance = Mathf.Min(distance,(delta-v*Mathf.Clamp01(Vector2.Dot(delta,v)*inverse)).sqrMagnitude);
+                }
+            return Mathf.Sqrt(distance)/width;
+        }
+        var face = Nts.CreatePolygon(Ring(source.Polygon),source.Holes == null ? null : Array.ConvertAll(source.Holes,Ring));
+        Geometry outer = face.IsValid ? face : face.Buffer(0);
+        Geometry inner = outer.Buffer(-width,Round());
+        var split = new Plan();
+        var frame = new Frame { U = Vector2.right, V = Vector2.up };
+        Emit(split,frame,Minus(outer,inner),source.Material,source.Lift);
+        foreach (var part in split.Surfaces) part.Coverage = Coverage;
+        Emit(split,frame,inner,source.Material,source.Lift);
+        return split.Surfaces;
+    }
+
     const int MaxParkGates = 8;
     const int MaxParkNodes = 18;
     const int MaxParkTrees = 3000;
@@ -314,7 +364,8 @@ public static partial class OpenSpaceLayout
     /// anchors は競技場の出入口や校舎の玄関の前の点で、園路をそこまで届かせる。
     /// </summary>
     static void ParkNetwork(Geometry site, Polygon lane, double laneInset, double scale, double halfFront, double mainWidth, uint seed,
-        IReadOnlyDictionary<string, Vector2> sizes, List<ParkNode> nodes, List<ParkEdge> edges, List<Coordinate> anchors, bool campus)
+        IReadOnlyDictionary<string, Vector2> sizes, List<ParkNode> nodes, List<ParkEdge> edges, List<Coordinate> anchors, bool campus,
+        Coordinate roadCenter = null)
     {
         var env = lane.EnvelopeInternal;
         double h = Math.Max(1.0, Math.Min(6.0, scale / (campus ? 75 : 45)));
@@ -354,15 +405,16 @@ public static partial class OpenSpaceLayout
         double perimeter = 0;
         for (int i = 0; i + 1 < ring.Length; i++) perimeter += ring[i].Distance(ring[i + 1]);
         int gateCount = campus ? 1 : Math.Max(1, Math.Min(MaxParkGates, (int)Math.Round(perimeter / 75)));
-        double front = campus ? 0 : (Rand(seed, 40) - .5) * halfFront * .8;
+        double front = roadCenter?.X ?? (campus ? 0 : (Rand(seed, 40) - .5) * halfFront * .8);
+        double frontT = roadCenter?.Y ?? 0;
         double frontArc = 0, walked = 0, bestFront = double.MaxValue;
         for (int i = 0; i + 1 < ring.Length; i++)
         {
             double len = ring[i].Distance(ring[i + 1]);
             if (len > 1e-9)
             {
-                double k = Math.Max(0, Math.Min(1, ((front - ring[i].X) * (ring[i + 1].X - ring[i].X) + (0 - ring[i].Y) * (ring[i + 1].Y - ring[i].Y)) / (len * len)));
-                double dx = ring[i].X + (ring[i + 1].X - ring[i].X) * k - front, dy = ring[i].Y + (ring[i + 1].Y - ring[i].Y) * k;
+                double k = Math.Max(0, Math.Min(1, ((front - ring[i].X) * (ring[i + 1].X - ring[i].X) + (frontT - ring[i].Y) * (ring[i + 1].Y - ring[i].Y)) / (len * len)));
+                double dx = ring[i].X + (ring[i + 1].X - ring[i].X) * k - front, dy = ring[i].Y + (ring[i + 1].Y - ring[i].Y) * k - frontT;
                 if (dx * dx + dy * dy < bestFront) { bestFront = dx * dx + dy * dy; frontArc = walked + len * k; }
             }
             walked += len;
