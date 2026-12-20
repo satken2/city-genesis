@@ -14,6 +14,74 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
     private static readonly StageMarker normalsMarker = new StageMarker("Building.Normals");
     private static readonly StageMarker destroyTemporaryMarker = new StageMarker("Building.DestroyTemporary");
 
+    static Vector2[] GymRoofCorners(Vector2[] outline)
+    {
+        // 台形を含む凸四辺形では、壁の上端をそのまま大屋根の四隅に使える。
+        bool convexQuad = outline.Length == 4;
+        for (int i = 0; convexQuad && i < 4; i++)
+        {
+            Vector2 a = outline[(i + 1) % 4] - outline[i];
+            Vector2 b = outline[(i + 2) % 4] - outline[(i + 1) % 4];
+            convexQuad = a.x * b.y - a.y * b.x > 0;
+        }
+        if (convexQuad) return outline;
+
+        // 隅切りや凹部のある棟では正面に妻面を残し、収まる矩形のうち面積の大きいものを選ぶ。
+        // 奥行きを延ばすほど収まる幅は狭まるので、直前に収まった幅から調べる。
+        Vector2 half = (outline[1] - outline[0]) * .5f;
+        Vector2 front = outline[0] + half;
+        Vector2 inward = new Vector2(-half.y, half.x).normalized;
+        float depth = 0;
+        foreach (var p in outline) depth = Mathf.Max(depth, Vector2.Dot(p - front, inward));
+        const int steps = 12;
+        int width = steps, length = 1, best = 0;
+        Vector2[] corners = null;
+        while (length <= steps && width > 0)
+        {
+            Vector2 back = front + inward * (depth * length / steps);
+            Vector2 span = half * ((float)width / steps);
+            var rect = new[] { front - span, front + span, back + span, back - span };
+            if (!OpenSpaceLayout.ContainsPolygon(outline, rect))
+            {
+                width--;
+                continue;
+            }
+            if (length * width > best)
+            {
+                corners = rect;
+                best = length * width;
+            }
+            length++;
+        }
+        return corners;
+    }
+
+    // 市民体育館の roofprop は体育室を覆う一枚の大屋根。玄関の後退後の外周に軒先を合わせ、アーチの高さは実寸に保つ。
+    static void GymRoof(FlatRoofBuilder.PropPlacement placement, Vector2[] outline,
+        List<CombineInstance> instances, List<Material> materials, List<Mesh> temporary)
+    {
+        var source = placement.Part?.GetComponentInChildren<MeshFilter>()?.sharedMesh;
+        if (source == null) return;
+        Vector2[] corners = GymRoofCorners(outline);
+        if (corners == null) return;
+
+        // 既成建物と同じくローカル +X が正面、+Z が間口方向。台形でも妻面と側面をそれぞれの辺に沿わせる。
+        var roof = Object.Instantiate(source);
+        temporary.Add(roof);
+        Bounds bounds = source.bounds;
+        var vertices = roof.vertices;
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            Vector3 v = vertices[i];
+            float u = Mathf.InverseLerp(bounds.min.z, bounds.max.z, v.z);
+            float t = Mathf.InverseLerp(bounds.max.x, bounds.min.x, v.x);
+            Vector2 p = Vector2.Lerp(Vector2.Lerp(corners[0], corners[1], u), Vector2.Lerp(corners[3], corners[2], u), t);
+            vertices[i] = new Vector3(p.x, placement.Height + v.y, p.y);
+        }
+        roof.vertices = vertices;
+        BuildingMeshUtils.AddSubMeshInstances(roof, Matrix4x4.identity, placement.Materials, instances, materials, temporary);
+    }
+
     // 客室棟の長辺にラウンジを沿わせる。細い棟や凹形では外周に収まるものだけを残す。
     static void HotelRoof(FlatRoofBuilder.PropPlacement placement, OpenSpaceLayout.HotelPlan hotel,
         List<CombineInstance> instances, List<Material> materials, List<Mesh> temporary)
@@ -334,6 +402,8 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             // 3. Rooftop props.
             if (complete && hotel != null)
                 HotelRoof(placement, hotel, combineInstances, allMaterials, temporaryMeshes);
+            else if (complete && prefix == "a1103")
+                GymRoof(placement, footprint, combineInstances, allMaterials, temporaryMeshes);
             else if (complete)
             {
                 BuildingMeshBuilder.GenerateRoofprop(placement, visual_variant2, footprint,

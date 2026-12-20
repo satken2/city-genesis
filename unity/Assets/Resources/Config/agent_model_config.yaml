@@ -328,6 +328,13 @@ agents:
       - 0
       - 300
       - 600
+  1103:
+    model: true
+    prebuilt: false
+    variants:
+      - 0
+      - 300
+      - 600
   2000:
     model: true
     prebuilt: false
