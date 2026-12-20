@@ -32,9 +32,10 @@ Shader "CityGenesis/Foliage"
         CBUFFER_END
         float3 _LightDirection, _LightPosition;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+        // MSAA で細い葉が画素の中心を覆わないときも、明るさは面内で補間して過大な外挿を防ぐ。
         // card は xy=葉の房の抜き画像のUV、z=板なら1。
         struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1;
-            float3 positionOS : TEXCOORD2; float3 origin : TEXCOORD3; half shade : TEXCOORD4; float3 card : TEXCOORD5; };
+            float3 positionOS : TEXCOORD2; float3 origin : TEXCOORD3; centroid half shade : TEXCOORD4; float3 card : TEXCOORD5; };
         Varyings FoliageVertex(Attributes input)
         {
             UNITY_SETUP_INSTANCE_ID(input);

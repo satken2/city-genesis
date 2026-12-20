@@ -94,19 +94,22 @@ internal sealed class RunwayGround
 
     void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, int slot, bool both = false)
     {
-        int i = vertices.Count;
         void Add(Vector3 v)
         {
             vertices.Add(v);
             uv.Add(new Vector2(v.x, v.z));
         }
-        Add(a); Add(b); Add(c); Add(d);
         var tri = indices[slot];
-        tri.Add(i); tri.Add(i+1); tri.Add(i+2);
-        tri.Add(i); tri.Add(i+2); tri.Add(i+3);
-        if (!both) return;
-        tri.Add(i+2); tri.Add(i+1); tri.Add(i);
-        tri.Add(i+3); tri.Add(i+2); tri.Add(i);
+        void Face(Vector3 first, Vector3 second, Vector3 third, Vector3 fourth)
+        {
+            int i = vertices.Count;
+            Add(first); Add(second); Add(third); Add(fourth);
+            tri.Add(i); tri.Add(i+1); tri.Add(i+2);
+            tri.Add(i); tri.Add(i+2); tri.Add(i+3);
+        }
+        Face(a, b, c, d);
+        // 柵や支柱の表裏で頂点を共有すると、法線の再計算で逆向きの面が打ち消し合う。
+        if (both) Face(a, d, c, b);
     }
 
     void Band(float left, float rightEdge, int slot)

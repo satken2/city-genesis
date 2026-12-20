@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public static partial class PropsQA
 {
@@ -167,10 +168,64 @@ public static partial class PropsQA
             }
             RenderTexture.active=null; UnityEngine.Object.DestroyImmediate(camera.targetTexture); camera.targetTexture=null;
             UnityEngine.Object.DestroyImmediate(sample);
+            CheckLeafHighlights(forest, props, plane.transform.position);
         }
         UnityEngine.Object.DestroyImmediate(plane); UnityEngine.Object.DestroyImmediate(lit); UnityEngine.Object.DestroyImmediate(forest);
         RenderSettings.fog=false; camera.orthographic=savedOrtho; camera.farClipPlane=savedFar; camera.orthographicSize=savedSize;
         camera.transform.SetPositionAndRotation(savedPosition,savedRotation);
+    }
+
+    // 画素の中心を通らず MSAA のサンプルだけを覆う葉。左右の頂点の明るさが異なり、
+    // 画素の中心まで外挿すると、日中の白い葉でも出ない強い光が生じる。
+    static void CheckLeafHighlights(Material forest, MaterialPropertyBlock props, Vector3 origin)
+    {
+        var pipeline = UniversalRenderPipeline.asset;
+        int samples = pipeline.msaaSampleCount;
+        var background = camera.backgroundColor;
+        pipeline.msaaSampleCount = 4;
+        camera.backgroundColor = Color.black;
+        // 霧の比較に使った平面より手前に葉だけを映す。
+        float distance = camera.transform.position.y - origin.y;
+        camera.farClipPlane = distance - 10;
+        camera.orthographic = true;
+        camera.orthographicSize = 64;
+        RenderSettings.fog = false;
+        camera.targetTexture = new RenderTexture(128, 128, 24, RenderTextureFormat.ARGBHalf) { antiAliasing = 4 };
+
+        // 1m が 1 画素。幅 1/64 画素の帯をわずかに傾け、サンプルの並びによらず一部を覆う。
+        var a = new Vector3(0, 30, -64);
+        var b = new Vector3(1, 30, 64);
+        var width = Vector3.right / 64;
+        var leaf = new Mesh {
+            vertices = new[] { a, b, b + width, a + width },
+            colors = new[] { Color.black, Color.black, Color.white, Color.white },
+            triangles = new[] { 0, 1, 2, 0, 2, 3 }
+        };
+        leaf.RecalculateNormals();
+        var foliage = new Material(Resources.Load<Shader>("Shaders/Foliage"));
+        forest.SetFloat("_Foliage", 1);
+        forest.SetColor("_BaseColor", Color.white);
+        props.SetMatrix("_PartLocal", Matrix4x4.identity);
+        var bounds = new Bounds(origin, Vector3.one * 200);
+        Graphics.RenderMeshPrimitives(new RenderParams(forest) { camera = camera, matProps = props, worldBounds = bounds }, leaf, 0, 1);
+        Graphics.RenderMesh(new RenderParams(foliage) { camera = camera }, leaf, 0, Matrix4x4.Translate(origin + Vector3.right * 4));
+        camera.Render();
+        RenderTexture.active = camera.targetTexture;
+        var pixels = new Texture2D(128, 128, TextureFormat.RGBAFloat, false, true);
+        pixels.ReadPixels(new Rect(0, 0, 128, 128), 0, 0);
+        float Peak(int x) => pixels.GetPixels(x, 0, 1, 128).Max(c => c.r + c.g + c.b);
+        float scattered = Peak(64), individual = Peak(68);
+        RenderTexture.active = null;
+        UnityEngine.Object.DestroyImmediate(camera.targetTexture);
+        camera.targetTexture = null;
+        camera.backgroundColor = background;
+        pipeline.msaaSampleCount = samples;
+        UnityEngine.Object.DestroyImmediate(pixels);
+        UnityEngine.Object.DestroyImmediate(leaf);
+        UnityEngine.Object.DestroyImmediate(foliage);
+        results.Add($"4x MSAA peak RGB sum: Forest={scattered}, Foliage={individual}");
+        Check(scattered > 0 && scattered < 10, $"Forest leaf brightness: {scattered}");
+        Check(individual > 0 && individual < 10, $"Foliage leaf brightness: {individual}");
     }
 
     static void CheckForestOverview()

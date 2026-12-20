@@ -38,8 +38,9 @@ Shader "CityGenesis/Forest"
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
+        // Foliage と同じく、MSAA で画素の中心を覆わない葉の明るさも面内で補間する。
         struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1; float2 uv : TEXCOORD2;
-            float3 clumpPosition : TEXCOORD3; float3 origin : TEXCOORD4; half shade : TEXCOORD5; float3 card : TEXCOORD6; };
+            float3 clumpPosition : TEXCOORD3; float3 origin : TEXCOORD4; centroid half shade : TEXCOORD5; float3 card : TEXCOORD6; };
         float3 Rotate(float3 p, float angle)
         {
             float s,c; sincos(angle,s,c);

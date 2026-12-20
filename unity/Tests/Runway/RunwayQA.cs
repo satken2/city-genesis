@@ -164,7 +164,7 @@ public static class RunwayQA
         Object.DestroyImmediate(far);
         // 誘導路付きでは敷地の左へ寄せた離着陸軸に沿う。逆向きに引いた場合も同じ設備を共有する。
         var parallel = Activator.CreateInstance(T("PathMasterItem"));
-        Set(parallel, "model_type", "runway"); Set(parallel, "width", 200f);
+        Set(parallel, "model_type", "runway"); Set(parallel, "body_material", "PATH_CONCRETE"); Set(parallel, "width", 200f);
         ((IDictionary)Field(master, "pathMasterById"))[802] = parallel;
         Set(path, "path_variant", 802); Set(path, "width", 200f);
         Vector3 left = Vector3.Cross((skew[1] - skew[0]).normalized, Vector3.up);
@@ -172,6 +172,11 @@ public static class RunwayQA
         var offset = Build(path, skew, true);
         Verify(offset, skew.Select(p => p + left * shift).ToList());
         Object.DestroyImmediate(offset);
+        var detailed = Build(path, skew, false);
+        var ground = detailed.transform.Find("RunwayBody").GetComponent<MeshFilter>().sharedMesh;
+        int invalid = ground.normals.Count(n => !(n.sqrMagnitude > .99f && n.sqrMagnitude < 1.01f));
+        Check(invalid == 0, $"Invalid runway surface and fence normals: {invalid}/{ground.vertexCount}");
+        Object.DestroyImmediate(detailed);
         Set(path, "path_variant", 801); Set(path, "width", 60f);
         var cam = Camera.main ?? new GameObject("Main").AddComponent<Camera>();
         cam.tag = "MainCamera";
