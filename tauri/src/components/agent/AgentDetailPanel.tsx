@@ -23,6 +23,7 @@ import { invoke } from "@tauri-apps/api/core";
 import type { AgentData, AgentResponse } from "../../types";
 import {
   sendCameraFocus,
+  sendBuildingRenamed,
   sendInteriorEnter,
   sendChangeState,
   sendEditConnectorShow,
@@ -259,6 +260,11 @@ export function AgentDetailPanel({
       body: JSON.stringify({ name: next }),
     });
     setAgentData(updated.economic_agent);
+    // 保存済みの改名は通知に失敗しても次の都市同期で反映される。
+    if (updated.economic_agent.is_bd) {
+      await sendBuildingRenamed(updated.economic_agent.agent_id).catch(err =>
+        console.error("Failed to notify Unity of building rename:", err));
+    }
   };
 
   /** Agent details have no geometry, so focus on their parcel (the containing building's parcel for tenants). */

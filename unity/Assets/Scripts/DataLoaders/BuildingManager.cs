@@ -235,6 +235,7 @@ public class BuildingManager : BaseApiDataManager
         RenderWorkScheduler.Start(this, DrawLodReevaluationWorker(), "BuildingManager", () => false);
         // Persistent worker moving buildings in departing cells into the parked cache within the frame budget.
         RenderWorkScheduler.Start(this, CellUnloadWorker(), "BuildingManager", () => false);
+        RenderWorkScheduler.Start(this, FacilityNameplate.Work(this), "FacilityNameplate", () => false, RenderWorkPriority.Low);
     }
 
     /// <summary>Previous camera state for the LRU visibility sweep. Check in Update, including rotation, because view depends on direction.</summary>
@@ -290,6 +291,7 @@ public class BuildingManager : BaseApiDataManager
 
     private void OnDestroy()
     {
+        FacilityNameplate.Clear();
         BuildingWindowLights.Clear();
         BuildingRoadAccessIndex.Clear();
         lodCache.Clear();
@@ -2806,7 +2808,6 @@ public class BuildingManager : BaseApiDataManager
         renderIdentity.mesh = meshResult?.Mesh;
         renderIdentity.colliderMesh = colliderMesh;
         BuildingWindowLights.Prepare(meshResult, buildingData, farShape);
-        ReleaseBuildingCpuCopy(meshResult);
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, genWatch.Elapsed.TotalMilliseconds);
         DrawLodInfo lodInfo = DrawLodInfo.Ensure(buildingGO);
         lodInfo.drawLod = drawLod;
@@ -2834,6 +2835,9 @@ public class BuildingManager : BaseApiDataManager
             }
         }
         ApplyDepthOffsetShader(mr, drawLod);
+        if (!farShape && drawLod == DrawLod.Close)
+            FacilityNameplate.Attach(mr, meshResult, buildingData);
+        ReleaseBuildingCpuCopy(meshResult);
 
         float[] cp = buildingData.centerPointArray;
         if (cp != null && cp.Length >= 2)

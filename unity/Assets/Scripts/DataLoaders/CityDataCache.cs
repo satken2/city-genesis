@@ -93,6 +93,7 @@ public sealed class CityDataCache : MonoBehaviour
     {
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
+        buildings.Updated += FacilityNameplate.Refresh;
         parcels.Removed = id => parcelObstacles.Remove(id);
         paths.Removed = id => { pathObstacles.Remove(id); runwayPavement.Remove(id); };
     }
@@ -132,6 +133,8 @@ public sealed class CityDataCache : MonoBehaviour
     public void Clear()
     {
         generation++;
+        nameRequests.Clear();
+        FacilityNameplate.Clear();
         if (syncCoroutine != null) RenderWorkScheduler.Stop(this, syncCoroutine);
         syncCoroutine = null;
         // 通常の建物だけを再描画するときには、超遠景のメッシュが引き続き同じ画素を参照する。
@@ -293,6 +296,35 @@ public sealed class CityDataCache : MonoBehaviour
 
     /// <summary>Register records the managers fetched themselves (single-object refreshes after edits), keeping the newest version.</summary>
     public void Register(BuildingSummary building) { if (buildings.PutIfNotOlder(building)) Revision++; }
+
+    // 名前は形状の版を進めない。改名前の同期を先に終わらせ、連続した改名は最後の応答だけを使う。
+    private readonly Dictionary<int, object> nameRequests = new();
+    public void RefreshBuildingName(int id)
+    {
+        if (id <= 0) return;
+        var token = new object();
+        nameRequests[id] = token;
+        RenderWorkScheduler.Start(this, FetchName(id, token), "CityDataCache", () => false);
+    }
+
+    private IEnumerator FetchName(int id, object token)
+    {
+        bool Current() => nameRequests.TryGetValue(id, out var latest) && latest == token;
+        while (syncCoroutine != null && Current()) yield return null;
+        if (!Current()) yield break;
+        try
+        {
+            yield return ApiClient.Get<BuildingSummary>($"/buildings/{id}", result =>
+            {
+                if (!Current() || result == null || result.agent_id != id) return;
+                if (!buildings.TryGet(id, out var cached)) { Register(result); return; }
+                if (cached.name != result.name)
+                    Register(MsgPackDecoder.CloneWithFields(cached, new Dictionary<string, object> { ["name"] = result.name }));
+            }, error => { if (Current()) Debug.LogWarning($"Building name ({id}): {error}"); });
+        }
+        finally { if (Current()) nameRequests.Remove(id); }
+    }
+
     public void Register(ConstructionPathSummary path) { if (paths.PutIfNotOlder(path)) Revision++; }
     /// <summary>Swap a path record regardless of version: the rebuild preview's stand-in, and putting the received record back.</summary>
     public void ReplacePath(ConstructionPathSummary path) { paths.Replace(path); Revision++; }

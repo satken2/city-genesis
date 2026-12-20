@@ -51,6 +51,12 @@ Scatter parts (`scatter{n}` and `scatter-single{n}`) and fill parts (`fill{n}`) 
 
 Fill parts are placed one per cell of a grid fixed to world coordinates, with their position within the cell, orientation, and size varied as terrain props are, and those that do not fit inside the site are dropped. Neighboring parts may overlap. Each part's position, orientation, size, and kind depend only on the cell's index, so when the site's shape changes from epoch to epoch, parts in the cells that remain stay where they were. A slum also has `fringe_polygon`, a drawn range that affects only its look and may reach beyond its parcel. The drawn range coincides with the parcel where the slum was stopped by other parcels, paths, and the like, and extends beyond the parcel only where nothing blocks it. Fill parts are also placed in the drawn range outside the parcel, thinning out from the parcel's edge toward the edge of the drawn range. Buildings with fill parts do not stretch a far model even at Far: they draw the ground panel and fill parts, leaving the distant look to each part's draw LOD.
 
+## Public facility nameplates
+
+At close range, the building's current name appears in the nameplate cells of `BD_LABEL_ATLAS`. UVs identify the nameplate faces even when they share a material with directional signs. A rename leaves the building geometry unchanged, so updates to the [city copy](H_data-loading.md) replace only the nameplate. Text generation does not delay initial display. The model's original image remains visible while text is pending or if it cannot be drawn.
+
+Airport terminals use extruded letters made from the outlines of the rendered text. On terminals of any height, they stand on the main roof directly above the front entrance. The lettering stays level while each support follows the height and overhang of the roof. Once the letters are ready, they replace the airport name board and its supports. The letter faces light up at night when the building has power. If extrusion fails, the flat nameplate remains in place. Departure, arrival and gate signs stay unchanged.
+
 ## Road-access frontages
 
 Facilities can provide entrances to which road rendering blends paving ([road meshes](G_road-meshes.md)). Frontages come from markers in prebuilt and port models or station-rotary layout plans. They exist only for active, paused, or scheduled-for-demolition buildings and do not depend on draw LOD.

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Paints sign faces into textures that replace the models' fixed face images over the same 0–1 UV frame (2:1, text upright).
+/// 看板の絵柄を生成する。道路・企業看板は全面、玄関の銘板は元の意匠の文字部分だけを描き替える。
 /// Text uses UiFontProvider's OS fonts with glyphs placed one by one and no shaping, which suits the generated names
 /// (Latin, Cyrillic, CJK, Hangul). A text with a glyph the font lacks paints nothing, so the sign keeps its fixed image.
 /// Faces are painted at about twice the size they usually show and mipmapped, which keeps edges smooth without multisampling.
@@ -69,24 +69,70 @@ public static class SignFacePainter
             : Guide(content, font, shapes, text);
         if (!painted) return null;
 
-        var target = new RenderTexture(Width, Height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+        return Render(Width, Height, shapes, Texture2D.whiteTexture, text, font);
+    }
+
+    // BD_LABEL_ATLAS の升目。元画像の余白を地色として引き延ばし、左の図記号・縁取り・上下の罫線は残す。
+    internal const int PlateWidth = 512, PlateHeight = 128;
+    internal const int AirportSlot = 20, IconEnd = 134;
+
+    internal static RenderTexture PaintPlate(Texture atlas, int slot, string value)
+    {
+        var font = UiFontProvider.GetFont(FontSize);
+        if (font == null || string.IsNullOrWhiteSpace(value)) return null;
+        font.RequestCharactersInTexture(value, FontSize, Style);
+        int left = slot switch { AirportSlot or 25 or 26 or 27 => IconEnd, 14 => 112, _ => 22 };
+        bool rules = slot is 4 or 5;
+        int bottom = rules ? 26 : 17;
+        var text = new Builder();
+        var color = slot is 19 or 26 ? new Color32(240, 228, 200, 255) : new Color32(245, 245, 237, 255);
+        if (!Text(text, font, value, new Vector2((PlateWidth + left - 22) * .5f, 64),
+            PlateWidth - left - 42, rules ? 62 : 78, color) || text.indices.Count == 0) return null;
+        return Render(PlateWidth, PlateHeight, PlateBackground(slot, left, bottom), atlas, text, font);
+    }
+
+    private static Builder PlateBackground(int slot, int left, int bottom)
+    {
+        var back = new Builder();
+        var uv = new Vector2(slot % 2 * .5f, 1f - (slot / 2 + 1) / 16f);
+        back.Quad(Vector2.zero, new(PlateWidth, 0), new(PlateWidth, PlateHeight), new(0, PlateHeight),
+            Color.white, uv, uv + new Vector2(.5f, 0), uv + new Vector2(.5f, 1f/16f), uv + new Vector2(0, 1f/16f));
+        var fill = uv + new Vector2((PlateWidth - 24f) / 1024f, 64f / 2048f);
+        back.Quad(new(left, bottom), new(PlateWidth - 20, bottom), new(PlateWidth - 20, PlateHeight - bottom),
+            new(left, PlateHeight - bottom), Color.white, fill, fill, fill, fill);
+        return back;
+    }
+
+    private static RenderTexture Render(int width, int height, Builder shapes, Texture background, Builder text, Font font)
+    {
+        var target = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
         {
             name = "SignFace", useMipMap = true, autoGenerateMips = false,
             wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear, anisoLevel = 4,
         };
-        target.Create();
+        if (!target.Create()) { Object.Destroy(target); return null; }
+        DrawFace(target, shapes, background, text, font);
+        return target;
+    }
+
+    private static void DrawFace(RenderTexture target, Builder shapes, Texture background, Builder text, Font font)
+    {
         var previous = RenderTexture.active;
         RenderTexture.active = target;
         GL.PushMatrix();
-        GL.LoadPixelMatrix(0, Width, 0, Height);
-        GL.Clear(false, true, Color.clear);
-        Draw(shapes, Texture2D.whiteTexture, Vector4.zero);
-        // Font textures hold only alpha; adding white to the sample makes the vertex color the text color, as uGUI does.
-        Draw(text, font.material.mainTexture, new Vector4(1f, 1f, 1f, 0f));
-        GL.PopMatrix();
-        RenderTexture.active = previous;
+        try
+        {
+            GL.LoadPixelMatrix(0, target.width, 0, target.height);
+            GL.Clear(false, true, Color.clear);
+            Draw(shapes, background, Vector4.zero);
+            Draw(text, font.material.mainTexture, new Vector4(1f, 1f, 1f, 0f));
+        }
+        finally
+        {
+            GL.PopMatrix();
+            RenderTexture.active = previous;
+        }
         target.GenerateMips();
-        return target;
     }
 
     /// <summary>Junction diagram like a Japanese guide sign: the approach from below, arrows for the existing arms, a district at each arrow's end.</summary>
@@ -139,9 +185,17 @@ public static class SignFacePainter
         float width = 0f, top = float.MinValue, bottom = float.MaxValue;
         for (int i = 0; i < value.Length; i++)
         {
-            if (!font.GetCharacterInfo(value[i], out glyphs[i], FontSize, Style)) return false;
+            // 未割当の文字や1文字ずつ描けないサロゲートに、OSが代替記号を返す場合もある。
+            if (char.GetUnicodeCategory(value[i]) is System.Globalization.UnicodeCategory.OtherNotAssigned
+                or System.Globalization.UnicodeCategory.Surrogate || !font.HasCharacter(value[i])
+                || !font.GetCharacterInfo(value[i], out glyphs[i], FontSize, Style)) return false;
             width += glyphs[i].advance;
-            if (glyphs[i].maxY <= glyphs[i].minY) continue;
+            // 欠字でも寸法がゼロの字形が返ることがある。一部だけ消えた名前は表示しない。
+            if (glyphs[i].maxY <= glyphs[i].minY || glyphs[i].maxX <= glyphs[i].minX)
+            {
+                if (!char.IsWhiteSpace(value[i])) return false;
+                continue;
+            }
             top = Mathf.Max(top, glyphs[i].maxY);
             bottom = Mathf.Min(bottom, glyphs[i].minY);
         }

@@ -34,6 +34,9 @@ internal static class BuildingWindowLights
         Shader.SetGlobalTexture(RatesId, Texture2D.blackTexture);
     }
 
+    internal static int FacilitySlot(BuildingSummary building) =>
+        building.status == Constants.STATUS_ACTIVE ? Slot(building.agent_id, building) : 0;
+
     private static int Slot(int id, BuildingSummary fallback = null)
     {
         if (slots.TryGetValue(id, out int slot)) return slot;

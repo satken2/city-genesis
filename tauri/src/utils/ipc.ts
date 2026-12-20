@@ -1019,6 +1019,16 @@ export async function sendObjectsCommitted(parcelIds: number[], agentId?: number
   });
 }
 
+/** 改名は建物の形状を変えないので、対象の名称だけを同期する。 */
+export async function sendBuildingRenamed(agentId: number): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "agent_detail",
+    entity: null,
+    action: "building:renamed",
+    params: { agent_id: agentId },
+  });
+}
+
 /** After the demolition-by-explosion API succeeds, ask Unity to refetch the building, switch to rubble, and play a one-shot effect. */
 export async function sendBuildingExploded(agentId: number): Promise<void> {
   await invoke("send_window_action", {

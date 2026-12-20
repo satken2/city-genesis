@@ -43,7 +43,18 @@ public static class GraphicsConfig
     public static bool BuildingFade = true;       // 建物の入れ替えと後から出る部品を網点で徐々に出す(BuildingPresentation)。オフでは一度に切り替える。
     public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
     public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.
-    public static bool SignText = true;           // District and firm names on placed signs at close range (SignBoards). Off keeps each model's fixed image.
+    private static bool signText = true;
+    public static bool SignText
+    {
+        get => signText;
+        set
+        {
+            if (signText == value) return;
+            signText = value;
+            if (value) FacilityNameplate.EnableText();
+            else { SignBoards.Clear(); FacilityNameplate.Clear(); }
+        }
+    }
 
     /// <summary>Advanced by ApplyDistances when a value deciding drawing LOD changed. LOD workers that wait for camera movement also reevaluate when it changes.</summary>
     public static int DistanceVersion { get; private set; }
