@@ -315,6 +315,12 @@ agents:
     prebuilt: false
     variants:
       - 0
+  1101:
+    model: true
+    prebuilt: false
+    variants:
+      - 0
+      - 500
   2000:
     model: true
     prebuilt: false
