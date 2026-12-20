@@ -43,7 +43,7 @@
     "cityDevelopmentArea": "Ctrl+húzással fesd át a fejlesztendő részt, az Előnézetben nézd meg az út- és telektervet, majd hagyd jóvá. Húzva mozgasd a térképet, görgővel nagyíts.",
     "cityDevelopmentAutoGrowth": "Add meg a bővítés mértékét, ellenőrizd a tervet az Előnézettel, majd erősítsd meg. Opcionálisan Ctrl+húzással meglévő utak felett szűkítheted a területet. Húzással mozgasd a térképet, görgetéssel nagyíts.",
     "cityMap": "Az egész város térképe. Húzva mozgasd a térképet, görgővel nagyíts. Válts réteget és hőtérképet; az oldalsávban helyet kereshetsz, útvonalat kérhetsz és jelölőt tehetsz le.",
-    "bulldozer": "Kattintással törölhetsz üres telkeket, tervezett épületeket, utakat, vágányokat és terepdíszelemeket. A területre szórt díszelemek megerősítés után az egész területtel együtt törlődnek. A gomb újbóli megnyomásával kiléphetsz.",
+    "bulldozer": "Kattintással törölhetsz üres telkeket, tervezett épületeket, utakat, vágányokat és egyenként elhelyezett díszelemeket. A gomb újbóli megnyomásával kiléphetsz.",
     "bulldozerInstant": "Kattintással megerősítés nélkül törölhetsz épületeket, utakat, üres telkeket és terepdíszelemeket; nem vonható vissza. Az épülettel a bérlők és lakók is eltűnnek. A városháza, a határátkelők és a tömegközlekedési szakaszok nem törölhetők.",
     "transitCreation": "Bal gombbal tedd le a megállókat sorrendben, majd az első megállóra kattintva zárd le a kört. Oda-vissza járatnál a visszaúti megállókat is tedd le. Lezárás után húzd a pontokat, szakaszt húzva adj hozzá köztes pontot, jobb gombbal törölj.",
     "transitRouteEdit": "Húzd a pontokat, szakaszra kattintva adj hozzá megállót, szakaszt húzva köztes pontot, jobb gombbal törölj. Ha egy megállót egy másikra ejtesz, ott újra megáll.",

@@ -13,7 +13,8 @@ using GeneratedModels;
 /// - Unity caches (ParcelSummary.usage_id / BuildingSummary.status /
 ///   PathSummary.status) provide preliminary eligibility; backend DELETE guards are authoritative.
 /// - In scenario authoring mode, the UI sets instant_remove at start (Unity does not know the scenario mode).
-///   Buildings/roads are then deleted immediately without status checks or confirmation (except protected types; see IsRemovable).
+///   Buildings/roads are then deleted immediately without status checks or confirmation (except protected types; see IsRemovable),
+///   and scattered prop areas (PropScatter) become selectable for confirmed deletion.
 ///   Backend DELETE branches remove associated tenants/citizens and clean isolated nodes.
 /// - Unity calls backend DELETE endpoints directly
 ///   (same direct REST approach as NodeInputHandler).
@@ -29,9 +30,11 @@ using GeneratedModels;
 /// Terrain props use GPU instancing without per-instance GameObjects/Colliders,
 /// so InputHandler raycasts cannot hit them. On click/hover, InputHandler passes screen rays here;
 /// PropManager.TryPick uses AABB tests to find props closer than foreground buildings/terrain.
-/// Individual PropInstance placements delete immediately; PropScatter removal irreversibly removes an entire forest,
-/// so ask the cockpit UI through remove_object:request_confirm and wait for remove_object:confirm_result
-/// before DELETE. Red hover outlines mark props (also the scatter perimeter for area placements).
+/// Individual PropInstance placements delete immediately; PropScatter areas are ignored during normal play
+/// (instant_remove=false) and can only be hovered/removed in scenario authoring mode (instant_remove=true),
+/// where removal irreversibly removes an entire forest, so ask the cockpit UI through remove_object:request_confirm
+/// and wait for remove_object:confirm_result before DELETE. Red hover outlines mark eligible props
+/// (also the scatter perimeter for area placements in scenario authoring mode).
 ///
 /// As with dynamic managers such as STATE_EDIT_RESOURCE, IpcStateCoordinator
 /// creates a GameObject and adds this component when needed.
@@ -55,7 +58,7 @@ public class RemovalManager : MonoBehaviour
 
     /// <summary>Whether bulldoze mode is active. Never delete while inactive.</summary>
     private bool _active = false;
-    /// <summary>Whether instant deletion is active. Does not filter building/road eligibility by status.</summary>
+    /// <summary>Whether scenario authoring removal is active (instant building/road deletion and scattered prop removal).</summary>
     private bool _instantRemove = false;
 
     // Manager references (ParcelManager / PathManager are not singletons; find with FindAnyObjectByType).
@@ -260,16 +263,17 @@ public class RemovalManager : MonoBehaviour
     // ======================================================================
 
     /// <summary>
-    /// Handles the nearest prop on the screen ray for deletion (left-click entry point).
+    /// Handles the nearest eligible prop on the screen ray for deletion (left-click entry point).
     /// maxDistance is the distance to the building/parcel/terrain hit on the same ray; ignore farther props occluded
     /// by foreground objects. Return true if a prop is picked, so the caller skips
     /// normal building/parcel click dispatch.
-    /// Individual placements issue DELETE immediately; scatters await UI confirmation.
+    /// Individual placements issue DELETE immediately; scatters are only eligible when _instantRemove is true
+    /// (scenario authoring mode) and await UI confirmation.
     /// </summary>
     public bool TryRemovePropAt(Ray ray, float maxDistance)
     {
         if (!_active || PropManager.Instance == null) return false;
-        if (!PropManager.Instance.TryPick(ray, maxDistance, out var hit)) return false;
+        if (!PropManager.Instance.TryPick(ray, maxDistance, out var hit, includeScatters: _instantRemove)) return false;
 
         if (!hit.scatter)
         {
@@ -280,6 +284,8 @@ public class RemovalManager : MonoBehaviour
             StartCoroutine(DeleteRequest("props/instances", hit.id, () => PropManager.Instance?.HideSource(false, hit.id)));
             return true;
         }
+
+        if (!_instantRemove) return false;
 
         // Scatters: do nothing while awaiting confirmation or if already handled (avoid stacked dialogs on repeated clicks).
         if (_pendingScatterId != 0 || _processedScatters.Contains(hit.id)) return true;
@@ -296,7 +302,7 @@ public class RemovalManager : MonoBehaviour
     {
         if (objectType != OBJECT_TYPE_PROP_SCATTER || id != _pendingScatterId) return;
         _pendingScatterId = 0;
-        if (!_active || !accepted) return;
+        if (!_active || !accepted || !_instantRemove) return;
         if (!_processedScatters.Add(id)) return;
         PlayClickSound();
         StartCoroutine(DeleteRequest("props/scatters", id, () => PropManager.Instance?.HideSource(true, id)));
@@ -308,7 +314,7 @@ public class RemovalManager : MonoBehaviour
     public void UpdatePropHover(Ray ray, float maxDistance)
     {
         if (!_active || PropManager.Instance == null) { _hasHover = false; return; }
-        _hasHover = PropManager.Instance.TryPick(ray, maxDistance, out _hover);
+        _hasHover = PropManager.Instance.TryPick(ray, maxDistance, out _hover, includeScatters: _instantRemove);
     }
 
     private void LateUpdate()

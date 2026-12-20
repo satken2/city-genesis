@@ -570,6 +570,60 @@ public static partial class PropsQA
             Check(Mathf.Abs(((Vector3)Field(p,"position")).y-17.75f)<.001f,"height version update lost");
         UnityEngine.Object.DestroyImmediate(terrain);UnityEngine.Object.DestroyImmediate(terrainData);
         asm.GetType("Utils").GetMethod("InvalidateHeightCache").Invoke(null,null);
+
+        // Normal play bulldozer ignores CPU-scattered props while still picking individual placements behind them.
+        string mixedPick = "{\"scatters\":[{\"prop_scatter_id\":12,\"prop_type\":1,\"version\":0,\"density\":1000,\"seed\":7,\"region\":[[[[0,0],[500,0],[500,500],[0,500],[0,0]]]]}],\"instances\":[{\"prop_instance_id\":77,\"prop_type\":1,\"x\":250,\"y\":0,\"z\":250,\"scale\":1,\"version\":0}],\"obstacles\":[]}";
+        Apply(mixedPick, true);
+        Build(false);
+        Vector3 scatterPos = Vector3.zero;
+        foreach (var c in Chunks.Values) foreach (var p in (Array)Field(c, "points"))
+            if (!(bool)Field(p, "explicitInstance") && (bool)Field(p, "visible"))
+            {
+                var pos = (Vector3)Field(p, "position");
+                if (Vector3.Distance(pos, new Vector3(250f, 0f, 250f)) > 20f) { scatterPos = pos; break; }
+            }
+        Check(scatterPos != Vector3.zero, "scatter pick test missing visible scatter candidate");
+        var tryPick = managerType.GetMethod("TryPick");
+        var scatterRay = new Ray(scatterPos + Vector3.up * 30f, Vector3.down);
+        var normalScatterArgs = new object[] { scatterRay, 100f, null, false };
+        Check(!(bool)tryPick.Invoke(manager, normalScatterArgs), "normal pick must ignore CPU scatter");
+        var scenarioScatterArgs = new object[] { scatterRay, 100f, null, true };
+        Check((bool)tryPick.Invoke(manager, scenarioScatterArgs) && (bool)Field(scenarioScatterArgs[2], "scatter") && (int)Field(scenarioScatterArgs[2], "id") == 12,
+            "scenario pick must still pick CPU scatter");
+        var manualRay = new Ray(new Vector3(250f, 30f, 250f), Vector3.down);
+        var manualArgs = new object[] { manualRay, 100f, null, false };
+        Check((bool)tryPick.Invoke(manager, manualArgs) && !(bool)Field(manualArgs[2], "scatter") && (int)Field(manualArgs[2], "id") == 77,
+            "normal pick must still pick individual placement");
+
+        var propInstanceField = managerType.GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+        propInstanceField.SetValue(null, manager);
+        var removalType = asm.GetType("RemovalManager");
+        var removal = new GameObject("RemovalQA").AddComponent(removalType);
+        try
+        {
+            removalType.GetMethod("BeginRemovalMode").Invoke(removal, new object[] { false });
+            removalType.GetMethod("UpdatePropHover").Invoke(removal, new object[] { scatterRay, 100f });
+            Check(!(bool)Field(removal, "_hasHover"), "normal bulldozer must not hover scatter");
+            Check(!(bool)removalType.GetMethod("TryRemovePropAt").Invoke(removal, new object[] { scatterRay, 100f }),
+                "normal bulldozer must not consume scatter click");
+            removalType.GetMethod("UpdatePropHover").Invoke(removal, new object[] { manualRay, 100f });
+            Check((bool)Field(removal, "_hasHover") && !(bool)Field(Field(removal, "_hover"), "scatter"),
+                "normal bulldozer must still hover individual placement");
+
+            removalType.GetMethod("BeginRemovalMode").Invoke(removal, new object[] { true });
+            removalType.GetMethod("UpdatePropHover").Invoke(removal, new object[] { scatterRay, 100f });
+            Check((bool)Field(removal, "_hasHover") && (bool)Field(Field(removal, "_hover"), "scatter"),
+                "scenario bulldozer must hover scatter");
+            Check((bool)removalType.GetMethod("TryRemovePropAt").Invoke(removal, new object[] { scatterRay, 100f })
+                && (int)Field(removal, "_pendingScatterId") == 12,
+                "scenario bulldozer must request confirmation for scatter");
+            removalType.GetMethod("EndRemovalMode").Invoke(removal, null);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(removal.gameObject);
+            propInstanceField.SetValue(null, null);
+        }
     }
     static readonly Stopwatch renderTimer = new Stopwatch();
     static double cpuTotal;

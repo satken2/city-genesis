@@ -433,7 +433,8 @@ public class IpcStateCoordinator : MonoBehaviour
     /// (Unity submits directly to the backend; incremental reload reflects success).
     /// Hide districts to avoid accidentally opening their panels during deletion.
     /// With ipcParams instant_remove=true (set by the UI in scenario authoring mode),
-    /// delete buildings/roads immediately regardless of status (Unity follows the UI flag without knowing scenario mode).
+    /// delete buildings/roads immediately regardless of status and allow picking/removing scattered prop areas
+    /// (Unity follows the UI flag without knowing scenario mode).
     /// </summary>
     private void ApplyStateRemoveObjects(Dictionary<string, object> ipcParams)
     {

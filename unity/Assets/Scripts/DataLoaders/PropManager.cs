@@ -661,8 +661,10 @@ public class PropManager : BaseApiDataManager
     /// GameObjects/Colliders, so replace physics raycasts with ray intersections against world AABBs per candidate
     /// (model bounds × rotation × scale). Exclude beyond maxDistance (occluded by nearer buildings/terrain).
     /// Coarsely filter patches using render batch Bounds.
+    /// When includeScatters is false (normal play), skip scattered props so they cannot be picked or occlude
+    /// individual placements behind them.
     /// </summary>
-    public bool TryPick(Ray ray, float maxDistance, out PickResult result)
+    public bool TryPick(Ray ray, float maxDistance, out PickResult result, bool includeScatters = true)
     {
         result = default;
         bool found = false;
@@ -671,27 +673,31 @@ public class PropManager : BaseApiDataManager
         foreach (var chunk in chunks.Values)
         {
             // Without reading GPU instances back, reproduce only ray-crossed patches with the same seed.
-            foreach (var patch in chunk.forests)
+            if (includeScatters)
             {
-                if (!patch.ready || patch.hidden || !patch.bounds.IntersectRay(ray, out float patchDistance) || patchDistance > best) continue;
-                var scatter = chunk.spec.scatters.Find(s => s.data.prop_scatter_id == patch.sourceId);
-                if (scatter == null) continue;
-                for (int index = 0; index < patch.count; index++)
+                foreach (var patch in chunk.forests)
                 {
-                    int cell = patch.count == patch.gridCount ? index : Mathf.FloorToInt((float)index * patch.gridCount / patch.count);
-                    var sample = PropGeometry.Sample(patch.startX + cell % patch.gridWidth, patch.startZ + cell / patch.gridWidth, patch.spacing, patch.seed);
-                    if (!patch.rect.Contains(sample.position) || !PropGeometry.Accept(sample, scatter.regions, scatter.data.edge_fade_width)) continue;
-                    if (Blocked(sample.position, patch.model.Clearance(sample.scale), chunk.spec.obstacles, scatter.data.allow_water, sample.waterRank)) continue;
-                    var position = new Vector3(sample.position.x, 0, sample.position.y); position.y = Height(position);
-                    var cam = Camera.main;
-                    if (cam != null && Vector3.Distance(position + offset, cam.transform.position) >= DrawLodConfig.PropHiddenEnterDistance) continue;
-                    var bounds = Utils.TransformBounds(patch.model.bounds,
-                        Matrix4x4.TRS(position + offset, Quaternion.Euler(0,sample.rotation,0),Vector3.one*sample.scale));
-                    if (!bounds.IntersectRay(ray, out float distance) || distance >= best) continue;
-                    best = distance; found = true;
-                    result = new PickResult { scatter = true, id = patch.sourceId, type = patch.type, bounds = bounds, distance = distance };
+                    if (!patch.ready || patch.hidden || !patch.bounds.IntersectRay(ray, out float patchDistance) || patchDistance > best) continue;
+                    var scatter = chunk.spec.scatters.Find(s => s.data.prop_scatter_id == patch.sourceId);
+                    if (scatter == null) continue;
+                    for (int index = 0; index < patch.count; index++)
+                    {
+                        int cell = patch.count == patch.gridCount ? index : Mathf.FloorToInt((float)index * patch.gridCount / patch.count);
+                        var sample = PropGeometry.Sample(patch.startX + cell % patch.gridWidth, patch.startZ + cell / patch.gridWidth, patch.spacing, patch.seed);
+                        if (!patch.rect.Contains(sample.position) || !PropGeometry.Accept(sample, scatter.regions, scatter.data.edge_fade_width)) continue;
+                        if (Blocked(sample.position, patch.model.Clearance(sample.scale), chunk.spec.obstacles, scatter.data.allow_water, sample.waterRank)) continue;
+                        var position = new Vector3(sample.position.x, 0, sample.position.y); position.y = Height(position);
+                        var cam = Camera.main;
+                        if (cam != null && Vector3.Distance(position + offset, cam.transform.position) >= DrawLodConfig.PropHiddenEnterDistance) continue;
+                        var bounds = Utils.TransformBounds(patch.model.bounds,
+                            Matrix4x4.TRS(position + offset, Quaternion.Euler(0,sample.rotation,0),Vector3.one*sample.scale));
+                        if (!bounds.IntersectRay(ray, out float distance) || distance >= best) continue;
+                        best = distance; found = true;
+                        result = new PickResult { scatter = true, id = patch.sourceId, type = patch.type, bounds = bounds, distance = distance };
+                    }
                 }
             }
+            if (!includeScatters && chunk.spec.instances.Count == 0) continue;
             if (chunk.offset != offset || chunk.batches.Count == 0) continue;
             bool near = false;
             foreach (var batch in chunk.batches)
@@ -700,7 +706,7 @@ public class PropManager : BaseApiDataManager
             for (int i = 0; i < chunk.points.Length; i++)
             {
                 var p = chunk.points[i];
-                if (!p.visible || (PropRenderPolicy.NearOnly(p.type) && p.lod == DrawLod.Hidden)) continue;
+                if (!p.visible || (!includeScatters && !p.explicitInstance) || (PropRenderPolicy.NearOnly(p.type) && p.lod == DrawLod.Hidden)) continue;
                 var model = Model(p.type);
                 if (model.normal.Count == 0) continue;
                 var bounds = Utils.TransformBounds(model.bounds,

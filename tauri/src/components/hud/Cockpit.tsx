@@ -338,7 +338,8 @@ export function Cockpit() {
    * Toggle bulldozer (object removal) mode.
    * Enable sends STATE_REMOVE_OBJECTS; disable restores STATE_NORMAL in Unity.
    * In scenario authoring mode (scenarioMode), include instant_remove to delete buildings/roads immediately,
-   * regardless of status and without confirmation. The UI supplies this because Unity does not know the play mode.
+   * regardless of status and without confirmation, and to allow picking/removing scattered prop areas.
+   * The UI supplies this because Unity does not know the play mode.
    * windowType "bulldozer" is only a sender label; no window opens.
    */
   const toggleBulldozer = useCallback(async () => {

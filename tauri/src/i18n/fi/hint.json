@@ -43,7 +43,7 @@
     "cityDevelopmentArea": "Maalaa kehitettävä alue Ctrl+vedolla, tarkista suunnitellut tiet ja tontit Esikatselulla ja vahvista. Veto siirtää karttaa, rulla zoomaa.",
     "cityDevelopmentAutoGrowth": "Aseta laajennuksen määrä, tarkista suunnitelma Esikatselulla ja vahvista. Halutessasi rajaa aluetta vetämällä Ctrl pohjassa olemassa olevien teiden päälle. Vedä liikuttaaksesi karttaa; vieritä zoomataksesi.",
     "cityMap": "Koko kaupungin kartta. Veto siirtää karttaa, rulla zoomaa. Vaihda tasoja ja lämpökarttoja; sivupalkissa voit hakea paikkoja, saada reittiohjeet ja lisätä nastoja.",
-    "bulldozer": "Napsautus poistaa tyhjiä tontteja, suunniteltuja rakennuksia, teitä ja raiteita sekä maaston koriste-esineitä. Alueelle sijoitetut esineet poistetaan vahvistuksen jälkeen koko alueelta. Painikkeen uusi painallus lopettaa.",
+    "bulldozer": "Napsautus poistaa tyhjiä tontteja, suunniteltuja rakennuksia, teitä ja raiteita sekä yksittäin sijoitettuja koriste-esineitä. Painikkeen uusi painallus lopettaa.",
     "bulldozerInstant": "Napsautus poistaa peruuttamattomasti ja ilman vahvistusta rakennuksia, teitä, tyhjiä tontteja ja maaston koriste-esineitä. Rakennus katoaa vuokralaisineen ja asukkaineen. Kaupungintaloa, raja-asemia ja joukkoliikenteen osuuksia ei voi poistaa.",
     "transitCreation": "Vasen napsautus lisää pysäkit järjestyksessä; sulje kierros napsauttamalla ensimmäistä pysäkkiä. Edestakaisella linjalla lisää myös paluupysäkit. Sulkemisen jälkeen veto siirtää pistettä, osuuden veto lisää välipisteen ja oikea napsautus poistaa.",
     "transitRouteEdit": "Veto siirtää pistettä, osuuden napsautus lisää pysäkin, osuuden veto lisää välipisteen ja oikea napsautus poistaa. Pudota pysäkki toisen päälle, niin linja pysähtyy siellä uudelleen.",

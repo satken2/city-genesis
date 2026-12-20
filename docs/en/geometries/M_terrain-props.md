@@ -12,7 +12,7 @@ Scattering stores no individual coordinates. Unity generates candidates from a w
 
 Unity hides scattered candidates overlapping parcels, surface or elevated paths, and water when `allow_water` is false. Vacant temporary use parcels (`PARCEL_TEMPORARY` with `usage_id` equal to `VALUE_NONE`) are treated as undeveloped and keep the forest until a building stands on them. When scattering on water is disabled, density also decreases on land as the water boundary approaches. This is separate from deleting a saved region; removing obstacles restores the same individuals. Intentional individual placements remain visible despite overlap. Build the parcel and path obstacles from the whole-city copy (skipping fully buried paths by `is_underground` in the path list), and fetch water areas by adding `include_water` to the prop request. Every obstacle carries a `signature` made from its shape alone; rebuild exclusions only when it changes, which economic updates never cause.
 
-Reflect added, changed, and removed placements using reloaded prop data. Distinguish updates to saved data from temporary hiding caused by obstacles.
+Reflect added, changed, and removed placements using reloaded prop data. Distinguish updates to saved data from temporary hiding caused by obstacles. Adding, editing, and removing area scattering is limited to scenario editing mode; normal play allows placing and removing individual placements only.
 
 ## Rendering
 
@@ -24,7 +24,7 @@ GPU-scattered trees use position and rotation to vary height and spread within t
 
 Grass candidates are generated when the ground at the horizontally closest point in the subarea lies within the 3D residency range. Fast motion suspends grass generation. CPU-placed props use screen coverage for Close and physical distance for Normal, Far, and Hidden. `PropRenderModel` measures the Normal model for placement and loads a dedicated `_close` model on first use. Scattered building parts and roadside equipment share this loading behavior.
 
-Scatter previews and bulldozer selection reproduce the same candidates, preserving positions across confirmation. See [LOD](E_lod.md).
+Scatter previews and bulldozer selection in scenario editing mode reproduce the same candidates, preserving positions across confirmation. See [LOD](E_lod.md).
 
 ## Model names
 

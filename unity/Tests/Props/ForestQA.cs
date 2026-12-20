@@ -248,8 +248,12 @@ public static partial class PropsQA
         }
         Check(found.SetEquals(expected.Where(x=>x.Value).Select(x=>x.Key)),"GPU hole/multipolygon missing visible tree");
         camera.transform.position=pickPosition+Vector3.up*30;
-        var pickArgs=new object[]{new Ray(camera.transform.position,Vector3.down),100f,null};
-        Check((bool)managerType.GetMethod("TryPick").Invoke(manager,pickArgs),"GPU forest cannot be picked");
+        var tryPick=managerType.GetMethod("TryPick");
+        var ray=new Ray(camera.transform.position,Vector3.down);
+        var normalPickArgs=new object[]{ray,100f,null,false};
+        Check(!(bool)tryPick.Invoke(manager,normalPickArgs),"normal play pick must ignore GPU forest scatter");
+        var pickArgs=new object[]{ray,100f,null,true};
+        Check((bool)tryPick.Invoke(manager,pickArgs),"GPU forest cannot be picked");
         Check((bool)Field(pickArgs[2],"scatter") && (int)Field(pickArgs[2],"id")==8,"GPU pick wrong source");
         var first=Chunks.Values.Cast<object>().Where(c=>((IList)Field(Field(c,"spec"),"obstacles")).Count>0)
             .SelectMany(c=>((IList)Field(c,"forests")).Cast<object>()).First();
