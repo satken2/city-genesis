@@ -11,7 +11,7 @@ using UnityEngine;
 /// 入口と広場を点として置き、近い点どうしを曲線の園路で結ぶ。点の数は敷地の広さで決まるので、園路の本数も広さに応じて増える。
 /// 木の濃さは density(visual_variant3)、それ以外のゆらぎは seed(visual_variant2)で決まる。
 /// 小物は sizes にある部品だけを実寸で置く。番号付きの部品(site_tree1, 2, …)は1から連番である分だけ使う。
-/// 競技場の材質参照があるモデルフォルダでは、先に競技場を置いてから残りの敷地を公園にする(OpenSpaceLayout.Sports.cs)。
+/// 競技場の材質参照があるモデルフォルダでは、先に競技場を置いてから残りの敷地を公園にする(OpenSpaceLayout.Sports.cs)。狭い敷地は競技場だけにする。
 /// </summary>
 public static partial class OpenSpaceLayout
 {
@@ -20,6 +20,7 @@ public static partial class OpenSpaceLayout
     const int MaxParkTrees = 3000;
     const int MaxParkShrubs = 2000;
     const double ParkCurbWidth = .14;   // 舗装の縁石の幅(m)
+    const double CourtsOnlyArea = 3000; // 競技場を置けた敷地がこれより狭い(m²。競技場を抜く前)と、公園の部分を作らず芝のまま残す
 
     /// <summary>園路が結ぶ点。入口は敷地の境界上、広場は敷地の中にある。</summary>
     sealed class ParkNode
@@ -206,6 +207,12 @@ public static partial class OpenSpaceLayout
         var courts = stadium != null ? new List<ParkCourt>() : campus
             ? ParkCourts(site, seed, sizes, elementary ? SchoolFields.Value : UniversityFields.Value, 1)
             : ParkCourts(site, seed, sizes);
+        if (stadium == null && !campus && courts.Count > 0 && site.Area < CourtsOnlyArea)
+        {
+            CenterCourts(courts, site);
+            DrawCourts(p, f, courts, sizes);
+            return;
+        }
         if (courts.Count > 0)
         {
             var outlines = new List<Geometry>();

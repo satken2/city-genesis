@@ -10,7 +10,7 @@ Population counts established residents. It excludes immigrants who have not yet
 
 ## 7.2. Population changes
 
-Births, deaths, immigration, and emigration change population. Residents awaiting housing after eviction, independence, or marriage leave the city if they cannot find a home. Death depends on age and health. Nutrition, sanitation, air pollution, working hours, and medical care affect health ([scores and achievements](16_scores-and-achievements.md)). Independence and marriage create new households, which begin awaiting housing.
+Births, deaths, immigration, and emigration change population. Residents awaiting housing after eviction, independence, or marriage leave the city if they cannot find a home. Death depends on age and health. Nutrition, sanitation, air pollution, working hours, exercise, and medical care affect health ([scores and achievements](16_scores-and-achievements.md)). Independence and marriage create new households, which begin awaiting housing.
 
 Death statistics distinguish causes such as poor sanitation, disease and old age, and accidents.
 
