@@ -575,6 +575,8 @@ export type ParcelSummary = {
   usage_id: number;
   /** Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
   water_depth: number;
+  /** Length (m) of the runway the parcel's edge touches. An airport terminal can be built only if this meets or exceeds its required length (runway_length in agent_master). Returns 0 when the parcel touches no runway. */
+  runway_length: number;
   /** ID of the owner agent, either a private agent or the city government. */
   owner_agent_id?: number;
   /** Indices of the parcel edges where site grading leaves no transition strip, so the flat ground reaches the edge. Empty until a building is created on the parcel. */
@@ -608,6 +610,8 @@ export type ParcelData = {
   terrain_slope: number;
   /** Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels. */
   water_depth: number;
+  /** Length (m) of the runway the parcel's edge touches. An airport terminal can be built only if this meets or exceeds its required length (runway_length in agent_master). Returns 0 when the parcel touches no runway. */
+  runway_length: number;
   /** Maps resource types to the names of natural resources overlapping the parcel. (Computed on the server. The type may vary.) */
   name_resource?: any;
   /** ID of the street the parcel fronts. */

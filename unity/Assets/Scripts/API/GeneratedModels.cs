@@ -594,6 +594,8 @@ namespace GeneratedModels
         public int usage_id;
         /// <summary>Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
         public float water_depth;
+        /// <summary>Length (m) of the runway the parcel's edge touches. An airport terminal can be built only if this meets or exceeds its required length (runway_length in agent_master). Returns 0 when the parcel touches no runway.</summary>
+        public float runway_length;
         /// <summary>ID of the owner agent, either a private agent or the city government.</summary>
         public int? owner_agent_id;
         /// <summary>Indices of the parcel edges where site grading leaves no transition strip, so the flat ground reaches the edge. Empty until a building is created on the parcel.</summary>
@@ -629,6 +631,8 @@ namespace GeneratedModels
         public float terrain_slope;
         /// <summary>Water depth just beyond the quay (m), measured only on water that connects to the edge of the map. A port can be built only if the parcel meets or exceeds the port's required depth (berth_depth in agent_master). Returns 0 for non-coastal parcels.</summary>
         public float water_depth;
+        /// <summary>Length (m) of the runway the parcel's edge touches. An airport terminal can be built only if this meets or exceeds its required length (runway_length in agent_master). Returns 0 when the parcel touches no runway.</summary>
+        public float runway_length;
         /// <summary>Maps resource types to the names of natural resources overlapping the parcel. Computed on the server. The type may vary.</summary>
         public object name_resource;
         /// <summary>ID of the street the parcel fronts.</summary>

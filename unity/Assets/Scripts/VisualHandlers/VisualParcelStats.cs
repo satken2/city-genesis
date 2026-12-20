@@ -14,6 +14,8 @@ public class VisualParcelStats : MonoBehaviour
     public int parcel_type;
     // Water depth just outside the quay (m), checked against the selected port's berth_depth.
     public float water_depth;
+    // Length (m) of the runway the parcel touches, checked against the selected terminal's runway_length.
+    public float runway_length;
 
     public void InitFrom(ParcelSummary data)
     {
@@ -22,6 +24,7 @@ public class VisualParcelStats : MonoBehaviour
         owner_agent_id = data.owner_agent_id;
         parcel_type = data.parcel_type;
         water_depth = data.water_depth;
+        runway_length = data.runway_length;
     }
 }
 

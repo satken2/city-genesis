@@ -4,7 +4,8 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// Sky/sea ambience: high-altitude aircraft and slow offshore ships, independent of the economic simulation.
-/// Ships approaching active ports are handled in AmbientVehicleManager.PortCalls.cs.
+/// Ships approaching active ports are handled in AmbientVehicleManager.PortCalls.cs, airliners at airport terminals in
+/// AmbientVehicleManager.AirportCalls.cs.
 /// Vehicles have no GameObject; state uses saved coordinates without FloatingOrigin displacement,
 /// and renders each frame with Graphics.RenderMesh. See the public overview V_環境演出の乗り物.md.
 /// </summary>
@@ -66,6 +67,8 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         public float expiresAt;         // Ship expiry time (TrafficClock.Time). Remove after expiry once outside the view.
         public bool dead;               // Ships that ran aground or completed their port stay, removed on the next update.
         public PortCall call;           // Port-call route and berth position; null for ambient ships and aircraft.
+        public Flight flight;           // Airport visit legs; null for other vehicles.
+        public float climb;             // Vertical slope of the nose (rise per horizontal metre); 0 keeps the model level.
         public DrawLod lod = DrawLod.Normal;   // Previous frame's rendering LOD, allowing separate promotion/demotion thresholds.
         public Vector3 Direction => new Vector3(Mathf.Sin(heading * Mathf.Deg2Rad), 0, Mathf.Cos(heading * Mathf.Deg2Rad));
     }
@@ -147,6 +150,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
     {
         RemoveVehicles(_ => true);
         ResetPortCalls();
+        ResetAirportCalls();
     }
 
     private void RemoveVehicles(System.Predicate<Vehicle> match)
@@ -170,14 +174,15 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         }
         if (!visible || GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted())
         {
-            if (vehicles.Count > 0 || HasPortCallState) Clear();
+            if (vehicles.Count > 0 || HasPortCallState || HasAirportCallState) Clear();
             shoreVersion = TerrainManager.ShoreDataVersion;
+            airportVersion = shoreVersion;
             return;
         }
-        // Port-call ships persist until the epoch advances, including during coastline refetching.
+        // Port-call ships and airport visits persist until the epoch advances, including during coastline refetching.
         if (!CoastlineStore.IsLoaded)
         {
-            RemoveVehicles(v => v.call == null);
+            RemoveVehicles(v => v.call == null && v.flight == null);
             return;
         }
         if (terrain == null) terrain = FindAnyObjectByType<TerrainManager>();
@@ -188,17 +193,19 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         if (coastVersion != CoastlineStore.Version)
         {
             coastVersion = CoastlineStore.Version;
-            RemoveVehicles(v => v.call == null);
+            RemoveVehicles(v => v.call == null && v.flight == null);
             expectedShips = EstimateSeaAreaKm2() * ShipsPerKm2;
             SeedShips(camera);
         }
         UpdatePortCalls();
+        UpdateAirportCalls();
         SpawnAircraft(dt, camera);
         SpawnShips(dt, camera);
         for (int i = vehicles.Count - 1; i >= 0; i--)
         {
             var v = vehicles[i];
-            if (v.spec.air) MoveAircraft(v, dt);
+            if (v.flight != null) MoveFlight(v, dt);
+            else if (v.spec.air) MoveAircraft(v, dt);
             else if (v.call != null) MovePortShip(v, dt, camera);
             else MoveShip(v, dt);
             if (v.dead || v.travelled >= v.routeLength)
@@ -224,7 +231,8 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         {
             if ((v.position - camera).sqrMagnitude > DrawDistance * DrawDistance) continue;
             // Models must face +Z. Place ship origins at sea level, representing the waterline.
-            var matrix = Matrix4x4.TRS(v.position + offset, Quaternion.LookRotation(v.Direction, Vector3.up), Vector3.one);
+            Vector3 forward = v.Direction + Vector3.up * v.climb;
+            var matrix = Matrix4x4.TRS(v.position + offset, Quaternion.LookRotation(forward, Vector3.up), Vector3.one);
             var bounds = Utils.TransformBounds(v.model.bounds, matrix);
             v.lod = view != null
                 ? SelectLod(v, Vector3.Distance(view.transform.position, bounds.center), tanHalfFov, view.orthographic)

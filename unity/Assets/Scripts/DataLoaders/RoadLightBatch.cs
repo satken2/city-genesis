@@ -3,12 +3,13 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 街灯・建物の敷地の街灯・投光器は光だまりと光点、スタジアム・車・クレーン・屋上の赤色灯は光点だけをまとめて描く。
+/// 街灯・建物の敷地の街灯・投光器は光だまりと光点、スタジアム・車・クレーン・屋上の赤色灯・滑走路の灯火は光点だけをまとめて描く。
 /// 位置と寸法は配置行列に収め、灯りごとに Light や Renderer を作らない。
 /// </summary>
 internal sealed class RoadLightBatch : System.IDisposable
 {
-    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp }
+    internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
+        RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -26,6 +27,10 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
+            Kind.RunwayEdge => new Vector4(1.3f, 1.22f, 1.05f, 1.2f),
+            Kind.RunwayThreshold => new Vector4(.08f, 1.45f, .38f, 1.2f),
+            Kind.RunwayEnd => new Vector4(1.6f, .05f, .03f, 1.2f),
+            Kind.RunwayApproach => new Vector4(1.5f, 1.5f, 1.42f, 1.4f),
             _ => new Vector4(1f, .74f, .43f, 1.1f),
         };
         Vector3 pool = kind switch
@@ -124,7 +129,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             else Glow(Vector3.up);
         }
-        else if (kind is Kind.Stadium or Kind.Crane or Kind.Rooftop) Glow(Vector3.zero);
+        else if (kind is Kind.Stadium or Kind.Crane or Kind.Rooftop or Kind.RunwayEdge or Kind.RunwayThreshold
+                 or Kind.RunwayEnd or Kind.RunwayApproach) Glow(Vector3.zero);
         else
         {
             Glow(Vector3.left);

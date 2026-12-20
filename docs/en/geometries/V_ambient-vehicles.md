@@ -2,11 +2,11 @@
 
 Unity alone renders aircraft crossing the sky and ships moving at sea. They are decorative, are not saved, and never write back to the economy.
 
-Aircraft and offshore ships appear at fixed frequencies regardless of city state, allowing high-altitude airliners without nearby airports. Port calls alone depend on city state: ships travel from open sea to active ports, berth alongside quays, and remain for handling. Each port draws once per epoch, changing when the epoch advances.
+Aircraft and offshore ships appear at fixed frequencies regardless of city state, allowing high-altitude airliners without nearby airports. Port calls and airport flights depend on city state. Ships travel from open sea to active ports, berth alongside quays, and remain for handling. Airliners land on the runway near an active airport terminal (a building whose master has a required runway length), taxi along the runway to the apron in front of the terminal, stay, then return to the runway end and take off. Each port or terminal draws once per epoch, changing when the epoch advances.
 
 Ships use saved coastlines as authoritative land boundaries and navigate only open sea. Reclamation expands coastlines; a changed reloaded version redistributes offshore ships. Vehicles render every frame without GameObjects and advance on `TrafficClock`, stopping during traffic pause ([vehicle rendering](O_vehicle-rendering.md)). Ship wakes are transparent sea overlays sharing foam noise through `Assets/Shaders/WaterNoise.hlsl`.
 
-Entry points are `AmbientVehicleManager` for spawning, movement, and rendering, `AmbientVehicleManager.PortCalls.cs` for port calls, `SeaRoute` for approach routes, and `ShipWake` for wakes.
+Entry points are `AmbientVehicleManager` for spawning, movement, and rendering, `AmbientVehicleManager.PortCalls.cs` for port calls, `AmbientVehicleManager.AirportCalls.cs` for airport flights, `SeaRoute` for approach routes, and `ShipWake` for wakes.
 
 ## Model names
 

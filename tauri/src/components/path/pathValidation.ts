@@ -20,6 +20,8 @@ export type PathValidationResult = PathInterferenceHighlight & {
   colliding_quay_band_ids?: number[]; // reclaimed_land_id
   colliding_grading_site_ids?: number[]; // parcel_id of the parcel undergoing earthworks.
   colliding_slum_parcel_ids?: number[]; // parcel_id of slum parcels.
+  airspace_terrain_violation?: boolean; // Terrain rises above a runway's obstacle limitation surface.
+  airspace_building_ids?: number[]; // agent_id of buildings reaching above a runway's obstacle limitation surface.
   junction_violations?: Array<{ code: string; position: number[] }>; // Track branching/merging violation. position is the connection [x, absolute road elevation, z].
   alignments?: PathAlignmentResponse[];
   alignment_violations?: Array<{
@@ -86,5 +88,7 @@ export function describePathValidation(result: PathValidationResult, t: Translat
   if (result.colliding_quay_band_ids?.length) messages.push(t("errors.CREATEPATH_QUAY_BAND_CROSSING"));
   if (result.colliding_grading_site_ids?.length) messages.push(t("path_construction.validationGradingSite"));
   if (result.colliding_slum_parcel_ids?.length) messages.push(t("path_construction.validationSlum"));
+  if (result.airspace_terrain_violation) messages.push(t("errors.CREATEPATH_RUNWAY_AIRSPACE_TERRAIN"));
+  if (result.airspace_building_ids?.length) messages.push(t("errors.CREATEPATH_RUNWAY_AIRSPACE_BUILDING"));
   return messages.length ? messages : [t("path_construction.validationRejected")];
 }

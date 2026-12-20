@@ -147,6 +147,8 @@ public static class InfraNetworkUtil
             case Constants.PATH_FERRY:
                 mask |= Constants.NODE_FERRY;
                 break;
+            case Constants.PATH_RUNWAY:
+                return 0; // A runway joins nothing, not even another runway.
         }
 
         // OR infrastructure bits into variants that carry infrastructure goods, including infrastructure paths and electrified tracks.

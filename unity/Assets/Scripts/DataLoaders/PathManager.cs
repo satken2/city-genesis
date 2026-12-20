@@ -2745,6 +2745,7 @@ public partial class PathManager : BaseApiDataManager
                 mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
             SuspensionBridgeGenerator.GenerateFar(pathGO, points, path);
+            RunwayPath.GenerateFar(pathGO, points, path);
         }
 
         var identity = pathGO.AddComponent<RenderCacheIdentity>();
@@ -5358,7 +5359,8 @@ public partial class PathManager : BaseApiDataManager
     private static bool IsPillarObstacle(PathSummary path)
     {
         return path != null && (path.path_type == Constants.PATH_DEFAULT || path.path_type == Constants.PATH_MOTORWAY
-            || path.path_type == Constants.PATH_STREET || path.path_type == Constants.PATH_WALKWAY || IsTrackTypePath(path));
+            || path.path_type == Constants.PATH_STREET || path.path_type == Constants.PATH_WALKWAY
+            || path.path_type == Constants.PATH_RUNWAY || IsTrackTypePath(path));
     }
 
     /// <summary>Include neighboring crossed cells as candidates to cover curves, cell boundaries, and pillar overhang.</summary>
@@ -7080,6 +7082,7 @@ public class PathMasterItem
     ///   "pier"    → PierPath
     ///   "outline" → OutlinePath
     ///   "power_line" → PowerLinePath
+    ///   "runway"  → RunwayPath
     ///   "none"    → no mesh generation (such as routing-only paths)
     /// Null or empty means "default".
     /// </summary>

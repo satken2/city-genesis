@@ -1840,7 +1840,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         // City hall uses the public-building placement rules, which permit city-owned sites regardless of the zoning mask.
         if (BuildingPlanManager.SelectedVariant != Constants.VARIANT_CITY && (stats.allowed_bd_mask & buildingTypeBit) == 0)
             return false;
-        return BuildingPlanManager.ResolveSiteIncompatibility(stats.parcel_type, stats.water_depth, buildingTypeBit, stats.owner_agent_id) == null;
+        return BuildingPlanManager.ResolveSiteIncompatibility(stats.parcel_type, stats.water_depth, stats.runway_length, buildingTypeBit, stats.owner_agent_id) == null;
     }
 
     /// <summary>

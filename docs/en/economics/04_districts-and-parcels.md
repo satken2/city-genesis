@@ -33,7 +33,7 @@ See [land geometry](../geometries/B_land-geometry.md) for shapes and [buildings]
 
 ## 4.3. Regulations and location
 
-Building regulations restrict building types, height, volume ratio, and building coverage. District regulations provide the baseline, with parcel-specific overrides. Regulations apply to new construction; changing them leaves existing buildings in place.
+Building regulations restrict building types, height, volume ratio, and building coverage. District regulations provide the baseline, with parcel-specific overrides. Regulations apply to new construction; changing them leaves existing buildings in place. On parcels in a runway's height restriction zone, the height limit drops to the zone's surface. The zone also limits buildings the city builds, and a runway cannot be placed where buildings or terrain rise above its surface.
 
 Slopes, road access, and surrounding land uses affect how suitable a location is. Slopes increase construction burdens, while distance from roads increases travel and freight burdens.
 

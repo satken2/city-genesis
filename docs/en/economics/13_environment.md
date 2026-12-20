@@ -8,7 +8,7 @@ The living environment describes how suitable land is for households. A parcel's
 
 | Factor | Meaning |
 | --- | --- |
-| Noise | Sound from traffic and facility activity |
+| Noise | Sound from traffic, facility activity, and airport flights |
 | Air pollution | Exhaust, odors, dust, and other contamination from traffic and facilities |
 | Public safety | Local safety, also related to the likelihood of crime |
 | Sunlight | Exposure affected by shadows from surrounding buildings and crowding within dwellings |

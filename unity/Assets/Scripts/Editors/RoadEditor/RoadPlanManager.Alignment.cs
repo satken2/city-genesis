@@ -141,7 +141,7 @@ public partial class RoadPlanManager
     {
         return PathType == Constants.PATH_MOTORWAY || PathType == Constants.PATH_STREET
             || PathType == Constants.PATH_WALKWAY || PathType == Constants.PATH_TRACK
-            || PathType == Constants.PATH_MONORAIL;
+            || PathType == Constants.PATH_MONORAIL || PathType == Constants.PATH_RUNWAY;
     }
 
     /// <summary>

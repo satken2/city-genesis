@@ -317,6 +317,7 @@ public static class Constants
     public const int PATH_MONORAIL = 5;
     public const int PATH_CONVEYOR = 6;
     public const int PATH_FERRY = 7;
+    public const int PATH_RUNWAY = 8;
     public const int PATH_TRANSPORT = 10;
     public const int PATH_ELECTRICITY = 11;
     public const int PATH_WATER = 12;
@@ -354,6 +355,8 @@ public static class Constants
     public const float QUAY_FACE_TOLERANCE = 0.1f;
     public const float QUAY_FACE_MIN_LENGTH = 1.0f;
     public const float QUAY_LAND_SIDE_MIN_COVER = 0.5f;
+    public const float RUNWAY_FACE_TOLERANCE = 2.0f;
+    public const float RUNWAY_FACE_MIN_LENGTH = 30.0f;
     public const float SEA_GRADING_TOP = 3.0f;
     public const float GRADING_MAX_AREA = 4000000.0f;
     public const float GRADING_HEIGHT_OFFSET_LIMIT = 100.0f;
@@ -370,6 +373,11 @@ public static class Constants
     public const float NOISE_SATURATION_LEVEL = 400.0f;
     public const float POLLUTION_SATURATION_LEVEL = 380.0f;
     public const float ENV_SCORE_DECADES = 2.0f;
+    public const float RUNWAY_NOISE_SIDE_M = 600.0f;
+    public const float RUNWAY_NOISE_FAN_LENGTH_M = 5000.0f;
+    public const float RUNWAY_NOISE_FAN_HALF_ANGLE_DEG = 15.0f;
+    public const float RUNWAY_AIRSPACE_HEIGHT_M = 100.0f;
+    public const float AIRSPACE_CEILING_NONE = 100000.0f;
     public const float CRIME_SATURATION_LEVEL = 1.0f;
     public const float NATURE_HEATMAP_MARGIN_SIGMAS = 3.0f;
     public const float NATURE_BLUR_RESOLUTION_M = 15.0f;

@@ -27,6 +27,8 @@ public class MasterDataStore : MonoBehaviour
 		public int? parcel_type;
 		// Required water depth just outside the quay (m). Null means no requirement; compared with ParcelSummary.water_depth.
 		public float? berth_depth;
+		// Required length (m) of the runway the parcel touches. Null means no requirement; compared with ParcelSummary.runway_length.
+		public float? runway_length;
 		public int? building_shape;
 		public int? model_type;
 		public int? max_floors;

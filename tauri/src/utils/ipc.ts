@@ -1686,8 +1686,10 @@ export const IPC_EVENT_EDIT_BUILDING_SELECT_POINT = "edit_building:select_point"
 
 /**
  * A parcel where the selected building cannot stand was clicked in building construction mode. Payload: { parcel_id,
- * reason, water_depth, berth_depth }. reason is the backend's site code ("incompatible_parcel_type" or
- * "insufficient_water_depth"); water_depth / berth_depth (m) are the parcel's depth at the quay and the port's requirement.
+ * reason, water_depth, berth_depth, runway_length, required_runway_length }. reason is the backend's site code
+ * ("incompatible_parcel_type", "insufficient_water_depth" or "short_runway"); water_depth / berth_depth (m) are the
+ * parcel's depth at the quay and the port's requirement, runway_length / required_runway_length (m) the length of the
+ * runway the parcel touches and the terminal's requirement.
  */
 export const IPC_EVENT_EDIT_BUILDING_INVALID_PARCEL = "edit_building:invalid_parcel";
 

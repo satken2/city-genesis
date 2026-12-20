@@ -148,6 +148,19 @@ function berthDepthText(water: number, required: number): { depth: string; requi
   };
 }
 
+// Interpolation values of the short_runway reason: the touched runway's length and the requirement, in whole metres.
+function runwayLengthText(length: number, required: number): { length: string; required: string } {
+  return {
+    length: Math.round(length).toLocaleString(),
+    required: Math.round(required).toLocaleString(),
+  };
+}
+
+// Interpolation value of the airspace reason: the height allowed under a runway's obstacle limitation surface, in whole metres.
+function airspaceText(limit: number | null): { limit: string } {
+  return { limit: Math.round(limit ?? 0).toLocaleString() };
+}
+
 // Building area range (m²) of a building. maximum is null when the building has no upper limit.
 type BuildingAreaRange = { minimum: number; maximum: number | null };
 
@@ -257,6 +270,10 @@ export function BuildingConstructionPanel({
   // Water depth just outside the quay and the building's required berth depth (m) from the latest direct/copy preview,
   // interpolated into the insufficient_water_depth reason.
   const [berthDepths, setBerthDepths] = useState<{ water: number; required: number }>({ water: 0, required: 0 });
+  // Length of the runway the site touches and the building's required runway length (m), interpolated into short_runway.
+  const [runwayLengths, setRunwayLengths] = useState<{ length: number; required: number }>({ length: 0, required: 0 });
+  // Height allowed under a runway's obstacle limitation surface at the site (m), interpolated into airspace.
+  const [airspaceLimit, setAirspaceLimit] = useState<number | null>(null);
   // Building area range (m²) of the building in the latest direct/copy preview, interpolated into the too_small / too_large reasons.
   const [buildingAreaRange, setBuildingAreaRange] = useState<BuildingAreaRange>({ minimum: 0, maximum: null });
   // Confirmation allowed if automatic land acquisition resolves overlaps with private parcels
@@ -692,6 +709,9 @@ export function BuildingConstructionPanel({
           water_depth?: number;
           berth_depth?: number;
           berth_line?: number[] | null;
+          runway_length?: number;
+          required_runway_length?: number;
+          airspace_limit?: number | null;
           min_building_area?: number;
           max_building_area?: number | null;
           site_invalid_reason?: string | null;
@@ -710,6 +730,8 @@ export function BuildingConstructionPanel({
             setCopyValid(data.valid ?? false);
             setCopyInvalidReason(data.invalid_reason ?? null);
             setBerthDepths({ water: data.water_depth ?? 0, required: data.berth_depth ?? 0 });
+            setRunwayLengths({ length: data.runway_length ?? 0, required: data.required_runway_length ?? 0 });
+            setAirspaceLimit(data.airspace_limit ?? null);
             setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
           }
           if (footprint?.polygon) {
@@ -983,6 +1005,9 @@ export function BuildingConstructionPanel({
       water_depth?: number;
       berth_depth?: number;
       berth_line?: number[] | null;
+      runway_length?: number;
+      required_runway_length?: number;
+      airspace_limit?: number | null;
       min_building_area?: number;
       max_building_area?: number | null;
       requires_acquisition?: boolean;
@@ -1023,6 +1048,8 @@ export function BuildingConstructionPanel({
         setValidatedDirectKey(directRequestKey);
         setDirectInvalidReason(data.invalid_reason ?? null);
         setBerthDepths({ water: data.water_depth ?? 0, required: data.berth_depth ?? 0 });
+        setRunwayLengths({ length: data.runway_length ?? 0, required: data.required_runway_length ?? 0 });
+        setAirspaceLimit(data.airspace_limit ?? null);
         setBuildingAreaRange({ minimum: data.min_building_area ?? 0, maximum: data.max_building_area ?? null });
         setDirectRequiresAcquisition(data.requires_acquisition === true);
         setDirectAcquisition(
@@ -1301,10 +1328,16 @@ export function BuildingConstructionPanel({
     let unlisten: (() => void) | undefined;
 
     appWindow
-      .listen<{ parcel_id: number; reason: string; water_depth: number; berth_depth: number }>(IPC_EVENT_EDIT_BUILDING_INVALID_PARCEL, (event) => {
-        const { reason, water_depth, berth_depth } = event.payload;
-        const message = reason === "insufficient_water_depth"
-          ? t("building_construction.directInvalid.insufficient_water_depth", berthDepthText(water_depth, berth_depth))
+      .listen<{
+        parcel_id: number; reason: string; water_depth: number; berth_depth: number;
+        runway_length: number; required_runway_length: number;
+      }>(IPC_EVENT_EDIT_BUILDING_INVALID_PARCEL, (event) => {
+        const { reason, water_depth, berth_depth, runway_length, required_runway_length } = event.payload;
+        const message = reason === "insufficient_water_depth" || reason === "short_runway"
+          ? t(`building_construction.directInvalid.${reason}`, {
+              ...berthDepthText(water_depth, berth_depth),
+              ...runwayLengthText(runway_length, required_runway_length),
+            })
           : reason === "not_city_land"
             ? t("building_construction.directInvalid.not_city_land")
             : t("building_construction.invalidParcel");
@@ -2070,6 +2103,8 @@ export function BuildingConstructionPanel({
                         ? t(`building_construction.directInvalid.${directInvalidReason}`, {
                             defaultValue: t("building_construction.directInvalid.generic"),
                             ...berthDepthText(berthDepths.water, berthDepths.required),
+                            ...runwayLengthText(runwayLengths.length, runwayLengths.required),
+                            ...airspaceText(airspaceLimit),
                             ...footprintAreaText(buildingPreview?.area ?? 0, buildingAreaRange),
                           })
                         : t("building_construction.directInvalid.generic")}
@@ -2098,6 +2133,8 @@ export function BuildingConstructionPanel({
                         ? t(`building_construction.copyInvalid.${copyInvalidReason}`, {
                             defaultValue: t("building_construction.copyInvalid.generic"),
                             ...berthDepthText(berthDepths.water, berthDepths.required),
+                            ...runwayLengthText(runwayLengths.length, runwayLengths.required),
+                            ...airspaceText(airspaceLimit),
                             ...footprintAreaText(buildingPreview?.area ?? 0, buildingAreaRange),
                           })
                         : t("building_construction.copyInvalid.generic")}

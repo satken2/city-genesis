@@ -45,9 +45,16 @@ public partial class BuildingPlanManager : MonoBehaviour
     private static float selectedBerthDepth;
     private static readonly int RequiredBerthDepthId = Shader.PropertyToID("_RequiredBerthDepth");
 
+    /// <summary>
+    /// Required length (m) of the runway the parcel touches for the selected construction variant (agent_master.runway_length);
+    /// 0 means none. Applied with <see cref="SelectedBerthDepth"/> in the site rule.
+    /// </summary>
+    public static float SelectedRunwayLength { get; private set; }
+
     /// <summary>Site reason codes shared with the backend (bd_mask_util) and sent to the UI in edit_building:invalid_parcel.</summary>
     public const string SITE_INCOMPATIBLE_PARCEL_TYPE = "incompatible_parcel_type";
     public const string SITE_INSUFFICIENT_WATER_DEPTH = "insufficient_water_depth";
+    public const string SITE_SHORT_RUNWAY = "short_runway";
     public const string SITE_NOT_CITY_LAND = "not_city_land";
 
     // Construction values actually used (input values)
@@ -232,6 +239,7 @@ public partial class BuildingPlanManager : MonoBehaviour
 
                 SelectedParcelType = agentMaster.parcel_type ?? 0;
                 SelectedBerthDepth = agentMaster.berth_depth ?? 0f;
+                SelectedRunwayLength = agentMaster.runway_length ?? 0f;
 
                 Debug.Log($"BuildingPlanManager: 建物バリアントを設定しました: {variant}, agent_type: {agentType}, bd_type: {bdType}, parcel_type: {SelectedParcelType}");
             }
@@ -239,6 +247,7 @@ public partial class BuildingPlanManager : MonoBehaviour
             {
                 SelectedParcelType = 0;
                 SelectedBerthDepth = 0f;
+                SelectedRunwayLength = 0f;
                 Debug.LogWarning($"BuildingPlanManager: agent_master (variant={variant}) が見つかりません");
             }
         }
@@ -246,6 +255,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         {
             SelectedParcelType = 0;
             SelectedBerthDepth = 0f;
+            SelectedRunwayLength = 0f;
             Debug.LogWarning("BuildingPlanManager: MasterDataStore.Instanceがnullです");
             Debug.Log($"BuildingPlanManager: 建物バリアントを設定しました: {variant}");
         }
@@ -348,7 +358,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         // Reject locations using the same conditions as buildable parcel highlighting and warn the UI.
         // Calls without parcelData cannot be checked here; allow them through for backend validation.
         string siteReason = parcelData != null
-            ? ResolveSiteIncompatibility(parcelData.parcel_type, parcelData.water_depth, bdType, parcelData.owner_agent_id)
+            ? ResolveSiteIncompatibility(parcelData.parcel_type, parcelData.water_depth, parcelData.runway_length, bdType, parcelData.owner_agent_id)
             : null;
         if (siteReason != null)
         {
@@ -356,7 +366,8 @@ public partial class BuildingPlanManager : MonoBehaviour
             // Notify the UI to display a warning.
             if (IpcClient.Instance != null)
             {
-                IpcClient.Instance.EmitEditBuildingInvalidParcel(parcelId, siteReason, parcelData.water_depth, SelectedBerthDepth);
+                IpcClient.Instance.EmitEditBuildingInvalidParcel(parcelId, siteReason, parcelData.water_depth, SelectedBerthDepth,
+                    parcelData.runway_length, SelectedRunwayLength);
             }
             return;
         }
@@ -454,6 +465,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         // do not retain the parcel type of the previous variant.
         SelectedParcelType = 0;
         SelectedBerthDepth = 0f;
+        SelectedRunwayLength = 0f;
         SelectedVariant = 0;
 
         // Reset the current construction values to defaults.
@@ -983,13 +995,14 @@ public partial class BuildingPlanManager : MonoBehaviour
     /// Why the building cannot stand on the parcel (SITE_* code), or null if it can. Same order and rule as the backend's
     /// site_incompatibility, with the city-hall ownership constraint when the owner and city IDs are available.
     /// </summary>
-    public static string ResolveSiteIncompatibility(int parcelType, float waterDepth, int bdType, int? ownerAgentId = null)
+    public static string ResolveSiteIncompatibility(int parcelType, float waterDepth, float runwayLength, int bdType, int? ownerAgentId = null)
     {
         if (SelectedVariant == Constants.VARIANT_CITY && ownerAgentId.HasValue
             && CityInfoStore.CityAgentId is int cityAgentId && ownerAgentId.Value != cityAgentId)
             return SITE_NOT_CITY_LAND;
         if (!ParcelTypeFits(parcelType, ResolveRequiredParcelType(bdType))) return SITE_INCOMPATIBLE_PARCEL_TYPE;
         if (waterDepth < SelectedBerthDepth) return SITE_INSUFFICIENT_WATER_DEPTH;
+        if (runwayLength < SelectedRunwayLength) return SITE_SHORT_RUNWAY;
         return null;
     }
 

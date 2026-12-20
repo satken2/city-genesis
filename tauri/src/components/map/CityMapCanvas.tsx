@@ -121,6 +121,7 @@ import {
   PATH_STREET,
   PATH_WALKWAY,
   PATH_TRACK,
+  PATH_RUNWAY,
   MODEL_PARK,
   MODEL_MODULAR_GROUND,
   ROAD_COLOR_PALETTE,
@@ -515,6 +516,8 @@ type VectorState = {
   roadBands: RoadBand[];
   railPath: Path2D | null;
   railSourceBands: { path: Path2D; color: string }[];
+  /** Runway pavement surfaces and centrelines with the narrowest runway width (m), drawn with the arterial roads. */
+  runways: { surface: Path2D; centerline: Path2D; width: number } | null;
   /** Building footprints grouped by fill color (normal light gray, source colors, or inside/outside coverage). */
   buildingBands: { path: Path2D; color: string }[];
   /** Buildings extruded into simple 3D (excluding parks). */
@@ -626,6 +629,10 @@ const COLOR_STREET = "#c6ced3";
 const COLOR_STREET_TRUNK = "#aab7c1";
 const COLOR_MOTORWAY = "#778896";
 const COLOR_RAIL = "#7c8389";
+/** Runway pavement and its centreline dashes (m), drawn at actual size like roads. */
+const COLOR_RUNWAY = "#8f989e";
+const COLOR_RUNWAY_MARKING = "#ffffff";
+const RUNWAY_DASH_M = [30, 20];
 /** Color of the dotted city boundary (detailed terrain rectangle), and dot diameter/spacing (screen px, independent of zoom). */
 const COLOR_CITY_BOUNDARY = "#5f666c";
 const CITY_BOUNDARY_DOT_PX = 3;
@@ -1580,6 +1587,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         roadBands: [],
         railPath: null,
         railSourceBands: [],
+        runways: null,
         buildingBands: [],
         buildingSolids: [],
         parcelPath: null,
@@ -1982,6 +1990,22 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             ctx.strokeStyle = color;
             ctx.lineWidth = px(1);
             ctx.stroke(band.path);
+          }
+        }
+        if (shown.trunkRoads && vec.runways) {
+          ctx.fillStyle = COLOR_RUNWAY;
+          ctx.fill(vec.runways.surface);
+          if (vec.runways.width * z < 1) {
+            ctx.strokeStyle = COLOR_RUNWAY;
+            ctx.lineWidth = px(1);
+            ctx.stroke(vec.runways.centerline);
+          } else {
+            // Centreline dashes at actual size, kept at least 1 px wide so they stay visible when zoomed out.
+            ctx.strokeStyle = COLOR_RUNWAY_MARKING;
+            ctx.lineWidth = Math.max(1, px(1));
+            ctx.setLineDash(RUNWAY_DASH_M);
+            ctx.stroke(vec.runways.centerline);
+            ctx.setLineDash([]);
           }
         }
         if (shown.railways && vec.railPath) {
@@ -2609,6 +2633,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         };
         const rail = new Path2D();
         let hasRail = false;
+        let runways: VectorState["runways"] = null;
 
         for (const p of vec.paths) {
           const controls: AnchorControls[] = [];
@@ -2629,6 +2654,18 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
               railBins.set(bin, sourcePath);
             }
             hasRail = true;
+          } else if (p.path_type === PATH_RUNWAY) {
+            const width = widthOf(p);
+            runways ??= { surface: new Path2D(), centerline: new Path2D(), width };
+            runways.width = Math.min(runways.width, width);
+            append(runways.centerline, pts);
+            if (p.polygon && p.polygon.length >= 3) {
+              runways.surface.addPath(buildPolygonPath([p], false));
+            } else {
+              const centerline = new RoadCenterline();
+              append(centerline, pts);
+              runways.surface.addPath(buildPolygonPath([{ polygon: roadSurface(centerline.points, width, width, width) }], false));
+            }
           } else if (
             p.path_type === PATH_STREET ||
             p.path_type === PATH_MOTORWAY ||
@@ -2662,6 +2699,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const rank = (b: RoadBand) => (b.kind === "motorway" ? 2 : b.trunk ? 1 : 0);
         vec.roadBands = [...bands.values()].sort((a, b) => rank(a) - rank(b));
         vec.railPath = hasRail ? rail : null;
+        vec.runways = runways;
         vec.railSourceBands = [...railBins].map(([bin, path]) => ({ path, color: heat.binColors[bin] }));
         // Stations (convex hulls of platforms grouped by station building). The platform_width check requires
         // master data, so rebuild at the same time as road classification.
