@@ -1,8 +1,12 @@
-//! First-time guide to the cockpit and icon panel: a dark overlay with a circular hole around the explained buttons.
+//! Full-screen dark overlay on the HUD monitor. It takes every click, so the HUD, popups, and the 3D view cannot be
+//! operated while it shows the first-time guide or a window's help.
 //!
-//! Shown once per installation, in any play mode, after the HUD appears and the startup windows (development notice
-//! and start settings) have closed; without startup windows it appears with the HUD. The overlay takes every click, so
-//! the HUD and the 3D view cannot be operated until the last page. Tutorials open their introduction after it.
+//! The first-time guide to the cockpit and icon panel opens a circular hole around the explained buttons. It is shown
+//! once per installation, in any play mode, after the HUD appears and the startup windows (development notice and start
+//! settings) have closed; without startup windows it appears with the HUD. Tutorials open their introduction after it.
+//!
+//! A window's help is opened by its title-bar help button or the first time that window type opens. While the guide is
+//! running, the help waits behind it.
 
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, WebviewUrl, WebviewWindowBuilder};
@@ -15,6 +19,8 @@ pub const LABEL: &str = "hud-guide";
 const EVENT_ACTIVE: &str = "hud-guide:active";
 /// A HUD window's answer to `hud-guide:locate`, converted to the overlay's CSS pixels.
 const EVENT_TARGET: &str = "hud-guide:target";
+/// The window type whose help the overlay shows (string, or null when closed).
+const EVENT_WINDOW_HELP: &str = "window-help:target";
 const STARTUP_WINDOW_TYPES: [&str; 3] = ["development_notice", "scenario_start", "mayor_office_letter"];
 
 pub(crate) fn is_startup_window_type(window_type: &str) -> bool {
@@ -77,6 +83,25 @@ pub fn reposition(app: &AppHandle, state: &SharedState) {
     }
 }
 
+/// Show the overlay in front while the guide or a window's help is up, and hide it otherwise.
+fn refresh(app: &AppHandle, state: &SharedState) {
+    let active = {
+        let guard = state.lock();
+        guard.hud_guide == Phase::Showing || guard.window_help.is_some()
+    };
+    let Some(overlay) = app.get_webview_window(LABEL) else {
+        return;
+    };
+    if active {
+        placement(app, state).apply(&overlay);
+        let _ = window::show_window(&overlay);
+        window::reassert_topmost(app);
+        window::focus_window(&overlay);
+    } else {
+        let _ = overlay.hide();
+    }
+}
+
 /// Show the waiting guide once no startup window is open and UI cloaking has ended.
 pub fn start_if_due(app: &AppHandle, state: &SharedState) {
     {
@@ -87,23 +112,26 @@ pub fn start_if_due(app: &AppHandle, state: &SharedState) {
         guard.hud_guide = Phase::Showing;
     }
     let _ = app.emit(EVENT_ACTIVE, true);
-    if let Some(overlay) = app.get_webview_window(LABEL) {
-        placement(app, state).apply(&overlay);
-        let _ = window::show_window(&overlay);
-        window::reassert_topmost(app);
-        window::focus_window(&overlay);
+    refresh(app, state);
+}
+
+fn end_guide(app: &AppHandle, state: &SharedState) {
+    if std::mem::take(&mut state.lock().hud_guide) == Phase::Showing {
+        let _ = app.emit(EVENT_ACTIVE, false);
     }
 }
 
-/// Withdraw the guide when the city closes or another one starts loading; an unfinished guide waits again next time.
+fn set_window_help(app: &AppHandle, state: &SharedState, target: Option<String>) {
+    state.lock().window_help = target.clone();
+    let _ = app.emit_to(LABEL, EVENT_WINDOW_HELP, target);
+    refresh(app, state);
+}
+
+/// Withdraw the guide and the help when the city closes or another one starts loading; an unfinished guide waits again
+/// next time.
 pub fn close(app: &AppHandle, state: &SharedState) {
-    let was_showing = std::mem::take(&mut state.lock().hud_guide) == Phase::Showing;
-    if let Some(overlay) = app.get_webview_window(LABEL) {
-        let _ = overlay.hide();
-    }
-    if was_showing {
-        let _ = app.emit(EVENT_ACTIVE, false);
-    }
+    end_guide(app, state);
+    set_window_help(app, state, None);
 }
 
 #[tauri::command]
@@ -120,8 +148,25 @@ pub fn finish_hud_guide(app: AppHandle, state: tauri::State<'_, SharedState>) ->
     let mut saved = settings::load_settings(&app);
     saved.hud_guide_presented = true;
     settings::save_settings(&app, &saved)?;
-    close(&app, state.inner());
+    end_guide(&app, state.inner());
+    refresh(&app, state.inner());
     Ok(())
+}
+
+#[tauri::command]
+pub fn window_help_target(state: tauri::State<'_, SharedState>) -> Option<String> {
+    state.lock().window_help.clone()
+}
+
+#[tauri::command]
+pub fn open_window_help(app: AppHandle, state: tauri::State<'_, SharedState>, target: String) {
+    set_window_help(&app, state.inner(), Some(target));
+}
+
+/// OK on the help card.
+#[tauri::command]
+pub fn close_window_help(app: AppHandle, state: tauri::State<'_, SharedState>) {
+    set_window_help(&app, state.inner(), None);
 }
 
 /// A HUD window reports the area of the explained buttons in its own CSS pixels, or None when it does not show them.

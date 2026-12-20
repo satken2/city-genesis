@@ -1,16 +1,18 @@
 /**
- * First-time guide to the cockpit, icon panel, and display tray
+ * Overlay for the first-time guide to the cockpit, icon panel, and display tray, and for window help
  *
  * Fills the HUD monitor with a dark overlay. Pages without a target appear as a centered card without a cutout;
  * targeted pages open a circular hole around the buttons and place a bubble on the side facing the screen center.
  * The window takes every click, so nothing underneath can be operated during the guide. Pages whose buttons the
- * HUD does not show are skipped.
+ * HUD does not show are skipped. A window's help appears as a centered card when the guide is not running.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
+import { WindowHelp } from "../help/WindowHelp";
+import { closeWindowHelp, useWindowHelpTarget } from "../help/windowHelp";
 import { IPC_EVENT_WORLD_CONFIRM_KEY } from "../../utils/ipc";
 import "../common/InfoDialogWindow.css";
 import "./HudGuide.css";
@@ -100,6 +102,7 @@ export function HudGuide() {
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const indexRef = useRef<number | null>(null);
   const stepRef = useRef<1 | -1>(1);
+  const helpTarget = useWindowHelpTarget();
   indexRef.current = index;
   const page = index === null ? null : PAGES[index];
 
@@ -183,7 +186,21 @@ export function HudGuide() {
     };
   }, []);
 
-  if (index === null || !page) return null;
+  if (index === null || !page) {
+    if (helpTarget === null) return null;
+    return (
+      <div className="hud-guide">
+        <div className="hud-guide-bubble hud-guide-bubble--center hud-guide-bubble--wide">
+          <WindowHelp target={helpTarget} />
+          <div className="hud-guide-actions">
+            <button ref={nextButtonRef} className="info-dialog-button" type="button" onClick={() => void closeWindowHelp().catch(console.error)}>
+              {t("common.ok")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
   const centered = !("window" in page);
   const holeStyle = hole ? { "--hud-guide-x": `${hole.x}px`, "--hud-guide-y": `${hole.y}px`, "--hud-guide-r": `${hole.r}px` } : {};
   return (

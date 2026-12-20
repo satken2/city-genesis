@@ -9,6 +9,7 @@
     "history": "이력",
     "daysSinceEpoch": "1800년 1월 1일부터 {{days}}일 경과",
     "close": "닫기",
+    "help": "도움말",
     "next": "다음",
     "sqm": "{{value}} m²",
     "save": "저장",

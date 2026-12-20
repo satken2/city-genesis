@@ -1,6 +1,6 @@
 /**
- * First-time guide to the cockpit and icon panel (port of `src-tauri/src/hud_guide.rs`).
- * The development map page does not create this window, so it never shows the guide.
+ * Full-screen overlay for the first-time guide and window help (port of `src-tauri/src/hud_guide.rs`).
+ * The development map page does not create this window, so it shows neither.
  */
 import { emit, emitTo } from "./events";
 import * as host from "./host";
@@ -25,13 +25,22 @@ export function isIntroBlocking(): boolean {
   return [...state.openWindows.values()].some((w) => !w.hidden && STARTUP_WINDOW_TYPES.includes(w.windowType));
 }
 
+/** Show the overlay in front while the guide or a window's help is up, and hide it otherwise. */
+function refresh(): void {
+  if (state.hudGuide === "showing" || state.windowHelp !== null) {
+    host.place(LABEL, host.monitor());
+    host.show(LABEL);
+    host.focus(LABEL);
+  } else {
+    host.hide(LABEL);
+  }
+}
+
 export function startHudGuideIfDue(): void {
   if (state.hudGuide !== "waiting" || isIntroBlocking()) return;
   state.hudGuide = "showing";
   emit("hud-guide:active", true);
-  host.place(LABEL, host.monitor());
-  host.show(LABEL);
-  host.focus(LABEL);
+  refresh();
 }
 
 /** Start the first-time HUD guide and any waiting tutorial once startup windows and mayor's office exit complete. */
@@ -44,17 +53,29 @@ export function startPostIntroGuidesIfDue(): void {
   if (tutorialToShow !== null) emit("tutorial:show", tutorialToShow);
 }
 
-export function closeHudGuide(): void {
+function endGuide(): void {
   const wasShowing = state.hudGuide === "showing";
   state.hudGuide = "idle";
-  host.hide(LABEL);
   if (wasShowing) emit("hud-guide:active", false);
+}
+
+export function setWindowHelp(target: string | null): void {
+  state.windowHelp = target;
+  emitTo(LABEL, "window-help:target", target);
+  refresh();
+}
+
+/** Withdraw the guide and the help when the city closes or another one starts loading. */
+export function closeHudGuide(): void {
+  endGuide();
+  setWindowHelp(null);
 }
 
 export function finishHudGuide(): void {
   if (state.hudGuide !== "showing") return;
   saveSettings({ ...loadSettings(), hud_guide_presented: true });
-  closeHudGuide();
+  endGuide();
+  refresh();
 }
 
 /** Convert the caller iframe's CSS pixels to the overlay's. */

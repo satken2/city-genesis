@@ -84,6 +84,8 @@ pub struct AppState {
     /// True while a tutorial waits for startup windows and the mayor's office exit to finish before showing.
     pub tutorial_pending_show: bool,
     pub hud_guide: crate::hud_guide::Phase,
+    /// The window type whose help the overlay of `hud_guide` shows.
+    pub window_help: Option<String>,
     /// Whether parameter setup opened in in-game editing mode. false
     /// (default): initial setup for a new free-mode game; show HUD on
     /// completion. true: reopened from Taskbar during scenario authoring; only close
@@ -182,6 +184,7 @@ impl SharedState {
             pending_notice_window: false,
             tutorial_pending_show: false,
             hud_guide: Default::default(),
+            window_help: None,
             parameter_setup_edit_mode: false,
             notification_queue: VecDeque::new(),
             notification_showing: false,

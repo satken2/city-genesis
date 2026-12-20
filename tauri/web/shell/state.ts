@@ -139,6 +139,7 @@ export const state = {
   pendingNoticeWindow: false,
   tutorialPendingShow: false,
   hudGuide: "idle" as "idle" | "waiting" | "showing",
+  windowHelp: null as string | null,
   parameterSetupEditMode: false,
   notificationQueue: [] as NotificationPayload[],
   notificationShowing: false,
