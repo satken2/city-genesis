@@ -65,8 +65,11 @@ Shader "Custom/RoadLights"
                         output.strength *= smoothstep(0, .62, dot(TransformObjectToWorldDir(float3(0,0,1)), eye));
                     float radius = _Glow.w;
                     float minSize = 2.0 * clip.w / (_ScaledScreenParams.y * abs(UNITY_MATRIX_P._m11));
-                    float size = max(radius, minSize * 3.2);
-                    output.strength *= min(1, radius * 2 / size);
+                    // 航空用の閃光は数km先でも芯が残るよう、画面上の最小径では減光しない。
+                    bool flash = input.glow.z == 4;
+                    float size = flash ? clamp(radius, minSize * 7, minSize * 36) : max(radius, minSize * 3.2);
+                    if (flash) output.strength = 1;
+                    else output.strength *= min(1, radius * 2 / size);
                     float3 view = TransformWorldToView(center);
                     view.xy += input.glow.xy * size;
                     // 灯具の表面に光点を出し、手前の車や建物による遮蔽は深度テストに任せる。
@@ -121,6 +124,8 @@ Shader "Custom/RoadLights"
                     float core = exp2(-64 * dot(p,p));
                     color = _Glow.rgb * (core * 2.9 + halo * .25);
                     distanceToEye = -TransformWorldToView(TransformObjectToWorld(float3(0,0,0))).z;
+                    // 市街の霞より遠くまで光を通し、視程の外では消す。手前の物による遮蔽は通常の深度テストに従う。
+                    if (input.glow.z > 3.5) distanceToEye *= .33;
                 }
                 else
                 {

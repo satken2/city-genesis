@@ -111,15 +111,21 @@ public static class SuspensionBridgeGenerator
             Vector3 along = facing * Vector3.forward;
             tower.transform.rotation = facing;
             tower.transform.localScale = new Vector3(1,heights[k]/12f,1);
+            float summit = tower.transform.position.y + heights[k];
             foreach (var r in tower.GetComponentsInChildren<MeshRenderer>())
             {
+                summit = Mathf.Max(summit, r.bounds.max.y);
                 var mats = r.sharedMaterials;
                 for (int i=0;i<mats.Length;i++) mats[i]=RoadPath.GetOrCreatePartMaterial(mats[i], paint);
                 r.sharedMaterials=mats;
             }
+            // ケーブルの支持点より上にある柱頭も含める。接続部の共用主塔は主塔を描いた側だけが点灯する。
+            var flashes = new List<InstancedPartRenderer.Instance>(2);
             for (int side=-1;side<=1;side+=2)
             {
                 Vector3 top=DeckPoint(distances[k], right, side*lateral);
+                Vector3 lamp = new Vector3(top.x, summit + .2f, top.z);
+                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(lamp)));
                 // The footing spans the terrain under its whole footprint: buried below the lowest corner
                 // (15cm, as the anchorage is) and rising from the highest ground or water surface.
                 float low=float.MaxValue, high=float.MinValue;
@@ -136,6 +142,7 @@ public static class SuspensionBridgeGenerator
                     batch.Box(new Vector3(top.x,(footingTop+top.y)*.5f,top.z),
                         new Vector3(LEG_WIDTH*widthScale,top.y-footingTop,LEG_DEPTH*widthScale), facing);
             }
+            InstancedPartMember.Add(tower, flashes, road: true);
         }
         footings.Finish();
         if (towersOnly)

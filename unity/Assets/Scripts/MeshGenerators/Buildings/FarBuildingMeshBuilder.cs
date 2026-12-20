@@ -195,10 +195,24 @@ public static class FarBuildingMeshBuilder
         }
     }
 
-    /// <summary>The whole building's distant model, fitted to the footprint's bounding rectangle aligned to the front edge.</summary>
+    // 風車の敷地は羽根の回転に必要な空間を含む。遠景も超遠景も塔の原点を動かさず、静止した羽根を実寸で描く。
+    internal static bool AddTurbine(string prefix, int modelId, Quaternion rotation, Vector3 center, BuildingMeshParts parts)
+    {
+        var model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", modelId)
+            ?? BuildingMeshUtils.GetPartBySuffixScan(prefix, "top-prebuilt", modelId);
+        var geometry = GetModelGeometry(model);
+        if (geometry == null) return false;
+        AddTransformed(geometry, Matrix4x4.TRS(center, rotation, Vector3.one), parts);
+        return true;
+    }
+
+    /// <summary>建物全体の遠景。風車以外は、正面の辺に向きを合わせた外接矩形と指定の高さへ合わせる。</summary>
     internal static bool AddWhole(BuildingSummary buildingData, string prefix, float height, BuildingMeshParts parts)
     {
         int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
+        if (PreBuiltBuildingMeshBuilder.IsWindTurbine(buildingData.variant))
+            return AddTurbine(prefix, variantNumber, BuildingRoadAccess.PrebuiltRotation(BuildingMeshUtils.GetFootprint(buildingData)),
+                Vector3.zero, parts);
         GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", variantNumber);
         if (model == null) return false;
         Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);

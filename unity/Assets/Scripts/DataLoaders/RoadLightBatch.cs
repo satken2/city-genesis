@@ -9,11 +9,23 @@ using UnityEngine.Rendering;
 internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
-        RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop }
+        RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
+        ObstructionFlash, WingtipFlash }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
     public RoadLightBatch(Kind kind) => this.kind = kind;
+
+    internal static InstancedPartRenderer.Instance ObstructionFlash(Vector3 position) =>
+        new() { lamp = Kind.ObstructionFlash, local = Matrix4x4.Translate(position) };
+
+    // 主塔の左右と風車群は昼夜とも短い白色閃光を同期させる。消灯中は描画を送らず、交通の一時停止では点滅も止める。
+    private bool Lit => kind switch
+    {
+        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .09f,
+        Kind.WingtipFlash => GraphicsConfig.Vehicles && TrafficClock.Time % 1.15f < .1f,
+        _ => NightLights.Level > 0f,
+    };
 
     // 光点の色と半径(m)。光だまりの色は路面や芝の色が残るように抑える。
     private void SetLight(Material target)
@@ -25,6 +37,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.Floodlight => new Vector4(.93f, .98f, 1.05f, .94f),
             Kind.WorkLight => new Vector4(1.25f, 1.31f, 1.38f, 1.15f),
             Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
+            Kind.ObstructionFlash => new Vector4(4f, 4f, 4f, 1.35f),
+            Kind.WingtipFlash => new Vector4(2.4f, 2.55f, 2.8f, 1.05f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
             Kind.RunwayEdge => new Vector4(1.3f, 1.22f, 1.05f, 1.2f),
@@ -77,7 +91,7 @@ internal sealed class RoadLightBatch : System.IDisposable
 
     public void Draw(Camera camera, List<Matrix4x4> poses)
     {
-        if (poses.Count == 0 || camera == null || NightLights.Level <= 0f || UndergroundView.IsActive || InteriorMode.IsIsolatedStage) return;
+        if (poses.Count == 0 || camera == null || !Lit || UndergroundView.IsActive || InteriorMode.IsIsolatedStage) return;
         if (mesh == null)
         {
             var shader = Resources.Load<Shader>("Shaders/RoadLights");
@@ -104,11 +118,18 @@ internal sealed class RoadLightBatch : System.IDisposable
         var triangles = new List<int>();
         void Glow(Vector3 center)
         {
+            int mode = kind switch
+            {
+                Kind.Headlights => 2,
+                Kind.Crane or Kind.Rooftop => 3,
+                Kind.ObstructionFlash or Kind.WingtipFlash => 4,
+                _ => 1,
+            };
             int i = vertices.Count;
             for (int j = 0; j < 4; j++)
             {
                 vertices.Add(center);
-                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, kind == Kind.Headlights ? 2 : kind is Kind.Crane or Kind.Rooftop ? 3 : 1));
+                uv.Add(new Vector3(j < 2 ? -1 : 1, j == 0 || j == 3 ? -1 : 1, mode));
             }
             triangles.AddRange(new[] { i, i+1, i+2, i, i+2, i+3 });
         }
@@ -132,14 +153,12 @@ internal sealed class RoadLightBatch : System.IDisposable
             }
             else Glow(Vector3.up);
         }
-        else if (kind is Kind.Stadium or Kind.Crane or Kind.Rooftop or Kind.RunwayEdge or Kind.RunwayThreshold
-                 or Kind.RunwayEnd or Kind.RunwayApproach or Kind.ApronCenter or Kind.ApronEdge or Kind.ApronStop)
-            Glow(Vector3.zero);
-        else
+        else if (kind == Kind.Headlights)
         {
             Glow(Vector3.left);
             Glow(Vector3.right);
         }
+        else Glow(Vector3.zero);
         var result = new Mesh { name = kind.ToString() };
         result.SetVertices(vertices);
         result.SetUVs(0, uv);

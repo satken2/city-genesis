@@ -39,6 +39,11 @@ using GeneratedModels;
 /// </summary>
 public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
 {
+    internal const int OffshoreWind = 1071;
+    internal static bool IsWindTurbine(int variant) => variant is 1055 or OffshoreWind;
+    internal static bool IsStandingTurbine(int variant, int status) =>
+        IsWindTurbine(variant) && status is Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED;
+
     /// <summary>Collider extrusion height (m) for prebuilt buildings.</summary>
     public const float COLLIDER_HEIGHT = 5f;
 
@@ -167,8 +172,9 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
         finalMesh.RecalculateBounds();
-        // 面から法線を作り直すと、樹冠の陰影が葉の板ごとに分かれてしまう。
-        if (!materials.Exists(BuildingManager.UsesFoliageShader)) finalMesh.RecalculateNormals();
+        // 葉の板や接写の風車は、面から法線を作り直すとUVの切れ目で曲面の陰影が途切れる。
+        bool closeTurbine = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close && IsWindTurbine(buildingData.variant);
+        if (!closeTurbine && !materials.Exists(BuildingManager.UsesFoliageShader)) finalMesh.RecalculateNormals();
 
         CleanupMeshes(temporaryMeshes);
 

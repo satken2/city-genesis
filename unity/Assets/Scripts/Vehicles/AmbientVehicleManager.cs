@@ -88,6 +88,8 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
     private static readonly float[] HeadingDeltas = { 0, 10, -10, 20, -20, 35, -35, 50, -50, 70, -70, 90, -90, 120, -120, 150, -150, 180 };
 
     private readonly List<Vehicle> vehicles = new List<Vehicle>();
+    private readonly RoadLightBatch strobes = new(RoadLightBatch.Kind.WingtipFlash);
+    private readonly List<Matrix4x4> wingtipLights = new();
     private readonly Dictionary<string, PropRenderModel> models = new Dictionary<string, PropRenderModel>();
     private readonly Dictionary<PropRenderModel, ShipWake.Hull> wakeHulls = new Dictionary<PropRenderModel, ShipWake.Hull>();
     private readonly float[] airTimers = new float[AirSpecs.Length];
@@ -135,6 +137,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         wakeHulls.Clear();
         if (trailMaterial != null) Destroy(trailMaterial);
         if (wakeMaterial != null) Destroy(wakeMaterial);
+        strobes.Dispose();
         if (ipc != null) ipc.OnSessionReset -= Clear;
         if (Instance == this) Instance = null;
     }
@@ -227,6 +230,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         Vector3 offset = Offset;
         var view = Camera.main;
         float tanHalfFov = DrawLodEvaluator.GetTanHalfFov(view);
+        wingtipLights.Clear();
         foreach (var v in vehicles)
         {
             if ((v.position - camera).sqrMagnitude > DrawDistance * DrawDistance) continue;
@@ -248,6 +252,22 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
                 };
                 Graphics.RenderMesh(rp, part.mesh, part.submesh, matrix * part.local);
             }
+            // 空港の発着便も上空の機体も同じ翼端を使う。駐機中は消し、上昇・降下の傾きには機体と一緒に従わせる。
+            if (v.spec.air || (v.flight != null && TrafficClock.Time >= v.flight.parkedUntil))
+            {
+                Vector3 tip = v.spec.model switch
+                {
+                    "ambient_airliner" => new Vector3(18.5f, 5.74f, -6.35f),
+                    "ambient_propeller" => new Vector3(5.5f, 2.4f, 2.08f),
+                    _ => Vector3.zero,
+                };
+                if (tip.x > 0)
+                {
+                    wingtipLights.Add(Matrix4x4.Translate(matrix.MultiplyPoint3x4(tip)));
+                    tip.x = -tip.x;
+                    wingtipLights.Add(Matrix4x4.Translate(matrix.MultiplyPoint3x4(tip)));
+                }
+            }
             if (v.trail != null)
             {
                 if (trailMaterial == null) trailMaterial = CreateMaterial("AmbientTrail", "飛行機雲");
@@ -259,6 +279,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
                 v.wake.Draw(v.position, v.Direction, TrafficClock.Time, offset, wakeMaterial);
             }
         }
+        strobes.Draw(view, wingtipLights);
     }
 
     /// <summary>

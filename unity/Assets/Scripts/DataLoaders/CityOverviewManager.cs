@@ -370,6 +370,8 @@ public class CityOverviewManager : MonoBehaviour
         var vertices = new List<Vector3>();
         var triangles = new List<int>();
         var windows = new List<Vector4>();
+        BuildingMeshParts turbines = null;
+        List<InstancedPartRenderer.Instance> flashes = null;
         var masters = MasterDataStore.Instance;
         foreach (int i in chunk.items)
         {
@@ -382,14 +384,30 @@ public class CityOverviewManager : MonoBehaviour
             var footprint = new Vector2[end - start];
             for (int k = start; k < end; k++) footprint[k - start] = new Vector2(s.polygon[2 * k], s.polygon[2 * k + 1]) * BOX_SHRINK;
             footprint = BuildingMeshUtils.NormalizeFootprint(footprint);
-            float height = BuildingMeshBuilder.GetFarBoxHeight(s.variants[i], s.landmarks[i], s.floors[i], s.statuses[i]) * BOX_SHRINK;
             float x = s.centers[2 * i], z = s.centers[2 * i + 1];
             float baseY = float.IsNaN(s.bases[i]) ? GroundHeight(x, z) : s.bases[i];
             var center = new Vector3(x, baseY, z);
-            int firstTriangle = triangles.Count;
-            BuildingMeshBuilder.AppendExtrudedFootprint(footprint, height, center, vertices, triangles);
-            BuildingWindowLights.AppendOverview(id, master?.bd_type, s.variants[i], s.statuses[i], center, height / Mathf.Max(1, s.floors[i]),
-                vertices, triangles, firstTriangle, windows);
+            if (PreBuiltBuildingMeshBuilder.IsStandingTurbine(s.variants[i], s.statuses[i]))
+            {
+                // 概観一覧には外観番号がないため、標準の外観をセル単位でまとめる。
+                var data = new GeneratedModels.BuildingSummary { variant = s.variants[i], bd_type = master?.bd_type };
+                string prefix = BuildingMeshUtils.GetGlbPrefix1(data);
+                Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
+                turbines ??= new BuildingMeshParts();
+                if (FarBuildingMeshBuilder.AddTurbine(prefix, BuildingMeshUtils.ResolveModelId(prefix, 0f), rotation, center, turbines))
+                {
+                    flashes ??= new();
+                    flashes.Add(BuildingWindowLights.TurbineFlash(data.variant, rotation, center));
+                }
+            }
+            else
+            {
+                float height = BuildingMeshBuilder.GetFarBoxHeight(s.variants[i], s.landmarks[i], s.floors[i], s.statuses[i]) * BOX_SHRINK;
+                int firstTriangle = triangles.Count;
+                BuildingMeshBuilder.AppendExtrudedFootprint(footprint, height, center, vertices, triangles);
+                BuildingWindowLights.AppendOverview(id, master?.bd_type, s.variants[i], s.statuses[i], center, height / Mathf.Max(1, s.floors[i]),
+                    vertices, triangles, firstTriangle, windows);
+            }
             if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
             {
                 yield return RenderWorkScheduler.Continue;
@@ -407,7 +425,20 @@ public class CityOverviewManager : MonoBehaviour
             mesh.RecalculateBounds();
             built.Add((mesh, BuildingManager.GetFarBuildingMaterial()));
         }
-        ReplaceMeshes(chunk, built);
+        GameObject structures = null;
+        Mesh turbineMesh = null;
+        if (turbines != null && turbines.vertices.Count > 0)
+        {
+            structures = new GameObject("CityOverviewTurbines");
+            turbineMesh = turbines.ToMesh();
+            structures.AddComponent<MeshFilter>().sharedMesh = turbineMesh;
+            var renderer = structures.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials = BuildingManager.GetSharedDepthOffsetMaterials(turbines.materials.ToArray());
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            InstancedPartMember.Add(structures, flashes);
+        }
+        ReplaceMeshes(chunk, built, structures);
+        if (turbineMesh != null) chunk.meshes.Add(turbineMesh);
     }
 
     private IEnumerator BuildPathChunk(Chunk chunk, System.Diagnostics.Stopwatch watch)

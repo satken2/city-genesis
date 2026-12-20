@@ -227,6 +227,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         bool ownerClose = member.ownerLod != null && member.ownerLod.drawLod == DrawLod.Close;
         foreach (int i in indices)
         {
+            // 航空障害灯は持ち主が見えている限り、沿道の小物を省く距離を越えても描く。
+            if (member.instances[i].lamp == RoadLightBatch.Kind.ObstructionFlash) continue;
             var render = member.models[i]?.render;
             if (render == null && member.instances[i].lamp == RoadLightBatch.Kind.None) continue;
             float distance = Vector3.Distance(member.centers[i], camera);
@@ -380,7 +382,8 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         float shadowDistance = GraphicsConfig.PropShadows ? PropRenderPolicy.ShadowDistance : 0f;
         foreach (var group in groups.Values)
         {
-            if (NightLights.Level > 0f && group.lamps != null && GeometryUtility.TestPlanesAABB(planes, group.lampBounds))
+            if (group.lamps != null && (NightLights.Level > 0f || group.lamps.ContainsKey(RoadLightBatch.Kind.ObstructionFlash))
+                && GeometryUtility.TestPlanesAABB(planes, group.lampBounds))
             {
                 foreach (var (kind, poses) in group.lamps)
                 {

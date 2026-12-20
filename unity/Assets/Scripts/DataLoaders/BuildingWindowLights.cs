@@ -94,10 +94,24 @@ internal static class BuildingWindowLights
             ? building.floors.Value * BuildingMeshUtils.GetFloorHeight(building)
             : null;
 
+    // ナセル後部の固定灯。洋上機の塔は保守デッキと陸上機の台座の分だけ高く、羽根が止まっていても点滅する。
+    internal static InstancedPartRenderer.Instance TurbineFlash(int variant, Quaternion rotation, Vector3 center)
+    {
+        float lift = variant == PreBuiltBuildingMeshBuilder.OffshoreWind ? 5.471f : 0f;
+        return RoadLightBatch.ObstructionFlash(center + rotation * new Vector3(1.9f, 49.82f + lift, 0f));
+    }
+
     public static void Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
     {
         Mesh mesh = result?.Mesh;
-        if (mesh == null || mesh.vertexCount == 0 || building.status != Constants.STATUS_ACTIVE) return;
+        if (mesh == null || mesh.vertexCount == 0) return;
+        if (PreBuiltBuildingMeshBuilder.IsStandingTurbine(building.variant, building.status) && building.polygonArray is { Length: >= 3 })
+        {
+            Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(BuildingMeshUtils.GetFootprint(building));
+            result.Scatter ??= new();
+            result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
+        }
+        if (building.status != Constants.STATUS_ACTIVE) return;
         int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
