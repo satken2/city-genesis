@@ -224,9 +224,41 @@ public static partial class OpenSpaceLayout
     sealed class Frame
     {
         public Vector2 O, U, V;
+        public double Half;
+        public double FrontMin, FrontMax;
+        // 連なる接道辺の頂点列（ローカル座標、s 昇順）。直線の接道では両端の2点。
+        public Coordinate[] Front;
         public Coordinate Local(Vector2 p) => new Coordinate(Vector2.Dot(p - O, U), Vector2.Dot(p - O, V));
         public Vector2 World(double s, double t) => O + U * (float)s + V * (float)t;
         public Vector2 Dir(double s, double t) => (U * (float)s + V * (float)t).normalized;
+
+        // 接道位置 s における道路境界の奥行き t。直線の接道では常に 0。
+        public double FrontAt(double s)
+        {
+            if (Front == null || Front.Length < 2) return 0;
+            if (s <= Front[0].X) return Front[0].Y;
+            for (int i = 0; i + 1 < Front.Length; i++)
+            {
+                double x0 = Front[i].X, x1 = Front[i + 1].X;
+                if (s <= x1 && x1 > x0 + 1e-9)
+                    return Front[i].Y + (Front[i + 1].Y - Front[i].Y) * ((s - x0) / (x1 - x0));
+            }
+            return Front[Front.Length - 1].Y;
+        }
+
+        // 接道折れ線から道路側 (-V) へ depth だけ広げた車路領域。直線の接道では Rect(-Half, -depth, Half, 0) に一致する。
+        public Geometry RoadBand(double depth)
+        {
+            if (Front == null || Front.Length < 2 || FrontMax - FrontMin < 1e-4)
+                return Rect(-Half, -depth, Half, 0);
+            var ring = new Coordinate[Front.Length * 2 + 1];
+            for (int i = 0; i < Front.Length; i++)
+                ring[i] = new Coordinate(Front[i].X, Front[i].Y - depth);
+            for (int i = 0; i < Front.Length; i++)
+                ring[Front.Length + i] = new Coordinate(Front[Front.Length - 1 - i].X, Front[Front.Length - 1 - i].Y);
+            ring[ring.Length - 1] = ring[0].Copy();
+            return Nts.CreatePolygon(ring).Buffer(0);
+        }
     }
 
     static float Rand(uint seed, int k) => (Hash(seed * 0x9E3779B1u + (uint)k * 0x85EBCA77u) & 0xFFFFFF) / (float)0xFFFFFF;

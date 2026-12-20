@@ -85,7 +85,7 @@ public static partial class OpenSpaceLayout
         Frame f = FacilityFrame(plan, seed);
         Geometry site = LocalSite(plan, f);
         if (site == null || site.Area < 12) return plan;
-        double edge = FacilityEdge(site), halfFront = Vector2.Distance(lot[0], lot[1]) * .5;
+        double edge = FacilityEdge(site), halfFront = f.Half;
         bool fenced = partSizes != null && partSizes.ContainsKey("gate") && 2 * (halfFront - edge) >= FacilityGateWidth;
         Geometry planter = LotEdge(plan, f, site, edge, halfFront, fenced, out Polygon paved, out var driveways);
         if (paved == null || partSizes == null || partSizes.Count == 0) return plan;
@@ -98,11 +98,11 @@ public static partial class OpenSpaceLayout
         foreach (var driveway in driveways)
         {
             Envelope e = driveway.EnvelopeInternal;
-            Geometry mouth = Rect(e.MinX, -LotAisle, e.MaxX, LotStallDepth);
+            Geometry mouth = Rect(e.MinX, f.FrontMin - LotAisle, e.MaxX, f.FrontMax + LotStallDepth);
             if (fenced)
             {
-                Geometry blocked = And(Rect(e.MinX, 0, e.MaxX, paved.EnvelopeInternal.MaxY), walls);
-                mouth = And(site, Rect(e.MinX, 0, e.MaxX, blocked.IsEmpty ? paved.EnvelopeInternal.MaxY : blocked.EnvelopeInternal.MinY));
+                Geometry blocked = And(Rect(e.MinX, f.FrontMin, e.MaxX, paved.EnvelopeInternal.MaxY), walls);
+                mouth = And(site, Rect(e.MinX, f.FrontMin, e.MaxX, blocked.IsEmpty ? paved.EnvelopeInternal.MaxY : blocked.EnvelopeInternal.MinY));
             }
             mouths = mouths == null ? mouth : Union(mouths, mouth);
         }
@@ -211,13 +211,14 @@ public static partial class OpenSpaceLayout
         paved = Largest(site.Buffer(-edge, new BufferParameters { JoinStyle = JoinStyle.Mitre }));
         if (paved == null) return null;
         double lo = -halfFront + edge, hi = halfFront - edge;
-        if (fenced) driveways.Add(Rect(lo, -1, lo + FacilityGateWidth, edge + .01));
+        double frontLo = f.FrontMin - 1, frontHi = f.FrontMax + edge + .01;
+        if (fenced) driveways.Add(Rect(lo, frontLo, lo + FacilityGateWidth, frontHi));
         else if (hi - lo >= 2 * LotDriveway + LotPlanter)
         {
-            driveways.Add(Rect(lo, -1, lo + LotDriveway, edge + .01));
-            driveways.Add(Rect(hi - LotDriveway, -1, hi, edge + .01));
+            driveways.Add(Rect(lo, frontLo, lo + LotDriveway, frontHi));
+            driveways.Add(Rect(hi - LotDriveway, frontLo, hi, frontHi));
         }
-        else if (hi > lo) driveways.Add(Rect(lo, -1, hi, edge + .01));
+        else if (hi > lo) driveways.Add(Rect(lo, frontLo, hi, frontHi));
         Geometry open = paved;
         foreach (var driveway in driveways) open = Union(open, And(site, driveway));
         open = RoundLotCorners(site, open);
@@ -269,10 +270,11 @@ public static partial class OpenSpaceLayout
     static void LotGate(FacilityYard y, Envelope driveway)
     {
         double s = (driveway.MinX + driveway.MaxX) * .5;
-        y.Plan.Gate = y.F.World(s, FacilityFenceInset);
-        y.Add("gate", s, FacilityFenceInset, 0, -1, true);
+        double gateT = y.F.FrontAt(s) + FacilityFenceInset;
+        y.Plan.Gate = y.F.World(s, gateT);
+        y.Add("gate", s, gateT, 0, -1, true);
         if (y.Sizes.TryGetValue("site_guard", out var guard))
-            y.Put("site_guard", driveway.MaxX + .4 + guard.x * .5, y.Edge + .4 + guard.y * .5, 0, -1);
+            y.Put("site_guard", driveway.MaxX + .4 + guard.x * .5, y.F.FrontMax + y.Edge + .4 + guard.y * .5, 0, -1);
     }
 
     /// <summary>

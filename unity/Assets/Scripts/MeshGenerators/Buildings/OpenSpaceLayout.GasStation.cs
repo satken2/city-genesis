@@ -33,7 +33,7 @@ public static partial class OpenSpaceLayout
         Frame f = FacilityFrame(p, seed);
         Geometry site = LocalSite(p, f);
         if (site == null || site.Area < 12) return;
-        double edge = FacilityEdge(site), halfFront = Vector2.Distance(p.Polygon[0], p.Polygon[1]) * .5;
+        double edge = FacilityEdge(site), halfFront = f.Half;
         Geometry planter = LotEdge(p, f, site, edge, halfFront, false, out Polygon lot, out var driveways);
         if (lot == null) return;
         // The forecourt is concrete slabs: joints square to the road-facing edge over the paved ground.

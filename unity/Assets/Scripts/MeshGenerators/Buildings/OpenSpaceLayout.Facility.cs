@@ -406,8 +406,9 @@ public static partial class OpenSpaceLayout
         /// <summary>Emit the roads, the gate, and the yard lights along the cross roads.</summary>
         public void Close()
         {
-            Plan.Gate = F.World(GateS, FacilityFenceInset);
-            Add("gate", GateS, FacilityFenceInset, 0, -1, true);
+            double gateT = F.FrontAt(GateS) + FacilityFenceInset;
+            Plan.Gate = F.World(GateS, gateT);
+            Add("gate", GateS, gateT, 0, -1, true);
             if (!Roads) return;
             Emit(Plan, F, RoadArea(), RoadPart, .012f);
             foreach (double t in crossRoads)
@@ -416,12 +417,69 @@ public static partial class OpenSpaceLayout
         }
     }
 
-    /// <summary>Local coordinates of a site: s along the road-facing edge from its midpoint, t inward, mirrored left/right by the seed.</summary>
+    const float FrontageSameSideCos = 0.70710678f; // cos 45°。コアの _frontage_runs と同じ向き差上限。
+
+    /// <summary>
+    /// 頂点 0→1 と同じ側（向き差 45° 未満）へ連なる接道辺を 1 本の弦にまとめ、
+    /// その中点を原点・弦を s 軸・内側を t 軸とした局所座標系を返す。
+    /// </summary>
     static Frame FacilityFrame(Plan p, uint seed)
     {
-        Vector2 u = (p.Polygon[1] - p.Polygon[0]).normalized;
-        if (u.sqrMagnitude < .5f) u = Vector2.right;
-        return new Frame { O = (p.Polygon[0] + p.Polygon[1]) * .5f, U = Rand(seed, 1) < .5f ? -u : u, V = new Vector2(-u.y, u.x) };
+        var poly = p.Polygon;
+        int n = poly.Length;
+        Vector2 d0 = (poly[1] - poly[0]).normalized;
+        int first = 0, last = 0;
+        if (d0.sqrMagnitude >= .5f && n > 3)
+        {
+            Vector2 EdgeDir(int i)
+            {
+                Vector2 e = poly[(i + 1) % n] - poly[i];
+                return e.sqrMagnitude > 1e-8f ? e.normalized : Vector2.zero;
+            }
+            Vector2 prev = d0;
+            while ((first + n - 1) % n != last)
+            {
+                int idx = (first + n - 1) % n;
+                Vector2 d = EdgeDir(idx);
+                if (d.sqrMagnitude < .5f) { first = idx; continue; }
+                if (Vector2.Dot(d, d0) <= FrontageSameSideCos || Vector2.Dot(d, prev) <= FrontageSameSideCos) break;
+                first = idx; prev = d;
+            }
+            prev = d0;
+            while ((last + 1) % n != first)
+            {
+                int idx = (last + 1) % n;
+                Vector2 d = EdgeDir(idx);
+                if (d.sqrMagnitude < .5f) { last = idx; continue; }
+                if (Vector2.Dot(d, d0) <= FrontageSameSideCos || Vector2.Dot(d, prev) <= FrontageSameSideCos) break;
+                last = idx; prev = d;
+            }
+        }
+        Vector2 start = poly[first], end = poly[(last + 1) % n];
+        Vector2 u = (end - start).normalized;
+        if (u.sqrMagnitude < .5f) u = d0.sqrMagnitude >= .5f ? d0 : Vector2.right;
+        var f = new Frame
+        {
+            O = (start + end) * .5f,
+            U = Rand(seed, 1) < .5f ? -u : u,
+            V = new Vector2(-u.y, u.x),
+            Half = Vector2.Distance(start, end) * .5,
+        };
+        int span = (last - first + n) % n + 1;
+        var chain = new Coordinate[span + 1];
+        double minT = 0, maxT = 0;
+        for (int k = 0; k <= span; k++)
+        {
+            Coordinate c = f.Local(poly[(first + k) % n]);
+            chain[k] = c;
+            if (k == 0) { minT = maxT = c.Y; }
+            else { minT = Math.Min(minT, c.Y); maxT = Math.Max(maxT, c.Y); }
+        }
+        if (chain[0].X > chain[chain.Length - 1].X) Array.Reverse(chain);
+        f.Front = chain;
+        f.FrontMin = minT;
+        f.FrontMax = maxT;
+        return f;
     }
 
     /// <summary>Width of the strip along the site edge that units keep out of (m): wider on larger sites.</summary>
@@ -441,7 +499,7 @@ public static partial class OpenSpaceLayout
         var inner = Largest(site.Buffer(-edge, new BufferParameters { JoinStyle = JoinStyle.Mitre }));
         if (inner == null) return null;
         var env = inner.EnvelopeInternal;
-        double halfFront = Vector2.Distance(p.Polygon[0], p.Polygon[1]) * .5;
+        double halfFront = f.Half;
         var yard = new FacilityYard { Plan = p, F = f, Sizes = sizes, Site = site, Env = env, Edge = edge, Field = inner,
             Roads = roads && env.Width >= 24 && env.Height >= 24 && halfFront * 2 >= FacilityRoad + 2 * edge + 2 };
         if (!double.IsNaN(depth)) yard.Field = And(yard.Field, Rect(env.MinX - 1, env.MinY - 1, env.MaxX + 1, depth));

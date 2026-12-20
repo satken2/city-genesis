@@ -32,7 +32,7 @@ public static partial class OpenSpaceLayout
         if (site == null || site.IsEmpty) return plan;
         var env = site.EnvelopeInternal;
         var yard = new FacilityYard { Plan = plan, F = f, Sizes = sizes, Site = site, Field = site, Env = env, CarsFollowUse = true };
-        double half = Vector2.Distance(polygon[0], polygon[1]) * .5;
+        double half = f.Half;
         double edge = Math.Min(5, Math.Min(env.Width, env.Height) * .065);
         double front = Math.Min(14, env.MaxY * .34);
         const double gap = 1.5;

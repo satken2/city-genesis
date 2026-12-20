@@ -39,7 +39,7 @@ public static partial class OpenSpaceLayout
         // 小規模商店は扉が壁の一部で、独立した玄関を持たない外観でも店先へ通路を通す。
         if (frontage && (facade == null || facade.Length < 3)) facade = footprint;
         var wall = frontage && facade != footprint ? LocalSite(new Plan { Polygon = facade }, f) ?? body : body;
-        double half = Vector2.Distance(lot[0], lot[1]) * .5;
+        double half = f.Half;
         float width = Mathf.Clamp(doorWidth * .6f, frontage ? 2.4f : 1.8f, 4f);
         Geometry walk = Nts.CreatePolygon();
         Geometry drive = Nts.CreatePolygon();
@@ -78,7 +78,7 @@ public static partial class OpenSpaceLayout
             // 道路から直接出入りする枠では道路を車路に含める。
             var yard = new FacilityYard { Plan = plan, F = f, Sizes = sizes, Site = site, CarsFollowUse = true,
                 Field = Minus(site, drive.IsEmpty ? walk : Union(walk, drive)) };
-            yard.Prepare(Union(site, Rect(-half, -LotAisle, half, 0)));
+            yard.Prepare(Union(site, f.RoadBand(LotAisle)));
             yard.Take(walls);
             if (mall) parking = MallParking(yard, seed, half, walls.EnvelopeInternal, f.Local(facade[1]).X > f.Local(facade[0]).X);
             if (!mall || parking.IsEmpty)
@@ -139,7 +139,9 @@ public static partial class OpenSpaceLayout
         var drive = StripAt(0, curb + lane * .5, 2 * side + lane, lane);
         foreach (int sign in new[] { -1, 1 })
         {
-            double reach = (-origin.Y + sign * side * dir.X) / dir.Y;
+            double baseReach = (-origin.Y + sign * side * dir.X) / dir.Y;
+            double frontT = f.FrontAt(origin.X + sign * side * dir.Y + baseReach * dir.X);
+            double reach = (frontT - origin.Y + sign * side * dir.X) / dir.Y;
             double gateX = origin.X + sign * side * dir.Y + reach * dir.X;
             if (reach < curb + lane || Math.Abs(gateX) + lane * .51 > half) return Nts.CreatePolygon();
             drive = Union(drive, StripAt(sign * side, (reach + curb + .4) * .5, lane, reach - curb + .4));
@@ -151,17 +153,19 @@ public static partial class OpenSpaceLayout
     // モールは正面の両端を出入口にして、奥行きに応じた駐車列を歩道の両側に並べる。
     static Geometry MallParking(FacilityYard y, uint seed, double half, Envelope walls, bool gardenRight)
     {
+        double roadBase = Math.Min(0, y.F.FrontMin);
+        double frontBase = Math.Max(0, y.F.FrontMax);
         double d = LotStallDepth, pitch = d + LotAisle, w = LotStallWidth;
         double front = walls.MinY + .35 - 2.4, edge = half - 1.4;
-        if (front < d || edge < LotAisle + 2 * w) return Nts.CreatePolygon();
-        bool inner = front >= pitch;
-        double end = inner ? front : d;
-        if (!y.Free(0, end * .5, 2 * edge, end)) return Nts.CreatePolygon();
+        if (front - frontBase < d || edge < LotAisle + 2 * w) return Nts.CreatePolygon();
+        bool inner = front - frontBase >= pitch;
+        double end = inner ? front : frontBase + d;
+        if (!y.Free(0, (frontBase + end) * .5, 2 * edge, end - frontBase)) return Nts.CreatePolygon();
         // 背面の屋上スロープへ回る車路は、手前の駐車列を割り付ける前に両端の出入口の片方に含める。
         double x = gardenRight ? walls.MaxX : walls.MinX;
         double outside = x + (gardenRight ? LotAisle : -LotAisle);
         double rear = walls.MaxY;
-        bool ramp = Math.Abs(outside) <= half && y.Free((x + outside) * .5, (rear + LotAisle) * .5, LotAisle, rear + LotAisle)
+        bool ramp = Math.Abs(outside) <= half && y.Free((x + outside) * .5, (roadBase + rear + LotAisle) * .5, LotAisle, rear + LotAisle - roadBase)
             && y.Free((walls.MinX + walls.MaxX) * .5, rear + LotAisle * .5, walls.Width, LotAisle);
         double left = ramp && !gardenRight ? outside : -edge;
         double right = ramp && gardenRight ? outside : edge;
@@ -169,26 +173,26 @@ public static partial class OpenSpaceLayout
         double hi = right - (inner || ramp && gardenRight ? LotAisle : 0);
         int slots = Math.Min(MaxAxis, (int)((hi - lo) / w));
         int draw = 500, count = 0;
-        double start = 0;
-        for (double line = end; line >= (inner ? pitch : d) - .001 && count < MaxFacilityProps; line -= pitch)
+        double start = frontBase;
+        for (double line = end; line >= frontBase + (inner ? pitch : d) - .001 && count < MaxFacilityProps; line -= pitch)
         {
             for (int i = 0; i < slots; i++)
             {
                 double s = (lo + hi) * .5 + (i + .5 - slots * .5) * w;
                 if (LotStall(y, seed, s, line - d * .5, 0, 1, .68f, draw += 4)) count++;
             }
-            start = Math.Max(0, line - pitch);
+            start = Math.Max(frontBase, line - pitch);
         }
         if (count == 0) return Nts.CreatePolygon();
         var parking = Rect(left, start, right, front);
-        if (start > 0)
+        if (start > roadBase)
         {
-            parking = Union(parking, Rect(left, 0, left + LotAisle, start));
-            parking = Union(parking, Rect(right - LotAisle, 0, right, start));
+            parking = Union(parking, Rect(left, roadBase, left + LotAisle, start));
+            parking = Union(parking, Rect(right - LotAisle, roadBase, right, start));
         }
         if (ramp)
         {
-            parking = Union(parking, Rect(Math.Min(x, outside), 0, Math.Max(x, outside), rear + LotAisle));
+            parking = Union(parking, Rect(Math.Min(x, outside), roadBase, Math.Max(x, outside), rear + LotAisle));
             parking = Union(parking, Rect(walls.MinX, rear - .35, walls.MaxX, rear + LotAisle));
         }
         return parking;
@@ -202,6 +206,7 @@ public static partial class OpenSpaceLayout
         double w = LotStallWidth, d = LotStallDepth, aisle = LotAisle;
         double left = -half + .25, right = half - .25;
         double rear = walls.MaxY + .1, front = walls.MinY;
+        double roadBase = Math.Min(0, y.F.FrontMin), frontBase = Math.Max(0, y.F.FrontMax);
         int draw = 500;
         bool Stall(double s, double t, double fs, double ft) =>
             LotStall(y, seed, s, t, fs, ft, .75f, draw += 4);
@@ -214,7 +219,7 @@ public static partial class OpenSpaceLayout
             {
                 double edge = side > 0 ? walls.MaxX + .1 : walls.MinX - .1;
                 double lane = edge + side * drive * .5;
-                if (Math.Abs(lane) + drive * .5 > half || !Free(lane - drive * .5, 0, lane + drive * .5, rear + aisle)) continue;
+                if (Math.Abs(lane) + drive * .5 > half || !Free(lane - drive * .5, roadBase, lane + drive * .5, rear + aisle)) continue;
                 int count = 0;
                 double end = edge;
                 while (count < MaxAxis)
@@ -226,7 +231,7 @@ public static partial class OpenSpaceLayout
                     end = next;
                 }
                 if (count > 0)
-                    return Union(Rect(lane - drive * .5, 0, lane + drive * .5, rear + aisle),
+                    return Union(Rect(lane - drive * .5, roadBase, lane + drive * .5, rear + aisle),
                         Rect(Math.Min(edge, end), rear, Math.Max(edge, end), rear + aisle + d));
             }
         }
@@ -237,19 +242,19 @@ public static partial class OpenSpaceLayout
             double outer = edge + side * (aisle + d);
             if (Math.Abs(outer) > half || Math.Abs(edge) > half) continue;
             int count = 0;
-            while (count < MaxAxis && Stall(outer - side * d * .5, (count + .5) * w, side, 0)) count++;
-            if (count > 0) return Rect(Math.Min(edge, outer), 0, Math.Max(edge, outer), count * w);
+            while (count < MaxAxis && Stall(outer - side * d * .5, frontBase + (count + .5) * w, side, 0)) count++;
+            if (count > 0) return Rect(Math.Min(edge, outer), roadBase, Math.Max(edge, outer), frontBase + count * w);
         }
 
         // モールの前面には売場の通路が必要なので、専用の割り付けが入らなかった隙間には駐車させない。
         if (mall) return Nts.CreatePolygon();
         // 前庭が浅ければ道路から直接出入りする。奥行きがあれば道路沿いに植え込みを残し、車路を一端で道路に接続する。
-        bool inner = front >= d + aisle + 1.2 && right - left >= drive + w;
-        double start = inner ? front - d - aisle - .6 : 0;
-        if (inner && !Free(left, 0, right, start + aisle))
+        bool inner = front - frontBase >= d + aisle + 1.2 && right - left >= drive + w;
+        double start = inner ? front - d - aisle - .6 : frontBase;
+        if (inner && !Free(left, roadBase, right, start + aisle))
         {
             inner = false;
-            start = 0;
+            start = frontBase;
         }
         double baseT = inner ? start + aisle : 0;
         Geometry paved = Nts.CreatePolygon();
@@ -262,13 +267,16 @@ public static partial class OpenSpaceLayout
         {
             double s = x0 + (i + .5) * w;
             if (dropOff && i >= slots / 2) s = right - (slots - i - .5) * w;
-            if (!Stall(s, baseT + d * .5, 0, 1)) continue;
+            // 道路から直接出入りするとき、カーブ接道では各枠の位置の道路境界から奥へ置く。
+            double slotT = inner ? baseT
+                : Math.Max(y.F.FrontAt(s), Math.Max(y.F.FrontAt(s - w * .5), y.F.FrontAt(s + w * .5)));
+            if (!Stall(s, slotT + d * .5, 0, 1)) continue;
             lo = Math.Min(lo, s - w * .5);
             hi = Math.Max(hi, s + w * .5);
-            if (!inner) paved = Union(paved, Rect(s - w * .5, 0, s + w * .5, d));
+            if (!inner) paved = Union(paved, Rect(s - w * .5, roadBase, s + w * .5, slotT + d));
         }
         if (!inner || hi <= lo) return paved;
-        return Union(Rect(left, 0, left + drive, baseT), Rect(left, start, Math.Max(hi, left + drive), baseT + d));
+        return Union(Rect(left, roadBase, left + drive, baseT), Rect(left, start, Math.Max(hi, left + drive), baseT + d));
     }
 
     static void PlantEntranceLot(Plan plan, Frame f, IReadOnlyDictionary<string, Vector2> sizes, Geometry green, uint seed)
