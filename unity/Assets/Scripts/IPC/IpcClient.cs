@@ -96,6 +96,7 @@ public class IpcClient : MonoBehaviour
     public event Action<float?> OnEditGradingPreviewHeight;
     public event Action OnEditSuburbFinish;
     public event Action<string> OnEditSuburbSetTool;
+    public event Action<GeneratedModels.SuburbPreviewPayload> OnEditSuburbPreview;
     public event Action OnEditTransitFinish;
     // Prop placement. change_settings passes (rotation?, scale?, density?, seed?) as a dictionary.
     public event Action<Dictionary<string, object>> OnEditPropChangeSettings;
@@ -578,6 +579,21 @@ public class IpcClient : MonoBehaviour
                         string tool = (string)GetParamToken(payload, "tool") ?? "polygon";
                         Debug.Log($"IpcClient: edit_suburb:set_tool -> {tool}");
                         OnEditSuburbSetTool?.Invoke(tool);
+                    }
+                    break;
+
+                case "edit_suburb:preview":
+                    {
+                        float roadWidth = GetParamFloat(payload, "road_width");
+                        var streetsTok = GetParamToken(payload, "streets");
+                        var housesTok = GetParamToken(payload, "houses");
+                        var preview = new GeneratedModels.SuburbPreviewPayload
+                        {
+                            road_width = roadWidth > 0.5f ? roadWidth : 6f,
+                            streets = streetsTok != null ? streetsTok.ToObject<float[][][]>() : null,
+                            houses = housesTok != null ? housesTok.ToObject<GeneratedModels.SuburbPreviewHouse[]>() : null,
+                        };
+                        OnEditSuburbPreview?.Invoke(preview);
                     }
                     break;
 

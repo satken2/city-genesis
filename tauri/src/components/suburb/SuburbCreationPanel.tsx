@@ -24,10 +24,12 @@ import {
   IPC_EVENT_EDIT_SUBURB_UPDATE_SHAPE,
   sendChangeState,
   sendEditSuburbFinish,
+  sendEditSuburbPreview,
   sendEditSuburbSetTool,
 } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { showNotification } from "../../utils/notification";
+import "../common/SettingsForm.css";
 import "./SuburbCreationPanel.css";
 
 const PREVIEW_DEBOUNCE_MS = 350;
@@ -42,6 +44,9 @@ type SuburbShape = {
 type SuburbPreview = {
   valid: boolean;
   area_m2: number;
+  road_width?: number;
+  streets?: number[][][];
+  houses?: { polygon: number[][]; floors?: number }[];
   street_count: number;
   house_count: number;
   target_population: number;
@@ -174,11 +179,32 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
 
   const canCreate = requestBody !== null && preview !== null && preview.valid && !isCreating;
 
+  useEffect(() => {
+    if (preview && preview.valid) {
+      sendEditSuburbPreview({
+        road_width: preview.road_width,
+        streets: preview.streets ?? [],
+        houses: preview.houses ?? [],
+      }).catch((err) => {
+        console.error("[SuburbCreationPanel] Failed to send 3D preview:", err);
+      });
+    } else if (!isPreviewLoading) {
+      sendEditSuburbPreview(null).catch(() => {});
+    }
+  }, [preview, isPreviewLoading]);
+
+  useEffect(() => {
+    return () => {
+      sendEditSuburbPreview(null).catch(() => {});
+    };
+  }, []);
+
   const handleReset = useCallback(() => {
     setShape(EMPTY_SHAPE);
     setPreviewState(null);
     setCreateError(null);
     setTool("polygon");
+    sendEditSuburbPreview(null).catch(() => {});
     sendChangeState("STATE_EDIT_SUBURB", undefined, "suburb_edit").catch(console.error);
   }, []);
 
@@ -291,31 +317,37 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
           </div>
           <div className="suburb-create__field">
             <label htmlFor="suburb-create-profile">{t("suburb.profile")}</label>
-            <select
-              id="suburb-create-profile"
-              value={profile}
-              onChange={(e) => setProfile(e.currentTarget.value)}
-            >
-              {SUBURB_PROFILES.map((p) => (
-                <option key={p} value={p}>
-                  {t(`suburb.profiles.${p}`)}
-                </option>
-              ))}
-            </select>
+            <div className="settings-select-wrap suburb-create__select-wrap">
+              <select
+                id="suburb-create-profile"
+                className="settings-select suburb-create__select"
+                value={profile}
+                onChange={(e) => setProfile(e.currentTarget.value)}
+              >
+                {SUBURB_PROFILES.map((p) => (
+                  <option key={p} value={p}>
+                    {t(`suburb.profiles.${p}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="suburb-create__field">
             <label htmlFor="suburb-create-pattern">{t("suburb.create.pattern")}</label>
-            <select
-              id="suburb-create-pattern"
-              value={streetPattern}
-              onChange={(e) => setStreetPattern(e.currentTarget.value as (typeof STREET_PATTERNS)[number])}
-            >
-              {STREET_PATTERNS.map((pat) => (
-                <option key={pat} value={pat}>
-                  {t(`suburb.patterns.${pat}`)}
-                </option>
-              ))}
-            </select>
+            <div className="settings-select-wrap suburb-create__select-wrap">
+              <select
+                id="suburb-create-pattern"
+                className="settings-select suburb-create__select"
+                value={streetPattern}
+                onChange={(e) => setStreetPattern(e.currentTarget.value as (typeof STREET_PATTERNS)[number])}
+              >
+                {STREET_PATTERNS.map((pat) => (
+                  <option key={pat} value={pat}>
+                    {t(`suburb.patterns.${pat}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="suburb-create__field">
             <label htmlFor="suburb-create-pop">{t("suburb.fieldTargetPopulation")}</label>
@@ -332,14 +364,17 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
           </div>
           <div className="suburb-create__field">
             <label htmlFor="suburb-create-status">{t("suburb.fieldStatus")}</label>
-            <select
-              id="suburb-create-status"
-              value={initialStatus}
-              onChange={(e) => setInitialStatus(Number(e.currentTarget.value))}
-            >
-              <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
-              <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
-            </select>
+            <div className="settings-select-wrap suburb-create__select-wrap">
+              <select
+                id="suburb-create-status"
+                className="settings-select suburb-create__select"
+                value={initialStatus}
+                onChange={(e) => setInitialStatus(Number(e.currentTarget.value))}
+              >
+                <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
+                <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
+              </select>
+            </div>
           </div>
           <div className="suburb-create__field">
             <label htmlFor="suburb-create-seed">{t("suburb.create.seed")}</label>

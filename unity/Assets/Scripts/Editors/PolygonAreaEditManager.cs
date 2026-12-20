@@ -180,6 +180,12 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
         isDragging = false;
         dragVertexIndex = -1;
         hasHover = false;
+        OnResetEditState();
+    }
+
+    /// <summary>Hook for derived classes to clear domain-specific state whenever edit mode starts, resets, or finishes.</summary>
+    protected virtual void OnResetEditState()
+    {
     }
 
     // =====================================================================

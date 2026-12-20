@@ -35,6 +35,7 @@ import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { showNotification } from "../../utils/notification";
 import { EditableLabel } from "../common/EditableLabel";
+import "../common/SettingsForm.css";
 import "./SuburbDetailPanel.css";
 
 const SUBURB_NAME_MAX_LENGTH = 48;
@@ -362,6 +363,7 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
             type="button"
             className="suburb-detail__btn suburb-detail__btn--primary"
             disabled={!detail.can_annex || !canEdit || busy}
+            data-guide="suburb.annex"
             data-enter-confirm={detail.can_annex && canEdit && !busy ? "" : undefined}
             onClick={() => void handleAnnex()}
           >
@@ -421,30 +423,36 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
           <h3 className="suburb-detail__heading">{t("suburb.sectionScenario")}</h3>
           <div className="suburb-detail__field">
             <label htmlFor="suburb-edit-status">{t("suburb.fieldStatus")}</label>
-            <select
-              id="suburb-edit-status"
-              disabled={!canEdit || busy}
-              value={editStatus}
-              onChange={(e) => setEditStatus(Number(e.currentTarget.value))}
-            >
-              <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
-              <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
-            </select>
+            <div className="settings-select-wrap suburb-detail__select-wrap">
+              <select
+                id="suburb-edit-status"
+                className="settings-select suburb-detail__select"
+                disabled={!canEdit || busy}
+                value={editStatus}
+                onChange={(e) => setEditStatus(Number(e.currentTarget.value))}
+              >
+                <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
+                <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
+              </select>
+            </div>
           </div>
           <div className="suburb-detail__field">
             <label htmlFor="suburb-edit-profile">{t("suburb.profile")}</label>
-            <select
-              id="suburb-edit-profile"
-              disabled={!canEdit || busy}
-              value={editProfile}
-              onChange={(e) => setEditProfile(e.currentTarget.value)}
-            >
-              {SUBURB_PROFILES.map((p) => (
-                <option key={p} value={p}>
-                  {t(`suburb.profiles.${p}`)}
-                </option>
-              ))}
-            </select>
+            <div className="settings-select-wrap suburb-detail__select-wrap">
+              <select
+                id="suburb-edit-profile"
+                className="settings-select suburb-detail__select"
+                disabled={!canEdit || busy}
+                value={editProfile}
+                onChange={(e) => setEditProfile(e.currentTarget.value)}
+              >
+                {SUBURB_PROFILES.map((p) => (
+                  <option key={p} value={p}>
+                    {t(`suburb.profiles.${p}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
           <div className="suburb-detail__field">
             <label htmlFor="suburb-edit-pop">{t("suburb.fieldTargetPopulation")}</label>

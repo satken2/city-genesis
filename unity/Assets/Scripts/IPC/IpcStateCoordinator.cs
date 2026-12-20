@@ -47,6 +47,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditGradingPreviewHeight += HandleEditGradingPreviewHeight;
             IpcClient.Instance.OnEditSuburbFinish += HandleEditSuburbFinish;
             IpcClient.Instance.OnEditSuburbSetTool += HandleEditSuburbSetTool;
+            IpcClient.Instance.OnEditSuburbPreview += HandleEditSuburbPreview;
             IpcClient.Instance.OnEpochPrepare += HandleEpochPrepare;
         }
     }
@@ -78,6 +79,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditGradingPreviewHeight -= HandleEditGradingPreviewHeight;
             IpcClient.Instance.OnEditSuburbFinish -= HandleEditSuburbFinish;
             IpcClient.Instance.OnEditSuburbSetTool -= HandleEditSuburbSetTool;
+            IpcClient.Instance.OnEditSuburbPreview -= HandleEditSuburbPreview;
             IpcClient.Instance.OnEpochPrepare -= HandleEpochPrepare;
         }
     }
@@ -992,6 +994,15 @@ public class IpcStateCoordinator : MonoBehaviour
         if (suburbEditManager != null && suburbEditManager.IsEditMode)
         {
             suburbEditManager.SetTool(tool);
+        }
+    }
+
+    private void HandleEditSuburbPreview(GeneratedModels.SuburbPreviewPayload preview)
+    {
+        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        if (suburbEditManager != null && suburbEditManager.IsEditMode)
+        {
+            suburbEditManager.SetPreview(preview);
         }
     }
 

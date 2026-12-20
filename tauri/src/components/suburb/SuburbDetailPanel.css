@@ -198,15 +198,34 @@
   color: var(--ui-text-label);
 }
 
-.suburb-detail__field select,
 .suburb-detail__field input {
-  width: 180px;
-  padding: 4px 8px;
+  width: 184px;
+  padding: 6px 8px;
+  font-family: inherit;
   font-size: 1rem;
-  background: var(--ui-field-bg);
-  border: 1px solid var(--ui-field-edge);
-  color: var(--ui-text);
-  border-radius: var(--ui-radius);
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background-color: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.suburb-detail__field input:focus {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+
+.suburb-detail__select-wrap {
+  width: 184px;
+}
+
+.suburb-detail__select {
+  min-width: 0;
+  width: 100%;
+  padding-block: 6px;
+  padding-inline: 10px 30px;
 }
 
 .suburb-detail__actions {

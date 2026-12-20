@@ -71,4 +71,19 @@ namespace GeneratedModels
         public string color1;
         public string color2;
     }
+
+    [Serializable]
+    public class SuburbPreviewHouse
+    {
+        public float[][] polygon;
+        public int floors = 1;
+    }
+
+    [Serializable]
+    public class SuburbPreviewPayload
+    {
+        public float road_width = 6f;
+        public float[][][] streets;
+        public SuburbPreviewHouse[] houses;
+    }
 }

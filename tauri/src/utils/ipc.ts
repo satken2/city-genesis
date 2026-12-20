@@ -886,6 +886,26 @@ export async function sendEditSuburbSetTool(tool: "polygon" | "entrances"): Prom
   });
 }
 
+export type SuburbPreviewPayload = {
+  road_width?: number;
+  streets: number[][][];
+  houses: { polygon: number[][]; floors?: number }[];
+};
+
+/**
+ * `edit_suburb:preview`
+ * Send generated street polylines and house footprints from POST /api/v1/suburbs/preview to Unity
+ * so SuburbBlockEditManager renders a 3D preview on the terrain. Passing null hides the preview.
+ */
+export async function sendEditSuburbPreview(preview: SuburbPreviewPayload | null): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "suburb_edit",
+    entity: null,
+    action: "edit_suburb:preview",
+    params: preview ?? { road_width: 6, streets: [], houses: [] },
+  });
+}
+
 /**
  * `edit_prop:change_settings`
  * Change numeric settings outside dropdowns (rotation, scale, height, density, edge_fade_width, seed) during prop placement. Unity
