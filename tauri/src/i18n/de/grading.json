@@ -27,7 +27,6 @@
       "invalid_polygon": "Die Form des Bereichs ist ungültig. Zeichnen Sie ihn so, dass sich keine Kanten kreuzen.",
       "outside_city": "Der Bereich ragt über die Stadtgrenze hinaus.",
       "too_large": "Der Bereich ist zu groß (Obergrenze {{limit}} km²).",
-      "on_water": "Für einen Bereich, der nur über dem Meer liegt, sind keine Erdarbeiten möglich. Zeichnen Sie ihn so, dass er an Land reicht.",
       "no_land_overlap": "Zeichnen Sie den Bereich so, dass er das Land überlappt (sonst bleibt zwischen Ufer und Bereich ein Streifen Meer).",
       "overlaps_parcel": "Der Bereich überschneidet sich mit einem bestehenden Grundstück.",
       "overlaps_path": "Der Bereich überschneidet sich mit einer Trasse wie einer Straße oder einem Gleis.",

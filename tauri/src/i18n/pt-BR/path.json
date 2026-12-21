@@ -164,7 +164,7 @@
     "validationGrade": "Via férrea {{track}}: entre {{start}} e {{end}} m a partir do início, a inclinação excede o máximo da norma.",
     "validationPathCollision": "As áreas ocupadas por vias ou vias férreas estão em conflito. Verifique as áreas de ocupação em vermelho.",
     "validationRiverCollision": "A via cruza um rio no nível do solo. Ajuste a altura ou o traçado.",
-    "validationGradingSite": "Nenhuma via pode passar por uma área de terraplenagem, nem elevada nem subterrânea. Desvie da área até o fim da obra.",
+    "validationPendingLand": "Parte da via passa fora da terra firme, então ela será colocada como “Início da obra suspenso”. Inicie a obra quando o aterro terminar.",
     "validationSlum": "Nenhuma via pode passar por uma favela, nem elevada nem subterrânea. Contorne a favela.",
     "railJunction": {
       "main_unfinished": "Não é possível criar desvios ou junções em vias férreas inacabadas ou em reconstrução.",

@@ -164,7 +164,7 @@
     "validationGrade": "Spoor {{track}}: de helling overschrijdt het maximum van {{start}} tot {{end}} m vanaf het begin.",
     "validationPathCollision": "De ruimte van wegen of sporen overlapt. Controleer de rode ruimtes.",
     "validationRiverCollision": "Het tracé kruist een rivier op maaiveldniveau. Pas de hoogte of route aan.",
-    "validationGradingSite": "Een tracé kan niet door een gebied met grondwerk lopen, ook niet verhoogd of ondergronds. Blijf uit de buurt tot het werk klaar is.",
+    "validationPendingLand": "Een deel van het tracé ligt buiten het land, dus het wordt geplaatst als ‘Bouwstart uitgesteld’. Start de bouw zodra de landaanwinning klaar is.",
     "validationSlum": "Een tracé kan niet door een sloppenwijk lopen, ook niet verhoogd of ondergronds. Leid het om de sloppenwijk heen.",
     "railJunction": {
       "main_unfinished": "Je kunt niet aftakken van of invoegen op een spoor dat nog niet af is of wordt omgebouwd.",

@@ -27,7 +27,6 @@
       "invalid_polygon": "Bentuk area tidak valid. Gambar tanpa sisi yang saling bersilangan.",
       "outside_city": "Area melewati batas kota.",
       "too_large": "Area terlalu luas (batas {{limit}} km²).",
-      "on_water": "Area yang seluruhnya di atas laut tidak dapat dikerjakan. Gambar area hingga mengenai daratan.",
       "no_land_overlap": "Gambar area hingga menumpang pada daratan (jika tidak, akan tersisa laut di antara pantai dan area).",
       "overlaps_parcel": "Bertumpang tindih dengan kavling yang ada.",
       "overlaps_path": "Bertumpang tindih dengan jalur seperti jalan atau rel.",

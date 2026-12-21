@@ -312,9 +312,9 @@ export function PathBuildSections({
  */}
       {pc.selectedVariant !== null && (
         <div className="pc-action-bar">
-          {pc.nodes.length >= 2 && (!pc.canConfirm || !pc.alignmentOk) && (
+          {pc.nodes.length >= 2 && (!pc.canConfirm || !pc.alignmentOk || pc.pendingPlacement) && (
             <div className="pc-validation-message" role="status">
-              {(pc.canConfirm ? [t("path_construction.shapeError")] : pc.confirmMessages)
+              {(pc.canConfirm && !pc.pendingPlacement ? [t("path_construction.shapeError")] : pc.confirmMessages)
                 .map((message, index) => <p key={index}>{message}</p>)}
               {pc.canRetryValidation && (
                 <button className="pc-btn" type="button" onClick={pc.retryValidation}>

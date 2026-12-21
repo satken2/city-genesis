@@ -164,7 +164,7 @@
     "validationGrade": "Spor {{track}}: Stigningen overskrider maksimum fra {{start}} til {{end}} m fra starten.",
     "validationPathCollision": "Vejenes eller sporenes pladsbehov overlapper. Se de røde markeringer.",
     "validationRiverCollision": "Tracéet krydser en å i terrænniveau. Juster højden eller linjeføringen.",
-    "validationGradingSite": "Et tracé kan ikke føres gennem et område med jordarbejde – heller ikke hævet eller under jorden. Hold dig fra området, til arbejdet er færdigt.",
+    "validationPendingLand": "En del af tracéet går uden for land, så det placeres som „Byggestart afventer“. Påbegynd byggeriet, når opfyldningen er færdig.",
     "validationSlum": "Et tracé kan ikke føres gennem et slumkvarter – heller ikke hævet eller under jorden. Før det uden om slumkvarteret.",
     "railJunction": {
       "main_unfinished": "Der kan ikke laves afgrening fra eller sammenløb med et spor, der er ufærdigt eller under ombygning.",

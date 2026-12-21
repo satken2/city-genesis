@@ -164,7 +164,7 @@
     "validationGrade": "Via {{track}}: entre {{start}} e {{end}} m a partir do início, a inclinação excede o máximo deste tipo.",
     "validationPathCollision": "As áreas ocupadas por estradas ou vias férreas sobrepõem-se. Verifique as áreas ocupadas a vermelho.",
     "validationRiverCollision": "O traçado atravessa um rio à superfície. Ajuste a altura ou o trajeto.",
-    "validationGradingSite": "Nenhum traçado pode atravessar uma zona de terraplenagem, nem em viaduto nem em subterrâneo. Evite essa zona até a obra terminar.",
+    "validationPendingLand": "Parte do traçado passa fora de terra firme, por isso será colocado como «Início da obra pendente». Inicie a obra quando o aterro estiver concluído.",
     "validationSlum": "Nenhum traçado pode atravessar um bairro de lata, nem em viaduto nem em subterrâneo. Contorne o bairro de lata.",
     "railJunction": {
       "main_unfinished": "Não é possível criar desvios nem junções numa via férrea inacabada ou em reconstrução.",

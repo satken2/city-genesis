@@ -1,4 +1,6 @@
 import { requireApiSuccess } from "../../utils/api";
+import { showNotice } from "../../utils/confirmDialog";
+import { describeError } from "../../utils/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
@@ -102,6 +104,7 @@ export function PathOperationPanel({
       onActionPerformed();
     } catch (err) {
       console.error("Toggle status failed:", err);
+      await showNotice({ message: describeError(err) });
     } finally {
       setLoading(false);
     }

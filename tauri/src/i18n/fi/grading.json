@@ -27,7 +27,6 @@
       "invalid_polygon": "Alueen muoto on virheellinen. Piirrä se niin, etteivät reunat risteä.",
       "outside_city": "Alue ulottuu kaupungin ulkopuolelle.",
       "too_large": "Alue on liian suuri (raja {{limit}} km²).",
-      "on_water": "Kokonaan meren päällä olevalle alueelle ei voi tehdä maanrakennusta. Piirrä alue niin, että se ulottuu maalle.",
       "no_land_overlap": "Piirrä alue niin, että se menee maan päälle (muuten rannan ja alueen väliin jää kaistale merta).",
       "overlaps_parcel": "Alue menee olemassa olevan tontin päälle.",
       "overlaps_path": "Alue menee tien, raiteen tai muun väylän päälle.",

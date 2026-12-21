@@ -164,7 +164,7 @@
     "validationGrade": "선로 {{track}}: 시작점에서 {{start}}~{{end}}m 구간의 경사가 최대값을 초과합니다.",
     "validationPathCollision": "도로 또는 선로의 점유 범위가 겹칩니다. 빨간 점유 범위를 확인하세요.",
     "validationRiverCollision": "지표에서 강을 가로지릅니다. 높이나 경로를 조정하세요.",
-    "validationGradingSite": "부지 조성 공사 범위에는 고가나 지하를 포함해 경로를 통과시킬 수 없습니다. 공사가 끝날 때까지 범위를 피하세요.",
+    "validationPendingLand": "경로의 일부가 육지 밖을 지나므로 착공 대기 상태로 배치합니다. 매립이 끝난 뒤 착공해 주세요.",
     "validationSlum": "판자촌에는 고가나 지하를 포함해 경로를 낼 수 없습니다. 판자촌을 피해서 내 주세요.",
     "railJunction": {
       "main_unfinished": "미완성이거나 재건설 중인 선로에서는 분기·합류할 수 없습니다.",

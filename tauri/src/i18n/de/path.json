@@ -164,7 +164,7 @@
     "validationGrade": "Gleis {{track}}: Zwischen {{start}} und {{end}} m ab dem Anfang überschreitet die Steigung den Höchstwert der Norm.",
     "validationPathCollision": "Die Belegungsbereiche von Straßen oder Gleisen überschneiden sich. Prüfen Sie die roten Belegungsbereiche.",
     "validationRiverCollision": "Die Trasse quert einen Fluss ebenerdig. Passen Sie die Höhe oder den Verlauf an.",
-    "validationGradingSite": "Durch einen Bereich mit Erdarbeiten können keine Trassen geführt werden, auch nicht aufgeständert oder unterirdisch. Meiden Sie den Bereich, bis die Arbeiten abgeschlossen sind.",
+    "validationPendingLand": "Ein Teil der Trasse verläuft außerhalb des Landes, daher wird sie mit „Baubeginn zurückgestellt“ platziert. Ordnen Sie den Baubeginn an, sobald die Landgewinnung abgeschlossen ist.",
     "validationSlum": "Durch ein Elendsviertel können keine Trassen geführt werden, auch nicht aufgeständert oder unterirdisch. Führen Sie die Trasse um das Elendsviertel herum.",
     "railJunction": {
       "main_unfinished": "An unfertigen oder im Umbau befindlichen Gleisen kann nicht abgezweigt oder eingemündet werden.",

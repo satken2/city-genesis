@@ -164,7 +164,7 @@
     "validationGrade": "Voie {{track}} : pente supérieure au maximum entre {{start}} et {{end}} m depuis le départ.",
     "validationPathCollision": "Les volumes occupés des routes ou voies se chevauchent. Vérifiez les volumes rouges.",
     "validationRiverCollision": "Le tracé traverse une rivière au niveau du sol. Ajustez la hauteur ou le tracé.",
-    "validationGradingSite": "Un tracé ne peut pas traverser un chantier de terrassement, même en viaduc ou en souterrain. Contournez la zone jusqu'à la fin des travaux.",
+    "validationPendingLand": "Une partie de la voie passe hors de la terre ferme : elle sera placée en « Démarrage en attente ». Lancez le chantier une fois le remblaiement terminé.",
     "validationSlum": "Une voie ne peut pas traverser un bidonville, même surélevée ou souterraine. Faites-la passer autour.",
     "railJunction": {
       "main_unfinished": "Impossible de bifurquer depuis une voie inachevée ou en reconstruction, ni de la rejoindre.",

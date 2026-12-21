@@ -27,7 +27,6 @@
       "invalid_polygon": "Alanın şekli geçersiz. Kenarları kesişmeyecek şekilde çizin.",
       "outside_city": "Alan şehrin dışına taşıyor.",
       "too_large": "Alan çok büyük (sınır: {{limit}} km²).",
-      "on_water": "Tamamen deniz üzerindeki bir alanda toprak işleri yapılamaz. Karaya değecek şekilde çizin.",
       "no_land_overlap": "Alanı karayla çakışacak şekilde çizin (aksi hâlde kıyı ile alan arasında deniz kalır).",
       "overlaps_parcel": "Mevcut bir parselle çakışıyor.",
       "overlaps_path": "Yol, hat gibi bir güzergâhla çakışıyor.",

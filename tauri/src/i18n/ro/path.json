@@ -164,7 +164,7 @@
     "validationGrade": "Calea ferată {{track}}: panta depășește maximul admis între {{start}} și {{end}} m de la început.",
     "validationPathCollision": "Zonele ocupate de drumuri sau căi ferate se suprapun. Verifică zonele roșii.",
     "validationRiverCollision": "Traseul traversează un râu la nivelul solului. Ajustează înălțimea sau traseul.",
-    "validationGradingSite": "Un traseu nu poate trece printr-un șantier de terasamente, nici suspendat, nici subteran. Ocolește zona până la terminarea lucrărilor.",
+    "validationPendingLand": "O parte a traseului trece în afara uscatului, așa că va fi plasat cu starea „Începerea lucrărilor amânată”. Începe lucrările după ce umplerea este gata.",
     "validationSlum": "Un traseu nu poate trece printr-o mahala, nici suspendat, nici subteran. Ocolește mahalaua.",
     "railJunction": {
       "main_unfinished": "Nu se poate face o ramificație sau o joncțiune cu o cale ferată nefinalizată sau în reconstrucție.",

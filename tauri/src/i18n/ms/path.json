@@ -164,7 +164,7 @@
     "validationGrade": "Landasan {{track}}: kecerunan melebihi had maksimum piawaian pada {{start}}-{{end}}m dari titik mula.",
     "validationPathCollision": "Ruang yang diduduki jalan atau landasan bertindih. Semak ruang berwarna merah.",
     "validationRiverCollision": "Jajaran merentasi sungai pada aras tanah. Laraskan ketinggian atau jajarannya.",
-    "validationGradingSite": "Jajaran tidak boleh melalui tapak kerja tanah, termasuk secara bertingkat atau bawah tanah. Elakkan kawasan itu sehingga kerja selesai.",
+    "validationPendingLand": "Sebahagian jajaran berada di luar daratan, jadi ia akan diletakkan sebagai “Pembinaan ditangguhkan”. Mula pembinaan selepas tebus guna tanah selesai.",
     "validationSlum": "Jajaran tidak boleh melalui kawasan setinggan, termasuk secara bertingkat atau bawah tanah. Bina jajaran mengelilingi setinggan.",
     "railJunction": {
       "main_unfinished": "Tidak boleh bercabang daripada atau bercantum ke landasan yang belum siap atau sedang dibina semula.",

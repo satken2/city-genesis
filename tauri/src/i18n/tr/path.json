@@ -164,7 +164,7 @@
     "validationGrade": "Hat {{track}}: Başlangıçtan itibaren {{start}}–{{end}} m arasındaki eğim standardın üst sınırını aşıyor.",
     "validationPathCollision": "Yol veya hatların kapladığı alanlar çakışıyor. Kırmızı ile gösterilen alanları kontrol edin.",
     "validationRiverCollision": "Nehir zemin seviyesinde geçiliyor. Yüksekliği veya geçiş yerini ayarlayın.",
-    "validationGradingSite": "Toprak işleri alanından, viyadük veya yeraltı dahil hiçbir güzergâh geçirilemez. Çalışma bitene kadar bu alandan uzak durun.",
+    "validationPendingLand": "Güzergâhın bir kısmı karanın dışından geçtiği için “İnşaat bekletiliyor” durumunda yerleştirilecek. Dolgu tamamlandıktan sonra inşaata başlayın.",
     "validationSlum": "Gecekondu bölgesinden, viyadük veya yeraltı dahil hiçbir güzergâh geçirilemez. Güzergâhı gecekondu bölgesinin çevresinden geçirin.",
     "railJunction": {
       "main_unfinished": "Tamamlanmamış veya yeniden yapılmakta olan bir hattan ayrılma ya da o hatta birleşme yapılamaz.",

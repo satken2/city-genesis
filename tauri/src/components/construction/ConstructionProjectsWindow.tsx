@@ -43,7 +43,8 @@ import {
 } from "../../utils/constructionTags";
 import { formatCompactAmount, formatExactAmount } from "../../utils/money";
 import { resolveIntlLocale } from "../../utils/locale";
-import { requestConfirm } from "../../utils/confirmDialog";
+import { requestConfirm, showNotice } from "../../utils/confirmDialog";
+import { describeError } from "../../utils/errors";
 import {
   ConstructionGantt,
   DEFAULT_GANTT_ZOOM_INDEX,
@@ -135,6 +136,7 @@ export function ConstructionProjectsWindow({ apiBaseUrl }: ConstructionProjectsW
       await scheduleWork(apiBaseUrl, item.kind, item.id, schedule);
     } catch (error) {
       console.error("failed to reschedule construction", error);
+      await showNotice({ message: describeError(error) });
     }
     try {
       await reload();

@@ -27,7 +27,6 @@
       "invalid_polygon": "范围的形状无效。请画成各边互不相交的形状。",
       "outside_city": "范围超出了城市。",
       "too_large": "范围过大（上限 {{limit}} km²）。",
-      "on_water": "完全位于海上的范围无法施工。请画到陆地上。",
       "no_land_overlap": "请将范围画得与陆地重叠（否则岸边与范围之间会留下海面）。",
       "overlaps_parcel": "与现有地块重叠。",
       "overlaps_path": "与道路、轨道等路径重叠。",

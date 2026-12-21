@@ -164,7 +164,7 @@
     "validationGrade": "Vágány {{track}}: a kezdőponttól {{start}}–{{end}} m között az emelkedő meghaladja a szabvány szerinti maximumot.",
     "validationPathCollision": "Utak vagy vágányok helyigénye ütközik. Ellenőrizd a piros helyigény-tartományokat.",
     "validationRiverCollision": "A nyomvonal a felszínen keresztezi a folyót. Módosítsd a magasságot vagy a vonalvezetést.",
-    "validationGradingSite": "Földmunka területén nem vezethető át nyomvonal, felüljáróként vagy a föld alatt sem. Amíg a munka be nem fejeződik, kerüld el a területet.",
+    "validationPendingLand": "A nyomvonal egy része a szárazföldön kívül halad, ezért „Építés függőben” állapotban kerül lerakásra. Az építést a feltöltés befejezése után kezdd meg.",
     "validationSlum": "Nyomornegyeden nem vezethető át nyomvonal, felüljáróként vagy a föld alatt sem. Vezesd el a nyomornegyed mellett.",
     "railJunction": {
       "main_unfinished": "Befejezetlen vagy átépítés alatt álló vágányból nem lehet kiágazni, és nem lehet hozzá csatlakozni.",

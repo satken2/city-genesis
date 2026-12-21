@@ -111,41 +111,6 @@ public static class CoastlineStore
     }
 
     /// <summary>
-    /// Check whether the specified world position (x, z; backend coordinates) lies within
-    /// <paramref name="threshold"/> meters of a coastline boundary segment.
-    /// Return early upon finding a segment within the threshold.
-    /// Return false if coastline data is unloaded or there is no land.
-    /// </summary>
-    public static bool IsNearCoastline(float x, float z, float threshold)
-    {
-        if (rings.Count == 0)
-        {
-            return false;
-        }
-
-        float thresholdSq = threshold * threshold;
-        for (int r = 0; r < rings.Count; r++)
-        {
-            Vector2[] ring = rings[r];
-            int count = ring.Length;
-            if (count < 2)
-            {
-                continue;
-            }
-            for (int i = 0; i < count; i++)
-            {
-                Vector2 a = ring[i];
-                Vector2 b = ring[(i + 1) % count];
-                if (PolylineUtils.DistanceToSegmentSq(new Vector2(x, z), a, b) <= thresholdSq)
-                {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    /// <summary>
     /// Check whether the specified world position (x, z; backend coordinates) lies inside land.
     ///
     /// Apply the even-odd crossing rule across every ring, without distinguishing outer boundaries and holes.

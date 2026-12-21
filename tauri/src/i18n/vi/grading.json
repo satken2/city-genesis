@@ -27,7 +27,6 @@
       "invalid_polygon": "Hình dạng phạm vi không hợp lệ. Hãy vẽ sao cho các cạnh không cắt nhau.",
       "outside_city": "Phạm vi tràn ra ngoài thành phố.",
       "too_large": "Phạm vi quá rộng (tối đa {{limit}} km²).",
-      "on_water": "Không thể san lấp mặt bằng phạm vi chỉ nằm trên biển. Hãy vẽ sao cho chạm tới đất liền.",
       "no_land_overlap": "Hãy vẽ phạm vi chồng lên đất liền (nếu không sẽ còn một dải biển giữa bờ và phạm vi).",
       "overlaps_parcel": "Chồng lên lô đất hiện có.",
       "overlaps_path": "Chồng lên đường dẫn như đường hoặc đường ray.",

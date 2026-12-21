@@ -164,7 +164,7 @@
     "validationGrade": "Rel {{track}}: kemiringan pada {{start}}–{{end}} m dari titik awal melebihi batas maksimum standar.",
     "validationPathCollision": "Area okupansi jalan atau rel saling bertabrakan. Periksa area okupansi yang berwarna merah.",
     "validationRiverCollision": "Jalur memotong sungai di permukaan tanah. Sesuaikan ketinggian atau lintasannya.",
-    "validationGradingSite": "Jalur tidak dapat melewati area pekerjaan tanah, termasuk secara layang maupun bawah tanah. Hindari area tersebut sampai pekerjaannya selesai.",
+    "validationPendingLand": "Sebagian jalur berada di luar daratan, sehingga akan ditempatkan sebagai “Menunggu mulai pembangunan”. Mulai pembangunan setelah reklamasi selesai.",
     "validationSlum": "Jalur tidak dapat melewati permukiman kumuh, termasuk secara layang maupun bawah tanah. Bangun jalur memutari permukiman kumuh.",
     "railJunction": {
       "main_unfinished": "Tidak dapat bercabang dari atau bergabung ke rel yang belum selesai atau sedang dibangun ulang.",

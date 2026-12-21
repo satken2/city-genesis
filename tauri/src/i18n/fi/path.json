@@ -164,7 +164,7 @@
     "validationGrade": "Raide {{track}}: kaltevuus ylittää enimmäisarvon välillä {{start}}–{{end}} m alusta.",
     "validationPathCollision": "Teiden tai raiteiden tilavaraukset menevät päällekkäin. Tarkista punaiset tilavaraukset.",
     "validationRiverCollision": "Väylä ylittää joen maanpinnan tasolla. Säädä korkeutta tai reittiä.",
-    "validationGradingSite": "Maanrakennustyömaan läpi ei voi vetää väylää, ei sillalla eikä tunnelissa. Kierrä alue, kunnes työ on valmis.",
+    "validationPendingLand": "Osa väylästä kulkee maan ulkopuolella, joten se sijoitetaan tilaan ”Rakentamisen aloitus odottaa”. Aloita rakentaminen, kun täyttö on valmis.",
     "validationSlum": "Slummin läpi ei voi vetää väylää, ei sillalla eikä tunnelissa. Kierrä slummi.",
     "railJunction": {
       "main_unfinished": "Keskeneräisestä tai uudelleenrakennettavasta raiteesta ei voi haarautua eikä siihen voi liittyä.",

@@ -76,6 +76,7 @@ import {
   PATH_VARIANT_ROPEWAY,
   PLATFORM_SIDE_OUTSIDE,
   STATION_EXIT_HOUSE,
+  STATUS_PENDING,
   TRAFFIC_HAND_LEFT,
 } from "../../constants";
 import { buildMethodsFor, DEFAULT_GRID_DIVISIONS } from "./pathBuildMethods";
@@ -241,10 +242,6 @@ export function usePathConstruction(
   pathId?: number | null,
 ) {
   const { t } = useTranslation();
-  const sendPlacementState = useCallback((params: Record<string, unknown>) => sendChangeState("STATE_EDIT_PATH", {
-    ...params,
-    outside_coastline_message: t("errors.CREATEPATH_OUTSIDE_COASTLINE"),
-  }), [t]);
   useGuideSnapshot();
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
   // Unity is the curve-mode source of truth. Update only from is_curved in update_shape;
@@ -514,7 +511,7 @@ export function usePathConstruction(
     const method = pathId == null && buildMethodsFor(variantData?.type).includes(buildMethod)
       ? buildMethod : PATH_BUILD_METHOD_SINGLE;
     setBuildMethod(method);
-    sendPlacementState({
+    sendChangeState("STATE_EDIT_PATH", {
       path_type: variantData?.type ?? null,
       path_variant: variantId,
       path_id: pathId ?? null,
@@ -536,7 +533,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState failed:", err);
     });
-  }, [masterData, pathId, startExit, endExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, sendPlacementState]);
+  }, [masterData, pathId, startExit, endExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions]);
 
   /** Clear variant selection and placement state, restoring Unity's normal state (panel back button). */
   const deselectVariant = useCallback(() => {
@@ -645,7 +642,7 @@ export function usePathConstruction(
     setMaintenanceCost(null);
     setEpochRevenue(null);
     setAvailableFunds(null);
-    sendPlacementState({
+    sendChangeState("STATE_EDIT_PATH", {
       path_type: variantData?.type ?? null,
       path_variant: selectedVariant,
       path_id: pathId ?? null,
@@ -664,7 +661,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState (continue) failed:", err);
     });
-  }, [selectedVariant, masterData, pathId, startExit, endExit, savedPassageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta, sendPlacementState]);
+  }, [selectedVariant, masterData, pathId, startExit, endExit, savedPassageMode, platformSide, height, embankmentHeight, curveMode, followTerrain, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions, trackSpacingDelta]);
 
   /** Switch placement methods and ask Unity to restart placement with the new method. */
   const changeBuildMethod = useCallback((method: number) => {
@@ -903,8 +900,12 @@ export function usePathConstruction(
   }, [selectedVariant, rawPoints, shapePhase, curveMode]);
   const currentValidationKey = useRef(validationKey);
   currentValidationKey.current = validationKey;
+  // Only an off-land shape is placed with the start date undecided; starting it later requires land under it.
+  const pendingPlacement = validation?.key === validationKey && validation.result?.is_valid === false
+    && validation.result.pending_placeable === true;
   const canConfirm = localCanConfirm && constructionBody !== null
-    && validation?.key === validationKey && validation.result?.is_valid === true && allowsPathBody(constructionBody);
+    && validation?.key === validationKey && (validation.result?.is_valid === true || pendingPlacement)
+    && allowsPathBody(constructionBody);
   // Show pending/failed expansion and the absence of buildable sections before placement-condition validation.
   const layoutMessage = layoutRequest === "" ? null
     : currentLayout === null ? t("path_construction.collisionChecking")
@@ -973,7 +974,8 @@ export function usePathConstruction(
         || currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) {
       throw new Error(validationMessages.join("\n") || t("path_construction.collisionChecking"));
     }
-    const submission = { ...constructionBody, paths: constructionBody.paths.map(p => ({ ...p, ...extraFields })) };
+    const pendingStatus = pathId == null && pendingPlacement ? { status: STATUS_PENDING } : {};
+    const submission = { ...constructionBody, paths: constructionBody.paths.map(p => ({ ...p, ...pendingStatus, ...extraFields })) };
     if (!allowsPathBody(submission) || (tutorialState?.active && snapshot()?.runId !== tutorialState.runId)) throw new Error(t("tutorial.guide.placementRequired"));
     let response: { paths: Array<{ path_id: number }> };
     try {
@@ -1000,7 +1002,7 @@ export function usePathConstruction(
       setValidation({ key: validationKey, result: checked });
       if (shapeRevision) void sendEditPathAlignment(shapeRevision, checked.alignments, describeJunctionLabels(checked, t)).catch(console.error);
       void sendHighlightObjects(checked, "path_build").catch(console.error);
-      if (!checked.is_valid) throw new Error(describePathValidation(checked, t).join("\n"));
+      if (!checked.is_valid && !checked.pending_placeable) throw new Error(describePathValidation(checked, t).join("\n"));
       throw submitError;
     }
     if (pathId == null && tutorialState?.active && snapshot()?.runId === tutorialState.runId) {
@@ -1021,7 +1023,7 @@ export function usePathConstruction(
       });
     }
     return pathId == null ? (response?.paths ?? []).map((p) => p.path_id) : [];
-  }, [apiBaseUrl, constructionBody, canConfirm, validationKey, shapeRevision, pathId, t, validationMessages]);
+  }, [apiBaseUrl, constructionBody, canConfirm, pendingPlacement, validationKey, shapeRevision, pathId, t, validationMessages]);
 
   /* ---- Fetch city traffic direction for default direction assignment ---- */
   useEffect(() => {
@@ -1402,6 +1404,7 @@ export function usePathConstruction(
     continuePlacement,
     confirmPath,
     canConfirm,
+    pendingPlacement,
     validationMessages,
     confirmMessages,
     canRetryValidation,

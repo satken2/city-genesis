@@ -165,7 +165,6 @@ public partial class RoadPlanManager : MonoBehaviour
 
     private void CommitShapeChange(bool finalized = false)
     {
-        rejectedAnchorPosition = null;
         UpdateShapePreview();
         EmitShapeUpdate(finalized);
     }
@@ -491,7 +490,6 @@ public partial class RoadPlanManager : MonoBehaviour
     public void InitializeRoadPlacement(int? existingPathId = null, float? initialHeight = null, float? initialEmbankment = null, bool? initialCurved = null, int? initialFollowTerrain = null)
     {
         earthworkPreview?.Clear();
-        rejectedAnchorPosition = null;
         routeUndoPoints = null;
         ResetParallelSnap();
         hasRawSnapPosition = false;
@@ -770,8 +768,7 @@ public partial class RoadPlanManager : MonoBehaviour
         }
         if (phase == RoadEditorPhase.Placing)
         {
-            if (!TryAddPathAnchor(worldPos, points.Count == 0 ? PathPointRole.Start : PathPointRole.Waypoint)) return;
-
+            AddPathAnchor(worldPos, points.Count == 0 ? PathPointRole.Start : PathPointRole.Waypoint);
             SyncTutorialPlacementHeight();
             ConstrainJunctionPlaneHeights();
             if (Curved) RecomputeAllControlPoints();
@@ -1016,7 +1013,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         if (points.Count == 1)
         {
-            if (!TryAddPathAnchor(rightClickPos, PathPointRole.End)) return;
+            AddPathAnchor(rightClickPos, PathPointRole.End);
         }
         else
         {
@@ -1038,16 +1035,13 @@ public partial class RoadPlanManager : MonoBehaviour
         Debug.Log($"RoadPlanManager: 形状確定 ({points.Count}点) → Editingフェーズ");
     }
 
-    private bool TryAddPathAnchor(Vector3 worldPos, PathPointRole role)
+    private void AddPathAnchor(Vector3 worldPos, PathPointRole role)
     {
         Vector3 position = ApplySnapping(worldPos);
-        if (!CanPlaceAnchor(position)) return false;
-
-        // Inherit the snapped node or path elevation and synchronize the displayed height only for accepted points.
+        // Inherit the snapped node or path elevation and synchronize the displayed height.
         position.y = Utils.GetPathSurfaceHeight(position)
             + (TryGetWaterBedHeight(position, out float bedHeight) ? bedHeight : ResolvePlacementHeight());
         points.Add(new PathBuildPoint(position, role) { embankmentHeight = currentEmbankmentHeight });
-        return true;
     }
 
     // =====================================================================
@@ -1130,7 +1124,7 @@ public partial class RoadPlanManager : MonoBehaviour
     /// </summary>
     private void InsertPointOnEdge(int edgeIndex, Vector3 worldPos)
     {
-        if (edgeIndex < 0 || edgeIndex >= points.Count - 1 || !CanPlaceAnchor(worldPos)) return;
+        if (edgeIndex < 0 || edgeIndex >= points.Count - 1) return;
 
         worldPos.y = Utils.GetPathSurfaceHeight(worldPos)
             + (TryGetWaterBedHeight(worldPos, out float bedHeight) ? bedHeight : currentHeight);
@@ -1483,11 +1477,12 @@ public partial class RoadPlanManager : MonoBehaviour
 
         // Alignment is finalized by full-path /paths/validate, which resolves terrain, saved design elevations, and parallel expansion.
         // Gating on render-only local estimates would prevent authoritative validation and make false rejections unrecoverable.
+        // Sea/lake crossings do not gate either: a path not yet on land can still be placed with its construction start on hold.
         // Grid points specify an area; the core expands and validates actual paths, so check only whether point placement is complete.
         bool canConfirm = IsGridBuild
             ? phase == RoadEditorPhase.Editing && points.Count == 3
             : phase == RoadEditorPhase.Editing && points.Count >= 2 && CheckElevationIntersections().Count == 0
-                && CheckRiverCrossings().Count == 0 && CheckSeaLakeCrossings().Count == 0 && CheckMaxSpanViolations().Count == 0
+                && CheckRiverCrossings().Count == 0 && CheckMaxSpanViolations().Count == 0
                 && (!RoadPath.IsRopewayVariant(PathSubtype) || !HasAlignmentViolation)
                 && TutorialRuntime.AcceptsPath(points, PathSubtype, Curved);
         IpcClient.Instance.EmitEditPathUpdateShape(pathId, PathType, pointsList, startControl, endControl, embankmentHeights, waypointControls, Curved, PathFollowTerrainOverride, finalized,

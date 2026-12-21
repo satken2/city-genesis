@@ -6991,11 +6991,6 @@ public class PathMasterItem
     public bool? height_editable;
     public bool frontage_allowed;
 
-    /// <summary>
-    /// Whether a variant may place anchors outside the coastline. Spans still follow the applicable water-crossing rules.
-    /// </summary>
-    public bool over_water_allowed;
-
     /// <summary>Part classification (TRACK_NORMAL / TRACK_STATION / TRACK_BRIDGE). For ferries, TRACK_STATION marks piers.</summary>
     public int track_type;
 

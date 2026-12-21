@@ -164,7 +164,7 @@
     "validationGrade": "Kolej {{track}}: sklon ve vzdálenosti {{start}}–{{end}} m od počátku překračuje normové maximum.",
     "validationPathCollision": "Prostory zabrané silnicemi či kolejemi se překrývají. Zkontrolujte červeně vyznačené zabrané prostory.",
     "validationRiverCollision": "Trasa kříží řeku na úrovni terénu. Upravte výšku nebo vedení trasy.",
-    "validationGradingSite": "Územím zemních prací nelze vést liniovou stavbu, a to ani na estakádě, ani pod zemí. Dokud práce neskončí, toto území obejděte.",
+    "validationPendingLand": "Část trasy vede mimo pevninu, proto bude umístěna se stavem „Zahájení stavby odloženo“. Stavbu zahajte, až bude navážka dokončena.",
     "validationSlum": "Slumem nelze vést liniovou stavbu, a to ani na estakádě, ani pod zemí. Veďte ji kolem slumu.",
     "railJunction": {
       "main_unfinished": "Z nedokončené nebo přestavované koleje nelze odbočit ani se do ní napojit.",

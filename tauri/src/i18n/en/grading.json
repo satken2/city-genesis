@@ -27,7 +27,6 @@
       "invalid_polygon": "The area shape is invalid. Draw it without crossing edges.",
       "outside_city": "The area extends outside the city.",
       "too_large": "The area is too large (limit: {{limit}} km²).",
-      "on_water": "An area entirely over the sea cannot be developed. Draw it so that it reaches land.",
       "no_land_overlap": "Draw the area so that it overlaps the land (otherwise a strip of sea is left between the shore and the area).",
       "overlaps_parcel": "The area overlaps an existing land parcel.",
       "overlaps_path": "The area overlaps a road, track, or other path.",

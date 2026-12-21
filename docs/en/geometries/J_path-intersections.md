@@ -16,11 +16,11 @@ Placement snapping and interference displays follow the same coordinate and heig
 
 Rail connections require previews to account for height and tangent alignment as well as position. Paths crossing water require ground and water surfaces to be distinguished. Consult Unity's editing sources, shared geometry calculations, and shared constants for these interaction aids and their tolerances rather than defining separate rules per screen.
 
-Crossing water and placing an anchor over water have separate requirements. Whether an anchor can be placed over water follows `over_water_allowed` in the master data. Unity checks the snapped point against the coastline during placement and defers to the core for points near the boundary. A bridge span between anchors on opposite banks is checked using the deck elevation.
+Crossing water and placing an anchor over water have separate requirements. Whether an anchor can be placed over water follows `over_water_allowed` in the master data. A bridge span between anchors on opposite banks is checked using the deck elevation. Both are conditions for starting construction: a plan that is not on land can still be placed with an undecided start date (Pending Construction). This lets players place a plan over the sea first, reclaim the land around it, and set the start date once it is on land. `pending_placeable` in the validation response indicates this case, and new paths are then confirmed as Pending Construction. Unity only marks the sections over water; it does not reject anchor positions.
 
 ## Handling validation results
 
-Unity checks are estimates during interaction; final eligibility follows the core response. `POST /api/v1/paths/validate` returns validation results without changing the city. Reflect API results even when the local preview shows no problem, since violations involving quays, land under earthworks, and other constraints may still be returned.
+Unity checks are estimates during interaction; final eligibility follows the core response. `POST /api/v1/paths/validate` returns validation results without changing the city. Reflect API results even when the local preview shows no problem, since violations involving quays and other constraints may still be returned.
 
 Display connection-shape violations in `junction_violations` separately from occupancy interference in `colliding_path_ids`. Connection-violation positions are `[x, absolute surface elevation, z]`, unlike the relative heights in saved paths. Interpret IDs for water, land, and other violations according to their response target type, rather than treating them as path IDs. Consult the API reference for the field inventory.
 

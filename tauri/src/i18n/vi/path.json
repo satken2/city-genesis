@@ -164,7 +164,7 @@
     "validationGrade": "Đường ray {{track}}: độ dốc từ {{start}} đến {{end}} m tính từ điểm đầu vượt mức tối đa của quy cách.",
     "validationPathCollision": "Phạm vi chiếm chỗ của đường hoặc đường ray đang chồng lấn. Hãy kiểm tra các vùng chiếm chỗ màu đỏ.",
     "validationRiverCollision": "Đường dẫn cắt ngang sông trên mặt đất. Hãy điều chỉnh cao độ hoặc hướng tuyến.",
-    "validationGradingSite": "Không thể cho đường dẫn đi qua khu vực đang san lấp mặt bằng, kể cả trên cao hay dưới đất. Hãy tránh khu vực đó cho đến khi thi công xong.",
+    "validationPendingLand": "Một phần đường dẫn nằm ngoài đất liền nên sẽ được đặt ở trạng thái “Đang chờ khởi công”. Hãy khởi công sau khi lấn biển xong.",
     "validationSlum": "Không thể cho đường dẫn đi qua khu ổ chuột, kể cả trên cao hay dưới đất. Hãy đi vòng tránh khu ổ chuột.",
     "railJunction": {
       "main_unfinished": "Không thể rẽ nhánh hoặc nhập vào đường ray chưa hoàn thành hay đang được xây lại.",

@@ -27,7 +27,6 @@
       "invalid_polygon": "Områdets form er ugyldig. Tegn det, uden at kanterne krydser hinanden.",
       "outside_city": "Området går ud over byens grænse.",
       "too_large": "Området er for stort (grænse: {{limit}} km²).",
-      "on_water": "Et område, der kun ligger over havet, kan ikke bearbejdes. Tegn det, så det når ind over land.",
       "no_land_overlap": "Tegn området, så det overlapper land (ellers bliver der en stribe hav tilbage mellem kysten og området).",
       "overlaps_parcel": "Området overlapper en eksisterende parcel.",
       "overlaps_path": "Området overlapper en vej, et spor eller et andet tracé.",

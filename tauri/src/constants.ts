@@ -178,6 +178,7 @@ export const VARIANT_SUBURB_BLOCK: number = 2021;
 export const VARIANT_INTERCITY_GATEWAY_OUTSIDE: number = 1069;
 export const VARIANT_GRADING_LAND: number = 3006;
 export const VARIANT_GRADING_SHORE: number = 3007;
+export const VARIANT_GRADING_WATER: number = 3010;
 export const PATH_VARIANT_ROPEWAY: number = 601;
 export const PATH_VARIANT_ROPEWAY_STATION: number = 602;
 export const PATH_VARIANT_GRID: number = 1101;
@@ -600,7 +601,7 @@ export const BUILDING_COLOR2_PALETTE: string[] = ["#2A2A2A", "#44474A", "#6C7075
 
 export const OFF_MARKET_GOODS_TYPES: number[] = [4, 5, 6];
 
-export const GRADING_VARIANTS: number[] = [3006, 3007];
+export const GRADING_VARIANTS: number[] = [3006, 3007, 3010];
 
 export const ALL_ROUTES: number[] = [0, 1];
 

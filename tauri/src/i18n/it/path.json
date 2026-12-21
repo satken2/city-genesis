@@ -164,7 +164,7 @@
     "validationGrade": "Binario {{track}}: tra {{start}} e {{end}} m dall'inizio la pendenza supera il massimo dello standard.",
     "validationPathCollision": "Gli ingombri di strade e binari si sovrappongono. Controlla gli ingombri evidenziati in rosso.",
     "validationRiverCollision": "Il tracciato attraversa un fiume a livello del suolo. Regola l'altezza o il percorso.",
-    "validationGradingSite": "Nessun tracciato può attraversare un'area di movimento terra, nemmeno in viadotto o in sotterraneo. Evita l'area finché i lavori non sono terminati.",
+    "validationPendingLand": "Parte del tracciato passa fuori dalla terraferma, quindi verrà collocato come «In attesa di avvio costruzione». Avvia la costruzione quando la colmata è completata.",
     "validationSlum": "Nessun tracciato può attraversare un insediamento informale, nemmeno in viadotto o in sotterraneo. Fallo passare attorno all'insediamento.",
     "railJunction": {
       "main_unfinished": "Non è possibile diramarsi da un binario incompleto o in ricostruzione, né confluire in esso.",

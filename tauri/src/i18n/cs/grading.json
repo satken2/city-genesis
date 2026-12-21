@@ -27,7 +27,6 @@
       "invalid_polygon": "Tvar oblasti je neplatný. Nakreslete ho tak, aby se strany nekřížily.",
       "outside_city": "Oblast zasahuje mimo město.",
       "too_large": "Oblast je příliš velká (limit {{limit}} km²).",
-      "on_water": "V oblasti ležící celá na moři nelze provádět zemní práce. Nakreslete ji tak, aby zasahovala na souš.",
       "no_land_overlap": "Nakreslete oblast tak, aby překrývala souš (jinak mezi břehem a oblastí zůstane pruh moře).",
       "overlaps_parcel": "Oblast se překrývá s existující parcelou.",
       "overlaps_path": "Oblast se překrývá se silnicí, kolejí nebo jinou liniovou stavbou.",

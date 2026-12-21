@@ -164,7 +164,7 @@
     "validationGrade": "Spor {{track}}: Stigningen overskrider maksgrensen fra {{start}} til {{end}} m fra start.",
     "validationPathCollision": "Arealet til vei eller spor kommer i konflikt med noe annet. Se på de røde områdene.",
     "validationRiverCollision": "Traseen krysser en elv i bakkenivå. Juster høyden eller traseføringen.",
-    "validationGradingSite": "En trasé kan ikke gå gjennom et område med grunnarbeid, heller ikke på bru eller under bakken. Hold deg unna området til arbeidet er ferdig.",
+    "validationPendingLand": "En del av traseen går utenfor land, så den plasseres som «Venter på byggestart». Start byggingen når utfyllingen i sjø er ferdig.",
     "validationSlum": "En trasé kan ikke gå gjennom slum, heller ikke på bru eller under bakken. Legg den utenom slummen.",
     "railJunction": {
       "main_unfinished": "Du kan ikke grene av fra eller koble inn på et spor som er uferdig eller under ombygging.",

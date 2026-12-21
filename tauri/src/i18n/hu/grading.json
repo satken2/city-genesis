@@ -27,7 +27,6 @@
       "invalid_polygon": "A terület alakja érvénytelen. Rajzold meg úgy, hogy az oldalai ne keresztezzék egymást.",
       "outside_city": "A terület kilóg a városból.",
       "too_large": "A terület túl nagy (legfeljebb {{limit}} km²).",
-      "on_water": "Csak tengerre eső területen nem végezhető földmunka. Rajzold meg úgy, hogy elérje a szárazföldet.",
       "no_land_overlap": "Rajzold meg a területet úgy, hogy átfedje a szárazföldet (különben egy tengersáv marad a part és a terület között).",
       "overlaps_parcel": "A terület átfed egy meglévő telket.",
       "overlaps_path": "A terület átfed egy utat, vágányt vagy más nyomvonalat.",

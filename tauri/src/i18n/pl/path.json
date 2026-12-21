@@ -164,7 +164,7 @@
     "validationGrade": "Tor {{track}}: na odcinku {{start}}–{{end}} m od początku nachylenie przekracza maksimum określone w normie.",
     "validationPathCollision": "Strefy zajętości dróg lub torów kolidują ze sobą. Sprawdź strefy zaznaczone na czerwono.",
     "validationRiverCollision": "Trasa przecina rzekę na poziomie terenu. Zmień wysokość lub przebieg.",
-    "validationGradingSite": "Przez teren robót ziemnych nie można poprowadzić trasy infrastruktury, także na estakadzie ani pod ziemią. Omijaj ten teren do zakończenia robót.",
+    "validationPendingLand": "Część trasy przebiega poza lądem, więc zostanie umieszczona ze stanem „Oczekuje na rozpoczęcie budowy”. Rozpocznij budowę po zakończeniu zasypywania akwenu.",
     "validationSlum": "Przez osiedle nieformalne nie można poprowadzić trasy infrastruktury, także na estakadzie ani pod ziemią. Poprowadź ją wokół osiedla.",
     "railJunction": {
       "main_unfinished": "Nie można odgałęzić się od toru niedokończonego lub przebudowywanego ani się z nim połączyć.",

@@ -183,6 +183,7 @@ public static class Constants
     public const int VARIANT_INTERCITY_GATEWAY_OUTSIDE = 1069;
     public const int VARIANT_GRADING_LAND = 3006;
     public const int VARIANT_GRADING_SHORE = 3007;
+    public const int VARIANT_GRADING_WATER = 3010;
     public const int PATH_VARIANT_ROPEWAY = 601;
     public const int PATH_VARIANT_ROPEWAY_STATION = 602;
     public const int PATH_VARIANT_GRID = 1101;
@@ -609,7 +610,7 @@ public static class Constants
 
     public static readonly int[] OFF_MARKET_GOODS_TYPES = new int[] { GOODS_INFRASTRUCTURE, GOODS_TRANSIT, GOODS_EDUCATION };
 
-    public static readonly int[] GRADING_VARIANTS = new int[] { VARIANT_GRADING_LAND, VARIANT_GRADING_SHORE };
+    public static readonly int[] GRADING_VARIANTS = new int[] { VARIANT_GRADING_LAND, VARIANT_GRADING_SHORE, VARIANT_GRADING_WATER };
 
     public static readonly int[] ALL_ROUTES = new int[] { ROUTE_PEDESTRIAN, ROUTE_AUTOMOBILE };
 

@@ -27,7 +27,6 @@
       "invalid_polygon": "Forma zonei nu este validă. Desenează-o fără ca laturile să se intersecteze.",
       "outside_city": "Zona depășește limitele orașului.",
       "too_large": "Zona este prea mare (limită: {{limit}} km²).",
-      "on_water": "Nu se pot face terasamente pe o zonă aflată numai pe mare. Desenează zona astfel încât să ajungă la uscat.",
       "no_land_overlap": "Desenează zona astfel încât să se suprapună cu uscatul (altfel rămâne o fâșie de mare între țărm și zonă).",
       "overlaps_parcel": "Zona se suprapune cu o parcelă existentă.",
       "overlaps_path": "Zona se suprapune cu un drum, o cale ferată sau alt traseu.",

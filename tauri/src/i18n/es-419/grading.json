@@ -27,7 +27,6 @@
       "invalid_polygon": "La forma del área no es válida. Dibújala sin que los lados se crucen.",
       "outside_city": "El área se sale de la ciudad.",
       "too_large": "El área es demasiado grande (límite: {{limit}} km²).",
-      "on_water": "No se puede acondicionar un área que está solo sobre el mar. Dibújala de modo que llegue a tierra.",
       "no_land_overlap": "Dibuja el área de modo que se superponga a la tierra (si no, queda una franja de mar entre la costa y el área).",
       "overlaps_parcel": "El área se superpone a una parcela existente.",
       "overlaps_path": "El área se superpone a una calle, vía u otro trazado.",

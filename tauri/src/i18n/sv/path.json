@@ -164,7 +164,7 @@
     "validationGrade": "Spår {{track}}: lutningen överstiger standardens maximum mellan {{start}} och {{end}} m från start.",
     "validationPathCollision": "Vägars eller spårs utrymmen överlappar. Kontrollera de röda utrymmena.",
     "validationRiverCollision": "Sträckningen korsar en flod i marknivå. Justera höjden eller dragningen.",
-    "validationGradingSite": "En sträckning kan inte dras genom ett område med markarbeten, inte heller upphöjd eller under jord. Undvik området tills arbetet är klart.",
+    "validationPendingLand": "En del av sträckningen går utanför land, så den placeras som ”Byggstart vilande”. Starta bygget när utfyllnaden är klar.",
     "validationSlum": "En sträckning kan inte dras genom en slum, inte heller upphöjd eller under jord. Dra den runt slummen.",
     "railJunction": {
       "main_unfinished": "Det går inte att grena av från eller ansluta till ett spår som inte är färdigt eller som byggs om.",

@@ -27,7 +27,6 @@
       "invalid_polygon": "Bentuk kawasan tidak sah. Lukis tanpa sisi yang bersilang.",
       "outside_city": "Kawasan terkeluar dari sempadan bandar.",
       "too_large": "Kawasan terlalu luas (had: {{limit}} km²).",
-      "on_water": "Kawasan yang sepenuhnya di atas laut tidak boleh dibuat kerja tanah. Lukis supaya kawasan itu mencecah darat.",
       "no_land_overlap": "Lukis kawasan supaya bertindih dengan darat (jika tidak, jalur laut akan tertinggal antara pantai dan kawasan itu).",
       "overlaps_parcel": "Kawasan bertindih dengan lot sedia ada.",
       "overlaps_path": "Kawasan bertindih dengan jajaran seperti jalan atau landasan.",

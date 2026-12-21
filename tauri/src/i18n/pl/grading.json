@@ -27,7 +27,6 @@
       "invalid_polygon": "Kształt obszaru jest nieprawidłowy. Narysuj go tak, aby krawędzie się nie przecinały.",
       "outside_city": "Obszar wychodzi poza granice miasta.",
       "too_large": "Obszar jest zbyt duży (limit: {{limit}} km²).",
-      "on_water": "Nie można przeprowadzić robót ziemnych na obszarze leżącym w całości na morzu. Narysuj go tak, aby obejmował ląd.",
       "no_land_overlap": "Narysuj obszar tak, aby nachodził na ląd (w przeciwnym razie między brzegiem a obszarem zostanie pas morza).",
       "overlaps_parcel": "Obszar nakłada się na istniejącą działkę.",
       "overlaps_path": "Obszar nakłada się na drogę, tor lub inną trasę infrastruktury.",

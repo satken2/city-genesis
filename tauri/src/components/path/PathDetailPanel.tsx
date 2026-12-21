@@ -1,5 +1,6 @@
 import { requireApiSuccess } from "../../utils/api";
 import { describeError } from "../../utils/errors";
+import { showNotice } from "../../utils/confirmDialog";
 /**
  * Path detail panel.
  *
@@ -281,8 +282,9 @@ export function PathDetailPanel({
         // This changes planned/under-construction lengths in road details and dashed line-map rendering.
         await notifyRoadsChanged(undefined, "path_detail");
       })
-      .catch((err) => {
+      .catch(async (err) => {
         console.error("Failed to update path status:", err);
+        await showNotice({ message: describeError(err) });
       })
       .finally(() => setStatusSaving(false));
   }, [pathData, apiBaseUrl, statusSaving, canEdit]);

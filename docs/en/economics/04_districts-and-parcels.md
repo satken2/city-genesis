@@ -46,11 +46,11 @@ Earthworks are public projects that reshape terrain within an area selected by t
 | Type | Purpose |
 | --- | --- |
 | Land grading | Cut and fill inland terrain to a target elevation |
-| Land reclamation | Fill a coastal area to extend the land |
+| Land reclamation | Fill an area of sea to extend the land. An area not touching land becomes an island |
 
 Earthworks create buildable land or new sites, but require funds and construction services.
 
-Projects are represented by temporary public facilities and use the building construction system. The project area is reserved during construction and cannot be used for other construction or land edits. Terrain changes only on completion. Canceling leaves the terrain unchanged. Completed projects remove their temporary facilities and parcels so the land can be used again. See [budgets](15_budgets.md).
+Projects are represented by temporary public facilities and use the building construction system. The project area is reserved during construction and cannot be used for other construction or land edits. Road, rail, and runway plans that have not started construction may still overlap it; they start only after the earthworks finish. This lets players decide the area while seeing what will sit on it, such as reclaiming land around a runway placed over the sea. Terrain changes only on completion. Canceling leaves the terrain unchanged. Completed projects remove their temporary facilities and parcels so the land can be used again. See [budgets](15_budgets.md).
 
-Grading changes relief; reclamation extends the coastline. Reclaimed land has quay walls along the sea and creates sites for roads, buildings, and port facilities. The finished terrain remains as the basis for subsequent development. See [terrain](../geometries/D_terrain.md) for geometry and rendering.
+Grading changes relief; reclamation extends the coastline. Reclaimed land has quay walls along the sea (all around an island) and creates sites for roads, buildings, and port facilities. The finished terrain remains as the basis for subsequent development. See [terrain](../geometries/D_terrain.md) for geometry and rendering.
 

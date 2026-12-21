@@ -694,9 +694,6 @@ public class IpcStateCoordinator : MonoBehaviour
             // Sent only when editing an existing path; a new path's mode is judged from its line.
             roadPlanManager.PassageMode = ipcParams != null && ipcParams.TryGetValue("passage_mode", out var pm) && pm != null
                 ? Convert.ToString(pm) : null;
-            // Use the same localized rejection reason as the construction panel.
-            roadPlanManager.CoastlinePlacementError = ipcParams != null && ipcParams.TryGetValue("outside_coastline_message", out var coastMessage)
-                ? Convert.ToString(coastMessage) : null;
             roadPlanManager.LateralOffsets = lateralOffsets;
             roadPlanManager.TravelDirections = travelDirections;
             // Construction method changes click steps. Default to single if absent; do not retain the previous session method.
