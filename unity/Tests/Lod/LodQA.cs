@@ -97,6 +97,7 @@ public static class LodQA
         ProjectionAndResidency();
         LargeMapCameraRange();
         yield return OverviewSessionSwitch();
+        yield return CityOverviewInterruptedBuild();
         yield return CacheLifetime();
         yield return BuildingCameraRoundTrip();
         yield return PendingRenderWork();
@@ -236,6 +237,128 @@ public static class LodQA
             Object.Destroy(go);
         }
         results.Add("Overview: same-revision session switch, interrupted generation/resume, map dimensions, empty land and stale-result rejection");
+    }
+
+    static IEnumerator CityOverviewInterruptedBuild()
+    {
+        byte[] IntBytes(params int[] values)
+        {
+            var bytes = new byte[values.Length * 4];
+            Buffer.BlockCopy(values, 0, bytes, 0, bytes.Length);
+            return bytes;
+        }
+        byte[] FloatBytes(params float[] values)
+        {
+            var bytes = new byte[values.Length * 4];
+            Buffer.BlockCopy(values, 0, bytes, 0, bytes.Length);
+            return bytes;
+        }
+        object MakeSnapshot(params (int id, int variant, float cx, float cz)[] items)
+        {
+            int n = items.Length;
+            int[] ids = new int[n], variants = new int[n], landmarks = new int[n], floors = new int[n], statuses = new int[n];
+            int[] offsets = new int[n + 1];
+            float[] centers = new float[n * 2], bases = new float[n], poly = new float[n * 8];
+            for (int i = 0; i < n; i++)
+            {
+                ids[i] = items[i].id;
+                variants[i] = items[i].variant;
+                floors[i] = 2;
+                statuses[i] = 1;
+                centers[2 * i] = items[i].cx;
+                centers[2 * i + 1] = items[i].cz;
+                bases[i] = float.NaN;
+                offsets[i + 1] = (i + 1) * 4;
+                int p = i * 8;
+                poly[p] = -20f; poly[p + 1] = -10f;
+                poly[p + 2] = 20f; poly[p + 3] = -10f;
+                poly[p + 4] = 20f; poly[p + 5] = 10f;
+                poly[p + 6] = -20f; poly[p + 7] = 10f;
+            }
+            var buildings = Activator.CreateInstance(Type("BuildingOverviewResponse"));
+            Set(buildings, "count", n);
+            Set(buildings, "agent_id", IntBytes(ids));
+            Set(buildings, "variant", IntBytes(variants));
+            Set(buildings, "landmark", IntBytes(landmarks));
+            Set(buildings, "floors", IntBytes(floors));
+            Set(buildings, "status", IntBytes(statuses));
+            Set(buildings, "center", FloatBytes(centers));
+            Set(buildings, "base", FloatBytes(bases));
+            Set(buildings, "polygon_offset", IntBytes(offsets));
+            Set(buildings, "polygon", FloatBytes(poly));
+            var paths = Activator.CreateInstance(Type("PathOverviewResponse"));
+            Set(paths, "count", 0);
+            Set(paths, "path_id", IntBytes());
+            Set(paths, "path_variant", IntBytes());
+            Set(paths, "point_offset", IntBytes(0));
+            Set(paths, "points", FloatBytes());
+            return Static("CityOverviewManager", "ParseSnapshot", buildings, paths, 1000f, 1L);
+        }
+        Stopwatch ExpiredWatch()
+        {
+            var watch = Stopwatch.StartNew();
+            while (watch.Elapsed.TotalMilliseconds <= 1.0) { }
+            return watch;
+        }
+
+        var go = new GameObject("CityOverviewQA");
+        var manager = go.AddComponent(Type("CityOverviewManager"));
+        var container = (Transform)Field(manager, "container");
+        try
+        {
+            // セル内の建物が0になって削除された後に、中断中だった生成が再開しても孤児メッシュを作らない。
+            Call(manager, "Apply", MakeSnapshot((100, 1101, 50f, 50f)));
+            var chunk = Call(manager, "TakeNearestDirtyChunk");
+            var building = (IEnumerator)Call(manager, "BuildBuildingChunk", chunk, ExpiredWatch());
+            Check(building.MoveNext(), "CityOverview BuildBuildingChunk did not yield at slice budget");
+            Call(manager, "Apply", MakeSnapshot());
+            while (building.MoveNext()) { }
+            (building as IDisposable)?.Dispose();
+            Check(container.childCount == 0, "Removed overview cell published an orphaned box after resuming");
+
+            // 一覧が差し替わった(同一ハッシュの)セルでは古い生成を捨てて再生成へ戻す。
+            Call(manager, "Apply", MakeSnapshot((100, 1101, 50f, 50f)));
+            chunk = Call(manager, "TakeNearestDirtyChunk");
+            building = (IEnumerator)Call(manager, "BuildBuildingChunk", chunk, ExpiredWatch());
+            Check(building.MoveNext(), "CityOverview BuildBuildingChunk did not yield before snapshot replacement");
+            Call(manager, "Apply", MakeSnapshot((100, 1101, 50f, 50f)));
+            while (building.MoveNext()) { }
+            (building as IDisposable)?.Dispose();
+            Check(container.childCount == 0, "Stale overview build published after snapshot replacement");
+            Check(((IList)Field(manager, "dirtyChunks")).Count == 1,
+                "Interrupted overview cell was not re-queued after snapshot replacement");
+
+            // 生成開始前にセルが削除された場合も即座に打ち切る。
+            chunk = Call(manager, "TakeNearestDirtyChunk");
+            Call(manager, "Apply", MakeSnapshot());
+            building = (IEnumerator)Call(manager, "BuildBuildingChunk", chunk, Stopwatch.StartNew());
+            Check(!building.MoveNext(), "Removed overview chunk started building");
+            (building as IDisposable)?.Dispose();
+            Check(container.childCount == 0, "Removed overview chunk published before first yield");
+
+            // Clear でワーカー停止と残存子の破棄が行われ、その後の再構築も動く。
+            Call(manager, "Apply", MakeSnapshot((200, 1101, 50f, 50f)));
+            Check(Field(manager, "buildWorker") != null, "Overview buildWorker did not start");
+            yield return null;
+            yield return null;
+            Check(container.childCount == 1, "Overview buildWorker did not publish cell mesh");
+            new GameObject("OrphanOverviewBox").transform.SetParent(container, false);
+            Call(manager, "Clear");
+            Check(Field(manager, "buildWorker") == null, "Clear did not stop overview buildWorker");
+            yield return null;
+            Check(container.childCount == 0, "Clear left children under CityOverview container");
+            Call(manager, "Apply", MakeSnapshot((300, 1101, 50f, 50f)));
+            yield return null;
+            yield return null;
+            Check(container.childCount == 1, "Overview did not rebuild after Clear");
+        }
+        finally
+        {
+            Call(manager, "Clear");
+            Object.Destroy(go);
+        }
+        yield return null;
+        results.Add("CityOverview: no orphan box on empty-cell sync, stale snapshot re-queue, Clear worker/container cleanup");
     }
 
     static Delegate SegmentFactory<T>(GameObject parent, Action built)

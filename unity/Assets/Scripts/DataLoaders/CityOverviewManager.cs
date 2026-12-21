@@ -110,8 +110,12 @@ public class CityOverviewManager : MonoBehaviour
         generation++;
         if (fetchCoroutine != null) RenderWorkScheduler.Stop(this, fetchCoroutine);
         fetchCoroutine = null;
+        if (buildWorker != null) RenderWorkScheduler.Stop(this, buildWorker);
+        buildWorker = null;
         foreach (var chunk in buildingChunks.Values) DestroyChunk(chunk);
         foreach (var chunk in pathChunks.Values) DestroyChunk(chunk);
+        if (container != null)
+            for (int i = container.childCount - 1; i >= 0; i--) Destroy(container.GetChild(i).gameObject);
         buildingChunks.Clear();
         pathChunks.Clear();
         dirtyChunks.Clear();
@@ -321,22 +325,45 @@ public class CityOverviewManager : MonoBehaviour
         chunk.queued = false;
     }
 
+    private bool IsCurrentChunk(Chunk chunk)
+    {
+        var chunks = chunk.isPath ? pathChunks : buildingChunks;
+        return chunks.TryGetValue(chunk.cell, out Chunk current) && current == chunk;
+    }
+
+    /// <summary>中断から戻ったときに生成を続けられるか確認する。一覧だけ差し替わった有効なセルは再生成へ戻す。</summary>
+    private bool CanContinueChunk(Chunk chunk, Snapshot expected)
+    {
+        if (!IsCurrentChunk(chunk)) return false;
+        if (expected == snapshot) return true;
+        if (snapshot != null) MarkDirty(chunk);
+        return false;
+    }
+
     /// <summary>Build pending cells one at a time, nearest the camera first.</summary>
     private IEnumerator BuildWorker()
     {
+        int workerGeneration = generation;
         var watch = new System.Diagnostics.Stopwatch();
-        while (true)
+        try
         {
-            if (dirtyChunks.Count == 0 || snapshot == null)
+            while (true)
             {
-                yield return null;
-                continue;
+                if (dirtyChunks.Count == 0 || snapshot == null)
+                {
+                    yield return null;
+                    continue;
+                }
+                Chunk chunk = TakeNearestDirtyChunk();
+                watch.Restart();
+                if (chunk.isPath) yield return BuildPathChunk(chunk, watch);
+                else yield return BuildBuildingChunk(chunk, watch);
+                yield return RenderWorkScheduler.Continue;
             }
-            Chunk chunk = TakeNearestDirtyChunk();
-            watch.Restart();
-            if (chunk.isPath) yield return BuildPathChunk(chunk, watch);
-            else yield return BuildBuildingChunk(chunk, watch);
-            yield return RenderWorkScheduler.Continue;
+        }
+        finally
+        {
+            if (workerGeneration == generation) buildWorker = null;
         }
     }
 
@@ -366,6 +393,7 @@ public class CityOverviewManager : MonoBehaviour
 
     private IEnumerator BuildBuildingChunk(Chunk chunk, System.Diagnostics.Stopwatch watch)
     {
+        if (!IsCurrentChunk(chunk) || snapshot == null) yield break;
         Snapshot s = snapshot;
         var vertices = new List<Vector3>();
         var triangles = new List<int>();
@@ -411,6 +439,7 @@ public class CityOverviewManager : MonoBehaviour
             if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
             {
                 yield return RenderWorkScheduler.Continue;
+                if (!CanContinueChunk(chunk, s)) yield break;
                 watch.Restart();
             }
         }
@@ -443,6 +472,7 @@ public class CityOverviewManager : MonoBehaviour
 
     private IEnumerator BuildPathChunk(Chunk chunk, System.Diagnostics.Stopwatch watch)
     {
+        if (!IsCurrentChunk(chunk) || snapshot == null) yield break;
         Snapshot s = snapshot;
         var groups = new Dictionary<Material, List<CombineInstance>>();
         var temporary = new List<Mesh>();
@@ -450,68 +480,78 @@ public class CityOverviewManager : MonoBehaviour
         var store = MasterDataStore.Instance;
         var masters = store != null ? store.GetPathMasterDictionary() : null;
         chunk.readsCityData = false;
-        foreach (int i in chunk.items)
+        try
         {
-            int id = s.pathIds[i];
-            if (shownPaths.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, id)) continue;
-            int variant = s.pathVariants[i];
-            PathMasterItem master = null;
-            if (masters != null && !masters.TryGetValue(variant, out master)) continue;
-            List<Vector3> points = PlatePoints(s, i);
-            // Paths not lying on terrain (bridges, viaducts, including tracks raised by anchor heights) take their Far shape
-            // from the whole-city copy. Until the copy holds the path, draw the overview band and rebuild once it arrives.
-            ConstructionPathSummary path = null;
-            bool known = CityDataCache.Instance != null && CityDataCache.Instance.TryGetPath(id, out path);
-            chunk.readsCityData |= !known;
-            List<TrackCorridorInfo.PercentRange> elevated = null;
-            int appearance = Constants.PATH_APPEARANCE_STANDARD; // The overview list carries no appearance or width; only the city copy does.
-            float width = known ? path.width : master?.width ?? 0f;
-            if (known && !PathManager.LiesOnTerrain(path) && pathManager != null)
+            foreach (int i in chunk.items)
             {
-                chunk.readsCityData = true;
-                List<Vector3> farPoints = pathManager.CalculateFarPoints(path);
-                if (farPoints != null)
+                int id = s.pathIds[i];
+                if (shownPaths.Contains(id) || ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, id)) continue;
+                int variant = s.pathVariants[i];
+                PathMasterItem master = null;
+                if (masters != null && !masters.TryGetValue(variant, out master)) continue;
+                List<Vector3> points = PlatePoints(s, i);
+                // Paths not lying on terrain (bridges, viaducts, including tracks raised by anchor heights) take their Far shape
+                // from the whole-city copy. Until the copy holds the path, draw the overview band and rebuild once it arrives.
+                ConstructionPathSummary path = null;
+                bool known = CityDataCache.Instance != null && CityDataCache.Instance.TryGetPath(id, out path);
+                chunk.readsCityData |= !known;
+                List<TrackCorridorInfo.PercentRange> elevated = null;
+                int appearance = Constants.PATH_APPEARANCE_STANDARD; // The overview list carries no appearance or width; only the city copy does.
+                float width = known ? path.width : master?.width ?? 0f;
+                if (known && !PathManager.LiesOnTerrain(path) && pathManager != null)
                 {
-                    for (int k = 0; k < farPoints.Count; k++) farPoints[k] -= Vector3.up * PLATE_SINK;
-                    points = farPoints;
-                    appearance = path.appearance;
-                    elevated = pathManager.GetFarElevatedRanges(path);
-                    structures ??= new GameObject("Structures");
-                    SuspensionBridgeGenerator.GenerateFar(structures, points, path);
+                    chunk.readsCityData = true;
+                    List<Vector3> farPoints = pathManager.CalculateFarPoints(path);
+                    if (farPoints != null)
+                    {
+                        for (int k = 0; k < farPoints.Count; k++) farPoints[k] -= Vector3.up * PLATE_SINK;
+                        points = farPoints;
+                        appearance = path.appearance;
+                        elevated = pathManager.GetFarElevatedRanges(path);
+                        structures ??= new GameObject("Structures");
+                        SuspensionBridgeGenerator.GenerateFar(structures, points, path);
+                    }
+                }
+                Mesh mesh = known && path.path_type == Constants.PATH_RUNWAY
+                    ? RunwayGround.Build(path, points, true, out Material[] materials)
+                    : PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
+                if (mesh == null) continue;
+                temporary.Add(mesh);
+                for (int sub = 0; sub < mesh.subMeshCount; sub++)
+                {
+                    Material material = materials != null && materials.Length > 0 ? materials[Mathf.Min(sub, materials.Length - 1)] : null;
+                    if (material == null) continue;
+                    if (!groups.TryGetValue(material, out List<CombineInstance> group)) groups[material] = group = new List<CombineInstance>();
+                    group.Add(new CombineInstance { mesh = mesh, subMeshIndex = sub, transform = Matrix4x4.identity });
+                }
+                if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
+                {
+                    yield return RenderWorkScheduler.Continue;
+                    if (!CanContinueChunk(chunk, s)) yield break;
+                    watch.Restart();
                 }
             }
-            Mesh mesh = known && path.path_type == Constants.PATH_RUNWAY
-                ? RunwayGround.Build(path, points, true, out Material[] materials)
-                : PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
-            if (mesh == null) continue;
-            temporary.Add(mesh);
-            for (int sub = 0; sub < mesh.subMeshCount; sub++)
+            var built = new List<(Mesh, Material)>();
+            foreach (var group in groups)
             {
-                Material material = materials != null && materials.Length > 0 ? materials[Mathf.Min(sub, materials.Length - 1)] : null;
-                if (material == null) continue;
-                if (!groups.TryGetValue(material, out List<CombineInstance> group)) groups[material] = group = new List<CombineInstance>();
-                group.Add(new CombineInstance { mesh = mesh, subMeshIndex = sub, transform = Matrix4x4.identity });
+                var combined = new Mesh { name = "CityOverviewPaths", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                combined.CombineMeshes(group.Value.ToArray(), true, true);
+                built.Add((combined, group.Key));
             }
-            if (watch.Elapsed.TotalMilliseconds > PerformanceConfig.SliceBudgetMs)
+            if (structures != null && structures.transform.childCount == 0)
             {
-                yield return RenderWorkScheduler.Continue;
-                watch.Restart();
+                Destroy(structures);
+                structures = null;
             }
-        }
-        var built = new List<(Mesh, Material)>();
-        foreach (var group in groups)
-        {
-            var combined = new Mesh { name = "CityOverviewPaths", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-            combined.CombineMeshes(group.Value.ToArray(), true, true);
-            built.Add((combined, group.Key));
-        }
-        foreach (var mesh in temporary) Destroy(mesh);
-        if (structures != null && structures.transform.childCount == 0)
-        {
-            Destroy(structures);
+            GameObject handoff = structures;
             structures = null;
+            ReplaceMeshes(chunk, built, handoff);
         }
-        ReplaceMeshes(chunk, built, structures);
+        finally
+        {
+            foreach (var mesh in temporary) if (mesh != null) Destroy(mesh);
+            if (structures != null) Destroy(structures);
+        }
     }
 
     /// <summary>Subdivide centerlines to terrain-following sample spacing and place at overview heights. Lower slightly to avoid matching actual band heights.</summary>
