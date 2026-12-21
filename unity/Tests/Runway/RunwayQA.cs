@@ -258,8 +258,35 @@ public static class RunwayQA
             "Runway frontage within the tolerance band");
     }
 
+    static void CheckFlightThrust()
+    {
+        // 誘導路の形状に依存せず、接地・減速・駐機前後・離陸滑走の各区間を再現する。
+        var flight = Activator.CreateInstance(T("AmbientVehicleManager+Flight"));
+        var vehicle = Activator.CreateInstance(T("AmbientVehicleManager+Vehicle"));
+        Set(vehicle, "flight", flight);
+        var along = new[] { 0f, 6000f, 7200f, 7300f, 7350f, 7400f, 7500f, 9000f, 15000f };
+        Set(flight, "along", along);
+        Set(flight, "points", along.Select(s => Vector3.forward * s).ToArray());
+        Set(flight, "speeds", new[] { 75f, 70f, 12f, 8f, 2f, 8f, 2f, 75f, 95f });
+        Set(flight, "parkIndex", 4);
+        float stop = along[4];
+        float ThrustAt(float s)
+        {
+            Set(flight, "s", s);
+            Set(flight, "parkedUntil", s > stop ? 0f : -1f);
+            T("AmbientVehicleManager").GetMethod("MoveFlight", Fields).Invoke(null, new[] { vehicle, 0f });
+            return (float)Field(flight, "thrust");
+        }
+        float touchdown = ThrustAt(along[1]);
+        float rollout = ThrustAt((along[1] + along[2]) / 2);
+        Check(touchdown > 0.9f && rollout > 0 && rollout < touchdown, "Engine fades through landing rollout");
+        Check(ThrustAt(stop - 1) == 0 && ThrustAt(stop + 1) == 0, "Idle thrust on taxi and pushback");
+        Check(ThrustAt(along[^3]) == 1f && (float)Field(vehicle, "speed") < 10f, "Takeoff thrust before gaining speed");
+    }
+
     static IEnumerator Suite()
     {
+        CheckFlightThrust();
         var master = new GameObject("Master").AddComponent(T("MasterDataStore"));
         var row = Activator.CreateInstance(T("PathMasterItem"));
         Set(row, "model_type", "runway"); Set(row, "body_material", "PATH_CONCRETE"); Set(row, "width", 60f);

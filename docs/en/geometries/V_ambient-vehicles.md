@@ -6,6 +6,8 @@ Aircraft and offshore ships appear at fixed frequencies regardless of city state
 
 Ships use saved coastlines as authoritative land boundaries and navigate only open sea. Reclamation expands coastlines; a changed reloaded version redistributes offshore ships. Vehicles render every frame without GameObjects and advance on `TrafficClock`, stopping during traffic pause ([vehicle rendering](O_vehicle-rendering.md)). Ship wakes are transparent sea overlays sharing foam noise through `Assets/Shaders/WaterNoise.hlsl`.
 
+Of the aircraft that share the airliner model, only airport flights report their position, velocity, and thrust to the [shared audio system](../programs/sound.md). They release their audio sources while parked.
+
 Entry points are `AmbientVehicleManager` for spawning, movement, and rendering, `AmbientVehicleManager.PortCalls.cs` for port calls, `AmbientVehicleManager.AirportCalls.cs` for airport flights, `SeaRoute` for approach routes, and `ShipWake` for wakes.
 
 ## Model names

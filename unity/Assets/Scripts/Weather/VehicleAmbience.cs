@@ -2,14 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Loop 3D running sounds at moving cars, buses, and trains without changing economic state.
-/// VehicleManager / TransitVehicleManager report emitter positions and speeds through <see cref="Report"/> each frame;
-/// emitters disappear automatically when reports stop. Use reported world coordinates directly, matching vehicle GameObjects.
+/// 車・バス・列車・空港の発着便から描画と同じワールド座標を受け取り、近いものだけを3Dループ再生する。
+/// 通知が途絶えた音源は自動的に解放する。
 /// </summary>
 public sealed class VehicleAmbience : MonoBehaviour
 {
     /// <summary>Car and Bus share the same engine-sound source; only reporters differ.</summary>
-    public enum Kind { Car = 0, Bus = 1, Train = 2 }
+    public enum Kind { Car = 0, Bus = 1, Train = 2, Jet = 3 }
 
     /// <summary>Train sound layers, named by clips in Resources/Audio/Vehicles. Empty layers remain silent.</summary>
     public sealed class TrainSound
@@ -18,8 +17,9 @@ public sealed class VehicleAmbience : MonoBehaviour
         public string motor;
     }
 
-    public const int CarVoices = 6, TrainVoices = 3;
+    public const int CarVoices = 6, TrainVoices = 3, JetVoices = 3;
     public const float CarMinDistance = 5f, CarMaxDistance = 120f, TrainMinDistance = 10f, TrainMaxDistance = 400f;
+    public const float JetWhineDistance = 750f, JetRumbleDistance = 2500f;
     public const float RefreshSeconds = 0.25f, FadeSeconds = 0.3f, StaleSeconds = 1f;
     private const string CarClip = "vehicle-car";
 
@@ -29,6 +29,8 @@ public sealed class VehicleAmbience : MonoBehaviour
         public TrainSound sound;
         public Vector3 position;
         public float speed, reported, distance;
+        public Vector3 velocity;
+        public float thrust;
         public bool removed;
     }
 
@@ -36,14 +38,15 @@ public sealed class VehicleAmbience : MonoBehaviour
     {
         public AudioSource source;
         public AudioSource motor, slow, fast;
-        public float tempo;
+        public float tempo, thrust;
         public Emitter emitter;
         public float gain;
     }
 
     private static readonly Dictionary<(Kind, long), Emitter> emitters = new Dictionary<(Kind, long), Emitter>();
     private readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
-    private readonly Voice[] carVoices = new Voice[CarVoices], trainVoices = new Voice[TrainVoices];
+    private readonly Voice[] carVoices = new Voice[CarVoices], trainVoices = new Voice[TrainVoices], jetVoices = new Voice[JetVoices];
+    private readonly List<Voice> allVoices = new List<Voice>(CarVoices + TrainVoices + JetVoices);
     private readonly List<Emitter> candidates = new List<Emitter>();
     private readonly List<(Kind, long)> stale = new List<(Kind, long)>();
     private IpcClient ipc;
@@ -58,6 +61,19 @@ public sealed class VehicleAmbience : MonoBehaviour
     /// </summary>
     public static void Report(Kind kind, long id, Vector3 position, float speed, TrainSound sound = null)
     {
+        var emitter = Register(kind, id, position, sound);
+        emitter.speed = float.IsNaN(speed) || float.IsInfinity(speed) ? 0f : Mathf.Max(0f, speed);
+    }
+
+    public static void ReportJet(long id, Vector3 position, Vector3 velocity, float thrust)
+    {
+        var emitter = Register(Kind.Jet, id, position, null);
+        emitter.velocity = velocity;
+        emitter.thrust = Mathf.Clamp01(thrust);
+    }
+
+    private static Emitter Register(Kind kind, long id, Vector3 position, TrainSound sound)
+    {
         var key = (kind, id);
         if (!emitters.TryGetValue(key, out var emitter) || emitter.sound != sound)
         {
@@ -65,8 +81,8 @@ public sealed class VehicleAmbience : MonoBehaviour
             emitters[key] = emitter = new Emitter { kind = kind, sound = sound };
         }
         emitter.position = position;
-        emitter.speed = float.IsNaN(speed) || float.IsInfinity(speed) ? 0f : Mathf.Max(0f, speed);
         emitter.reported = Time.unscaledTime;
+        return emitter;
     }
 
     public static void Remove(Kind kind, long id)
@@ -94,24 +110,43 @@ public sealed class VehicleAmbience : MonoBehaviour
     public static float TrainTempo(float speed) => Mathf.Lerp(0.65f, 1.5f, Mathf.Clamp01(speed / 30f));
     public static float TrainMotorPitch(float speed) => Mathf.Lerp(0.8f, 2f, Mathf.Clamp01(speed / 30f));
 
-    private static bool IsTrain(Kind kind) => kind == Kind.Train;
-
     private void Awake()
     {
-        for (int i = 0; i < carVoices.Length; i++) carVoices[i] = CreateVoice("Vehicle voice car " + i, false);
+        for (int i = 0; i < carVoices.Length; i++)
+            carVoices[i] = new Voice { source = CreateSource("Vehicle voice car " + i, Kind.Car, CarMaxDistance) };
         for (int i = 0; i < trainVoices.Length; i++)
         {
-            trainVoices[i] = CreateVoice("Vehicle voice train " + i, true);
-            trainVoices[i].slow = CreateVoice("Vehicle rolling slow " + i, true).source;
-            trainVoices[i].fast = CreateVoice("Vehicle rolling fast " + i, true).source;
-            trainVoices[i].motor = CreateVoice("Vehicle motor train " + i, true).source;
+            trainVoices[i] = new Voice
+            {
+                source = CreateSource("Vehicle voice train " + i, Kind.Train, TrainMaxDistance),
+                slow = CreateSource("Vehicle rolling slow " + i, Kind.Train, TrainMaxDistance),
+                fast = CreateSource("Vehicle rolling fast " + i, Kind.Train, TrainMaxDistance),
+                motor = CreateSource("Vehicle motor train " + i, Kind.Train, TrainMaxDistance),
+            };
         }
+        for (int i = 0; i < jetVoices.Length; i++)
+        {
+            jetVoices[i] = new Voice
+            {
+                source = CreateSource("Vehicle voice jet " + i, Kind.Jet, JetWhineDistance),
+                motor = CreateSource("Vehicle rumble jet " + i, Kind.Jet, JetRumbleDistance),
+            };
+            // 通過後の低音が片耳に偏らないよう、機体の方向を示す高音より広げる。
+            jetVoices[i].motor.spread = 110f;
+        }
+        allVoices.AddRange(carVoices);
+        allVoices.AddRange(trainVoices);
+        allVoices.AddRange(jetVoices);
     }
 
-    private static Voice CreateVoice(string name, bool train)
+    private static AudioSource CreateSource(string name, Kind kind, float maxDistance)
     {
-        float minDistance = train ? TrainMinDistance : CarMinDistance;
-        float maxDistance = train ? TrainMaxDistance : CarMaxDistance;
+        float minDistance = kind switch
+        {
+            Kind.Jet => maxDistance * 0.04f,
+            Kind.Train => TrainMinDistance,
+            _ => CarMinDistance,
+        };
         // Keep sources as parentless roots. FloatingOrigin shifts every Transform individually, so parenting would apply offsets twice.
         var source = new GameObject(name).AddComponent<AudioSource>();
         source.playOnAwake = false;
@@ -122,15 +157,23 @@ public sealed class VehicleAmbience : MonoBehaviour
         source.maxDistance = maxDistance;
         // Normalize distance with maximum range at 1. Retain near-field impact while leaving only faint low-frequency sound far away.
         float near = minDistance / maxDistance;
-        // Treat trains as large emitters audible at distance, controlling volume range independently of high-frequency loss.
-        var volumeCurve = train ? new AnimationCurve(
-            new Keyframe(0f, 1f), new Keyframe(near, 1f),
-            new Keyframe(30f / maxDistance, 0.8f), new Keyframe(50f / maxDistance, 0.65f),
-            new Keyframe(100f / maxDistance, 0.4f), new Keyframe(200f / maxDistance, 0.18f),
-            new Keyframe(300f / maxDistance, 0.07f), new Keyframe(1f, 0f)) : new AnimationCurve(
-            new Keyframe(0f, 1f), new Keyframe(near, 1f),
-            new Keyframe(near * 3f, 0.35f), new Keyframe(near * 5f, 0.2f),
-            new Keyframe(near * 10f, 0.08f), new Keyframe(near * 20f, 0.02f), new Keyframe(1f, 0f));
+        // ジェットの2層は同じ減衰形状を異なる距離に引き伸ばし、離れるほど低音だけが残るようにする。
+        var volumeCurve = kind switch
+        {
+            Kind.Jet => new AnimationCurve(
+                new Keyframe(0f, 1f), new Keyframe(near, 1f),
+                new Keyframe(0.12f, 0.78f), new Keyframe(0.28f, 0.45f),
+                new Keyframe(0.55f, 0.18f), new Keyframe(0.8f, 0.055f), new Keyframe(1f, 0f)),
+            Kind.Train => new AnimationCurve(
+                new Keyframe(0f, 1f), new Keyframe(near, 1f),
+                new Keyframe(30f / maxDistance, 0.8f), new Keyframe(50f / maxDistance, 0.65f),
+                new Keyframe(100f / maxDistance, 0.4f), new Keyframe(200f / maxDistance, 0.18f),
+                new Keyframe(300f / maxDistance, 0.07f), new Keyframe(1f, 0f)),
+            _ => new AnimationCurve(
+                new Keyframe(0f, 1f), new Keyframe(near, 1f),
+                new Keyframe(near * 3f, 0.35f), new Keyframe(near * 5f, 0.2f),
+                new Keyframe(near * 10f, 0.08f), new Keyframe(near * 20f, 0.02f), new Keyframe(1f, 0f)),
+        };
         source.SetCustomCurve(AudioSourceCurveType.CustomRolloff, volumeCurve);
         var lowPass = source.gameObject.AddComponent<AudioLowPassFilter>();
         lowPass.lowpassResonanceQ = 1f;
@@ -139,11 +182,11 @@ public sealed class VehicleAmbience : MonoBehaviour
             new Keyframe(0f, 22000f), new Keyframe(near, 22000f),
             new Keyframe(near * 3f, 14000f), new Keyframe(near * 5f, 10000f),
             new Keyframe(near * 10f, 6000f), new Keyframe(near * 20f, 3500f), new Keyframe(1f, 2500f));
-        if (train) cutoffCurve.AddKey(new Keyframe(300f / maxDistance, 2500f));
+        if (kind == Kind.Train) cutoffCurve.AddKey(new Keyframe(300f / maxDistance, 2500f));
         lowPass.customCutoffCurve = cutoffCurve;
         source.dopplerLevel = 0f; // Rapid camera movement would cause pitch fluctuations if Doppler remained enabled.
         source.volume = 0f;
-        return new Voice { source = source };
+        return source;
     }
 
     private void Update()
@@ -165,12 +208,14 @@ public sealed class VehicleAmbience : MonoBehaviour
         {
             nextRefresh = Time.unscaledTime + RefreshSeconds;
             DropStale();
-            Refresh(carVoices, listener, false, CarMaxDistance);
-            Refresh(trainVoices, listener, true, TrainMaxDistance);
+            Refresh(carVoices, listener, Kind.Car, CarMaxDistance);
+            Refresh(trainVoices, listener, Kind.Train, TrainMaxDistance);
+            Refresh(jetVoices, listener, Kind.Jet, JetRumbleDistance);
         }
         float step = Time.unscaledDeltaTime / FadeSeconds;
         Drive(carVoices, listener, step, CarMaxDistance);
         Drive(trainVoices, listener, step, TrainMaxDistance);
+        Drive(jetVoices, listener, step, JetRumbleDistance);
     }
 
     /// <summary>Remove emitters whose reports stopped, covering trains leaving range and vehicles disappearing without Remove.</summary>
@@ -182,12 +227,12 @@ public sealed class VehicleAmbience : MonoBehaviour
     }
 
     /// <summary>Select audible emitters nearest-camera first and assign free sources, retaining assignments for playing emitters.</summary>
-    private void Refresh(Voice[] voices, Vector3 listener, bool train, float maxDistance)
+    private void Refresh(Voice[] voices, Vector3 listener, Kind kind, float maxDistance)
     {
         candidates.Clear();
         foreach (var emitter in emitters.Values)
         {
-            if (IsTrain(emitter.kind) != train) continue;
+            if ((emitter.kind == Kind.Bus ? Kind.Car : emitter.kind) != kind) continue;
             emitter.distance = Vector3.Distance(emitter.position, listener);
             if (emitter.distance < maxDistance) candidates.Add(emitter);
         }
@@ -205,10 +250,17 @@ public sealed class VehicleAmbience : MonoBehaviour
             if (voice == null) return;
             voice.emitter = emitter;
             voice.gain = 0f;
-            voice.tempo = TrainTempo(emitter.speed);
             // Vary start positions to avoid synchronized nearby vehicles. Different-tempo wheel layers start at the same phase for blending.
             float phase = Random.value * 0.95f;
-            if (!train) { StartLayer(voice.source, Clip(CarClip), emitter.position, CarPitch(emitter.speed), phase); continue; }
+            if (kind == Kind.Car) { StartLayer(voice.source, Clip(CarClip), emitter.position, CarPitch(emitter.speed), phase); continue; }
+            if (kind == Kind.Jet)
+            {
+                voice.thrust = emitter.thrust;
+                StartLayer(voice.source, Clip("vehicle-jet-whine"), emitter.position, 1f, phase);
+                StartLayer(voice.motor, Clip("vehicle-jet-rumble"), emitter.position, 1f, phase);
+                continue;
+            }
+            voice.tempo = TrainTempo(emitter.speed);
             string wheel = emitter.sound?.wheel;
             bool hasWheel = !string.IsNullOrEmpty(wheel);
             StartLayer(voice.source, hasWheel ? Clip(wheel) : null, emitter.position, 1f, phase);
@@ -241,16 +293,24 @@ public sealed class VehicleAmbience : MonoBehaviour
             bool wanted = !emitter.removed && emitter.distance < maxDistance;
             voice.gain = Mathf.MoveTowards(voice.gain, wanted ? 1f : 0f, step);
             voice.source.transform.position = emitter.position;
-            bool train = IsTrain(emitter.kind);
-            voice.source.pitch = train ? 1f : CarPitch(emitter.speed);
-            voice.tempo = Mathf.MoveTowards(voice.tempo, TrainTempo(emitter.speed), Time.unscaledDeltaTime * 0.8f);
-            if (voice.slow != null) voice.slow.transform.position = emitter.position;
-            if (voice.fast != null) voice.fast.transform.position = emitter.position;
-            if (voice.motor != null)
+            if (voice.motor != null) voice.motor.transform.position = emitter.position;
+            if (emitter.kind == Kind.Jet)
             {
-                voice.motor.transform.position = emitter.position;
+                // カメラ操作で音程が揺れないよう、機体自身の接近・離反速度だけをドップラー効果に使う。
+                float closing = Vector3.Dot(emitter.velocity, (listener - emitter.position).normalized);
+                float shift = 1f + 0.5f * closing / 343f;
+                voice.thrust = Mathf.MoveTowards(voice.thrust, emitter.thrust, Time.unscaledDeltaTime * 0.35f);
+                voice.source.pitch = Mathf.Lerp(0.72f, 0.98f, voice.thrust) * shift;
+                voice.motor.pitch = Mathf.Lerp(0.84f, 1.02f, voice.thrust) * shift;
+            }
+            else if (emitter.kind == Kind.Train)
+            {
+                voice.tempo = Mathf.MoveTowards(voice.tempo, TrainTempo(emitter.speed), Time.unscaledDeltaTime * 0.8f);
+                voice.slow.transform.position = emitter.position;
+                voice.fast.transform.position = emitter.position;
                 voice.motor.pitch = Mathf.MoveTowards(voice.motor.pitch, TrainMotorPitch(emitter.speed), Time.unscaledDeltaTime * 0.8f);
             }
+            else voice.source.pitch = CarPitch(emitter.speed);
             Apply(voice);
             if (!wanted && voice.gain <= 0f) Stop(voice);
         }
@@ -283,8 +343,7 @@ public sealed class VehicleAmbience : MonoBehaviour
     public void SetVolume(float value)
     {
         volume = float.IsNaN(value) || float.IsInfinity(value) ? 0f : Mathf.Clamp01(value);
-        foreach (var voice in carVoices) Apply(voice);
-        foreach (var voice in trainVoices) Apply(voice);
+        foreach (var voice in allVoices) Apply(voice);
     }
 
     private void Apply(Voice voice)
@@ -292,7 +351,12 @@ public sealed class VehicleAmbience : MonoBehaviour
         if (voice?.source == null) return;
         var emitter = voice.emitter;
         float gain = voice.gain * volume;
-        if (emitter != null && IsTrain(emitter.kind))
+        if (emitter?.kind == Kind.Jet)
+        {
+            voice.source.volume = gain * Mathf.Lerp(0.095f, 0.55f, voice.thrust);
+            voice.motor.volume = gain * Mathf.Lerp(0.05f, 0.65f, voice.thrust);
+        }
+        else if (emitter?.kind == Kind.Train)
         {
             float slowWeight = Mathf.Clamp01((1f - voice.tempo) / 0.35f);
             float fastWeight = Mathf.Clamp01((voice.tempo - 1f) / 0.5f);
@@ -300,10 +364,9 @@ public sealed class VehicleAmbience : MonoBehaviour
             voice.source.volume = rollingGain * (1f - slowWeight - fastWeight);
             voice.slow.volume = rollingGain * slowWeight;
             voice.fast.volume = rollingGain * fastWeight;
+            voice.motor.volume = gain * TrainMotorGain(emitter.speed);
         }
         else voice.source.volume = gain;
-        if (voice.motor != null)
-            voice.motor.volume = emitter == null ? 0f : gain * TrainMotorGain(emitter.speed);
     }
 
     /// <summary>Number of currently playing sources, for verification.</summary>
@@ -312,8 +375,7 @@ public sealed class VehicleAmbience : MonoBehaviour
         get
         {
             int n = 0;
-            foreach (var voice in carVoices) if (IsPlaying(voice)) n++;
-            foreach (var voice in trainVoices) if (IsPlaying(voice)) n++;
+            foreach (var voice in allVoices) if (IsPlaying(voice)) n++;
             return n;
         }
     }
@@ -329,8 +391,7 @@ public sealed class VehicleAmbience : MonoBehaviour
     private void StopAudio()
     {
         if (!running) return;
-        foreach (var voice in carVoices) Stop(voice);
-        foreach (var voice in trainVoices) Stop(voice);
+        foreach (var voice in allVoices) Stop(voice);
         running = false;
         nextRefresh = 0f;
     }
@@ -356,8 +417,7 @@ public sealed class VehicleAmbience : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (var voice in carVoices) if (voice?.source != null) Destroy(voice.source.gameObject);
-        foreach (var voice in trainVoices)
+        foreach (var voice in allVoices)
         {
             if (voice?.source != null) Destroy(voice.source.gameObject);
             if (voice?.motor != null) Destroy(voice.motor.gameObject);

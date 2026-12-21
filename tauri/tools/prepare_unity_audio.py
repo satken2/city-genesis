@@ -18,6 +18,8 @@ TRACKS = [
     ("628966__*", "vehicle-car", "Vehicles", "GazarianGorik", "CC0 1.0"),
     ("0e06-1043-43d7-bc07-118a8ae6a481.mp3", "vehicle-train", "Vehicles", "City Genesis", "Original recording"),
     ("700034__*.wav", "vehicle-train-motor", "Vehicles", "JotrainG", "CC0 1.0"),
+    ("187734__*.flac", "vehicle-jet-whine", "Vehicles", "qubodup", "CC0 1.0"),
+    ("534856__*.ogg", "vehicle-jet-rumble", "Vehicles", "m_cel", "CC0 1.0"),
 ]
 
 # 長い環境音は常駐させずStreaming、同じクリップを複数の位置で同時に3D再生する短いループはCompressed In Memory+モノラル。
@@ -80,11 +82,12 @@ def main():
         duration = sum(frame["nb_samples"] for frame in info["frames"]) / int(info["streams"][0]["sample_rate"])
         end = duration - 2
         # 末尾と先頭を等電力クロスフェードし、継ぎ目を曲中に移してループ端を連続させる。
+        # loudnormの最終ブロックで生じる時刻のずれをサンプル数から直し、Unityでのループに無音が挟まるのを防ぐ。
         graph = (f"[0:a]asplit=3[b][t][h];[b]atrim=start=2:end={end},asetpts=PTS-STARTPTS[body];"
                  f"[t]atrim=start={end},asetpts=PTS-STARTPTS[tail];"
                  "[h]atrim=end=2,asetpts=PTS-STARTPTS[head];"
                  "[tail][head]acrossfade=d=2:c1=qsin:c2=qsin[seam];"
-                 "[body][seam]concat=n=2:v=0:a=1,loudnorm=I=-24:TP=-3:LRA=11[out]")
+                 "[body][seam]concat=n=2:v=0:a=1,loudnorm=I=-24:TP=-3:LRA=11,asetpts=N/SR/TB[out]")
         # 短い完成済みループは周期を保ち、2秒クロスフェードによる空区間を作らない。
         if key == "vehicle-train-motor":
             graph = "[0:a]loudnorm=I=-24:TP=-3:LRA=11[out]"

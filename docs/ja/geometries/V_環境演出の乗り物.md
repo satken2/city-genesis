@@ -6,6 +6,8 @@
 
 船は保存された海岸線を陸地の正とし、外洋だけを航行する。海岸線は埋立の完了で広がるので、取り直して版が変わると沖合の船を配り直す。乗り物はGameObjectを持たずに毎フレーム描き、交通演出の時計 `TrafficClock` で進むので、交通の一時停止中は止まる([車両の走行描画](O_車両の走行描画.md))。船の航跡は海面に重ねる半透明の帯で、泡のノイズを海面と共有する(`Assets/Shaders/WaterNoise.hlsl`)。
 
+同じ旅客機モデルを使う機体のうち、空港の発着便だけが機体の位置・速度・推力を[共通の音源管理](../programs/サウンドシステム.md)に渡す。駐機中は音源を解放する。
+
 実装の入口は `AmbientVehicleManager`(発生・移動・描画。入港船は `AmbientVehicleManager.PortCalls.cs`、空港の発着便は `AmbientVehicleManager.AirportCalls.cs`)、`SeaRoute`(入港船の航路)、`ShipWake`(航跡)。
 
 ## モデルの命名

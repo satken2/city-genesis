@@ -23,6 +23,8 @@ public sealed partial class AmbientVehicleManager
         public float s;                 // Distance travelled [m].
         public float parkedUntil = -1f; // TrafficClock.Time to leave the stand; negative until parked.
         public float lift;              // Model origin to its lowest point, so wheels touch the ground.
+        public Vector3 velocity;
+        public float thrust;
     }
 
     private static readonly Spec Airliner = new Spec { model = "ambient_airliner" };
@@ -244,7 +246,11 @@ public sealed partial class AmbientVehicleManager
     {
         Flight flight = v.flight;
         float park = flight.along[flight.parkIndex];
-        if (flight.s >= park && flight.parkedUntil < 0f) flight.parkedUntil = TrafficClock.Time + flight.stay;
+        if (flight.s >= park && flight.parkedUntil < 0f)
+        {
+            flight.parkedUntil = TrafficClock.Time + flight.stay;
+            VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, flight.agentId);
+        }
         if (flight.s >= park && TrafficClock.Time < flight.parkedUntil) return;
         float limit = flight.parkedUntil < 0f ? park : flight.along[flight.along.Length - 1];
         v.speed = FlightSpeed(flight, flight.s);
@@ -278,6 +284,9 @@ public sealed partial class AmbientVehicleManager
         float t = span > 1e-4f ? Mathf.Clamp01((flight.s - flight.along[i]) / span) : 1f;
         v.position = Vector3.Lerp(from, to, t) + Vector3.up * flight.lift;
         Vector3 d = to - from;
+        // 離陸滑走では加速に先立って推力を上げ、着陸後は実際の減速に合わせて絞る。
+        flight.thrust = Mathf.InverseLerp(TaxiSpeed, LiftOffSpeed, Mathf.Max(v.speed, flight.speeds[i + 1]));
+        flight.velocity = d.normalized * v.speed;
         float horizontal = new Vector2(d.x, d.z).magnitude;
         if (horizontal < 1e-3f) return;
         float target = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;

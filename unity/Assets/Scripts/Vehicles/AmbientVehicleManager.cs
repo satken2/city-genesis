@@ -159,12 +159,16 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
     private void RemoveVehicles(System.Predicate<Vehicle> match)
     {
         for (int i = vehicles.Count - 1; i >= 0; i--)
-        {
-            if (!match(vehicles[i])) continue;
-            vehicles[i].trail?.Dispose();
-            vehicles[i].wake?.Dispose();
-            vehicles.RemoveAt(i);
-        }
+            if (match(vehicles[i])) RemoveVehicleAt(i);
+    }
+
+    private void RemoveVehicleAt(int i)
+    {
+        var v = vehicles[i];
+        if (v.flight != null) VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, v.flight.agentId);
+        v.trail?.Dispose();
+        v.wake?.Dispose();
+        vehicles.RemoveAt(i);
     }
 
     private void Update()
@@ -213,9 +217,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
             else MoveShip(v, dt);
             if (v.dead || v.travelled >= v.routeLength)
             {
-                v.trail?.Dispose();
-                v.wake?.Dispose();
-                vehicles.RemoveAt(i);
+                RemoveVehicleAt(i);
                 continue;
             }
             v.trail?.Record(v.position, TrafficClock.Time);
@@ -252,8 +254,11 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
                 };
                 Graphics.RenderMesh(rp, part.mesh, part.submesh, matrix * part.local);
             }
+            bool activeFlight = v.flight != null && TrafficClock.Time >= v.flight.parkedUntil;
+            if (activeFlight)
+                VehicleAmbience.ReportJet(v.flight.agentId, v.position + offset, v.flight.velocity, v.flight.thrust);
             // 空港の発着便も上空の機体も同じ翼端を使う。駐機中は消し、上昇・降下の傾きには機体と一緒に従わせる。
-            if (v.spec.air || (v.flight != null && TrafficClock.Time >= v.flight.parkedUntil))
+            if (v.spec.air || activeFlight)
             {
                 Vector3 tip = v.spec.model switch
                 {
