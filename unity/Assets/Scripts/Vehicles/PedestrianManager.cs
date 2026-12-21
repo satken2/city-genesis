@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 using GeneratedModels;
 
 /// <summary>
@@ -9,7 +8,8 @@ using GeneratedModels;
 /// Counts follow VehicleManager: use a total cap from pedestrian traffic and per-road time-averaged density
 /// to regulate spawning and roadside arrivals. Do not remove at path ends.
 /// 遮断中の踏切の手前で待つ。歩行者同士の追従や衝突判定は行わない。
-/// Entities have no GameObjects; each frame their placement and gait phase go to the Pedestrian shader, which moves the limbs.
+/// Entities have no GameObjects; each frame they go to the shared drawing (PedestrianFigures), whose shader moves the limbs.
+/// People leave from and go into entrances in proportion to building use, and a person coming out of a building looks like its visitors.
 /// </summary>
 public sealed partial class PedestrianManager : MonoBehaviour
 {
@@ -44,6 +44,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private readonly List<Bucket> buckets = new List<Bucket>();
     private readonly Dictionary<int, Bucket> bucketByPath = new Dictionary<int, Bucket>();
     private readonly List<(Walk walk, bool forward, float weight)> candidates = new List<(Walk, bool, float)>();
+    private readonly List<(Entrance entry, float use, float suited, bool sameSide)> arrivalOptions = new List<(Entrance, float, float, bool)>();
     private readonly VehiclePopulationBudget population = new VehiclePopulationBudget();
     private ParcelManager parcelManager;
     private BuildingManager buildingManager;
@@ -59,15 +60,9 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private Vector3 lastCenter;
     private bool hasCenter;
     private int densityTick;
-    private readonly List<Model> models = new List<Model>();
-    private bool modelsProbed;
-    private Shader figureShader;
-    private MaterialPropertyBlock figureProperties;
+    private PedestrianFigures figures;
+    private readonly Dictionary<int, (int version, float area)> floorAreas = new Dictionary<int, (int, float)>();
     private const int MaxModelVariants = 16;
-    private static readonly int FiguresId = Shader.PropertyToID("_Pedestrians");
-    private static readonly int StepLengthId = Shader.PropertyToID("_StepLength");
-    private static readonly int PartLocalId = Shader.PropertyToID("_PartLocal");
-    private static readonly int PartNormalId = Shader.PropertyToID("_PartNormal");
 
     private sealed class Walk
     {
@@ -101,28 +96,6 @@ public sealed partial class PedestrianManager : MonoBehaviour
         public int signature;
         public List<Entrance> entries;
     }
-    /// <summary>One figure as the Pedestrian shader reads it; the layout must match its PedestrianInstance.</summary>
-    private struct Figure
-    {
-        public Vector4 positionScale;   // Foot position and uniform scale.
-        public Vector4 headingGait;     // Heading x, heading z, gait phase in cycles, 1 while walking or 0 while standing.
-    }
-    private sealed class Model
-    {
-        public PropRenderModel source;   // Null for the box used without FBX assets.
-        public readonly List<PropRenderModel.Part> parts = new List<PropRenderModel.Part>();   // Materials use the Pedestrian shader and are owned here.
-        public readonly List<Figure> figures = new List<Figure>();
-        public GraphicsBuffer buffer;
-
-        public void Dispose()
-        {
-            foreach (var part in parts) UnityEngine.Object.Destroy(part.material);
-            parts.Clear();
-            source?.Dispose();
-            buffer?.Dispose(); buffer = null;
-        }
-    }
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
@@ -191,17 +164,17 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private void OnDestroy()
     {
         AssetPackStore.CityChanging -= ForgetModels;
-        foreach (var model in models) model.Dispose();
-        models.Clear();
+        figures?.Dispose();
+        figures = null;
     }
 
     /// <summary>Reload models on city switches because the city's asset pack may differ.</summary>
     private void ForgetModels()
     {
         ClearPedestrians();
-        foreach (var model in models) model.Dispose();
-        models.Clear();
-        modelsProbed = false;
+        figures?.Dispose();
+        figures = null;
+        floorAreas.Clear();
     }
 
     private void ClearPedestrians()
@@ -426,7 +399,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     // Scan only nearby roads, recalculating entrances only when parcel, building, or centerline revisions change.
     // Unlike cars, pedestrians have no reverse exit lookup table; they use traffic-weighted random walks
-    // and, when scheduled to arrive, enter the first entrance ahead. Split work within the shared budget.
+    // and, when scheduled to arrive, enter an entrance ahead chosen by building use (PickArrival). Split work within the shared budget.
     private IEnumerator UpdateAccess(Vector3 center)
     {
         try
@@ -614,20 +587,41 @@ public sealed partial class PedestrianManager : MonoBehaviour
         else
         {
             // After initial placement, replenish only at building entrances or incoming management-circle boundaries, never midway along roads.
-            var options = new List<(float s, bool forward, Entrance entry)>();
+            // The entrances together keep the turns they would have at equal weights and share them by use, so the balance with
+            // arrivals from beyond the circle stays.
+            var options = new List<(float s, bool forward, Entrance entry, float weight)>();
+            float use = 0;
             if (entrances.TryGetValue(walk.data.path_id, out var list))
                 foreach (var entry in list)
-                    if (ValidEntrance(entry, walk.data.path_id)) options.Add((entry.s, Random.value < .5f, entry));
+                {
+                    if (!ValidEntrance(entry, walk.data.path_id)) continue;
+                    float weight = Use(entry.building);
+                    options.Add((entry.s, Random.value < .5f, entry, weight));
+                    use += weight;
+                }
+            float share = use > 0 ? options.Count / use : 0;
+            for (int i = 0; i < options.Count; i++) options[i] = (options[i].s, options[i].forward, options[i].entry, options[i].weight * share);
             foreach (var interval in walk.intervals)
             {
-                if (interval.x > .1f) options.Add((interval.x + Mathf.Min(5, (interval.y - interval.x) * .25f), true, null));
-                if (interval.y < walk.line.Length - .1f) options.Add((interval.y - Mathf.Min(5, (interval.y - interval.x) * .25f), false, null));
+                if (interval.x > .1f) options.Add((interval.x + Mathf.Min(5, (interval.y - interval.x) * .25f), true, null, 1));
+                if (interval.y < walk.line.Length - .1f) options.Add((interval.y - Mathf.Min(5, (interval.y - interval.x) * .25f), false, null, 1));
             }
-            if (options.Count == 0) return;
-            var option = options[Random.Range(0, options.Count)]; s = option.s; forward = option.forward; origin = option.entry;
+            float total = 0;
+            foreach (var o in options) total += o.weight;
+            if (total <= 0) return;
+            float pick = Random.value * total;
+            int chosen = -1;
+            for (int i = 0; i < options.Count; i++)
+            {
+                if (options[i].weight <= 0) continue;
+                chosen = i; pick -= options[i].weight;
+                if (pick <= 0) break;
+            }
+            var option = options[chosen]; s = option.s; forward = option.forward; origin = option.entry;
         }
         var p = new Pedestrian
         {
+            set = origin != null ? VisitorSet(origin.building) : StreetSet(walk),
             variant = Random.Range(0, MaxModelVariants),
             speed = Mathf.Max(.1f, WalkSpeed * (1 + Random.Range(-walkSpeedJitter, walkSpeedJitter))),
             walked = Random.value * stepLength * 2,
@@ -638,6 +632,121 @@ public sealed partial class PedestrianManager : MonoBehaviour
         PlaceOnBand(p, walk, true);
         if (origin != null) Leave(p, walk, origin.side, origin.destination);
         active.Add(p);
+    }
+
+    /// <summary>
+    /// How much a building draws the people coming and going on its street: its operation rate (the rule the window lights follow)
+    /// times its floor area. Closed and empty buildings draw no one. Read from CityDataCache, whose utilization changes without a version bump.
+    /// </summary>
+    private float Use(int building)
+    {
+        var cache = CityDataCache.Instance;
+        if (cache == null || !cache.TryGetBuilding(building, out var record)) return 0;
+        float rate = BuildingMotion.OperationRate(record);
+        if (rate <= 0) return 0;
+        if (!floorAreas.TryGetValue(building, out var known) || known.version != record.version)
+        {
+            known = (record.version, FloorArea(record));
+            floorAreas[building] = known;
+        }
+        return rate * known.area;
+    }
+
+    private static float FloorArea(BuildingSummary record)
+    {
+        var footprint = BuildingMeshUtils.GetFootprint(record);
+        float twice = 0;
+        if (footprint != null)
+            for (int i = 0, j = footprint.Length - 1; i < footprint.Length; j = i++)
+                twice += footprint[j].x * footprint[i].y - footprint[i].x * footprint[j].y;
+        return Mathf.Max(1, Mathf.Abs(twice) * .5f) * Mathf.Max(1, record.floors ?? 1);
+    }
+
+    /// <summary>Figure set of a person coming out of a building, drawn from the looks of its visitors.</summary>
+    private int VisitorSet(int building)
+    {
+        var looks = PedestrianFigures.Visitors(building);
+        if (looks == null || !EnsureFigures()) return PedestrianFigures.ORDINARY_SET;
+        float pick = Random.value;
+        foreach (var look in looks)
+        {
+            pick -= look.Share;
+            if (pick < 0) return figures.Resolve(look.Set);
+        }
+        return PedestrianFigures.ORDINARY_SET;
+    }
+
+    /// <summary>
+    /// Figure set of a person whose building is unknown (initial placement, arrival from beyond the circle):
+    /// that of a visitor to a building on the street, chosen by use.
+    /// </summary>
+    private int StreetSet(Walk walk)
+    {
+        if (!entrances.TryGetValue(walk.data.path_id, out var list)) return PedestrianFigures.ORDINARY_SET;
+        float total = 0;
+        bool looks = false;
+        foreach (var entry in list)
+        {
+            total += Use(entry.building);
+            looks |= PedestrianFigures.Visitors(entry.building) != null;
+        }
+        if (!looks || total <= 0) return PedestrianFigures.ORDINARY_SET;
+        float pick = Random.value * total;
+        foreach (var entry in list)
+        {
+            pick -= Use(entry.building);
+            if (pick <= 0) return VisitorSet(entry.building);
+        }
+        return PedestrianFigures.ORDINARY_SET;
+    }
+
+    /// <summary>Share (0-1) of a building's visitors who look like the given figure set.</summary>
+    private float Suits(int set, int building)
+    {
+        var looks = PedestrianFigures.Visitors(building);
+        if (looks == null || !EnsureFigures()) return set == PedestrianFigures.ORDINARY_SET ? 1 : 0;
+        float share = 0, rest = 1;
+        foreach (var look in looks)
+        {
+            rest -= look.Share;
+            if (figures.Resolve(look.Set) == set) share += look.Share;
+        }
+        return set == PedestrianFigures.ORDINARY_SET ? share + Mathf.Max(0, rest) : share;
+    }
+
+    /// <summary>
+    /// Entrance ahead where a person leaving the street goes in. Buildings are chosen by use weighted by how many of their visitors look
+    /// like the person (one pulling a suitcase heads for a building whose visitors carry one), the same sidewalk side first.
+    /// When no building ahead suits the look, use alone decides. Null when no building ahead is in use.
+    /// </summary>
+    private Entrance PickArrival(Pedestrian p, List<Entrance> entries)
+    {
+        arrivalOptions.Clear();
+        foreach (var entry in entries)
+        {
+            float distance = (entry.s - p.s) * (p.forward ? 1 : -1);
+            if (distance < -.001f || !ValidEntrance(entry, p.pathId)) continue;
+            float use = Use(entry.building);
+            if (use > 0) arrivalOptions.Add((entry, use, use * Suits(p.set, entry.building), p.side == 0 || entry.side == p.side));
+        }
+        return PickArrival(true, true) ?? PickArrival(false, true) ?? PickArrival(true, false) ?? PickArrival(false, false);
+    }
+
+    private Entrance PickArrival(bool sameSide, bool suited)
+    {
+        float total = 0;
+        foreach (var o in arrivalOptions) if (o.sameSide == sameSide) total += suited ? o.suited : o.use;
+        if (total <= 0) return null;
+        float pick = Random.value * total;
+        Entrance chosen = null;
+        foreach (var o in arrivalOptions)
+        {
+            float weight = o.sameSide != sameSide ? 0 : suited ? o.suited : o.use;
+            if (weight <= 0) continue;
+            chosen = o.entry; pick -= weight;
+            if (pick <= 0) break;
+        }
+        return chosen;
     }
 
     /// <summary>Place on sidewalk side relative to path geometry, walking out from origin: site, station building, or vehicle door.</summary>
@@ -682,19 +791,8 @@ public sealed partial class PedestrianManager : MonoBehaviour
                 if (!p.InConnector && p.arrivalPending && (p.accessGeneration != accessGeneration || p.searchedPath != p.pathId))
                 {
                     p.accessGeneration = accessGeneration; p.searchedPath = p.pathId;
-                    // Select the nearest entrance ahead, preferring the same sidewalk side; if none exists,
-                    // cross the road to the opposite entrance, without crosswalk or signal modeling.
-                    Entrance selected = null; bool selectedSameSide = false;
-                    if (entrances.TryGetValue(p.pathId, out var entries))
-                        foreach (var entry in entries)
-                        {
-                            float distance = (entry.s - p.s) * (p.forward ? 1 : -1);
-                            if (distance < -.001f || !ValidEntrance(entry, p.pathId)) continue;
-                            bool sameSide = p.side == 0 || entry.side == p.side;
-                            if (selected != null && selectedSameSide && !sameSide) continue;
-                            if (selected == null || (sameSide && !selectedSameSide) || distance < (selected.s - p.s) * (p.forward ? 1 : -1))
-                            { selected = entry; selectedSameSide = sameSide; }
-                        }
+                    // An entrance on the opposite side is reached by crossing the road, without crosswalk or signal modeling.
+                    Entrance selected = entrances.TryGetValue(p.pathId, out var entries) ? PickArrival(p, entries) : null;
                     if (selected != null)
                     {
                         p.arrivalDistance = Mathf.Max(0, (selected.s - p.s) * (p.forward ? 1 : -1));
@@ -820,95 +918,31 @@ public sealed partial class PedestrianManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (active.Count == 0 && transitStops.Count == 0) return;
-        EnsureModels();
-        if (models.Count == 0) return;
-        foreach (var model in models) model.figures.Clear();
+        bool crowds = GraphicsConfig.Pedestrians && PedestrianFigures.HasSources;
+        if (active.Count == 0 && transitStops.Count == 0 && !crowds) return;
+        if (!EnsureFigures()) return;
+        figures.Begin();
         float fadeTime = Mathf.Max(.01f, fadeDuration);
         foreach (var p in active)
         {
             p.Sample(out Vector3 position, out Vector3 tangent);
-            AddFigure(position, tangent, p.variant, p.walked, p.moving, Mathf.Clamp01(p.fading ? 1 - p.fadeElapsed / fadeTime : p.age / fadeTime));
+            figures.Add(p.set, p.variant, position, tangent, p.walked, p.moving, Mathf.Clamp01(p.fading ? 1 - p.fadeElapsed / fadeTime : p.age / fadeTime));
         }
         AddTransitFigures();
-        float radius = renderRadius + despawnMargin;
-        var bounds = new Bounds(lastCenter, new Vector3(radius * 2, 2000, radius * 2));
-        figureProperties ??= new MaterialPropertyBlock();
-        figureProperties.SetFloat(StepLengthId, stepLength);
-        foreach (var model in models)
-        {
-            int count = model.figures.Count;
-            if (count == 0) continue;
-            if (model.buffer == null || model.buffer.count < count)
-            {
-                model.buffer?.Dispose();
-                model.buffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, Mathf.NextPowerOfTwo(Mathf.Max(64, count)), 32);
-            }
-            model.buffer.SetData(model.figures);
-            figureProperties.SetBuffer(FiguresId, model.buffer);
-            foreach (var part in model.parts)
-            {
-                figureProperties.SetMatrix(PartLocalId, part.local);
-                figureProperties.SetMatrix(PartNormalId, part.local.inverse.transpose);
-                var rp = new RenderParams(part.material) { worldBounds = bounds, matProps = figureProperties,
-                    shadowCastingMode = ShadowCastingMode.On, receiveShadows = true };
-                Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, count);
-            }
-        }
+        if (crowds) figures.AddFromSources();
+        figures.Draw();
     }
 
-    /// <summary>Queue one pedestrian for this frame. The gait phase follows distance walked, so faster walkers step faster; a stopped figure stands upright.</summary>
+    /// <summary>Queue one ordinary person for this frame (people at stops).</summary>
     private void AddFigure(Vector3 position, Vector3 heading, int variant, float walked, bool moving, float scale)
-    {
-        heading.y = 0;
-        heading = heading.sqrMagnitude < .0001f ? Vector3.forward : heading.normalized;
-        float phase = stepLength > 0 ? Mathf.Repeat(walked / (stepLength * 2), 1) : 0;
-        models[variant % models.Count].figures.Add(new Figure { positionScale = new Vector4(position.x, position.y, position.z, scale),
-            headingGait = new Vector4(heading.x, heading.z, phase, moving ? 1 : 0) });
-    }
+        => figures.Add(PedestrianFigures.ORDINARY_SET, variant, position, heading, walked, moving, scale);
 
-    /// <summary>
-    /// Load Models/Props/pedestrian_{n} from 0 upward; if no models exist, use humanoid boxes so rendering works without FBX assets.
-    /// Defer model checks on frames before ModelManager exists.
-    /// The Pedestrian shader moves the limbs from joint data in the models' UV channels; a model without it glides in its authored pose.
-    /// </summary>
-    private void EnsureModels()
+    /// <summary>Create the shared drawing on first use. False on frames before ModelManager exists.</summary>
+    private bool EnsureFigures()
     {
-        if (modelsProbed || ModelManager.Instance == null) return;
-        modelsProbed = true;
-        if (figureShader == null) figureShader = Resources.Load<Shader>("Shaders/Pedestrian");
-        for (int i = 0; i < MaxModelVariants; i++)
-        {
-            string name = $"pedestrian_{i}";
-            if (ModelManager.Instance.GetModel($"Models/Props/{name}", true) == null) break;
-            var source = new PropRenderModel(name);
-            if (source.normal.Count == 0) { source.Dispose(); break; }
-            var model = new Model { source = source };
-            foreach (var part in source.normal)
-            {
-                var color = part.material.HasProperty("_BaseColor") ? part.material.GetColor("_BaseColor") : part.material.color;
-                model.parts.Add(new PropRenderModel.Part { mesh = part.mesh, submesh = part.submesh, local = part.local,
-                    material = FigureMaterial(part.material.name, color,
-                        part.material.HasProperty("_Smoothness") ? part.material.GetFloat("_Smoothness") : .15f,
-                        part.material.HasProperty("_Metallic") ? part.material.GetFloat("_Metallic") : 0f) });
-            }
-            models.Add(model);
-        }
-        if (models.Count > 0) return;
-        var box = new Model();
-        box.parts.Add(new PropRenderModel.Part { mesh = Resources.GetBuiltinResource<Mesh>("Cube.fbx"), submesh = 0,
-            material = FigureMaterial("PedestrianBoxMaterial", new Color(.85f, .75f, .6f), .15f, 0f),
-            local = Matrix4x4.TRS(new Vector3(0, .85f, 0), Quaternion.identity, new Vector3(.4f, 1.7f, .3f)) });
-        models.Add(box);
-    }
-
-    private Material FigureMaterial(string name, Color color, float smoothness, float metallic)
-    {
-        var material = new Material(figureShader) { name = name };
-        material.SetColor("_BaseColor", color);
-        material.SetFloat("_Smoothness", smoothness);
-        material.SetFloat("_Metallic", metallic);
-        return material;
+        figures ??= new PedestrianFigures();
+        figures.StepLength = stepLength;
+        return figures.Prepare();
     }
 
     private static bool Walkable(PathSummary p) => p != null && p.status == Constants.STATUS_ACTIVE &&

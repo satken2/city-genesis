@@ -8,6 +8,8 @@ At [level crossings](N_track-meshes.md#level-crossings), pedestrians wait outsid
 
 Newly managed sections distribute people across their entire length once road-data scanning completes, rather than waiting for normal entrance or boundary inflow.
 
+Road counts still follow traffic; only the entrances people come out of and go into are shared out by how much each building is in use. Use is the operation rate that the window lights follow multiplied by the floor area, so closed buildings and vacant ones have no one coming or going.
+
 ## Station and stop users
 
 These are also visual pedestrians. Counts use daily `ridership` in line `stop_points`. Alighting is assumed equal to boarding because return journeys make daily totals approximately equal per stop. The same display multiplier and cap ratio as ordinary pedestrians apply. Individuals represent neither specific citizens nor persistent individuals across scenes.
@@ -16,8 +18,14 @@ Platform waiting counts equal boardings per second multiplied by time since the 
 
 Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians; normal count adjustment preserves total traffic density. Station entrances lie at perpendicular projections from the ends that have an exit to the nearest pedestrian road. Underground stops have no pedestrian rendering.
 
+## Looks and people on sites
+
+Each pedestrian is drawn with one figure set (ordinary people, people pulling a suitcase, people pushing a cart, and so on). A building's model can state what share of its visitors have each look. People coming out of a building choose their look by those shares, and people going in tend to choose a building where visitors look like them. People whose building is unknown (initial placement in newly managed sections, arrivals from beyond the managed range) take the look of a visitor to a building on their street. Visitor looks come from the models of buildings drawn in detail, so people at buildings drawn far away are ordinary.
+
+A building's model can also mark lines on its site where people walk, queue, or stand. A full line is the number of people at 100% operation, and the people drawn follow the operation rate. This is a small-thing motion of [building animations](Y_effects-and-building-animations.md): it moves only nearby, and poses come from the clock, so nothing is saved. It uses the same drawing as road pedestrians, so switching off either building animations or pedestrians hides it. The marker names in models are listed in [building meshes](F_building-meshes.md).
+
 ## Rendering and model names
 
 Pedestrians have no GameObjects and use GPU instancing. A model holds one upright pose, without bones or animation. The vertex shader makes the walk by rotating the limbs around their joints according to distance walked. The model's vertices carry the joint positions and which joints each vertex follows; the header of the shader `Resources/Shaders/Pedestrian.shader` defines the layout. A model without this data moves along without changing pose.
 
-Fixed-name models `pedestrian_{n}` live in `Assets/Models/Props/`. Unity reads consecutively from `pedestrian_0` until a number is missing, falling back to humanoid boxes if none exist. Originals are in `blender/props.blend`.
+Fixed-name models `pedestrian_{n}` live in `Assets/Models/Props/`. Unity reads consecutively from `pedestrian_0` until a number is missing, falling back to humanoid boxes if none exist. People of figure set `{set}` use `pedestrian_{set}_{n}`, read by the same rule; a set without models is drawn with the ordinary models. Originals are in `blender/props.blend`.

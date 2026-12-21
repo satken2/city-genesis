@@ -951,7 +951,12 @@ public static partial class VehicleQA
         Set(parcel,"polygon",new List<object>{new List<object>{x-3,-94f},new List<object>{x+3,-94f},new List<object>{x+3,-80f},new List<object>{x-3,-80f}});
         Call(parcels,"RegisterParcelDataForLines",parcel);
         var building=New("GeneratedModels.BuildingSummary");Set(building,"agent_id",100);Set(building,"parcel_id",100);Set(building,"status",active);Set(building,"is_bd",true);
+        Set(building,"utilization",new List<float>{1f});
         Call(buildings,"RegisterBuildingDataToCache",building);
+        // Pedestrians use an entrance in proportion to the building's operation, read from the city cache.
+        var cityData=new GameObject("PedestrianCityData").AddComponent(game.GetType("CityDataCache"));cleanup.Add(cityData.gameObject);
+        game.GetType("CityDataCache").GetField("<Instance>k__BackingField",Flags).SetValue(null,cityData);
+        game.GetType("CityDataCache").GetMethod("Register",new[]{game.GetType("GeneratedModels.BuildingSummary")}).Invoke(cityData,new object[]{building});
         int parcelCount=subdivisions==1?1000:1;
         for(int i=1;i<parcelCount;i++)
         {
@@ -1247,10 +1252,10 @@ public static partial class VehicleQA
             return watch.Elapsed.TotalMilliseconds/frames;
         };
         double walking=measure(200);
-        int slots=0;foreach(var model in (IList)Get(manager,"models")) if(((IList)Get(model,"figures")).Count>0) slots++;
+        int slots=0;foreach(var model in (IList)Get(Get(manager,"figures"),"models")) if(((IList)Get(model,"figures")).Count>0) slots++;
         foreach(var p in active) Set(p,"moving",false);
         double standing=measure(200);
-        Check(((IList)Get(manager,"models")).Count>0,"Timing ran without pedestrian models");
+        Check(((IList)Get(Get(manager,"figures"),"models")).Count>0,"Timing ran without pedestrian models");
         Call(manager,"OnDestroy");
         UnityEngine.Object.DestroyImmediate(manager.gameObject);UnityEngine.Object.DestroyImmediate(models.gameObject);
         return $"pedestrian draw 1000 people: walking={walking:F3}ms/frame (models drawn={slots}) standing={standing:F3}ms/frame";
@@ -1272,7 +1277,12 @@ public static partial class VehicleQA
         Set(parcel,"polygon",new List<object>{new List<object>{-3f,-94f},new List<object>{3f,-94f},new List<object>{3f,-80f},new List<object>{-3f,-80f}});
         Call(parcels,"RegisterParcelDataForLines",parcel);
         var building=New("GeneratedModels.BuildingSummary");Set(building,"agent_id",100);Set(building,"parcel_id",100);Set(building,"status",active);Set(building,"is_bd",true);
+        Set(building,"utilization",new List<float>{1f});
         Call(buildings,"RegisterBuildingDataToCache",building);
+        // Pedestrians use an entrance in proportion to the building's operation, read from the city cache.
+        var cityData=new GameObject("PedestrianCityData").AddComponent(game.GetType("CityDataCache"));cleanup.Add(cityData.gameObject);
+        game.GetType("CityDataCache").GetField("<Instance>k__BackingField",Flags).SetValue(null,cityData);
+        game.GetType("CityDataCache").GetMethod("Register",new[]{game.GetType("GeneratedModels.BuildingSummary")}).Invoke(cityData,new object[]{building});
         Action refresh=()=>{var work=(IEnumerator)Call(manager,"UpdateAccess",Vector3.zero);while(work.MoveNext()){}};
         refresh();
         var entrances=(IDictionary)Get(manager,"entrances");

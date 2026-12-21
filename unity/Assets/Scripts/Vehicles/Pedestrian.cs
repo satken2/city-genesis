@@ -7,6 +7,7 @@ using UnityEngine;
 public sealed class Pedestrian
 {
     public int pathId, variant;
+    public int set;                  // PedestrianFigures set number: what the person looks like (carrying something or not).
     public int previousPath = -1, previousPath2 = -1;   // Previous one and two paths traversed, passed to citizen sampling for a clicked entity.
     public bool forward;
     public float s, speed, age;

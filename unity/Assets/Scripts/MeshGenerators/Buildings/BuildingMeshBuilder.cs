@@ -895,7 +895,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             return;
         }
 
-        Mesh sourceMesh = EntranceMesh(entranceModule);
+        MeshFilter sourceFilter = entranceModule.GetComponentInChildren<MeshFilter>();
+        Mesh sourceMesh = sourceFilter != null ? sourceFilter.sharedMesh : null;
         if (sourceMesh == null) return;
 
         Vector2 p0 = footprint[0];
@@ -919,6 +920,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         meshInstance.vertices = vertices;
         meshInstance.RecalculateNormals();
         meshInstance.RecalculateBounds();
+        BuildingMotionParts.Collect(entranceModule, sourceFilter.transform, matrix, rotation);
 
         int subMeshCount = meshInstance.subMeshCount;
         Material[] moduleMaterials = BuildingMeshUtils.GetModuleMaterials(entranceModule);

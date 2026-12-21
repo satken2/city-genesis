@@ -13,6 +13,7 @@ public static class BuildingAnimations
     {
         (building, result, record) => ConstructionCraneAnimator.Attach(building, result.CraneTops, record.agent_id),
         (building, result, record) => BuildingMotion.Attach(building, result.Motion, record),
+        (building, result, record) => SiteCrowd.Attach(building, result.Motion, record),
     };
 
     /// <summary>

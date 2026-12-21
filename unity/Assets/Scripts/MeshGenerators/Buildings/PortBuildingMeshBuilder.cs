@@ -177,15 +177,16 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         // 4. Handling cranes. Origin on water-edge line at top height; local +Z seaward. Unscaled (actual size).
         if (plan.Cranes.Count > 0)
         {
-            Mesh craneMesh = CombinePart(DrawPart(prefix, "port_crane", variantNumber), out Material[] craneMaterials, temporaryMeshes);
+            GameObject cranePart = DrawPart(prefix, "port_crane", variantNumber);
+            Mesh craneMesh = CombinePart(cranePart, out Material[] craneMaterials, temporaryMeshes);
             if (craneMesh != null)
             {
                 foreach (PortLayout.Crane crane in plan.Cranes)
                 {
                     Quaternion rotation = Quaternion.LookRotation(new Vector3(crane.Normal.x, 0f, crane.Normal.y), Vector3.up);
-                    AppendInstance(craneMesh, craneMaterials,
-                        Matrix4x4.TRS(new Vector3(crane.Position.x, crane.Y, crane.Position.y), rotation, Vector3.one),
-                        combineInstances, materials);
+                    var matrix = Matrix4x4.TRS(new Vector3(crane.Position.x, crane.Y, crane.Position.y), rotation, Vector3.one);
+                    AppendInstance(craneMesh, craneMaterials, matrix, combineInstances, materials);
+                    BuildingMotionParts.Collect(cranePart, cranePart.transform, matrix, rotation);
                 }
             }
         }
@@ -578,7 +579,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         return mesh;
     }
 
-    /// <summary>Place one part with matrix. Do nothing if absent.</summary>
+    /// <summary>Place one part with matrix and record its markers (<see cref="BuildingMotionParts"/>). Do nothing if absent.</summary>
     private static void AppendModel(GameObject part, Matrix4x4 matrix,
         List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
     {
@@ -586,6 +587,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         if (mesh != null)
         {
             AppendInstance(mesh, partMaterials, matrix, combineInstances, materials);
+            BuildingMotionParts.Collect(part, part.transform, matrix, matrix.rotation);
         }
     }
 

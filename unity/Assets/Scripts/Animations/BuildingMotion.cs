@@ -28,7 +28,7 @@ public sealed class BuildingMotion : BuildingAnimation
 
     public static void Attach(GameObject building, BuildingMotionParts parts, BuildingSummary record)
     {
-        if (parts == null || record == null) return;
+        if (parts == null || record == null || (parts.Rotors.Count == 0 && parts.Outlets.Count == 0)) return;
         var motion = building.AddComponent<BuildingMotion>();
         motion.fallbackRate = OperationRate(record);
         // Start angle from the ID keeps neighbouring turbines out of step.
