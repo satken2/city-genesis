@@ -12,7 +12,9 @@ Entry points are `AmbientVehicleManager` for spawning, movement, and rendering, 
 
 ## Model names
 
-Fixed-name models live in `Assets/Models/Props/`. Ships have `_close` and `_far` models selected by projected size; aircraft use ordinary models only. Numeric aliases of the same geometry support manual placement through `prop_master` ([terrain props](M_terrain-props.md)). Originals live in `blender/props.blend`.
+Fixed-name models live in `Assets/Models/Props/`. Airliners and ships use screen size to select `_close` and camera distance to select `_far`. Propeller aircraft and helicopters use only the base model. Numeric aliases of the same geometry support manual placement through `prop_master` ([terrain props](M_terrain-props.md)). Originals live in `blender/props.blend`.
+
+At every level of detail, airliners use `MAT_CABIN_WINDOW` for cabin windows and `MAT_GEAR_*` for landing gear. The cabin windows glow as the sky darkens. Airliners passing overhead at cruising altitude hide their landing gear.
 
 | Name | Vehicle |
 | --- | --- |

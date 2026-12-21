@@ -12,6 +12,7 @@ public sealed class PropRenderModel : IDisposable
         public int submesh;
         public Material material;
         public Matrix4x4 local;
+        public bool landingGear;
         public SignBoards.Kind sign; // Sign face whose image SignBoards replaces at close range, by the model's material name.
     }
     public readonly List<Part> normal = new List<Part>();
@@ -261,6 +262,7 @@ public sealed class PropRenderModel : IDisposable
             for (int i = 0; i < filter.sharedMesh.subMeshCount && i < source.Length; i++)
             {
                 if (source[i] == null) continue;
+                string materialName = source[i].name;
                 if (!materials.TryGetValue(source[i], out var mat))
                 {
                     // Instancing is enabled at runtime; keep GraphicsSettings Instancing Variants at Keep All
@@ -270,11 +272,17 @@ public sealed class PropRenderModel : IDisposable
                     mat = insignia != null ? insignia : pooledMaterial != null ? pooledMaterial(source[i]) : new Material(source[i]);
                     mat.enableInstancing = true;
                     materials.Add(source[i], mat);
-                    if (insignia == null && pooledMaterial == null) owned.Add(mat);
+                    if (insignia == null && pooledMaterial == null)
+                    {
+                        owned.Add(mat);
+                        // 操縦席や他の乗り物のガラスには客室の明かりを付けない。
+                        if (materialName == "MAT_CABIN_WINDOW") NightLights.Adopt(mat, source[i]);
+                    }
                 }
                 // Cancel root transforms and retain only child local transforms. The model origin becomes its placement point.
                 parts.Add(new Part { mesh = filter.sharedMesh, submesh = i, material = mat,
-                    local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix, sign = SignBoards.KindOf(source[i].name) });
+                    landingGear = materialName.StartsWith("MAT_GEAR_", StringComparison.Ordinal),
+                    local = prefab.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix, sign = SignBoards.KindOf(materialName) });
             }
         }
     }

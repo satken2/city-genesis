@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 空の暗さを星空・窓・街灯・前照灯で共有する。パスに組み込まれたガラスだけは共有材質で発光を調整する。
+/// 空の暗さを星空・窓・街灯・前照灯で共有する。パスのガラスと旅客機の客室窓は描画用の材質で発光を調整する。
 /// </summary>
 public static class NightLights
 {

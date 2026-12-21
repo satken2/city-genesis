@@ -246,6 +246,8 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
             var parts = v.lod == DrawLod.Close ? v.model.close : v.lod == DrawLod.Far ? v.model.far : v.model.normal;
             foreach (var part in parts)
             {
+                // 上空を通過する機体は脚を格納し、進入・地上走行・離陸に使う発着便は脚を出す。
+                if (v.spec.air && part.landingGear) continue;
                 var rp = new RenderParams(part.material)
                 {
                     worldBounds = bounds,

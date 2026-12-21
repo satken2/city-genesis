@@ -9,7 +9,7 @@ if (!$QaRoot) { $QaRoot = Join-Path $unityRoot 'Temp/AmbientShipsQA' }
 New-Item -ItemType Directory -Path "$QaRoot/Assets/Editor", "$QaRoot/Assets/Models/Props", "$QaRoot/ProjectSettings", "$QaRoot/Packages" -Force | Out-Null
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destination "$QaRoot/ProjectSettings/ProjectVersion.txt" -Force
 Copy-Item -LiteralPath "$PSScriptRoot/AmbientShipsQA.cs", "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs", "$unityRoot/Assets/Editor/ModelImportSettings.cs" -Destination "$QaRoot/Assets/Editor" -Force
-foreach ($name in @('ambient_container_ship', 'ambient_tanker', 'ambient_bulk_carrier', 'ambient_cruise_ship', 'ambient_fishing_boat', 'ambient_airliner', '304', '305', '306', '307')) {
+foreach ($name in @('ambient_container_ship', 'ambient_tanker', 'ambient_bulk_carrier', 'ambient_cruise_ship', 'ambient_fishing_boat', 'ambient_airliner', 'ambient_propeller', '301', '304', '305', '306', '307')) {
     foreach ($suffix in @('', '_close', '_far')) {
         $fbx = "$unityRoot/Assets/Models/Props/$name$suffix.fbx"
         if (Test-Path -LiteralPath $fbx) { Copy-Item -LiteralPath $fbx -Destination "$QaRoot/Assets/Models/Props" -Force }

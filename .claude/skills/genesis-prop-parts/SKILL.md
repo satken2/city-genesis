@@ -46,7 +46,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 | 127 | 野立て看板（面6×3m） | `127` | `Props/127.fbx`。面は `PROP_BILLBOARD`(接写でUnityが描き替える) |
 | 201〜204 | 工事車両 | `construction_*` のメッシュを共有する別名 `201`〜`204`(通常と `_close`) | `Props/201.fbx`〜と `_close` |
 | 205〜209 | 工事車両（杭打ち機・ブルドーザー・振動ローラー・ミキサー車・ダンプトラック） | `205`〜`209`(建物の工事現場に出る重機と同じ形。自由配置だけに使う。通常と `_close`) | `Props/205.fbx`〜 |
-| 301〜307 | 航空機・船舶 | `ambient_*` のメッシュを共有する別名 `301`〜`307` | `Props/301.fbx`〜。船304〜307は `_close`・`_far` も |
+| 301〜307 | 航空機・船舶 | `ambient_*` のメッシュを共有する別名 `301`〜`307` | `Props/301.fbx`〜。旅客機301と船304〜307は `_close`・`_far` も |
 
 - 種別の一覧は `genesis-core/assets/master.yaml` の `prop_master`(`display_name` と、木の種別だけ `tree: true`)。
   `tree` の種別は、範囲散布のうち開発されずに残った範囲が住環境の自然に数えられる。木を足すときは忘れずに付ける。
@@ -68,9 +68,9 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 - **固定名モデル**: `construction_*`(工事中のパスに置く工事車両)と `ambient_*`(空と海の環境演出の航空機・船舶。V文書)は
   同じ `props.blend` / `Props/` に置く。固定名のFBXは描画コードが直接読み、手動配置用には数値ID別名を `prop_master` に登録する。
   `ambient_*` は船が喫水線原点(船体は原点より下)なので、バリデータは接地検査をせず水平中心と専用予算だけを見る。
-  船5種は通常・接写・遠景を持ち、非公開制作ツールの `pipeline/jobs/ambient_ships.py` が同じ寸法表から著作する(航空機は通常だけ)。
-  Unityは専用の `_close` / `_far` を持つモデルだけを投影比で切り替える。検証は `unity/Tests/AmbientShips/run.ps1`。
-  再生成は `pipeline/jobs/ambient_vehicles.md`。手動配置用の数値ID別名(201〜204・301〜307。工事車両は `_close`、船は `_close` / `_far` も)は
+  旅客機と船5種は通常・接写・遠景を持ち、非公開制作ツールの `pipeline/jobs/ambient_airliner.py` と `ambient_ships.py` がそれぞれ共通の寸法表から著作する。プロペラ機とヘリコプターは通常だけ。
+  Unityは専用モデルがある場合だけ、画面占有率で `_close`、カメラからの距離で `_far` を選ぶ。検証は `unity/Tests/AmbientShips/run.ps1`。
+  再生成は `pipeline/jobs/ambient_vehicles.md`。手動配置用の数値ID別名(201〜204・301〜307。工事車両は `_close`、旅客機と船は `_close` / `_far` も)は
   `pipeline/jobs/build_prop_aliases.py` がメッシュ共有で作る。**元モデルを再著作したら別名も再実行して書き出す**。
 - **交差点の信号機** `traffic_signal_{様式}_{pole|arm|head}`(`TrafficSignalBuilder.cs`)も固定名モデルで、`prop_master` に登録しない。
   Unityが交差点ごとに3部品を1メッシュへ結合するので、原点は3部品とも柱の接地面の高さに揃え、取付高さはモデルが持つ。
