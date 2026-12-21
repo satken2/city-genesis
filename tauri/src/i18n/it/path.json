@@ -59,6 +59,12 @@
       "23": "Treni ad alta velocità",
       "24": "Monorotaia"
     },
+    "runwayTraffic": "Traffico aereo",
+    "runwayFlights": "Voli (al giorno)",
+    "runwayCapacity": "{{used}} / {{capacity}} voli",
+    "aircraft": {
+      "airliner": "Aerei di linea"
+    },
     "action": {
       "delete": "Elimina",
       "editShape": "Modifica forma",

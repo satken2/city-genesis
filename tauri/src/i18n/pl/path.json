@@ -59,6 +59,12 @@
       "23": "Pociągi dużych prędkości",
       "24": "Kolej jednoszynowa"
     },
+    "runwayTraffic": "Ruch lotniczy",
+    "runwayFlights": "Loty (dziennie)",
+    "runwayCapacity": "{{used}} / {{capacity}} lotów",
+    "aircraft": {
+      "airliner": "Samoloty pasażerskie"
+    },
     "action": {
       "delete": "Usuń",
       "editShape": "Edytuj kształt",

@@ -28,6 +28,7 @@ import {
   PATH_CONVEYOR,
   PATH_MONORAIL,
   PATH_MOTORWAY,
+  PATH_RUNWAY,
   PATH_STREET,
   PATH_TRACK,
   PATH_TRANSPORT,
@@ -35,6 +36,7 @@ import {
   PEDESTRIAN_VEHICLE_KEYS,
   RAIL_VEHICLE_KEYS,
   ROAD_VEHICLE_KEYS,
+  RUNWAY_TRAFFIC_AIRLINER,
   TRAFFIC_PEDESTRIAN,
   TRAFFIC_RAIL,
   VEHICLE_MONORAIL,
@@ -45,7 +47,7 @@ import {
 import { PathDirectionButton } from "./PathDirectionButton";
 import { cycleDirection, isMultiTrackRailVariant } from "./railBuild";
 import { PathSpeedLimitEditor } from "./PathSpeedLimitEditor";
-import { VehicleIcon } from "./VehicleIcon";
+import { AircraftIcon, VehicleIcon } from "./VehicleIcon";
 import "./PathTrafficPanel.css";
 
 // The API caps overflowing traffic at the float16 maximum; show capped values as lower bounds.
@@ -152,7 +154,25 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }
     .map((vehicleType) => ({ vehicleType, count: trafficCounts[String(vehicleType)] ?? 0 }));
   const maxTraffic = Math.max(0, ...trafficRows.map((row) => row.count));
 
-  if (!showDirection && !showSpeedLimit && !streetParking && trafficRows.length === 0) return null;
+  const isRunway = path.path_type === PATH_RUNWAY;
+  const runwayCounts = path.runway_traffic ?? {};
+  const runwayKeys = isRunway ? [RUNWAY_TRAFFIC_AIRLINER] : [];
+  if (isRunway) {
+    for (const [key, count] of Object.entries(runwayCounts)) {
+      if (count > 0 && !runwayKeys.includes(key)) runwayKeys.push(key);
+    }
+  }
+  const runwayRows = runwayKeys.map((aircraftType) => ({
+    aircraftType,
+    count: runwayCounts[aircraftType] ?? 0,
+  }));
+  const totalRunwayFlights = runwayRows.reduce((sum, row) => sum + row.count, 0);
+  const maxRunwayFlights = Math.max(0, ...runwayRows.map((row) => row.count));
+  const runwayCapacity = path.runway_capacity ?? 0;
+
+  if (!showDirection && !showSpeedLimit && !streetParking && trafficRows.length === 0 && runwayRows.length === 0) {
+    return null;
+  }
 
   const vehicleName = (vehicleType: number) =>
     t(`path.vehicles.${vehicleType}`, {
@@ -161,7 +181,9 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }
 
   return (
     <section className="agent-detail-section path-traffic-section">
-      <h3 className="agent-detail-section-title">{t("path.trafficSettings")}</h3>
+      <h3 className="agent-detail-section-title">
+        {isRunway ? t("path.runwayTraffic") : t("path.trafficSettings")}
+      </h3>
 
       {showDirection && (
         <div className="path-traffic-direction">
@@ -216,6 +238,52 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }
                     {count >= TRAFFIC_DISPLAY_LIMIT
                       ? t("path.trafficAtLeast", { count: TRAFFIC_DISPLAY_LIMIT.toLocaleString(locale) })
                       : count.toLocaleString(locale, { maximumFractionDigits: 1 })}
+                    {t("path.trafficUnitPerDay")}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+      {runwayRows.length > 0 && (
+        <div className="path-traffic-list-block">
+          <div className="path-traffic-list-header">
+            <span className="path-traffic-list-title">{t("path.runwayFlights")}</span>
+            {runwayCapacity > 0 && (
+              <span className="path-traffic-list-meta">
+                {t("path.runwayCapacity", {
+                  used: totalRunwayFlights.toLocaleString(locale, { maximumFractionDigits: 1 }),
+                  capacity: runwayCapacity.toLocaleString(locale, { maximumFractionDigits: 0 }),
+                })}
+              </span>
+            )}
+          </div>
+          <ul className="path-traffic-list">
+            {runwayRows.map(({ aircraftType, count }) => {
+              const name = t(`path.aircraft.${aircraftType}`, { defaultValue: aircraftType });
+              // Compare each aircraft type's bar against runway slot capacity when available so a single active
+              // category reflects actual load instead of pinning to 100%.
+              const share =
+                runwayCapacity > 0
+                  ? Math.min(100, (count / runwayCapacity) * 100)
+                  : maxRunwayFlights > 0
+                    ? (count / maxRunwayFlights) * 100
+                    : 0;
+              return (
+                <li
+                  key={aircraftType}
+                  className={`path-traffic-row path-traffic-row--air${count > 0 ? "" : " path-traffic-row--zero"}`}
+                  title={name}
+                >
+                  <span className="path-traffic-row__icon">
+                    <AircraftIcon aircraftType={aircraftType} label={name} />
+                  </span>
+                  <span className="path-traffic-row__bar">
+                    <span className="path-traffic-row__fill" style={{ width: `${share}%` }} />
+                  </span>
+                  <span className="path-traffic-row__count">
+                    {count.toLocaleString(locale, { maximumFractionDigits: 1 })}
                     {t("path.trafficUnitPerDay")}
                   </span>
                 </li>

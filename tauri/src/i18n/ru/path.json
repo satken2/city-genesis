@@ -59,6 +59,12 @@
       "23": "Скоростные поезда",
       "24": "Монорельс"
     },
+    "runwayTraffic": "Воздушное движение",
+    "runwayFlights": "Рейсы (в день)",
+    "runwayCapacity": "{{used}} / {{capacity}} рейсов",
+    "aircraft": {
+      "airliner": "Пассажирские самолёты"
+    },
     "action": {
       "delete": "Удалить",
       "editShape": "Изменить форму",

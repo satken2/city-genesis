@@ -59,6 +59,12 @@
       "23": "Kereta cepat",
       "24": "Monorel"
     },
+    "runwayTraffic": "Lalu lintas udara",
+    "runwayFlights": "Penerbangan (per hari)",
+    "runwayCapacity": "{{used}} / {{capacity}} penerbangan",
+    "aircraft": {
+      "airliner": "Pesawat penumpang"
+    },
     "action": {
       "delete": "Hapus",
       "editShape": "Edit bentuk",

@@ -59,6 +59,12 @@
       "23": "القطارات فائقة السرعة",
       "24": "المونوريل"
     },
+    "runwayTraffic": "حركة الطيران",
+    "runwayFlights": "الرحلات (يوميًا)",
+    "runwayCapacity": "{{used}} / {{capacity}} رحلة",
+    "aircraft": {
+      "airliner": "طائرات الركاب"
+    },
     "action": {
       "delete": "حذف",
       "editShape": "تحرير الشكل",

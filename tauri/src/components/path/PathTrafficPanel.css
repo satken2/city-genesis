@@ -34,10 +34,24 @@
   gap: 6px;
 }
 
+.path-traffic-list-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .path-traffic-list-title {
   color: var(--ui-text-label);
   font-weight: 600;
   font-size: 1.11rem;
+}
+
+.path-traffic-list-meta {
+  color: var(--ui-text-label);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .path-traffic-list {
@@ -64,6 +78,10 @@
 
 .path-traffic-row--rail {
   --traffic-color: #a78bfa;
+}
+
+.path-traffic-row--air {
+  --traffic-color: #38bdf8;
 }
 
 .path-traffic-row__icon {

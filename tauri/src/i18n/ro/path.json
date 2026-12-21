@@ -59,6 +59,12 @@
       "23": "Trenuri de mare viteză",
       "24": "Monorai"
     },
+    "runwayTraffic": "Trafic aerian",
+    "runwayFlights": "Zboruri (pe zi)",
+    "runwayCapacity": "{{used}} / {{capacity}} zboruri",
+    "aircraft": {
+      "airliner": "Avioane de pasageri"
+    },
     "action": {
       "delete": "Șterge",
       "editShape": "Editează forma",

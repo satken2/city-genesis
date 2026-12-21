@@ -939,6 +939,10 @@ export type PathData = {
   /** Per-path terrain following (-1=unset [variant default] / 0=off / 1=on). */
   follow_terrain?: number;
   path_traffic: Record<string, number> | null;
+  /** Daily aircraft movements on a runway, keyed by RUNWAY_TRAFFIC_* (omitted for non-runways). */
+  runway_traffic?: Record<string, number> | null;
+  /** Daily slot capacity of a runway in flights/day (omitted for non-runways). */
+  runway_capacity?: number | null;
   utilization: number | null;
   /**
    * Street parking vehicle count (larger of day/night) and legal capacity. Only operating ground-level local

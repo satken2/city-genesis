@@ -59,6 +59,12 @@
       "23": "高速铁路",
       "24": "单轨列车"
     },
+    "runwayTraffic": "航空交通",
+    "runwayFlights": "起降架次（每日）",
+    "runwayCapacity": "{{used}} / {{capacity}}架次",
+    "aircraft": {
+      "airliner": "客机"
+    },
     "action": {
       "delete": "删除",
       "editShape": "编辑形状",

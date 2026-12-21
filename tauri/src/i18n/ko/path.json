@@ -59,6 +59,12 @@
       "23": "고속 철도",
       "24": "모노레일"
     },
+    "runwayTraffic": "항공 교통",
+    "runwayFlights": "운항 편수(하루 기준)",
+    "runwayCapacity": "{{used}} / {{capacity}}편",
+    "aircraft": {
+      "airliner": "여객기"
+    },
     "action": {
       "delete": "삭제",
       "editShape": "형상 편집",

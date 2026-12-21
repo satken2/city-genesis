@@ -59,6 +59,12 @@
       "23": "Tàu cao tốc",
       "24": "Tàu một ray"
     },
+    "runwayTraffic": "Giao thông hàng không",
+    "runwayFlights": "Chuyến bay (mỗi ngày)",
+    "runwayCapacity": "{{used}} / {{capacity}} chuyến",
+    "aircraft": {
+      "airliner": "Máy bay chở khách"
+    },
     "action": {
       "delete": "Xóa",
       "editShape": "Sửa hình dạng",

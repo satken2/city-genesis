@@ -59,6 +59,12 @@
       "23": "Hogesnelheidstreinen",
       "24": "Monorail"
     },
+    "runwayTraffic": "Luchtverkeer",
+    "runwayFlights": "Vluchten (per dag)",
+    "runwayCapacity": "{{used}} / {{capacity}} vluchten",
+    "aircraft": {
+      "airliner": "Passagiersvliegtuigen"
+    },
     "action": {
       "delete": "Verwijderen",
       "editShape": "Vorm bewerken",

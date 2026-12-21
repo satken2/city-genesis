@@ -382,6 +382,11 @@ public static class Constants
     public const float RUNWAY_TAXIWAY_RIGHT_M = 75.0f;
     public const float RUNWAY_BODY_WIDTH_M = 60.0f;
     public const float RUNWAY_TAXIWAY_WIDTH_M = 30.0f;
+    public const float RUNWAY_CAPACITY_SIMPLE = 80.0f;
+    public const float RUNWAY_CAPACITY_WITH_TAXIWAY = 240.0f;
+    public const float RUNWAY_TRAVEL_PER_FLIGHT = 150.0f;
+    public const float RUNWAY_NOISE_REF_FLIGHTS_PER_DAY = 35.0f;
+    public const string RUNWAY_TRAFFIC_AIRLINER = "airliner";
     public const float RUNWAY_NOISE_POWER = 1600000000.0f;
     public const float RUNWAY_NOISE_CORE_RADIUS_M = 120.0f;
     public const float RUNWAY_NOISE_CLIMB_SLOPE = 0.14f;

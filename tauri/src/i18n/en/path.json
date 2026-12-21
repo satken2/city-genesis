@@ -59,6 +59,12 @@
       "23": "High-speed trains",
       "24": "Monorail"
     },
+    "runwayTraffic": "Air Traffic",
+    "runwayFlights": "Flights (per day)",
+    "runwayCapacity": "{{used}} / {{capacity}} flights",
+    "aircraft": {
+      "airliner": "Airliners"
+    },
     "action": {
       "delete": "Delete",
       "editShape": "Edit Shape",

@@ -59,6 +59,12 @@
       "23": "高速鐵路",
       "24": "單軌列車"
     },
+    "runwayTraffic": "航空交通",
+    "runwayFlights": "起降班次（每日）",
+    "runwayCapacity": "{{used}} / {{capacity}}班",
+    "aircraft": {
+      "airliner": "客機"
+    },
     "action": {
       "delete": "刪除",
       "editShape": "編輯形狀",
