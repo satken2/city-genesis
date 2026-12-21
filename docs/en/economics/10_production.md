@@ -2,7 +2,7 @@
 
 ## 10.1. What supports production
 
-Standard facilities use labor and materials to produce goods and services. Insufficient space, workers, or materials constrains production. Unstaffed facilities such as farms, solar and wind power plants, and radio towers hire no one and instead buy the work they need as the product "maintenance & contract work". Industries requiring advanced skills also need an educated workforce ([employment and education](08_employment-and-education.md)).
+Standard facilities use labor and materials to produce goods and services. Insufficient space, workers, or materials constrains production. Besides labor proportional to output, every facility needs some staff regardless of its size, such as administration and management, so larger facilities need fewer workers per unit of output. Unstaffed facilities such as farms, solar and wind power plants, and radio towers hire no one and instead buy the work they need as the product "maintenance & contract work". Industries requiring advanced skills also need an educated workforce ([employment and education](08_employment-and-education.md)).
 
 Private facilities adjust production to demand and sales. Unsold output encourages contraction; growing demand encourages higher production, more space, and new entrants. Persistent unprofitability leads to exit ([agents](02_agents.md)). `utilization` measures how much productive capacity is used; `profit_rates` describes profitability. It measures the profitability of production and excludes taxes, dividends, and transfers with the central bank.
 

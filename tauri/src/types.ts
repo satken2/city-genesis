@@ -494,7 +494,6 @@ export type AgentMasterEntry = {
   max_cluster_bonus?: number;
   max_group_cluster_bonus?: number;
   agglomeration_limit?: number;
-  cluster_radius?: number;
   supply?: number;
   materials?: Record<string, number>;
   investments?: Record<string, number>;
