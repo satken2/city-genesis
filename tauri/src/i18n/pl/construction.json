@@ -98,6 +98,7 @@
     "runningCostMaterial": "w tym surowce",
     "runningCostBudget": "Finansowane z budżetu",
     "unitPeopleValue": "{{value}} os.",
+    "highSkillShortage": "Brakuje około {{value}} wysoko wykwalifikowanych pracowników ({{skill}})",
     "effectRangeTitle": "Zasięg działania",
     "effectRangeArea": "Obszar, do którego docierają dostawy",
     "effectRangeExisting": "Obszar już objęty przez istniejące obiekty",

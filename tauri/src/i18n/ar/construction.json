@@ -98,6 +98,7 @@
     "runningCostMaterial": "منها تكاليف المواد الخام",
     "runningCostBudget": "الميزانية المموِّلة",
     "unitPeopleValue": "{{value}} شخص",
+    "highSkillShortage": "ينقص نحو {{value}} من العاملين ذوي المهارات العالية ({{skill}})",
     "effectRangeTitle": "نطاق التأثير",
     "effectRangeArea": "النطاق الذي يصل إليه الإمداد",
     "effectRangeExisting": "النطاق الذي تغطيه المنشآت القائمة",

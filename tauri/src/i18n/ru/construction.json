@@ -98,6 +98,7 @@
     "runningCostMaterial": "в т. ч. сырьё",
     "runningCostBudget": "Источник финансирования",
     "unitPeopleValue": "{{value}} чел.",
+    "highSkillShortage": "Не хватает около {{value}} работников высокой квалификации ({{skill}})",
     "effectRangeTitle": "Зона действия",
     "effectRangeArea": "Куда доходит снабжение",
     "effectRangeExisting": "Зона, уже охваченная существующими объектами",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "うち原料費",
     "runningCostBudget": "支出元予算",
     "unitPeopleValue": "{{value}}人",
+    "highSkillShortage": "{{skill}}の高度人材が約{{value}}人分足りません",
     "effectRangeTitle": "効果範囲",
     "effectRangeArea": "供給が届く範囲",
     "effectRangeExisting": "既存施設がカバー済みの範囲",

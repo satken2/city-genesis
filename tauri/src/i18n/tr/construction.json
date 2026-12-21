@@ -98,6 +98,7 @@
     "runningCostMaterial": "Hammadde gideri payı",
     "runningCostBudget": "Karşılandığı bütçe",
     "unitPeopleValue": "{{value}} kişi",
+    "highSkillShortage": "Yaklaşık {{value}} yüksek nitelikli çalışan eksik ({{skill}})",
     "effectRangeTitle": "Etki alanı",
     "effectRangeArea": "Arzın ulaştığı alan",
     "effectRangeExisting": "Mevcut tesislerin zaten kapsadığı alan",

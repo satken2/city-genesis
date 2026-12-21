@@ -73,7 +73,7 @@ import { TAGS_CHANGED_EVENT } from "../../utils/constructionTags";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { useVariantAffordability } from "../../hooks/useVariantAffordability";
-import { BuildingFacilityInfoCard } from "./BuildingFacilityInfoCard";
+import { BuildingFacilityInfoCard, readHighSkillLabor, type HighSkillLabor } from "./BuildingFacilityInfoCard";
 import { BuildingVariantCard } from "./BuildingVariantCard";
 import { ParcelSpecs } from "./ParcelSpecs";
 import {
@@ -317,6 +317,7 @@ export function BuildingConstructionPanel({
   // Returned only for TYPE_STANDARD (ordinary facilities): estimated production, employment, and operating costs at full operation, all per simulation_days.
   const [estimatedMaxProduction, setEstimatedMaxProduction] = useState<number | null>(null);
   const [estimatedEmployment, setEstimatedEmployment] = useState<number | null>(null);
+  const [highSkillLabor, setHighSkillLabor] = useState<HighSkillLabor | null>(null);
   const [estimatedOperatingCost, setEstimatedOperatingCost] = useState<number | null>(null);
   // Operating cost breakdown (labor/material costs) and source budget category (LEDGER_*).
   // Used for operating cost breakdown/category rows. Total = labor + materials (no rent for dedicated buildings).
@@ -798,6 +799,7 @@ export function BuildingConstructionPanel({
       setExpectedDurationDays(null);
       setEstimatedMaxProduction(null);
       setEstimatedEmployment(null);
+      setHighSkillLabor(null);
       setEstimatedOperatingCost(null);
       setOperatingWageCost(null);
       setOperatingMaterialCost(null);
@@ -837,6 +839,7 @@ export function BuildingConstructionPanel({
           // Production fields are returned only for TYPE_STANDARD; reset undefined values to null.
           setEstimatedMaxProduction(data.estimated_max_production ?? null);
           setEstimatedEmployment(data.estimated_employment ?? null);
+          setHighSkillLabor(readHighSkillLabor(data));
           setEstimatedOperatingCost(data.estimated_operating_cost ?? null);
           setOperatingWageCost(data.operating_wage_cost ?? null);
           setOperatingMaterialCost(data.operating_material_cost ?? null);
@@ -855,6 +858,7 @@ export function BuildingConstructionPanel({
           setExpectedDurationDays(null);
           setEstimatedMaxProduction(null);
           setEstimatedEmployment(null);
+          setHighSkillLabor(null);
           setEstimatedOperatingCost(null);
           setOperatingWageCost(null);
           setOperatingMaterialCost(null);
@@ -1128,6 +1132,7 @@ export function BuildingConstructionPanel({
         setExpectedDurationDays(data.expected_duration_days ?? null);
         setEstimatedMaxProduction(data.estimated_max_production ?? null);
         setEstimatedEmployment(data.estimated_employment ?? null);
+        setHighSkillLabor(readHighSkillLabor(data));
         setEstimatedOperatingCost(data.estimated_operating_cost ?? null);
         setOperatingWageCost(data.operating_wage_cost ?? null);
         setOperatingMaterialCost(data.operating_material_cost ?? null);
@@ -2397,6 +2402,7 @@ export function BuildingConstructionPanel({
           variantData={selectedVariantData}
           estimatedMaxProduction={estimatedMaxProduction}
           estimatedEmployment={estimatedEmployment}
+          highSkillLabor={highSkillLabor}
           estimatedOperatingCost={estimatedOperatingCost}
           operatingWageCost={operatingWageCost}
           operatingMaterialCost={operatingMaterialCost}

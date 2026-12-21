@@ -98,6 +98,7 @@
     "runningCostMaterial": "z toho suroviny",
     "runningCostBudget": "Hrazeno z rozpočtu",
     "unitPeopleValue": "{{value}} os.",
+    "highSkillShortage": "Chybí asi {{value}} vysoce kvalifikovaných pracovníků ({{skill}})",
     "effectRangeTitle": "Dosah účinku",
     "effectRangeArea": "Oblast, kam sahají dodávky",
     "effectRangeExisting": "Oblast již pokrytá stávajícími zařízeními",

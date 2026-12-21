@@ -98,6 +98,7 @@
     "runningCostMaterial": "herav råvarer",
     "runningCostBudget": "Finansieres av",
     "unitPeopleValue": "{{value}} pers.",
+    "highSkillShortage": "Mangler omtrent {{value}} høyt kvalifiserte arbeidstakere ({{skill}})",
     "effectRangeTitle": "Virkeområde",
     "effectRangeArea": "Område som nås av tilbudet",
     "effectRangeExisting": "Område som allerede dekkes av eksisterende anlegg",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "waarvan grondstofkosten",
     "runningCostBudget": "Betaald uit budget",
     "unitPeopleValue": "{{value}} personen",
+    "highSkillShortage": "Er ontbreken ongeveer {{value}} hooggekwalificeerde werknemers ({{skill}})",
     "effectRangeTitle": "Bereik",
     "effectRangeArea": "Gebied dat het aanbod bereikt",
     "effectRangeExisting": "Gebied dat al door bestaande voorzieningen wordt gedekt",

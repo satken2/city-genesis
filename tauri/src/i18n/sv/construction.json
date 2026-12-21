@@ -98,6 +98,7 @@
     "runningCostMaterial": "varav råvaror",
     "runningCostBudget": "Belastar budget",
     "unitPeopleValue": "{{value}} personer",
+    "highSkillShortage": "Cirka {{value}} högkvalificerade arbetstagare ({{skill}}) saknas",
     "effectRangeTitle": "Räckvidd",
     "effectRangeArea": "Område som nås av utbudet",
     "effectRangeExisting": "Område som redan täcks av befintliga anläggningar",

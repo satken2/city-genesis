@@ -98,6 +98,7 @@
     "runningCostMaterial": "εκ των οποίων πρώτες ύλες",
     "runningCostBudget": "Χρηματοδότηση από",
     "unitPeopleValue": "{{value}} άτομα",
+    "highSkillShortage": "Λείπουν περίπου {{value}} εργαζόμενοι υψηλής ειδίκευσης ({{skill}})",
     "effectRangeTitle": "Εμβέλεια",
     "effectRangeArea": "Περιοχή που καλύπτει η παροχή",
     "effectRangeExisting": "Περιοχή που καλύπτουν ήδη υπάρχουσες εγκαταστάσεις",

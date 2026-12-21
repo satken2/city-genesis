@@ -98,6 +98,7 @@
     "runningCostMaterial": "Trong đó: nguyên liệu",
     "runningCostBudget": "Ngân sách chi trả",
     "unitPeopleValue": "{{value}} người",
+    "highSkillShortage": "Thiếu khoảng {{value}} lao động trình độ cao ({{skill}})",
     "effectRangeTitle": "Phạm vi phục vụ",
     "effectRangeArea": "Phạm vi cung cấp tới được",
     "effectRangeExisting": "Phạm vi công trình hiện có đã phủ",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "그중 원료비",
     "runningCostBudget": "지출 예산",
     "unitPeopleValue": "{{value}}명",
+    "highSkillShortage": "{{skill}} 고숙련 인력이 약 {{value}}명 부족합니다",
     "effectRangeTitle": "효과 범위",
     "effectRangeArea": "공급이 닿는 범위",
     "effectRangeExisting": "기존 시설이 이미 커버하는 범위",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "ebből anyagköltség",
     "runningCostBudget": "Fedezet forrása",
     "unitPeopleValue": "{{value}} fő",
+    "highSkillShortage": "Kb. {{value}} magasan képzett munkavállaló hiányzik ({{skill}})",
     "effectRangeTitle": "Hatókör",
     "effectRangeArea": "Az ellátás által elért terület",
     "effectRangeExisting": "Meglévő létesítmények által már lefedett terület",

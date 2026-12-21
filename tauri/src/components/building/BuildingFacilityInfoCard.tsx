@@ -17,6 +17,20 @@ import type { AgentMasterEntry } from "../../types";
 import { TYPE_STANDARD } from "../../constants";
 import { Money } from "../common/Money";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
+import { useMasterData } from "../../contexts/MasterDataContext";
+import "../common/ConstructionInfoCard.css";
+
+/**
+ * High-skill labor the facility needs at full utilization and the city's spare high-skill labor of that skill
+ * (POST /buildings/construction-cost `high_skill_labor`). Both are in effective labor, the unit of employment slots.
+ */
+export type HighSkillLabor = { skill: number; required: number; spare: number };
+
+/** Read `high_skill_labor` from the construction-cost response; null for facilities that need no high-skill workers. */
+export function readHighSkillLabor(data: object): HighSkillLabor | null {
+  const value = (data as Record<string, unknown>).high_skill_labor;
+  return value != null && typeof value === "object" ? (value as HighSkillLabor) : null;
+}
 
 type BuildingFacilityInfoCardProps = {
   /** Master data for the selected variant, used to choose content by type. */
@@ -25,6 +39,8 @@ type BuildingFacilityInfoCardProps = {
   estimatedMaxProduction: number | null;
   /** Estimated employment for TYPE_STANDARD. */
   estimatedEmployment: number | null;
+  /** High-skill labor needed and available for TYPE_STANDARD facilities that need high-skill workers. */
+  highSkillLabor: HighSkillLabor | null;
   /** Estimated TYPE_STANDARD operating cost per epoch (labor + materials, with no rent for dedicated buildings). */
   estimatedOperatingCost: number | null;
   /** Operating cost breakdown: labor cost per epoch. */
@@ -41,6 +57,7 @@ export function BuildingFacilityInfoCard({
   variantData,
   estimatedMaxProduction,
   estimatedEmployment,
+  highSkillLabor,
   estimatedOperatingCost,
   operatingWageCost,
   operatingMaterialCost,
@@ -53,6 +70,7 @@ export function BuildingFacilityInfoCard({
         <StandardFacilityInfo
           estimatedMaxProduction={estimatedMaxProduction}
           estimatedEmployment={estimatedEmployment}
+          highSkillLabor={highSkillLabor}
           estimatedOperatingCost={estimatedOperatingCost}
           operatingWageCost={operatingWageCost}
           operatingMaterialCost={operatingMaterialCost}
@@ -71,6 +89,7 @@ export function BuildingFacilityInfoCard({
 type StandardFacilityInfoProps = {
   estimatedMaxProduction: number | null;
   estimatedEmployment: number | null;
+  highSkillLabor: HighSkillLabor | null;
   estimatedOperatingCost: number | null;
   operatingWageCost: number | null;
   operatingMaterialCost: number | null;
@@ -86,10 +105,13 @@ type StandardFacilityInfoProps = {
  * uses calc_rough_cost, shared with new spawn evaluation. No rent is included for dedicated buildings.
  * If a source budget category (LEDGER_*) exists, also display its icon/label so players can
  * understand the recurring budget expense before building.
+ * When the facility needs more high-skill labor than the city has spare, warn that it will not reach full
+ * utilization. The core counts both with the same rule as its public facility proposals.
  */
 function StandardFacilityInfo({
   estimatedMaxProduction,
   estimatedEmployment,
+  highSkillLabor,
   estimatedOperatingCost,
   operatingWageCost,
   operatingMaterialCost,
@@ -97,6 +119,7 @@ function StandardFacilityInfo({
   isCostLoading,
 }: StandardFacilityInfoProps) {
   const { t } = useTranslation();
+  const masterData = useMasterData();
 
   /** Shared loading text while fetching, "—" for null, otherwise Money. */
   const renderMoney = (value: number | null) =>
@@ -110,6 +133,9 @@ function StandardFacilityInfo({
 
   const ledgerIcon =
     operatingCostCategory != null ? resolveLedgerIcon(operatingCostCategory) : "";
+
+  const highSkillShortage =
+    !isCostLoading && highSkillLabor != null ? Math.ceil(highSkillLabor.required - highSkillLabor.spare) : 0;
 
   return (
     <div className="bc-section">
@@ -169,6 +195,14 @@ function StandardFacilityInfo({
           </>
         )}
       </div>
+      {highSkillShortage > 0 && highSkillLabor != null && (
+        <div className="construction-supply-note construction-supply-note-mild">
+          {t("building_construction.highSkillShortage", {
+            skill: masterData?.skills[highSkillLabor.skill]?.display_name ?? "",
+            value: highSkillShortage,
+          })}
+        </div>
+      )}
     </div>
   );
 }

@@ -98,6 +98,7 @@
     "runningCostMaterial": "Termasuk kos bahan mentah",
     "runningCostBudget": "Dibiayai oleh",
     "unitPeopleValue": "{{value}} orang",
+    "highSkillShortage": "Kekurangan kira-kira {{value}} pekerja berkemahiran tinggi ({{skill}})",
     "effectRangeTitle": "Julat kesan",
     "effectRangeArea": "Kawasan yang dicapai bekalan",
     "effectRangeExisting": "Kawasan yang sudah diliputi kemudahan sedia ada",

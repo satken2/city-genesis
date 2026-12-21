@@ -98,6 +98,7 @@
     "runningCostMaterial": "din care materii prime",
     "runningCostBudget": "Finanțat din bugetul",
     "unitPeopleValue": "{{value}} pers.",
+    "highSkillShortage": "Lipsesc circa {{value}} lucrători cu înaltă calificare ({{skill}})",
     "effectRangeTitle": "Rază de acțiune",
     "effectRangeArea": "Zona acoperită de serviciu",
     "effectRangeExisting": "Zonă deja acoperită de facilitățile existente",

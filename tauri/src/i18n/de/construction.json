@@ -98,6 +98,7 @@
     "runningCostMaterial": "davon Rohstoffkosten",
     "runningCostBudget": "Finanziert aus",
     "unitPeopleValue": "{{value}} Personen",
+    "highSkillShortage": "Es fehlen etwa {{value}} hochqualifizierte Fachkräfte ({{skill}})",
     "effectRangeTitle": "Wirkungsbereich",
     "effectRangeArea": "Versorgter Bereich",
     "effectRangeExisting": "Bereits von bestehenden Einrichtungen abgedeckter Bereich",

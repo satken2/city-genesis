@@ -98,6 +98,7 @@
     "runningCostMaterial": "зокрема сировина",
     "runningCostBudget": "Джерело фінансування",
     "unitPeopleValue": "Осіб: {{value}}",
+    "highSkillShortage": "Бракує близько {{value}} працівників високої кваліфікації ({{skill}})",
     "effectRangeTitle": "Зона дії",
     "effectRangeArea": "Зона постачання",
     "effectRangeExisting": "Зона, вже охоплена наявними об'єктами",

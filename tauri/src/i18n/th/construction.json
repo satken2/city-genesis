@@ -98,6 +98,7 @@
     "runningCostMaterial": "เป็นค่าวัตถุดิบ",
     "runningCostBudget": "งบประมาณที่ใช้จ่าย",
     "unitPeopleValue": "{{value}} คน",
+    "highSkillShortage": "ขาดแรงงานทักษะสูง ({{skill}}) ประมาณ {{value}} คน",
     "effectRangeTitle": "ระยะให้บริการ",
     "effectRangeArea": "พื้นที่ที่บริการไปถึง",
     "effectRangeExisting": "พื้นที่ที่สถานที่เดิมครอบคลุมอยู่แล้ว",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "Dos quais: matérias-primas",
     "runningCostBudget": "Orçamento pagador",
     "unitPeopleValue": "{{value}} pessoas",
+    "highSkillShortage": "Faltam cerca de {{value}} trabalhadores altamente qualificados ({{skill}})",
     "effectRangeTitle": "Área de efeito",
     "effectRangeArea": "Área alcançada pelo fornecimento",
     "effectRangeExisting": "Área já coberta por instalações existentes",

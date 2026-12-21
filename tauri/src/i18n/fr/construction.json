@@ -98,6 +98,7 @@
     "runningCostMaterial": "dont matières premières",
     "runningCostBudget": "Financé par",
     "unitPeopleValue": "{{value}} personnes",
+    "highSkillShortage": "Il manque environ {{value}} travailleurs hautement qualifiés ({{skill}})",
     "effectRangeTitle": "Zone d'influence",
     "effectRangeArea": "Zone desservie par la fourniture",
     "effectRangeExisting": "Zone déjà couverte par les installations existantes",

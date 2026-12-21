@@ -98,6 +98,7 @@
     "runningCostMaterial": "incl. Materials",
     "runningCostBudget": "Funded by",
     "unitPeopleValue": "{{value}} people",
+    "highSkillShortage": "Short of about {{value}} high-skill workers ({{skill}})",
     "effectRangeTitle": "Effect Range",
     "effectRangeArea": "Area reached by supply",
     "effectRangeExisting": "Area already covered by existing facilities",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "josta raaka-ainekulut",
     "runningCostBudget": "Rahoittava budjetti",
     "unitPeopleValue": "{{value}} hlö",
+    "highSkillShortage": "Korkeasti koulutettuja työntekijöitä ({{skill}}) puuttuu noin {{value}}",
     "effectRangeTitle": "Vaikutusalue",
     "effectRangeArea": "Alue, jolle palvelu ulottuu",
     "effectRangeExisting": "Olemassa olevien laitosten jo kattama alue",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "Termasuk biaya bahan baku",
     "runningCostBudget": "Sumber anggaran",
     "unitPeopleValue": "{{value}} orang",
+    "highSkillShortage": "Kurang sekitar {{value}} pekerja berketerampilan tinggi ({{skill}})",
     "effectRangeTitle": "Jangkauan efek",
     "effectRangeArea": "Area yang terjangkau pasokan",
     "effectRangeExisting": "Area yang sudah dicakup fasilitas yang ada",

@@ -98,6 +98,7 @@
     "runningCostMaterial": "в т.ч. суровини",
     "runningCostBudget": "Финансира се от",
     "unitPeopleValue": "{{value}} души",
+    "highSkillShortage": "Липсват около {{value}} висококвалифицирани работници ({{skill}})",
     "effectRangeTitle": "Обхват на действие",
     "effectRangeArea": "Обхват на снабдяването",
     "effectRangeExisting": "Обхват, вече покрит от съществуващи обекти",

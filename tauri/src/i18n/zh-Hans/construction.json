@@ -98,6 +98,7 @@
     "runningCostMaterial": "其中原料费",
     "runningCostBudget": "支出预算",
     "unitPeopleValue": "{{value}}人",
+    "highSkillShortage": "{{skill}}高技能人才缺少约{{value}}人",
     "effectRangeTitle": "效果范围",
     "effectRangeArea": "供给可达范围",
     "effectRangeExisting": "现有设施已覆盖的范围",
