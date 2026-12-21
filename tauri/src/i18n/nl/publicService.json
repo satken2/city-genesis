@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Vanaf deze hoogte knipperen er ’s nachts rode lichten op de daken van gebouwen met meerdere verdiepingen. Deze instelling heeft geen invloed op de economie.",
     "unsavedChanges": "Je hebt niet-opgeslagen wijzigingen",
     "immigrationEnabled": "Immigratie toestaan",
-    "autoApprovalTitle": "Automatische goedkeuring",
-    "autoApprovalDescription": "Voorstellen aan het einde van elke beurt worden zonder bevestiging goedgekeurd.",
-    "autoApproveExpansion": "Automatische wegenuitbreiding goedkeuren",
-    "autoApproveFacilities": "Automatische bouw van openbare voorzieningen goedkeuren",
+    "proposalTitle": "Voorstellen",
+    "proposalDescription": "Kies of de voorstellen aan het einde van elke beurt telkens bevestigd worden, zonder bevestiging goedgekeurd worden of helemaal niet gedaan worden.",
+    "proposalExpansion": "Wegenuitbreiding",
+    "proposalFacilities": "Bouw van openbare voorzieningen",
+    "proposalModeAsk": "Telkens vragen",
+    "proposalModeAuto": "Automatisch goedkeuren",
+    "proposalModeNever": "Niet voorstellen",
     "autoApproveFacilityEducation": "Basisonderwijs"
   },
   "publicServiceTrend": {

@@ -52,7 +52,10 @@
       "legendLane": "Mellékutca",
       "legendParcel": "Új telkek",
       "suppressLabel": "Egy ideig ne javasolja újra ({{epochs}} kör)",
-      "autoApprove": "Mostantól automatikus jóváhagyás"
+      "actionApprove": "A javaslat jóváhagyása",
+      "actionAutoApprove": "Mostantól automatikus jóváhagyás: {{target}}",
+      "actionNever": "Ne javasolja többé: {{target}}",
+      "expansionTarget": "Útbővítés"
     },
     "facilityProposal": {
       "message": "A közszolgáltatások továbbra sem elegendők. Megépítsük a következő közlétesítményeket?",

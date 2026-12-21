@@ -85,10 +85,13 @@
     "obstructionLightDescription": "På natten blinkar röda ljus på taken till flervåningshus som är minst så här höga. Inställningen påverkar inte ekonomin.",
     "unsavedChanges": "Det finns osparade ändringar",
     "immigrationEnabled": "Tillåt invandring",
-    "autoApprovalTitle": "Automatiskt godkännande",
-    "autoApprovalDescription": "Förslag i slutet av varje omgång godkänns utan att fråga.",
-    "autoApproveExpansion": "Godkänn automatisk vägutbyggnad",
-    "autoApproveFacilities": "Godkänn automatiskt byggande av offentliga anläggningar",
+    "proposalTitle": "Förslag",
+    "proposalDescription": "Välj om förslag i slutet av varje omgång ska bekräftas varje gång, godkännas utan att fråga eller inte läggas fram alls.",
+    "proposalExpansion": "Vägutbyggnad",
+    "proposalFacilities": "Byggande av offentliga anläggningar",
+    "proposalModeAsk": "Fråga varje gång",
+    "proposalModeAuto": "Godkänn automatiskt",
+    "proposalModeNever": "Föreslå inte",
     "autoApproveFacilityEducation": "Grundutbildning"
   },
   "publicServiceTrend": {

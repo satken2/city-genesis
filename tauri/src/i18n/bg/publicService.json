@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Нощем по покривите на многоетажните сгради с тази или по-голяма височина мигат червени светлини. Настройката не влияе на икономиката.",
     "unsavedChanges": "Има незапазени промени",
     "immigrationEnabled": "Разрешаване на имиграцията",
-    "autoApprovalTitle": "Автоматично одобрение",
-    "autoApprovalDescription": "Предложенията в края на всеки ход се одобряват без потвърждение.",
-    "autoApproveExpansion": "Одобрявай автоматичното разширяване на пътища",
-    "autoApproveFacilities": "Одобрявай автоматичното строителство на обществени обекти",
+    "proposalTitle": "Предложения",
+    "proposalDescription": "Изберете дали предложенията в края на всеки ход да се потвърждават всеки път, да се одобряват без потвърждение или да не се правят.",
+    "proposalExpansion": "Разширяване на пътища",
+    "proposalFacilities": "Строителство на обществени обекти",
+    "proposalModeAsk": "Питай всеки път",
+    "proposalModeAuto": "Одобрявай автоматично",
+    "proposalModeNever": "Не предлагай",
     "autoApproveFacilityEducation": "Основно образование"
   },
   "publicServiceTrend": {

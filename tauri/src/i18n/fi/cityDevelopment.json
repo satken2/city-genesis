@@ -52,7 +52,10 @@
       "legendLane": "Paikalliskatu",
       "legendParcel": "Uudet tontit",
       "suppressLabel": "Älä ehdota hetkeen uudelleen ({{epochs}} vuoroa)",
-      "autoApprove": "Hyväksy jatkossa automaattisesti"
+      "actionApprove": "Hyväksy ehdotus",
+      "actionAutoApprove": "Hyväksy ehdotukset jatkossa automaattisesti: {{target}}",
+      "actionNever": "Älä ehdota enää: {{target}}",
+      "expansionTarget": "Tieverkon laajennus"
     },
     "facilityProposal": {
       "message": "Julkiset palvelut eivät edelleenkään riitä. Rakennetaanko seuraavat julkiset laitokset?",

@@ -85,10 +85,13 @@
     "obstructionLightDescription": "2階建て以上の建物が指定の高さに達すると、夜間に屋上の赤い灯りが点滅します。経済シミュレーションには影響しません。",
     "unsavedChanges": "未保存の変更があります",
     "immigrationEnabled": "移民の受け入れを許可",
-    "autoApprovalTitle": "自動承認",
-    "autoApprovalDescription": "ターンの終わりに出る提案を、確認せずにそのまま承認します。",
-    "autoApproveExpansion": "道路の自動拡張を承認する",
-    "autoApproveFacilities": "公共施設の自動建設を承認する",
+    "proposalTitle": "提案",
+    "proposalDescription": "ターンの終わりに出る提案を、毎回確認するか、確認せずに承認するか、出さないかを選びます。",
+    "proposalExpansion": "道路の拡張",
+    "proposalFacilities": "公共施設の建設",
+    "proposalModeAsk": "毎回確認する",
+    "proposalModeAuto": "自動で承認する",
+    "proposalModeNever": "提案しない",
     "autoApproveFacilityEducation": "初等教育"
   },
   "publicServiceTrend": {

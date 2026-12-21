@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Ban đêm, đèn đỏ nhấp nháy trên mái các tòa nhà nhiều tầng có chiều cao từ mức này trở lên. Cài đặt này không ảnh hưởng đến kinh tế.",
     "unsavedChanges": "Có thay đổi chưa lưu",
     "immigrationEnabled": "Cho phép tiếp nhận người nhập cư",
-    "autoApprovalTitle": "Tự động phê duyệt",
-    "autoApprovalDescription": "Các đề xuất vào cuối mỗi lượt sẽ được phê duyệt mà không cần xác nhận.",
-    "autoApproveExpansion": "Phê duyệt tự động mở rộng đường",
-    "autoApproveFacilities": "Phê duyệt tự động xây công trình công cộng",
+    "proposalTitle": "Đề xuất",
+    "proposalDescription": "Chọn xác nhận các đề xuất vào cuối mỗi lượt mỗi lần, phê duyệt mà không cần xác nhận, hoặc không đề xuất.",
+    "proposalExpansion": "Mở rộng đường",
+    "proposalFacilities": "Xây công trình công cộng",
+    "proposalModeAsk": "Hỏi mỗi lần",
+    "proposalModeAuto": "Tự động phê duyệt",
+    "proposalModeNever": "Không đề xuất",
     "autoApproveFacilityEducation": "Giáo dục phổ thông"
   },
   "publicServiceTrend": {

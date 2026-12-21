@@ -6,23 +6,20 @@
  * line on the 2D map. Amounts are per epoch in the product's unit (primary schools count seats). Capacity is what the
  * facility supplies even in the worst month and wind, the figure the core sizes it by, so solar and wind farms show
  * less than the construction panel's nominal production.
- * OK registers the listed facilities; "auto-approve" also turns on auto-approval for this category only (toggled in
- * the regulations window). Checking "don't suggest again for a while" disables OK and auto-approve so only cancel can
- * dismiss the proposal with suppression.
+ * Approving registers the listed facilities; the footer's actions are described in ProposalFooter and apply to this
+ * category only.
  *
- * The window is reused after closing, so internal state and the map view reset whenever proposal_id changes.
+ * The window is reused after closing, so the map view resets whenever proposal_id changes.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useMasterData } from "../../contexts/MasterDataContext";
-import { buildApiUrl, fetchApi } from "../../utils/api";
-import { describeError } from "../../utils/errors";
 import { FACILITY_PROPOSAL_EDUCATION_CATEGORY, facilityProposalCategoryLabel } from "../../utils/facilityProposalCategory";
-import { sendSessionReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
 import { CityMapCanvas, type CityMapBounds, type CityMapViewState } from "../map/CityMapCanvas";
+import { ProposalFooter, useProposalDecision } from "./ProposalFooter";
 import "./CityExpansionProposalWindow.css";
 
 export type FacilityProposalItem = {
@@ -115,18 +112,19 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
   const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);
 
-  const [suppress, setSuppress] = useState(false);
-  const [submitting, setSubmitting] = useState<"apply" | "dismiss" | null>(null);
-  const [error, setError] = useState<string | null>(null);
   const [overlayVersion, setOverlayVersion] = useState(0);
-  const proposalId = proposal?.proposal_id;
+  const category = proposal?.category ?? null;
+  const dismissFields = useMemo(() => ({ category }), [category]);
+  const modePatch = useCallback((mode: number) => ({ facility_proposal_modes: { [category ?? ""]: mode } }), [category]);
+  const decision = useProposalDecision({
+    apiBaseUrl,
+    proposalId: proposal?.proposal_id,
+    endpoint: "/api/v1/city-development/facility-proposal",
+    dismissFields,
+    modePatch,
+    onClose,
+  });
   const initialBounds = useMemo(() => (proposal ? paddedBounds(proposal.bounds) : undefined), [proposal]);
-
-  useEffect(() => {
-    setSuppress(false);
-    setSubmitting(null);
-    setError(null);
-  }, [proposalId]);
 
   const overlayDraw = useCallback(
     (ctx: CanvasRenderingContext2D, view: CityMapViewState) => {
@@ -136,61 +134,6 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
   );
 
   useEffect(() => setOverlayVersion((v) => v + 1), [overlayDraw]);
-
-  const handleDismiss = useCallback(async () => {
-    if (submitting !== null) return;
-    setSubmitting("dismiss");
-    setError(null);
-    try {
-      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city-development/facility-proposal/dismiss"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ proposal_id: proposalId ?? null, category: proposal?.category ?? null, suppress }),
-      });
-    } catch (err) {
-      // Close the window even when dismissing fails so it never blocks play.
-      console.error("failed to dismiss facility proposal", err);
-    } finally {
-      setSubmitting(null);
-    }
-    await onClose();
-  }, [apiBaseUrl, onClose, proposal?.category, proposalId, submitting, suppress]);
-
-  const handleApply = useCallback(async (autoApprove: boolean) => {
-    if (!proposal || submitting !== null || suppress) return;
-    setSubmitting("apply");
-    setError(null);
-    try {
-      if (autoApprove) {
-        await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city/regulations"), {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ auto_approve_facilities: { [proposal.category]: true } }),
-        });
-      }
-      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/city-development/facility-proposal/apply"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ proposal_id: proposal.proposal_id }),
-      });
-      await sendSessionReload().catch(console.error);
-      setSubmitting(null);
-      await onClose();
-    } catch (err) {
-      setError(describeError(err, t));
-      setSubmitting(null);
-    }
-  }, [apiBaseUrl, onClose, proposal, submitting, suppress, t]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.stopPropagation();
-      void handleDismiss();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [handleDismiss]);
 
   if (!proposal) {
     return (
@@ -203,7 +146,6 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
     );
   }
 
-  const busy = submitting !== null;
   const amount = (value: number) => formatExactAmount(Math.round(value), locale, true, { maximumFractionDigits: 0 });
   const reasonText = (item: FacilityProposalItem) =>
     item.reason === "out_of_range"
@@ -275,39 +217,13 @@ export function CityFacilityProposalWindow({ apiBaseUrl, proposal, onClose }: Pr
         </div>
       </div>
 
-      {error && (
+      {decision.error && (
         <div className="expansion-proposal__error" role="alert">
-          {error}
+          {decision.error}
         </div>
       )}
 
-      <footer className="expansion-proposal__footer">
-        <label className="expansion-proposal__suppress">
-          <input
-            type="checkbox"
-            checked={suppress}
-            disabled={busy}
-            onChange={(e) => setSuppress(e.currentTarget.checked)}
-          />
-          <span>{t("cityDevelopment.proposal.suppressLabel", { epochs: proposal.cooldown_epochs })}</span>
-        </label>
-        <div className="expansion-proposal__actions">
-          <button type="button" disabled={busy} onClick={() => void handleDismiss()}>
-            {t("common.cancel")}
-          </button>
-          <button type="button" disabled={busy || suppress} onClick={() => void handleApply(true)}>
-            {t("cityDevelopment.proposal.autoApprove")}
-          </button>
-          <button
-            type="button"
-            className="expansion-proposal__primary"
-            disabled={busy || suppress}
-            onClick={() => void handleApply(false)}
-          >
-            {submitting === "apply" ? t("cityDevelopment.creating") : t("common.ok")}
-          </button>
-        </div>
-      </footer>
+      <ProposalFooter decision={decision} target={categoryLabel} cooldownEpochs={proposal.cooldown_epochs} />
     </div>
   );
 }

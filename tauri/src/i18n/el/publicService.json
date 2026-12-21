@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Τη νύχτα αναβοσβήνουν κόκκινα φώτα στις στέγες πολυώροφων κτιρίων με ύψος ίσο ή μεγαλύτερο από αυτό. Η ρύθμιση δεν επηρεάζει την οικονομία.",
     "unsavedChanges": "Υπάρχουν μη αποθηκευμένες αλλαγές",
     "immigrationEnabled": "Να επιτρέπεται η μετανάστευση",
-    "autoApprovalTitle": "Αυτόματη έγκριση",
-    "autoApprovalDescription": "Οι προτάσεις στο τέλος κάθε γύρου εγκρίνονται χωρίς επιβεβαίωση.",
-    "autoApproveExpansion": "Έγκριση αυτόματης επέκτασης δρόμων",
-    "autoApproveFacilities": "Έγκριση αυτόματης κατασκευής δημόσιων εγκαταστάσεων",
+    "proposalTitle": "Προτάσεις",
+    "proposalDescription": "Επιλέξτε αν οι προτάσεις στο τέλος κάθε γύρου θα επιβεβαιώνονται κάθε φορά, θα εγκρίνονται χωρίς επιβεβαίωση ή δεν θα γίνονται καθόλου.",
+    "proposalExpansion": "Επέκταση δρόμων",
+    "proposalFacilities": "Κατασκευή δημόσιων εγκαταστάσεων",
+    "proposalModeAsk": "Ερώτηση κάθε φορά",
+    "proposalModeAuto": "Αυτόματη έγκριση",
+    "proposalModeNever": "Χωρίς προτάσεις",
     "autoApproveFacilityEducation": "Βασική εκπαίδευση"
   },
   "publicServiceTrend": {

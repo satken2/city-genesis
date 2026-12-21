@@ -44,9 +44,6 @@ function loadModule(path, sandbox) {
     "react/jsx-runtime": { jsx, jsxs: jsx },
     "react-i18next": { useTranslation: () => ({ t: (key) => key, i18n: { language: "ja" } }) },
     "../../contexts/MasterDataContext": { useMasterData: () => null },
-    "../../utils/api": { buildApiUrl: (base, path) => base + path, fetchApi: async () => ({}) },
-    "../../utils/errors": { describeError: (err) => String(err) },
-    "../../utils/ipc": { sendSessionReload: async () => {} },
     "../../utils/locale": { resolveIntlLocale: () => "ja-JP" },
     "../../utils/money": { formatExactAmount: (value) => String(value) },
     "../map/CityMapCanvas": { CityMapCanvas },
@@ -58,6 +55,7 @@ function loadModule(path, sandbox) {
         return { x1: x1 - pad, z1: z1 - pad, x2: x2 + pad, z2: z2 + pad };
       },
     },
+    "./ProposalFooter": { useProposalDecision: () => ({ error: null }), ProposalFooter: () => null },
     "./CityExpansionProposalWindow.css": {},
   };
   const { CityExpansionProposalWindow } = loadModule("../src/components/development/CityExpansionProposalWindow.tsx", {

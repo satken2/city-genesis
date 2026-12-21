@@ -145,6 +145,20 @@
   cursor: not-allowed;
 }
 
+.expansion-proposal__action {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
+}
+
+.expansion-proposal__action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .expansion-proposal__actions .expansion-proposal__primary {
   background: var(--ui-key-on-bg);
   color: var(--ui-key-on-fg);

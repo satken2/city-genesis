@@ -52,7 +52,10 @@
       "legendLane": "Místní ulice",
       "legendParcel": "Nové parcely",
       "suppressLabel": "Nějakou dobu znovu nenavrhovat ({{epochs}} kol)",
-      "autoApprove": "Nadále schvalovat automaticky"
+      "actionApprove": "Schválit návrh",
+      "actionAutoApprove": "Nadále automaticky schvalovat návrhy: {{target}}",
+      "actionNever": "Už nenavrhovat: {{target}}",
+      "expansionTarget": "Rozšiřování silnic"
     },
     "facilityProposal": {
       "message": "Veřejných služeb stále není dost. Postavit následující veřejná zařízení?",

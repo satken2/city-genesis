@@ -52,7 +52,10 @@
       "legendLane": "Lokalgate",
       "legendParcel": "Nye tomter",
       "suppressLabel": "Ikke foreslå igjen på en stund ({{epochs}} runder)",
-      "autoApprove": "Godkjenn automatisk heretter"
+      "actionApprove": "Godkjenn forslaget",
+      "actionAutoApprove": "Godkjenn forslag automatisk heretter: {{target}}",
+      "actionNever": "Ikke foreslå mer: {{target}}",
+      "expansionTarget": "Veiutbygging"
     },
     "facilityProposal": {
       "message": "De offentlige tjenestene strekker fortsatt ikke til. Bygge følgende offentlige anlegg?",

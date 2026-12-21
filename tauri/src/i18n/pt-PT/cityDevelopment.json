@@ -52,7 +52,10 @@
       "legendLane": "Rua local",
       "legendParcel": "Novos lotes",
       "suppressLabel": "Não sugerir novamente durante algum tempo ({{epochs}} turnos)",
-      "autoApprove": "Aprovar automaticamente a partir de agora"
+      "actionApprove": "Aprovar a proposta",
+      "actionAutoApprove": "Aprovar automaticamente a partir de agora: {{target}}",
+      "actionNever": "Não propor mais: {{target}}",
+      "expansionTarget": "Expansão de vias"
     },
     "facilityProposal": {
       "message": "Os serviços públicos continuam insuficientes. Construir os seguintes equipamentos públicos?",

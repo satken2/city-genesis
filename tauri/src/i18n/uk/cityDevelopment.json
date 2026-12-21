@@ -52,7 +52,10 @@
       "legendLane": "Провулок",
       "legendParcel": "Нові ділянки",
       "suppressLabel": "Не пропонувати деякий час (ходів: {{epochs}})",
-      "autoApprove": "Надалі схвалювати автоматично"
+      "actionApprove": "Схвалити пропозицію",
+      "actionAutoApprove": "Надалі схвалювати автоматично: {{target}}",
+      "actionNever": "Більше не пропонувати: {{target}}",
+      "expansionTarget": "Розширення доріг"
     },
     "facilityProposal": {
       "message": "Муніципальних послуг досі бракує. Збудувати такі муніципальні об'єкти?",

@@ -52,7 +52,10 @@
       "legendLane": "Jalan lokal",
       "legendParcel": "Kavling baru",
       "suppressLabel": "Jangan sarankan lagi untuk sementara ({{epochs}} giliran)",
-      "autoApprove": "Setujui otomatis mulai sekarang"
+      "actionApprove": "Setujui usulan",
+      "actionAutoApprove": "Setujui otomatis usulan {{target}} mulai sekarang",
+      "actionNever": "Jangan usulkan {{target}} lagi",
+      "expansionTarget": "perluasan jalan"
     },
     "facilityProposal": {
       "message": "Layanan publik terus kurang. Bangun fasilitas umum berikut?",

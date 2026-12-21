@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Nocą na dachach wielokondygnacyjnych budynków o co najmniej tej wysokości migają czerwone światła. Ustawienie nie wpływa na gospodarkę.",
     "unsavedChanges": "Masz niezapisane zmiany",
     "immigrationEnabled": "Zezwalaj na imigrację",
-    "autoApprovalTitle": "Automatyczne zatwierdzanie",
-    "autoApprovalDescription": "Propozycje z końca każdej tury są zatwierdzane bez pytania.",
-    "autoApproveExpansion": "Zatwierdzaj automatyczną rozbudowę dróg",
-    "autoApproveFacilities": "Zatwierdzaj automatyczną budowę obiektów publicznych",
+    "proposalTitle": "Propozycje",
+    "proposalDescription": "Wybierz, czy propozycje z końca każdej tury mają być za każdym razem potwierdzane, zatwierdzane bez pytania, czy w ogóle nie składane.",
+    "proposalExpansion": "Rozbudowa dróg",
+    "proposalFacilities": "Budowa obiektów publicznych",
+    "proposalModeAsk": "Pytaj za każdym razem",
+    "proposalModeAuto": "Zatwierdzaj automatycznie",
+    "proposalModeNever": "Nie proponuj",
     "autoApproveFacilityEducation": "Edukacja podstawowa"
   },
   "publicServiceTrend": {

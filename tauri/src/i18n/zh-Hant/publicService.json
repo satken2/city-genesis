@@ -85,10 +85,13 @@
     "obstructionLightDescription": "夜間，達到或超過此高度的多層建築會在屋頂閃爍紅燈。此設定不影響經濟模擬。",
     "unsavedChanges": "有未儲存的變更",
     "immigrationEnabled": "允許移民遷入",
-    "autoApprovalTitle": "自動核准",
-    "autoApprovalDescription": "回合結束時提出的建議將不經確認直接核准。",
-    "autoApproveExpansion": "核准道路自動擴展",
-    "autoApproveFacilities": "核准公共設施自動建設",
+    "proposalTitle": "建議",
+    "proposalDescription": "選擇回合結束時提出的建議是每次確認、不經確認直接核准，還是不再提出。",
+    "proposalExpansion": "道路擴展",
+    "proposalFacilities": "公共設施建設",
+    "proposalModeAsk": "每次確認",
+    "proposalModeAuto": "自動核准",
+    "proposalModeNever": "不建議",
     "autoApproveFacilityEducation": "初等教育"
   },
   "publicServiceTrend": {

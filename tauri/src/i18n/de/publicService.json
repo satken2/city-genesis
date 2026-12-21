@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Ab dieser Höhe blinken nachts rote Lichter auf den Dächern mehrstöckiger Gebäude. Die Einstellung hat keinen Einfluss auf die Wirtschaft.",
     "unsavedChanges": "Es gibt ungespeicherte Änderungen",
     "immigrationEnabled": "Zuwanderung erlauben",
-    "autoApprovalTitle": "Automatische Genehmigung",
-    "autoApprovalDescription": "Vorschläge am Ende jeder Runde werden ohne Rückfrage genehmigt.",
-    "autoApproveExpansion": "Automatischen Straßenausbau genehmigen",
-    "autoApproveFacilities": "Automatischen Bau öffentlicher Einrichtungen genehmigen",
+    "proposalTitle": "Vorschläge",
+    "proposalDescription": "Legt fest, ob die Vorschläge am Ende jeder Runde jedes Mal bestätigt, ohne Rückfrage genehmigt oder gar nicht gemacht werden.",
+    "proposalExpansion": "Straßenausbau",
+    "proposalFacilities": "Bau öffentlicher Einrichtungen",
+    "proposalModeAsk": "Jedes Mal fragen",
+    "proposalModeAuto": "Automatisch genehmigen",
+    "proposalModeNever": "Nicht vorschlagen",
     "autoApproveFacilityEducation": "Grundbildung"
   },
   "publicServiceTrend": {

@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Por la noche, parpadean luces rojas en las azoteas de edificios de varias plantas que alcanzan o superan esta altura. Este ajuste no afecta a la economía.",
     "unsavedChanges": "Hay cambios sin guardar",
     "immigrationEnabled": "Permitir inmigración",
-    "autoApprovalTitle": "Aprobación automática",
-    "autoApprovalDescription": "Las propuestas del final de cada turno se aprueban sin pedir confirmación.",
-    "autoApproveExpansion": "Aprobar la ampliación automática de vías",
-    "autoApproveFacilities": "Aprobar la construcción automática de instalaciones públicas",
+    "proposalTitle": "Propuestas",
+    "proposalDescription": "Elige si las propuestas del final de cada turno se confirman cada vez, se aprueban sin pedir confirmación o no se hacen.",
+    "proposalExpansion": "Ampliación de vías",
+    "proposalFacilities": "Construcción de instalaciones públicas",
+    "proposalModeAsk": "Preguntar cada vez",
+    "proposalModeAuto": "Aprobar automáticamente",
+    "proposalModeNever": "No proponer",
     "autoApproveFacilityEducation": "Educación básica"
   },
   "publicServiceTrend": {

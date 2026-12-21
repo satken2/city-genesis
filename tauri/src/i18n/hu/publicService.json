@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Éjszaka piros fények villognak az ennél nem alacsonyabb, többszintes épületek tetején. A beállítás nem befolyásolja a gazdaságot.",
     "unsavedChanges": "Nem mentett változtatások vannak",
     "immigrationEnabled": "Bevándorlás engedélyezése",
-    "autoApprovalTitle": "Automatikus jóváhagyás",
-    "autoApprovalDescription": "A körök végén megjelenő javaslatokat kérdés nélkül jóváhagyja.",
-    "autoApproveExpansion": "Az automatikus útbővítés jóváhagyása",
-    "autoApproveFacilities": "A közlétesítmények automatikus építésének jóváhagyása",
+    "proposalTitle": "Javaslatok",
+    "proposalDescription": "Válassza ki, hogy a körök végén megjelenő javaslatokat minden alkalommal megerősítse, kérdés nélkül jóváhagyja, vagy ne is jelenjenek meg.",
+    "proposalExpansion": "Útbővítés",
+    "proposalFacilities": "Közlétesítmények építése",
+    "proposalModeAsk": "Kérdezzen minden alkalommal",
+    "proposalModeAuto": "Automatikus jóváhagyás",
+    "proposalModeNever": "Ne javasoljon",
     "autoApproveFacilityEducation": "Alapfokú oktatás"
   },
   "publicServiceTrend": {

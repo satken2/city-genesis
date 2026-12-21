@@ -52,7 +52,10 @@
       "legendLane": "Stradă locală",
       "legendParcel": "Parcele noi",
       "suppressLabel": "Nu mai propune o vreme ({{epochs}} ture)",
-      "autoApprove": "Aprobă automat de acum înainte"
+      "actionApprove": "Aprobă propunerea",
+      "actionAutoApprove": "Aprobă automat de acum înainte: {{target}}",
+      "actionNever": "Nu mai propune: {{target}}",
+      "expansionTarget": "Extinderea drumurilor"
     },
     "facilityProposal": {
       "message": "Serviciile publice sunt în continuare insuficiente. Construiți următoarele facilități publice?",

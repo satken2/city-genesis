@@ -52,7 +52,10 @@
       "legendLane": "Nebenstraße",
       "legendParcel": "Neue Parzellen",
       "suppressLabel": "Eine Weile nicht mehr vorschlagen ({{epochs}} Runden)",
-      "autoApprove": "Künftig automatisch genehmigen"
+      "actionApprove": "Vorschlag genehmigen",
+      "actionAutoApprove": "Vorschläge künftig automatisch genehmigen: {{target}}",
+      "actionNever": "Nicht mehr vorschlagen: {{target}}",
+      "expansionTarget": "Straßenausbau"
     },
     "facilityProposal": {
       "message": "Öffentliche Dienste reichen weiterhin nicht aus. Sollen die folgenden öffentlichen Einrichtungen gebaut werden?",

@@ -443,6 +443,9 @@ public static class Constants
     public const string ASSET_PACK_STANDARD = "standard";
     public const int SCHOOL_GRADUATION_AGE_MIN = 12;
     public const int SCHOOL_GRADUATION_AGE_MAX = 18;
+    public const int PROPOSAL_MODE_ASK = 0;
+    public const int PROPOSAL_MODE_AUTO = 1;
+    public const int PROPOSAL_MODE_NEVER = 2;
     public const string SKIP_CONSTRUCTION_BUILDING = "building";
     public const string SKIP_CONSTRUCTION_PATH = "path";
     public const string FREE_SUPPLY_ELECTRICITY = "electricity";
@@ -629,6 +632,8 @@ public static class Constants
     public static readonly int[] CLIMATE_TYPES = new int[] { CLIMATE_AF, CLIMATE_AM, CLIMATE_AW, CLIMATE_BWH, CLIMATE_BWK, CLIMATE_BSH, CLIMATE_BSK, CLIMATE_CSA, CLIMATE_CSB, CLIMATE_CFA, CLIMATE_CWA, CLIMATE_CFB, CLIMATE_CFC, CLIMATE_DFA, CLIMATE_DFB, CLIMATE_DFC, CLIMATE_DFD, CLIMATE_DWA, CLIMATE_ET, CLIMATE_EF, CLIMATE_H };
 
     public static readonly int[] SIMULATION_DAYS_CHOICES = new int[] { 7, 30 };
+
+    public static readonly int[] PROPOSAL_MODES = new int[] { PROPOSAL_MODE_ASK, PROPOSAL_MODE_AUTO, PROPOSAL_MODE_NEVER };
 
     public static readonly string[] SCENARIO_START_OPTIONS = new string[] { "city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply" };
 

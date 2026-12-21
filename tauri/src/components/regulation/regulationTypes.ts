@@ -45,15 +45,15 @@ export type RegulationsData = {
   // Education policy
   school_graduation_age: number;
   school_seats_needed: Record<string, number>; // selectable graduation age (string) → school capacity needed at that age
-  // Register end-of-epoch proposals without asking
-  auto_approve_expansion: boolean;
-  auto_approve_facilities: Record<string, boolean>; // category key (product ID string or "education") → auto-approve
+  // How end-of-epoch proposals are handled (PROPOSAL_MODE_*)
+  expansion_proposal_mode: number;
+  facility_proposal_modes: Record<string, number>; // category key (product ID string or "education") → mode
 };
 
-/** Draft auto-approval settings for end-of-epoch proposals. */
-export type AutoApprovalRegulations = {
-  auto_approve_expansion: boolean;
-  auto_approve_facilities: Record<string, boolean>;
+/** Draft handling of end-of-epoch proposals. */
+export type ProposalModeRegulations = {
+  expansion_proposal_mode: number;
+  facility_proposal_modes: Record<string, number>;
 };
 
 /**

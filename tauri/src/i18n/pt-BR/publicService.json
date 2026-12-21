@@ -85,10 +85,13 @@
     "obstructionLightDescription": "À noite, luzes vermelhas piscam no topo dos prédios de vários andares que atingem ou ultrapassam essa altura. Essa configuração não afeta a economia.",
     "unsavedChanges": "Há alterações não salvas",
     "immigrationEnabled": "Permitir imigração",
-    "autoApprovalTitle": "Aprovação automática",
-    "autoApprovalDescription": "As propostas feitas no fim de cada turno são aprovadas sem confirmação.",
-    "autoApproveExpansion": "Aprovar a expansão automática de vias",
-    "autoApproveFacilities": "Aprovar a construção automática de instalações públicas",
+    "proposalTitle": "Propostas",
+    "proposalDescription": "Escolha se as propostas feitas no fim de cada turno serão confirmadas toda vez, aprovadas sem confirmação ou não serão feitas.",
+    "proposalExpansion": "Expansão de vias",
+    "proposalFacilities": "Construção de instalações públicas",
+    "proposalModeAsk": "Perguntar toda vez",
+    "proposalModeAuto": "Aprovar automaticamente",
+    "proposalModeNever": "Não propor",
     "autoApproveFacilityEducation": "Ensino fundamental"
   },
   "publicServiceTrend": {

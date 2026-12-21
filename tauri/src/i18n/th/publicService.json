@@ -85,10 +85,13 @@
     "obstructionLightDescription": "ในเวลากลางคืน ไฟสีแดงจะกะพริบบนดาดฟ้าของอาคารหลายชั้นที่มีความสูงตั้งแต่ค่านี้ขึ้นไป การตั้งค่านี้ไม่มีผลต่อเศรษฐกิจ",
     "unsavedChanges": "มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
     "immigrationEnabled": "อนุญาตให้รับผู้ย้ายถิ่นเข้า",
-    "autoApprovalTitle": "อนุมัติอัตโนมัติ",
-    "autoApprovalDescription": "อนุมัติข้อเสนอที่เกิดขึ้นเมื่อจบแต่ละเทิร์นโดยไม่ต้องยืนยัน",
-    "autoApproveExpansion": "อนุมัติการขยายถนนอัตโนมัติ",
-    "autoApproveFacilities": "อนุมัติการสร้างอาคารสาธารณะอัตโนมัติ",
+    "proposalTitle": "ข้อเสนอ",
+    "proposalDescription": "เลือกว่าจะยืนยันข้อเสนอที่เกิดขึ้นเมื่อจบแต่ละเทิร์นทุกครั้ง อนุมัติโดยไม่ต้องยืนยัน หรือไม่ต้องเสนอ",
+    "proposalExpansion": "การขยายถนน",
+    "proposalFacilities": "การสร้างอาคารสาธารณะ",
+    "proposalModeAsk": "ถามทุกครั้ง",
+    "proposalModeAuto": "อนุมัติอัตโนมัติ",
+    "proposalModeNever": "ไม่ต้องเสนอ",
     "autoApproveFacilityEducation": "การศึกษาขั้นพื้นฐาน"
   },
   "publicServiceTrend": {

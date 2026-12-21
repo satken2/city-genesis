@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Bu yüksekliğe ulaşan veya bu yüksekliği aşan çok katlı binaların çatılarında geceleri kırmızı ışıklar yanıp söner. Bu ayar ekonomiyi etkilemez.",
     "unsavedChanges": "Kaydedilmemiş değişiklikler var",
     "immigrationEnabled": "Göçmen kabulüne izin ver",
-    "autoApprovalTitle": "Otomatik onay",
-    "autoApprovalDescription": "Her turun sonunda gelen öneriler sorulmadan onaylanır.",
-    "autoApproveExpansion": "Otomatik yol genişletmeyi onayla",
-    "autoApproveFacilities": "Otomatik kamu tesisi inşasını onayla",
+    "proposalTitle": "Öneriler",
+    "proposalDescription": "Her turun sonunda gelen önerilerin her seferinde sorulmasını, sorulmadan onaylanmasını ya da hiç yapılmamasını seçin.",
+    "proposalExpansion": "Yol genişletme",
+    "proposalFacilities": "Kamu tesisi inşası",
+    "proposalModeAsk": "Her seferinde sor",
+    "proposalModeAuto": "Otomatik onayla",
+    "proposalModeNever": "Önerme",
     "autoApproveFacilityEducation": "İlköğretim"
   },
   "publicServiceTrend": {

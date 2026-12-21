@@ -52,7 +52,10 @@
       "legendLane": "Local street",
       "legendParcel": "New parcels",
       "suppressLabel": "Don't suggest again for a while ({{epochs}} turns)",
-      "autoApprove": "Auto-approve from now on"
+      "actionApprove": "Approve the proposal",
+      "actionAutoApprove": "Auto-approve {{target}} proposals from now on",
+      "actionNever": "Don't propose {{target}} anymore",
+      "expansionTarget": "road expansion"
     },
     "facilityProposal": {
       "message": "Public services keep falling short. Build the following public facilities?",

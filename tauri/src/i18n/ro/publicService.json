@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Noaptea, pe acoperișurile clădirilor cu mai multe niveluri care ating sau depășesc această înălțime clipesc lumini roșii. Setarea nu afectează economia.",
     "unsavedChanges": "Ai modificări nesalvate",
     "immigrationEnabled": "Permite imigrația",
-    "autoApprovalTitle": "Aprobare automată",
-    "autoApprovalDescription": "Propunerile de la sfârșitul fiecărei ture sunt aprobate fără confirmare.",
-    "autoApproveExpansion": "Aprobă extinderea automată a drumurilor",
-    "autoApproveFacilities": "Aprobă construcția automată a facilităților publice",
+    "proposalTitle": "Propuneri",
+    "proposalDescription": "Alegeți dacă propunerile de la sfârșitul fiecărei ture sunt confirmate de fiecare dată, aprobate fără confirmare sau nu sunt făcute deloc.",
+    "proposalExpansion": "Extinderea drumurilor",
+    "proposalFacilities": "Construcția facilităților publice",
+    "proposalModeAsk": "Întreabă de fiecare dată",
+    "proposalModeAuto": "Aprobă automat",
+    "proposalModeNever": "Nu propune",
     "autoApproveFacilityEducation": "Învățământ primar"
   },
   "publicServiceTrend": {

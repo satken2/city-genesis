@@ -26,11 +26,11 @@ import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { PathMasterEntry } from "../../types";
 import type {
-  AutoApprovalRegulations,
   BuildingRegKey,
   CityData,
   ImmigrationRegulations,
   PathVariantInfo,
+  ProposalModeRegulations,
   RegulationsData,
   SpeedMap,
   WelfareRegulations,
@@ -50,7 +50,7 @@ const TABS = [
   { id: "traffic", labelKey: "regulation.trafficTitle" },
   { id: "building", labelKey: "regulation.buildingRegulationTitle" },
   { id: "immigration", labelKey: "regulation.immigrationTitle" },
-  { id: "automation", labelKey: "regulation.autoApprovalTitle" },
+  { id: "automation", labelKey: "regulation.proposalTitle" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -118,8 +118,8 @@ export function CityRegulationWindow({
   const [pendingWorkHours, setPendingWorkHours] = useState<number | null>(null);
   const [pendingGraduationAge, setPendingGraduationAge] = useState<number | null>(null);
 
-  const [cityAutoApproval, setCityAutoApproval] = useState<AutoApprovalRegulations | null>(null);
-  const [pendingAutoApproval, setPendingAutoApproval] = useState<Partial<AutoApprovalRegulations>>({});
+  const [cityProposalModes, setCityProposalModes] = useState<ProposalModeRegulations | null>(null);
+  const [pendingProposalModes, setPendingProposalModes] = useState<Partial<ProposalModeRegulations>>({});
 
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -204,11 +204,11 @@ export function CityRegulationWindow({
         });
         setPendingWelfare({});
 
-        setCityAutoApproval({
-          auto_approve_expansion: regulationsRes.auto_approve_expansion,
-          auto_approve_facilities: { ...regulationsRes.auto_approve_facilities },
+        setCityProposalModes({
+          expansion_proposal_mode: regulationsRes.expansion_proposal_mode,
+          facility_proposal_modes: { ...regulationsRes.facility_proposal_modes },
         });
-        setPendingAutoApproval({});
+        setPendingProposalModes({});
       } catch (err) {
         if (!controller.signal.aborted) {
           setError(describeError(err));
@@ -283,21 +283,21 @@ export function CityRegulationWindow({
     setPendingWelfare((prev) => ({ ...prev, [key]: apiValue }));
   }, []);
 
-  const handleAutoApproveExpansionChange = useCallback((value: boolean) => {
-    setPendingAutoApproval((prev) => ({ ...prev, auto_approve_expansion: value }));
+  const handleExpansionProposalModeChange = useCallback((value: number) => {
+    setPendingProposalModes((prev) => ({ ...prev, expansion_proposal_mode: value }));
   }, []);
 
-  const handleAutoApproveFacilityChange = useCallback(
-    (category: string, value: boolean) => {
-      setPendingAutoApproval((prev) => {
-        const current = prev.auto_approve_facilities ?? cityAutoApproval?.auto_approve_facilities ?? {};
+  const handleFacilityProposalModeChange = useCallback(
+    (category: string, value: number) => {
+      setPendingProposalModes((prev) => {
+        const current = prev.facility_proposal_modes ?? cityProposalModes?.facility_proposal_modes ?? {};
         return {
           ...prev,
-          auto_approve_facilities: { ...current, [category]: value },
+          facility_proposal_modes: { ...current, [category]: value },
         };
       });
     },
-    [cityAutoApproval],
+    [cityProposalModes],
   );
 
   /* ==== Unsaved change detection ==== */
@@ -341,15 +341,14 @@ export function CityRegulationWindow({
       WELFARE_KEYS.some((key) => (pendingWelfare[key] ?? cityWelfare[key]) !== cityWelfare[key]);
 
     let automation = false;
-    if (cityAutoApproval) {
+    if (cityProposalModes) {
       automation =
-        (pendingAutoApproval.auto_approve_expansion ?? cityAutoApproval.auto_approve_expansion) !==
-        cityAutoApproval.auto_approve_expansion;
-      const pendingFacilities = pendingAutoApproval.auto_approve_facilities;
+        (pendingProposalModes.expansion_proposal_mode ?? cityProposalModes.expansion_proposal_mode) !==
+        cityProposalModes.expansion_proposal_mode;
+      const pendingFacilities = pendingProposalModes.facility_proposal_modes;
       if (!automation && pendingFacilities) {
-        const cityFacilities = cityAutoApproval.auto_approve_facilities;
-        const allKeys = new Set([...Object.keys(pendingFacilities), ...Object.keys(cityFacilities)]);
-        automation = Array.from(allKeys).some((k) => Boolean(pendingFacilities[k]) !== Boolean(cityFacilities[k]));
+        const cityFacilities = cityProposalModes.facility_proposal_modes;
+        automation = Object.keys(pendingFacilities).some((k) => pendingFacilities[k] !== cityFacilities[k]);
       }
     }
 
@@ -378,8 +377,8 @@ export function CityRegulationWindow({
     cityImmigration,
     pendingWelfare,
     cityWelfare,
-    pendingAutoApproval,
-    cityAutoApproval,
+    pendingProposalModes,
+    cityProposalModes,
   ]);
 
   const hasUnsavedChanges = TABS.some((tab) => dirtyTabs[tab.id]);
@@ -432,11 +431,11 @@ export function CityRegulationWindow({
           regulationPayload[key] = pendingWelfare[key] ?? cityWelfare[key];
         }
       }
-      if (dirtyTabs.automation && cityAutoApproval) {
-        regulationPayload.auto_approve_expansion =
-          pendingAutoApproval.auto_approve_expansion ?? cityAutoApproval.auto_approve_expansion;
-        regulationPayload.auto_approve_facilities =
-          pendingAutoApproval.auto_approve_facilities ?? cityAutoApproval.auto_approve_facilities;
+      if (dirtyTabs.automation && cityProposalModes) {
+        regulationPayload.expansion_proposal_mode =
+          pendingProposalModes.expansion_proposal_mode ?? cityProposalModes.expansion_proposal_mode;
+        regulationPayload.facility_proposal_modes =
+          pendingProposalModes.facility_proposal_modes ?? cityProposalModes.facility_proposal_modes;
       }
 
       const patch = (path: string, payload: Record<string, unknown>) =>
@@ -479,8 +478,8 @@ export function CityRegulationWindow({
     pendingImmigration,
     cityWelfare,
     pendingWelfare,
-    cityAutoApproval,
-    pendingAutoApproval,
+    cityProposalModes,
+    pendingProposalModes,
     onClose,
   ]);
 
@@ -490,7 +489,7 @@ export function CityRegulationWindow({
     return <div className="regulation-window__error">{error}</div>;
   }
 
-  if (pathVariants.length === 0 || !cityRegulations || !cityImmigration || !cityWelfare || !cityAutoApproval || highSkillBoundary === null) {
+  if (pathVariants.length === 0 || !cityRegulations || !cityImmigration || !cityWelfare || !cityProposalModes || highSkillBoundary === null) {
     return <div className="regulation-window__loading">{t("common.loading")}</div>;
   }
 
@@ -570,10 +569,10 @@ export function CityRegulationWindow({
         )}
         {activeTab === "automation" && (
           <AutomationTab
-            cityAutoApproval={cityAutoApproval}
-            pendingAutoApproval={pendingAutoApproval}
-            onExpansionChange={handleAutoApproveExpansionChange}
-            onFacilityCategoryChange={handleAutoApproveFacilityChange}
+            cityProposalModes={cityProposalModes}
+            pendingProposalModes={pendingProposalModes}
+            onExpansionChange={handleExpansionProposalModeChange}
+            onFacilityCategoryChange={handleFacilityProposalModeChange}
           />
         )}
       </div>

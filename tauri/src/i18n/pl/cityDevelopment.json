@@ -52,7 +52,10 @@
       "legendLane": "Ulica lokalna",
       "legendParcel": "Nowe działki",
       "suppressLabel": "Nie proponuj przez jakiś czas ({{epochs}} tur)",
-      "autoApprove": "Odtąd zatwierdzaj automatycznie"
+      "actionApprove": "Zatwierdź propozycję",
+      "actionAutoApprove": "Odtąd zatwierdzaj propozycje automatycznie: {{target}}",
+      "actionNever": "Nie proponuj więcej: {{target}}",
+      "expansionTarget": "Rozbudowa dróg"
     },
     "facilityProposal": {
       "message": "Usług publicznych wciąż brakuje. Zbudować poniższe obiekty publiczne?",

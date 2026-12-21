@@ -52,7 +52,10 @@
       "legendLane": "Lokale straat",
       "legendParcel": "Nieuwe kavels",
       "suppressLabel": "Even niet opnieuw voorstellen ({{epochs}} beurten)",
-      "autoApprove": "Voortaan automatisch goedkeuren"
+      "actionApprove": "Voorstel goedkeuren",
+      "actionAutoApprove": "Voorstellen voortaan automatisch goedkeuren: {{target}}",
+      "actionNever": "Niet meer voorstellen: {{target}}",
+      "expansionTarget": "Wegenuitbreiding"
     },
     "facilityProposal": {
       "message": "Openbare diensten blijven tekortschieten. De volgende openbare voorzieningen bouwen?",

@@ -52,7 +52,10 @@
       "legendLane": "Lokalgata",
       "legendParcel": "Nya tomter",
       "suppressLabel": "Föreslå inte igen på ett tag ({{epochs}} omgångar)",
-      "autoApprove": "Godkänn automatiskt hädanefter"
+      "actionApprove": "Godkänn förslaget",
+      "actionAutoApprove": "Godkänn förslag automatiskt hädanefter: {{target}}",
+      "actionNever": "Föreslå inte längre: {{target}}",
+      "expansionTarget": "Vägutbyggnad"
     },
     "facilityProposal": {
       "message": "De offentliga tjänsterna räcker fortfarande inte. Bygga följande offentliga anläggningar?",

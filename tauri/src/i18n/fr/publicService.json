@@ -85,10 +85,13 @@
     "obstructionLightDescription": "La nuit, des feux rouges clignotent sur le toit des bâtiments à plusieurs niveaux qui atteignent ou dépassent cette hauteur. Ce réglage n’affecte pas l’économie.",
     "unsavedChanges": "Des modifications ne sont pas enregistrées",
     "immigrationEnabled": "Autoriser l’immigration",
-    "autoApprovalTitle": "Approbation automatique",
-    "autoApprovalDescription": "Les propositions faites à la fin de chaque tour sont approuvées sans confirmation.",
-    "autoApproveExpansion": "Approuver l'extension automatique des routes",
-    "autoApproveFacilities": "Approuver la construction automatique d'équipements publics",
+    "proposalTitle": "Propositions",
+    "proposalDescription": "Choisissez si les propositions faites à la fin de chaque tour sont confirmées à chaque fois, approuvées sans confirmation ou jamais faites.",
+    "proposalExpansion": "Extension des routes",
+    "proposalFacilities": "Construction d'équipements publics",
+    "proposalModeAsk": "Demander à chaque fois",
+    "proposalModeAuto": "Approuver automatiquement",
+    "proposalModeNever": "Ne pas proposer",
     "autoApproveFacilityEducation": "Enseignement primaire"
   },
   "publicServiceTrend": {

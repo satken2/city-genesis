@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Уночі на дахах багатоповерхових будівель такої висоти й вище блимають червоні вогні. Налаштування не впливає на економіку.",
     "unsavedChanges": "Є незбережені зміни",
     "immigrationEnabled": "Дозволити імміграцію",
-    "autoApprovalTitle": "Автосхвалення",
-    "autoApprovalDescription": "Пропозиції наприкінці кожного ходу схвалюються без підтвердження.",
-    "autoApproveExpansion": "Схвалювати автоматичне розширення доріг",
-    "autoApproveFacilities": "Схвалювати автоматичне будівництво муніципальних об'єктів",
+    "proposalTitle": "Пропозиції",
+    "proposalDescription": "Виберіть, чи підтверджувати пропозиції наприкінці кожного ходу щоразу, схвалювати їх без підтвердження чи не пропонувати зовсім.",
+    "proposalExpansion": "Розширення доріг",
+    "proposalFacilities": "Будівництво муніципальних об'єктів",
+    "proposalModeAsk": "Питати щоразу",
+    "proposalModeAuto": "Схвалювати автоматично",
+    "proposalModeNever": "Не пропонувати",
     "autoApproveFacilityEducation": "Початкова освіта"
   },
   "publicServiceTrend": {

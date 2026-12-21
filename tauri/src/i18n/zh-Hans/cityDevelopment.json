@@ -52,7 +52,10 @@
       "legendLane": "支路",
       "legendParcel": "新建地块",
       "suppressLabel": "暂时不再提示（{{epochs}} 个回合）",
-      "autoApprove": "今后自动批准"
+      "actionApprove": "批准建议",
+      "actionAutoApprove": "今后自动批准{{target}}的建议",
+      "actionNever": "今后不再建议{{target}}",
+      "expansionTarget": "道路扩展"
     },
     "facilityProposal": {
       "message": "公共服务持续不足。是否建设以下公共设施？",

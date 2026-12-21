@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Öisin punaiset valot vilkkuvat vähintään näin korkeiden monikerroksisten rakennusten katoilla. Asetus ei vaikuta talouteen.",
     "unsavedChanges": "Tallentamattomia muutoksia",
     "immigrationEnabled": "Salli tulomuutto",
-    "autoApprovalTitle": "Automaattinen hyväksyntä",
-    "autoApprovalDescription": "Jokaisen vuoron lopussa tehdyt ehdotukset hyväksytään kysymättä.",
-    "autoApproveExpansion": "Hyväksy automaattinen tieverkon laajennus",
-    "autoApproveFacilities": "Hyväksy julkisten laitosten automaattinen rakentaminen",
+    "proposalTitle": "Ehdotukset",
+    "proposalDescription": "Valitse, vahvistetaanko jokaisen vuoron lopussa tehdyt ehdotukset joka kerta, hyväksytäänkö ne kysymättä vai jätetäänkö ne tekemättä.",
+    "proposalExpansion": "Tieverkon laajennus",
+    "proposalFacilities": "Julkisten laitosten rakentaminen",
+    "proposalModeAsk": "Kysy joka kerta",
+    "proposalModeAuto": "Hyväksy automaattisesti",
+    "proposalModeNever": "Älä ehdota",
     "autoApproveFacilityEducation": "Perusopetus"
   },
   "publicServiceTrend": {

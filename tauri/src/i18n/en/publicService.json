@@ -85,10 +85,13 @@
     "obstructionLightDescription": "At night, red lights flash on the roofs of multistorey buildings at or above this height. This setting does not affect the economy.",
     "unsavedChanges": "You have unsaved changes",
     "immigrationEnabled": "Allow immigration",
-    "autoApprovalTitle": "Auto-Approval",
-    "autoApprovalDescription": "Approve the proposals made at the end of each turn without asking.",
-    "autoApproveExpansion": "Approve automatic road expansion",
-    "autoApproveFacilities": "Approve automatic public facility construction",
+    "proposalTitle": "Proposals",
+    "proposalDescription": "Choose whether the proposals made at the end of each turn are confirmed each time, approved without asking, or not made at all.",
+    "proposalExpansion": "Road expansion",
+    "proposalFacilities": "Public facility construction",
+    "proposalModeAsk": "Ask each time",
+    "proposalModeAuto": "Approve automatically",
+    "proposalModeNever": "Don't propose",
     "autoApproveFacilityEducation": "Primary Education"
   },
   "publicServiceTrend": {

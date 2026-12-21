@@ -52,7 +52,10 @@
       "legendLane": "Lokalgade",
       "legendParcel": "Nye grunde",
       "suppressLabel": "Foreslå ikke igen i et stykke tid ({{epochs}} runder)",
-      "autoApprove": "Godkend automatisk fremover"
+      "actionApprove": "Godkend forslaget",
+      "actionAutoApprove": "Godkend forslag automatisk fremover: {{target}}",
+      "actionNever": "Foreslå ikke mere: {{target}}",
+      "expansionTarget": "Vejudbygning"
     },
     "facilityProposal": {
       "message": "De offentlige ydelser slår stadig ikke til. Skal følgende offentlige anlæg bygges?",

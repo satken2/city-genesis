@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Ночью на крышах многоэтажных зданий этой высоты и выше мигают красные огни. Настройка не влияет на экономику.",
     "unsavedChanges": "Есть несохранённые изменения",
     "immigrationEnabled": "Разрешить приём иммигрантов",
-    "autoApprovalTitle": "Автоодобрение",
-    "autoApprovalDescription": "Предложения в конце каждого хода одобряются без подтверждения.",
-    "autoApproveExpansion": "Одобрять автоматическое расширение дорог",
-    "autoApproveFacilities": "Одобрять автоматическое строительство муниципальных объектов",
+    "proposalTitle": "Предложения",
+    "proposalDescription": "Выберите, подтверждать ли предложения в конце каждого хода каждый раз, одобрять их без подтверждения или не предлагать вовсе.",
+    "proposalExpansion": "Расширение дорог",
+    "proposalFacilities": "Строительство муниципальных объектов",
+    "proposalModeAsk": "Спрашивать каждый раз",
+    "proposalModeAuto": "Одобрять автоматически",
+    "proposalModeNever": "Не предлагать",
     "autoApproveFacilityEducation": "Начальное образование"
   },
   "publicServiceTrend": {

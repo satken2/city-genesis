@@ -52,7 +52,10 @@
       "legendLane": "Переулок",
       "legendParcel": "Новые участки",
       "suppressLabel": "Не предлагать некоторое время (ходов: {{epochs}})",
-      "autoApprove": "Впредь одобрять автоматически"
+      "actionApprove": "Одобрить предложение",
+      "actionAutoApprove": "Впредь одобрять автоматически: {{target}}",
+      "actionNever": "Больше не предлагать: {{target}}",
+      "expansionTarget": "Расширение дорог"
     },
     "facilityProposal": {
       "message": "Муниципальных услуг по-прежнему не хватает. Построить следующие муниципальные объекты?",

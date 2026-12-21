@@ -52,7 +52,10 @@
       "legendLane": "Ara sokak",
       "legendParcel": "Yeni parseller",
       "suppressLabel": "Bir süre tekrar önerme ({{epochs}} tur)",
-      "autoApprove": "Bundan sonra otomatik onayla"
+      "actionApprove": "Öneriyi onayla",
+      "actionAutoApprove": "Bundan sonra otomatik onayla: {{target}}",
+      "actionNever": "Artık önerme: {{target}}",
+      "expansionTarget": "Yol genişletme"
     },
     "facilityProposal": {
       "message": "Kamu hizmetleri yetersiz kalmaya devam ediyor. Aşağıdaki kamu tesisleri inşa edilsin mi?",

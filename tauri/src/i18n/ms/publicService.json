@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Pada waktu malam, lampu merah berkelip di atas bumbung bangunan bertingkat yang mencapai atau melebihi ketinggian ini. Tetapan ini tidak menjejaskan ekonomi.",
     "unsavedChanges": "Ada perubahan yang belum disimpan",
     "immigrationEnabled": "Benarkan kemasukan imigran",
-    "autoApprovalTitle": "Kelulusan automatik",
-    "autoApprovalDescription": "Cadangan pada akhir setiap giliran diluluskan tanpa pengesahan.",
-    "autoApproveExpansion": "Luluskan peluasan jalan automatik",
-    "autoApproveFacilities": "Luluskan pembinaan kemudahan awam automatik",
+    "proposalTitle": "Cadangan",
+    "proposalDescription": "Pilih sama ada cadangan pada akhir setiap giliran disahkan setiap kali, diluluskan tanpa pengesahan atau tidak dibuat.",
+    "proposalExpansion": "Peluasan jalan",
+    "proposalFacilities": "Pembinaan kemudahan awam",
+    "proposalModeAsk": "Tanya setiap kali",
+    "proposalModeAuto": "Luluskan secara automatik",
+    "proposalModeNever": "Jangan cadangkan",
     "autoApproveFacilityEducation": "Pendidikan rendah"
   },
   "publicServiceTrend": {

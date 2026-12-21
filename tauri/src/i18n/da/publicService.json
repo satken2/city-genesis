@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Om natten blinker røde lys på taget af bygninger i flere etager, der er mindst så høje. Indstillingen påvirker ikke økonomien.",
     "unsavedChanges": "Du har ændringer, der ikke er gemt",
     "immigrationEnabled": "Tillad tilflytning",
-    "autoApprovalTitle": "Automatisk godkendelse",
-    "autoApprovalDescription": "Forslag i slutningen af hver runde godkendes uden at spørge.",
-    "autoApproveExpansion": "Godkend automatisk vejudbygning",
-    "autoApproveFacilities": "Godkend automatisk opførelse af offentlige anlæg",
+    "proposalTitle": "Forslag",
+    "proposalDescription": "Vælg, om forslag i slutningen af hver runde skal bekræftes hver gang, godkendes uden at spørge eller slet ikke stilles.",
+    "proposalExpansion": "Vejudbygning",
+    "proposalFacilities": "Opførelse af offentlige anlæg",
+    "proposalModeAsk": "Spørg hver gang",
+    "proposalModeAuto": "Godkend automatisk",
+    "proposalModeNever": "Foreslå ikke",
     "autoApproveFacilityEducation": "Grunduddannelse"
   },
   "publicServiceTrend": {

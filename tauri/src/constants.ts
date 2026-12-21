@@ -438,6 +438,9 @@ export const CLIMATE_TEMPERATURE_FADE: number = 10.0;
 export const ASSET_PACK_STANDARD: string = "standard";
 export const SCHOOL_GRADUATION_AGE_MIN: number = 12;
 export const SCHOOL_GRADUATION_AGE_MAX: number = 18;
+export const PROPOSAL_MODE_ASK: number = 0;
+export const PROPOSAL_MODE_AUTO: number = 1;
+export const PROPOSAL_MODE_NEVER: number = 2;
 export const SKIP_CONSTRUCTION_BUILDING: string = "building";
 export const SKIP_CONSTRUCTION_PATH: string = "path";
 export const FREE_SUPPLY_ELECTRICITY: string = "electricity";
@@ -620,6 +623,8 @@ export const GROUND_COVER_TYPES: number[] = [1, 2, 3, 4, 5, 6];
 export const CLIMATE_TYPES: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
 
 export const SIMULATION_DAYS_CHOICES: number[] = [7, 30];
+
+export const PROPOSAL_MODES: number[] = [0, 1, 2];
 
 export const SCENARIO_START_OPTIONS: string[] = ["city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply"];
 

@@ -52,7 +52,10 @@
       "legendLane": "شارع محلي",
       "legendParcel": "قطع جديدة",
       "suppressLabel": "عدم الاقتراح لفترة ({{epochs}} جولات)",
-      "autoApprove": "الموافقة تلقائيًا من الآن فصاعدًا"
+      "actionApprove": "الموافقة على المقترح",
+      "actionAutoApprove": "الموافقة تلقائيًا على مقترحات {{target}} من الآن فصاعدًا",
+      "actionNever": "عدم اقتراح {{target}} بعد الآن",
+      "expansionTarget": "توسعة الطرق"
     },
     "facilityProposal": {
       "message": "لا تزال الخدمات العامة غير كافية. هل تريد بناء المنشآت العامة التالية؟",

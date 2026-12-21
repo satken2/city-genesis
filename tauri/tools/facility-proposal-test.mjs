@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
 
-// 公共施設のカテゴリー別自動承認(AutomationTab)と、カテゴリー別提案ウィンドウ
-// (CityFacilityProposalWindow・executeEpochs)の契約を検査する。
+// 提案の扱いの設定(AutomationTab)と、カテゴリー別提案ウィンドウ
+// (CityFacilityProposalWindow・ProposalFooter・executeEpochs)の契約を検査する。
 
 function loadModule(path, sandbox) {
   const { outputText } = ts.transpileModule(readFileSync(new URL(path, import.meta.url), "utf8"), {
@@ -15,12 +15,14 @@ function loadModule(path, sandbox) {
   return exports;
 }
 
+// 関数コンポーネントは描画して中身をたどる(フックは呼び出し側でモックする)。
 function collectNodes(node, predicate, out = []) {
   if (!node || typeof node !== "object") return out;
   if (Array.isArray(node)) {
     for (const child of node) collectNodes(child, predicate, out);
     return out;
   }
+  if (typeof node.type === "function") return collectNodes(node.type(node.props), predicate, out);
   if (predicate(node)) out.push(node);
   if (node.props?.children !== undefined) collectNodes(node.props.children, predicate, out);
   return out;
@@ -28,6 +30,7 @@ function collectNodes(node, predicate, out = []) {
 
 const jsx = (type, props, key) => ({ type, props, key });
 const Fragment = Symbol("Fragment");
+const constants = { PROPOSAL_MODE_ASK: 0, PROPOSAL_MODE_AUTO: 1, PROPOSAL_MODE_NEVER: 2 };
 
 // 1. facilityProposalCategoryLabel は財IDをマスター製品名、education を翻訳キーへ解決する。
 const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { require: () => ({}) });
@@ -40,7 +43,7 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   assert.equal(categoryMod.facilityProposalCategoryLabel("999", master, t), "#999");
 }
 
-// 2. AutomationTab はカテゴリーごとにチェックボックスを描画し、変更項目だけ modified クラスを付ける。
+// 2. AutomationTab は道路の拡張とカテゴリーごとに扱いの選択を描画し、変更項目だけ modified クラスを付ける。
 {
   const master = { products: { 125: { display_name: "消防" }, 303: { display_name: "電力" } } };
   const RegulationForm = loadModule("../src/components/regulation/RegulationForm.tsx", {
@@ -53,6 +56,7 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
     require: (name) => {
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment };
       if (name === "react-i18next") return { useTranslation: () => ({ t: (k) => k }) };
+      if (name === "../../../constants") return constants;
       if (name === "../../../contexts/MasterDataContext") return { useMasterData: () => master };
       if (name === "../../../utils/facilityProposalCategory") return categoryMod;
       if (name === "../RegulationForm") return RegulationForm;
@@ -63,32 +67,32 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   const expansionCalls = [];
   const facilityCalls = [];
   const tree = AutomationTab({
-    cityAutoApproval: {
-      auto_approve_expansion: false,
-      auto_approve_facilities: { 125: false, 303: true, education: false },
+    cityProposalModes: {
+      expansion_proposal_mode: 0,
+      facility_proposal_modes: { 125: 0, 303: 1, education: 0 },
     },
-    pendingAutoApproval: {
-      auto_approve_facilities: { 125: true, 303: true, education: false },
+    pendingProposalModes: {
+      facility_proposal_modes: { 125: 2, 303: 1, education: 0 },
     },
     onExpansionChange: (v) => expansionCalls.push(v),
     onFacilityCategoryChange: (cat, v) => facilityCalls.push([cat, v]),
   });
 
-  const inputs = collectNodes(tree, (n) => n.type === "input" && n.props?.type === "checkbox");
-  assert.equal(inputs.length, 4, "道路拡張1件 + 公共施設3カテゴリー");
-  assert.deepEqual(inputs.map((n) => n.props.checked), [false, true, true, false]);
+  const selects = collectNodes(tree, (n) => n.type === "select");
+  assert.equal(selects.length, 4, "道路拡張1件 + 公共施設3カテゴリー");
+  assert.deepEqual(selects.map((n) => n.props.value), [0, 2, 1, 0]);
 
-  const modifiedSpans = collectNodes(tree, (n) => n.type === "span" && n.props?.className === "regulation-immigration-checkbox--modified");
-  assert.deepEqual(modifiedSpans.map((n) => n.props.children), ["消防"]);
+  const modifiedNames = collectNodes(tree, (n) => n.type === "span" && /--modified/.test(n.props?.className ?? ""));
+  assert.deepEqual(modifiedNames.map((n) => n.props.children), ["消防"]);
 
-  inputs[0].props.onChange({ target: { checked: true } });
-  inputs[2].props.onChange({ target: { checked: false } });
-  inputs[3].props.onChange({ target: { checked: true } });
-  assert.deepEqual(expansionCalls, [true]);
-  assert.deepEqual(facilityCalls, [["303", false], ["education", true]]);
+  selects[0].props.onChange({ target: { value: "1" } });
+  selects[2].props.onChange({ target: { value: "0" } });
+  selects[3].props.onChange({ target: { value: "2" } });
+  assert.deepEqual(expansionCalls, [1]);
+  assert.deepEqual(facilityCalls, [["303", 0], ["education", 2]]);
 }
 
-// 3. CityFacilityProposalWindow はカテゴリー見出しを出し、自動承認・見送りを該当カテゴリーに限定して送る。
+// 3. CityFacilityProposalWindow はカテゴリー見出しを出し、選んだ操作を OK で該当カテゴリーに限定して送る。
 {
   const requests = [];
   let closed = 0;
@@ -98,23 +102,23 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   };
   const states = [];
   let stateIndex = 0;
-  const { CityFacilityProposalWindow } = loadModule("../src/components/development/CityFacilityProposalWindow.tsx", {
+  const react = {
+    useCallback: (fn) => fn,
+    useEffect() {},
+    useMemo: (fn) => fn(),
+    useState: (value) => {
+      const idx = stateIndex++;
+      if (!(idx in states)) states[idx] = value;
+      return [states[idx], (next) => { states[idx] = typeof next === "function" ? next(states[idx]) : next; }];
+    },
+  };
+  const i18n = { useTranslation: () => ({ t: (k) => k, i18n: { language: "ja" } }) };
+  const footerMod = loadModule("../src/components/development/ProposalFooter.tsx", {
     require: (name) => {
-      if (name === "react") {
-        return {
-          useCallback: (fn) => fn,
-          useEffect() {},
-          useMemo: (fn) => fn(),
-          useState: (value) => {
-            const idx = stateIndex++;
-            if (!(idx in states)) states[idx] = value;
-            return [states[idx], (next) => { states[idx] = typeof next === "function" ? next(states[idx]) : next; }];
-          },
-        };
-      }
+      if (name === "react") return react;
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment };
-      if (name === "react-i18next") return { useTranslation: () => ({ t: (k) => k, i18n: { language: "ja" } }) };
-      if (name === "../../contexts/MasterDataContext") return { useMasterData: () => master };
+      if (name === "react-i18next") return i18n;
+      if (name === "../../constants") return constants;
       if (name === "../../utils/api") {
         return {
           buildApiUrl: (base, path) => base + path,
@@ -125,11 +129,21 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
         };
       }
       if (name === "../../utils/errors") return { describeError: (err) => String(err) };
-      if (name === "../../utils/facilityProposalCategory") return categoryMod;
       if (name === "../../utils/ipc") return { sendSessionReload: async () => {} };
+      throw new Error(`unexpected import: ${name}`);
+    },
+  });
+  const { CityFacilityProposalWindow } = loadModule("../src/components/development/CityFacilityProposalWindow.tsx", {
+    require: (name) => {
+      if (name === "react") return react;
+      if (name === "react/jsx-runtime") return { jsx, jsxs: jsx, Fragment };
+      if (name === "react-i18next") return i18n;
+      if (name === "../../contexts/MasterDataContext") return { useMasterData: () => master };
+      if (name === "../../utils/facilityProposalCategory") return categoryMod;
       if (name === "../../utils/locale") return { resolveIntlLocale: () => "ja-JP" };
       if (name === "../../utils/money") return { formatExactAmount: (v) => String(v) };
       if (name === "../map/CityMapCanvas") return { CityMapCanvas: () => null };
+      if (name === "./ProposalFooter") return footerMod;
       if (name === "./CityExpansionProposalWindow.css") return {};
       throw new Error(`unexpected import: ${name}`);
     },
@@ -168,8 +182,36 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
       onClose: () => { closed += 1; },
     });
   };
-  const tree = render();
+  const controls = () => {
+    const tree = render();
+    return {
+      tree,
+      check: collectNodes(tree, (n) => n.type === "input" && n.props?.type === "checkbox")[0],
+      select: collectNodes(tree, (n) => n.type === "select")[0],
+      ok: collectNodes(tree, (n) => n.type === "button" && n.props.children === "common.ok")[0],
+    };
+  };
+  const flush = async () => {
+    for (let i = 0; i < 6; i++) await new Promise((resolve) => setImmediate(resolve));
+  };
+  const sent = () => JSON.parse(JSON.stringify(requests.splice(0)));
+  const dismissRequest = (suppress) => ({
+    url: "http://core/api/v1/city-development/facility-proposal/dismiss",
+    method: "POST",
+    body: { proposal_id: "prop-power", category: "401", suppress },
+  });
+  const applyRequest = {
+    url: "http://core/api/v1/city-development/facility-proposal/apply",
+    method: "POST",
+    body: { proposal_id: "prop-power" },
+  };
+  const modeRequest = (mode) => ({
+    url: "http://core/api/v1/city/regulations",
+    method: "PATCH",
+    body: { facility_proposal_modes: { 401: mode } },
+  });
 
+  const { tree, check, select, ok } = controls();
   const headings = collectNodes(tree, (n) => n.type === "h2" && n.props?.className === "expansion-proposal__category");
   assert.deepEqual(headings.map((n) => n.props.children), ["高圧電力"]);
 
@@ -178,64 +220,41 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   assert.ok(texts.includes("cityDevelopment.facilityProposal.capacity"));
   assert.ok(texts.includes("cityDevelopment.facilityProposal.shortfall"));
 
-  const buttons = collectNodes(tree, (n) => n.type === "button");
-  const cancelBtn = buttons.find((b) => b.props.children === "common.cancel");
-  const autoBtn = buttons.find((b) => b.props.children === "cityDevelopment.proposal.autoApprove");
-  const okBtn = buttons.find((b) => b.props.children === "common.ok");
-  assert.ok(cancelBtn && autoBtn && okBtn);
-  assert.equal(cancelBtn.props.disabled, false);
-  assert.equal(autoBtn.props.disabled, false);
-  assert.equal(okBtn.props.disabled, false);
+  // 操作は「承認」「このカテゴリーを今後は自動承認」「このカテゴリーを今後提案しない」の3つで、既定は承認。
+  const options = collectNodes(select, (n) => n.type === "option");
+  assert.deepEqual(options.map((n) => n.props.value), ["approve", "auto", "never"]);
+  assert.equal(select.props.value, "approve");
+  assert.equal(select.props.disabled, false);
+  assert.equal(check.props.disabled, false);
+  assert.equal(ok.props.disabled, false);
 
-  const flush = async () => {
-    for (let i = 0; i < 6; i++) await new Promise((resolve) => setImmediate(resolve));
-  };
-
-  autoBtn.props.onClick();
+  ok.props.onClick();
   await flush();
-  assert.deepEqual(JSON.parse(JSON.stringify(requests)), [
-    { url: "http://core/api/v1/city/regulations", method: "PATCH", body: { auto_approve_facilities: { 401: true } } },
-    { url: "http://core/api/v1/city-development/facility-proposal/apply", method: "POST", body: { proposal_id: "prop-power" } },
-  ]);
+  assert.deepEqual(sent(), [applyRequest]);
   assert.equal(closed, 1);
 
-  requests.length = 0;
-  cancelBtn.props.onClick();
+  select.props.onChange({ currentTarget: { value: "auto" } });
+  controls().ok.props.onClick();
   await flush();
-  assert.deepEqual(JSON.parse(JSON.stringify(requests)), [
-    {
-      url: "http://core/api/v1/city-development/facility-proposal/dismiss",
-      method: "POST",
-      body: { proposal_id: "prop-power", category: "401", suppress: false },
-    },
-  ]);
+  assert.deepEqual(sent(), [modeRequest(1), applyRequest]);
   assert.equal(closed, 2);
 
-  const [suppressCheck] = collectNodes(tree, (n) => n.type === "input" && n.props?.type === "checkbox");
-  assert.ok(suppressCheck);
-  requests.length = 0;
-  suppressCheck.props.onChange({ currentTarget: { checked: true } });
-  const suppressedTree = render();
-  const suppressedButtons = collectNodes(suppressedTree, (n) => n.type === "button");
-  const suppressedCancelBtn = suppressedButtons.find((b) => b.props.children === "common.cancel");
-  const suppressedAutoBtn = suppressedButtons.find((b) => b.props.children === "cityDevelopment.proposal.autoApprove");
-  const suppressedOkBtn = suppressedButtons.find((b) => b.props.children === "common.ok");
-  assert.equal(requests.length, 0);
-  assert.equal(closed, 2);
-  assert.equal(suppressedCancelBtn.props.disabled, false);
-  assert.equal(suppressedAutoBtn.props.disabled, true);
-  assert.equal(suppressedOkBtn.props.disabled, true);
-
-  suppressedCancelBtn.props.onClick();
+  controls().select.props.onChange({ currentTarget: { value: "never" } });
+  controls().ok.props.onClick();
   await flush();
-  assert.deepEqual(JSON.parse(JSON.stringify(requests)), [
-    {
-      url: "http://core/api/v1/city-development/facility-proposal/dismiss",
-      method: "POST",
-      body: { proposal_id: "prop-power", category: "401", suppress: true },
-    },
-  ]);
+  assert.deepEqual(sent(), [modeRequest(2), dismissRequest(false)]);
   assert.equal(closed, 3);
+
+  // 「しばらく提案しない」をチェックすると操作は選べず、OK は抑止付きの見送りだけを送る。
+  controls().check.props.onChange({ currentTarget: { checked: true } });
+  const suppressed = controls();
+  assert.equal(requests.length, 0);
+  assert.equal(suppressed.select.props.disabled, true);
+  assert.equal(suppressed.ok.props.disabled, false);
+  suppressed.ok.props.onClick();
+  await flush();
+  assert.deepEqual(sent(), [dismissRequest(true)]);
+  assert.equal(closed, 4);
 }
 
 // 4. executeEpochs は複数の facility_proposals をカテゴリーごとの entityId 付きで別ウィンドウとして開く。
@@ -251,7 +270,8 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
             ready: Promise.resolve(),
             isCurrent: async () => true,
             hideProgress: async () => {},
-            sunset: async () => {},
+            complete: async () => {},
+            fireworks: async () => {},
             finish: async () => {},
           }),
         };
@@ -297,4 +317,4 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   );
 }
 
-console.log("PASS: per-category facility auto-approval and proposal windows");
+console.log("PASS: proposal modes and per-category facility proposal windows");

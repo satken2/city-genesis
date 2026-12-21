@@ -52,7 +52,10 @@
       "legendLane": "Jalan tempatan",
       "legendParcel": "Petak baharu",
       "suppressLabel": "Jangan cadangkan buat sementara ({{epochs}} giliran)",
-      "autoApprove": "Luluskan secara automatik mulai sekarang"
+      "actionApprove": "Luluskan cadangan",
+      "actionAutoApprove": "Luluskan cadangan {{target}} secara automatik mulai sekarang",
+      "actionNever": "Jangan cadangkan {{target}} lagi",
+      "expansionTarget": "peluasan jalan"
     },
     "facilityProposal": {
       "message": "Perkhidmatan awam terus tidak mencukupi. Bina kemudahan awam berikut?",

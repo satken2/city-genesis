@@ -52,7 +52,10 @@
       "legendLane": "ถนนซอย",
       "legendParcel": "แปลงใหม่",
       "suppressLabel": "ไม่ต้องแนะนำสักพัก ({{epochs}} เทิร์น)",
-      "autoApprove": "อนุมัติอัตโนมัติตั้งแต่นี้"
+      "actionApprove": "อนุมัติข้อเสนอ",
+      "actionAutoApprove": "อนุมัติข้อเสนอ{{target}}อัตโนมัติตั้งแต่นี้",
+      "actionNever": "ไม่ต้องเสนอ{{target}}อีก",
+      "expansionTarget": "การขยายถนน"
     },
     "facilityProposal": {
       "message": "บริการสาธารณะยังไม่เพียงพอต่อเนื่อง ต้องการสร้างอาคารสาธารณะต่อไปนี้หรือไม่",

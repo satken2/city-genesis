@@ -85,10 +85,13 @@
     "obstructionLightDescription": "تومض أضواء حمراء ليلاً على أسطح المباني متعددة الطوابق التي يبلغ ارتفاعها هذه القيمة أو يتجاوزها. لا يؤثر هذا الإعداد في الاقتصاد.",
     "unsavedChanges": "توجد تغييرات غير محفوظة",
     "immigrationEnabled": "السماح بقبول المهاجرين",
-    "autoApprovalTitle": "الموافقة التلقائية",
-    "autoApprovalDescription": "تتم الموافقة على المقترحات المقدمة في نهاية كل جولة دون تأكيد.",
-    "autoApproveExpansion": "الموافقة على التوسعة التلقائية للطرق",
-    "autoApproveFacilities": "الموافقة على البناء التلقائي للمنشآت العامة",
+    "proposalTitle": "المقترحات",
+    "proposalDescription": "اختر ما إذا كانت المقترحات المقدمة في نهاية كل جولة تُعرض للتأكيد في كل مرة، أو تتم الموافقة عليها دون تأكيد، أو لا تُقدَّم.",
+    "proposalExpansion": "توسعة الطرق",
+    "proposalFacilities": "بناء المنشآت العامة",
+    "proposalModeAsk": "التأكيد في كل مرة",
+    "proposalModeAuto": "الموافقة تلقائيًا",
+    "proposalModeNever": "عدم الاقتراح",
     "autoApproveFacilityEducation": "التعليم الابتدائي"
   },
   "publicServiceTrend": {

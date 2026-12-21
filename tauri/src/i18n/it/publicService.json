@@ -85,10 +85,13 @@
     "obstructionLightDescription": "Di notte, sui tetti degli edifici a più piani che raggiungono o superano questa altezza lampeggiano luci rosse. L’impostazione non influisce sull’economia.",
     "unsavedChanges": "Ci sono modifiche non salvate",
     "immigrationEnabled": "Consenti l'immigrazione",
-    "autoApprovalTitle": "Approvazione automatica",
-    "autoApprovalDescription": "Le proposte di fine turno vengono approvate senza chiedere conferma.",
-    "autoApproveExpansion": "Approva l'espansione automatica delle strade",
-    "autoApproveFacilities": "Approva la costruzione automatica di strutture pubbliche",
+    "proposalTitle": "Proposte",
+    "proposalDescription": "Scegli se le proposte di fine turno vanno confermate ogni volta, approvate senza chiedere conferma o non fatte affatto.",
+    "proposalExpansion": "Espansione delle strade",
+    "proposalFacilities": "Costruzione di strutture pubbliche",
+    "proposalModeAsk": "Chiedi ogni volta",
+    "proposalModeAuto": "Approva automaticamente",
+    "proposalModeNever": "Non proporre",
     "autoApproveFacilityEducation": "Istruzione primaria"
   },
   "publicServiceTrend": {
