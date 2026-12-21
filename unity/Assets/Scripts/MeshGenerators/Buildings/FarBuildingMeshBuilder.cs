@@ -216,7 +216,8 @@ public static class FarBuildingMeshBuilder
         GameObject model = BuildingMeshUtils.GetPartBySuffixScan(prefix, "far", variantNumber);
         if (model == null) return false;
         Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
-        if (prefix == OpenSpaceLayout.AirportPrefix) footprint = OpenSpaceLayout.AirportFootprint(footprint);
+        if (prefix == OpenSpaceLayout.AirportPrefix)
+            footprint = ModularBuildingMeshBuilder.TerminalOutline(buildingData, footprint);
         Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(footprint);
         Quaternion inverse = Quaternion.Inverse(rotation);
         var min = new Vector2(float.MaxValue, float.MaxValue);

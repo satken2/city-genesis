@@ -891,8 +891,6 @@ public static class BuildingMeshUtils
         using var scope = parcelContextMarker.Auto();
         parcel = null;
         centerPointWorld = Vector3.zero;
-        Vector2[] parcelFootprint = null;
-
         if (buildingData.parcel_id > 0)
         {
             if (cachedParcelManager == null)
@@ -923,25 +921,19 @@ public static class BuildingMeshUtils
             centerPointWorld = new Vector3(cx, Utils.GetGroundHeight(new Vector3(cx, 1000f, cz)), cz);
         }
 
-        if (parcel != null)
-        {
-            float[][] poly = parcel.GetPolygonArray();
-            if (poly != null && poly.Length >= 3)
-            {
-                Vector2[] raw = new Vector2[poly.Length];
-                for (int i = 0; i < poly.Length; i++)
-                {
-                    raw[i] = new Vector2(poly[i][0] - cx, poly[i][1] - cz);
-                }
-                parcelFootprint = SanitizeRingPolygon(raw);
-                if (parcelFootprint != null && PolygonUtils.SignedArea(parcelFootprint) < 0f)
-                {
-                    System.Array.Reverse(parcelFootprint);
-                }
-            }
-        }
+        return LocalParcel(parcel, centerPointWorld);
+    }
 
-        return parcelFootprint;
+    internal static Vector2[] LocalParcel(ParcelSummary parcel, Vector3 center)
+    {
+        float[][] poly = parcel?.GetPolygonArray();
+        if (poly == null || poly.Length < 3) return null;
+        var raw = new Vector2[poly.Length];
+        for (int i = 0; i < poly.Length; i++)
+            raw[i] = new Vector2(poly[i][0] - center.x, poly[i][1] - center.z);
+        var ring = SanitizeRingPolygon(raw);
+        if (ring != null && PolygonUtils.SignedArea(ring) < 0f) System.Array.Reverse(ring);
+        return ring;
     }
 
     /// <summary>Edge length (m) considered degenerate. Remove vertices closer than this as coincident points.</summary>

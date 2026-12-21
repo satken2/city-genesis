@@ -284,6 +284,121 @@ public static class RunwayQA
         Check(ThrustAt(along[^3]) == 1f && (float)Field(vehicle, "speed") < 10f, "Takeoff thrust before gaining speed");
     }
 
+    static void CheckTerminal(Component master)
+    {
+        var row = Activator.CreateInstance(T("MasterDataStore+AgentMasterItem"));
+        Set(row, "building_shape", 3);
+        ((IDictionary)Field(master, "agentMasterById"))[1101] = row;
+        var data = new TerrainData { heightmapResolution = 513, size = new Vector3(512, 32, 512) };
+        var terrain = Terrain.CreateTerrainGameObject(data);
+        terrain.transform.position = new Vector3(-256, 0, -256);
+        Physics.SyncTransforms();
+        void Refresh() => T("Utils").GetMethod("InvalidateHeightCache").Invoke(null, null);
+        Refresh();
+        var gate = Activator.CreateInstance(T("RunwayLayout+Gate"), Fields, null, new object[] { 7, 1, 1380f, 1620f }, null);
+        var aircraft = new Bounds(Vector3.zero, new Vector3(37, 12, 38.2f));
+        var manager = T("AmbientVehicleManager");
+        foreach (bool rotated in new[] { false, true })
+        {
+            // 接道前に敷地中央に建った例と、道路沿いに建った例。頂点0→1が車寄せ側。
+            Vector2 Point(float x, float z) => rotated ? new Vector2(-z, x) : new Vector2(x, z);
+            Vector2[] Rect(float half, float front, float rear) =>
+                new[] { Point(-half, front), Point(half, front), Point(half, rear), Point(-half, rear) };
+            List<object> Ring(Vector2[] points) => points.Select(p => (object)new List<object> { p.x, p.y }).ToList();
+            var lot = Rect(120, -80, 80);
+            var shape = rotated ? Rect(109, -69, -7.35f) : Rect(71, -47, 47);
+            var terminal = Activator.CreateInstance(T("GeneratedModels.BuildingSummary"));
+            Set(terminal, "variant", 1101); Set(terminal, "center_point", new List<object> { 0f, 0f });
+            Set(terminal, "polygon", Ring(shape));
+            var parcel = Activator.CreateInstance(T("GeneratedModels.ParcelSummary"));
+            Set(parcel, "polygon", Ring(lot)); Set(parcel, "site_strip_width", 9.8f); Set(parcel, "parcel_type", 1);
+            Vector2[] Flat() => (Vector2[])T("SiteGrading").GetMethod("Flat").Invoke(null,
+                new object[] { terminal, parcel, lot, Vector3.zero });
+            Check(Flat().SequenceEqual(lot), "Level parcel without frontage");
+            var layout = T("OpenSpaceLayout");
+            Vector2[] Fit(Vector2[] outline, Vector2[] level, Vector2[] boundary) =>
+                (Vector2[])layout.GetMethod("AirportFootprint", Fields).Invoke(null, new object[] { outline, level, boundary });
+            var body = Fit(shape, lot, lot);
+            Vector2 rear = Point(0, 1);
+            Check(Mathf.Abs(Vector2.Dot(body[0] - lot[0], rear) - 14f) < .01f, "Terminal driveway depth");
+            // 奥行き39mでは壁だけを後退させる余地がない。前後に整地帯がある場合も両端の車路だけが道路側の境界に届く。
+            var shallow = Rect(109, -29, 10);
+            var site = Rect(120, -30, 80);
+            var outer = Rect(128, -38, 88);
+            var terminalBounds = Fit(shallow, site, outer);
+            var walls = (Vector2[])terminalBounds.Clone();
+            walls[0] += rear * 7.99f;
+            walls[1] += rear * 7.99f;
+            walls[2] -= rear * 13;
+            walls[3] -= rear * 13;
+            var frontage = rotated ? (outer[2], outer[3]) : (outer[3], outer[2]);
+            var plan = layout.GetMethod("EntranceLot", Fields).Invoke(null, new object[] { site, shallow, walls, 30f, .27f,
+                new Dictionary<string, Vector2>(), Enum.Parse(T("OpenSpaceLayout+EntranceSite"), "Airport"), frontage, outer });
+            IEnumerable<Vector2> Surface(string material) => ((IEnumerable)Field(plan, "Surfaces")).Cast<object>()
+                .Where(s => (string)Field(s, "Material") == material).SelectMany(s => (Vector2[])Field(s, "Polygon"));
+            var exits = Surface("site_asphalt").Where(v => Vector2.Dot(v, rear) < -37.99f)
+                .Select(v => Vector2.Dot(v, Point(1, 0))).OrderBy(x => x).ToArray();
+            Check((bool)Field(plan, "Bare") && exits.Length == 4 && exits[1] < -65 && exits[2] > 65 &&
+                exits[1] - exits[0] > 7 && exits[3] - exits[2] > 7, "Driveway entry and exit");
+            var link = Surface("floor").Where(v => Vector2.Dot(v, rear) > 80.01f).ToArray();
+            Check(link.Length == 2 && link.All(v => Vector2.Dot(v, rear) > 87.99f) &&
+                Mathf.Abs(Vector2.Distance(link[0], link[1]) - 30) < .01f, "Only the taxiway crosses the rear slope");
+            Vector2[] Route(Vector2[] facade, Vector2[] apron, Vector2 exit) =>
+                (Vector2[])layout.GetMethod("ParkingRoute", Fields).Invoke(null,
+                    new object[] { terminalBounds, facade, apron, exit, aircraft });
+            Check(Route(terminalBounds, Rect(120, -30, 55), Point(0, 55)) == null, "No parking where the tail would overhang");
+            // 接続口の正面が沖止めでも、搭乗橋が使えれば前方扉を蛇腹に合わせる。
+            foreach (var (exit, bridge) in new[] { (0, 54), (-80, 18) })
+            {
+                var route = Route(walls, site, Point(exit, 88));
+                Check(route != null && Vector2.Distance(route[^1], Point(exit, 88)) < .01f, "Connected stand");
+                Vector2 nose = route[0] - rear * aircraft.max.z;
+                Vector2 door = nose + Point(2, 5.8f);
+                Check(Vector2.Distance(door, terminalBounds[3] + Point(bridge - 3, -1.4f)) < .01f, "Front door at boarding bridge");
+                Check(Vector2.Dot(nose - walls[3], rear) > 5.7f && Vector2.Dot((route[1] - route[0]).normalized, rear) > .999f,
+                    "Straight final approach clear of the terminal");
+            }
+            var clipped = new[] { Point(-120,-30), Point(120,-30), Point(120,80), Point(-65,80), Point(-65,43), Point(-120,43) };
+            var alternate = Route(walls, clipped, Point(-63, 88));
+            Check(alternate != null && Mathf.Abs(Vector2.Dot(alternate[0] - terminalBounds[3], Point(1,0)) - 49) < .01f,
+                "Other bridge when the nearest stand is too shallow");
+            var path = Activator.CreateInstance(T("GeneratedModels.PathSummary"));
+            Set(path, "path_type", 8); Set(path, "path_variant", 802); Set(path, "width", 270f);
+            List<object> End(float x) => new() { Point(x, 215).x, 0f, Point(x, 215).y };
+            Set(path, "start_point", End(-1500)); Set(path, "end_point", End(1500));
+            foreach (bool reverse in new[] { false, true })
+            {
+                var flight = manager.GetMethod("PlanFlight", Fields).Invoke(null, new[] { path, gate, reverse, terminal, parcel, aircraft });
+                Check(flight != null, "Terminal parking route");
+                var vehicle = Activator.CreateInstance(T("AmbientVehicleManager+Vehicle"));
+                Set(vehicle, "flight", flight);
+                float stop = ((float[])Field(flight, "along"))[(int)Field(flight, "parkIndex")];
+                foreach (int offset in new[] { -1, 0, 1 })
+                {
+                    Set(flight, "s", stop + offset);
+                    manager.GetMethod("PlaceFlight", Fields).Invoke(null, new[] { vehicle, 0f, true });
+                    var p = (Vector3)Field(vehicle, "position");
+                    float distance = Vector2.Dot(new Vector2(p.x, p.z) - body[2], rear);
+                    Check(Mathf.Abs(distance - aircraft.max.z - 8.3f - Math.Abs(offset)) < .01f, "Nose on stand stop line");
+                    Check(Mathf.Abs(Mathf.DeltaAngle((float)Field(vehicle, "heading"), rotated ? 90 : 180)) < .1f, "Nose-in pushback");
+                }
+            }
+            if (!rotated) continue;
+            // 辺の両端だけが平らでも、途中に斜面があればその辺だけ帯を残す。
+            var heights = new float[513, 513];
+            for (int x = 210; x < 300; x++)
+                for (int z = 367; z <= 376; z++) heights[z, x] = (z - 366) * .01f;
+            data.SetHeights(0, 0, heights);
+            Refresh();
+            var flat = Flat();
+            Check(Mathf.Abs(flat.Max(p => p.y) - 110.2f) < .01f && flat.Min(p => p.y) == -120 &&
+                flat.Min(p => p.x) == -80 && flat.Max(p => p.x) == 80, "Only the sloping edge keeps the bank");
+        }
+        Object.DestroyImmediate(terrain);
+        Object.DestroyImmediate(data);
+        Refresh();
+    }
+
     static IEnumerator Suite()
     {
         CheckFlightThrust();
@@ -292,6 +407,7 @@ public static class RunwayQA
         Set(row, "model_type", "runway"); Set(row, "body_material", "PATH_CONCRETE"); Set(row, "width", 60f);
         ((IDictionary)Field(master, "pathMasterById"))[801] = row;
         Set(master, "backendInitialized", true);
+        CheckTerminal(master);
         var path = Activator.CreateInstance(T("GeneratedModels.PathSummary"));
         Set(path, "path_id", 1); Set(path, "path_variant", 801); Set(path, "path_type", 8); Set(path, "width", 60f);
         var points = new List<Vector3> { new Vector3(0, 4.1f, 0), new Vector3(0, 4.1f, 1800) };

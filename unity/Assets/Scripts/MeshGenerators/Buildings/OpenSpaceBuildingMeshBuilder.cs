@@ -19,9 +19,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         "site_store", "site_hut1", "site_tree1", "site_feature1" };
     // 玄関から通路を引く建物は、通路・駐車場・庭に使う部品だけを解決する。
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
-    static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_grass","site_curb","site_marking","site_yellow","site_red",
-        "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter","site_hedge",
+    static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_curb","site_marking","site_yellow","site_red",
+        "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter",
         "site_fence","site_shed","site_clutter1","site_floodlight"};
+    static readonly string[] AirportSeries={"site_car"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
     // 同じ建物の通常表示と近景は、計算中の配置も共有する。参照順の更新はメインスレッドに限る。
     const int SizedPlanCacheSize = 1024;
@@ -153,9 +154,23 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             if (BuildingMeshUtils.FindPartSuffix(prefix, "site_marking", model) >= 0)
             {
                 modules.parts = new Dictionary<string, GameObject>();
-                modules.paths = entranceLot
-                    ? CollectFrom(prefix, data.visual_variant, modules.parts, false,
-                        kind == OpenSpaceLayout.EntranceSite.Airport ? AirportParts : EntranceLotParts, EntranceLotSeries)
+                if (kind == OpenSpaceLayout.EntranceSite.Airport)
+                {
+                    modules.paths = CollectFrom(prefix, data.visual_variant, modules.parts, false, AirportParts, AirportSeries);
+                    // 街路の植樹ます付きの木と生垣を、敷地の配置判定と描画の両方で実寸のまま使う。
+                    void StreetPart(string key, int variant, string name)
+                    {
+                        string path = PathParts.Folder(variant, Constants.PATH_APPEARANCE_STANDARD) + "/" + name;
+                        var part = BuildingMeshUtils.GetPartAtPath(path);
+                        if (part == null) return;
+                        modules.parts[key] = part;
+                        modules.paths[key] = path;
+                    }
+                    StreetPart("site_tree", 221, "tree");
+                    StreetPart("site_hedge", Constants.PATH_STREET, "hedge");
+                }
+                else modules.paths = entranceLot
+                    ? CollectFrom(prefix, data.visual_variant, modules.parts, false, EntranceLotParts, EntranceLotSeries)
                     : CollectParts(prefix, data.visual_variant, true, modules.parts);
             }
             lotParts.Add(key, modules);
@@ -299,7 +314,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             key.Append('|');
         }
         bool entranceLot=kind!=OpenSpaceLayout.EntranceSite.None;
-        var frontage = kind == OpenSpaceLayout.EntranceSite.Airport ? RunwayAccess.Frontage(data, site) : null;
+        var parcel = kind == OpenSpaceLayout.EntranceSite.Airport ? BuildingMeshUtils.ResolveParcelContext(data, out _, out _) : null;
+        var frontage = parcel != null ? RunwayAccess.Frontage(data, parcel) : null;
+        if (parcel != null) foreach (Vector2 p in parcel) { Add(p.x); Add(p.y); }
         if (frontage is { } edge) { Add(edge.a.x); Add(edge.a.y); Add(edge.b.x); Add(edge.b.y); }
         if(entranceLot)
         {
@@ -335,9 +352,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
             heights[pair.Key]=b.max.y;
         }
-        var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = site };
+        var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = parcel ?? site };
         if (lot)
-            entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind, frontage);
+            entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind, frontage, parcel);
         else if (beach)
             entry.Plan = OpenSpaceLayout.Beach(site, appearance, data.visual_variant2, data.visual_variant3, sizes, ResolveShore(site, data));
         else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
@@ -357,12 +374,12 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     // ワーカーには座標と寸法だけを渡す。プレハブ・地形・都市キャッシュの参照はメインスレッドに閉じる。
     static System.Func<OpenSpaceLayout.Plan> LotCalculation(Vector2[] site, Vector2[] footprint, Vector2[] facade,
         float width, float seed, Dictionary<string, Vector2> sizes, OpenSpaceLayout.EntranceSite kind,
-        (Vector2 a, Vector2 b)? frontage)
+        (Vector2 a, Vector2 b)? frontage, Vector2[] parcel)
         => () =>
         {
             var plan = kind == OpenSpaceLayout.EntranceSite.None
                 ? OpenSpaceLayout.CreateLot(site, footprint, seed, sizes)
-                : OpenSpaceLayout.EntranceLot(site, footprint, facade, width, seed, sizes, kind, frontage);
+                : OpenSpaceLayout.EntranceLot(site, footprint, facade, width, seed, sizes, kind, frontage, parcel);
             foreach (var surface in plan.Surfaces)
                 Triangulate(surface, out surface.Points, out surface.Triangles);
             return plan;
