@@ -19,6 +19,8 @@ Households choose how to meet needs such as meals and housework. For example, ea
 
 Households weigh the extra cost against the time they can save and the enjoyment they can gain. Those with more money to spare and less free time are more likely to hire help or see a doctor to recover sooner. A long round trip to the hospital reduces the benefit of a visit.
 
+When a chosen means cannot be obtained because it is sold out or the hospital cannot take more patients, the household chooses again without it partway through the same epoch's market. For example, visits it could not get are weighed again between taking medicine and waiting to recover naturally.
+
 Demand for entertainment and luxuries grows gradually as households have more money to spare. They keep any money left after buying what they want. Products fall into three tiers. Households can choose products in a higher tier before buying everything in a lower tier.
 
 | Tier | Meaning |
