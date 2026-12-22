@@ -33,16 +33,19 @@
       "step6": {
         "title": "Reati e incidenti",
         "fire": "Fiamme e fumo indicano che in un edificio è scoppiato un incendio. Una caserma dei vigili del fuoco nelle vicinanze limita i danni.",
-        "crime": "Nell'edificio con questa icona è stato commesso un reato. I graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. Costruisci commissariati di polizia per garantire la sicurezza pubblica.",
         "sanitation": "Dove i sacchi dell'immondizia si accumulano lungo la strada e compare questa icona, le condizioni igieniche sono pessime e la salute dei residenti ne risente. Costruisci altri impianti di incenerimento dei rifiuti e di trattamento delle acque reflue.",
+        "crime": "Nell'edificio con questa icona è stato commesso un reato. I graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. Costruisci commissariati di polizia per garantire la sicurezza pubblica.",
+        "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
         "accident": "Un'auto distrutta sulla strada indica che c'è stato un incidente stradale. Gli incidenti sono più frequenti sulle strade trafficate e su quelle con un limite di velocità troppo alto."
       },
       "step7": {
         "title": "Edifici e strade in costruzione",
-        "planned": "Un edificio semitrasparente è un progetto ancora da costruire. Un progetto con un'icona, come quello a destra, è in sospeso: i lavori non cominciano finché non stabilisci la data di inizio.",
+        "planned": "Gli edifici blu semitrasparenti hanno una data di inizio lavori. Per quelli rossi, come quello a destra, i lavori non inizieranno finché non imposterai una data.",
         "constructing": "Quando iniziano i lavori, il terreno viene livellato dentro una recinzione, come a sinistra; poi l'edificio cresce tra le impalcature, come a destra. L'icona a destra indica che i lavori sono in ritardo per mancanza di fondi.",
         "demolishing": "Un edificio che si abbassa a poco a poco, a partire dai piani alti, è in fase di demolizione.",
-        "road": "Anche le strade appaiono come cantieri finché non sono completate. Questa icona indica che i lavori stradali sono in ritardo per mancanza di fondi."
+        "road": "Anche le strade appaiono come cantieri finché non sono completate. Questa icona indica che i lavori stradali sono in ritardo per mancanza di fondi.",
+        "signs": "I cartelli blu e verdi lungo il viale sono segnali stradali che puoi mettere dove vuoi. Mostrano in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
+        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze."
       },
       "step8": {
         "title": "Problemi di posizione",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Il lato est",
-        "signs": "I cartelli blu e verdi lungo il viale sono segnali stradali che puoi mettere dove vuoi. Mostrano in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
-        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze.",
         "slum": "Queste piccole baracche addossate l'una all'altra sono un insediamento informale. Si espande quando aumentano le persone che non trovano casa e si riduce quando gli alloggi diventano sufficienti.",
         "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
         "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",

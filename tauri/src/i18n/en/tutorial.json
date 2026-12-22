@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidents and Accidents",
         "fire": "Flames and smoke mean that a building is on fire. A fire station nearby keeps the damage down.",
-        "crime": "A crime has taken place in a building with this icon. Graffiti on the walls and scattered litter are signs of an unsafe area. Build police stations to keep it safe.",
         "sanitation": "Where garbage bags pile up along the street and this icon appears, sanitation is poor and residents' health suffers. Build more waste incineration plants and wastewater treatment plants.",
+        "crime": "A crime has taken place in a building with this icon. Graffiti on the walls and scattered litter are signs of an unsafe area. Build police stations to keep it safe.",
+        "cracks": "See the cracks in the road? They show that the road is wearing out.",
         "accident": "A wrecked car on the road means there has been a traffic accident. Accidents are more likely on crowded roads and on roads where the speed limit is too high."
       },
       "step7": {
         "title": "Construction Sites",
-        "planned": "A translucent building is a plan that has yet to be built. A plan with an icon, like the one on the right, is on hold: work won't begin until you set a start date.",
+        "planned": "Translucent blue buildings have a construction start date. For red ones like the one on the right, work won’t begin until you set a start date.",
         "constructing": "Once work begins, the ground is leveled behind a fence, as on the left. Later the building rises inside scaffolding, as on the right. The icon on the right means that work is running late because of a lack of funds.",
         "demolishing": "A building that gets lower floor by floor is being demolished.",
-        "road": "Roads also look like construction sites until they are completed. This icon means that roadwork is running late because of a lack of funds."
+        "road": "Roads also look like construction sites until they are completed. This icon means that roadwork is running late because of a lack of funds.",
+        "signs": "The blue and green signs along the avenue are road signs you can place anywhere. They automatically show the next junction and the names of the districts beyond it.",
+        "billboard": "This is a roadside billboard. Place one wherever you like and it will automatically show the name of a nearby company in business."
       },
       "step8": {
         "title": "Problems with the Location",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "The East Side",
-        "signs": "The blue and green signs along the avenue are road signs you can place anywhere. They automatically show the next junction and the names of the districts beyond it.",
-        "billboard": "This is a roadside billboard. Place one wherever you like and it will automatically show the name of a nearby company in business.",
         "slum": "A cluster of small shacks is a slum. It spreads when more people can't find a home, and shrinks once there is enough housing.",
         "monorail": "The train running above the road is a monorail. Its track can be built right over a road, so it can cross the avenue and the freight line all the way to the airport.",
         "ropeway": "An aerial tramway climbs the mountain. Place two stations and connect them, and it carries people even up steep slopes.",

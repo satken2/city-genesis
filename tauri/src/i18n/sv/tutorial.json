@@ -33,16 +33,19 @@
       "step6": {
         "title": "Händelser och olyckor",
         "fire": "Lågor och rök betyder att det brinner i byggnaden. En brandstation i närheten begränsar skadorna.",
-        "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
         "sanitation": "Där sopsäckar hopar sig längs gatan och den här ikonen visas är de sanitära förhållandena dåliga och invånarnas hälsa tar skada. Bygg fler avfallsanläggningar och reningsverk.",
+        "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
+        "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
         "accident": "Står det en krockad bil på vägen har det skett en trafikolycka. Olyckor är vanligare på hårt trafikerade vägar och på vägar där hastighetsgränsen är för hög."
       },
       "step7": {
         "title": "Pågående byggen",
-        "planned": "En halvgenomskinlig byggnad är planerad men ännu inte byggd. Har den en ikon, som den till höger, är byggstarten vilande: arbetet börjar inte förrän du bestämmer ett startdatum.",
+        "planned": "De genomskinliga blå byggnaderna har ett fastställt startdatum för bygget. För de röda, som den till höger, börjar bygget först när du anger ett startdatum.",
         "constructing": "När bygget startar jämnas marken till bakom ett stängsel, som till vänster. Sedan reser sig byggnaden innanför byggnadsställningar, som till höger. Ikonen till höger betyder att bygget är försenat på grund av brist på pengar.",
         "demolishing": "En byggnad som blir lägre våning för våning uppifrån håller på att rivas.",
-        "road": "Även vägar ser ut som byggarbetsplatser tills de är färdiga. Den här ikonen betyder att vägbygget är försenat på grund av brist på pengar."
+        "road": "Även vägar ser ut som byggarbetsplatser tills de är färdiga. Den här ikonen betyder att vägbygget är försenat på grund av brist på pengar.",
+        "signs": "De blå och gröna skyltarna längs huvudgatan är vägskyltar som du kan ställa var du vill. De visar automatiskt nästa korsning och namnen på distrikten bortom den.",
+        "billboard": "Det här är en reklamskylt. Placera den var du vill så visas automatiskt namnet på ett företag som är verksamt i närheten."
       },
       "step8": {
         "title": "Problem med platsen",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Östra sidan",
-        "signs": "De blå och gröna skyltarna längs huvudgatan är vägskyltar som du kan ställa var du vill. De visar automatiskt nästa korsning och namnen på distrikten bortom den.",
-        "billboard": "Det här är en reklamskylt. Placera den var du vill så visas automatiskt namnet på ett företag som är verksamt i närheten.",
         "slum": "Små skjul som står tätt ihop är en slum. Den växer när fler inte hittar någon bostad och krymper när det finns tillräckligt med bostäder.",
         "monorail": "Tåget ovanför vägen är en monorail. Spåret kan byggas rakt över en väg, så det kan korsa huvudgatan och godsspåret ända till flygplatsen.",
         "ropeway": "En linbana går upp på berget. Placera två stationer och koppla ihop dem, så transporterar den människor även uppför branta sluttningar.",

@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidenten en ongelukken",
         "fire": "Vlammen en rook betekenen dat er brand is in een gebouw. Met een brandweerkazerne in de buurt blijft de schade beperkt.",
-        "crime": "In een gebouw met dit pictogram is een misdrijf gepleegd. Graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Bouw politiebureaus om de veiligheid te bewaren.",
         "sanitation": "Waar vuilniszakken zich langs de weg opstapelen en dit pictogram verschijnt, is de hygiëne slecht en lijdt de gezondheid van de inwoners. Bouw meer afvalverbrandingsinstallaties en rioolwaterzuiveringen.",
+        "crime": "In een gebouw met dit pictogram is een misdrijf gepleegd. Graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Bouw politiebureaus om de veiligheid te bewaren.",
+        "cracks": "Zie je de scheuren in het wegdek? Die geven aan dat de weg versleten raakt.",
         "accident": "Staat er een kapotte auto op de weg, dan is er een verkeersongeluk gebeurd. Dat gebeurt vaker op drukke wegen en op wegen waar de maximumsnelheid te hoog is."
       },
       "step7": {
         "title": "Gebouwen en wegen in aanbouw",
-        "planned": "Een halfdoorzichtig gebouw is een plan dat nog gebouwd moet worden. Bij een plan met een pictogram, zoals rechts, is de bouwstart uitgesteld: het werk begint pas als je een startdatum vastlegt.",
+        "planned": "Voor doorschijnende blauwe gebouwen is de startdatum van de bouw al bekend. Bij rode gebouwen, zoals dat rechts, begint de bouw pas als je een startdatum instelt.",
         "constructing": "Als de bouw begint, wordt eerst achter een hek de grond geëgaliseerd, zoals links. Daarna verrijst het gebouw tussen de steigers, zoals rechts. Het pictogram rechts betekent dat het werk vertraging heeft door geldgebrek.",
         "demolishing": "Een gebouw dat van bovenaf verdieping voor verdieping lager wordt, wordt gesloopt.",
-        "road": "Ook wegen zien er tot de oplevering uit als bouwplaatsen. Dit pictogram betekent dat de aanleg van de weg vertraging heeft door geldgebrek."
+        "road": "Ook wegen zien er tot de oplevering uit als bouwplaatsen. Dit pictogram betekent dat de aanleg van de weg vertraging heeft door geldgebrek.",
+        "signs": "De blauwe en groene borden langs de hoofdstraat zijn verkeersborden die je overal kunt neerzetten. Ze tonen vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
+        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is."
       },
       "step8": {
         "title": "Problemen met de locatie",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "De oostkant",
-        "signs": "De blauwe en groene borden langs de hoofdstraat zijn verkeersborden die je overal kunt neerzetten. Ze tonen vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
-        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is.",
         "slum": "Kleine hutjes die dicht op elkaar staan, vormen een sloppenwijk. Die breidt zich uit als meer mensen geen woning kunnen vinden, en krimpt zodra er genoeg woningen zijn.",
         "monorail": "Boven de weg rijdt een monorail. De baan bouw je recht boven een weg, zodat hij over de hoofdstraat en de vrachtlijn heen tot aan het vliegveld komt.",
         "ropeway": "Een kabelbaan gaat de berg op. Zet twee stations neer en verbind ze: zo vervoer je mensen zelfs over steile hellingen.",

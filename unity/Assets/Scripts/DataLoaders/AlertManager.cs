@@ -11,7 +11,7 @@ using UnityEngine.UI;
 /// ----
 /// Fetch buildings (agents) and roads (paths) with alert bits set
 /// from the backend GET /api/v1/alerts endpoint, and display an icon
-/// for each bit type above their center_point.
+/// for each bit type at the site center or the reported point.
 /// The same API provides L1 spatial warnings for resources, buildings, and residential parcels.
 /// These depend only on the alert filter, independent of resource/parcel render objects and visibility.
 ///
@@ -58,8 +58,7 @@ using UnityEngine.UI;
 /// - Camera cell changes: CellDataLoader calls RefreshPositions(). Alerts change only during epochs and edits,
 ///   so no HTTP request is made; the last response is reapplied to adjust icon heights and fire effect sizes
 ///   to the loaded terrain and buildings.
-/// - Building batch application: BuildingManager.ApplyLodCellChanges calls RefreshPositions(). Buildings in newly resident cells
-///   do not exist yet when the camera cell changes, leaving icons at ground height; realign them after generation.
+/// - Building batch application: BuildingManager.ApplyLodCellChanges calls RefreshPositions() to refresh site data and fire effects.
 /// - Terrain tiles for resident cells become ready: CellDataLoader calls RefreshPositions(). Buildings are placed using overview
 ///   heights without waiting for tiles, so realign them to the terrain heights once ready.
 /// - Refresh / RefreshPositions retain requests during cooldowns or fetches, coalescing them into one later Update call.
@@ -150,8 +149,9 @@ public class AlertManager : MonoBehaviour
     [Tooltip("アイコンのスクリーン上のサイズ(px)。距離に依存せず常にこの大きさで表示される。")]
     public float alertIconSize = 100f;
 
-    [Tooltip("地形表面(または建物屋上)からのYオフセット(m)。ワールド座標 → スクリーン座標変換時に使う。")]
+    [Tooltip("建物以外のアイコンを地表から浮かせる高さ(m)。")]
     public float alertIconYOffset = 3f;
+    private const float BuildingIconHeight = 10f;
 
     [Tooltip("1オブジェクトに複数ビットが立っている場合のアイコン水平間隔(px)。")]
     public float alertIconHorizontalSpacing = 110f;
@@ -489,27 +489,20 @@ public class AlertManager : MonoBehaviour
             return;
         }
 
-        // Calculate the world coordinates for the icons.
-        // For buildings, add the building mesh height to place icons above the roof. For roads, use terrain height plus an offset.
+        // 建物は階数や描画の詳細度でアイコンが動かないよう、敷地中央の地表を基準にする。
+        // 区画がまだ読み込まれていない場合や直接配置の建物では配信された中心を使う。
         float x = item.center_point[0];
         float z = item.center_point[1];
-        float groundHeight = Utils.GetGroundHeight(new Vector3(x, 1000f, z));
-
-        float yOffset = alertIconYOffset;
-        if (entityType == "agent" && BuildingManager.Instance != null)
+        bool building = entityType == "agent";
+        var cache = CityDataCache.Instance;
+        if (building && cache != null && cache.TryGetBuilding(item.id, out var data)
+            && cache.TryGetParcel(data.parcel_id, out var parcel) && parcel.center_point?.Count >= 2)
         {
-            GameObject buildingGO = BuildingManager.Instance.GetBuildingObject(item.id);
-            if (buildingGO != null)
-            {
-                var mf = buildingGO.GetComponent<MeshFilter>();
-                if (mf != null && mf.sharedMesh != null)
-                {
-                    yOffset += mf.sharedMesh.bounds.size.y;
-                }
-            }
+            x = GeneratedModelUtils.ToFloat(parcel.center_point[0]);
+            z = GeneratedModelUtils.ToFloat(parcel.center_point[1]);
         }
-
-        Vector3 worldPos = new Vector3(x, groundHeight + yOffset, z);
+        float groundHeight = Utils.GetGroundHeight(new Vector3(x, 1000f, z));
+        Vector3 worldPos = new Vector3(x, groundHeight + (building ? BuildingIconHeight : alertIconYOffset), z);
 
         if (_entries.TryGetValue(key, out var entry))
         {

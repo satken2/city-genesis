@@ -361,7 +361,16 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(tour.every(s => s.phases.every(p => p.world.camera)), true, "every stop of the tour moves the camera");
   check(tour.flatMap(s => [...s.beforeCheck ?? [], ...s.afterCheck ?? []]), [{ type: "scenarioAction", scenario: "controls", action: "expansion_proposals_on" }], "enable proposals without removing exhibits");
   const stops = tour.flatMap(s => s.phases);
-  check(stops[stops.findIndex(p => p.id === "signs") + 1].id, "billboard", "show the billboard after the guide signs");
+  const road = stops.findIndex(p => p.id === "road");
+  check(stops.slice(road, road + 3).map(p => p.id), ["road", "signs", "billboard"], "show both signs right after the road works");
+  const sanitation = stops.find(p => p.id === "sanitation")!.world.camera!;
+  const eye = sanitation.target[1] - sanitation.distance * Math.sin(sanitation.pitch * Math.PI / 180);
+  check(sanitation.lookUp && Math.abs(eye - 2) < 0.1, true, "see the rubbish from street level");
+  const cracks = stops.findIndex(p => p.id === "cracks");
+  const pavement = stops[cracks].world.camera!;
+  const crash = stops[cracks + 1].world.camera!;
+  check([stops[cracks + 1].id, pavement.yaw, crash.yaw, crash.target[0], crash.target[2] > pavement.target[2]],
+    ["accident", 0, 0, pavement.target[0], true], "move north along the cracked road towards the accident");
   for (const id of ["overpass", "freight", "ore"]) {
     const camera = stops.find(p => p.id === id)!.world.camera!;
     const height = camera.target[1] + camera.distance * Math.sin(camera.pitch * Math.PI / 180);

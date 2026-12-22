@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidenty a nehody",
         "fire": "Plameny a kouř znamenají, že v budově hoří. Hasičská stanice poblíž pomáhá omezit škody.",
-        "crime": "V budově s touto ikonou došlo k trestnému činu. Graffiti na stěnách a rozházené odpadky jsou známkou nebezpečného místa. Bezpečnost udržíte stavbou policejních stanic.",
         "sanitation": "Kde se u silnice hromadí pytle s odpadky a objeví se tato ikona, jsou špatné hygienické podmínky, které škodí zdraví obyvatel. Postavte další spalovny odpadu a čistírny odpadních vod.",
+        "crime": "V budově s touto ikonou došlo k trestnému činu. Graffiti na stěnách a rozházené odpadky jsou známkou nebezpečného místa. Bezpečnost udržíte stavbou policejních stanic.",
+        "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
         "accident": "Rozbité auto na silnici znamená, že došlo k dopravní nehodě. Nehody jsou častější na přetížených silnicích a tam, kde je povolená rychlost příliš vysoká."
       },
       "step7": {
         "title": "Rozestavěné budovy a silnice",
-        "planned": "Poloprůhledná budova je plán, který se teprve bude stavět. Plán s ikonou, jako ten vpravo, je odložený: stavba nezačne, dokud neurčíte datum zahájení.",
+        "planned": "Průsvitné modré budovy mají stanovené datum zahájení stavby. U červených, jako je ta vpravo, stavba nezačne, dokud toto datum nenastavíte.",
         "constructing": "Po zahájení stavby se za ohrazením nejprve srovná terén, jako vlevo, a potom v lešení roste budova, jako vpravo. Ikona vpravo znamená, že se stavba zpožďuje kvůli nedostatku peněz.",
         "demolishing": "Budova, která se patro po patře snižuje, se právě bourá.",
-        "road": "I silnice vypadají až do dokončení jako staveniště. Tato ikona znamená, že se stavba silnice zpožďuje kvůli nedostatku peněz."
+        "road": "I silnice vypadají až do dokončení jako staveniště. Tato ikona znamená, že se stavba silnice zpožďuje kvůli nedostatku peněz.",
+        "signs": "Modré a zelené cedule u hlavní ulice jsou dopravní značky, které můžete postavit kdekoli. Samy ukazují nejbližší křižovatku a názvy čtvrtí za ní.",
+        "billboard": "Toto je reklamní tabule. Umístěte ji kamkoli a automaticky se na ní zobrazí název firmy působící v okolí."
       },
       "step8": {
         "title": "Problémy s umístěním",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Východní strana",
-        "signs": "Modré a zelené cedule u hlavní ulice jsou dopravní značky, které můžete postavit kdekoli. Samy ukazují nejbližší křižovatku a názvy čtvrtí za ní.",
-        "billboard": "Toto je reklamní tabule. Umístěte ji kamkoli a automaticky se na ní zobrazí název firmy působící v okolí.",
         "slum": "Shluk malých chatrčí je slum. Rozrůstá se, když čím dál víc lidí nemůže najít bydlení, a zmenšuje se, jakmile je bydlení dost.",
         "monorail": "Nad silnicí jezdí monorail. Jeho trať lze postavit přímo nad silnicí, takže překoná hlavní ulici i nákladní trať až k letišti.",
         "ropeway": "Na horu vede lanovka. Postavte dvě stanice a spojte je – přepraví lidi i do prudkého svahu.",

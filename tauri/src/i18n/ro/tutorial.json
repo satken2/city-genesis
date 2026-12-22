@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidente și accidente",
         "fire": "Flăcările și fumul arată că o clădire a luat foc. O stație de pompieri în apropiere limitează pagubele.",
-        "crime": "În clădirea cu această pictogramă a avut loc o infracțiune. Desenele de pe pereți și gunoaiele împrăștiate sunt semnele unui loc nesigur. Construiește secții de poliție ca să menții siguranța publică.",
         "sanitation": "Acolo unde sacii de gunoi se adună pe marginea drumului și apare această pictogramă, igiena este precară, iar sănătatea locuitorilor are de suferit. Construiește mai multe stații de tratare a deșeurilor și stații de epurare.",
+        "crime": "În clădirea cu această pictogramă a avut loc o infracțiune. Desenele de pe pereți și gunoaiele împrăștiate sunt semnele unui loc nesigur. Construiește secții de poliție ca să menții siguranța publică.",
+        "cracks": "Vezi crăpăturile din asfalt? Ele arată că drumul se degradează.",
         "accident": "O mașină distrusă pe drum arată că a avut loc un accident rutier. Accidentele sunt mai frecvente pe drumurile aglomerate și pe cele cu o limită de viteză prea mare."
       },
       "step7": {
         "title": "Clădiri și drumuri în construcție",
-        "planned": "O clădire translucidă este un plan care urmează să fie construit. Un plan cu pictogramă, ca acela din dreapta, este în așteptare: lucrările nu încep până nu stabilești data începerii.",
+        "planned": "Clădirile albastre translucide au o dată stabilită pentru începerea construcției. La cele roșii, precum cea din dreapta, lucrările încep doar după ce stabilești o dată.",
         "constructing": "Când încep lucrările, terenul este nivelat în interiorul unui gard, ca în stânga, iar apoi clădirea se ridică între schele, ca în dreapta. Pictograma din dreapta arată că lucrările întârzie din lipsă de fonduri.",
         "demolishing": "O clădire care devine treptat tot mai joasă, începând cu etajele de sus, este în curs de demolare.",
-        "road": "Și drumurile arată ca niște șantiere până când sunt finalizate. Această pictogramă arată că lucrările la drum întârzie din lipsă de fonduri."
+        "road": "Și drumurile arată ca niște șantiere până când sunt finalizate. Această pictogramă arată că lucrările la drum întârzie din lipsă de fonduri.",
+        "signs": "Panourile albastre și verzi de pe bulevard sunt indicatoare rutiere pe care le poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
+        "billboard": "Acesta este un panou publicitar. Plasează-l unde dorești și va afișa automat numele unei firme care activează în apropiere."
       },
       "step8": {
         "title": "Probleme de amplasare",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Partea de est",
-        "signs": "Panourile albastre și verzi de pe bulevard sunt indicatoare rutiere pe care le poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
-        "billboard": "Acesta este un panou publicitar. Plasează-l unde dorești și va afișa automat numele unei firme care activează în apropiere.",
         "slum": "Aceste cocioabe înghesuite formează o mahala. Se extinde când tot mai mulți oameni nu găsesc locuință și se micșorează când sunt destule locuințe.",
         "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
         "ropeway": "Pe munte urcă o telecabină. Pune două stații și leagă-le: transportă oameni chiar și pe pante abrupte.",

@@ -33,16 +33,19 @@
       "step6": {
         "title": "Rendkívüli események és balesetek",
         "fire": "Ha egy épületből lángok és füst csapnak fel, ott tűz ütött ki. Ha van a közelben tűzoltóság, kisebb lesz a kár.",
-        "crime": "Az ezzel az ikonnal jelölt épületben bűncselekmény történt. A falfirkák és a szétszórt szemét a rossz közbiztonságú helyek jelei. Rendőrség építésével megőrizheted a közbiztonságot.",
         "sanitation": "Ahol az út mentén szemeteszsákok halmozódnak, és megjelenik ez az ikon, ott rosszak a higiéniai viszonyok, és ez árt a lakók egészségének. Építs több hulladékkezelő és szennyvíztisztító telepet.",
+        "crime": "Az ezzel az ikonnal jelölt épületben bűncselekmény történt. A falfirkák és a szétszórt szemét a rossz közbiztonságú helyek jelei. Rendőrség építésével megőrizheted a közbiztonságot.",
+        "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
         "accident": "Ha összetört autó áll az úton, közlekedési baleset történt. Ez gyakoribb a zsúfolt utakon, és ott, ahol túl magas a megengedett sebesség."
       },
       "step7": {
         "title": "Építés alatt álló épületek és utak",
-        "planned": "Az áttetsző épületek még csak tervek. Az ikonnal jelölt terv, mint a jobb oldali, várakozik: addig nem indul az építkezés, amíg meg nem adod a kezdés napját.",
+        "planned": "Az áttetsző kék épületeknél már megvan az építkezés kezdőnapja. A pirosaknál, mint amilyen a jobb oldali is, csak akkor indul meg az építkezés, ha megadod a kezdőnapot.",
         "constructing": "Ha megkezdődik a munka, először a kerítés mögött elegyengetik a talajt, mint a bal oldalon, később pedig állványzat között emelkedik az épület, mint a jobb oldalon. A jobb oldali ikon azt jelzi, hogy pénzhiány miatt késik az építkezés.",
         "demolishing": "Az az épület, amely a felső szintektől kezdve lassan egyre alacsonyabb lesz, bontás alatt áll.",
-        "road": "Az utak is építési területnek látszanak, amíg el nem készülnek. Ez az ikon azt jelzi, hogy pénzhiány miatt késik az útépítés."
+        "road": "Az utak is építési területnek látszanak, amíg el nem készülnek. Ez az ikon azt jelzi, hogy pénzhiány miatt késik az útépítés.",
+        "signs": "A főút menti kék és zöld táblák olyan útjelzők, amelyeket bárhová kitehetsz. Automatikusan mutatják a következő kereszteződést és az azon túli kerületek nevét.",
+        "billboard": "Ez egy reklámtábla. Helyezd el bárhol, és automatikusan megjelenik rajta egy közelben működő cég neve."
       },
       "step8": {
         "title": "Gondok a helyszínnel",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "A keleti oldal",
-        "signs": "A főút menti kék és zöld táblák olyan útjelzők, amelyeket bárhová kitehetsz. Automatikusan mutatják a következő kereszteződést és az azon túli kerületek nevét.",
-        "billboard": "Ez egy reklámtábla. Helyezd el bárhol, és automatikusan megjelenik rajta egy közelben működő cég neve.",
         "slum": "Ahol apró kunyhók zsúfolódnak össze, az nyomornegyed. Akkor terjed, ha egyre többen nem találnak lakást, és zsugorodik, ha már elég lakás van.",
         "monorail": "Az út fölött monorail jár. A pályája közvetlenül az út fölé építhető, így a főutat és a tehervonalat átszelve a repülőtérig vezethet.",
         "ropeway": "A hegyre kötélpálya visz fel. Tegyél le két állomást, és kösd össze őket: meredek lejtőn is szállít embereket.",

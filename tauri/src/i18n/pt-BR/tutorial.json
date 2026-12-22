@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidentes e acidentes",
         "fire": "Chamas e fumaça indicam que um edifício está pegando fogo. Um quartel do Corpo de Bombeiros por perto reduz os danos.",
-        "crime": "Houve um crime no edifício com este ícone. Pichações nas paredes e lixo espalhado são sinais de um lugar inseguro. Construa delegacias de polícia para manter a segurança pública.",
         "sanitation": "Onde sacos de lixo se acumulam na beira da via e este ícone aparece, o saneamento é precário e a saúde dos moradores é prejudicada. Construa mais plantas de incineração de resíduos e estações de tratamento de águas residuais.",
+        "crime": "Houve um crime no edifício com este ícone. Pichações nas paredes e lixo espalhado são sinais de um lugar inseguro. Construa delegacias de polícia para manter a segurança pública.",
+        "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
         "accident": "Um carro destruído na via indica que houve um acidente de trânsito. Acidentes são mais comuns em vias congestionadas e naquelas com limite de velocidade alto demais."
       },
       "step7": {
         "title": "Edifícios e vias em obras",
-        "planned": "Um edifício translúcido é um plano que ainda será construído. Um plano com um ícone, como o da direita, está em espera: a obra só começa quando você definir a data de início.",
+        "planned": "Os edifícios azuis translúcidos já têm data de início das obras. Nos vermelhos, como o da direita, as obras só começam quando você definir uma data.",
         "constructing": "Quando a obra começa, o terreno é nivelado atrás de um tapume, como à esquerda, e depois o edifício vai subindo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de recursos.",
         "demolishing": "Um edifício que vai ficando mais baixo aos poucos, a partir dos andares de cima, está em demolição.",
-        "road": "As vias também aparecem em obras até serem concluídas. Este ícone indica que a obra da via está atrasada por falta de recursos."
+        "road": "As vias também aparecem em obras até serem concluídas. Este ícone indica que a obra da via está atrasada por falta de recursos.",
+        "signs": "As placas azuis e verdes da avenida são placas de trânsito que você pode colocar onde quiser. Elas mostram automaticamente o próximo cruzamento e os nomes dos distritos adiante.",
+        "billboard": "Este é um outdoor. Coloque-o onde quiser e ele exibirá automaticamente o nome de uma empresa em atividade nas proximidades."
       },
       "step8": {
         "title": "Problemas de localização",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "O lado leste",
-        "signs": "As placas azuis e verdes da avenida são placas de trânsito que você pode colocar onde quiser. Elas mostram automaticamente o próximo cruzamento e os nomes dos distritos adiante.",
-        "billboard": "Este é um outdoor. Coloque-o onde quiser e ele exibirá automaticamente o nome de uma empresa em atividade nas proximidades.",
         "slum": "Estes barracos amontoados são uma favela. Ela cresce quando aumenta o número de pessoas que não encontram moradia e diminui quando há moradias suficientes.",
         "monorail": "O trem que passa acima da via é um monotrilho. A via dele pode ser construída bem em cima da rua, então ele cruza a avenida e a linha de carga até chegar ao aeroporto.",
         "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e conecte-as: ele leva pessoas até por encostas íngremes.",

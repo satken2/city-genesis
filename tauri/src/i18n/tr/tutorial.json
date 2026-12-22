@@ -33,16 +33,19 @@
       "step6": {
         "title": "Olaylar ve kazalar",
         "fire": "Alev ve duman yükselen bir binada yangın çıkmış demektir. Yakında bir itfaiye istasyonu varsa hasar sınırlı kalır.",
-        "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
         "sanitation": "Yol kenarında çöp torbalarının yığıldığı ve bu simgenin göründüğü yerlerde hijyen koşulları kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesislerinin ve atıksu arıtma tesislerinin sayısını artırın.",
+        "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
+        "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
         "accident": "Yolda hasarlı bir araç görüyorsanız trafik kazası olmuş demektir. Kazalar, araçların yoğunlaştığı yollarda ve hız sınırının fazla yüksek olduğu yollarda daha sık görülür."
       },
       "step7": {
         "title": "İnşaat hâlindeki binalar ve yollar",
-        "planned": "Yarı saydam binalar, henüz yapılmamış inşaat planlarıdır. Sağdaki gibi üzerinde simge bulunan planlar beklemeye alınmıştır; siz başlangıç tarihini belirleyene kadar inşaat başlamaz.",
+        "planned": "Yarı saydam mavi binaların inşaata başlama tarihi bellidir. Sağdaki gibi kırmızı binalarda tarih belirleyene kadar inşaat başlamaz.",
         "constructing": "İnşaat başlayınca önce soldaki gibi çitlerin içinde arazi düzlenir, ardından sağdaki gibi iskeleyle çevrili bina yükselmeye başlar. Sağdaki simge, para yetmediği için inşaatın geciktiğini gösterir.",
         "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir.",
-        "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir."
+        "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir.",
+        "signs": "Caddedeki mavi ve yeşil levhalar, istediğiniz yere koyabileceğiniz yol levhalarıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterirler.",
+        "billboard": "Bu bir reklam panosu. İstediğin yere yerleştirdiğinde yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür."
       },
       "step8": {
         "title": "Konumla ilgili sorunlar",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Doğu Yakası",
-        "signs": "Caddedeki mavi ve yeşil levhalar, istediğiniz yere koyabileceğiniz yol levhalarıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterirler.",
-        "billboard": "Bu bir reklam panosu. İstediğin yere yerleştirdiğinde yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür.",
         "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yer, gecekondu bölgesidir. Ev bulamayan insanlar arttıkça büyür, konut yeterli hâle geldikçe küçülür.",
         "monorail": "Yolun üzerinde giden araç monoraydır. Rayı doğrudan yolun üzerine kurulabildiği için caddeyi ve yük hattını aşıp havalimanına kadar uzanır.",
         "ropeway": "Dağa bir teleferik çıkıyor. İki istasyon koyup bağladığınızda dik yamaçlarda bile insan taşır.",

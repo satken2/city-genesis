@@ -197,12 +197,12 @@
             "camera": {
               "target": [
                 -199.5,
-                5,
-                17
+                1.65,
+                16.5
               ],
-              "distance": 37,
-              "yaw": 335,
-              "pitch": 21
+              "distance": 16,
+              "yaw": 344,
+              "pitch": 5
             }
           },
           "until": {
@@ -254,43 +254,17 @@
             "camera": {
               "target": [
                 -139.5,
-                10,
-                19
+                6,
+                18
               ],
-              "distance": 45,
+              "distance": 32,
               "yaw": 338,
-              "pitch": 19
+              "pitch": 16
             }
           },
           "until": {
             "type": "page",
             "id": "tour.fire"
-          }
-        },
-        {
-          "id": "crime",
-          "textKey": "tutorial.controls.step6.crime",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                -115.5,
-                6,
-                16
-              ],
-              "distance": 37,
-              "yaw": 24,
-              "pitch": 17
-            }
-          },
-          "until": {
-            "type": "page",
-            "id": "tour.crime"
           }
         },
         {
@@ -305,18 +279,71 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -91.5,
-                4,
-                11
+                -115.5,
+                3.35,
+                8
               ],
-              "distance": 35,
-              "yaw": 336,
-              "pitch": 20
+              "distance": 13,
+              "yaw": 338,
+              "pitch": 6,
+              "lookUp": true
             }
           },
           "until": {
             "type": "page",
             "id": "tour.sanitation"
+          }
+        },
+        {
+          "id": "crime",
+          "textKey": "tutorial.controls.step6.crime",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -91.5,
+                3.3,
+                12.5
+              ],
+              "distance": 21,
+              "yaw": 22,
+              "pitch": 7
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.crime"
+          }
+        },
+        {
+          "id": "cracks",
+          "textKey": "tutorial.controls.step6.cracks",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -73.5,
+                0.1,
+                30
+              ],
+              "distance": 11,
+              "yaw": 0,
+              "pitch": 25
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.cracks"
           }
         },
         {
@@ -333,11 +360,14 @@
               "target": [
                 -73.5,
                 1,
-                50
+                87.5
               ],
-              "distance": 51,
-              "yaw": 334,
-              "pitch": 24
+              "distance": 26,
+              "yaw": 0,
+              "pitch": 32,
+              "accidentPath": {
+                "$ref": "support.road_accident"
+              }
             }
           },
           "until": {
@@ -447,6 +477,58 @@
               "distance": 56,
               "yaw": 30,
               "pitch": 24
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.road"
+          }
+        },
+        {
+          "id": "signs",
+          "textKey": "tutorial.controls.step7.signs",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                28,
+                5,
+                1
+              ],
+              "distance": 43,
+              "yaw": 68,
+              "pitch": 8
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.signs"
+          }
+        },
+        {
+          "id": "billboard",
+          "textKey": "tutorial.controls.step7.billboard",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                84,
+                4,
+                -12
+              ],
+              "distance": 23,
+              "yaw": 107,
+              "pitch": 9
             }
           },
           "until": {
@@ -651,58 +733,6 @@
       "id": "controls.tour_east",
       "legacyStep": 10,
       "phases": [
-        {
-          "id": "signs",
-          "textKey": "tutorial.controls.step10.signs",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                28,
-                5,
-                1
-              ],
-              "distance": 43,
-              "yaw": 68,
-              "pitch": 8
-            }
-          },
-          "until": {
-            "type": "page",
-            "id": "tour.signs"
-          }
-        },
-        {
-          "id": "billboard",
-          "textKey": "tutorial.controls.step10.billboard",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                84,
-                4,
-                -12
-              ],
-              "distance": 23,
-              "yaw": 107,
-              "pitch": 9
-            }
-          },
-          "until": {
-            "type": "page",
-            "id": "tour.billboard"
-          }
-        },
         {
           "id": "slum",
           "textKey": "tutorial.controls.step10.slum",

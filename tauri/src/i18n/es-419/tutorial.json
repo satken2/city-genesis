@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidentes y accidentes",
         "fire": "Las llamas y el humo indican que un edificio se está incendiando. Una estación de bomberos cercana limita los daños.",
-        "crime": "En el edificio con este icono ocurrió un delito. Los grafitis en las paredes y la basura tirada son señales de un lugar inseguro. Construye estaciones de policía para mantener la seguridad.",
         "sanitation": "Donde se acumulan bolsas de basura junto a la calle y aparece este icono, el saneamiento es deficiente y afecta la salud de los residentes. Construye más plantas de tratamiento de residuos y de aguas residuales.",
+        "crime": "En el edificio con este icono ocurrió un delito. Los grafitis en las paredes y la basura tirada son señales de un lugar inseguro. Construye estaciones de policía para mantener la seguridad.",
+        "cracks": "¿Ves las grietas en el pavimento? Indican que la carretera se está deteriorando.",
         "accident": "Un auto destrozado en la calle indica que hubo un accidente de tránsito. Los accidentes son más frecuentes en las calles congestionadas y en las que tienen un límite de velocidad demasiado alto."
       },
       "step7": {
         "title": "Edificios y calles en construcción",
-        "planned": "Un edificio translúcido es un plan que todavía no se construye. Un plan con un icono, como el de la derecha, está en espera: la obra no empieza hasta que fijes la fecha de inicio.",
+        "planned": "Los edificios azules translúcidos ya tienen fecha de inicio de obra. En los rojos, como el de la derecha, la obra no comenzará hasta que elijas una fecha.",
         "constructing": "Cuando empieza la obra, se nivela el terreno dentro de un cerco, como a la izquierda, y luego el edificio se va levantando entre andamios, como a la derecha. El icono de la derecha indica que la obra está atrasada por falta de fondos.",
         "demolishing": "Un edificio que va perdiendo altura poco a poco, empezando por los pisos de arriba, está en demolición.",
-        "road": "Las calles también se ven en obra hasta que se terminan. Este icono indica que la obra de la calle está atrasada por falta de fondos."
+        "road": "Las calles también se ven en obra hasta que se terminan. Este icono indica que la obra de la calle está atrasada por falta de fondos.",
+        "signs": "Los carteles azules y verdes de la avenida son señales viales que puedes colocar donde quieras. Muestran automáticamente el próximo cruce y los nombres de los distritos que hay más allá.",
+        "billboard": "Este es un cartel publicitario. Colócalo donde quieras y mostrará automáticamente el nombre de una empresa que esté operando cerca."
       },
       "step8": {
         "title": "Problemas de ubicación",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "El lado este",
-        "signs": "Los carteles azules y verdes de la avenida son señales viales que puedes colocar donde quieras. Muestran automáticamente el próximo cruce y los nombres de los distritos que hay más allá.",
-        "billboard": "Este es un cartel publicitario. Colócalo donde quieras y mostrará automáticamente el nombre de una empresa que esté operando cerca.",
         "slum": "Estas casuchas amontonadas son un barrio marginal. Crece cuando aumentan las personas que no encuentran vivienda y se reduce cuando ya hay viviendas suficientes.",
         "monorail": "El tren que corre sobre la calle es un monorriel. Su vía se construye justo encima de la calle, así que puede cruzar la avenida y la línea de carga hasta llegar al aeropuerto.",
         "ropeway": "Un teleférico sube a la montaña. Coloca dos estaciones y conéctalas: transporta personas incluso por pendientes pronunciadas.",

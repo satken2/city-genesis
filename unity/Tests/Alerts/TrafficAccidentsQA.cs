@@ -99,6 +99,17 @@ public static class TrafficAccidentsQA
 
         var root = new GameObject("AccidentRootQA"); root.transform.SetParent(go.transform);
         set("Root", root);
+        var car = new GameObject("Car");
+        car.transform.SetParent(root.transform, false);
+        car.transform.localRotation = Quaternion.Euler(0, 35, 90);
+        root.transform.position = new Vector3(1, 3, 87);
+        set("Car", car);
+        var focus = managerType.GetMethod("TryGetVehicleCenter", InstanceFlags);
+        object[] query = { 17, null };
+        check(!(bool)focus.Invoke(manager, query), "未配置の事故車は注視しない");
+        set("Ready", true);
+        check((bool)focus.Invoke(manager, query) && (Vector3)query[1] == car.transform.TransformPoint(bounds.center),
+            "横転した車体の中心を注視する");
         root.SetActive(false);
         var updateFire = managerType.GetMethod("UpdateFire", StaticFlags);
         var flipped = Quaternion.Euler(0, 0, 180);

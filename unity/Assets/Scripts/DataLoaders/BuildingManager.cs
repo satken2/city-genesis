@@ -2021,7 +2021,7 @@ public class BuildingManager : BaseApiDataManager
         mr.sharedMaterials = GetSharedDepthOffsetMaterials(meshResult?.Materials) ?? new[] { GetFarBuildingMaterial() };
         if (status == Constants.STATUS_SCHEDULED_CONSTRUCTION || status == Constants.STATUS_PENDING)
         {
-            var plannedMat = Resources.Load<Material>(status == Constants.STATUS_PENDING ? "PendingMaterial" : "PlannedMaterial");
+            var plannedMat = VisualModeObject.BuildingPlanMaterial(status);
             if (plannedMat != null)
             {
                 int subCount = Mathf.Max(1, meshResult?.Mesh != null ? meshResult.Mesh.subMeshCount : 1);

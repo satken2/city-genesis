@@ -28,5 +28,7 @@ L1 notifications form the list of problems in the policy planning window. For ea
 
 Alert-only changes do not change mesh versions. Unity fetches them through a dedicated API and updates their display independently of mesh diffs. Building and road bits have separate namespaces and are interpreted using shared constants.
 
+Building alert icons sit at a fixed height above the ground at the center of the parcel. Their position stays consistent across floor counts and levels of detail. If parcel data is unavailable, Unity uses the center point supplied by the core.
+
 Important location-based notifications can also appear spatially, but remain distinct from entity alerts. Shared constants and rendering sources define targets, filters, and effects. Follow [Unity visual modes](unity-visual-modes.md) for display management.
 

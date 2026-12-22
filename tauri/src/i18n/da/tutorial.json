@@ -33,16 +33,19 @@
       "step6": {
         "title": "Hændelser og ulykker",
         "fire": "Flammer og røg betyder, at der er brand i bygningen. En brandstation i nærheden begrænser skaderne.",
-        "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
         "sanitation": "Hvor affaldssække hober sig op langs vejen, og dette ikon vises, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Byg flere affaldsanlæg og rensningsanlæg.",
+        "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
+        "cracks": "Kan du se revnerne i vejbanen? De viser, at vejen er ved at blive slidt.",
         "accident": "Holder der en ødelagt bil på vejen, er der sket en trafikulykke. Ulykker sker oftere på stærkt trafikerede veje og på veje, hvor fartgrænsen er for høj."
       },
       "step7": {
         "title": "Bygninger og veje under opførelse",
-        "planned": "En halvgennemsigtig bygning er planlagt, men endnu ikke bygget. Har den et ikon som den til højre, afventer den byggestart: Arbejdet går først i gang, når du fastsætter en startdato.",
+        "planned": "De gennemsigtige blå bygninger har en fastsat byggestart. For de røde som den til højre går byggeriet først i gang, når du vælger en startdato.",
         "constructing": "Når byggeriet går i gang, jævnes jorden bag et hegn, som til venstre. Siden rejser bygningen sig inden for stilladser, som til højre. Ikonet til højre betyder, at byggeriet er forsinket, fordi der mangler penge.",
         "demolishing": "En bygning, der bliver lavere etage for etage oppefra, er ved at blive revet ned.",
-        "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge."
+        "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge.",
+        "signs": "De blå og grønne skilte langs hovedgaden er vejskilte, som du kan sætte, hvor du vil. De viser automatisk det næste kryds og navnene på bydelene bagved.",
+        "billboard": "Dette er en reklametavle. Placér den, hvor du vil, så viser den automatisk navnet på en aktiv virksomhed i nærheden."
       },
       "step8": {
         "title": "Problemer med placeringen",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Østsiden",
-        "signs": "De blå og grønne skilte langs hovedgaden er vejskilte, som du kan sætte, hvor du vil. De viser automatisk det næste kryds og navnene på bydelene bagved.",
-        "billboard": "Dette er en reklametavle. Placér den, hvor du vil, så viser den automatisk navnet på en aktiv virksomhed i nærheden.",
         "slum": "Små skure, der ligger tæt sammen, er et slumkvarter. Det breder sig, når flere ikke kan finde en bolig, og skrumper, når der er boliger nok.",
         "monorail": "Toget over vejen er en monorail. Banen kan bygges lige over en vej, så den kan krydse hovedgaden og godssporet helt ud til lufthavnen.",
         "ropeway": "En svævebane går op ad bjerget. Placer to stationer, og forbind dem, så transporterer den folk selv op ad stejle skråninger.",

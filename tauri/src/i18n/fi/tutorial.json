@@ -33,16 +33,19 @@
       "step6": {
         "title": "Häiriöt ja onnettomuudet",
         "fire": "Liekit ja savu kertovat, että rakennuksessa on tulipalo. Lähellä oleva paloasema rajoittaa vahinkoja.",
-        "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
         "sanitation": "Kun tien varteen kasaantuu jätesäkkejä ja paikalla näkyy tämä kuvake, hygienia on huono ja asukkaiden terveys kärsii. Rakenna lisää jätteenkäsittelylaitoksia ja jätevedenpuhdistamoita.",
+        "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
+        "cracks": "Näetkö halkeamat tien pinnassa? Ne kertovat tien kulumisesta.",
         "accident": "Jos tiellä on romuttunut auto, siinä on sattunut liikenneonnettomuus. Onnettomuuksia sattuu herkemmin ruuhkaisilla teillä ja teillä, joiden nopeusrajoitus on liian korkea."
       },
       "step7": {
         "title": "Rakennustyömaat",
-        "planned": "Läpikuultava rakennus on suunnitelma, jota ei ole vielä rakennettu. Jos suunnitelmassa on kuvake, kuten oikealla, rakentamisen aloitus odottaa: työt alkavat vasta, kun määräät aloituspäivän.",
+        "planned": "Läpikuultavien sinisten rakennusten rakentamiselle on sovittu aloituspäivä. Oikealla näkyvän kaltaisten punaisten rakennusten työt alkavat vasta, kun asetat aloituspäivän.",
         "constructing": "Kun työt alkavat, maa tasataan ensin aidan sisällä, kuten vasemmalla. Myöhemmin rakennus kohoaa telineiden sisällä, kuten oikealla. Oikeanpuoleinen kuvake kertoo, että työt ovat myöhässä rahan puutteen vuoksi.",
         "demolishing": "Rakennusta, joka madaltuu ylhäältä kerros kerrokselta, ollaan purkamassa.",
-        "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi."
+        "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi.",
+        "signs": "Pääkadun siniset ja vihreät kyltit ovat tieopasteita, joita voit sijoittaa minne haluat. Niihin tulee automaattisesti seuraava risteys ja sen takana olevien kaupunginosien nimet.",
+        "billboard": "Tämä on mainostaulu. Sijoita se minne haluat, niin siinä näkyy automaattisesti lähistöllä toimivan yrityksen nimi."
       },
       "step8": {
         "title": "Sijainnin ongelmat",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Itäpuoli",
-        "signs": "Pääkadun siniset ja vihreät kyltit ovat tieopasteita, joita voit sijoittaa minne haluat. Niihin tulee automaattisesti seuraava risteys ja sen takana olevien kaupunginosien nimet.",
-        "billboard": "Tämä on mainostaulu. Sijoita se minne haluat, niin siinä näkyy automaattisesti lähistöllä toimivan yrityksen nimi.",
         "slum": "Tiiviisti rakennetut pienet hökkelit muodostavat slummin. Se laajenee, kun yhä useampi ei löydä asuntoa, ja pienenee, kun asuntoja on riittävästi.",
         "monorail": "Tien yläpuolella kulkee monorail. Radan voi rakentaa suoraan tien päälle, joten se pääsee pääkadun ja tavararadan yli lentoasemalle asti.",
         "ropeway": "Köysirata nousee vuorelle. Sijoita kaksi asemaa ja yhdistä ne, niin se kuljettaa ihmisiä jyrkissäkin rinteissä.",

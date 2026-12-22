@@ -102,6 +102,15 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
         if (accidents.ContainsKey(id)) pending.Add(id);
     }
 
+    // 事故の位置と姿勢は描画時の抽選で決まる。道路の中央やモデルの原点と車体の中心は一致しない。
+    internal bool TryGetVehicleCenter(int pathId, out Vector3 center)
+    {
+        center = default;
+        if (!accidents.TryGetValue(pathId, out var accident) || !accident.Ready || accident.Car == null) return false;
+        center = accident.Car.transform.TransformPoint(accident.Bounds.center);
+        return true;
+    }
+
     public void ClearAll()
     {
         if (worker != null) { RenderWorkScheduler.Stop(this, worker); worker = null; }

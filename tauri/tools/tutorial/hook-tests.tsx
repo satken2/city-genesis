@@ -50,6 +50,13 @@ await settle(() => guide!.retry());
 assert.equal(guide!.failed, false); assert.equal(guide!.ready, true); assert.equal(fixture.actions, 2);
 assert.deepEqual(snapshot()?.world.camera, DEFINITIONS.controls.steps[3].phases[0].world.camera, "phase camera reaches the snapshot");
 delete DEFINITIONS.controls.setup;
+localStorage.setItem("tutorial_runtime_v1:controls:incident", JSON.stringify({ bindings: { "support.road_accident": { kind: "paths", id: 17 } } }));
+await settle(() => root.render(<Harness scenario="controls" step={6} save="incident" />));
+for (const id of ["sanitation", "crime", "cracks", "accident"]) {
+  await settle(async () => { assert.equal(await guide!.advance(), true); });
+  assert.equal(snapshot()?.phaseId, id);
+}
+assert.equal(snapshot()?.world.camera?.accidentPath, 17);
 // 建て終えてパネルが閉じても、達成条件を満たしていれば「次へ」で進める(案内は最終段階のまま)。
 fixture.records.set("tutorial:1", { id: 1, checks: { substation: true } });
 await settle(() => root.render(<Harness scenario="controls" step={19} save="E" />));

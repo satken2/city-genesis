@@ -33,16 +33,19 @@
       "step6": {
         "title": "Insiden dan kecelakaan",
         "fire": "Bangunan yang mengeluarkan api dan asap sedang mengalami kebakaran. Jika ada pos pemadam kebakaran di dekatnya, kerusakan dapat ditekan.",
-        "crime": "Di bangunan dengan ikon ini telah terjadi kejahatan. Coretan di dinding dan sampah yang berserakan menandakan tempat yang tidak aman. Bangun kantor kepolisian untuk menjaga keamanan.",
         "sanitation": "Di tempat kantong sampah menumpuk di tepi jalan dan ikon ini muncul, sanitasinya buruk dan kesehatan penduduk terganggu. Tambahkan instalasi pembakaran sampah dan instalasi pengolahan air limbah.",
+        "crime": "Di bangunan dengan ikon ini telah terjadi kejahatan. Coretan di dinding dan sampah yang berserakan menandakan tempat yang tidak aman. Bangun kantor kepolisian untuk menjaga keamanan.",
+        "cracks": "Lihat retakan di permukaan jalan ini? Retakan menandakan bahwa jalan mulai aus.",
         "accident": "Mobil ringsek di jalan berarti telah terjadi kecelakaan lalu lintas. Kecelakaan lebih mudah terjadi di jalan yang padat kendaraan dan di jalan yang batas kecepatannya terlalu tinggi."
       },
       "step7": {
         "title": "Bangunan dan jalan yang sedang dibangun",
-        "planned": "Bangunan yang tampak transparan adalah rencana yang belum dibangun. Rencana yang memiliki ikon, seperti di kanan, sedang ditunda: pembangunannya tidak dimulai sebelum Anda menentukan tanggal mulai.",
+        "planned": "Bangunan biru tembus pandang sudah memiliki tanggal mulai pembangunan. Untuk bangunan merah seperti yang di kanan, pembangunan baru dimulai setelah kamu menetapkan tanggalnya.",
         "constructing": "Setelah pembangunan dimulai, lahan diratakan di balik pagar seperti di kiri, lalu bangunan berdiri sedikit demi sedikit di dalam perancah seperti di kanan. Ikon di kanan menandakan pembangunan terlambat karena kekurangan dana.",
         "demolishing": "Bangunan yang makin rendah sedikit demi sedikit dari lantai atas sedang dibongkar.",
-        "road": "Jalan pun terlihat seperti lokasi konstruksi sampai selesai. Ikon ini menandakan pembangunan jalan terlambat karena kekurangan dana."
+        "road": "Jalan pun terlihat seperti lokasi konstruksi sampai selesai. Ikon ini menandakan pembangunan jalan terlambat karena kekurangan dana.",
+        "signs": "Papan biru dan hijau di jalan utama adalah rambu jalan yang bisa Anda pasang di mana saja. Papan itu otomatis menampilkan persimpangan berikutnya dan nama distrik di baliknya.",
+        "billboard": "Ini papan iklan. Letakkan di mana saja dan nama perusahaan yang beroperasi di dekatnya akan muncul secara otomatis."
       },
       "step8": {
         "title": "Masalah lokasi",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Sisi Timur",
-        "signs": "Papan biru dan hijau di jalan utama adalah rambu jalan yang bisa Anda pasang di mana saja. Papan itu otomatis menampilkan persimpangan berikutnya dan nama distrik di baliknya.",
-        "billboard": "Ini papan iklan. Letakkan di mana saja dan nama perusahaan yang beroperasi di dekatnya akan muncul secara otomatis.",
         "slum": "Gubuk-gubuk kecil yang berdesakan ini adalah permukiman kumuh. Permukiman ini meluas jika makin banyak orang tidak menemukan tempat tinggal, dan menyusut jika perumahan sudah mencukupi.",
         "monorail": "Yang melaju di atas jalan adalah monorel. Jalurnya bisa dibangun tepat di atas jalan, jadi monorel bisa melintasi jalan utama dan jalur barang sampai ke bandara.",
         "ropeway": "Kereta gantung naik ke gunung. Letakkan dua stasiun dan hubungkan, maka orang bisa diangkut bahkan di lereng curam.",

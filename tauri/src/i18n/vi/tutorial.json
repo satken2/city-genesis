@@ -33,16 +33,19 @@
       "step6": {
         "title": "Sự cố và tai nạn",
         "fire": "Tòa nhà bốc lửa và khói là nơi đang xảy ra hỏa hoạn. Nếu có trạm cứu hỏa ở gần, thiệt hại sẽ được hạn chế.",
-        "crime": "Tòa nhà có biểu tượng này đã xảy ra tội phạm. Hình vẽ bậy trên tường và rác vương vãi là dấu hiệu của nơi an ninh kém. Hãy xây đồn cảnh sát để giữ gìn an ninh.",
         "sanitation": "Nơi có túi rác chất đống bên đường và hiện biểu tượng này có điều kiện vệ sinh kém, gây hại cho sức khỏe cư dân. Hãy xây thêm nhà máy xử lý rác và nhà máy xử lý nước thải.",
+        "crime": "Tòa nhà có biểu tượng này đã xảy ra tội phạm. Hình vẽ bậy trên tường và rác vương vãi là dấu hiệu của nơi an ninh kém. Hãy xây đồn cảnh sát để giữ gìn an ninh.",
+        "cracks": "Bạn có thấy những vết nứt trên mặt đường không? Chúng là dấu hiệu cho thấy con đường đang xuống cấp.",
         "accident": "Khi có xe hư hỏng trên đường, nghĩa là đã xảy ra tai nạn giao thông. Tai nạn dễ xảy ra trên những con đường đông xe hoặc có giới hạn tốc độ quá cao."
       },
       "step7": {
         "title": "Tòa nhà và đường đang thi công",
-        "planned": "Tòa nhà bán trong suốt là công trình đã lên kế hoạch nhưng chưa xây. Kế hoạch có biểu tượng như bên phải đang chờ khởi công, và sẽ không được thi công cho đến khi bạn chọn ngày khởi công.",
+        "planned": "Các tòa nhà màu xanh lam bán trong suốt đã có ngày khởi công. Với các tòa nhà màu đỏ như tòa nhà bên phải, công trình chỉ bắt đầu khi bạn đặt ngày khởi công.",
         "constructing": "Khi bắt đầu thi công, khu đất được san nền bên trong hàng rào như bên trái, rồi tòa nhà dần cao lên giữa giàn giáo như bên phải. Biểu tượng bên phải cho biết công trình đang chậm tiến độ vì thiếu tiền.",
         "demolishing": "Tòa nhà thấp dần từ tầng trên xuống là tòa nhà đang bị phá dỡ.",
-        "road": "Đường cũng hiện ở dạng đang thi công cho đến khi hoàn công. Biểu tượng này cho biết việc làm đường đang chậm tiến độ vì thiếu tiền."
+        "road": "Đường cũng hiện ở dạng đang thi công cho đến khi hoàn công. Biểu tượng này cho biết việc làm đường đang chậm tiến độ vì thiếu tiền.",
+        "signs": "Các biển xanh dương và xanh lá trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Chúng tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
+        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên."
       },
       "step8": {
         "title": "Vấn đề về vị trí",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Phía đông",
-        "signs": "Các biển xanh dương và xanh lá trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Chúng tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
-        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên.",
         "slum": "Những căn lều nhỏ chen chúc nhau là khu ổ chuột. Khu này lan rộng khi có thêm người không tìm được chỗ ở, và thu hẹp dần khi đã đủ nhà ở.",
         "monorail": "Chạy phía trên con đường là tàu một ray. Đường ray có thể xây ngay trên mặt đường nên tàu vượt qua đại lộ và tuyến chở hàng tới tận sân bay.",
         "ropeway": "Cáp treo đi lên núi. Đặt hai nhà ga rồi nối lại, cáp treo sẽ chở người ngay cả trên sườn dốc.",

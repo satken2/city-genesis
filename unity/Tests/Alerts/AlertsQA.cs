@@ -215,6 +215,13 @@ public static class AlertsQA
             Check(iconList("resource:1").Count == 1, "資源描画オブジェクトがなくても警告を表示");
             Check(iconList("parcel:1").Count == 1, "区画描画オブジェクトがなくても衛生警告を表示");
             Check(iconList("agent:1").Count == 4, "廃墟・既存アラート・公共施設警告・インフラ警告は同じ列で共存");
+            Check(Mathf.Approximately(world("agent:1").y, 10f), "建物の警告は地上10m");
+            Check(Mathf.Approximately(world("parcel:1").y, 3f), "衛生警告は区画の高さ設定を維持");
+            var plan = source.GetType("VisualModeObject").GetMethod("BuildingPlanMaterial", BindingFlags.NonPublic | BindingFlags.Static);
+            Color PlanColor(string status) => ((Material)plan.Invoke(null, new object[] { bit(status) })).GetColor("_BaseColor");
+            Color scheduled = PlanColor("STATUS_SCHEDULED_CONSTRUCTION"), deferred = PlanColor("STATUS_PENDING");
+            Check(scheduled.b > scheduled.r && deferred.r > deferred.b && Mathf.Approximately(scheduled.a, deferred.a)
+                && deferred.a > 0 && deferred.a < 1, "着工予定は青、保留は赤で同じ半透明");
             object resourceIcon = iconList("resource:1")[0];
             warningType.GetField("center_point").SetValue(resource, new List<float> { 100, 200 });
             applyResponse(response);

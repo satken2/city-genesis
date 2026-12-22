@@ -33,16 +33,19 @@
       "step6": {
         "title": "Zwischenfälle und Unfälle",
         "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
-        "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
         "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
+        "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
+        "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
         "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
       },
       "step7": {
         "title": "Gebäude und Straßen im Bau",
-        "planned": "Ein halb durchsichtiges Gebäude ist geplant, aber noch nicht gebaut. Trägt es wie das rechte ein Symbol, ist der Baubeginn zurückgestellt: Die Arbeiten beginnen erst, wenn Sie einen Termin dafür festlegen.",
+        "planned": "Bei durchscheinend blauen Gebäuden steht der Baubeginn fest. Bei roten wie dem rechts beginnt der Bau erst, wenn du ein Startdatum festlegst.",
         "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
         "demolishing": "Ein Gebäude, das von oben her Stockwerk für Stockwerk niedriger wird, wird gerade abgerissen.",
-        "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern."
+        "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern.",
+        "signs": "Die blauen und grünen Schilder an der Hauptstraße sind Wegweiser, die Sie überall aufstellen können. Sie zeigen automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
+        "billboard": "Das ist eine Werbetafel. Stellen Sie sie an einem beliebigen Ort auf. Sie zeigt automatisch den Namen eines aktiven Unternehmens in der Nähe an."
       },
       "step8": {
         "title": "Probleme mit dem Standort",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Die Ostseite",
-        "signs": "Die blauen und grünen Schilder an der Hauptstraße sind Wegweiser, die Sie überall aufstellen können. Sie zeigen automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
-        "billboard": "Das ist eine Werbetafel. Stellen Sie sie an einem beliebigen Ort auf. Sie zeigt automatisch den Namen eines aktiven Unternehmens in der Nähe an.",
         "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
         "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
         "ropeway": "Eine Pendelbahn führt auf den Berg. Setzen Sie zwei Stationen und verbinden Sie sie: So kommen Menschen auch steile Hänge hinauf.",

@@ -9,7 +9,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { TurnSky } from "./settings";
 
-/** Replace tutorial guidance in full on changes or Unity reconnection. Do not send periodically. */
+/** 案内の変更・再接続時に全体を置き換える。カメラは lookUp で仰角を指定し、accidentPath の道路に事故車があればその車体を注視する。 */
 export async function sendTutorialGuide(state: import("../tutorial/model").Snapshot): Promise<void> {
   await invoke("send_window_action", { windowType: "tutorial", entity: null, action: "tutorial:apply", params: state });
 }

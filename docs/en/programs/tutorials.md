@@ -26,5 +26,7 @@ Conditions are read-only and separate from city-changing actions. Definitions ex
 
 UI components expose stable action names; a shared guidance layer applies permission and highlighting. Components do not embed lesson-specific conditions or separate highlighting. Restrictions must retain paths for exiting and recovering.
 
+The lesson specifies the camera target, distance, bearing, and angle looking down or up. Unity places accident vehicles at render time, so Tauri sends the road ID. Unity aims at the center of the vehicle on that road if one is present. Otherwise it uses the lesson's target.
+
 Synchronize complete current instructions to Unity so reconnection can restore them. Guidance markers are rendering objects, not city data. Follow [IPC](ipc.md) for synchronization and the schema and source in `tauri/src/tutorial/` for definition formats.
 

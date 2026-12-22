@@ -33,16 +33,19 @@
       "step6": {
         "title": "Zdarzenia i wypadki",
         "fire": "Płomienie i dym oznaczają, że w budynku wybuchł pożar. Remiza strażacka w pobliżu ogranicza straty.",
-        "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
         "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami i widać tę ikonę, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Zbuduj więcej spalarni odpadów i oczyszczalni ścieków.",
+        "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
+        "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
         "accident": "Rozbity samochód na drodze oznacza, że doszło do wypadku. Wypadki zdarzają się częściej na zatłoczonych drogach i tam, gdzie dozwolona prędkość jest zbyt wysoka."
       },
       "step7": {
         "title": "Budynki i drogi w budowie",
-        "planned": "Półprzezroczysty budynek to plan, który dopiero ma powstać. Plan z ikoną, jak ten po prawej, jest wstrzymany: prace nie ruszą, dopóki nie wyznaczysz daty rozpoczęcia budowy.",
+        "planned": "Półprzezroczyste niebieskie budynki mają wyznaczoną datę rozpoczęcia budowy. W przypadku czerwonych, takich jak ten po prawej, prace ruszą dopiero po wyznaczeniu tej daty.",
         "constructing": "Gdy prace ruszą, teren za ogrodzeniem jest najpierw wyrównywany, jak po lewej, a potem w rusztowaniach wznosi się budynek, jak po prawej. Ikona po prawej oznacza, że prace opóźniają się z powodu braku środków.",
         "demolishing": "Budynek, który piętro po piętrze staje się coraz niższy, jest w trakcie rozbiórki.",
-        "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków."
+        "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków.",
+        "signs": "Niebieskie i zielone tablice przy głównej ulicy to znaki drogowe, które można ustawić w dowolnym miejscu. Same pokazują najbliższe skrzyżowanie i nazwy dzielnic za nim.",
+        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy."
       },
       "step8": {
         "title": "Problemy z lokalizacją",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Wschodnia strona",
-        "signs": "Niebieskie i zielone tablice przy głównej ulicy to znaki drogowe, które można ustawić w dowolnym miejscu. Same pokazują najbliższe skrzyżowanie i nazwy dzielnic za nim.",
-        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy.",
         "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
         "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
         "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",

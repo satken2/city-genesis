@@ -19,10 +19,10 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     [Tooltip("境界・所有者の強調表示に使用するマテリアル")]
     [SerializeField] private Material highlightMaterial;
 
-    [Tooltip("pendingステータス用の赤いマテリアル")]
+    [Tooltip("仮配置用の赤いマテリアル")]
     [SerializeField] private Material pendingMaterial;
 
-    [Tooltip("plannedステータス用の灰色マテリアル")]
+    [Tooltip("着工予定の計画を示す半透明の青いマテリアル")]
     [SerializeField] private Material plannedMaterial;
 
     [Tooltip("constructionステータス用の黄色いマテリアル")]
@@ -183,6 +183,10 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         defaultMaterials[name] = material;
         return material;
     }
+
+    // 着工日が未定の建物も通常の計画と同じ透過処理を使う。遠景の一括描画でも色を揃える。
+    internal static Material BuildingPlanMaterial(int status) =>
+        LoadDefault(status == Constants.STATUS_PENDING ? "DeferredBuildingMaterial" : "PlannedMaterial");
 
     private void LoadDefaultMaterials()
     {
@@ -380,7 +384,8 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
 
                 if (!preventMaterialChange)
                 {
-                    Material targetMat = (objectStatus == Constants.STATUS_TEMPORARY) ? pendingMaterial : plannedMaterial;
+                    Material targetMat = objectStatus == Constants.STATUS_TEMPORARY ? pendingMaterial
+                        : objectType == InputObjectType.BUILDING ? BuildingPlanMaterial(objectStatus) : plannedMaterial;
                     ApplyMaterialToAllSubmeshes(targetMat);
                 }
             }

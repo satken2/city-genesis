@@ -33,16 +33,19 @@
       "step6": {
         "title": "Incidents et accidents",
         "fire": "Des flammes et de la fumée signalent un incendie dans un bâtiment. Une caserne de pompiers à proximité limite les dégâts.",
-        "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
         "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route et où cette icône apparaît, l’état sanitaire est mauvais et la santé des habitants en souffre. Construisez davantage d’usines d’incinération des déchets et de stations d’épuration.",
+        "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
+        "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
         "accident": "Une voiture accidentée sur la route signale un accident de la circulation. Les accidents sont plus fréquents sur les routes très chargées et sur celles où la limitation de vitesse est trop élevée."
       },
       "step7": {
         "title": "Bâtiments et routes en chantier",
-        "planned": "Un bâtiment translucide est un projet qui reste à construire. Un projet qui porte une icône, comme à droite, est en attente : les travaux ne commencent pas tant que vous n’avez pas fixé leur date de début.",
+        "planned": "Les bâtiments bleus translucides ont une date de début de chantier. Pour les rouges, comme celui de droite, les travaux ne commenceront qu’une fois cette date fixée.",
         "constructing": "Quand les travaux commencent, le terrain est nivelé derrière une clôture, comme à gauche, puis le bâtiment s’élève au milieu des échafaudages, comme à droite. L’icône de droite signale un chantier en retard faute de fonds.",
         "demolishing": "Un bâtiment qui perd peu à peu ses étages, en commençant par le haut, est en cours de démolition.",
-        "road": "Les routes aussi apparaissent en chantier jusqu’à leur achèvement. Cette icône signale des travaux routiers en retard faute de fonds."
+        "road": "Les routes aussi apparaissent en chantier jusqu’à leur achèvement. Cette icône signale des travaux routiers en retard faute de fonds.",
+        "signs": "Les panneaux bleus et verts de l’avenue sont des panneaux routiers à placer où vous voulez. Ils indiquent automatiquement le prochain carrefour et le nom des quartiers au-delà.",
+        "billboard": "Voici un panneau publicitaire. Placez-le où vous voulez et le nom d’une entreprise en activité à proximité s’y affichera automatiquement."
       },
       "step8": {
         "title": "Problèmes d’emplacement",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Le côté est",
-        "signs": "Les panneaux bleus et verts de l’avenue sont des panneaux routiers à placer où vous voulez. Ils indiquent automatiquement le prochain carrefour et le nom des quartiers au-delà.",
-        "billboard": "Voici un panneau publicitaire. Placez-le où vous voulez et le nom d’une entreprise en activité à proximité s’y affichera automatiquement.",
         "slum": "Ces petites cabanes serrées les unes contre les autres forment un bidonville. Il s’étend quand davantage de personnes ne trouvent pas de logement, et se réduit quand les logements deviennent suffisants.",
         "monorail": "Le train qui circule au-dessus de la route est un monorail. Sa voie se construit juste au-dessus d’une route : il peut franchir l’avenue et la ligne de fret jusqu’à l’aéroport.",
         "ropeway": "Un téléphérique grimpe vers la montagne. Placez deux stations et reliez-les : il transporte des passagers même sur les pentes raides.",

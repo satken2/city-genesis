@@ -33,16 +33,19 @@
       "step6": {
         "title": "Insiden dan kemalangan",
         "fire": "Bangunan yang mengeluarkan api dan asap sedang terbakar. Jika ada balai bomba berhampiran, kerosakan dapat dikurangkan.",
-        "crime": "Jenayah telah berlaku di bangunan yang mempunyai ikon ini. Contengan di dinding dan sampah yang bertaburan menandakan kawasan yang tidak selamat. Bina balai polis untuk menjaga keselamatan.",
         "sanitation": "Di tempat beg sampah bertimbun di tepi jalan dan ikon ini muncul, kebersihannya teruk dan kesihatan penduduk terjejas. Tambahkan loji pembakaran sisa dan loji rawatan kumbahan.",
+        "crime": "Jenayah telah berlaku di bangunan yang mempunyai ikon ini. Contengan di dinding dan sampah yang bertaburan menandakan kawasan yang tidak selamat. Bina balai polis untuk menjaga keselamatan.",
+        "cracks": "Nampak rekahan pada permukaan jalan ini? Rekahan menandakan jalan semakin usang.",
         "accident": "Kereta remuk di jalan bermakna kemalangan jalan raya telah berlaku. Kemalangan lebih mudah berlaku di jalan yang sesak dan di jalan yang had lajunya terlalu tinggi."
       },
       "step7": {
         "title": "Bangunan dan jalan dalam pembinaan",
-        "planned": "Bangunan separa lut sinar ialah rancangan yang belum dibina. Rancangan yang mempunyai ikon, seperti di sebelah kanan, sedang ditangguhkan: kerja pembinaan tidak bermula sehingga anda menetapkan tarikh mula.",
+        "planned": "Tarikh mula pembinaan sudah ditetapkan bagi bangunan separa lut sinar berwarna biru. Bagi bangunan merah seperti yang di sebelah kanan, kerja hanya bermula selepas anda menetapkan tarikh mula.",
         "constructing": "Apabila kerja bermula, tanah diratakan di dalam kawasan berpagar seperti di sebelah kiri, kemudian bangunan meninggi di dalam perancah seperti di sebelah kanan. Ikon di sebelah kanan menandakan kerja pembinaan lewat kerana kekurangan dana.",
         "demolishing": "Bangunan yang semakin rendah sedikit demi sedikit dari tingkat atas sedang dirobohkan.",
-        "road": "Jalan juga kelihatan seperti tapak pembinaan sehingga siap. Ikon ini menandakan kerja jalan lewat kerana kekurangan dana."
+        "road": "Jalan juga kelihatan seperti tapak pembinaan sehingga siap. Ikon ini menandakan kerja jalan lewat kerana kekurangan dana.",
+        "signs": "Papan biru dan hijau di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
+        "billboard": "Ini papan iklan. Letakkannya di mana-mana untuk memaparkan nama syarikat yang beroperasi berdekatan secara automatik."
       },
       "step8": {
         "title": "Masalah lokasi",
@@ -59,8 +62,6 @@
       },
       "step10": {
         "title": "Bahagian Timur",
-        "signs": "Papan biru dan hijau di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
-        "billboard": "Ini papan iklan. Letakkannya di mana-mana untuk memaparkan nama syarikat yang beroperasi berdekatan secara automatik.",
         "slum": "Pondok-pondok kecil yang berhimpit ini ialah kawasan setinggan. Ia merebak apabila semakin ramai orang tidak menemui tempat tinggal dan mengecil apabila kediaman sudah mencukupi.",
         "monorail": "Yang bergerak di atas jalan ialah monorel. Landasannya boleh dibina betul-betul di atas jalan, jadi monorel boleh merentasi jalan utama dan laluan kargo hingga ke lapangan terbang.",
         "ropeway": "Kereta kabel naik ke gunung. Letakkan dua stesen dan sambungkannya, lalu orang boleh dibawa walaupun di cerun curam.",

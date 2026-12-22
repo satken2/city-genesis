@@ -8,7 +8,13 @@ public sealed class TutorialRuntime : MonoBehaviour
 {
     [Serializable] public sealed class PathRule { public float[][] points; public float radius; public int variant; public string bind; }
     [Serializable] public sealed class BuildingRule { public float[] point; public float radius; public int variant; }
-    [Serializable] public sealed class CameraRule { public float[] target; public float distance; public float yaw; public float pitch; }
+    [Serializable] public sealed class CameraRule
+    {
+        public float[] target;
+        public float distance, yaw, pitch;
+        public bool lookUp;
+        public int accidentPath;
+    }
     [Serializable] public sealed class WorldRule { public string mode; public float[][] markers; public PathRule path; public BuildingRule building; public CameraRule camera; public bool night; }
     [Serializable] public sealed class Directive { public bool active; public string runId; public int revision; public WorldRule world; }
     public static TutorialRuntime Instance { get; private set; }
@@ -124,7 +130,7 @@ public sealed class TutorialRuntime : MonoBehaviour
     private void RequestCamera(CameraRule rule)
     {
         if (rule == null) return;
-        string key = string.Join(",", rule.target) + $"|{rule.distance}|{rule.yaw}|{rule.pitch}";
+        string key = string.Join(",", rule.target) + $"|{rule.distance}|{rule.yaw}|{rule.pitch}|{rule.lookUp}|{rule.accidentPath}";
         if (key == lastCameraKey) return;
         lastCameraKey = key;
         pendingCamera = rule;
@@ -136,7 +142,13 @@ public sealed class TutorialRuntime : MonoBehaviour
         if (pendingCamera == null || controller == null || !controller.IsSessionCameraReady) return;
         if (InteriorMode.IsActive) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
-        controller.FocusOn(GroundPoint(pendingCamera.target), pendingCamera.distance, pendingCamera.yaw, pendingCamera.pitch, CameraMoveSeconds);
+        var rule = pendingCamera;
+        var target = GroundPoint(rule.target);
+        // 事故車の生成前や事故解消後には、教材が指定した道路区間を見せる。
+        var accidents = TrafficAccidentEffectManager.Instance;
+        if (rule.accidentPath > 0 && accidents != null && accidents.TryGetVehicleCenter(rule.accidentPath, out var center))
+            target = center;
+        controller.FocusOn(target, rule.distance, rule.yaw, rule.lookUp ? -rule.pitch : rule.pitch, CameraMoveSeconds);
         pendingCamera = null;
     }
     private void LateUpdate()

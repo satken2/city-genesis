@@ -22,8 +22,12 @@ export type Action =
   | { type: "completeConstruction"; target: string }
   | { type: "scenarioAction"; scenario: string; action: string }
   | { type: "reload" };
-/** Camera destination on stage entry. target is [x, y, z] relative to the path base plane (the water surface over water); yaw is clockwise from north=0; pitch is the downward viewing angle in degrees. */
-export type CameraGuide = { target: number[]; distance: number; yaw: number; pitch: number };
+/** target は地表（水上では水面）からの相対高を含む [x, y, z]。yaw は北から時計回り、pitch は俯角（lookUp なら仰角）。 */
+export type CameraGuide = {
+  target: number[]; distance: number; yaw: number; pitch: number; lookUp?: boolean;
+  /** 定義では道路を参照し、Unity へは解決済みの道路 ID を渡す。事故車が未配置なら target を使う。 */
+  accidentPath?: { $ref: string } | number;
+};
 export type WorldGuide = {
   mode: "observe" | "blocked" | "path";
   markers?: number[][];
