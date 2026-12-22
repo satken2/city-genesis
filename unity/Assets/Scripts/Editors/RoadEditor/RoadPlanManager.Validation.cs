@@ -272,7 +272,8 @@ public partial class RoadPlanManager
             if (otherPathId == pathId) continue;
 
             PathSummary exPath = pathManager.GetPathData(otherPathId);
-            if (exPath == null || exPath.path_type == Constants.PATH_STATION_HOUSE) continue;
+            // Transit section paths only link stops and have no body (same rule as core).
+            if (exPath == null || exPath.path_type == Constants.PATH_STATION_HOUSE || exPath.path_type == Constants.PATH_TRANSPORT) continue;
 
             // Cache existing path segments because they do not change during editing.
             if (!existingElevSegCache.TryGetValue(otherPathId, out List<ElevationSegment> exSegments))
