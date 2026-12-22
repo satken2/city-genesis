@@ -6,7 +6,9 @@ Building fire (`ALERT_AGENT_ON_FIRE`) is shown as 3D flames, embers, black smoke
 
 There is no separate API. `FireEffectManager` receives alert-list results from `AlertManager`. Shared `ALERT_AGENT_VFX_BITS` separates fire bits from icons. Flames and smoke are part of the city scene, so the alert visibility and type toggles do not affect them.
 
-Effects sit at building bases independently of building GameObjects. Flames are sized from footprint and height. Smoke and embers pour out in large amounts even from a small fire, so they are emitted at a much larger scale than the flames, still proportional to the footprint. Textures are generated in code at startup without image assets.
+Fire effects are managed independently of building GameObjects. Their origins follow the [building mesh](F_building-meshes.md) currently on display. Detailed buildings use the same glass surfaces and pane layout as window lighting. Flames emerge from every window, whether lit or dark. Each building draws its window flames in a single batch and emits smoke and embers from the same positions. Buildings without windows and distant models use a fire source near the roof. The smoke plume scales with the building footprint.
+
+Vehicles involved in traffic accidents use the same flame and smoke materials. The source follows the front of the vehicle. Flames and smoke rise upward regardless of vehicle orientation. Underground roads and tunnels omit both effects so they cannot appear above ground. Textures are generated in code without image assets.
 
 ## One-shot demolition explosion
 

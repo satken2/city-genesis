@@ -63,6 +63,8 @@ public static class PauseableParticles
         }
         if (!found)
         {
+            // 表示時に初めて再生する火元は、破棄まで Register を通らないことがある。
+            PruneDestroyed();
             baseSpeed = system.main.simulationSpeed;
             entries.Add(new Entry { System = system, BaseSpeed = baseSpeed });
         }

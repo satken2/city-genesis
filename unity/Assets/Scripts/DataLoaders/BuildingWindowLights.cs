@@ -104,17 +104,17 @@ internal static class BuildingWindowLights
         return RoadLightBatch.ObstructionFlash(center + rotation * new Vector3(1.9f, 49.82f + lift, 0f));
     }
 
-    public static void Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
+    public static Mesh Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
     {
         Mesh mesh = result?.Mesh;
-        if (mesh == null || mesh.vertexCount == 0) return;
+        if (mesh == null || mesh.vertexCount == 0) return null;
         if (PreBuiltBuildingMeshBuilder.IsStandingTurbine(building.variant, building.status) && building.polygonArray is { Length: >= 3 })
         {
             Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(BuildingMeshUtils.GetFootprint(building));
             result.Scatter ??= new();
             result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
         }
-        if (building.status != Constants.STATUS_ACTIVE) return;
+        if (building.status != Constants.STATUS_ACTIVE) return null;
         int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
@@ -127,15 +127,16 @@ internal static class BuildingWindowLights
         bool surfaceLights = hasWindows || stadium || parkGround;
         float? roofHeight = BeaconRoofHeight(building);
         bool beacons = roofHeight >= CityInfoStore.ObstructionLightHeight;
-        if (!surfaceLights && !beacons) return;
+        if (!surfaceLights && !beacons) return null;
         mesh.GetVertices(vertices);
         if (beacons) AddRooftopBeacons(result, building, roofHeight.Value);
-        if (!surfaceLights) return;
+        if (!surfaceLights) return null;
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
         int slot = Slot(building.agent_id, building);
         // カフェと屋上ラウンジの大窓は一室分。ホテルの遠景だけが複数の客室を一枚のガラスで表す。
         bool splitStrips = pattern != Resort || (far && building.variant == OpenSpaceLayout.ResortHotel);
+        var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
@@ -155,9 +156,10 @@ internal static class BuildingWindowLights
             }
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
-                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips);
+                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips, fire: fire);
         }
         mesh.SetUVs(4, windows);
+        return fire?.Build();
     }
 
     /// <summary>
@@ -309,7 +311,7 @@ internal static class BuildingWindowLights
     }
 
     private static void SetFace(List<Vector3> points, List<Vector4> data, int a, int b, int c,
-        int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default)
+        int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default, WindowFireMesh fire = null)
     {
         Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
         Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
@@ -337,5 +339,7 @@ internal static class BuildingWindowLights
         data[a] = Window(u, p.y);
         data[b] = Window(v, q.y);
         data[c] = Window(w, r.y);
+        fire?.AddFace(p, q, r, normal, along, left, right, bottom, top, grid ? floorHeight : 0,
+            drawFrames ? (pattern == 2 ? 2f : 3.2f) : 0, side);
     }
 }

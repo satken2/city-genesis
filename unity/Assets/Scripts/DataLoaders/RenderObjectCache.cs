@@ -60,6 +60,7 @@ public sealed class RenderObjectCache
         if (identity == null || string.IsNullOrEmpty(identity.key)) { Object.Destroy(value); return; }
         if (entries.TryGetValue(identity.key, out var duplicate)) Remove(duplicate, duplicate.value != value);
         long bytes = 4096;
+        if (identity.windowFlames != null) bytes += EstimateMeshBytes(identity.windowFlames);
         value.GetComponentsInChildren(true, filterScratch);
         foreach (var filter in filterScratch)
             if (filter.sharedMesh != null && meshScratch.Add(filter.sharedMesh)) bytes += EstimateMeshBytes(filter.sharedMesh);
@@ -117,10 +118,13 @@ public sealed class RenderCacheIdentity : MonoBehaviour
     public string key;
     public long bytes;
     public Mesh mesh, colliderMesh;
+    // 炎の描画物は独立しているが、発生面はこのLODのガラスの形状と同じ寿命を持つ。
+    internal Mesh windowFlames;
     public Material[] materials;
     private void OnDestroy()
     {
         if (mesh != null) MeshBakeService.Release(mesh);
+        if (windowFlames != null) Destroy(windowFlames);
         if (colliderMesh != null && colliderMesh != mesh) MeshBakeService.Release(colliderMesh);
         if (materials != null)
             foreach (var material in materials) if (material != null) Destroy(material);

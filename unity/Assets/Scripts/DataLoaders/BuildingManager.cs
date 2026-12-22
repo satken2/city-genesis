@@ -1880,6 +1880,7 @@ public class BuildingManager : BaseApiDataManager
             revision.ToString(CultureInfo.InvariantCulture), ":", parcel != null ? GetParcelKeyPart(parcel).token : "-", ":",
             ((int)lod).ToString(CultureInfo.InvariantCulture), ":", surface, ":", reclaimed, ":", yardLead, ":", BuildingMeshBuilder.SiteKey(data, lod),
             BuildingWindowLights.BeaconRoofHeight(data) >= CityInfoStore.ObstructionLightHeight ? ":beacons" : "",
+            lod != DrawLod.Far && GraphicsConfig.DetailModels && FireEffectManager.IsBlazing(data.agent_id) ? ":fire" : "",
             lod != DrawLod.Far && !GraphicsConfig.DetailModels ? ":far" : "",
             data.agent_id == interiorBuildingId ? FormattableString.Invariant($":opening:{interiorRight:R}:{interiorOpening:R}:{interiorForward:R}:{interiorBack:R}") : "",
         });
@@ -2092,6 +2093,16 @@ public class BuildingManager : BaseApiDataManager
             return obj;
         }
         return null;
+    }
+
+    // 火災通知は建物の版と独立して届く。表示用の頂点は転送後に手放すため、表示済みの棟も
+    // 通常の生成キューで窓の位置を取り出す。予約済みの接写への切り替えはそのまま使える。
+    internal void RequestFireWindows(int id)
+    {
+        if (!GraphicsConfig.DetailModels || deferredDetailBuildings.ContainsKey(id)
+            || !buildingDataCache.TryGetValue(id, out var data)) return;
+        var lod = DrawLodInfo.GetDrawLod(GetBuildingObject(id), DrawLod.Far);
+        if (lod != DrawLod.Far) QueueDeferredDetail(id, data, IsBuildingInDynamicCell(data), lod);
     }
 
     // 入退室時は表示中の棟だけを切り替え、
@@ -2807,7 +2818,7 @@ public class BuildingManager : BaseApiDataManager
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
         renderIdentity.colliderMesh = colliderMesh;
-        BuildingWindowLights.Prepare(meshResult, buildingData, farShape);
+        renderIdentity.windowFlames = BuildingWindowLights.Prepare(meshResult, buildingData, farShape);
         DrawLodStats.AddGenerationMs(DrawLodStats.Category.Building, genWatch.Elapsed.TotalMilliseconds);
         DrawLodInfo lodInfo = DrawLodInfo.Ensure(buildingGO);
         lodInfo.drawLod = drawLod;
