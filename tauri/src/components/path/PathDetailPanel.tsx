@@ -345,7 +345,7 @@ export function PathDetailPanel({
     [pathData, apiBaseUrl, zoneSaving, canEdit],
   );
 
-  const appearances = usePathAppearances(pathData?.path_variant);
+  const appearances = usePathAppearances("path_detail", pathData?.path_variant);
 
   if (loading) {
     return <p className="agent-detail-muted">{t("common.loading")}</p>;

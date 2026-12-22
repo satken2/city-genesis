@@ -21,6 +21,7 @@ import { describeError } from "../../utils/errors";
  * and station platform sides. Combined double-track variants have neither (station platform positions are variant-defined
  * side/island). Choose station building ends, passage mode, and construction project tags only during new placement
  * (they are either immutable after construction or edited in path details). Set road membership afterward in path/road details.
+ * Equipment and appearance are per-variant defaults saved with the city, not part of the creation request (PathBuildDefaultsSection).
  * Streets that allow roadside parcels also take the parcel area for each side, used once when the street is completed.
  * Existing path editing loads the saved areas so they can still be changed before construction.
  * Once the shape is finalized, Unity outlines the parcels the street would receive if completed now (usePathLotPreview).
@@ -63,6 +64,7 @@ import { StationExitsSelect } from "./StationExitsSelect";
 import { PathAttachedVariantSelect } from "./PathAttachedVariantSelect";
 import { PathBuildSections } from "./PathBuildSections";
 import { PathBuildMethodSection } from "./PathBuildMethodSection";
+import { PathBuildDefaultsSection } from "./PathBuildDefaultsSection";
 import { PathTagSection } from "./PathTagSection";
 import { DEFAULT_LOT_AREA, PathLotSection, type LotAreas } from "./PathLotSection";
 import { TAGS_CHANGED_EVENT } from "../../utils/constructionTags";
@@ -534,6 +536,15 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
           apiBaseUrl={apiBaseUrl ?? ""}
           value={projectTag}
           onChange={setProjectTag}
+          disabled={isConfirming}
+        />
+      )}
+
+      {isNewBuild && pathConstruction.selectedVariant !== null && (
+        <PathBuildDefaultsSection
+          key={pathConstruction.selectedVariant}
+          apiBaseUrl={apiBaseUrl ?? ""}
+          variant={pathConstruction.selectedVariant}
           disabled={isConfirming}
         />
       )}
