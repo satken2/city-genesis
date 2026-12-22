@@ -3,7 +3,7 @@
     "startButton": "Rozpocznij",
     "controls": {
       "title": "Podstawy obsługi",
-      "description": "Poznasz cele burmistrza i zasady planowania przed uruchomieniem upływu czasu. Po opanowaniu kamery przedłużysz drogę, utworzysz nową dzielnicę mieszkaniową, zapewnisz mieszkania, prąd i wodę oraz przyłączysz podmiejskie osiedle.",
+      "description": "Poznasz cele burmistrza i zasady planowania przed uruchomieniem upływu czasu. Po opanowaniu kamery rozejrzysz się po mieście i dowiesz się, o czym świadczą wygląd budynków i ikony nad nimi. Potem przedłużysz drogę, utworzysz nową dzielnicę mieszkaniową, zapewnisz mieszkania, prąd i wodę oraz przyłączysz podmiejskie osiedle.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
         "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest tworzenie warunków, które sprzyjają życiu mieszkańców i działalności firm. Naciśnij „Dalej”, aby kontynuować.",
@@ -20,120 +20,169 @@
         "description": "„Tryb lotu” włączasz skrótem Shift+F. W/A/S/D przesuwają kamerę w kierunku patrzenia, myszą się rozglądasz, a R/F służą do wznoszenia się i opadania. Esc kończy ten tryb. „Tryb filmowy” uruchamiasz przyciskiem w lewym górnym rogu ekranu. Kamera krąży wokół miasta, a myszą możesz się rozglądać. Shift przełącza między krążeniem a przemieszczaniem się, Spacja wstrzymuje, a Backspace odtwarza wstecz. W obu trybach panele na ekranie są ukryte. Gdy wypróbujesz sterowanie, wróć klawiszem Esc do zwykłego widoku i naciśnij „$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Zobacz granicę miasta",
-        "description": "Kamera znajduje się na wschodnim skraju miasta. Budować można w obrębie prostokąta, w którym widać szczegóły terenu. Kamera również porusza się tylko w tych granicach. Naciśnij „$t(tutorial.nextButton)”, aby rozpocząć budowę osiedla."
+        "title": "Rozejrzyj się po mieście",
+        "hall": "Zanim zaczniesz budować drogi, obejrzyjmy miasto od lewej do prawej. Najpierw ratusz: to twoje miejsce pracy jako burmistrza i od niego zaczyna się każde miasto.",
+        "homes": "Mały dom po lewej to dom jednorodzinny, a duży budynek po prawej to kompleks mieszkaniowy. Tam, gdzie są działki, mieszkańcy i firmy sami stawiają domy, sklepy i biura."
       },
       "step5": {
+        "title": "Nabrzeże i atrakcja turystyczna",
+        "port": "Niektóre budynki można stawiać tylko nad wodą. Jednym z nich jest ten terminal kontenerowy: stoi na działce od strony morza i za pomocą statków wymienia towary ze światem zewnętrznym.",
+        "island": "Zasypując morze, możesz stworzyć nawet sztuczną wyspę, taką jak ta. Gdy połączysz ją mostem, da się na niej budować tak samo jak na lądzie.",
+        "landfill": "Wysypisko śmieci to miejsce, w którym gromadzi się odpady. Jego budowa jest tania, ale zajmuje dużo ziemi i zanieczyszcza okoliczne powietrze, więc najlepiej umieścić je z dala od domów.",
+        "offshore": "Niektóre obiekty buduje się na morzu. Ta morska farma wiatrowa wytwarza prąd, nie zajmując miejsca na lądzie, i przesyła go na brzeg liniami energetycznymi.",
+        "landmark": "Atrakcje turystyczne przyciągają gości spoza miasta. Nie da się ich zbudować samodzielnie, więc gdy na jakąś trafisz, zadbaj o hotele i transport, aby ożywić miasto."
+      },
+      "step6": {
+        "title": "Budynki w złym stanie",
+        "aged": "To taki sam kompleks mieszkaniowy jak poprzedni, ale ma brudne ściany. Brudne ściany oznaczają, że budynek się starzeje i niszczeje.",
+        "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
+        "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną i nie zniknie, dopóki burmistrz jej nie usunie."
+      },
+      "step7": {
+        "title": "Zdarzenia i wypadki",
+        "fire": "Płomienie i dym oznaczają, że w budynku wybuchł pożar. Remiza strażacka w pobliżu ogranicza straty.",
+        "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
+        "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami i widać tę ikonę, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Zbuduj więcej spalarni odpadów i oczyszczalni ścieków.",
+        "accident": "Rozbity samochód na drodze oznacza, że doszło do wypadku. Wypadki zdarzają się częściej na zatłoczonych drogach i tam, gdzie dozwolona prędkość jest zbyt wysoka."
+      },
+      "step8": {
+        "title": "Budynki i drogi w budowie",
+        "planned": "Półprzezroczysty budynek to plan, który dopiero ma powstać. Plan z ikoną, jak ten po prawej, jest wstrzymany: prace nie ruszą, dopóki nie wyznaczysz daty rozpoczęcia budowy.",
+        "constructing": "Gdy prace ruszą, teren za ogrodzeniem jest najpierw wyrównywany, jak po lewej, a potem w rusztowaniach wznosi się budynek, jak po prawej. Ikona po prawej oznacza, że prace opóźniają się z powodu braku środków.",
+        "demolishing": "Budynek, który piętro po piętrze staje się coraz niższy, jest w trakcie rozbiórki.",
+        "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków."
+      },
+      "step9": {
+        "title": "Problemy z lokalizacją",
+        "nonconforming": "Ta ikona oznacza budynek, który nie spełnia przepisów budowlanych swojej działki. Nie jest naprawiany, więc gdy się zużyje, zostanie rozebrany.",
+        "far": "Ta ikona oznacza budynek położony daleko od drogi. Ludziom i towarom trudno do niego dotrzeć, więc doprowadź drogę bliżej.",
+        "resource": "Ta ikona oznacza zasób naturalny, który wkrótce się wyczerpie. Gdy go zabraknie, obiekty, które prowadzą tam wydobycie lub pobierają wodę, nie będą mogły działać."
+      },
+      "step10": {
+        "title": "Ostrzeżenia z obiektów",
+        "capacity": "Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
+        "disconnected": "Ta ikona oznacza obiekt, do którego nie podłączono linii energetycznej lub magistrali wodociągowej. Także ta podstacja nie rozprowadzi prądu, dopóki nie podłączysz do niej linii energetycznej.",
+        "stopped": "Ta ikona oznacza, że obiekt dostarczający prąd, wodę lub inne media zatrzymał się albo zawalił. Dopóki ta przepompownia wody nie działa, do okolicznych budynków nie dociera woda.",
+        "understaffed": "Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
+      },
+      "step11": {
+        "title": "Skraj miasta",
+        "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
+        "stations": "Na tych torach są dwie stacje. Stacją może być nawet sam peron, jak po lewej, ale budynek stacji, jak po prawej, pozwala połączyć kilka peronów w jedną stację.",
+        "border": "Prostokąt, w którym widać szczegóły terenu, to obszar, na którym możesz budować miasto. Droga i tory biegną dalej poza jego granicę, a w oddali widać przejście graniczne i kolejną stację.",
+        "farewell": "To już koniec zwiedzania miasta. Znaczenie ikon możesz w każdej chwili sprawdzić na karcie „Alerty” w panelu widoku. Gdy naciśniesz „$t(tutorial.nextButton)”, budynki pokazane podczas zwiedzania zostaną usunięte i zaczniesz budować miasto."
+      },
+      "step12": {
         "title": "Niech miasto rozrasta się samo",
         "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
         "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
         "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz samodzielnie poprowadź drogę. Naciśnij „Dalej”."
       },
-      "step6": {
+      "step13": {
         "title": "Przedłuż drogę",
-        "description": "Oczywiście jako burmistrz możesz też budować drogi ręcznie. Przedłuż w kierunku zachodnim ulicę biegnącą przez miasteczko ze wschodu na zachód, aby wytyczyć drogę do osiedla. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
+        "description": "Oczywiście jako burmistrz możesz też budować drogi ręcznie. Poprowadź drogę od głównej ulicy w swoją stronę, aby utworzyć nowe osiedle mieszkaniowe. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
         "confirm": "Teren wzdłuż drogi zostanie podzielony na działki, gdy droga będzie ukończona. Wielkość pojedynczej działki możesz wybrać osobno dla lewej i prawej strony drogi w opcji „Działki przydrożne tworzone po ukończeniu” w panelu budowy. Decyduj zależnie od tego, jakie budynki chcesz przyciągnąć: na osiedle mieszkaniowe mniejsze działki, na fabryki lub pola uprawne – większe. Tym razem powstanie tu osiedle mieszkaniowe, więc zostaw ustawienie bez zmian. Naciśnij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem naciśnij przycisk „Dalej”."
       },
-      "step7": {
+      "step14": {
         "title": "Ukończ drogę",
         "description": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co miesiąc ponosisz koszty budowy.",
         "description_week": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co tydzień ponosisz koszty budowy."
       },
-      "step8": {
+      "step15": {
         "title": "Powstały działki",
         "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki można stawiać tylko na działkach, a dzięki temu, że działka przylega do drogi, mogą do niej docierać ludzie i towary. Jeśli chcesz dodać działki wzdłuż istniejącej drogi, utworzysz je przyciskiem „Działki” w panelu ikon."
       },
-      "step9": {
+      "step16": {
         "title": "Utwórz dzielnicę",
         "description": "Zanim zaczniesz budować, zdecyduj, czym ma się stać ta ulica. Bez planu tuż obok domów może wyrosnąć fabryka. Zasady dla poszczególnych miejsc ustala się w ramach „dzielnic”. Dzielnice przypisuje się do dróg, a działka należy do dzielnicy drogi, przy której leży. Naciśnij „Dzielnice” w panelu ikon, aby otworzyć okno edycji dzielnic – zobaczysz, że obecnie całe miasteczko stanowi jedną dzielnicę.",
         "create": "Jako sposób malowania wybierz opcję „Strona ulicy”. Przełącz narzędzie na „Utwórz nową dzielnicę”, a następnie, przytrzymując Ctrl, przeciągnij po przedłużonej drodze. Obie strony zamalowanej drogi wraz z przylegającymi do niej działkami staną się nową dzielnicą."
       },
-      "step10": {
+      "step17": {
         "title": "Dzielnica została wydzielona",
         "description": "Nowa ulica stanowi teraz dzielnicę odrębną od centrum miasteczka. Dla każdej dzielnicy możesz sprawdzać łącznie liczbę ludności i ceny, a także decydować, jakie budynki mogą tam powstawać, dzięki czemu każde miejsce rozwija się w odpowiedni dla siebie sposób. Gdy wszystko sprawdzisz, zamknij okno edycji dzielnic."
       },
-      "step11": {
+      "step18": {
         "title": "Otwórz szczegóły dzielnicy",
         "description": "Teraz przeznaczmy nową dzielnicę pod zabudowę mieszkaniową. Włącz wyświetlanie dzielnic ikoną w lewym dolnym rogu ekranu, kliknij etykietę utworzonej przed chwilą dzielnicy i otwórz jej szczegóły."
       },
-      "step12": {
+      "step19": {
         "title": "Przeznacz ją pod zabudowę mieszkaniową",
         "description": "W przepisach budowlanych na dole panelu wybierasz, jakie budynki wolno stawiać na działkach tej dzielnicy. Ma tu powstać spokojne osiedle mieszkaniowe, więc kliknij wszystkie budynki poza pozycjami „Kompleks mieszkaniowy” i „Dom jednorodzinny”, aby je wyłączyć."
       },
-      "step13": {
+      "step20": {
         "title": "Sprawdź działkę",
         "description": "Przepisy ustalone dla dzielnicy obowiązują na wszystkich jej działkach. Włącz wyświetlanie działek ikoną w lewym dolnym rogu ekranu, kliknij działkę z czerwonym znacznikiem i otwórz jej szczegóły."
       },
-      "step14": {
+      "step21": {
         "title": "Przepisy obowiązują",
         "description": "Na dole panelu działki widać, że obowiązują ustalone dla dzielnicy przepisy, które dopuszczają wyłącznie „Kompleks mieszkaniowy” i „Dom jednorodzinny”. Od teraz na działkach przy tej ulicy mogą powstawać tylko budynki mieszkalne. Nie musisz ustawiać działek po kolei – wystarczy ustalić kierunek dla dzielnicy, a cała ulica będzie się do niego stosować."
       },
-      "step15": {
+      "step22": {
         "title": "Zbuduj mieszkania",
         "description": "Zbudujmy mieszkania komunalne. Zwykle, gdy są chętni do zamieszkania, budynki mieszkalne stawia automatycznie sektor prywatny, ale jeśli miasto zbuduje mieszkania komunalne, szybko uzupełni ich niedobór. Naciśnij „Budowa” w panelu ikon.",
         "select": "W kategorii „Mieszkalne” wybierz „Kompleks mieszkaniowy”, kliknij dowolną działkę w nowej dzielnicy, aby wskazać miejsce budowy, i naciśnij „Zatwierdź”."
       },
-      "step16": {
+      "step23": {
         "title": "Ukończ budowę mieszkań",
         "description": "Podobnie jak w przypadku dróg, w samym zaplanowanym budynku nie da się jeszcze zamieszkać. Budowa budynku wielorodzinnego trwa ponad pół roku. Przesuwaj czas przyciskiem „Start” i poczekaj na ukończenie."
       },
-      "step17": {
+      "step24": {
         "title": "Sprawdź, czy dociera prąd",
         "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z czerwonym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
         "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku.",
         "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają."
       },
-      "step18": {
+      "step25": {
         "title": "Zbuduj elektrownię słoneczną",
         "description": "Aby dostarczać prąd, najpierw potrzebujesz elektrowni, która go wytworzy. Zbuduj obiekt „Elektrownia słoneczna” na działce z czerwonym znacznikiem. Normalnie budowa trwa pewien czas, ale ponieważ to samouczek, czas budowy zostanie pominięty."
       },
-      "step19": {
+      "step26": {
         "title": "Zbuduj podstację",
         "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
       },
-      "step20": {
+      "step27": {
         "title": "Połącz linią energetyczną",
         "description": "Nawet jeśli elektrownia i podstacja są od siebie oddalone, połączy je trasa przesyłu prądu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia energetyczna” i poprowadź linię od przyłącza elektrowni słonecznej do przyłącza podstacji. Jeśli połączysz przyłącza w linii prostej, wystarczy jeden odcinek."
       },
-      "step21": {
+      "step28": {
         "title": "Sprawdź dostawy prądu",
         "description": "Uruchom upływ czasu. Zanim prąd z elektrowni słonecznej dotrze linią do stacji transformatorowej, może minąć kilka miesięcy."
       },
-      "step22": {
+      "step29": {
         "title": "Sprawdź ponownie, czy jest światło",
         "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
       },
-      "step23": {
+      "step30": {
         "title": "Znajdź źródło wody",
-        "description": "Teraz pora na wodociąg. Woda w wodociągu to woda podziemna, którą się wypompowuje i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pompować. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
+        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródła wody przy brzegu i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
         "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z czerwonym znacznikiem, aby otworzyć jego szczegóły."
       },
-      "step24": {
-        "title": "Zbuduj pompę wód podziemnych",
-        "description": "Pompa wód podziemnych wydobywa wodę spod ziemi, dlatego trzeba ją zbudować tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Pompa wód podziemnych” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
+      "step31": {
+        "title": "Zbuduj ujęcie wody",
+        "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
       },
-      "step25": {
+      "step32": {
         "title": "Zbuduj przepompownię wody",
-        "description": "Wypompowanej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
+        "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem obok podstacji."
       },
-      "step26": {
+      "step33": {
         "title": "Połącz rurociągiem",
-        "description": "Potrzebny jest rurociąg, który doprowadzi wodę z pompy wód podziemnych do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza pompy wód podziemnych do przyłącza przepompowni. Aby nie kolidował z drogami i linią energetyczną, poprowadź go szerokim łukiem po wschodniej stronie."
+        "description": "Potrzebny jest rurociąg, który doprowadzi wodę z ujęcia wody do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza ujęcia wody do przyłącza przepompowni. Połącz przyłącza w linii prostej, aby rurociąg nie przecinał głównej ulicy."
       },
-      "step27": {
+      "step34": {
         "title": "Sprawdź dostawy wody",
-        "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do pompy wód podziemnych zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
+        "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
-      "step28": {
+      "step35": {
         "title": "Podłącz drogę do przedmieścia",
-        "description": "Woda dotarła do przepompowni, więc podstawowe media są gotowe. Na koniec przyłączmy do miasta pobliskie „Suburban Residential Area”. Zanim przyłączysz nieprzyłączone przedmieście, musisz podłączyć drogę do wjazdu na jego obrzeżu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon i przedłuż drogę z zachodniego końca wcześniej dobudowanej ulicy do wjazdu na zachodnie przedmieście. Ponieważ to samouczek, zatwierdzenie drogi i naciśnięcie „Dalej” pominie czas budowy."
+        "description": "Woda dotarła do przepompowni, więc podstawowe media są gotowe. Na koniec przyłączmy do miasta pobliskie „Suburban Residential Area”. Zanim przyłączysz nieprzyłączone przedmieście, musisz podłączyć drogę do wjazdu na jego obrzeżu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon i przedłuż drogę od końca wcześniej dobudowanej ulicy do wjazdu na leżące za nią przedmieście. Ponieważ to samouczek, zatwierdzenie drogi i naciśnięcie „Dalej” pominie czas budowy."
       },
-      "step29": {
+      "step36": {
         "title": "Przyłącz podmiejskie osiedle",
-        "description": "Droga jest już gotowa, więc możesz przyłączyć zachodnie przedmieście. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
+        "description": "Droga jest już gotowa, więc możesz przyłączyć przedmieście na końcu ulicy. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
         "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
-      "step30": {
+      "step37": {
         "title": "Podstawy budowy miasta opanowane",
         "description": "Podmiejskie osiedle zostało przyłączone do miasta. Na północy znajduje się kolejne przedmieście o innym profilu mieszkańców — podczas dalszej gry spróbuj doprowadzić do niego drogę i również je przyłączyć. Budowa dróg, przygotowanie działek, ustalenie zasad dzielnicy, budowa mieszkań, doprowadzenie prądu i wody oraz przyłączanie przedmieść to podstawowy rytm rozwoju miasta. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }

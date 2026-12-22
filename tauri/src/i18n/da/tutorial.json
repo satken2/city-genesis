@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grundlæggende styring",
-      "description": "Lær dine mål som borgmester, og hvordan du planlægger, før du lader tiden gå. Når du har prøvet kameraet, forlænger du en vej for at skabe et nyt boligområde, sørger for boliger, el og vand og indlemmer et forstadsboligområde.",
+      "description": "Lær dine mål som borgmester, og hvordan du planlægger, før du lader tiden gå. Når du har prøvet kameraet, ser du dig omkring i byen og lærer, hvordan du kan se bygningernes tilstand, og hvad ikonerne betyder. Derefter forlænger du en vej for at skabe et nyt boligområde, sørger for boliger, el og vand og indlemmer et forstadsboligområde.",
       "step1": {
         "title": "Byg en by som borgmester",
         "role": "I City Genesis får du en by til at vokse som dens borgmester. Du planlægger veje og anlæg, bestemmer, hvordan jorden bruges, og fastsætter skatter og budgetter til offentlig service. Din opgave er at skabe gode rammer for indbyggernes liv og virksomhedernes aktiviteter. Tryk på »Næste« for at læse videre.",
@@ -20,120 +20,169 @@
         "description": "»Flyvetilstand« starter du med Shift+F. Med W/A/S/D bevæger du dig i synsretningen, med musen ser du dig omkring, og med R/F stiger og daler du. Afslut med Esc. »Filmtilstand« starter du med knappen øverst til venstre på skærmen. Kameraet kredser rundt om byen, og du kan se dig omkring med musen. Shift skifter mellem kredsning og bevægelse, Space sætter på pause, og Backspace afspiller baglæns. I begge tilstande er panelerne på skærmen skjult. Når du har prøvet dem, så vend tilbage til den normale visning med Esc, og tryk på »$t(tutorial.nextButton)«."
       },
       "step4": {
-        "title": "Se byens grænse",
-        "description": "Kameraet er ved byens østlige grænse. Du kan bygge inden for rektanglet, hvor terrænet er tegnet i detaljer. Kameraet bliver også inden for grænsen. Tryk på »$t(tutorial.nextButton)« for at begynde på et nyt boligkvarter."
+        "title": "Se dig omkring i byen",
+        "hall": "Før du begynder at anlægge veje, ser vi os omkring i byen fra venstre mod højre. Først kommer rådhuset. Her arbejder du som borgmester, og alle byer begynder med, at rådhuset placeres.",
+        "homes": "Det lille hus til venstre er et enfamiliehus, og den store bygning til højre er en etageboligblok. Boliger, butikker og kontorer opfører indbyggere og virksomheder selv, så længe der er parceller."
       },
       "step5": {
+        "title": "Havnefronten og en turistattraktion",
+        "port": "Nogle bygninger kan kun opføres ved vandet. Denne containerhavn er en af dem: Den ligger på en parcel ud til havet og udveksler varer med omverdenen med skib.",
+        "island": "Ved at fylde havet op kan du endda lave en kunstig ø som denne. Når en bro forbinder den med land, kan du opføre bygninger på den ligesom på fastlandet.",
+        "landfill": "En losseplads er et sted, hvor affald hobes op. Den er billig at bygge, men kræver meget jord og forurener luften omkring sig, så den hører til langt fra boliger.",
+        "offshore": "Nogle anlæg står ude i havet. Denne havvindmøllepark producerer strøm uden at optage plads på land og sender den i land gennem elledninger.",
+        "landmark": "Turistattraktioner trækker gæster til uden for byen. Du kan ikke selv bygge dem, så når du finder en, bør du sørge for hoteller og transport, der kan skabe liv i byen."
+      },
+      "step6": {
+        "title": "Slidte bygninger",
+        "aged": "Det er den samme slags bygning som etageboligblokken før, men væggene er snavsede. Snavsede vægge betyder, at en bygning er blevet gammel og slidt.",
+        "closed": "En bygning med nedrullede skodder og ukrudt på grunden har indstillet driften.",
+        "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon og bliver liggende, indtil du som borgmester får den ryddet væk."
+      },
+      "step7": {
+        "title": "Hændelser og ulykker",
+        "fire": "Flammer og røg betyder, at der er brand i bygningen. En brandstation i nærheden begrænser skaderne.",
+        "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
+        "sanitation": "Hvor affaldssække hober sig op langs vejen, og dette ikon vises, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Byg flere affaldsanlæg og rensningsanlæg.",
+        "accident": "Holder der en ødelagt bil på vejen, er der sket en trafikulykke. Ulykker sker oftere på stærkt trafikerede veje og på veje, hvor fartgrænsen er for høj."
+      },
+      "step8": {
+        "title": "Bygninger og veje under opførelse",
+        "planned": "En halvgennemsigtig bygning er planlagt, men endnu ikke bygget. Har den et ikon som den til højre, afventer den byggestart: Arbejdet går først i gang, når du fastsætter en startdato.",
+        "constructing": "Når byggeriet går i gang, jævnes jorden bag et hegn, som til venstre. Siden rejser bygningen sig inden for stilladser, som til højre. Ikonet til højre betyder, at byggeriet er forsinket, fordi der mangler penge.",
+        "demolishing": "En bygning, der bliver lavere etage for etage oppefra, er ved at blive revet ned.",
+        "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge."
+      },
+      "step9": {
+        "title": "Problemer med placeringen",
+        "nonconforming": "Dette ikon viser en bygning, der ikke overholder byggebestemmelserne for sin parcel. Den bliver ikke repareret og rives derfor ned, når den er blevet for slidt.",
+        "far": "Dette ikon viser en bygning, der ligger langt fra nærmeste vej. Folk og varer har svært ved at komme til og fra, så forlæng en vej tættere på bygningen.",
+        "resource": "Dette ikon viser en naturressource, der snart er brugt op. Når den er væk, kan de anlæg, der udvinder den eller henter vand der, ikke længere fungere."
+      },
+      "step10": {
+        "title": "Advarsler fra anlæg",
+        "capacity": "Dette ikon viser et anlæg, der kører tæt på sin kapacitetsgrænse. Det kan næsten ikke dække mere efterspørgsel, så overvej at bygge et til.",
+        "disconnected": "Dette ikon viser et anlæg, der ikke er forbundet med en elledning eller vandledning. Denne transformerstation kan for eksempel ikke fordele el, før du tilslutter en elledning.",
+        "stopped": "Dette ikon betyder, at et anlæg til el, vand eller lignende er gået i stå eller styrtet sammen. Så længe dette vandværk står stille, når der ikke vand frem til de omkringliggende bygninger.",
+        "understaffed": "Dette ikon viser et offentligt anlæg, der ikke kan udføre sin opgave. Dette hospital har ikke nok arbejdskraft. Klik på et anlæg for at se, hvad det mangler."
+      },
+      "step11": {
+        "title": "Byens udkant",
+        "slum": "Små skure, der ligger tæt sammen, er et slumkvarter. Det breder sig, når flere ikke kan finde en bolig, og skrumper, når der er boliger nok.",
+        "stations": "Langs sporet ligger der to stationer. En perron alene kan fungere som station, som til venstre, men med en stationsbygning, som til højre, kan du samle flere perroner i én station.",
+        "border": "Rektanglet, hvor terrænet er tegnet i detaljer, er det land, du kan bygge på. Vejen og sporet fortsætter over grænsen og ud af byen, og på den anden side kan du se en grænseovergang og endnu en station.",
+        "farewell": "Her slutter rundturen. Du kan altid se, hvad ikonerne betyder, under fanen »Advarsler« i visningspanelet. Når du trykker på »$t(tutorial.nextButton)«, fjernes bygningerne fra rundturen, og du kan begynde at bygge din by."
+      },
+      "step12": {
         "title": "Lad byen vokse af sig selv",
         "run": "Lad først tiden gå. Tryk på »Start« i cockpittet én gang.",
         "proposal": "Når der bliver få ledige parceller, foreslår byen ved slutningen af en runde at udbygge vejnettet. På kortet er stregerne nye veje, og firkanterne er de parceller, der laves, når vejene er færdige. Tjek de anslåede omkostninger, og tryk derefter på »OK« for at godkende forslaget.",
         "explain": "Godkendte veje får status »Byggeri planlagt«. Når de er færdige, opstår der parceller langs dem, og indbyggere og virksomheder begynder at opføre bygninger. Du behøver ikke vente på et forslag: Du kan også male et område med »Automatisk byudvikling« i ikonpanelet for at udvide byen. Nu skal du selv anlægge en vej. Tryk på »Næste«."
       },
-      "step6": {
+      "step13": {
         "title": "Forlæng vejen",
-        "description": "Som borgmester kan du selvfølgelig også anlægge veje selv i hånden. Prøv at forlænge byens øst-vest-gående gade mod vest for at anlægge en vej ind til boligområdet. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet.",
+        "description": "Som borgmester kan du selvfølgelig også anlægge veje selv i hånden. Træk en vej fra hovedgaden ud mod dig for at skabe et nyt boligområde. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet.",
         "confirm": "Jorden langs en vej bliver delt op i parceller, når vejen er færdig. Under »Parceller langs vejen ved færdiggørelse« i byggepanelet kan du vælge parcellernes størrelse for hver side af vejen. Vælg ud fra, hvilke bygninger du gerne vil have: Små parceller passer til boliger, store til fabrikker og landbrug. Denne vej skal føre til et boligområde, så lad indstillingen være. Tryk på »Bekræft« i byggepanelet for at gemme vejen, og tryk derefter på »Næste«."
       },
-      "step7": {
+      "step14": {
         "title": "Gør vejen færdig",
         "description": "Vejen står stadig som »Byggeri planlagt«. En planlagt vej kan ikke bruges endnu – folk og biler kan først køre på den, når arbejdet er færdigt. Tryk på »Start« i cockpittet 2–3 gange for at lade tiden gå, og vent på, at den bliver færdig. Byggeriet koster penge hver måned, så længe det står på.",
         "description_week": "Vejen står stadig som »Byggeri planlagt«. En planlagt vej kan ikke bruges endnu – folk og biler kan først køre på den, når arbejdet er færdigt. Tryk på »Start« i cockpittet 2–3 gange for at lade tiden gå, og vent på, at den bliver færdig. Byggeriet koster penge hver uge, så længe det står på."
       },
-      "step8": {
+      "step15": {
         "title": "Parcellerne er klar",
         "description": "Vejen er færdig, og der er opstået parceller langs den. Bygninger kan kun opføres på parceller, og når en parcel ligger ud til en vej, kan folk og varer komme til og fra. Vil du tilføje parceller langs en eksisterende vej, kan du gøre det med »Parceller« i ikonpanelet."
       },
-      "step9": {
+      "step16": {
         "title": "Opret en bydel",
         "description": "Før der bygges, skal du beslutte, hvad denne gade skal udvikle sig til. Uden en plan kan der dukke en fabrik op lige ved siden af boligerne. Den slags retningslinjer fastlægges pr. bydel. Bydele tildeles vej for vej, og en parcel hører til den bydel, som vejen ud for den tilhører. Tryk på »Bydele« i ikonpanelet for at åbne vinduet »Rediger bydele«: Lige nu er hele byen én bydel.",
         "create": "Brug valgmetoden »Vejside«. Skift værktøjet til »Opret ny bydel«, hold Ctrl nede, og træk hen ad den vej, du har forlænget. Begge sider af den vej, du maler, og parcellerne ud til den bliver til en ny bydel."
       },
-      "step10": {
+      "step17": {
         "title": "Bydelen er oprettet",
         "description": "Den nye gade er nu skilt ud fra bymidten som sin egen bydel. Du kan følge befolkning og priser pr. bydel og bestemme, hvilke bygninger der må opføres, så hvert område kan udvikle sig på den måde, der passer til det. Luk vinduet »Rediger bydele«, når du har set det."
       },
-      "step11": {
+      "step18": {
         "title": "Åbn bydelens detaljer",
         "description": "Nu skal den nye bydel gøres til et boligområde. Vis bydelene med ikonet nederst til venstre på skærmen, og klik på navnet på den bydel, du lige har oprettet, for at åbne dens detaljer."
       },
-      "step12": {
+      "step19": {
         "title": "Gør den til et boligområde",
         "description": "Med byggebestemmelserne nederst i panelet vælger du, hvilke bygninger der må opføres på bydelens parceller. Her skal være et roligt sted at bo, så klik på alle bygninger undtagen »Etageboliger« og »Enfamiliehuse« for at slå dem fra."
       },
-      "step13": {
+      "step20": {
         "title": "Tjek en parcel",
         "description": "Bydelens bestemmelser gælder for alle dens parceller. Vis parcellerne med ikonet nederst til venstre på skærmen, og klik på parcellen med den røde markør for at åbne dens detaljer."
       },
-      "step14": {
+      "step21": {
         "title": "Bestemmelserne er overført",
         "description": "Nederst i parcelpanelet kan du se bydelens bestemmelse, som kun tillader »Etageboliger« og »Enfamiliehuse«. Nu kan der kun bygges boliger på denne gade. I stedet for at indstille parcellerne én ad gangen kan du give bydelen en retning, så hele gaden følger den."
       },
-      "step15": {
+      "step22": {
         "title": "Byg boliger",
         "description": "Lad os bygge almene boliger. Normalt bygger private boliger af sig selv, når folk gerne vil bo her, men almene boliger opført af kommunen kan hurtigt afhjælpe mangel på boliger. Tryk på »Byggeri« i ikonpanelet.",
         "select": "Vælg »Etageboligblok« i kategorien »Bolig«, klik på en vilkårlig parcel i den nye bydel som byggegrund, og tryk på »Bekræft«."
       },
-      "step16": {
+      "step23": {
         "title": "Gør boligerne færdige",
         "description": "Ligesom veje kan bygninger ikke bebos, bare fordi de er planlagt. En etageboligblok tager mere end et halvt år at bygge. Tryk på »Start« for at lade tiden gå, og vent på, at den bliver færdig."
       },
-      "step17": {
+      "step24": {
         "title": "Tjek, om der er el",
         "description": "Lad os se på en husstand for at finde ud af, om byens borgere har strøm.\nKlik på boligblokken med den røde markør. Besøg hjemmetælg husstanden under »Lejere« på fanen »Bygning«.",
         "visit": "Med knappen »Besøg hjemmet« øverst i panelet kan du se husstandens bolig indefra. Lad os tage et kig.",
         "night": "Om natten er strømmangel let at se. Lyset tændes ikke i bygninger uden beboere eller uden strøm."
       },
-      "step18": {
+      "step25": {
         "title": "Byg en solcellepark",
         "description": "For at levere el skal du først have et kraftværk, der producerer den. Byg en »Solcellepark« på parcellen med den røde markør. Normalt tager det tid at bygge, men da det er en tutorial, springes byggetiden over."
       },
-      "step19": {
+      "step26": {
         "title": "Byg en transformerstation",
         "description": "Højspændingsstrømmen fra et kraftværk kan ikke bruges direkte i husstandene. En transformerstation omdanner den til strøm, som boligerne kan bruge, og fordeler den til de omkringliggende bygninger, der er forbundet med vej. Byg en »Transformerstation« på parcellen med den røde markør ved etageboligblokken."
       },
-      "step20": {
+      "step27": {
         "title": "Forbind med en elledning",
         "description": "Selv om kraftværket og transformerstationen ligger langt fra hinanden, kan de forbindes, hvis strømmen har en vej at løbe ad. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra solcelleparkens tilslutningspunkt til transformerstationens tilslutningspunkt. Forbinder du punkterne i en lige linje, klares det med én ledning."
       },
-      "step21": {
+      "step28": {
         "title": "Bekræft elforsyningen",
         "description": "Lad tiden gå. Der kan gå et par måneder, før strømmen fra solcelleanlægget når frem til transformerstationen via ledningen."
       },
-      "step22": {
+      "step29": {
         "title": "Tjek lyset igen",
         "description": "Besøg den samme husstand ved den røde markør igen. Er der stadig mørkt, så gå ud med Esc, lad tiden gå, og kom tilbage."
       },
-      "step23": {
+      "step30": {
         "title": "Find en vandkilde",
-        "description": "Nu er det vandets tur. Vandet i hanerne er grundvand, der pumpes op og sendes ud til byen. Find først ud af, hvor der kan pumpes vand op. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
+        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra en vandkilde ved vandkanten og sendes ud til byen. Find først ud af, hvor der kan hentes vand ind. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
         "show": "Vælg »Naturressourcer« blandt de lodrette faner, og skift til »Vis«. Vandkilder vises med lyseblåt på kortet. Klik på vandkilden med den røde markør for at åbne dens detaljer."
       },
-      "step24": {
-        "title": "Byg en grundvandspumpe",
-        "description": "En grundvandspumpe henter vand op fra undergrunden og skal derfor bygges, hvor der er en vandkilde. Den skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg en »Grundvandspumpe« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over."
+      "step31": {
+        "title": "Byg et vandindtag",
+        "description": "Et vandindtag henter vand fra en vandkilde og skal derfor bygges ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over."
       },
-      "step25": {
+      "step32": {
         "title": "Byg et vandværk",
-        "description": "Oppumpet vand kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler et vandværk vand til de omkringliggende bygninger, der er forbundet med vej. Byg et »Vandværk« på parcellen med den røde markør ved etageboligblokken."
+        "description": "Det vand, der hentes ind, kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler et vandværk vand til de omkringliggende bygninger, der er forbundet med vej. Byg et »Vandværk« på parcellen med den røde markør ved siden af transformerstationen."
       },
-      "step26": {
+      "step33": {
         "title": "Forbind med en vandledning",
-        "description": "Der skal en ledning til at føre vandet fra grundvandspumpen til vandværket. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Vandledning« under »Vand«, og læg den fra grundvandspumpens tilslutningspunkt til vandværkets tilslutningspunkt. Tag en stor omvej mod øst, så den ikke kommer i vejen for vejene og elledningen."
+        "description": "Der skal en ledning til at føre vandet fra vandindtaget til vandværket. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Vandledning« under »Vand«, og læg den fra vandindtagets tilslutningspunkt til vandværkets tilslutningspunkt. Forbind punkterne i en lige linje, så ledningen ikke krydser hovedgaden."
       },
-      "step27": {
+      "step34": {
         "title": "Bekræft vandforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til grundvandspumpen, og vandet når frem."
+        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
-      "step28": {
+      "step35": {
         "title": "Forbind en vej til forstaden",
-        "description": "Vandet er nået frem til vandpumpestationen, så den grundlæggende forsyning er på plads. Til sidst indlemmer vi et nærliggende »Suburban Residential Area« i byen. Før en ikke-indlemmet forstad kan indlemmes, skal du forbinde en vej til en indgang langs dens yderkant. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og træk en vej fra den vestlige ende af gaden, du forlængede, til indgangen ved den vestlige forstad. Da dette er en vejledning, springer bekræftelse og »Næste« anlægsperioden over."
+        "description": "Vandet er nået frem til vandværket, så den grundlæggende forsyning er på plads. Til sidst indlemmer vi et nærliggende »Suburban Residential Area« i byen. Før en ikke-indlemmet forstad kan indlemmes, skal du forbinde en vej til en indgang langs dens yderkant. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og træk en vej fra enden af gaden, du forlængede, til indgangen ved forstaden længere fremme. Da det er en tutorial, springes byggetiden over, når du bekræfter vejen og trykker på »Næste«."
       },
-      "step29": {
+      "step36": {
         "title": "Indlem forstadsboligområdet",
-        "description": "Vejen er åben, så du nu kan indlemme den vestlige forstad. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
+        "description": "Vejen er åben, så du nu kan indlemme forstaden for enden af din gade. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
         "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
       },
-      "step30": {
+      "step37": {
         "title": "Grundstenene er lagt",
         "description": "Du har indlemmet forstadsboligområdet i din by. Mod nord ligger endnu en forstad med en anden beboerprofil, som du kan forbinde med vej og indlemme, når du bygger videre. Anlæg veje, klargør grunde, fastlæg bydelens regler, byg boliger, skaf el og vand, og indlem forstæder. Det er grundrytmen i byplanlægning. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
       }

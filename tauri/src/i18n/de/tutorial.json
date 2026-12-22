@@ -3,7 +3,7 @@
     "startButton": "Starten",
     "controls": {
       "title": "Grundlagen der Bedienung",
-      "description": "Lernen Sie Ihre Ziele als Bürgermeister und das Planen vor dem Fortschreiten der Zeit kennen. Nachdem Sie die Kamerasteuerung ausprobiert haben, verlängern Sie eine Straße für ein neues Wohngebiet, richten Wohnungen, Strom und Wasser ein und gemeinden ein Vorort-Wohngebiet ein.",
+      "description": "Lernen Sie Ihre Ziele als Bürgermeister und das Planen vor dem Fortschreiten der Zeit kennen. Nachdem Sie die Kamerasteuerung ausprobiert haben, sehen Sie sich in der Stadt um und erfahren, woran Sie den Zustand der Gebäude erkennen und was die Symbole bedeuten. Dann verlängern Sie eine Straße für ein neues Wohngebiet, richten Wohnungen, Strom und Wasser ein und gemeinden ein Vorort-Wohngebiet ein.",
       "step1": {
         "title": "Als Bürgermeister mit dem Städtebau beginnen",
         "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung.",
@@ -20,120 +20,169 @@
         "description": "Den „Flugmodus“ starten Sie mit Umschalt+F. Mit W/A/S/D bewegen Sie sich in Blickrichtung, mit der Maus sehen Sie sich um, und mit R/F steigen bzw. sinken Sie. Mit Esc beenden Sie ihn. Den „Filmmodus“ starten Sie über die Schaltfläche oben links am Bildschirm. Die Kamera umkreist dann die Stadt, und Sie können sich mit der Maus umsehen. Umschalt wechselt zwischen Umkreisen und Fahrt, die Leertaste pausiert, und die Rücktaste spielt rückwärts ab. In beiden Modi werden die Panels auf dem Bildschirm ausgeblendet. Wenn Sie alles ausprobiert haben, kehren Sie mit Esc zur normalen Ansicht zurück und klicken Sie auf „$t(tutorial.nextButton)“."
       },
       "step4": {
-        "title": "Die Stadtgrenze ansehen",
-        "description": "Die Kamera ist jetzt am östlichen Stadtrand. Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Auch die Kamera bewegt sich nur innerhalb dieser Grenze. Mit „$t(tutorial.nextButton)“ geht es an den Bau eines Wohngebiets."
+        "title": "Die Stadt erkunden",
+        "hall": "Bevor Sie mit dem Straßenbau beginnen, sehen wir uns diese Stadt von links nach rechts an. Den Anfang macht das Rathaus. Hier arbeiten Sie als Bürgermeister, und jede Stadt beginnt damit, dass ein Rathaus platziert wird.",
+        "homes": "Das kleine Haus links ist ein Einfamilienhaus, das große Gebäude rechts ein Mehrfamilienhaus. Wohnhäuser, Läden und Büros errichten Einwohner und Unternehmen von selbst, sofern es Grundstücke gibt."
       },
       "step5": {
+        "title": "Am Wasser und eine Touristenattraktion",
+        "port": "Einige Gebäude können nur am Wasser gebaut werden. Dazu gehört auch dieses Containerterminal: Es steht auf einem Grundstück am Meer und tauscht per Schiff Waren mit der Außenwelt aus.",
+        "island": "Wenn Sie Land im Meer aufschütten, entsteht sogar eine künstliche Insel wie diese. Sobald eine Brücke hinüberführt, können Sie dort genauso bauen wie auf dem Festland.",
+        "landfill": "Auf einer Mülldeponie wird Müll aufgeschüttet. Sie ist günstig zu bauen, braucht aber viel Land und verschmutzt die Luft in der Umgebung. Am besten liegt sie weit weg von Wohnhäusern.",
+        "offshore": "Manche Anlagen stehen im Meer. Dieser Offshore-Windpark erzeugt Strom, ohne Land zu beanspruchen, und schickt ihn über Hochspannungsleitungen an die Küste.",
+        "landmark": "Touristenattraktionen locken Besucher von außerhalb der Stadt an. Selbst bauen können Sie sie nicht. Wenn Sie eine finden, sorgen Sie für Hotels und Verkehrsanbindungen, damit sie Leben in die Stadt bringt."
+      },
+      "step6": {
+        "title": "Heruntergekommene Gebäude",
+        "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
+        "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
+        "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
+      },
+      "step7": {
+        "title": "Zwischenfälle und Unfälle",
+        "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
+        "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
+        "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
+        "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
+      },
+      "step8": {
+        "title": "Gebäude und Straßen im Bau",
+        "planned": "Ein halb durchsichtiges Gebäude ist geplant, aber noch nicht gebaut. Trägt es wie das rechte ein Symbol, ist der Baubeginn zurückgestellt: Die Arbeiten beginnen erst, wenn Sie einen Termin dafür festlegen.",
+        "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
+        "demolishing": "Ein Gebäude, das von oben her Stockwerk für Stockwerk niedriger wird, wird gerade abgerissen.",
+        "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern."
+      },
+      "step9": {
+        "title": "Probleme mit dem Standort",
+        "nonconforming": "Dieses Symbol kennzeichnet ein Gebäude, das nicht den Bauvorschriften seines Grundstücks entspricht. Es wird nicht instand gesetzt und daher abgerissen, sobald es heruntergekommen ist.",
+        "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe.",
+        "resource": "Dieses Symbol kennzeichnet eine natürliche Ressource, die bald erschöpft ist. Ist sie aufgebraucht, können die Einrichtungen, die sie abbauen oder dort Wasser entnehmen, nicht mehr arbeiten."
+      },
+      "step10": {
+        "title": "Warnungen von Einrichtungen",
+        "capacity": "Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
+        "disconnected": "Dieses Symbol kennzeichnet eine Einrichtung, an die keine Hochspannungsleitung oder Fernwasserleitung angeschlossen ist. Auch dieses Umspannwerk kann erst Strom verteilen, wenn Sie eine Hochspannungsleitung anschließen.",
+        "stopped": "Dieses Symbol bedeutet, dass eine Einrichtung für Strom, Wasser oder Ähnliches stillsteht oder eingestürzt ist. Solange dieses Wasserpumpwerk stillsteht, kommt in den umliegenden Gebäuden kein Wasser an.",
+        "understaffed": "Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
+      },
+      "step11": {
+        "title": "Am Stadtrand",
+        "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
+        "stations": "An diesem Gleis liegen zwei Bahnhöfe. Schon ein Bahnsteig allein genügt als Bahnhof, wie links zu sehen. Mit einem Bahnhofsgebäude wie rechts lassen sich mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
+        "border": "Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Straße und Gleis führen über seine Grenze hinweg aus der Stadt hinaus. Dahinter sehen Sie einen Grenzkontrollpunkt und einen weiteren Bahnhof.",
+        "farewell": "Damit endet der Rundgang. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen. Wenn Sie auf „$t(tutorial.nextButton)“ klicken, werden die Gebäude für den Rundgang entfernt, und Sie beginnen mit dem Städtebau."
+      },
+      "step12": {
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
         "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
         "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ in der Symbolleiste einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
       },
-      "step6": {
+      "step13": {
         "title": "Die Straße verlängern",
-        "description": "Natürlich können Sie als Bürgermeister auch selbst von Hand Straßen bauen. Verlängern Sie die Ost-West-Straße des Ortes nach Westen, um einen Weg ins Wohngebiet anzulegen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
+        "description": "Natürlich können Sie als Bürgermeister auch selbst von Hand Straßen bauen. Ziehen Sie von der Hauptstraße aus eine Straße nach vorn, auf Sie zu, um ein neues Wohngebiet anzulegen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
         "confirm": "Das Land entlang einer Straße wird bei ihrer Fertigstellung in Grundstücke aufgeteilt. Die Größe eines Grundstücks können Sie im Baupanel unter „Bei Fertigstellung angelegte Grundstücke entlang der Straße“ für die linke und die rechte Straßenseite getrennt wählen. Entscheiden Sie danach, welche Gebäude Sie ansiedeln möchten: für Wohngebiete eher kleine Grundstücke, für Fabriken oder Ackerland große. Da hier ein Wohngebiet entstehen soll, lassen Sie die Einstellung unverändert. Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf die Schaltfläche „Weiter“."
       },
-      "step7": {
+      "step14": {
         "title": "Die Straße fertigstellen",
         "description": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jeden Monat Baukosten an.",
         "description_week": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jede Woche Baukosten an."
       },
-      "step8": {
+      "step15": {
         "title": "Grundstücke sind entstanden",
         "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Gebäude können nur auf Grundstücken errichtet werden, und weil ein Grundstück an einer Straße liegt, können Menschen und Güter es erreichen und verlassen. Wenn Sie entlang einer bestehenden Straße weitere Grundstücke anlegen möchten, nutzen Sie „Grundstücke“ in der Symbolleiste."
       },
-      "step9": {
+      "step16": {
         "title": "Einen Stadtbezirk anlegen",
         "description": "Bevor Sie Gebäude errichten, legen Sie fest, wozu sich diese Straße entwickeln soll. Ohne Leitlinie könnte direkt neben den Wohnhäusern eine Fabrik entstehen. Leitlinien für einzelne Gegenden legen Sie pro „Stadtbezirk“ fest. Stadtbezirke werden Straße für Straße festgelegt, und ein Grundstück gehört zum Stadtbezirk der Straße, an der es liegt. Klicken Sie in der Symbolleiste auf „Stadtbezirke“, um das Fenster zur Bearbeitung der Stadtbezirke zu öffnen: Sie sehen, dass der ganze Ort derzeit ein einziger Stadtbezirk ist.",
         "create": "Stellen Sie die Malmethode auf „Straßenseiten“. Wechseln Sie zum Werkzeug „Neuen Stadtbezirk anlegen“ und fahren Sie bei gedrückter Strg-Taste die verlängerte Straße nach. Beide Seiten der nachgefahrenen Straße und die daran liegenden Grundstücke werden zu einem neuen Stadtbezirk."
       },
-      "step10": {
+      "step17": {
         "title": "Stadtbezirk aufgeteilt",
         "description": "Die neue Straße gehört jetzt zu einem anderen Stadtbezirk als das Ortszentrum. Pro Stadtbezirk können Sie Einwohnerzahl und Preisniveau gesammelt prüfen und festlegen, welche Gebäude gebaut werden dürfen. So gestalten Sie jede Gegend passend zu ihrer Lage. Wenn Sie alles geprüft haben, schließen Sie das Fenster zur Bearbeitung der Stadtbezirke."
       },
-      "step11": {
+      "step18": {
         "title": "Details des Stadtbezirks öffnen",
         "description": "Richten Sie den neuen Stadtbezirk als Wohngebiet ein. Blenden Sie mit dem Symbol unten links am Bildschirm die Stadtbezirke ein, klicken Sie auf die Beschriftung des Stadtbezirks, den Sie gerade angelegt haben, und öffnen Sie seine Details."
       },
-      "step12": {
+      "step19": {
         "title": "Als Wohngebiet festlegen",
         "description": "In den Bauvorschriften im unteren Teil des Panels wählen Sie, welche Gebäude auf den Grundstücken dieses Stadtbezirks gebaut werden dürfen. Hier soll ein ruhiges Wohngebiet entstehen. Klicken Sie deshalb alle Gebäude außer „Mehrfamilienhaus“ und „Einfamilienhaus“ an, um sie zu deaktivieren."
       },
-      "step13": {
+      "step20": {
         "title": "Ein Grundstück prüfen",
         "description": "Die im Stadtbezirk festgelegten Vorschriften gelten für alle Grundstücke dieses Stadtbezirks. Blenden Sie mit dem Symbol unten links am Bildschirm die Grundstücke ein und klicken Sie auf das Grundstück mit der roten Markierung, um seine Details zu öffnen."
       },
-      "step14": {
+      "step21": {
         "title": "Die Vorschriften wurden übernommen",
         "description": "Im unteren Teil des Grundstückspanels sehen Sie, dass die im Stadtbezirk festgelegte Vorschrift übernommen wurde, die nur „Mehrfamilienhaus“ und „Einfamilienhaus“ zulässt. Damit dürfen auf den Grundstücken an dieser Straße nur noch Wohnhäuser gebaut werden. Sie müssen nicht jedes Grundstück einzeln einstellen: Legen Sie die Leitlinie im Stadtbezirk fest, folgt ihr die ganze Straße."
       },
-      "step15": {
+      "step22": {
         "title": "Wohnhäuser bauen",
         "description": "Bauen wir städtischen Wohnraum. Normalerweise baut der private Sektor Wohnhäuser automatisch, wenn Menschen hier wohnen möchten. Baut die Stadt jedoch selbst Wohnungen, lässt sich ein Mangel an Wohnraum sofort beheben. Klicken Sie in der Symbolleiste auf „Bau“.",
         "select": "Wählen Sie in der Kategorie „Wohnen“ das „Mehrfamilienhaus“, klicken Sie auf ein beliebiges Grundstück im neuen Stadtbezirk, um es als Bauplatz festzulegen, und klicken Sie dann auf „Bestätigen“."
       },
-      "step16": {
+      "step23": {
         "title": "Das Wohnhaus fertigstellen",
         "description": "Genau wie bei Straßen gilt auch bei Gebäuden: Was nur geplant ist, kann man noch nicht nutzen. Ein Mehrfamilienhaus braucht bis zur Fertigstellung mehr als ein halbes Jahr. Lassen Sie die Zeit mit „Start“ voranschreiten und warten Sie auf die Fertigstellung."
       },
-      "step17": {
+      "step24": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
         "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein.",
         "night": "Nachts ist Strommangel gut zu erkennen. In Gebäuden ohne Bewohner oder ohne Strom bleibt das Licht aus."
       },
-      "step18": {
+      "step25": {
         "title": "Ein Solarkraftwerk bauen",
         "description": "Um Strom zu liefern, braucht es zuerst ein Kraftwerk, das ihn erzeugt. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Solarkraftwerk“. Normalerweise dauert die Fertigstellung eine Weile, aber da dies ein Tutorial ist, wird die Bauzeit übersprungen und das Kraftwerk sofort fertiggestellt."
       },
-      "step19": {
+      "step26": {
         "title": "Ein Umspannwerk bauen",
         "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
-      "step20": {
+      "step27": {
         "title": "Mit einer Stromleitung verbinden",
         "description": "Auch wenn Kraftwerk und Umspannwerk weit auseinanderliegen, sind sie verbunden, sobald es einen Weg für den Strom gibt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Solarkraftwerks zum Anschluss des Umspannwerks. Wenn Sie die Anschlüsse geradlinig verbinden, genügt eine einzige Leitung."
       },
-      "step21": {
+      "step28": {
         "title": "Die Stromversorgung prüfen",
         "description": "Lass die Zeit weiterlaufen. Es kann einige Monate dauern, bis der Strom vom Solarkraftwerk über die Leitung das Umspannwerk erreicht."
       },
-      "step22": {
+      "step29": {
         "title": "Sieh noch einmal nach dem Licht",
         "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
       },
-      "step23": {
+      "step30": {
         "title": "Eine Wasserquelle suchen",
-        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus dem Untergrund hochgepumpt und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser hochpumpen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
+        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
         "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der roten Markierung, um ihre Details zu öffnen."
       },
-      "step24": {
-        "title": "Eine Grundwasserpumpe bauen",
-        "description": "Eine Grundwasserpumpe fördert Wasser aus dem Untergrund und muss daher an einem Ort mit Wasserquelle gebaut werden. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Grundwasserpumpe“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
+      "step31": {
+        "title": "Eine Wasserfassung bauen",
+        "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
       },
-      "step25": {
+      "step32": {
         "title": "Ein Wasserpumpwerk bauen",
-        "description": "Das hochgepumpte Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Wasserpumpwerk“."
+        "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung neben dem Umspannwerk ein „Wasserpumpwerk“."
       },
-      "step26": {
+      "step33": {
         "title": "Mit einer Fernwasserleitung verbinden",
-        "description": "Sie brauchen eine Leitung, die das von der Grundwasserpumpe geförderte Wasser zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Grundwasserpumpe zum Anschluss des Wasserpumpwerks. Damit sie nicht mit Straßen und der Stromleitung kollidiert, verlegen Sie sie in einem weiten Bogen über die Ostseite."
+        "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss des Wasserpumpwerks. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
       },
-      "step27": {
+      "step34": {
         "title": "Die Wasserversorgung prüfen",
-        "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Grundwasserpumpe Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
+        "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
-      "step28": {
+      "step35": {
         "title": "Straße zum Vorort verbinden",
-        "description": "Das Wasser hat die Wasserpumpstation erreicht und die Grundversorgung steht. Zum Abschluss gemeinden wir ein nahegelegenes „Vorort-Wohngebiet“ ein. Bevor ein noch nicht eingemeindeter Vorort angeschlossen werden kann, muss eine Straße mit einem Eingang an seinem äußeren Rand verbunden werden. Öffnen Sie „Straßen, Bahnen und Infrastruktur“ in der Symbolleiste und ziehen Sie eine Straße vom westlichen Ende Ihrer verlängerten Straße zum Eingang des westlichen Vororts. Da dies ein Tutorial ist, wird die Bauzeit nach dem Bestätigen mit „Weiter“ übersprungen."
+        "description": "Das Wasser hat das Wasserpumpwerk erreicht und die Grundversorgung steht. Zum Abschluss gemeinden wir ein nahegelegenes „Vorort-Wohngebiet“ ein. Bevor ein noch nicht eingemeindeter Vorort aufgenommen werden kann, muss eine Straße mit einem Eingang an seinem äußeren Rand verbunden werden. Öffnen Sie „Straßen, Bahnen und Infrastruktur“ in der Symbolleiste und ziehen Sie eine Straße vom Ende Ihrer verlängerten Straße zum Eingang des dahinterliegenden Vororts. Da dies ein Tutorial ist, wird die Bauzeit nach dem Bestätigen mit „Weiter“ übersprungen."
       },
-      "step29": {
+      "step36": {
         "title": "Vorort-Wohngebiet eingemeinden",
-        "description": "Die Straße ist fertiggestellt, sodass der westliche Vorort nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
+        "description": "Die Straße ist fertiggestellt, sodass der Vorort am Ende Ihrer Straße nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
       },
-      "step30": {
+      "step37": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Sie haben das Vorort-Wohngebiet erfolgreich eingemeindet. Im Norden der Karte liegt ein weiterer Vorort mit anderem Bewohnerprofil, den Sie im weiteren Verlauf ebenfalls per Straße anschließen und eingemeinden können. Straßen anlegen, Grundstücke vorbereiten, Bezirksvorgaben festlegen, Wohnraum sowie Strom und Wasser sichern und Vororte einbinden – das ist der Grundablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }

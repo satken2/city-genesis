@@ -22,18 +22,18 @@ env.facts.windows.road = { visible: true, window: "path_build" };
 check(await findPhase(basic, env), 1, "select variant next");
 env.facts.pathVariant = 221;
 check(await findPhase(basic, env), 2, "place start");
-env.facts.pathShape = { phase: "placing", selected_points: [[160, 0, -180]] };
+env.facts.pathShape = { phase: "placing", selected_points: [[-79, 0, 0]] };
 check(await findPhase(basic, env), 3, "place end");
-env.facts.pathShape = { phase: "placing", selected_points: [[160, 0, -180], [-40, 0, -180]] };
+env.facts.pathShape = { phase: "placing", selected_points: [[-79, 0, 0], [-79, 0, -200]] };
 check(await findPhase(basic, env), 4, "right-click confirmation follows left-click endpoint");
-env.facts.pathShape = { phase: "editing", selected_points: [[160, 0, -180], [-40, 0, -180]] };
+env.facts.pathShape = { phase: "editing", selected_points: [[-79, 0, 0], [-79, 0, -200]] };
 check(await findPhase(basic, env), 5, "panel confirmation follows finalized shape");
 env.facts.windows.road.visible = false;
 check(await findPhase(basic, env), 0, "closing panel rewinds");
 env.facts.windows.road.visible = true; delete env.facts.pathShape;
 check(await findPhase(basic, env), 2, "cancel rewinds placement");
 env.bindings["controls.road"] = { kind: "paths", id: 9 };
-env.read = async () => [{ path_id: 9, path_variant: 221, start_point: [160, 0, -180], end_point: [-40, 0, -180], curved: false, status: 1 }];
+env.read = async () => [{ path_id: 9, path_variant: 221, start_point: [-79, 0, 0], end_point: [-79, 0, -200], curved: false, status: 1 }];
 check(await findPhase(basic, env), 5, "saved road survives closed panel");
 {
   const platforms = DEFINITIONS.mining.steps.find(s => s.id === "mining.platforms")!;
@@ -143,7 +143,7 @@ uncertain.create = async () => { throw new Error("must not POST again"); };
 await rejects(() => execute(actions, uncertain), "unknown creation is not blindly retried");
 check(uncertain.pendingCreates.road, true, "unknown creation is journaled");
 const state: Snapshot = { active: true, runId: "test1", revision: 1, saveId: "A", scenario: "controls", stepId: basic.id, phaseId: "start", ui: basic.phases[2].ui, world: { ...basic.phases[2].world, path: { ...basic.phases[2].world.path!, variant: 221 } } };
-const body = { paths: [{ path_variant: 221, curved: false, start_point: [160, 0, -180], end_point: [-40, 0, -180] }] };
+const body = { paths: [{ path_variant: 221, curved: false, start_point: [-79, 0, 0], end_point: [-79, 0, -200] }] };
 check(allowsPathBody(body, state), true, "exact path accepted");
 for (const bad of [{ path_variant: 201 }, { curved: true }, { end_point: [-38, 0, -180] }, { end_point: [-40, 1, -180] }, { waypoints: [[0, 0, 0]] }, { start_control: [0, 0, 0] }, { embankment_heights: [1, 0] }, { follow_terrain: false }]) check(allowsPathBody({ paths: [{ ...body.paths[0], ...bad }] }, state), false, `reject ${JSON.stringify(bad)}`);
 check(allowsPathBody(body, { ...state, world: { mode: "blocked" } }), false, "blocked phase rejects submit");
@@ -215,7 +215,7 @@ for (const mutate of [
   editor.facts.windows.detail = { visible: true, window: "zone_detail" };
   check((await now()).id, "enter", "another window does not count");
   editor.facts.windows.zone = { visible: true, window: "zone_edit" };
-  check([(await now()).id, (await now()).world.markers], ["create", [[60, 0, -180]]], "opening the zone editor moves on and shows the road marker");
+  check([(await now()).id, (await now()).world.markers], ["create", [[-79, 0, -100]]], "opening the zone editor moves on and shows the road marker");
   check((await now()).world.camera!.distance < zoning.phases[0].world.camera!.distance, true, "the camera approaches the marker");
   check((await now()).ui.highlight, ["zone_edit.tool:create", "zone_edit.mode:road"], "the new-district tool and the street-side brush are highlighted");
   editor.facts.windows.zone.visible = false;
@@ -296,22 +296,22 @@ menuOnly();
   const trayLocked = installUiGuide({ policy: "highlight", allow: [], highlight: [] }, "display-tray");
   check(trayButtons().map(b => b.inert), [true, true, true], "display tray blocks buttons during highlight-only explanation");
   trayLocked();
-  const step11 = DEFINITIONS.controls.steps.find(s => s.id === "controls.zone_detail")!;
-  check(step11.phases[0].ui, { policy: "strict", allow: ["hud.displayTray:district"], highlight: ["hud.displayTray:district"] }, "step 11 highlights and allows only the display-tray district button");
-  const trayStep11 = installUiGuide(step11.phases[0].ui, "display-tray");
-  check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "step 11 highlights and unlocks only the district tray button");
-  trayStep11();
+  const districtDetail = DEFINITIONS.controls.steps.find(s => s.id === "controls.zone_detail")!;
+  check(districtDetail.phases[0].ui, { policy: "strict", allow: ["hud.displayTray:district"], highlight: ["hud.displayTray:district"] }, "the district detail step highlights and allows only the display-tray district button");
+  const trayDistrict = installUiGuide(districtDetail.phases[0].ui, "display-tray");
+  check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "the district detail step highlights and unlocks only the district tray button");
+  trayDistrict();
   const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera], [30, undefined, undefined], "summary step shows no marker and does not move the camera");
-  // 郊外住宅地への接続・編入ステップ: 道路接続は西端から出入口までを誘導し、編入段階は対象ブロックの詳細で編入ボタンだけを許可・強調する。
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera], [37, undefined, undefined], "summary step shows no marker and does not move the camera");
+  // 郊外住宅地への接続・編入ステップ: 道路接続は延ばした道路の先端から出入口までを誘導し、編入段階は対象ブロックの詳細で編入ボタンだけを許可・強調する。
   const suburbRoad = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_road")!;
   const suburbRoadPhase = suburbRoad.phases.find(p => p.id === "start")!;
   const suburbRoadState: Snapshot = { ...state, stepId: suburbRoad.id, phaseId: "start", ui: suburbRoadPhase.ui, world: { ...suburbRoadPhase.world, path: { ...suburbRoadPhase.world.path!, variant: 221 } } };
-  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-40, 0, -180], end_point: [-100, 0, -180] }] }, suburbRoadState), true, "suburb road accepts the guided west-end to entrance segment");
-  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-40, 0, -180], end_point: [-120, 0, -180] }] }, suburbRoadState), false, "suburb road rejects endpoints outside the entrance");
+  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-79, 0, -200], end_point: [-79, 0, -260] }] }, suburbRoadState), true, "suburb road accepts the guided segment from the street end to the entrance");
+  check(allowsPathBody({ paths: [{ path_variant: 221, curved: false, start_point: [-79, 0, -200], end_point: [-79, 0, -280] }] }, suburbRoadState), false, "suburb road rejects endpoints outside the entrance");
   const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
   const suburbEnv = fake();
-  suburbEnv.bindings["lesson.suburb_west"] = { kind: "agents", id: 14 };
+  suburbEnv.bindings["lesson.suburb_south"] = { kind: "agents", id: 14 };
   check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "open", "suburb annexation waits for suburb_detail first");
   suburbEnv.facts.windows.suburb = { visible: true, window: "suburb_detail", entity: 15 };
   check(suburbAnnex.phases[await findPhase(suburbAnnex, suburbEnv)].id, "open", "another suburb block does not open the annex phase");
@@ -377,7 +377,7 @@ for (const windowType of ["system-tray", "settings", "save_load", "save_list", "
 await browser.happyDOM.close();
 
 // 実APIの道路応答から必要な項目を抜粋。curvedはJSONのbooleanではなく数値で届く。
-const pathResponse = { path_id: 9, path_variant: 221, start_point: [160, 0, -180], end_point: [-40, 0, -180], curved: 0, status: 3 };
+const pathResponse = { path_id: 9, path_variant: 221, start_point: [-79, 0, 0], end_point: [-79, 0, -200], curved: 0, status: 3 };
 const originalFetch = globalThis.fetch;
 try {
   globalThis.fetch = async input => Response.json(String(input).endsWith("/paths") ? { paths: [pathResponse] } : pathResponse);
@@ -443,8 +443,17 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(await findPhase(windowPaged, panel), 0, "a window-gated tour waits for the panel to open");
   panel.facts.windows.display = { window: "display_options", visible: true };
   check(await findPhase(windowPaged, panel), 2, "an open panel with its page sent reaches the last phase");
-  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 4).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
+  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 11).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
   check(DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))?.id, "controls.expansion", "Start is first enabled during the expansion proposal step");
+  // 街の紹介: 1か所ごとにカメラを動かし、最後の「次へ」で展示を片付けてから街づくりへ進む。アラートはターンの頭で消えるので、開始を許すより前に終える。
+  const tour = DEFINITIONS.controls.steps.filter(s => s.id.startsWith("controls.tour_"));
+  check(tour.map(s => s.legacyStep), [4, 5, 6, 7, 8, 9, 10, 11], "the tour comes before the first turn");
+  check(tour.every(s => s.phases.every(p => p.world.camera)), true, "every stop of the tour moves the camera");
+  check(tour.filter(s => s.beforeCheck || s.afterCheck).map(s => s.id), ["controls.tour_outskirts"], "only the end of the tour changes the city");
+  check(tour[tour.length - 1].afterCheck, [
+    { type: "scenarioAction", scenario: "controls", action: "remove_exhibits" }, { type: "reload" },
+    { type: "scenarioAction", scenario: "controls", action: "expansion_proposals_on" },
+  ], "the exhibits are removed before the city proposes an expansion");
   for (const mutate of [
     (d: any) => { d.steps[0].phases[d.steps[0].phases.length - 1].until = { type: "page", id: "last" }; },
     (d: any) => { d.steps[0].phases[1].until = d.steps[0].phases[0].until; },

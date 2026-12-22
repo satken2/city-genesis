@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Basic Controls",
-      "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will extend a road to create a new residential area, provide homes, electricity and water, and annex a suburban residential area.",
+      "description": "Learn your goals as mayor and how to plan before advancing time. After learning how to move the camera, you will tour the town to see what the state of its buildings and the icons above them mean. Then you will extend a road to create a new residential area, provide homes, electricity and water, and annex a suburban residential area.",
       "step1": {
         "title": "Start Building Your City as Mayor",
         "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue.",
@@ -20,120 +20,169 @@
         "description": "Press Shift+F to enter “Fly mode”. Use W/A/S/D to move in the direction you are looking, look around with the mouse, and press R/F to go up or down. Press Esc to exit. “Cinema mode” starts from the button in the top-left corner of the screen. The camera circles the city, and you can look around with the mouse. Shift switches between orbiting and moving, Space pauses, and Backspace plays in reverse. The on-screen panels are hidden in both modes. Once you've tried them, press Esc to return to the normal view, then press “$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "See the City Boundary",
-        "description": "The camera has moved to the eastern edge of town. The rectangle where the terrain is drawn in detail is the land you can build on, and the camera also stays inside it. After you press “$t(tutorial.nextButton)”, let's build a new residential area."
+        "title": "Take a Look Around Town",
+        "hall": "Before you start building roads, let's look around this town from left to right. First is the City Hall. This is where you work as mayor, and every city begins by placing one.",
+        "homes": "The small house on the left is a detached house, and the large building on the right is an apartment building. Wherever there are parcels, residents and companies put up homes, shops and offices on their own."
       },
       "step5": {
+        "title": "The Waterfront and a Tourist Attraction",
+        "port": "Some buildings can only be built by the water. This container terminal is one of them: it stands on a parcel facing the sea and trades goods with the outside world by ship.",
+        "island": "By filling in the sea, you can even make an artificial island like this one. Once a bridge connects it, you can put up buildings there just as you would on the mainland.",
+        "landfill": "A landfill is a place where garbage is piled up. It is cheap to build, but it takes a lot of land and pollutes the air around it, so it is best kept away from homes.",
+        "offshore": "Some facilities stand out at sea. This offshore wind farm generates electricity without using any land and sends it ashore through power lines.",
+        "landmark": "Tourist attractions bring in visitors from outside the city. You can't build them yourself, so when you find one, provide hotels and transportation to help it liven up your city."
+      },
+      "step6": {
+        "title": "Buildings in Bad Shape",
+        "aged": "This is the same apartment building as before, but its walls are dirty. Dirty walls mean that a building is getting old and worn.",
+        "closed": "A building with its shutters down and weeds growing on its grounds has gone out of business.",
+        "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon and stays there until you, the mayor, have it removed."
+      },
+      "step7": {
+        "title": "Incidents and Accidents",
+        "fire": "Flames and smoke mean that a building is on fire. A fire station nearby keeps the damage down.",
+        "crime": "A crime has taken place in a building with this icon. Graffiti on the walls and scattered litter are signs of an unsafe area. Build police stations to keep it safe.",
+        "sanitation": "Where garbage bags pile up along the street and this icon appears, sanitation is poor and residents' health suffers. Build more waste incineration plants and wastewater treatment plants.",
+        "accident": "A wrecked car on the road means there has been a traffic accident. Accidents are more likely on crowded roads and on roads where the speed limit is too high."
+      },
+      "step8": {
+        "title": "Construction Sites",
+        "planned": "A translucent building is a plan that has yet to be built. A plan with an icon, like the one on the right, is on hold: work won't begin until you set a start date.",
+        "constructing": "Once work begins, the ground is leveled behind a fence, as on the left. Later the building rises inside scaffolding, as on the right. The icon on the right means that work is running late because of a lack of funds.",
+        "demolishing": "A building that gets lower floor by floor is being demolished.",
+        "road": "Roads also look like construction sites until they are completed. This icon means that roadwork is running late because of a lack of funds."
+      },
+      "step9": {
+        "title": "Problems with the Location",
+        "nonconforming": "This icon marks a building that doesn't meet the building regulations of its parcel. It won't be repaired, so it will be demolished once it wears out.",
+        "far": "This icon marks a building that is far from any road. People and goods have trouble getting in and out, so extend a road closer to it.",
+        "resource": "This icon marks a natural resource that is about to run out. Once it is gone, facilities that mine it or draw water from it can no longer work."
+      },
+      "step10": {
+        "title": "Warnings from Facilities",
+        "capacity": "This icon marks a facility running close to its limit. It can hardly meet any more demand, so consider building another one.",
+        "disconnected": "This icon marks a facility with no power line or water pipe connected to it. This substation can't distribute electricity until you connect a power line.",
+        "stopped": "This icon means that a facility for electricity, water or another utility has stopped or collapsed. While this water pumping station is stopped, no water reaches the buildings around it.",
+        "understaffed": "This icon marks a public facility that can't do its job. This hospital doesn't have enough workers. Click a facility to find out what it is short of."
+      },
+      "step11": {
+        "title": "The Edge of Town",
+        "slum": "A cluster of small shacks is a slum. It spreads when more people can't find a home, and shrinks once there is enough housing.",
+        "stations": "There are two stations on this railway. A platform alone works as a station, like the one on the left, but adding a station building, like the one on the right, lets you join several platforms into one station.",
+        "border": "The rectangle where the terrain is drawn in detail is the land you can build on. The road and the railway continue across its edge, and beyond it you can see a border checkpoint and another station.",
+        "farewell": "That's the end of the tour. You can check what the icons mean at any time in the “Alert” tab of the View panel. When you press “$t(tutorial.nextButton)”, the buildings used for this tour will be cleared away and you can start building your city."
+      },
+      "step12": {
         "title": "Let the City Expand Itself",
         "run": "First, let's advance time. Press “Start” in the cockpit to advance time just once.",
         "proposal": "When vacant parcels run low, the city proposes expanding the road network at the end of a turn. On the map, the lines are new roads and the squares are the parcels made when the roads are completed. Check the estimated cost, then press “OK” to approve the proposal.",
         "explain": "Approved roads become “Construction Planned”. Once they are completed, parcels appear along them, and residents and businesses start putting up buildings. You don't have to wait for a proposal: you can also paint an area with “Automatic City Development” on the icon panel to expand the city. Next, let's build a road yourself. Press “Next”."
       },
-      "step6": {
+      "step13": {
         "title": "Extend the Road",
-        "description": "Of course, you can also build roads manually as mayor. Let's extend the town’s east–west street to the west to open a way into the residential area. Press “Roads, Rail & Infrastructure” on the icon panel to open the construction panel.",
+        "description": "Of course, you can also build roads manually as mayor. Let's build a road from the main street toward you to create a new residential area. Press “Roads, Rail & Infrastructure” on the icon panel to open the construction panel.",
         "confirm": "The land along a road is divided into parcels when the road is completed. In “Roadside parcels made on completion” in the construction panel, you can choose the size of each parcel for the left and right sides of the road. Decide by the kind of buildings you want: smaller parcels suit housing, while larger ones suit factories and farms. This road is for a residential area, so leave it as it is. Press “Confirm” in the construction panel to save the road, then press “Next”."
       },
-      "step7": {
+      "step14": {
         "title": "Complete the Road",
         "description": "The road is still “Construction Planned”. A planned road can't be used yet. People and cars can use it only after construction is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every month while it is underway.",
         "description_week": "The road is still “Construction Planned”. A planned road can't be used yet. People and cars can use it only after construction is finished. Press “Start” in the cockpit 2–3 times to advance time and wait for it to be completed. Construction costs money every week while it is underway."
       },
-      "step8": {
+      "step15": {
         "title": "Parcels Created",
         "description": "The road is complete, and parcels have been created along it. Buildings can only stand on parcels, and a parcel facing a road lets people and goods come and go. To add parcels along an existing road, use “Land Parcels” on the icon panel."
       },
-      "step9": {
+      "step16": {
         "title": "Create a District",
         "description": "Before building, decide what this street should become. Without a plan, a factory might go up right next to the homes. You set these plans district by district. Districts are assigned road by road, and a parcel belongs to the district of the road it faces. Press “District” on the icon panel to open the Edit Districts window, and you'll see that the whole town is currently a single district.",
         "create": "Use the “Street Side” brush. Switch the tool to “Create New District”, hold Ctrl and drag along the road you extended. Both sides of the road you paint, along with the parcels facing them, become a new district."
       },
-      "step10": {
+      "step17": {
         "title": "District Created",
         "description": "You've separated the new street from the town center as its own district. You can check population and prices per district and decide which buildings may be built there, so each area can grow in the way that suits it. Once you've checked it, close the Edit Districts window."
       },
-      "step11": {
+      "step18": {
         "title": "Open District Details",
         "description": "Let's make the new district a residential area. Show the districts with the icon at the bottom left of the screen, then click the label of the district you just created to open its details."
       },
-      "step12": {
+      "step19": {
         "title": "Make It Residential",
         "description": "In the building regulations near the bottom of the panel, you can choose which buildings may be built on this district's parcels. We want this to be a calm place to live, so click every building except “Apartment” and “House” to disable it."
       },
-      "step13": {
+      "step20": {
         "title": "Check a Parcel",
         "description": "A district's regulations apply to every parcel in it. Show the parcels with the icon at the bottom left of the screen, then click the parcel with the red marker to open its details."
       },
-      "step14": {
+      "step21": {
         "title": "Regulation Applied",
         "description": "Near the bottom of the parcel panel, you can see the district's regulation allowing only “Apartment” and “House”. Now only homes can be built on this street. You don't have to set parcels one by one: once you set a policy for the district, the whole street follows it."
       },
-      "step15": {
+      "step22": {
         "title": "Build Homes",
         "description": "Let's build public housing. Housing is normally built automatically by the private sector when people want to live here, but public housing built by the city quickly makes up for a shortage. Press “Construction” on the icon panel.",
         "select": "Choose “Apartment Complex” in the “Residential” category, click any parcel in the new district as the site, and press “Confirm Construction”."
       },
-      "step16": {
+      "step23": {
         "title": "Complete the Homes",
         "description": "Like roads, buildings can't be lived in just because they're planned. An apartment building takes more than half a year to finish. Press “Start” to advance time and wait for it to be completed."
       },
-      "step17": {
+      "step24": {
         "title": "Check for Electricity",
         "description": "Let's check whether the city's residents have electricity by looking at one household.\nClick the apartment building at the red marker. On the “Building Info” tab, select the household under “Tenants”.",
         "visit": "The “Visit Home” button at the top of the panel lets you look inside this household’s home. Let’s see what it’s like.",
         "night": "At night, power shortages are easy to spot. Lights stay off in buildings that have no occupants or no electricity."
       },
-      "step18": {
+      "step25": {
         "title": "Build a Solar Power Plant",
         "description": "To deliver electricity, you first need a power plant to generate it. Build a “Solar Power Plant” on the parcel with the red marker. It would normally take time to complete, but since this is a tutorial, the construction period is skipped."
       },
-      "step19": {
+      "step26": {
         "title": "Build a Substation",
         "description": "The high-voltage electricity from a power plant can't be used by households as it is. A substation converts it into power homes can use and distributes it to the surrounding buildings connected by road. Build an “Electrical Substation” on the parcel with the red marker near the apartment building."
       },
-      "step20": {
+      "step27": {
         "title": "Connect with a Power Line",
         "description": "Even when the power plant and the substation are apart, a route for the electricity connects them. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Power Transmission Line” under “Electricity”, and draw a line from the solar power plant's connection terminal to the substation's terminal. A straight line between the terminals does it in one go."
       },
-      "step21": {
+      "step28": {
         "title": "Confirm the Power Supply",
         "description": "Press “Start” to advance time. It may take a few months for power from the solar plant to reach the substation through the power line."
       },
-      "step22": {
+      "step29": {
         "title": "Check the lights again",
         "description": "Visit the same household again at the red marker. If the room is still dark, press Esc to leave, advance time and visit again."
       },
-      "step23": {
+      "step30": {
         "title": "Find a Water Source",
-        "description": "Next is water. Tap water is groundwater pumped up and sent to the town. First, find out where water can be pumped. Press “View” in the cockpit to open the View panel.",
+        "description": "Next is water. Tap water is drawn from a water source at the water's edge and sent to the town. First, find out where water can be drawn. Press “View” in the cockpit to open the View panel.",
         "show": "Choose “Natural Resources” from the vertical tabs and switch it to “Visible”. Water sources appear in light blue on the map. Click the water source with the red marker to open its details."
       },
-      "step24": {
-        "title": "Build a Groundwater Pump",
-        "description": "A groundwater pump draws water up from underground, so it must be built where there is a water source. It also needs electricity and workers to run, which is why we brought in power first. Build a “Groundwater Well Pump” on the parcel with the red marker on top of the water source. Since this is a tutorial, the construction period is skipped."
+      "step31": {
+        "title": "Build a Water Intake Facility",
+        "description": "A water intake facility draws water from a water source, so it must be built on land by the water where there is one. It also needs electricity and workers to run, which is why we brought in power first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source. Since this is a tutorial, the construction period is skipped."
       },
-      "step25": {
+      "step32": {
         "title": "Build a Water Pumping Station",
-        "description": "Pumped water can't be handed to households as it is. Just as a substation distributes electricity, a water pumping station delivers water to the surrounding buildings connected by road. Build a “Water Pumping Station” on the parcel with the red marker near the apartment building."
+        "description": "The water you draw can't be handed to households as it is. Just as a substation distributes electricity, a water pumping station delivers water to the surrounding buildings connected by road. Build a “Water Pumping Station” on the parcel with the red marker next to the substation."
       },
-      "step26": {
+      "step33": {
         "title": "Connect with a Pipe",
-        "description": "You need a pipe to carry the water from the groundwater pump to the pumping station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay it from the groundwater pump's connection terminal to the pumping station's terminal. To keep it clear of the roads and the power line, take a wide detour around the east side."
+        "description": "You need a pipe to carry the water from the water intake facility to the pumping station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay it from the intake facility's connection terminal to the pumping station's terminal. Connect the two terminals in a straight line so that the pipe doesn't cross the main street."
       },
-      "step27": {
+      "step34": {
         "title": "Confirm the Water Supply",
-        "description": "Press “Start” to advance time, click the water pumping station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the groundwater pump and for the water to arrive."
+        "description": "Press “Start” to advance time, click the water pumping station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
       },
-      "step28": {
+      "step35": {
         "title": "Connect a Road to the Suburb",
-        "description": "Water has reached the pumping station, so the basic utilities are ready. Finally, let's annex a nearby “Suburban Residential Area” into the city. Before you can annex an un-annexed suburb, you must connect a road to an entrance on its outer edge. Open “Roads, Rail & Infrastructure” on the icon panel and extend a road from the west end of your street to the western suburb's entrance. Since this is a tutorial, confirming the road and pressing “Next” skips the construction period."
+        "description": "Water has reached the pumping station, so the basic utilities are ready. Finally, let's annex a nearby “Suburban Residential Area” into the city. Before you can annex an un-annexed suburb, you must connect a road to an entrance on its outer edge. Open “Roads, Rail & Infrastructure” on the icon panel and extend a road from the end of your street to the entrance of the suburb beyond it. Since this is a tutorial, confirming the road and pressing “Next” skips the construction period."
       },
-      "step29": {
+      "step36": {
         "title": "Annex the Suburban Residential Area",
-        "description": "The road is now open, so you can annex the western suburb. Suburban residential areas are brought into the city using annexation points once connected by road. Click the padlock icon above the red marker to open its details panel.",
+        "description": "The road is now open, so you can annex the suburb at the end of your street. Suburban residential areas are brought into the city using annexation points once connected by road. Click the padlock icon above the red marker to open its details panel.",
         "annex": "In the details panel, you can check the residents' skill profile, estimated population, expected electricity and water demand, and the required points. Everything is ready, so press “Annex Suburb” to bring the neighborhood into the city, then press “Next” once it is annexed."
       },
-      "step30": {
+      "step37": {
         "title": "The Basics Are in Place",
         "description": "You have annexed the suburban residential area into your city. There is another suburb with a different resident profile to the north, so try connecting a road and annexing it as you keep building. Lay roads, prepare parcels, set each district's policy, build homes, bring in electricity and water, and annex suburbs. That is the basic flow of city building. Press “Next” to finish the Basic Controls tutorial."
       }

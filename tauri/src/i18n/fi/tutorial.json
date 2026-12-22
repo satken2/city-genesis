@@ -3,7 +3,7 @@
     "startButton": "Aloita",
     "controls": {
       "title": "Perusohjaus",
-      "description": "Opit pormestarin tavoitteet ja sen, miten suunnittelu tehdään ennen ajan etenemistä. Kameran hallinnan jälkeen jatkat tietä uudeksi asuinalueeksi, järjestät kodit, sähkön ja veden sekä liität kaupunkiin esikaupunkiasuinalueen.",
+      "description": "Opit pormestarin tavoitteet ja sen, miten suunnittelu tehdään ennen ajan etenemistä. Kokeiltuasi kameraa teet kierroksen kaupungissa ja opit, mistä rakennusten kunnon näkee ja mitä kuvakkeet tarkoittavat. Sitten jatkat tietä uudeksi asuinalueeksi, järjestät kodit, sähkön ja veden sekä liität kaupunkiin esikaupunkiasuinalueen.",
       "step1": {
         "title": "Aloita kaupunkirakentaminen pormestarina",
         "role": "City Genesisissä kasvatat kaupunkia sen pormestarina. Suunnittelet teiden ja laitosten rakentamisen ja päätät maankäytöstä, veroista sekä julkisten palvelujen budjeteista. Pormestarin tehtävä on luoda edellytykset asukkaiden elämälle ja yritysten toiminnalle. Jatka painamalla ”Seuraava”.",
@@ -20,120 +20,169 @@
         "description": "”Lentotila” käynnistyy painamalla Shift+F. W, A, S ja D liikuttavat katseen suuntaan, hiirellä katselet ympärillesi, ja R ja F nostavat ja laskevat. Esc lopettaa tilan. ”Kuvaustila” käynnistyy näytön vasemman yläkulman painikkeesta. Kamera kiertää kaupunkia, ja hiirellä voit katsella ympärillesi. Shift vaihtaa kiertämisen ja liikkumisen välillä, välilyönti pysäyttää ja Backspace toistaa taaksepäin. Kummassakin tilassa näytön paneelit piiloutuvat. Kun olet kokeillut, palaa tavalliseen näkymään Escillä ja paina ”$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Katso kaupungin rajaa",
-        "description": "Kamera on kaupungin itäreunalla. Voit rakentaa suorakulmion sisällä, missä maasto näkyy tarkasti. Myös kamera pysyy näiden rajojen sisällä. Aloita uuden asuinalueen rakentaminen valitsemalla ”$t(tutorial.nextButton)”."
+        "title": "Tutustu kaupunkiin",
+        "hall": "Ennen kuin alat rakentaa teitä, tutustutaan kaupunkiin vasemmalta oikealle. Ensimmäisenä on kaupungintalo. Se on työpaikkasi pormestarina, ja jokainen kaupunki saa alkunsa kaupungintalon sijoittamisesta.",
+        "homes": "Vasemmalla oleva pieni talo on omakotitalo ja oikealla oleva suuri rakennus kerrostalo. Asukkaat ja yritykset rakentavat asuntoja, liikkeitä ja toimistoja itse, kunhan tontteja on."
       },
       "step5": {
+        "title": "Rannikko ja nähtävyys",
+        "port": "Joitakin rakennuksia voi rakentaa vain veden äärelle. Tämä konttiterminaali on yksi niistä: se sijaitsee merenrantatontilla ja kuljettaa laivoilla tavaraa kaupungin ja ulkomaailman välillä.",
+        "island": "Merta täyttämällä voit luoda jopa tällaisen tekosaaren. Kun silta yhdistää sen mantereeseen, voit rakentaa sinne samalla tavalla kuin maalle.",
+        "landfill": "Kaatopaikka on paikka, jonne jätteet kasataan. Se on halpa rakentaa, mutta se vie paljon maata ja saastuttaa ympäröivää ilmaa, joten se kannattaa sijoittaa kauas asunnoista.",
+        "offshore": "Jotkin laitokset rakennetaan merelle. Tämä merituulivoimala tuottaa sähköä viemättä tilaa maalta ja lähettää sen rantaan voimalinjoja pitkin.",
+        "landmark": "Nähtävyydet tuovat vierailijoita kaupungin ulkopuolelta. Et voi rakentaa niitä itse, joten kun löydät sellaisen, järjestä hotelleja ja liikenneyhteyksiä, niin kaupunki vilkastuu."
+      },
+      "step6": {
+        "title": "Huonokuntoiset rakennukset",
+        "aged": "Tämä on samanlainen kerrostalo kuin äskeinen, mutta sen seinät ovat likaiset. Likaiset seinät kertovat, että rakennus on ikääntynyt ja kulunut.",
+        "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
+        "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
+      },
+      "step7": {
+        "title": "Häiriöt ja onnettomuudet",
+        "fire": "Liekit ja savu kertovat, että rakennuksessa on tulipalo. Lähellä oleva paloasema rajoittaa vahinkoja.",
+        "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
+        "sanitation": "Kun tien varteen kasaantuu jätesäkkejä ja paikalla näkyy tämä kuvake, hygienia on huono ja asukkaiden terveys kärsii. Rakenna lisää jätteenkäsittelylaitoksia ja jätevedenpuhdistamoita.",
+        "accident": "Jos tiellä on romuttunut auto, siinä on sattunut liikenneonnettomuus. Onnettomuuksia sattuu herkemmin ruuhkaisilla teillä ja teillä, joiden nopeusrajoitus on liian korkea."
+      },
+      "step8": {
+        "title": "Rakennustyömaat",
+        "planned": "Läpikuultava rakennus on suunnitelma, jota ei ole vielä rakennettu. Jos suunnitelmassa on kuvake, kuten oikealla, rakentamisen aloitus odottaa: työt alkavat vasta, kun määräät aloituspäivän.",
+        "constructing": "Kun työt alkavat, maa tasataan ensin aidan sisällä, kuten vasemmalla. Myöhemmin rakennus kohoaa telineiden sisällä, kuten oikealla. Oikeanpuoleinen kuvake kertoo, että työt ovat myöhässä rahan puutteen vuoksi.",
+        "demolishing": "Rakennusta, joka madaltuu ylhäältä kerros kerrokselta, ollaan purkamassa.",
+        "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi."
+      },
+      "step9": {
+        "title": "Sijainnin ongelmat",
+        "nonconforming": "Tämä kuvake merkitsee rakennusta, joka ei ole tontin rakentamismääräysten mukainen. Sitä ei korjata, joten se puretaan, kun se rapistuu.",
+        "far": "Tämä kuvake merkitsee rakennusta, joka on kaukana tiestä. Ihmisten ja tavaroiden on vaikea päästä sinne ja sieltä pois, joten jatka tie sen lähelle.",
+        "resource": "Tämä kuvake merkitsee luonnonvaraa, joka on pian lopussa. Kun se on käytetty loppuun, sitä louhivat tai siitä vettä ottavat laitokset eivät enää voi toimia."
+      },
+      "step10": {
+        "title": "Laitosten hälytykset",
+        "capacity": "Tämä kuvake merkitsee laitosta, joka toimii lähellä kapasiteettinsa rajaa. Se ei juuri pysty vastaamaan suurempaan kysyntään, joten harkitse uuden laitoksen rakentamista.",
+        "disconnected": "Tämä kuvake merkitsee laitosta, johon ei ole yhdistetty voimalinjaa tai siirtovesijohtoa. Tämäkään sähköasema ei voi jakaa sähköä, ennen kuin yhdistät siihen voimalinjan.",
+        "stopped": "Tämä kuvake kertoo, että sähkö-, vesi- tai muu vastaava laitos on pysähtynyt tai sortunut. Kun tämä vesipumppaamo on pysähdyksissä, ympäröiviin rakennuksiin ei tule vettä.",
+        "understaffed": "Tämä kuvake merkitsee julkista laitosta, joka ei pysty hoitamaan tehtäväänsä. Tällä sairaalalla ei ole tarpeeksi työntekijöitä. Napsauttamalla laitosta näet, mitä siltä puuttuu."
+      },
+      "step11": {
+        "title": "Kaupungin laita",
+        "slum": "Tiiviisti rakennetut pienet hökkelit muodostavat slummin. Se laajenee, kun yhä useampi ei löydä asuntoa, ja pienenee, kun asuntoja on riittävästi.",
+        "stations": "Raiteen varrella on kaksi asemaa. Pelkkä laituri riittää asemaksi, kuten vasemmalla, mutta asemarakennuksella, kuten oikealla, voit yhdistää useita laitureita yhdeksi asemaksi.",
+        "border": "Suorakulmio, jossa maasto näkyy tarkasti, on maata, jolle voit rakentaa. Tie ja raide jatkuvat rajan yli kaupungin ulkopuolelle, ja rajan takana näkyvät raja-asema ja toinen rautatieasema.",
+        "farewell": "Kierros päättyy tähän. Voit milloin tahansa tarkistaa kuvakkeiden merkityksen näkymäpaneelin ”Hälytykset”-välilehdeltä. Kun painat ”$t(tutorial.nextButton)”, kierroksen rakennukset poistetaan ja pääset rakentamaan kaupunkia."
+      },
+      "step12": {
         "title": "Anna kaupungin kasvaa itsestään",
         "run": "Anna ensin ajan edetä. Paina ohjaamon ”Aloita”-painiketta yhden kerran.",
         "proposal": "Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa vuoron lopussa tieverkon laajentamista. Kartalla viivat ovat uusia teitä ja neliöt tontteja, jotka syntyvät teiden valmistuessa. Tarkista arvioidut kustannukset ja hyväksy ehdotus painamalla ”OK”.",
         "explain": "Hyväksytyt tiet saavat tilan ”Rakentaminen suunniteltu”. Kun ne valmistuvat, niiden varrelle syntyy tontteja, ja asukkaat ja yritykset alkavat rakentaa. Ehdotusta ei tarvitse odottaa: voit myös maalata alueen kuvakepaneelin toiminnolla ”Kaupungin automaattinen kehitys” ja laajentaa kaupunkia. Seuraavaksi rakennat tien omin käsin. Paina ”Seuraava”."
       },
-      "step6": {
+      "step13": {
         "title": "Jatka tietä",
-        "description": "Pormestarina voit tietysti rakentaa teitä myös itse käsin. Kokeile jatkaa kaupungin itä–länsisuuntaista katua länteen ja rakenna tie asuinalueelle. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta.",
+        "description": "Pormestarina voit tietysti rakentaa teitä myös itse käsin. Vedä pääkadulta tie itseesi päin ja luo uusi asuinalue. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta.",
         "confirm": "Tien varren maa jaetaan tonteiksi, kun tie valmistuu. Tontin koon voi valita rakennuspaneelin kohdasta ”Valmistuessa luotavat tienvarsitontit” erikseen tien kummallekin puolelle. Valitse koko sen mukaan, millaisia rakennuksia haluat: asuinalueelle pienehköt tontit, tehtaille ja maatiloille suuret. Nyt alueesta tulee asuinalue, joten jätä asetus ennalleen. Tallenna painamalla rakennuspaneelin ”Vahvista”-painiketta ja paina sitten ”Seuraava”."
       },
-      "step7": {
+      "step14": {
         "title": "Rakenna tie valmiiksi",
         "description": "Tie on vielä tilassa ”Rakentaminen suunniteltu”. Pelkkä suunnitelma ei ole käyttökelpoinen, vaan ihmiset ja autot pääsevät kulkemaan vasta, kun työ on valmis. Anna ajan edetä painamalla ohjaamon ”Aloita”-painiketta 2–3 kertaa ja odota, että tie valmistuu. Rakennustyöt maksavat joka kuukausi.",
         "description_week": "Tie on vielä tilassa ”Rakentaminen suunniteltu”. Pelkkä suunnitelma ei ole käyttökelpoinen, vaan ihmiset ja autot pääsevät kulkemaan vasta, kun työ on valmis. Anna ajan edetä painamalla ohjaamon ”Aloita”-painiketta 2–3 kertaa ja odota, että tie valmistuu. Rakennustyöt maksavat joka viikko."
       },
-      "step8": {
+      "step15": {
         "title": "Tontit ovat valmiit",
         "description": "Tie on valmis, ja sen varrelle on syntynyt tontteja. Rakennuksia voi rakentaa vain tonteille, ja koska tontit ovat tien varrella, ihmiset ja tavarat pääsevät niille. Jos haluat lisätä tontteja olemassa olevan tien varrelle, luo ne kuvakepaneelin ”Tontit”-painikkeella."
       },
-      "step9": {
+      "step16": {
         "title": "Luo kaupunginosa",
         "description": "Päätä ennen rakentamista, millaiseksi paikaksi tämä katu kasvaa. Ilman linjausta tehdas voi nousta aivan asuintalon viereen. Paikkakohtaiset linjaukset tehdään kaupunginosittain. Kaupunginosa määritetään teittäin, ja tontti kuuluu sen tien kaupunginosaan, jonka varrella se on. Avaa kaupunginosaeditori painamalla kuvakepaneelin ”Kaupunginosat”-painiketta. Huomaat, että koko kaupunki on nyt yhtä kaupunginosaa.",
         "create": "Valitse valintatavaksi ”Kadun puoli”. Vaihda toiminnoksi ”Uusi kaupunginosa” ja vedä Ctrl-näppäin painettuna jatkamasi tien päältä. Tien molemmat puolet ja niiden varren tontit muodostavat uuden kaupunginosan."
       },
-      "step10": {
+      "step17": {
         "title": "Kaupunginosa on jaettu",
         "description": "Uusi katu on nyt eri kaupunginosaa kuin kaupungin keskusta. Voit tarkastella väestöä ja hintatasoa kaupunginosittain ja päättää sallituista rakennuksista, joten voit rakentaa kuhunkin paikkaan sopivaa kaupunkia. Kun olet katsonut, sulje kaupunginosaeditori."
       },
-      "step11": {
+      "step18": {
         "title": "Avaa kaupunginosan tiedot",
         "description": "Määritä uusi kaupunginosa asuinalueeksi. Tuo kaupunginosat näkyviin näytön vasemman alakulman kuvakkeesta, napsauta äsken luomasi kaupunginosan nimeä ja avaa kaupunginosan tiedot."
       },
-      "step12": {
+      "step19": {
         "title": "Tee alueesta asuinalue",
         "description": "Paneelin alaosan rakentamismääräyksistä valitset, millaisia rakennuksia kaupunginosan tonteille saa rakentaa. Tästä halutaan rauhallinen asuinalue, joten poista käytöstä napsauttamalla kaikki rakennukset paitsi ”Kerrostalo” ja ”Omakotitalo”."
       },
-      "step13": {
+      "step20": {
         "title": "Tarkista tontti",
         "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Tuo tontit näkyviin näytön vasemman alakulman kuvakkeesta, napsauta punaisella merkillä merkittyä tonttia ja avaa sen tiedot."
       },
-      "step14": {
+      "step21": {
         "title": "Määräykset ovat voimassa",
         "description": "Tonttipaneelin alaosassa näkyy kaupunginosalle asetettu määräys, joka sallii vain tyypit ”Kerrostalo” ja ”Omakotitalo”. Tämän kadun tonteille voi nyt rakentaa vain asuntoja. Tontteja ei tarvitse määrittää yksitellen: kun linjaat kaupunginosan, koko katu noudattaa linjausta."
       },
-      "step15": {
+      "step22": {
         "title": "Rakenna asuntoja",
         "description": "Rakennetaan kunnallisia asuntoja. Yleensä yksityiset rakentavat asuntoja automaattisesti, kun asukkaita on tulossa, mutta rakentamalla kunnallisia asuntoja kaupunki voi korjata asuntopulan heti. Paina kuvakepaneelin ”Rakentaminen”-painiketta.",
         "select": "Valitse ”Asuminen”-luokasta ”Kerrostalo”, valitse rakennuspaikaksi mikä tahansa uuden kaupunginosan tontti napsauttamalla ja paina ”Vahvista”."
       },
-      "step16": {
+      "step23": {
         "title": "Rakenna asunnot valmiiksi",
         "description": "Tien tavoin rakennukseenkaan ei voi muuttaa, kun se on vasta suunnitelma. Kerrostalon valmistuminen kestää yli puoli vuotta. Anna ajan edetä ”Aloita”-painikkeella ja odota, että talo valmistuu."
       },
-      "step17": {
+      "step24": {
         "title": "Tarkista, tuleeko sähköä",
         "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta punaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
         "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään.",
         "night": "Yöllä sähköpula näkyy selvästi. Valot eivät syty rakennuksissa, joissa ei ole käyttäjiä tai sähköä."
       },
-      "step18": {
+      "step25": {
         "title": "Rakenna aurinkovoimala",
         "description": "Sähkön jakeluun tarvitaan ensin voimalaitos, joka tuottaa sähköä. Rakenna ”Aurinkovoimala” punaisella merkillä merkitylle tontille. Tavallisesti valmistuminen vie aikaa, mutta opetusohjelmassa rakennusaika ohitetaan."
       },
-      "step19": {
+      "step26": {
         "title": "Rakenna sähköasema",
         "description": "Voimalaitoksen tuottamaa suurjännitesähköä ei voi sellaisenaan käyttää kodeissa. Sähköasema muuntaa sen kotitalouksille sopivaksi ja jakaa sen tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Sähköasema” kerrostalon lähellä olevalle punaisella merkillä merkitylle tontille."
       },
-      "step20": {
+      "step27": {
         "title": "Yhdistä voimalinjalla",
         "description": "Vaikka voimalaitos ja sähköasema ovat erillään, ne voi yhdistää, kun sähkölle on reitti. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Sähkö”-kohdasta ”Voimalinja” ja vedä linja aurinkovoimalan liitäntäpisteestä sähköaseman liitäntäpisteeseen. Kun yhdistät pisteet suoraan, linja syntyy yhdellä vedolla."
       },
-      "step21": {
+      "step28": {
         "title": "Tarkista sähkönjakelu",
         "description": "Anna ajan kulua. Voi kestää muutaman kuukauden, ennen kuin sähkö kulkee aurinkovoimalasta sähkölinjaa pitkin sähköasemalle."
       },
-      "step22": {
+      "step29": {
         "title": "Tarkista valot uudelleen",
         "description": "Käy uudelleen samassa kodissa punaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa."
       },
-      "step23": {
+      "step30": {
         "title": "Etsi vesilähde",
-        "description": "Seuraavaksi vesihuolto. Vesijohtovesi pumpataan maan alta ja johdetaan kaupunkiin. Selvitä ensin, mistä vettä voi pumpata. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”-painiketta.",
+        "description": "Seuraavaksi vesihuolto. Vesijohtovesi otetaan rannalla olevasta vesilähteestä ja johdetaan kaupunkiin. Selvitä ensin, mistä vettä voi ottaa. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”-painiketta.",
         "show": "Valitse pystysuorista välilehdistä ”Luonnonvarat” ja vaihda asetukseksi ”Näytä”. Vesilähteet näkyvät kartalla vaaleansinisinä. Napsauta punaisella merkillä merkittyä vesilähdettä ja avaa sen tiedot."
       },
-      "step24": {
-        "title": "Rakenna pohjavesipumppu",
-        "description": "Pohjavesipumppu pumppaa vettä maan alta, joten se on rakennettava vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Pohjavesipumppu” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
+      "step31": {
+        "title": "Rakenna vedenottamo",
+        "description": "Vedenottamo ottaa vettä vesilähteestä, joten se on rakennettava rannalle vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Vedenottamo” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
       },
-      "step25": {
+      "step32": {
         "title": "Rakenna vesipumppaamo",
-        "description": "Pumpattua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” kerrostalon lähellä olevalle punaisella merkillä merkitylle tontille."
+        "description": "Otettua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” sähköaseman vieressä olevalle punaisella merkillä merkitylle tontille."
       },
-      "step26": {
+      "step33": {
         "title": "Yhdistä siirtovesijohdolla",
-        "description": "Pohjavesipumpun pumppaama vesi tarvitsee putken, jota pitkin se kulkee vesipumppaamolle. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Vesi”-kohdasta ”Siirtovesijohto” ja vedä putki pohjavesipumpun liitäntäpisteestä vesipumppaamon liitäntäpisteeseen. Kierrä laajasti itäpuolelta, jotta putki ei osu teihin tai voimalinjoihin."
+        "description": "Vedenottamon ottama vesi tarvitsee putken, jota pitkin se kulkee vesipumppaamolle. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Vesi”-kohdasta ”Siirtovesijohto” ja vedä putki vedenottamon liitäntäpisteestä vesipumppaamon liitäntäpisteeseen. Yhdistä pisteet suoraan, jotta putki ei risteä pääkadun kanssa."
       },
-      "step27": {
+      "step34": {
         "title": "Tarkista vedenjakelu",
-        "description": "Anna ajan edetä ”Aloita”-painikkeella, napsauta vesipumppaamoa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu runkovesi ei ole 0. Ennen kuin pohjavesipumppu saa työntekijät ja vesi tulee perille, voi kulua useita kuukausia."
+        "description": "Anna ajan edetä ”Aloita”-painikkeella, napsauta vesipumppaamoa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu runkovesi ei ole 0. Ennen kuin vedenottamo saa työntekijät ja vesi tulee perille, voi kulua useita kuukausia."
       },
-      "step28": {
+      "step35": {
         "title": "Yhdistä tie esikaupunkialueeseen",
-        "description": "Vesi on saapunut vesipumppaamolle ja peruspalvelut ovat kunnossa. Lopuksi liitetään kaupunkiin läheinen ”Suburban Residential Area”. Liittämättömän esikaupunkialueen liittäminen edellyttää ensin tien yhdistämistä sen ulkoreunan sisäänkäyntiin. Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja jatka tietä aiemmin rakentamasi kadun länsipäästä läntisen esikaupunkialueen sisäänkäyntiin. Koska tämä on opetusohjelma, vahvistaminen ja ”Seuraava”-painike ohittavat rakennusajan."
+        "description": "Vesi on saapunut vesipumppaamolle ja peruspalvelut ovat kunnossa. Lopuksi liitetään kaupunkiin läheinen ”Suburban Residential Area”. Liittämättömän esikaupunkialueen liittäminen edellyttää ensin tien yhdistämistä sen ulkoreunan sisäänkäyntiin. Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja jatka tietä aiemmin rakentamasi kadun päästä sen takana olevan esikaupunkialueen sisäänkäyntiin. Koska tämä on opetusohjelma, vahvistaminen ja ”Seuraava”-painike ohittavat rakennusajan."
       },
-      "step29": {
+      "step36": {
         "title": "Liitä esikaupunkiasuinalue",
-        "description": "Tie on nyt valmis ja voit liittää läntisen esikaupunkialueen. Esikaupunkiasuinalueet liitetään kaupunkiin liittämispisteillä, kun tieyhteys on valmis. Avaa tietopaneeli napsauttamalla punaisen merkin yläpuolella olevaa lukkokuvaketta.",
+        "description": "Tie on nyt valmis ja voit liittää katusi päässä olevan esikaupunkialueen. Esikaupunkiasuinalueet liitetään kaupunkiin liittämispisteillä, kun tieyhteys on valmis. Avaa tietopaneeli napsauttamalla punaisen merkin yläpuolella olevaa lukkokuvaketta.",
         "annex": "Tietopaneelissa näet asukkaiden taitoprofiilin, arvioidun väkiluvun, arvioidun sähkön ja veden tarpeen sekä tarvittavat pisteet. Kaikki ehdot täyttyvät, joten paina ”Annex Suburb” liittääksesi alueen kaupunkiin ja paina sitten ”Seuraava”."
       },
-      "step30": {
+      "step37": {
         "title": "Kaupunkirakentamisen perusteet hallussa",
         "description": "Olet liittänyt esikaupunkiasuinalueen kaupunkiisi. Kartan pohjoisosassa on toinen esikaupunkialue erilaisella asukasprofiililla — kokeile yhdistää sinne tie ja liittää se jatkaessasi rakentamista. Rakenna teitä, luo tontteja, määritä kaupunginosan säännöt, rakenna asuntoja, tuo sähkö ja vesi ja liitä esikaupunkialueita. Tämä on kaupunkirakentamisen peruskulku. Viimeistele perusohjauksen opetusohjelma painamalla ”Seuraava”."
       }

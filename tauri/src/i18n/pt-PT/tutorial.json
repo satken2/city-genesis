@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controlos básicos",
-      "description": "Aprenda os seus objetivos como presidente da câmara e como planear antes de avançar o tempo. Depois de experimentar a câmara, prolongará uma estrada para criar um novo bairro residencial, garantirá habitação, eletricidade e água e anexará uma área residencial suburbana.",
+      "description": "Aprenda os seus objetivos como presidente da câmara e como planear antes de avançar o tempo. Depois de experimentar a câmara, dará uma volta pela vila para conhecer o estado dos edifícios e o significado dos ícones. A seguir, prolongará uma estrada para criar um novo bairro residencial, garantirá habitação, eletricidade e água e anexará uma área residencial suburbana.",
       "step1": {
         "title": "Comece a construir a cidade como presidente da câmara",
         "role": "Em City Genesis, faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos, decide como se usa o solo e define os impostos e o orçamento dos serviços públicos. A sua missão é criar as condições para a vida dos moradores e a atividade das empresas. Clique em «Seguinte» para continuar.",
@@ -20,120 +20,169 @@
         "description": "O «modo de voo» ativa-se com Shift+F. W/A/S/D movem a câmara na direção do olhar, o rato serve para olhar em redor e R/F para subir e descer. Esc termina o modo. O «modo cinema» começa com o botão no canto superior esquerdo do ecrã. A câmara contorna a cidade e pode olhar em redor com o rato. Shift alterna entre orbitar e deslocar-se, Espaço pausa e Retrocesso inverte o sentido. Em ambos os modos, os painéis do ecrã ficam ocultos. Depois de experimentar, volte ao ecrã normal com Esc e clique em «$t(tutorial.nextButton)»."
       },
       "step4": {
-        "title": "Veja o limite da cidade",
-        "description": "A câmara está no limite leste da vila. Pode construir dentro do retângulo onde o terreno aparece em pormenor. A câmara também só se move dentro destes limites. Clique em «$t(tutorial.nextButton)» para começar a criar um novo bairro residencial."
+        "title": "Dê uma volta pela vila",
+        "hall": "Antes de começar a construir estradas, vamos conhecer esta vila da esquerda para a direita. Primeiro, a Câmara Municipal: é aqui que trabalha como presidente da câmara, e todas as cidades começam por ela.",
+        "homes": "A casa pequena à esquerda é uma moradia e o edifício grande à direita é um prédio de habitação. Onde há lotes, os moradores e as empresas constroem por iniciativa própria casas, lojas e escritórios."
       },
       "step5": {
+        "title": "A costa e uma atração turística",
+        "port": "Alguns edifícios só podem ser construídos junto à água. Este terminal de contentores é um deles: ocupa um lote virado para o mar e troca mercadorias por navio com o exterior da cidade.",
+        "island": "Aterrando o mar, pode criar até uma ilha artificial como esta. Depois de a ligar com uma ponte, pode construir nela tal como em terra firme.",
+        "landfill": "Uma lixeira é um local onde se amontoa o lixo. É barata de construir, mas ocupa muito terreno e polui o ar em redor, por isso convém mantê-la longe das casas.",
+        "offshore": "Algumas instalações ficam no mar. Este parque eólico marítimo produz eletricidade sem ocupar terreno e envia-a para a costa através de linhas elétricas.",
+        "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Não pode construí-las, por isso, quando encontrar uma, disponibilize hotéis e transportes para dar vida à cidade."
+      },
+      "step6": {
+        "title": "Edifícios degradados",
+        "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
+        "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
+        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
+      },
+      "step7": {
+        "title": "Incidentes e acidentes",
+        "fire": "Chamas e fumo indicam que há um incêndio num edifício. Um quartel de bombeiros nas proximidades limita os estragos.",
+        "crime": "Ocorreu um crime no edifício com este ícone. Os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Construa esquadras de polícia para manter a segurança pública.",
+        "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada e aparece este ícone, as condições sanitárias são más e a saúde dos moradores ressente-se. Construa mais incineradoras e ETAR.",
+        "accident": "Um carro destruído na estrada indica que houve um acidente de viação. Os acidentes são mais frequentes nas estradas com muito trânsito e nas que têm um limite de velocidade demasiado alto."
+      },
+      "step8": {
+        "title": "Edifícios e estradas em obras",
+        "planned": "Um edifício translúcido é um plano ainda por construir. Um plano com um ícone, como o da direita, está em espera: a obra só começa quando definir a data de início.",
+        "constructing": "Quando a obra começa, o terreno é nivelado dentro de uma vedação, como à esquerda, e depois o edifício vai-se erguendo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de fundos.",
+        "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição.",
+        "road": "As estradas também aparecem em obras até estarem concluídas. Este ícone indica que a obra da estrada está atrasada por falta de fundos."
+      },
+      "step9": {
+        "title": "Problemas de localização",
+        "nonconforming": "Este ícone assinala um edifício que não cumpre os regulamentos de construção do seu lote. Não é reparado, por isso será demolido quando se degradar.",
+        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele.",
+        "resource": "Este ícone assinala um recurso natural prestes a esgotar-se. Quando se esgotar, as instalações que o extraem ou que dele captam água deixam de poder funcionar."
+      },
+      "step10": {
+        "title": "Alertas das instalações",
+        "capacity": "Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
+        "disconnected": "Este ícone assinala uma instalação sem uma linha elétrica ou uma conduta adutora ligada. Esta subestação também não consegue distribuir eletricidade enquanto não lhe ligar uma linha elétrica.",
+        "stopped": "Este ícone indica que uma instalação de eletricidade, água ou outro serviço está parada ou desabou. Enquanto esta estação elevatória estiver parada, a água não chega aos edifícios em redor.",
+        "understaffed": "Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
+      },
+      "step11": {
+        "title": "Os arredores da vila",
+        "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
+        "stations": "Há duas estações nesta via férrea. Uma plataforma, só por si, já serve de estação, como a da esquerda, mas com um edifício da estação, como o da direita, pode reunir várias plataformas numa única estação.",
+        "border": "O retângulo onde o terreno aparece em pormenor é a área onde pode construir a cidade. A estrada e a via férrea continuam para lá desse limite, fora da cidade, onde se veem um posto fronteiriço e outra estação.",
+        "farewell": "A visita à vila termina aqui. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista. Ao clicar em «$t(tutorial.nextButton)», os edifícios de demonstração são retirados e começa a construir a sua cidade."
+      },
+      "step12": {
         "title": "Deixe a cidade crescer sozinha",
         "run": "Primeiro, vamos avançar no tempo. Clique uma vez em «Iniciar» no painel de comando.",
         "proposal": "Quando restam poucos lotes livres, a cidade propõe alargar a rede viária no fim de um turno. No mapa, as linhas são as estradas novas e os quadrados são os lotes criados quando as estradas estiverem concluídas. Verifique o custo estimado e clique em «OK» para aprovar a proposta.",
         "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vai traçar uma estrada por si. Clique em «Seguinte»."
       },
-      "step6": {
+      "step13": {
         "title": "Prolongue a estrada",
-        "description": "Claro que, enquanto presidente da câmara, também pode construir estradas manualmente. Prolongue para oeste a rua que atravessa a vila de leste a oeste, abrindo caminho para o bairro residencial. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção.",
+        "description": "Claro que, enquanto presidente da câmara, também pode construir estradas manualmente. Trace uma estrada desde a rua principal na sua direção para criar um novo bairro residencial. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção.",
         "confirm": "O terreno ao longo de uma estrada é dividido em lotes quando a estrada fica concluída. A dimensão de cada lote escolhe-se para cada lado da estrada em «Lotes junto à estrada criados na conclusão», no painel de construção. Decida conforme os edifícios que quer receber: lotes mais pequenos para habitação, lotes maiores para fábricas ou terrenos agrícolas. Como esta estrada se destina a um bairro residencial, deixe como está. Clique em «Confirmar» no painel de construção para guardar e depois clique em «Seguinte»."
       },
-      "step7": {
+      "step14": {
         "title": "Conclua a estrada",
         "description": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todos os meses.",
         "description_week": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todas as semanas."
       },
-      "step8": {
+      "step15": {
         "title": "Os lotes estão criados",
         "description": "A estrada está concluída e foram criados lotes ao longo dela. Os edifícios só podem ser construídos em lotes, e é por o lote dar para a estrada que pessoas e mercadorias podem entrar e sair. Para acrescentar lotes ao longo de uma estrada existente, use «Lotes» no painel de ícones."
       },
-      "step9": {
+      "step16": {
         "title": "Crie um bairro",
         "description": "Antes de construir, decida em que tipo de lugar quer transformar esta rua. Sem uma orientação definida, pode surgir uma fábrica mesmo ao lado das casas. A orientação de cada local define-se por «Bairro». Os bairros atribuem-se estrada a estrada, e cada lote pertence ao bairro da estrada para a qual dá. Clique em «Bairros» no painel de ícones para abrir a janela «Editar bairros»: vai ver que, para já, toda a vila forma um único bairro.",
         "create": "Use o modo de seleção «Lado da rua». Mude a ferramenta para «Criar novo bairro», mantenha Ctrl premido e arraste ao longo da estrada que prolongou. Os dois lados da estrada pintada, com os lotes que lhes dão frente, passam a formar um novo bairro."
       },
-      "step10": {
+      "step17": {
         "title": "O bairro foi dividido",
         "description": "A nova rua ficou separada do centro da vila, como um bairro próprio. Como pode ver a população e os preços de cada bairro e decidir que edifícios se podem lá construir, cada zona pode crescer da forma que mais lhe convém. Depois de verificar, feche a janela «Editar bairros»."
       },
-      "step11": {
+      "step18": {
         "title": "Abra os detalhes do bairro",
         "description": "Vamos configurar o novo bairro como zona residencial. Mostre os bairros com o ícone no canto inferior esquerdo do ecrã e clique na etiqueta do bairro que acabou de criar para abrir os respetivos detalhes."
       },
-      "step12": {
+      "step19": {
         "title": "Defina-o como residencial",
         "description": "Nos regulamentos de construção, na parte inferior do painel, escolhe os edifícios que podem ser construídos nos lotes deste bairro. Aqui queremos uma zona residencial tranquila, por isso clique em todos os edifícios exceto «Habitação coletiva» e «Moradia» para os desativar."
       },
-      "step13": {
+      "step20": {
         "title": "Verifique um lote",
         "description": "Os regulamentos definidos no bairro aplicam-se a todos os lotes desse bairro. Mostre os lotes com o ícone no canto inferior esquerdo do ecrã e clique no lote com o marcador vermelho para abrir os respetivos detalhes."
       },
-      "step14": {
+      "step21": {
         "title": "Os regulamentos foram aplicados",
         "description": "Na parte inferior do painel do lote, vê-se o regulamento definido no bairro, que só permite «Habitação coletiva» e «Moradia». A partir de agora, nos lotes desta rua só se pode construir habitação. Não é preciso configurar lote a lote: basta definir a orientação do bairro para que toda a rua a siga."
       },
-      "step15": {
+      "step22": {
         "title": "Construa habitação",
         "description": "Vamos construir habitação pública. Normalmente, quando há quem queira viver na cidade, o setor privado constrói habitação automaticamente; mas se o município construir habitação pública, a falta de casas resolve-se logo. Clique em «Construção» no painel de ícones.",
         "select": "Escolha «Prédio de habitação» na categoria «Habitação», clique num lote à sua escolha no novo bairro para definir o local da obra e clique em «Confirmar»."
       },
-      "step16": {
+      "step23": {
         "title": "Conclua a habitação",
         "description": "Tal como as estradas, os edifícios não podem ser habitados só por estarem planeados. Um prédio de habitação demora mais de meio ano a ficar concluído. Avance no tempo com «Iniciar» e aguarde a conclusão."
       },
-      "step17": {
+      "step24": {
         "title": "Verifique se a eletricidade chega",
         "description": "Vamos observar uma família para ver se os habitantes da cidade têm eletricidade.\nClique no prédio com o marcador vermelho. No separador «Edifício», selecione a família em «Inquilinos».",
         "visit": "O botão «Visitar a habitação» na parte superior do painel permite ver a casa desta família por dentro. Vamos espreitar.",
         "night": "À noite, a falta de eletricidade vê-se facilmente. As luzes não se acendem em edifícios sem ocupantes ou sem eletricidade."
       },
-      "step18": {
+      "step25": {
         "title": "Construa uma central solar",
         "description": "Para levar eletricidade às casas, primeiro é preciso uma central que a produza. Construa uma «Central solar» no lote com o marcador vermelho. Normalmente a obra demora algum tempo, mas, como isto é um tutorial, a duração da obra é ignorada e a central fica logo concluída."
       },
-      "step19": {
+      "step26": {
         "title": "Construa uma subestação",
         "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador vermelho, perto do prédio de habitação."
       },
-      "step20": {
+      "step27": {
         "title": "Ligue com uma linha elétrica",
         "description": "Mesmo que a central e a subestação fiquem afastadas, basta um caminho para a eletricidade para ficarem ligadas. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da central solar até ao ponto de ligação da subestação. Se ligar os pontos em linha reta, basta um único troço."
       },
-      "step21": {
+      "step28": {
         "title": "Verifique o abastecimento de eletricidade",
         "description": "Avance o tempo. A eletricidade da central solar pode demorar alguns meses a chegar à subestação pela linha de transporte."
       },
-      "step22": {
+      "step29": {
         "title": "Veja se já há luz",
         "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
       },
-      "step23": {
+      "step30": {
         "title": "Procure uma fonte de água",
-        "description": "Agora, a água. A água da rede é água subterrânea bombeada e enviada para a vila. Comece por descobrir onde é possível bombear água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
+        "description": "Agora, a água. A água da rede é captada numa fonte de água na margem e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
         "show": "Nos separadores verticais, escolha «Recursos naturais» e mude para «Visível». As fontes de água aparecem no mapa a azul-claro. Clique na fonte de água com o marcador vermelho para abrir os detalhes."
       },
-      "step24": {
-        "title": "Construa uma bomba de água subterrânea",
-        "description": "A bomba de água subterrânea extrai água do subsolo, por isso tem de ser construída onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Bomba de água subterrânea» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada."
+      "step31": {
+        "title": "Construa uma captação de água",
+        "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada."
       },
-      "step25": {
+      "step32": {
         "title": "Construa uma estação elevatória",
-        "description": "A água extraída não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador vermelho, perto do prédio de habitação."
+        "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador vermelho, ao lado da subestação."
       },
-      "step26": {
+      "step33": {
         "title": "Ligue com uma conduta",
-        "description": "É preciso uma conduta para levar a água extraída pela bomba de água subterrânea até à estação elevatória. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da bomba de água subterrânea até ao ponto de ligação da estação elevatória. Para não interferir com as estradas e a linha elétrica, faça um desvio largo pelo lado leste."
+        "description": "É preciso uma conduta para levar a água da captação até à estação elevatória. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da captação de água até ao ponto de ligação da estação elevatória. Ligue os dois pontos em linha reta para que a conduta não cruze a rua principal."
       },
-      "step27": {
+      "step34": {
         "title": "Verifique o abastecimento de água",
-        "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a bomba de água subterrânea reunir trabalhadores e a água chegar."
+        "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
-      "step28": {
+      "step35": {
         "title": "Ligue uma estrada ao subúrbio",
-        "description": "A água chegou à estação elevatória e as infraestruturas básicas estão prontas. Por fim, vamos anexar à cidade uma «Área residencial suburbana» próxima. Antes de poder anexar um subúrbio por anexar, tem de ligar uma estrada a uma entrada no seu perímetro exterior. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e prolongue uma estrada desde a extremidade oeste da rua que prolongou até à entrada do subúrbio a oeste. Por se tratar de um tutorial, confirmar a estrada e clicar em «Seguinte» salta o tempo de construção."
+        "description": "A água chegou à estação elevatória e as infraestruturas básicas estão prontas. Por fim, vamos anexar à cidade uma «Área residencial suburbana» próxima. Antes de poder anexar um subúrbio por anexar, tem de ligar uma estrada a uma entrada no seu perímetro exterior. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e prolongue uma estrada desde a extremidade da rua que criou até à entrada do subúrbio que fica mais à frente. Por se tratar de um tutorial, confirmar a estrada e clicar em «Seguinte» salta o tempo de construção."
       },
-      "step29": {
+      "step36": {
         "title": "Anexe a área residencial suburbana",
-        "description": "A estrada já está concluída e pode agora anexar o subúrbio oeste. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
+        "description": "A estrada já está concluída e pode agora anexar o subúrbio ao fundo da sua rua. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
         "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
       },
-      "step30": {
+      "step37": {
         "title": "As bases da cidade estão lançadas",
         "description": "Anexou a área residencial suburbana à sua cidade. A norte existe outro subúrbio com um perfil de residentes diferente; experimente ligá-lo por estrada e anexá-lo à medida que continua a construir. Traçar estradas, preparar parcelas, definir as regras do distrito, construir habitação, levar eletricidade e água e anexar subúrbios: este é o ciclo básico da construção urbana. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }

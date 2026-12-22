@@ -3,7 +3,7 @@
     "startButton": "Beginnen",
     "controls": {
       "title": "Basisbediening",
-      "description": "Leer je doelen als burgemeester en hoe je plant voordat je de tijd vooruitzet. Nadat je de camera hebt uitgeprobeerd, verleng je een weg voor een nieuwe woonwijk, regel je woningen, stroom en water en lijf je een buitenwijk in.",
+      "description": "Leer je doelen als burgemeester en hoe je plant voordat je de tijd vooruitzet. Nadat je de camera hebt uitgeprobeerd, maak je een ronde door de stad en leer je waaraan je de staat van gebouwen herkent en wat de pictogrammen betekenen. Daarna verleng je een weg voor een nieuwe woonwijk, regel je woningen, stroom en water en lijf je een buitenwijk in.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
         "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant wegen en voorzieningen, bepaalt hoe de grond wordt gebruikt en stelt de belastingen en het budget voor openbare diensten vast. Jouw taak is een omgeving te scheppen waarin inwoners en bedrijven kunnen leven en werken. Klik op “Volgende” om verder te lezen.",
@@ -20,120 +20,169 @@
         "description": "De “vliegmodus” start je met Shift+F. Met W/A/S/D beweeg je in je kijkrichting, met de muis kijk je rond en met R/F ga je omhoog of omlaag. Met Esc stop je de modus. De “filmmodus” start je met de knop linksboven in beeld. De camera cirkelt dan om de stad heen en met de muis kijk je rond. Met Shift wissel je tussen rondcirkelen en vooruitbewegen, met de spatiebalk pauzeer je en met Backspace speel je achteruit af. In beide modi verdwijnen de panelen van het scherm. Heb je het uitgeprobeerd, ga dan met Esc terug naar het normale scherm en klik op “$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Bekijk de stadsgrens",
-        "description": "De camera staat aan de oostgrens van de stad. Je kunt bouwen binnen de rechthoek waar het terrein in detail te zien is. Ook de camera blijft binnen die grens. Klik op “$t(tutorial.nextButton)” om een nieuwe woonwijk aan te leggen."
+        "title": "Bekijk de stad",
+        "hall": "Voordat je wegen gaat aanleggen, bekijken we deze stad van links naar rechts. We beginnen bij het stadhuis. Dat is jouw werkplek als burgemeester, en elke stad begint met het plaatsen van een stadhuis.",
+        "homes": "Het kleine huis links is een vrijstaand huis, het grote gebouw rechts een appartementencomplex. Woningen, winkels en kantoren bouwen inwoners en bedrijven zelf, zolang er percelen zijn."
       },
       "step5": {
+        "title": "De kust en een toeristische trekpleister",
+        "port": "Sommige gebouwen kun je alleen aan het water bouwen. Deze containerterminal is er een van: hij staat op een perceel aan zee en wisselt per schip goederen uit met de buitenwereld.",
+        "island": "Door de zee te dempen kun je zelfs een kunstmatig eiland zoals dit aanleggen. Zodra er een brug naartoe loopt, kun je er net zo bouwen als op het vasteland.",
+        "landfill": "Een vuilstortplaats is een plek waar afval wordt opgehoopt. Zo'n plaats is goedkoop aan te leggen, maar neemt veel land in en vervuilt de lucht eromheen, dus houd haar uit de buurt van woningen.",
+        "offshore": "Sommige voorzieningen staan op zee. Dit offshore windpark wekt stroom op zonder land in te nemen en stuurt die via hoogspanningsleidingen naar de kust.",
+        "landmark": "Toeristische trekpleisters lokken bezoekers van buiten de stad. Je kunt ze niet zelf bouwen, dus als je er een vindt, zorg dan voor hotels en vervoer om de stad te laten opleven."
+      },
+      "step6": {
+        "title": "Vervallen gebouwen",
+        "aged": "Dit is hetzelfde soort gebouw als het appartementencomplex van daarnet, maar de muren zijn vuil. Vuile muren betekenen dat een gebouw oud en versleten raakt.",
+        "closed": "Een gebouw met gesloten rolluiken en onkruid op het terrein is niet meer in bedrijf.",
+        "collapsed": "Een berg puin is een gebouw dat door ouderdom of brand is ingestort. Je herkent het aan dit pictogram. Het puin blijft liggen tot jij het als burgemeester laat opruimen."
+      },
+      "step7": {
+        "title": "Incidenten en ongelukken",
+        "fire": "Vlammen en rook betekenen dat er brand is in een gebouw. Met een brandweerkazerne in de buurt blijft de schade beperkt.",
+        "crime": "In een gebouw met dit pictogram is een misdrijf gepleegd. Graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Bouw politiebureaus om de veiligheid te bewaren.",
+        "sanitation": "Waar vuilniszakken zich langs de weg opstapelen en dit pictogram verschijnt, is de hygiëne slecht en lijdt de gezondheid van de inwoners. Bouw meer afvalverbrandingsinstallaties en rioolwaterzuiveringen.",
+        "accident": "Staat er een kapotte auto op de weg, dan is er een verkeersongeluk gebeurd. Dat gebeurt vaker op drukke wegen en op wegen waar de maximumsnelheid te hoog is."
+      },
+      "step8": {
+        "title": "Gebouwen en wegen in aanbouw",
+        "planned": "Een halfdoorzichtig gebouw is een plan dat nog gebouwd moet worden. Bij een plan met een pictogram, zoals rechts, is de bouwstart uitgesteld: het werk begint pas als je een startdatum vastlegt.",
+        "constructing": "Als de bouw begint, wordt eerst achter een hek de grond geëgaliseerd, zoals links. Daarna verrijst het gebouw tussen de steigers, zoals rechts. Het pictogram rechts betekent dat het werk vertraging heeft door geldgebrek.",
+        "demolishing": "Een gebouw dat van bovenaf verdieping voor verdieping lager wordt, wordt gesloopt.",
+        "road": "Ook wegen zien er tot de oplevering uit als bouwplaatsen. Dit pictogram betekent dat de aanleg van de weg vertraging heeft door geldgebrek."
+      },
+      "step9": {
+        "title": "Problemen met de locatie",
+        "nonconforming": "Dit pictogram staat bij een gebouw dat niet voldoet aan de bouwvoorschriften van het perceel. Het wordt niet gerepareerd en dus gesloopt zodra het vervallen is.",
+        "far": "Dit pictogram staat bij een gebouw dat ver van een weg ligt. Mensen en goederen kunnen er moeilijk komen en gaan, dus trek een weg door tot in de buurt.",
+        "resource": "Dit pictogram staat bij een natuurlijke hulpbron die bijna is uitgeput. Als die op is, kunnen de voorzieningen die er delfstoffen of water winnen niet meer werken."
+      },
+      "step10": {
+        "title": "Waarschuwingen van voorzieningen",
+        "capacity": "Dit pictogram staat bij een voorziening die bijna op volle capaciteit draait. Meer vraag kan ze nauwelijks aan, dus overweeg er een bij te bouwen.",
+        "disconnected": "Dit pictogram staat bij een voorziening waarop geen hoogspanningsleiding of waterleiding is aangesloten. Ook dit onderstation kan pas stroom verdelen als je er een hoogspanningsleiding op aansluit.",
+        "stopped": "Dit pictogram betekent dat een voorziening voor stroom, water of iets dergelijks stilligt of is ingestort. Zolang dit waterpompstation stilligt, krijgen de gebouwen eromheen geen water.",
+        "understaffed": "Dit pictogram staat bij een openbare voorziening die haar werk niet kan doen. Dit ziekenhuis heeft te weinig personeel. Klik op een voorziening om te zien wat er ontbreekt."
+      },
+      "step11": {
+        "title": "De rand van de stad",
+        "slum": "Kleine hutjes die dicht op elkaar staan, vormen een sloppenwijk. Die breidt zich uit als meer mensen geen woning kunnen vinden, en krimpt zodra er genoeg woningen zijn.",
+        "stations": "Aan dit spoor liggen twee stations. Een perron alleen werkt al als station, zoals links, maar met een stationsgebouw, zoals rechts, kun je meerdere perrons tot één station samenvoegen.",
+        "border": "De rechthoek waar het terrein in detail te zien is, is het gebied waarin je kunt bouwen. De weg en het spoor lopen over de grens door, de stad uit. Daarachter zie je een grenspost en nog een station.",
+        "farewell": "Dit was de rondleiding. Wat de pictogrammen betekenen, kun je altijd nakijken op het tabblad “Waarschuwingen” van het weergavepaneel. Als je op “$t(tutorial.nextButton)” klikt, worden de gebouwen van de rondleiding opgeruimd en begin je aan je stad."
+      },
+      "step12": {
         "title": "Laat de stad zelf groeien",
         "run": "Laat eerst de tijd lopen. Klik één keer op “Starten” in de cockpit.",
         "proposal": "Als er weinig vrije percelen over zijn, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
         "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrammenpaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
       },
-      "step6": {
+      "step13": {
         "title": "Verleng de weg",
-        "description": "Natuurlijk kun je als burgemeester ook zelf handmatig wegen aanleggen. Verleng de oost-weststraat van het dorp naar het westen, zodat er een weg naar de woonwijk komt. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
+        "description": "Natuurlijk kun je als burgemeester ook zelf handmatig wegen aanleggen. Trek een weg vanaf de hoofdstraat naar je toe om een nieuwe woonwijk te maken. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
         "confirm": "De grond langs een weg wordt in percelen verdeeld zodra de weg is opgeleverd. Bij “Percelen langs de weg na oplevering” in het bouwpaneel kies je voor de linker- en rechterkant van de weg apart hoe groot elk perceel wordt. Laat dat afhangen van de gebouwen die je er wilt hebben: kleinere percelen voor woningen, grotere voor fabrieken en landbouw. Deze weg is voor een woonwijk, dus laat de instelling zoals ze is. Klik in het bouwpaneel op “Bevestigen” om de weg op te slaan en klik daarna op “Volgende”."
       },
-      "step7": {
+      "step14": {
         "title": "Maak de weg af",
         "description": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke maand geld.",
         "description_week": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke week geld."
       },
-      "step8": {
+      "step15": {
         "title": "De percelen zijn klaar",
         "description": "De weg is opgeleverd en langs de weg zijn percelen ontstaan. Gebouwen kunnen alleen op percelen staan, en doordat een perceel aan een weg ligt, kunnen mensen en goederen er komen en gaan. Wil je percelen toevoegen langs een bestaande weg, gebruik dan “Percelen” in het pictogrammenpaneel."
       },
-      "step9": {
+      "step16": {
         "title": "Maak een wijk",
         "description": "Bepaal voordat je gaat bouwen wat er van deze straat moet worden. Zonder plan kan er zomaar een fabriek naast de woningen verrijzen. Zo’n koers bepaal je per “wijk”. Wijken worden per weg ingesteld, en een perceel hoort bij de wijk van de weg waaraan het ligt. Klik in het pictogrammenpaneel op “Wijken” om het venster “Wijken bewerken” te openen: je ziet dat het hele dorp nu nog één wijk is.",
         "create": "Kies als selectiemethode “Straatkant”. Zet het gereedschap op “Nieuwe wijk maken”, houd Ctrl ingedrukt en sleep over de weg die je hebt verlengd. Beide kanten van de weg waarover je sleept worden samen met de percelen eraan een nieuwe wijk."
       },
-      "step10": {
+      "step17": {
         "title": "De wijk is gesplitst",
         "description": "De nieuwe straat is nu een eigen wijk, los van het dorpscentrum. Per wijk kun je bevolking en prijzen bekijken en bepalen welke gebouwen er mogen komen, zodat elk gebied zich ontwikkelt op een manier die erbij past. Sluit het venster “Wijken bewerken” als je het hebt bekeken."
       },
-      "step11": {
+      "step18": {
         "title": "Open de wijkgegevens",
         "description": "Maak van de nieuwe wijk een woonwijk. Toon de wijken met het pictogram linksonder in beeld en klik op het label van de wijk die je net hebt gemaakt om de wijkgegevens te openen."
       },
-      "step12": {
+      "step19": {
         "title": "Maak er een woonwijk van",
         "description": "Met de bouwvoorschriften onder in het paneel kies je welke gebouwen op de percelen van deze wijk mogen komen. Dit moet een rustige plek om te wonen worden, dus klik alle gebouwen behalve “Appartementen” en “Eengezinswoning” aan om ze uit te schakelen."
       },
-      "step13": {
+      "step20": {
         "title": "Bekijk een perceel",
         "description": "De voorschriften van een wijk gelden voor alle percelen in die wijk. Toon de percelen met het pictogram linksonder in beeld en klik op het perceel met de rode markering om de perceelgegevens te openen."
       },
-      "step14": {
+      "step21": {
         "title": "De voorschriften zijn doorgevoerd",
         "description": "Onder in het perceelpaneel zie je dat het voorschrift van de wijk is doorgevoerd: alleen “Appartementen” en “Eengezinswoning” zijn toegestaan. In deze straat kunnen nu alleen nog woningen komen. Je hoeft percelen dus niet één voor één in te stellen: bepaal de koers van een wijk en de hele straat volgt."
       },
-      "step15": {
+      "step22": {
         "title": "Bouw woningen",
         "description": "Laten we gemeentelijke woningen bouwen. Normaal bouwen particulieren vanzelf woningen als er mensen zijn die hier willen wonen, maar met gemeentelijke woningen vul je een woningtekort meteen aan. Klik in het pictogrammenpaneel op “Bouwen”.",
         "select": "Kies in de categorie “Wonen” het “Appartementencomplex”, klik op een perceel naar keuze in de nieuwe wijk als bouwplaats en klik op “Bevestigen”."
       },
-      "step16": {
+      "step23": {
         "title": "Maak de woningen af",
         "description": "Net als bij wegen kun je in een gepland gebouw nog niet wonen. Een appartementengebouw is pas na meer dan een halfjaar klaar. Laat de tijd lopen met “Starten” en wacht tot het is opgeleverd."
       },
-      "step17": {
+      "step24": {
         "title": "Controleer of er stroom is",
         "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
         "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken.",
         "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan."
       },
-      "step18": {
+      "step25": {
         "title": "Bouw een zonnepark",
         "description": "Om stroom te leveren heb je eerst een centrale nodig die stroom opwekt. Bouw een “Zonnepark” op het perceel met de rode markering. Normaal duurt het even voordat zo’n park klaar is, maar omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
-      "step19": {
+      "step26": {
         "title": "Bouw een onderstation",
         "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de rode markering vlak bij het appartementengebouw."
       },
-      "step20": {
+      "step27": {
         "title": "Verbind met een hoogspanningsleiding",
         "description": "Ook als de centrale en het onderstation ver uit elkaar liggen, zijn ze verbonden zodra er een verbinding is waarlangs de stroom kan lopen. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Elektriciteit” de “Hoogspanningsleiding” en trek een lijn van het aansluitpunt van het zonnepark naar het aansluitpunt van het onderstation. Met een rechte lijn tussen de aansluitpunten ben je in één keer klaar."
       },
-      "step21": {
+      "step28": {
         "title": "Controleer de stroomvoorziening",
         "description": "Laat de tijd doorlopen. Het kan enkele maanden duren voordat de stroom van de zonnecentrale via de leiding het onderstation bereikt."
       },
-      "step22": {
+      "step29": {
         "title": "Kijk opnieuw of het licht brandt",
         "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug."
       },
-      "step23": {
+      "step30": {
         "title": "Zoek een waterbron",
-        "description": "Nu het water. Leidingwater is grondwater dat wordt opgepompt en naar het dorp gestuurd. Zoek eerst uit waar je water kunt oppompen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
+        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant gehaald en naar het dorp gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
         "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de waterbron met de rode markering om de gegevens te openen."
       },
-      "step24": {
-        "title": "Bouw een grondwaterpomp",
-        "description": "Een grondwaterpomp pompt water uit de grond op en moet dus op een plek met een waterbron staan. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aanrodegd. Bouw een “Grondwaterpomp” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
+      "step31": {
+        "title": "Bouw een waterinlaat",
+        "description": "Een waterinlaat haalt water uit een waterbron en moet dus aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
-      "step25": {
+      "step32": {
         "title": "Bouw een waterpompstation",
-        "description": "Opgepompt water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de rode markering vlak bij het appartementengebouw."
+        "description": "Het gewonnen water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de rode markering naast het onderstation."
       },
-      "step26": {
+      "step33": {
         "title": "Verbind met een waterleiding",
-        "description": "Je hebt een leiding nodig die het water van de grondwaterpomp naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de grondwaterpomp naar het aansluitpunt van het waterpompstation. Maak een ruime omweg langs de oostkant, zodat de leiding niet botst met de wegen en de hoogspanningsleiding."
+        "description": "Je hebt een leiding nodig die het water van de waterinlaat naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de waterinlaat naar het aansluitpunt van het waterpompstation. Verbind de aansluitpunten in een rechte lijn, zodat de leiding de hoofdstraat niet kruist."
       },
-      "step27": {
+      "step34": {
         "title": "Controleer de watervoorziening",
-        "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de grondwaterpomp werkt en het water aankomt."
+        "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
-      "step28": {
+      "step35": {
         "title": "Sluit een weg aan op de buitenwijk",
-        "description": "Het water heeft het pompstation bereikt, dus de basisvoorzieningen zijn klaar. Tot slot gaan we een nabijgelegen “Suburban Residential Area” inlijven bij de stad. Voordat je een niet-ingelijfde buitenwijk kunt inlijven, moet je een weg aansluiten op een toegang aan de buitenrand. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en trek een weg vanaf het westelijke uiteinde van je verlengde straat naar de toegang van de westelijke buitenwijk. Omdat dit een tutorial is, sla je de bouwtijd over door te bevestigen en op “Volgende” te drukken."
+        "description": "Het water heeft het waterpompstation bereikt, dus de basisvoorzieningen zijn klaar. Tot slot gaan we een nabijgelegen “Suburban Residential Area” inlijven bij de stad. Voordat je een niet-ingelijfde buitenwijk kunt inlijven, moet je een weg aansluiten op een toegang aan de buitenrand. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel en trek een weg vanaf het uiteinde van je verlengde straat naar de toegang van de buitenwijk die daarachter ligt. Omdat dit een tutorial is, sla je de bouwtijd over door te bevestigen en op “Volgende” te drukken."
       },
-      "step29": {
+      "step36": {
         "title": "Lijf de buitenwijk in",
-        "description": "De weg is nu open, zodat je de westelijke buitenwijk kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
+        "description": "De weg is nu open, zodat je de buitenwijk aan het eind van je straat kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
         "annex": "In het detailpaneel bekijk je het vaardigheidsprofiel van de bewoners, het verwachte aantal inwoners, de geschatte vraag naar stroom en water en de benodigde punten. Aan alle voorwaarden is voldaan, dus druk op “Annex Suburb” om de wijk in te lijven en klik daarna op “Volgende”."
       },
-      "step30": {
+      "step37": {
         "title": "De basis staat",
         "description": "Je hebt de buitenwijk bij je stad ingelijfd. Ten noorden ligt nog een buitenwijk met een ander bewonersprofiel; sluit daar straks gerust ook een weg op aan en lijf die in. Wegen aanleggen, kavels maken, wijkregels instellen, woningen bouwen, stroom en water regelen en buitenwijken inlijven: dat is de basis van stedenbouw. Druk op “Volgende” om de tutorial Basisbediening af te ronden."
       }

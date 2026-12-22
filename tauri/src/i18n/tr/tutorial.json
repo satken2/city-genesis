@@ -3,7 +3,7 @@
     "startButton": "Başla",
     "controls": {
       "title": "Temel kontroller",
-      "description": "Belediye başkanı olarak hedeflerinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Kamerayı denedikten sonra yeni bir konut bölgesi için yolu uzatacak, konut, elektrik ve su sağlayacak ve bir banliyö konut bölgesini şehre katacaksınız.",
+      "description": "Belediye başkanı olarak hedeflerinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Kamerayı denedikten sonra kasabayı gezerek binaların durumunu ve simgelerin anlamını öğreneceksiniz. Ardından yeni bir konut bölgesi için yolu uzatacak, konut, elektrik ve su sağlayacak ve bir banliyö konut bölgesini şehre katacaksınız.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
         "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Sakinlerin ve şirketlerin yaşamını ve faaliyetlerini destekleyecek ortamı hazırlamak belediye başkanının görevidir. Açıklamaları okumaya devam etmek için “İleri” düğmesine basın.",
@@ -20,120 +20,169 @@
         "description": "“Uçuş modu” Shift+F ile başlar. W/A/S/D ile baktığınız yöne göre ilerler, fareyle etrafa bakar, R/F ile yükselip alçalırsınız. Esc ile çıkılır. “Sinema modu” ekranın sol üstündeki düğmeyle başlar. Kamera şehrin çevresinde döner, siz de fareyle etrafa bakabilirsiniz. Shift ile çevresinde dönme ve ilerleme arasında geçiş yapın, Space ile duraklatın, Backspace ile geri oynatın. İki modda da ekrandaki paneller gizlenir. Denedikten sonra Esc ile normal ekrana dönün ve “$t(tutorial.nextButton)” düğmesine basın."
       },
       "step4": {
-        "title": "Şehrin sınırına göz atın",
-        "description": "Kamera şehrin doğu sınırında. Arazinin ayrıntılı göründüğü dikdörtgen alanın içine yapı inşa edebilirsiniz. Kamera da bu sınırlar içinde hareket eder. Yeni bir konut bölgesi kurmaya başlamak için “$t(tutorial.nextButton)” düğmesine basın."
+        "title": "Kasabayı gezin",
+        "hall": "Yol yapmaya başlamadan önce bu kasabayı soldan sağa sırayla gezelim. İlk durağımız belediye binası. Belediye başkanı olarak çalışma yeriniz burasıdır ve her şehir bir belediye binası yerleştirilerek kurulmaya başlar.",
+        "homes": "Soldaki küçük yapı müstakil ev, sağdaki büyük bina ise konut sitesi. Parsel olduğu sürece konut, dükkân ve ofis gibi binaları sakinler ve şirketler kendileri inşa eder."
       },
       "step5": {
+        "title": "Kıyı ve turistik bir yer",
+        "port": "Bazı binalar yalnızca su kıyısına inşa edilebilir. Bu konteyner terminali de onlardan biri: denize bakan bir parselde yer alır ve gemilerle şehir dışıyla mal alışverişi yapar.",
+        "island": "Denizi doldurarak bunun gibi yapay bir ada bile oluşturabilirsiniz. Bir köprüyle bağlandığında, orada da karadaki gibi bina yapabilirsiniz.",
+        "landfill": "Çöplük, çöplerin yığıldığı yerdir. Yapımı ucuzdur ama çok arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzakta olması daha iyidir.",
+        "offshore": "Bazı tesisler denizin üzerine kurulur. Bu açık deniz rüzgar çiftliği, karada yer kaplamadan elektrik üretir ve onu elektrik hatlarıyla kıyıya gönderir.",
+        "landmark": "Turistik yerler şehir dışından ziyaretçi çeker. Bunları kendiniz inşa edemezsiniz; bu yüzden bir tane bulduğunuzda oteller ve ulaşım sağlayarak şehri canlandırın."
+      },
+      "step6": {
+        "title": "Yıpranmış binalar",
+        "aged": "Bu, az önceki konut sitesiyle aynı bina, ancak duvarları kirli. Duvarların kirli olması, binanın eskiyip yıprandığını gösterir.",
+        "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
+        "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler ve siz belediye başkanı olarak kaldırtana kadar yerlerinde kalırlar."
+      },
+      "step7": {
+        "title": "Olaylar ve kazalar",
+        "fire": "Alev ve duman yükselen bir binada yangın çıkmış demektir. Yakında bir itfaiye istasyonu varsa hasar sınırlı kalır.",
+        "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
+        "sanitation": "Yol kenarında çöp torbalarının yığıldığı ve bu simgenin göründüğü yerlerde hijyen koşulları kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesislerinin ve atıksu arıtma tesislerinin sayısını artırın.",
+        "accident": "Yolda hasarlı bir araç görüyorsanız trafik kazası olmuş demektir. Kazalar, araçların yoğunlaştığı yollarda ve hız sınırının fazla yüksek olduğu yollarda daha sık görülür."
+      },
+      "step8": {
+        "title": "İnşaat hâlindeki binalar ve yollar",
+        "planned": "Yarı saydam binalar, henüz yapılmamış inşaat planlarıdır. Sağdaki gibi üzerinde simge bulunan planlar beklemeye alınmıştır; siz başlangıç tarihini belirleyene kadar inşaat başlamaz.",
+        "constructing": "İnşaat başlayınca önce soldaki gibi çitlerin içinde arazi düzlenir, ardından sağdaki gibi iskeleyle çevrili bina yükselmeye başlar. Sağdaki simge, para yetmediği için inşaatın geciktiğini gösterir.",
+        "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir.",
+        "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir."
+      },
+      "step9": {
+        "title": "Konumla ilgili sorunlar",
+        "nonconforming": "Bu simge, parselinin yapı yönetmeliklerine uymayan binaları gösterir. Bu binalar onarılmaz, bu yüzden yıprandıklarında yıkılırlar.",
+        "far": "Bu simge, yoldan uzakta kalan binaları gösterir. İnsanların ve malların giriş çıkışı zor olduğundan yakınına kadar yol uzatın.",
+        "resource": "Bu simge, yakında tükenecek doğal kaynakları gösterir. Kaynak tükendiğinde orada maden çıkaran veya su alan tesisler çalışamaz hâle gelir."
+      },
+      "step10": {
+        "title": "Tesislerden gelen uyarılar",
+        "capacity": "Bu simge, kapasitesinin sınırına yakın çalışan tesisleri gösterir. Daha fazla talebi neredeyse karşılayamayacakları için yeni tesis yapmayı düşünün.",
+        "disconnected": "Bu simge, elektrik hattı veya ana su iletim hattı bağlı olmayan tesisleri gösterir. Bu trafo merkezi de elektrik hattı bağlanana kadar elektrik dağıtamaz.",
+        "stopped": "Bu simge, elektrik veya su gibi hizmetleri sağlayan bir tesisin durduğunu ya da çöktüğünü gösterir. Bu su pompa istasyonu çalışmadığı sürece çevredeki binalara su ulaşmaz.",
+        "understaffed": "Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanenin yeterli çalışanı yok. Neyin eksik olduğunu görmek için tesise tıklayabilirsiniz."
+      },
+      "step11": {
+        "title": "Kasabanın kenarı",
+        "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yer, gecekondu bölgesidir. Ev bulamayan insanlar arttıkça büyür, konut yeterli hâle geldikçe küçülür.",
+        "stations": "Bu demiryolu hattında iki istasyon var. Soldaki gibi yalnızca bir peron da istasyon olarak kullanılabilir; ancak sağdaki gibi bir istasyon binası yerleştirirseniz birden fazla peronu tek bir istasyonda birleştirebilirsiniz.",
+        "border": "Arazinin ayrıntılı göründüğü dikdörtgen alan, şehrinizi kurabileceğiniz yerdir. Yol ve demiryolu bu sınırı aşıp şehrin dışına uzanır; ötede bir sınır kontrol noktası ve başka bir istasyon görünür.",
+        "farewell": "Kasaba gezimiz burada bitiyor. Simgelerin anlamına istediğiniz zaman görünüm panelindeki “Uyarılar” sekmesinden bakabilirsiniz. “$t(tutorial.nextButton)” düğmesine bastığınızda tanıtım için konulan binalar kaldırılır ve şehrinizi kurmaya başlarsınız."
+      },
+      "step12": {
         "title": "Şehir kendi kendine büyüsün",
         "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine basarak zamanı yalnızca bir kez ilerletin.",
         "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
         "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
       },
-      "step6": {
+      "step13": {
         "title": "Yolu uzatın",
-        "description": "Elbette belediye başkanı olarak yolları kendiniz de elle inşa edebilirsiniz. Kasabanın doğu-batı yönündeki caddesini batıya doğru uzatarak konut bölgesine giden yolu açmayı deneyin. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın.",
+        "description": "Elbette belediye başkanı olarak yolları kendiniz de elle inşa edebilirsiniz. Ana caddeden size doğru gelen bir yol çekerek yeni bir konut bölgesi oluşturmayı deneyin. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın.",
         "confirm": "Yol boyundaki arazi, yol tamamlandığında parsellere ayrılır. Bir parselin büyüklüğünü inşaat panelindeki “Tamamlandığında oluşturulacak yol kenarı parselleri” ayarından yolun sağı ve solu için ayrı ayrı seçebilirsiniz. Konut bölgesi için küçük, fabrika veya tarım arazisi için geniş parseller gibi, hangi binaları istediğinize göre karar verin. Bu kez konut bölgesi yapacağımız için ayarı olduğu gibi bırakın. İnşaat panelindeki “Onayla” düğmesine basıp kaydettikten sonra “İleri” düğmesine basın."
       },
-      "step7": {
+      "step14": {
         "title": "Yolu tamamlayın",
         "description": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her ay inşaat maliyeti ödenir.",
         "description_week": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her hafta inşaat maliyeti ödenir."
       },
-      "step8": {
+      "step15": {
         "title": "Parseller oluşturuldu",
         "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Binalar yalnızca parsellerin üzerine yapılabilir; parseller yola baktığı için insanlar ve mallar girip çıkabilir. Mevcut bir yol boyuna parsel eklemek istediğinizde simge panelindeki “Parseller” düğmesinden oluşturabilirsiniz."
       },
-      "step9": {
+      "step16": {
         "title": "Mahalle oluşturun",
         "description": "Bina yapmadan önce bu caddeyi nasıl bir yere dönüştüreceğinize karar verin. Bir politika belirlemezseniz konutların hemen yanına fabrika yapılabilir. Yerlere göre politikalar “Mahalle” birimiyle belirlenir. Mahalleler yol yol atanır; parseller baktıkları yolun mahallesine dahil olur. Simge panelindeki “$t(taskbar.menuDistrict)” düğmesine basıp mahalle düzenleme penceresini açtığınızda şu anda tüm kasabanın tek bir mahalle olduğunu görürsünüz.",
         "create": "Boyama yöntemi olarak “Yol kenarı” seçeneğini seçin. Aracı “Yeni mahalle oluştur” olarak değiştirin ve Ctrl tuşunu basılı tutarak uzattığınız yolun üzerinden geçin. Üzerinden geçtiğiniz yolun iki yakası ve bu yola bakan parseller yeni mahalle olur."
       },
-      "step10": {
+      "step17": {
         "title": "Mahalle ayrıldı",
         "description": "Yeni caddeyi kasaba merkezinden ayrı bir mahalle hâline getirdiniz. Her mahallenin nüfusunu ve fiyatlarını topluca görebilir, yapılabilecek binaları belirleyebilirsiniz; böylece her yere uygun bir şehir kurabilirsiniz. Kontrol ettikten sonra mahalle düzenleme penceresini kapatın."
       },
-      "step11": {
+      "step18": {
         "title": "Mahalle ayrıntılarını açın",
         "description": "Yeni mahalleyi konut bölgesi olarak ayarlayalım. Ekranın sol altındaki simgeyle mahalleleri görüntüleyin, az önce oluşturduğunuz mahallenin etiketine tıklayarak ayrıntılarını açın."
       },
-      "step12": {
+      "step19": {
         "title": "Konut bölgesi yapın",
         "description": "Panelin alt kısmındaki yapı yönetmelikleriyle bu mahallenin parsellerine yapılabilecek binaları seçebilirsiniz. Burayı huzurlu bir konut bölgesi yapmak istediğimiz için “Apartman” ve “Müstakil ev” dışındaki tüm binalara tıklayarak devre dışı bırakın."
       },
-      "step13": {
+      "step20": {
         "title": "Bir parseli inceleyin",
         "description": "Mahallede belirlediğiniz yönetmelikler o mahalledeki tüm parsellere uygulanır. Ekranın sol altındaki simgeyle parselleri görüntüleyin, ardından kırmızı işaretli parsele tıklayarak parsel ayrıntılarını açın."
       },
-      "step14": {
+      "step21": {
         "title": "Yönetmelikler uygulandı",
         "description": "Parsel panelinin alt kısmına bakın: mahallede belirlediğiniz, yalnızca “Apartman” ve “Müstakil ev” binalarına izin veren yönetmelik uygulanmış. Artık bu caddedeki parsellere yalnızca konut yapılabilir. Parselleri tek tek ayarlamanıza gerek yok; mahalle için bir politika belirlediğinizde bütün cadde o politikaya uyar."
       },
-      "step15": {
+      "step22": {
         "title": "Konut inşa edin",
         "description": "Belediye konutu inşa etmeyi deneyelim. Konutları normalde, oturmak isteyen insanlar olduğunda özel sektör kendiliğinden inşa eder; ancak belediye konutu inşa ederek konut açığını hemen kapatabilirsiniz. Simge panelindeki “İnşaat” düğmesine basın.",
         "select": "“Konut” kategorisinden “Konut sitesi” seçeneğini seçin, yeni mahalledeki parsellerden istediğinize tıklayarak inşaat yeri olarak belirleyin ve “Onayla” düğmesine basın."
       },
-      "step16": {
+      "step23": {
         "title": "Konutu tamamlayın",
         "description": "Yollarda olduğu gibi binalarda da yalnızca planlamak yetmez; içinde henüz oturulamaz. Bir apartmanın tamamlanması altı aydan uzun sürer. “Başlat” ile zamanı ilerletip binanın tamamlanmasını bekleyin."
       },
-      "step17": {
+      "step24": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
         "description": "Şehir sakinlerinin elektrik alıp almadığını görmek için bir hanenin durumuna bakalım.\nKırmızı işaretli apartmana tıklayın. “Bina bilgileri” sekmesinde “Kiracılar” bölümünden haneyi seçin.",
         "visit": "Panelin üst kısmındaki “Evi ziyaret et” düğmesiyle bu hanenin evini görebilirsiniz. İçeriye bir göz atalım.",
         "night": "Gece olunca elektrik eksikliği kolayca görülür. Kullanıcısı olmayan ya da elektriğin ulaşmadığı binalarda ışıklar yanmaz."
       },
-      "step18": {
+      "step25": {
         "title": "Güneş enerjisi santrali inşa edin",
         "description": "Elektrik ulaştırmak için önce elektriği üretecek bir santral gerekir. Kırmızı işaretli parsele bir “Güneş enerjisi santrali” inşa edin. Normalde tamamlanması zaman alır, ancak bu bir eğitim olduğu için inşaat süresi atlanarak santral hemen tamamlanacak."
       },
-      "step19": {
+      "step26": {
         "title": "Trafo merkezi inşa edin",
         "description": "Santralin ürettiği yüksek gerilimli elektrik evlerde olduğu gibi kullanılamaz. Bunu evlerde kullanılabilecek elektriğe dönüştürüp yolla bağlı çevredeki binalara dağıtan tesis trafo merkezidir. Apartmanın yakınındaki kırmızı işaretli parsele bir “Trafo merkezi” inşa edin."
       },
-      "step20": {
+      "step27": {
         "title": "Elektrik hattıyla bağlayın",
         "description": "Santral ile trafo merkezi birbirinden uzak olsa bile elektriği taşıyacak bir güzergâh olursa bağlanırlar. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve güneş enerjisi santralinin bağlantı noktasından trafo merkezinin bağlantı noktasına bir hat çekin. Bağlantı noktalarını düz bir çizgiyle birleştirirseniz hattı tek seferde çekebilirsiniz."
       },
-      "step21": {
+      "step28": {
         "title": "Elektrik arzını kontrol edin",
         "description": "Zamanı ilerletin. Güneş santralinden gelen elektriğin hat üzerinden trafo merkezine ulaşması birkaç ay sürebilir."
       },
-      "step22": {
+      "step29": {
         "title": "Işığı tekrar kontrol edin",
         "description": "Kırmızı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, zamanı ilerletin ve tekrar gelin."
       },
-      "step23": {
+      "step30": {
         "title": "Su kaynağı bulun",
-        "description": "Sırada su var. Şebeke suyu, yeraltındaki suyun pompalanıp kasabaya gönderilmesiyle sağlanır. Önce suyun pompalanabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
+        "description": "Sırada su var. Şebeke suyu, su kıyısındaki bir su kaynağından alınıp kasabaya gönderilir. Önce suyun alınabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
         "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Haritada açık maviyle gösterilen yerler su kaynaklarıdır. Kırmızı işaretli su kaynağına tıklayarak ayrıntılarını açın."
       },
-      "step24": {
-        "title": "Yeraltı suyu pompası inşa edin",
-        "description": "Yeraltı suyu pompası yeraltındaki suyu çeken bir tesis olduğundan su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Yeraltı suyu pompa istasyonu” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
+      "step31": {
+        "title": "Su alma tesisi inşa edin",
+        "description": "Su alma tesisi, su kaynağından su alan bir tesis olduğundan su kıyısında, su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
       },
-      "step25": {
+      "step32": {
         "title": "Su pompa istasyonu inşa edin",
-        "description": "Pompalanan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su pompa istasyonu da yolla bağlı çevredeki binalara su dağıtır. Apartmanın yakınındaki kırmızı işaretli parsele bir “Su pompa istasyonu” inşa edin."
+        "description": "Alınan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su pompa istasyonu da yolla bağlı çevredeki binalara su dağıtır. Trafo merkezinin yanındaki kırmızı işaretli parsele bir “Su pompa istasyonu” inşa edin."
       },
-      "step26": {
+      "step33": {
         "title": "Su iletim hattıyla bağlayın",
-        "description": "Yeraltı suyu pompasının çektiği suyu su pompa istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve yeraltı suyu pompasının bağlantı noktasından su pompa istasyonunun bağlantı noktasına boru hattını çekin. Yollar ve elektrik hattıyla çakışmaması için hattı doğu tarafından geniş bir dolambaçla döşeyin."
+        "description": "Su alma tesisinin aldığı suyu su pompa istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve su alma tesisinin bağlantı noktasından su pompa istasyonunun bağlantı noktasına boru hattını çekin. Hattın ana caddeyle kesişmemesi için bağlantı noktalarını düz bir çizgiyle birleştirin."
       },
-      "step27": {
+      "step34": {
         "title": "Su arzını kontrol edin",
-        "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Yeraltı suyu pompasına çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
+        "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
-      "step28": {
+      "step35": {
         "title": "Banliyöye Yol Bağlayın",
-        "description": "Su pompa istasyonuna ulaştı ve temel altyapı hazır. Son olarak yakınlardaki bir “Suburban Residential Area” bölgesini şehre katalım. Henüz katılmamış bir banliyöyü şehre katmak için önce dış sınırındaki girişe bir yol bağlamanız gerekir. Simge panelinden “Yol, demiryolu ve altyapı” menüsünü açın ve az önce uzattığınız caddenin batı ucundan batıdaki banliyönün girişine bir yol bağlayın. Bu bir eğitim olduğu için yolu onaylayıp “İleri” düğmesine bastığınızda inşaat süresi atlanır."
+        "description": "Su, pompa istasyonuna ulaştı ve temel altyapı hazır. Son olarak yakınlardaki bir “Suburban Residential Area” bölgesini şehre katalım. Henüz katılmamış bir banliyöyü şehre katmak için önce dış sınırındaki girişe bir yol bağlamanız gerekir. Simge panelinden “Yol, demiryolu ve altyapı” menüsünü açın ve az önce uzattığınız caddenin ucundan ilerideki banliyönün girişine bir yol bağlayın. Bu bir eğitim olduğu için yolu onaylayıp “İleri” düğmesine bastığınızda inşaat süresi atlanır."
       },
-      "step29": {
+      "step36": {
         "title": "Banliyö Konut Bölgesini Şehre Katın",
-        "description": "Yol açıldı, artık batıdaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
+        "description": "Yol açıldı, artık caddenin ucundaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
         "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
       },
-      "step30": {
+      "step37": {
         "title": "Şehir kurmanın temelleri tamam",
         "description": "Banliyö konut bölgesini şehrinize kattınız. Haritanın kuzeyinde farklı sakin profiline sahip bir banliyö daha bulunuyor; şehri geliştirirken oraya da yol bağlayıp katmayı deneyin. Yol döşemek, parsel hazırlamak, bölge kurallarını belirlemek, konut inşa etmek, elektrik ile su getirmek ve banliyöleri katmak şehir kurmanın temel akışıdır. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
       }

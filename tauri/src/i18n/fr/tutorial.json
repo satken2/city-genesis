@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Découvrez vos objectifs de maire et comment planifier avant de faire avancer le temps. Après avoir pris la caméra en main, vous prolongerez une route pour créer un nouveau quartier résidentiel, installerez logements, électricité et eau, puis annexerez une zone résidentielle de banlieue.",
+      "description": "Découvrez vos objectifs de maire et comment planifier avant de faire avancer le temps. Après avoir pris la caméra en main, vous ferez le tour de la ville pour découvrir l’état des bâtiments et le sens des icônes. Vous prolongerez ensuite une route pour créer un nouveau quartier résidentiel, installerez logements, électricité et eau, puis annexerez une zone résidentielle de banlieue.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant ».",
@@ -20,120 +20,169 @@
         "description": "Le « mode vol » s'active avec Maj+F. W/A/S/D vous déplacent dans la direction du regard, la souris permet de regarder autour de vous et R/F de monter ou descendre. Appuyez sur Échap pour en sortir. Le « mode cinéma » se lance avec le bouton en haut à gauche de l'écran : la caméra tourne autour de la ville et vous pouvez regarder autour de vous avec la souris. Maj alterne entre orbite et déplacement, Espace met en pause et Retour arrière lit à l'envers. Dans les deux modes, les panneaux de l'écran sont masqués. Après avoir essayé, revenez à l'écran normal avec Échap et appuyez sur « $t(tutorial.nextButton) »."
       },
       "step4": {
-        "title": "Voir les limites de la ville",
-        "description": "La caméra a été déplacée à la limite est de la ville. Le rectangle où le terrain apparaît en détail délimite la zone constructible. La caméra reste elle aussi dans ce périmètre. Appuyez sur « $t(tutorial.nextButton) », puis créez un nouveau quartier résidentiel."
+        "title": "Faisons le tour de la ville",
+        "hall": "Avant de construire des routes, faisons le tour de cette ville, de gauche à droite. Voici d’abord l’hôtel de ville. C’est là que vous travaillez en tant que maire, et c’est par lui que commence toute ville.",
+        "homes": "La petite maison à gauche est une maison individuelle, et le grand bâtiment à droite un immeuble résidentiel. Dès qu’il y a des parcelles, les habitants et les entreprises construisent d’eux-mêmes logements, commerces et bureaux."
       },
       "step5": {
+        "title": "Le bord de mer et un site touristique",
+        "port": "Certains bâtiments ne peuvent être construits qu’au bord de l’eau. C’est le cas de ce terminal à conteneurs : il occupe une parcelle en bord de mer et échange des marchandises par bateau avec l’extérieur de la ville.",
+        "island": "En remblayant la mer, vous pouvez même créer une île artificielle comme celle-ci. Une fois reliée par un pont, on y construit comme sur la terre ferme.",
+        "landfill": "Une décharge est un endroit où l’on entasse les déchets. Elle coûte peu à construire, mais elle demande beaucoup de terrain et pollue l’air alentour : mieux vaut l’éloigner des logements.",
+        "offshore": "Certaines installations se construisent en pleine mer. Ce parc éolien en mer produit de l’électricité sans occuper de terrain et l’achemine vers la côte par des lignes électriques haute tension.",
+        "landmark": "Les sites touristiques attirent des visiteurs venus d’ailleurs. Vous ne pouvez pas en construire vous-même : quand vous en trouvez un, prévoyez des hôtels et des transports pour animer la ville."
+      },
+      "step6": {
+        "title": "Bâtiments délabrés",
+        "aged": "C’est le même immeuble résidentiel que tout à l’heure, mais ses murs sont sales. Des murs sales signalent un bâtiment qui vieillit et se dégrade.",
+        "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
+        "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale, et il reste en place jusqu’à ce que vous, le maire, le fassiez déblayer."
+      },
+      "step7": {
+        "title": "Incidents et accidents",
+        "fire": "Des flammes et de la fumée signalent un incendie dans un bâtiment. Une caserne de pompiers à proximité limite les dégâts.",
+        "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
+        "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route et où cette icône apparaît, l’état sanitaire est mauvais et la santé des habitants en souffre. Construisez davantage d’usines d’incinération des déchets et de stations d’épuration.",
+        "accident": "Une voiture accidentée sur la route signale un accident de la circulation. Les accidents sont plus fréquents sur les routes très chargées et sur celles où la limitation de vitesse est trop élevée."
+      },
+      "step8": {
+        "title": "Bâtiments et routes en chantier",
+        "planned": "Un bâtiment translucide est un projet qui reste à construire. Un projet qui porte une icône, comme à droite, est en attente : les travaux ne commencent pas tant que vous n’avez pas fixé leur date de début.",
+        "constructing": "Quand les travaux commencent, le terrain est nivelé derrière une clôture, comme à gauche, puis le bâtiment s’élève au milieu des échafaudages, comme à droite. L’icône de droite signale un chantier en retard faute de fonds.",
+        "demolishing": "Un bâtiment qui perd peu à peu ses étages, en commençant par le haut, est en cours de démolition.",
+        "road": "Les routes aussi apparaissent en chantier jusqu’à leur achèvement. Cette icône signale des travaux routiers en retard faute de fonds."
+      },
+      "step9": {
+        "title": "Problèmes d’emplacement",
+        "nonconforming": "Cette icône signale un bâtiment non conforme à la réglementation de construction de sa parcelle. Il n’est pas réparé et sera donc démoli une fois délabré.",
+        "far": "Cette icône signale un bâtiment éloigné de la route. Les personnes et les marchandises y accèdent difficilement : prolongez une route jusqu’à proximité.",
+        "resource": "Cette icône signale une ressource naturelle bientôt épuisée. Quand il n’en restera plus, les installations qui l’exploitent ou y captent de l’eau ne pourront plus fonctionner."
+      },
+      "step10": {
+        "title": "Alertes des installations",
+        "capacity": "Cette icône signale une installation qui fonctionne presque au maximum de sa capacité. Elle ne peut guère répondre à une demande plus forte : envisagez d’en construire une autre.",
+        "disconnected": "Cette icône signale une installation à laquelle il manque une ligne électrique haute tension ou une conduite d’eau principale. Cette sous-station, elle non plus, ne peut pas distribuer l’électricité tant qu’elle n’est pas raccordée à une ligne électrique.",
+        "stopped": "Cette icône signale qu’une installation d’électricité, d’eau ou d’un autre réseau est à l’arrêt ou s’est effondrée. Tant que cette station de pompage d’eau est à l’arrêt, l’eau n’arrive pas aux bâtiments voisins.",
+        "understaffed": "Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital manque de personnel. Cliquez sur un équipement pour voir ce qui lui manque."
+      },
+      "step11": {
+        "title": "Aux abords de la ville",
+        "slum": "Ces petites cabanes serrées les unes contre les autres forment un bidonville. Il s’étend quand davantage de personnes ne trouvent pas de logement, et se réduit quand les logements deviennent suffisants.",
+        "stations": "Cette voie ferrée compte deux gares. Un quai seul suffit pour faire une gare, comme à gauche, mais avec un bâtiment de gare, comme à droite, vous pouvez réunir plusieurs quais en une seule gare.",
+        "border": "Le rectangle où le terrain apparaît en détail est la zone où vous pouvez bâtir votre ville. La route et la voie ferrée se prolongent au-delà de cette limite, hors de la ville, où l’on aperçoit un poste-frontière et une autre gare.",
+        "farewell": "La visite de la ville s’arrête ici. Vous pouvez vérifier le sens des icônes à tout moment dans l’onglet « Alertes » du panneau d’affichage. Quand vous appuierez sur « $t(tutorial.nextButton) », les bâtiments de présentation seront retirés et vous commencerez à bâtir votre ville."
+      },
+      "step12": {
         "title": "Laisser la ville s’étendre toute seule",
         "run": "Commençons par faire avancer le temps. Appuyez une seule fois sur « Démarrer » dans le cockpit.",
         "proposal": "Quand les parcelles libres se font rares, la ville propose d’étendre le réseau routier à la fin d’un tour. Sur la carte, les lignes sont les nouvelles routes et les carrés sont les parcelles créées à l’achèvement des routes. Vérifiez le coût estimé, puis appuyez sur « OK » pour approuver la proposition.",
         "explain": "Les routes approuvées passent au statut « Construction planifiée ». Une fois achevées, des parcelles apparaissent le long de leur tracé, et les habitants et les entreprises commencent à y construire. Inutile d’attendre une proposition : vous pouvez aussi peindre une zone avec « Développement urbain automatique » dans le panneau d’icônes pour étendre la ville. Essayons maintenant de tracer une route vous-même. Appuyez sur « Suivant »."
       },
-      "step6": {
+      "step13": {
         "title": "Prolongeons la route",
-        "description": "Bien sûr, en tant que maire, vous pouvez aussi construire des routes manuellement. Prolongez vers l’ouest la rue est-ouest de la ville pour ouvrir une voie vers le quartier résidentiel. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
+        "description": "Bien sûr, en tant que maire, vous pouvez aussi construire des routes manuellement. Tracez une route depuis la rue principale vers vous pour créer un nouveau quartier résidentiel. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
         "confirm": "Le terrain le long d’une route est découpé en parcelles quand la route est achevée. Dans « Parcelles en bordure créées à l'achèvement » du panneau de construction, vous choisissez la taille de chaque parcelle pour les côtés gauche et droit. Décidez selon les bâtiments que vous voulez accueillir : de petites parcelles pour l’habitat, de grandes pour les usines et les fermes. Cette route desservira un quartier résidentiel, laissez donc le réglage tel quel. Appuyez sur « Valider » dans le panneau de construction pour enregistrer la route, puis sur « Suivant »."
       },
-      "step7": {
+      "step14": {
         "title": "Terminons la route",
         "description": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque mois.",
         "description_week": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque semaine."
       },
-      "step8": {
+      "step15": {
         "title": "Les parcelles sont prêtes",
         "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Les bâtiments ne peuvent s’élever que sur des parcelles, et une parcelle qui borde une route permet aux personnes et aux marchandises d’entrer et de sortir. Pour ajouter des parcelles le long d’une route existante, utilisez « Parcelles » dans le panneau d’icônes."
       },
-      "step9": {
+      "step16": {
         "title": "Créons un quartier",
         "description": "Avant de construire, décidez de ce que doit devenir cette rue. Sans orientation, une usine pourrait s’installer juste à côté des logements. Ces orientations se fixent à l’échelle du quartier. Les quartiers se définissent route par route, et une parcelle appartient au quartier de la route qu’elle borde. Appuyez sur « Quartiers » dans le panneau d’icônes pour ouvrir la fenêtre Modifier les quartiers : pour l’instant, toute la ville forme un seul quartier.",
         "create": "Utilisez le mode de peinture « Côté de rue ». Passez l’outil sur « Créer un quartier », maintenez Ctrl et faites glisser le long de la route prolongée. Les deux côtés de la route peinte, avec les parcelles qui les bordent, deviennent un nouveau quartier."
       },
-      "step10": {
+      "step17": {
         "title": "Le quartier est découpé",
         "description": "Vous avez séparé la nouvelle rue du centre-ville en un quartier à part. Vous pouvez consulter la population et les prix par quartier et choisir les bâtiments autorisés, pour que chaque secteur se développe comme il lui convient. Une fois vérifié, fermez la fenêtre Modifier les quartiers."
       },
-      "step11": {
+      "step18": {
         "title": "Ouvrons le détail du quartier",
         "description": "Faisons du nouveau quartier une zone résidentielle. Affichez les quartiers avec l’icône en bas à gauche de l’écran, puis cliquez sur l’étiquette du quartier que vous venez de créer pour ouvrir son détail."
       },
-      "step12": {
+      "step19": {
         "title": "Réservons-le à l’habitat",
         "description": "La réglementation de construction, en bas du panneau, choisit les bâtiments autorisés sur les parcelles de ce quartier. Nous voulons ici un endroit calme où vivre : cliquez sur tous les bâtiments sauf « Logement collectif » et « Maison individuelle » pour les désactiver."
       },
-      "step13": {
+      "step20": {
         "title": "Vérifions une parcelle",
         "description": "La réglementation d’un quartier s’applique à toutes ses parcelles. Affichez les parcelles avec l’icône en bas à gauche de l’écran, puis cliquez sur la parcelle au repère rouge pour ouvrir son détail."
       },
-      "step14": {
+      "step21": {
         "title": "La réglementation est appliquée",
         "description": "En bas du panneau de la parcelle, vous voyez la réglementation du quartier qui n’autorise que « Logement collectif » et « Maison individuelle ». Désormais, seuls des logements peuvent être construits dans cette rue. Plutôt que de régler les parcelles une à une, il suffit de fixer l’orientation du quartier pour que toute la rue la suive."
       },
-      "step15": {
+      "step22": {
         "title": "Construisons des logements",
         "description": "Construisons des logements publics. D’ordinaire, le secteur privé en construit automatiquement quand des gens veulent s’installer, mais les logements publics construits par la ville comblent rapidement une pénurie. Appuyez sur « Construction » dans le panneau d’icônes.",
         "select": "Choisissez « Immeuble résidentiel » dans la catégorie « Logement », cliquez sur n’importe quelle parcelle du nouveau quartier comme site de chantier, puis validez."
       },
-      "step16": {
+      "step23": {
         "title": "Terminons les logements",
         "description": "Comme la route, un bâtiment planifié n’est pas encore habitable. Un logement collectif demande plus de six mois de travaux. Appuyez sur « Démarrer » pour faire avancer le temps et attendez son achèvement."
       },
-      "step17": {
+      "step24": {
         "title": "Vérifions l’électricité",
         "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en rouge. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
         "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil.",
         "night": "La nuit, le manque d’électricité se voit facilement. Les lumières restent éteintes dans les bâtiments sans occupants ou sans électricité."
       },
-      "step18": {
+      "step25": {
         "title": "Construisons une centrale solaire",
         "description": "Pour apporter l’électricité, il faut d’abord une centrale pour la produire. Construisez une « Centrale solaire » sur la parcelle au repère rouge. Normalement, l’achèvement prend du temps, mais comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
-      "step19": {
+      "step26": {
         "title": "Construisons une sous-station",
         "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère rouge, près du logement collectif."
       },
-      "step20": {
+      "step27": {
         "title": "Raccordons par une ligne électrique",
         "description": "Même si la centrale et la sous-station sont éloignées, un chemin pour l’électricité les relie. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la centrale solaire à celle de la sous-station. Une seule ligne droite entre les bornes suffit."
       },
-      "step21": {
+      "step28": {
         "title": "Vérifions l’alimentation électrique",
         "description": "Faites avancer le temps. Il peut s’écouler quelques mois avant que l’électricité de la centrale solaire arrive au poste par la ligne électrique."
       },
-      "step22": {
+      "step29": {
         "title": "Vérifiez à nouveau l’éclairage",
         "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez."
       },
-      "step23": {
+      "step30": {
         "title": "Cherchons une source d’eau",
-        "description": "Passons à l’eau. L’eau du robinet est de l’eau souterraine pompée puis envoyée en ville. Cherchez d’abord où l’on peut pomper de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
+        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage, puis envoyée en ville. Cherchez d’abord où l’on peut capter de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
         "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur la source d’eau au repère rouge pour ouvrir son détail."
       },
-      "step24": {
-        "title": "Construisons une pompe à eau souterraine",
-        "description": "Une pompe à eau souterraine puise l’eau du sous-sol : elle doit donc être construite là où se trouve une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Pompe à eau souterraine » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+      "step31": {
+        "title": "Construisons une station de captage d’eau",
+        "description": "Une station de captage d’eau puise l’eau d’une source d’eau : elle doit donc être construite sur le rivage, là où il y en a une. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
       },
-      "step25": {
+      "step32": {
         "title": "Construisons une station de pompage",
-        "description": "L’eau pompée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère rouge, près du logement collectif."
+        "description": "L’eau captée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère rouge, à côté de la sous-station."
       },
-      "step26": {
+      "step33": {
         "title": "Raccordons par une conduite",
-        "description": "Il faut une conduite pour amener l’eau de la pompe souterraine à la station de pompage. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la pompe à celle de la station de pompage. Pour éviter les routes et la ligne électrique, faites un large détour par l’est."
+        "description": "Il faut une conduite pour amener l’eau de la station de captage à la station de pompage. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la station de captage à celle de la station de pompage. Reliez les deux bornes en ligne droite pour ne pas croiser la rue principale."
       },
-      "step27": {
+      "step34": {
         "title": "Vérifions l’alimentation en eau",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la pompe souterraine trouve des travailleurs et que l’eau arrive."
+        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
       },
-      "step28": {
+      "step35": {
         "title": "Relier une route à la banlieue",
-        "description": "L'eau est arrivée à la station de pompage et les infrastructures de base sont prêtes. Pour finir, annexons une « Zone résidentielle de banlieue » voisine à la ville. Pour annexer une banlieue non annexée, il faut d'abord relier une route à une entrée sur son pourtour. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et prolongez la route depuis l'extrémité ouest de votre rue jusqu'à l'entrée de la banlieue ouest. Comme il s'agit d'un tutoriel, confirmer la route puis appuyer sur « Suivant » passe le délai de construction."
+        "description": "L'eau est arrivée à la station de pompage et les infrastructures de base sont prêtes. Pour finir, annexons une « Zone résidentielle de banlieue » voisine à la ville. Pour annexer une banlieue non annexée, il faut d'abord relier une route à une entrée sur son pourtour. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et prolongez la route depuis l'extrémité de votre rue jusqu'à l'entrée de la banlieue située plus loin. Comme il s'agit d'un tutoriel, confirmer la route puis appuyer sur « Suivant » passe le délai de construction."
       },
-      "step29": {
+      "step36": {
         "title": "Annexer la zone résidentielle de banlieue",
-        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue ouest. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
+        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue au bout de votre rue. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
         "annex": "Dans le panneau de détails, vous pouvez consulter les compétences des habitants, la population prévue, les besoins estimés en électricité et en eau ainsi que les points requis. Toutes les conditions sont réunies : cliquez sur « Annexer la banlieue » pour l'intégrer à la ville, puis appuyez sur « Suivant »."
       },
-      "step30": {
+      "step37": {
         "title": "Les bases sont en place",
         "description": "Vous avez annexé la zone résidentielle de banlieue à votre ville. Une autre banlieue au profil d'habitants différent se trouve au nord : essayez de la relier par route et de l'annexer en poursuivant votre développement. Tracer des routes, préparer des parcelles, définir les règles d'un quartier, bâtir des logements, amener l'électricité et l'eau et annexer des banlieues : voilà le rythme de base de la construction urbaine. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }
