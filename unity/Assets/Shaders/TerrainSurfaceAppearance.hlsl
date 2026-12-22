@@ -379,6 +379,12 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
     half riverBed;
     half riverRock = ApplyRiverSand(inputData.positionWS, albedo, smoothness, riverBed);
     ApplyCliffRock(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS, albedo, smoothness, riverRock);
+    // 川を水面の色で描く遠景でも、川床と海底には陸地の雪を乗せない。
+    half land = (1 - riverBed) * smoothstep(-.2, 0, inputData.positionWS.y);
+    half snow = SnowCoverage(inputData.positionWS, cliffGeoNormalWS.y, .93h * land);
+    albedo = lerp(albedo, SnowAlbedo, snow);
+    smoothness = lerp(smoothness, .18h, snow);
+    inputData.normalWS = normalize(lerp(inputData.normalWS, cliffGeoNormalWS, snow * .8h));
 #ifdef TERRAIN_RIVER_AS_WATER_SURFACE
     ApplyRiverWaterSurface(riverBed, albedo, smoothness, inputData.normalWS);
 #else

@@ -8,7 +8,7 @@ foreach ($folder in @('Assets/Editor','Assets/Resources/Shaders','Assets/Resourc
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item -LiteralPath "$PSScriptRoot/RoadMarkingsQA.cs" -Destination "$qaRoot/Assets/Editor" -Force
-foreach ($name in @('RoadSurface.shader','RoadMarkingBake.shader','DepthOffsetLit.shader','PathTriplanarLit.shader')) {
+foreach ($name in @('RoadSurface.shader','RoadMarkingBake.shader','DepthOffsetLit.shader','PathTriplanarLit.shader','PathDirt.shader')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Shaders/$name", "$unityRoot/Assets/Resources/Shaders/$name.meta" -Destination "$qaRoot/Assets/Resources/Shaders" -Force
 }
 foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-concrete-albedo.png','path-concrete-normal.png','path-dirt-detail.png','site-grass-albedo.png')) {
@@ -16,14 +16,17 @@ foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-co
         Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Textures/$name", "$unityRoot/Assets/Resources/Textures/$name.meta" -Destination "$qaRoot/Assets/Resources/Textures" -Force
     }
 }
-foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE')) {
+foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE','PATH_SAND')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/$name.mat", "$unityRoot/Assets/Resources/$name.mat.meta" -Destination "$qaRoot/Assets/Resources" -Force
 }
-Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/RoadSurface.hlsl","$unityRoot/Assets/Shaders/RendererFade.hlsl" -Destination "$qaRoot/Assets/Shaders" -Force
+foreach ($name in @('RoadSurface.hlsl','PathDirt.hlsl','RoadRain.hlsl','RendererFade.hlsl','SurfaceSnow.hlsl','SnowLitForwardPass.hlsl')) {
+    Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/$name" -Destination "$qaRoot/Assets/Shaders" -Force
+}
 foreach ($name in @('PC_RPAsset.asset','PC_Renderer.asset','DefaultVolumeProfile.asset','UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }
 Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p1" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p201" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destination "$qaRoot/ProjectSettings" -Force
 Set-Content -LiteralPath "$qaRoot/Packages/manifest.json" -Value '{"dependencies":{"com.unity.render-pipelines.universal":"17.4.0","com.unity.nuget.newtonsoft-json":"3.2.2"}}'
 [xml]$project = Get-Content -LiteralPath "$unityRoot/Assembly-CSharp.csproj" -Raw

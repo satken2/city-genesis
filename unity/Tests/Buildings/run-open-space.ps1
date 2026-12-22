@@ -24,6 +24,7 @@ Copy-Item -LiteralPath "$unityRoot/Assets/Models/Materials" -Destination "$qaRoo
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders","$qaRoot/Assets/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Shaders/Foliage.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl*" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl" "$qaRoot/Assets/Shaders" -Force
 # The station-front roundabout canopy advertisements and taxi-rank sign use images shared with the building, and the importer remaps them to shared materials with the same names.
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Models/Buildings/Materials" -Force | Out-Null
 foreach ($name in 'BD_MALL_ADS','BD_SIGN_ATLAS') {

@@ -1,5 +1,6 @@
 #ifndef CITY_GENESIS_FOLIAGE_INCLUDED
 #define CITY_GENESIS_FOLIAGE_INCLUDED
+#include "Assets/Shaders/SurfaceSnow.hlsl"
 
 // 樹木・植え込みの葉の陰影。Forest(範囲散布の森)と Foliage(それ以外の木)が共有する。
 // モデルは樹冠に沿う法線と、奥・下ほど暗くなる明るさの倍率(頂点色R)を持つ。個々の葉は傾きと明るさに差を持たせる。
@@ -157,6 +158,12 @@ half3 FoliageLighting(InputData lighting, Light light, half3 color, half3 albedo
         half3 moss = half3(.79,.60,.48);
         color *= lerp(.68 * lerp(moss, moss.ggg, .79), moss, sunlit);
     }
+    // 樹冠の上と外側に雪を残す。雪には葉の透過光や色補正を掛けず、幹と葉の抜きはそのまま保つ。
+    // 法線は葉一枚の向きより樹冠全体の丸みに近いので、側面の枝先も少し拾う。
+    half up = lighting.normalWS.y * .75h + .33h;
+    half snow = SnowCoverage(lighting.positionWS, up, amount * smoothstep(.12h, .76h, shade));
+    half3 direct = light.color * light.distanceAttenuation * light.shadowAttenuation * sun;
+    color = lerp(color, SnowAlbedo * shade * (lighting.bakedGI + direct), snow);
     return color;
 }
 

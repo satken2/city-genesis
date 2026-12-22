@@ -19,7 +19,7 @@ Copy-Item "$unityRoot/Assets/Scripts/Utils/PolylineUtils.cs" "$qaRoot/Assets/Run
 Copy-Item "$unityRoot/Assets/Resources/Weather/*.shader" "$qaRoot/Assets/Resources/Weather" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
-Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.png*" "$qaRoot/Assets/Resources/Textures" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/RoadLights.shader" "$qaRoot/Assets/Resources/Shaders" -Force

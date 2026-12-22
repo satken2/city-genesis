@@ -6,6 +6,8 @@ foreach ($folder in @('Assets/Editor', 'Assets/Resources/Shaders', 'Assets/Model
 }
 Copy-Item "$PSScriptRoot/PavingQA.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/PathPaving.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
+Copy-Item "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 foreach ($name in @('PATH_PAVING_STONE', 'PATH_ROADBED', 'MAT_RAIL_SLEEPER')) {
     Copy-Item "$unityRoot/Assets/Resources/$name.mat*" "$qaRoot/Assets/Resources" -Force
 }

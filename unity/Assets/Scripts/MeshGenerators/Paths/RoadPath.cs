@@ -1264,7 +1264,8 @@ public class RoadPath : IPathMeshGenerator
 
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, "[RoadPath] --- 道路パーツ生成開始 ---");
 
-        var markingContext = RoadMarkingContext.Create(container, spline, pathData, startApproach, endApproach);
+        bool grounded = PathManager.IsGroundedPath(pathData);
+        var markingContext = RoadMarkingContext.Create(container, spline, pathData, startApproach, endApproach, grounded);
         var access = RoadAccessPlan.Create(pathData, spline, controlPoints, width);
         markingContext?.OverrideSideLine(true, access.Left, false);
         markingContext?.OverrideSideLine(false, access.Right, false);
@@ -1285,7 +1286,6 @@ public class RoadPath : IPathMeshGenerator
         // Variants providing body_elevated (unified streets) switch deck/median/parapet rendering by above-terrain intervals,
         // matching TrackPath: ground and underground sections use standard body without parapets, elevated sections use bridge parts.
         // 地形追従の地表パスは造成（盛土・切土）で地面と一体になるため、造成前のプレビューや計画中でも高架パーツにしない。
-        bool grounded = PathManager.IsGroundedPath(pathData);
         bool hasElevatedBody = ModelManager.Instance != null && ModelManager.Instance.GetModel($"{variantBase}/body_elevated", true) != null;
         List<TrackCorridorInfo.PercentRange> elevatedRanges = hasElevatedBody
             ? (grounded ? new List<TrackCorridorInfo.PercentRange>() : TrackPath.GetElevatedPercentRanges(controlPoints, baseHeight))

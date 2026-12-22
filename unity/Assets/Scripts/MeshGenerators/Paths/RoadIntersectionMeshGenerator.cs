@@ -137,6 +137,9 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                 if (surfaceShader != "Custom/PathDirt" && surfaceShader != "Custom/PathPaving" && surfaceShader != "Custom/PathTriplanarLit")
                 {
                     markings = RoadMarkingRules.Intersection(sidewalkConnectors);
+                    // 接続面は1枚なので、太い道の本線を横切る水たまりは作らない。
+                    markings.ReceivesRain = paths.TrueForAll(RoadMarkingRules.IsSmallStreet)
+                        && !PathTunnelParts.IsTunnel(paths[0], nodePosition);
                     var coordinates = new List<Vector4>();
                     var vertices = roadMesh.vertices;
                     for (int i = 0; i < vertices.Length; i++)

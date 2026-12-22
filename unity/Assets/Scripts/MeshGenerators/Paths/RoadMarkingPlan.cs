@@ -11,6 +11,7 @@ public sealed class RoadMarkingPlan
     public readonly List<int> Triangles = new();
     public Rect Bounds { get; private set; }
     public bool Empty => Vertices.Count == 0;
+    public bool ReceivesRain { get; set; }
     private bool hasBounds;
     private Mesh mesh;
     private string signature;
@@ -140,6 +141,8 @@ public static class RoadMarkingRules
     public static Func<PathSummary, bool, Vector3, bool> IsApproachEndpoint;
     public static bool IsRoad(PathSummary p) => p != null && (p.path_type == Constants.PATH_STREET || p.path_type == Constants.PATH_MOTORWAY);
     public static bool HasPaint(PathSummary p) => IsRoad(p) && (MasterDataStore.Instance?.GetPathMaster(p.path_variant)?.side_width ?? 0f) > 0;
+    public static bool IsSmallStreet(PathSummary path) => path.path_type == Constants.PATH_STREET
+        && MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.lanes is 1 or 2;
 
     public static Vector2 Outward(PathSummary path, int node)
     {

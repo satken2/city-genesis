@@ -74,13 +74,15 @@ Shader "CityGenesis/GroundGrass"
         half4 GrassFragment(Varyings input) : SV_Target
         {
             InputData data = FoliageInputData(input.positionWS, input.normalWS, input.positionCS);
-            half3 color = FoliageLit(data, input.color.rgb, .09, 0);
+            // 草の板はほぼ垂直なので地面と同じ斑に合わせ、葉先には少し緑を残す。
+            half snow = SnowCoverage(input.positionWS, 1, .78h);
+            half3 color = FoliageLit(data, lerp(input.color.rgb, SnowAlbedo, snow), .09, 0);
             Light sun = GetMainLight(data.shadowCoord, input.positionWS, data.shadowMask);
             half nl = dot(data.normalWS, sun.direction);
             half wrap = saturate((nl + .38) / 1.38) - saturate(nl);
             half through = pow(saturate(dot(data.viewDirectionWS, -sun.direction)), 3);
             color += input.color.rgb * sun.color * sun.shadowAttenuation * sun.distanceAttenuation
-                * (.28 * wrap + .21 * through + .045) * input.color.a;
+                * (.28 * wrap + .21 * through + .045) * input.color.a * (1 - snow);
             return half4(MixFog(color, InitializeInputDataFog(float4(input.positionWS, 1), 0)), 1);
         }
 

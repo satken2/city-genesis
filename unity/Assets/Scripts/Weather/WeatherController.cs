@@ -43,6 +43,7 @@ public sealed class WeatherController : MonoBehaviour
     private UniversalAdditionalLightData sunData;
     private Look fromLook, toLook;
     private float blend = 1f, blendSeconds = 1f;
+    private float snowCover;
     private float cloudSeed, cookieCoverage = -1f, cookieThickness = -1f;
     private IReadOnlyList<int> weights = WeatherClimate.InitialWeights();
     private EnvironmentSnapshot original;
@@ -73,6 +74,8 @@ public sealed class WeatherController : MonoBehaviour
     private const float AdaptationExponent = 0.25f; // Share of the weather's light loss that the eye's adaptation recovers, in log scale.
     private static readonly float ClearIntensity = WeatherPreset.All[WeatherPreset.IndexOf("clear")].Intensity;
     private static readonly int SunScatterId = Shader.PropertyToID("_SunScatterFraction");
+    private static readonly int RoadRainId = Shader.PropertyToID("_RoadRain");
+    private static readonly int SnowCoverId = Shader.PropertyToID("_CitySnowCover");
     private static readonly Color LowSunZenith = Hex("696E9B"), LowSunHorizon = Hex("ECA68D"), LowSunLight = Hex("FFA477"), LowSunCloud = Hex("EDB7AB");
     private static readonly Color NightZenith = Hex("101C39"), NightHorizon = Hex("445779"), NightCloud = Hex("4C6082");
     private static readonly Color MoonLight = Hex("A6C7FF");
@@ -255,6 +258,7 @@ public sealed class WeatherController : MonoBehaviour
         awaitingDawn = false;
         Clock.StartMorning();
         nightBlend = 0f;
+        snowCover = 0f;
         if (nightView) SetNightView(false);
     }
 
@@ -381,12 +385,30 @@ public sealed class WeatherController : MonoBehaviour
     {
         if (Clock.IsPresenting || TrafficClock.Paused || InteriorMode.IsActive) return;
         if (blend < 1f) blend = Mathf.Min(1f, blend + seconds / blendSeconds);
+        // 固定するのは天気の抽選だけ。撮影用の晴天や夜間の粒子数によって積雪を変えない。
+        if (!suspended && !sessionStart)
+        {
+            Look look = Blended();
+            snowCover = NextSnowCover(snowCover, look.Snow, look.Rain, look.Coverage, seconds);
+        }
         if (Locked) return;
         dwellLeft -= seconds;
         if (dwellLeft > 0f) return;
         int next = WeatherChain.Step(random, CurrentIndex, weights);
         dwellLeft = WeatherChain.Dwell(random, next);
         if (next != CurrentIndex) BeginTransition(next, TransitionSeconds);
+    }
+
+    internal static float NextSnowCover(float cover, float snow, float rain, float cloud, float seconds)
+    {
+        // 小雪・雪・吹雪の上限まで約45秒。弱まっても降雪中は既に積もった分を残す。
+        if (snow > 0f)
+        {
+            float limit = snow / 3f;
+            return Mathf.MoveTowards(cover, Mathf.Max(cover, limit), seconds * limit / 45f);
+        }
+        // 晴れ間と雨で融雪が早まる。全面が白い状態から曇天で約3分、大雨で約45秒。
+        return Mathf.MoveTowards(cover, 0f, seconds * (2f - cloud + rain) / 180f);
     }
 
     /// <summary>Switch immediately as if observing weather midway, choosing remaining duration from within one weather spell.</summary>
@@ -557,6 +579,9 @@ public sealed class WeatherController : MonoBehaviour
         RenderSettings.fogColor = horizon;
         RenderSettings.fogStartDistance = fogStart;
         RenderSettings.fogEndDistance = fogEnd;
+        // 路面は雨粒と同じ遷移に従う。夜の粒子数の補正は水たまりの面積に影響させない。
+        Shader.SetGlobalFloat(RoadRainId, GraphicsConfig.DetailModels ? look.Rain / 3f : 0f);
+        Shader.SetGlobalFloat(SnowCoverId, GraphicsConfig.DetailModels && !aerialLook ? snowCover : 0f);
         precipitation.SetLevels(look.Rain, look.Snow, Mathf.Lerp(1f, 0.42f, darkness));
     }
 
@@ -775,6 +800,8 @@ public sealed class WeatherController : MonoBehaviour
         private readonly FogMode fogMode = RenderSettings.fogMode;
         private readonly float fogStart = RenderSettings.fogStartDistance, fogEnd = RenderSettings.fogEndDistance;
         private readonly float sunScatter = Shader.GetGlobalFloat(SunScatterId);
+        private readonly float roadRain = Shader.GetGlobalFloat(RoadRainId);
+        private readonly float originalSnowCover = Shader.GetGlobalFloat(SnowCoverId);
         private readonly Quaternion rotation;
         private readonly Color color;
         private readonly float intensity, strength;
@@ -796,6 +823,8 @@ public sealed class WeatherController : MonoBehaviour
             RenderSettings.fog = fog; RenderSettings.fogMode = fogMode; RenderSettings.fogColor = fogColor;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
             Shader.SetGlobalFloat(SunScatterId, sunScatter);
+            Shader.SetGlobalFloat(RoadRainId, roadRain);
+            Shader.SetGlobalFloat(SnowCoverId, originalSnowCover);
             if (light == null) return;
             light.transform.rotation = rotation; light.color = color; light.intensity = intensity;
             light.shadowStrength = strength; light.shadows = shadows; light.cookie = cookie;

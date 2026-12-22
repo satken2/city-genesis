@@ -20,6 +20,7 @@ foreach ($variant in 'p1','p2','p221','p4','p411') {
 }
 Copy-Item "$unityRoot/Assets/Resources/Shaders/PathDirt.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/PathDirt.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RoadRain.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl" "$qaRoot/Assets/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Resources/ConstructionPathDirt.mat*" "$qaRoot/Assets/Resources" -Force
 foreach ($name in 'PC_RPAsset.asset','PC_Renderer.asset','DefaultVolumeProfile.asset','UniversalRenderPipelineGlobalSettings.asset') {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force

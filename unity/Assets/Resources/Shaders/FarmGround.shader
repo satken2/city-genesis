@@ -100,6 +100,8 @@ Shader "CityGenesis/FarmGround"
                 soil *= clamp(.91 + grain * 1.68 + dust * .64, .27, 1.8);
                 soil *= 1 + .44 * (1 - smoothstep(.05,.48,i.edge));
                 albedo = lerp(albedo, soil, amount);
+                half snow = SnowCoverage(i.positionWS, normalize(i.normalWS).y, .93h);
+                albedo = lerp(albedo, SnowAlbedo, snow);
                 i.normalWS.xz += (detail.xy * .88 + grit.xy * .55 - across * sin(phase) * .38) * amount;
                 InputData data = FoliageInputData(i.positionWS, i.normalWS, i.positionCS);
                 half3 color = FoliageLit(data, albedo, .12, 0);

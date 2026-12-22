@@ -113,7 +113,7 @@ public static class NightLights
 }
 public static class GraphicsConfig
 {
-    public static bool SunShadows = true, SoftShadows = true;
+    public static bool SunShadows = true, SoftShadows = true, DetailModels = true;
     public static (int resolution, float interval, bool spreadFaces) WindowReflections = (256, 1.5f, true);
 }
 public sealed class WeatherQaHost : MonoBehaviour
@@ -308,6 +308,17 @@ public sealed class WeatherQaHost : MonoBehaviour
         var sun = new GameObject("Sun").AddComponent<Light>(); sun.type = LightType.Directional;
         sun.intensity = 1.1f;
         var originalSky = RenderSettings.skybox;
+        float originalRain = Shader.GetGlobalFloat("_RoadRain");
+        float originalSnow = Shader.GetGlobalFloat("_CitySnowCover");
+        float lightSnow = WeatherController.NextSnowCover(0, 1, 0, 1, 120);
+        float snow = WeatherController.NextSnowCover(0, 2, 0, 1, 120);
+        float blizzard = WeatherController.NextSnowCover(0, 3, 0, 1, 120);
+        Check(0 < lightSnow && lightSnow < snow && snow < blizzard && blizzard == 1, "降雪の強さに応じて積雪の上限が変わる");
+        Check(WeatherController.NextSnowCover(blizzard, 1, 0, 1, 30) == blizzard, "小雪に弱まっても積雪は残る");
+        float afterRain = WeatherController.NextSnowCover(snow, 0, 2, 1, 15);
+        float afterSun = WeatherController.NextSnowCover(snow, 0, 0, 0, 15);
+        Check(0 < afterRain && afterRain < afterSun && afterSun < snow, "晴天と雨で徐々に溶け、雨の方が速い");
+        Check(WeatherController.NextSnowCover(afterSun, 0, 0, 1, 300) == 0, "雪がやめば最後は溶けきる");
         var controller = new GameObject("Weather").AddComponent<WeatherController>();
         controller.TransitionSeconds = 0.3f;
         yield return Frames(4);
@@ -423,14 +434,50 @@ public sealed class WeatherQaHost : MonoBehaviour
         controller.SelectWeather(Index("heavy_rain"), true, false);
         yield return null;
         Check(controller.RainAmount > 0f && controller.RainAmount < 3f, "weather changes gradually");
+        Check(Mathf.Approximately(Shader.GetGlobalFloat("_RoadRain"), controller.RainAmount / 3f), "路面と雨粒の強さが同期する");
         yield return new WaitForSecondsRealtime(2.5f);
         Check(Mathf.Approximately(controller.RainAmount, 3f), "transition completes");
+        Check(Shader.GetGlobalFloat("_RoadRain") == 1f, "大雨で路面の雨量が最大になる");
+        controller.SetAerialLook(true);
+        Check(Shader.GetGlobalFloat("_RoadRain") == 0f, "航空写真では路面が乾く");
+        controller.SetAerialLook(false);
+        Check(Shader.GetGlobalFloat("_RoadRain") == 1f, "撮影後に大雨へ戻る");
+        GraphicsConfig.DetailModels = false;
+        yield return null;
+        Check(Shader.GetGlobalFloat("_RoadRain") == 0f && controller.RainAmount == 3f, "詳細モデルを切っても雨は降る");
+        GraphicsConfig.DetailModels = true;
+        controller.SelectWeather(Index("snow"));
+        Check(Shader.GetGlobalFloat("_RoadRain") == 0f, "雪では水たまりができない");
+        float initialCover = Shader.GetGlobalFloat("_CitySnowCover");
+        yield return Frames(5);
+        float settled = Shader.GetGlobalFloat("_CitySnowCover");
+        Check(settled > initialCover && settled < snow, "天気を固定しても雪が徐々に積もる");
+        TrafficClock.SetPaused(true);
+        controller.SelectWeather(Index("clear"));
+        yield return Frames(3);
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == settled, "晴れに切り替えても一時停止中は積雪を維持する");
+        GraphicsConfig.DetailModels = false;
+        yield return null;
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == 0, "詳細モデルを切ると積雪を表示しない");
+        GraphicsConfig.DetailModels = true;
+        yield return null;
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == settled, "詳細モデルを戻すと同じ積雪が見える");
+        controller.SetAerialLook(true);
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == 0, "航空写真には積雪を映さない");
+        controller.SetAerialLook(false);
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == settled, "撮影前の積雪を復元する");
+        TrafficClock.SetPaused(false);
+        yield return null;
+        Check(Shader.GetGlobalFloat("_CitySnowCover") < settled, "再開後は晴天で雪が溶ける");
 
         ipc.ResetSession();
         ApiClient.Epoch = 30; ApiClient.Climate = ApiClient.Profile(); ApiClient.Date = Day(4, 1);
         ipc.Begin();
         yield return Until(() => controller.Climate == ApiClient.Climate.name, 5f, "next session reads its climate");
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == 0f, "次の都市に積雪を持ち越さない");
         controller.enabled = false;
+        Check(Shader.GetGlobalFloat("_CitySnowCover") == originalSnow, "無効化時に積雪を復元する");
+        Check(Shader.GetGlobalFloat("_RoadRain") == originalRain, "無効化時に路面の雨量を復元する");
         Check(RenderSettings.skybox == originalSky && Mathf.Approximately(sun.intensity,1.1f), "environment restored on disable");
         controller.enabled = true;
         Check(RenderSettings.skybox != originalSky, "environment restored on enable");
@@ -617,7 +664,7 @@ public sealed class WeatherQaHost : MonoBehaviour
             for (int i = 0; i < points.Count; i++) points[i] = box.transform.TransformPoint(points[i]);
             var panes = new List<Vector4>();
             int type = x < 0 ? Constants.BUILDING_APARTMENT : x <= 2 ? Constants.BUILDING_OFFICE : Constants.BUILDING_RETAIL;
-            lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, Constants.STATUS_ACTIVE,
+            lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, 0, Constants.STATUS_ACTIVE,
                 new Vector3(x*38,0,z*38), 4f, points, new List<int>(mesh.triangles), 0, panes });
             mesh.SetUVs(4, panes);
             var pane = panes.Find(p => p.z > 0);

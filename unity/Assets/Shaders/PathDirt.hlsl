@@ -25,6 +25,8 @@
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include "Assets/Shaders/RoadRain.hlsl"
+#include "Assets/Shaders/SurfaceSnow.hlsl"
 
 // --- マテリアルプロパティ(SRP Batcher 互換のため UnityPerMaterial にまとめる) ---
 CBUFFER_START(UnityPerMaterial)
@@ -111,8 +113,9 @@ float3 PathDirtRoadCoordinates(float across, float2 uv)
     return float3(across, uv.x * uv.y, uv.x * (1.0 - uv.y));
 }
 
-void PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 normalWS, out float3 albedo, out half polish)
+half PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 normalWS, out float3 albedo, out half polish)
 {
+    half retention = 1;
     float macro = PathDirtFbm(positionWS.xz * _MacroNoiseScale);
     float2 p = positionWS.xz;
     float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
@@ -131,6 +134,7 @@ void PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 no
     track *= saturate(.74 + dust * 1.65 + brush * .66 + grain * .72);
     float loose = 1 - track * .54;
     float shoulder = 1 - smoothstep(.20, .98, edge + grain * .74 + dust * .83);
+    retention = lerp(.75h, 1, shoulder) * (1 - .9h * track);
     float wet = smoothstep(.24, .88, (macro + dust) * track);
     float bank = saturate(.13 + .24 * macro + .37 * shoulder + .48 * track + .26 * wet - dust * .66);
     albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, bank);
@@ -144,6 +148,7 @@ void PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 no
 #endif
     float3 slope = float3(bumps.x, 0, bumps.y);
     normalWS = normalize(normalWS + (slope - normalWS * dot(normalWS, slope)) * _NormalStrength);
+    return retention;
 }
 
 // ---------------- ForwardLit ----------------
@@ -194,9 +199,10 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
     PathDirtClip(IN.edgeMask, positionWS);
 
     float3 albedo;
-    float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
+    float3 geomNormalWS = NormalizeNormalPerPixel(IN.normalWS);
+    float3 normalWS = geomNormalWS;
     half polish;
-    PathDirtSurface(positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
+    half retention = PathDirtSurface(positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
 
     SurfaceData surfaceData = (SurfaceData)0;
     surfaceData.albedo = albedo;
@@ -205,6 +211,14 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
     surfaceData.occlusion = 1.0;
     surfaceData.alpha = 1.0;
     surfaceData.normalTS = float3(0.0, 0.0, 1.0);
+#if defined(_DIRT_WHEEL_TRACKS)
+    // 工事中の土は轍を持たない。未舗装路の外端は地形へなじむよう反射を消す。
+    half exposure = IN.road.y + IN.road.z > 0 ? 1 - smoothstep(.32, .5, abs(IN.road.x - .5)) : 1;
+    half snow = SnowCoverage(positionWS, geomNormalWS.y, retention);
+    ApplyRoadRain(TEXTURE2D_ARGS(_DirtDetailMap, sampler_DirtDetailMap), positionWS.xz, distance(positionWS, GetCameraPositionWS()),
+        geomNormalWS, exposure * smoothstep(.55, 1, IN.edgeMask) * (1 - snow), surfaceData, normalWS);
+    ApplyWorldSnow(snow, geomNormalWS, surfaceData, normalWS);
+#endif
 
     InputData inputData = (InputData)0;
     inputData.positionWS = positionWS;

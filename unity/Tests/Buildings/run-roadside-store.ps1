@@ -67,6 +67,7 @@ if ($Resorts) {
 }
 Copy-Item "$unityRoot/Assets/Resources/Shaders/RoadSurface.shader*", "$unityRoot/Assets/Resources/Shaders/PathTriplanarLit.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/RoadSurface.hlsl*" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RoadRain.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 $terrainShader = $offsetShader.Replace('Shader "Custom/DepthOffsetLit"', 'Shader "Tests/DepthOffsetTerrainQA"').Replace('Offset -1, -1', 'Offset 1, 1')
 [IO.File]::WriteAllText("$qaRoot/Assets/Shaders/DepthOffsetTerrainQA.shader", $terrainShader)
 $manifest = Get-Content "$unityRoot/Packages/manifest.json" -Raw | ConvertFrom-Json

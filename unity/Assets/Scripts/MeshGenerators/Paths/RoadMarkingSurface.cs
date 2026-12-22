@@ -119,11 +119,12 @@ public sealed class RoadMarkingSurface : MonoBehaviour
         Renderer.GetPropertyBlock(properties);
         properties.SetFloat("_RoadPaintEnabled", 1);
         properties.SetFloat("_RoadBandCount", Context != null ? Context.BandCount : 0);
+        properties.SetVector("_RoadDistances", new Vector4(Context?.Length ?? 0, Context?.Phase ?? 0,
+            Context?.PavedHalfWidth ?? 0, Plan?.ReceivesRain == true ? 1 : 0));
         if (Context != null)
         {
             properties.SetVectorArray("_RoadBands", Context.Bands);
             properties.SetVectorArray("_RoadBandSpans", Context.BandSpans);
-            properties.SetVector("_RoadDistances", new Vector4(Context.Length, Context.Phase, Context.PavedHalfWidth, 0));
             properties.SetVector("_RoadWheelCenters", Context.WheelCenters);
             properties.SetVector("_RoadWearLimits", Context.WearLimits);
             properties.SetVector("_RoadApproaches", Context.Approaches);

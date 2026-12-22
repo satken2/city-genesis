@@ -70,6 +70,16 @@ public static class TerrainAppearanceQA
                 report += $"fog={fog}: mean RGB error={error:F3}/255\n";
                 if (error > 3) throw new Exception(report);
                 if (b.All(x => x.r > 240 && x.b > 240 && x.g < 10)) throw new Exception("Error shader rendered");
+                if (!fog)
+                {
+                    Shader.SetGlobalFloat("_CitySnowCover", .75f);
+                    var snowyFar = Capture(camera, root + "/snow-far.png");
+                    farGO.SetActive(false); terrainGO.SetActive(true);
+                    var snowyNear = Capture(camera, root + "/snow-near.png");
+                    Shader.SetGlobalFloat("_CitySnowCover", 0);
+                    if (Mean(snowyNear).z <= Mean(a).z + 10 || (Mean(snowyNear) - Mean(snowyFar)).magnitude > 5)
+                        throw new Exception("積雪時の地表色と遠景が一致しません");
+                }
             }
             report += CheckGroundCovers(camera, terrain, farGO, near, far, layer, root);
             report += CheckForest(camera, terrainGO, farGO, root);

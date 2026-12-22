@@ -5,6 +5,7 @@ foreach ($folder in @('Assets/Editor', 'Assets/Scripts', 'Assets/Resources/Shade
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$PSScriptRoot/TerrainAppearanceQA.cs" "$qaRoot/Assets/Editor" -Force
+Copy-Item "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl" "$qaRoot/Assets/Shaders" -Force
 # Ground-cover type profiles (rendered with the same ApplyTo as the main assembly) and the constants, palette, and ground textures they reference
 Copy-Item "$unityRoot/Assets/Scripts/DataLoaders/GroundCoverPalette.cs*" "$qaRoot/Assets/Scripts" -Force
 Copy-Item "$unityRoot/Assets/Scripts/Constants.cs*" "$qaRoot/Assets/Scripts" -Force

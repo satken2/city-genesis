@@ -144,7 +144,7 @@ public static class RoadMarkingsQA
                 Require(junctionPixels.Count(p=>p.r>140 && p.g>140 && p.b>100)>1000,"Generated junction paint");
                 CheckCapacity();
                 CheckLod();
-                foreach(string name in new[]{"Custom/RoadSurface","Hidden/RoadMarkingBake"})
+                foreach(string name in new[]{"Custom/RoadSurface","Custom/PathDirt","Hidden/RoadMarkingBake"})
                     foreach(var message in ShaderUtil.GetShaderMessages(Shader.Find(name)))
                         Require(message.severity.ToString()!="Error",name+": "+message.message);
                 Call("RoadMarkingAtlas","Clear");
@@ -317,11 +317,16 @@ public static class RoadMarkingsQA
         Shader.SetGlobalVector("_DirtVergeColor",grass.linear);
         camera.transform.position = new Vector3(0,12,0); camera.orthographicSize = 4;
         var top = Capture("pavement.png");
-        double Brightness(float x) => top.Where((p,i) => Mathf.Abs(Mathf.Abs(i%768-384)/96f-x)<.075f).Average(p=>(double)p.g);
+        double Brightness(Color32[] pixels, float x) => pixels.Where((p,i) => Mathf.Abs(Mathf.Abs(i%768-384)/96f-x)<.075f).Average(p=>(double)p.g);
         var props = new MaterialPropertyBlock();
         var renderer = body.GetComponent<Renderer>(); renderer.GetPropertyBlock(props);
         var centers = props.GetVector("_RoadWheelCenters");
-        double track = Brightness(centers.x-.74f), gap = Brightness(centers.x);
+        double track = Brightness(top, centers.x-.74f), gap = Brightness(top, centers.x);
+        Shader.SetGlobalFloat("_CitySnowCover", 1);
+        var snow = Capture("pavement-snow.png");
+        Shader.SetGlobalFloat("_CitySnowCover", 0);
+        double snowTrack = Brightness(snow, centers.x-.74f), snowGap = Brightness(snow, centers.x);
+        Require(snowGap > gap + 10 && snowTrack < snowGap - 10, $"雪道の轍と車輪の間の明るさ {snowTrack:F1}, {snowGap:F1}");
         props.SetVector("_RoadWheelCenters",Vector4.one*1000); renderer.SetPropertyBlock(props);
         var unworn = Capture("pavement-unworn.png");
         props.SetVector("_RoadWheelCenters",centers); renderer.SetPropertyBlock(props);
@@ -338,10 +343,63 @@ public static class RoadMarkingsQA
         result = Method(generator,"Generate",path,bend,setback,setback);
         road = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
         camera.transform.position = new Vector3(-4,6,-9); camera.transform.LookAt(new Vector3(.2f,0,1));
-        camera.orthographicSize = 5.4f; Capture("pavement-bend.png");
+        camera.orthographicSize = 5.4f;
+        var dry = Capture("pavement-bend.png");
+        Shader.SetGlobalFloat("_CitySnowCover", .67f);
+        Capture("pavement-bend-snow.png");
+        Shader.SetGlobalFloat("_CitySnowCover", 0);
+        Shader.SetGlobalFloat("_RoadRain", 1);
+        var rain = Capture("pavement-bend-rain.png");
+        Shader.SetGlobalFloat("_RoadRain", 0);
+        Require(!dry.SequenceEqual(rain), "センターラインのない道路も濡れる");
+        road.SetActive(false);
+        CheckRain(masters, models, generator, setback, path, points);
         camera.transform.rotation = Quaternion.Euler(90,0,0);
-        road.SetActive(false); ground.SetActive(false);
+        ground.SetActive(false);
         report.Add($"PASS: 3cm exposure, grounded verges, wheel tracks {track:F1} vs {gap:F1}");
+    }
+
+    static void CheckRain(IDictionary masters, IDictionary models, object generator, object setback, object path, List<Vector3> points)
+    {
+        void Set(object target, string key, object value) => target.GetType().GetField(key).SetValue(target, value);
+        int street = (int)Type("Constants").GetField("PATH_STREET").GetValue(null);
+        int motorway = (int)Type("Constants").GetField("PATH_MOTORWAY").GetValue(null);
+        camera.orthographic = false;
+        camera.transform.position = new Vector3(-1, 2.4f, -8);
+        camera.transform.LookAt(new Vector3(0, 0, -2));
+        Set(path, "curved", false);
+        Set(path, "start_point", new List<object>{0f,0f,-25f});
+        Set(path, "end_point", new List<object>{0f,0f,25f});
+        foreach (var (variant, type, lanes, width, wet) in new[] {
+            (201, street, 1, 3f, true), (221, street, 2, 12f, true),
+            (241, street, 6, 32f, false), (100, motorway, 2, 7f, false) })
+        {
+            bool dirt = variant == 201;
+            var master = Activator.CreateInstance(Type("PathMasterItem"));
+            Set(master, "width", width); Set(master, "side_width", dirt ? 0f : .5f);
+            Set(master, "sidewalk_width", 0f); Set(master, "lanes", lanes); Set(master, "follow_terrain", true);
+            Set(master, "body_material", dirt ? "PATH_SAND" : "PATH_ASPHALT");
+            masters.Add(variant, master);
+            models.Add($"Models/Paths/p{variant}/body", dirt
+                ? AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Paths/p201/body.fbx") : models["Models/Paths/p101/body"]);
+            Set(path, "path_type", type); Set(path, "path_variant", variant); Set(path, "width", width);
+            var result = Method(generator, "Generate", path, points, setback, setback);
+            var road = (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
+            var dry = Capture($"road-{variant}-dry.png");
+            Shader.SetGlobalFloat("_RoadRain", 1);
+            var rain = Capture($"road-{variant}-rain.png");
+            Shader.SetGlobalFloat("_RoadRain", 0);
+            int changed = rain.Where((p,i) => Math.Abs(p.g - dry[i].g) > 4).Count();
+            Require(wet ? changed > 5000 : changed == 0, $"道路 {variant} の雨による変化 {changed} px");
+            if (wet)
+            {
+                int reflected = rain.Where((p,i) => p.b > dry[i].b + 15).Count();
+                Require(reflected > 500, $"道路 {variant} の空の反射 {reflected} px");
+            }
+            road.SetActive(false);
+        }
+        camera.orthographic = true;
+        report.Add("PASS: 雨で未舗装路と細街路が濡れ、多車線道路と2車線の高速道路は変化しない");
     }
 
     static void CheckJunction()
@@ -365,6 +423,18 @@ public static class RoadMarkingsQA
         provider.SetValue(null,Expression.Lambda(provider.FieldType,Expression.Condition(Expression.Equal(node,Expression.Constant(1)),Expression.Constant(paths,paths.GetType()),empty),node).Compile());
         Type("RoadMarkingRules").GetField("IsApproachEndpoint").SetValue(null,null);
         var generator=Activator.CreateInstance(Type("RoadIntersectionMeshGenerator"));
+        bool JunctionRain()
+        {
+            var junction = Method(generator,"Generate",1,Vector3.zero,paths,1f);
+            var markings = junction.GetType().GetProperty("Markings").GetValue(junction);
+            return (bool)markings.GetType().GetProperty("ReceivesRain").GetValue(markings);
+        }
+        var variant = pathType.GetField("path_variant");
+        foreach (var path in paths) variant.SetValue(path, 221);
+        Require(JunctionRain(), "2車線同士の交差点は濡れる");
+        variant.SetValue(paths[0], 241);
+        Require(!JunctionRain(), "幹線道路との交差点は濡らさない");
+        foreach (var path in paths) variant.SetValue(path, 101);
         var result=Method(generator,"Generate",1,Vector3.zero,paths,1f);
         Require(result!=null,"Junction generator result");
         var mesh=(Mesh)result.GetType().GetProperty("Mesh").GetValue(result);

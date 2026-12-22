@@ -40,7 +40,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
     }
 
     public static RoadMarkingContext Create(GameObject parent, SplineComputer spline, PathSummary path,
-        bool startApproach, bool endApproach)
+        bool startApproach, bool endApproach, bool grounded)
     {
         if (!RoadMarkingRules.HasPaint(path)) return null;
         var context = parent.AddComponent<RoadMarkingContext>();
@@ -48,7 +48,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
             out _, out float center, out _, out _, out _, out _);
         context.Lanes = new RoadLaneLayout(width, sidewalk, side, center, lanes, path.travel_direction);
         context.PavedHalfWidth = width * .5f - sidewalk;
-        context.groundVerge = sidewalk <= 0 && PathManager.IsGroundedPath(path)
+        context.groundVerge = sidewalk <= 0 && grounded
             && MasterDataStore.Instance.GetPathMaster(path.path_variant)?.body_material == "PATH_ASPHALT";
         // 駐車や個々の車幅で摩耗帯を動かさず、標準的な乗用車の通過位置を左右対称に渡す。
         // すれ違う余裕のない細街路では両方向が同じ帯を通る。
@@ -76,7 +76,12 @@ public sealed class RoadMarkingContext : MonoBehaviour
         foreach (var boundary in context.Lanes.Boundaries()) context.bandList.Add(new Vector4(boundary.offset, context.LineWidth, boundary.dashed ? 1 : 0, 1));
         foreach (var _ in context.bandList) context.spanList.Add(new Vector4(-Unbounded, Unbounded, 0, 0));
         context.RefreshBands();
-        context.Plan = new RoadMarkingPlan();
+        // 坑口で分割済みの区間なので、境界にある両端を避けて判定する。
+        context.Plan = new RoadMarkingPlan
+        {
+            ReceivesRain = RoadMarkingRules.IsSmallStreet(path)
+                && (grounded || !PathTunnelParts.IsTunnel(path, context.points[count / 2]))
+        };
         if (startApproach) context.BuildApproach(path, true, sidewalk, center);
         if (endApproach) context.BuildApproach(path, false, sidewalk, center);
         return context;

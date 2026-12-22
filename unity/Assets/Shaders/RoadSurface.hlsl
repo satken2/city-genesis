@@ -3,6 +3,8 @@
 #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 #include "Assets/Shaders/RendererFade.hlsl"
+#include "Assets/Shaders/RoadRain.hlsl"
+#include "Assets/Shaders/SurfaceSnow.hlsl"
 
 TEXTURE2D(_RoadPageTable); SAMPLER(sampler_RoadPageTable);
 TEXTURE2D_ARRAY(_RoadMarkingAtlas0); SAMPLER(sampler_RoadMarkingAtlas0);
@@ -11,7 +13,7 @@ TEXTURE2D_ARRAY(_RoadMarkingAtlas2); SAMPLER(sampler_RoadMarkingAtlas2);
 float4 _RoadPageGrid;
 float4 _RoadBands[32];
 float4 _RoadBandSpans[32];
-float4 _RoadDistances;
+float4 _RoadDistances; // 区間長、破線の位相、舗装半幅、雨の対象か。交差点は最後の値だけを使う。
 float4 _RoadApproaches;
 float _RoadBandCount, _RoadPaintEnabled;
 TEXTURE2D(_RoadGrain); SAMPLER(sampler_RoadGrain);
@@ -136,7 +138,7 @@ half3 SampleRoadTriplanarNormalWS(float3 posWS, half3 normalWS, half3 weights)
 }
 
 // 舗装の粒・色むらは交差点と同じワールド座標。車線に沿う摩耗だけをスプライン座標で求める。
-void RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceData surface, inout half3 normalWS)
+half RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceData surface, inout half3 normalWS)
 {
     float detail = 1 - smoothstep(65, 190, distanceToCamera);
     float2 p = position.xz;
@@ -152,12 +154,12 @@ void RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceD
         surface.albedo = lerp(earth, verge, soil * .93 * _DirtVergeColor.a);
         surface.smoothness = .095;
         normalWS = normalize(normalWS + float3(grit.r,0,grit.g) * .9 * detail);
-        return;
+        return 1;
     }
-    if (_RoadAsphalt < .5) return;
+    if (_RoadAsphalt < .5) return 1;
     surface.albedo *= max(.5, 1 + patch * .48 + (scatter * .48 + grit.b * .76) * detail);
     surface.smoothness = saturate(surface.smoothness + patch * .18 + scatter * .11);
-    if (_RoadDistances.z <= 0 || st.z < .99) return;
+    if (_RoadDistances.z <= 0 || st.z < .99) return .67h;
 
     // 路面はへこませず、左右の車輪の通る部分だけ少し暗く滑らかにする。
     float across = abs(st.y);
@@ -172,6 +174,8 @@ void RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceD
     surface.albedo *= 1 - wear * .38;
     surface.albedo = lerp(surface.albedo, half3(.205,.172,.126) * (1 + grit.b * 1.65), dust * .58 * detail);
     surface.smoothness = saturate(surface.smoothness + wear * .055 - dust * .08 * detail);
+    // 路肩に雪が残り、舗装の摩耗と同じ位置に轍が見える。交差点と遠景では均一な残り方に戻す。
+    return lerp(.67h, 1, dust * detail) * (1 - .95h * wear);
 }
 
 half4 RoadFragment(RoadVaryings input) : SV_Target
@@ -194,8 +198,9 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     half3 normalWS = SampleRoadTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
 
     float distanceToCamera = distance(input.positionWS, GetCameraPositionWS());
+    half retention = 1;
     if (_RoadAsphalt > .5 || input.paint.w > 0)
-        RoadWear(input.positionWS, input.paint, distanceToCamera, surface, normalWS);
+        retention = RoadWear(input.positionWS, input.paint, distanceToCamera, surface, normalWS);
     float fade = 1 - smoothstep(400, 540, distanceToCamera);
     float paint = 0;
     if (_RoadPaintEnabled > .5 && input.paint.z > .99)
@@ -203,6 +208,11 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     surface.albedo = lerp(surface.albedo, half3(.78,.78,.72), paint);
     surface.smoothness = lerp(surface.smoothness, .28, paint);
     normalWS = normalize(lerp(normalWS, geomNormalWS, paint * 0.4h));
+    half snow = SnowCoverage(input.positionWS, geomNormalWS.y, retention);
+    if (_RoadAsphalt > .5 && _RoadDistances.w > .5 && input.paint.z > .99)
+        ApplyRoadRain(TEXTURE2D_ARGS(_RoadGrain, sampler_RoadGrain), input.positionWS.xz, distanceToCamera,
+            geomNormalWS, (1 - paint * .65h) * (1 - snow), surface, normalWS);
+    ApplyWorldSnow(snow, geomNormalWS, surface, normalWS);
 
     InputData data = (InputData)0;
     data.positionWS = input.positionWS;

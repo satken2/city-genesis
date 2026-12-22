@@ -37,6 +37,7 @@ Shader "Custom/PathTriplanarLit"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
         #include "Assets/Shaders/RendererFade.hlsl"
+        #include "Assets/Shaders/SurfaceSnow.hlsl"
 
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
@@ -253,7 +254,9 @@ Shader "Custom/PathTriplanarLit"
                 surfaceData.emission = _EmissionColor.rgb;
                 #endif
 
-                surfaceData.emission += (albedo + 0.035h) * input.fieldLight;
+                half snow = SnowCoverage(input.positionWS, geomNormalWS.y, .9h);
+                ApplyWorldSnow(snow, geomNormalWS, surfaceData, normalWS);
+                surfaceData.emission += (surfaceData.albedo + 0.035h) * input.fieldLight;
                 InputData inputData = (InputData)0;
                 inputData.positionWS = input.positionWS;
                 inputData.normalWS = normalWS;
