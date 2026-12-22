@@ -5,12 +5,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// 接写の公共施設の銘板。形状の版とは独立に、表示中の同じ建物の描画物（切替中の新旧を含む）へ名前を反映する。
+/// 公共施設と駅舎の銘板。同じ施設の複数の入口や切替中の新旧の描画物へ、形状の版とは独立に名前を反映する。
 /// </summary>
 internal sealed class FacilityNameplate : MonoBehaviour
 {
     private const int Capacity = 12; // ミップ込みで合計4MiB。接写の新旧が重なる間も表示中の画像は追い出さない。
-    private static readonly Dictionary<int, List<FacilityNameplate>> active = new();
+    private static readonly Dictionary<(bool station, int id), List<FacilityNameplate>> active = new();
     private static readonly LinkedList<FacilityNameplate> pending = new();
     private static readonly Dictionary<(Texture atlas, int slot, string name, bool raised), Face> faces = new();
     private static readonly List<Vector2> uvs = new();
@@ -42,7 +42,8 @@ internal sealed class FacilityNameplate : MonoBehaviour
         }
     }
 
-    private int id, slot;
+    private (bool station, int id) ownerKey;
+    private int slot;
     private string label;
     private MeshRenderer building;
     private Material original, plate;
@@ -54,7 +55,7 @@ internal sealed class FacilityNameplate : MonoBehaviour
     private static int Slot(Vector2 uv)
     {
         int index = Mathf.FloorToInt((1 - uv.y) * 16) * 2 + Mathf.FloorToInt(uv.x * 2);
-        return index is 1 or 4 or 5 or 14 or 15 or 19 or SignFacePainter.AirportSlot or 25 or 26 or 27 ? index : -1;
+        return index is 1 or 4 or 5 or 14 or 15 or 19 or SignFacePainter.AirportSlot or 25 or 26 or 27 or SignFacePainter.StationSlot ? index : -1;
     }
 
     // 結合後の建物メッシュで処理するので、玄関の後退・棟の回転・同じ校舎の反復にも追従する。
@@ -86,7 +87,7 @@ internal sealed class FacilityNameplate : MonoBehaviour
         if (selected.Count == 0) return;
         var sign = renderer.gameObject.AddComponent<FacilityNameplate>();
         sign.building = renderer;
-        sign.id = data.agent_id;
+        sign.ownerKey = (false, data.agent_id);
         sign.slot = slot;
         sign.label = data.name;
         sign.original = source;
@@ -110,40 +111,77 @@ internal sealed class FacilityNameplate : MonoBehaviour
         if (sign.isActiveAndEnabled) sign.Register();
     }
 
+    // 駅舎の銘板は専用のサブメッシュ。プレハブのメッシュはほかの駅と共有するので、材質だけを分ける。
+    internal static void AttachStation(MeshRenderer renderer, PathSummary path)
+    {
+        var materials = renderer.sharedMaterials;
+        int sub = System.Array.FindIndex(materials, m => m != null && m.name == "BD_LABEL_ATLAS");
+        if (sub < 0 || materials[sub].mainTexture == null) return;
+        var mesh = renderer.GetComponent<MeshFilter>()?.sharedMesh;
+        if (mesh == null || !mesh.isReadable || sub >= mesh.subMeshCount || mesh.GetIndexCount(sub) != 6) return;
+        mesh.GetUVs(0, uvs);
+        if (uvs.Count != mesh.vertexCount) return;
+        foreach (int i in mesh.GetTriangles(sub))
+            if (Slot(uvs[i]) != SignFacePainter.StationSlot) return;
+        var sign = renderer.gameObject.AddComponent<FacilityNameplate>();
+        sign.ownerKey = (true, path.path_id);
+        sign.label = path.name;
+        sign.slot = SignFacePainter.StationSlot;
+        sign.building = renderer;
+        sign.original = materials[sub];
+        materials[sub] = sign.plate = new Material(sign.original);
+        renderer.sharedMaterials = materials;
+        NightLights.Illuminate(sign.plate, sign.original.mainTexture);
+        if (sign.isActiveAndEnabled) sign.Register();
+    }
+
     private void OnEnable() { if (plate != null) Register(); }
 
     // 画面外でも接写のまま残る棟がある。圧迫時だけ画像を返し、再び見えたときに取り直す。
-    private void OnBecameInvisible() { if (face != null) face.lastUsed = Time.frameCount; }
+    private void OnBecameInvisible()
+    {
+        if (face != null) face.lastUsed = Time.frameCount;
+        if (ownerKey.station && ticket != null) ResetFace();
+    }
     private void OnBecameVisible() { if (isActiveAndEnabled && plate != null && face == null) Request(); }
 
     private void Register()
     {
-        if (!active.TryGetValue(id, out var signs)) active[id] = signs = new();
+        if (!active.TryGetValue(ownerKey, out var signs)) active[ownerKey] = signs = new();
         signs.Add(this);
-        if (CityDataCache.Instance != null && CityDataCache.Instance.TryGetBuilding(id, out var latest))
-            label = latest.name;
+        var city = CityDataCache.Instance;
+        if (city != null)
+        {
+            if (ownerKey.station && city.TryGetPath(ownerKey.id, out var path)) label = path.name;
+            if (!ownerKey.station && city.TryGetBuilding(ownerKey.id, out var latest)) label = latest.name;
+        }
         Request();
     }
 
     private void OnDisable()
     {
         ResetFace();
-        if (active.TryGetValue(id, out var signs) && signs.Remove(this) && signs.Count == 0) active.Remove(id);
+        if (active.TryGetValue(ownerKey, out var signs) && signs.Remove(this) && signs.Count == 0) active.Remove(ownerKey);
     }
 
     private void OnDestroy()
     {
+        if (ownerKey.station) NightLights.Forget(plate);
         Destroy(plate);
         airport?.Dispose();
     }
 
-    internal static void Refresh(BuildingSummary data)
+    internal static void Refresh(BuildingSummary data) => Refresh((false, data.agent_id), data.name);
+
+    internal static void RefreshStation(PathSummary path) => Refresh((true, path.path_id), path.name);
+
+    private static void Refresh((bool station, int id) key, string name)
     {
-        if (!active.TryGetValue(data.agent_id, out var signs)) return;
+        if (!active.TryGetValue(key, out var signs)) return;
         foreach (var sign in signs)
         {
-            if (sign.label == data.name) continue;
-            sign.label = data.name;
+            if (sign.label == name) continue;
+            sign.label = name;
             sign.ResetFace();
             sign.Request();
         }
@@ -151,6 +189,7 @@ internal sealed class FacilityNameplate : MonoBehaviour
 
     private void Request()
     {
+        if (ownerKey.station && !building.isVisible) return;
         if (GraphicsConfig.SignText && !string.IsNullOrWhiteSpace(label) && ticket == null)
             ticket = pending.AddLast(this);
     }
@@ -168,6 +207,7 @@ internal sealed class FacilityNameplate : MonoBehaviour
             plate.mainTexture = original.mainTexture;
             plate.mainTextureScale = original.mainTextureScale;
             plate.mainTextureOffset = original.mainTextureOffset;
+            if (ownerKey.station) NightLights.Illuminate(plate, plate.mainTexture);
         }
         airport?.Restore();
     }
@@ -214,7 +254,14 @@ internal sealed class FacilityNameplate : MonoBehaviour
             var key = (atlas, sign.slot, sign.label, sign.airport != null);
             if (!faces.TryGetValue(key, out var face))
             {
-                if (!MakeRoom()) { yield return null; continue; }
+                if (!MakeRoom())
+                {
+                    // 表示中の銘板で満杯でも、同じ駅の反対側など既存の画像を使える要求は通す。
+                    pending.RemoveFirst();
+                    pending.AddLast(sign.ticket);
+                    yield return null;
+                    continue;
+                }
                 face = new Face { lastUsed = Time.frameCount };
                 faces.Add(key, face);
                 face.image = SignFacePainter.PaintPlate(atlas, sign.slot, sign.label);
@@ -230,6 +277,7 @@ internal sealed class FacilityNameplate : MonoBehaviour
                 sign.plate.mainTexture = face.image;
                 sign.plate.mainTextureScale = new Vector2(2, 16);
                 sign.plate.mainTextureOffset = new Vector2(-(sign.slot % 2), sign.slot / 2 - 15);
+                if (sign.ownerKey.station) NightLights.Illuminate(sign.plate, face.image);
                 if (face.letters != null) sign.airport.Show(face.letters);
             }
             yield return null;

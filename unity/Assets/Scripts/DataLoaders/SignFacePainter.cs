@@ -74,14 +74,14 @@ public static class SignFacePainter
 
     // BD_LABEL_ATLAS の升目。元画像の余白を地色として引き延ばし、左の図記号・縁取り・上下の罫線は残す。
     internal const int PlateWidth = 512, PlateHeight = 128;
-    internal const int AirportSlot = 20, IconEnd = 134;
+    internal const int AirportSlot = 20, StationSlot = 29, IconEnd = 134;
 
     internal static RenderTexture PaintPlate(Texture atlas, int slot, string value)
     {
         var font = UiFontProvider.GetFont(FontSize);
         if (font == null || string.IsNullOrWhiteSpace(value)) return null;
         font.RequestCharactersInTexture(value, FontSize, Style);
-        int left = slot switch { AirportSlot or 25 or 26 or 27 => IconEnd, 14 => 112, _ => 22 };
+        int left = slot switch { AirportSlot or StationSlot or 25 or 26 or 27 => IconEnd, 14 => 112, _ => 22 };
         bool rules = slot is 4 or 5;
         int bottom = rules ? 26 : 17;
         var text = new Builder();

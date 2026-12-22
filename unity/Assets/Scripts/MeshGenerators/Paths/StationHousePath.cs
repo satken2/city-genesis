@@ -320,6 +320,34 @@ public class StationHousePath : IPathMeshGenerator
         go.transform.localRotation = Quaternion.Euler(0f, footprint.rotationDeg, 0f);
         go.SetActive(true);
 
+        if (prefab != null && PathDrawContext.BatchedDrawing)
+        {
+            // 通路の中心線から離れた階段口は、正面まで寄っても通路が接写にならない。
+            if (PathDrawContext.CurrentDrawLod >= DrawLod.Normal)
+                foreach (var renderer in go.GetComponentsInChildren<MeshRenderer>())
+                    FacilityNameplate.AttachStation(renderer, pathData);
+
+            // 軒下の光源は建物と同じ lamp_ マーカー。パスは独立した受電状態を持たない。
+            var lamps = new List<InstancedPartRenderer.Instance>();
+            var parts = new BuildingMotionParts();
+            var toHouse = go.transform.worldToLocalMatrix;
+            foreach (var node in go.GetComponentsInChildren<Transform>())
+            {
+                parts.CollectCrowd(node, toHouse, go.transform);
+                if (!node.name.StartsWith("lamp_", System.StringComparison.Ordinal)) continue;
+                Vector3 point = go.transform.InverseTransformPoint(node.position);
+                if (point.y <= 0) continue;
+                const RoadLightBatch.Kind kind = RoadLightBatch.Kind.DeckLight;
+                lamps.Add(new InstancedPartRenderer.Instance
+                {
+                    lamp = kind,
+                    local = RoadLightBatch.LampPose(kind, new Vector3(point.x, 0, point.z), point.y),
+                });
+            }
+            InstancedPartMember.Add(go, lamps, road: true);
+            BuildingAnimations.AttachStation(go, parts, pathData.path_id, footprint.atEnd);
+        }
+
         EnsureHouseCollider(go);
 
         // Add the three path-detail picking components to every collider-bearing object
@@ -379,16 +407,31 @@ public class StationHousePath : IPathMeshGenerator
         if (mesh == null) return;
         mesh.name = $"StationHouseFloor_{pathData.path_id}";
 
+        // 石の目地は駅の正面に平行にし、玄関の床と同じ実寸（2m あたり UV 1）で連続させる。
+        if (materials[0].name == "MAT_GRANITE_PAVER")
+        {
+            Vector2 right = RightAxis(dir);
+            Vector2 offset = footprint.center - footprint.modelOrigin;
+            var vertices = mesh.vertices;
+            var uv = new Vector2[vertices.Length];
+            for (int i = 0; i < uv.Length; i++)
+            {
+                var p = new Vector2(vertices[i].x, vertices[i].z) + offset;
+                uv[i] = new Vector2(-Vector2.Dot(p, right), -Vector2.Dot(p, dir)) * .5f;
+            }
+            mesh.uv = uv;
+        }
+
         GameObject go = new GameObject("Floor");
         go.transform.SetParent(parent, false);
         go.transform.localPosition = centerWorld;
         go.AddComponent<MeshFilter>().mesh = mesh;
+        go.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;
         go.AddComponent<MeshRenderer>().sharedMaterial = RoadPath.GetOrCreateRoadMaterial(materials[0]);
     }
 
     /// <summary>
-    /// Ensure picking colliders. If prefabs lack them, add BoxCollider from combined renderer bounds
-    /// (Y-only rotation approximation is sufficient).
+    /// 斜めの駅でも選択領域が隣の敷地に広がらないよう、各部材の境界を駅舎の座標系で合わせる。
     /// </summary>
     private static void EnsureHouseCollider(GameObject go)
     {
@@ -398,13 +441,15 @@ public class StationHousePath : IPathMeshGenerator
         var box = go.AddComponent<BoxCollider>();
         if (renderers.Length == 0) return;
 
-        Bounds bounds = renderers[0].bounds;
+        var worldToHouse = go.transform.worldToLocalMatrix;
+        Bounds LocalBounds(Renderer r) => Utils.TransformBounds(r.localBounds, worldToHouse * r.localToWorldMatrix);
+        Bounds bounds = LocalBounds(renderers[0]);
         for (int i = 1; i < renderers.Length; i++)
         {
-            bounds.Encapsulate(renderers[i].bounds);
+            bounds.Encapsulate(LocalBounds(renderers[i]));
         }
-        box.center = go.transform.InverseTransformPoint(bounds.center);
-        box.size = go.transform.InverseTransformVector(bounds.size);
+        box.center = bounds.center;
+        box.size = bounds.size;
     }
 
     /// <summary>

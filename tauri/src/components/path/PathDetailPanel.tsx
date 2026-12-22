@@ -32,7 +32,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import type { NearbyZoneEntry, PathData } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { sendHighlightObjects, sendClearHighlights, sendCameraFocus } from "../../utils/ipc";
+import { sendHighlightObjects, sendClearHighlights, sendCameraFocus, sendStationRenamed } from "../../utils/ipc";
 import type { PathInterferenceHighlight } from "../../utils/ipc";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
@@ -264,6 +264,9 @@ export function PathDetailPanel({
       body: JSON.stringify({ name: next }),
     });
     setRefreshKey((k) => k + 1);
+    if (pathData.path_type === PATH_STATION_HOUSE) {
+      await sendStationRenamed(pathData.path_id).catch(err => console.warn("Station sign refresh failed", err));
+    }
   }, [pathData, apiBaseUrl]);
 
   /** Start (or resume) the work now, or hold it with an undetermined start date. */
@@ -682,7 +685,7 @@ export function PathDetailPanel({
         <div id="path-detail-station" hidden={activeTab !== "station"}>
           <StationInfoSection apiBaseUrl={apiBaseUrl} pathId={pathData.path_id}
             passageMode={pathData.passage_mode}
-            pathName={displayName} onRenamed={() => setRefreshKey(k => k + 1)} disabled={!canEdit} />
+            pathName={displayName} onRename={handleNameSave} onPassageChanged={() => setRefreshKey(k => k + 1)} disabled={!canEdit} />
         </div>
       )}
       {showConstructionInfo && (

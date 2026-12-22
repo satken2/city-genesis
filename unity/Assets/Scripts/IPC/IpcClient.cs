@@ -905,6 +905,10 @@ public class IpcClient : MonoBehaviour
                     CityDataCache.Instance?.RefreshBuildingName(GetParamInt(payload, "agent_id"));
                     break;
 
+                case "station:renamed":
+                    CityDataCache.Instance?.RefreshStationName(GetParamInt(payload, "path_id"));
+                    break;
+
                 case "building:exploded":
                     OnBuildingExploded?.Invoke(GetParamInt(payload, "agent_id"));
                     break;

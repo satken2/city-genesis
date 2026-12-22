@@ -11,7 +11,7 @@ using GeneratedModels;
 ///   or to the train end if absent, then disappear. Waiting passengers walk to doors and disappear.
 /// - Bus stops: passing pedestrians queue beside the shelter with probability boardings / road pedestrian traffic, then walk to stopped-bus doors and disappear.
 ///   Alighting passengers continue as ordinary pedestrians.
-/// - Station exits (buildings and stairs): the entrance is the perpendicular projection from the path end to the nearest pedestrian road, matching core station exits. Passing pedestrians
+/// - Station exits (buildings and stairs): the path end selects the nearest pedestrian road, matching core station exits. Passing pedestrians
 ///   enter and disappear with probability station boardings / road pedestrian traffic; passengers leave for the sidewalk at the same rate as station boardings.
 /// Do not render underground stops.
 /// </summary>
@@ -30,6 +30,8 @@ public sealed partial class PedestrianManager
     private float gateClock;          // Pedestrian clock counting station-building exit intervals (s).
     private readonly Dictionary<long, TransitStop> transitStops = new Dictionary<long, TransitStop>();
     private readonly Dictionary<long, Gate> houseGates = new Dictionary<long, Gate>();
+    private readonly List<(SiteCrowd site, float rate)> stationCrowds = new();
+    private readonly List<SiteCrowd> houseSites = new();
     private readonly Dictionary<int, List<Gate>> gatesByPath = new Dictionary<int, List<Gate>>();
     private readonly Dictionary<int, StopLine> stopLines = new Dictionary<int, StopLine>();
     private readonly List<double> trainPhases = new List<double>();
@@ -84,6 +86,7 @@ public sealed partial class PedestrianManager
         public int path, side, seen;
         public float s, probability, rate, next = -1;
         public Vector3 inside;
+        public Vector3? via;
         public TransitStop stop;
     }
 
@@ -103,6 +106,7 @@ public sealed partial class PedestrianManager
     private void ClearTransit()
     {
         transitStops.Clear(); houseGates.Clear(); gatesByPath.Clear(); stopLines.Clear();
+        stationCrowds.Clear();
     }
 
     /// <summary>
@@ -153,13 +157,17 @@ public sealed partial class PedestrianManager
                 }
             }
 
+        stationCrowds.Clear();
         foreach (var data in pathManager.GetPathsNearCircle(center, radius))
         {
             if (data.path_type != Constants.PATH_STATION_HOUSE || data.status != Constants.STATUS_ACTIVE
                 || !houseRidership.TryGetValue(data.path_id, out float ridership)) continue;
             var anchors = StationHousePath.PathAnchorPoints2D(data);
-            var footprints = StationHousePath.ComputeEndFootprints(data);
             if (anchors.Count < 2) continue;
+            List<StationHousePath.StationHouseFootprint> footprints = null;
+            var house = pathManager.GetPathObject(data.path_id);
+            houseSites.Clear();
+            if (house != null) house.GetComponentsInChildren(houseSites);
             int exitCount = 0;
             for (int end = 0; end < 2; end++) if (StationHousePath.Exit(data, end == 1) != Constants.STATION_EXIT_NONE) exitCount++;
             for (int end = 0; end < 2; end++)
@@ -167,22 +175,40 @@ public sealed partial class PedestrianManager
                 bool atEnd = end == 1;
                 if (StationHousePath.Exit(data, atEnd) == Constants.STATION_EXIT_NONE) continue;
                 Vector2 tip = atEnd ? anchors[anchors.Count - 1] : anchors[0];
-                if (!NearestWalk(new Vector3(tip.x, 0, tip.y), out var walk, out float s)) continue;
+                float rate = ridership / exitCount * dailyToRate;
+                // 地下ホームや管理範囲外の歩道に接続していても、見えている地上の広場には人がいる。
+                SiteCrowd site = null;
+                foreach (var candidate in houseSites) if (candidate.StationEnd == atEnd) site = candidate;
+                if (site != null && rate > 0) stationCrowds.Add((site, rate));
+                if (!NearestWalk(new Vector3(tip.x, 0, tip.y), out var walk, out float s, out var band)) continue;
                 long key = ((long)data.path_id << 1) | (atEnd ? 1L : 0L);
                 if (!houseGates.TryGetValue(key, out var gate)) houseGates[key] = gate = new Gate();
                 walk.line.Sample(s, true, out var axis, out var tangent);
-                // People head into the building, or to the stairs standing at the path end.
-                Vector2 target = tip;
-                foreach (var footprint in footprints) if (footprint.atEnd == atEnd) target = footprint.center;
-                var inside = new Vector3(target.x, 0, target.y);
-                inside.y = Utils.GetGroundHeight(new Vector3(inside.x, 1000f, inside.z));
-                gate.path = walk.data.path_id; gate.s = s; gate.inside = inside;
-                gate.side = Vector3.Dot(inside - axis, Vector3.Cross(Vector3.up, tangent)) < 0 ? -1 : 1;
+                if (site != null && site.TryEntrance(axis, out var via, out var door))
+                {
+                    // 接続する道路は通路端で選ぶ。横向きの階段室を斜めに横切らないよう、歩道を離れる位置は広場の端に合わせる。
+                    s = walk.line.ProjectRange(via, band.x, band.y);
+                    walk.line.Sample(s, true, out axis, out tangent);
+                    gate.via = via;
+                    gate.inside = door;
+                }
+                else
+                {
+                    // 単独階段は通路端、目印のない駅舎は専有範囲の中心につなぐ。
+                    Vector2 target = tip;
+                    footprints ??= StationHousePath.ComputeEndFootprints(data);
+                    foreach (var footprint in footprints) if (footprint.atEnd == atEnd) target = footprint.center;
+                    gate.via = null;
+                    gate.inside = new Vector3(target.x, Utils.GetGroundHeight(new Vector3(target.x, 1000f, target.y)), target.y);
+                }
+                gate.path = walk.data.path_id; gate.s = s;
+                gate.side = Vector3.Dot((gate.via ?? gate.inside) - axis, Vector3.Cross(Vector3.up, tangent)) < 0 ? -1 : 1;
                 gate.probability = JoinProbability(ridership / exitCount, walk.data);
-                gate.rate = ridership / exitCount * dailyToRate;
+                gate.rate = rate;
                 gate.seen = generation;
             }
         }
+        houseSites.Clear();
 
         var stale = new List<long>();
         foreach (var entry in transitStops) if (entry.Value.seen != generation) stale.Add(entry.Key);
@@ -427,9 +453,9 @@ public sealed partial class PedestrianManager
     }
 
     /// <summary>Nearest walking band by distance regardless of road type, matching core station exits. False if its perpendicular foot is outside the management area.</summary>
-    private bool NearestWalk(Vector3 point, out Walk nearest, out float s)
+    private bool NearestWalk(Vector3 point, out Walk nearest, out float s, out Vector2 band)
     {
-        nearest = null; s = 0;
+        nearest = null; s = 0; band = default;
         float best = float.PositiveInfinity;
         foreach (var candidate in pathManager.GetPathsNearCircle(point, 200f))
         {
@@ -441,7 +467,7 @@ public sealed partial class PedestrianManager
         }
         if (nearest == null) return false;
         foreach (var interval in nearest.intervals)
-            if (s >= interval.x && s <= interval.y) return true;
+            if (s >= interval.x && s <= interval.y) { band = interval; return true; }
         return false;
     }
 
@@ -459,7 +485,7 @@ public sealed partial class PedestrianManager
             if (!passed || Random.value >= gate.probability) continue;
             if (gate.stop != null) return JoinQueue(gate.stop, p);
             p.arrivalPending = false; p.arrivalDistance = -1;
-            p.BeginEntering(gate.inside);
+            p.BeginEntering(gate.inside, gate.via);
             return false;
         }
         return false;
@@ -478,7 +504,7 @@ public sealed partial class PedestrianManager
             if (gate.next < 0) gate.next = gateClock + Interval(gate.rate);
             for (int i = 0; i < 4 && gateClock >= gate.next; i++)
             {
-                SpawnLeaving(walk, gate.s, gate.side, gate.inside);
+                SpawnLeaving(walk, gate.s, gate.side, gate.inside, gate.via);
                 gate.next += Interval(gate.rate);
             }
             if (gateClock >= gate.next) gate.next = gateClock + Interval(gate.rate);
@@ -599,6 +625,9 @@ public sealed partial class PedestrianManager
     /// <summary>Add platform passengers, derived from the line clock, and bus-stop queues to render batches.</summary>
     private void AddTransitFigures()
     {
+        if (GraphicsConfig.Pedestrians)
+            foreach (var (site, rate) in stationCrowds)
+                if (site != null) site.AddPassengers(figures, rate);
         var transit = TransitVehicleManager.Instance;
         if (transit == null) return;
         double now = transit.Clock;
@@ -726,7 +755,7 @@ public sealed partial class PedestrianManager
     }
 
     /// <summary>Add pedestrians leaving origin, a station or bus door, onto sidewalk side. Normal regulation corrects population differences on other roads.</summary>
-    private void SpawnLeaving(Walk walk, float s, int side, Vector3 origin)
+    private void SpawnLeaving(Walk walk, float s, int side, Vector3 origin, Vector3? via = null)
     {
         if (active.Count >= maxActivePedestrians) return;
         var p = new Pedestrian
@@ -737,7 +766,7 @@ public sealed partial class PedestrianManager
         };
         p.SetPath(walk.data.path_id, walk.line, Random.value < .5f, s);
         PlaceOnBand(p, walk, true);
-        Leave(p, walk, side, origin);
+        Leave(p, walk, side, origin, via);
         active.Add(p);
     }
 }

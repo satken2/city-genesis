@@ -7,7 +7,7 @@ import { describeError } from "../../utils/errors";
  * GET /api/v1/paths/{id}/station-info. PathDetailPanel renders this only for variants whose path_master type is PATH_STATION_HOUSE.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { buildApiUrl, fetchApi } from "../../utils/api";
@@ -57,8 +57,8 @@ type StationInfoSectionProps = {
   pathId: number;
   /** Station name (= path name), used for display and initial inline editing value. */
   pathName: string;
-  /** Refetch path details after a successful station-name PATCH. */
-  onRenamed: () => void;
+  onRename: (name: string) => Promise<void>;
+  onPassageChanged: () => void;
   disabled?: boolean;
 };
 
@@ -86,7 +86,8 @@ export function StationInfoSection({
   pathId,
   pathName,
   passageMode,
-  onRenamed,
+  onRename,
+  onPassageChanged,
   disabled = false,
 }: StationInfoSectionProps) {
   const { t } = useTranslation();
@@ -107,7 +108,7 @@ export function StationInfoSection({
         body: JSON.stringify({ passage_mode: value }),
       });
       setRevision((r) => r + 1);
-      onRenamed();
+      onPassageChanged();
       await sendSessionReload();
     } catch (err) {
       setError(describeError(err));
@@ -142,17 +143,6 @@ export function StationInfoSection({
     return `${variant != null ? masterData?.paths[variant]?.display_name ?? "" : ""} #${pathId}`;
   };
 
-  /** Save station name (= path name) with PATCH and ask the parent to refetch path details on success. */
-  const handleRenameSave = useCallback(async (next: string) => {
-    if (disabled) return;
-    await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/paths/{id}", String(pathId)), {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: next }),
-    });
-    onRenamed();
-  }, [apiBaseUrl, disabled, pathId, onRenamed]);
-
   return (
     <section className="agent-detail-section">
       <h3 className="agent-detail-section-title">{t("station.sectionTitle")}</h3>
@@ -161,7 +151,7 @@ export function StationInfoSection({
       <div className="agent-detail-grid">
         <span className="agent-detail-label">{t("station.name")}</span>
         <span className="agent-detail-value">
-          {disabled ? <span>{pathName}</span> : <EditableLabel value={pathName} onSave={handleRenameSave} />}
+          {disabled ? <span>{pathName}</span> : <EditableLabel value={pathName} onSave={onRename} />}
         </span>
         <span className="agent-detail-label">{t("station.ridership")}</span>
         <span className="agent-detail-value">

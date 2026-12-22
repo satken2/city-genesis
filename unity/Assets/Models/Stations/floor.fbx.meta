@@ -3,7 +3,12 @@ guid: 7ec9539f7c0f28a49bd7d3f4f27d45f8
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GRANITE_PAVER
+    second: {fileID: 2100000, guid: 10d3560257638f8e757dca61aad7881d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

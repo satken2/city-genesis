@@ -1111,7 +1111,7 @@ public static partial class VehicleQA
         Near(((Vector3)sample[0]).x,4,.001f,"Reversal moves pedestrian to the other side");
         Check(Vector3.Angle((Vector3)sample[1],Vector3.back)<.01f,"Backward tangent");
         Set(p,"speed",1f);Near((float)Call(p,"Advance",100f),50,.001f,"Residual time lost at path end");
-        Call(p,"BeginEntering",new Vector3(10,0,0));
+        Call(p,"BeginEntering",new Vector3(10,0,0), null);
         Check((bool)p.GetType().GetProperty("Entering").GetValue(p) && (bool)p.GetType().GetProperty("InConnector").GetValue(p),"Entering connector absent");
         Call(p,"Advance",100f);Check((bool)p.GetType().GetProperty("ConnectorComplete").GetValue(p),"Entering never completes");
     }
@@ -1277,6 +1277,7 @@ public static partial class VehicleQA
         Set(parcel,"polygon",new List<object>{new List<object>{-3f,-94f},new List<object>{3f,-94f},new List<object>{3f,-80f},new List<object>{-3f,-80f}});
         Call(parcels,"RegisterParcelDataForLines",parcel);
         var building=New("GeneratedModels.BuildingSummary");Set(building,"agent_id",100);Set(building,"parcel_id",100);Set(building,"status",active);Set(building,"is_bd",true);
+        Set(building,"polygon",new List<object>{new List<object>{-3f,-7f},new List<object>{3f,-7f},new List<object>{3f,7f},new List<object>{-3f,7f}});
         Set(building,"utilization",new List<float>{1f});
         Call(buildings,"RegisterBuildingDataToCache",building);
         // Pedestrians use an entrance in proportion to the building's operation, read from the city cache.

@@ -129,14 +129,14 @@ public sealed class BuildingMotionParts
                 var outlet = new Outlet(position, Mathf.Abs(node.lossyScale.x / frame.lossyScale.x));
                 Put(sink.outletSources, sink.Outlets, node, outlet, o => o.Position);
             }
-            else if (node.name.StartsWith(CROWD_PREFIX, StringComparison.Ordinal) && node.GetComponent<MeshFilter>() == null)
-                sink.AddCrowd(node, toBuilding, Mathf.Abs(node.lossyScale.x / frame.lossyScale.x));
+            else sink.CollectCrowd(node, toBuilding, frame);
         }
     }
 
     /// <summary>Read a crowd marker (name without Blender's same-name suffix: kind, then the figure set after the next underscore).</summary>
-    private void AddCrowd(Transform node, Matrix4x4 toBuilding, float scale)
+    public void CollectCrowd(Transform node, Matrix4x4 toBuilding, Transform frame)
     {
+        if (!node.name.StartsWith(CROWD_PREFIX, StringComparison.Ordinal) || node.GetComponent<MeshFilter>() != null) return;
         string name = node.name.Split('.')[0].Substring(CROWD_PREFIX.Length);
         int split = name.IndexOf('_');
         string kind = split < 0 ? name : name.Substring(0, split);
@@ -144,6 +144,7 @@ public sealed class BuildingMotionParts
         if (kind == VISITOR_KIND)
         {
             if (set.Length == 0) return;
+            float scale = Mathf.Abs(node.lossyScale.x / frame.lossyScale.x);
             for (int i = 0; i < Visitors.Count; i++)
             {
                 if (Visitors[i].Set != set) continue;

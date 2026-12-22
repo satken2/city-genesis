@@ -94,6 +94,7 @@ public sealed class CityDataCache : MonoBehaviour
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
         buildings.Updated += FacilityNameplate.Refresh;
+        paths.Updated += FacilityNameplate.RefreshStation;
         parcels.Removed = id => parcelObstacles.Remove(id);
         paths.Removed = id => { pathObstacles.Remove(id); runwayPavement.Remove(id); };
     }
@@ -299,22 +300,36 @@ public sealed class CityDataCache : MonoBehaviour
     public void Register(BuildingSummary building) { if (buildings.PutIfNotOlder(building)) Revision++; }
 
     // 名前は形状の版を進めない。改名前の同期を先に終わらせ、連続した改名は最後の応答だけを使う。
-    private readonly Dictionary<int, object> nameRequests = new();
-    public void RefreshBuildingName(int id)
+    private readonly Dictionary<(bool station, int id), object> nameRequests = new();
+    public void RefreshBuildingName(int id) => RefreshName(false, id);
+    public void RefreshStationName(int id) => RefreshName(true, id);
+
+    private void RefreshName(bool station, int id)
     {
         if (id <= 0) return;
         var token = new object();
-        nameRequests[id] = token;
-        RenderWorkScheduler.Start(this, FetchName(id, token), "CityDataCache", () => false);
+        nameRequests[(station, id)] = token;
+        RenderWorkScheduler.Start(this, FetchName(station, id, token), "CityDataCache", () => false);
     }
 
-    private IEnumerator FetchName(int id, object token)
+    private IEnumerator FetchName(bool station, int id, object token)
     {
-        bool Current() => nameRequests.TryGetValue(id, out var latest) && latest == token;
+        bool Current() => nameRequests.TryGetValue((station, id), out var latest) && latest == token;
         while (syncCoroutine != null && Current()) yield return null;
         if (!Current()) yield break;
         try
         {
+            if (station)
+            {
+                yield return ApiClient.Get<PathSummary>($"/paths/{id}", result =>
+                {
+                    // パス詳細には一覧の描画用の属性が揃わないため、都市の写しには名前だけを戻す。
+                    if (!Current() || result == null || result.path_id != id) return;
+                    if (paths.TryGet(id, out var cached) && cached.name != result.name)
+                        ReplacePath(MsgPackDecoder.CloneWithFields(cached, new Dictionary<string, object> { ["name"] = result.name }));
+                }, error => { if (Current()) Debug.LogWarning($"Station name ({id}): {error}"); });
+                yield break;
+            }
             yield return ApiClient.Get<BuildingSummary>($"/buildings/{id}", result =>
             {
                 if (!Current() || result == null || result.agent_id != id) return;
@@ -323,11 +338,11 @@ public sealed class CityDataCache : MonoBehaviour
                     Register(MsgPackDecoder.CloneWithFields(cached, new Dictionary<string, object> { ["name"] = result.name }));
             }, error => { if (Current()) Debug.LogWarning($"Building name ({id}): {error}"); });
         }
-        finally { if (Current()) nameRequests.Remove(id); }
+        finally { if (Current()) nameRequests.Remove((station, id)); }
     }
 
     public void Register(ConstructionPathSummary path) { if (paths.PutIfNotOlder(path)) Revision++; }
-    /// <summary>Swap a path record regardless of version: the rebuild preview's stand-in, and putting the received record back.</summary>
+    /// <summary>改名や再建プレビューのように、境界を変えずにパスの内容を差し替える。</summary>
     public void ReplacePath(ConstructionPathSummary path) { paths.Replace(path); Revision++; }
     public void Register(ParcelSummary parcel) { if (parcels.PutIfNotOlder(parcel)) Revision++; }
     public void Register(NodeData node) { nodes.Put(node); Revision++; }
