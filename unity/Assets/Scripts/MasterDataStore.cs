@@ -58,6 +58,9 @@ public class MasterDataStore : MonoBehaviour
 		public float? labour_min;
 		public float? labour_max;
 		public Dictionary<int, float> materials = new();
+		// Goods a trade hub handles. Null for other agents.
+		public List<int> import_products;
+		public List<int> export_products;
 		public float? cost_ratio;
 		public float? min_space;
 		public float? max_space;

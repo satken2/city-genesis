@@ -71,7 +71,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         bool far = drawLod == DrawLod.Far || drawLod == DrawLod.Hidden;
         if (far && !AssemblesAtFar(buildingData))
         {
-            return BuildingColorSlots.Paint(EnsureMaterials(GenerateFarBuilding(buildingData, separateExterior)), buildingData);
+            return ClosedBuildingLook.Apply(BuildingColorSlots.Paint(EnsureMaterials(GenerateFarBuilding(buildingData, separateExterior)), buildingData),
+                buildingData, GetModelType(buildingData), far: true);
         }
 
         DrawLod previous = BuildingMeshUtils.CurrentDrawLod;
@@ -99,7 +100,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
                 result.Scatter = scatter;
                 result.Motion = motion != null && !motion.IsEmpty ? motion : null;
             }
-            return BuildingColorSlots.Paint(result, buildingData);
+            return ClosedBuildingLook.Apply(BuildingColorSlots.Paint(result, buildingData), buildingData, modelType, far);
         }
         finally
         {

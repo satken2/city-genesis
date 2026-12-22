@@ -444,8 +444,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var instances=new List<CombineInstance>();var materials=new List<Material>();var owned=new List<Mesh>();
         var colliders=new List<CombineInstance>();
         var loaded=new Dictionary<string,Mesh>();var loadedMaterials=new Dictionary<string,Material[]>();
+        bool closed=owner!=null && ClosedBuildingLook.IsClosed(owner);
         Material Resolve(string key)
         {
+            if(closed && key=="site_crop")return AssetPackStore.LoadNamedMaterial(ClosedBuildingLook.FieldMaterial);
             if(parts.TryGetValue(key,out var prefab))
             {
                 var mats=BuildingMeshUtils.GetModuleMaterials(prefab);
@@ -564,7 +566,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(mesh==null)continue;
                 Edge(mesh,surface,mat);
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
-                if(surface.CropHeight>0 && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
+                if(surface.CropHeight>0 && !closed && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
                     jobs.Crops=(plan,mat);
             }
             // A raised surface meets its sides, which read the terrain, so it is cut by the terrain grid instead of lying on the panel.
@@ -611,6 +613,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             }
             if (lot?.Pass != LotPass.Paving) foreach(var prop in props)
             {
+                if(closed && prop.Part.StartsWith("site_animal",System.StringComparison.Ordinal))continue;
                 if(!parts.TryGetValue(prop.Part,out var prefab))continue;
                 if (prop is OpenSpaceLayout.EmergencyBody body)
                 {

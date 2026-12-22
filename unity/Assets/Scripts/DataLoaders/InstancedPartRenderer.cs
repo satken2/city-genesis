@@ -8,19 +8,21 @@ using UnityEngine.Rendering;
 /// 配置は持ち主が決める(建物は <see cref="ScatterLayout"/>、道路は <see cref="RoadEquipmentGenerator"/>)。ここでは持ち主をまたいで
 /// 部品を空間でまとめ、部品ごとの描画LODを地形プロップの規則で選ぶ。接写の建物の部品だけは、建物に合わせて接写にする。
 /// 部品は自分の材質のまま描くので、持ち主の色モードとハイライトは掛からない。
-/// 建物の部品はほかの敷地装飾と同じく影を落とさず、道路の設備は木とプロップの影の設定に従って落とす。
+/// 建物の部品はほかの敷地装飾と同じく影を落とさない。道路の設備と、影を落とすと指定された建物の部品は、木とプロップの影の設定に従って落とす。
 /// </summary>
 public sealed class InstancedPartRenderer : MonoBehaviour
 {
     /// <summary>
     /// One placed part. path is the part resource path without the LOD suffix; local is relative to the building object.
-    /// use above 0 draws the part only while the owning building's operation rate (0-1) exceeds it (parked cars).
+    /// use above 0 draws the part only while the owning building's operation rate (0-1) exceeds it (parked cars, port containers).
+    /// shadows lets a building's part cast shadows like roadside equipment (things as large as the building's own parts).
     /// </summary>
     public struct Instance
     {
         public string path;
         public Matrix4x4 local;
         public float use;
+        public bool shadows;
         internal float lotSize;
         internal bool parkedCar;
         // 園内の灯具はモデルと光を一緒に扱う。光だけの部品は path を持たない。
@@ -103,7 +105,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     public static int GroupCount => instance != null ? instance.groups.Count : 0;
     private static readonly Dictionary<(string, bool), Model> models = new Dictionary<(string, bool), Model>();
     private readonly Dictionary<Vector2Int, Group> groups = new Dictionary<Vector2Int, Group>();
-    private readonly Dictionary<(PropRenderModel model, DrawLod lod, bool road, bool palette), List<Matrix4x4>> placements = new();
+    private readonly Dictionary<(PropRenderModel model, DrawLod lod, bool shadows, bool palette), List<Matrix4x4>> placements = new();
     private readonly Plane[] planes = new Plane[6];
 
     // Models resolve through ModelManager and may come from an asset pack. Reload them on city switches.
@@ -312,7 +314,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                     hasLights = true;
                 }
                 if (render == null) continue;
-                var key = (render, member.lods[i], member.road, member.appearances[i] == Appearance.Palette);
+                var key = (render, member.lods[i], member.road || item.shadows, member.appearances[i] == Appearance.Palette);
                 if (!placements.TryGetValue(key, out var list)) placements.Add(key, list = new List<Matrix4x4>());
                 list.Add(member.world[i]);
             }
@@ -321,7 +323,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         {
             var transforms = entry.Value;
             if (transforms.Count == 0) continue;
-            var (render, lod, road, palette) = entry.Key;
+            var (render, lod, shadows, palette) = entry.Key;
             var parts = palette ? render.ParkedCar(lod == DrawLod.Far)
                 : lod == DrawLod.Close ? render.close : lod == DrawLod.Far ? render.far : render.normal;
             for (int start = 0; start < transforms.Count; start += BatchSize)
@@ -329,7 +331,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
                 Batch previous = null;
                 foreach (var part in parts)
                 {
-                    var batch = new Batch { part = part, shadows = road };
+                    var batch = new Batch { part = part, shadows = shadows };
                     // 同じメッシュの材質ごとの描画では、配置行列とカリング範囲を共有できる。
                     if (previous != null && previous.part.mesh == part.mesh && previous.part.local.Equals(part.local))
                     {

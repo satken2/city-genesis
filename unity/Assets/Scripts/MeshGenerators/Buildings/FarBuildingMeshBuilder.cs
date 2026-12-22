@@ -161,6 +161,11 @@ public static class FarBuildingMeshBuilder
             foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
             {
                 if (!crop.Rows.HasValue) continue;
+                if (ClosedBuildingLook.IsClosed(buildingData))
+                {
+                    AddSurface(crop, AssetPackStore.LoadNamedMaterial(ClosedBuildingLook.FieldMaterial), Ground, parts);
+                    continue;
+                }
                 GameObject part = BuildingMeshUtils.GetPartBySuffixScan(prefix, crop.Material, variantNumber);
                 Material[] materials = part != null ? BuildingMeshUtils.GetModuleMaterials(part) : null;
                 if (materials != null && materials.Length > 0) AddSurface(crop, materials[0], Ground, parts);

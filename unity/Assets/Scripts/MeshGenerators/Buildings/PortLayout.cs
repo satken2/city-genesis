@@ -559,6 +559,16 @@ public static class PortLayout
         return points;
     }
 
+    /// <summary>
+    /// Operation rate above which tier t stands. The square root of the rate gives the share of the full yard on show, because a port
+    /// rarely handles more than a small part of its capacity and a proportional yard would look abandoned. Piles sink from the top.
+    /// </summary>
+    public static float TierUse(Stack stack, int tier)
+    {
+        float share = (tier + Unit(Hash(stack.Hash, 1009))) / stack.Tiers;
+        return Mathf.Max(share * share, 1e-4f);
+    }
+
     /// <summary>Color index (0–count−1) of pile tier t (0=bottom).</summary>
     public static int TierColor(Stack stack, int tier, int count)
     {

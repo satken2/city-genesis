@@ -57,6 +57,12 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly Dictionary<int, PropObstacleItem> parcelObstacles = new(), pathObstacles = new();
     private readonly Dictionary<int, (int revision, List<PropObstacleItem> strips)> runwayPavement = new();
     private readonly Dictionary<int, RoadMotionData> motion = new();
+    /// <summary>
+    /// How run-down unsafe areas look (0-1), from the core's public safety score: per parcel, and per street as the mean of the parcels fronting it.
+    /// The core keeps the score only while it runs, so both stay empty after loading a city until its first epoch.
+    /// </summary>
+    private readonly Dictionary<int, float> parcelBlight = new(), streetBlight = new();
+    private const float SafeScore = .1f, WorstScore = .5f;   // Scores at which blight starts to show and is complete.
     /// <summary>Paths whose records were refreshed but whose travel times were not fetched yet. Kept across failed synchronizations.</summary>
     private readonly HashSet<int> motionPending = new();
     // Frozen suburb block visuals fetched once per session (and refetched only when a new block appears).
@@ -141,6 +147,7 @@ public sealed class CityDataCache : MonoBehaviour
         BuildingWindowLights.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
+        parcelBlight.Clear(); streetBlight.Clear();
         suburbVisualBlocks.Clear(); unannexedSuburbParcelIds.Clear();
         suburbSyntheticBuildingIds.Clear(); suburbSyntheticPathIds.Clear(); suburbSyntheticNodeIds.Clear();
         suburbVisualsLoaded = false;
@@ -197,7 +204,7 @@ public sealed class CityDataCache : MonoBehaviour
             !masters.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) ||
             master == null || master.draw_floor == true) return false;
         // 耕した農地は床がなくても野草を生やさない。刈り跡も含め、遠景でも外観自身の部品で判定する。
-        if (master.model_type != Constants.MODEL_FARM) return true;
+        if (master.model_type != Constants.MODEL_FARM || ClosedBuildingLook.IsClosed(building)) return true;
         string prefix = BuildingMeshUtils.GetGlbPrefix1(building);
         int model = BuildingMeshUtils.ResolveModelId(prefix, building.visual_variant);
         return !BuildingMeshUtils.HasModelAtPath(BuildingMeshUtils.PartPath(prefix, "site_crop", model));
@@ -293,6 +300,8 @@ public sealed class CityDataCache : MonoBehaviour
     public bool TryGetPath(int pathId, out ConstructionPathSummary path) => paths.TryGet(pathId, out path);
     public bool TryGetNode(int nodeId, out NodeData node) => nodes.TryGet(nodeId, out node);
     public bool TryGetMotion(int pathId, out RoadMotionData data) => motion.TryGetValue(pathId, out data);
+    public float ParcelBlight(int parcelId) => parcelBlight.TryGetValue(parcelId, out float blight) ? blight : 0f;
+    public float StreetBlight(int pathId) => streetBlight.TryGetValue(pathId, out float blight) ? blight : 0f;
 
     /// <summary>Register records the managers fetched themselves (single-object refreshes after edits), keeping the newest version.</summary>
     public void Register(BuildingSummary building) { if (buildings.PutIfNotOlder(building)) Revision++; }
@@ -448,6 +457,7 @@ public sealed class CityDataCache : MonoBehaviour
             yield return SyncTable(buildings, "buildings", (BuildingsListResponse r) => r.buildings, null, canceled, v => ok = v);
             if (ok) yield return SyncTable(paths, "paths", (PagedPathListResponse r) => r.paths, motionPending, canceled, v => ok = v);
             if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, canceled, v => ok = v);
+            if (ok) yield return SyncSafety(canceled);
             if (ok) yield return SyncNodes(canceled, v => ok = v);
             if (ok) yield return SyncSuburbVisuals(canceled, v => ok = v);
             if (ok) yield return SyncProps(canceled, v => ok = v);
@@ -545,6 +555,35 @@ public sealed class CityDataCache : MonoBehaviour
         }
         for (int i = 0; i < count; i++) table.SetState(ids[i], states[i]);
         onDone(true);
+    }
+
+    /// <summary>Only the look of buildings and streets depends on this, so a failure keeps the previous scores and does not fail the synchronization.</summary>
+    private IEnumerator SyncSafety(Func<bool> canceled)
+    {
+        EnvironmentHeatmapResponse response = null;
+        yield return ApiClient.Get<EnvironmentHeatmapResponse>("/city/crime", r => response = r,
+            error => { if (!canceled()) Debug.LogWarning($"CityDataCache: public safety scores: {error}"); });
+        if (canceled() || response?.parcel_ids == null || response.values == null) yield break;
+        parcelBlight.Clear();
+        streetBlight.Clear();
+        for (int i = 0; i < response.parcel_ids.Count && i < response.values.Count; i++)
+        {
+            // The response stretches the city's own range over 0-65535. Undo it, or the least safe street of a safe city would look like a slum.
+            float score = response.min + response.values[i] / 65535f * (response.max - response.min);
+            float blight = Mathf.InverseLerp(SafeScore, WorstScore, score);
+            if (blight > 0f) parcelBlight[response.parcel_ids[i]] = blight;
+        }
+        var streets = new Dictionary<int, (float sum, int count)>();
+        foreach (ParcelSummary parcel in parcels.Rows())
+        {
+            if (parcel.front_path_id <= 0) continue;
+            streets.TryGetValue(parcel.front_path_id, out var street);
+            streets[parcel.front_path_id] = (street.sum + ParcelBlight(parcel.parcel_id), street.count + 1);
+        }
+        foreach (var (path, street) in streets)
+            if (street.sum > 0f) streetBlight[path] = street.sum / street.count;
+        BuildingWindowLights.RefreshAll();
+        Revision++;
     }
 
     private IEnumerator SyncNodes(Func<bool> canceled, Action<bool> onDone)

@@ -476,10 +476,32 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>
     /// Render container piles by stacking parts. Select tier t color with <see cref="PortLayout.TierColor"/>; bottom is the lowest corner ground height
     /// (bury uphill sides slightly to avoid floating). Parts have origin at bottom center and local +Z along their length.
+    /// Shown ports hand the containers to instancing, where piles rise and sink with the port's operation rate; previews combine the full yard.
     /// </summary>
     private static void AppendContainers(List<PortLayout.Stack> stacks, List<(string prefix, string name)> parts, int variantNumber,
         System.Func<Vector2, float> ground, List<CombineInstance> combineInstances, List<Material> materials, List<Mesh> temporaryMeshes)
     {
+        var sink = InstancedPartRenderer.Sink;
+        if (sink != null)
+        {
+            var paths = parts.ConvertAll(part =>
+                BuildingMeshUtils.PartPath(part.prefix, part.name, BuildingMeshUtils.FindPartSuffix(part.prefix, part.name, variantNumber)));
+            foreach (PortLayout.Stack stack in stacks)
+            {
+                float bottom = StackBase(stack, PortLayout.CONTAINER_LENGTH, PortLayout.CONTAINER_WIDTH, ground);
+                Quaternion heading = Quaternion.LookRotation(new Vector3(stack.Along.x, 0f, stack.Along.y), Vector3.up);
+                for (int t = 0; t < stack.Tiers; t++)
+                    sink.Add(new InstancedPartRenderer.Instance
+                    {
+                        path = paths[PortLayout.TierColor(stack, t, paths.Count)],
+                        local = Matrix4x4.TRS(new Vector3(stack.Center.x, bottom + t * PortLayout.CONTAINER_TIER_PITCH, stack.Center.y), heading, Vector3.one),
+                        use = PortLayout.TierUse(stack, t),
+                        shadows = true,
+                    });
+            }
+            return;
+        }
+
         var meshes = new Mesh[parts.Count];
         var meshMaterials = new Material[parts.Count][];
         for (int i = 0; i < parts.Count; i++)

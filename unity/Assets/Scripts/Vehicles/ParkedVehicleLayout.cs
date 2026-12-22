@@ -9,6 +9,8 @@ public static class ParkedVehicleLayout
 {
     /// <summary>Model type of the roadworks that stand in the parking slots of a road under repair (not a vehicle type).</summary>
     public const int RepairWork = -1;
+    /// <summary>Model type of rusted wrecks. Never drawn when laying out slots; ParkedVehicleManager puts them into slots already laid out.</summary>
+    public const int Wreck = -2;
     /// <summary>Share of a road's slots that roadworks occupy while it is under repair.</summary>
     public const float RepairFill = .5f;
 
@@ -39,6 +41,9 @@ public static class ParkedVehicleLayout
         value ^= value >> 15; value *= 0x846ca68bU;
         return value ^ (value >> 16);
     }
+
+    /// <summary>Fixed draw n (0-1) of a slot from its priority.</summary>
+    public static float Unit(uint priority, uint n) => (Hash(priority + n * 0x9e3779b9U) & 0xffffff) / 16777216f;
 
     public static int VehicleType(uint seed)
     {

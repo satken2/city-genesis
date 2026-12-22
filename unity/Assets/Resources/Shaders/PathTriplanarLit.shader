@@ -43,8 +43,9 @@ Shader "Custom/PathTriplanarLit"
         TEXTURE2D(_BumpMap);
         SAMPLER(sampler_BumpMap);
 
+        #include "Assets/Shaders/BuildingWear.hlsl"
+
         float _NightLightLevel;
-        Texture2D<float2> _BuildingWindowRates;
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             half4 _BaseColor;
@@ -139,6 +140,7 @@ Shader "Custom/PathTriplanarLit"
                 half fogFactor : TEXCOORD2;
                 half3 vertexSH : TEXCOORD3;
                 half fieldLight : TEXCOORD4;
+                float4 pane : TEXCOORD8;
                 half margin : TEXCOORD5;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
@@ -161,10 +163,10 @@ Shader "Custom/PathTriplanarLit"
                 output.vertexSH = SampleSHVertex(normInputs.normalWS);
                 // 競技面の芝だけに DepthOffsetLit と同じ夜間照明を乗せる。
                 output.fieldLight = 0;
+                output.pane = lighting;
                 if (lighting.z < 0 && _NightLightLevel > 0)
                 {
-                    int slot = (int)round(lighting.w);
-                    half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
+                    half power = BuildingState(lighting.w).g;
                     output.fieldLight = -lighting.z * _NightLightLevel * power;
                 }
                 return output;
@@ -247,6 +249,8 @@ Shader "Custom/PathTriplanarLit"
                 surfaceData.alpha = 1.0h;
                 surfaceData.metallic = _Metallic;
                 surfaceData.smoothness = _Smoothness;
+                // 接写の建物は打ち放しの壁をこのシェーダーで描く。道路など棟の番号を持たない面は変わらない。
+                BuildingSurface(input.pane, surfaceData.albedo, surfaceData.smoothness, surfaceData.metallic);
                 surfaceData.occlusion = 1.0h;
                 surfaceData.normalTS = half3(0, 0, 1);
                 #ifdef _EMISSION

@@ -59,6 +59,7 @@ public partial class VehicleManager : MonoBehaviour
     private bool accessReady;
     private Dictionary<int, List<Entrance>> entrances = new Dictionary<int, List<Entrance>>();
     private Dictionary<long, int> exitRanks = new Dictionary<long, int>();
+    private Dictionary<long, int> truckExitRanks = new Dictionary<long, int>();   // Trucks leave the road only at buildings that handle goods.
     private readonly Dictionary<int, AccessCache> accessCache = new Dictionary<int, AccessCache>();
     private sealed class Entrance
     {
@@ -66,6 +67,7 @@ public partial class VehicleManager : MonoBehaviour
         public float s;
         public bool forward;
         public Vector3 destination;
+        public int[] bodies;              // Trucks that come to the building (TruckBodies); null if none do.
     }
     private sealed class AccessCache
     {
@@ -96,8 +98,8 @@ public partial class VehicleManager : MonoBehaviour
         public long geometryRevision = -1;   // PathManager.GetPathGeometryRevision; -1 means unknown, requiring point-list comparison.
         public Vector3 scanCenter;
         public float scanRadius;
-        public int spawnPointGeneration = -1;   // accessGeneration when hasSpawnPoint was calculated.
-        public bool hasSpawnPoint;
+        public int spawnPointGeneration = -1;   // accessGeneration when the flags below were calculated.
+        public bool hasSpawnPoint, hasTruckSpawnPoint;
     }
 
     private sealed class Bucket
@@ -234,7 +236,7 @@ public partial class VehicleManager : MonoBehaviour
         population.Reset(); scanTimer = 0; densityTimer = 0; spawnBacklog = 0; seedRemaining = 0; seedRemainder = 0;
         RenderWorkScheduler.Stop(this, roadWorker); roadWorker = null;
         RenderWorkScheduler.Stop(this, accessWorker); accessWorker = null;
-        entrances.Clear(); exitRanks.Clear(); accessCache.Clear(); seeding = false; accessReady = false; accessGeneration++;
+        entrances.Clear(); exitRanks.Clear(); truckExitRanks.Clear(); accessCache.Clear(); seeding = false; accessReady = false; accessGeneration++;
     }
 
     /// <summary>
@@ -479,7 +481,9 @@ public partial class VehicleManager : MonoBehaviour
             var outgoing = new Dictionary<int, List<long>>();
             var reverse = new Dictionary<long, List<long>>();
             var ranks = new Dictionary<long, int>();
+            var truckRanks = new Dictionary<long, int>();
             var queue = new Queue<long>();
+            var truckQueue = new Queue<long>();
             float radius = renderRadius + despawnMargin;
             foreach (var road in snapshot.Values)
             foreach (bool forward in new[] { false, true })
@@ -491,9 +495,11 @@ public partial class VehicleManager : MonoBehaviour
                 list.Add(state);
                 reverse[state] = new List<long>();
                 Vector3 end = road.line.points[forward ? road.line.points.Length - 1 : 0];
-                bool sink = Utils.XZDistanceSquared(end, center) > radius * radius;
-                foreach (var entry in next[road.data.path_id]) if (entry.forward == forward) sink = true;
+                bool sink = Utils.XZDistanceSquared(end, center) > radius * radius, truckSink = sink;
+                foreach (var entry in next[road.data.path_id])
+                    if (entry.forward == forward) { sink = true; truckSink |= entry.bodies != null; }
                 if (sink) { ranks[state] = 0; queue.Enqueue(state); }
+                if (truckSink) { truckRanks[state] = 0; truckQueue.Enqueue(state); }
             }
             foreach (var pair in reverse)
             {
@@ -510,15 +516,16 @@ public partial class VehicleManager : MonoBehaviour
                     reverse[opposite].Add(pair.Key);
                 if (timer.Elapsed.TotalMilliseconds >= PerformanceConfig.SliceBudgetMs) { yield return RenderWorkScheduler.Continue; timer.Restart(); }
             }
-            while (queue.Count > 0)
+            foreach (var (steps, pending) in new[] { (ranks, queue), (truckRanks, truckQueue) })
+            while (pending.Count > 0)
             {
-                long state = queue.Dequeue();
+                long state = pending.Dequeue();
                 foreach (long previous in reverse[state])
-                    if (!ranks.ContainsKey(previous)) { ranks[previous] = ranks[state] + 1; queue.Enqueue(previous); }
+                    if (!steps.ContainsKey(previous)) { steps[previous] = steps[state] + 1; pending.Enqueue(previous); }
                 if (timer.Elapsed.TotalMilliseconds >= PerformanceConfig.SliceBudgetMs) { yield return RenderWorkScheduler.Continue; timer.Restart(); }
             }
             // Swap completed tables atomically; never expose partial tables to cars. Revalidate entrances immediately before exiting too.
-            entrances = next; exitRanks = ranks; accessSignature = overall; accessReady = true; accessGeneration++;
+            entrances = next; exitRanks = ranks; truckExitRanks = truckRanks; accessSignature = overall; accessReady = true; accessGeneration++;
             var stale = new List<int>();
             foreach (int id in accessCache.Keys)
                 if (!usedParcels.Contains(id)) stale.Add(id);
@@ -535,15 +542,19 @@ public partial class VehicleManager : MonoBehaviour
     {
         var candidates = new List<RoadsideAccess.Candidate>();
         RoadsideAccess.BuildCandidates(road.line, road.halfWidth, parcel, building, parcelManager, candidates);
+        int[] bodies = TruckBodies.For(buildingManager.GetBuildingSummary(building));
         foreach (var c in candidates)
         {
             bool forward = CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? c.side < 0 : c.side > 0;
             if (!DirectionAllowsEntry(road.data.travel_direction, forward)) continue;
-            result.Add(new Entrance { parcel = c.parcel, building = c.building, s = c.s, forward = forward, destination = c.destination });
+            result.Add(new Entrance { parcel = c.parcel, building = c.building, s = c.s, forward = forward, destination = c.destination, bodies = bodies });
         }
     }
 
     private static bool FrontageAllowed(PathSummary road) => RoadsideAccess.FrontageAllowed(road);
+
+    private Dictionary<long, int> ExitRanks(int type) => type == Constants.VEHICLE_TRUCK ? truckExitRanks : exitRanks;
+    private static bool Serves(Entrance entry, int type) => type != Constants.VEHICLE_TRUCK || entry.bodies != null;
 
     private bool ValidEntrance(Entrance entry, int path)
     {
@@ -632,23 +643,24 @@ public partial class VehicleManager : MonoBehaviour
     }
 
     private float SpawnWeight(Bucket b)
-        => b.target <= 0 || !HasSpawnPointCached(b.road) ? 0
+        => b.target <= 0 || !HasSpawnPointCached(b.road, b.type) ? 0
             : Mathf.Max(0, b.target - b.count) + Mathf.Max(0, b.target - b.average);
 
     // Every entrances replacement advances accessGeneration; intervals change only when creating Road, so generation comparisons invalidate them.
-    private bool HasSpawnPointCached(Road road)
+    private bool HasSpawnPointCached(Road road, int type)
     {
         if (road.spawnPointGeneration != accessGeneration)
         {
-            road.hasSpawnPoint = HasSpawnPoint(road);
+            road.hasSpawnPoint = HasSpawnPoint(road, Constants.VEHICLE_STANDARD);
+            road.hasTruckSpawnPoint = HasSpawnPoint(road, Constants.VEHICLE_TRUCK);
             road.spawnPointGeneration = accessGeneration;
         }
-        return road.hasSpawnPoint;
+        return type == Constants.VEHICLE_TRUCK ? road.hasTruckSpawnPoint : road.hasSpawnPoint;
     }
 
-    private bool HasSpawnPoint(Road road)
+    private bool HasSpawnPoint(Road road, int type)
     {
-        if (entrances.TryGetValue(road.data.path_id, out var list) && list.Count > 0) return true;
+        if (entrances.TryGetValue(road.data.path_id, out var list) && list.Exists(entry => Serves(entry, type))) return true;
         foreach (var interval in road.intervals)
             if ((interval.x > .1f && DirectionAllowsEntry(road.data.travel_direction, true)) ||
                 (interval.y < road.line.Length - .1f && DirectionAllowsEntry(road.data.travel_direction, false))) return true;
@@ -662,7 +674,7 @@ public partial class VehicleManager : MonoBehaviour
         foreach (var v in active)
         {
             if (v == DrivenVehicle || v == FollowedVehicle || v.arrivalPending || v.fading || v.age < minimumJourneyTime) continue;
-            if (!exitRanks.ContainsKey(State(v.pathId, v.forward))) continue;
+            if (!ExitRanks(v.vehicleType).ContainsKey(State(v.pathId, v.forward))) continue;
             float surplus = 0;
             if (bucketByKey.TryGetValue(Key(v.pathId, v.vehicleType), out var b))
             {
@@ -707,20 +719,22 @@ public partial class VehicleManager : MonoBehaviour
         bool forward = road.data.travel_direction == Constants.DIR_FORWARD ||
             (road.data.travel_direction == Constants.DIR_BOTH && Random.value < .5f);
         float s;
+        int[] bodies = null;
         if (seeding) s = b.seed.Sample();
         else
         {
-            var options = new List<(float s, bool forward)>();
+            var options = new List<(float s, bool forward, int[] bodies)>();
             if (entrances.TryGetValue(road.data.path_id, out var list))
                 foreach (var entry in list)
-                    if (ValidEntrance(entry, road.data.path_id)) options.Add((entry.s, entry.forward));
+                    if (Serves(entry, b.type) && ValidEntrance(entry, road.data.path_id)) options.Add((entry.s, entry.forward, entry.bodies));
             foreach (var interval in road.intervals)
             {
-                if (interval.x > .1f && DirectionAllowsEntry(road.data.travel_direction, true)) options.Add((interval.x + Mathf.Min(5, (interval.y - interval.x) * .25f), true));
-                if (interval.y < road.line.Length - .1f && DirectionAllowsEntry(road.data.travel_direction, false)) options.Add((interval.y - Mathf.Min(5, (interval.y - interval.x) * .25f), false));
+                if (interval.x > .1f && DirectionAllowsEntry(road.data.travel_direction, true)) options.Add((interval.x + Mathf.Min(5, (interval.y - interval.x) * .25f), true, null));
+                if (interval.y < road.line.Length - .1f && DirectionAllowsEntry(road.data.travel_direction, false)) options.Add((interval.y - Mathf.Min(5, (interval.y - interval.x) * .25f), false, null));
             }
             if (options.Count == 0) return false;
             var option = options[Random.Range(0, options.Count)]; s = option.s; forward = option.forward;
+            if (b.type == Constants.VEHICLE_TRUCK) bodies = option.bodies;
         }
         s = Mathf.Clamp(s, 0, road.line.Length);
         float progress = forward ? s : road.line.Length - s;
@@ -734,8 +748,8 @@ public partial class VehicleManager : MonoBehaviour
             if (LaneClear(road.data.path_id, forward, candidate, progress)) lane = candidate;
         }
         if (lane < 0) return false;
-        int variant = VehicleModelResolver.PickVariantId(b.type, Random.Range(0, int.MaxValue));
-        var go = Acquire(b.type, ref variant);
+        int variant = bodies != null ? TruckBodies.Pick(bodies) : VehicleModelResolver.PickVariantId(b.type, Random.Range(0, int.MaxValue));
+        var go = Acquire(b.type, ref variant, bodies);
         VehiclePaint.Apply(go, (uint)Random.Range(0, int.MaxValue));
         var v = new Vehicle { vehicleType = b.type, variantId = variant,
             speed = Mathf.Max(.1f, MeanSpeed(b.road.data.path_id,b.type)),
@@ -831,12 +845,15 @@ public partial class VehicleManager : MonoBehaviour
                     bool hadTarget = v.arrivalDistance >= 0;
                     int previousParcel = v.destinationParcel;
                     Entrance selected = null;
+                    bool suited = false;   // A truck prefers a building that handles what its body carries.
                     if (entrances.TryGetValue(v.pathId, out var entries))
                         foreach (var entry in entries)
                         {
                             float distance = (entry.s - v.s) * (v.forward ? 1 : -1);
-                            if (entry.forward != v.forward || distance < -.001f || !ValidEntrance(entry, v.pathId)) continue;
-                            if (selected == null || distance < (selected.s - v.s) * (v.forward ? 1 : -1)) selected = entry;
+                            if (entry.forward != v.forward || distance < -.001f || !Serves(entry, v.vehicleType) || !ValidEntrance(entry, v.pathId)) continue;
+                            bool suits = v.vehicleType != Constants.VEHICLE_TRUCK || TruckBodies.Accepts(entry.bodies, v.variantId);
+                            if (selected != null && (suits == suited ? distance >= (selected.s - v.s) * (v.forward ? 1 : -1) : suited)) continue;
+                            selected = entry; suited = suits;
                         }
                     if (selected != null)
                     {
@@ -928,8 +945,9 @@ public partial class VehicleManager : MonoBehaviour
             if (v.arrivalPending)
             {
                 int best = int.MaxValue;
+                var ranks = ExitRanks(v.vehicleType);
                 for (int i = 0; i < candidates.Count; i++)
-                    if (exitRanks.TryGetValue(State(candidates[i].road.data.path_id, candidates[i].forward), out int rank) && rank < best)
+                    if (ranks.TryGetValue(State(candidates[i].road.data.path_id, candidates[i].forward), out int rank) && rank < best)
                     { best = rank; chosen = i; }
             }
             if (v == DrivenVehicle) chosen = ChooseDriveCandidate(v);
@@ -973,15 +991,16 @@ public partial class VehicleManager : MonoBehaviour
     /// <summary>
     /// Acquire a pooled body. If the requested appearance is unavailable, substitute another pooled appearance of the same type and update variant
     /// because Instantiate costs several ms per car. Create only if no appearances are available.
+    /// bodies limits the substitutes to trucks that suit the building the truck leaves (null allows any).
     /// </summary>
-    private GameObject Acquire(int type, ref int variant)
+    private GameObject Acquire(int type, ref int variant, int[] bodies = null)
     {
         GameObject go = Dequeue(PoolKey(type, variant));
         if (go == null)
         {
             substituteKeys.Clear();
             foreach (var entry in pool)
-                if ((int)(entry.Key >> 32) == type && entry.Value.Count > 0) substituteKeys.Add(entry.Key);
+                if ((int)(entry.Key >> 32) == type && entry.Value.Count > 0 && (bodies == null || TruckBodies.Accepts(bodies, (int)(uint)entry.Key))) substituteKeys.Add(entry.Key);
             for (int i = substituteKeys.Count; go == null && i > 0; i--)
             {
                 int pick = Random.Range(0, substituteKeys.Count);

@@ -8,6 +8,7 @@ using UnityEngine.Rendering;
 /// Render the on-street parking stock as instanced stationary vehicles on nearby roads.
 /// A road under repair (under_maintenance) shows roadworks in the parking slots instead: the parked vehicles are only left
 /// undrawn, and the core's parking counts are untouched.
+/// In unsafe areas (CityDataCache.StreetBlight) rusted wrecks take some of the slots, on top of the parked count.
 /// </summary>
 public sealed class ParkedVehicleManager : MonoBehaviour
 {
@@ -21,7 +22,11 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         ("construction_patch", 5), ("construction_cones", 3), ("construction_material", 2),
         ("construction_roller", 1), ("construction_excavator", 1), ("construction_paver", 1),
     };
+    private static readonly string[] WreckModels = { "derelict_car_0", "derelict_car_1" };
+    private const float WreckShare = .4f;   // Share of a street's slots that wrecks take where blight is complete.
+    private const float WreckSkew = 9f;     // Largest angle a wreck stands off the curb line (degrees).
     private readonly List<ParkedVehicleLayout.Model> models = new();
+    private readonly List<int> wreckModels = new();   // Indices into models.
     private readonly List<PropRenderModel> renderModels = new();
     private readonly Dictionary<(Material, int), Material> paints = new();   // Body-paint material per VehiclePaint color index; owned here.
     private readonly Dictionary<int, Road> roads = new();
@@ -47,6 +52,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         public float width, sidewalk, divider, parkingWidth;
         public int lanes, direction, hand, count;
         public bool repair;
+        public float wrecks;                 // Share of slots taken by wrecks.
     }
 
     private sealed class Batch
@@ -111,9 +117,22 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     }
 
     public static bool Eligible(PathSummary path) => path != null && path.path_type == Constants.PATH_STREET
-        && path.status == Constants.STATUS_ACTIVE && path.street_parking_capacity > 0 && (path.parked_cars > 0 || UnderRepair(path));
+        && path.status == Constants.STATUS_ACTIVE && path.street_parking_capacity > 0
+        && (path.parked_cars > 0 || UnderRepair(path) || Wrecks(path) > 0f);
 
     private static bool UnderRepair(PathSummary path) => path.under_maintenance == 1;
+
+    private static float Wrecks(PathSummary path) =>
+        CityDataCache.Instance == null || UnderRepair(path) ? 0f : CityDataCache.Instance.StreetBlight(path.path_id) * WreckShare;
+
+    /// <summary>What stands in slot i of a road: its parked vehicle, a wreck, or nothing (-1). The slot's fixed priority decides, so wrecks stay put.</summary>
+    private int Standing(Road road, int i)
+    {
+        var slot = road.slots[i];
+        if (road.wrecks > 0f && wreckModels.Count > 0 && ParkedVehicleLayout.Unit(slot.priority, 1) < road.wrecks)
+            return wreckModels[(int)(ParkedVehicleLayout.Unit(slot.priority, 2) * wreckModels.Count)];
+        return i < road.count ? slot.model : -1;
+    }
 
     private IEnumerator Refresh(Vector3 center)
     {
@@ -148,6 +167,15 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                     if (model.normal.Count == 0) { model.Dispose(); continue; }
                     renderModels.Add(model);
                     models.Add(new ParkedVehicleLayout.Model { type = ParkedVehicleLayout.RepairWork, weight = weight, size = model.bounds.size });
+                    yield return RenderWorkScheduler.Continue;
+                }
+                foreach (string name in WreckModels)
+                {
+                    var model = new PropRenderModel(name);
+                    if (model.normal.Count == 0) { model.Dispose(); continue; }
+                    wreckModels.Add(models.Count);
+                    renderModels.Add(model);
+                    models.Add(new ParkedVehicleLayout.Model { type = ParkedVehicleLayout.Wreck, weight = 1, size = model.bounds.size });
                     yield return RenderWorkScheduler.Continue;
                 }
                 modelsReady = true;
@@ -186,14 +214,16 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                 else { road.data = data; road.geometryRevision = revision; }
                 int count = repair ? Mathf.CeilToInt(road.slots.Count * ParkedVehicleLayout.RepairFill)
                     : ParkedVehicleLayout.Count(data.parked_cars, road.slots.Count, data.path_id);
-                if (count != road.count)
+                float wrecks = Wrecks(data);
+                if (count != road.count || wrecks != road.wrecks)
                 {
                     road.count = count;
+                    road.wrecks = wrecks;
                     road.parkingWidth = 0f;
                     if (lanes == 2 && !repair)
-                        for (int i = 0; i < count; i++)
-                            road.parkingWidth = Mathf.Max(road.parkingWidth,
-                                models[road.slots[i].model].size.x + ParkedVehicleLayout.CurbMargin);
+                        for (int i = 0; i < road.slots.Count; i++)
+                            if (Standing(road, i) is >= 0 and int standing)
+                                road.parkingWidth = Mathf.Max(road.parkingWidth, models[standing].size.x + ParkedVehicleLayout.CurbMargin);
                     changed = true;
                 }
                 yield return RenderWorkScheduler.Continue;
@@ -210,17 +240,21 @@ public sealed class ParkedVehicleManager : MonoBehaviour
             {
                 if (!Eligible(paths.GetPathData(entry.Key)) || ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, entry.Key)) continue;
                 var road = entry.Value;
-                for (int i = 0; i < road.count; i++)
+                for (int i = 0; i < road.slots.Count; i++)
                 {
                     var p = road.slots[i];
+                    int standing = Standing(road, i);
+                    if (standing < 0) continue;
+                    bool wreck = models[standing].type == ParkedVehicleLayout.Wreck;
                     if (Utils.XZDistanceSquared(p.position, center) > Radius * Radius) continue;
-                    var matrix = Matrix4x4.TRS(p.position, p.rotation, Vector3.one);
-                    var lod = road.repair ? DrawLod.Normal : view.Select(renderModels[p.model].bounds, matrix);
-                    if (!placements.TryGetValue((p.model, lod), out var group))
-                        placements[(p.model, lod)] = group = new List<Matrix4x4>[rows];
+                    var rotation = wreck ? p.rotation * Quaternion.Euler(0f, (ParkedVehicleLayout.Unit(p.priority, 3) - .5f) * 2f * WreckSkew, 0f) : p.rotation;
+                    var matrix = Matrix4x4.TRS(p.position, rotation, Vector3.one);
+                    var lod = road.repair ? DrawLod.Normal : view.Select(renderModels[standing].bounds, matrix);
+                    if (!placements.TryGetValue((standing, lod), out var group))
+                        placements[(standing, lod)] = group = new List<Matrix4x4>[rows];
                     (group[0] ??= new List<Matrix4x4>()).Add(matrix);
                     // The slot's fixed priority keeps a parked car's color while counts and the camera change.
-                    int paint = VehiclePaint.PickIndex(p.priority);
+                    int paint = wreck ? -1 : VehiclePaint.PickIndex(p.priority);
                     if (paint >= 0) (group[1 + paint] ??= new List<Matrix4x4>()).Add(matrix);
                 }
                 yield return RenderWorkScheduler.Continue;
@@ -273,7 +307,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         foreach (var material in paints.Values) if (material != null) Destroy(material);
         paints.Clear();
         foreach (var model in renderModels) model.Dispose();
-        renderModels.Clear(); models.Clear();
+        renderModels.Clear(); models.Clear(); wreckModels.Clear();
     }
 
     private void Clear()

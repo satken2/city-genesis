@@ -88,10 +88,10 @@ Shader "Custom/DepthOffsetLit"
     }
 
     HLSLINCLUDE
-    // UV4 は BuildingWindowLights が書く壁面上の横位置、階、入居率の画素番号、用途(0 は窓の無い壁)。
-    // z が 0 なら消灯、負なら競技面の照明の強さ。遠景で結合しても点灯範囲が残る。
+    #include "Assets/Shaders/BuildingWear.hlsl"
+    // UV4 は BuildingWindowLights が書く。並びと用途の番号は Assets/Shaders/BuildingWear.hlsl の冒頭に定める。
+    // z が負なら競技面の照明の強さ。遠景で結合しても棟ごとの値を引ける。
     float _NightLightLevel;
-    Texture2D<float2> _BuildingWindowRates;
 
     float WindowRandom(float3 key)
     {
@@ -102,9 +102,9 @@ Shader "Custom/DepthOffsetLit"
 
     float3 WindowLight(float4 data)
     {
-        if (_NightLightLevel <= 0 || data.z < 0.5 || data.w == 0) return 0;
+        if (_NightLightLevel <= 0 || data.z < 0.5 || !IsWindowPane(data)) return 0;
         int slot = (int)round(data.z);
-        float occupancy = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).r;
+        float occupancy = BuildingState(data.z).r;
         if (occupancy <= 0) return 0;
 
         float kind = round(abs(data.w));
@@ -242,6 +242,14 @@ Shader "Custom/DepthOffsetLit"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            // 標準の表面の設定を差し替え、建物の傷み・落書き・シャッターを照明の前の色に反映する。
+            static float4 surfacePane = 0;
+            void InitializeCitySurface(float2 uv, out SurfaceData surface)
+            {
+                InitializeStandardLitSurfaceData(uv, surface);
+                BuildingSurface(surfacePane, surface.albedo, surface.smoothness, surface.metallic);
+            }
+            #define InitializeStandardLitSurfaceData InitializeCitySurface
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
 
@@ -318,6 +326,7 @@ Shader "Custom/DepthOffsetLit"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 RendererFadeClip(input.positionCS);
+                surfacePane = pane;
             #ifdef _WRITE_RENDERING_LAYERS
                 LitPassFragment(input, color, layers);
             #else
@@ -331,15 +340,14 @@ Shader "Custom/DepthOffsetLit"
                 half fog = input.fogFactor;
             #endif
                 fog = InitializeInputDataFog(float4(input.positionWS, 1.0), fog);
-                if (_GlassLight.w > 0 && pane.z > 0 && pane.w != 0)
+                if (_GlassLight.w > 0 && IsWindowPane(pane))
                     color.rgb = DayGlass(pane, input.positionWS, input.normalWS.xyz, color.rgb, fog);
                 if (_NightLightLevel <= 0) return;
                 half3 light;
                 if (pane.z < 0)
                 {
                     half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv).rgb * _BaseColor.rgb + 0.035h;
-                    int slot = (int)round(pane.w);
-                    half power = _BuildingWindowRates.Load(int3(slot % 1024, slot / 1024, 0)).g;
+                    half power = BuildingState(pane.w).g;
                     light = albedo * (-pane.z * _NightLightLevel * power);
                 }
                 else light = WindowLight(pane);
@@ -492,6 +500,14 @@ Shader "Custom/DepthOffsetLit"
             // -------------------------------------
             // Includes
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
+            // 標準の表面の設定を差し替え、建物の傷み・落書き・シャッターを照明の前の色に反映する。
+            static float4 surfacePane = 0;
+            void InitializeCitySurface(float2 uv, out SurfaceData surface)
+            {
+                InitializeStandardLitSurfaceData(uv, surface);
+                BuildingSurface(surfacePane, surface.albedo, surface.smoothness, surface.metallic);
+            }
+            #define InitializeStandardLitSurfaceData InitializeCitySurface
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitGBufferPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
 
@@ -505,6 +521,7 @@ Shader "Custom/DepthOffsetLit"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 RendererFadeClip(input.positionCS);
+                surfacePane = pane;
                 GBufferFragOutput output = LitGBufferPassFragment(input);
                 output.color.rgb += WindowLight(pane);
                 return output;

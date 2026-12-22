@@ -671,7 +671,7 @@ public sealed class WeatherQaHost : MonoBehaviour
             lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, Constants.STATUS_ACTIVE,
                 new Vector3(x*38,0,z*38), 4f, points, new List<int>(mesh.triangles), 0, panes });
             mesh.SetUVs(4, panes);
-            var pane = panes.Find(p => p.z > 0);
+            var pane = panes.Find(p => p.z > 0 && p.w < 0);
             Check(pane.z == id && pane.w == (x < 0 ? -1 : x <= 2 ? -2 : -3), "overview window slot and pattern");
             var record = Activator.CreateInstance(recordType);
             recordType.GetField("agent_id").SetValue(record, id);
@@ -687,7 +687,7 @@ public sealed class WeatherQaHost : MonoBehaviour
                     rates[0] = rate;
                     lights.GetMethod("Refresh").Invoke(null, new[] { record });
                     lights.GetMethod("Upload").Invoke(null, null);
-                    var map = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
+                    var map = (Texture2D)Shader.GetGlobalTexture("_BuildingStates");
                     var pixel = map.GetPixel((int)pane.z, 0);
                     Check(Mathf.Abs(pixel.r - (powered ? rate : 0f)) < 0.005f && (pixel.g > 0) == powered, "window power and occupancy change in place");
                 }

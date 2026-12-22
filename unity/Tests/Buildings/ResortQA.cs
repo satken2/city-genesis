@@ -49,7 +49,7 @@ public static partial class RoadsideStoreQA
             var mesh = (Mesh)Field(result,"Mesh");
             var uv = new List<Vector4>();
             mesh.GetUVs(4,uv);
-            var glass = uv.Where(v=>v.z>0).ToArray();
+            var glass = uv.Where(v=>v.z>0 && Mathf.Abs(v.w)>.5f).ToArray();
             Require(glass.Length>0 && glass.All(v=>Mathf.Abs(v.w)==5), key+" resort windows");
             Require(glass.Select(v=>v.x).Distinct().Count()>3, key+" room positions");
             var materials = (Material[])Field(result,"Materials");
@@ -57,7 +57,7 @@ public static partial class RoadsideStoreQA
             {
                 string name = materials[sub].name;
                 if (name.Contains("WINDOW") || name.Contains("GLASS")) continue;
-                Require(mesh.GetIndices(sub).All(i=>uv[i].z==0),key+" unexpected emission on "+name);
+                Require(mesh.GetIndices(sub).All(i=>uv[i].z==0 || Mathf.Abs(uv[i].w)<.5f),key+" unexpected emission on "+name);
             }
             void CheckRate(bool power, float utilization)
             {
@@ -65,7 +65,7 @@ public static partial class RoadsideStoreQA
                 Set(data,"utilization",new List<float> { utilization });
                 lights.GetMethod("Refresh").Invoke(null,new[] { data });
                 lights.GetMethod("Upload").Invoke(null,null);
-                var rates = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
+                var rates = (Texture2D)Shader.GetGlobalTexture("_BuildingStates");
                 int slot = (int)glass[0].z;
                 float value = rates.GetPixel(slot%rates.width,slot/rates.width).r;
                 Require(Mathf.Abs(value-(power ? utilization : 0)) < .005f,key+" window rate");
