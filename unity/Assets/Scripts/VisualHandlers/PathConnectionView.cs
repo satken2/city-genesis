@@ -34,8 +34,10 @@ internal sealed class PathConnectionView
     }
     private readonly List<Area> pending = new();
     private const float Margin = 120f;
-    private const float Radius = RoadPlanManager.DISTANCE_INVISIBLE;
+    private const float FullVisibility = 800f;
+    private const float Radius = 1000f;
     private readonly Material roadMaterial;
+    internal bool UsesRoadRange => roadMaterial != null;
     private Vector2 focus, builtAt;
     private OverlayMeshRenderer batchInProgress;
     private readonly Dictionary<int, bool> compatible = new();
@@ -60,18 +62,12 @@ internal sealed class PathConnectionView
         {
             roadMaterial = OverlayMeshRenderer.CreateBillboardMaterial(true);
             roadMaterial.EnableKeyword("OVERLAY_DISTANCE_FADE");
-            roadMaterial.SetVector("_DistanceFadeRange", new Vector4(RoadPlanManager.DISTANCE_START_FADE, Radius, 0, 0));
+            roadMaterial.SetVector("_DistanceFadeRange", new Vector4(FullVisibility, Radius, 0, 0));
         }
         pass = new PathConnectionPass(this, background, controls);
     }
 
     internal bool Matches(RoadPlanManager current) => city == CityDataCache.Instance && variant == current.PathSubtype;
-
-    internal float NodeDistance(Vector3 camera, Vector3 point)
-    {
-        float distance = Vector3.Distance(camera, point);
-        return roadMaterial == null ? distance : Mathf.Max(distance, Vector2.Distance(focus, new Vector2(point.x, point.z)));
-    }
 
     internal bool ShowNode(NodeData node)
     {
@@ -206,6 +202,7 @@ internal sealed class PathConnectionView
 
     private IEnumerator BuildLines(List<ConstructionPathSummary> paths)
     {
+        var roadNodes = UsesRoadRange ? new HashSet<int>() : null;
         var watch = System.Diagnostics.Stopwatch.StartNew();
         foreach (var path in paths)
         {
@@ -218,11 +215,29 @@ internal sealed class PathConnectionView
                         PathManager.GetPathFollowTerrain(path))) AddLine(path, run);
                 }
                 else AddLine(path, points);
+                if (roadNodes != null && batchInProgress != null)
+                {
+                    AddRoadNode(path.start_node_id, roadNodes);
+                    AddRoadNode(path.end_node_id, roadNodes);
+                }
             }
             if (watch.Elapsed.TotalMilliseconds < PerformanceConfig.SliceBudgetMs) continue;
             yield return RenderWorkScheduler.Continue;
             watch.Restart();
         }
+    }
+
+    // 道路の端点から交差点を拾い、線と同じ地上距離で薄くする。
+    // カメラ移動のたびに吸着用の細かいグリッドを広範囲に検索する必要がない。
+    private void AddRoadNode(int id, HashSet<int> seen)
+    {
+        if (id <= 0 || !seen.Add(id) || terminals.ContainsKey(id) || !city.TryGetNode(id, out var node)
+            || !InfraNetworkUtil.IsNodeSnappable(node, variant, editor.pathManager)
+            || !TerrainInputHandler.IsNodeSnapVisible(node, editor.pathManager)) return;
+        var p = editor.pathManager.GetNodeSnapPosition(node) + Vector3.up * .1f;
+        if (!InRoadRange(p, p, builtAt)) return;
+        batchInProgress.AddSquare(p, editor.ExistingNodeHalfSize + 1.5f, Border);
+        batchInProgress.AddSquare(p, editor.ExistingNodeHalfSize, Color);
     }
 
     private void FinishBatch()

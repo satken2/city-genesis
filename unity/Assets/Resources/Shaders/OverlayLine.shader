@@ -117,7 +117,8 @@ Shader "Custom/OverlayLine"
                     color.a *= 1 - smoothstep(_DistanceFadeRange.x, _DistanceFadeRange.y, cameraDistance);
                 #endif
                 #if defined(OVERLAY_GPU_BILLBOARD)
-                if (input.shape.z > .5)
+                // 形状コードは線が0、円が1、四角が2。円だけ角を抜く。
+                if (input.shape.z > .5 && input.shape.z < 1.5)
                 {
                     float radius = length(input.shape.xy);
                     color.a *= saturate((1 - radius) / max(fwidth(radius), .001));

@@ -139,8 +139,8 @@ public class OverlayMeshRenderer : MonoBehaviour
     }
 
     /// <summary>
-    /// Batch fixed-position lines and circles that face the camera on the GPU. Share materials and avoid CPU vertex updates during camera movement.
-    /// Call EndStaticFrame after AddSolidLine / AddCircle to finalize. Do not modify shared material settings.
+    /// 固定位置の実線・円・四角を GPU 側でカメラに向ける。登録後は EndStaticFrame で確定する。
+    /// マテリアルは共有するため、呼び出し側から設定を変更しない。
     /// </summary>
     public static OverlayMeshRenderer CreateStatic(string name, bool alwaysOnTop, Transform parent = null)
     {
@@ -408,8 +408,8 @@ public class OverlayMeshRenderer : MonoBehaviour
     }
 
     /// <summary>
-    /// Finalize static solid lines and circles with four vertices each. NORMAL stores the opposite endpoint; UV stores direction, pixel dimensions, and shape,
-    /// expanded by the shared shader after screen projection. Camera pose and perspective/orthographic projection require no CPU rebuild.
+    /// 実線・円・四角をそれぞれ4頂点で確定する。NORMAL に反対の端点、UV に方向・ピクセル寸法・形状を格納し、
+    /// 画面への投影後にシェーダー側で展開するので視点が動いても再構築しなくてよい。
     /// </summary>
     public void EndStaticFrame()
     {
@@ -429,16 +429,18 @@ public class OverlayMeshRenderer : MonoBehaviour
             }
             AddQuadIndices(start);
         }
-        foreach (var circle in frameCircles)
+        void Marker(Vector3 pos, Color color, float radius, float shape)
         {
             int start = verts.Count;
             for (int i = 0; i < 4; i++)
             {
-                verts.Add(circle.pos); ends.Add(Vector3.zero); colors.Add(circle.color);
-                parameters.Add(new Vector4(i < 2 ? -1f : 1f, i == 0 || i == 3 ? -1f : 1f, circle.pixelRadius, 1f));
+                verts.Add(pos); ends.Add(Vector3.zero); colors.Add(color);
+                parameters.Add(new Vector4(i < 2 ? -1f : 1f, i == 0 || i == 3 ? -1f : 1f, radius, shape));
             }
             AddQuadIndices(start);
         }
+        foreach (var circle in frameCircles) Marker(circle.pos, circle.color, circle.pixelRadius, 1f);
+        foreach (var square in frameSquares) Marker(square.pos, square.color, square.pixelHalfSize, 2f);
         mesh.Clear();
         mesh.SetVertices(verts); mesh.SetNormals(ends); mesh.SetColors(colors);
         mesh.SetUVs(0, parameters); mesh.SetTriangles(indices, 0);

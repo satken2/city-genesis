@@ -31,9 +31,11 @@ public partial class RoadPlanManager
     private int lastBgNodeDataVersion = -1;
     private bool lastBgUndergroundView;
 
-    // Distance fade (same constants as ParcelManager)
-    internal const float DISTANCE_START_FADE = 280f;
-    internal const float DISTANCE_INVISIBLE = 480f;
+    // 道路の線と交差点には PathConnectionView の地上距離を使う。以下は従来の近距離ガイド用。
+    private const float DISTANCE_START_FADE = 280f;
+    private const float DISTANCE_INVISIBLE = 480f;
+
+    internal float ExistingNodeHalfSize => existingNodeHalfSize;
 
     // Roadside parcels the planned paths would receive on completion (ApplyLotOutlines). null = none.
     private List<Vector3[]> lotOutlines;
@@ -210,7 +212,7 @@ public partial class RoadPlanManager
 
         backgroundRenderer.BeginFrame();
         if (connections == null) DrawExistingEdges(cam);
-        DrawExistingNodes(cam);
+        if (connections?.UsesRoadRange != true) DrawExistingNodes(cam);
         connections?.DrawTerminals(cam, backgroundRenderer);
         backgroundRenderer.EndFrame(cam);
     }
@@ -283,7 +285,7 @@ public partial class RoadPlanManager
             if (connections != null && (!snappable || !connections.ShowNode(node))) continue;
             if (!TerrainInputHandler.IsNodeSnapVisible(node, pathManager)) continue;
             Vector3 worldPos = connections != null ? pathManager.GetNodeSnapPosition(node) : node.GetAbsolutePosition();
-            float dist = connections?.NodeDistance(camPos, worldPos) ?? Vector3.Distance(camPos, worldPos);
+            float dist = Vector3.Distance(camPos, worldPos);
             float alpha = CalculateAlphaByDistance(dist);
             if (alpha <= 0.01f) continue;
 
