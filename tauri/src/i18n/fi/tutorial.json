@@ -3,7 +3,7 @@
     "startButton": "Aloita",
     "controls": {
       "title": "Perusohjaus",
-      "description": "Opit pormestarin tavoitteet ja sen, miten suunnittelu tehdään ennen ajan etenemistä. Kokeiltuasi kameraa teet kierroksen kaupungissa ja opit, mistä rakennusten kunnon näkee ja mitä kuvakkeet tarkoittavat. Sitten jatkat tietä uudeksi asuinalueeksi, järjestät kodit, sähkön ja veden sekä liität kaupunkiin esikaupunkiasuinalueen.",
+      "description": "Opi, mihin pormestarina tähdätään ja miten suunnitellaan ennen kuin aika etenee. Tutustu kaupunkiin ja siihen, miten rakennukset, kuvakkeet, rautatiet, satamat ja lentoasema toimivat. Yhdistä sitten tie esikaupunkiin, tuo sähkö ja vesi kotiin ja laita metro liikkeelle.",
       "step1": {
         "title": "Aloita kaupunkirakentaminen pormestarina",
         "role": "City Genesisissä kasvatat kaupunkia sen pormestarina. Suunnittelet teiden ja laitosten rakentamisen ja päätät maankäytöstä, veroista sekä julkisten palvelujen budjeteista. Pormestarin tehtävä on luoda edellytykset asukkaiden elämälle ja yritysten toiminnalle. Jatka painamalla ”Seuraava”.",
@@ -25,6 +25,56 @@
         "homes": "Vasemmalla oleva pieni talo on omakotitalo ja oikealla oleva suuri rakennus kerrostalo. Asukkaat ja yritykset rakentavat asuntoja, liikkeitä ja toimistoja itse, kunhan tontteja on."
       },
       "step5": {
+        "title": "Huonokuntoiset rakennukset",
+        "aged": "Tämä on samanlainen kerrostalo kuin äskeinen, mutta sen seinät ovat likaiset. Likaiset seinät kertovat, että rakennus on ikääntynyt ja kulunut.",
+        "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
+        "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
+      },
+      "step6": {
+        "title": "Häiriöt ja onnettomuudet",
+        "fire": "Liekit ja savu kertovat, että rakennuksessa on tulipalo. Lähellä oleva paloasema rajoittaa vahinkoja.",
+        "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
+        "sanitation": "Kun tien varteen kasaantuu jätesäkkejä ja paikalla näkyy tämä kuvake, hygienia on huono ja asukkaiden terveys kärsii. Rakenna lisää jätteenkäsittelylaitoksia ja jätevedenpuhdistamoita.",
+        "accident": "Jos tiellä on romuttunut auto, siinä on sattunut liikenneonnettomuus. Onnettomuuksia sattuu herkemmin ruuhkaisilla teillä ja teillä, joiden nopeusrajoitus on liian korkea."
+      },
+      "step7": {
+        "title": "Rakennustyömaat",
+        "planned": "Läpikuultava rakennus on suunnitelma, jota ei ole vielä rakennettu. Jos suunnitelmassa on kuvake, kuten oikealla, rakentamisen aloitus odottaa: työt alkavat vasta, kun määräät aloituspäivän.",
+        "constructing": "Kun työt alkavat, maa tasataan ensin aidan sisällä, kuten vasemmalla. Myöhemmin rakennus kohoaa telineiden sisällä, kuten oikealla. Oikeanpuoleinen kuvake kertoo, että työt ovat myöhässä rahan puutteen vuoksi.",
+        "demolishing": "Rakennusta, joka madaltuu ylhäältä kerros kerrokselta, ollaan purkamassa.",
+        "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi."
+      },
+      "step8": {
+        "title": "Sijainnin ongelmat",
+        "nonconforming": "Tämä kuvake merkitsee rakennusta, joka ei ole tontin rakentamismääräysten mukainen. Sitä ei korjata, joten se puretaan, kun se rapistuu.",
+        "far": "Tämä kuvake merkitsee rakennusta, joka on kaukana tiestä. Ihmisten ja tavaroiden on vaikea päästä sinne ja sieltä pois, joten jatka tie sen lähelle.",
+        "resource": "Tämä kuvake merkitsee luonnonvaraa, joka on pian lopussa. Kun se on käytetty loppuun, sitä louhivat tai siitä vettä ottavat laitokset eivät enää voi toimia."
+      },
+      "step9": {
+        "title": "Laitosten hälytykset",
+        "capacity": "Tämä kuvake merkitsee laitosta, joka toimii lähellä kapasiteettinsa rajaa. Se ei juuri pysty vastaamaan suurempaan kysyntään, joten harkitse uuden laitoksen rakentamista.",
+        "disconnected": "Tämä kuvake merkitsee laitosta, johon ei ole yhdistetty voimalinjaa tai siirtovesijohtoa. Tämäkään sähköasema ei voi jakaa sähköä, ennen kuin yhdistät siihen voimalinjan.",
+        "stopped": "Tämä kuvake kertoo, että sähkö-, vesi- tai muu vastaava laitos on pysähtynyt tai sortunut. Kun tämä vesipumppaamo on pysähdyksissä, ympäröiviin rakennuksiin ei tule vettä.",
+        "understaffed": "Tämä kuvake merkitsee julkista laitosta, joka ei pysty hoitamaan tehtäväänsä. Tällä sairaalalla ei ole tarpeeksi työntekijöitä. Napsauttamalla laitosta näet, mitä siltä puuttuu."
+      },
+      "step10": {
+        "title": "Itäpuoli",
+        "signs": "Pääkadun siniset ja vihreät kyltit ovat tieopasteita, joita voit sijoittaa minne haluat. Niihin tulee automaattisesti seuraava risteys ja sen takana olevien kaupunginosien nimet.",
+        "slum": "Tiiviisti rakennetut pienet hökkelit muodostavat slummin. Se laajenee, kun yhä useampi ei löydä asuntoa, ja pienenee, kun asuntoja on riittävästi.",
+        "monorail": "Tien yläpuolella kulkee monorail. Radan voi rakentaa suoraan tien päälle, joten se pääsee pääkadun ja tavararadan yli lentoasemalle asti.",
+        "ropeway": "Köysirata nousee vuorelle. Sijoita kaksi asemaa ja yhdistä ne, niin se kuljettaa ihmisiä jyrkissäkin rinteissä.",
+        "stations": "Raiteen varrella on kaksi asemaa. Pelkkä laituri riittää asemaksi, kuten vasemmalla, mutta asemarakennuksella, kuten oikealla, voit yhdistää useita laitureita yhdeksi asemaksi.",
+        "power": "Merituulivoimalan voimalinja on kytketty junarataan. Radat kuljettavat myös sähköä, joten yksi kytkentäkohta riittää koko linjalle ja varikolle.",
+        "border": "Suorakulmio, jossa maasto näkyy tarkasti, on maata, jolle voit rakentaa. Tie ja raide jatkuvat rajan yli kaupungin ulkopuolelle, ja rajan takana näkyvät raja-asema ja toinen rautatieasema."
+      },
+      "step11": {
+        "title": "Tavarajunat ja lentoasema",
+        "freight": "Tavarajunat kulkevat kansainvälisen rahtiaseman ja kaupungin ulkopuolisen rahtiaseman välillä ja käyvät kauppaa ulkomaiden kanssa. Lisää aseman viereen rahtilaituri ja yhdistä se raiteilla.",
+        "overpass": "Vasemmalla tasoristeys ylittää radan samalla korkeudella, oikealla korotettu tie kulkee sen yli.",
+        "airport": "Lentoasema toimii, kun rakennat terminaalin kiitotiehen rajoittuvalle tontille. Tämän kaupungin kiitotie on lyhyt; tavallisesti tarvitaan paljon pidempi.",
+        "lrt": "Keskellä tietä kulkee LRT. Raiteellisella tiellä se jakaa ajoradan autojen kanssa."
+      },
+      "step12": {
         "title": "Rannikko ja nähtävyys",
         "port": "Joitakin rakennuksia voi rakentaa vain veden äärelle. Tämä konttiterminaali on yksi niistä: se sijaitsee merenrantatontilla ja kuljettaa laivoilla tavaraa kaupungin ja ulkomaailman välillä.",
         "island": "Merta täyttämällä voit luoda jopa tällaisen tekosaaren. Kun silta yhdistää sen mantereeseen, voit rakentaa sinne samalla tavalla kuin maalle.",
@@ -32,159 +82,86 @@
         "offshore": "Jotkin laitokset rakennetaan merelle. Tämä merituulivoimala tuottaa sähköä viemättä tilaa maalta ja lähettää sen rantaan voimalinjoja pitkin.",
         "landmark": "Nähtävyydet tuovat vierailijoita kaupungin ulkopuolelta. Et voi rakentaa niitä itse, joten kun löydät sellaisen, järjestä hotelleja ja liikenneyhteyksiä, niin kaupunki vilkastuu."
       },
-      "step6": {
-        "title": "Huonokuntoiset rakennukset",
-        "aged": "Tämä on samanlainen kerrostalo kuin äskeinen, mutta sen seinät ovat likaiset. Likaiset seinät kertovat, että rakennus on ikääntynyt ja kulunut.",
-        "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
-        "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
-      },
-      "step7": {
-        "title": "Häiriöt ja onnettomuudet",
-        "fire": "Liekit ja savu kertovat, että rakennuksessa on tulipalo. Lähellä oleva paloasema rajoittaa vahinkoja.",
-        "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
-        "sanitation": "Kun tien varteen kasaantuu jätesäkkejä ja paikalla näkyy tämä kuvake, hygienia on huono ja asukkaiden terveys kärsii. Rakenna lisää jätteenkäsittelylaitoksia ja jätevedenpuhdistamoita.",
-        "accident": "Jos tiellä on romuttunut auto, siinä on sattunut liikenneonnettomuus. Onnettomuuksia sattuu herkemmin ruuhkaisilla teillä ja teillä, joiden nopeusrajoitus on liian korkea."
-      },
-      "step8": {
-        "title": "Rakennustyömaat",
-        "planned": "Läpikuultava rakennus on suunnitelma, jota ei ole vielä rakennettu. Jos suunnitelmassa on kuvake, kuten oikealla, rakentamisen aloitus odottaa: työt alkavat vasta, kun määräät aloituspäivän.",
-        "constructing": "Kun työt alkavat, maa tasataan ensin aidan sisällä, kuten vasemmalla. Myöhemmin rakennus kohoaa telineiden sisällä, kuten oikealla. Oikeanpuoleinen kuvake kertoo, että työt ovat myöhässä rahan puutteen vuoksi.",
-        "demolishing": "Rakennusta, joka madaltuu ylhäältä kerros kerrokselta, ollaan purkamassa.",
-        "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi."
-      },
-      "step9": {
-        "title": "Sijainnin ongelmat",
-        "nonconforming": "Tämä kuvake merkitsee rakennusta, joka ei ole tontin rakentamismääräysten mukainen. Sitä ei korjata, joten se puretaan, kun se rapistuu.",
-        "far": "Tämä kuvake merkitsee rakennusta, joka on kaukana tiestä. Ihmisten ja tavaroiden on vaikea päästä sinne ja sieltä pois, joten jatka tie sen lähelle.",
-        "resource": "Tämä kuvake merkitsee luonnonvaraa, joka on pian lopussa. Kun se on käytetty loppuun, sitä louhivat tai siitä vettä ottavat laitokset eivät enää voi toimia."
-      },
-      "step10": {
-        "title": "Laitosten hälytykset",
-        "capacity": "Tämä kuvake merkitsee laitosta, joka toimii lähellä kapasiteettinsa rajaa. Se ei juuri pysty vastaamaan suurempaan kysyntään, joten harkitse uuden laitoksen rakentamista.",
-        "disconnected": "Tämä kuvake merkitsee laitosta, johon ei ole yhdistetty voimalinjaa tai siirtovesijohtoa. Tämäkään sähköasema ei voi jakaa sähköä, ennen kuin yhdistät siihen voimalinjan.",
-        "stopped": "Tämä kuvake kertoo, että sähkö-, vesi- tai muu vastaava laitos on pysähtynyt tai sortunut. Kun tämä vesipumppaamo on pysähdyksissä, ympäröiviin rakennuksiin ei tule vettä.",
-        "understaffed": "Tämä kuvake merkitsee julkista laitosta, joka ei pysty hoitamaan tehtäväänsä. Tällä sairaalalla ei ole tarpeeksi työntekijöitä. Napsauttamalla laitosta näet, mitä siltä puuttuu."
-      },
-      "step11": {
-        "title": "Kaupungin laita",
-        "slum": "Tiiviisti rakennetut pienet hökkelit muodostavat slummin. Se laajenee, kun yhä useampi ei löydä asuntoa, ja pienenee, kun asuntoja on riittävästi.",
-        "stations": "Raiteen varrella on kaksi asemaa. Pelkkä laituri riittää asemaksi, kuten vasemmalla, mutta asemarakennuksella, kuten oikealla, voit yhdistää useita laitureita yhdeksi asemaksi.",
-        "border": "Suorakulmio, jossa maasto näkyy tarkasti, on maata, jolle voit rakentaa. Tie ja raide jatkuvat rajan yli kaupungin ulkopuolelle, ja rajan takana näkyvät raja-asema ja toinen rautatieasema.",
-        "farewell": "Kierros päättyy tähän. Voit milloin tahansa tarkistaa kuvakkeiden merkityksen näkymäpaneelin ”Hälytykset”-välilehdeltä. Kun painat ”$t(tutorial.nextButton)”, kierroksen rakennukset poistetaan ja pääset rakentamaan kaupunkia."
-      },
-      "step12": {
-        "title": "Anna kaupungin kasvaa itsestään",
-        "run": "Anna ensin ajan edetä. Paina ohjaamon ”Aloita”-painiketta yhden kerran.",
-        "proposal": "Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa vuoron lopussa tieverkon laajentamista. Kartalla viivat ovat uusia teitä ja neliöt tontteja, jotka syntyvät teiden valmistuessa. Tarkista arvioidut kustannukset ja hyväksy ehdotus painamalla ”OK”.",
-        "explain": "Hyväksytyt tiet saavat tilan ”Rakentaminen suunniteltu”. Kun ne valmistuvat, niiden varrelle syntyy tontteja, ja asukkaat ja yritykset alkavat rakentaa. Ehdotusta ei tarvitse odottaa: voit myös maalata alueen kuvakepaneelin toiminnolla ”Kaupungin automaattinen kehitys” ja laajentaa kaupunkia. Seuraavaksi rakennat tien omin käsin. Paina ”Seuraava”."
-      },
       "step13": {
-        "title": "Jatka tietä",
-        "description": "Pormestarina voit tietysti rakentaa teitä myös itse käsin. Vedä pääkadulta tie itseesi päin ja luo uusi asuinalue. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta.",
-        "confirm": "Tien varren maa jaetaan tonteiksi, kun tie valmistuu. Tontin koon voi valita rakennuspaneelin kohdasta ”Valmistuessa luotavat tienvarsitontit” erikseen tien kummallekin puolelle. Valitse koko sen mukaan, millaisia rakennuksia haluat: asuinalueelle pienehköt tontit, tehtaille ja maatiloille suuret. Nyt alueesta tulee asuinalue, joten jätä asetus ennalleen. Tallenna painamalla rakennuspaneelin ”Vahvista”-painiketta ja paina sitten ”Seuraava”."
+        "title": "Meren ja vuoren laitokset",
+        "oil": "Öljylautta pumppaa raakaöljyä merenpohjasta. Merenalainen putki tuo sen rannikon öljyterminaaliin.",
+        "ferry": "Lautta kulkee kahden laiturin väliä väylää pitkin ja kuljettaa ihmisiä ja autoja. Viereinen huoltotelakka toimittaa alukset.",
+        "ore": "Metallikaivoksen malmi lastataan juniin viereisellä lastausasemalla ja viedään sataman purkuasemalle.",
+        "farewell": "Kierros päättyy tähän. Näkemäsi laitokset jäävät paikoilleen, joten palaa katsomaan aina, kun mietit, miten jokin rakennetaan. Voit milloin tahansa tarkistaa kuvakkeiden merkityksen näkymäpaneelin ”Hälytykset”-välilehdeltä."
       },
       "step14": {
+        "title": "Yhdistä tie esikaupunkialueeseen",
+        "description": "Kaupungin ulkopuolinen ”Esikaupunkiasuinalue” voidaan ottaa mukaan, kun tie ulottuu sen sisäänkäynnille. Vedä tie pääkadulta takana olevaan esikaupunkiin. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra” -painiketta."
+      },
+      "step15": {
         "title": "Rakenna tie valmiiksi",
         "description": "Tie on vielä tilassa ”Rakentaminen suunniteltu”. Pelkkä suunnitelma ei ole käyttökelpoinen, vaan ihmiset ja autot pääsevät kulkemaan vasta, kun työ on valmis. Anna ajan edetä painamalla ohjaamon ”Aloita”-painiketta 2–3 kertaa ja odota, että tie valmistuu. Rakennustyöt maksavat joka kuukausi.",
         "description_week": "Tie on vielä tilassa ”Rakentaminen suunniteltu”. Pelkkä suunnitelma ei ole käyttökelpoinen, vaan ihmiset ja autot pääsevät kulkemaan vasta, kun työ on valmis. Anna ajan edetä painamalla ohjaamon ”Aloita”-painiketta 2–3 kertaa ja odota, että tie valmistuu. Rakennustyöt maksavat joka viikko."
       },
-      "step15": {
-        "title": "Tontit ovat valmiit",
-        "description": "Tie on valmis, ja sen varrelle on syntynyt tontteja. Rakennuksia voi rakentaa vain tonteille, ja koska tontit ovat tien varrella, ihmiset ja tavarat pääsevät niille. Jos haluat lisätä tontteja olemassa olevan tien varrelle, luo ne kuvakepaneelin ”Tontit”-painikkeella."
-      },
       "step16": {
-        "title": "Luo kaupunginosa",
-        "description": "Päätä ennen rakentamista, millaiseksi paikaksi tämä katu kasvaa. Ilman linjausta tehdas voi nousta aivan asuintalon viereen. Paikkakohtaiset linjaukset tehdään kaupunginosittain. Kaupunginosa määritetään teittäin, ja tontti kuuluu sen tien kaupunginosaan, jonka varrella se on. Avaa kaupunginosaeditori painamalla kuvakepaneelin ”Kaupunginosat”-painiketta. Huomaat, että koko kaupunki on nyt yhtä kaupunginosaa.",
-        "create": "Valitse valintatavaksi ”Kadun puoli”. Vaihda toiminnoksi ”Uusi kaupunginosa” ja vedä Ctrl-näppäin painettuna jatkamasi tien päältä. Tien molemmat puolet ja niiden varren tontit muodostavat uuden kaupunginosan."
+        "title": "Tontit ovat valmiit",
+        "description": "Tie on valmis, ja sen varrelle on syntynyt tontteja. Asukkaat ja yritykset rakentavat tonteille itse. Kun sinä rakennat, se käy kuin tien kanssa: valitse tyyppi rakennuspaneelista, napsauta paikkaa ja vahvista."
       },
       "step17": {
-        "title": "Kaupunginosa on jaettu",
-        "description": "Uusi katu on nyt eri kaupunginosaa kuin kaupungin keskusta. Voit tarkastella väestöä ja hintatasoa kaupunginosittain ja päättää sallituista rakennuksista, joten voit rakentaa kuhunkin paikkaan sopivaa kaupunkia. Kun olet katsonut, sulje kaupunginosaeditori."
-      },
-      "step18": {
-        "title": "Avaa kaupunginosan tiedot",
-        "description": "Määritä uusi kaupunginosa asuinalueeksi. Tuo kaupunginosat näkyviin näytön vasemman alakulman kuvakkeesta, napsauta äsken luomasi kaupunginosan nimeä ja avaa kaupunginosan tiedot."
-      },
-      "step19": {
-        "title": "Tee alueesta asuinalue",
-        "description": "Paneelin alaosan rakentamismääräyksistä valitset, millaisia rakennuksia kaupunginosan tonteille saa rakentaa. Tästä halutaan rauhallinen asuinalue, joten poista käytöstä napsauttamalla kaikki rakennukset paitsi ”Kerrostalo” ja ”Omakotitalo”."
-      },
-      "step20": {
-        "title": "Tarkista tontti",
-        "description": "Kaupunginosalle asetetut määräykset koskevat kaikkia sen tontteja. Tuo tontit näkyviin näytön vasemman alakulman kuvakkeesta, napsauta punaisella merkillä merkittyä tonttia ja avaa sen tiedot."
-      },
-      "step21": {
-        "title": "Määräykset ovat voimassa",
-        "description": "Tonttipaneelin alaosassa näkyy kaupunginosalle asetettu määräys, joka sallii vain tyypit ”Kerrostalo” ja ”Omakotitalo”. Tämän kadun tonteille voi nyt rakentaa vain asuntoja. Tontteja ei tarvitse määrittää yksitellen: kun linjaat kaupunginosan, koko katu noudattaa linjausta."
-      },
-      "step22": {
-        "title": "Rakenna asuntoja",
-        "description": "Rakennetaan kunnallisia asuntoja. Yleensä yksityiset rakentavat asuntoja automaattisesti, kun asukkaita on tulossa, mutta rakentamalla kunnallisia asuntoja kaupunki voi korjata asuntopulan heti. Paina kuvakepaneelin ”Rakentaminen”-painiketta.",
-        "select": "Valitse ”Asuminen”-luokasta ”Kerrostalo”, valitse rakennuspaikaksi mikä tahansa uuden kaupunginosan tontti napsauttamalla ja paina ”Vahvista”."
-      },
-      "step23": {
-        "title": "Rakenna asunnot valmiiksi",
-        "description": "Tien tavoin rakennukseenkaan ei voi muuttaa, kun se on vasta suunnitelma. Kerrostalon valmistuminen kestää yli puoli vuotta. Anna ajan edetä ”Aloita”-painikkeella ja odota, että talo valmistuu."
-      },
-      "step24": {
         "title": "Tarkista, tuleeko sähköä",
         "description": "Katsotaan yhden kotitalouden tilannetta ja tarkistetaan, saavatko kaupungin asukkaat sähköä.\nNapsauta punaisella merkillä osoitettua kerrostaloa. Valitse kotitalous välilehden ”Rakennustiedot” kohdasta ”Vuokralaiset”.",
         "visit": "Paneelin yläreunan ”Vieraile kotona” -painikkeella pääset katsomaan kotitalouden asuntoa sisältä. Kurkistetaan sisään.",
         "night": "Yöllä sähköpula näkyy selvästi. Valot eivät syty rakennuksissa, joissa ei ole käyttäjiä tai sähköä."
       },
-      "step25": {
-        "title": "Rakenna aurinkovoimala",
-        "description": "Sähkön jakeluun tarvitaan ensin voimalaitos, joka tuottaa sähköä. Rakenna ”Aurinkovoimala” punaisella merkillä merkitylle tontille. Tavallisesti valmistuminen vie aikaa, mutta opetusohjelmassa rakennusaika ohitetaan."
-      },
-      "step26": {
+      "step18": {
         "title": "Rakenna sähköasema",
         "description": "Voimalaitoksen tuottamaa suurjännitesähköä ei voi sellaisenaan käyttää kodeissa. Sähköasema muuntaa sen kotitalouksille sopivaksi ja jakaa sen tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Sähköasema” kerrostalon lähellä olevalle punaisella merkillä merkitylle tontille."
       },
-      "step27": {
+      "step19": {
         "title": "Yhdistä voimalinjalla",
-        "description": "Vaikka voimalaitos ja sähköasema ovat erillään, ne voi yhdistää, kun sähkölle on reitti. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Sähkö”-kohdasta ”Voimalinja” ja vedä linja aurinkovoimalan liitäntäpisteestä sähköaseman liitäntäpisteeseen. Kun yhdistät pisteet suoraan, linja syntyy yhdellä vedolla."
+        "description": "Merituulivoimalan voimalinja ulottuu jo kaupunkiin. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Sähkö”-kohdasta ”Voimalinja” ja vedä linja sähköaseman liitäntäpisteestä punaisella merkillä merkittyyn pylvääseen."
       },
-      "step28": {
+      "step20": {
         "title": "Tarkista sähkönjakelu",
-        "description": "Anna ajan kulua. Voi kestää muutaman kuukauden, ennen kuin sähkö kulkee aurinkovoimalasta sähkölinjaa pitkin sähköasemalle."
+        "description": "Anna ajan edetä painamalla ”Aloita” ja odota, että merituulivoimalan sähkö saapuu sähköasemalle."
       },
-      "step29": {
+      "step21": {
         "title": "Tarkista valot uudelleen",
         "description": "Käy uudelleen samassa kodissa punaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa."
       },
-      "step30": {
+      "step22": {
         "title": "Etsi vesilähde",
         "description": "Seuraavaksi vesihuolto. Vesijohtovesi otetaan rannalla olevasta vesilähteestä ja johdetaan kaupunkiin. Selvitä ensin, mistä vettä voi ottaa. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”-painiketta.",
         "show": "Valitse pystysuorista välilehdistä ”Luonnonvarat” ja vaihda asetukseksi ”Näytä”. Vesilähteet näkyvät kartalla vaaleansinisinä. Napsauta punaisella merkillä merkittyä vesilähdettä ja avaa sen tiedot."
       },
-      "step31": {
+      "step23": {
         "title": "Rakenna vedenottamo",
         "description": "Vedenottamo ottaa vettä vesilähteestä, joten se on rakennettava rannalle vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Vedenottamo” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
       },
-      "step32": {
+      "step24": {
         "title": "Rakenna vesipumppaamo",
-        "description": "Otettua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” sähköaseman vieressä olevalle punaisella merkillä merkitylle tontille."
+        "description": "Otettua vettä ei voi sellaisenaan jakaa kotitalouksiin. Samaan tapaan kuin sähköasema jakaa sähköä, vesipumppaamo jakaa vettä tieyhteyden päässä oleviin ympäröiviin rakennuksiin. Rakenna ”Vesipumppaamo” punaisella merkillä merkitylle tontille."
       },
-      "step33": {
+      "step25": {
         "title": "Yhdistä siirtovesijohdolla",
         "description": "Vedenottamon ottama vesi tarvitsee putken, jota pitkin se kulkee vesipumppaamolle. Avaa kuvakepaneelin ”Tiet, raiteet ja infra”, valitse ”Vesi”-kohdasta ”Siirtovesijohto” ja vedä putki vedenottamon liitäntäpisteestä vesipumppaamon liitäntäpisteeseen. Yhdistä pisteet suoraan, jotta putki ei risteä pääkadun kanssa."
       },
-      "step34": {
+      "step26": {
         "title": "Tarkista vedenjakelu",
         "description": "Anna ajan edetä ”Aloita”-painikkeella, napsauta vesipumppaamoa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu runkovesi ei ole 0. Ennen kuin vedenottamo saa työntekijät ja vesi tulee perille, voi kulua useita kuukausia."
       },
-      "step35": {
-        "title": "Yhdistä tie esikaupunkialueeseen",
-        "description": "Vesi on saapunut vesipumppaamolle ja peruspalvelut ovat kunnossa. Lopuksi liitetään kaupunkiin läheinen ”Suburban Residential Area”. Liittämättömän esikaupunkialueen liittäminen edellyttää ensin tien yhdistämistä sen ulkoreunan sisäänkäyntiin. Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja jatka tietä aiemmin rakentamasi kadun päästä sen takana olevan esikaupunkialueen sisäänkäyntiin. Koska tämä on opetusohjelma, vahvistaminen ja ”Seuraava”-painike ohittavat rakennusajan."
-      },
-      "step36": {
+      "step27": {
         "title": "Liitä esikaupunkiasuinalue",
         "description": "Tie on nyt valmis ja voit liittää katusi päässä olevan esikaupunkialueen. Esikaupunkiasuinalueet liitetään kaupunkiin liittämispisteillä, kun tieyhteys on valmis. Avaa tietopaneeli napsauttamalla punaisen merkin yläpuolella olevaa lukkokuvaketta.",
         "annex": "Tietopaneelissa näet asukkaiden taitoprofiilin, arvioidun väkiluvun, arvioidun sähkön ja veden tarpeen sekä tarvittavat pisteet. Kaikki ehdot täyttyvät, joten paina ”Annex Suburb” liittääksesi alueen kaupunkiin ja paina sitten ”Seuraava”."
       },
-      "step37": {
+      "step28": {
+        "title": "Avaa metrolinja",
+        "description": "Avataan lopuksi joukkoliikennelinja. Paina kuvakepaneelin ”Joukkoliikenne”-kohdassa ”+ Uusi linja” ja valitse ”Metrolinja”. Napsauta vuorotellen kahden punaisella merkityn aseman laitureita, sulje kierros napsauttamalla ensimmäistä pysäkkiä uudelleen ja paina ”Vahvista”."
+      },
+      "step29": {
+        "title": "Laita metro liikkeelle",
+        "run": "Anna ajan edetä painamalla ”Aloita”. Junat saapuvat, ja linja alkaa liikennöidä.",
+        "watch": "Metro kulkee. Monorail, LRT, bussit, lautat ja tavarajunat lähtevät liikkeelle samalla tavalla, kun avaat linjan."
+      },
+      "step30": {
         "title": "Kaupunkirakentamisen perusteet hallussa",
-        "description": "Olet liittänyt esikaupunkiasuinalueen kaupunkiisi. Kartan pohjoisosassa on toinen esikaupunkialue erilaisella asukasprofiililla — kokeile yhdistää sinne tie ja liittää se jatkaessasi rakentamista. Rakenna teitä, luo tontteja, määritä kaupunginosan säännöt, rakenna asuntoja, tuo sähkö ja vesi ja liitä esikaupunkialueita. Tämä on kaupunkirakentamisen peruskulku. Viimeistele perusohjauksen opetusohjelma painamalla ”Seuraava”."
+        "description": "Yhdistä tiet, tuo sähkö ja vesi, liitä esikaupungit ja laita joukkoliikenne kulkemaan. Tämä on kaupunkirakentamisen peruskulku. Voit jatkaa pelaamista tässä kaupungissa. Viimeistele perusohjauksen opetusohjelma painamalla ”Seuraava”."
       }
     },
     "hudGuideSkip": "Ohita opetusohjelma",
@@ -226,154 +203,6 @@
       "stat": "Täältä näet tarkat kaaviot väestöstä, tuloista, työmatkoista, tyytyväisyydestä, talouden koosta ja hinnoista.",
       "displayTray": "Vasemmassa alakulmassa ovat näkymän pikapainikkeet. Yhdellä napilla näytät tai piilotat rakennukset, tiet, koriste-esineet kuten puut, tontit, korkeuskäyrät, kaupunginosat, hälytykset ja suunnitellut työt. Käytä niitä, kun rakennukset peittävät teitä."
     },
-    "scenario4": {
-      "title": "Rakenna rautatie",
-      "description": "Haluamme yhdistää asuinalueen ja työpaikat rautatiellä, mutta suunnitellulla reitillä on yksityisiä rakennuksia ja kaupungin sairaala. Osta tarvittavat maa-alueet ja pura sairaala radan tieltä. Vie rata sillalla tien yli ja tarkista kaarteet ja kaltevuudet. Kun asemat ja varikko ovat valmiit, kytke rataan sähköt ja aloita junaliikenne.",
-      "step1": {
-        "title": "Rakenna ylätasolaiturit",
-        "description": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "open": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "variant": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "start": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "end": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "confirm": "Valitse ”Tiet, raiteet ja infra” → ”Rautatiet” ja rakenna kaupungin länsipuolelle ”Korotettu sivulaituriasema” ja itäpuolelle ”Kaksiraiteinen sivulaituriasema”. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Molempien korkeus on 6 m.",
-        "town": "Rakenna läntinen ”Korotettu sivulaituriasema”. Napsauta 6 metrin korkeudella ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "new": "Rakenna seuraavaksi itäinen laituri. Palaa tyyppiluetteloon paneelin ”Takaisin”-painikkeella ja valitse rautateistä ”Kaksiraiteinen sivulaituriasema”. Napsauta 6 metrin korkeudella ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Jos suljit paneelin, avaa se uudelleen kohdasta ”Tiet, raiteet ja infra”.",
-        "east": "Rakenna seuraavaksi itäinen laituri. Palaa tyyppiluetteloon paneelin ”Takaisin”-painikkeella ja valitse rautateistä ”Kaksiraiteinen sivulaituriasema”. Napsauta 6 metrin korkeudella ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista. Jos suljit paneelin, avaa se uudelleen kohdasta ”Tiet, raiteet ja infra”."
-      },
-      "step2": {
-        "title": "Rakenna asemarakennukset ja sisäänkäynnit",
-        "description": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "open": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "variant": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "start": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "end": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "confirm": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "town": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "new": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista.",
-        "east": "Valitse ”Pieni asemarakennus” ja yhdistä lännessä ja idessä kumpikin merkkipari lyhyellä käytävällä, joka ylittää laiturin. Sijoita sisäänkäynnit aivan laiturin molemmille puolille. Napsauta ympyröityjä alku- ja loppupisteitä hiiren vasemmalla painikkeella, viimeistele muoto oikealla painikkeella ja vahvista."
-      },
-      "step3": {
-        "title": "Suunnittele maanhankintaa vaativa osuus",
-        "description": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "open": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "variant": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "start": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "end": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "confirm": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "town": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "new": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta.",
-        "east": "Valitse ”Kaksiraiteinen rata” ja vedä 6 metrin korkeudella suora raide läntisen laiturin itäpäästä pääkadun länsipäähän. Raide kulkee rakennusten kohdalta, joten tarvitaan maanhankintaa. Vahvista suunnitelma ja paina ”Seuraava”. Tämän osuuden rakennusaikaa ei ohiteta."
-      },
-      "step4": {
-        "title": "Määrää sairaala raivattavaksi",
-        "description": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "open": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "variant": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "start": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "end": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "confirm": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "town": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "new": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”.",
-        "east": "Yksityisten rakennusten maista alkavat ostoneuvottelut automaattisesti, mutta kaupungin julkista laitosta, sairaalaa, ei raivata automaattisesti, ja se estää raiteen rakentamisen aloituksen. Napsauta sairaalaa ja paina yläreunan painikkeista ”Raivaa”. Kun tilaksi tulee ”Purku suunniteltu”, paina ”Seuraava”."
-      },
-      "step5": {
-        "title": "Odota osuuden valmistumista",
-        "description": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "open": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "variant": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "start": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "end": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "confirm": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "town": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "new": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä.",
-        "east": "Anna ajan edetä, kunnes yksityisten maiden hankinta, sairaalan raivaus ja raidetyöt ovat valmiit. Se vie useita kuukausia. Tällä osuudella rakennusaikaa ei ohiteta, vaan raide valmistuu tavallisena rakennustyönä."
-      },
-      "step6": {
-        "title": "Vedä raide pääkadun yläpuolelle",
-        "description": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "open": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "variant": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "start": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "end": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "confirm": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "town": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "new": "Vedä ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun länsipäästä itäpäähän. Kun raide kulkee tien keskilinjan yläpuolella, se ei osu kadun varren yksityisiin tontteihin, eikä maanhankintaa tarvita. Jos raide poikkeaa tieltä rakennusten kohdalle, tarvitaan maanhankintaa tai julkisen laitoksen raivausta.",
-        "east": "Vedä lopuksi ”Kaksiraiteinen rata” 6 metrin korkeudella pääkadun itäpäästä itäisen laiturin länsipäähän. Kun molemmat laiturit on yhdistetty, ”Seuraava” ohittaa rakennusajan."
-      },
-      "step7": {
-        "title": "Rakenna varikko",
-        "description": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "open": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "variant": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "start": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "end": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "confirm": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "town": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "new": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen.",
-        "east": "Valitse rakennuspaneelista ”Junavarikko” ja rakenna se kaupungin pohjoispuolella olevalle punaisella merkillä merkitylle tontille. Sijoita varikko itse. ”Seuraava” ohittaa varikon rakennusajan ja viimeistelee sen."
-      },
-      "step8": {
-        "title": "Säädä kaarteet ja kaltevuus ja liitä pääväylään",
-        "description": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "open": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "variant": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "start": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "end": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "confirm": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "town": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "new": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä.",
-        "east": "Valitse ”Rautatie (yksiraiteinen)” ja vedä se varikon itäpuolen maantason liitäntäpisteestä laajalla kaarella itään, koillisen merkin kautta pääväylän liitoskohtaan 6 metrin korkeuteen. Käytä punaisia välipisteitä apuna, jotta kaarresäde ja kaltevuus pysyvät rajoissa. Kun olet vahvistanut muodon oikealla painikkeella, voit säätää sitä vetämällä kärkipisteitä ja ohjauspisteitä."
-      },
-      "step9": {
-        "title": "Johda sähkö voimalaitokselta varikolle",
-        "description": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "open": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "variant": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "start": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "end": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "confirm": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "town": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "new": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista.",
-        "east": "Sähköjunat tarvitsevat voimalinjan voimalaitokselta. Valitse ”Voimalinja”, yhdistä voimalaitoksen liitäntäpiste varikon itäpuolen yhteiseen liitäntäpisteeseen ja vahvista."
-      },
-      "step10": {
-        "title": "Avaa junalinja",
-        "description": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "open": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "variant": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "start": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "end": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "confirm": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "town": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "new": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista.",
-        "east": "Valitse ”Joukkoliikenne” → ”+ Uusi linja” ja tyypiksi ”Taajamajunalinja”. Sijoita pysäkit läntiselle ja itäiselle ylätasolaiturille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 5 minuuttia ja vahvista."
-      },
-      "step11": {
-        "title": "Tarkista kalusto ja liikennöinti",
-        "description": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "open": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "variant": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "start": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "end": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "confirm": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "town": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "new": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä.",
-        "east": "Anna ajan edetä ja tarkista joukkoliikenteen hallinnasta linjan kuljetuskapasiteetti ja vuoroväli. Varikolta kestää useita kuukausia hankkia kalusto. Kun linjalla on kapasiteettia, se on avattu. Asukkaat vertailevat myös kävelyreittejä, joten näin lyhyellä asemavälillä matkustajia ei välttämättä ole vielä."
-      },
-      "step12": {
-        "title": "Rautatien rakentamisen kertaus",
-        "description": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "open": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "variant": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "start": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "end": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "confirm": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "town": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "new": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa.",
-        "east": "Kamera siirtyi läntiselle asemalle. Katso laiturille pysähtyviä junia. Rakensit laiturit, asemarakennukset, pääväylän, varikon ja sen pistoraiteen, sähkönsyötön ja linjan. Kävit läpi yksityisten maiden hankinnan ja julkisen laitoksen raivauksen ja vältit maanhankinnan rakentamalla tien yläpuolelle. Hyödynnä kaarresäteen ja kaltevuuden tarkkailua myös tulevissa rautatiehankkeissa."
-      }
-    },
     "complete": {
       "title": "Opetusohjelma suoritettu",
       "description": "Onnittelut! Opetusohjelma on nyt suoritettu. Paina ”Lopeta”, niin opastus sulkeutuu ja voit jatkaa tämän kaupungin rakentamista vapaasti.",
@@ -400,200 +229,10 @@
       "preparing": "Valmistellaan opetusohjelman kaupunkia.",
       "finishFailed": "Opetusohjelman lopettaminen epäonnistui. Yritä uudelleen."
     },
-    "trade": {
-      "title": "Aloita kansainvälinen kauppa",
-      "description": "Paikallinen tehdas haluaa myydä tuotteitaan ulkomaille. Vie tehtaan elintarvikkeita sataman kautta ulkomaille ja tuo naapurimaasta tavarajunalla tuotteita, joista kaupungissa on pulaa.",
-      "step1": {
-        "description": "Saarella tuotettujen elintarvikkeiden vientiin tarvitaan vientisatama. Rakenna ”Konttiterminaali” rannikon tontille, jolla on punainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
-        "title": "Rakenna konttisatama"
-      },
-      "step2": {
-        "description": "Tehtaan tuotannon ja kuljetusten käynnistyminen kestää muutaman kuukauden, joten anna ajan edetä ja katso sataman vientiä. Sulje konttiterminaalin tiedot ja avaa ne uudelleen, niin näet viennin ja tuonnin lastinkäsittelyn tiedoista.",
-        "title": "Tarkista elintarvikkeiden vienti"
-      },
-      "step3": {
-        "description": "Nyt sinulla on paikka, jossa tuodaan ja viedään tavaraa laivoilla. Rakennetaan seuraavaksi paikka, jossa tavaraa tuodaan ja viedään rautateitse. Rakenna ”Kansainvälinen rahtiasema” tien varren tontille, jolla on punainen merkki. Itärajalla on naapurimaahan johtava raide ja rajan rahtiasema.",
-        "title": "Rakenna kansainvälinen rahtiasema"
-      },
-      "step4": {
-        "open": "Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja valitse kohdasta ”Rautatiet” ”Konttirahtilaituri”.",
-        "place": "Rakenna laituri kansainvälisen rahtiaseman pohjoispuolelle aseman suuntaisesti. Aseta alkupiste napsauttamalla hiiren vasemmalla painikkeella sinisen ympyrän sisällä (länsi) ja loppupiste punaisen ympyrän sisällä (itä) ja viimeistele muoto napsauttamalla 3D-näkymää oikealla painikkeella. Vaihda ”Laiturin puoli” asentoon ”Sisäpuoli” ja varmista ennen vahvistamista, että laituri tulee asemarakennuksen puolelle (etelään). Kun olet valmis, paina ”Seuraava”.",
-        "title": "Rakenna laituri aseman viereen"
-      },
-      "step5": {
-        "description": "Palaa luetteloon painamalla ”Takaisin”, valitse ”Rautatie (yksiraiteinen)” ja vedä raide laiturin itäpäästä sen raiteen länsipäähän, joka tulee kaupungin ulkopuolella olevalta rajan rahtiasemalta.",
-        "title": "Vedä raide rajalle"
-      },
-      "step6": {
-        "title": "Rakenna varikko",
-        "description": "Rakenna ”Junavarikko” raiteen varren tontille, jolla on punainen merkki. Kun painat ”Seuraava”, rakennusaika ohitetaan, koska kyseessä on opetusohjelma, ja varikko valmistuu."
-      },
-      "step7": {
-        "title": "Liitä varikko pääväylään",
-        "description": "Vedä pistoraide varikon itäpään liitäntäpisteestä pääväylään. Liitä se pääväylään loivassa kulmassa itään päin, ei suorassa kulmassa. Kun olet valmis, paina ”Seuraava”."
-      },
-      "step8": {
-        "description": "Avaa kuvakepaneelista ”Tiet, raiteet ja infra” ja yhdistä kohdan ”Sähkö” ”Voimalinjalla” kaupungin itäpuolella olevan aurinkovoimalan liitäntäpiste varikon liitäntäpisteeseen.",
-        "title": "Johda sähkö varikolle"
-      },
-      "step9": {
-        "description": "Paina kohdassa ”Joukkoliikenne” ”+ Uusi linja” ja valitse tyypiksi ”Kansainvälinen rahtilinja”. Sijoita pysäkit kansainvälisen rahtiaseman ja rajan rahtiaseman laitureille, sulje kierros napsauttamalla ensimmäistä pysäkkiä ja avaa linja. Yksiraiteisella radalla junat eivät voi kohdata, joten aseta tavoitevuoroväliksi 45 minuuttia, jotta yksi juna ehtii edestakaisen matkan.",
-        "title": "Avaa kansainvälinen rahtilinja"
-      },
-      "step10": {
-        "description": "Anna ajan edetä ja varmista, että tavarajunat alkavat kulkea kansainvälisellä rahtilinjalla. Varikolta kestää muutaman kuukauden palkata henkilöstö, ostaa tarvikkeet ja valmistella kalusto.",
-        "title": "Laita tavarajunat liikkeelle"
-      }
-    },
-    "mining": {
-      "title": "Hyödynnä luonnonvaroja",
-      "description": "Saaren maaperässä on arvokkaita luonnonvaroja, mutta niitä ei ole millään kuljettaa pois. Avaa vuorille kaivos ja kuljeta malmi tavarajunalla satamaan, josta sen voi laivata ulkomaille.",
-      "step1": {
-        "description": "Ota luonnonvarojen näyttö käyttöön ja avaa kaakkoisen malmion tietopaneeli.",
-        "title": "Tarkista malmio"
-      },
-      "step2": {
-        "description": "Rakenna ”Metallikaivos” kaakkoisen malmion päällä olevalle punaisella merkillä merkitylle tontille. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
-        "title": "Rakenna kaivos"
-      },
-      "step3": {
-        "description": "Rakenna ”Malmin lastausasema” kaivoksen kaakkoispuolella olevalle suurelle tontille. Malmin lastausasemalla kaivoksesta louhittu malmi lastataan juniin.",
-        "title": "Rakenna lastausasema kaivoksen viereen"
-      },
-      "step4": {
-        "description": "Rakenna ”Malmin purkuasema” sataman eteläpuolella olevalle suurelle tontille. Malmin purkuasemalla junilla tuotu malmi puretaan ja kuljetetaan eteenpäin.",
-        "title": "Rakenna purkuasema sataman lähelle"
-      },
-      "step5": {
-        "description": "Rakenna ”Bulkkisatama” rannikon punaisella merkillä merkitylle tontille.",
-        "title": "Rakenna bulkkisatama"
-      },
-      "step6": {
-        "open": "Valitse rautateistä ”Malmirahtilaituri” ja yhdistä merkkiparit lastausaseman lounaispuolella ja purkuaseman eteläpuolella. Käännä kumpikin laituri oman laitoksensa puolelle.",
-        "loading": "Valitse rautateistä ”Malmirahtilaituri” ja yhdistä merkkiparit lastausaseman lounaispuolella ja purkuaseman eteläpuolella. Käännä kumpikin laituri oman laitoksensa puolelle.",
-        "unloading": "Valitse rautateistä ”Malmirahtilaituri” ja yhdistä merkkiparit lastausaseman lounaispuolella ja purkuaseman eteläpuolella. Käännä kumpikin laituri oman laitoksensa puolelle.",
-        "title": "Rakenna laituri aseman viereen"
-      },
-      "step7": {
-        "town": "Vedä tavararaide satamanpuoleisen laiturin itäpäästä tien välipisteen eteläpuolen kautta vuorenpuoleisen laiturin luoteispäähän. Raidetta ei ole vielä yhdistetty, joten rakenna se itse. Suuntaa kulkusuunta kaarteilla, aseta mäkeä nousevalle osuudelle maastonmukaisuudeksi ”Älä myötäile” ja säädä muotoa, kunnes punaiset kaltevuus- ja kaarresädevirheet häviävät. Lisää välipisteitä niin, että jokainen osuus on enintään 500 m.",
-        "climb": "Vedä tavararaide satamanpuoleisen laiturin itäpäästä tien välipisteen eteläpuolen kautta vuorenpuoleisen laiturin luoteispäähän. Raidetta ei ole vielä yhdistetty, joten rakenna se itse. Suuntaa kulkusuunta kaarteilla, aseta mäkeä nousevalle osuudelle maastonmukaisuudeksi ”Älä myötäile” ja säädä muotoa, kunnes punaiset kaltevuus- ja kaarresädevirheet häviävät. Lisää välipisteitä niin, että jokainen osuus on enintään 500 m.",
-        "title": "Yhdistä asemat raiteella"
-      },
-      "step8": {
-        "title": "Rakenna varikko",
-        "description": "Rakenna ”Junavarikko” sataman lounaispuolella olevalle tontille. Suuntaa se niin, että sen itäpään liitäntäpisteestä voi vetää raiteen satamanpuoleiselle laiturille."
-      },
-      "step9": {
-        "title": "Liitä varikko pääväylään",
-        "description": "Vedä pistoraide varikon itäpään maantason liitäntäpisteestä satamanpuoleisen laiturin länsipäähän. Liitä se sujuvasti loivassa kulmassa."
-      },
-      "step10": {
-        "description": "Vedä voimalinja nykyisen aurinkovoimalan liitäntäpisteestä varikon itäpään yhteiseen liitäntäpisteeseen.",
-        "title": "Johda sähkö varikolle"
-      },
-      "step11": {
-        "description": "Valitse ”Joukkoliikenne” → ”Uusi linja” → ”Malmijunalinja”, sijoita pysäkit vuoren- ja satamanpuoleisille malmirahtilaitureille ja sulje kierros napsauttamalla ensimmäistä pysäkkiä. Yksiraiteisella radalla junat eivät voi kohdata, joten aseta tavoitevuoroväliksi 45 minuuttia, jotta yksi juna ehtii edestakaisen matkan, ja vahvista.",
-        "title": "Avaa malmikuljetuslinja"
-      },
-      "step12": {
-        "description": "Anna ajan edetä, niin louhinta, lastaus, rautatiekuljetus, purku ja vienti käynnistyvät. Kaluston hankinta ja kuljetusten käynnistyminen vievät muutaman kuukauden.",
-        "title": "Anna ajan edetä"
-      },
-      "step13": {
-        "description": "Anna ajan edetä ja tarkista rannikon bulkkisataman tiedoista malmin vastaanotto ja vienti. Kaluston hankinta, louhinta ja kuljetus vievät useita kuukausia.",
-        "title": "Tarkista malmin vienti"
-      }
-    },
-    "tourism": {
-      "title": "Kehitä matkailua",
-      "description": "Saaren raunioille saapuville matkailijoille ei ole satamaa, majoitusta eikä bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
-      "step1": {
-        "description": "Rakenna ”Lomahotelli” muinaisten raunioiden länsipuolelle tontille, jolla on punainen merkki. Koska kyseessä on opetusohjelma, rakennusaika ohitetaan.",
-        "title": "Rakenna hotelli raunioiden viereen"
-      },
-      "step2": {
-        "description": "Matkailijoiden vastaanottamiseen tarvitaan satama. Rakenna ”Risteilyterminaali” merkitylle satamatontille.",
-        "title": "Rakenna risteilyterminaali"
-      },
-      "step3": {
-        "description": "Matkailijoilla ei ole omaa autoa, joten tarvitaan joukkoliikennettä. Valitse ”Joukkoliikenne” → ”Uusi linja” ja tyypiksi ”Bussilinja”. Sijoita pysäkit punaisilla merkeillä merkityille teille järjestyksessä satama → asuintalot → rauniot → asuintalot ja sulje kierros lopuksi napsauttamalla sataman pysäkkiä. Aseta lipun hinnaksi 0 ja tavoitevuoroväliksi 1 minuutti ja vahvista.",
-        "title": "Perusta bussilinja satamasta raunioille"
-      },
-      "step4": {
-        "description": "Anna ajan edetä ja ota matkailijat vastaan. Laitosten käynnistyminen ja bussikaluston hankinta vievät muutaman kuukauden.",
-        "title": "Anna ajan edetä"
-      },
-      "step5": {
-        "description": "Tarkista raunioiden luona olevan ravintolan myynti ja perustamasi bussilinjan matkustajat. Vaihe on suoritettu, kun matkailijoita on saapunut, ravintolan myynti on kasvanut lähtötasosta ja bussilla on matkustajia. Anna tarvittaessa ajan edetä lisää.",
-        "title": "Tarkista myynti ja bussin matkustajat"
-      }
-    },
     "intro": {
-      "controls": "Olet kaupungin uusi pormestari. Rakenna kaupunki, jossa asukkaat voivat elää turvallisesti. Tässä kaupungissa ei vielä ole asuntoja uusille asukkaille eikä elämän välttämättömyyksiä, sähköä ja vettä. Jatka tietä, kaavoita asuinalue ja järjestä uusiin koteihin sähköt ja vesi.",
-      "scenario4": "Haluamme yhdistää asuinalueen ja työpaikat rautatiellä, mutta suunnitellulla reitillä on yksityisiä rakennuksia ja kaupungin sairaala. Osta tarvittavat maa-alueet ja pura sairaala radan tieltä. Vie rata sillalla tien yli ja tarkista kaarteet ja kaltevuudet. Kun asemat ja varikko ovat valmiit, kytke rataan sähköt ja aloita junaliikenne.",
-      "trade": "Paikallinen elintarviketehdas haluaisi myydä tuotteitaan myös ulkomaille. Kaupunki haluaa myös reitin, jota pitkin se voi tuoda tarvitsemiaan tavaroita ulkomailta. Vie tehtaan elintarvikkeita sataman kautta ulkomaille ja tuo naapurimaasta tavarajunalla tuotteita, joista kaupungissa on pulaa.",
-      "mining": "Tämän saaren maaperässä on arvokkaita luonnonvaroja. Niitä ei kuitenkaan ole millään kuljettaa vuorilta satamaan, joten aarteet jäävät saaren teollisuudelta hyödyntämättä. Avaa vuorille kaivos ja kuljeta malmi tavarajunalla satamaan, josta sen voi laivata ulkomaille.",
-      "tourism": "Saarelaiset toivovat, että yhä useampi pääsisi näkemään sisämaan muinaiset rauniot. Matkailijoita varten ei kuitenkaan ole satamaa eikä majoitusta, eikä satamasta kaupunkiin kulje vielä bussilinjaa. Rakenna hotelli raunioiden lähelle ja järjestä sinne bussiyhteys matkustajaterminaalista. Kun turistit saapuvat, tarkista bussin matkustajamäärä ja raunioiden luona olevan ravintolan myynti.",
+      "controls": "Olet juuri aloittanut pormestarina: rakenna kaupunki, jossa on turvallista elää. Tämän paikkakunnan kodeissa ei vielä ole sähköä eikä vettä. Tutustu ensin kaupunkiin, tuo sitten koteihin sähkö ja vesi, ota läheinen esikaupunki mukaan ja aja metrolla ulkomaille.",
       "heading": "Pyyntö pormestarille",
-      "windowTitle": "Opetusohjelma",
-      "marine": "Lahden rannalla sijaitsevassa kaupungissa ei vielä ole satamaa eikä öljylaitoksia. Täytä merta säiliöaluslaituria varten ja johda raakaöljy vedenalaiselta öljykentältä putkea pitkin laituriin vietäväksi. Rakenna lahden suulle riippusilta ja avaa kaupungista lauttayhteys saareen."
-    },
-    "marine": {
-      "title": "Kehitä merialuetta",
-      "description": "Lahden rannalla sijaitsevassa kaupungissa ei vielä ole satamaa eikä öljylaitoksia. Täytä merta säiliöaluslaituria varten ja johda raakaöljy vedenalaiselta öljykentältä putkea pitkin laituriin vietäväksi. Rakenna lahden suulle riippusilta ja avaa kaupungista lauttayhteys saareen.",
-      "step1": {
-        "title": "Suunnittele maantäyttö",
-        "description": "Satama tarvitsee laiturin, johon suuret laivat voivat kiinnittyä, ja maata laitoksille. Täytä merta lahden pohjukassa, niin satamalle syntyy maata. Paina maanrakennuskuvaketta, piirrä alue napsauttamalla neljää punaista merkkiä järjestyksessä hiiren vasemmalla painikkeella ja sulje se oikealla painikkeella. Varmista, että arvion tyyppi on ”Täyttö”, ja vahvista työ."
-      },
-      "step2": {
-        "title": "Viimeistele täyttömaa",
-        "description": "Anna ajan edetä vähintään kuukauden ajan painamalla ”Aloita” ja paina sitten ”Seuraava”. Tässä opetusohjelmassa ei ole rakennusyrityksiä, joten ”Seuraava” ohittaa täyttötyön rakennusajan. Kun työ valmistuu, merestä tulee maata ja sen meren puoleisesta reunasta laituri, johon laivat voivat kiinnittyä."
-      },
-      "step3": {
-        "title": "Rakenna tie täyttömaalle",
-        "description": "Vaikka täyttömaalle rakennettaisiin satama tai öljyterminaali, ilman tieyhteyttä ihmiset eivät pääse töihin eikä tavaraa voi kuljettaa. Rakenna tie kaupungin tien päästä täyttömaalle. Tässä opetusohjelmassa tie valmistuu heti, kun vahvistat sen. Avaa rakennuspaneeli painamalla kuvakepaneelin ”Tiet, raiteet ja infra”."
-      },
-      "step4": {
-        "title": "Rakenna tankkerilaituri",
-        "description": "Raakaöljyä kuljettavat tankkerit ovat suuria laivoja, joten satama voidaan rakentaa vain paikkaan, jossa laiturin edessä on riittävän syvää vettä. Täyttömaan laiturin edessä on syvää vettä, joten se sopii satamaksi. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Tankkerilaituri”, valitse paikka napsauttamalla laiturilla olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
-      },
-      "step5": {
-        "title": "Rakenna riippusilta lahden suulle",
-        "description": "Moottoritie katkeaa lahden suun molemmilla rannoilla. Lahden suu on 1,6 km leveä, eikä sitä voi ylittää tavallisella pilarisillalla, joten yhdistä rannat riippusillalla, joka ylittää pitkän matkan yhdellä jänteellä. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Moottoritiet” ”Nelikaistainen riippusilta” ja vedä se pohjoisesta päästä (sininen ympyrä) eteläiseen päähän (punainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
-      },
-      "step6": {
-        "title": "Etsi merenalainen öljykenttä",
-        "description": "Seuraavaksi hyödynnetään meren luonnonvaroja. Tarkista ennen öljyterminaalin rakentamista, onko lähistön merenpohjassa öljykenttää. Avaa näkymäpaneeli painamalla ohjaamon ”Näkymä”.",
-        "show": "Valitse pystysuuntaisista välilehdistä ”Luonnonvarat” ja vaihda se tilaan ”Näytä”. Näet lahden pohjassa laajan öljykentän. Avaa öljykentän tiedot napsauttamalla sitä punaisen merkin kohdalta."
-      },
-      "step7": {
-        "title": "Rakenna öljyterminaali",
-        "description": "Merenalaisesta öljykentästä pumpattu raakaöljy johdetaan öljyputkea pitkin rannalla olevaan öljyterminaaliin, josta se myydään markkinoille. Öljyterminaali rakennetaan laiturin äärelle, jonne öljyputki voidaan tuoda. Paina rakennuskuvaketta, valitse luokasta ”Satamat” ”Öljyputken vastaanottoterminaali”, valitse paikka napsauttamalla laiturilla olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
-      },
-      "step8": {
-        "title": "Rakenna öljynporauslautta",
-        "description": "Raakaöljyä pumppaava öljynporauslautta on rakennettava merelle suoraan öljykentän päälle. Paina rakennuskuvaketta, valitse luokasta ”Maatalous ja luonnonvarat” ”Öljynporauslautta”, valitse paikka napsauttamalla meren päällä olevan punaisen ympyrän sisällä hiiren vasemmalla painikkeella ja paina rakennuspaneelin ”Vahvista”. Tässä opetusohjelmassa rakennusaika ohitetaan."
-      },
-      "step9": {
-        "title": "Yhdistä öljyputkella",
-        "description": "Johda porauslautan pumppaama raakaöljy merenalaista öljyputkea pitkin öljyterminaaliin. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Öljy” ”Merenalainen öljyputki” ja vedä se porauslautan liitäntäpisteestä öljyterminaalin liitäntäpisteeseen. Kun vahvistat sen ja painat ”Seuraava”, öljyputki valmistuu heti."
-      },
-      "step10": {
-        "title": "Vie raakaöljyä",
-        "description": "Öljyterminaali myy vastaanottamansa raakaöljyn markkinoille, ja tankkerilaituri ostaa sen ja vie sen laivoilla ulkomaille. Työntekijöiden saapuminen ja öljyn myynnin alkaminen vievät muutaman kuukauden. Anna ajan edetä muutaman kuukauden ajan painamalla ”Aloita” ja paina sitten ”Seuraava”. Jos vientiä ei vielä ole, anna ajan edetä vielä vähän ja paina uudelleen."
-      },
-      "step11": {
-        "title": "Rakenna lauttalaituri",
-        "description": "Ulkosaarelta ei pääse mitenkään kaupunkiin. Avaa lauttayhteys, jotta saaren asukkaat voivat kulkea kaupunkiin. Rakenna ensin lauttalaituri kaupungin rantaan. Avaa kuvakepaneelista ”Tiet, raiteet ja infra”, valitse kohdasta ”Vesiväylä” ”Lauttalaituri” ja vedä se rannalta (sininen ympyrä) merelle (punainen ympyrä). Viimeistele muoto oikealla painikkeella, paina rakennuspaneelin ”Vahvista” ja paina sitten ”Seuraava”."
-      },
-      "step12": {
-        "title": "Vedä lauttaväylä",
-        "description": "Vedä seuraavaksi väylä, jota laiva kulkee saaren laiturilta kaupungin laiturille. Väylä ei voi kulkea maan yli, joten kierrä saaren pohjoispuolelta, alita lahden suun riippusilta ja aja lahteen. Aseta matkan varrelle pisteitä napsauttamalla hiiren vasemmalla painikkeella. Valitse kohdasta ”Vesiväylä” ”Lauttaväylä”, yhdistä saaren laiturin kärki kaupungin laiturin kärkeen, vahvista ja paina sitten ”Seuraava”."
-      },
-      "step13": {
-        "title": "Avaa lauttalinja",
-        "description": "Perusta lopuksi väylällä kulkeva lauttalinja. Valitse ”Joukkoliikenne” → ”Uusi linja” → ”Lauttalinja”, sijoita pysäkit saaren laiturille ja kaupungin laiturille, sulje kierros napsauttamalla ensimmäistä pysäkkiä ja vahvista. Kun linja on perustettu, opetusohjelma on suoritettu. Jotta laivat todella liikennöisivät, tarvitaan myös laivoja vuokraava huoltotelakka."
-      }
+      "windowTitle": "Opetusohjelma"
     }
   },
   "tips": {

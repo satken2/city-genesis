@@ -3,7 +3,7 @@
     "startButton": "Starten",
     "controls": {
       "title": "Grundlagen der Bedienung",
-      "description": "Lernen Sie Ihre Ziele als Bürgermeister und das Planen vor dem Fortschreiten der Zeit kennen. Nachdem Sie die Kamerasteuerung ausprobiert haben, sehen Sie sich in der Stadt um und erfahren, woran Sie den Zustand der Gebäude erkennen und was die Symbole bedeuten. Dann verlängern Sie eine Straße für ein neues Wohngebiet, richten Wohnungen, Strom und Wasser ein und gemeinden ein Vorort-Wohngebiet ein.",
+      "description": "Lernen Sie, worauf es im Bürgermeisteramt ankommt und wie Sie erst planen und dann die Zeit laufen lassen. Sehen Sie sich in der Stadt an, wie Gebäude, Symbole, Bahnen, Häfen und Flughafen funktionieren. Verbinden Sie dann eine Straße mit einem Vorort, bringen Sie Strom und Wasser in ein Haus und lassen Sie eine U-Bahn fahren.",
       "step1": {
         "title": "Als Bürgermeister mit dem Städtebau beginnen",
         "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung.",
@@ -25,6 +25,56 @@
         "homes": "Das kleine Haus links ist ein Einfamilienhaus, das große Gebäude rechts ein Mehrfamilienhaus. Wohnhäuser, Läden und Büros errichten Einwohner und Unternehmen von selbst, sofern es Grundstücke gibt."
       },
       "step5": {
+        "title": "Heruntergekommene Gebäude",
+        "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
+        "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
+        "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
+      },
+      "step6": {
+        "title": "Zwischenfälle und Unfälle",
+        "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
+        "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
+        "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
+        "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
+      },
+      "step7": {
+        "title": "Gebäude und Straßen im Bau",
+        "planned": "Ein halb durchsichtiges Gebäude ist geplant, aber noch nicht gebaut. Trägt es wie das rechte ein Symbol, ist der Baubeginn zurückgestellt: Die Arbeiten beginnen erst, wenn Sie einen Termin dafür festlegen.",
+        "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
+        "demolishing": "Ein Gebäude, das von oben her Stockwerk für Stockwerk niedriger wird, wird gerade abgerissen.",
+        "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern."
+      },
+      "step8": {
+        "title": "Probleme mit dem Standort",
+        "nonconforming": "Dieses Symbol kennzeichnet ein Gebäude, das nicht den Bauvorschriften seines Grundstücks entspricht. Es wird nicht instand gesetzt und daher abgerissen, sobald es heruntergekommen ist.",
+        "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe.",
+        "resource": "Dieses Symbol kennzeichnet eine natürliche Ressource, die bald erschöpft ist. Ist sie aufgebraucht, können die Einrichtungen, die sie abbauen oder dort Wasser entnehmen, nicht mehr arbeiten."
+      },
+      "step9": {
+        "title": "Warnungen von Einrichtungen",
+        "capacity": "Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
+        "disconnected": "Dieses Symbol kennzeichnet eine Einrichtung, an die keine Hochspannungsleitung oder Fernwasserleitung angeschlossen ist. Auch dieses Umspannwerk kann erst Strom verteilen, wenn Sie eine Hochspannungsleitung anschließen.",
+        "stopped": "Dieses Symbol bedeutet, dass eine Einrichtung für Strom, Wasser oder Ähnliches stillsteht oder eingestürzt ist. Solange dieses Wasserpumpwerk stillsteht, kommt in den umliegenden Gebäuden kein Wasser an.",
+        "understaffed": "Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
+      },
+      "step10": {
+        "title": "Die Ostseite",
+        "signs": "Die blauen und grünen Schilder an der Hauptstraße sind Wegweiser, die Sie überall aufstellen können. Sie zeigen automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
+        "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
+        "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
+        "ropeway": "Eine Pendelbahn führt auf den Berg. Setzen Sie zwei Stationen und verbinden Sie sie: So kommen Menschen auch steile Hänge hinauf.",
+        "stations": "An diesem Gleis liegen zwei Bahnhöfe. Schon ein Bahnsteig allein genügt als Bahnhof, wie links zu sehen. Mit einem Bahnhofsgebäude wie rechts lassen sich mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
+        "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk.",
+        "border": "Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Straße und Gleis führen über seine Grenze hinweg aus der Stadt hinaus. Dahinter sehen Sie einen Grenzkontrollpunkt und einen weiteren Bahnhof."
+      },
+      "step11": {
+        "title": "Güterzüge und Flughafen",
+        "freight": "Güterzüge verbinden den Internationalen Güterbahnhof mit einem Güterbahnhof außerhalb der Stadt und bringen Waren über die Grenze. Setzen Sie neben den Bahnhof einen Güterbahnsteig und verbinden Sie ihn mit Gleisen.",
+        "overpass": "Der Bahnübergang links kreuzt das Gleis auf gleicher Höhe, die Hochstraße rechts führt darüber hinweg.",
+        "airport": "Ein Flughafen funktioniert, sobald ein Terminal auf einem Grundstück an einer Start- und Landebahn steht. Die Bahn in dieser Stadt ist kurz; normalerweise brauchen Sie eine viel längere.",
+        "lrt": "Mitten auf der Straße fährt die Stadtbahn. Auf einer Straße mit Gleisen teilt sie sich die Fahrbahn mit den Autos."
+      },
+      "step12": {
         "title": "Am Wasser und eine Touristenattraktion",
         "port": "Einige Gebäude können nur am Wasser gebaut werden. Dazu gehört auch dieses Containerterminal: Es steht auf einem Grundstück am Meer und tauscht per Schiff Waren mit der Außenwelt aus.",
         "island": "Wenn Sie Land im Meer aufschütten, entsteht sogar eine künstliche Insel wie diese. Sobald eine Brücke hinüberführt, können Sie dort genauso bauen wie auf dem Festland.",
@@ -32,159 +82,86 @@
         "offshore": "Manche Anlagen stehen im Meer. Dieser Offshore-Windpark erzeugt Strom, ohne Land zu beanspruchen, und schickt ihn über Hochspannungsleitungen an die Küste.",
         "landmark": "Touristenattraktionen locken Besucher von außerhalb der Stadt an. Selbst bauen können Sie sie nicht. Wenn Sie eine finden, sorgen Sie für Hotels und Verkehrsanbindungen, damit sie Leben in die Stadt bringt."
       },
-      "step6": {
-        "title": "Heruntergekommene Gebäude",
-        "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
-        "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
-        "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
-      },
-      "step7": {
-        "title": "Zwischenfälle und Unfälle",
-        "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
-        "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
-        "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
-        "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
-      },
-      "step8": {
-        "title": "Gebäude und Straßen im Bau",
-        "planned": "Ein halb durchsichtiges Gebäude ist geplant, aber noch nicht gebaut. Trägt es wie das rechte ein Symbol, ist der Baubeginn zurückgestellt: Die Arbeiten beginnen erst, wenn Sie einen Termin dafür festlegen.",
-        "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
-        "demolishing": "Ein Gebäude, das von oben her Stockwerk für Stockwerk niedriger wird, wird gerade abgerissen.",
-        "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern."
-      },
-      "step9": {
-        "title": "Probleme mit dem Standort",
-        "nonconforming": "Dieses Symbol kennzeichnet ein Gebäude, das nicht den Bauvorschriften seines Grundstücks entspricht. Es wird nicht instand gesetzt und daher abgerissen, sobald es heruntergekommen ist.",
-        "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe.",
-        "resource": "Dieses Symbol kennzeichnet eine natürliche Ressource, die bald erschöpft ist. Ist sie aufgebraucht, können die Einrichtungen, die sie abbauen oder dort Wasser entnehmen, nicht mehr arbeiten."
-      },
-      "step10": {
-        "title": "Warnungen von Einrichtungen",
-        "capacity": "Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
-        "disconnected": "Dieses Symbol kennzeichnet eine Einrichtung, an die keine Hochspannungsleitung oder Fernwasserleitung angeschlossen ist. Auch dieses Umspannwerk kann erst Strom verteilen, wenn Sie eine Hochspannungsleitung anschließen.",
-        "stopped": "Dieses Symbol bedeutet, dass eine Einrichtung für Strom, Wasser oder Ähnliches stillsteht oder eingestürzt ist. Solange dieses Wasserpumpwerk stillsteht, kommt in den umliegenden Gebäuden kein Wasser an.",
-        "understaffed": "Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
-      },
-      "step11": {
-        "title": "Am Stadtrand",
-        "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
-        "stations": "An diesem Gleis liegen zwei Bahnhöfe. Schon ein Bahnsteig allein genügt als Bahnhof, wie links zu sehen. Mit einem Bahnhofsgebäude wie rechts lassen sich mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
-        "border": "Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Straße und Gleis führen über seine Grenze hinweg aus der Stadt hinaus. Dahinter sehen Sie einen Grenzkontrollpunkt und einen weiteren Bahnhof.",
-        "farewell": "Damit endet der Rundgang. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen. Wenn Sie auf „$t(tutorial.nextButton)“ klicken, werden die Gebäude für den Rundgang entfernt, und Sie beginnen mit dem Städtebau."
-      },
-      "step12": {
-        "title": "Die Stadt von selbst wachsen lassen",
-        "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
-        "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
-        "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ in der Symbolleiste einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
-      },
       "step13": {
-        "title": "Die Straße verlängern",
-        "description": "Natürlich können Sie als Bürgermeister auch selbst von Hand Straßen bauen. Ziehen Sie von der Hauptstraße aus eine Straße nach vorn, auf Sie zu, um ein neues Wohngebiet anzulegen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
-        "confirm": "Das Land entlang einer Straße wird bei ihrer Fertigstellung in Grundstücke aufgeteilt. Die Größe eines Grundstücks können Sie im Baupanel unter „Bei Fertigstellung angelegte Grundstücke entlang der Straße“ für die linke und die rechte Straßenseite getrennt wählen. Entscheiden Sie danach, welche Gebäude Sie ansiedeln möchten: für Wohngebiete eher kleine Grundstücke, für Fabriken oder Ackerland große. Da hier ein Wohngebiet entstehen soll, lassen Sie die Einstellung unverändert. Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf die Schaltfläche „Weiter“."
+        "title": "Anlagen an Meer und Berg",
+        "oil": "Die Ölplattform fördert Rohöl aus dem Meeresgrund. Eine Unterwasser-Pipeline bringt es zum Terminal an der Küste.",
+        "ferry": "Die Fähre verbindet zwei Anleger über eine Fährroute und befördert Menschen und Autos. Das Wartungsdock daneben stellt die Schiffe bereit.",
+        "ore": "Das Erz aus der Metallmine wird in der Verladestation nebenan auf Güterzüge geladen und zur Entladestation am Hafen gebracht.",
+        "farewell": "Damit endet der Rundgang. Die gezeigten Anlagen bleiben stehen. Schauen Sie ruhig wieder vorbei, wenn Sie wissen wollen, wie etwas gebaut wird. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen."
       },
       "step14": {
+        "title": "Straße zum Vorort verbinden",
+        "description": "Ein „Vorstadt-Wohngebiet“ außerhalb der Stadt kann aufgenommen werden, sobald eine Straße seinen Eingang erreicht. Ziehen Sie eine Straße von der Hauptstraße nach hinten bis zum Vorort. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen."
+      },
+      "step15": {
         "title": "Die Straße fertigstellen",
         "description": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jeden Monat Baukosten an.",
         "description_week": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jede Woche Baukosten an."
       },
-      "step15": {
-        "title": "Grundstücke sind entstanden",
-        "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Gebäude können nur auf Grundstücken errichtet werden, und weil ein Grundstück an einer Straße liegt, können Menschen und Güter es erreichen und verlassen. Wenn Sie entlang einer bestehenden Straße weitere Grundstücke anlegen möchten, nutzen Sie „Grundstücke“ in der Symbolleiste."
-      },
       "step16": {
-        "title": "Einen Stadtbezirk anlegen",
-        "description": "Bevor Sie Gebäude errichten, legen Sie fest, wozu sich diese Straße entwickeln soll. Ohne Leitlinie könnte direkt neben den Wohnhäusern eine Fabrik entstehen. Leitlinien für einzelne Gegenden legen Sie pro „Stadtbezirk“ fest. Stadtbezirke werden Straße für Straße festgelegt, und ein Grundstück gehört zum Stadtbezirk der Straße, an der es liegt. Klicken Sie in der Symbolleiste auf „Stadtbezirke“, um das Fenster zur Bearbeitung der Stadtbezirke zu öffnen: Sie sehen, dass der ganze Ort derzeit ein einziger Stadtbezirk ist.",
-        "create": "Stellen Sie die Malmethode auf „Straßenseiten“. Wechseln Sie zum Werkzeug „Neuen Stadtbezirk anlegen“ und fahren Sie bei gedrückter Strg-Taste die verlängerte Straße nach. Beide Seiten der nachgefahrenen Straße und die daran liegenden Grundstücke werden zu einem neuen Stadtbezirk."
+        "title": "Grundstücke sind entstanden",
+        "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Einwohner und Unternehmen bauen auf den Grundstücken von selbst. Wenn Sie selbst bauen, geht es wie bei einer Straße: Typ im Baupanel wählen, Stelle anklicken, bestätigen."
       },
       "step17": {
-        "title": "Stadtbezirk aufgeteilt",
-        "description": "Die neue Straße gehört jetzt zu einem anderen Stadtbezirk als das Ortszentrum. Pro Stadtbezirk können Sie Einwohnerzahl und Preisniveau gesammelt prüfen und festlegen, welche Gebäude gebaut werden dürfen. So gestalten Sie jede Gegend passend zu ihrer Lage. Wenn Sie alles geprüft haben, schließen Sie das Fenster zur Bearbeitung der Stadtbezirke."
-      },
-      "step18": {
-        "title": "Details des Stadtbezirks öffnen",
-        "description": "Richten Sie den neuen Stadtbezirk als Wohngebiet ein. Blenden Sie mit dem Symbol unten links am Bildschirm die Stadtbezirke ein, klicken Sie auf die Beschriftung des Stadtbezirks, den Sie gerade angelegt haben, und öffnen Sie seine Details."
-      },
-      "step19": {
-        "title": "Als Wohngebiet festlegen",
-        "description": "In den Bauvorschriften im unteren Teil des Panels wählen Sie, welche Gebäude auf den Grundstücken dieses Stadtbezirks gebaut werden dürfen. Hier soll ein ruhiges Wohngebiet entstehen. Klicken Sie deshalb alle Gebäude außer „Mehrfamilienhaus“ und „Einfamilienhaus“ an, um sie zu deaktivieren."
-      },
-      "step20": {
-        "title": "Ein Grundstück prüfen",
-        "description": "Die im Stadtbezirk festgelegten Vorschriften gelten für alle Grundstücke dieses Stadtbezirks. Blenden Sie mit dem Symbol unten links am Bildschirm die Grundstücke ein und klicken Sie auf das Grundstück mit der roten Markierung, um seine Details zu öffnen."
-      },
-      "step21": {
-        "title": "Die Vorschriften wurden übernommen",
-        "description": "Im unteren Teil des Grundstückspanels sehen Sie, dass die im Stadtbezirk festgelegte Vorschrift übernommen wurde, die nur „Mehrfamilienhaus“ und „Einfamilienhaus“ zulässt. Damit dürfen auf den Grundstücken an dieser Straße nur noch Wohnhäuser gebaut werden. Sie müssen nicht jedes Grundstück einzeln einstellen: Legen Sie die Leitlinie im Stadtbezirk fest, folgt ihr die ganze Straße."
-      },
-      "step22": {
-        "title": "Wohnhäuser bauen",
-        "description": "Bauen wir städtischen Wohnraum. Normalerweise baut der private Sektor Wohnhäuser automatisch, wenn Menschen hier wohnen möchten. Baut die Stadt jedoch selbst Wohnungen, lässt sich ein Mangel an Wohnraum sofort beheben. Klicken Sie in der Symbolleiste auf „Bau“.",
-        "select": "Wählen Sie in der Kategorie „Wohnen“ das „Mehrfamilienhaus“, klicken Sie auf ein beliebiges Grundstück im neuen Stadtbezirk, um es als Bauplatz festzulegen, und klicken Sie dann auf „Bestätigen“."
-      },
-      "step23": {
-        "title": "Das Wohnhaus fertigstellen",
-        "description": "Genau wie bei Straßen gilt auch bei Gebäuden: Was nur geplant ist, kann man noch nicht nutzen. Ein Mehrfamilienhaus braucht bis zur Fertigstellung mehr als ein halbes Jahr. Lassen Sie die Zeit mit „Start“ voranschreiten und warten Sie auf die Fertigstellung."
-      },
-      "step24": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
         "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein.",
         "night": "Nachts ist Strommangel gut zu erkennen. In Gebäuden ohne Bewohner oder ohne Strom bleibt das Licht aus."
       },
-      "step25": {
-        "title": "Ein Solarkraftwerk bauen",
-        "description": "Um Strom zu liefern, braucht es zuerst ein Kraftwerk, das ihn erzeugt. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Solarkraftwerk“. Normalerweise dauert die Fertigstellung eine Weile, aber da dies ein Tutorial ist, wird die Bauzeit übersprungen und das Kraftwerk sofort fertiggestellt."
-      },
-      "step26": {
+      "step18": {
         "title": "Ein Umspannwerk bauen",
         "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
-      "step27": {
+      "step19": {
         "title": "Mit einer Stromleitung verbinden",
-        "description": "Auch wenn Kraftwerk und Umspannwerk weit auseinanderliegen, sind sie verbunden, sobald es einen Weg für den Strom gibt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Solarkraftwerks zum Anschluss des Umspannwerks. Wenn Sie die Anschlüsse geradlinig verbinden, genügt eine einzige Leitung."
+        "description": "Eine Leitung vom Offshore-Windpark reicht bereits bis in die Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Umspannwerks zum Mast mit der roten Markierung."
       },
-      "step28": {
+      "step20": {
         "title": "Die Stromversorgung prüfen",
-        "description": "Lass die Zeit weiterlaufen. Es kann einige Monate dauern, bis der Strom vom Solarkraftwerk über die Leitung das Umspannwerk erreicht."
+        "description": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen, und warten Sie, bis der Strom des Offshore-Windparks das Umspannwerk erreicht."
       },
-      "step29": {
+      "step21": {
         "title": "Sieh noch einmal nach dem Licht",
         "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
       },
-      "step30": {
+      "step22": {
         "title": "Eine Wasserquelle suchen",
         "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
         "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der roten Markierung, um ihre Details zu öffnen."
       },
-      "step31": {
+      "step23": {
         "title": "Eine Wasserfassung bauen",
         "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
       },
-      "step32": {
+      "step24": {
         "title": "Ein Wasserpumpwerk bauen",
-        "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung neben dem Umspannwerk ein „Wasserpumpwerk“."
+        "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Wasserpumpwerk“."
       },
-      "step33": {
+      "step25": {
         "title": "Mit einer Fernwasserleitung verbinden",
         "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss des Wasserpumpwerks. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
       },
-      "step34": {
+      "step26": {
         "title": "Die Wasserversorgung prüfen",
         "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
-      "step35": {
-        "title": "Straße zum Vorort verbinden",
-        "description": "Das Wasser hat das Wasserpumpwerk erreicht und die Grundversorgung steht. Zum Abschluss gemeinden wir ein nahegelegenes „Vorort-Wohngebiet“ ein. Bevor ein noch nicht eingemeindeter Vorort aufgenommen werden kann, muss eine Straße mit einem Eingang an seinem äußeren Rand verbunden werden. Öffnen Sie „Straßen, Bahnen und Infrastruktur“ in der Symbolleiste und ziehen Sie eine Straße vom Ende Ihrer verlängerten Straße zum Eingang des dahinterliegenden Vororts. Da dies ein Tutorial ist, wird die Bauzeit nach dem Bestätigen mit „Weiter“ übersprungen."
-      },
-      "step36": {
+      "step27": {
         "title": "Vorort-Wohngebiet eingemeinden",
         "description": "Die Straße ist fertiggestellt, sodass der Vorort am Ende Ihrer Straße nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
       },
-      "step37": {
+      "step28": {
+        "title": "Eine U-Bahn-Linie eröffnen",
+        "description": "Zum Schluss eröffnen wir eine Linie im öffentlichen Verkehr. Klicken Sie in der Symbolleiste unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie „U-Bahn-Linie“. Klicken Sie nacheinander auf die Bahnsteige der beiden Stationen mit roter Markierung, dann erneut auf die erste Haltestelle, um den Rundkurs zu schließen, und klicken Sie auf „Bestätigen“."
+      },
+      "step29": {
+        "title": "Die U-Bahn fahren lassen",
+        "run": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen. Die Fahrzeuge treffen ein und die Linie nimmt den Betrieb auf.",
+        "watch": "Die U-Bahn fährt. Einschienenbahn, Stadtbahn, Busse, Fähren und Güterzüge fahren genauso, sobald Sie eine Linie eröffnen."
+      },
+      "step30": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
-        "description": "Sie haben das Vorort-Wohngebiet erfolgreich eingemeindet. Im Norden der Karte liegt ein weiterer Vorort mit anderem Bewohnerprofil, den Sie im weiteren Verlauf ebenfalls per Straße anschließen und eingemeinden können. Straßen anlegen, Grundstücke vorbereiten, Bezirksvorgaben festlegen, Wohnraum sowie Strom und Wasser sichern und Vororte einbinden – das ist der Grundablauf des Städtebaus. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
+        "description": "Straßen verbinden, Strom und Wasser liefern, Vororte aufnehmen und öffentlichen Verkehr anbieten – das ist der Grundablauf des Städtebaus. Sie können in dieser Stadt weiterspielen. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }
     },
     "hudGuideSkip": "Tutorial überspringen",
@@ -226,154 +203,6 @@
       "stat": "Hier sehen Sie ausführliche Diagramme zu Einwohnerzahl, Einkommen, Pendelverkehr, Zufriedenheit, Wirtschaftsleistung und Preisen.",
       "displayTray": "Unten links liegen die Anzeige-Schaltflächen. Mit einem Klick blenden Sie Gebäude, Straßen, Dekorationsobjekte wie Bäume, Grundstücke, Höhenlinien, Stadtbezirke, Warnungen sowie geplante Straßen und Gebäude ein oder aus. Praktisch, wenn Gebäude die Sicht auf Straßen verdecken."
     },
-    "scenario4": {
-      "title": "Eine Eisenbahn bauen",
-      "description": "Wir möchten das Wohnviertel und die Arbeitsstätten mit einer Eisenbahn verbinden, doch auf dem vorgesehenen Gelände stehen private Gebäude und ein öffentliches Krankenhaus. Kaufen Sie die Grundstücke und reißen Sie das Krankenhaus ab, um Platz für die Gleise zu schaffen. Führen Sie die Bahn auf einem Viadukt über die Straße und achten Sie auf Kurven und Steigungen. Sobald Bahnhöfe und Betriebshof stehen, schließen Sie die Strecke ans Stromnetz an und nehmen den Betrieb auf.",
-      "step1": {
-        "title": "Hochbahnsteige anlegen",
-        "description": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "open": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "variant": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "start": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "end": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "confirm": "Bauen Sie über „Straßen, Bahnen und Infrastruktur“ → Eisenbahn im Westen der Stadt den Typ „Erhöhter Seitenbahnsteig“ und im Osten der Stadt den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Beide werden in 6 m Höhe gebaut.",
-        "town": "Legen Sie im Westen den Typ „Erhöhter Seitenbahnsteig“ an. Klicken Sie in 6 m Höhe mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "new": "Jetzt bauen Sie die Ostseite. Kehren Sie im Panel mit „Zurück“ zur Typenliste zurück und wählen Sie unter Eisenbahn den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie in 6 m Höhe mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Falls Sie das Panel geschlossen haben, können Sie es über „Straßen, Bahnen und Infrastruktur“ wieder öffnen.",
-        "east": "Jetzt bauen Sie die Ostseite. Kehren Sie im Panel mit „Zurück“ zur Typenliste zurück und wählen Sie unter Eisenbahn den Typ „Außenbahnsteige für zwei Gleise“. Klicken Sie in 6 m Höhe mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie. Falls Sie das Panel geschlossen haben, können Sie es über „Straßen, Bahnen und Infrastruktur“ wieder öffnen."
-      },
-      "step2": {
-        "title": "Bahnhofsgebäude und Eingänge anlegen",
-        "description": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "open": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "variant": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "start": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "end": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "confirm": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "town": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "new": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie.",
-        "east": "Wählen Sie „Einfaches Bahnhofsgebäude“ und verbinden Sie im Westen und im Osten jeweils die beiden Markierungen zu einem kurzen Durchgang, der den Bahnsteig quert. Die Eingänge liegen direkt zu beiden Seiten des Bahnsteigs. Klicken Sie mit der linken Maustaste auf die Kreise an Start- und Endpunkt, legen Sie die Form per Rechtsklick fest und bestätigen Sie."
-      },
-      "step3": {
-        "title": "Den Abschnitt mit Grunderwerb planen",
-        "description": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "open": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "variant": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "start": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "end": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "confirm": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "town": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "new": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen.",
-        "east": "Wählen Sie „Zweigleisige Strecke“ und legen Sie vom Ostende des westlichen Bahnsteigs bis zum Westende der Hauptverkehrsstraße eine Gerade in 6 m Höhe an. Da sie über Gebäude führt, ist Grunderwerb nötig. Bestätigen Sie den Plan und klicken Sie auf „Weiter“. Die Bauzeit dieses Abschnitts wird nicht übersprungen."
-      },
-      "step4": {
-        "title": "Den Abriss des Krankenhauses anordnen",
-        "description": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "open": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "variant": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "start": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "end": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "confirm": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "town": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "new": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“.",
-        "east": "Für die Flächen privater Gebäude beginnen die Kaufverhandlungen automatisch. Das Krankenhaus als öffentliche Einrichtung der Stadt wird jedoch nicht automatisch beseitigt und verhindert den Baubeginn des Gleises. Klicken Sie auf das Krankenhaus und dann oben auf die Schaltfläche „Abreißen“. Sobald „Abriss geplant“ angezeigt wird, klicken Sie auf „Weiter“."
-      },
-      "step5": {
-        "title": "Auf die Fertigstellung des Abschnitts mit Grunderwerb warten",
-        "description": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "open": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "variant": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "start": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "end": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "confirm": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "town": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "new": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird.",
-        "east": "Lassen Sie die Zeit voranschreiten und warten Sie, bis der Erwerb der privaten Flächen, der Abriss des Krankenhauses und der Gleisbau abgeschlossen sind. Das dauert einige Monate. In diesem Abschnitt wird die Bauzeit nicht übersprungen; Sie sehen, wie das Gleis im regulären Bauablauf fertiggestellt wird."
-      },
-      "step6": {
-        "title": "Gleise direkt über der Hauptverkehrsstraße verlegen",
-        "description": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "open": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "variant": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "start": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "end": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "confirm": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "town": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "new": "Verlegen Sie mit „Zweigleisige Strecke“ ein Gleis vom West- bis zum Ostende der Hauptverkehrsstraße in 6 m Höhe. Wenn Sie es über die Straßenmitte führen, berührt es die privaten Grundstücke am Straßenrand nicht, und Grunderwerb wird vermieden. Weicht es von der Straße ab und führt über Gebäude, werden Grunderwerb oder der Abriss öffentlicher Einrichtungen nötig.",
-        "east": "Verlegen Sie zum Schluss vom Ostende der Hauptverkehrsstraße bis zum Westende des östlichen Bahnsteigs eine „Zweigleisige Strecke“ in 6 m Höhe. Sobald beide Bahnsteige verbunden sind, wird die Bauzeit mit „Weiter“ übersprungen."
-      },
-      "step7": {
-        "title": "Den Betriebshof bauen",
-        "description": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "open": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "variant": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "start": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "end": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "confirm": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "town": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "new": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt.",
-        "east": "Wählen Sie im Baupanel „Bahnbetriebswerk“ und bauen Sie es auf dem Grundstück mit der roten Markierung im Norden des Ortes. Auch hier platzieren Sie es selbst. Mit „Weiter“ wird die Bauzeit des Betriebshofs übersprungen und er wird fertiggestellt."
-      },
-      "step8": {
-        "title": "Kurven und Steigungen anpassen und an die Hauptstrecke anschließen",
-        "description": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "open": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "variant": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "start": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "end": "Führen Sie das „Eisenbahngleis“ vom ebenerdigen Anschluss auf der Ostseite des Betriebshofs in einem weiten Bogen nach Osten und über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie durch Ziehen von Eckpunkten und Kontrollpunkten anpassen.",
-        "confirm": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "town": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "new": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen.",
-        "east": "Verlegen Sie mit „Eisenbahngleis“ ein Gleis vom ebenerdigen Anschluss an der Ostseite des Betriebshofs in einem weiten Bogen nach Osten, über die Markierung im Nordosten bis zum Anschlusspunkt an der Hauptstrecke in 6 m Höhe. Orientieren Sie sich an den roten Zwischenpunkten, damit Sie die Grenzwerte für Krümmung und Steigung einhalten. Nachdem Sie die Form per Rechtsklick festgelegt haben, können Sie sie anpassen, indem Sie Eckpunkte und Kontrollpunkte ziehen."
-      },
-      "step9": {
-        "title": "Den Betriebshof vom bestehenden Kraftwerk aus mit Strom versorgen",
-        "description": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "open": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "variant": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "start": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "end": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "confirm": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "town": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "new": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie.",
-        "east": "Damit Züge fahren können, muss eine Stromleitung vom Kraftwerk angeschlossen werden. Verbinden Sie mit „Hochspannungsleitung“ den Anschluss des Kraftwerks mit dem gemeinsamen Anschluss an der Ostseite des Betriebshofs und bestätigen Sie."
-      },
-      "step10": {
-        "title": "Die Bahnlinie eröffnen",
-        "description": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "open": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "variant": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "start": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "end": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "confirm": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "town": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "new": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten.",
-        "east": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Regionalbahnlinie“. Setzen Sie Haltestellen auf die aufgeständerten Bahnsteige im Westen und im Osten und klicken Sie dann auf die erste Haltestelle, um den Rundkurs zu schließen. Bestätigen Sie mit Fahrpreis 0 und einem Ziel-Taktabstand von 5 Minuten."
-      },
-      "step11": {
-        "title": "Fahrzeugbeschaffung und Betrieb überprüfen",
-        "description": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "open": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "variant": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "start": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "end": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "confirm": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "town": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "new": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren.",
-        "east": "Lassen Sie die Zeit voranschreiten und prüfen Sie in der Verwaltung des öffentlichen Verkehrs die Beförderungskapazität und den Taktabstand der Linie. Es dauert einige Monate, bis der Betriebshof Fahrzeuge beschafft hat. Sobald Beförderungskapazität vorhanden ist, ist die Eröffnung abgeschlossen. Da die Einwohner bei der Routenwahl auch Fußwege berücksichtigen, kann es bei kurzen Abständen zwischen den Bahnhöfen sein, dass noch keine Fahrgäste mitfahren."
-      },
-      "step12": {
-        "title": "Rückblick auf den Bahnbau",
-        "description": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "open": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "variant": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "start": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "end": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "confirm": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "town": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "new": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken.",
-        "east": "Die Kamera ist jetzt auf den westlichen Bahnhof gerichtet. Sehen Sie sich den Zug an, der am Bahnsteig hält. Sie haben Bahnsteige, Bahnhofsgebäude, die Hauptstrecke, den Betriebshof mit Zufahrtsgleis, die Stromversorgung und die Linieneinstellungen eingerichtet. Dabei haben Sie privaten Grund erworben, eine öffentliche Einrichtung abgerissen und auf dem Abschnitt direkt über der Straße einen Grunderwerb vermieden. Die Linienführung anhand von Kurvenradius und Steigung anzupassen, hilft Ihnen auch beim Bau weiterer Strecken."
-      }
-    },
     "complete": {
       "title": "Tutorial abgeschlossen",
       "description": "Herzlichen Glückwunsch! Damit haben Sie das Tutorial abgeschlossen. Wenn Sie auf „Beenden“ klicken, wird die Anleitung geschlossen und Sie können mit dieser Stadt frei weiterspielen.",
@@ -400,200 +229,10 @@
       "preparing": "Der Ausgangszustand des Tutorials wird vorbereitet.",
       "finishFailed": "Das Tutorial konnte nicht beendet werden. Bitte versuchen Sie es erneut."
     },
-    "trade": {
-      "title": "Internationalen Handel aufbauen",
-      "description": "Eine örtliche Fabrik sucht Absatzwege ins Ausland. Verschiffen Sie die Lebensmittel der Fabrik über den Hafen. Was der Stadt fehlt, soll per Güterzug aus dem Nachbarland kommen.",
-      "step1": {
-        "description": "Um die auf dieser Insel produzierten Lebensmittel zu exportieren, wird ein Exportterminal benötigt. Bauen Sie auf dem Grundstück mit der roten Markierung an der Küste ein „Containerterminal“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
-        "title": "Einen Containerhafen bauen"
-      },
-      "step2": {
-        "description": "Es dauert einige Monate, bis Produktion und Transport der Fabrik anlaufen. Lassen Sie daher die Zeit voranschreiten und sehen Sie sich die Exportergebnisse des Hafens an. Schließen Sie die Details des Containerterminals einmal und öffnen Sie sie erneut. Im Reiter „Güterumschlag“ sehen Sie dann die Import- und Exportergebnisse.",
-        "title": "Lebensmittelexporte überprüfen"
-      },
-      "step3": {
-        "description": "Damit haben Sie einen Ort für den Import und Export per Schiff geschaffen. Als Nächstes bauen Sie einen Ort für den Import und Export von Gütern per Bahn. Bauen Sie auf dem Grundstück mit der roten Markierung an der Straße das Gebäude „Internationaler Güterbahnhof“. An der Ostgrenze gibt es ein Gleis ins Nachbarland und einen Grenzgüterbahnhof.",
-        "title": "Einen internationalen Güterbahnhof bauen"
-      },
-      "step4": {
-        "open": "Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und wählen Sie unter „Eisenbahn“ die „Container-Frachtplattform“.",
-        "place": "Legen Sie nördlich des internationalen Güterbahnhofs parallel dazu eine Plattform an. Setzen Sie mit einem Linksklick in den blauen Kreis (Westen) den Anfangspunkt und mit einem Linksklick in den roten Kreis (Osten) den Endpunkt und legen Sie dann mit einem Rechtsklick in die 3D-Ansicht die Form fest. Stellen Sie „Bahnsteigseite“ auf „Innen“ und vergewissern Sie sich vor dem Bestätigen, dass der Bahnsteig auf der Seite des Bahnhofsgebäudes (Südseite) liegt. Wenn Sie fertig sind, klicken Sie auf „Weiter“.",
-        "title": "Eine Plattform neben dem Bahnhof bauen"
-      },
-      "step5": {
-        "description": "Kehren Sie mit „Zurück“ zur Liste zurück, wählen Sie „Eisenbahngleis“ und verlegen Sie ein Gleis vom Ostende der Plattform bis zum Westende des Gleises, das vom Grenzgüterbahnhof außerhalb der Stadt herüberführt.",
-        "title": "Gleise bis zur Grenze verlegen"
-      },
-      "step6": {
-        "title": "Einen Betriebshof bauen",
-        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung an den Gleisen ein „Bahnbetriebswerk“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen und der Betriebshof fertiggestellt, sobald Sie auf „Weiter“ klicken."
-      },
-      "step7": {
-        "title": "Den Betriebshof an die Hauptstrecke anschließen",
-        "description": "Verlegen Sie vom Anschluss am Ostende des Betriebshofs ein Zufahrtsgleis zur Hauptstrecke. Führen Sie es nicht im rechten Winkel, sondern in Richtung Osten in einem flachen Winkel in die Hauptstrecke ein. Wenn Sie fertig sind, klicken Sie auf „Weiter“."
-      },
-      "step8": {
-        "description": "Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“ und verbinden Sie unter „Strom“ mit „Hochspannungsleitung“ den Anschluss des Solarkraftwerks östlich der Stadt mit dem Anschluss des Betriebshofs.",
-        "title": "Den Betriebshof mit Strom versorgen"
-      },
-      "step9": {
-        "description": "Klicken Sie unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie als Art „Internationale Güterlinie“. Setzen Sie Haltestellen auf die Plattformen des internationalen Güterbahnhofs und des Grenzgüterbahnhofs, klicken Sie auf die erste Haltestelle, um den Rundkurs zu schließen, und eröffnen Sie die Linie. Da Züge auf der eingleisigen Strecke nicht kreuzen können, stellen Sie den Ziel-Taktabstand auf 45 Minuten ein, damit ein Zug hin- und zurückfahren kann.",
-        "title": "Die internationale Güterlinie eröffnen"
-      },
-      "step10": {
-        "description": "Lassen Sie die Zeit voranschreiten und vergewissern Sie sich, dass auf der internationalen Güterlinie Güterzüge zu fahren beginnen. Es dauert einige Monate, bis der Betriebshof Personal eingestellt, Material eingekauft und die Fahrzeuge bereitgestellt hat.",
-        "title": "Güterzüge fahren lassen"
-      }
-    },
-    "mining": {
-      "title": "Rohstoffe abbauen",
-      "description": "Auf der Insel schlummern wertvolle Rohstoffe, doch es gibt keine Möglichkeit, sie abzutransportieren. Eröffnen Sie ein Bergwerk und bringen Sie das Erz per Güterzug zum Hafen, damit die Insel es verschiffen kann.",
-      "step1": {
-        "description": "Schalten Sie die Anzeige der natürlichen Ressourcen ein und öffnen Sie das Detailfenster der Erzader im Südosten.",
-        "title": "Die Erzader untersuchen"
-      },
-      "step2": {
-        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung über der Erzader im Südosten eine „Metallmine“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
-        "title": "Ein Bergwerk bauen"
-      },
-      "step3": {
-        "description": "Bauen Sie auf dem großen bestehenden Grundstück südöstlich des Bergwerks eine „Erzverladestation“. In der Erzverladestation wird das im Bergwerk abgebaute Erz auf Züge verladen.",
-        "title": "Eine Verladestation neben dem Bergwerk bauen"
-      },
-      "step4": {
-        "description": "Bauen Sie auf dem großen bestehenden Grundstück südlich des Hafens eine „Erzentladestation“. In der Erzentladestation wird das per Zug angelieferte Erz entladen und weitertransportiert.",
-        "title": "Eine Entladestation in Hafennähe bauen"
-      },
-      "step5": {
-        "description": "Bauen Sie auf dem Grundstück mit der roten Markierung an der Küste einen „Massenguthafen“.",
-        "title": "Einen Massenguthafen bauen"
-      },
-      "step6": {
-        "open": "Wählen Sie unter „Eisenbahn“ die „Erzfrachtplattform“ und verbinden Sie jeweils die zwei Markierungen südwestlich der Verladestation und südlich der Entladestation. Richten Sie die Bahnsteige jeweils zu ihrer Einrichtung hin aus.",
-        "loading": "Wählen Sie unter „Eisenbahn“ die „Erzfrachtplattform“ und verbinden Sie jeweils die zwei Markierungen südwestlich der Verladestation und südlich der Entladestation. Richten Sie die Bahnsteige jeweils zu ihrer Einrichtung hin aus.",
-        "unloading": "Wählen Sie unter „Eisenbahn“ die „Erzfrachtplattform“ und verbinden Sie jeweils die zwei Markierungen südwestlich der Verladestation und südlich der Entladestation. Richten Sie die Bahnsteige jeweils zu ihrer Einrichtung hin aus.",
-        "title": "Eine Plattform neben dem Bahnhof bauen"
-      },
-      "step7": {
-        "town": "Verlegen Sie ein Gütergleis vom Ostende des hafenseitigen Bahnsteigs an der Südseite des Zwischenpunkts an der Straße vorbei bis zum Nordwestende des bergseitigen Bahnsteigs. Die Gleise sind noch nicht verbunden, verlegen Sie sie also selbst. Richten Sie die Fahrtrichtung mit Kurven aus, stellen Sie auf dem Abschnitt bergauf die Geländeanpassung auf „Nicht anpassen“ und passen Sie die Form an, bis keine roten Verstöße bei Steigung und Krümmung mehr angezeigt werden. Fügen Sie Zwischenpunkte hinzu, sodass jeder Abschnitt höchstens 500 m lang ist.",
-        "climb": "Verlegen Sie ein Gütergleis vom Ostende des hafenseitigen Bahnsteigs an der Südseite des Zwischenpunkts an der Straße vorbei bis zum Nordwestende des bergseitigen Bahnsteigs. Die Gleise sind noch nicht verbunden, verlegen Sie sie also selbst. Richten Sie die Fahrtrichtung mit Kurven aus, stellen Sie auf dem Abschnitt bergauf die Geländeanpassung auf „Nicht anpassen“ und passen Sie die Form an, bis keine roten Verstöße bei Steigung und Krümmung mehr angezeigt werden. Fügen Sie Zwischenpunkte hinzu, sodass jeder Abschnitt höchstens 500 m lang ist.",
-        "title": "Die beiden Bahnhöfe mit Gleisen verbinden"
-      },
-      "step8": {
-        "title": "Einen Betriebshof bauen",
-        "description": "Bauen Sie auf dem bestehenden Grundstück südwestlich des Hafens ein „Bahnbetriebswerk“. Richten Sie es so aus, dass vom Anschluss am Ostende ein Gleis zum hafenseitigen Bahnsteig geführt werden kann."
-      },
-      "step9": {
-        "title": "Den Betriebshof an die Hauptstrecke anschließen",
-        "description": "Verlegen Sie vom ebenerdigen Anschluss am Ostende des Betriebshofs ein Zufahrtsgleis zum Westende des hafenseitigen Bahnsteigs. Führen Sie es in einem flachen Winkel sanft ein."
-      },
-      "step10": {
-        "description": "Verlegen Sie eine Stromleitung vom Anschluss des bestehenden Solarkraftwerks zum gemeinsamen Anschluss am Ostende des Betriebshofs.",
-        "title": "Den Betriebshof mit Strom versorgen"
-      },
-      "step11": {
-        "description": "Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Erzfrachtlinie“, setzen Sie Haltestellen auf die Erzbahnsteige am Berg und am Hafen und klicken Sie auf die erste Haltestelle, um den Rundkurs zu schließen. Da Züge auf der eingleisigen Strecke nicht kreuzen können, stellen Sie den Ziel-Taktabstand auf 45 Minuten ein, damit ein Zug hin- und zurückfahren kann, und bestätigen Sie.",
-        "title": "Die Erzfrachtlinie eröffnen"
-      },
-      "step12": {
-        "description": "Lassen Sie die Zeit voranschreiten, damit Abbau, Verladung, Bahntransport, Entladung und Export in Gang kommen. Die Beschaffung der Fahrzeuge und das Anlaufen des Transports dauern einige Monate.",
-        "title": "Die Zeit voranschreiten lassen"
-      },
-      "step13": {
-        "description": "Lassen Sie die Zeit voranschreiten und prüfen Sie in den Details des Massenguthafens an der Küste die Annahme und den Export von Erz. Fahrzeugbeschaffung, Abbau und Transport dauern einige Monate.",
-        "title": "Erzexporte überprüfen"
-      }
-    },
-    "tourism": {
-      "title": "Den Tourismus fördern",
-      "description": "Für Besucher der Ruinen auf der Insel gibt es weder einen Hafen noch Unterkünfte und auch keine Buslinie für Reisende. Bauen Sie ein Hotel bei den Ruinen und richten Sie eine Buslinie vom Kreuzfahrtterminal dorthin ein. Sobald die Gäste eintreffen, schauen Sie sich die Fahrgastzahlen und den Umsatz des Restaurants bei den Ruinen an.",
-      "step1": {
-        "description": "Bauen Sie auf dem rot markierten Grundstück westlich der antiken Ruinen ein „Ferienhotel“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
-        "title": "Ein Hotel bei den Ruinen bauen"
-      },
-      "step2": {
-        "description": "Um Touristen empfangen zu können, wird ein Hafen benötigt. Bauen Sie auf dem markierten Hafengrundstück ein „Kreuzfahrtterminal“.",
-        "title": "Ein Kreuzfahrtterminal bauen"
-      },
-      "step3": {
-        "description": "Touristen haben kein eigenes Auto, daher muss der öffentliche Verkehr ausgebaut werden. Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die „Buslinie“. Setzen Sie Haltestellen auf die Straßen an den roten Markierungen in der Reihenfolge Hafen → Wohngebiet → Ruinen → Wohngebiet und klicken Sie zum Schluss auf die Haltestelle am Hafen, um den Rundkurs zu schließen. Stellen Sie den Fahrpreis auf 0 und den Ziel-Taktabstand auf 1 Minute und bestätigen Sie.",
-        "title": "Eine Buslinie zwischen Hafen und Ruinen einrichten"
-      },
-      "step4": {
-        "description": "Lassen Sie die Zeit voranschreiten, um Touristen zu empfangen. Bis die Einrichtungen den Betrieb aufnehmen und die Busse beschafft sind, vergehen einige Monate.",
-        "title": "Die Zeit voranschreiten lassen"
-      },
-      "step5": {
-        "description": "Prüfen Sie den Umsatz des Restaurants bei den Ruinen und die Fahrgäste der erstellten Buslinie. Der Schritt ist geschafft, wenn Touristen angekommen sind, der Umsatz des Restaurants gegenüber dem Start gestiegen ist und der Bus genutzt wird. Lassen Sie bei Bedarf noch mehr Zeit voranschreiten.",
-        "title": "Umsatz und Busfahrgäste überprüfen"
-      }
-    },
     "intro": {
-      "controls": "Sie haben soeben Ihr Amt als Bürgermeister angetreten. Wir bitten Sie, eine Stadt zu schaffen, in der die Einwohner sicher und sorgenfrei leben können. In dieser Stadt gibt es noch keine Wohnungen für neue Einwohner und auch weder Strom noch Wasser, die für das tägliche Leben unverzichtbar sind. Verlängern Sie die Straße, legen Sie ein Wohngebiet an und versorgen Sie die neuen Häuser mit Strom und Wasser.",
-      "scenario4": "Das Wohngebiet soll per Bahn mit den Arbeitsstätten verbunden werden, doch auf dem vorgesehenen Gelände stehen private Gebäude und ein öffentliches Krankenhaus. Kaufen Sie die Grundstücke und reißen Sie das Krankenhaus ab, um Platz für die Gleise zu schaffen. Führen Sie die Bahn auf einem Viadukt über die Straße und achten Sie auf Kurven und Steigungen. Sobald Bahnhöfe und Betriebshof stehen, schließen Sie die Strecke ans Stromnetz an und nehmen den Betrieb auf.",
-      "trade": "Eine örtliche Lebensmittelfabrik möchte ihre Produkte auch ins Ausland liefern und hat Sie um Unterstützung gebeten. Außerdem soll eine Route entstehen, über die die Stadt benötigte Waren aus dem Ausland beziehen kann. Verschiffen Sie die Lebensmittel der Fabrik über den Hafen. Was der Stadt fehlt, soll per Güterzug aus dem Nachbarland kommen.",
-      "mining": "Auf dieser Insel schlummern wertvolle Rohstoffe. Doch es gibt keine Möglichkeit, sie vom Berg zum Hafen zu bringen, und so bleiben die kostbaren Rohstoffe für die Wirtschaft der Insel ungenutzt. Eröffnen Sie ein Bergwerk und bringen Sie das Erz per Güterzug zum Hafen, damit die Insel es verschiffen kann.",
-      "tourism": "Die Inselbewohner wünschen sich, dass mehr Menschen die antiken Ruinen im Landesinneren besuchen. Doch es gibt weder einen Hafen noch Unterkünfte für Reisende und auch noch keine Buslinie vom Hafen in die Stadt. Bauen Sie ein Hotel bei den Ruinen und richten Sie eine Buslinie vom Kreuzfahrtterminal dorthin ein. Sobald die Gäste eintreffen, schauen Sie sich die Fahrgastzahlen und den Umsatz des Restaurants bei den Ruinen an.",
+      "controls": "Sie haben gerade das Bürgermeisteramt übernommen: Bauen Sie eine Stadt, in der man unbesorgt leben kann. Die Häuser dieses Orts haben noch weder Strom noch Wasser. Sehen Sie sich um, versorgen Sie dann die Häuser mit Strom und Wasser, nehmen Sie den nahen Vorort auf und schicken Sie eine U-Bahn ins Ausland.",
       "heading": "Eine Bitte an den Bürgermeister",
-      "windowTitle": "Tutorial",
-      "marine": "Diese Stadt an der Bucht hat noch keinen Hafen und keine Ölanlagen. Gewinnen Sie Land für einen Tankeranleger und leiten Sie das Rohöl aus dem Ölfeld unter dem Meer per Pipeline dorthin, um es zu exportieren. Überspannen Sie die Einfahrt zur Bucht mit einer Hängebrücke und verbinden Sie die Stadt per Fähre mit der vorgelagerten Insel."
-    },
-    "marine": {
-      "title": "Das Meer erschließen",
-      "description": "Diese Stadt an der Bucht hat noch keinen Hafen und keine Ölanlagen. Gewinnen Sie Land für einen Tankeranleger und leiten Sie das Rohöl aus dem Ölfeld unter dem Meer per Pipeline dorthin, um es zu exportieren. Überspannen Sie die Einfahrt zur Bucht mit einer Hängebrücke und verbinden Sie die Stadt per Fähre mit der vorgelagerten Insel.",
-      "step1": {
-        "title": "Landgewinnung planen",
-        "description": "Für einen Hafen brauchen Sie eine Kaimauer, an der große Schiffe anlegen können, und Land für die Einrichtungen. Gewinnen Sie im hinteren Teil der Bucht Land aus dem Meer, um Platz für einen Hafen zu schaffen. Klicken Sie auf das Symbol für Erdarbeiten, klicken Sie die vier roten Markierungen nacheinander mit der linken Maustaste an, um den Bereich zu zeichnen, und schließen Sie ihn mit einem Rechtsklick. Vergewissern Sie sich, dass als Art der Kostenschätzung „Landgewinnung“ angegeben ist, und bestätigen Sie die Arbeiten."
-      },
-      "step2": {
-        "title": "Das Neuland fertigstellen",
-        "description": "Lassen Sie mit „Start“ mindestens einen Monat vergehen und klicken Sie dann auf „Weiter“. Da es in dieser Lektion keine Bauunternehmen gibt, wird die Bauzeit der Landgewinnung mit „Weiter“ übersprungen. Nach der Fertigstellung wird aus dem Meer Land, und der Rand zum Meer hin wird zu einer Kaimauer, an der Schiffe anlegen können."
-      },
-      "step3": {
-        "title": "Eine Straße zum Neuland bauen",
-        "description": "Auch wenn Sie auf dem Neuland einen Hafen oder ein Ölterminal bauen: Ohne Straßenanbindung können keine Menschen zur Arbeit kommen und keine Güter transportiert werden. Bauen Sie eine Straße vom Ende der Straße in der Stadt bis zum Neuland. In dieser Lektion ist die Straße sofort fertig, sobald Sie sie bestätigen. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen."
-      },
-      "step4": {
-        "title": "Einen Tankerpier bauen",
-        "description": "Tanker, die Rohöl transportieren, sind große Schiffe. Deshalb kann ein Hafen nur dort gebaut werden, wo das Wasser vor der Kaimauer tief genug ist. Vor der Kaimauer des Neulands ist das Meer tief, daher eignet sie sich gut für einen Hafen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ den „Tankerpier“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
-      },
-      "step5": {
-        "title": "Eine Hängebrücke über die Buchteinfahrt bauen",
-        "description": "An beiden Ufern der Buchteinfahrt endet die Autobahn. Die Einfahrt ist ganze 1,6 km breit und damit zu breit für eine gewöhnliche Brücke auf vielen Pfeilern. Verbinden Sie die Ufer deshalb mit einer Hängebrücke, die große Entfernungen in einem Stück überspannt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Autobahnen“ die „4-spurige Hängebrücke“ und ziehen Sie sie vom nördlichen Ende (blauer Kreis) bis zum südlichen Ende (roter Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
-      },
-      "step6": {
-        "title": "Das Ölfeld unter dem Meer finden",
-        "description": "Als Nächstes nutzen Sie die Ressourcen des Meeres. Prüfen Sie vor dem Bau eines Ölterminals, ob es in der Nähe ein Ölfeld unter dem Meeresboden gibt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und stellen Sie auf „Sichtbar“ um. Nun sehen Sie, dass sich unter dem Meeresboden der Bucht ein Ölfeld erstreckt. Klicken Sie auf das Ölfeld bei der roten Markierung, um die Details zu öffnen."
-      },
-      "step7": {
-        "title": "Ein Ölterminal bauen",
-        "description": "Das aus dem Ölfeld unter dem Meer geförderte Rohöl wird per Pipeline zum Ölterminal an Land geleitet und von dort auf den Markt gebracht. Das Ölterminal wird an einer Kaimauer gebaut, an der die Pipeline ankommen kann. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Häfen“ das „Ölleitungsterminal“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf der Kaimauer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
-      },
-      "step8": {
-        "title": "Eine Ölplattform bauen",
-        "description": "Eine Ölplattform, die Rohöl fördert, muss im Meer direkt über dem Ölfeld stehen. Klicken Sie auf das Gebäudesymbol, wählen Sie in der Kategorie „Landwirtschaft & Rohstoffe“ die „Offshore-Ölplattform“, legen Sie den Standort mit einem Linksklick in den roten Kreis auf dem Meer fest und klicken Sie im Baupanel auf „Bestätigen“. In dieser Lektion wird die Bauzeit übersprungen."
-      },
-      "step9": {
-        "title": "Mit einer Pipeline verbinden",
-        "description": "Leiten Sie das von der Plattform geförderte Rohöl über eine Unterwasserpipeline zum Ölterminal. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Öl“ die „Unterwasser-Ölpipeline“ und ziehen Sie eine Leitung vom Anschluss der Plattform zum Anschluss des Ölterminals. Wenn Sie nach dem Bestätigen auf „Weiter“ klicken, wird die Pipeline sofort fertiggestellt."
-      },
-      "step10": {
-        "title": "Rohöl exportieren",
-        "description": "Das Ölterminal verkauft das ankommende Rohöl auf dem Markt, und der Tankerpier kauft es auf und exportiert es per Schiff ins Ausland. Bis sich Arbeitskräfte einfinden und das Rohöl verkauft wird, vergehen einige Monate. Lassen Sie mit „Start“ einige Monate vergehen und klicken Sie dann auf „Weiter“. Falls noch nichts exportiert wurde, lassen Sie etwas mehr Zeit vergehen und klicken Sie erneut."
-      },
-      "step11": {
-        "title": "Einen Fähranleger bauen",
-        "description": "Von der vorgelagerten Insel gibt es keine Möglichkeit, in die Stadt überzusetzen. Richten Sie eine Fähre ein, damit die Einwohner der Insel in die Stadt pendeln können. Bauen Sie zunächst einen Fähranleger am Ufer der Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Schifffahrtsrouten“ den „Fähranleger“ und ziehen Sie ihn vom Ufer (blauer Kreis) aufs Meer hinaus (roter Kreis). Legen Sie die Form mit einem Rechtsklick fest, klicken Sie im Baupanel auf „Bestätigen“ und anschließend auf „Weiter“."
-      },
-      "step12": {
-        "title": "Eine Fährroute ziehen",
-        "description": "Ziehen Sie als Nächstes die Schifffahrtsroute vom Anleger der Insel zum Anleger der Stadt. Da Schifffahrtsrouten nicht über Land führen können, setzen Sie unterwegs per Linksklick Punkte, sodass die Route nördlich um die Insel herum und unter der Hängebrücke an der Buchteinfahrt hindurch in die Bucht führt. Wählen Sie unter „Schifffahrtsrouten“ die „Fährroute“, verbinden Sie die Spitze des Inselanlegers mit der Spitze des Stadtanlegers, bestätigen Sie und klicken Sie dann auf „Weiter“."
-      },
-      "step13": {
-        "title": "Eine Fährlinie eröffnen",
-        "description": "Zum Schluss richten Sie die Fährlinie ein, die auf dieser Route verkehrt. Wählen Sie unter „Öffentlicher Verkehr“ → „Neue Linie“ die Fährlinie, setzen Sie Haltestellen an den Anlegern der Insel und der Stadt, klicken Sie auf die erste Haltestelle, um den Rundkurs zu schließen, und bestätigen Sie. Sobald die Linie besteht, ist dieses Tutorial abgeschlossen. Damit tatsächlich Schiffe fahren, wird außerdem ein Wartungsdock benötigt, das die Schiffe vermietet."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

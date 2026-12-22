@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controlos básicos",
-      "description": "Aprenda os seus objetivos como presidente da câmara e como planear antes de avançar o tempo. Depois de experimentar a câmara, dará uma volta pela vila para conhecer o estado dos edifícios e o significado dos ícones. A seguir, prolongará uma estrada para criar um novo bairro residencial, garantirá habitação, eletricidade e água e anexará uma área residencial suburbana.",
+      "description": "Aprenda o que procurar na presidência da câmara e como planear antes de avançar o tempo. Passeie pela cidade para ver como funcionam edifícios, ícones, ferrovias, portos e aeroporto; depois ligue uma estrada a um subúrbio, leve eletricidade e água a uma casa e ponha um metro a circular.",
       "step1": {
         "title": "Comece a construir a cidade como presidente da câmara",
         "role": "Em City Genesis, faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos, decide como se usa o solo e define os impostos e o orçamento dos serviços públicos. A sua missão é criar as condições para a vida dos moradores e a atividade das empresas. Clique em «Seguinte» para continuar.",
@@ -25,6 +25,56 @@
         "homes": "A casa pequena à esquerda é uma moradia e o edifício grande à direita é um prédio de habitação. Onde há lotes, os moradores e as empresas constroem por iniciativa própria casas, lojas e escritórios."
       },
       "step5": {
+        "title": "Edifícios degradados",
+        "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
+        "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
+        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
+      },
+      "step6": {
+        "title": "Incidentes e acidentes",
+        "fire": "Chamas e fumo indicam que há um incêndio num edifício. Um quartel de bombeiros nas proximidades limita os estragos.",
+        "crime": "Ocorreu um crime no edifício com este ícone. Os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Construa esquadras de polícia para manter a segurança pública.",
+        "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada e aparece este ícone, as condições sanitárias são más e a saúde dos moradores ressente-se. Construa mais incineradoras e ETAR.",
+        "accident": "Um carro destruído na estrada indica que houve um acidente de viação. Os acidentes são mais frequentes nas estradas com muito trânsito e nas que têm um limite de velocidade demasiado alto."
+      },
+      "step7": {
+        "title": "Edifícios e estradas em obras",
+        "planned": "Um edifício translúcido é um plano ainda por construir. Um plano com um ícone, como o da direita, está em espera: a obra só começa quando definir a data de início.",
+        "constructing": "Quando a obra começa, o terreno é nivelado dentro de uma vedação, como à esquerda, e depois o edifício vai-se erguendo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de fundos.",
+        "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição.",
+        "road": "As estradas também aparecem em obras até estarem concluídas. Este ícone indica que a obra da estrada está atrasada por falta de fundos."
+      },
+      "step8": {
+        "title": "Problemas de localização",
+        "nonconforming": "Este ícone assinala um edifício que não cumpre os regulamentos de construção do seu lote. Não é reparado, por isso será demolido quando se degradar.",
+        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele.",
+        "resource": "Este ícone assinala um recurso natural prestes a esgotar-se. Quando se esgotar, as instalações que o extraem ou que dele captam água deixam de poder funcionar."
+      },
+      "step9": {
+        "title": "Alertas das instalações",
+        "capacity": "Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
+        "disconnected": "Este ícone assinala uma instalação sem uma linha elétrica ou uma conduta adutora ligada. Esta subestação também não consegue distribuir eletricidade enquanto não lhe ligar uma linha elétrica.",
+        "stopped": "Este ícone indica que uma instalação de eletricidade, água ou outro serviço está parada ou desabou. Enquanto esta estação elevatória estiver parada, a água não chega aos edifícios em redor.",
+        "understaffed": "Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
+      },
+      "step10": {
+        "title": "O lado leste",
+        "signs": "As placas azuis e verdes da avenida são sinais de trânsito que pode colocar onde quiser. Mostram automaticamente o próximo cruzamento e os nomes dos distritos mais à frente.",
+        "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
+        "monorail": "O comboio que passa por cima da estrada é um monocarril. A via pode ser construída mesmo por cima da estrada, por isso atravessa a avenida e a linha de mercadorias até ao aeroporto.",
+        "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e ligue-as: transporta pessoas mesmo em encostas íngremes.",
+        "stations": "Há duas estações nesta via férrea. Uma plataforma, só por si, já serve de estação, como a da esquerda, mas com um edifício da estação, como o da direita, pode reunir várias plataformas numa única estação.",
+        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito.",
+        "border": "O retângulo onde o terreno aparece em pormenor é a área onde pode construir a cidade. A estrada e a via férrea continuam para lá desse limite, fora da cidade, onde se veem um posto fronteiriço e outra estação."
+      },
+      "step11": {
+        "title": "Comboios de mercadorias e aeroporto",
+        "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
+        "overpass": "A passagem de nível à esquerda atravessa a via à mesma altura; a estrada elevada à direita passa por cima.",
+        "airport": "Um aeroporto funciona quando constrói um terminal num lote encostado à pista. A pista desta cidade é curta; normalmente é precisa uma muito mais longa.",
+        "lrt": "No meio da estrada circula o LRT. Com uma estrada com carris, partilha a via com os automóveis."
+      },
+      "step12": {
         "title": "A costa e uma atração turística",
         "port": "Alguns edifícios só podem ser construídos junto à água. Este terminal de contentores é um deles: ocupa um lote virado para o mar e troca mercadorias por navio com o exterior da cidade.",
         "island": "Aterrando o mar, pode criar até uma ilha artificial como esta. Depois de a ligar com uma ponte, pode construir nela tal como em terra firme.",
@@ -32,159 +82,86 @@
         "offshore": "Algumas instalações ficam no mar. Este parque eólico marítimo produz eletricidade sem ocupar terreno e envia-a para a costa através de linhas elétricas.",
         "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Não pode construí-las, por isso, quando encontrar uma, disponibilize hotéis e transportes para dar vida à cidade."
       },
-      "step6": {
-        "title": "Edifícios degradados",
-        "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
-        "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
-        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
-      },
-      "step7": {
-        "title": "Incidentes e acidentes",
-        "fire": "Chamas e fumo indicam que há um incêndio num edifício. Um quartel de bombeiros nas proximidades limita os estragos.",
-        "crime": "Ocorreu um crime no edifício com este ícone. Os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Construa esquadras de polícia para manter a segurança pública.",
-        "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada e aparece este ícone, as condições sanitárias são más e a saúde dos moradores ressente-se. Construa mais incineradoras e ETAR.",
-        "accident": "Um carro destruído na estrada indica que houve um acidente de viação. Os acidentes são mais frequentes nas estradas com muito trânsito e nas que têm um limite de velocidade demasiado alto."
-      },
-      "step8": {
-        "title": "Edifícios e estradas em obras",
-        "planned": "Um edifício translúcido é um plano ainda por construir. Um plano com um ícone, como o da direita, está em espera: a obra só começa quando definir a data de início.",
-        "constructing": "Quando a obra começa, o terreno é nivelado dentro de uma vedação, como à esquerda, e depois o edifício vai-se erguendo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de fundos.",
-        "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição.",
-        "road": "As estradas também aparecem em obras até estarem concluídas. Este ícone indica que a obra da estrada está atrasada por falta de fundos."
-      },
-      "step9": {
-        "title": "Problemas de localização",
-        "nonconforming": "Este ícone assinala um edifício que não cumpre os regulamentos de construção do seu lote. Não é reparado, por isso será demolido quando se degradar.",
-        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele.",
-        "resource": "Este ícone assinala um recurso natural prestes a esgotar-se. Quando se esgotar, as instalações que o extraem ou que dele captam água deixam de poder funcionar."
-      },
-      "step10": {
-        "title": "Alertas das instalações",
-        "capacity": "Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
-        "disconnected": "Este ícone assinala uma instalação sem uma linha elétrica ou uma conduta adutora ligada. Esta subestação também não consegue distribuir eletricidade enquanto não lhe ligar uma linha elétrica.",
-        "stopped": "Este ícone indica que uma instalação de eletricidade, água ou outro serviço está parada ou desabou. Enquanto esta estação elevatória estiver parada, a água não chega aos edifícios em redor.",
-        "understaffed": "Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
-      },
-      "step11": {
-        "title": "Os arredores da vila",
-        "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
-        "stations": "Há duas estações nesta via férrea. Uma plataforma, só por si, já serve de estação, como a da esquerda, mas com um edifício da estação, como o da direita, pode reunir várias plataformas numa única estação.",
-        "border": "O retângulo onde o terreno aparece em pormenor é a área onde pode construir a cidade. A estrada e a via férrea continuam para lá desse limite, fora da cidade, onde se veem um posto fronteiriço e outra estação.",
-        "farewell": "A visita à vila termina aqui. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista. Ao clicar em «$t(tutorial.nextButton)», os edifícios de demonstração são retirados e começa a construir a sua cidade."
-      },
-      "step12": {
-        "title": "Deixe a cidade crescer sozinha",
-        "run": "Primeiro, vamos avançar no tempo. Clique uma vez em «Iniciar» no painel de comando.",
-        "proposal": "Quando restam poucos lotes livres, a cidade propõe alargar a rede viária no fim de um turno. No mapa, as linhas são as estradas novas e os quadrados são os lotes criados quando as estradas estiverem concluídas. Verifique o custo estimado e clique em «OK» para aprovar a proposta.",
-        "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vai traçar uma estrada por si. Clique em «Seguinte»."
-      },
       "step13": {
-        "title": "Prolongue a estrada",
-        "description": "Claro que, enquanto presidente da câmara, também pode construir estradas manualmente. Trace uma estrada desde a rua principal na sua direção para criar um novo bairro residencial. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção.",
-        "confirm": "O terreno ao longo de uma estrada é dividido em lotes quando a estrada fica concluída. A dimensão de cada lote escolhe-se para cada lado da estrada em «Lotes junto à estrada criados na conclusão», no painel de construção. Decida conforme os edifícios que quer receber: lotes mais pequenos para habitação, lotes maiores para fábricas ou terrenos agrícolas. Como esta estrada se destina a um bairro residencial, deixe como está. Clique em «Confirmar» no painel de construção para guardar e depois clique em «Seguinte»."
+        "title": "Instalações do mar e da montanha",
+        "oil": "A plataforma petrolífera extrai crude do fundo do mar. Um oleoduto submarino leva-o até ao terminal na costa.",
+        "ferry": "O ferry liga dois cais por uma rota e transporta pessoas e automóveis. A doca de manutenção ao lado fornece os navios.",
+        "ore": "O minério da mina de metais é carregado em comboios na estação de carga ao lado e levado até à estação de descarga junto ao porto.",
+        "farewell": "A visita à vila termina aqui. As instalações que viu ficam aqui: volte sempre que quiser ver como algo é construído. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista."
       },
       "step14": {
+        "title": "Ligue uma estrada ao subúrbio",
+        "description": "Um «Bloco residencial suburbano» fora da cidade pode ser acolhido quando uma estrada chega à sua entrada. Trace uma estrada da avenida até ao subúrbio ao fundo. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção."
+      },
+      "step15": {
         "title": "Conclua a estrada",
         "description": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todos os meses.",
         "description_week": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todas as semanas."
       },
-      "step15": {
-        "title": "Os lotes estão criados",
-        "description": "A estrada está concluída e foram criados lotes ao longo dela. Os edifícios só podem ser construídos em lotes, e é por o lote dar para a estrada que pessoas e mercadorias podem entrar e sair. Para acrescentar lotes ao longo de uma estrada existente, use «Lotes» no painel de ícones."
-      },
       "step16": {
-        "title": "Crie um bairro",
-        "description": "Antes de construir, decida em que tipo de lugar quer transformar esta rua. Sem uma orientação definida, pode surgir uma fábrica mesmo ao lado das casas. A orientação de cada local define-se por «Bairro». Os bairros atribuem-se estrada a estrada, e cada lote pertence ao bairro da estrada para a qual dá. Clique em «Bairros» no painel de ícones para abrir a janela «Editar bairros»: vai ver que, para já, toda a vila forma um único bairro.",
-        "create": "Use o modo de seleção «Lado da rua». Mude a ferramenta para «Criar novo bairro», mantenha Ctrl premido e arraste ao longo da estrada que prolongou. Os dois lados da estrada pintada, com os lotes que lhes dão frente, passam a formar um novo bairro."
+        "title": "Os lotes estão criados",
+        "description": "A estrada está concluída e foram criados lotes ao longo dela. Os habitantes e as empresas constroem por si nos lotes. Quando é você a construir, é como numa estrada: escolha um tipo no painel de construção, clique num local e confirme."
       },
       "step17": {
-        "title": "O bairro foi dividido",
-        "description": "A nova rua ficou separada do centro da vila, como um bairro próprio. Como pode ver a população e os preços de cada bairro e decidir que edifícios se podem lá construir, cada zona pode crescer da forma que mais lhe convém. Depois de verificar, feche a janela «Editar bairros»."
-      },
-      "step18": {
-        "title": "Abra os detalhes do bairro",
-        "description": "Vamos configurar o novo bairro como zona residencial. Mostre os bairros com o ícone no canto inferior esquerdo do ecrã e clique na etiqueta do bairro que acabou de criar para abrir os respetivos detalhes."
-      },
-      "step19": {
-        "title": "Defina-o como residencial",
-        "description": "Nos regulamentos de construção, na parte inferior do painel, escolhe os edifícios que podem ser construídos nos lotes deste bairro. Aqui queremos uma zona residencial tranquila, por isso clique em todos os edifícios exceto «Habitação coletiva» e «Moradia» para os desativar."
-      },
-      "step20": {
-        "title": "Verifique um lote",
-        "description": "Os regulamentos definidos no bairro aplicam-se a todos os lotes desse bairro. Mostre os lotes com o ícone no canto inferior esquerdo do ecrã e clique no lote com o marcador vermelho para abrir os respetivos detalhes."
-      },
-      "step21": {
-        "title": "Os regulamentos foram aplicados",
-        "description": "Na parte inferior do painel do lote, vê-se o regulamento definido no bairro, que só permite «Habitação coletiva» e «Moradia». A partir de agora, nos lotes desta rua só se pode construir habitação. Não é preciso configurar lote a lote: basta definir a orientação do bairro para que toda a rua a siga."
-      },
-      "step22": {
-        "title": "Construa habitação",
-        "description": "Vamos construir habitação pública. Normalmente, quando há quem queira viver na cidade, o setor privado constrói habitação automaticamente; mas se o município construir habitação pública, a falta de casas resolve-se logo. Clique em «Construção» no painel de ícones.",
-        "select": "Escolha «Prédio de habitação» na categoria «Habitação», clique num lote à sua escolha no novo bairro para definir o local da obra e clique em «Confirmar»."
-      },
-      "step23": {
-        "title": "Conclua a habitação",
-        "description": "Tal como as estradas, os edifícios não podem ser habitados só por estarem planeados. Um prédio de habitação demora mais de meio ano a ficar concluído. Avance no tempo com «Iniciar» e aguarde a conclusão."
-      },
-      "step24": {
         "title": "Verifique se a eletricidade chega",
         "description": "Vamos observar uma família para ver se os habitantes da cidade têm eletricidade.\nClique no prédio com o marcador vermelho. No separador «Edifício», selecione a família em «Inquilinos».",
         "visit": "O botão «Visitar a habitação» na parte superior do painel permite ver a casa desta família por dentro. Vamos espreitar.",
         "night": "À noite, a falta de eletricidade vê-se facilmente. As luzes não se acendem em edifícios sem ocupantes ou sem eletricidade."
       },
-      "step25": {
-        "title": "Construa uma central solar",
-        "description": "Para levar eletricidade às casas, primeiro é preciso uma central que a produza. Construa uma «Central solar» no lote com o marcador vermelho. Normalmente a obra demora algum tempo, mas, como isto é um tutorial, a duração da obra é ignorada e a central fica logo concluída."
-      },
-      "step26": {
+      "step18": {
         "title": "Construa uma subestação",
         "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador vermelho, perto do prédio de habitação."
       },
-      "step27": {
+      "step19": {
         "title": "Ligue com uma linha elétrica",
-        "description": "Mesmo que a central e a subestação fiquem afastadas, basta um caminho para a eletricidade para ficarem ligadas. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da central solar até ao ponto de ligação da subestação. Se ligar os pontos em linha reta, basta um único troço."
+        "description": "Uma linha elétrica do parque eólico marítimo já chega à cidade. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da subestação até à torre com o marcador vermelho."
       },
-      "step28": {
+      "step20": {
         "title": "Verifique o abastecimento de eletricidade",
-        "description": "Avance o tempo. A eletricidade da central solar pode demorar alguns meses a chegar à subestação pela linha de transporte."
+        "description": "Clique em «Iniciar» para avançar o tempo e espere que a eletricidade do parque eólico marítimo chegue à subestação."
       },
-      "step29": {
+      "step21": {
         "title": "Veja se já há luz",
         "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
       },
-      "step30": {
+      "step22": {
         "title": "Procure uma fonte de água",
         "description": "Agora, a água. A água da rede é captada numa fonte de água na margem e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
         "show": "Nos separadores verticais, escolha «Recursos naturais» e mude para «Visível». As fontes de água aparecem no mapa a azul-claro. Clique na fonte de água com o marcador vermelho para abrir os detalhes."
       },
-      "step31": {
+      "step23": {
         "title": "Construa uma captação de água",
         "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada."
       },
-      "step32": {
+      "step24": {
         "title": "Construa uma estação elevatória",
-        "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador vermelho, ao lado da subestação."
+        "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador vermelho."
       },
-      "step33": {
+      "step25": {
         "title": "Ligue com uma conduta",
         "description": "É preciso uma conduta para levar a água da captação até à estação elevatória. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da captação de água até ao ponto de ligação da estação elevatória. Ligue os dois pontos em linha reta para que a conduta não cruze a rua principal."
       },
-      "step34": {
+      "step26": {
         "title": "Verifique o abastecimento de água",
         "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
-      "step35": {
-        "title": "Ligue uma estrada ao subúrbio",
-        "description": "A água chegou à estação elevatória e as infraestruturas básicas estão prontas. Por fim, vamos anexar à cidade uma «Área residencial suburbana» próxima. Antes de poder anexar um subúrbio por anexar, tem de ligar uma estrada a uma entrada no seu perímetro exterior. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e prolongue uma estrada desde a extremidade da rua que criou até à entrada do subúrbio que fica mais à frente. Por se tratar de um tutorial, confirmar a estrada e clicar em «Seguinte» salta o tempo de construção."
-      },
-      "step36": {
+      "step27": {
         "title": "Anexe a área residencial suburbana",
         "description": "A estrada já está concluída e pode agora anexar o subúrbio ao fundo da sua rua. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
         "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
       },
-      "step37": {
+      "step28": {
+        "title": "Abra uma linha de metro",
+        "description": "Por fim, abra uma linha de transportes públicos. Clique em «+ Criar linha» em «Transportes públicos» no painel de ícones e escolha «Linha de metro». Clique à vez nas plataformas das duas estações com marcador vermelho, clique de novo na primeira paragem para fechar o circuito e clique em «Confirmar»."
+      },
+      "step29": {
+        "title": "Ponha o metro a circular",
+        "run": "Clique em «Iniciar» para avançar o tempo. Os veículos chegam e a linha entra em funcionamento.",
+        "watch": "O metro já circula. Monocarril, LRT, autocarros, ferry e comboios de mercadorias também se movem quando cria uma linha."
+      },
+      "step30": {
         "title": "As bases da cidade estão lançadas",
-        "description": "Anexou a área residencial suburbana à sua cidade. A norte existe outro subúrbio com um perfil de residentes diferente; experimente ligá-lo por estrada e anexá-lo à medida que continua a construir. Traçar estradas, preparar parcelas, definir as regras do distrito, construir habitação, levar eletricidade e água e anexar subúrbios: este é o ciclo básico da construção urbana. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
+        "description": "Ligar estradas, levar eletricidade e água, acolher subúrbios e pôr os transportes públicos a circular: este é o ciclo básico da construção urbana. Pode continuar a jogar nesta cidade. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }
     },
     "hudGuideSkip": "Saltar tutorial",
@@ -226,154 +203,6 @@
       "stat": "Aqui consulta gráficos detalhados da população, rendimento, deslocações, satisfação dos moradores, economia e preços.",
       "displayTray": "No canto inferior esquerdo estão os botões de vista. Com um clique liga ou desliga edifícios, estradas, elementos decorativos como árvores, lotes, curvas de nível, bairros, alertas e obras planeadas. Útil quando os edifícios tapam as estradas."
     },
-    "scenario4": {
-      "title": "Construir um caminho de ferro",
-      "description": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
-      "step1": {
-        "title": "Colocar plataformas elevadas",
-        "description": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "open": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "variant": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "start": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "end": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "confirm": "Em «Estradas, ferrovia e infraestruturas» → «Ferrovia», construa as «Plataformas laterais elevadas» no lado oeste da cidade e as «Plataformas laterais (via dupla)» no lado leste. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Ambas ficam a 6 m de altura.",
-        "town": "Construa as «Plataformas laterais elevadas» do lado oeste. A 6 m de altura, clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "new": "Agora o lado leste. Use «Voltar» no painel para regressar à lista de tipos e selecione «Plataformas laterais (via dupla)» em «Ferrovia». A 6 m de altura, clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Se fechar o painel, pode reabri-lo em «Estradas, ferrovia e infraestruturas».",
-        "east": "Agora o lado leste. Use «Voltar» no painel para regressar à lista de tipos e selecione «Plataformas laterais (via dupla)» em «Ferrovia». A 6 m de altura, clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme. Se fechar o painel, pode reabri-lo em «Estradas, ferrovia e infraestruturas»."
-      },
-      "step2": {
-        "title": "Construir os edifícios da estação e as entradas",
-        "description": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "open": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "variant": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "start": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "end": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "confirm": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "town": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "new": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme.",
-        "east": "Selecione «Estação simples» e ligue cada par de marcadores, a oeste e a leste, com uma passagem curta que atravesse a plataforma. As entradas ficam mesmo junto aos dois lados da plataforma. Clique com o botão esquerdo nos pontos inicial e final assinalados pelos círculos, clique com o botão direito para definir a forma e confirme."
-      },
-      "step3": {
-        "title": "Planear o troço que exige aquisição de terrenos",
-        "description": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "open": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "variant": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "start": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "end": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "confirm": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "town": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "new": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal.",
-        "east": "Selecione «Via férrea dupla» e trace uma linha reta a 6 m de altura, desde a extremidade leste da plataforma oeste até à extremidade oeste da estrada principal. Como atravessa edifícios, é necessária a aquisição de terrenos. Confirme o plano e prima «Seguinte». Neste troço, a obra decorre com a duração normal."
-      },
-      "step4": {
-        "title": "Mandar demolir o hospital",
-        "description": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "open": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "variant": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "start": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "end": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "confirm": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "town": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "new": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte».",
-        "east": "Nos terrenos de edifícios privados, as negociações de compra começam automaticamente, mas o hospital, que é um equipamento público municipal, não é removido automaticamente e está a impedir o início da obra da via férrea. Clique no hospital e prima «Demolir» nos botões da parte superior. Quando aparecer «Demolição planeada», prima «Seguinte»."
-      },
-      "step5": {
-        "title": "Aguardar a conclusão do troço com aquisição",
-        "description": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "open": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "variant": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "start": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "end": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "confirm": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "town": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "new": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal.",
-        "east": "Avance o tempo e aguarde a aquisição dos terrenos privados, a demolição do hospital e a conclusão da obra da via férrea. São precisos alguns meses. Neste troço a duração da obra não é saltada: vai confirmar que a via fica concluída através de uma obra normal."
-      },
-      "step6": {
-        "title": "Construir a via férrea por cima da estrada principal",
-        "description": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "open": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "variant": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "start": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "end": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "confirm": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "town": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "new": "Com «Via férrea dupla», construa a via a 6 m de altura, desde a extremidade oeste até à extremidade leste da estrada principal. Se a fizer passar por cima do eixo da estrada, não atravessa os lotes privados ao longo da estrada e evita a aquisição de terrenos. Se se desviar da estrada e atravessar edifícios, será necessária a aquisição de terrenos ou a remoção de equipamentos públicos.",
-        "east": "Por fim, construa uma «Via férrea dupla» a 6 m de altura, desde a extremidade leste da estrada principal até à extremidade oeste da plataforma leste. Quando as duas plataformas estiverem ligadas, prima «Seguinte» para saltar a duração da obra."
-      },
-      "step7": {
-        "title": "Construir o depósito",
-        "description": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "open": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "variant": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "start": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "end": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "confirm": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "town": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "new": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído.",
-        "east": "No painel de construção, selecione «Depósito ferroviário» e construa-o no lote com o marcador vermelho a norte da cidade. Também aqui a colocação fica a seu cargo. Ao premir «Seguinte», a duração da obra do depósito é saltada e este fica concluído."
-      },
-      "step8": {
-        "title": "Ajustar curvas e inclinações e ligar à linha principal",
-        "description": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "open": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "variant": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "start": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "end": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "confirm": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "town": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "new": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo.",
-        "east": "Com «Via férrea simples», parta do ponto de ligação ao nível do solo no lado leste do depósito, faça uma curva larga para leste, passe pelo marcador a nordeste e ligue ao ponto de junção da linha principal, a 6 m de altura. Para não exceder os limites de curvatura e de inclinação, use os pontos intermédios vermelhos como referência. Depois de confirmar a forma com o botão direito, pode ajustá-la arrastando os vértices e os pontos de controlo."
-      },
-      "step9": {
-        "title": "Levar eletricidade da central existente ao depósito",
-        "description": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "open": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "variant": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "start": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "end": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "confirm": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "town": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "new": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme.",
-        "east": "Para pôr os comboios a circular, é preciso ligar uma linha elétrica a partir da central elétrica. Com «Linha elétrica», ligue o ponto de ligação da central ao ponto de ligação partilhado no lado leste do depósito e confirme."
-      },
-      "step10": {
-        "title": "Abrir a linha ferroviária",
-        "description": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "open": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "variant": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "start": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "end": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "confirm": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "town": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "new": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos.",
-        "east": "Em «Transportes públicos» → «+ Criar linha», selecione «Linha ferroviária regional». Coloque paragens nas plataformas elevadas oeste e leste e clique na primeira paragem para fechar o circuito. Confirme com tarifa 0 e intervalo entre passagens pretendido de 5 minutos."
-      },
-      "step11": {
-        "title": "Verificar a aquisição de veículos e o serviço",
-        "description": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "open": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "variant": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "start": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "end": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "confirm": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "town": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "new": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros.",
-        "east": "Avance o tempo e verifique a capacidade e o intervalo entre passagens da linha no ecrã de gestão dos transportes públicos. O depósito demora alguns meses a adquirir os veículos. A linha fica aberta quando passar a ter capacidade. Como os moradores escolhem o percurso tendo também em conta as deslocações a pé, entre estações tão próximas pode ainda não haver passageiros."
-      },
-      "step12": {
-        "title": "Rever a construção ferroviária",
-        "description": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "open": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "variant": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "start": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "end": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "confirm": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "town": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "new": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação.",
-        "east": "A vista foi aproximada da estação oeste. Observe os comboios parados na plataforma. Construiu plataformas, edifícios da estação, a linha principal, o depósito com o ramal de acesso, a alimentação elétrica e a configuração da linha. Passou pela aquisição de terrenos privados e pela remoção de um equipamento público, e evitou a aquisição no troço que aproveita o espaço por cima da estrada. Aplique também noutros projetos ferroviários este método de ajustar o alinhamento da via verificando o raio das curvas e a inclinação."
-      }
-    },
     "complete": {
       "title": "Tutorial concluído",
       "description": "Parabéns! Concluiu o tutorial. Prima «Terminar» para fechar o guia e continuar a jogar livremente nesta cidade.",
@@ -400,200 +229,10 @@
       "preparing": "A preparar o estado inicial do tutorial.",
       "finishFailed": "Não foi possível terminar o tutorial. Tente novamente."
     },
-    "trade": {
-      "title": "Iniciar o comércio internacional",
-      "description": "Uma fábrica local procura mercados no estrangeiro. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
-      "step1": {
-        "description": "É preciso um cais de exportação para exportar os alimentos produzidos nesta ilha. Construa um «Terminal de contentores» no lote costeiro com o marcador vermelho. Como se trata de um tutorial, a duração da obra é saltada.",
-        "title": "Construir um porto de contentores"
-      },
-      "step2": {
-        "description": "A produção e o transporte da fábrica demoram alguns meses a arrancar, por isso avance o tempo e veja os resultados de exportação do porto. Feche os detalhes do terminal de contentores e volte a abri-los para ver as importações e exportações nas informações de movimentação de carga.",
-        "title": "Verificar as exportações de alimentos"
-      },
-      "step3": {
-        "description": "Já tem um local para importar e exportar por navio. Agora vamos criar um local para importar e exportar mercadorias por caminho de ferro. Construa uma «Estação internacional de mercadorias» no lote com o marcador vermelho junto à estrada. Na fronteira leste existe uma via férrea que segue para o país vizinho e uma estação de mercadorias fronteiriça.",
-        "title": "Construir uma estação internacional de mercadorias"
-      },
-      "step4": {
-        "open": "Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e selecione «Plataforma de carga de contentores» em «Ferrovia».",
-        "place": "Construa uma plataforma a norte da estação internacional de mercadorias, paralela à estação. Clique com o botão esquerdo dentro do círculo azul (oeste) para colocar o início e dentro do círculo vermelho (leste) para colocar o fim; depois clique com o botão direito na vista 3D para definir a forma. Mude «Lado da plataforma» para «Interior» e verifique se a plataforma fica do lado do edifício da estação (lado sul) antes de confirmar. Quando terminar, prima o botão «Seguinte».",
-        "title": "Construir uma plataforma ao lado da estação"
-      },
-      "step5": {
-        "description": "Prima «Voltar» para regressar à lista, selecione «Via férrea simples» e construa a via desde a extremidade leste da plataforma até à extremidade oeste da via que vem da estação de mercadorias fronteiriça, fora da cidade.",
-        "title": "Construir a via férrea até à fronteira"
-      },
-      "step6": {
-        "title": "Construir o depósito",
-        "description": "Construa um «Depósito ferroviário» no lote com o marcador vermelho junto à via férrea. Ao premir «Seguinte», como se trata de um tutorial, a duração da obra é saltada e o depósito fica concluído."
-      },
-      "step7": {
-        "title": "Ligar o depósito à linha principal",
-        "description": "Construa um ramal desde o ponto de ligação na extremidade leste do depósito até à linha principal. Faça-o entroncar na linha principal num ângulo suave, em direção a leste, e não em ângulo reto. Quando terminar, prima o botão «Seguinte»."
-      },
-      "step8": {
-        "description": "Abra «Estradas, ferrovia e infraestruturas» no painel de ícones e, com «Linha elétrica» em «Eletricidade», ligue o ponto de ligação da central solar a leste da cidade ao ponto de ligação do depósito.",
-        "title": "Levar eletricidade ao depósito"
-      },
-      "step9": {
-        "description": "Em «Transportes públicos», prima «+ Criar linha» e escolha «Linha internacional de mercadorias» como tipo. Coloque paragens nas plataformas da estação internacional de mercadorias e da estação de mercadorias fronteiriça, clique na primeira paragem para fechar o circuito e abra a linha. Como a via é única e os comboios não se podem cruzar, defina um intervalo entre passagens pretendido de 45 minutos, o tempo que uma composição leva a fazer a viagem de ida e volta.",
-        "title": "Abrir a linha internacional de mercadorias"
-      },
-      "step10": {
-        "description": "Avance o tempo e confirme que os comboios de mercadorias começam a circular na linha internacional de mercadorias. O depósito demora alguns meses a contratar pessoal, comprar materiais e preparar os veículos.",
-        "title": "Pôr os comboios de mercadorias a circular"
-      }
-    },
-    "mining": {
-      "title": "Extrair recursos",
-      "description": "A ilha guarda recursos valiosos, mas não há forma de os levar para fora. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
-      "step1": {
-        "description": "Ative a apresentação dos recursos naturais e abra o painel de detalhes do filão a sudeste.",
-        "title": "Examinar o filão"
-      },
-      "step2": {
-        "description": "Construa uma «Mina de metais» no lote com o marcador vermelho sobre o filão a sudeste. Como se trata de um tutorial, a duração da obra é saltada.",
-        "title": "Construir a mina"
-      },
-      "step3": {
-        "description": "Construa uma «Estação de carga de minério» no grande lote existente a sudeste da mina. Na estação de carga de minério, o minério extraído na mina é carregado nos comboios.",
-        "title": "Construir a estação de carga junto à mina"
-      },
-      "step4": {
-        "description": "Construa uma «Estação de descarga de minério» no grande lote existente a sul do porto. Na estação de descarga de minério, o minério trazido pelos comboios é descarregado e encaminhado.",
-        "title": "Construir a estação de descarga perto do porto"
-      },
-      "step5": {
-        "description": "Construa um «Porto de granéis» no lote com o marcador vermelho junto à costa.",
-        "title": "Construir o porto de granéis"
-      },
-      "step6": {
-        "open": "Em «Ferrovia», selecione «Plataforma de carga de minério» e ligue os dois pares de marcadores: a sudoeste da estação de carga e a sul da estação de descarga. Vire cada plataforma para o respetivo equipamento.",
-        "loading": "Em «Ferrovia», selecione «Plataforma de carga de minério» e ligue os dois pares de marcadores: a sudoeste da estação de carga e a sul da estação de descarga. Vire cada plataforma para o respetivo equipamento.",
-        "unloading": "Em «Ferrovia», selecione «Plataforma de carga de minério» e ligue os dois pares de marcadores: a sudoeste da estação de carga e a sul da estação de descarga. Vire cada plataforma para o respetivo equipamento.",
-        "title": "Construir uma plataforma ao lado da estação"
-      },
-      "step7": {
-        "town": "Construa uma via férrea de mercadorias desde a extremidade leste da plataforma do porto, passando a sul do ponto intermédio da estrada, até à extremidade noroeste da plataforma da montanha. A via ainda não está ligada, por isso tem de a construir. Use curvas para alinhar o sentido de marcha e, no troço que sobe a montanha, defina «Seguir o relevo» como «Não seguir»; ajuste a forma até não haver violações de inclinação ou curvatura assinaladas a vermelho. Acrescente pontos intermédios para que cada troço tenha no máximo 500 m.",
-        "climb": "Construa uma via férrea de mercadorias desde a extremidade leste da plataforma do porto, passando a sul do ponto intermédio da estrada, até à extremidade noroeste da plataforma da montanha. A via ainda não está ligada, por isso tem de a construir. Use curvas para alinhar o sentido de marcha e, no troço que sobe a montanha, defina «Seguir o relevo» como «Não seguir»; ajuste a forma até não haver violações de inclinação ou curvatura assinaladas a vermelho. Acrescente pontos intermédios para que cada troço tenha no máximo 500 m.",
-        "title": "Ligar as duas estações por via férrea"
-      },
-      "step8": {
-        "title": "Construir o depósito",
-        "description": "Construa um «Depósito ferroviário» no lote existente a sudoeste do porto. Oriente-o de forma a poder construir um ramal desde o ponto de ligação na extremidade leste até à plataforma do porto."
-      },
-      "step9": {
-        "title": "Ligar o depósito à linha principal",
-        "description": "Construa um ramal desde o ponto de ligação ao nível do solo na extremidade leste do depósito até à extremidade oeste da plataforma do porto. Faça-o entroncar suavemente, num ângulo pouco acentuado."
-      },
-      "step10": {
-        "description": "Construa uma linha elétrica desde o ponto de ligação da central solar existente até ao ponto de ligação partilhado na extremidade leste do depósito.",
-        "title": "Levar eletricidade ao depósito"
-      },
-      "step11": {
-        "description": "Em «Transportes públicos» → «+ Criar linha» → «Linha de transporte de minério», coloque paragens nas plataformas de minério da montanha e do porto e clique na primeira paragem para fechar o circuito. Como a via é única e os comboios não se podem cruzar, defina um intervalo entre passagens pretendido de 45 minutos, o tempo que uma composição leva a fazer a viagem de ida e volta, e confirme.",
-        "title": "Abrir a linha de transporte de minério"
-      },
-      "step12": {
-        "description": "Avance o tempo para pôr em marcha a extração, a carga, o transporte ferroviário, a descarga e a exportação. A aquisição de veículos e o arranque do transporte demoram alguns meses.",
-        "title": "Avançar o tempo"
-      },
-      "step13": {
-        "description": "Avance o tempo e verifique a receção e a exportação de minério nos detalhes do porto de granéis junto à costa. A aquisição de veículos, a extração e o transporte demoram alguns meses.",
-        "title": "Verificar as exportações de minério"
-      }
-    },
-    "tourism": {
-      "title": "Desenvolver o turismo",
-      "description": "A ilha não tem porto nem alojamento para receber os visitantes das suas ruínas, nem carreiras de autocarro para turistas. Construa um hotel perto das ruínas e ligue-as ao terminal de passageiros com uma carreira de autocarro. Quando chegarem os turistas, veja quantos usam o autocarro e quanto fatura o restaurante em frente às ruínas.",
-      "step1": {
-        "description": "Construa um «Hotel turístico» no lote com o marcador vermelho a oeste das ruínas antigas. Como se trata de um tutorial, a duração da obra é saltada.",
-        "title": "Construir um hotel junto às ruínas"
-      },
-      "step2": {
-        "description": "É preciso um porto para receber os turistas. Construa um «Terminal de cruzeiros» no lote do porto assinalado com o marcador.",
-        "title": "Construir o terminal de cruzeiros"
-      },
-      "step3": {
-        "description": "Os turistas não têm automóvel próprio, por isso é preciso criar transportes públicos. Em «Transportes públicos» → «+ Criar linha», selecione «Carreira de autocarro». Nas estradas com marcadores vermelhos, coloque paragens por esta ordem: porto → zona residencial → ruínas → zona residencial; por fim, clique na paragem do porto para fechar o circuito. Defina a tarifa como 0 e o intervalo entre passagens pretendido como 1 minuto e confirme.",
-        "title": "Criar uma carreira de autocarro entre o porto e as ruínas"
-      },
-      "step4": {
-        "description": "Avance o tempo para receber os turistas. O arranque dos equipamentos e a aquisição dos autocarros demoram alguns meses.",
-        "title": "Avançar o tempo"
-      },
-      "step5": {
-        "description": "Verifique as vendas do restaurante junto às ruínas e os passageiros da carreira de autocarro que criou. O objetivo é cumprido quando os turistas tiverem chegado, as vendas do restaurante forem superiores às do início e o autocarro tiver passageiros. Se for necessário, avance mais o tempo.",
-        "title": "Verificar as vendas e os passageiros do autocarro"
-      }
-    },
     "intro": {
-      "controls": "Acabou de tomar posse como presidente da câmara e pedimos-lhe que construa uma cidade onde os moradores possam viver com tranquilidade. Esta cidade ainda não tem casas para receber novos moradores, nem a eletricidade e a água indispensáveis ao dia a dia. Prolongue a rua, crie um bairro residencial e leve eletricidade e água às novas casas.",
-      "scenario4": "Queremos ligar a zona residencial às zonas de emprego por caminho de ferro, mas no local previsto há edifícios privados e um hospital público. Adquira os terrenos e mande demolir o hospital para abrir espaço para a linha. Atravesse a estrada em viaduto, tendo em conta as curvas e os declives. Quando as estações e o depósito estiverem prontos, eletrifique a linha e ponha os comboios a circular.",
-      "trade": "Uma fábrica de alimentos local pediu ajuda para vender os seus produtos também no estrangeiro. A cidade também gostaria de ter uma forma de trazer do estrangeiro os produtos de que precisa. Exporte pelo porto os alimentos da fábrica e traga do país vizinho, em comboios de mercadorias, o que falta à vila.",
-      "mining": "Esta ilha guarda recursos valiosos. No entanto, não há forma de os levar da montanha até ao porto, e esta riqueza continua por aproveitar na indústria da ilha. Abra uma mina na serra e leve o minério de comboio até ao porto para que a ilha o possa exportar.",
-      "tourism": "Os habitantes da ilha querem mostrar as ruínas antigas do interior a mais visitantes. No entanto, falta um porto e alojamento para receber os viajantes, e ainda não existe uma carreira de autocarro entre o porto e a cidade. Construa um hotel perto das ruínas e ligue-as ao terminal de passageiros com uma carreira de autocarro. Quando chegarem os turistas, veja quantos usam o autocarro e quanto fatura o restaurante em frente às ruínas.",
+      "controls": "Acaba de assumir a presidência da câmara: construa uma cidade onde se viva com tranquilidade. As casas desta vila ainda não têm eletricidade nem água. Dê uma volta pela cidade e depois leve eletricidade e água às casas, acolha o subúrbio vizinho e ponha a circular um metro para o estrangeiro.",
       "heading": "Um pedido ao presidente da câmara",
-      "windowTitle": "Tutorial",
-      "marine": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry."
-    },
-    "marine": {
-      "title": "Aproveitar o mar",
-      "description": "Esta cidade à beira da baía ainda não tem porto nem instalações petrolíferas. Conquiste terreno ao mar para instalar um cais para petroleiros. Leve o crude da jazida submarina até ao cais por oleoduto para o exportar. Construa uma ponte suspensa à entrada da baía e ligue a ilha à vila por ferry.",
-      "step1": {
-        "title": "Planear uma obra de aterro",
-        "description": "Para criar um porto, é preciso um cais onde possam atracar navios grandes e terreno para construir as instalações. Vamos fazer um aterro no mar, ao fundo da baía, para criar o terreno do porto. Prima o ícone de terraplenagem, clique com o botão esquerdo nos 4 marcadores vermelhos por ordem para desenhar a área e clique com o botão direito para a fechar. Verifique se o tipo de estimativa é «Aterro» e confirme a obra."
-      },
-      "step2": {
-        "title": "Concluir o aterro",
-        "description": "Avance o tempo pelo menos 1 mês com «Iniciar» e depois prima «Seguinte». Como esta lição não tem empresas de construção, «Seguinte» salta a duração da obra de aterro. Quando terminar, o que era mar passa a ser terra, e a orla virada para o mar torna-se um cais onde os navios podem atracar."
-      },
-      "step3": {
-        "title": "Levar uma estrada até ao aterro",
-        "description": "Mesmo que construa um porto ou um terminal de oleoduto no aterro, sem ligação por estrada ninguém pode ir lá trabalhar e as mercadorias não circulam. Construa uma estrada desde a extremidade da estrada da cidade até ao aterro. Nesta lição, as estradas ficam concluídas logo que são confirmadas. Prima «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção."
-      },
-      "step4": {
-        "title": "Construir o terminal petroleiro",
-        "description": "Os petroleiros que transportam crude são navios grandes, por isso só se pode construir um porto onde o mar em frente ao cais tenha profundidade suficiente. O cais do aterro tem águas profundas à frente, o que o torna adequado para um porto. Prima o ícone de edifícios, selecione «Terminal petroleiro» na categoria «Portos», clique com o botão esquerdo dentro do círculo vermelho sobre o cais para definir o local e prima «Confirmar» no painel de construção. Nesta lição, a duração da obra é saltada."
-      },
-      "step5": {
-        "title": "Lançar uma ponte suspensa sobre a entrada da baía",
-        "description": "Nas duas margens da entrada da baía, a autoestrada está interrompida. A entrada da baía tem 1,6 km de largura, demasiado para uma ponte comum assente em pilares, por isso vamos ligá-la com uma ponte suspensa, capaz de vencer grandes distâncias num só vão. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, selecione «Ponte suspensa de 4 faixas» em «Autoestradas» e trace-a desde a extremidade norte (círculo azul) até à extremidade sul (círculo vermelho). Clique com o botão direito para definir a forma, prima «Confirmar» no painel de construção e depois prima «Seguinte»."
-      },
-      "step6": {
-        "title": "Encontrar a jazida de petróleo submarina",
-        "description": "Agora vamos aproveitar os recursos do mar. Antes de construir o terminal de oleoduto, verifique se há uma jazida de petróleo no fundo do mar ali perto. Prima «Vista» no painel de comando para abrir o painel de vista.",
-        "show": "Nos separadores verticais, selecione «Recursos naturais» e mude para «Visível». Vai ver uma jazida de petróleo a estender-se pelo fundo da baía. Clique na jazida junto ao marcador vermelho para abrir os detalhes."
-      },
-      "step7": {
-        "title": "Construir o terminal de oleoduto",
-        "description": "O crude bombeado na jazida submarina é enviado por oleoduto até ao terminal de oleoduto em terra e, a partir daí, colocado no mercado. O terminal de oleoduto constrói-se virado para o cais, por onde o oleoduto pode entrar. Prima o ícone de edifícios, selecione «Terminal de oleoduto» na categoria «Portos», clique com o botão esquerdo dentro do círculo vermelho sobre o cais para definir o local e prima «Confirmar» no painel de construção. Nesta lição, a duração da obra é saltada."
-      },
-      "step8": {
-        "title": "Construir a plataforma petrolífera",
-        "description": "A plataforma petrolífera que bombeia o crude tem de ser construída no mar, mesmo por cima da jazida. Prima o ícone de edifícios, selecione «Plataforma petrolífera marítima» na categoria «Agricultura e recursos», clique com o botão esquerdo dentro do círculo vermelho sobre o mar para definir o local e prima «Confirmar» no painel de construção. Nesta lição, a duração da obra é saltada."
-      },
-      "step9": {
-        "title": "Ligar com um oleoduto",
-        "description": "Vamos enviar o crude bombeado pela plataforma até ao terminal de oleoduto através de um oleoduto submarino. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, selecione «Oleoduto submarino» em «Petróleo» e trace a linha desde o ponto de ligação da plataforma até ao ponto de ligação do terminal de oleoduto. Depois de confirmar, prima «Seguinte» e o oleoduto fica concluído de imediato."
-      },
-      "step10": {
-        "title": "Exportar o crude",
-        "description": "O terminal de oleoduto vende no mercado o crude que recebe, e o terminal petroleiro compra-o e exporta-o por navio. Demora alguns meses até chegarem trabalhadores e o crude começar a vender-se. Avance alguns meses com «Iniciar» e depois prima «Seguinte». Se ainda não houver exportações, avance mais um pouco e prima novamente."
-      },
-      "step11": {
-        "title": "Construir um cais de ferry",
-        "description": "A ilha ao largo não tem forma de chegar à cidade. Vamos abrir uma ligação de ferry para que os moradores da ilha se possam deslocar à cidade. Primeiro, construa um cais de ferry na margem da cidade. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, selecione «Cais de ferry» em «Rotas marítimas» e trace-o desde terra (círculo azul) até ao mar (círculo vermelho). Clique com o botão direito para definir a forma, prima «Confirmar» no painel de construção e depois prima «Seguinte»."
-      },
-      "step12": {
-        "title": "Traçar a rota do ferry",
-        "description": "A seguir, trace a rota por onde passa o navio, desde o cais da ilha até ao cais da cidade. As rotas não podem passar por terra, por isso contorne o lado norte da ilha, passe por baixo da ponte suspensa na entrada da baía e entre na baía, clicando com o botão esquerdo pelo caminho para colocar pontos. Selecione «Rota de ferry» em «Rotas marítimas», ligue a ponta do cais da ilha à ponta do cais da cidade, confirme e depois prima «Seguinte»."
-      },
-      "step13": {
-        "title": "Abrir a linha de ferry",
-        "description": "Por fim, crie a linha de ferry que vai operar na rota. Em «Transportes públicos» → «+ Criar linha» → «Linha de ferry», coloque paragens no cais da ilha e no cais da cidade, clique na primeira paragem para fechar o circuito e confirme. Quando a linha estiver criada, este tutorial fica concluído. Para pôr os navios a navegar, também é necessária uma doca de manutenção que os alugue."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

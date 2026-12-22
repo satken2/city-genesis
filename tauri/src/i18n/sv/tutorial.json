@@ -3,7 +3,7 @@
     "startButton": "Börja",
     "controls": {
       "title": "Grunderna",
-      "description": "Lär dig dina mål som borgmästare och hur du planerar innan tiden går vidare. Efter att ha provat kameran ser du dig omkring i staden och lär dig hur du ser vilket skick byggnaderna är i och vad ikonerna betyder. Sedan förlänger du en väg för att skapa ett nytt bostadsområde, ordnar bostäder, el och vatten och införlivar ett förortsbostadsområde.",
+      "description": "Lär dig vad du siktar mot som borgmästare och hur du planerar innan du låter tiden gå. Se dig omkring i staden för att förstå hur byggnader, ikoner, järnvägar, hamnar och flygplats fungerar. Anslut sedan en väg till en förort, ordna el och vatten till ett hem och få en tunnelbana att rulla.",
       "step1": {
         "title": "Bygg en stad som borgmästare",
         "role": "I City Genesis låter du en stad växa som dess borgmästare. Du planerar vägar och anläggningar och bestämmer hur marken ska användas, vilka skatter som gäller och hur mycket pengar den offentliga servicen får. Ditt jobb är att skapa förutsättningar för invånarnas liv och företagens verksamhet. Tryck på ”Nästa” för att läsa vidare.",
@@ -25,6 +25,56 @@
         "homes": "Det lilla huset till vänster är en villa och den stora byggnaden till höger är ett flerbostadshus. Bostäder, butiker och kontor bygger invånare och företag själva, så länge det finns tomter."
       },
       "step5": {
+        "title": "Slitna byggnader",
+        "aged": "Det här är samma sorts byggnad som flerbostadshuset nyss, men väggarna är smutsiga. Smutsiga väggar betyder att en byggnad har blivit gammal och sliten.",
+        "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
+        "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen och ligger kvar tills du som borgmästare låter röja bort den."
+      },
+      "step6": {
+        "title": "Händelser och olyckor",
+        "fire": "Lågor och rök betyder att det brinner i byggnaden. En brandstation i närheten begränsar skadorna.",
+        "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
+        "sanitation": "Där sopsäckar hopar sig längs gatan och den här ikonen visas är de sanitära förhållandena dåliga och invånarnas hälsa tar skada. Bygg fler avfallsanläggningar och reningsverk.",
+        "accident": "Står det en krockad bil på vägen har det skett en trafikolycka. Olyckor är vanligare på hårt trafikerade vägar och på vägar där hastighetsgränsen är för hög."
+      },
+      "step7": {
+        "title": "Pågående byggen",
+        "planned": "En halvgenomskinlig byggnad är planerad men ännu inte byggd. Har den en ikon, som den till höger, är byggstarten vilande: arbetet börjar inte förrän du bestämmer ett startdatum.",
+        "constructing": "När bygget startar jämnas marken till bakom ett stängsel, som till vänster. Sedan reser sig byggnaden innanför byggnadsställningar, som till höger. Ikonen till höger betyder att bygget är försenat på grund av brist på pengar.",
+        "demolishing": "En byggnad som blir lägre våning för våning uppifrån håller på att rivas.",
+        "road": "Även vägar ser ut som byggarbetsplatser tills de är färdiga. Den här ikonen betyder att vägbygget är försenat på grund av brist på pengar."
+      },
+      "step8": {
+        "title": "Problem med platsen",
+        "nonconforming": "Den här ikonen visar en byggnad som inte följer byggreglerna för sin tomt. Den repareras inte och rivs därför när den har blivit för sliten.",
+        "far": "Den här ikonen visar en byggnad som ligger långt från närmaste väg. Människor och varor har svårt att ta sig dit och därifrån, så förläng en väg närmare byggnaden.",
+        "resource": "Den här ikonen visar en naturresurs som snart är slut. När den är förbrukad kan anläggningarna som bryter den eller hämtar vatten där inte längre arbeta."
+      },
+      "step9": {
+        "title": "Varningar från anläggningar",
+        "capacity": "Den här ikonen visar en anläggning som går nära sin kapacitetsgräns. Den klarar knappt någon större efterfrågan, så överväg att bygga en till.",
+        "disconnected": "Den här ikonen visar en anläggning som inte är ansluten till en kraftledning eller vattenledning. Den här transformatorstationen kan till exempel inte fördela el förrän du ansluter en kraftledning.",
+        "stopped": "Den här ikonen betyder att en anläggning för el, vatten eller liknande står still eller har rasat. Så länge den här vattenpumpstationen står still når inget vatten byggnaderna runt omkring.",
+        "understaffed": "Den här ikonen visar en offentlig anläggning som inte kan fylla sin uppgift. Det här sjukhuset har för lite personal. Klicka på en anläggning för att se vad den saknar."
+      },
+      "step10": {
+        "title": "Östra sidan",
+        "signs": "De blå och gröna skyltarna längs huvudgatan är vägskyltar som du kan ställa var du vill. De visar automatiskt nästa korsning och namnen på distrikten bortom den.",
+        "slum": "Små skjul som står tätt ihop är en slum. Den växer när fler inte hittar någon bostad och krymper när det finns tillräckligt med bostäder.",
+        "monorail": "Tåget ovanför vägen är en monorail. Spåret kan byggas rakt över en väg, så det kan korsa huvudgatan och godsspåret ända till flygplatsen.",
+        "ropeway": "En linbana går upp på berget. Placera två stationer och koppla ihop dem, så transporterar den människor även uppför branta sluttningar.",
+        "stations": "Längs spåret finns två stationer. Det räcker med en plattform för att få en station, som till vänster, men med en stationsbyggnad, som till höger, kan du samla flera plattformar i en och samma station.",
+        "power": "Kraftledningen från den havsbaserade vindkraftparken är ansluten till järnvägsspåret. Spår leder också el, så en enda anslutning räcker för hela linjen och depån.",
+        "border": "Rektangeln där terrängen visas i detalj är marken du kan bygga på. Vägen och spåret fortsätter över gränsen och ut ur staden, och på andra sidan ser du en gränsövergång och ytterligare en station."
+      },
+      "step11": {
+        "title": "Godståg och flygplats",
+        "freight": "Godståg går mellan den internationella godsstationen och en godsstation utanför staden och byter varor med utlandet. Lägg en godsplattform bredvid stationen och anslut den med spår.",
+        "overpass": "Plankorsningen till vänster korsar spåret i samma höjd, medan den upphöjda vägen till höger går över det.",
+        "airport": "En flygplats fungerar när du bygger en terminal på en tomt som ligger mot en landningsbana. Banan i den här staden är kort; normalt behövs en mycket längre.",
+        "lrt": "Mitt på vägen går LRT. På en väg med spår delar den körbana med bilarna."
+      },
+      "step12": {
         "title": "Kusten och en turistattraktion",
         "port": "Vissa byggnader kan bara uppföras vid vattnet. Den här containerterminalen är en av dem: den står på en tomt vid havet och utbyter varor med omvärlden via fartyg.",
         "island": "Genom att fylla ut havet kan du till och med skapa en konstgjord ö som den här. När en bro förbinder den med land kan du bygga där precis som på fastlandet.",
@@ -32,159 +82,86 @@
         "offshore": "Vissa anläggningar står ute till havs. Den här havsbaserade vindkraftparken producerar el utan att ta mark i anspråk och skickar den i land via kraftledningar.",
         "landmark": "Turistattraktioner lockar besökare från platser utanför staden. Du kan inte bygga dem själv, så när du hittar en bör du ordna hotell och transporter som ger staden liv."
       },
-      "step6": {
-        "title": "Slitna byggnader",
-        "aged": "Det här är samma sorts byggnad som flerbostadshuset nyss, men väggarna är smutsiga. Smutsiga väggar betyder att en byggnad har blivit gammal och sliten.",
-        "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
-        "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen och ligger kvar tills du som borgmästare låter röja bort den."
-      },
-      "step7": {
-        "title": "Händelser och olyckor",
-        "fire": "Lågor och rök betyder att det brinner i byggnaden. En brandstation i närheten begränsar skadorna.",
-        "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
-        "sanitation": "Där sopsäckar hopar sig längs gatan och den här ikonen visas är de sanitära förhållandena dåliga och invånarnas hälsa tar skada. Bygg fler avfallsanläggningar och reningsverk.",
-        "accident": "Står det en krockad bil på vägen har det skett en trafikolycka. Olyckor är vanligare på hårt trafikerade vägar och på vägar där hastighetsgränsen är för hög."
-      },
-      "step8": {
-        "title": "Pågående byggen",
-        "planned": "En halvgenomskinlig byggnad är planerad men ännu inte byggd. Har den en ikon, som den till höger, är byggstarten vilande: arbetet börjar inte förrän du bestämmer ett startdatum.",
-        "constructing": "När bygget startar jämnas marken till bakom ett stängsel, som till vänster. Sedan reser sig byggnaden innanför byggnadsställningar, som till höger. Ikonen till höger betyder att bygget är försenat på grund av brist på pengar.",
-        "demolishing": "En byggnad som blir lägre våning för våning uppifrån håller på att rivas.",
-        "road": "Även vägar ser ut som byggarbetsplatser tills de är färdiga. Den här ikonen betyder att vägbygget är försenat på grund av brist på pengar."
-      },
-      "step9": {
-        "title": "Problem med platsen",
-        "nonconforming": "Den här ikonen visar en byggnad som inte följer byggreglerna för sin tomt. Den repareras inte och rivs därför när den har blivit för sliten.",
-        "far": "Den här ikonen visar en byggnad som ligger långt från närmaste väg. Människor och varor har svårt att ta sig dit och därifrån, så förläng en väg närmare byggnaden.",
-        "resource": "Den här ikonen visar en naturresurs som snart är slut. När den är förbrukad kan anläggningarna som bryter den eller hämtar vatten där inte längre arbeta."
-      },
-      "step10": {
-        "title": "Varningar från anläggningar",
-        "capacity": "Den här ikonen visar en anläggning som går nära sin kapacitetsgräns. Den klarar knappt någon större efterfrågan, så överväg att bygga en till.",
-        "disconnected": "Den här ikonen visar en anläggning som inte är ansluten till en kraftledning eller vattenledning. Den här transformatorstationen kan till exempel inte fördela el förrän du ansluter en kraftledning.",
-        "stopped": "Den här ikonen betyder att en anläggning för el, vatten eller liknande står still eller har rasat. Så länge den här vattenpumpstationen står still når inget vatten byggnaderna runt omkring.",
-        "understaffed": "Den här ikonen visar en offentlig anläggning som inte kan fylla sin uppgift. Det här sjukhuset har för lite personal. Klicka på en anläggning för att se vad den saknar."
-      },
-      "step11": {
-        "title": "Stadens utkant",
-        "slum": "Små skjul som står tätt ihop är en slum. Den växer när fler inte hittar någon bostad och krymper när det finns tillräckligt med bostäder.",
-        "stations": "Längs spåret finns två stationer. Det räcker med en plattform för att få en station, som till vänster, men med en stationsbyggnad, som till höger, kan du samla flera plattformar i en och samma station.",
-        "border": "Rektangeln där terrängen visas i detalj är marken du kan bygga på. Vägen och spåret fortsätter över gränsen och ut ur staden, och på andra sidan ser du en gränsövergång och ytterligare en station.",
-        "farewell": "Här slutar rundturen. Vad ikonerna betyder kan du när som helst se på fliken ”Varningar” i visningspanelen. När du trycker på ”$t(tutorial.nextButton)” tas byggnaderna från rundturen bort och du kan börja bygga din stad."
-      },
-      "step12": {
-        "title": "Låt staden växa av sig själv",
-        "run": "Låt först tiden gå. Tryck på ”Start” i cockpiten en enda gång.",
-        "proposal": "När de lediga tomterna börjar ta slut föreslår staden i slutet av en omgång att vägnätet byggs ut. På kartan är linjerna nya vägar och rutorna de tomter som skapas när vägarna är färdiga. Kontrollera den beräknade kostnaden och tryck sedan på ”OK” för att godkänna förslaget.",
-        "explain": "Godkända vägar får statusen ”Bygge planerat”. När de är färdiga skapas tomter längs dem, och invånare och företag börjar uppföra byggnader. Du behöver inte vänta på ett förslag: du kan också måla ett område med ”Automatisk stadsutveckling” i ikonpanelen för att bygga ut staden. Nu ska du själv bygga en väg. Tryck på ”Nästa”."
-      },
       "step13": {
-        "title": "Förläng vägen",
-        "description": "Som borgmästare kan du förstås också bygga vägar själv för hand. Dra en väg från huvudgatan mot dig för att skapa ett nytt bostadsområde. Tryck på ”Vägar, järnväg och infrastruktur” i ikonpanelen för att öppna byggpanelen.",
-        "confirm": "Marken längs en väg delas in i tomter när vägen är färdigställd. Under ”Tomter längs vägen när den är klar” i byggpanelen kan du välja tomternas storlek för vägens vänstra och högra sida. Välj efter vilka byggnader du vill locka hit: mindre tomter passar bostäder, större passar fabriker och jordbruk. Det här ska bli ett bostadsområde, så låt inställningen vara som den är. Tryck på ”Bekräfta” i byggpanelen för att spara och tryck sedan på ”Nästa”."
+        "title": "Anläggningar vid hav och berg",
+        "oil": "Oljeplattformen pumpar upp råolja från havsbotten. En ledning på havsbotten för den till oljeterminalen vid kusten.",
+        "ferry": "Färjan går mellan två bryggor längs en färjeled och tar med människor och bilar. Underhållsdockan bredvid tillhandahåller fartygen.",
+        "ore": "Malmen från metallgruvan lastas på tåg vid lastningsstationen intill och körs till lossningsstationen vid hamnen.",
+        "farewell": "Här slutar rundturen. Anläggningarna du har sett står kvar, så kom gärna tillbaka när du undrar hur något byggs. Vad ikonerna betyder kan du när som helst se på fliken ”Varningar” i visningspanelen."
       },
       "step14": {
+        "title": "Anslut en väg till förorten",
+        "description": "Ett ”Förortsbostadsområde” utanför staden kan tas med när en väg når infarten. Dra en väg från huvudgatan bort till förorten. Tryck på ”Vägar, järnväg och infrastruktur” i ikonpanelen för att öppna byggpanelen."
+      },
+      "step15": {
         "title": "Färdigställ vägen",
         "description": "Vägen har fortfarande statusen ”Bygge planerat”. En planerad väg kan inte användas – först när bygget är klart kan människor och bilar ta sig fram. Tryck på ”Start” i cockpiten 2–3 gånger för att låta tiden gå och vänta tills vägen är färdig. Bygget kostar pengar varje månad så länge det pågår.",
         "description_week": "Vägen har fortfarande statusen ”Bygge planerat”. En planerad väg kan inte användas – först när bygget är klart kan människor och bilar ta sig fram. Tryck på ”Start” i cockpiten 2–3 gånger för att låta tiden gå och vänta tills vägen är färdig. Bygget kostar pengar varje vecka så länge det pågår."
       },
-      "step15": {
-        "title": "Tomterna är klara",
-        "description": "Vägen är färdig och tomter har skapats längs den. Byggnader kan bara uppföras på tomter, och eftersom tomten ligger mot en väg kan människor och varor komma och gå. Vill du lägga till tomter längs en befintlig väg gör du det med ”Tomter” i ikonpanelen."
-      },
       "step16": {
-        "title": "Skapa en stadsdel",
-        "description": "Innan något byggs ska du bestämma vad den här gatan ska bli. Utan en inriktning kan det dyka upp en fabrik alldeles intill bostäderna. Inriktningen för olika platser bestäms per stadsdel. Stadsdelar tilldelas väg för väg, och en tomt hör till samma stadsdel som vägen den ligger mot. Tryck på ”Stadsdelar” i ikonpanelen för att öppna fönstret ”Redigera stadsdelar”. Där ser du att hela staden just nu är en enda stadsdel.",
-        "create": "Välj markeringssättet ”Gatusida”. Byt verktyg till ”Skapa ny stadsdel”, håll ned Ctrl och dra längs vägen du förlängde. Båda sidorna av vägen du målar, och tomterna som ligger mot den, blir en ny stadsdel."
+        "title": "Tomterna är klara",
+        "description": "Vägen är färdig och tomter har skapats längs den. Invånare och företag bygger själva på tomterna. När du bygger går det till som med en väg: välj en typ i byggpanelen, klicka på en plats och bekräfta."
       },
       "step17": {
-        "title": "Stadsdelen är skapad",
-        "description": "Den nya gatan är nu en egen stadsdel, skild från stadskärnan. Du kan följa befolkning och priser per stadsdel och bestämma vilka byggnader som får uppföras där, så att varje område kan utvecklas på det sätt som passar det. När du har tittat färdigt, stäng fönstret ”Redigera stadsdelar”."
-      },
-      "step18": {
-        "title": "Öppna stadsdelens detaljer",
-        "description": "Nu ska vi göra den nya stadsdelen till ett bostadsområde. Visa stadsdelarna med ikonen längst ned till vänster på skärmen och klicka på etiketten för stadsdelen du nyss skapade för att öppna dess detaljer."
-      },
-      "step19": {
-        "title": "Gör det till ett bostadsområde",
-        "description": "Med byggreglerna längre ned i panelen väljer du vilka byggnader som får uppföras på stadsdelens tomter. Här vill vi ha ett lugnt bostadsområde, så klicka på alla byggnader utom ”Flerbostadshus” och ”Villa” för att stänga av dem."
-      },
-      "step20": {
-        "title": "Kontrollera en tomt",
-        "description": "Reglerna du bestämmer för en stadsdel gäller alla tomter i den. Visa tomterna med ikonen längst ned till vänster på skärmen och klicka på tomten med den röda markören för att öppna tomtens detaljer."
-      },
-      "step21": {
-        "title": "Reglerna gäller",
-        "description": "Längre ned i tomtpanelen ser du att stadsdelens regel, som bara tillåter ”Flerbostadshus” och ”Villa”, gäller här. Nu kan bara bostäder byggas längs den här gatan. Du behöver inte ställa in tomterna en och en – när stadsdelen har en inriktning följer hela gatan den."
-      },
-      "step22": {
-        "title": "Bygg bostäder",
-        "description": "Nu bygger vi allmännyttiga bostäder. Normalt bygger den privata sektorn bostäder automatiskt när folk vill bo här, men om staden bygger allmännyttiga bostäder kan en bostadsbrist åtgärdas snabbt. Tryck på ”Bygg” i ikonpanelen.",
-        "select": "Välj ”Flerbostadshus” i kategorin ”Bostäder”, klicka på valfri tomt i den nya stadsdelen för att välja byggplats och tryck på ”Bekräfta”."
-      },
-      "step23": {
-        "title": "Färdigställ bostäderna",
-        "description": "Precis som vägar går byggnader inte att bo i bara för att de är planerade. Ett flerbostadshus tar mer än ett halvår att bygga. Tryck på ”Start” för att låta tiden gå och vänta tills det är färdigt."
-      },
-      "step24": {
         "title": "Kontrollera att elen når fram",
         "description": "Vi tittar närmare på ett hushåll för att se om stadens invånare har el.\nKlicka på flerbostadshuset med den röda markören. Besök hemmetälj hushållet under ”Hyresgäster” på fliken ”Byggnad”.",
         "visit": "Med knappen ”Besök hemmet” högst upp i panelen kan du se hur det ser ut hemma hos det här hushållet. Vi tar en titt.",
         "night": "På natten syns elbrist tydligt. Ljuset tänds inte i byggnader utan hyresgäster eller utan el."
       },
-      "step25": {
-        "title": "Bygg ett solkraftverk",
-        "description": "För att leverera el behövs först ett kraftverk som producerar den. Bygg ett ”Solkraftverk” på tomten med den röda markören. Normalt tar det tid att bygga färdigt, men eftersom det här är en handledning hoppar vi över byggtiden."
-      },
-      "step26": {
+      "step18": {
         "title": "Bygg en transformatorstation",
         "description": "Högspänningselen från ett kraftverk kan inte användas av hushållen som den är. En transformatorstation omvandlar den till el som hushållen kan använda och fördelar den till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Transformatorstation” på tomten med den röda markören nära flerbostadshuset."
       },
-      "step27": {
+      "step19": {
         "title": "Anslut med en kraftledning",
-        "description": "Även om kraftverket och transformatorstationen ligger långt ifrån varandra kopplas de ihop så länge elen har en väg att färdas. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Kraftledning” under ”El” och dra en ledning från solkraftverkets anslutningspunkt till transformatorstationens anslutningspunkt. Drar du en rak linje mellan punkterna räcker det med en enda ledning."
+        "description": "En kraftledning från den havsbaserade vindkraftparken når redan staden. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Kraftledning” under ”El” och dra en ledning från transformatorstationens anslutningspunkt till stolpen med den röda markören."
       },
-      "step28": {
+      "step20": {
         "title": "Kontrollera elförsörjningen",
-        "description": "Låt tiden gå. Det kan ta några månader innan elen från solkraftverket når transformatorstationen via ledningen."
+        "description": "Tryck på ”Start” för att låta tiden gå och vänta tills elen från den havsbaserade vindkraftparken når transformatorstationen."
       },
-      "step29": {
+      "step21": {
         "title": "Kontrollera ljuset igen",
         "description": "Besök samma hushåll igen vid den röda markören. Om det ännu är mörkt, gå ut med Esc, låt tiden gå och kom tillbaka."
       },
-      "step30": {
+      "step22": {
         "title": "Hitta en vattentäkt",
         "description": "Nu är det vattnets tur. Kranvattnet tas in från en vattentäkt vid strandkanten och skickas ut i staden. Ta först reda på var det går att ta in vatten. Tryck på ”Visning” i cockpiten för att öppna visningspanelen.",
         "show": "Välj ”Naturresurser” bland de lodräta flikarna och byt till ”Synlig”. Vattentäkterna visas i ljusblått på kartan. Klicka på vattentäkten med den röda markören för att öppna dess detaljer."
       },
-      "step31": {
+      "step23": {
         "title": "Bygg ett vattenintag",
         "description": "Ett vattenintag tar in vatten från en vattentäkt och måste därför byggas vid strandkanten där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten. Eftersom det här är en handledning hoppar vi över byggtiden."
       },
-      "step32": {
+      "step24": {
         "title": "Bygg en vattenpumpstation",
-        "description": "Vattnet som tas in kan inte fördelas till hushållen som det är. Precis som transformatorstationen fördelar el levererar en vattenpumpstation vatten till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Vattenpumpstation” på tomten med den röda markören bredvid transformatorstationen."
+        "description": "Vattnet som tas in kan inte fördelas till hushållen som det är. Precis som transformatorstationen fördelar el levererar en vattenpumpstation vatten till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Vattenpumpstation” på tomten med den röda markören."
       },
-      "step33": {
+      "step25": {
         "title": "Anslut med en vattenledning",
         "description": "Det behövs en ledning som för vattnet från vattenintaget till vattenpumpstationen. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Vattenledning” under ”Vatten” och dra ledningen från vattenintagets anslutningspunkt till vattenpumpstationens anslutningspunkt. Dra en rak linje mellan punkterna så att ledningen inte korsar huvudgatan."
       },
-      "step34": {
+      "step26": {
         "title": "Kontrollera vattenförsörjningen",
         "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattenpumpstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
       },
-      "step35": {
-        "title": "Anslut en väg till förorten",
-        "description": "Vattnet har nått vattenpumpstationen så den grundläggande försörjningen är på plats. Till sist ska vi införliva ett närliggande ”Suburban Residential Area” i staden. Innan en oinförlivad förort kan tas med måste du ansluta en väg till en infart längs dess ytterkant. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och dra en väg från änden av gatan du förlängde till infarten till förorten bortom den. Eftersom det här är en handledning hoppar bekräftelsen och ”Nästa” över byggtiden."
-      },
-      "step36": {
+      "step27": {
         "title": "Införliva förortsbostadsområdet",
         "description": "Vägen är nu öppen och du kan införliva förorten i slutet av din gata. Förortsbostadsområden tas in i staden med införlivningspoäng när de är anslutna med väg. Klicka på hänglåsikonen ovanför den röda markören för att öppna detaljpanelen.",
         "annex": "I detaljpanelen kan du se invånarnas kompetensprofil, uppskattad befolkning, förväntat el- och vattenbehov samt poängkostnaden. Alla villkor är uppfyllda, så tryck på ”Annex Suburb” för att ta in området i staden och tryck sedan på ”Nästa”."
       },
-      "step37": {
+      "step28": {
+        "title": "Öppna en tunnelbanelinje",
+        "description": "Till sist öppnar vi en kollektivtrafiklinje. Tryck på ”+ Ny linje” under ”Kollektivtrafik” i ikonpanelen och välj ”Tunnelbanelinje”. Klicka i tur och ordning på plattformarna vid de två stationerna med röd markör, klicka på den första hållplatsen igen för att sluta slingan och tryck på ”Bekräfta”."
+      },
+      "step29": {
+        "title": "Få tunnelbanan att rulla",
+        "run": "Tryck på ”Start” för att låta tiden gå. Fordonen anländer och linjen börjar gå.",
+        "watch": "Tunnelbanan rullar. Monorail, LRT, bussar, färjor och godståg kommer i gång på samma sätt när du öppnar en linje."
+      },
+      "step30": {
         "title": "Grunderna är på plats",
-        "description": "Du har införlivat förortsbostadsområdet i din stad. Norrut finns ytterligare en förort med en annan invånarprofil, så prova gärna att dra dit en väg och införliva den när du bygger vidare. Dra vägar, skapa tomter, ställ in stadsdelsregler, bygg bostäder, ordna el och vatten och införliva förorter – det är grundflödet i stadsbyggande. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
+        "description": "Anslut vägar, ordna el och vatten, införliva förorter och kör kollektivtrafik – det är grundflödet i stadsbyggande. Du kan fortsätta spela i den här staden. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
       }
     },
     "hudGuideSkip": "Hoppa över handledningen",
@@ -226,154 +203,6 @@
       "stat": "Här ser du detaljerade grafer över befolkning, inkomst, pendling, nöjdhet, ekonomi och priser.",
       "displayTray": "Längst ned till vänster finns visningsknapparna. Med en knapp växlar du visningen av byggnader, vägar, dekorobjekt som träd, tomter, höjdkurvor, stadsdelar, varningar och planerade byggen. Bra när byggnader skymmer vägarna."
     },
-    "scenario4": {
-      "title": "Bygg en järnväg",
-      "description": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. Köp in marken och riv sjukhuset för att ge plats åt spåren. Dra banan på en viadukt över vägen och håll ett öga på kurvor och lutningar. När stationerna och depån är klara kan du koppla in strömmen och börja köra tågen.",
-      "step1": {
-        "title": "Bygg upphöjda plattformar",
-        "description": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "open": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "variant": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "start": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "end": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "confirm": "Öppna ”Vägar, järnväg och infrastruktur” → ”Järnväg” och bygg ”Upphöjd sidoplattform” på stadens västra sida och ”Dubbelspår med sidoplattformar” på den östra. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta. Båda ska ligga på 6 m höjd.",
-        "town": "Bygg ”Upphöjd sidoplattform” på västra sidan. Vänsterklicka på start- och slutpunkten i cirklarna på 6 m höjd, högerklicka för att bestämma formen och bekräfta.",
-        "new": "Bygg nu den östra sidan. Tryck på ”Tillbaka” i panelen för att återgå till typlistan och välj ”Dubbelspår med sidoplattformar” under ”Järnväg”. Vänsterklicka på start- och slutpunkten i cirklarna på 6 m höjd, högerklicka för att bestämma formen och bekräfta. Om du har stängt panelen kan du öppna den igen via ”Vägar, järnväg och infrastruktur”.",
-        "east": "Bygg nu den östra sidan. Tryck på ”Tillbaka” i panelen för att återgå till typlistan och välj ”Dubbelspår med sidoplattformar” under ”Järnväg”. Vänsterklicka på start- och slutpunkten i cirklarna på 6 m höjd, högerklicka för att bestämma formen och bekräfta. Om du har stängt panelen kan du öppna den igen via ”Vägar, järnväg och infrastruktur”."
-      },
-      "step2": {
-        "title": "Bygg stationsbyggnader och entréer",
-        "description": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "open": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "variant": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "start": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "end": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "confirm": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "town": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "new": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta.",
-        "east": "Välj ”Enkel stationsbyggnad” och förbind de två markörerna på västra respektive östra sidan, så att en kort gång leder tvärs över plattformen. Entréerna placeras precis på båda sidor om plattformen. Vänsterklicka på start- och slutpunkten i cirklarna, högerklicka för att bestämma formen och bekräfta."
-      },
-      "step3": {
-        "title": "Planera delsträckan som kräver markförvärv",
-        "description": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "open": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "variant": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "start": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "end": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "confirm": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "town": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "new": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan.",
-        "east": "Välj ”Dubbelspår” och dra en rak linje på 6 m höjd från den västra plattformens östra ände till huvudgatans västra ände. Sträckan går över byggnader, så markförvärv krävs. Bekräfta planen och tryck på ”Nästa”. Byggtiden hoppas inte över på den här delsträckan."
-      },
-      "step4": {
-        "title": "Beordra rivning av sjukhuset",
-        "description": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "open": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "variant": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "start": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "end": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "confirm": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "town": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "new": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”.",
-        "east": "För privata byggnader startar förhandlingar om markförvärv automatiskt, men sjukhuset är en offentlig anläggning som tillhör staden. Det rivs inte automatiskt och hindrar byggstarten för spåret. Klicka på sjukhuset och tryck på ”Riv” bland knapparna högst upp. När det står ”Rivning planerad” trycker du på ”Nästa”."
-      },
-      "step5": {
-        "title": "Vänta tills delsträckan är klar",
-        "description": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "open": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "variant": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "start": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "end": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "confirm": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "town": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "new": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge.",
-        "east": "Låt tiden gå och vänta tills den privata marken är förvärvad, sjukhuset rivet och spårbygget klart. Det tar några månader. Här hoppas byggtiden inte över, så du ser hur spåret blir färdigt genom ett vanligt bygge."
-      },
-      "step6": {
-        "title": "Lägg spår rakt ovanför huvudgatan",
-        "description": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "open": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "variant": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "start": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "end": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "confirm": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "town": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "new": "Lägg ”Dubbelspår” på 6 m höjd från huvudgatans västra ände till dess östra ände. Om spåret följer vägens mitt hamnar det inte över de privata tomterna längs gatan, och du slipper markförvärv. Viker spåret av från vägen och går över byggnader krävs markförvärv eller rivning av offentliga anläggningar.",
-        "east": "Lägg till sist ”Dubbelspår” på 6 m höjd från huvudgatans östra ände till den östra plattformens västra ände. När de två plattformarna är sammankopplade hoppar ”Nästa” över byggtiden."
-      },
-      "step7": {
-        "title": "Bygg depån",
-        "description": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "open": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "variant": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "start": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "end": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "confirm": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "town": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "new": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar.",
-        "east": "Välj ”Järnvägsdepå” i byggpanelen och bygg den på tomten med den röda markören norr om staden. Placera den själv även här. ”Nästa” hoppar över depåns byggtid och gör den klar."
-      },
-      "step8": {
-        "title": "Justera kurva och lutning och anslut till huvudspåret",
-        "description": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "open": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "variant": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "start": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "end": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "confirm": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "town": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "new": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter.",
-        "east": "Använd ”Järnvägsspår” och dra en bred båge österut från depåns östra anslutningspunkt i marknivå, via markören i nordost och fram till anslutningen till huvudspåret på 6 m höjd. Använd de röda mellanpunkterna som riktmärken så att du håller dig inom gränserna för kurvradie och lutning. När du har bekräftat formen med högerklick kan du justera den genom att dra i hörnpunkter och kontrollpunkter."
-      },
-      "step9": {
-        "title": "Mata depån med el från kraftverket",
-        "description": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "open": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "variant": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "start": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "end": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "confirm": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "town": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "new": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan.",
-        "east": "För att kunna köra eltåg måste du dra en kraftledning från kraftverket. Använd ”Kraftledning” och förbind kraftverkets anslutningspunkt med den gemensamma anslutningspunkten på depåns östra sida. Bekräfta sedan."
-      },
-      "step10": {
-        "title": "Öppna järnvägslinjen",
-        "description": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "open": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "variant": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "start": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "end": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "confirm": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "town": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "new": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta.",
-        "east": "Öppna ”Kollektivtrafik” → ”+ Ny linje” och välj ”Regionaltågslinje”. Placera hållplatser på den västra och den östra upphöjda plattformen och klicka sedan på den första hållplatsen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 5 minuter och bekräfta."
-      },
-      "step11": {
-        "title": "Kontrollera fordon och trafik",
-        "description": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "open": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "variant": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "start": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "end": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "confirm": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "town": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "new": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än.",
-        "east": "Låt tiden gå och kontrollera linjens kapacitet och avgångsintervall i kollektivtrafikens översikt. Det tar några månader innan depån har skaffat fordon. När linjen har kapacitet är den öppnad. Invånarna väljer resväg med promenader inräknade, så på en kort sträcka mellan stationerna kanske det inte finns några passagerare än."
-      },
-      "step12": {
-        "title": "Sammanfattning av järnvägsbygget",
-        "description": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "open": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "variant": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "start": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "end": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "confirm": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "town": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "new": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer.",
-        "east": "Kameran har flyttats till den västra stationen. Titta på tågen som stannar vid plattformen. Du har byggt plattformar, stationsbyggnader, huvudspår, en depå med anslutningsspår, elförsörjning och en linje. Du har gått igenom förvärv av privat mark och rivning av en offentlig anläggning, och på sträckan rakt ovanför vägen slapp du markförvärv. Samma sätt att justera linjeföringen efter kurvradie och lutning kan du använda när du bygger andra linjer."
-      }
-    },
     "complete": {
       "title": "Handledningen är klar",
       "description": "Grattis! Nu är handledningen klar. Tryck på ”Avsluta” för att stänga guiden och fortsätta spela fritt i den här staden.",
@@ -400,200 +229,10 @@
       "preparing": "Förbereder handledningens startläge.",
       "finishFailed": "Det gick inte att avsluta handledningen. Försök igen."
     },
-    "trade": {
-      "title": "Börja med internationell handel",
-      "description": "En lokal fabrik vill hitta kunder utomlands. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
-      "step1": {
-        "description": "För att kunna exportera livsmedlen som produceras på ön behövs en exportkaj. Bygg en ”Containerterminal” på tomten vid kusten med den röda markören. Eftersom det här är en handledning hoppas byggtiden över.",
-        "title": "Bygg en containerhamn"
-      },
-      "step2": {
-        "description": "Det tar några månader innan fabrikens produktion och transporter kommer i gång, så låt tiden gå och titta på hamnens exportresultat. Stäng detaljerna för containerterminalen och öppna dem igen, så kan du se import- och exportresultaten under ”Godshantering”.",
-        "title": "Kontrollera livsmedelsexporten"
-      },
-      "step3": {
-        "description": "Nu har du en plats för import och export med fartyg. Bygg härnäst en plats för import och export med järnväg. Bygg en ”Internationell godsstation” på tomten längs vägen med den röda markören. Vid den östra gränsen finns ett spår som leder in i grannlandet och en godsstation vid gränsen.",
-        "title": "Bygg en internationell godsstation"
-      },
-      "step4": {
-        "open": "Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och välj ”Containerlastplattform” under ”Järnväg”.",
-        "place": "Lägg en plattform norr om den internationella godsstationen, parallellt med stationen. Vänsterklicka inuti den blå cirkeln (väster) för att placera startpunkten och inuti den röda cirkeln (öster) för att placera slutpunkten, och högerklicka sedan i 3D-vyn för att bestämma formen. Ändra ”Plattformens sida” till ”Insida” och kontrollera att plattformen hamnar på stationsbyggnadens sida (södra sidan) innan du bekräftar. När du är klar trycker du på ”Nästa”.",
-        "title": "Bygg en plattform bredvid stationen"
-      },
-      "step5": {
-        "description": "Tryck på ”Tillbaka” för att återgå till listan och välj ”Järnvägsspår”. Lägg spår från plattformens östra ände till den västra änden av spåret som kommer in från gränsgodsstationen utanför staden.",
-        "title": "Lägg spår fram till gränsen"
-      },
-      "step6": {
-        "title": "Bygg depån",
-        "description": "Bygg en ”Järnvägsdepå” på tomten längs spåret med den röda markören. När du trycker på ”Nästa” hoppas byggtiden över, eftersom det här är en handledning, och depån blir klar."
-      },
-      "step7": {
-        "title": "Anslut depån till huvudspåret",
-        "description": "Lägg ett anslutningsspår från anslutningspunkten i depåns östra ände till huvudspåret. Låt det ansluta till huvudspåret i en flack vinkel österut i stället för i rät vinkel. När du är klar trycker du på ”Nästa”."
-      },
-      "step8": {
-        "description": "Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen och använd ”Kraftledning” under ”El” för att förbinda anslutningspunkten på solkraftverket öster om staden med depåns anslutningspunkt.",
-        "title": "Mata depån med el"
-      },
-      "step9": {
-        "description": "Tryck på ”+ Ny linje” under ”Kollektivtrafik” och välj ”Internationell godslinje” som typ. Placera hållplatser på plattformarna vid den internationella godsstationen och gränsgodsstationen, klicka på den första hållplatsen för att sluta slingan och öppna linjen. Tågen kan inte mötas på enkelspår, så ställ in målintervallet för avgångar på 45 minuter, så att ett tågsätt hinner köra fram och tillbaka.",
-        "title": "Öppna den internationella godslinjen"
-      },
-      "step10": {
-        "description": "Låt tiden gå och kontrollera att godståg börjar trafikera den internationella godslinjen. Det tar några månader innan depån har anställt personal, köpt in material och tagit fram fordon.",
-        "title": "Kör godstågen"
-      }
-    },
-    "mining": {
-      "title": "Utvinn naturresurser",
-      "description": "Under ön finns värdefulla resurser, men det finns inget sätt att frakta ut dem. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
-      "step1": {
-        "description": "Slå på visningen av naturresurser och öppna detaljpanelen för malmfyndigheten i sydost.",
-        "title": "Undersök malmfyndigheten"
-      },
-      "step2": {
-        "description": "Bygg en ”Metallgruva” på tomten med den röda markören ovanpå malmfyndigheten i sydost. Eftersom det här är en handledning hoppas byggtiden över.",
-        "title": "Bygg en gruva"
-      },
-      "step3": {
-        "description": "Bygg en ”Malmlastningsstation” på den stora befintliga tomten sydost om gruvan. På lastningsstationen lastas malmen som bryts i gruvan på tågen.",
-        "title": "Bygg en lastningsstation bredvid gruvan"
-      },
-      "step4": {
-        "description": "Bygg en ”Malmlossningsstation” på den stora befintliga tomten söder om hamnen. På lossningsstationen lossas malmen som tågen har fraktat dit, så att den kan föras vidare.",
-        "title": "Bygg en lossningsstation nära hamnen"
-      },
-      "step5": {
-        "description": "Bygg en ”Bulkhamn” på tomten med den röda markören vid kusten.",
-        "title": "Bygg en bulkhamn"
-      },
-      "step6": {
-        "open": "Välj ”Malmlastplattform” under ”Järnväg” och förbind de två markörerna sydväst om lastningsstationen och de två söder om lossningsstationen. Vänd båda plattformarna mot respektive anläggning.",
-        "loading": "Välj ”Malmlastplattform” under ”Järnväg” och förbind de två markörerna sydväst om lastningsstationen och de två söder om lossningsstationen. Vänd båda plattformarna mot respektive anläggning.",
-        "unloading": "Välj ”Malmlastplattform” under ”Järnväg” och förbind de två markörerna sydväst om lastningsstationen och de två söder om lossningsstationen. Vänd båda plattformarna mot respektive anläggning.",
-        "title": "Bygg en plattform bredvid stationen"
-      },
-      "step7": {
-        "town": "Lägg godsspår från hamnplattformens östra ände, via södra sidan av vägens mittpunkt, till bergsplattformens nordvästra ände. Spåret är inte anslutet än, så du får lägga det själv. Använd kurvor för att rikta in färdriktningen, ställ in ”Följ terrängen” på ”Följ inte” för sträckan uppför berget och justera formen tills de röda varningarna för lutning och kurvradie försvinner. Lägg till mellanpunkter så att varje delsträcka är högst 500 m.",
-        "climb": "Lägg godsspår från hamnplattformens östra ände, via södra sidan av vägens mittpunkt, till bergsplattformens nordvästra ände. Spåret är inte anslutet än, så du får lägga det själv. Använd kurvor för att rikta in färdriktningen, ställ in ”Följ terrängen” på ”Följ inte” för sträckan uppför berget och justera formen tills de röda varningarna för lutning och kurvradie försvinner. Lägg till mellanpunkter så att varje delsträcka är högst 500 m.",
-        "title": "Förbind de två stationerna med spår"
-      },
-      "step8": {
-        "title": "Bygg depån",
-        "description": "Bygg en ”Järnvägsdepå” på den befintliga tomten sydväst om hamnen. Vänd den så att ett spår kan dras från anslutningspunkten i den östra änden till hamnplattformen."
-      },
-      "step9": {
-        "title": "Anslut depån till huvudspåret",
-        "description": "Lägg ett anslutningsspår från depåns östra anslutningspunkt i marknivå till hamnplattformens västra ände. Låt det ansluta mjukt i en flack vinkel."
-      },
-      "step10": {
-        "description": "Dra en kraftledning från anslutningspunkten på det befintliga solkraftverket till den gemensamma anslutningspunkten i depåns östra ände.",
-        "title": "Mata depån med el"
-      },
-      "step11": {
-        "description": "Välj ”Kollektivtrafik” → ”Ny linje” → ”Malmgodslinje”, placera hållplatser på malmplattformarna vid berget och vid hamnen och klicka på den första hållplatsen för att sluta slingan. Tågen kan inte mötas på enkelspår, så ställ in målintervallet för avgångar på 45 minuter, så att ett tågsätt hinner köra fram och tillbaka, och bekräfta.",
-        "title": "Öppna malmgodslinjen"
-      },
-      "step12": {
-        "description": "Låt tiden gå och sätt i gång brytning, lastning, järnvägstransport, lossning och export. Det tar några månader att skaffa fordon och få i gång transporterna.",
-        "title": "Låt tiden gå"
-      },
-      "step13": {
-        "description": "Låt tiden gå och kontrollera mottagen och exporterad malm i detaljerna för bulkhamnen vid kusten. Det tar några månader att skaffa fordon och att bryta och transportera malm.",
-        "title": "Kontrollera malmexporten"
-      }
-    },
-    "tourism": {
-      "title": "Utveckla turismen",
-      "description": "Det saknas både hamn och boende för att ta emot resenärer till öns ruiner, och det finns ingen busslinje för turister. Bygg ett hotell vid ruinerna och ordna en busslinje dit från kryssningsterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
-      "step1": {
-        "description": "Bygg ett ”Turisthotell” på tomten med den röda markören väster om de antika ruinerna. Eftersom det här är en handledning hoppas byggtiden över.",
-        "title": "Bygg ett hotell vid ruinerna"
-      },
-      "step2": {
-        "description": "Det behövs en hamn för att ta emot turister. Bygg en ”Kryssningsterminal” på den markerade tomten i hamnen.",
-        "title": "Bygg en kryssningsterminal"
-      },
-      "step3": {
-        "description": "Turisterna har inga egna bilar, så du behöver ordna kollektivtrafik. Välj ”Kollektivtrafik” → ”Ny linje” och välj ”Busslinje”. Placera hållplatser på vägarna vid de röda markörerna i ordningen hamnen → bostäderna → ruinerna → bostäderna, och klicka till sist på hållplatsen vid hamnen för att sluta slingan. Ställ in biljettpriset på 0 och målintervallet för avgångar på 1 minut och bekräfta.",
-        "title": "Lägg upp en busslinje mellan hamnen och ruinerna"
-      },
-      "step4": {
-        "description": "Låt tiden gå och ta emot turister. Det tar några månader innan anläggningarna är i drift och bussarna är anskaffade.",
-        "title": "Låt tiden gå"
-      },
-      "step5": {
-        "description": "Kontrollera försäljningen på restaurangen vid ruinerna och antalet passagerare på busslinjen du skapade. Steget är klart när turister har anlänt, restaurangens försäljning har ökat jämfört med starten och bussen används. Låt tiden gå ytterligare vid behov.",
-        "title": "Kontrollera försäljning och busspassagerare"
-      }
-    },
     "intro": {
-      "controls": "Som nyvald borgmästare får du i uppdrag att bygga en stad där invånarna kan leva tryggt. Här finns ännu inga bostäder för nya invånare, och inte heller el eller vatten som vardagen kräver. Förläng vägen, anlägg ett bostadsområde och ordna el och vatten till de nya husen.",
-      "scenario4": "Vi vill knyta ihop bostadsområdet och arbetsplatserna med järnväg, men längs den planerade sträckan ligger privata byggnader och ett offentligt sjukhus. Köp in marken och riv sjukhuset för att ge plats åt spåren. Dra banan på en viadukt över vägen och håll ett öga på kurvor och lutningar. När stationerna och depån är klara kan du koppla in strömmen och börja köra tågen.",
-      "trade": "Den lokala livsmedelsfabriken vill gärna sälja sina varor även utomlands. Staden vill också kunna ta in varor den behöver från andra länder. Skeppa ut fabrikens livsmedel via hamnen och hämta de varor staden saknar med godståg från grannlandet.",
-      "mining": "Under den här ön finns värdefulla resurser. Men det finns inget sätt att frakta dem från berget till hamnen, så öns näringsliv kan inte dra nytta av rikedomen. Öppna en gruva i bergen och kör malmen med godståg till hamnen så att ön kan exportera den.",
-      "tourism": "Öborna önskar att fler fick se de antika ruinerna inne på ön. Men det finns varken hamn eller boende för resenärer, och ingen busslinje från hamnen in till staden. Bygg ett hotell vid ruinerna och ordna en busslinje dit från kryssningsterminalen. När turisterna kommer kan du se hur många som tar bussen och hur mycket restaurangen vid ruinerna säljer för.",
+      "controls": "Som nytillträdd borgmästare ska du bygga en stad där man kan leva tryggt. Husen i den här orten saknar ännu el och vatten. Se dig omkring i staden, ordna sedan el och vatten till husen, välkomna den närliggande förorten och kör en tunnelbana till utlandet.",
       "heading": "En vädjan till borgmästaren",
-      "windowTitle": "Handledning",
-      "marine": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. Fyll ut ett område i havet för en tankfartygskaj och led råolja från fältet under havsbotten till kajen för export. Bygg en hängbro över inloppet till bukten och ordna en färjeförbindelse mellan staden och ön."
-    },
-    "marine": {
-      "title": "Utveckla havet",
-      "description": "Den här staden vid viken har ännu varken hamn eller oljeanläggningar. Fyll ut ett område i havet för en tankfartygskaj och led råolja från fältet under havsbotten till kajen för export. Bygg en hängbro över inloppet till bukten och ordna en färjeförbindelse mellan staden och ön.",
-      "step1": {
-        "title": "Planera en utfyllnad",
-        "description": "En hamn behöver en kaj där stora fartyg kan lägga till och mark att bygga anläggningarna på. Fyll ut havet längst in i viken för att skapa mark för en hamn. Tryck på ikonen ”Markarbeten”, vänsterklicka på de fyra röda markörerna i tur och ordning för att rita området och högerklicka för att sluta det. Kontrollera att kostnadsberäkningen gäller ”Utfyllnad” och bekräfta arbetet."
-      },
-      "step2": {
-        "title": "Gör klart den utfyllda marken",
-        "description": "Låt tiden gå minst en månad med ”Start” och tryck sedan på ”Nästa”. I den här lektionen finns inga byggföretag som kan utföra arbetet, så ”Nästa” hoppar över utfyllnadens byggtid. När den är klar har havet blivit mark, och kanten mot havet har blivit en kaj där fartyg kan lägga till."
-      },
-      "step3": {
-        "title": "Dra en väg ut på den utfyllda marken",
-        "description": "Även om du bygger en hamn eller en oljeterminal på den utfyllda marken kan ingen komma dit och arbeta, och inga varor kan fraktas, så länge den saknar väganslutning. Dra en väg från änden av stadens väg ut på den utfyllda marken. I den här lektionen blir vägen klar så snart du bekräftar den. Tryck på ”Vägar, järnväg och infrastruktur” i ikonpanelen för att öppna byggpanelen."
-      },
-      "step4": {
-        "title": "Bygg tankerkajen",
-        "description": "Tankfartygen som fraktar råolja är stora, så en hamn kan bara byggas där vattnet framför kajen är tillräckligt djupt. Vid kajen på den utfyllda marken är vattnet djupt, så den passar bra för en hamn. Tryck på byggnadsikonen, välj ”Tankerkaj” i kategorin ”Hamnar”, vänsterklicka inuti den röda cirkeln på kajen för att bestämma platsen och tryck på ”Bekräfta” i byggpanelen. I den här lektionen hoppas byggtiden över."
-      },
-      "step5": {
-        "title": "Slå en hängbro över vikens mynning",
-        "description": "Motorvägen tar slut på båda sidor om vikens mynning. Mynningen är hela 1,6 km bred, för bred för en vanlig bro på rader av brostöd, så förbind sidorna med en hängbro som klarar ett långt spann i ett enda svep. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Fyrfilig hängbro” under ”Motorvägar” och dra den från den norra änden (blå cirkel) till den södra änden (röd cirkel). Högerklicka för att bestämma formen, tryck på ”Bekräfta” i byggpanelen och tryck sedan på ”Nästa”."
-      },
-      "step6": {
-        "title": "Leta efter oljefältet under havsbotten",
-        "description": "Nu ska du använda havets resurser. Innan du bygger en oljeterminal behöver du kontrollera att det finns ett oljefält under havsbotten i närheten. Tryck på ”Visning” i cockpiten för att öppna visningspanelen.",
-        "show": "Välj ”Naturresurser” bland flikarna i kolumnen och växla till ”Synlig”. Nu syns ett oljefält som breder ut sig under vikens botten. Klicka på oljefältet vid den röda markören för att öppna detaljerna."
-      },
-      "step7": {
-        "title": "Bygg oljeterminalen",
-        "description": "Råoljan som pumpas upp ur oljefältet under havsbotten skickas i en rörledning till en oljeterminal på land och säljs därifrån på marknaden. Oljeterminalen byggs vid kajen, där rörledningen kan dras in. Tryck på byggnadsikonen, välj ”Mottagningsterminal för olja” i kategorin ”Hamnar”, vänsterklicka inuti den röda cirkeln på kajen för att bestämma platsen och tryck på ”Bekräfta” i byggpanelen. I den här lektionen hoppas byggtiden över."
-      },
-      "step8": {
-        "title": "Bygg oljeplattformen",
-        "description": "Oljeplattformen som pumpar upp råolja måste byggas i havet rakt ovanför oljefältet. Tryck på byggnadsikonen, välj ”Oljeplattform till havs” i kategorin ”Jordbruk och naturresurser”, vänsterklicka inuti den röda cirkeln på havet för att bestämma platsen och tryck på ”Bekräfta” i byggpanelen. I den här lektionen hoppas byggtiden över."
-      },
-      "step9": {
-        "title": "Förbind dem med en rörledning",
-        "description": "Skicka råoljan som plattformen pumpar upp till oljeterminalen genom en rörledning på havsbotten. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Oljeledning på havsbotten” under ”Olja” och dra en linje från plattformens anslutningspunkt till oljeterminalens anslutningspunkt. Bekräfta och tryck sedan på ”Nästa”, så blir rörledningen klar direkt."
-      },
-      "step10": {
-        "title": "Exportera råoljan",
-        "description": "Oljeterminalen säljer råoljan den tar emot på marknaden, och tankerkajen köper den och exporterar den utomlands med fartyg. Det tar några månader innan det finns personal och oljan börjar säljas. Låt tiden gå några månader med ”Start” och tryck sedan på ”Nästa”. Om inget har exporterats än får du låta tiden gå lite till och trycka igen."
-      },
-      "step11": {
-        "title": "Bygg en färjebrygga",
-        "description": "Ön ute till havs har inget sätt att ta sig till staden. Öppna en färjeförbindelse så att öns invånare kan resa in till staden. Bygg först en färjebrygga vid stadens strand. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Färjebrygga” under ”Farleder” och dra den från stranden (blå cirkel) ut över havet (röd cirkel). Högerklicka för att bestämma formen, tryck på ”Bekräfta” i byggpanelen och tryck sedan på ”Nästa”."
-      },
-      "step12": {
-        "title": "Dra färjeleden",
-        "description": "Dra nu den led som färjan ska följa från öns brygga till stadens brygga. En farled kan inte gå över land, så gå runt öns norra sida, under hängbron vid vikens mynning och in i viken, och vänsterklicka längs vägen för att placera punkter. Välj ”Färjeled” under ”Farleder”, förbind spetsen av öns brygga med spetsen av stadens brygga, bekräfta och tryck sedan på ”Nästa”."
-      },
-      "step13": {
-        "title": "Öppna färjelinjen",
-        "description": "Till sist skapar du färjelinjen som trafikerar leden. Välj ”Kollektivtrafik” → ”Ny linje” → ”Färjelinje”, placera hållplatser vid öns brygga och stadens brygga, klicka på den första hållplatsen för att sluta slingan och bekräfta. När linjen finns är handledningen klar. För att färjorna faktiskt ska gå behövs också en underhållsdocka som hyr ut fartygen."
-      }
+      "windowTitle": "Handledning"
     }
   },
   "tips": {
