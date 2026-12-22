@@ -53,24 +53,24 @@
       "step9": {
         "title": "Amaran daripada kemudahan",
         "capacity": "Ikon ini menandakan kemudahan yang beroperasi hampir pada had kapasitinya. Ia hampir tidak dapat memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah kemudahan.",
-        "disconnected": "Ikon ini menandakan kemudahan yang tidak disambungkan dengan talian elektrik atau paip penyalur air. Pencawang elektrik ini juga tidak dapat mengagihkan elektrik sehingga talian elektrik disambungkan.",
-        "stopped": "Ikon ini menandakan kemudahan elektrik, air atau utiliti lain telah terhenti atau runtuh. Selagi stesen pam air ini terhenti, air tidak sampai ke bangunan di sekitarnya.",
+        "disconnected": "Ikon ini menandakan talian elektrik atau paip air belum disambungkan. Pam air bawah tanah ini memerlukan paip untuk menyalurkan air.",
+        "stopped": "Ikon ini menandakan kemudahan utiliti yang terhenti atau runtuh. Loji tenaga suria ini tidak beroperasi.",
         "understaffed": "Ikon ini menandakan kemudahan awam yang tidak dapat menjalankan fungsinya. Hospital ini kekurangan pekerja. Klik kemudahan itu untuk melihat apa yang tidak mencukupi."
       },
       "step10": {
         "title": "Bahagian Timur",
         "signs": "Papan biru dan hijau di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
+        "billboard": "Ini papan iklan. Letakkannya di mana-mana untuk memaparkan nama syarikat yang beroperasi berdekatan secara automatik.",
         "slum": "Pondok-pondok kecil yang berhimpit ini ialah kawasan setinggan. Ia merebak apabila semakin ramai orang tidak menemui tempat tinggal dan mengecil apabila kediaman sudah mencukupi.",
         "monorail": "Yang bergerak di atas jalan ialah monorel. Landasannya boleh dibina betul-betul di atas jalan, jadi monorel boleh merentasi jalan utama dan laluan kargo hingga ke lapangan terbang.",
         "ropeway": "Kereta kabel naik ke gunung. Letakkan dua stesen dan sambungkannya, lalu orang boleh dibawa walaupun di cerun curam.",
         "stations": "Terdapat dua stesen di landasan ini. Platform sahaja boleh digunakan sebagai stesen, seperti di sebelah kiri, tetapi jika anda menempatkan bangunan stesen, seperti di sebelah kanan, beberapa platform boleh digabungkan menjadi satu stesen.",
-        "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya.",
-        "border": "Kawasan segi empat tepat yang memaparkan rupa bumi secara terperinci ialah tanah tempat anda boleh membina bandar. Jalan dan landasan bersambung melepasi sempadannya, dan di sebelah sana kelihatan pusat pemeriksaan sempadan serta sebuah lagi stesen."
+        "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya."
       },
       "step11": {
         "title": "Kereta Api Kargo dan Lapangan Terbang",
         "freight": "Kereta api kargo menghubungkan stesen kargo antarabangsa dengan stesen kargo di luar bandar dan berdagang dengan luar negara. Tambah platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
-        "overpass": "Lintasan searas di kiri merentasi landasan pada aras yang sama, manakala jalan bertingkat di kanan melintas di atasnya.",
+        "overpass": "Di sini jalan dan landasan bersilang pada aras yang sama. Pandang sepanjang landasan untuk melihat jejambat di kejauhan.",
         "airport": "Lapangan terbang berfungsi apabila anda membina terminal di lot yang bersentuhan dengan landasan kapal terbang. Landasan di bandar ini pendek; biasanya yang jauh lebih panjang diperlukan.",
         "lrt": "Yang bergerak di tengah jalan ialah LRT. Di jalan yang mempunyai landasan, LRT berkongsi jalan dengan kereta."
       },
@@ -90,76 +90,87 @@
         "farewell": "Lawatan pekan tamat di sini. Kemudahan yang anda lihat akan kekal, jadi datanglah semula apabila anda ingin tahu cara membina sesuatu. Anda boleh menyemak maksud ikon pada bila-bila masa dalam tab “Amaran” pada panel paparan."
       },
       "step14": {
-        "title": "Sambungkan Jalan ke Pinggir Bandar",
-        "description": "“Blok Perumahan Pinggir Bandar” di luar bandar boleh diterima apabila jalan sampai ke pintu masuknya. Tarik jalan dari jalan utama ke pinggir bandar di belakang. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan."
+        "title": "Biarkan bandar berkembang sendiri",
+        "run": "Mula-mula, mari majukan masa. Tekan “Mula” di kokpit sekali sahaja.",
+        "proposal": "Apabila lot kosong tinggal sedikit, bandar akan mencadangkan peluasan rangkaian jalan pada akhir giliran. Pada peta, garisan ialah jalan baharu dan petak ialah lot yang terhasil apabila jalan siap. Semak anggaran kos, kemudian tekan “OK” untuk meluluskan cadangan.",
+        "explain": "Jalan yang diluluskan berstatus “Pembinaan dirancang”. Apabila siap, lot terhasil di sepanjang jalan, dan penduduk serta syarikat mula mendirikan bangunan. Anda tidak perlu menunggu cadangan: anda juga boleh mewarnakan kawasan dengan “Pembangunan bandar automatik” pada panel ikon untuk meluaskan bandar. Seterusnya, mari bina jalan dengan tangan anda sendiri. Tekan “Seterusnya”."
       },
       "step15": {
-        "title": "Siapkan jalan",
-        "description": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap bulan selagi kerja sedang berjalan.",
-        "description_week": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap minggu selagi kerja sedang berjalan."
+        "title": "Sambungkan Jalan ke Pinggir Bandar",
+        "description": "“Blok Perumahan Pinggir Bandar” di luar bandar boleh diterima apabila jalan sampai ke pintu masuknya. Tarik jalan dari jalan utama ke pinggir bandar di belakang. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan.",
+        "confirmed": "Pelan jalan telah disahkan. Tekan “Seterusnya”."
       },
       "step16": {
+        "title": "Siapkan jalan",
+        "description": "Jalan masih dalam perancangan. Tekan “Mula” di kokpit dan biarkan 2–3 bulan berlalu sehingga jalan siap."
+      },
+      "step17": {
         "title": "Lot telah dicipta",
         "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Penduduk dan syarikat membina sendiri di lot. Apabila anda yang membina, caranya sama seperti jalan: pilih jenis dalam panel pembinaan, klik tempatnya dan sahkan."
       },
-      "step17": {
+      "step18": {
         "title": "Semak bekalan elektrik",
         "description": "Mari kita lihat keadaan sebuah isi rumah untuk mengetahui sama ada penduduk bandar ini mendapat bekalan elektrik.\nKlik bangunan pangsapuri dengan penanda merah. Pada tab “Maklumat bangunan”, pilih isi rumah di bawah “Penyewa”.",
         "visit": "Butang “Lawati rumah” di bahagian atas panel membolehkan anda melihat bahagian dalam kediaman ini. Mari kita lihat keadaannya.",
         "night": "Pada waktu malam, kekurangan elektrik mudah dilihat. Lampu tidak menyala di bangunan yang tiada penghuni atau tiada bekalan elektrik."
       },
-      "step18": {
+      "step19": {
         "title": "Bina pencawang elektrik",
         "description": "Elektrik voltan tinggi dari stesen jana kuasa tidak boleh digunakan terus oleh isi rumah. Pencawang elektrik menukarnya kepada elektrik yang boleh digunakan di rumah dan mengagihkannya kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Pencawang elektrik” di lot bertanda merah berhampiran pangsapuri."
       },
-      "step19": {
+      "step20": {
         "title": "Sambungkan dengan talian elektrik",
         "description": "Talian elektrik dari ladang angin luar pesisir sudah sampai ke bandar. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Talian elektrik” di bawah “Elektrik”, dan tarik talian dari titik sambungan pencawang elektrik ke menara bertanda merah."
       },
-      "step20": {
+      "step21": {
         "title": "Sahkan bekalan elektrik",
         "description": "Tekan “Mula” untuk memajukan masa dan tunggu elektrik dari ladang angin luar pesisir sampai ke pencawang elektrik."
       },
-      "step21": {
-        "title": "Periksa lampu sekali lagi",
-        "description": "Lawati semula keluarga yang sama pada penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan masa dan kembali."
-      },
       "step22": {
-        "title": "Cari sumber air",
-        "description": "Seterusnya ialah bekalan air. Air paip diambil dari sumber air di tepi perairan dan disalurkan ke pekan. Mula-mula, cari tempat air boleh diambil. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
-        "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Sumber air ditunjukkan dengan warna biru muda pada peta. Klik sumber air bertanda merah untuk membuka butirannya."
+        "title": "Periksa lampu sekali lagi",
+        "description": "Lawati semula keluarga yang sama pada penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan masa dan kembali.",
+        "night": "Lihat bandar pada waktu malam sekali lagi. Pastikan tingkap pangsapuri yang gelap tadi kini bercahaya."
       },
       "step23": {
+        "title": "Cari sumber air",
+        "description": "Seterusnya ialah bekalan air. Air paip diambil dari sumber air di tepi perairan dan disalurkan ke pekan. Mula-mula, cari tempat air boleh diambil. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
+        "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Sumber air ditunjukkan dengan warna biru muda pada peta. Klik tulisan “Sumber air” pada peta untuk membuka butiran."
+      },
+      "step24": {
         "title": "Bina kemudahan pengambilan air",
         "description": "Kemudahan pengambilan air mengambil air dari sumber air, jadi ia mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau."
       },
-      "step24": {
+      "step25": {
         "title": "Bina stesen pam air",
         "description": "Air yang diambil tidak boleh diagihkan terus kepada isi rumah. Sama seperti pencawang elektrik mengagihkan elektrik, stesen pam air menyalurkan air kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Stesen pam air” di lot bertanda merah."
       },
-      "step25": {
+      "step26": {
         "title": "Sambungkan dengan paip penyalur air",
         "description": "Anda memerlukan paip untuk membawa air dari kemudahan pengambilan air ke stesen pam air. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Paip penyalur air” di bawah “Bekalan air”, dan pasang paip dari titik sambungan kemudahan pengambilan air ke titik sambungan stesen pam air. Sambungkan kedua-dua titik sambungan dengan garisan lurus supaya paip tidak melintasi jalan utama."
       },
-      "step26": {
+      "step27": {
         "title": "Sahkan bekalan air",
         "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
       },
-      "step27": {
+      "step28": {
+        "title": "Sempadan Bandar dan Pos Kawalan",
+        "description": "Inilah sempadan bandar dilihat dari dalam. Jalan dan landasan berterusan merentasi sempadan. Pos kawalan di sana ialah bangunan khas tempat pelancong dan kargo dari luar bandar muncul."
+      },
+      "step29": {
         "title": "Gabungkan Kawasan Pinggir Bandar",
         "description": "Jalan telah dibuka dan kini anda boleh menggabungkan pinggir bandar di hujung jalan itu. Kawasan kediaman pinggir bandar digabungkan ke dalam bandar menggunakan mata penggabungan selepas disambungkan dengan jalan. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
         "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran penduduk, anggaran populasi, jangkaan permintaan elektrik dan air serta mata yang diperlukan. Semua syarat telah dipenuhi, jadi tekan “Annex Suburb” untuk membawanya ke dalam bandar, kemudian tekan “Seterusnya”."
       },
-      "step28": {
+      "step30": {
         "title": "Buka Laluan Metro",
         "description": "Akhir sekali, mari buka laluan pengangkutan awam. Tekan “+ Laluan baharu” dalam “Pengangkutan awam” pada panel ikon dan pilih “Laluan metro”. Klik platform di dua stesen bertanda merah secara bergilir, klik hentian pertama sekali lagi untuk menutup pusingan, kemudian tekan “Sahkan”."
       },
-      "step29": {
+      "step31": {
         "title": "Jalankan Metro",
         "run": "Tekan “Mula” untuk memajukan masa. Tren akan tiba dan laluan mula beroperasi.",
         "watch": "Metro sudah bergerak. Monorel, LRT, bas, feri dan kereta api kargo juga bergerak dengan cara yang sama apabila anda membuka laluan."
       },
-      "step30": {
+      "step32": {
         "title": "Asas pembinaan bandar sudah sedia",
         "description": "Sambungkan jalan, bekalkan elektrik dan air, gabungkan pinggir bandar serta jalankan pengangkutan awam—itulah aliran asas pembinaan bandar. Anda boleh terus bermain di bandar ini. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Klik kiri di dalam bulatan biru untuk meletakkan titik mula jalan.",
       "placeEnd": "Klik kiri di dalam bulatan merah untuk meletakkan titik akhir jalan.",
       "finalizeRoad": "Klik kanan dalam paparan 3D untuk menetapkan bentuk jalan.",
-      "confirmRoad": "Tekan “Sahkan” dalam panel pembinaan untuk menyimpan, kemudian tekan butang “Seterusnya”.",
+      "confirmRoad": "Tekan “Sahkan” pada panel pembinaan.",
       "failed": "Persediaan atau komunikasi gagal. Jika masalah berterusan selepas mencuba semula, keluar dan mulakan tutorial dalam bandar baharu.",
       "retry": "Cuba semula",
       "placementRequired": "Letakkan dengan jenis dan kedudukan yang ditunjukkan oleh panduan.",

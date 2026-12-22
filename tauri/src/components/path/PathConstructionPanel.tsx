@@ -53,6 +53,7 @@ import { isInfraPathType } from "../../local-constants";
 import { PATH_BUILD_METHOD_GRID, PATH_STATION_HOUSE, PATH_STREET, PLAY_MODE_SCENARIO } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { tutorialVariantAllowed } from "../../tutorial/TutorialLayer";
+import { snapshot } from "../../tutorial/bus";
 import { buildCategoryGroups, buildCategoryVariants, buildCategoryVariantTabs, buildablePathMaster } from "./pathBuildCategories";
 import { FlatTabs } from "../common/FlatTabs";
 import { PathVariantTabIcon } from "./PathVariantTabIcon";
@@ -243,13 +244,14 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
   /**
  * Confirm button handler. Tauri sends path data directly to the backend.
  *
- * New placement (editPathId == null) uses continuous placement: keep the panel open and the selected variant,
+ * Unguided new placement uses continuous placement: keep the panel open and the selected variant,
  * then return to a state ready for placing the next path.
- * Existing path editing (editPathId != null) closes the panel immediately after confirmation.
+ * Existing edits and the guide's single prescribed path close the panel after confirmation.
  * On failure, report the error and allow retrying.
  */
   const handleConfirm = useCallback(async () => {
     setIsConfirming(true);
+    const guide = snapshot();
     try {
       const createdPathIds = await pathConstruction.confirmPath({
         ...(projectTag ? { tag: projectTag } : {}),
@@ -265,8 +267,8 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
       void invoke("close_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
       // Ordering increased committed funds, so refresh affordability guides for each standard.
       refreshAffordability();
-      if (editPathId != null) {
-        // Existing path editing: close the panel after confirmation.
+      const guidedPath = guide?.active && guide.world.path?.bind && snapshot()?.runId === guide.runId;
+      if (editPathId != null || (guidedPath && createdPathIds.length === 1)) {
         // Return to STATE_NORMAL before switching visual modes.
         // Outside STATE_NORMAL, view:change_view changes are not stored in _normalStateMemory,
         // so a later STATE_NORMAL from Rust would revert to default.

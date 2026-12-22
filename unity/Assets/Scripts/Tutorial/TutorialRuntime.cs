@@ -143,7 +143,11 @@ public sealed class TutorialRuntime : MonoBehaviour
     {
         if (current?.active == true) ApplyPendingCamera();
         if (current?.active != true || Camera.main == null) { HideOverlay(); return; }
-        if (overlay == null) overlay = OverlayMeshRenderer.Create("TutorialMarkers", true, transform);
+        if (overlay == null)
+        {
+            overlay = OverlayMeshRenderer.Create("TutorialMarkers", true, transform);
+            OverlayMeshRenderer.PlacementWarnings.Add(overlay);
+        }
         overlay.gameObject.SetActive(true);
         overlay.BeginFrame();
         if (current.world.path != null)

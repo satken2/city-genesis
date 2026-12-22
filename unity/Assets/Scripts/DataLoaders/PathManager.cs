@@ -2803,6 +2803,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     public List<Vector3> CalculateFarPoints(PathSummary path)
     {
+        if (RoadPath.IsRopewayVariant(path.path_variant)) return CalculatePathPoints(path, false);
         var startPointList = path.GetStartPointList();
         var endPointList = path.GetEndPointList();
         if (startPointList == null || startPointList.Count < 2 || endPointList == null || endPointList.Count < 2) return null;
@@ -4720,6 +4721,21 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private long ComputeTerrainSignature(PathSummary path, out bool known)
     {
+        long signature = OwnTerrainSignature(path, out known);
+        if (!known || path?.path_variant != Constants.PATH_VARIANT_ROPEWAY) return signature;
+        // 索の両端は、接続先の乗り場の反対端にある地形にも依存する。
+        long WithStation(long value, int node)
+        {
+            var station = RopewayStationAt(node);
+            if (station == null) return value;
+            ulong key = (uint)station.path_id | ((ulong)(uint)station.version << 32);
+            return (long)SignatureMix((ulong)value ^ key ^ (ulong)OwnTerrainSignature(station, out _));
+        }
+        return WithStation(WithStation(signature, path.start_node_id), path.end_node_id);
+    }
+
+    private long OwnTerrainSignature(PathSummary path, out bool known)
+    {
         TerrainManager terrain = Utils.CachedTerrainManager;
         if (terrain == null)
         {
@@ -4889,12 +4905,38 @@ public partial class PathManager : BaseApiDataManager
     private List<Vector3> ComputeUntrimmedPathPoints(PathSummary path)
     {
         List<Vector3> points = LevelFerryPath(path.path_type, ComputeDesignedPathPoints(path));
+        if (RoadPath.IsRopewayVariant(path.path_variant))
+        {
+            bool station = RopewayNetwork.Station(path);
+            RopewayGeometry.SetDrawHeights(points, station,
+                station ? float.NegativeInfinity : RopewayStationHeight(path.start_node_id),
+                station ? float.NegativeInfinity : RopewayStationHeight(path.end_node_id), Utils.GetPathSurfaceHeight);
+            return points;
+        }
         if (points == null || points.Count < 2 || !RoadAdjacency.IsRamp(path)) return points;
         var neighbors = GetAdjacentRoadNeighbors(path);
         if (neighbors.Count == 0) return points;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
         var corridor = RoadAdjacency.Compute(points, path.width, Mathf.Max(0f, master?.wall_width ?? 0f), true, neighbors);
         return RoadAdjacency.ApplyRampHeights(points, corridor);
+    }
+
+    private PathSummary RopewayStationAt(int node)
+    {
+        if (pathsByNodeIndex.TryGetValue(node, out var ids))
+            foreach (int id in ids)
+                if (pathDataCache.TryGetValue(id, out var path) && RopewayNetwork.Station(path))
+                    return path;
+        // 搬器の経路には、まだ描画セルに入っていない乗り場も含まれる。
+        return RopewayNetworkStore.Instance?.StationAt(node);
+    }
+
+    private float RopewayStationHeight(int node)
+    {
+        var station = RopewayStationAt(node);
+        if (station == null) return float.NegativeInfinity;
+        var points = GetUntrimmedPoints(station, out _);
+        return points.Count > 0 ? points[0].y : float.NegativeInfinity;
     }
 
     /// <summary>Uncut points matching stored vertical alignment (anchors, controls, and station/connection design profiles).</summary>

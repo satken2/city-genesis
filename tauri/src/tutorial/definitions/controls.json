@@ -113,13 +113,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -337,
-                8,
-                31
+                -311,
+                9,
+                31.5
               ],
               "distance": 110,
-              "yaw": 0,
-              "pitch": 27
+              "yaw": 24,
+              "pitch": 25
             }
           },
           "until": {
@@ -139,13 +139,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -290,
-                6,
-                18
+                -270,
+                7,
+                17
               ],
-              "distance": 75,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 49,
+              "yaw": 337,
+              "pitch": 22
             }
           },
           "until": {
@@ -170,13 +170,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -236,
-                8,
+                -223.5,
+                9,
                 19
               ],
-              "distance": 75,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 39,
+              "yaw": 23,
+              "pitch": 20
             }
           },
           "until": {
@@ -196,13 +196,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -209,
+                -199.5,
                 5,
-                19
+                17
               ],
-              "distance": 65,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 37,
+              "yaw": 335,
+              "pitch": 21
             }
           },
           "until": {
@@ -222,13 +222,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -182,
-                4,
+                -163.5,
+                3,
                 19
               ],
-              "distance": 75,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 40,
+              "yaw": 28,
+              "pitch": 31
             }
           },
           "until": {
@@ -253,13 +253,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -155,
+                -139.5,
                 10,
                 19
               ],
-              "distance": 85,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 45,
+              "yaw": 338,
+              "pitch": 19
             }
           },
           "until": {
@@ -279,13 +279,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -128,
-                8,
-                19
+                -115.5,
+                6,
+                16
               ],
-              "distance": 75,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 37,
+              "yaw": 24,
+              "pitch": 17
             }
           },
           "until": {
@@ -305,13 +305,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -101,
-                6,
-                15
+                -91.5,
+                4,
+                11
               ],
-              "distance": 75,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 35,
+              "yaw": 336,
+              "pitch": 20
             }
           },
           "until": {
@@ -331,13 +331,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -79,
-                0,
-                45
+                -73.5,
+                1,
+                50
               ],
-              "distance": 120,
-              "yaw": 0,
-              "pitch": 40
+              "distance": 51,
+              "yaw": 334,
+              "pitch": 24
             }
           },
           "until": {
@@ -366,9 +366,9 @@
                 8,
                 19
               ],
-              "distance": 90,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 54,
+              "yaw": 21,
+              "pitch": 23
             }
           },
           "until": {
@@ -388,13 +388,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                10.5,
-                8,
+                4.5,
+                7,
                 19
               ],
-              "distance": 95,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 57,
+              "yaw": 339,
+              "pitch": 24
             }
           },
           "until": {
@@ -414,13 +414,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                51,
-                8,
+                40.5,
+                6,
                 19
               ],
-              "distance": 80,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 41,
+              "yaw": 24,
+              "pitch": 21
             }
           },
           "until": {
@@ -441,12 +441,12 @@
             "camera": {
               "target": [
                 73,
-                0,
+                1,
                 -50
               ],
-              "distance": 130,
-              "yaw": 0,
-              "pitch": 40
+              "distance": 56,
+              "yaw": 30,
+              "pitch": 24
             }
           },
           "until": {
@@ -471,13 +471,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                95,
+                91,
                 8,
                 19
               ],
-              "distance": 80,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 40,
+              "yaw": 338,
+              "pitch": 20
             }
           },
           "until": {
@@ -497,13 +497,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                124,
-                8,
-                53
+                116,
+                13,
+                56
               ],
-              "distance": 105,
-              "yaw": 0,
-              "pitch": 32
+              "distance": 69,
+              "yaw": 324,
+              "pitch": 29
             }
           },
           "until": {
@@ -523,13 +523,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                124,
-                0,
-                21
+                139,
+                1,
+                122
               ],
-              "distance": 80,
-              "yaw": 0,
-              "pitch": 40
+              "distance": 49,
+              "yaw": 28,
+              "pitch": 32
             }
           },
           "until": {
@@ -554,13 +554,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                154,
-                10,
-                18
+                132,
+                18,
+                11
               ],
-              "distance": 95,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 65,
+              "yaw": 334,
+              "pitch": 14
             }
           },
           "until": {
@@ -580,12 +580,12 @@
             "mode": "observe",
             "camera": {
               "target": [
-                181.5,
-                3,
-                18.5
+                152,
+                4,
+                21
               ],
-              "distance": 70,
-              "yaw": 0,
+              "distance": 42,
+              "yaw": 335,
               "pitch": 27
             }
           },
@@ -606,13 +606,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                209.5,
+                184.5,
                 3,
-                18.5
+                22
               ],
-              "distance": 70,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 46,
+              "yaw": 24,
+              "pitch": 30
             }
           },
           "until": {
@@ -632,13 +632,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                239,
+                230,
                 8,
-                19
+                32
               ],
-              "distance": 85,
-              "yaw": 0,
-              "pitch": 27
+              "distance": 67,
+              "yaw": 336,
+              "pitch": 22
             }
           },
           "until": {
@@ -663,18 +663,44 @@
             "mode": "observe",
             "camera": {
               "target": [
-                25,
-                6,
-                0
+                28,
+                5,
+                1
               ],
-              "distance": 45,
-              "yaw": 62,
-              "pitch": 12
+              "distance": 43,
+              "yaw": 68,
+              "pitch": 8
             }
           },
           "until": {
             "type": "page",
             "id": "tour.signs"
+          }
+        },
+        {
+          "id": "billboard",
+          "textKey": "tutorial.controls.step10.billboard",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                84,
+                4,
+                -12
+              ],
+              "distance": 23,
+              "yaw": 107,
+              "pitch": 9
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.billboard"
           }
         },
         {
@@ -690,12 +716,12 @@
             "camera": {
               "target": [
                 281,
-                0,
-                35
+                3,
+                25
               ],
-              "distance": 130,
-              "yaw": 0,
-              "pitch": 40
+              "distance": 59,
+              "yaw": 25,
+              "pitch": 28
             }
           },
           "until": {
@@ -715,13 +741,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                310,
-                6,
-                -20
+                318,
+                10,
+                83
               ],
-              "distance": 240,
-              "yaw": 215,
-              "pitch": 26
+              "distance": 57,
+              "yaw": 332,
+              "pitch": 17
             }
           },
           "until": {
@@ -741,13 +767,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                368,
-                15,
-                240
+                334,
+                4,
+                161
               ],
-              "distance": 210,
-              "yaw": 25,
-              "pitch": 22
+              "distance": 36,
+              "yaw": 350,
+              "pitch": 14
             }
           },
           "until": {
@@ -767,13 +793,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                391,
-                2,
-                34
+                397,
+                3,
+                13
               ],
-              "distance": 150,
-              "yaw": 0,
-              "pitch": 32
+              "distance": 76,
+              "yaw": 24,
+              "pitch": 23
             }
           },
           "until": {
@@ -793,39 +819,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                455,
+                470,
                 8,
-                10
+                15.5
               ],
-              "distance": 130,
-              "yaw": 20,
-              "pitch": 28
-            }
-          },
-          "until": {
-            "type": "page",
-            "id": "tour.power"
-          }
-        },
-        {
-          "id": "border",
-          "textKey": "tutorial.controls.step10.border",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                500,
-                0,
-                15
-              ],
-              "distance": 190,
-              "yaw": 75,
-              "pitch": 25
+              "distance": 61,
+              "yaw": 324,
+              "pitch": 19
             }
           },
           "until": {
@@ -850,13 +850,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -20,
-                0,
-                -215
+                -43,
+                3,
+                -172
               ],
-              "distance": 260,
-              "yaw": 0,
-              "pitch": 35
+              "distance": 69,
+              "yaw": 105,
+              "pitch": 14
             }
           },
           "until": {
@@ -876,13 +876,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                369,
+                341,
                 3,
-                -185
+                -170.5
               ],
-              "distance": 180,
-              "yaw": 340,
-              "pitch": 36
+              "distance": 65,
+              "yaw": 111,
+              "pitch": 15
             }
           },
           "until": {
@@ -902,13 +902,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                115,
-                0,
-                -330
+                118,
+                8,
+                -287
               ],
-              "distance": 330,
-              "yaw": 188,
-              "pitch": 28
+              "distance": 122,
+              "yaw": 206,
+              "pitch": 24
             }
           },
           "until": {
@@ -928,13 +928,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -258,
-                0,
-                -140
+                -241.5,
+                2,
+                -62
               ],
-              "distance": 230,
-              "yaw": 300,
-              "pitch": 32
+              "distance": 52,
+              "yaw": 22,
+              "pitch": 16
             }
           },
           "until": {
@@ -959,13 +959,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -415,
-                0,
+                -378,
+                6,
                 66
               ],
-              "distance": 200,
-              "yaw": 300,
-              "pitch": 35
+              "distance": 81,
+              "yaw": 66,
+              "pitch": 23
             }
           },
           "until": {
@@ -985,13 +985,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -365,
-                0,
-                345
+                -343,
+                2,
+                320
               ],
-              "distance": 300,
-              "yaw": 0,
-              "pitch": 35
+              "distance": 133,
+              "yaw": 27,
+              "pitch": 30
             }
           },
           "until": {
@@ -1011,13 +1011,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -331,
-                5,
-                360
+                -305,
+                6,
+                364
               ],
-              "distance": 120,
-              "yaw": 0,
-              "pitch": 32
+              "distance": 78,
+              "yaw": 335,
+              "pitch": 30
             }
           },
           "until": {
@@ -1038,12 +1038,12 @@
             "camera": {
               "target": [
                 -205,
-                42,
+                37,
                 375
               ],
-              "distance": 230,
-              "yaw": 0,
-              "pitch": 12
+              "distance": 133,
+              "yaw": 338,
+              "pitch": 13
             }
           },
           "until": {
@@ -1063,13 +1063,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -331,
-                25,
+                -305,
+                23,
                 125
               ],
-              "distance": 200,
-              "yaw": 115,
-              "pitch": 22
+              "distance": 108,
+              "yaw": 121,
+              "pitch": 20
             }
           },
           "until": {
@@ -1095,12 +1095,12 @@
             "camera": {
               "target": [
                 -256,
-                0,
-                350
+                8,
+                455
               ],
-              "distance": 330,
-              "yaw": 0,
-              "pitch": 30
+              "distance": 93,
+              "yaw": 32,
+              "pitch": 23
             }
           },
           "until": {
@@ -1120,13 +1120,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -120,
-                0,
-                340
+                -165,
+                1,
+                283
               ],
-              "distance": 220,
-              "yaw": 40,
-              "pitch": 30
+              "distance": 82,
+              "yaw": 39,
+              "pitch": 25
             }
           },
           "until": {
@@ -1146,13 +1146,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                215,
-                0,
-                430
+                296,
+                3,
+                441
               ],
-              "distance": 430,
-              "yaw": 0,
-              "pitch": 35
+              "distance": 69,
+              "yaw": 255,
+              "pitch": 14
             }
           },
           "until": {
@@ -1172,28 +1172,151 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -110,
-                0,
-                20
+                -44,
+                7,
+                18
               ],
-              "distance": 430,
-              "yaw": 0,
-              "pitch": 40
+              "distance": 168,
+              "yaw": 327,
+              "pitch": 31
             }
           },
           "until": {
             "type": "ack"
           }
         }
+      ],
+      "afterCheck": [
+        {
+          "type": "scenarioAction",
+          "scenario": "controls",
+          "action": "expansion_proposals_on"
+        }
+      ]
+    },
+    {
+      "id": "controls.expansion",
+      "legacyStep": 14,
+      "phases": [
+        {
+          "id": "run",
+          "textKey": "tutorial.controls.step14.run",
+          "ui": {
+            "policy": "highlight",
+            "allow": [
+              "hud.execute"
+            ],
+            "highlight": [
+              "hud.execute"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -105,
+                2,
+                -35
+              ],
+              "distance": 194,
+              "yaw": 331,
+              "pitch": 44
+            }
+          },
+          "until": {
+            "type": "window",
+            "window": "city_expansion_proposal"
+          }
+        },
+        {
+          "id": "proposal",
+          "textKey": "tutorial.controls.step14.proposal",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "expansion.apply"
+            ],
+            "highlight": [
+              "expansion.apply"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -105,
+                2,
+                -35
+              ],
+              "distance": 194,
+              "yaw": 331,
+              "pitch": 44
+            }
+          },
+          "until": {
+            "type": "entity",
+            "resource": "tutorial",
+            "where": [
+              {
+                "field": "checks.expansion",
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "explain",
+          "textKey": "tutorial.controls.step14.explain",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": [
+              "hud.city_development"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -100,
+                1,
+                -63
+              ],
+              "distance": 191,
+              "yaw": 20,
+              "pitch": 48
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.expansion",
+            "equals": true
+          }
+        ]
+      },
+      "afterCheck": [
+        {
+          "type": "scenarioAction",
+          "scenario": "controls",
+          "action": "expansion_proposals_off"
+        }
       ]
     },
     {
       "id": "controls.road",
-      "legacyStep": 14,
+      "legacyStep": 15,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step14.description",
+          "textKey": "tutorial.controls.step15.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1558,6 +1681,75 @@
             }
           },
           "until": {
+            "type": "entity",
+            "resource": "paths",
+            "target": "controls.road",
+            "where": [
+              {
+                "field": "path_variant",
+                "equals": {
+                  "$constant": "TUTORIAL_STREET"
+                }
+              },
+              {
+                "field": "start_point",
+                "equals": [
+                  73,
+                  0,
+                  0
+                ]
+              },
+              {
+                "field": "end_point",
+                "equals": [
+                  73,
+                  0,
+                  210
+                ]
+              },
+              {
+                "field": "curved",
+                "equals": false
+              },
+              {
+                "field": "status",
+                "oneOf": [
+                  {
+                    "$constant": "STATUS_SCHEDULED_CONSTRUCTION"
+                  },
+                  {
+                    "$constant": "STATUS_CONSTRUCTING"
+                  },
+                  {
+                    "$constant": "STATUS_ACTIVE"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "confirmed",
+          "textKey": "tutorial.controls.step15.confirmed",
+          "ui": {
+            "policy": "strict",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                73,
+                0,
+                110
+              ],
+              "distance": 260,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
             "type": "ack"
           }
         }
@@ -1612,11 +1804,11 @@
     },
     {
       "id": "controls.road_active",
-      "legacyStep": 15,
+      "legacyStep": 16,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step15.description",
+          "textKey": "tutorial.controls.step16.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1660,11 +1852,11 @@
     },
     {
       "id": "controls.parcels",
-      "legacyStep": 16,
+      "legacyStep": 17,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step16.description",
+          "textKey": "tutorial.controls.step17.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -1690,24 +1882,22 @@
       ],
       "complete": {
         "type": "entity",
-        "resource": "parcels",
+        "resource": "tutorial",
         "where": [
           {
-            "field": "front_path_id",
-            "equals": {
-              "$ref": "controls.road"
-            }
+            "field": "checks.road_lots",
+            "equals": true
           }
         ]
       }
     },
     {
       "id": "controls.house",
-      "legacyStep": 17,
+      "legacyStep": 18,
       "phases": [
         {
           "id": "select",
-          "textKey": "tutorial.controls.step17.description",
+          "textKey": "tutorial.controls.step18.description",
           "ui": {
             "policy": "related",
             "allow": [
@@ -1719,20 +1909,20 @@
             "mode": "observe",
             "markers": [
               [
-                -280,
+                -259.5,
                 0,
                 19
               ]
             ],
             "camera": {
               "target": [
-                -280,
-                0,
+                -259.5,
+                7,
                 19
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 58,
+              "yaw": 338,
+              "pitch": 27
             }
           },
           "until": {
@@ -1743,7 +1933,7 @@
         },
         {
           "id": "visit",
-          "textKey": "tutorial.controls.step17.visit",
+          "textKey": "tutorial.controls.step18.visit",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1780,7 +1970,7 @@
         },
         {
           "id": "night",
-          "textKey": "tutorial.controls.step17.night",
+          "textKey": "tutorial.controls.step18.night",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -1788,7 +1978,17 @@
           },
           "world": {
             "mode": "observe",
-            "night": true
+            "night": true,
+            "camera": {
+              "target": [
+                -259.5,
+                8,
+                19
+              ],
+              "distance": 55,
+              "yaw": 26,
+              "pitch": 18
+            }
           },
           "until": {
             "type": "ack"
@@ -1803,11 +2003,11 @@
     },
     {
       "id": "controls.substation",
-      "legacyStep": 18,
+      "legacyStep": 19,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step18.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1829,12 +2029,12 @@
             "camera": {
               "target": [
                 -213.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 67,
+              "yaw": 23,
+              "pitch": 44
             }
           },
           "until": {
@@ -1844,7 +2044,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step18.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1873,12 +2073,12 @@
             "camera": {
               "target": [
                 -213.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 67,
+              "yaw": 23,
+              "pitch": 44
             }
           },
           "until": {
@@ -1909,11 +2109,11 @@
     },
     {
       "id": "controls.powerline",
-      "legacyStep": 19,
+      "legacyStep": 20,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step19.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1932,20 +2132,20 @@
                 -31
               ],
               [
-                -79,
+                -181.5,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                -146,
-                0,
-                -45
+                -197.5,
+                7,
+                -44
               ],
-              "distance": 190,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 88,
+              "yaw": 16,
+              "pitch": 53
             }
           },
           "until": {
@@ -1955,7 +2155,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step19.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1978,20 +2178,20 @@
                 -31
               ],
               [
-                -79,
+                -181.5,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                -146,
-                0,
-                -45
+                -197.5,
+                7,
+                -44
               ],
-              "distance": 190,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 88,
+              "yaw": 16,
+              "pitch": 53
             }
           },
           "until": {
@@ -2001,7 +2201,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step19.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2030,20 +2230,20 @@
                 -31
               ],
               [
-                -79,
+                -181.5,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                -146,
-                0,
-                -45
+                -197.5,
+                7,
+                -44
               ],
-              "distance": 190,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 88,
+              "yaw": 16,
+              "pitch": 53
             }
           },
           "until": {
@@ -2074,11 +2274,11 @@
     },
     {
       "id": "controls.power_received",
-      "legacyStep": 20,
+      "legacyStep": 21,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step20.description",
+          "textKey": "tutorial.controls.step21.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2100,12 +2300,12 @@
             "camera": {
               "target": [
                 -213.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 67,
+              "yaw": 23,
+              "pitch": 44
             }
           },
           "until": {
@@ -2126,11 +2326,11 @@
     },
     {
       "id": "controls.power_home",
-      "legacyStep": 21,
+      "legacyStep": 22,
       "phases": [
         {
           "id": "visit",
-          "textKey": "tutorial.controls.step21.description",
+          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2145,20 +2345,20 @@
             "mode": "observe",
             "markers": [
               [
-                -280,
+                -259.5,
                 0,
                 19
               ]
             ],
             "camera": {
               "target": [
-                -280,
-                0,
+                -259.5,
+                7,
                 19
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 58,
+              "yaw": 338,
+              "pitch": 27
             }
           },
           "until": {
@@ -2179,6 +2379,33 @@
             "mode": "observe"
           },
           "until": {
+            "type": "page",
+            "id": "house.lit"
+          }
+        },
+        {
+          "id": "night",
+          "textKey": "tutorial.controls.step22.night",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -259.5,
+                8,
+                19
+              ],
+              "distance": 55,
+              "yaw": 26,
+              "pitch": 18
+            },
+            "night": true
+          },
+          "until": {
             "type": "ack"
           }
         }
@@ -2186,11 +2413,11 @@
     },
     {
       "id": "controls.water_source",
-      "legacyStep": 22,
+      "legacyStep": 23,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step22.description",
+          "textKey": "tutorial.controls.step23.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2202,22 +2429,15 @@
           },
           "world": {
             "mode": "observe",
-            "markers": [
-              [
-                -415,
-                0,
-                -26
-              ]
-            ],
             "camera": {
               "target": [
-                -415,
+                -428,
                 0,
-                -26
+                -30
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 85,
+              "yaw": 26,
+              "pitch": 48
             }
           },
           "until": {
@@ -2227,7 +2447,7 @@
         },
         {
           "id": "show",
-          "textKey": "tutorial.controls.step22.show",
+          "textKey": "tutorial.controls.step23.show",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2240,22 +2460,15 @@
           },
           "world": {
             "mode": "observe",
-            "markers": [
-              [
-                -415,
-                0,
-                -26
-              ]
-            ],
             "camera": {
               "target": [
-                -415,
+                -428,
                 0,
-                -26
+                -30
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 85,
+              "yaw": 26,
+              "pitch": 48
             }
           },
           "until": {
@@ -2267,11 +2480,11 @@
     },
     {
       "id": "controls.intake",
-      "legacyStep": 23,
+      "legacyStep": 24,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step24.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2296,9 +2509,9 @@
                 0,
                 -26
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 78,
+              "yaw": 27,
+              "pitch": 47
             }
           },
           "until": {
@@ -2308,7 +2521,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step24.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2340,9 +2553,9 @@
                 0,
                 -26
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 78,
+              "yaw": 27,
+              "pitch": 47
             }
           },
           "until": {
@@ -2373,11 +2586,11 @@
     },
     {
       "id": "controls.water_pump",
-      "legacyStep": 24,
+      "legacyStep": 25,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2399,12 +2612,12 @@
             "camera": {
               "target": [
                 -309.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 64,
+              "yaw": 335,
+              "pitch": 43
             }
           },
           "until": {
@@ -2414,7 +2627,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2443,12 +2656,12 @@
             "camera": {
               "target": [
                 -309.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 64,
+              "yaw": 335,
+              "pitch": 43
             }
           },
           "until": {
@@ -2479,11 +2692,11 @@
     },
     {
       "id": "controls.pipeline",
-      "legacyStep": 25,
+      "legacyStep": 26,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step25.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2513,9 +2726,9 @@
                 0,
                 -28
               ],
-              "distance": 150,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 112,
+              "yaw": 14,
+              "pitch": 57
             }
           },
           "until": {
@@ -2525,7 +2738,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step25.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2559,9 +2772,9 @@
                 0,
                 -28
               ],
-              "distance": 150,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 112,
+              "yaw": 14,
+              "pitch": 57
             }
           },
           "until": {
@@ -2571,7 +2784,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step25.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2611,9 +2824,9 @@
                 0,
                 -28
               ],
-              "distance": 150,
-              "yaw": 0,
-              "pitch": 60
+              "distance": 112,
+              "yaw": 14,
+              "pitch": 57
             }
           },
           "until": {
@@ -2644,11 +2857,11 @@
     },
     {
       "id": "controls.water_received",
-      "legacyStep": 26,
+      "legacyStep": 27,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step27.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2670,12 +2883,12 @@
             "camera": {
               "target": [
                 -309.5,
-                0,
+                1,
                 -18.5
               ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 64,
+              "yaw": 335,
+              "pitch": 43
             }
           },
           "until": {
@@ -2695,12 +2908,43 @@
       }
     },
     {
+      "id": "controls.boundary",
+      "legacyStep": 28,
+      "phases": [
+        {
+          "id": "checkpoint",
+          "textKey": "tutorial.controls.step28.description",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                563,
+                6,
+                -40
+              ],
+              "distance": 101,
+              "yaw": 65,
+              "pitch": 14
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
       "id": "controls.suburb_annex",
-      "legacyStep": 27,
+      "legacyStep": 29,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step29.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -2718,12 +2962,12 @@
             "camera": {
               "target": [
                 73,
-                0,
+                1,
                 275
               ],
-              "distance": 220,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 176,
+              "yaw": 338,
+              "pitch": 45
             }
           },
           "until": {
@@ -2734,7 +2978,7 @@
         },
         {
           "id": "annex",
-          "textKey": "tutorial.controls.step27.annex",
+          "textKey": "tutorial.controls.step29.annex",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2756,12 +3000,12 @@
             "camera": {
               "target": [
                 73,
-                0,
+                1,
                 275
               ],
-              "distance": 220,
-              "yaw": 0,
-              "pitch": 50
+              "distance": 176,
+              "yaw": 338,
+              "pitch": 45
             }
           },
           "until": {
@@ -2782,11 +3026,11 @@
     },
     {
       "id": "controls.metro_line",
-      "legacyStep": 28,
+      "legacyStep": 30,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step28.description",
+          "textKey": "tutorial.controls.step30.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2802,23 +3046,23 @@
               [
                 422,
                 0,
-                34
+                15.5
               ],
               [
                 590,
                 0,
-                34
+                15.5
               ]
             ],
             "camera": {
               "target": [
-                505,
-                0,
-                34
+                455,
+                2,
+                15.5
               ],
-              "distance": 260,
-              "yaw": 0,
-              "pitch": 45
+              "distance": 85,
+              "yaw": 108,
+              "pitch": 14
             }
           },
           "until": {
@@ -2837,7 +3081,7 @@
         },
         {
           "id": "new",
-          "textKey": "tutorial.controls.step28.description",
+          "textKey": "tutorial.controls.step30.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2854,23 +3098,23 @@
               [
                 422,
                 0,
-                34
+                15.5
               ],
               [
                 590,
                 0,
-                34
+                15.5
               ]
             ],
             "camera": {
               "target": [
-                505,
-                0,
-                34
+                455,
+                2,
+                15.5
               ],
-              "distance": 260,
-              "yaw": 0,
-              "pitch": 45
+              "distance": 85,
+              "yaw": 108,
+              "pitch": 14
             }
           },
           "until": {
@@ -2880,7 +3124,7 @@
         },
         {
           "id": "create",
-          "textKey": "tutorial.controls.step28.description",
+          "textKey": "tutorial.controls.step30.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2900,23 +3144,23 @@
               [
                 422,
                 0,
-                34
+                15.5
               ],
               [
                 590,
                 0,
-                34
+                15.5
               ]
             ],
             "camera": {
               "target": [
-                505,
-                0,
-                34
+                455,
+                2,
+                15.5
               ],
-              "distance": 260,
-              "yaw": 0,
-              "pitch": 45
+              "distance": 85,
+              "yaw": 108,
+              "pitch": 14
             }
           },
           "until": {
@@ -2937,11 +3181,11 @@
     },
     {
       "id": "controls.metro_running",
-      "legacyStep": 29,
+      "legacyStep": 31,
       "phases": [
         {
           "id": "run",
-          "textKey": "tutorial.controls.step29.run",
+          "textKey": "tutorial.controls.step31.run",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2955,13 +3199,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                505,
-                0,
-                34
+                444,
+                3,
+                15.5
               ],
-              "distance": 200,
-              "yaw": 0,
-              "pitch": 28
+              "distance": 68,
+              "yaw": 103,
+              "pitch": 14
             }
           },
           "until": {
@@ -2977,7 +3221,7 @@
         },
         {
           "id": "watch",
-          "textKey": "tutorial.controls.step29.watch",
+          "textKey": "tutorial.controls.step31.watch",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -2987,13 +3231,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                505,
-                0,
-                34
+                444,
+                3,
+                15.5
               ],
-              "distance": 200,
-              "yaw": 0,
-              "pitch": 28
+              "distance": 68,
+              "yaw": 103,
+              "pitch": 14
             }
           },
           "until": {
@@ -3014,11 +3258,11 @@
     },
     {
       "id": "controls.summary",
-      "legacyStep": 30,
+      "legacyStep": 32,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step30.description",
+          "textKey": "tutorial.controls.step32.description",
           "ui": {
             "policy": "highlight",
             "allow": [],

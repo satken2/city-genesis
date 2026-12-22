@@ -53,24 +53,24 @@
       "step9": {
         "title": "Alertas das instalações",
         "capacity": "Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
-        "disconnected": "Este ícone assinala uma instalação sem uma linha elétrica ou uma conduta adutora ligada. Esta subestação também não consegue distribuir eletricidade enquanto não lhe ligar uma linha elétrica.",
-        "stopped": "Este ícone indica que uma instalação de eletricidade, água ou outro serviço está parada ou desabou. Enquanto esta estação elevatória estiver parada, a água não chega aos edifícios em redor.",
+        "disconnected": "Este ícone indica que falta uma linha elétrica ou uma conduta. Esta bomba de água subterrânea precisa de uma conduta para transportar a água.",
+        "stopped": "Este ícone indica que uma instalação de serviços parou ou desabou. Esta central solar está parada.",
         "understaffed": "Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
       },
       "step10": {
         "title": "O lado leste",
         "signs": "As placas azuis e verdes da avenida são sinais de trânsito que pode colocar onde quiser. Mostram automaticamente o próximo cruzamento e os nomes dos distritos mais à frente.",
+        "billboard": "Este é um painel publicitário. Coloca-o onde quiseres e mostrará automaticamente o nome de uma empresa em atividade nas proximidades.",
         "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
         "monorail": "O comboio que passa por cima da estrada é um monocarril. A via pode ser construída mesmo por cima da estrada, por isso atravessa a avenida e a linha de mercadorias até ao aeroporto.",
         "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e ligue-as: transporta pessoas mesmo em encostas íngremes.",
         "stations": "Há duas estações nesta via férrea. Uma plataforma, só por si, já serve de estação, como a da esquerda, mas com um edifício da estação, como o da direita, pode reunir várias plataformas numa única estação.",
-        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito.",
-        "border": "O retângulo onde o terreno aparece em pormenor é a área onde pode construir a cidade. A estrada e a via férrea continuam para lá desse limite, fora da cidade, onde se veem um posto fronteiriço e outra estação."
+        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito."
       },
       "step11": {
         "title": "Comboios de mercadorias e aeroporto",
         "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
-        "overpass": "A passagem de nível à esquerda atravessa a via à mesma altura; a estrada elevada à direita passa por cima.",
+        "overpass": "Em primeiro plano, a estrada atravessa os carris ao mesmo nível. Siga os carris com o olhar até ao viaduto ao fundo.",
         "airport": "Um aeroporto funciona quando constrói um terminal num lote encostado à pista. A pista desta cidade é curta; normalmente é precisa uma muito mais longa.",
         "lrt": "No meio da estrada circula o LRT. Com uma estrada com carris, partilha a via com os automóveis."
       },
@@ -90,76 +90,87 @@
         "farewell": "A visita à vila termina aqui. As instalações que viu ficam aqui: volte sempre que quiser ver como algo é construído. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista."
       },
       "step14": {
-        "title": "Ligue uma estrada ao subúrbio",
-        "description": "Um «Bloco residencial suburbano» fora da cidade pode ser acolhido quando uma estrada chega à sua entrada. Trace uma estrada da avenida até ao subúrbio ao fundo. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção."
+        "title": "Deixe a cidade crescer sozinha",
+        "run": "Primeiro, vamos avançar no tempo. Clique uma vez em «Iniciar» no painel de comando.",
+        "proposal": "Quando restam poucos lotes livres, a cidade propõe alargar a rede viária no fim de um turno. No mapa, as linhas são as estradas novas e os quadrados são os lotes criados quando as estradas estiverem concluídas. Verifique o custo estimado e clique em «OK» para aprovar a proposta.",
+        "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vai traçar uma estrada por si. Clique em «Seguinte»."
       },
       "step15": {
-        "title": "Conclua a estrada",
-        "description": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todos os meses.",
-        "description_week": "A estrada ainda está em «Construção planeada». Um plano não basta: só quando a obra termina é que pessoas e veículos podem passar. Clique 2 ou 3 vezes em «Iniciar» no painel de comando para avançar no tempo e aguarde a conclusão. Enquanto a obra decorre, os custos de construção são cobrados todas as semanas."
+        "title": "Ligue uma estrada ao subúrbio",
+        "description": "Um «Bloco residencial suburbano» fora da cidade pode ser acolhido quando uma estrada chega à sua entrada. Trace uma estrada da avenida até ao subúrbio ao fundo. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção.",
+        "confirmed": "O projeto da estrada foi confirmado. Prima «Seguinte»."
       },
       "step16": {
+        "title": "Conclua a estrada",
+        "description": "A estrada ainda está em fase de planeamento. Prima «Iniciar» no painel de comando e deixe passar 2 ou 3 meses até a obra terminar."
+      },
+      "step17": {
         "title": "Os lotes estão criados",
         "description": "A estrada está concluída e foram criados lotes ao longo dela. Os habitantes e as empresas constroem por si nos lotes. Quando é você a construir, é como numa estrada: escolha um tipo no painel de construção, clique num local e confirme."
       },
-      "step17": {
+      "step18": {
         "title": "Verifique se a eletricidade chega",
         "description": "Vamos observar uma família para ver se os habitantes da cidade têm eletricidade.\nClique no prédio com o marcador vermelho. No separador «Edifício», selecione a família em «Inquilinos».",
         "visit": "O botão «Visitar a habitação» na parte superior do painel permite ver a casa desta família por dentro. Vamos espreitar.",
         "night": "À noite, a falta de eletricidade vê-se facilmente. As luzes não se acendem em edifícios sem ocupantes ou sem eletricidade."
       },
-      "step18": {
+      "step19": {
         "title": "Construa uma subestação",
         "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador vermelho, perto do prédio de habitação."
       },
-      "step19": {
+      "step20": {
         "title": "Ligue com uma linha elétrica",
         "description": "Uma linha elétrica do parque eólico marítimo já chega à cidade. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da subestação até à torre com o marcador vermelho."
       },
-      "step20": {
+      "step21": {
         "title": "Verifique o abastecimento de eletricidade",
         "description": "Clique em «Iniciar» para avançar o tempo e espere que a eletricidade do parque eólico marítimo chegue à subestação."
       },
-      "step21": {
-        "title": "Veja se já há luz",
-        "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte."
-      },
       "step22": {
-        "title": "Procure uma fonte de água",
-        "description": "Agora, a água. A água da rede é captada numa fonte de água na margem e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
-        "show": "Nos separadores verticais, escolha «Recursos naturais» e mude para «Visível». As fontes de água aparecem no mapa a azul-claro. Clique na fonte de água com o marcador vermelho para abrir os detalhes."
+        "title": "Veja se já há luz",
+        "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte.",
+        "night": "Observe novamente a cidade à noite. Verifique se as janelas do prédio que estava às escuras estão iluminadas."
       },
       "step23": {
+        "title": "Procure uma fonte de água",
+        "description": "Agora, a água. A água da rede é captada numa fonte de água na margem e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
+        "show": "Nos separadores verticais, escolha «Recursos naturais» e mude para «Visível». As fontes de água aparecem no mapa a azul-claro. Clique no texto «Fonte de água» no mapa para abrir os detalhes."
+      },
+      "step24": {
         "title": "Construa uma captação de água",
         "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada."
       },
-      "step24": {
+      "step25": {
         "title": "Construa uma estação elevatória",
         "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação elevatória distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação elevatória» no lote com o marcador vermelho."
       },
-      "step25": {
+      "step26": {
         "title": "Ligue com uma conduta",
         "description": "É preciso uma conduta para levar a água da captação até à estação elevatória. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da captação de água até ao ponto de ligação da estação elevatória. Ligue os dois pontos em linha reta para que a conduta não cruze a rua principal."
       },
-      "step26": {
+      "step27": {
         "title": "Verifique o abastecimento de água",
         "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
-      "step27": {
+      "step28": {
+        "title": "Limite da cidade e posto fronteiriço",
+        "description": "Está a ver o limite da cidade a partir do interior. A estrada e os carris continuam para lá do limite. O posto fronteiriço ao fundo é um edifício especial onde surgem turistas e mercadorias vindos de fora da cidade."
+      },
+      "step29": {
         "title": "Anexe a área residencial suburbana",
         "description": "A estrada já está concluída e pode agora anexar o subúrbio ao fundo da sua rua. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
         "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
       },
-      "step28": {
+      "step30": {
         "title": "Abra uma linha de metro",
         "description": "Por fim, abra uma linha de transportes públicos. Clique em «+ Criar linha» em «Transportes públicos» no painel de ícones e escolha «Linha de metro». Clique à vez nas plataformas das duas estações com marcador vermelho, clique de novo na primeira paragem para fechar o circuito e clique em «Confirmar»."
       },
-      "step29": {
+      "step31": {
         "title": "Ponha o metro a circular",
         "run": "Clique em «Iniciar» para avançar o tempo. Os veículos chegam e a linha entra em funcionamento.",
         "watch": "O metro já circula. Monocarril, LRT, autocarros, ferry e comboios de mercadorias também se movem quando cria uma linha."
       },
-      "step30": {
+      "step32": {
         "title": "As bases da cidade estão lançadas",
         "description": "Ligar estradas, levar eletricidade e água, acolher subúrbios e pôr os transportes públicos a circular: este é o ciclo básico da construção urbana. Pode continuar a jogar nesta cidade. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul para colocar o início da estrada.",
       "placeEnd": "Clique com o botão esquerdo dentro do círculo vermelho para colocar o fim da estrada.",
       "finalizeRoad": "Clique com o botão direito na vista 3D para definir a forma da estrada.",
-      "confirmRoad": "Prima «Confirmar» no painel de construção para guardar e, em seguida, prima o botão «Seguinte».",
+      "confirmRoad": "Prima «Confirmar» no painel de construção.",
       "failed": "Falha na preparação ou na comunicação. Se o problema persistir depois de tentar novamente, saia e inicie o tutorial numa cidade nova.",
       "retry": "Tentar novamente",
       "placementRequired": "Use o tipo e as posições indicados pelo guia.",

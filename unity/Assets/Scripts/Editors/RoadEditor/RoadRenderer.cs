@@ -399,6 +399,13 @@ public partial class RoadRenderer : MonoBehaviour
     /// </summary>
     private static List<Vector3> ToDrawPoints(List<Vector3> points, int pathVariant)
     {
+        if (RoadPath.IsRopewayVariant(pathVariant))
+        {
+            var preview = new List<Vector3>(points);
+            RopewayGeometry.SetDrawHeights(preview, pathVariant == Constants.PATH_VARIANT_ROPEWAY_STATION,
+                float.NegativeInfinity, float.NegativeInfinity, Utils.GetPathSurfaceHeight);
+            return preview;
+        }
         float baseHeight = PathManager.GetPathBaseHeight(pathVariant);
         if (baseHeight == 0f) return points;
         var result = new List<Vector3>(points.Count);

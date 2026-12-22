@@ -34,7 +34,7 @@ env.facts.windows.road.visible = true; delete env.facts.pathShape;
 check(await findPhase(basic, env), 2, "cancel rewinds placement");
 env.bindings["controls.road"] = { kind: "paths", id: 9 };
 env.read = async () => [{ path_id: 9, path_variant: 221, start_point: [73, 0, 0], end_point: [73, 0, 210], curved: false, status: 1 }];
-check(await findPhase(basic, env), 5, "saved road survives closed panel");
+check(await findPhase(basic, env), 6, "saved road survives closed panel");
 {
   const powerline = DEFINITIONS.controls.steps.find(s => s.id === "controls.powerline")!, grid = fake();
   grid.facts.windows.panel = { visible: true, window: "path_build" };
@@ -209,7 +209,7 @@ menuOnly();
   check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "a valued tray target highlights and unlocks only its own button");
   trayDistrict();
   const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [30, undefined, [480, 4.5, -145]], "the summary shows no marker and closes on the logo");
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [32, undefined, [480, 4.5, -145]], "the summary shows no marker and closes on the logo");
   // 郊外住宅地の編入ステップ: 対象ブロックの詳細を開いたら、編入ボタンだけを許可・強調する。
   const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
   const suburbEnv = fake();
@@ -287,7 +287,7 @@ try {
   const live = await createEnvironment("http://fixture", "A", { "controls.road": { kind: "paths", id: 9 } }, {}, { windows: {} }, master, () => {}, () => {});
   check(await evaluate(basic.complete!, live), true, "numeric straight-road API response passes completion");
   check((await live.read("paths"))[0].curved, false, "path list uses the same boolean normalization");
-  check(await findPhase(basic, live), 5, "saved API road survives cleared editor facts");
+  check(await findPhase(basic, live), 6, "saved API road survives cleared editor facts");
   pathResponse.curved = 1;
   check(await evaluate(basic.complete!, live), false, "curved road remains rejected");
   pathResponse.curved = 0;
@@ -345,12 +345,28 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   panel.facts.windows.display = { window: "display_options", visible: true };
   check(await findPhase(windowPaged, panel), 2, "an open panel with its page sent reaches the last phase");
   check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 13).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
-  check(DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))?.id, "controls.road_active", "Start is first enabled after the practice road is drawn");
+  const expansion = DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))!;
+  check(expansion.id, "controls.expansion", "the first epoch teaches automatic expansion");
+  const growth = fake();
+  check(await findPhase(expansion, growth), 0, "wait for a proposal");
+  growth.facts.windows.proposal = { window: "city_expansion_proposal", visible: true };
+  check(await findPhase(expansion, growth), 1, "show the approval button");
+  growth.facts.windows.proposal.visible = false;
+  check(await findPhase(expansion, growth), 0, "dismissing does not count as approval");
+  growth.read = async resource => resource === "tutorial" ? [{ checks: { expansion: true } }] : [];
+  check(await findPhase(expansion, growth), 2, "show the planned streets after approval");
   // 街の紹介: 1か所ごとにカメラを動かす。アラートはターンの頭で消えるので、開始を許すより前に終える。
   const tour = DEFINITIONS.controls.steps.filter(s => s.id.startsWith("controls.tour_"));
   check(tour.map(s => s.legacyStep), [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "the tour comes before the first turn");
   check(tour.every(s => s.phases.every(p => p.world.camera)), true, "every stop of the tour moves the camera");
-  check(tour.some(s => s.beforeCheck || s.afterCheck), false, "the tour leaves the exhibits in the city");
+  check(tour.flatMap(s => [...s.beforeCheck ?? [], ...s.afterCheck ?? []]), [{ type: "scenarioAction", scenario: "controls", action: "expansion_proposals_on" }], "enable proposals without removing exhibits");
+  const stops = tour.flatMap(s => s.phases);
+  check(stops[stops.findIndex(p => p.id === "signs") + 1].id, "billboard", "show the billboard after the guide signs");
+  for (const id of ["overpass", "freight", "ore"]) {
+    const camera = stops.find(p => p.id === id)!.world.camera!;
+    const height = camera.target[1] + camera.distance * Math.sin(camera.pitch * Math.PI / 180);
+    check(Math.abs(height - 20) < 1 && Math.abs(Math.sin(camera.yaw * Math.PI / 180)) > 0.9, true, id + " looks down the line from about 20 m up");
+  }
   for (const mutate of [
     (d: any) => { d.steps[0].phases[d.steps[0].phases.length - 1].until = { type: "page", id: "last" }; },
     (d: any) => { d.steps[0].phases[1].until = d.steps[0].phases[0].until; },

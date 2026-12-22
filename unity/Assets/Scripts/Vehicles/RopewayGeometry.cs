@@ -13,6 +13,41 @@ public sealed class RopewayGeometry
     public const float CabinSpacing = 40f;
     public const float Speed = 4f;
 
+    // 乗り場の床下面は索の基準線より3.6m下。搬器も同じ索から下がる。
+    const float DeckDepth = 3.6f;
+
+    internal static void SetDrawHeights(List<Vector3> points, bool station, float startHeight, float endHeight,
+        Func<Vector3, float> surface)
+    {
+        if (points == null || points.Count < 2) return;
+        float level = float.NegativeInfinity;
+        for (int i = 0; i < points.Count; i++)
+        {
+            Vector3 p = points[i];
+            p.y = Mathf.Max(p.y, surface(p) + DeckDepth);
+            if (i == 0) p.y = Mathf.Max(p.y, startHeight);
+            if (i == points.Count - 1) p.y = Mathf.Max(p.y, endHeight);
+            points[i] = p;
+            if (!station) continue;
+
+            level = Mathf.Max(level, p.y);
+            if (i == 0) continue;
+            // 斜面では中心線より山側の床の縁が高い。床の幅全体を載せられる水平面を取る。
+            Vector3 a = points[i - 1];
+            Vector3 side = Vector3.Cross(Vector3.up, p - a).normalized * 4f;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.ProjectOnPlane(p - a, Vector3.up).magnitude / 2f));
+            for (int j = 0; j <= steps; j++)
+            {
+                Vector3 at = Vector3.Lerp(a, p, (float)j / steps);
+                float ground = Mathf.Max(surface(at), Mathf.Max(surface(at - side), surface(at + side)));
+                level = Mathf.Max(level, ground + DeckDepth);
+            }
+        }
+        if (station)
+            for (int i = 0; i < points.Count; i++)
+                points[i] = new Vector3(points[i].x, level, points[i].z);
+    }
+
     public sealed class Leg
     {
         public int PathId;

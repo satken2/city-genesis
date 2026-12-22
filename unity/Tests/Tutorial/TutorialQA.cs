@@ -121,7 +121,8 @@ public static class TutorialQA
             Call(raised, "OnTerrainRightClick", new Vector3(500, 0, 500));
             Check(raisedPoints.Count == 2 && Get(raised, "phase").ToString() == "Editing", "elevated endpoints are placed and finalized");
             Check((bool)Static("AcceptsPath", raisedPoints, 221, false), "each endpoint snaps to its own height");
-            Check(Mathf.Approximately(((Vector3)Get(raisedPoints[1], "position")).y - ((Vector3)Get(raisedPoints[0], "position")).y, 5f), "start and end keep their own heights");
+            var position = raisedPoints[0].GetType().GetProperty("position");
+            Check(Mathf.Approximately(((Vector3)position.GetValue(raisedPoints[1])).y - ((Vector3)position.GetValue(raisedPoints[0])).y, 5f), "start and end keep their own heights");
             Apply("elevated", 2, startHeight: 0f, endHeight: 0f);
             Check(!(bool)Static("AcceptsPath", raisedPoints, 221, false), "ground-level rule rejects the raised points");
             ApplyCamera("camera", 1, 45f); Check(Property("BlocksWorldInput"), "camera guidance accepted with the directive");
@@ -135,6 +136,8 @@ public static class TutorialQA
             // The isolated project uses the built-in render pipeline, so use a verification material that renders the same vertex colors.
             source.GetType("OverlayMeshRenderer").GetField("overlayLineShader", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, Shader.Find("Hidden/TutorialQA"));
             Call(runtime, "LateUpdate");
+            var guides = source.GetType("OverlayMeshRenderer").GetField("PlacementWarnings", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            Check((bool)Call(guides, "Contains", Get(runtime, "overlay")), "draw markers after the city desaturation pass");
             Check(runtime.GetComponentInChildren<MeshFilter>().sharedMesh.vertexCount > 0, "marker mesh generated");
             Check(runtime.GetComponentsInChildren<Collider>().Length == 0, "markers create no collider or selectable node");
             camera.Render(); RenderTexture.active = camera.targetTexture;

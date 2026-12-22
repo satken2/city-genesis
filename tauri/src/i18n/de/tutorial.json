@@ -53,24 +53,24 @@
       "step9": {
         "title": "Warnungen von Einrichtungen",
         "capacity": "Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
-        "disconnected": "Dieses Symbol kennzeichnet eine Einrichtung, an die keine Hochspannungsleitung oder Fernwasserleitung angeschlossen ist. Auch dieses Umspannwerk kann erst Strom verteilen, wenn Sie eine Hochspannungsleitung anschließen.",
-        "stopped": "Dieses Symbol bedeutet, dass eine Einrichtung für Strom, Wasser oder Ähnliches stillsteht oder eingestürzt ist. Solange dieses Wasserpumpwerk stillsteht, kommt in den umliegenden Gebäuden kein Wasser an.",
+        "disconnected": "Dieses Symbol weist auf eine fehlende Strom- oder Wasserleitung hin. Diese Grundwasserpumpe braucht eine Leitung, um Wasser zu liefern.",
+        "stopped": "Dieses Symbol kennzeichnet eine stillgelegte oder eingestürzte Versorgungsanlage. Dieses Solarkraftwerk ist außer Betrieb.",
         "understaffed": "Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
       },
       "step10": {
         "title": "Die Ostseite",
         "signs": "Die blauen und grünen Schilder an der Hauptstraße sind Wegweiser, die Sie überall aufstellen können. Sie zeigen automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
+        "billboard": "Das ist eine Werbetafel. Stellen Sie sie an einem beliebigen Ort auf. Sie zeigt automatisch den Namen eines aktiven Unternehmens in der Nähe an.",
         "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
         "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
         "ropeway": "Eine Pendelbahn führt auf den Berg. Setzen Sie zwei Stationen und verbinden Sie sie: So kommen Menschen auch steile Hänge hinauf.",
         "stations": "An diesem Gleis liegen zwei Bahnhöfe. Schon ein Bahnsteig allein genügt als Bahnhof, wie links zu sehen. Mit einem Bahnhofsgebäude wie rechts lassen sich mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
-        "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk.",
-        "border": "Das Rechteck mit dem detaillierten Gelände ist Ihr Baugebiet. Straße und Gleis führen über seine Grenze hinweg aus der Stadt hinaus. Dahinter sehen Sie einen Grenzkontrollpunkt und einen weiteren Bahnhof."
+        "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk."
       },
       "step11": {
         "title": "Güterzüge und Flughafen",
         "freight": "Güterzüge verbinden den Internationalen Güterbahnhof mit einem Güterbahnhof außerhalb der Stadt und bringen Waren über die Grenze. Setzen Sie neben den Bahnhof einen Güterbahnsteig und verbinden Sie ihn mit Gleisen.",
-        "overpass": "Der Bahnübergang links kreuzt das Gleis auf gleicher Höhe, die Hochstraße rechts führt darüber hinweg.",
+        "overpass": "Vorne kreuzt die Straße die Schienen auf gleicher Höhe. Folgen Sie den Gleisen mit dem Blick bis zur Straßenbrücke im Hintergrund.",
         "airport": "Ein Flughafen funktioniert, sobald ein Terminal auf einem Grundstück an einer Start- und Landebahn steht. Die Bahn in dieser Stadt ist kurz; normalerweise brauchen Sie eine viel längere.",
         "lrt": "Mitten auf der Straße fährt die Stadtbahn. Auf einer Straße mit Gleisen teilt sie sich die Fahrbahn mit den Autos."
       },
@@ -90,76 +90,87 @@
         "farewell": "Damit endet der Rundgang. Die gezeigten Anlagen bleiben stehen. Schauen Sie ruhig wieder vorbei, wenn Sie wissen wollen, wie etwas gebaut wird. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen."
       },
       "step14": {
-        "title": "Straße zum Vorort verbinden",
-        "description": "Ein „Vorstadt-Wohngebiet“ außerhalb der Stadt kann aufgenommen werden, sobald eine Straße seinen Eingang erreicht. Ziehen Sie eine Straße von der Hauptstraße nach hinten bis zum Vorort. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen."
+        "title": "Die Stadt von selbst wachsen lassen",
+        "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
+        "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
+        "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ in der Symbolleiste einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
       },
       "step15": {
-        "title": "Die Straße fertigstellen",
-        "description": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jeden Monat Baukosten an.",
-        "description_week": "Die Straße hat noch den Status „Bau geplant“. Eine nur geplante Straße kann noch nicht genutzt werden; erst wenn die Bauarbeiten abgeschlossen sind, können Menschen und Autos sie befahren. Klicken Sie im Cockpit 2–3 Mal auf „Start“, um die Zeit voranschreiten zu lassen, und warten Sie auf die Fertigstellung. Während der Bauarbeiten fallen jede Woche Baukosten an."
+        "title": "Straße zum Vorort verbinden",
+        "description": "Ein „Vorstadt-Wohngebiet“ außerhalb der Stadt kann aufgenommen werden, sobald eine Straße seinen Eingang erreicht. Ziehen Sie eine Straße von der Hauptstraße nach hinten bis zum Vorort. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
+        "confirmed": "Der Straßenbau ist eingeplant. Klicken Sie auf „Weiter“."
       },
       "step16": {
+        "title": "Die Straße fertigstellen",
+        "description": "Die Straße ist noch in Planung. Klicken Sie im Cockpit auf „Start“ und lassen Sie bis zur Fertigstellung 2–3 Monate vergehen."
+      },
+      "step17": {
         "title": "Grundstücke sind entstanden",
         "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Einwohner und Unternehmen bauen auf den Grundstücken von selbst. Wenn Sie selbst bauen, geht es wie bei einer Straße: Typ im Baupanel wählen, Stelle anklicken, bestätigen."
       },
-      "step17": {
+      "step18": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
         "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein.",
         "night": "Nachts ist Strommangel gut zu erkennen. In Gebäuden ohne Bewohner oder ohne Strom bleibt das Licht aus."
       },
-      "step18": {
+      "step19": {
         "title": "Ein Umspannwerk bauen",
         "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
-      "step19": {
+      "step20": {
         "title": "Mit einer Stromleitung verbinden",
         "description": "Eine Leitung vom Offshore-Windpark reicht bereits bis in die Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Umspannwerks zum Mast mit der roten Markierung."
       },
-      "step20": {
+      "step21": {
         "title": "Die Stromversorgung prüfen",
         "description": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen, und warten Sie, bis der Strom des Offshore-Windparks das Umspannwerk erreicht."
       },
-      "step21": {
-        "title": "Sieh noch einmal nach dem Licht",
-        "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder."
-      },
       "step22": {
-        "title": "Eine Wasserquelle suchen",
-        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf die Wasserquelle mit der roten Markierung, um ihre Details zu öffnen."
+        "title": "Sieh noch einmal nach dem Licht",
+        "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder.",
+        "night": "Betrachten Sie die Stadt erneut bei Nacht. Prüfen Sie, ob die Fenster des zuvor dunklen Wohnhauses jetzt beleuchtet sind."
       },
       "step23": {
+        "title": "Eine Wasserquelle suchen",
+        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
+        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf der Karte auf den Schriftzug „Wasserquelle“, um die Details zu öffnen."
+      },
+      "step24": {
         "title": "Eine Wasserfassung bauen",
         "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
       },
-      "step24": {
+      "step25": {
         "title": "Ein Wasserpumpwerk bauen",
         "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Wasserpumpwerk“."
       },
-      "step25": {
+      "step26": {
         "title": "Mit einer Fernwasserleitung verbinden",
         "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss des Wasserpumpwerks. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
       },
-      "step26": {
+      "step27": {
         "title": "Die Wasserversorgung prüfen",
         "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
-      "step27": {
+      "step28": {
+        "title": "Stadtgrenze und Grenzkontrollstelle",
+        "description": "Sie blicken von innen auf die Stadtgrenze. Straße und Schienen führen darüber hinaus. An der Grenzkontrollstelle dahinter erscheinen Touristen und Waren von außerhalb der Stadt."
+      },
+      "step29": {
         "title": "Vorort-Wohngebiet eingemeinden",
         "description": "Die Straße ist fertiggestellt, sodass der Vorort am Ende Ihrer Straße nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
       },
-      "step28": {
+      "step30": {
         "title": "Eine U-Bahn-Linie eröffnen",
         "description": "Zum Schluss eröffnen wir eine Linie im öffentlichen Verkehr. Klicken Sie in der Symbolleiste unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie „U-Bahn-Linie“. Klicken Sie nacheinander auf die Bahnsteige der beiden Stationen mit roter Markierung, dann erneut auf die erste Haltestelle, um den Rundkurs zu schließen, und klicken Sie auf „Bestätigen“."
       },
-      "step29": {
+      "step31": {
         "title": "Die U-Bahn fahren lassen",
         "run": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen. Die Fahrzeuge treffen ein und die Linie nimmt den Betrieb auf.",
         "watch": "Die U-Bahn fährt. Einschienenbahn, Stadtbahn, Busse, Fähren und Güterzüge fahren genauso, sobald Sie eine Linie eröffnen."
       },
-      "step30": {
+      "step32": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Straßen verbinden, Strom und Wasser liefern, Vororte aufnehmen und öffentlichen Verkehr anbieten – das ist der Grundablauf des Städtebaus. Sie können in dieser Stadt weiterspielen. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Klicken Sie mit der linken Maustaste in den blauen Kreis, um den Anfangspunkt der Straße zu setzen.",
       "placeEnd": "Klicken Sie mit der linken Maustaste in den roten Kreis, um den Endpunkt der Straße zu setzen.",
       "finalizeRoad": "Klicken Sie mit der rechten Maustaste in die 3D-Ansicht, um die Form der Straße festzulegen.",
-      "confirmRoad": "Klicken Sie im Baupanel auf „Bestätigen“, um zu speichern, und dann auf „Weiter“.",
+      "confirmRoad": "Klicken Sie im Baupanel auf „Bestätigen“.",
       "failed": "Die Vorbereitung oder die Kommunikation ist fehlgeschlagen. Falls ein erneuter Versuch nicht hilft, beenden Sie das Tutorial und starten Sie es in einer neuen Stadt.",
       "retry": "Erneut versuchen",
       "placementRequired": "Bitte verwenden Sie den vorgegebenen Typ und die vorgegebene Position.",

@@ -63,5 +63,7 @@ Ordinary vehicles, public transport, ropeways, aircraft, ships, and pedestrians 
 
 `RopewayCabinManager` circulates cabins on completed `PATH_CONVEYOR` sections connecting at least two stations. This visual effect has no headway, vehicle procurement, or capacity and is independent of traffic volume and epochs. Cabin and terminal models live in `Models/Paths/`.
 
+Stations, cables, and cabin routes share the same rendering heights. Unity keeps the station floor level and clear of sloping terrain, then aligns the connecting cable ends and cabin suspension points with the station. This adjustment leaves the saved path heights unchanged.
+
 On sections where the ropeway itself is rendered at Normal or Close, each cabin uses the vehicle screen thresholds to select `p601/cabin_close`, `p601/cabin`, or `p601/cabin_far`. All three models share the cable suspension point as their origin. Projected size uses the center of the complete model, including the passenger compartment.
 

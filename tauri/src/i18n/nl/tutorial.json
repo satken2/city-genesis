@@ -53,24 +53,24 @@
       "step9": {
         "title": "Waarschuwingen van voorzieningen",
         "capacity": "Dit pictogram staat bij een voorziening die bijna op volle capaciteit draait. Meer vraag kan ze nauwelijks aan, dus overweeg er een bij te bouwen.",
-        "disconnected": "Dit pictogram staat bij een voorziening waarop geen hoogspanningsleiding of waterleiding is aangesloten. Ook dit onderstation kan pas stroom verdelen als je er een hoogspanningsleiding op aansluit.",
-        "stopped": "Dit pictogram betekent dat een voorziening voor stroom, water of iets dergelijks stilligt of is ingestort. Zolang dit waterpompstation stilligt, krijgen de gebouwen eromheen geen water.",
+        "disconnected": "Dit pictogram geeft aan dat er een stroomkabel of waterleiding ontbreekt. Deze grondwaterpomp heeft een leiding nodig om water af te voeren.",
+        "stopped": "Dit pictogram markeert een nutsvoorziening die is stilgevallen of ingestort. Deze zonnecentrale ligt stil.",
         "understaffed": "Dit pictogram staat bij een openbare voorziening die haar werk niet kan doen. Dit ziekenhuis heeft te weinig personeel. Klik op een voorziening om te zien wat er ontbreekt."
       },
       "step10": {
         "title": "De oostkant",
         "signs": "De blauwe en groene borden langs de hoofdstraat zijn verkeersborden die je overal kunt neerzetten. Ze tonen vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
+        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is.",
         "slum": "Kleine hutjes die dicht op elkaar staan, vormen een sloppenwijk. Die breidt zich uit als meer mensen geen woning kunnen vinden, en krimpt zodra er genoeg woningen zijn.",
         "monorail": "Boven de weg rijdt een monorail. De baan bouw je recht boven een weg, zodat hij over de hoofdstraat en de vrachtlijn heen tot aan het vliegveld komt.",
         "ropeway": "Een kabelbaan gaat de berg op. Zet twee stations neer en verbind ze: zo vervoer je mensen zelfs over steile hellingen.",
         "stations": "Aan dit spoor liggen twee stations. Een perron alleen werkt al als station, zoals links, maar met een stationsgebouw, zoals rechts, kun je meerdere perrons tot één station samenvoegen.",
-        "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom.",
-        "border": "De rechthoek waar het terrein in detail te zien is, is het gebied waarin je kunt bouwen. De weg en het spoor lopen over de grens door, de stad uit. Daarachter zie je een grenspost en nog een station."
+        "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom."
       },
       "step11": {
         "title": "Vrachttreinen en vliegveld",
         "freight": "Vrachttreinen verbinden het internationale vrachtstation met een vrachtstation buiten de stad en wisselen goederen uit met het buitenland. Zet een vrachtperron naast het station en verbind het met spoor.",
-        "overpass": "De overweg links kruist het spoor op dezelfde hoogte; de verhoogde weg rechts gaat eroverheen.",
+        "overpass": "Hier kruist de weg het spoor op gelijke hoogte. Kijk langs het spoor naar het viaduct in de verte.",
         "airport": "Een vliegveld werkt zodra je een terminal bouwt op een perceel dat aan een landingsbaan grenst. De baan in deze stad is kort; normaal heb je een veel langere nodig.",
         "lrt": "Midden op de weg rijdt de LRT. Op een weg met rails deelt hij de rijbaan met auto’s."
       },
@@ -90,76 +90,87 @@
         "farewell": "Dit was de rondleiding. De voorzieningen blijven staan, dus kom gerust terug als je wilt zien hoe je iets bouwt. Wat de pictogrammen betekenen, kun je altijd nakijken op het tabblad “Waarschuwingen” van het weergavepaneel."
       },
       "step14": {
-        "title": "Sluit een weg aan op de buitenwijk",
-        "description": "Een “Voorstadswijk” kan bij de stad komen zodra een weg de toegang bereikt. Trek een weg van de hoofdstraat naar de buitenwijk achteraan. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen."
+        "title": "Laat de stad zelf groeien",
+        "run": "Laat eerst de tijd lopen. Klik één keer op “Starten” in de cockpit.",
+        "proposal": "Als er weinig vrije percelen over zijn, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
+        "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrammenpaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
       },
       "step15": {
-        "title": "Maak de weg af",
-        "description": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke maand geld.",
-        "description_week": "De weg heeft nog de status “Bouw gepland”. Een geplande weg kun je nog niet gebruiken: pas als het werk klaar is, kunnen mensen en auto’s erover. Klik 2 à 3 keer op “Starten” in de cockpit om de tijd te laten lopen en wacht tot de weg is opgeleverd. Zolang er gebouwd wordt, kost dat elke week geld."
+        "title": "Sluit een weg aan op de buitenwijk",
+        "description": "Een “Voorstadswijk” kan bij de stad komen zodra een weg de toegang bereikt. Trek een weg van de hoofdstraat naar de buitenwijk achteraan. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
+        "confirmed": "Het wegenplan is bevestigd. Druk op ‘Volgende’."
       },
       "step16": {
+        "title": "Maak de weg af",
+        "description": "De weg zit nog in de planningsfase. Druk op ‘Starten’ in de cockpit en laat 2 à 3 maanden verstrijken tot de weg klaar is."
+      },
+      "step17": {
         "title": "De percelen zijn klaar",
         "description": "De weg is opgeleverd en langs de weg zijn percelen ontstaan. Bewoners en bedrijven bouwen zelf op de percelen. Bouw jij iets, dan gaat dat net als bij een weg: kies een type in het bouwpaneel, klik op een plek en bevestig."
       },
-      "step17": {
+      "step18": {
         "title": "Controleer of er stroom is",
         "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
         "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken.",
         "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan."
       },
-      "step18": {
+      "step19": {
         "title": "Bouw een onderstation",
         "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de rode markering vlak bij het appartementengebouw."
       },
-      "step19": {
+      "step20": {
         "title": "Verbind met een hoogspanningsleiding",
         "description": "Er loopt al een leiding van het offshore windpark naar de stad. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Elektriciteit” de “Hoogspanningsleiding” en trek een lijn van het aansluitpunt van het onderstation naar de mast met de rode markering."
       },
-      "step20": {
+      "step21": {
         "title": "Controleer de stroomvoorziening",
         "description": "Klik op “Starten” om de tijd te laten lopen en wacht tot de stroom van het offshore windpark het onderstation bereikt."
       },
-      "step21": {
-        "title": "Kijk opnieuw of het licht brandt",
-        "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug."
-      },
       "step22": {
-        "title": "Zoek een waterbron",
-        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant gehaald en naar het dorp gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
-        "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de waterbron met de rode markering om de gegevens te openen."
+        "title": "Kijk opnieuw of het licht brandt",
+        "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug.",
+        "night": "Bekijk de stad weer bij nacht. Kijk of er nu licht brandt achter de ramen van de flat die eerder donker was."
       },
       "step23": {
+        "title": "Zoek een waterbron",
+        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant gehaald en naar het dorp gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
+        "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de tekst ‘Waterbron’ op de kaart om de details te openen."
+      },
+      "step24": {
         "title": "Bouw een waterinlaat",
         "description": "Een waterinlaat haalt water uit een waterbron en moet dus aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
       },
-      "step24": {
+      "step25": {
         "title": "Bouw een waterpompstation",
         "description": "Het gewonnen water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterpompstation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterpompstation” op het perceel met de rode markering."
       },
-      "step25": {
+      "step26": {
         "title": "Verbind met een waterleiding",
         "description": "Je hebt een leiding nodig die het water van de waterinlaat naar het waterpompstation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de waterinlaat naar het aansluitpunt van het waterpompstation. Verbind de aansluitpunten in een rechte lijn, zodat de leiding de hoofdstraat niet kruist."
       },
-      "step26": {
+      "step27": {
         "title": "Controleer de watervoorziening",
         "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
-      "step27": {
+      "step28": {
+        "title": "Stadsgrens en grenspost",
+        "description": "Je kijkt van binnen de stad naar de grens. De weg en het spoor lopen door over de grens. De grenspost daarachter is een bijzonder gebouw waar toeristen en vracht van buiten de stad verschijnen."
+      },
+      "step29": {
         "title": "Lijf de buitenwijk in",
         "description": "De weg is nu open, zodat je de buitenwijk aan het eind van je straat kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
         "annex": "In het detailpaneel bekijk je het vaardigheidsprofiel van de bewoners, het verwachte aantal inwoners, de geschatte vraag naar stroom en water en de benodigde punten. Aan alle voorwaarden is voldaan, dus druk op “Annex Suburb” om de wijk in te lijven en klik daarna op “Volgende”."
       },
-      "step28": {
+      "step30": {
         "title": "Open een metrolijn",
         "description": "Tot slot openen we een lijn voor het openbaar vervoer. Klik in het pictogrammenpaneel bij “Openbaar vervoer” op “+ Nieuwe lijn” en kies “Metrolijn”. Klik om de beurt op de perrons van de twee stations met een rode markering, klik nog eens op de eerste halte om de rondrit te sluiten en klik op “Bevestigen”."
       },
-      "step29": {
+      "step31": {
         "title": "Laat de metro rijden",
         "run": "Klik op “Starten” om de tijd te laten lopen. De voertuigen komen aan en de lijn begint te rijden.",
         "watch": "De metro rijdt. Monorail, LRT, bussen, veerboten en vrachttreinen gaan net zo rijden zodra je een lijn opent."
       },
-      "step30": {
+      "step32": {
         "title": "De basis staat",
         "description": "Wegen aansluiten, stroom en water regelen, buitenwijken inlijven en openbaar vervoer laten rijden: dat is de basis van stedenbouw. Je kunt in deze stad verder spelen. Druk op “Volgende” om de tutorial Basisbediening af te ronden."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Klik met links in de blauwe cirkel om het beginpunt van de weg te plaatsen.",
       "placeEnd": "Klik met links in de rode cirkel om het eindpunt van de weg te plaatsen.",
       "finalizeRoad": "Klik met rechts in de 3D-weergave om de vorm van de weg vast te leggen.",
-      "confirmRoad": "Klik in het bouwpaneel op “Bevestigen” om op te slaan en klik daarna op “Volgende”.",
+      "confirmRoad": "Druk op ‘Bevestigen’ in het bouwpaneel.",
       "failed": "Voorbereiden of verbinden is mislukt. Helpt opnieuw proberen niet, sluit dan af en start de tutorial in een nieuwe stad.",
       "retry": "Opnieuw proberen",
       "placementRequired": "Plaats het aangegeven type op de aangegeven plek.",

@@ -53,24 +53,24 @@
       "step9": {
         "title": "Avvisi dalle strutture",
         "capacity": "Questa icona segnala una struttura che lavora quasi al limite delle sue capacità. Non può soddisfare molta altra domanda, quindi valuta di costruirne un'altra.",
-        "disconnected": "Questa icona segnala una struttura a cui manca il collegamento con una linea elettrica ad alta tensione o una condotta idrica principale. Anche questa sottostazione non può distribuire elettricità finché non la colleghi a una linea elettrica.",
-        "stopped": "Questa icona indica che una struttura per l'elettricità, l'acqua o altri servizi è ferma o è crollata. Finché questa stazione di pompaggio dell'acqua è ferma, l'acqua non arriva agli edifici circostanti.",
+        "disconnected": "Questa icona indica che manca una linea elettrica o una condotta. Questa pompa per l’acqua di falda ha bisogno di una condotta per inviare l’acqua.",
+        "stopped": "Questa icona indica un impianto di servizio fermo o crollato. Questa centrale solare è ferma.",
         "understaffed": "Questa icona segnala una struttura pubblica che non riesce a svolgere la sua funzione. In questo ospedale mancano lavoratori. Clicca su una struttura per scoprire che cosa le manca."
       },
       "step10": {
         "title": "Il lato est",
         "signs": "I cartelli blu e verdi lungo il viale sono segnali stradali che puoi mettere dove vuoi. Mostrano in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
+        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze.",
         "slum": "Queste piccole baracche addossate l'una all'altra sono un insediamento informale. Si espande quando aumentano le persone che non trovano casa e si riduce quando gli alloggi diventano sufficienti.",
         "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
         "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",
         "stations": "Su questa ferrovia ci sono due stazioni. Basta una banchina per avere una stazione, come a sinistra, ma con un fabbricato di stazione, come a destra, puoi riunire più banchine in un'unica stazione.",
-        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito.",
-        "border": "Il rettangolo dove il terreno è visibile in dettaglio è l'area in cui puoi costruire la città. La strada e la ferrovia proseguono oltre il confine, fuori dalla città, dove si vedono un punto di controllo del confine e un'altra stazione."
+        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito."
       },
       "step11": {
         "title": "Treni merci e aeroporto",
         "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
-        "overpass": "Il passaggio a livello a sinistra attraversa il binario alla stessa altezza; la strada sopraelevata a destra ci passa sopra.",
+        "overpass": "In primo piano la strada attraversa i binari a livello. Segui i binari con lo sguardo fino al cavalcavia sullo sfondo.",
         "airport": "Un aeroporto funziona quando costruisci un terminal su un lotto che tocca la pista. La pista di questa città è corta: di norma ne serve una molto più lunga.",
         "lrt": "Al centro della strada corre l’LRT. Con una strada dotata di binari condivide la carreggiata con le auto."
       },
@@ -90,76 +90,87 @@
         "farewell": "Il giro della cittadina finisce qui. Gli impianti che hai visto restano qui: torna a guardarli quando vuoi capire come si costruisce qualcosa. Puoi controllare il significato delle icone in qualsiasi momento nella scheda “Avvisi” del pannello di visualizzazione."
       },
       "step14": {
-        "title": "Collega una strada al sobborgo",
-        "description": "Un “Quartiere residenziale suburbano” fuori città può essere accolto quando una strada raggiunge il suo ingresso. Traccia una strada dal viale fino al sobborgo in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione."
+        "title": "Lascia che la città cresca da sola",
+        "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
+        "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
+        "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora prova a tracciare tu una strada. Premi “Avanti”."
       },
       "step15": {
-        "title": "Completa la strada",
-        "description": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni mese.",
-        "description_week": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni settimana."
+        "title": "Collega una strada al sobborgo",
+        "description": "Un “Quartiere residenziale suburbano” fuori città può essere accolto quando una strada raggiunge il suo ingresso. Traccia una strada dal viale fino al sobborgo in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
+        "confirmed": "Il progetto della strada è confermato. Premi “Avanti”."
       },
       "step16": {
+        "title": "Completa la strada",
+        "description": "La strada è ancora in fase di progetto. Premi “Avvia” nel cockpit e lascia passare 2 o 3 mesi per completare i lavori."
+      },
+      "step17": {
         "title": "I lotti sono pronti",
         "description": "La strada è completata e lungo di essa sono stati creati i lotti. Abitanti e aziende costruiscono da soli sui lotti. Quando costruisci tu, funziona come per una strada: scegli un tipo nel pannello di costruzione, clicca su un punto e conferma."
       },
-      "step17": {
+      "step18": {
         "title": "Verifica che arrivi l'elettricità",
         "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore rosso. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
         "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata.",
         "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente."
       },
-      "step18": {
+      "step19": {
         "title": "Costruisci una sottostazione",
         "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino rosso vicino al complesso residenziale."
       },
-      "step19": {
+      "step20": {
         "title": "Collega con una linea elettrica",
         "description": "Una linea elettrica dal parco eolico offshore arriva già in città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della sottostazione fino al traliccio con il segnalino rosso."
       },
-      "step20": {
+      "step21": {
         "title": "Verifica la fornitura di elettricità",
         "description": "Premi “Avvia” per far avanzare il tempo e attendi che l’elettricità del parco eolico offshore raggiunga la sottostazione."
       },
-      "step21": {
-        "title": "Controlla di nuovo le luci",
-        "description": "Torna a trovare la stessa famiglia al segnale rosso. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna."
-      },
       "step22": {
-        "title": "Trova una fonte d'acqua",
-        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata da una fonte d'acqua sulla riva e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
-        "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Clicca sulla fonte d'acqua con il segnalino rosso per aprirne i dettagli."
+        "title": "Controlla di nuovo le luci",
+        "description": "Torna a trovare la stessa famiglia al segnale rosso. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna.",
+        "night": "Guarda di nuovo la città di notte. Verifica che le finestre del condominio prima al buio siano illuminate."
       },
       "step23": {
+        "title": "Trova una fonte d'acqua",
+        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata da una fonte d'acqua sulla riva e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
+        "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Fai clic sulla scritta “Fonte d'acqua” sulla mappa per aprire i dettagli."
+      },
+      "step24": {
         "title": "Costruisci un'opera di presa",
         "description": "L'opera di presa preleva l'acqua da una fonte d'acqua, quindi va costruita sulla riva, dove ce n'è una. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
       },
-      "step24": {
+      "step25": {
         "title": "Costruisci una stazione di pompaggio dell'acqua",
         "description": "L'acqua prelevata non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino rosso."
       },
-      "step25": {
+      "step26": {
         "title": "Collega con una condotta",
         "description": "Serve una condotta che porti l'acqua dall'opera di presa fino alla stazione di pompaggio. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'opera di presa a quello della stazione di pompaggio. Collega i due punti in linea retta, così la condotta non incrocia la via principale."
       },
-      "step26": {
+      "step27": {
         "title": "Verifica la fornitura d'acqua",
         "description": "Fai avanzare il tempo con “Avvia”, clicca sulla stazione di pompaggio per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'opera di presa e l'acqua giunga a destinazione."
       },
-      "step27": {
+      "step28": {
+        "title": "Confine della città e posto di frontiera",
+        "description": "Stai guardando il confine dall’interno della città. La strada e i binari proseguono oltre il confine. Il posto di frontiera è un edificio speciale in cui compaiono turisti e merci provenienti da fuori città."
+      },
+      "step29": {
         "title": "Annetti la zona residenziale suburbana",
         "description": "La strada è aperta e ora puoi annettere il sobborgo in fondo alla tua via. Le zone residenziali suburbane entrano a far parte della città spendendo punti di annessione una volta collegate via strada. Fai clic sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
         "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze dei residenti, la popolazione prevista, il fabbisogno stimato di elettricità e acqua e i punti richiesti. Tutti i requisiti sono soddisfatti: premi “Annex Suburb” per integrarlo nella città, poi premi “Avanti”."
       },
-      "step28": {
+      "step30": {
         "title": "Apri una linea della metropolitana",
         "description": "Infine, apri una linea di trasporto pubblico. Premi “+ Nuova linea” in “Trasporto pubblico” nel pannello delle icone e scegli “Linea della metropolitana”. Clicca a turno sulle banchine delle due stazioni con il segnalino rosso, clicca di nuovo sulla prima fermata per chiudere il giro e premi “Conferma”."
       },
-      "step29": {
+      "step31": {
         "title": "Fai partire la metropolitana",
         "run": "Premi “Avvia” per far avanzare il tempo. Arriveranno i veicoli e la linea entrerà in servizio.",
         "watch": "La metropolitana è in servizio. Anche monorotaia, LRT, autobus, traghetti e treni merci partono allo stesso modo quando apri una linea."
       },
-      "step30": {
+      "step32": {
         "title": "Le basi sono pronte",
         "description": "Collegare strade, portare elettricità e acqua, accogliere sobborghi e far viaggiare i mezzi pubblici: è questo il flusso di base della costruzione urbana. Puoi continuare a giocare in questa città. Premi “Avanti” per completare il tutorial dei comandi di base."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Fai clic sinistro dentro il cerchio blu per posizionare l'inizio della strada.",
       "placeEnd": "Fai clic sinistro dentro il cerchio rosso per posizionare la fine della strada.",
       "finalizeRoad": "Fai clic destro nella vista 3D per confermare la forma della strada.",
-      "confirmRoad": "Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”.",
+      "confirmRoad": "Premi “Conferma” nel pannello di costruzione.",
       "failed": "Preparazione o comunicazione non riuscita. Se riprovando il problema persiste, esci e avvia il tutorial in una nuova città.",
       "retry": "Riprova",
       "placementRequired": "Usa il tipo e le posizioni indicati dalla guida.",

@@ -53,24 +53,24 @@
       "step9": {
         "title": "Cảnh báo từ các công trình",
         "capacity": "Biểu tượng này đánh dấu công trình đang hoạt động gần hết công suất. Công trình gần như không thể đáp ứng thêm nhu cầu, nên hãy cân nhắc xây thêm.",
-        "disconnected": "Biểu tượng này đánh dấu công trình chưa được nối đường dây điện hoặc ống dẫn nước. Trạm biến áp này cũng chưa thể phân phối điện cho đến khi bạn nối đường dây điện.",
-        "stopped": "Biểu tượng này cho biết công trình điện, nước hoặc hạ tầng khác đã ngừng hoạt động hoặc bị sập. Khi trạm bơm cấp nước này ngừng hoạt động, nước không đến được các tòa nhà xung quanh.",
+        "disconnected": "Biểu tượng này cho biết công trình chưa nối đường điện hoặc ống nước. Máy bơm nước ngầm này cần có ống để dẫn nước đi.",
+        "stopped": "Biểu tượng này đánh dấu công trình tiện ích đã ngừng hoạt động hoặc bị sập. Nhà máy điện mặt trời này đang ngừng hoạt động.",
         "understaffed": "Biểu tượng này đánh dấu công trình công cộng không thực hiện được chức năng của mình. Bệnh viện này đang thiếu người làm. Hãy nhấp vào công trình để xem còn thiếu gì."
       },
       "step10": {
         "title": "Phía đông",
         "signs": "Các biển xanh dương và xanh lá trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Chúng tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
+        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên.",
         "slum": "Những căn lều nhỏ chen chúc nhau là khu ổ chuột. Khu này lan rộng khi có thêm người không tìm được chỗ ở, và thu hẹp dần khi đã đủ nhà ở.",
         "monorail": "Chạy phía trên con đường là tàu một ray. Đường ray có thể xây ngay trên mặt đường nên tàu vượt qua đại lộ và tuyến chở hàng tới tận sân bay.",
         "ropeway": "Cáp treo đi lên núi. Đặt hai nhà ga rồi nối lại, cáp treo sẽ chở người ngay cả trên sườn dốc.",
         "stations": "Trên đường ray có hai ga. Chỉ riêng sân ga như bên trái cũng dùng làm ga được, nhưng nếu đặt nhà ga như bên phải, bạn có thể gộp nhiều sân ga thành một ga.",
-        "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện.",
-        "border": "Vùng hình chữ nhật hiển thị địa hình chi tiết là phần đất bạn có thể xây dựng thành phố. Đường và đường ray vượt qua ranh giới đó để ra ngoài thành phố; phía bên kia, bạn có thể thấy trạm kiểm soát biên giới và một ga khác."
+        "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện."
       },
       "step11": {
         "title": "Tàu hàng và sân bay",
         "freight": "Tàu hàng nối ga hàng hóa quốc tế với một ga hàng ở ngoài thành phố để trao đổi hàng hóa với nước ngoài. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
-        "overpass": "Đường ngang bên trái cắt đường ray ở cùng độ cao, còn đường trên cao bên phải vượt qua phía trên.",
+        "overpass": "Ở đây đường bộ cắt ngang đường sắt cùng mức. Nhìn dọc theo đường ray, bạn sẽ thấy cầu vượt ở phía xa.",
         "airport": "Sân bay hoạt động khi bạn xây nhà ga trên lô đất giáp với đường băng. Đường băng của thành phố này ngắn; thông thường cần đường băng dài hơn nhiều.",
         "lrt": "Chạy giữa lòng đường là LRT. Trên đường có ray, LRT đi chung đường với ô tô."
       },
@@ -90,76 +90,87 @@
         "farewell": "Chuyến dạo quanh thành phố kết thúc tại đây. Các cơ sở bạn đã xem vẫn ở nguyên đó, hãy quay lại xem khi muốn biết cách xây một thứ gì đó. Bạn có thể xem ý nghĩa của các biểu tượng bất cứ lúc nào trong thẻ “Cảnh báo” của bảng hiển thị."
       },
       "step14": {
-        "title": "Nối đường tới khu ngoại ô",
-        "description": "“Khu dân cư ngoại ô” bên ngoài thành phố có thể được sáp nhập khi có đường tới lối vào của khu. Hãy kéo một con đường từ đại lộ tới khu ngoại ô ở phía trong. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng."
+        "title": "Để thành phố tự mở rộng",
+        "run": "Trước tiên, hãy cho thời gian trôi. Nhấn “Bắt đầu” trên buồng lái đúng một lần.",
+        "proposal": "Khi lô đất trống còn ít, thành phố sẽ đề xuất mở rộng mạng lưới đường vào cuối lượt. Trên bản đồ, các đường kẻ là đường mới, còn các ô vuông là lô đất sẽ hình thành khi đường hoàn công. Kiểm tra chi phí ước tính rồi nhấn “OK” để phê duyệt đề xuất.",
+        "explain": "Các tuyến đường được phê duyệt sẽ chuyển sang “Đã lên kế hoạch xây dựng”. Khi hoàn công, lô đất sẽ hình thành dọc theo đường, rồi cư dân và doanh nghiệp bắt đầu xây nhà. Không cần chờ đề xuất, bạn cũng có thể tô một khu vực bằng “Tự động phát triển đô thị” trên bảng biểu tượng để mở rộng thành phố. Tiếp theo, hãy tự tay làm một con đường nhé. Nhấn “Tiếp”."
       },
       "step15": {
-        "title": "Hoàn thành con đường",
-        "description": "Con đường vẫn đang ở trạng thái “Đã lên kế hoạch xây dựng”. Chỉ lập kế hoạch thì chưa dùng được; phải thi công xong thì người và xe mới qua lại được. Hãy nhấn “Bắt đầu” trên buồng lái 2–3 lần để cho thời gian trôi và chờ đường hoàn công. Trong thời gian thi công, mỗi tháng đều tốn chi phí xây dựng.",
-        "description_week": "Con đường vẫn đang ở trạng thái “Đã lên kế hoạch xây dựng”. Chỉ lập kế hoạch thì chưa dùng được; phải thi công xong thì người và xe mới qua lại được. Hãy nhấn “Bắt đầu” trên buồng lái 2–3 lần để cho thời gian trôi và chờ đường hoàn công. Trong thời gian thi công, mỗi tuần đều tốn chi phí xây dựng."
+        "title": "Nối đường tới khu ngoại ô",
+        "description": "“Khu dân cư ngoại ô” bên ngoài thành phố có thể được sáp nhập khi có đường tới lối vào của khu. Hãy kéo một con đường từ đại lộ tới khu ngoại ô ở phía trong. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng.",
+        "confirmed": "Đã xác nhận kế hoạch làm đường. Nhấn “Tiếp”."
       },
       "step16": {
+        "title": "Hoàn thành con đường",
+        "description": "Con đường vẫn đang trong giai đoạn lên kế hoạch. Nhấn “Bắt đầu” trên bảng điều khiển và để 2–3 tháng trôi qua cho đến khi đường hoàn thành."
+      },
+      "step17": {
         "title": "Đã có lô đất",
         "description": "Con đường đã hoàn công và các lô đất đã hình thành dọc theo đường. Người dân và doanh nghiệp tự xây nhà trên các lô đất. Khi bạn xây cũng giống như làm đường: chọn loại trong bảng xây dựng, nhấp vào vị trí rồi xác nhận."
       },
-      "step17": {
+      "step18": {
         "title": "Kiểm tra xem điện đã đến chưa",
         "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu đỏ. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
         "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà.",
         "night": "Vào ban đêm, tình trạng thiếu điện rất dễ thấy. Những tòa nhà không có người sử dụng hoặc không có điện sẽ không sáng đèn."
       },
-      "step18": {
+      "step19": {
         "title": "Xây trạm biến áp",
         "description": "Điện cao thế do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu đỏ gần chung cư."
       },
-      "step19": {
+      "step20": {
         "title": "Nối bằng đường dây điện",
         "description": "Đường dây điện từ trang trại điện gió ngoài khơi đã tới thành phố. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Đường dây điện” trong mục “Điện”, rồi kéo dây từ điểm đấu nối của trạm biến áp đến cột điện có điểm đánh dấu màu đỏ."
       },
-      "step20": {
+      "step21": {
         "title": "Kiểm tra việc cấp điện",
         "description": "Nhấn “Bắt đầu” để thời gian trôi và chờ điện từ trang trại điện gió ngoài khơi tới trạm biến áp."
       },
-      "step21": {
-        "title": "Kiểm tra lại đèn",
-        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại."
-      },
       "step22": {
-        "title": "Tìm nguồn nước",
-        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể lấy nước. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
-        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Hãy nhấp vào nguồn nước có điểm đánh dấu màu đỏ để mở chi tiết."
+        "title": "Kiểm tra lại đèn",
+        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại.",
+        "night": "Hãy nhìn lại thành phố về đêm. Kiểm tra xem các cửa sổ của tòa chung cư lúc trước còn tối nay đã sáng đèn chưa."
       },
       "step23": {
+        "title": "Tìm nguồn nước",
+        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể lấy nước. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
+        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Nhấp vào chữ “Nguồn nước” trên bản đồ để mở thông tin chi tiết."
+      },
+      "step24": {
         "title": "Xây công trình thu nước",
         "description": "Công trình thu nước là cơ sở lấy nước từ nguồn nước, nên phải xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
       },
-      "step24": {
+      "step25": {
         "title": "Xây trạm bơm cấp nước",
         "description": "Nước lấy về chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm bơm cấp nước sẽ phân phối nước đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm bơm cấp nước” trên lô đất có điểm đánh dấu màu đỏ."
       },
-      "step25": {
+      "step26": {
         "title": "Nối bằng ống dẫn nước",
         "description": "Cần có đường ống để đưa nước từ công trình thu nước đến trạm bơm cấp nước. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Ống dẫn nước” trong mục “Cấp nước”, rồi kéo ống từ điểm đấu nối của công trình thu nước đến điểm đấu nối của trạm bơm cấp nước. Để ống không cắt ngang đường lớn, hãy nối thẳng hai điểm đấu nối."
       },
-      "step26": {
+      "step27": {
         "title": "Kiểm tra việc cấp nước",
         "description": "Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm bơm cấp nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng nước cao áp nhận vào khác 0. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
       },
-      "step27": {
+      "step28": {
+        "title": "Ranh giới thành phố và trạm kiểm soát biên giới",
+        "description": "Đây là ranh giới nhìn từ trong thành phố. Đường bộ và đường sắt tiếp tục chạy qua ranh giới. Trạm kiểm soát biên giới phía xa là công trình đặc biệt nơi du khách và hàng hóa từ bên ngoài thành phố xuất hiện."
+      },
+      "step29": {
         "title": "Sáp nhập khu dân cư ngoại ô",
         "description": "Con đường đã thông xe nên bạn có thể sáp nhập khu ngoại ô ở cuối con phố. Khu dân cư ngoại ô được đưa vào thành phố bằng điểm sáp nhập sau khi đã kết nối đường bộ. Nhấp vào biểu tượng ổ khóa phía trên dấu đỏ để mở bảng chi tiết.",
         "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng cư dân, dân số dự kiến, nhu cầu điện nước ước tính và số điểm cần thiết. Mọi điều kiện đã đủ, hãy nhấn “Annex Suburb” để đưa khu này vào thành phố, sau đó nhấn “Tiếp”."
       },
-      "step28": {
+      "step30": {
         "title": "Mở tuyến metro",
         "description": "Cuối cùng, hãy mở một tuyến giao thông công cộng. Trong “Giao thông công cộng” trên bảng biểu tượng, nhấn “+ Mở tuyến mới” và chọn “Tuyến metro”. Lần lượt nhấp vào sân ga của hai nhà ga có điểm đánh dấu màu đỏ, nhấp lại vào điểm dừng đầu tiên để khép vòng, rồi nhấn “Xác nhận”."
       },
-      "step29": {
+      "step31": {
         "title": "Cho metro chạy",
         "run": "Nhấn “Bắt đầu” để thời gian trôi. Tàu sẽ đến và tuyến bắt đầu hoạt động.",
         "watch": "Metro đã chạy. Tàu một ray, LRT, xe buýt, phà và tàu hàng cũng chạy theo cách tương tự khi bạn mở tuyến."
       },
-      "step30": {
+      "step32": {
         "title": "Đã nắm được những điều cơ bản",
         "description": "Nối đường, cấp điện nước, sáp nhập ngoại ô và vận hành giao thông công cộng—đó là quy trình cơ bản để xây dựng thành phố. Bạn có thể tiếp tục chơi trong thành phố này. Nhấn “Tiếp” để hoàn tất hướng dẫn điều khiển cơ bản."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh dương để đặt điểm đầu của con đường.",
       "placeEnd": "Nhấp chuột trái bên trong vòng tròn màu đỏ để đặt điểm cuối của con đường.",
       "finalizeRoad": "Nhấp chuột phải trong màn hình 3D để chốt hình dạng con đường.",
-      "confirmRoad": "Nhấn “Xác nhận” trên bảng xây dựng để lưu, rồi nhấn nút “Tiếp”.",
+      "confirmRoad": "Nhấn “Xác nhận” trên bảng xây dựng.",
       "failed": "Chuẩn bị hoặc kết nối thất bại. Nếu thử lại vẫn không được, hãy thoát ra và bắt đầu phần hướng dẫn trong một thành phố mới.",
       "retry": "Thử lại",
       "placementRequired": "Hãy đặt đúng loại và vị trí được chỉ dẫn.",

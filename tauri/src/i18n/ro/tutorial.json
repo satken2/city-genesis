@@ -53,24 +53,24 @@
       "step9": {
         "title": "Alerte de la facilități",
         "capacity": "Această pictogramă marchează o facilitate care funcționează aproape de limita capacității. Nu mai poate acoperi decât foarte puțină cerere în plus, așa că ia în calcul să mai construiești una.",
-        "disconnected": "Această pictogramă marchează o facilitate la care nu este racordată o linie electrică sau o conductă de aducțiune. Nici această stație de transformare nu poate distribui curent până nu o racordezi la o linie electrică.",
-        "stopped": "Această pictogramă arată că o facilitate pentru curent, apă sau alte utilități este oprită ori s-a prăbușit. Cât timp această stație de pompare a apei este oprită, apa nu ajunge la clădirile din jur.",
+        "disconnected": "Pictograma arată că lipsește o linie electrică sau o conductă. Această pompă de apă subterană are nevoie de o conductă pentru transportul apei.",
+        "stopped": "Pictograma indică o instalație oprită sau prăbușită. Această centrală solară este oprită.",
         "understaffed": "Această pictogramă marchează o facilitate publică ce nu își poate îndeplini rolul. Acest spital nu are destui lucrători. Fă clic pe o facilitate ca să vezi ce îi lipsește."
       },
       "step10": {
         "title": "Partea de est",
         "signs": "Panourile albastre și verzi de pe bulevard sunt indicatoare rutiere pe care le poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
+        "billboard": "Acesta este un panou publicitar. Plasează-l unde dorești și va afișa automat numele unei firme care activează în apropiere.",
         "slum": "Aceste cocioabe înghesuite formează o mahala. Se extinde când tot mai mulți oameni nu găsesc locuință și se micșorează când sunt destule locuințe.",
         "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
         "ropeway": "Pe munte urcă o telecabină. Pune două stații și leagă-le: transportă oameni chiar și pe pante abrupte.",
         "stations": "Pe această cale ferată sunt două stații. Un peron singur poate fi folosit ca stație, ca în stânga, dar dacă adaugi o clădire a stației, ca în dreapta, poți reuni mai multe peroane într-o singură stație.",
-        "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul.",
-        "border": "Dreptunghiul în care terenul se vede în detaliu este terenul pe care îți poți construi orașul. Drumul și calea ferată continuă dincolo de această limită, în afara orașului, unde se văd un punct de trecere a frontierei și o altă stație."
+        "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul."
       },
       "step11": {
         "title": "Trenuri de marfă și aeroport",
         "freight": "Trenurile de marfă leagă gara internațională de marfă de o gară din afara orașului și schimbă mărfuri cu străinătatea. Adaugă un peron de marfă lângă gară și leagă-l prin șine.",
-        "overpass": "Trecerea la nivel din stânga traversează șina la aceeași înălțime, iar drumul suspendat din dreapta trece pe deasupra.",
+        "overpass": "La trecerea din apropiere, drumul traversează șinele la același nivel. Privește de-a lungul șinelor spre pasajul din depărtare.",
         "airport": "Un aeroport funcționează când construiești un terminal pe o parcelă lipită de pistă. Pista din acest oraș e scurtă; de obicei e nevoie de una mult mai lungă.",
         "lrt": "Pe mijlocul drumului circulă LRT-ul. Pe un drum cu șine împarte carosabilul cu mașinile."
       },
@@ -90,76 +90,87 @@
         "farewell": "Turul orașului se încheie aici. Instalațiile văzute rămân aici, așa că revino oricând vrei să vezi cum se construiește ceva. Poți verifica oricând ce înseamnă pictogramele în fila „Alerte” din panoul de afișare."
       },
       "step14": {
-        "title": "Conectează un drum la suburbie",
-        "description": "Un „Cartier rezidențial suburban” din afara orașului poate fi primit când un drum ajunge la intrarea lui. Trage un drum de la bulevard până la suburbia din spate. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție."
+        "title": "Lasă orașul să crească singur",
+        "run": "Mai întâi, dă timpul înainte: apasă o singură dată „Start” în cockpit.",
+        "proposal": "Când rămân puține parcele libere, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
+        "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum construiește tu însuți un drum. Apasă „Următorul”."
       },
       "step15": {
-        "title": "Finalizează drumul",
-        "description": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare lună.",
-        "description_week": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare săptămână."
+        "title": "Conectează un drum la suburbie",
+        "description": "Un „Cartier rezidențial suburban” din afara orașului poate fi primit când un drum ajunge la intrarea lui. Trage un drum de la bulevard până la suburbia din spate. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
+        "confirmed": "Planul drumului a fost confirmat. Apasă „Următorul”."
       },
       "step16": {
+        "title": "Finalizează drumul",
+        "description": "Drumul este încă în faza de proiect. Apasă „Start” în cockpit și lasă să treacă 2–3 luni pentru a termina lucrările."
+      },
+      "step17": {
         "title": "Au apărut parcelele",
         "description": "Drumul e gata, iar de-a lungul lui au apărut parcele. Locuitorii și firmele construiesc singuri pe parcele. Când construiești tu, e ca la un drum: alege un tip în panoul de construcție, fă clic pe un loc și confirmă."
       },
-      "step17": {
+      "step18": {
         "title": "Verifică dacă ajunge curentul",
         "description": "Să vedem cum trăiește o familie pentru a afla dacă locuitorii orașului au curent electric.\nDă clic pe blocul cu marcajul roșu. În fila „Clădire”, selectează gospodăria din secțiunea „Chiriași”.",
         "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire.",
         "night": "Noaptea, lipsa curentului se vede ușor. Luminile nu se aprind în clădirile fără ocupanți sau fără curent."
       },
-      "step18": {
+      "step19": {
         "title": "Construiește o stație de transformare",
         "description": "Curentul de înaltă tensiune produs de centrală nu poate fi folosit așa cum e în locuințe. Stația de transformare îl transformă în curent pentru consumatorii casnici și îl distribuie clădirilor din jur legate prin drumuri. Construiește o „Stație de transformare” pe parcela cu marcaj roșu de lângă blocul de locuințe."
       },
-      "step19": {
+      "step20": {
         "title": "Leagă-le cu o linie electrică",
         "description": "O linie electrică de la parcul eolian offshore ajunge deja în oraș. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Linie electrică” din „Electricitate” și trage o linie de la punctul de racord al stației de transformare până la stâlpul cu marcaj roșu."
       },
-      "step20": {
+      "step21": {
         "title": "Verifică alimentarea cu energie",
         "description": "Apasă „Start” ca să treacă timpul și așteaptă ca electricitatea de la parcul eolian offshore să ajungă la stația de transformare."
       },
-      "step21": {
-        "title": "Verifică din nou lumina",
-        "description": "Vizitează din nou aceeași familie la marcajul roșu. Dacă e încă întuneric, ieși cu Esc, avansează timpul și revino."
-      },
       "step22": {
-        "title": "Caută o sursă de apă",
-        "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal și trimisă în oraș. Mai întâi află unde se poate capta apa. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
-        "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe sursa de apă cu marcaj roșu ca să-i deschizi detaliile."
+        "title": "Verifică din nou lumina",
+        "description": "Vizitează din nou aceeași familie la marcajul roșu. Dacă e încă întuneric, ieși cu Esc, avansează timpul și revino.",
+        "night": "Privește iar orașul noaptea. Verifică dacă ferestrele blocului care era întunecat sunt acum luminate."
       },
       "step23": {
+        "title": "Caută o sursă de apă",
+        "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal și trimisă în oraș. Mai întâi află unde se poate capta apa. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
+        "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe textul „Sursă de apă” de pe hartă pentru detalii."
+      },
+      "step24": {
         "title": "Construiește o stație de captare a apei",
         "description": "Stația de captare a apei ia apa dintr-o sursă, așa că trebuie construită pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite."
       },
-      "step24": {
+      "step25": {
         "title": "Construiește o stație de pompare a apei",
         "description": "Apa captată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj roșu."
       },
-      "step25": {
+      "step26": {
         "title": "Leagă-le cu o conductă de apă",
         "description": "Ai nevoie de o conductă care să ducă apa de la stația de captare la stația de pompare. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al stației de captare până la punctul de racord al stației de pompare. Leagă cele două puncte în linie dreaptă, ca să nu traversezi strada principală."
       },
-      "step26": {
+      "step27": {
         "title": "Verifică alimentarea cu apă",
         "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la stația de captare și ajunge apa."
       },
-      "step27": {
+      "step28": {
+        "title": "Limita orașului și punctul de frontieră",
+        "description": "Privești limita din interiorul orașului. Drumul și șinele continuă dincolo de ea. Punctul de frontieră din depărtare este o clădire specială unde apar turiști și mărfuri din afara orașului."
+      },
+      "step29": {
         "title": "Anexează zona rezidențială suburbană",
         "description": "Drumul este acum deschis și poți anexa suburbia din capătul străzii tale. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
         "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
       },
-      "step28": {
+      "step30": {
         "title": "Deschide o linie de metrou",
         "description": "La final, deschide o linie de transport public. Pe panoul cu pictograme, la „Transport public”, apasă „＋ Linie nouă” și alege „Linie de metrou”. Fă clic pe rând pe peroanele celor două stații cu marcaj roșu, fă clic din nou pe prima stație ca să închizi circuitul și apasă „Confirmă”."
       },
-      "step29": {
+      "step31": {
         "title": "Pornește metroul",
         "run": "Apasă „Start” ca să treacă timpul. Sosesc vehiculele și linia începe să circule.",
         "watch": "Metroul circulă. Monoraiul, LRT-ul, autobuzele, feriboturile și trenurile de marfă pornesc la fel când deschizi o linie."
       },
-      "step30": {
+      "step32": {
         "title": "Ai învățat bazele construirii orașului",
         "description": "Legarea drumurilor, asigurarea curentului și apei, anexarea suburbiilor și pornirea transportului public: acesta este fluxul de bază al dezvoltării urbane. Poți continua să joci în acest oraș. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Fă clic stânga în interiorul cercului albastru ca să pui începutul drumului.",
       "placeEnd": "Fă clic stânga în interiorul cercului roșu ca să pui capătul drumului.",
       "finalizeRoad": "Fă clic dreapta în vizualizarea 3D ca să fixezi forma drumului.",
-      "confirmRoad": "Apasă pe „Confirmă” în panoul de construcție ca să salvezi, apoi apasă pe butonul „Următorul”.",
+      "confirmRoad": "Apasă „Confirmă” în panoul de construcție.",
       "failed": "Pregătirea sau comunicarea a eșuat. Dacă problema persistă după ce reîncerci, ieși și începe tutorialul într-un oraș nou.",
       "retry": "Reîncearcă",
       "placementRequired": "Amplasează tipul indicat de ghid, în pozițiile indicate.",

@@ -69,6 +69,18 @@ public static class RopewayAnimationQA
         Check(Routes(a,b,c,Path(7,2,8,false)).Count==0,"Branch excluded");
         Check((bool)Get(Routes(a,b,c,Path(8,4,1,false))[0],"Closed"),"Closed network");
     }
+    static void DrawHeights()
+    {
+        Func<Vector3,float> hill = p => 4f + p.z * .5f + Mathf.Abs(p.x) * .25f;
+        var station = new List<Vector3> {new(0,4,0), new(0,10,12)};
+        Static("RopewayGeometry", "SetDrawHeights",station,true,float.NegativeInfinity,float.NegativeInfinity,hill);
+        Near(station[0].y,station[1].y,.001f,"Horizontal station");
+        Near(station[1].y-3.6f,hill(new Vector3(4,0,12)),.001f,"Deck underside on uphill edge");
+        var cable = new List<Vector3> {new(0,4,-20),new(0,4,0)};
+        Static("RopewayGeometry", "SetDrawHeights",cable,false,float.NegativeInfinity,station[0].y,(Func<Vector3,float>)(_=>4));
+        Near(cable[0].y,7.6f,.001f,"Ground-level cable clears cabin");
+        Near(cable[1].y,station[0].y,.001f,"Cable meets station");
+    }
     static void Motion()
     {
         foreach(float size in new[]{12f,2f}) foreach(float rise in new[]{0f,35f})
@@ -269,7 +281,7 @@ public static class RopewayAnimationQA
                 {string file=System.IO.Path.Combine(source,dir,new AssemblyName(e.Name).Name+".dll");if(File.Exists(file))return Assembly.LoadFrom(file);} return null;};
             ModelImportSettings.EnableReadWriteAll(); ModelPrefabGenerator.SyncAll();
             game=Assembly.LoadFrom(System.IO.Path.Combine(source,"Temp/bin/Debug/Assembly-CSharp.dll"));
-            Topology(); Motion(); Visibility(); Snapshots(); Preview(root);
+            Topology(); DrawHeights(); Motion(); Visibility(); Snapshots(); Preview(root);
             File.WriteAllText(System.IO.Path.Combine(root,"animation-result.txt"),$"PASS ropeway animation: {checks} checks; topology, motion, short stations, closed loops, LOD and actual models");
             EditorApplication.Exit(0);
         }

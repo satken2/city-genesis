@@ -12,6 +12,8 @@ public sealed class RopewayNetworkStore : MonoBehaviour
     public int Revision { get; private set; }
     public int Session { get; private set; } = -1;
     readonly List<PathSummary> paths = new();
+    readonly Dictionary<int, PathSummary> stations = new();
+    internal PathSummary StationAt(int node) => stations.TryGetValue(node, out var station) ? station : null;
     Coroutine request;
     int generation;
     bool stale = true;   // The network changes only with epochs and edits, so refetch on RequestRefresh rather than on a timer.
@@ -47,7 +49,7 @@ public sealed class RopewayNetworkStore : MonoBehaviour
     {
         generation++;
         StopAllCoroutines(); request = null;
-        paths.Clear(); Revision++; stale = true; retryAt = 0;
+        paths.Clear(); stations.Clear(); Revision++; stale = true; retryAt = 0;
     }
 
     IEnumerator Fetch(int expectedGeneration)
@@ -76,7 +78,16 @@ public sealed class RopewayNetworkStore : MonoBehaviour
                 changed = a.path_id != b.path_id || a.version != b.version || a.status != b.status
                     || a.path_variant != b.path_variant || a.start_node_id != b.start_node_id || a.end_node_id != b.end_node_id;
             }
-            if (changed) { paths.Clear(); paths.AddRange(received); Revision++; }
+            if (changed)
+            {
+                paths.Clear();
+                paths.AddRange(received);
+                stations.Clear();
+                foreach (var path in paths)
+                    if (RopewayNetwork.Station(path))
+                        stations[path.start_node_id] = stations[path.end_node_id] = path;
+                Revision++;
+            }
             complete = true;
         }
         finally

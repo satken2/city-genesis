@@ -2813,7 +2813,6 @@ public class BuildingManager : BaseApiDataManager
         }
         Mesh colliderMesh = meshResult?.ColliderMesh;
         if (farShape && colliderMesh == null && meshResult != null) colliderMesh = BuildingMeshBuilder.GenerateFarCollider(buildingData);
-        BuildingAnimations.Attach(buildingGO, meshResult, buildingData);
         var renderIdentity = buildingGO.AddComponent<RenderCacheIdentity>();
         renderIdentity.key = renderKey;
         renderIdentity.mesh = meshResult?.Mesh;
@@ -2871,6 +2870,8 @@ public class BuildingManager : BaseApiDataManager
             RegisterBuildingCell(buildingData.agent_id, buildingGO.transform.position);
         }
 
+        // 敷地内の歩行線は取り付け時にワールド座標へ変換するため、建物の接地後に登録する。
+        BuildingAnimations.Attach(buildingGO, meshResult, buildingData);
         UpdatePlannedIcon(buildingGO, buildingData);
 
         if (!isSyntheticSuburbHouse)

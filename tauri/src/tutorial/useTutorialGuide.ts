@@ -67,8 +67,8 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
             const [parcel] = await env.read("parcels", parcelId);
             const center = parcel?.center_point;
             if (Array.isArray(center) && center.length === 2 && center.every(Number.isFinite)) {
-              world.markers = [[center[0], 0, center[1]]];
-              world.camera.target = world.markers[0];
+              if (world.markers) world.markers = [[center[0], 0, center[1]]];
+              world.camera.target = [center[0], world.camera.target[1], center[1]];
             }
           }
           assertCurrent();

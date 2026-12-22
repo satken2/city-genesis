@@ -53,24 +53,24 @@
       "step9": {
         "title": "Ostrzeżenia z obiektów",
         "capacity": "Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
-        "disconnected": "Ta ikona oznacza obiekt, do którego nie podłączono linii energetycznej lub magistrali wodociągowej. Także ta podstacja nie rozprowadzi prądu, dopóki nie podłączysz do niej linii energetycznej.",
-        "stopped": "Ta ikona oznacza, że obiekt dostarczający prąd, wodę lub inne media zatrzymał się albo zawalił. Dopóki ta przepompownia wody nie działa, do okolicznych budynków nie dociera woda.",
+        "disconnected": "Ta ikona oznacza brak linii energetycznej lub rurociągu. Ta pompa głębinowa potrzebuje rurociągu do przesyłu wody.",
+        "stopped": "Ta ikona oznacza, że obiekt infrastruktury nie działa lub się zawalił. Ta elektrownia słoneczna nie pracuje.",
         "understaffed": "Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
       },
       "step10": {
         "title": "Wschodnia strona",
         "signs": "Niebieskie i zielone tablice przy głównej ulicy to znaki drogowe, które można ustawić w dowolnym miejscu. Same pokazują najbliższe skrzyżowanie i nazwy dzielnic za nim.",
+        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy.",
         "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
         "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
         "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",
         "stations": "Na tych torach są dwie stacje. Stacją może być nawet sam peron, jak po lewej, ale budynek stacji, jak po prawej, pozwala połączyć kilka peronów w jedną stację.",
-        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe.",
-        "border": "Prostokąt, w którym widać szczegóły terenu, to obszar, na którym możesz budować miasto. Droga i tory biegną dalej poza jego granicę, a w oddali widać przejście graniczne i kolejną stację."
+        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe."
       },
       "step11": {
         "title": "Pociągi towarowe i lotnisko",
         "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
-        "overpass": "Przejazd po lewej przecina tor na tym samym poziomie, a estakada po prawej biegnie nad nim.",
+        "overpass": "Na pobliskim przejeździe droga przecina tory na tym samym poziomie. Spójrz wzdłuż torów na wiadukt w oddali.",
         "airport": "Lotnisko działa, gdy zbudujesz terminal na działce przylegającej do pasa startowego. Pas w tym mieście jest krótki; zwykle potrzeba znacznie dłuższego.",
         "lrt": "Środkiem drogi jeździ LRT. Na drodze z torami dzieli jezdnię z samochodami."
       },
@@ -90,76 +90,87 @@
         "farewell": "To już koniec zwiedzania miasta. Obejrzane obiekty zostają na miejscu, więc wracaj, gdy zechcesz sprawdzić, jak coś zbudować. Znaczenie ikon możesz w każdej chwili sprawdzić na karcie „Alerty” w panelu widoku."
       },
       "step14": {
-        "title": "Podłącz drogę do przedmieścia",
-        "description": "„Osiedle podmiejskie” za miastem można przyłączyć, gdy droga dotrze do jego wjazdu. Poprowadź drogę od głównej ulicy do przedmieścia w głębi. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy."
+        "title": "Niech miasto rozrasta się samo",
+        "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
+        "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
+        "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz samodzielnie poprowadź drogę. Naciśnij „Dalej”."
       },
       "step15": {
-        "title": "Ukończ drogę",
-        "description": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co miesiąc ponosisz koszty budowy.",
-        "description_week": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co tydzień ponosisz koszty budowy."
+        "title": "Podłącz drogę do przedmieścia",
+        "description": "„Osiedle podmiejskie” za miastem można przyłączyć, gdy droga dotrze do jego wjazdu. Poprowadź drogę od głównej ulicy do przedmieścia w głębi. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
+        "confirmed": "Plan drogi zatwierdzony. Kliknij „Dalej”."
       },
       "step16": {
+        "title": "Ukończ drogę",
+        "description": "Droga jest jeszcze w planach. Kliknij „Start” w kokpicie i poczekaj 2–3 miesiące w grze na zakończenie budowy."
+      },
+      "step17": {
         "title": "Powstały działki",
         "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Mieszkańcy i firmy sami stawiają budynki na działkach. Gdy budujesz Ty, robisz to jak z drogą: wybierz rodzaj w panelu budowy, kliknij miejsce i zatwierdź."
       },
-      "step17": {
+      "step18": {
         "title": "Sprawdź, czy dociera prąd",
         "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z czerwonym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
         "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku.",
         "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają."
       },
-      "step18": {
+      "step19": {
         "title": "Zbuduj podstację",
         "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
       },
-      "step19": {
+      "step20": {
         "title": "Połącz linią energetyczną",
         "description": "Linia energetyczna z morskiej farmy wiatrowej dociera już do miasta. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz „Linia energetyczna” i poprowadź linię od przyłącza podstacji do słupa z czerwonym znacznikiem."
       },
-      "step20": {
+      "step21": {
         "title": "Sprawdź dostawy prądu",
         "description": "Naciśnij „Start”, aby uruchomić czas, i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji."
       },
-      "step21": {
-        "title": "Sprawdź ponownie, czy jest światło",
-        "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
-      },
       "step22": {
-        "title": "Znajdź źródło wody",
-        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródła wody przy brzegu i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
-        "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z czerwonym znacznikiem, aby otworzyć jego szczegóły."
+        "title": "Sprawdź ponownie, czy jest światło",
+        "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć.",
+        "night": "Znów spójrz na miasto nocą. Sprawdź, czy w oknach ciemnego wcześniej bloku zapaliły się światła."
       },
       "step23": {
+        "title": "Znajdź źródło wody",
+        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródła wody przy brzegu i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
+        "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij napis „Źródło wody” na mapie, aby otworzyć szczegóły."
+      },
+      "step24": {
         "title": "Zbuduj ujęcie wody",
         "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
       },
-      "step24": {
+      "step25": {
         "title": "Zbuduj przepompownię wody",
         "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem."
       },
-      "step25": {
+      "step26": {
         "title": "Połącz rurociągiem",
         "description": "Potrzebny jest rurociąg, który doprowadzi wodę z ujęcia wody do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza ujęcia wody do przyłącza przepompowni. Połącz przyłącza w linii prostej, aby rurociąg nie przecinał głównej ulicy."
       },
-      "step26": {
+      "step27": {
         "title": "Sprawdź dostawy wody",
         "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
-      "step27": {
+      "step28": {
+        "title": "Granica miasta i przejście graniczne",
+        "description": "Patrzysz na granicę od strony miasta. Droga i tory biegną dalej za granicę. Widoczne w oddali przejście graniczne to specjalny budynek, w którym pojawiają się turyści i towary spoza miasta."
+      },
+      "step29": {
         "title": "Przyłącz podmiejskie osiedle",
         "description": "Droga jest już gotowa, więc możesz przyłączyć przedmieście na końcu ulicy. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
         "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
-      "step28": {
+      "step30": {
         "title": "Otwórz linię metra",
         "description": "Na koniec otwórz linię transportu publicznego. W panelu ikon w „Transport publiczny” naciśnij „+ Nowa linia” i wybierz „Linia metra”. Kliknij po kolei perony dwóch stacji z czerwonymi znacznikami, kliknij ponownie pierwszy przystanek, aby zamknąć pętlę, i naciśnij „Zatwierdź”."
       },
-      "step29": {
+      "step31": {
         "title": "Uruchom metro",
         "run": "Naciśnij „Start”, aby uruchomić czas. Pojazdy dotrą na miejsce i linia zacznie działać.",
         "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
-      "step30": {
+      "step32": {
         "title": "Podstawy budowy miasta opanowane",
         "description": "Łączenie dróg, doprowadzanie prądu i wody, przyłączanie przedmieść i uruchamianie transportu publicznego to podstawowy rytm rozwoju miasta. Możesz dalej grać w tym mieście. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu, aby umieścić początek drogi.",
       "placeEnd": "Kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu, aby umieścić koniec drogi.",
       "finalizeRoad": "Kliknij prawym przyciskiem myszy w widoku 3D, aby zatwierdzić kształt drogi.",
-      "confirmRoad": "Kliknij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem kliknij przycisk „Dalej”.",
+      "confirmRoad": "Kliknij „Zatwierdź” w panelu budowy.",
       "failed": "Przygotowanie lub komunikacja nie powiodły się. Jeśli ponowna próba nie pomoże, zakończ samouczek i rozpocznij go w nowym mieście.",
       "retry": "Ponów",
       "placementRequired": "Użyj rodzaju i położenia wskazanych przez przewodnik.",

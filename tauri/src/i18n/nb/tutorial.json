@@ -53,24 +53,24 @@
       "step9": {
         "title": "Varsler fra anlegg",
         "capacity": "Dette ikonet viser et anlegg som går nær kapasitetsgrensen. Det klarer knapt å dekke større etterspørsel, så vurder å bygge et til.",
-        "disconnected": "Dette ikonet viser et anlegg som ikke er koblet til en kraftledning eller vannledning. Denne transformatorstasjonen kan for eksempel ikke fordele strøm før du kobler til en kraftledning.",
-        "stopped": "Dette ikonet betyr at et anlegg for strøm, vann eller lignende har stanset eller rast sammen. Så lenge denne vannpumpestasjonen står stille, kommer det ikke vann til bygningene rundt.",
+        "disconnected": "Ikonet viser at det mangler en kraftledning eller et vannrør. Denne grunnvannspumpen trenger et rør for å føre vannet videre.",
+        "stopped": "Ikonet viser et forsyningsanlegg som har stanset eller rast sammen. Dette solkraftverket står stille.",
         "understaffed": "Dette ikonet viser et offentlig anlegg som ikke kan gjøre jobben sin. Dette sykehuset har for få arbeidere. Klikk på et anlegg for å se hva det mangler."
       },
       "step10": {
         "title": "Østsiden",
         "signs": "De blå og grønne skiltene langs hovedgaten er veiskilt du kan sette hvor du vil. De viser automatisk neste kryss og navnene på bydelene bortenfor.",
+        "billboard": "Dette er en reklametavle. Plasser den hvor du vil, så viser den automatisk navnet på en bedrift i drift i nærheten.",
         "slum": "Små skur som står tett i tett, er en slum. Den vokser når flere ikke finner et sted å bo, og krymper når det blir nok boliger.",
         "monorail": "Toget over veien er en monorail. Sporet kan bygges rett over en vei, så det kan krysse hovedgaten og godssporet helt til flyplassen.",
         "ropeway": "En taubane går opp på fjellet. Sett ut to stasjoner og koble dem sammen, så frakter den folk selv opp bratte skråninger.",
         "stations": "Langs sporet ligger det to stasjoner. En plattform alene fungerer som stasjon, som til venstre, men med en stasjonsbygning, som til høyre, kan du samle flere plattformer i én stasjon.",
-        "power": "Kraftledningen fra havvindparken er koblet til jernbanesporet. Spor leder også strøm, så én tilkobling holder til hele linjen og depotet.",
-        "border": "Rektangelet der terrenget vises i detalj, er landet du kan bygge på. Veien og sporet fortsetter over grensen og ut av byen, og på den andre siden ser du en grenseovergang og enda en stasjon."
+        "power": "Kraftledningen fra havvindparken er koblet til jernbanesporet. Spor leder også strøm, så én tilkobling holder til hele linjen og depotet."
       },
       "step11": {
         "title": "Godstog og flyplass",
         "freight": "Godstog går mellom den internasjonale godsterminalen og en godsstasjon utenfor byen og bytter varer med utlandet. Legg en godsplattform ved siden av terminalen, og koble den til med spor.",
-        "overpass": "Planovergangen til venstre krysser sporet i samme høyde, mens den hevede veien til høyre går over.",
+        "overpass": "Her krysser veien sporene på samme nivå. Se langs sporene, så ser du veibrua i det fjerne.",
         "airport": "En flyplass virker når du bygger en terminal på en parsell som ligger inntil en rullebane. Banen i denne byen er kort; vanligvis trenger du en mye lengre.",
         "lrt": "Midt i veien går LRT. På en vei med spor deler den kjørebanen med bilene."
       },
@@ -90,76 +90,87 @@
         "farewell": "Her slutter omvisningen. Anleggene du har sett, blir stående, så kom gjerne tilbake når du lurer på hvordan noe bygges. Du kan når som helst sjekke hva ikonene betyr, under fanen «Varsler» i visningspanelet."
       },
       "step14": {
-        "title": "Koble en vei til forstaden",
-        "description": "Et «Forstadsboligfelt» utenfor byen kan tas inn når en vei når innkjørselen. Trekk en vei fra hovedgaten og bort til forstaden. Trykk på «Vei, jernbane og infrastruktur» i ikonpanelet for å åpne byggepanelet."
+        "title": "La byen vokse av seg selv",
+        "run": "La først tiden gå. Trykk på «Start» i cockpiten én gang.",
+        "proposal": "Når det blir få ledige parseller, foreslår byen ved slutten av en runde å bygge ut veinettet. På kartet er linjene nye veier og rutene parsellene som lages når veiene er ferdige. Sjekk den beregnede kostnaden, og trykk deretter på «OK» for å godkjenne forslaget.",
+        "explain": "Godkjente veier får statusen «Bygging planlagt». Når de er ferdige, lages det parseller langs dem, og innbyggere og bedrifter begynner å sette opp bygninger. Du trenger ikke vente på et forslag: Du kan også male et område med «Automatisk byutvikling» i ikonpanelet for å bygge ut byen. Nå skal du bygge en vei selv. Trykk på «Neste»."
       },
       "step15": {
-        "title": "Fullfør veien",
-        "description": "Veien har fortsatt statusen «Bygging planlagt». En planlagt vei kan ikke brukes; først når arbeidet er ferdig, kan folk og biler ferdes på den. Trykk på «Start» i cockpiten 2–3 ganger for å la tiden gå, og vent til veien er ferdig. Mens arbeidet pågår, koster det byggepenger hver måned.",
-        "description_week": "Veien har fortsatt statusen «Bygging planlagt». En planlagt vei kan ikke brukes; først når arbeidet er ferdig, kan folk og biler ferdes på den. Trykk på «Start» i cockpiten 2–3 ganger for å la tiden gå, og vent til veien er ferdig. Mens arbeidet pågår, koster det byggepenger hver uke."
+        "title": "Koble en vei til forstaden",
+        "description": "Et «Forstadsboligfelt» utenfor byen kan tas inn når en vei når innkjørselen. Trekk en vei fra hovedgaten og bort til forstaden. Trykk på «Vei, jernbane og infrastruktur» i ikonpanelet for å åpne byggepanelet.",
+        "confirmed": "Veiplanen er bekreftet. Trykk på «Neste»."
       },
       "step16": {
+        "title": "Fullfør veien",
+        "description": "Veien er fortsatt under planlegging. Trykk på «Start» i førerpanelet og la det gå 2–3 måneder til veien er ferdig."
+      },
+      "step17": {
         "title": "Parsellene er klare",
         "description": "Veien er ferdig, og det er laget parseller langs den. Innbyggere og bedrifter bygger selv på parsellene. Når du bygger, er det som med en vei: velg en type i byggepanelet, klikk på et sted og bekreft."
       },
-      "step17": {
+      "step18": {
         "title": "Sjekk om strømmen kommer frem",
         "description": "La oss se på en husstand for å finne ut om innbyggerne i byen har strøm.\nKlikk på boligblokken med den røde markøren. Velg husstanden under «Leietakere» på fanen «Bygning».",
         "visit": "Med knappen «Besøk hjemmet» øverst i panelet kan du se hvordan det ser ut hjemme hos denne husstanden. La oss ta en titt.",
         "night": "Om natten er strømmangel lett å se. Lyset tennes ikke i bygninger uten brukere eller uten strøm."
       },
-      "step18": {
+      "step19": {
         "title": "Bygg en transformatorstasjon",
         "description": "Høyspent strøm fra et kraftverk kan ikke brukes i husholdningene som den er. En transformatorstasjon gjør den om til strøm som hjemmene kan bruke, og fordeler den til bygningene rundt som er knyttet til den via vei. Bygg en «Transformatorstasjon» på parsellen med den røde markøren nær leilighetsbygget."
       },
-      "step19": {
+      "step20": {
         "title": "Koble til med kraftledning",
         "description": "En kraftledning fra havvindparken når allerede byen. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Kraftledning» under «Strøm», og trekk en ledning fra tilkoblingspunktet på transformatorstasjonen til masten med den røde markøren."
       },
-      "step20": {
+      "step21": {
         "title": "Sjekk strømforsyningen",
         "description": "Trykk på «Start» for å la tiden gå, og vent til strømmen fra havvindparken når transformatorstasjonen."
       },
-      "step21": {
-        "title": "Sjekk lyset igjen",
-        "description": "Besøk samme husstand ved den røde markøren på nytt. Er det fortsatt mørkt, gå ut med Esc, la tiden gå og kom tilbake."
-      },
       "step22": {
-        "title": "Finn en vannkilde",
-        "description": "Neste steg er vann. Vannet i springen hentes fra en vannkilde ved vannkanten og sendes til byen. Finn først ut hvor det er mulig å hente inn vann. Trykk på «Visning» i cockpiten for å åpne visningspanelet.",
-        "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på vannkilden med den røde markøren for å åpne detaljene."
+        "title": "Sjekk lyset igjen",
+        "description": "Besøk samme husstand ved den røde markøren på nytt. Er det fortsatt mørkt, gå ut med Esc, la tiden gå og kom tilbake.",
+        "night": "Se på byen om natten igjen. Sjekk at det nå er lys i vinduene i boligblokken som var mørk tidligere."
       },
       "step23": {
+        "title": "Finn en vannkilde",
+        "description": "Neste steg er vann. Vannet i springen hentes fra en vannkilde ved vannkanten og sendes til byen. Finn først ut hvor det er mulig å hente inn vann. Trykk på «Visning» i cockpiten for å åpne visningspanelet.",
+        "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på teksten «Vannkilde» på kartet for å åpne detaljene."
+      },
+      "step24": {
         "title": "Bygg et vanninntak",
         "description": "Et vanninntak henter vann fra en vannkilde, så det må bygges ved vannkanten der det finnes en vannkilde. Det trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg et «Vanninntak» på parsellen med den røde markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over."
       },
-      "step24": {
+      "step25": {
         "title": "Bygg en vannpumpestasjon",
         "description": "Vannet som hentes inn, kan ikke leveres til husholdningene som det er. På samme måte som en transformatorstasjon fordeler strøm, fordeler en vannpumpestasjon vann til bygningene rundt som er knyttet til den via vei. Bygg en «Vannpumpestasjon» på parsellen med den røde markøren."
       },
-      "step25": {
+      "step26": {
         "title": "Koble til med vannledning",
         "description": "Du trenger en ledning som frakter vannet fra vanninntaket til vannpumpestasjonen. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Vannledning» under «Vann», og legg den fra tilkoblingspunktet på vanninntaket til tilkoblingspunktet på vannpumpestasjonen. Koble punktene sammen i en rett linje, så ledningen ikke krysser hovedgaten."
       },
-      "step26": {
+      "step27": {
         "title": "Sjekk vannforsyningen",
         "description": "Trykk på «Start» for å la tiden gå, klikk på vannpumpestasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde «Høytrykksvann» ikke er 0. Det kan ta noen måneder før det kommer arbeidere til vanninntaket og vannet kommer frem."
       },
-      "step27": {
+      "step28": {
+        "title": "Bygrense og grensepost",
+        "description": "Her ser du bygrensen innenfra. Veien og jernbanen fortsetter over grensen. Grenseposten på den andre siden er en spesiell bygning der turister og gods utenfra dukker opp."
+      },
+      "step29": {
         "title": "Innlem forstadsboligområdet",
         "description": "Veien er nå åpen, så du kan innlemme forstaden i enden av gaten din. Forstadsboligområder tas inn i byen ved hjelp av innlemmelsespoeng når de har veiforbindelse. Klikk på hengelåsikonet over den røde markøren for å åpne detaljpanelet.",
         "annex": "I detaljpanelet kan du se innbyggernes ferdighetsprofil, anslått folketall, forventet behov for strøm og vann samt nødvendige poeng. Alt er klart, så trykk på «Annex Suburb» for å ta området inn i byen, og trykk deretter «Neste»."
       },
-      "step28": {
+      "step30": {
         "title": "Åpne en T-banelinje",
         "description": "Til slutt åpner vi en kollektivlinje. Trykk på «+ Ny linje» under «Kollektivtransport» i ikonpanelet, og velg «T-banelinje». Klikk etter tur på plattformene på de to stasjonene med rød markør, klikk på den første holdeplassen igjen for å lukke sløyfen, og trykk på «Bekreft»."
       },
-      "step29": {
+      "step31": {
         "title": "Få T-banen til å gå",
         "run": "Trykk på «Start» for å la tiden gå. Vognene kommer, og linjen begynner å gå.",
         "watch": "T-banen går. Monorail, LRT, busser, ferger og godstog kommer i gang på samme måte når du åpner en linje."
       },
-      "step30": {
+      "step32": {
         "title": "Grunnlaget for byen er på plass",
         "description": "Koble sammen veier, skaff strøm og vann, innlem forsteder og kjør kollektivtransport. Det er grunnflyten i byutvikling. Du kan fortsette å spille i denne byen. Trykk på «Neste» for å fullføre opplæringen i grunnleggende styring."
       }
@@ -222,7 +233,7 @@
       "placeStart": "Venstreklikk inne i den blå sirkelen for å sette startpunktet for veien.",
       "placeEnd": "Venstreklikk inne i den røde sirkelen for å sette sluttpunktet for veien.",
       "finalizeRoad": "Høyreklikk i 3D-visningen for å fastsette formen på veien.",
-      "confirmRoad": "Trykk «Bekreft» i byggepanelet for å lagre, og trykk deretter på «Neste».",
+      "confirmRoad": "Trykk på «Bekreft» i byggepanelet.",
       "failed": "Klargjøringen eller kommunikasjonen mislyktes. Hvis det ikke hjelper å prøve igjen, avslutter du og starter opplæringen i en ny by.",
       "retry": "Prøv igjen",
       "placementRequired": "Plasser med typen og posisjonene som veiledningen viser.",
