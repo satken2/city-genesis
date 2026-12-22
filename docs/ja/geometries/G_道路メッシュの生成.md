@@ -69,7 +69,7 @@
 
 ## 沿道設備
 
-沿道設備はパスごとの保存値(項目の一覧は共有定数 `PATH_EQUIPMENT_FIELDS`)で選ぶ。値は `PATH_EQUIPMENT_NONE`(なし)か `PATH_EQUIPMENT_STANDARD`(標準)で、配線の `utility_mode` だけは `PATH_UTILITY_NONE`・`PATH_UTILITY_OVERHEAD`(架空)・`PATH_UTILITY_UNDERGROUND`(地中)をとる。マスターの `*_allowed` はそのバリアントに置けるか、`default_*` は新設時の値である。設備は描画専用で、経済に影響しない。沿道設備は地上区間だけに置き、高架・開削・トンネル区間では省く。
+沿道設備はパスごとの保存値(項目の一覧は共有定数 `PATH_EQUIPMENT_FIELDS`)で選ぶ。値は `PATH_EQUIPMENT_NONE`(なし)か `PATH_EQUIPMENT_STANDARD`(標準)で、配線の `utility_mode` だけは `PATH_UTILITY_NONE`・`PATH_UTILITY_OVERHEAD`(架空)・`PATH_UTILITY_UNDERGROUND`(地中)をとる。マスターの `*_allowed` はそのバリアントに置けるか、`default_*` は新設時の標準の値で、都市ごとにバリアント別の選択で変えられる。設備は描画専用で、経済に影響しない。沿道設備は地上区間だけに置き、高架・開削・トンネル区間では省く。街灯だけは高架や橋の上にも置く。
 
 植え込み(`planter_type`)は、点のモデル `planter` を持つ道路では一定間隔の点設備、帯のモデル `hedge`・`center_hedge` を持つ道路では歩道の縁と中央分離帯に沿う帯になる。
 

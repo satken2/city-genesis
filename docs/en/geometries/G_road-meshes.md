@@ -71,7 +71,7 @@ The same generator renders underground-path cuttings and tunnels according to th
 
 ## Roadside equipment
 
-Saved per-path values select equipment; `PATH_EQUIPMENT_FIELDS` lists fields. Values are `PATH_EQUIPMENT_NONE` or `PATH_EQUIPMENT_STANDARD`, except `utility_mode`, which uses `PATH_UTILITY_NONE`, `PATH_UTILITY_OVERHEAD`, or `PATH_UTILITY_UNDERGROUND`. Master `*_allowed` fields permit equipment and `default_*` fields set new-path defaults. Equipment is visual only and does not affect the economy. Roadside equipment is placed only on ground-level sections and omitted on elevated, cutting, and tunnel sections.
+Saved per-path values select equipment; `PATH_EQUIPMENT_FIELDS` lists fields. Values are `PATH_EQUIPMENT_NONE` or `PATH_EQUIPMENT_STANDARD`, except `utility_mode`, which uses `PATH_UTILITY_NONE`, `PATH_UTILITY_OVERHEAD`, or `PATH_UTILITY_UNDERGROUND`. Master `*_allowed` fields permit equipment and `default_*` fields set the standard new-path defaults, which each city can change per variant. Equipment is visual only and does not affect the economy. Roadside equipment is placed only on ground-level sections and omitted on elevated, cutting, and tunnel sections. Streetlights are the exception and also stand on elevated sections and bridges.
 
 Planters (`planter_type`) become point equipment at regular intervals on roads that have the point model `planter`, and continuous strips along the sidewalk edge and the median on roads that have the strip models `hedge` and `center_hedge`.
 

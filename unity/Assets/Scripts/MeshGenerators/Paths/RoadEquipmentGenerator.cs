@@ -49,10 +49,13 @@ public static class RoadEquipmentGenerator
         float length = spline.CalculateLength();
         if (length <= EndClearance * 2f) return;
         var along = new SplineDistanceTable(spline);
-        // Omit roadside equipment in tunnels and on elevated/underground spans; outdoor lighting/planting/wiring also avoids keepClear and overhead paths.
-        var structureClear = new List<Vector2>();
-        foreach (var tunnel in PathTunnelParts.Ranges(spline, path))
-            structureClear.Add(new Vector2((float)tunnel.From * length, (float)tunnel.To * length));
+        // Omit roadside equipment on elevated/underground spans, except streetlights, which also stand on elevated decks.
+        // Point equipment and hedges also avoid keepClear; poles, boxes, streetlights and trees avoid overhead paths.
+        var belowClear = new List<Vector2>();
+        var elevatedClear = new List<Vector2>();
+        void AddRange(List<Vector2> target, TrackCorridorInfo.PercentRange range) =>
+            target.Add(new Vector2((float)range.From * length, (float)range.To * length));
+        foreach (var tunnel in PathTunnelParts.Ranges(spline, path)) AddRange(belowClear, tunnel);
         if (master.height_editable == true && !PathManager.IsGroundedPath(path))
         {
             float baseHeight = master.base_height.GetValueOrDefault();
@@ -60,11 +63,15 @@ public static class RoadEquipmentGenerator
             var sampled = new List<Vector3>(samples);
             for (int i = 0; i < samples; i++)
                 sampled.Add(spline.EvaluatePosition((double)i / (samples - 1)));
-            foreach (var range in TrackPath.GetNonGroundPercentRanges(sampled, baseHeight))
-                structureClear.Add(new Vector2((float)range.From * length, (float)range.To * length));
+            foreach (var range in TrackPath.GetBelowGroundPercentRanges(sampled, baseHeight)) AddRange(belowClear, range);
+            foreach (var range in TrackPath.GetElevatedPercentRanges(sampled, baseHeight)) AddRange(elevatedClear, range);
         }
-        var outdoorClear = keepClear != null ? new List<Vector2>(keepClear) : new List<Vector2>();
-        outdoorClear.AddRange(structureClear);
+        var structureClear = new List<Vector2>(belowClear);
+        structureClear.AddRange(elevatedClear);
+        var lampClear = keepClear != null ? new List<Vector2>(keepClear) : new List<Vector2>();
+        lampClear.AddRange(belowClear);
+        var outdoorClear = new List<Vector2>(lampClear);
+        outdoorClear.AddRange(elevatedClear);
         var above = OverheadProvider?.Invoke(path);
         // Grade-separated overhead paths exceed own occupancy height; use half that as threshold to distinguish neighboring roads at terrain-induced height differences.
         float rise = master.height.GetValueOrDefault() * .5f;
@@ -137,7 +144,7 @@ public static class RoadEquipmentGenerator
             Vector3 bulb = LampCenter(light);
             // Narrow residential roads use lighting only on the right along start→end.
             int firstSide = centralMall || path.path_variant == 211 || path.path_variant == 212 ? 1 : -1;
-            foreach (float distance in Distances(length, LampSpacing, LampSpacing * 0.25f, outdoorClear))
+            foreach (float distance in Distances(length, LampSpacing, LampSpacing * 0.25f, lampClear))
                 for (int side = firstSide; side <= 1; side += 2)
                 {
                     if (access?.Blocks(side, distance, 1f) == true) continue;
