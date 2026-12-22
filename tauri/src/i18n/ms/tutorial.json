@@ -25,8 +25,9 @@
         "homes": "Rumah kecil di sebelah kiri ialah rumah sesebuah dan bangunan besar di sebelah kanan ialah pangsapuri. Selagi ada lot, penduduk dan syarikat akan membina sendiri kediaman, kedai, pejabat dan bangunan lain."
       },
       "step5": {
-        "title": "Bangunan yang usang",
+        "title": "Bangunan dan jalan yang usang",
         "aged": "Ini bangunan yang sama dengan pangsapuri tadi, tetapi dindingnya kotor. Dinding yang kotor menandakan bangunan itu semakin usang.",
+        "cracks": "Nampak rekahan pada permukaan jalan ini? Rekahan menandakan jalan semakin usang.",
         "closed": "Bangunan yang bidai gulungnya ditutup dan tapaknya ditumbuhi rumpai telah berhenti beroperasi.",
         "collapsed": "Timbunan runtuhan ialah bangunan yang runtuh akibat usang atau kebakaran. Ia ditandai dengan ikon ini dan kekal di situ sehingga anda sebagai datuk bandar mengalihkannya."
       },
@@ -35,7 +36,6 @@
         "fire": "Bangunan yang mengeluarkan api dan asap sedang terbakar. Jika ada balai bomba berhampiran, kerosakan dapat dikurangkan.",
         "sanitation": "Di tempat beg sampah bertimbun di tepi jalan dan ikon ini muncul, kebersihannya teruk dan kesihatan penduduk terjejas. Tambahkan loji pembakaran sisa dan loji rawatan kumbahan.",
         "crime": "Jenayah telah berlaku di bangunan yang mempunyai ikon ini. Contengan di dinding dan sampah yang bertaburan menandakan kawasan yang tidak selamat. Bina balai polis untuk menjaga keselamatan.",
-        "cracks": "Nampak rekahan pada permukaan jalan ini? Rekahan menandakan jalan semakin usang.",
         "accident": "Kereta remuk di jalan bermakna kemalangan jalan raya telah berlaku. Kemalangan lebih mudah berlaku di jalan yang sesak dan di jalan yang had lajunya terlalu tinggi."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Pondok-pondok kecil yang berhimpit ini ialah kawasan setinggan. Ia merebak apabila semakin ramai orang tidak menemui tempat tinggal dan mengecil apabila kediaman sudah mencukupi.",
         "monorail": "Yang bergerak di atas jalan ialah monorel. Landasannya boleh dibina betul-betul di atas jalan, jadi monorel boleh merentasi jalan utama dan laluan kargo hingga ke lapangan terbang.",
         "ropeway": "Kereta kabel naik ke gunung. Letakkan dua stesen dan sambungkannya, lalu orang boleh dibawa walaupun di cerun curam.",
-        "stations": "Terdapat dua stesen di landasan ini. Platform sahaja boleh digunakan sebagai stesen, seperti di sebelah kiri, tetapi jika anda menempatkan bangunan stesen, seperti di sebelah kanan, beberapa platform boleh digabungkan menjadi satu stesen.",
+        "stations": "Di hadapan platform ialah bangunan stesen. Bangunan ini membolehkan anda menggabungkan beberapa platform menjadi satu stesen.",
+        "platform": "Platform sebelum depoh ini tiada bangunan stesen. Platform sahaja boleh berfungsi sebagai stesen.",
         "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya."
       },
       "step11": {
         "title": "Kereta Api Kargo dan Lapangan Terbang",
         "freight": "Kereta api kargo menghubungkan stesen kargo antarabangsa dengan stesen kargo di luar bandar dan berdagang dengan luar negara. Tambah platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
+        "depot": "Inilah depoh di sebelah barat stesen kargo. Laluan kereta api kargo, metro, monorel dan bas semuanya memerlukan depoh untuk membekalkan kenderaan.",
         "overpass": "Di sini jalan dan landasan bersilang pada aras yang sama. Pandang sepanjang landasan untuk melihat jejambat di kejauhan.",
         "airport": "Lapangan terbang berfungsi apabila anda membina terminal di lot yang bersentuhan dengan landasan kapal terbang. Landasan di bandar ini pendek; biasanya yang jauh lebih panjang diperlukan.",
         "lrt": "Yang bergerak di tengah jalan ialah LRT. Di jalan yang mempunyai landasan, LRT berkongsi jalan dengan kereta."
@@ -88,6 +90,7 @@
         "oil": "Pelantar minyak mengepam minyak mentah dari dasar laut. Saluran paip dasar laut membawanya ke terminal di pantai.",
         "ferry": "Feri bergerak antara dua jeti melalui lorong feri dan membawa orang serta kereta. Limbungan penyelenggaraan di sebelahnya menyediakan kapal.",
         "ore": "Bijih dari lombong logam dimuatkan ke kereta api di stesen pemuatan bersebelahan lalu dibawa ke stesen pemunggahan berhampiran pelabuhan.",
+        "suburb": "Kawasan biru ini ialah kawasan perumahan pinggir bandar yang belum menjadi sebahagian daripada bandar. Nanti anda akan memanjangkan jalan ke sini dan menyambut penduduknya sebagai warga bandar.",
         "farewell": "Lawatan pekan tamat di sini. Kemudahan yang anda lihat akan kekal, jadi datanglah semula apabila anda ingin tahu cara membina sesuatu. Anda boleh menyemak maksud ikon pada bila-bila masa dalam tab “Amaran” pada panel paparan."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Bina kemudahan pengambilan air",
-        "description": "Kemudahan pengambilan air mengambil air dari sumber air, jadi ia mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau."
+        "description": "Kemudahan pengambilan air mengambil air dari sumber air, jadi ia mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau.",
+        "confirmed": "Penempatan kemudahan pengambilan air telah disahkan. Tekan “Seterusnya”."
       },
       "step25": {
         "title": "Bina stesen pam air",

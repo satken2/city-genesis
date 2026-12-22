@@ -5,6 +5,7 @@ import { emit } from "@tauri-apps/api/event";
 import { MAX_UNVERIFIED_POPULATION } from "../constants";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
 import type { ExpansionProposal } from "../components/development/CityExpansionProposalWindow";
+import { observe } from "../tutorial/bus";
 import type { FacilityProposal } from "../components/development/CityFacilityProposalWindow";
 import type { QuestNotification } from "../types";
 import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievements";
@@ -149,6 +150,8 @@ export async function executeEpochs(options: {
       });
     }
     if (data.expansion_proposal) {
+      // 拡張提案を開くと案内が次の段階に進むので、先に地図と同じ表示範囲を渡す。
+      await observe({ expansionBounds: data.expansion_proposal.bounds }).catch(console.error);
       await invoke("open_registered_window", {
         windowType: "city_expansion_proposal",
         params: { extra: { proposal: data.expansion_proposal } },

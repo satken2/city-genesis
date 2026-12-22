@@ -23,6 +23,13 @@ export async function observe(data: Record<string, unknown>): Promise<void> {
   if (current?.active) await emit(GUIDE_OBSERVE, { runId: current.runId, revision: current.revision, ...data });
 }
 
+/** 送電線や導水管は途中で区間が分かれ、道路のように単一の ID を記録しない。確定前の案内で判定する。 */
+export function finishedGuidedPath(guide: Snapshot | null, createdIds: number[]): boolean {
+  const current = snapshot();
+  return createdIds.length > 0 && !!guide?.active && guide.ui.allow.includes("path.confirm")
+    && !!current?.active && current.runId === guide.runId;
+}
+
 /** Check the same restrictions on final submission. Button appearance alone cannot prevent bypasses through 2D editing, etc. */
 export function allowsPathBody(body: unknown, state = snapshot()): boolean {
   if (!state?.active) return true;

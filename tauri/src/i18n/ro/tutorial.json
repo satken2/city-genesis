@@ -25,8 +25,9 @@
         "homes": "Căsuța din stânga este o casă individuală, iar clădirea mare din dreapta este un bloc de locuințe. Acolo unde există parcele, locuitorii și firmele își construiesc singuri locuințe, magazine și birouri."
       },
       "step5": {
-        "title": "Clădiri degradate",
+        "title": "Clădiri și drumuri degradate",
         "aged": "Este același bloc de locuințe ca mai devreme, dar are pereții murdari. Pereții murdari arată că o clădire îmbătrânește și se degradează.",
+        "cracks": "Vezi crăpăturile din asfalt? Ele arată că drumul se degradează.",
         "closed": "O clădire cu obloanele trase și cu buruieni în jur și-a încetat activitatea.",
         "collapsed": "Un morman de moloz este o clădire care s-a prăbușit din cauza vechimii sau a unui incendiu. Este marcat cu această pictogramă și rămâne acolo până când tu, primarul, ceri să fie îndepărtat."
       },
@@ -35,7 +36,6 @@
         "fire": "Flăcările și fumul arată că o clădire a luat foc. O stație de pompieri în apropiere limitează pagubele.",
         "sanitation": "Acolo unde sacii de gunoi se adună pe marginea drumului și apare această pictogramă, igiena este precară, iar sănătatea locuitorilor are de suferit. Construiește mai multe stații de tratare a deșeurilor și stații de epurare.",
         "crime": "În clădirea cu această pictogramă a avut loc o infracțiune. Desenele de pe pereți și gunoaiele împrăștiate sunt semnele unui loc nesigur. Construiește secții de poliție ca să menții siguranța publică.",
-        "cracks": "Vezi crăpăturile din asfalt? Ele arată că drumul se degradează.",
         "accident": "O mașină distrusă pe drum arată că a avut loc un accident rutier. Accidentele sunt mai frecvente pe drumurile aglomerate și pe cele cu o limită de viteză prea mare."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Aceste cocioabe înghesuite formează o mahala. Se extinde când tot mai mulți oameni nu găsesc locuință și se micșorează când sunt destule locuințe.",
         "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
         "ropeway": "Pe munte urcă o telecabină. Pune două stații și leagă-le: transportă oameni chiar și pe pante abrupte.",
-        "stations": "Pe această cale ferată sunt două stații. Un peron singur poate fi folosit ca stație, ca în stânga, dar dacă adaugi o clădire a stației, ca în dreapta, poți reuni mai multe peroane într-o singură stație.",
+        "stations": "În fața peronului se află clădirea gării. Cu ajutorul ei poți grupa mai multe peroane într-o singură stație.",
+        "platform": "Acest peron dinaintea depoului nu are clădire de gară. Chiar și un singur peron poate servi drept stație.",
         "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul."
       },
       "step11": {
         "title": "Trenuri de marfă și aeroport",
         "freight": "Trenurile de marfă leagă gara internațională de marfă de o gară din afara orașului și schimbă mărfuri cu străinătatea. Adaugă un peron de marfă lângă gară și leagă-l prin șine.",
+        "depot": "Acesta este depoul de la vest de gara de marfă. Liniile de trenuri de marfă, metrou, monorai și autobuz au nevoie de un depou care să le furnizeze vehicule.",
         "overpass": "La trecerea din apropiere, drumul traversează șinele la același nivel. Privește de-a lungul șinelor spre pasajul din depărtare.",
         "airport": "Un aeroport funcționează când construiești un terminal pe o parcelă lipită de pistă. Pista din acest oraș e scurtă; de obicei e nevoie de una mult mai lungă.",
         "lrt": "Pe mijlocul drumului circulă LRT-ul. Pe un drum cu șine împarte carosabilul cu mașinile."
@@ -88,6 +90,7 @@
         "oil": "Platforma petrolieră extrage țiței de pe fundul mării. O conductă submarină îl duce la terminalul de pe coastă.",
         "ferry": "Feribotul circulă pe rută între două debarcadere și transportă oameni și mașini. Docul de întreținere de alături asigură navele.",
         "ore": "Minereul din mina de metale este încărcat în trenuri la gara de încărcare vecină și dus la gara de descărcare de lângă port.",
+        "suburb": "Zona albastră este o suburbie care încă nu face parte din oraș. Mai târziu vei prelungi un drum până aici și îi vei primi pe locuitori în oraș.",
         "farewell": "Turul orașului se încheie aici. Instalațiile văzute rămân aici, așa că revino oricând vrei să vezi cum se construiește ceva. Poți verifica oricând ce înseamnă pictogramele în fila „Alerte” din panoul de afișare."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Construiește o stație de captare a apei",
-        "description": "Stația de captare a apei ia apa dintr-o sursă, așa că trebuie construită pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite."
+        "description": "Stația de captare a apei ia apa dintr-o sursă, așa că trebuie construită pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite.",
+        "confirmed": "Amplasarea instalației de captare a apei a fost confirmată. Apasă „Înainte”."
       },
       "step25": {
         "title": "Construiește o stație de pompare a apei",

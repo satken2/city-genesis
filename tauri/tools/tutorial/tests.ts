@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { Window } from "happy-dom";
 import { DEFINITIONS, validateDefinition } from "../../src/tutorial/definitions";
 import { evaluate, execute, findPhase, entityId } from "../../src/tutorial/engine";
-import { acceptSnapshot, allowsPathBody, snapshot } from "../../src/tutorial/bus";
+import { acceptSnapshot, allowsPathBody, finishedGuidedPath, snapshot } from "../../src/tutorial/bus";
 import { findGuideTargets, installUiGuide } from "../../src/tutorial/dom";
 import { createEnvironment } from "../../src/tutorial/environment";
 import type { Action, Environment, Snapshot } from "../../src/tutorial/model";
@@ -91,6 +91,16 @@ check(allowsPathBody(body, { ...state, world: { mode: "blocked" } }), false, "bl
 check(allowsPathBody({ arbitrary: true }, null), true, "normal gameplay unrestricted");
 acceptSnapshot(state); acceptSnapshot({ ...state, revision: 0, active: false });
 check(snapshot()?.active, true, "old revision ignored");
+for (const id of ["controls.road", "controls.powerline", "controls.pipeline"]) {
+  const step = DEFINITIONS.controls.steps.find(s => s.id === id)!;
+  const phase = step.phases.find(p => p.ui.allow.includes("path.confirm"))!;
+  const guide = { ...state, stepId: id, phaseId: phase.id, ui: phase.ui, world: phase.world };
+  check(finishedGuidedPath(guide, [1]), true, id + " closes on successful placement");
+  check(finishedGuidedPath(guide, [1, 2]), true, id + " also closes after a split placement");
+  check(finishedGuidedPath(guide, []), false, id + " stays open without a new path");
+}
+check(finishedGuidedPath(null, [1]), false, "normal construction keeps continuous placement");
+check(finishedGuidedPath(state, [1]), false, "unrelated tutorial phases do not end placement");
 acceptSnapshot({ ...state, runId: "test2" }); acceptSnapshot({ ...state, revision: 2, active: false });
 check(snapshot()?.runId, "test2", "old run cleanup cannot clear new run");
 acceptSnapshot({ ...state, runId: "test2", revision: 2, active: false }); acceptSnapshot({ ...state, runId: "test2", revision: 3 });
@@ -366,11 +376,22 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   const sanitation = stops.find(p => p.id === "sanitation")!.world.camera!;
   const eye = sanitation.target[1] - sanitation.distance * Math.sin(sanitation.pitch * Math.PI / 180);
   check(sanitation.lookUp && Math.abs(eye - 2) < 0.1, true, "see the rubbish from street level");
-  const cracks = stops.findIndex(p => p.id === "cracks");
-  const pavement = stops[cracks].world.camera!;
-  const crash = stops[cracks + 1].world.camera!;
-  check([stops[cracks + 1].id, pavement.yaw, crash.yaw, crash.target[0], crash.target[2] > pavement.target[2]],
-    ["accident", 0, 0, pavement.target[0], true], "move north along the cracked road towards the accident");
+  for (const [before, after] of [["aged", "cracks"], ["crime", "accident"], ["stations", "platform"], ["freight", "depot"], ["ore", "suburb"]]) {
+    check(stops[stops.findIndex(p => p.id === before) + 1].id, after, "show " + after + " after " + before);
+  }
+  const tourCamera = (id: string) => stops.find(p => p.id === id)!.world.camera!;
+  check(tourCamera("cracks").target[0], -241.5, "show cracks on the western road");
+  check(tourCamera("depot").target[0] < tourCamera("freight").target[0], true, "move west from the freight station");
+  const logo = DEFINITIONS.controls.steps.at(-1)!.phases[0].world.camera!;
+  const logoEyeX = logo.target[0] - logo.distance * Math.cos(logo.pitch * Math.PI / 180) * Math.sin(logo.yaw * Math.PI / 180);
+  check(logoEyeX < 500 && logo.distance < 28, true, "approach the logo from inside the eastern boundary");
+  const airport = tourCamera("airport");
+  const pitch = airport.pitch * Math.PI / 180;
+  const z = airport.target[2] - airport.distance * Math.cos(pitch) * Math.cos(airport.yaw * Math.PI / 180);
+  check(airport.lookUp && Math.abs(airport.target[1] - airport.distance * Math.sin(pitch) - 10) < 0.5
+    && z < -253 && z > -273 && airport.yaw > 180 && airport.yaw < 270, true, "face the entrance from below the sign, clear of the monorail");
+  const ore = tourCamera("ore");
+  check(ore.target[0] < 124 && ore.yaw > 90 && ore.yaw < 180, true, "look east from north of the western ore platform");
   for (const id of ["overpass", "freight", "ore"]) {
     const camera = stops.find(p => p.id === id)!.world.camera!;
     const height = camera.target[1] + camera.distance * Math.sin(camera.pitch * Math.PI / 180);

@@ -25,8 +25,9 @@
         "homes": "La petite maison à gauche est une maison individuelle, et le grand bâtiment à droite un immeuble résidentiel. Dès qu’il y a des parcelles, les habitants et les entreprises construisent d’eux-mêmes logements, commerces et bureaux."
       },
       "step5": {
-        "title": "Bâtiments délabrés",
+        "title": "Bâtiments et routes vétustes",
         "aged": "C’est le même immeuble résidentiel que tout à l’heure, mais ses murs sont sales. Des murs sales signalent un bâtiment qui vieillit et se dégrade.",
+        "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
         "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
         "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale, et il reste en place jusqu’à ce que vous, le maire, le fassiez déblayer."
       },
@@ -35,7 +36,6 @@
         "fire": "Des flammes et de la fumée signalent un incendie dans un bâtiment. Une caserne de pompiers à proximité limite les dégâts.",
         "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route et où cette icône apparaît, l’état sanitaire est mauvais et la santé des habitants en souffre. Construisez davantage d’usines d’incinération des déchets et de stations d’épuration.",
         "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
-        "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
         "accident": "Une voiture accidentée sur la route signale un accident de la circulation. Les accidents sont plus fréquents sur les routes très chargées et sur celles où la limitation de vitesse est trop élevée."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Ces petites cabanes serrées les unes contre les autres forment un bidonville. Il s’étend quand davantage de personnes ne trouvent pas de logement, et se réduit quand les logements deviennent suffisants.",
         "monorail": "Le train qui circule au-dessus de la route est un monorail. Sa voie se construit juste au-dessus d’une route : il peut franchir l’avenue et la ligne de fret jusqu’à l’aéroport.",
         "ropeway": "Un téléphérique grimpe vers la montagne. Placez deux stations et reliez-les : il transporte des passagers même sur les pentes raides.",
-        "stations": "Cette voie ferrée compte deux gares. Un quai seul suffit pour faire une gare, comme à gauche, mais avec un bâtiment de gare, comme à droite, vous pouvez réunir plusieurs quais en une seule gare.",
+        "stations": "Devant le quai se trouve le bâtiment de la gare. Il permet de réunir plusieurs quais en une seule gare.",
+        "platform": "Ce quai situé juste avant le dépôt n’a pas de bâtiment. Un quai seul peut servir de gare.",
         "power": "La ligne électrique venue du parc éolien en mer est reliée à la voie ferrée. Les voies transportent aussi l’électricité : un seul point de raccordement alimente toute la ligne et son dépôt."
       },
       "step11": {
         "title": "Trains de fret et aéroport",
         "freight": "Les trains de fret relient la gare internationale de fret à une gare hors de la ville pour échanger des marchandises avec l’étranger. Ajoutez un quai de fret à côté de la gare et reliez-le par des voies.",
+        "depot": "Voici le dépôt situé à l’ouest de la gare de fret. Les lignes de fret ferroviaire, de métro, de monorail et de bus ont toutes besoin d’un dépôt qui leur fournit des véhicules.",
         "overpass": "Au premier plan, la route coupe la voie ferrée à niveau. Suivez les rails du regard pour voir le pont routier au loin.",
         "airport": "Un aéroport fonctionne dès qu’une aérogare est construite sur une parcelle qui touche une piste. La piste de cette ville est courte ; il en faut normalement une bien plus longue.",
         "lrt": "Le tramway circule au milieu de la route. Posez une route avec voies, et il partage la chaussée avec les voitures."
@@ -88,6 +90,7 @@
         "oil": "La plateforme pétrolière extrait du brut sous la mer. Un oléoduc sous-marin l’amène au terminal de la côte.",
         "ferry": "Le ferry relie deux embarcadères par un couloir et transporte passagers et voitures. La cale de maintenance voisine fournit les bateaux.",
         "ore": "Le minerai extrait de la mine de métaux est chargé sur des trains à la gare de chargement voisine, puis transporté jusqu’à la gare de déchargement près du port.",
+        "suburb": "La zone en bleu est un quartier de banlieue qui ne fait pas encore partie de la ville. Plus tard, vous y prolongerez une route pour accueillir ses habitants dans la ville.",
         "farewell": "La visite de la ville s’arrête ici. Les installations que vous avez vues restent en place : revenez les voir quand vous hésitez sur une construction. Vous pouvez vérifier le sens des icônes à tout moment dans l’onglet « Alertes » du panneau d’affichage."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Construisons une station de captage d’eau",
-        "description": "Une station de captage d’eau puise l’eau d’une source d’eau : elle doit donc être construite sur le rivage, là où il y en a une. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+        "description": "Une station de captage d’eau puise l’eau d’une source d’eau : elle doit donc être construite sur le rivage, là où il y en a une. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
+        "confirmed": "L’emplacement de la prise d’eau est confirmé. Appuyez sur « Suivant »."
       },
       "step25": {
         "title": "Construisons une station de pompage",

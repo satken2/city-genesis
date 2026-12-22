@@ -25,8 +25,9 @@
         "homes": "Soldaki küçük yapı müstakil ev, sağdaki büyük bina ise konut sitesi. Parsel olduğu sürece konut, dükkân ve ofis gibi binaları sakinler ve şirketler kendileri inşa eder."
       },
       "step5": {
-        "title": "Yıpranmış binalar",
+        "title": "Yıpranmış binalar ve yollar",
         "aged": "Bu, az önceki konut sitesiyle aynı bina, ancak duvarları kirli. Duvarların kirli olması, binanın eskiyip yıprandığını gösterir.",
+        "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
         "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
         "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler ve siz belediye başkanı olarak kaldırtana kadar yerlerinde kalırlar."
       },
@@ -35,7 +36,6 @@
         "fire": "Alev ve duman yükselen bir binada yangın çıkmış demektir. Yakında bir itfaiye istasyonu varsa hasar sınırlı kalır.",
         "sanitation": "Yol kenarında çöp torbalarının yığıldığı ve bu simgenin göründüğü yerlerde hijyen koşulları kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesislerinin ve atıksu arıtma tesislerinin sayısını artırın.",
         "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
-        "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
         "accident": "Yolda hasarlı bir araç görüyorsanız trafik kazası olmuş demektir. Kazalar, araçların yoğunlaştığı yollarda ve hız sınırının fazla yüksek olduğu yollarda daha sık görülür."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yer, gecekondu bölgesidir. Ev bulamayan insanlar arttıkça büyür, konut yeterli hâle geldikçe küçülür.",
         "monorail": "Yolun üzerinde giden araç monoraydır. Rayı doğrudan yolun üzerine kurulabildiği için caddeyi ve yük hattını aşıp havalimanına kadar uzanır.",
         "ropeway": "Dağa bir teleferik çıkıyor. İki istasyon koyup bağladığınızda dik yamaçlarda bile insan taşır.",
-        "stations": "Bu demiryolu hattında iki istasyon var. Soldaki gibi yalnızca bir peron da istasyon olarak kullanılabilir; ancak sağdaki gibi bir istasyon binası yerleştirirseniz birden fazla peronu tek bir istasyonda birleştirebilirsiniz.",
+        "stations": "Peronun önünde istasyon binası var. Bu binayla birden fazla peronu tek bir istasyonda birleştirebilirsin.",
+        "platform": "Deponun hemen önündeki bu peronda istasyon binası yok. Tek başına bir peron da istasyon işlevi görebilir.",
         "power": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı tren rayına bağlı. Raylar elektrik de taşır; tek bir noktadan bağlamak bütün hattı ve depoyu besler."
       },
       "step11": {
         "title": "Yük Trenleri ve Havalimanı",
         "freight": "Yük trenleri uluslararası yük istasyonunu şehir dışındaki bir yük istasyonuna bağlar ve yurt dışıyla mal alışverişi yapar. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
+        "depot": "Yük istasyonunun batısında gördüğün yer araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine araç sağlayacak bir depo gerekir.",
         "overpass": "Yakındaki hemzemin geçitte yol ve raylar aynı seviyede kesişir. Raylar boyunca uzaktaki üst geçide bakın.",
         "airport": "Havalimanı, piste bitişik bir parsele terminal yapınca çalışır. Bu şehrin pisti kısa; normalde çok daha uzunu gerekir.",
         "lrt": "Yolun ortasında giden araç LRT'dir. Raylı bir yolda otomobillerle aynı yolu paylaşır."
@@ -88,6 +90,7 @@
         "oil": "Açıktaki petrol platformu deniz tabanından ham petrol çıkarır. Denizaltı boru hattı onu kıyıdaki terminale taşır.",
         "ferry": "Feribot iki iskele arasında feribot yolundan gider, insan ve araç taşır. Yanındaki bakım havuzu gemileri sağlar.",
         "ore": "Metal madeninden çıkan cevher, yandaki yükleme istasyonunda trenlere yüklenip limanın yanındaki boşaltma istasyonuna taşınır.",
+        "suburb": "Maviyle gösterilen banliyö henüz şehre katılmadı. Daha sonra buraya kadar bir yol uzatıp sakinlerini şehre katacaksın.",
         "farewell": "Kasaba gezimiz burada bitiyor. Gördüğünüz tesisler yerinde kalacak; bir şeyin nasıl yapıldığını merak ettiğinizde tekrar bakın. Simgelerin anlamına istediğiniz zaman görünüm panelindeki “Uyarılar” sekmesinden bakabilirsiniz."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Su alma tesisi inşa edin",
-        "description": "Su alma tesisi, su kaynağından su alan bir tesis olduğundan su kıyısında, su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
+        "description": "Su alma tesisi, su kaynağından su alan bir tesis olduğundan su kıyısında, su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak.",
+        "confirmed": "Su alma tesisinin yeri onaylandı. “İleri”ye bas."
       },
       "step25": {
         "title": "Su pompa istasyonu inşa edin",

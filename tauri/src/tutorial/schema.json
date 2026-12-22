@@ -136,6 +136,9 @@
                         "strict"
                       ]
                     },
+                    "hideLayer": {
+                      "enum": ["resource", "alert"]
+                    },
                     "allow": {
                       "type": "array",
                       "items": {

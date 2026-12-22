@@ -25,8 +25,9 @@
         "homes": "Das kleine Haus links ist ein Einfamilienhaus, das große Gebäude rechts ein Mehrfamilienhaus. Wohnhäuser, Läden und Büros errichten Einwohner und Unternehmen von selbst, sofern es Grundstücke gibt."
       },
       "step5": {
-        "title": "Heruntergekommene Gebäude",
+        "title": "Alternde Gebäude und Straßen",
         "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
+        "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
         "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
         "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
       },
@@ -35,7 +36,6 @@
         "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
         "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
         "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
-        "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
         "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
         "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
         "ropeway": "Eine Pendelbahn führt auf den Berg. Setzen Sie zwei Stationen und verbinden Sie sie: So kommen Menschen auch steile Hänge hinauf.",
-        "stations": "An diesem Gleis liegen zwei Bahnhöfe. Schon ein Bahnsteig allein genügt als Bahnhof, wie links zu sehen. Mit einem Bahnhofsgebäude wie rechts lassen sich mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
+        "stations": "Vor dem Bahnsteig steht das Bahnhofsgebäude. Damit kannst du mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
+        "platform": "Dieser Bahnsteig kurz vor dem Depot hat kein Bahnhofsgebäude. Ein Bahnsteig allein kann schon als Bahnhof dienen.",
         "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk."
       },
       "step11": {
         "title": "Güterzüge und Flughafen",
         "freight": "Güterzüge verbinden den Internationalen Güterbahnhof mit einem Güterbahnhof außerhalb der Stadt und bringen Waren über die Grenze. Setzen Sie neben den Bahnhof einen Güterbahnsteig und verbinden Sie ihn mit Gleisen.",
+        "depot": "Westlich des Güterbahnhofs liegt das Depot. Güterzüge, U-Bahnen, Einschienenbahnen und Busse brauchen alle ein Depot, das Fahrzeuge für die Linien bereitstellt.",
         "overpass": "Vorne kreuzt die Straße die Schienen auf gleicher Höhe. Folgen Sie den Gleisen mit dem Blick bis zur Straßenbrücke im Hintergrund.",
         "airport": "Ein Flughafen funktioniert, sobald ein Terminal auf einem Grundstück an einer Start- und Landebahn steht. Die Bahn in dieser Stadt ist kurz; normalerweise brauchen Sie eine viel längere.",
         "lrt": "Mitten auf der Straße fährt die Stadtbahn. Auf einer Straße mit Gleisen teilt sie sich die Fahrbahn mit den Autos."
@@ -88,6 +90,7 @@
         "oil": "Die Ölplattform fördert Rohöl aus dem Meeresgrund. Eine Unterwasser-Pipeline bringt es zum Terminal an der Küste.",
         "ferry": "Die Fähre verbindet zwei Anleger über eine Fährroute und befördert Menschen und Autos. Das Wartungsdock daneben stellt die Schiffe bereit.",
         "ore": "Das Erz aus der Metallmine wird in der Verladestation nebenan auf Güterzüge geladen und zur Entladestation am Hafen gebracht.",
+        "suburb": "Das blau markierte Wohngebiet am Stadtrand gehört noch nicht zur Stadt. Später legst du eine Straße hierher und nimmst die Bewohner in die Stadt auf.",
         "farewell": "Damit endet der Rundgang. Die gezeigten Anlagen bleiben stehen. Schauen Sie ruhig wieder vorbei, wenn Sie wissen wollen, wie etwas gebaut wird. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Eine Wasserfassung bauen",
-        "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen."
+        "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
+        "confirmed": "Der Standort der Wasserentnahmeanlage ist bestätigt. Klicke auf „Weiter“."
       },
       "step25": {
         "title": "Ein Wasserpumpwerk bauen",

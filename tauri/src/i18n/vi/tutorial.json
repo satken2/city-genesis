@@ -25,8 +25,9 @@
         "homes": "Căn nhà nhỏ bên trái là nhà riêng, còn tòa nhà lớn bên phải là chung cư. Chỉ cần có lô đất, cư dân và doanh nghiệp sẽ tự xây nhà ở, cửa hàng, văn phòng và các tòa nhà khác."
       },
       "step5": {
-        "title": "Tòa nhà xuống cấp",
+        "title": "Nhà cửa và đường sá xuống cấp",
         "aged": "Đây cũng là chung cư giống tòa nhà vừa rồi, nhưng tường đã bám bẩn. Tường bám bẩn cho thấy tòa nhà đã xuống cấp nhiều.",
+        "cracks": "Bạn có thấy những vết nứt trên mặt đường không? Chúng là dấu hiệu cho thấy con đường đang xuống cấp.",
         "closed": "Tòa nhà đóng kín cửa cuốn và có cỏ dại mọc trong khuôn viên là nơi đã ngừng kinh doanh.",
         "collapsed": "Đống đổ nát là tòa nhà đã sập do xuống cấp hoặc hỏa hoạn. Bạn có thể nhận ra nhờ biểu tượng này, và nó sẽ còn đó cho đến khi thị trưởng cho dọn đi."
       },
@@ -35,7 +36,6 @@
         "fire": "Tòa nhà bốc lửa và khói là nơi đang xảy ra hỏa hoạn. Nếu có trạm cứu hỏa ở gần, thiệt hại sẽ được hạn chế.",
         "sanitation": "Nơi có túi rác chất đống bên đường và hiện biểu tượng này có điều kiện vệ sinh kém, gây hại cho sức khỏe cư dân. Hãy xây thêm nhà máy xử lý rác và nhà máy xử lý nước thải.",
         "crime": "Tòa nhà có biểu tượng này đã xảy ra tội phạm. Hình vẽ bậy trên tường và rác vương vãi là dấu hiệu của nơi an ninh kém. Hãy xây đồn cảnh sát để giữ gìn an ninh.",
-        "cracks": "Bạn có thấy những vết nứt trên mặt đường không? Chúng là dấu hiệu cho thấy con đường đang xuống cấp.",
         "accident": "Khi có xe hư hỏng trên đường, nghĩa là đã xảy ra tai nạn giao thông. Tai nạn dễ xảy ra trên những con đường đông xe hoặc có giới hạn tốc độ quá cao."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Những căn lều nhỏ chen chúc nhau là khu ổ chuột. Khu này lan rộng khi có thêm người không tìm được chỗ ở, và thu hẹp dần khi đã đủ nhà ở.",
         "monorail": "Chạy phía trên con đường là tàu một ray. Đường ray có thể xây ngay trên mặt đường nên tàu vượt qua đại lộ và tuyến chở hàng tới tận sân bay.",
         "ropeway": "Cáp treo đi lên núi. Đặt hai nhà ga rồi nối lại, cáp treo sẽ chở người ngay cả trên sườn dốc.",
-        "stations": "Trên đường ray có hai ga. Chỉ riêng sân ga như bên trái cũng dùng làm ga được, nhưng nếu đặt nhà ga như bên phải, bạn có thể gộp nhiều sân ga thành một ga.",
+        "stations": "Trước sân ga là tòa nhà ga. Bạn có thể dùng tòa nhà ga để gộp nhiều sân ga thành một ga.",
+        "platform": "Sân ga ngay trước khu bảo dưỡng tàu này không có nhà ga. Chỉ cần sân ga là đã có thể đón và trả khách.",
         "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện."
       },
       "step11": {
         "title": "Tàu hàng và sân bay",
         "freight": "Tàu hàng nối ga hàng hóa quốc tế với một ga hàng ở ngoài thành phố để trao đổi hàng hóa với nước ngoài. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
+        "depot": "Đây là khu bảo dưỡng phương tiện ở phía tây ga hàng hóa. Các tuyến tàu hàng, metro, tàu một ray và xe buýt đều cần nơi cung cấp phương tiện cho tuyến.",
         "overpass": "Ở đây đường bộ cắt ngang đường sắt cùng mức. Nhìn dọc theo đường ray, bạn sẽ thấy cầu vượt ở phía xa.",
         "airport": "Sân bay hoạt động khi bạn xây nhà ga trên lô đất giáp với đường băng. Đường băng của thành phố này ngắn; thông thường cần đường băng dài hơn nhiều.",
         "lrt": "Chạy giữa lòng đường là LRT. Trên đường có ray, LRT đi chung đường với ô tô."
@@ -88,6 +90,7 @@
         "oil": "Giàn khoan bơm dầu thô từ đáy biển. Đường ống dưới biển đưa dầu tới trạm tiếp nhận trên bờ.",
         "ferry": "Phà chạy giữa hai bến theo luồng phà, chở người và ô tô. Ụ bảo dưỡng bên cạnh cung cấp tàu.",
         "ore": "Quặng từ mỏ kim loại được xếp lên tàu tại ga xếp quặng bên cạnh rồi chở tới ga dỡ quặng gần cảng.",
+        "suburb": "Khu vực màu xanh lam là khu dân cư ngoại ô chưa được sáp nhập vào thành phố. Lát nữa, bạn sẽ kéo dài đường đến đây và đón cư dân của khu này vào thành phố.",
         "farewell": "Chuyến dạo quanh thành phố kết thúc tại đây. Các cơ sở bạn đã xem vẫn ở nguyên đó, hãy quay lại xem khi muốn biết cách xây một thứ gì đó. Bạn có thể xem ý nghĩa của các biểu tượng bất cứ lúc nào trong thẻ “Cảnh báo” của bảng hiển thị."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Xây công trình thu nước",
-        "description": "Công trình thu nước là cơ sở lấy nước từ nguồn nước, nên phải xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua."
+        "description": "Công trình thu nước là cơ sở lấy nước từ nguồn nước, nên phải xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "confirmed": "Đã xác nhận vị trí đặt công trình lấy nước. Nhấn “Tiếp theo”."
       },
       "step25": {
         "title": "Xây trạm bơm cấp nước",

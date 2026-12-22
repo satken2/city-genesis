@@ -25,8 +25,9 @@
         "homes": "A casinha à esquerda é uma casa unifamiliar, e o edifício grande à direita é um condomínio residencial. Onde há lotes, os moradores e as empresas constroem por conta própria moradias, lojas e escritórios."
       },
       "step5": {
-        "title": "Edifícios em mau estado",
+        "title": "Edifícios e vias desgastados",
         "aged": "É o mesmo condomínio residencial de antes, mas as paredes estão sujas. Paredes sujas indicam que um edifício está ficando velho e desgastado.",
+        "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
         "closed": "Um edifício com as portas de aço abaixadas e mato crescendo no terreno encerrou as atividades.",
         "collapsed": "Um monte de escombros é um edifício que desabou por desgaste ou incêndio. Ele é marcado com este ícone e fica ali até que você, o prefeito, mande removê-lo."
       },
@@ -35,7 +36,6 @@
         "fire": "Chamas e fumaça indicam que um edifício está pegando fogo. Um quartel do Corpo de Bombeiros por perto reduz os danos.",
         "sanitation": "Onde sacos de lixo se acumulam na beira da via e este ícone aparece, o saneamento é precário e a saúde dos moradores é prejudicada. Construa mais plantas de incineração de resíduos e estações de tratamento de águas residuais.",
         "crime": "Houve um crime no edifício com este ícone. Pichações nas paredes e lixo espalhado são sinais de um lugar inseguro. Construa delegacias de polícia para manter a segurança pública.",
-        "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
         "accident": "Um carro destruído na via indica que houve um acidente de trânsito. Acidentes são mais comuns em vias congestionadas e naquelas com limite de velocidade alto demais."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Estes barracos amontoados são uma favela. Ela cresce quando aumenta o número de pessoas que não encontram moradia e diminui quando há moradias suficientes.",
         "monorail": "O trem que passa acima da via é um monotrilho. A via dele pode ser construída bem em cima da rua, então ele cruza a avenida e a linha de carga até chegar ao aeroporto.",
         "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e conecte-as: ele leva pessoas até por encostas íngremes.",
-        "stations": "Há duas estações nesta via férrea. Uma plataforma sozinha já funciona como estação, como a da esquerda, mas, com um edifício da estação, como o da direita, você pode reunir várias plataformas em uma única estação.",
+        "stations": "Em frente à plataforma fica o prédio da estação. Com ele, você pode reunir várias plataformas em uma só estação.",
+        "platform": "Esta plataforma logo antes do pátio não tem prédio de estação. Uma plataforma sozinha já pode funcionar como estação.",
         "power": "A linha de transmissão que vem do parque eólico offshore está ligada ao trilho do trem. Os trilhos também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o pátio."
       },
       "step11": {
         "title": "Trens de carga e aeroporto",
         "freight": "Os trens de carga ligam a estação internacional de cargas a outra fora da cidade e trocam mercadorias com o exterior. Coloque uma plataforma de carga ao lado da estação e conecte-a com trilhos.",
+        "depot": "Este é o pátio a oeste da estação de carga. As linhas de trem de carga, metrô, monotrilho e ônibus precisam de um pátio ou garagem para fornecer veículos.",
         "overpass": "Aqui na frente, a via cruza os trilhos no mesmo nível. Siga os trilhos com o olhar até o viaduto ao fundo.",
         "airport": "Um aeroporto funciona quando você constrói um terminal em um lote encostado na pista. A pista desta cidade é curta; normalmente é preciso uma bem mais longa.",
         "lrt": "No meio da via passa o VLT. Com uma via com trilhos, ele divide a rua com os carros."
@@ -88,6 +90,7 @@
         "oil": "A plataforma de petróleo extrai óleo do fundo do mar. Um oleoduto submarino o leva ao terminal na costa.",
         "ferry": "A balsa liga dois cais por uma rota e leva pessoas e carros. A doca de manutenção ao lado fornece os barcos.",
         "ore": "O minério da mina de metal é carregado em trens no terminal de carregamento ao lado e levado até o terminal de descarga junto ao porto.",
+        "suburb": "A área em azul é um bairro suburbano que ainda não faz parte da cidade. Mais adiante, você vai estender uma via até aqui e receber os moradores na cidade.",
         "farewell": "O passeio pela cidade termina aqui. As instalações que você viu continuam aqui: volte quando quiser conferir como algo é construído. Você pode conferir o significado dos ícones a qualquer momento na aba “Alerta” do painel de exibição."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Construa uma captação de água",
-        "description": "A captação de água retira a água de uma fonte, por isso precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado."
+        "description": "A captação de água retira a água de uma fonte, por isso precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado.",
+        "confirmed": "A localização da instalação de captação de água foi confirmada. Clique em “Avançar”."
       },
       "step25": {
         "title": "Construa uma estação de bombeamento de água",

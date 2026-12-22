@@ -10,6 +10,8 @@ export async function listen(name: string, fn: (event: { payload: any }) => void
   return () => { subscribers.get(name)!.delete(fn); };
 }
 export async function sendTutorialGuide() {}
+export const displayChanges: string[][] = [];
+export async function sendChangeDisplay(layer: string, mode: string) { displayChanges.push([layer, mode]); }
 export const IPC_EVENT_INTERIOR_STATE = "interior:state";
 export function useMasterData() { return master; }
 export const windowState = { hidden: false };

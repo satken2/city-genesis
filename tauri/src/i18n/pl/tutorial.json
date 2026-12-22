@@ -25,8 +25,9 @@
         "homes": "Mały dom po lewej to dom jednorodzinny, a duży budynek po prawej to kompleks mieszkaniowy. Tam, gdzie są działki, mieszkańcy i firmy sami stawiają domy, sklepy i biura."
       },
       "step5": {
-        "title": "Budynki w złym stanie",
+        "title": "Zużyte budynki i drogi",
         "aged": "To taki sam kompleks mieszkaniowy jak poprzedni, ale ma brudne ściany. Brudne ściany oznaczają, że budynek się starzeje i niszczeje.",
+        "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
         "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
         "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną i nie zniknie, dopóki burmistrz jej nie usunie."
       },
@@ -35,7 +36,6 @@
         "fire": "Płomienie i dym oznaczają, że w budynku wybuchł pożar. Remiza strażacka w pobliżu ogranicza straty.",
         "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami i widać tę ikonę, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Zbuduj więcej spalarni odpadów i oczyszczalni ścieków.",
         "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
-        "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
         "accident": "Rozbity samochód na drodze oznacza, że doszło do wypadku. Wypadki zdarzają się częściej na zatłoczonych drogach i tam, gdzie dozwolona prędkość jest zbyt wysoka."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
         "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
         "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",
-        "stations": "Na tych torach są dwie stacje. Stacją może być nawet sam peron, jak po lewej, ale budynek stacji, jak po prawej, pozwala połączyć kilka peronów w jedną stację.",
+        "stations": "Przed peronem stoi budynek dworca. Dzięki niemu można połączyć kilka peronów w jedną stację.",
+        "platform": "Przy tym peronie tuż przed zajezdnią nie ma budynku dworca. Sam peron też może służyć jako stacja.",
         "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe."
       },
       "step11": {
         "title": "Pociągi towarowe i lotnisko",
         "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
+        "depot": "Na zachód od stacji towarowej znajduje się zajezdnia. Linie kolejowego transportu towarowego, metra, kolei jednoszynowej i autobusów potrzebują zajezdni, która dostarcza im pojazdy.",
         "overpass": "Na pobliskim przejeździe droga przecina tory na tym samym poziomie. Spójrz wzdłuż torów na wiadukt w oddali.",
         "airport": "Lotnisko działa, gdy zbudujesz terminal na działce przylegającej do pasa startowego. Pas w tym mieście jest krótki; zwykle potrzeba znacznie dłuższego.",
         "lrt": "Środkiem drogi jeździ LRT. Na drodze z torami dzieli jezdnię z samochodami."
@@ -88,6 +90,7 @@
         "oil": "Platforma naftowa wydobywa ropę spod dna morza. Podmorski rurociąg dostarcza ją do terminalu na brzegu.",
         "ferry": "Prom kursuje szlakiem między dwoma molami i przewozi ludzi oraz samochody. Dok konserwacyjny obok zapewnia statki.",
         "ore": "Rudę z kopalni metalu ładuje się na pociągi na sąsiedniej stacji załadunku i przewozi do stacji rozładunku przy porcie.",
+        "suburb": "Zaznaczone na niebiesko osiedle podmiejskie jeszcze nie należy do miasta. Później doprowadzisz tu drogę i powitasz jego mieszkańców w mieście.",
         "farewell": "To już koniec zwiedzania miasta. Obejrzane obiekty zostają na miejscu, więc wracaj, gdy zechcesz sprawdzić, jak coś zbudować. Znaczenie ikon możesz w każdej chwili sprawdzić na karcie „Alerty” w panelu widoku."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Zbuduj ujęcie wody",
-        "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
+        "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty.",
+        "confirmed": "Potwierdzono lokalizację ujęcia wody. Kliknij „Dalej”."
       },
       "step25": {
         "title": "Zbuduj przepompownię wody",

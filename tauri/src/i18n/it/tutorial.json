@@ -25,8 +25,9 @@
         "homes": "La casetta a sinistra è una casa unifamiliare, il grande edificio a destra è un complesso residenziale. Dove ci sono lotti, residenti e imprese costruiscono da soli case, negozi e uffici."
       },
       "step5": {
-        "title": "Edifici malridotti",
+        "title": "Edifici e strade deteriorati",
         "aged": "È lo stesso complesso residenziale di prima, ma le pareti sono sporche. Le pareti sporche indicano che un edificio sta invecchiando e si sta deteriorando.",
+        "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
         "closed": "Un edificio con le serrande abbassate e le erbacce intorno ha cessato l'attività.",
         "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona e resta lì finché tu, il sindaco, non lo fai rimuovere."
       },
@@ -35,7 +36,6 @@
         "fire": "Fiamme e fumo indicano che in un edificio è scoppiato un incendio. Una caserma dei vigili del fuoco nelle vicinanze limita i danni.",
         "sanitation": "Dove i sacchi dell'immondizia si accumulano lungo la strada e compare questa icona, le condizioni igieniche sono pessime e la salute dei residenti ne risente. Costruisci altri impianti di incenerimento dei rifiuti e di trattamento delle acque reflue.",
         "crime": "Nell'edificio con questa icona è stato commesso un reato. I graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. Costruisci commissariati di polizia per garantire la sicurezza pubblica.",
-        "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
         "accident": "Un'auto distrutta sulla strada indica che c'è stato un incidente stradale. Gli incidenti sono più frequenti sulle strade trafficate e su quelle con un limite di velocità troppo alto."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Queste piccole baracche addossate l'una all'altra sono un insediamento informale. Si espande quando aumentano le persone che non trovano casa e si riduce quando gli alloggi diventano sufficienti.",
         "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
         "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",
-        "stations": "Su questa ferrovia ci sono due stazioni. Basta una banchina per avere una stazione, come a sinistra, ma con un fabbricato di stazione, come a destra, puoi riunire più banchine in un'unica stazione.",
+        "stations": "Davanti alla banchina c’è l’edificio della stazione. Ti permette di riunire più banchine in un’unica stazione.",
+        "platform": "Questa banchina poco prima del deposito non ha un edificio. Anche una sola banchina può fungere da stazione.",
         "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito."
       },
       "step11": {
         "title": "Treni merci e aeroporto",
         "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
+        "depot": "Questo è il deposito a ovest della stazione merci. Le linee merci, della metropolitana, della monorotaia e degli autobus hanno tutte bisogno di un deposito che fornisca i mezzi.",
         "overpass": "In primo piano la strada attraversa i binari a livello. Segui i binari con lo sguardo fino al cavalcavia sullo sfondo.",
         "airport": "Un aeroporto funziona quando costruisci un terminal su un lotto che tocca la pista. La pista di questa città è corta: di norma ne serve una molto più lunga.",
         "lrt": "Al centro della strada corre l’LRT. Con una strada dotata di binari condivide la carreggiata con le auto."
@@ -88,6 +90,7 @@
         "oil": "La piattaforma petrolifera estrae greggio dal fondo del mare. Un oleodotto sottomarino lo porta al terminale sulla costa.",
         "ferry": "Il traghetto unisce due moli lungo una rotta e trasporta persone e auto. Il bacino di manutenzione accanto fornisce le navi.",
         "ore": "Il minerale della miniera di metallo viene caricato sui treni nella vicina stazione di carico e portato alla stazione di scarico accanto al porto.",
+        "suburb": "L’area in blu è un quartiere periferico che ancora non fa parte della città. Più avanti prolungherai una strada fino a qui e accoglierai i suoi abitanti in città.",
         "farewell": "Il giro della cittadina finisce qui. Gli impianti che hai visto restano qui: torna a guardarli quando vuoi capire come si costruisce qualcosa. Puoi controllare il significato delle icone in qualsiasi momento nella scheda “Avvisi” del pannello di visualizzazione."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Costruisci un'opera di presa",
-        "description": "L'opera di presa preleva l'acqua da una fonte d'acqua, quindi va costruita sulla riva, dove ce n'è una. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
+        "description": "L'opera di presa preleva l'acqua da una fonte d'acqua, quindi va costruita sulla riva, dove ce n'è una. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato.",
+        "confirmed": "La posizione dell’impianto di presa dell’acqua è confermata. Premi «Avanti»."
       },
       "step25": {
         "title": "Costruisci una stazione di pompaggio dell'acqua",

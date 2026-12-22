@@ -25,8 +25,9 @@
         "homes": "The small house on the left is a detached house, and the large building on the right is an apartment building. Wherever there are parcels, residents and companies put up homes, shops and offices on their own."
       },
       "step5": {
-        "title": "Buildings in Bad Shape",
+        "title": "Aging buildings and roads",
         "aged": "This is the same apartment building as before, but its walls are dirty. Dirty walls mean that a building is getting old and worn.",
+        "cracks": "See the cracks in the road? They show that the road is wearing out.",
         "closed": "A building with its shutters down and weeds growing on its grounds has gone out of business.",
         "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon and stays there until you, the mayor, have it removed."
       },
@@ -35,7 +36,6 @@
         "fire": "Flames and smoke mean that a building is on fire. A fire station nearby keeps the damage down.",
         "sanitation": "Where garbage bags pile up along the street and this icon appears, sanitation is poor and residents' health suffers. Build more waste incineration plants and wastewater treatment plants.",
         "crime": "A crime has taken place in a building with this icon. Graffiti on the walls and scattered litter are signs of an unsafe area. Build police stations to keep it safe.",
-        "cracks": "See the cracks in the road? They show that the road is wearing out.",
         "accident": "A wrecked car on the road means there has been a traffic accident. Accidents are more likely on crowded roads and on roads where the speed limit is too high."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "A cluster of small shacks is a slum. It spreads when more people can't find a home, and shrinks once there is enough housing.",
         "monorail": "The train running above the road is a monorail. Its track can be built right over a road, so it can cross the avenue and the freight line all the way to the airport.",
         "ropeway": "An aerial tramway climbs the mountain. Place two stations and connect them, and it carries people even up steep slopes.",
-        "stations": "There are two stations on this railway. A platform alone works as a station, like the one on the left, but adding a station building, like the one on the right, lets you join several platforms into one station.",
+        "stations": "The small building in front of the platform is a station building. It lets you group several platforms into one station.",
+        "platform": "This platform just before the depot has no station building. A platform alone can serve as a station.",
         "power": "The power line from the offshore wind farm is connected to the railway track. Tracks carry electricity too, so connecting a power line at any one point supplies the whole line and its depot."
       },
       "step11": {
         "title": "Freight Trains and the Airport",
         "freight": "Freight trains link the International Freight Depot with a freight station outside the city to trade goods with other countries. Add a freight platform beside the station and connect it by track.",
+        "depot": "This is the depot west of the freight station. Freight rail, metro, monorail and bus routes all need a depot to supply vehicles.",
         "overpass": "The road crosses the tracks at ground level here. Look along the tracks to see the overpass in the distance.",
         "airport": "An airport works once you build a terminal on a parcel that touches a runway. The runway in this city is short; normally you need a much longer one.",
         "lrt": "The tram in the middle of the road is an LRT. Lay a road with tracks, and it runs on the same road as cars."
@@ -88,6 +90,7 @@
         "oil": "The oil platform offshore pumps crude oil from under the sea. A subsea pipeline carries it to the oil terminal on the coast.",
         "ferry": "A ferry runs between two piers joined by a ferry lane and carries people and cars. The maintenance dock next to it provides the ships.",
         "ore": "Ore dug at the metal mine is loaded onto freight trains at the loading railhead next door and carried to the unloading railhead by the port.",
+        "suburb": "The area in blue is a suburb that hasn’t joined the city yet. Later, you’ll extend a road here and welcome its residents into the city.",
         "farewell": "That's the end of the tour. The facilities you have seen will stay, so come back whenever you want to check how something is built. You can check what the icons mean at any time in the “Alert” tab of the View panel."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Build a Water Intake Facility",
-        "description": "A water intake facility draws water from a water source, so it must be built on land by the water where there is one. It also needs electricity and workers to run, which is why we brought in power first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source. Since this is a tutorial, the construction period is skipped."
+        "description": "A water intake facility draws water from a water source, so it must be built on land by the water where there is one. It also needs electricity and workers to run, which is why we brought in power first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source. Since this is a tutorial, the construction period is skipped.",
+        "confirmed": "The water intake facility is in place. Select “Next” to continue."
       },
       "step25": {
         "title": "Build a Water Pumping Station",

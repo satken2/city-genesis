@@ -25,8 +25,9 @@
         "homes": "A bal oldali kis ház családi ház, a jobb oldali nagy épület társasház. Ha vannak telkek, a lakók és a vállalatok maguktól építenek rájuk lakóházakat, üzleteket, irodákat és más épületeket."
       },
       "step5": {
-        "title": "Leromlott épületek",
+        "title": "Elöregedett épületek és utak",
         "aged": "Ez ugyanolyan társasház, mint az előbbi, de koszosak a falai. A koszos fal azt jelzi, hogy az épület öregszik, és romlik az állapota.",
+        "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
         "closed": "Ha le van húzva a redőny, és gaz nő az épület telkén, az azt jelenti, hogy bezárt.",
         "collapsed": "A törmelékhalom olyan épület, amely az elöregedés vagy tűz miatt összeomlott. Ez az ikon jelöli, és addig marad ott, amíg polgármesterként el nem takaríttatod."
       },
@@ -35,7 +36,6 @@
         "fire": "Ha egy épületből lángok és füst csapnak fel, ott tűz ütött ki. Ha van a közelben tűzoltóság, kisebb lesz a kár.",
         "sanitation": "Ahol az út mentén szemeteszsákok halmozódnak, és megjelenik ez az ikon, ott rosszak a higiéniai viszonyok, és ez árt a lakók egészségének. Építs több hulladékkezelő és szennyvíztisztító telepet.",
         "crime": "Az ezzel az ikonnal jelölt épületben bűncselekmény történt. A falfirkák és a szétszórt szemét a rossz közbiztonságú helyek jelei. Rendőrség építésével megőrizheted a közbiztonságot.",
-        "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
         "accident": "Ha összetört autó áll az úton, közlekedési baleset történt. Ez gyakoribb a zsúfolt utakon, és ott, ahol túl magas a megengedett sebesség."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Ahol apró kunyhók zsúfolódnak össze, az nyomornegyed. Akkor terjed, ha egyre többen nem találnak lakást, és zsugorodik, ha már elég lakás van.",
         "monorail": "Az út fölött monorail jár. A pályája közvetlenül az út fölé építhető, így a főutat és a tehervonalat átszelve a repülőtérig vezethet.",
         "ropeway": "A hegyre kötélpálya visz fel. Tegyél le két állomást, és kösd össze őket: meredek lejtőn is szállít embereket.",
-        "stations": "A vasútvonalon két állomás van. Egy peron önmagában is használható állomásként, mint a bal oldalon, de ha állomásépületet is elhelyezel, mint a jobb oldalon, több peront egyetlen állomássá vonhatsz össze.",
+        "stations": "A peron előtt az állomásépület látható. Ezzel több peront is egy állomássá kapcsolhatsz össze.",
+        "platform": "A kocsiszín előtti peronnál nincs állomásépület. Egy peron önmagában is működhet állomásként.",
         "power": "A tengeri szélerőmű távvezetéke a vasúti sínhez csatlakozik. A sín áramot is vezet, így egyetlen csatlakozás ellátja az egész vonalat és a járműtelepet."
       },
       "step11": {
         "title": "Tehervonatok és repülőtér",
         "freight": "A tehervonatok a nemzetközi teherpályaudvart kötik össze egy városon kívüli teherállomással, és külfölddel cserélnek árut. Tegyél teherperont az állomás mellé, és kösd össze sínnel.",
+        "depot": "A teherpályaudvartól nyugatra található a járműtelep. A tehervasúti, metró-, egysínűvasút- és buszjáratok mindegyikéhez szükség van egy járműtelepre, ahonnan a járművek érkeznek.",
         "overpass": "A közeli átjáróban az út szintben keresztezi a síneket. Nézz végig a síneken a távoli felüljáró felé.",
         "airport": "A repülőtér akkor működik, ha a kifutópályával érintkező telekre terminált építesz. Ennek a városnak rövid a pályája; általában jóval hosszabb kell.",
         "lrt": "Az út közepén LRT jár. Sínes úton az autókkal osztozik az úttesten."
@@ -88,6 +90,7 @@
         "oil": "Az olajfúró platform nyersolajat szivattyúz a tengerfenékről. Tenger alatti vezeték viszi a parti terminálba.",
         "ferry": "A komp két kikötő között jár a hajóúton, embereket és autókat szállít. A mellette lévő javítódokk adja a hajókat.",
         "ore": "A fémbánya ércét a szomszédos berakodó állomáson vonatra rakják, és a kikötő melletti kirakodó állomásra viszik.",
+        "suburb": "A kékkel jelölt külvárosi lakónegyed még nem része a városnak. Később idáig hosszabbítasz egy utat, és a városhoz csatolod a negyedet a lakóival együtt.",
         "farewell": "Itt véget ér a városnézés. A látott létesítmények itt maradnak, nézd meg őket újra, ha nem tudod, mit hogyan építs. Az ikonok jelentését bármikor megnézheted a nézetpanel „Figyelmeztetések” lapján."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Vízkivételi mű építése",
-        "description": "A vízkivételi mű egy vízforrásból veszi a vizet, ezért olyan vízparti területre kell építeni, ahol van vízforrás. Működéséhez áram és munkaerő is kell – ezért vezettük be előbb az áramot. Építs „Vízkivételi mű” létesítményt a vízforrás fölötti, piros jelölővel ellátott telekre. Mivel ez oktatóanyag, az építési időt átugorjuk."
+        "description": "A vízkivételi mű egy vízforrásból veszi a vizet, ezért olyan vízparti területre kell építeni, ahol van vízforrás. Működéséhez áram és munkaerő is kell – ezért vezettük be előbb az áramot. Építs „Vízkivételi mű” létesítményt a vízforrás fölötti, piros jelölővel ellátott telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
+        "confirmed": "A vízkivételi létesítmény helye rögzítve. Kattints a „Tovább” gombra."
       },
       "step25": {
         "title": "Vízellátó szivattyútelep építése",

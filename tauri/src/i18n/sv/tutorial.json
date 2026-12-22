@@ -25,8 +25,9 @@
         "homes": "Det lilla huset till vänster är en villa och den stora byggnaden till höger är ett flerbostadshus. Bostäder, butiker och kontor bygger invånare och företag själva, så länge det finns tomter."
       },
       "step5": {
-        "title": "Slitna byggnader",
+        "title": "Slitna byggnader och vägar",
         "aged": "Det här är samma sorts byggnad som flerbostadshuset nyss, men väggarna är smutsiga. Smutsiga väggar betyder att en byggnad har blivit gammal och sliten.",
+        "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
         "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
         "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen och ligger kvar tills du som borgmästare låter röja bort den."
       },
@@ -35,7 +36,6 @@
         "fire": "Lågor och rök betyder att det brinner i byggnaden. En brandstation i närheten begränsar skadorna.",
         "sanitation": "Där sopsäckar hopar sig längs gatan och den här ikonen visas är de sanitära förhållandena dåliga och invånarnas hälsa tar skada. Bygg fler avfallsanläggningar och reningsverk.",
         "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
-        "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
         "accident": "Står det en krockad bil på vägen har det skett en trafikolycka. Olyckor är vanligare på hårt trafikerade vägar och på vägar där hastighetsgränsen är för hög."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Små skjul som står tätt ihop är en slum. Den växer när fler inte hittar någon bostad och krymper när det finns tillräckligt med bostäder.",
         "monorail": "Tåget ovanför vägen är en monorail. Spåret kan byggas rakt över en väg, så det kan korsa huvudgatan och godsspåret ända till flygplatsen.",
         "ropeway": "En linbana går upp på berget. Placera två stationer och koppla ihop dem, så transporterar den människor även uppför branta sluttningar.",
-        "stations": "Längs spåret finns två stationer. Det räcker med en plattform för att få en station, som till vänster, men med en stationsbyggnad, som till höger, kan du samla flera plattformar i en och samma station.",
+        "stations": "Framför plattformen ligger stationsbyggnaden. Med den kan du samla flera plattformar i en enda station.",
+        "platform": "Den här plattformen strax före depån saknar stationsbyggnad. En plattform kan fungera som station på egen hand.",
         "power": "Kraftledningen från den havsbaserade vindkraftparken är ansluten till järnvägsspåret. Spår leder också el, så en enda anslutning räcker för hela linjen och depån."
       },
       "step11": {
         "title": "Godståg och flygplats",
         "freight": "Godståg går mellan den internationella godsstationen och en godsstation utanför staden och byter varor med utlandet. Lägg en godsplattform bredvid stationen och anslut den med spår.",
+        "depot": "Här ligger depån väster om godsstationen. Godståg, tunnelbana, monorail och bussar behöver alla en depå som förser linjerna med fordon.",
         "overpass": "Här korsar vägen spåren i samma plan. Titta längs spåren så ser du vägbron längre bort.",
         "airport": "En flygplats fungerar när du bygger en terminal på en tomt som ligger mot en landningsbana. Banan i den här staden är kort; normalt behövs en mycket längre.",
         "lrt": "Mitt på vägen går LRT. På en väg med spår delar den körbana med bilarna."
@@ -88,6 +90,7 @@
         "oil": "Oljeplattformen pumpar upp råolja från havsbotten. En ledning på havsbotten för den till oljeterminalen vid kusten.",
         "ferry": "Färjan går mellan två bryggor längs en färjeled och tar med människor och bilar. Underhållsdockan bredvid tillhandahåller fartygen.",
         "ore": "Malmen från metallgruvan lastas på tåg vid lastningsstationen intill och körs till lossningsstationen vid hamnen.",
+        "suburb": "Det blå området är en förort som ännu inte hör till staden. Senare förlänger du en väg hit och välkomnar invånarna till staden.",
         "farewell": "Här slutar rundturen. Anläggningarna du har sett står kvar, så kom gärna tillbaka när du undrar hur något byggs. Vad ikonerna betyder kan du när som helst se på fliken ”Varningar” i visningspanelen."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Bygg ett vattenintag",
-        "description": "Ett vattenintag tar in vatten från en vattentäkt och måste därför byggas vid strandkanten där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten. Eftersom det här är en handledning hoppar vi över byggtiden."
+        "description": "Ett vattenintag tar in vatten från en vattentäkt och måste därför byggas vid strandkanten där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten. Eftersom det här är en handledning hoppar vi över byggtiden.",
+        "confirmed": "Vattenintagets placering är bekräftad. Tryck på ”Nästa”."
       },
       "step25": {
         "title": "Bygg en vattenpumpstation",

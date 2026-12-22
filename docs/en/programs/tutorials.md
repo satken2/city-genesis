@@ -26,7 +26,11 @@ Conditions are read-only and separate from city-changing actions. Definitions ex
 
 UI components expose stable action names; a shared guidance layer applies permission and highlighting. Components do not embed lesson-specific conditions or separate highlighting. Restrictions must retain paths for exiting and recovering.
 
+When the guide prompts the player to confirm a new path, successful placement closes the construction panel. The panel checks the permissions from before confirmation because placement can advance the guide. At the start of a phase, the lesson can hide the resource or alert layer.
+
 The lesson specifies the camera target, distance, bearing, and angle looking down or up. Unity places accident vehicles at render time, so Tauri sends the road ID. Unity aims at the center of the vehicle on that road if one is present. Otherwise it uses the lesson's target.
+
+When an automatic city expansion proposal opens, Tauri centers the camera on the area covered by its roads and parcels. The camera stays there after approval so the player can compare the proposal map with the new construction plans.
 
 Synchronize complete current instructions to Unity so reconnection can restore them. Guidance markers are rendering objects, not city data. Follow [IPC](ipc.md) for synchronization and the schema and source in `tauri/src/tutorial/` for definition formats.
 

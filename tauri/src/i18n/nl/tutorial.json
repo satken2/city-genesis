@@ -25,8 +25,9 @@
         "homes": "Het kleine huis links is een vrijstaand huis, het grote gebouw rechts een appartementencomplex. Woningen, winkels en kantoren bouwen inwoners en bedrijven zelf, zolang er percelen zijn."
       },
       "step5": {
-        "title": "Vervallen gebouwen",
+        "title": "Verouderde gebouwen en wegen",
         "aged": "Dit is hetzelfde soort gebouw als het appartementencomplex van daarnet, maar de muren zijn vuil. Vuile muren betekenen dat een gebouw oud en versleten raakt.",
+        "cracks": "Zie je de scheuren in het wegdek? Die geven aan dat de weg versleten raakt.",
         "closed": "Een gebouw met gesloten rolluiken en onkruid op het terrein is niet meer in bedrijf.",
         "collapsed": "Een berg puin is een gebouw dat door ouderdom of brand is ingestort. Je herkent het aan dit pictogram. Het puin blijft liggen tot jij het als burgemeester laat opruimen."
       },
@@ -35,7 +36,6 @@
         "fire": "Vlammen en rook betekenen dat er brand is in een gebouw. Met een brandweerkazerne in de buurt blijft de schade beperkt.",
         "sanitation": "Waar vuilniszakken zich langs de weg opstapelen en dit pictogram verschijnt, is de hygiëne slecht en lijdt de gezondheid van de inwoners. Bouw meer afvalverbrandingsinstallaties en rioolwaterzuiveringen.",
         "crime": "In een gebouw met dit pictogram is een misdrijf gepleegd. Graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Bouw politiebureaus om de veiligheid te bewaren.",
-        "cracks": "Zie je de scheuren in het wegdek? Die geven aan dat de weg versleten raakt.",
         "accident": "Staat er een kapotte auto op de weg, dan is er een verkeersongeluk gebeurd. Dat gebeurt vaker op drukke wegen en op wegen waar de maximumsnelheid te hoog is."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Kleine hutjes die dicht op elkaar staan, vormen een sloppenwijk. Die breidt zich uit als meer mensen geen woning kunnen vinden, en krimpt zodra er genoeg woningen zijn.",
         "monorail": "Boven de weg rijdt een monorail. De baan bouw je recht boven een weg, zodat hij over de hoofdstraat en de vrachtlijn heen tot aan het vliegveld komt.",
         "ropeway": "Een kabelbaan gaat de berg op. Zet twee stations neer en verbind ze: zo vervoer je mensen zelfs over steile hellingen.",
-        "stations": "Aan dit spoor liggen twee stations. Een perron alleen werkt al als station, zoals links, maar met een stationsgebouw, zoals rechts, kun je meerdere perrons tot één station samenvoegen.",
+        "stations": "Voor het perron staat het stationsgebouw. Daarmee kun je meerdere perrons samenvoegen tot één station.",
+        "platform": "Dit perron vlak voor het depot heeft geen stationsgebouw. Een perron kan ook op zichzelf als station dienen.",
         "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom."
       },
       "step11": {
         "title": "Vrachttreinen en vliegveld",
         "freight": "Vrachttreinen verbinden het internationale vrachtstation met een vrachtstation buiten de stad en wisselen goederen uit met het buitenland. Zet een vrachtperron naast het station en verbind het met spoor.",
+        "depot": "Dit is het depot ten westen van het goederenstation. Goederentreinen, metro’s, monorails en bussen hebben allemaal een depot nodig dat voertuigen levert voor hun lijnen.",
         "overpass": "Hier kruist de weg het spoor op gelijke hoogte. Kijk langs het spoor naar het viaduct in de verte.",
         "airport": "Een vliegveld werkt zodra je een terminal bouwt op een perceel dat aan een landingsbaan grenst. De baan in deze stad is kort; normaal heb je een veel langere nodig.",
         "lrt": "Midden op de weg rijdt de LRT. Op een weg met rails deelt hij de rijbaan met auto’s."
@@ -88,6 +90,7 @@
         "oil": "Het olieplatform pompt ruwe olie op uit de zeebodem. Een onderzeese pijpleiding brengt die naar de olieterminal aan de kust.",
         "ferry": "De veerboot vaart via een veerroute tussen twee steigers en vervoert mensen en auto’s. Het onderhoudsdok ernaast levert de schepen.",
         "ore": "Erts uit de metaalmijn wordt in het laadstation ernaast op treinen geladen en naar het losstation bij de haven gebracht.",
+        "suburb": "De blauwe woonwijk aan de rand van de stad hoort nog niet bij de stad. Later trek je een weg door tot hier en verwelkom je de bewoners in de stad.",
         "farewell": "Dit was de rondleiding. De voorzieningen blijven staan, dus kom gerust terug als je wilt zien hoe je iets bouwt. Wat de pictogrammen betekenen, kun je altijd nakijken op het tabblad “Waarschuwingen” van het weergavepaneel."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Bouw een waterinlaat",
-        "description": "Een waterinlaat haalt water uit een waterbron en moet dus aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen."
+        "description": "Een waterinlaat haalt water uit een waterbron en moet dus aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
+        "confirmed": "De plaatsing van de waterinlaat is bevestigd. Klik op ‘Volgende’."
       },
       "step25": {
         "title": "Bouw een waterpompstation",

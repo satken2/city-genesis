@@ -6,10 +6,10 @@ import { evaluate, execute, findPhase, resolve } from "./engine";
 import { acceptSnapshot, GUIDE_OBSERVE, GUIDE_QUERY, GUIDE_STATE } from "./bus";
 import { useMasterData } from "../contexts/MasterDataContext";
 import { useHudMode } from "../components/hud/hudMode";
-import { IPC_EVENT_INTERIOR_STATE, sendTutorialGuide, type InteriorStateEvent } from "../utils/ipc";
+import { IPC_EVENT_INTERIOR_STATE, sendChangeDisplay, sendTutorialGuide, type InteriorStateEvent } from "../utils/ipc";
 import type { Bindings, Environment, Facts, Phase, Snapshot } from "./model";
 
-type Observation = { runId: string; revision: number; label?: string; window?: string; visible?: boolean; entity?: number; pathVariant?: number; pathShape?: Facts["pathShape"]; savedPaths?: number[] };
+type Observation = { runId: string; revision: number; label?: string; window?: string; visible?: boolean; entity?: number; pathVariant?: number; pathShape?: Facts["pathShape"]; savedPaths?: number[]; expansionBounds?: number[] };
 const idleUi: Phase["ui"] = { policy: "highlight", allow: [], highlight: [] };
 
 export function useTutorialGuide(active: boolean, scenario: string, stepNumber: number, saveId: string | null, base: string) {
@@ -45,6 +45,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
     // 常駐モードはステップが切り替わっても有効なので、ステップ外の購読結果を参照する。
     const facts: Facts = { windows: {}, pages: {}, get hudMode() { return hudModeRef.current ?? undefined; } };
     const home = step?.phases.map(phase => phase.until).find(until => until.type === "homeVisit");
+    let expansionCenter: [number, number] | undefined;
     let inRoom = false;
     const passed = new Set<number>();
     const unlisten: (() => void)[] = [];
@@ -53,6 +54,11 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
     const assertCurrent = () => { if (disposed) throw new Error("Tutorial operation cancelled"); };
     const checkpoint = () => { assertCurrent(); localStorage.setItem(key, JSON.stringify(stored)); };
     const fail = (error: unknown) => { if (!disposed) { console.error("Tutorial guide:", error); setFailed(true); setReady(false); } };
+    const applyToUnity = async (state: Snapshot) => {
+      // カメラの移動前に表示を切り替える。再接続時も進行中の段階だけを適用する。
+      if (state.ui.hideLayer) await sendChangeDisplay(state.ui.hideLayer, "hidden");
+      if (!disposed && current === state) await sendTutorialGuide(state);
+    };
     const publish = async (index: number, preparing = false) => {
       if (disposed || !env) return;
       const phase = step?.phases[index];
@@ -74,6 +80,10 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
           assertCurrent();
         }
       }
+      // 提案の確認中と承認直後は同じ場所を映す。高さと画角はそれぞれの案内に従う。
+      if (expansionCenter && world.camera) {
+        world.camera.target = [expansionCenter[0], world.camera.target[1], expansionCenter[1]];
+      }
       if (world.camera?.accidentPath) {
         const road = env.bindings[world.camera.accidentPath.$ref];
         world.camera.accidentPath = road?.kind === "paths" ? road.id : undefined;
@@ -86,7 +96,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       setTextKey(preparing ? "tutorial.guide.preparing" : phase?.textKey);
       setDebug(JSON.stringify({ step: step?.id, phase: phase?.id, until: phase?.until, bindings: stored.bindings }, null, 2));
       await emit(GUIDE_STATE, current);
-      await sendTutorialGuide(current);
+      await applyToUnity(current);
       await emit(GUIDE_QUERY, { runId });
     };
     const reconcile = async () => {
@@ -154,6 +164,14 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
       }
       await subscribe<Observation>(GUIDE_OBSERVE, data => {
         if (!current?.active || data.runId !== runId || data.revision !== current.revision) return;
+        if (data.expansionBounds) {
+          const until = step?.phases[phaseIndex]?.until;
+          const bounds = data.expansionBounds;
+          if (until?.type === "window" && until.window === "city_expansion_proposal" && bounds.length === 4 && bounds.every(Number.isFinite)) {
+            expansionCenter = [(bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2];
+          }
+          return;
+        }
         if (data.label && data.window) {
           facts.windows[data.label] = { window: data.window, visible: data.visible === true, entity: data.entity };
           if (data.window === "path_build" && !data.visible) { delete facts.pathVariant; delete facts.pathShape; }
@@ -170,7 +188,7 @@ export function useTutorialGuide(active: boolean, scenario: string, stepNumber: 
         if (data.window === "path_build" && !data.visible) { delete facts.pathVariant; delete facts.pathShape; }
         queue = queue.then(reconcile).catch(fail);
       });
-      await subscribe("graphic-reconnected", () => { if (current) void sendTutorialGuide(current).catch(fail); });
+      await subscribe("graphic-reconnected", () => { if (current) void applyToUnity(current).catch(fail); });
       await subscribe<{ request?: boolean }>(GUIDE_QUERY, payload => { if (payload.request && current) void emit(GUIDE_STATE, current).catch(fail); });
       env = await createEnvironment(base, saveId, stored.bindings, stored.pendingCreates!, facts, master, checkpoint, assertCurrent);
       if (!stored.setupDone) {

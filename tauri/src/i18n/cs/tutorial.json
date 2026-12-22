@@ -25,8 +25,9 @@
         "homes": "Malý dům vlevo je rodinný dům, velká budova vpravo je bytový dům. Kde jsou parcely, tam si obyvatelé a firmy sami stavějí domy, obchody i kanceláře."
       },
       "step5": {
-        "title": "Budovy ve špatném stavu",
+        "title": "Chátrající budovy a silnice",
         "aged": "Je to stejný bytový dům jako ten předchozí, ale má špinavé stěny. Špinavé stěny znamenají, že budova stárne a chátrá.",
+        "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
         "closed": "Budova se staženými roletami a pozemkem zarostlým plevelem ukončila provoz.",
         "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona a zůstane na místě, dokud ji starosta neodklidí."
       },
@@ -35,7 +36,6 @@
         "fire": "Plameny a kouř znamenají, že v budově hoří. Hasičská stanice poblíž pomáhá omezit škody.",
         "sanitation": "Kde se u silnice hromadí pytle s odpadky a objeví se tato ikona, jsou špatné hygienické podmínky, které škodí zdraví obyvatel. Postavte další spalovny odpadu a čistírny odpadních vod.",
         "crime": "V budově s touto ikonou došlo k trestnému činu. Graffiti na stěnách a rozházené odpadky jsou známkou nebezpečného místa. Bezpečnost udržíte stavbou policejních stanic.",
-        "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
         "accident": "Rozbité auto na silnici znamená, že došlo k dopravní nehodě. Nehody jsou častější na přetížených silnicích a tam, kde je povolená rychlost příliš vysoká."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Shluk malých chatrčí je slum. Rozrůstá se, když čím dál víc lidí nemůže najít bydlení, a zmenšuje se, jakmile je bydlení dost.",
         "monorail": "Nad silnicí jezdí monorail. Jeho trať lze postavit přímo nad silnicí, takže překoná hlavní ulici i nákladní trať až k letišti.",
         "ropeway": "Na horu vede lanovka. Postavte dvě stanice a spojte je – přepraví lidi i do prudkého svahu.",
-        "stations": "Na této trati jsou dvě stanice. Jako stanice může sloužit i samotné nástupiště, jako vlevo, ale nádražní budova, jako vpravo, umožní spojit více nástupišť do jedné stanice.",
+        "stations": "Před nástupištěm stojí nádražní budova. Umožňuje spojit více nástupišť do jedné stanice.",
+        "platform": "Toto nástupiště před depem nemá nádražní budovu. I samotné nástupiště může sloužit jako stanice.",
         "power": "Elektrické vedení z mořské větrné farmy je napojené na koleje. Koleje vedou i elektřinu, takže jediné napojení stačí pro celou trať i depo."
       },
       "step11": {
         "title": "Nákladní vlaky a letiště",
         "freight": "Nákladní vlaky spojují mezinárodní nákladní nádraží s nádražím za městem a vozí zboží do zahraničí a zpět. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
+        "depot": "Západně od nákladního nádraží je depo. Nákladní železnice, metro, jednokolejka i autobusové linky potřebují depo, které jim dodává vozidla.",
         "overpass": "Na přejezdu v popředí kříží silnice koleje ve stejné výšce. Podívejte se podél kolejí na nadjezd v dálce.",
         "airport": "Letiště funguje, když postavíte terminál na parcele, která se dotýká dráhy. Zdejší dráha je krátká; běžně je potřeba mnohem delší.",
         "lrt": "Středem silnice jezdí LRT. Na silnici s kolejemi sdílí vozovku s auty."
@@ -88,6 +90,7 @@
         "oil": "Ropná plošina čerpá ropu z mořského dna. Podmořský ropovod ji dopraví do terminálu na pobřeží.",
         "ferry": "Trajekt jezdí po plavební dráze mezi dvěma moly a vozí lidi i auta. Servisní dok vedle něj zajišťuje lodě.",
         "ore": "Ruda z rudného dolu se ve vedlejší nakládací stanici nakládá na vlaky a odváží do vykládací stanice u přístavu.",
+        "suburb": "Modře vyznačené předměstí zatím není součástí města. Později sem prodloužíte silnici a přivítáte jeho obyvatele ve městě.",
         "farewell": "Tím prohlídka města končí. Zařízení, která jste viděli, tu zůstanou – vraťte se, kdykoli budete chtít vidět, jak se něco staví. Význam ikon si můžete kdykoli ověřit na kartě „Upozornění“ v panelu zobrazení."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Postavte vodní jímací objekt",
-        "description": "Vodní jímací objekt odebírá vodu z vodního zdroje, a proto musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí."
+        "description": "Vodní jímací objekt odebírá vodu z vodního zdroje, a proto musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí.",
+        "confirmed": "Umístění zařízení pro odběr vody je potvrzeno. Klikněte na „Další“."
       },
       "step25": {
         "title": "Postavte vodárenskou čerpací stanici",

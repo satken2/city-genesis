@@ -5,7 +5,7 @@ import { Window } from "happy-dom";
 import { useTutorialGuide } from "../../src/tutorial/useTutorialGuide";
 import { snapshot, GUIDE_OBSERVE } from "../../src/tutorial/bus";
 import { DEFINITIONS } from "../../src/tutorial/definitions";
-import { emit, fixture } from "./mock-runtime";
+import { displayChanges, emit, fixture } from "./mock-runtime";
 const browser = new Window();
 for (const name of ["window", "document", "navigator", "localStorage"]) Object.defineProperty(globalThis, name, { configurable: true, value: name === "window" ? browser : (browser as any)[name] });
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -52,11 +52,22 @@ assert.deepEqual(snapshot()?.world.camera, DEFINITIONS.controls.steps[3].phases[
 delete DEFINITIONS.controls.setup;
 localStorage.setItem("tutorial_runtime_v1:controls:incident", JSON.stringify({ bindings: { "support.road_accident": { kind: "paths", id: 17 } } }));
 await settle(() => root.render(<Harness scenario="controls" step={6} save="incident" />));
-for (const id of ["sanitation", "crime", "cracks", "accident"]) {
+for (const id of ["sanitation", "crime", "accident"]) {
   await settle(async () => { assert.equal(await guide!.advance(), true); });
   assert.equal(snapshot()?.phaseId, id);
 }
 assert.equal(snapshot()?.world.camera?.accidentPath, 17);
+fixture.records.set("tutorial:1", { id: 1, checks: { expansion: false } });
+await settle(() => root.render(<Harness scenario="controls" step={14} save="growth" />));
+assert.deepEqual(snapshot()?.world.camera?.target, [-98, 1, -304]);
+await observation({ expansionBounds: [-220, -120, 20, 0] });
+await observation({ label: "growth", window: "city_expansion_proposal", visible: true });
+assert.equal(snapshot()?.phaseId, "proposal");
+assert.deepEqual(snapshot()?.world.camera?.target, [-100, 1, -60]);
+fixture.records.set("tutorial:1", { id: 1, checks: { expansion: true } });
+await observation({ label: "growth", window: "city_expansion_proposal", visible: false });
+assert.equal(snapshot()?.phaseId, "explain");
+assert.deepEqual(snapshot()?.world.camera?.target, [-100, 1, -60]);
 // 建て終えてパネルが閉じても、達成条件を満たしていれば「次へ」で進める(案内は最終段階のまま)。
 fixture.records.set("tutorial:1", { id: 1, checks: { substation: true } });
 await settle(() => root.render(<Harness scenario="controls" step={19} save="E" />));
@@ -199,6 +210,22 @@ await observation({ label: "suburb", window: "suburb_detail", entity: 14, visibl
 assert.equal(snapshot()?.phaseId, "open");
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: true } });
 await settle(async () => { assert.equal(await guide!.check(), true); });
+fixture.records.set("tutorial:1", { id: 1, checks: { intake: false } });
+await settle(() => root.render(<Harness scenario="controls" step={24} save="water" />));
+await observation({ label: "construction", window: "building_construction", visible: true });
+assert.equal(snapshot()?.phaseId, "select");
+await observation({ label: "construction", window: "building_construction", visible: false });
+assert.deepEqual(displayChanges, [], "cancelling must leave resources visible");
+await observation({ label: "construction", window: "building_construction", visible: true });
+fixture.records.set("tutorial:1", { id: 1, checks: { intake: true } });
+await observation({ label: "construction", window: "building_construction", visible: false });
+assert.equal(snapshot()?.phaseId, "confirmed");
+assert.deepEqual(displayChanges, [["resource", "hidden"]]);
+await settle(async () => { assert.equal(await guide!.check(), true); });
+await settle(() => root.render(<Harness scenario="controls" step={32} save="logo" />));
+assert.deepEqual(displayChanges.at(-1), ["alert", "hidden"]);
+await settle(() => emit("graphic-reconnected", {}));
+assert.deepEqual(displayChanges.slice(1), [["alert", "hidden"], ["alert", "hidden"]]);
 await settle(() => root.unmount());
 assert.equal(snapshot()?.active, false);
 await browser.happyDOM.close();

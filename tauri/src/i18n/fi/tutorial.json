@@ -25,8 +25,9 @@
         "homes": "Vasemmalla oleva pieni talo on omakotitalo ja oikealla oleva suuri rakennus kerrostalo. Asukkaat ja yritykset rakentavat asuntoja, liikkeitä ja toimistoja itse, kunhan tontteja on."
       },
       "step5": {
-        "title": "Huonokuntoiset rakennukset",
+        "title": "Kuluneet rakennukset ja tiet",
         "aged": "Tämä on samanlainen kerrostalo kuin äskeinen, mutta sen seinät ovat likaiset. Likaiset seinät kertovat, että rakennus on ikääntynyt ja kulunut.",
+        "cracks": "Näetkö halkeamat tien pinnassa? Ne kertovat tien kulumisesta.",
         "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
         "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
       },
@@ -35,7 +36,6 @@
         "fire": "Liekit ja savu kertovat, että rakennuksessa on tulipalo. Lähellä oleva paloasema rajoittaa vahinkoja.",
         "sanitation": "Kun tien varteen kasaantuu jätesäkkejä ja paikalla näkyy tämä kuvake, hygienia on huono ja asukkaiden terveys kärsii. Rakenna lisää jätteenkäsittelylaitoksia ja jätevedenpuhdistamoita.",
         "crime": "Rakennuksessa, jossa näkyy tämä kuvake, on tapahtunut rikos. Seinien töhryt ja hajallaan olevat roskat kertovat turvattomasta paikasta. Pidä turvallisuutta yllä rakentamalla poliisiasemia.",
-        "cracks": "Näetkö halkeamat tien pinnassa? Ne kertovat tien kulumisesta.",
         "accident": "Jos tiellä on romuttunut auto, siinä on sattunut liikenneonnettomuus. Onnettomuuksia sattuu herkemmin ruuhkaisilla teillä ja teillä, joiden nopeusrajoitus on liian korkea."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Tiiviisti rakennetut pienet hökkelit muodostavat slummin. Se laajenee, kun yhä useampi ei löydä asuntoa, ja pienenee, kun asuntoja on riittävästi.",
         "monorail": "Tien yläpuolella kulkee monorail. Radan voi rakentaa suoraan tien päälle, joten se pääsee pääkadun ja tavararadan yli lentoasemalle asti.",
         "ropeway": "Köysirata nousee vuorelle. Sijoita kaksi asemaa ja yhdistä ne, niin se kuljettaa ihmisiä jyrkissäkin rinteissä.",
-        "stations": "Raiteen varrella on kaksi asemaa. Pelkkä laituri riittää asemaksi, kuten vasemmalla, mutta asemarakennuksella, kuten oikealla, voit yhdistää useita laitureita yhdeksi asemaksi.",
+        "stations": "Laiturin edessä on asemarakennus. Sen avulla voit yhdistää useita laitureita yhdeksi asemaksi.",
+        "platform": "Tällä varikon edustalla olevalla laiturilla ei ole asemarakennusta. Pelkkä laituri voi toimia asemana.",
         "power": "Merituulivoimalan voimalinja on kytketty junarataan. Radat kuljettavat myös sähköä, joten yksi kytkentäkohta riittää koko linjalle ja varikolle."
       },
       "step11": {
         "title": "Tavarajunat ja lentoasema",
         "freight": "Tavarajunat kulkevat kansainvälisen rahtiaseman ja kaupungin ulkopuolisen rahtiaseman välillä ja käyvät kauppaa ulkomaiden kanssa. Lisää aseman viereen rahtilaituri ja yhdistä se raiteilla.",
+        "depot": "Tässä on tavara-aseman länsipuolella oleva varikko. Tavarajunat, metro, yksiraiteinen juna ja bussit tarvitsevat kaikki varikon, josta linjoille saadaan kalustoa.",
         "overpass": "Tässä tie ja rata risteävät samassa tasossa. Katso radan suuntaan, niin näet kauempana radan ylittävän sillan.",
         "airport": "Lentoasema toimii, kun rakennat terminaalin kiitotiehen rajoittuvalle tontille. Tämän kaupungin kiitotie on lyhyt; tavallisesti tarvitaan paljon pidempi.",
         "lrt": "Keskellä tietä kulkee LRT. Raiteellisella tiellä se jakaa ajoradan autojen kanssa."
@@ -88,6 +90,7 @@
         "oil": "Öljylautta pumppaa raakaöljyä merenpohjasta. Merenalainen putki tuo sen rannikon öljyterminaaliin.",
         "ferry": "Lautta kulkee kahden laiturin väliä väylää pitkin ja kuljettaa ihmisiä ja autoja. Viereinen huoltotelakka toimittaa alukset.",
         "ore": "Metallikaivoksen malmi lastataan juniin viereisellä lastausasemalla ja viedään sataman purkuasemalle.",
+        "suburb": "Sinisellä merkitty esikaupunkialue ei vielä kuulu kaupunkiin. Myöhemmin jatkat tietä tänne ja liität alueen asukkaineen kaupunkiin.",
         "farewell": "Kierros päättyy tähän. Näkemäsi laitokset jäävät paikoilleen, joten palaa katsomaan aina, kun mietit, miten jokin rakennetaan. Voit milloin tahansa tarkistaa kuvakkeiden merkityksen näkymäpaneelin ”Hälytykset”-välilehdeltä."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Rakenna vedenottamo",
-        "description": "Vedenottamo ottaa vettä vesilähteestä, joten se on rakennettava rannalle vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Vedenottamo” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan."
+        "description": "Vedenottamo ottaa vettä vesilähteestä, joten se on rakennettava rannalle vesilähteen kohdalle. Toimiakseen se tarvitsee myös sähköä ja työntekijöitä, ja siksi sähkö vedettiin ensin. Rakenna ”Vedenottamo” vesilähteen päällä olevalle punaisella merkillä merkitylle tontille. Opetusohjelmassa rakennusaika ohitetaan.",
+        "confirmed": "Vedenottamon sijainti on vahvistettu. Valitse ”Seuraava”."
       },
       "step25": {
         "title": "Rakenna vesipumppaamo",

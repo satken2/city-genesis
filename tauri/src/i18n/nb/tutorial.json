@@ -25,8 +25,9 @@
         "homes": "Det lille huset til venstre er en enebolig, og den store bygningen til høyre er et leilighetsbygg. Boliger, butikker og kontorer bygger beboere og bedrifter selv, så lenge det finnes parseller."
       },
       "step5": {
-        "title": "Slitte bygninger",
+        "title": "Slitte bygninger og veier",
         "aged": "Dette er samme type bygning som leilighetsbygget du nettopp så, men veggene er skitne. Skitne vegger betyr at en bygning er blitt gammel og slitt.",
+        "cracks": "Ser du sprekkene i veibanen? De viser at veien er slitt.",
         "closed": "En bygning med nedrullede sjalusier og ugress på tomten har lagt ned driften.",
         "collapsed": "En haug med murbrokker er en bygning som har rast sammen på grunn av forfall eller brann. Den er merket med dette ikonet og blir liggende til du som ordfører får den ryddet bort."
       },
@@ -35,7 +36,6 @@
         "fire": "Flammer og røyk betyr at det brenner i bygningen. En brannstasjon i nærheten begrenser skadene.",
         "sanitation": "Der søppelsekker hoper seg opp langs veien og dette ikonet vises, er de sanitære forholdene dårlige, og det går ut over beboernes helse. Bygg flere avfallsforbrenningsanlegg og renseanlegg.",
         "crime": "I en bygning med dette ikonet er det begått en forbrytelse. Tagging på veggene og søppel som ligger strødd, er tegn på et utrygt sted. Bygg politistasjoner for å ta vare på tryggheten.",
-        "cracks": "Ser du sprekkene i veibanen? De viser at veien er slitt.",
         "accident": "Står det en ødelagt bil på veien, har det skjedd en trafikkulykke. Ulykker skjer oftere på veier med mye trafikk og på veier der fartsgrensen er for høy."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Små skur som står tett i tett, er en slum. Den vokser når flere ikke finner et sted å bo, og krymper når det blir nok boliger.",
         "monorail": "Toget over veien er en monorail. Sporet kan bygges rett over en vei, så det kan krysse hovedgaten og godssporet helt til flyplassen.",
         "ropeway": "En taubane går opp på fjellet. Sett ut to stasjoner og koble dem sammen, så frakter den folk selv opp bratte skråninger.",
-        "stations": "Langs sporet ligger det to stasjoner. En plattform alene fungerer som stasjon, som til venstre, men med en stasjonsbygning, som til høyre, kan du samle flere plattformer i én stasjon.",
+        "stations": "Foran plattformen ligger stasjonsbygningen. Med den kan du samle flere plattformer i én stasjon.",
+        "platform": "Denne plattformen rett før depotet har ingen stasjonsbygning. En plattform kan fungere som stasjon alene.",
         "power": "Kraftledningen fra havvindparken er koblet til jernbanesporet. Spor leder også strøm, så én tilkobling holder til hele linjen og depotet."
       },
       "step11": {
         "title": "Godstog og flyplass",
         "freight": "Godstog går mellom den internasjonale godsterminalen og en godsstasjon utenfor byen og bytter varer med utlandet. Legg en godsplattform ved siden av terminalen, og koble den til med spor.",
+        "depot": "Her er depotet vest for godsstasjonen. Godstog, metro, énskinnebane og buss trenger alle et depot som leverer kjøretøy til rutene.",
         "overpass": "Her krysser veien sporene på samme nivå. Se langs sporene, så ser du veibrua i det fjerne.",
         "airport": "En flyplass virker når du bygger en terminal på en parsell som ligger inntil en rullebane. Banen i denne byen er kort; vanligvis trenger du en mye lengre.",
         "lrt": "Midt i veien går LRT. På en vei med spor deler den kjørebanen med bilene."
@@ -88,6 +90,7 @@
         "oil": "Oljeplattformen pumper råolje opp fra havbunnen. En undersjøisk rørledning fører den til oljeterminalen ved kysten.",
         "ferry": "Fergen går mellom to kaier langs en ferjeled og frakter folk og biler. Vedlikeholdsdokken ved siden av skaffer skipene.",
         "ore": "Malmen fra metallgruven lastes på tog ved lastestasjonen ved siden av og kjøres til lossestasjonen ved havnen.",
+        "suburb": "Det blå området er en forstad som ennå ikke er en del av byen. Senere skal du forlenge en vei hit og ønske innbyggerne velkommen til byen.",
         "farewell": "Her slutter omvisningen. Anleggene du har sett, blir stående, så kom gjerne tilbake når du lurer på hvordan noe bygges. Du kan når som helst sjekke hva ikonene betyr, under fanen «Varsler» i visningspanelet."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Bygg et vanninntak",
-        "description": "Et vanninntak henter vann fra en vannkilde, så det må bygges ved vannkanten der det finnes en vannkilde. Det trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg et «Vanninntak» på parsellen med den røde markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over."
+        "description": "Et vanninntak henter vann fra en vannkilde, så det må bygges ved vannkanten der det finnes en vannkilde. Det trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg et «Vanninntak» på parsellen med den røde markøren over vannkilden. Siden dette er opplæringen, hoppes byggetiden over.",
+        "confirmed": "Plasseringen av vanninntaket er bekreftet. Trykk på «Neste»."
       },
       "step25": {
         "title": "Bygg en vannpumpestasjon",

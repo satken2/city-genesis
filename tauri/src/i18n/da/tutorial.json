@@ -25,8 +25,9 @@
         "homes": "Det lille hus til venstre er et enfamiliehus, og den store bygning til højre er en etageboligblok. Boliger, butikker og kontorer opfører indbyggere og virksomheder selv, så længe der er parceller."
       },
       "step5": {
-        "title": "Slidte bygninger",
+        "title": "Slidte bygninger og veje",
         "aged": "Det er den samme slags bygning som etageboligblokken før, men væggene er snavsede. Snavsede vægge betyder, at en bygning er blevet gammel og slidt.",
+        "cracks": "Kan du se revnerne i vejbanen? De viser, at vejen er ved at blive slidt.",
         "closed": "En bygning med nedrullede skodder og ukrudt på grunden har indstillet driften.",
         "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon og bliver liggende, indtil du som borgmester får den ryddet væk."
       },
@@ -35,7 +36,6 @@
         "fire": "Flammer og røg betyder, at der er brand i bygningen. En brandstation i nærheden begrænser skaderne.",
         "sanitation": "Hvor affaldssække hober sig op langs vejen, og dette ikon vises, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Byg flere affaldsanlæg og rensningsanlæg.",
         "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
-        "cracks": "Kan du se revnerne i vejbanen? De viser, at vejen er ved at blive slidt.",
         "accident": "Holder der en ødelagt bil på vejen, er der sket en trafikulykke. Ulykker sker oftere på stærkt trafikerede veje og på veje, hvor fartgrænsen er for høj."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Små skure, der ligger tæt sammen, er et slumkvarter. Det breder sig, når flere ikke kan finde en bolig, og skrumper, når der er boliger nok.",
         "monorail": "Toget over vejen er en monorail. Banen kan bygges lige over en vej, så den kan krydse hovedgaden og godssporet helt ud til lufthavnen.",
         "ropeway": "En svævebane går op ad bjerget. Placer to stationer, og forbind dem, så transporterer den folk selv op ad stejle skråninger.",
-        "stations": "Langs sporet ligger der to stationer. En perron alene kan fungere som station, som til venstre, men med en stationsbygning, som til højre, kan du samle flere perroner i én station.",
+        "stations": "Foran perronen ligger stationsbygningen. Med den kan du samle flere perroner i én station.",
+        "platform": "Denne perron lige før depotet har ingen stationsbygning. En perron kan fungere som station i sig selv.",
         "power": "Elledningen fra havvindmølleparken er forbundet med jernbanesporet. Spor leder også strøm, så én tilslutning er nok til hele linjen og depotet."
       },
       "step11": {
         "title": "Godstog og lufthavn",
         "freight": "Godstog kører mellem den internationale godsterminal og en godsstation uden for byen og udveksler varer med udlandet. Læg en godsperron ved siden af terminalen, og forbind den med spor.",
+        "depot": "Her er depotet vest for godsstationen. Godstog, metro, monorail og busser har alle brug for et depot, der leverer køretøjer til ruterne.",
         "overpass": "Her krydser vejen sporene i samme niveau. Følg sporene med øjnene, og se vejbroen i det fjerne.",
         "airport": "En lufthavn virker, når du bygger en terminal på en parcel, der støder op til en landingsbane. Banen i denne by er kort; normalt skal der en meget længere til.",
         "lrt": "Midt på vejen kører LRT. På en vej med spor deler den kørebanen med bilerne."
@@ -88,6 +90,7 @@
         "oil": "Olieplatformen pumper råolie op fra havbunden. En rørledning på havbunden fører den til olieterminalen ved kysten.",
         "ferry": "Færgen sejler mellem to færgelejer ad en færgerute og tager folk og biler med. Serviceværftet ved siden af leverer skibene.",
         "ore": "Malmen fra metalminen læsses på tog på læssestationen ved siden af og køres til lossestationen ved havnen.",
+        "suburb": "Det blå område er en forstad, der endnu ikke er en del af byen. Senere fører du en vej hertil og byder beboerne velkommen i byen.",
         "farewell": "Her slutter rundturen. Anlæggene bliver stående, så kom gerne tilbage, når du vil se, hvordan noget bygges. Du kan altid se, hvad ikonerne betyder, under fanen »Advarsler« i visningspanelet."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Byg et vandindtag",
-        "description": "Et vandindtag henter vand fra en vandkilde og skal derfor bygges ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over."
+        "description": "Et vandindtag henter vand fra en vandkilde og skal derfor bygges ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over.",
+        "confirmed": "Placeringen af vandindtaget er bekræftet. Tryk på “Næste”."
       },
       "step25": {
         "title": "Byg et vandværk",

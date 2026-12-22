@@ -25,8 +25,9 @@
         "homes": "La casa pequeña de la izquierda es una casa unifamiliar y la construcción grande de la derecha es un edificio de apartamentos. Donde hay parcelas, los residentes y las empresas levantan por su cuenta viviendas, tiendas y oficinas."
       },
       "step5": {
-        "title": "Edificios deteriorados",
+        "title": "Edificios y carreteras deteriorados",
         "aged": "Es el mismo edificio de apartamentos de antes, pero tiene las paredes sucias. Las paredes sucias indican que un edificio está envejeciendo y deteriorándose.",
+        "cracks": "¿Ves las grietas en el asfalto? Indican que la carretera se está deteriorando.",
         "closed": "Un edificio con la persiana bajada y maleza en el solar ha cesado su actividad.",
         "collapsed": "Un montón de escombros es un edificio que se ha derrumbado por deterioro o por un incendio. Se identifica con este icono y permanece ahí hasta que tú, el alcalde, ordenes retirarlo."
       },
@@ -35,7 +36,6 @@
         "fire": "Las llamas y el humo indican que hay un incendio en un edificio. Un parque de bomberos cercano limita los daños.",
         "sanitation": "Donde se amontonan bolsas de basura junto a la vía y aparece este icono, el saneamiento es deficiente y la salud de los residentes se resiente. Construye más plantas de tratamiento de residuos y de aguas residuales.",
         "crime": "En el edificio con este icono se ha cometido un delito. Las pintadas en las paredes y la basura esparcida son señales de un lugar poco seguro. Construye comisarías de policía para mantener la seguridad ciudadana.",
-        "cracks": "¿Ves las grietas en el asfalto? Indican que la carretera se está deteriorando.",
         "accident": "Un coche destrozado en la vía indica que ha habido un accidente de tráfico. Los accidentes son más frecuentes en las vías con mucho tráfico y en las que tienen un límite de velocidad demasiado alto."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Estas chabolas apiñadas son un barrio marginal. Crece cuando aumentan las personas que no encuentran vivienda y se reduce cuando ya hay viviendas suficientes.",
         "monorail": "El tren que circula sobre la calle es un monorraíl. Su vía se construye justo encima de la calle, así que puede cruzar la avenida y la línea de mercancías hasta llegar al aeropuerto.",
         "ropeway": "Un teleférico sube a la montaña. Coloca dos estaciones y conéctalas: transporta personas incluso por pendientes pronunciadas.",
-        "stations": "Hay dos estaciones en esta vía férrea. Un andén solo ya sirve de estación, como el de la izquierda, pero si añades un edificio de estación, como el de la derecha, puedes reunir varios andenes en una sola estación.",
+        "stations": "Delante del andén está el edificio de la estación. Con él puedes agrupar varios andenes en una sola estación.",
+        "platform": "Este andén justo antes de las cocheras no tiene edificio. Un andén por sí solo puede servir de estación.",
         "power": "La línea eléctrica que llega del parque eólico marino está conectada a la vía del tren. Las vías también llevan electricidad: basta conectar una línea en un solo punto para abastecer toda la ruta y sus cocheras."
       },
       "step11": {
         "title": "Trenes de mercancías y aeropuerto",
         "freight": "Los trenes de mercancías unen la estación internacional de mercancías con otra fuera de la ciudad para comerciar con el extranjero. Añade un andén de mercancías junto a la estación y conéctalo con vías.",
+        "depot": "Este es el depósito al oeste de la estación de mercancías. Las líneas de trenes de mercancías, metro, monorraíl y autobús necesitan un depósito que les proporcione vehículos.",
         "overpass": "En el cruce cercano, la calle y las vías están al mismo nivel. Sigue las vías con la mirada hasta el paso elevado del fondo.",
         "airport": "Un aeropuerto funciona cuando construyes una terminal en una parcela que toca la pista. La pista de esta ciudad es corta; normalmente hace falta una mucho más larga.",
         "lrt": "Lo que circula por el centro de la calle es un tren ligero. Con una calle con vías, comparte la calzada con los coches."
@@ -88,6 +90,7 @@
         "oil": "La plataforma petrolífera extrae crudo del fondo del mar. Un oleoducto submarino lo lleva hasta la terminal de la costa.",
         "ferry": "El ferri une dos muelles por una ruta y transporta personas y coches. El dique de mantenimiento de al lado proporciona los barcos.",
         "ore": "El mineral de la mina de metales se carga en trenes en la terminal de carga contigua y se lleva hasta la terminal de descarga junto al puerto.",
+        "suburb": "La zona azul es un barrio de las afueras que aún no forma parte de la ciudad. Más adelante prolongarás una carretera hasta aquí y darás la bienvenida a sus habitantes.",
         "farewell": "La visita al pueblo termina aquí. Las instalaciones que has visto se quedan aquí: vuelve cuando quieras ver cómo se construye algo. Puedes consultar el significado de los iconos en cualquier momento en la pestaña «Alertas» del panel de visualización."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Construyamos una instalación de captación de agua",
-        "description": "La instalación de captación de agua toma el agua de una fuente, así que debe construirse en la orilla, donde haya una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Instalación de captación de agua» en la parcela del marcador rojo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
+        "description": "La instalación de captación de agua toma el agua de una fuente, así que debe construirse en la orilla, donde haya una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Instalación de captación de agua» en la parcela del marcador rojo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra.",
+        "confirmed": "Se ha confirmado la ubicación de la toma de agua. Pulsa «Siguiente»."
       },
       "step25": {
         "title": "Construyamos una estación de bombeo",

@@ -25,8 +25,9 @@
         "homes": "A casa pequena à esquerda é uma moradia e o edifício grande à direita é um prédio de habitação. Onde há lotes, os moradores e as empresas constroem por iniciativa própria casas, lojas e escritórios."
       },
       "step5": {
-        "title": "Edifícios degradados",
+        "title": "Edifícios e estradas degradados",
         "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
+        "cracks": "Vês as fissuras no pavimento? Indicam que a estrada se está a degradar.",
         "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
         "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
       },
@@ -35,7 +36,6 @@
         "fire": "Chamas e fumo indicam que há um incêndio num edifício. Um quartel de bombeiros nas proximidades limita os estragos.",
         "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada e aparece este ícone, as condições sanitárias são más e a saúde dos moradores ressente-se. Construa mais incineradoras e ETAR.",
         "crime": "Ocorreu um crime no edifício com este ícone. Os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Construa esquadras de polícia para manter a segurança pública.",
-        "cracks": "Vês as fissuras no pavimento? Indicam que a estrada se está a degradar.",
         "accident": "Um carro destruído na estrada indica que houve um acidente de viação. Os acidentes são mais frequentes nas estradas com muito trânsito e nas que têm um limite de velocidade demasiado alto."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
         "monorail": "O comboio que passa por cima da estrada é um monocarril. A via pode ser construída mesmo por cima da estrada, por isso atravessa a avenida e a linha de mercadorias até ao aeroporto.",
         "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e ligue-as: transporta pessoas mesmo em encostas íngremes.",
-        "stations": "Há duas estações nesta via férrea. Uma plataforma, só por si, já serve de estação, como a da esquerda, mas com um edifício da estação, como o da direita, pode reunir várias plataformas numa única estação.",
+        "stations": "Em frente à plataforma fica o edifício da estação. Com ele podes reunir várias plataformas numa só estação.",
+        "platform": "Esta plataforma mesmo antes do depósito não tem edifício. Uma plataforma por si só pode servir de estação.",
         "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito."
       },
       "step11": {
         "title": "Comboios de mercadorias e aeroporto",
         "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
+        "depot": "Este é o depósito a oeste da estação de mercadorias. As linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito que forneça os veículos.",
         "overpass": "Em primeiro plano, a estrada atravessa os carris ao mesmo nível. Siga os carris com o olhar até ao viaduto ao fundo.",
         "airport": "Um aeroporto funciona quando constrói um terminal num lote encostado à pista. A pista desta cidade é curta; normalmente é precisa uma muito mais longa.",
         "lrt": "No meio da estrada circula o LRT. Com uma estrada com carris, partilha a via com os automóveis."
@@ -88,6 +90,7 @@
         "oil": "A plataforma petrolífera extrai crude do fundo do mar. Um oleoduto submarino leva-o até ao terminal na costa.",
         "ferry": "O ferry liga dois cais por uma rota e transporta pessoas e automóveis. A doca de manutenção ao lado fornece os navios.",
         "ore": "O minério da mina de metais é carregado em comboios na estação de carga ao lado e levado até à estação de descarga junto ao porto.",
+        "suburb": "A zona a azul é um bairro dos arredores que ainda não faz parte da cidade. Mais tarde, vais prolongar uma estrada até aqui e acolher os seus habitantes na cidade.",
         "farewell": "A visita à vila termina aqui. As instalações que viu ficam aqui: volte sempre que quiser ver como algo é construído. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Construa uma captação de água",
-        "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada."
+        "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada.",
+        "confirmed": "A localização da instalação de captação de água foi confirmada. Prime «Seguinte»."
       },
       "step25": {
         "title": "Construa uma estação elevatória",

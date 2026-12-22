@@ -41,7 +41,7 @@ export type WorldGuide = {
 export type Phase = {
   id: string;
   textKey: string;
-  ui: { policy: Policy; allow: string[]; highlight: string[] };
+  ui: { policy: Policy; allow: string[]; highlight: string[]; hideLayer?: "resource" | "alert" };
   world: WorldGuide;
   until: Condition;
 };

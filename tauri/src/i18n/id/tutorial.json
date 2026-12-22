@@ -25,8 +25,9 @@
         "homes": "Rumah kecil di kiri adalah rumah tapak, dan gedung besar di kanan adalah kompleks apartemen. Selama ada kavling, penduduk dan perusahaan akan mendirikan sendiri hunian, toko, kantor, dan bangunan lainnya."
       },
       "step5": {
-        "title": "Bangunan yang rusak",
+        "title": "Bangunan dan jalan yang menua",
         "aged": "Ini bangunan yang sama dengan kompleks apartemen tadi, tetapi dindingnya kotor. Dinding yang kotor menandakan bangunan itu semakin tua dan lapuk.",
+        "cracks": "Lihat retakan di permukaan jalan ini? Retakan menandakan bahwa jalan mulai aus.",
         "closed": "Bangunan yang pintu gulungnya tertutup dan lahannya ditumbuhi rumput liar sudah berhenti beroperasi.",
         "collapsed": "Tumpukan puing adalah bangunan yang runtuh karena usia atau kebakaran. Tandanya adalah ikon ini, dan puing itu tetap di sana sampai Anda sebagai wali kota membersihkannya."
       },
@@ -35,7 +36,6 @@
         "fire": "Bangunan yang mengeluarkan api dan asap sedang mengalami kebakaran. Jika ada pos pemadam kebakaran di dekatnya, kerusakan dapat ditekan.",
         "sanitation": "Di tempat kantong sampah menumpuk di tepi jalan dan ikon ini muncul, sanitasinya buruk dan kesehatan penduduk terganggu. Tambahkan instalasi pembakaran sampah dan instalasi pengolahan air limbah.",
         "crime": "Di bangunan dengan ikon ini telah terjadi kejahatan. Coretan di dinding dan sampah yang berserakan menandakan tempat yang tidak aman. Bangun kantor kepolisian untuk menjaga keamanan.",
-        "cracks": "Lihat retakan di permukaan jalan ini? Retakan menandakan bahwa jalan mulai aus.",
         "accident": "Mobil ringsek di jalan berarti telah terjadi kecelakaan lalu lintas. Kecelakaan lebih mudah terjadi di jalan yang padat kendaraan dan di jalan yang batas kecepatannya terlalu tinggi."
       },
       "step7": {
@@ -65,12 +65,14 @@
         "slum": "Gubuk-gubuk kecil yang berdesakan ini adalah permukiman kumuh. Permukiman ini meluas jika makin banyak orang tidak menemukan tempat tinggal, dan menyusut jika perumahan sudah mencukupi.",
         "monorail": "Yang melaju di atas jalan adalah monorel. Jalurnya bisa dibangun tepat di atas jalan, jadi monorel bisa melintasi jalan utama dan jalur barang sampai ke bandara.",
         "ropeway": "Kereta gantung naik ke gunung. Letakkan dua stasiun dan hubungkan, maka orang bisa diangkut bahkan di lereng curam.",
-        "stations": "Di jalur rel ini ada dua stasiun. Peron saja sudah bisa dipakai sebagai stasiun, seperti di kiri, tetapi jika Anda menempatkan bangunan stasiun, seperti di kanan, beberapa peron dapat disatukan menjadi satu stasiun.",
+        "stations": "Di depan peron ada gedung stasiun. Gedung ini memungkinkanmu menggabungkan beberapa peron menjadi satu stasiun.",
+        "platform": "Peron tepat sebelum depo ini tidak memiliki gedung stasiun. Peron saja sudah bisa berfungsi sebagai stasiun.",
         "power": "Saluran listrik dari ladang angin lepas pantai tersambung ke rel kereta. Rel juga mengalirkan listrik, jadi satu titik sambungan cukup untuk seluruh jalur dan deponya."
       },
       "step11": {
         "title": "Kereta Barang dan Bandara",
         "freight": "Kereta barang menghubungkan depo barang internasional dengan stasiun barang di luar kota dan bertukar barang dengan luar negeri. Tambahkan peron barang di samping depo dan hubungkan dengan rel.",
+        "depot": "Ini depo di sebelah barat stasiun barang. Jalur kereta barang, metro, monorel, dan bus semuanya membutuhkan depo untuk menyediakan kendaraan.",
         "overpass": "Di sini jalan dan rel berpotongan sebidang. Pandanglah sepanjang rel untuk melihat jalan layang di kejauhan.",
         "airport": "Bandara berfungsi jika Anda membangun terminal di kavling yang menempel pada landasan. Landasan di kota ini pendek; biasanya dibutuhkan yang jauh lebih panjang.",
         "lrt": "Yang melaju di tengah jalan adalah LRT. Di jalan dengan rel, LRT berbagi jalan dengan mobil."
@@ -88,6 +90,7 @@
         "oil": "Anjungan minyak memompa minyak mentah dari dasar laut. Pipa bawah laut membawanya ke terminal di pantai.",
         "ferry": "Feri melayani dua dermaga lewat lintasan feri dan mengangkut orang serta mobil. Dok pemeliharaan di sebelahnya menyediakan kapal.",
         "ore": "Bijih dari tambang logam dimuat ke kereta di stasiun muat di sebelahnya, lalu dibawa ke stasiun bongkar dekat pelabuhan.",
+        "suburb": "Area biru ini adalah permukiman pinggiran yang belum menjadi bagian kota. Nanti kamu akan memperpanjang jalan ke sini dan menyambut penduduknya sebagai warga kota.",
         "farewell": "Tur kota selesai sampai di sini. Fasilitas yang Anda lihat tetap ada, jadi datanglah lagi kapan pun ingin tahu cara membangun sesuatu. Arti ikon dapat Anda periksa kapan saja di tab “Peringatan” pada panel tampilan."
       },
       "step14": {
@@ -139,7 +142,8 @@
       },
       "step24": {
         "title": "Bangun fasilitas pengambilan air",
-        "description": "Fasilitas pengambilan air mengambil air dari sumber air, sehingga harus dibangun di lahan tepi air yang memiliki sumber air. Untuk beroperasi, fasilitas ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Fasilitas pengambilan air” di kavling dengan penanda merah di atas sumber air. Karena ini tutorial, durasi pembangunan dilewati."
+        "description": "Fasilitas pengambilan air mengambil air dari sumber air, sehingga harus dibangun di lahan tepi air yang memiliki sumber air. Untuk beroperasi, fasilitas ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Fasilitas pengambilan air” di kavling dengan penanda merah di atas sumber air. Karena ini tutorial, durasi pembangunan dilewati.",
+        "confirmed": "Penempatan fasilitas pengambilan air sudah dikonfirmasi. Tekan “Berikutnya”."
       },
       "step25": {
         "title": "Bangun stasiun pompa air",
