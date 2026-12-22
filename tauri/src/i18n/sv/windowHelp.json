@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Markarbeten",
+      "body": "Markarbeten är offentliga arbeten som formar terrängen. I inlandet schaktas eller fylls mark för att jämna ut höjden, och längs kusten fylls havet ut för att skapa mer land. Jämnar du ut sluttningar blir det lättare att bygga byggnader och vägar, och längs havssidan av utfylld mark bildas en kaj.\nTerrängen ändras först när arbetet är klart. Markarbeten kostar både pengar och tid."
+    },
+    "path_build": {
+      "title": "Vägar, järnväg och infrastruktur",
+      "body": "Utöver vägar och spår drar du här även elledningar för elektricitet och vattenledningar för vatten. Det du lägger ut får först statusen ”Bygge planerat” – tills bygget är klart kan varken människor eller fordon passera, och varken el eller vatten flödar. Under byggtiden betalar du byggkostnader varje omgång.\nNär en väg är färdig skapas tomter längs vägen. Storleken på varje tomt väljer du separat för vägens vänstra och högra sida under ”Tomter längs vägen när den är klar”. Välj mindre tomter för bostadsområden och större för fabriker eller jordbruksmark, beroende på vilka byggnader du vill locka dit."
+    },
+    "parcel_creation": {
+      "title": "Tomter",
+      "body": "I det här spelet kan byggnader bara byggas på tomter. Du kan skapa egna tomter på valfri plats och i valfri form, och de kan också skapas automatiskt tillsammans med vägar."
+    },
+    "zone_edit": {
+      "title": "Stadsdelar",
+      "body": "Stadsdelar delar in staden i olika områden. För varje stadsdel kan du bestämma byggregler – som vilka byggnader som får byggas – och se befolkning och prisnivå samlat. Håller du isär bostadsområden och stadsdelar med många fabriker förhindrar du att fabriker byggs precis intill bostäder.\nStadsdelar bestäms väg för väg, och varje tomt hamnar i samma stadsdel som vägen den vetter mot. Vänster och höger sida av en väg kan också tillhöra olika stadsdelar. Byggregler ställer du in under Stadsdelsdetaljer, som öppnas när du klickar på en stadsdels etikett."
+    },
+    "building_construction": {
+      "title": "Bygg",
+      "body": "Privata byggnader som bostäder, butiker, kontor och fabriker bygger invånare och företag själva när det finns efterfrågan. Som borgmästare bygger du stadens egna anläggningar, som kraftverk, vattenpumpstationer, skolor, sjukhus och offentliga bostäder.\nByggnader uppförs på tomter och kan inte användas förrän bygget är klart. Att bygga kostar både pengar och tid, och större byggnader tar längre tid."
+    },
+    "transit_management": {
+      "title": "Kollektivtrafik",
+      "body": "Med kollektivtrafik som stadsbussar och tunnelbana kan även invånare utan bil ta sig till arbetsplatser och butiker längre bort. Linjer hyr fordon från depåer för att trafikera sträckan och tar in biljettpris från resenärerna.\nEtt kortare avgångsintervall gör trafiken bekvämare, men kräver också fler fordon. Saknas fordon blir det färre avgångar, och räcker inte transportkapaciteten till för antalet resenärer blir det trångt ombord."
+    },
+    "prop_placement": {
+      "title": "Placera dekorobjekt",
+      "body": "Placera ut prydnader som skog, buskar och stenar. Det kostar ingenting.\nTräd som du sprider ut genom att rita ett område räknas som natur för boendemiljön så länge området förblir obebyggt. Dekorobjekt som placeras ett i taget är bara för utseendets skull."
+    },
+    "city_development": {
+      "title": "Automatisk stadsutveckling",
+      "body": "Skapar planer för vägar och tomter samlat och automatiskt. I ”Auto-utbyggnad” väljer du bara hur många kvarter du vill utöka med, så väljs platser som ansluter till den befintliga staden och fylls på med vägar och tomter. I ”Områdesutveckling” delas det målade området in efter ett mönster som rutnät eller förort.\nBekräftade vägar får statusen ”Bygge planerat” och skapar tomter längs vägen när de är klara. När det blir ont om lediga tomter föreslår staden också liknande utbyggnader i slutet av en omgång."
+    },
+    "construction_projects": {
+      "title": "Byggprojekt",
+      "body": "Granska alla planerade och pågående byggnader och vägar samlat. Sätter du en tagg när du bygger samlas alla arbeten med samma tagg i ett projekt, så att du ser den totala byggkostnaden och den återstående byggtiden.\nI Gantt-schemat kan du ändra byggstart och bygghastighet. Skjuter du fram mindre brådskande byggen kan du jämna ut byggkostnaderna per omgång."
+    },
+    "city_regulation": {
+      "title": "Regler",
+      "body": "Bestäm regler som gäller för hela staden, bland annat arbetstider, social trygghet, utbildning, hastighetsgränser, parkeringskrav, reparation av byggnader, invandring och automatiskt godkännande av förslag i slutet av en omgång.\nVilka typer av byggnader och vilka höjder som är tillåtna bestäms inte här utan per stadsdel."
+    },
+    "city_statistics": {
+      "title": "Statistik",
+      "body": "Följ stadens nuläge och utveckling inom områden som befolkning, nöjdhet, hälsa, inkomst, ekonomi, sysselsättning, pendling, fastigheter och turism. Du kan också jämföra olika stadsdelar.\nOm problem uppstår i staden är det här du först bör leta efter vad som saknas."
+    }
+  }
+}

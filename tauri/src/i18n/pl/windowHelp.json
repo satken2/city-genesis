@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Roboty ziemne",
+      "body": "Roboty ziemne to prace publiczne kształtujące teren. W głębi lądu wybiera się lub nasypuje grunt, aby wyrównać wysokość terenu, a na obszarach przylegających do morza zasypuje się morze, aby powiększyć ląd. Wyrównanie zboczy ułatwia stawianie budynków i dróg, a wzdłuż morskiej krawędzi terenu odzyskanego z morza powstaje nabrzeże.\nTeren zmienia się dopiero po zakończeniu robót. Prace wymagają pieniędzy i czasu."
+    },
+    "path_build": {
+      "title": "Drogi, kolej i infrastruktura",
+      "body": "Oprócz dróg i torów kolejowych poprowadzisz tu także linie energetyczne przesyłające prąd oraz wodociągi doprowadzające wodę. Wytyczone obiekty otrzymują najpierw status „Budowa w planach” – dopóki budowa się nie zakończy, nie przejdą tamtędy ani ludzie, ani pojazdy, nie popłynie też prąd ani woda. W trakcie budowy co turę pobierany jest koszt budowy.\nPo ukończeniu drogi wzdłuż niej powstają działki. Wielkość pojedynczej działki wybierzesz osobno dla lewej i prawej strony drogi w opcji „Działki przydrożne tworzone po ukończeniu”. Dopasuj ją do budynków, które chcesz tu przyciągnąć – mniejsze sprawdzą się pod zabudowę mieszkaniową, a większe pod fabryki lub tereny rolne."
+    },
+    "parcel_creation": {
+      "title": "Działki",
+      "body": "W tej grze budynki mogą powstawać wyłącznie na działkach. Działki możesz wyznaczać ręcznie w dowolnym miejscu i kształcie, a ponadto mogą one tworzyć się automatycznie wraz z budową dróg."
+    },
+    "zone_edit": {
+      "title": "Dzielnice",
+      "body": "Dzielnice to jednostki, na które dzieli się miasto. Dla każdej dzielnicy możesz ustalić przepisy budowlane określające m.in. dozwolone typy budynków, a także zbiorczo sprawdzać ludność i ceny. Rozdzielenie terenów mieszkaniowych od dzielnic z fabrykami zapobiega powstawaniu fabryk tuż obok domów.\nPrzynależność do dzielnicy przypisuje się poszczególnym drogom, a każda działka należy do dzielnicy drogi, przy której leży. Lewą i prawą stronę tej samej drogi można przypisać do różnych dzielnic. Przepisy budowlane ustalisz w oknie „Szczegóły dzielnicy”, otwieranym po kliknięciu etykiety dzielnicy."
+    },
+    "building_construction": {
+      "title": "Budowa",
+      "body": "Budynki prywatne – takie jak domy, sklepy, biura czy fabryki – mieszkańcy i firmy stawiają sami, gdy pojawia się popyt. Jako burmistrz budujesz obiekty należące do miasta, m.in. elektrownie, pompy wodociągowe, szkoły, szpitale i mieszkania komunalne.\nBudynki powstają na działkach i nie można z nich korzystać do czasu zakończenia budowy. Budowa wymaga pieniędzy i czasu, a im większy budynek, tym dłużej trwa."
+    },
+    "transit_management": {
+      "title": "Transport publiczny",
+      "body": "Transport publiczny, taki jak autobusy miejskie czy metro, pozwala mieszkańcom bez samochodu dojeżdżać do odległych miejsc pracy i sklepów. Linie wypożyczają pojazdy z zajezdni i pobierają od pasażerów opłaty za przejazd.\nKrótszy odstęp między kursami zwiększa wygodę, ale wymaga większej liczby pojazdów. Gdy brakuje pojazdów, liczba kursów spada, a gdy zdolność przewozowa nie wystarcza w stosunku do liczby pasażerów, w pojazdach robi się tłoczno."
+    },
+    "prop_placement": {
+      "title": "Rozmieszczanie obiektów dekoracyjnych",
+      "body": "Pozwala rozmieszczać ozdoby, takie jak lasy, krzewy czy skały. Nic to nie kosztuje.\nDrzewa rozrzucone na narysowanym obszarze stanowią przyrodę w ramach warunków życia, dopóki teren pozostaje niezabudowany. Pojedynczo stawiane obiekty dekoracyjne pełnią wyłącznie funkcję wizualną."
+    },
+    "city_development": {
+      "title": "Automatyczna rozbudowa miasta",
+      "body": "Automatycznie tworzy gotowe plany dróg i działek jednocześnie. W trybie „Auto-rozbudowa” wystarczy wybrać liczbę kwartałów do dobudowania, a system sam wskaże miejsca przylegające do obecnej zabudowy i doda drogi wraz z działkami. W trybie „Zabudowa obszaru” zamalowany teren dzielony jest według wybranego wzoru, np. siatki lub przedmieścia.\nZatwierdzone drogi otrzymują status „Budowa w planach”, a po ukończeniu wzdłuż nich powstają działki. Gdy wolnych działek zaczyna brakować, miasto samo proponuje podobną rozbudowę na koniec tury."
+    },
+    "construction_projects": {
+      "title": "Projekty budowlane",
+      "body": "Pozwalają przejrzeć naraz wszystkie planowane i trwające budowy budynków oraz dróg. Jeśli podczas stawiania obiektu dodasz tag, roboty z tym samym tagiem połączą się w jeden projekt z widocznym łącznym kosztem budowy i pozostałym czasem realizacji.\nNa wykresie Gantta możesz zmienić termin rozpoczęcia oraz tempo budowy. Przesunięcie mniej pilnych prac na później pozwala wyrównać koszty budowy przypadające na jedną turę."
+    },
+    "city_regulation": {
+      "title": "Przepisy",
+      "body": "Ustalasz tu zasady obowiązujące w całym mieście: czas pracy, zabezpieczenie społeczne, edukację, ograniczenia prędkości, obowiązek miejsc parkingowych, naprawy budynków, przyjmowanie imigrantów czy automatyczne zatwierdzanie propozycji na koniec tury.\nDozwolone typy i wysokości budynków określa się nie tutaj, lecz osobno dla każdej dzielnicy."
+    },
+    "city_statistics": {
+      "title": "Statystyki",
+      "body": "Sprawdzisz tu bieżący stan miasta i jego zmiany w czasie w poszczególnych kategoriach, takich jak ludność, zadowolenie, zdrowie, dochody, gospodarka, zatrudnienie, dojazdy, nieruchomości i turystyka. Możesz też porównywać poszczególne dzielnice.\nGdy w mieście pojawi się problem, zacznij właśnie tutaj, aby ustalić, czego brakuje."
+    }
+  }
+}

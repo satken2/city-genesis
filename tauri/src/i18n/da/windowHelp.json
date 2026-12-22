@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Jordarbejde",
+      "body": "Jordarbejde er offentligt anlægsarbejde, der former terrænet. Inde i landet graves der af eller fyldes på for at udligne højden, og ud mod havet fyldes havet op for at udvide landarealet. Når skråninger jævnes ud, bliver det lettere at anlægge bygninger og veje, og langs havsiden af opfyldt land dannes der en kaj.\nTerrænet ændrer sig først, når arbejdet er færdigt. Jordarbejde koster både penge og tid."
+    },
+    "path_build": {
+      "title": "Veje, jernbane og infrastruktur",
+      "body": "Ud over veje og spor anlægger du her også elledninger til elektricitet og vandledninger til vand. Det, du anlægger, får først statussen »Byggeri planlagt« – indtil arbejdet er færdigt, kan hverken mennesker eller køretøjer passere, og der løber hverken strøm eller vand igennem. Mens byggeriet står på, betaler du byggeomkostninger hver runde.\nNår en vej står færdig, oprettes der parceller langs vejen. Størrelsen på hver parcel kan du vælge særskilt for vejens venstre og højre side under »Parceller langs vejen ved færdiggørelse«. Vælg mindre parceller til boligområder og større til fabrikker eller landbrugsjord, så de passer til de bygninger, du ønsker."
+    },
+    "parcel_creation": {
+      "title": "Parceller",
+      "body": "I dette spil kan bygninger kun opføres på parceller. Du kan selv oprette parceller på et valgfrit sted og i den form, du ønsker, eller få dem oprettet automatisk sammen med veje."
+    },
+    "zone_edit": {
+      "title": "Bydele",
+      "body": "Bydele opdeler byen i mindre enheder. For hver bydel kan du fastsætte byggebestemmelser – som hvilke bygninger der må opføres – og se befolkning og prisniveau samlet. Holder du boligområder adskilt fra bydele med mange fabrikker, undgår du, at der bliver bygget fabrikker lige ved siden af boliger.\nBydele fastlægges vej for vej, og hver parcel hører til den bydel, som den vej, den vender ud mod, ligger i. Vejens venstre og højre side kan også høre til forskellige bydele. Byggebestemmelser fastsætter du i Bydelsdetaljer, som åbnes ved at klikke på en bydels navn."
+    },
+    "building_construction": {
+      "title": "Byggeri",
+      "body": "Private bygninger som boliger, butikker, kontorer og fabrikker opfører indbyggere og virksomheder selv, når der er efterspørgsel. Som borgmester bygger du kommunens egne anlæg som kraftværker, vandværker, skoler, hospitaler og offentlige boliger.\nBygninger opføres på parceller og kan ikke tages i brug, før arbejdet er færdigt. Byggeri koster både penge og tid, og større bygninger tager længere tid."
+    },
+    "transit_management": {
+      "title": "Kollektiv trafik",
+      "body": "Med kollektiv trafik som bybusser og metro kan indbyggere uden bil også komme frem til fjerne arbejdspladser og butikker. Linjer lejer køretøjer fra depoter til driften og opkræver billetpris fra passagererne.\nEt kortere afgangsinterval gør linjen mere bekvem, men kræver tilsvarende flere køretøjer. Mangler der køretøjer, falder antallet af afgange, og rækker transportkapaciteten ikke til passagererne, bliver der trængsel i køretøjerne."
+    },
+    "prop_placement": {
+      "title": "Dekorationsobjekter",
+      "body": "Placer pynt som skov, buske og klipper. Det koster ikke noget.\nTræer, du spreder ved at tegne et område, tæller som natur for bomiljøet, så længe området forbliver ubebygget. Dekorationer, der placeres én ad gangen, er udelukkende til pynt."
+    },
+    "city_development": {
+      "title": "Automatisk byudvikling",
+      "body": "Laver automatisk planer for veje og parceller samlet. I »Auto-udvidelse« vælger du blot, hvor mange kvarterer der skal udvides med, hvorefter der udvælges steder i tilknytning til den eksisterende by og tilføjes veje og parceller. I »Områdeudvikling« opdeles det malede område efter et mønster som gitter eller forstad.\nBekræftede veje får statussen »Byggeri planlagt« og danner parceller langs vejen, når de står færdige. Når der er få ledige parceller tilbage, foreslår byen også lignende udvidelser ved slutningen af en runde."
+    },
+    "construction_projects": {
+      "title": "Byggeprojekter",
+      "body": "Få et samlet overblik over alle planlagte og igangværende bygninger og veje. Sætter du et mærke under opførelsen, samles arbejder med samme mærke i ét projekt, så du kan se de samlede byggeomkostninger og den resterende byggetid.\nI Gantt-diagrammet kan du ændre starttidspunkt og byggetempo. Udskyder du mindre hastende arbejder, kan du udjævne byggeomkostningerne pr. runde."
+    },
+    "city_regulation": {
+      "title": "Bestemmelser",
+      "body": "Fastsæt regler, der gælder for hele byen, herunder arbejdstid, social sikring, uddannelse, hastighedsgrænser, parkeringskrav, reparation af bygninger, tilflytning samt automatisk godkendelse af forslag ved slutningen af en runde.\nHvilke bygningstyper og højder der må opføres, fastsættes ikke her, men for hver enkelt bydel."
+    },
+    "city_statistics": {
+      "title": "Statistik",
+      "body": "Se byens nuværende tilstand og udvikling inden for områder som befolkning, tilfredshed, sundhed, indkomst, økonomi, beskæftigelse, pendling, fast ejendom og turisme. Du kan også sammenligne bydele.\nOpstår der problemer i byen, så start her for at finde ud af, hvad der mangler."
+    }
+  }
+}

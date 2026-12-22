@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Erdarbeiten",
+      "body": "Erdarbeiten sind öffentliche Bauarbeiten, mit denen das Gelände geformt wird. Im Landesinneren wird Erde abgetragen oder aufgeschüttet, um die Höhe anzugleichen; an der Küste wird Meer aufgeschüttet, um neues Land zu gewinnen. Durch das Einebnen von Hängen lassen sich Gebäude und Straßen leichter bauen, und an der Seeseite von aufgeschüttetem Land entsteht eine Kaimauer.\nDas Gelände verändert sich erst, wenn die Arbeiten abgeschlossen sind. Erdarbeiten kosten Geld und Zeit."
+    },
+    "path_build": {
+      "title": "Straßen, Bahnen und Infrastruktur",
+      "body": "Neben Straßen und Gleisen verlegen Sie hier auch Stromleitungen für Elektrizität und Wasserleitungen für Wasser. Neu verlegte Abschnitte erhalten zunächst den Status „Bau geplant“; bis zur Fertigstellung können weder Menschen noch Fahrzeuge passieren, und es fließen weder Strom noch Wasser. Während der Bauzeit fallen in jeder Runde Baukosten an.\nIst eine Straße fertiggestellt, entstehen entlang der Straße Grundstücke. Die Größe eines einzelnen Grundstücks können Sie unter „Bei Fertigstellung angelegte Grundstücke entlang der Straße“ getrennt für die linke und rechte Straßenseite wählen. Wählen Sie passend zu den gewünschten Gebäuden kleinere Grundstücke für Wohngebiete und größere für Fabriken oder landwirtschaftliche Flächen."
+    },
+    "parcel_creation": {
+      "title": "Grundstücke",
+      "body": "In diesem Spiel können Gebäude nur auf Grundstücken errichtet werden. Sie können Grundstücke an beliebiger Stelle und in beliebiger Form selbst anlegen oder sie zusammen mit Straßen automatisch erstellen lassen."
+    },
+    "zone_edit": {
+      "title": "Stadtbezirke",
+      "body": "Stadtbezirke teilen die Stadt in mehrere Bereiche ein. Für jeden Stadtbezirk lassen sich Bauvorschriften – etwa zu den zulässigen Gebäudearten – festlegen sowie Bevölkerung und Preisniveau gemeinsam einsehen. Wenn Sie Wohngebiete und stark industriell geprägte Stadtbezirke voneinander trennen, verhindern Sie, dass Fabriken direkt neben Wohnhäusern entstehen.\nStadtbezirke werden straßenweise festgelegt, und jedes Grundstück gehört zum Stadtbezirk der Straße, an die es grenzt. Die linke und rechte Straßenseite können auch unterschiedlichen Stadtbezirken zugeordnet werden. Bauvorschriften legen Sie in den Stadtbezirksdetails fest, die sich per Klick auf die Beschriftung eines Stadtbezirks öffnen."
+    },
+    "building_construction": {
+      "title": "Bau",
+      "body": "Private Gebäude wie Wohnhäuser, Geschäfte, Büros und Fabriken bauen Einwohner und Unternehmen bei entsprechender Nachfrage selbst. Als Bürgermeister errichten Sie städtische Einrichtungen wie Kraftwerke, Wasserpumpen, Schulen, Krankenhäuser und städtische Wohnungen.\nGebäude entstehen auf Grundstücken und können erst nach Abschluss der Bauarbeiten genutzt werden. Der Bau kostet Geld und Zeit; je größer ein Gebäude ist, desto länger dauert er."
+    },
+    "transit_management": {
+      "title": "Öffentlicher Verkehr",
+      "body": "Mit öffentlichem Verkehr wie Stadtbussen und U-Bahnen erreichen auch Einwohner ohne Auto weiter entfernte Arbeitsplätze und Geschäfte. Linien mieten Fahrzeuge aus Betriebshöfen für den Betrieb und nehmen Fahrpreise von den Fahrgästen ein.\nEin kürzerer Taktabstand macht eine Linie komfortabler, erfordert aber entsprechend mehr Fahrzeuge. Fehlen Fahrzeuge, sinkt die Zahl der Fahrten; reicht die Beförderungskapazität für die Fahrgäste nicht aus, werden die Fahrzeuge überfüllt."
+    },
+    "prop_placement": {
+      "title": "Dekorationsobjekte platzieren",
+      "body": "Platzieren Sie dekorative Elemente wie Wälder, Büsche und Felsen. Dafür fallen keine Kosten an.\nBäume, die Sie in einer gezeichneten Fläche verteilen, tragen als Natur zum Wohnumfeld bei, solange der Bereich unbebaut bleibt. Einzeln platzierte Dekorationsobjekte sind rein optisch."
+    },
+    "city_development": {
+      "title": "Automatische Stadtentwicklung",
+      "body": "Erstellt Straßen- und Grundstückspläne gemeinsam und automatisch. Bei „Auto-Erweiterung“ legen Sie lediglich fest, um wie viele Blöcke erweitert werden soll; daraufhin werden an das bestehende Stadtgebiet angrenzende Stellen gewählt und dort Straßen und Grundstücke ergänzt. Bei „Flächenentwicklung“ wird der übermalte Bereich nach einem Muster wie Schachbrett oder Vorort aufgeteilt.\nBestätigte Straßen erhalten den Status „Bau geplant“; nach ihrer Fertigstellung entstehen Grundstücke entlang der Straße. Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde auf ähnliche Weise Erweiterungen vor."
+    },
+    "construction_projects": {
+      "title": "Bauprojekte",
+      "body": "Hier überblicken Sie alle geplanten und im Bau befindlichen Gebäude und Straßen gemeinsam. Wenn Sie beim Bauen einen Tag vergeben, werden alle Bauarbeiten mit demselben Tag zu einem Projekt zusammengefasst, sodass Gesamtkosten und verbleibende Bauzeit ersichtlich sind.\nIm Gantt-Diagramm lassen sich Baubeginn und Baugeschwindigkeit anpassen. Wenn Sie weniger dringende Bauarbeiten nach hinten verschieben, können Sie die Baukosten pro Runde ausgleichen."
+    },
+    "city_regulation": {
+      "title": "Vorschriften",
+      "body": "Hier legen Sie Regeln fest, die für die gesamte Stadt gelten. Dazu gehören Arbeitszeiten, soziale Sicherheit, Bildung, Tempolimits, Stellplatzpflicht, Instandsetzung von Gebäuden, Zuwanderung sowie die automatische Genehmigung von Vorschlägen am Ende einer Runde.\nWelche Gebäudearten und -höhen zulässig sind, wird nicht hier, sondern für jeden Stadtbezirk einzeln festgelegt."
+    },
+    "city_statistics": {
+      "title": "Statistiken",
+      "body": "Hier prüfen Sie den aktuellen Zustand der Stadt und seine Entwicklung nach Bereichen wie Bevölkerung, Zufriedenheit, Gesundheit, Einkommen, Wirtschaft, Beschäftigung, Pendelverkehr, Immobilien und Tourismus. Auch Vergleiche zwischen den einzelnen Stadtbezirken sind möglich.\nWenn in der Stadt Probleme auftreten, schauen Sie zuerst hier nach, woran es fehlt."
+    }
+  }
+}

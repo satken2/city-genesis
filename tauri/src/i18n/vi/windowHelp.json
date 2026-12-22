@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "San lấp mặt bằng",
+      "body": "San lấp mặt bằng là công trình công cộng dùng để chỉnh sửa địa hình. Ở đất liền, công tác đào đất hoặc đắp đất giúp san bằng độ cao; ở vùng giáp biển, lấn biển giúp mở rộng đất liền. San phẳng sườn dốc giúp xây dựng tòa nhà và đường dễ hơn, đồng thời phần đất lấn biển giáp mặt biển sẽ hình thành bờ kè.\nĐịa hình chỉ thay đổi khi công trình hoàn tất. Thi công cần cả chi phí lẫn thời gian."
+    },
+    "path_build": {
+      "title": "Đường, đường sắt và hạ tầng",
+      "body": "Ngoài đường và đường ray, đây cũng là nơi đặt đường dây điện dẫn điện và đường ống nước dẫn nước. Các hạng mục mới đặt trước tiên sẽ ở trạng thái “Đã lên kế hoạch xây dựng”; cho đến khi hoàn công, người và xe chưa thể qua lại, điện và nước cũng chưa thể lưu thông. Trong suốt quá trình thi công, chi phí xây dựng được tính vào mỗi lượt.\nKhi đường hoàn thành, các lô đất sẽ được tạo dọc hai bên đường. Bạn có thể chọn diện tích mỗi lô đất riêng cho bên trái và bên phải đường trong mục “Lô đất ven đường tạo khi hoàn công”. Hãy chọn sao cho phù hợp với loại công trình muốn thu hút, chẳng hạn nhỏ hơn cho khu dân cư và rộng hơn cho nhà máy hay đất nông nghiệp."
+    },
+    "parcel_creation": {
+      "title": "Lô đất",
+      "body": "Trong trò chơi này, tòa nhà chỉ có thể xây trên lô đất. Ngoài việc người chơi tự tạo lô đất ở vị trí và hình dạng bất kỳ, lô đất cũng có thể được tạo tự động cùng với đường."
+    },
+    "zone_edit": {
+      "title": "Khu vực",
+      "body": "Khu vực là đơn vị chia thành phố thành nhiều mảng riêng biệt. Với từng khu vực, bạn có thể đặt quy định xây dựng như các loại tòa nhà được phép xây, đồng thời xem gộp dân số và giá cả. Tách riêng khu dân cư với khu vực nhiều nhà máy sẽ ngăn nhà máy mọc ngay sát nhà ở.\nKhu vực được xác định theo từng con đường, và lô đất sẽ thuộc khu vực của con đường mà nó tiếp giáp. Bạn cũng có thể chia bên trái và bên phải cùng một con đường thành hai khu vực khác nhau. Quy định xây dựng được thiết lập trong Chi tiết khu vực khi nhấp vào nhãn tên khu vực."
+    },
+    "building_construction": {
+      "title": "Xây dựng",
+      "body": "Các tòa nhà tư nhân như nhà ở, cửa hàng, văn phòng hay nhà máy sẽ do cư dân và doanh nghiệp tự xây khi có nhu cầu. Những gì thị trưởng trực tiếp xây là công trình thuộc sở hữu của thành phố như nhà máy điện, trạm bơm nước, trường học, bệnh viện hay nhà ở công.\nTòa nhà được xây trên lô đất và chưa thể sử dụng trước khi hoàn công. Thi công đòi hỏi chi phí và thời gian, và tòa nhà càng lớn thì thời gian hoàn thành càng lâu."
+    },
+    "transit_management": {
+      "title": "Giao thông công cộng",
+      "body": "Nhờ giao thông công cộng như xe buýt nội thành hay metro, cư dân không có ô tô vẫn có thể đến nơi làm việc hoặc cửa hàng ở xa. Tuyến vận hành bằng cách thuê phương tiện từ depot và thu giá vé từ hành khách.\nRút ngắn giãn cách chuyến sẽ tiện lợi hơn nhưng đòi hỏi nhiều phương tiện hơn. Nếu thiếu phương tiện, số chuyến sẽ giảm; còn nếu sức chở không đủ đáp ứng hành khách, trên xe sẽ trở nên đông đúc."
+    },
+    "prop_placement": {
+      "title": "Đặt vật trang trí",
+      "body": "Đặt các vật trang trí như rừng, bụi cây và đá mà không tốn chi phí.\nCây cối rải bằng cách tô vùng sẽ đóng góp yếu tố thiên nhiên cho môi trường sống chừng nào khu đất đó chưa bị phát triển. Còn những vật trang trí đặt từng cái một chỉ mang tính thẩm mỹ."
+    },
+    "city_development": {
+      "title": "Tự động phát triển đô thị",
+      "body": "Tự động lập đồng loạt kế hoạch đường và lô đất. Với “Mở rộng tự động”, bạn chỉ cần chọn số khối muốn mở rộng, hệ thống sẽ chọn vị trí nối liền với khu đô thị hiện tại để thêm đường và lô đất. Với “Phát triển vùng”, vùng bạn tô sẽ được chia theo các mẫu như dạng bàn cờ hoặc khu dân cư ngoại ô.\nCác con đường đã xác nhận sẽ chuyển sang “Đã lên kế hoạch xây dựng” và khi hoàn thành sẽ tạo lô đất ven đường. Khi số lô đất trống ít đi, vào cuối lượt thành phố cũng sẽ đề xuất mở rộng theo cách tương tự."
+    },
+    "construction_projects": {
+      "title": "Dự án xây dựng",
+      "body": "Xem tổng hợp mọi tòa nhà và con đường đang lên kế hoạch hoặc đang thi công. Khi gắn thẻ lúc xây dựng, các công trình cùng thẻ sẽ được gom vào một dự án để hiển thị tổng chi phí xây dựng và thời gian thi công còn lại.\nTrên biểu đồ Gantt, bạn có thể điều chỉnh thời điểm khởi công và tốc độ xây dựng. Đẩy các công trình chưa gấp về sau giúp dàn đều chi phí xây dựng mỗi lượt."
+    },
+    "city_regulation": {
+      "title": "Quy định",
+      "body": "Thiết lập các quy định có hiệu lực trên toàn thành phố, bao gồm giờ làm việc, an sinh xã hội, giáo dục, tốc độ giới hạn, tỷ lệ chỗ đỗ xe bắt buộc, sửa chữa tòa nhà, tiếp nhận người nhập cư và tự động phê duyệt các đề xuất xuất hiện vào cuối lượt.\nLoại và chiều cao tòa nhà được phép xây không đặt ở đây mà quyết định theo từng khu vực."
+    },
+    "city_statistics": {
+      "title": "Thống kê",
+      "body": "Kiểm tra hiện trạng và diễn biến của thành phố theo từng lĩnh vực như dân số, mức hài lòng, sức khỏe, thu nhập, kinh tế, việc làm, đi làm, bất động sản và du lịch. Bạn cũng có thể so sánh giữa các khu vực.\nKhi thành phố gặp rắc rối, hãy bắt đầu từ đây để tìm xem thành phố đang thiếu điều gì."
+    }
+  }
+}

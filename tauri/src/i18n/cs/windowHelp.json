@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Zemní práce",
+      "body": "Zemní práce jsou veřejné stavební práce, které upravují terén. Ve vnitrozemí odkopávají nebo navážejí zeminu pro srovnání výšky, zatímco u pobřeží zasypávají moře a rozšiřují souš. Srovnání svahů usnadňuje stavbu budov i silnic a na straně navážky přiléhající k moři vzniká nábřežní zeď.\nTerén se změní až po dokončení prací. Zemní práce vyžadují peníze i čas."
+    },
+    "path_build": {
+      "title": "Silnice, železnice a infrastruktura",
+      "body": "Kromě silnic a kolejí zde vedete také elektrické vedení pro přenos elektřiny a vodovodní potrubí pro přívod vody. Nově položené trasy získají nejprve stav „Plánovaná výstavba“ – dokud není stavba dokončena, nemohou tudy procházet lidé ani projíždět vozidla a neproudí ani elektřina či voda. Po dobu výstavby se každé kolo platí stavební náklady.\nPo dokončení silnice se podél ní vytvoří parcely. Velikost jedné parcely můžete zvolit zvlášť pro levou a pravou stranu v nastavení „Parcely podél silnice vytvořené po dokončení“. Přizpůsobte ji budovám, které chcete přilákat – menší pro bydlení a větší pro továrny či zemědělství."
+    },
+    "parcel_creation": {
+      "title": "Parcely",
+      "body": "V této hře lze budovy stavět pouze na parcelách. Parcely si můžete vytvářet sami na libovolném místě a v jakémkoli tvaru, nebo se mohou vytvářet automaticky spolu se silnicemi."
+    },
+    "zone_edit": {
+      "title": "Čtvrti",
+      "body": "Čtvrti jsou jednotky, na které se město dělí. Pro každou čtvrť můžete určit stavební regulace, například jaké budovy v ní lze stavět, a společně sledovat obyvatelstvo i ceny. Oddělením obytných čtvrtí od čtvrtí s továrnami zabráníte tomu, aby továrny vyrůstaly hned vedle domů.\nČtvrť se přiřazuje podle silnic a každá parcela spadá do čtvrti silnice, ke které přiléhá. Levou a pravou stranu silnice lze dokonce přiřadit různým čtvrtím. Stavební regulace nastavíte v panelu „Detail čtvrti“, který otevřete kliknutím na popisek čtvrti."
+    },
+    "building_construction": {
+      "title": "Stavba",
+      "body": "Soukromé budovy, jako jsou domy, obchody, kanceláře a továrny, staví obyvatelé a firmy sami, jakmile vznikne poptávka. Jako starosta stavíte městská zařízení, například elektrárny, vodárenské čerpací stanice, školy, nemocnice či obecní bydlení.\nBudovy vyrůstají na parcelách a do dokončení stavby je nelze používat. Výstavba vyžaduje peníze i čas a u větších budov trvá déle."
+    },
+    "transit_management": {
+      "title": "Veřejná doprava",
+      "body": "Veřejná doprava, jako jsou městské autobusy a metro, umožňuje i obyvatelům bez auta dojíždět do vzdálenějších pracovišť a obchodů. Linky si pronajímají vozy z dep a vybírají od cestujících jízdné.\nKratší interval zvyšuje pohodlí cestujících, ale vyžaduje více vozů. Při nedostatku vozů klesá počet spojů a při nedostatečné přepravní kapacitě vůči počtu cestujících bývají vozy přeplněné."
+    },
+    "prop_placement": {
+      "title": "Umístění dekorativních objektů",
+      "body": "Slouží k umisťování dekorací, jako jsou lesy, keře a kameny. Nic to nestojí.\nStromy rozprostřené nakreslením plochy se počítají jako příroda v obytném prostředí, dokud zůstane oblast nezastavěná. Jednotlivě umístěné dekorace mají čistě vizuální efekt."
+    },
+    "city_development": {
+      "title": "Automatický rozvoj města",
+      "body": "Automaticky vytvoří plány silnic a parcel najednou. V režimu „Auto-rozšíření“ stačí zvolit počet nových bloků a silnice s parcelami přibudou v místech navazujících na stávající zástavbu. V režimu „Rozvoj oblasti“ se označená plocha rozdělí podle zvoleného vzoru, například pravoúhlé sítě nebo předměstské zástavby.\nPotvrzené silnice získají stav „Plánovaná výstavba“ a po dokončení podél nich vzniknou parcely. Jakmile docházejí volné parcely, město na konci kola samo navrhne podobné rozšíření."
+    },
+    "construction_projects": {
+      "title": "Stavební projekty",
+      "body": "Umožňují přehledně zobrazit všechny plánované a rozestavěné budovy i silnice na jednom místě. Pokud při zadávání stavby přiřadíte štítek, práce se stejným štítkem se seskupí do jednoho projektu s celkovými náklady a zbývající dobou výstavby.\nV Ganttově diagramu můžete upravit začátek i rychlost výstavby. Odložením méně naléhavých prací na později vyrovnáte stavební náklady za jedno kolo."
+    },
+    "city_regulation": {
+      "title": "Regulace",
+      "body": "Nastavujete zde pravidla platná pro celé město: pracovní dobu, sociální zabezpečení, vzdělávání, rychlostní limity, povinnost parkovacích míst, opravy budov, přijímání přistěhovalců nebo automatické schvalování návrhů na konci kola.\nPovolené typy a výška budov se nenastavují tady, ale zvlášť pro každou čtvrť."
+    },
+    "city_statistics": {
+      "title": "Statistiky",
+      "body": "Umožňují podle jednotlivých oblastí sledovat současný stav města i jeho vývoj v čase: obyvatelstvo, spokojenost, zdraví, příjmy, ekonomiku, zaměstnanost, dojíždění, nemovitosti či cestovní ruch. Můžete také porovnávat jednotlivé čtvrti.\nKdyž ve městě nastane potíž, začněte právě tady a zjistěte, čeho se nedostává."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Földmunka",
+      "body": "A földmunka a terep alakítását végző közmunka. A szárazföld belsejében a föld elhordásával vagy feltöltésével egyenlíti ki a magasságot, a tengerrel határos részeken pedig a tenger feltöltésével növeli a szárazföldet. A lejtők elegyengetése megkönnyíti az épületek és utak létesítését, a feltöltött terület tenger felőli szélén pedig rakpart jön létre.\nA terep csak a munka befejezésekor változik meg. A földmunka pénzbe és időbe kerül."
+    },
+    "path_build": {
+      "title": "Utak, vasút, infrastruktúra",
+      "body": "Az utak és vasúti sínek mellett itt fektetheted le az áramot szállító távvezetékeket és a vizet szállító vízvezetékeket is. A lefektetett elemek először „Építés tervezve” állapotba kerülnek, és a munka befejezéséig sem emberek, sem járművek nem haladhatnak rajtuk, és sem áram, sem víz nem folyik bennük. Az építés ideje alatt minden körben építési költség merül fel.\nHa egy út elkészül, az út mentén telkek jönnek létre. Egy telek méretét az út bal és jobb oldalára külön-külön választhatod ki az „Elkészüléskor létrehozott út menti telkek” résznél. Igazítsd a befogadni kívánt épületekhez: lakóövezetnél válassz kisebbet, gyáraknál vagy mezőgazdasági területeknél pedig nagyobbat."
+    },
+    "parcel_creation": {
+      "title": "Telkek",
+      "body": "Ebben a játékban épületek kizárólag telkekre épülhetnek. Telkeket magad is létrehozhatsz bárhol és bármilyen alakban, de az utakkal együtt automatikusan is elkészülhetnek."
+    },
+    "zone_edit": {
+      "title": "Kerületek",
+      "body": "A kerületek a város kisebb egységekre osztására szolgálnak. Kerületenként megadhatod az építési szabályozást – például hogy milyen épületek épülhetnek –, és egyben áttekintheted a népességet és az árakat is. Ha a lakóterületeket különválasztod a gyárakban gazdag kerületektől, megelőzheted, hogy a lakások közvetlen szomszédságában gyárak épüljenek.\nA kerülethez tartozás utanként dől el, és minden telek annak az útnak a kerületébe kerül, amelyre néz. Egy út bal és jobb oldala külön kerületbe is tartozhat. Az építési szabályozást a kerület címkéjére kattintva megnyíló „Kerület adatai” panelen állíthatod be."
+    },
+    "building_construction": {
+      "title": "Építés",
+      "body": "A magánépületeket – például lakásokat, üzleteket, irodákat és gyárakat – igény esetén maguk a lakosok és a vállalkozások építik meg. Polgármesterként a város tulajdonában álló létesítményeket építed, például erőműveket, vízellátó szivattyútelepeket, iskolákat, kórházakat és önkormányzati lakásokat.\nAz épületek telkekre kerülnek, és a munka befejezéséig nem használhatók. Az építés pénzbe és időbe kerül, és minél nagyobb egy épület, annál tovább tart."
+    },
+    "transit_management": {
+      "title": "Tömegközlekedés",
+      "body": "A tömegközlekedéssel – például városi buszokkal és metróval – az autóval nem rendelkező lakosok is eljuthatnak a távolabbi munkahelyekre és üzletekbe. A vonalak járműtelepekről bérelnek járműveket, és viteldíjat szednek az utasoktól.\nA rövidebb követési idő kényelmesebbé teszi a közlekedést, de több járművet igényel. Ha kevés a jármű, csökken a járatsűrűség, ha pedig a szállítókapacitás nem elég az utasok számához képest, a járművek zsúfolttá válnak."
+    },
+    "prop_placement": {
+      "title": "Díszelemek elhelyezése",
+      "body": "Erdőket, bokrokat, sziklákat és más díszelemeket helyezhetsz el, teljesen ingyen.\nA kijelölt területen szétszórt fák mindaddig természetként számítanak a lakókörnyezetben, amíg a terület beépítetlen marad. Az egyesével lerakott díszelemek csak látványelemek."
+    },
+    "city_development": {
+      "title": "Automatikus városfejlesztés",
+      "body": "Egyszerre, automatikusan készít el út- és telekterveket. Az „Auto-bővítés” lapon elég megadnod, hány tömbbel bővüljön a város, és a rendszer a jelenlegi beépített területhez csatlakozó helyeken ad hozzá utakat és telkeket. A „Területfejlesztés” lapon a befestett területet osztja fel választott minta, például sakktáblás vagy külvárosi elrendezés szerint.\nA jóváhagyott utak „Építés tervezve” állapotba kerülnek, és elkészülésükkor út menti telkek jönnek létre mellettük. Ha megfogyatkoznak az üres telkek, a város a kör végén magától is javasol hasonló bővítést."
+    },
+    "construction_projects": {
+      "title": "Építési projektek",
+      "body": "Egy helyen tekintheted át a tervezett és folyamatban lévő épületeket és utakat. Ha az elhelyezéskor címkét adsz meg, az azonos címkéjű munkák egy projektbe csoportosulnak, ahol láthatod a teljes építési költséget és a hátralévő időt.\nA Gantt-diagramon módosíthatod a kezdés időpontját és az építési sebességet. A kevésbé sürgős munkák későbbre tolásával kiegyenlítheted az egy körre jutó építési költségeket."
+    },
+    "city_regulation": {
+      "title": "Szabályozás",
+      "body": "Itt állíthatod be a teljes városra érvényes szabályokat: többek között a munkaidőt, a szociális ellátást, az oktatást, a sebességkorlátokat, a parkolóhely-kötelezettséget, az épületek felújítását, a bevándorlás engedélyezését és a kör végi javaslatok automatikus jóváhagyását.\nAz építhető épülettípusokat és magasságokat nem itt, hanem kerületenként kell megadni."
+    },
+    "city_statistics": {
+      "title": "Statisztika",
+      "body": "Kategóriánként tekintheted meg a város jelenlegi állapotát és alakulását, többek között a népesség, az elégedettség, az egészség, a jövedelem, a gazdaság, a foglalkoztatás, az ingázás, az ingatlan és a turizmus terén. A kerületeket össze is hasonlíthatod.\nHa gond adódik a városban, először itt keresd meg, mi hiányzik."
+    }
+  }
+}

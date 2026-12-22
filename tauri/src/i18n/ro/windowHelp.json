@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Terasamente",
+      "body": "Terasamentele sunt lucrări publice prin care modelezi relieful. Pe uscat se sapă sau se adaugă pământ pentru a aduce terenul la același nivel, iar în zonele cu ieșire la mare se umple marea pentru a extinde uscatul. Nivelarea pantelor face mai ușoară construirea clădirilor și a drumurilor, iar pe marginea dinspre mare a terenului câștigat din mare se formează un chei.\nTerenul se modifică abia la finalizarea lucrărilor. Lucrările necesită bani și timp."
+    },
+    "path_build": {
+      "title": "Drumuri, căi ferate și infrastructură",
+      "body": "Pe lângă drumuri și căi ferate, tot de aici tragi liniile electrice care transportă curentul și conductele de apă care transportă apa. Lucrările trasate primesc mai întâi starea „Construcție planificată”; până la finalizare nu pot trece nici oameni, nici vehicule, iar electricitatea și apa nu circulă. Pe durata lucrărilor se percep costuri de construcție în fiecare tură.\nCând un drum este finalizat, de-a lungul lui apar parcele. Poți alege dimensiunea unei parcele separat pentru partea stângă și cea dreaptă din secțiunea „Parcele de-a lungul drumului create la finalizare”. Alege în funcție de clădirile pe care vrei să le atragi: mai mici pentru zone rezidențiale și mai mari pentru fabrici sau terenuri agricole."
+    },
+    "parcel_creation": {
+      "title": "Parcele",
+      "body": "În acest joc, clădirile pot fi construite doar pe parcele. Poți crea parcele în orice loc și în orice formă, iar acestea pot fi create și automat, odată cu drumurile."
+    },
+    "zone_edit": {
+      "title": "Cartiere",
+      "body": "Cartierele sunt unitățile în care se împarte orașul. Pentru fiecare cartier poți stabili reglementări de construcție, cum ar fi ce clădiri sunt permise, și poți verifica la un loc populația și prețurile. Dacă separi zonele rezidențiale de cartierele cu multe fabrici, eviți ca fabricile să apară chiar lângă locuințe.\nCartierele se stabilesc pentru fiecare drum, iar fiecare parcelă aparține cartierului drumului la care are ieșire. Poți atribui chiar și partea stângă și cea dreaptă a unui drum unor cartiere diferite. Reglementările de construcție se stabilesc în panoul „Detaliile cartierului”, care se deschide când dai clic pe eticheta unui cartier."
+    },
+    "building_construction": {
+      "title": "Construcție",
+      "body": "Clădirile private, precum locuințele, magazinele, birourile și fabricile, sunt construite direct de locuitori și firme atunci când există cerere. Ca primar, construiești facilitățile deținute de oraș, cum ar fi centrale electrice, stații de pompare a apei, școli, spitale și locuințe publice.\nClădirile se ridică pe parcele și nu pot fi folosite până la finalizarea lucrărilor. Construcția necesită bani și timp, iar clădirile mai mari durează mai mult."
+    },
+    "transit_management": {
+      "title": "Transport public",
+      "body": "Cu transportul public, precum autobuzele urbane și metroul, și locuitorii fără mașină pot ajunge la locuri de muncă sau magazine îndepărtate. Liniile închiriază vehicule de la depouri pentru a circula și încasează tarife de la pasageri.\nUn interval între curse mai scurt face linia mai comodă, dar necesită mai multe vehicule. Dacă nu sunt suficiente vehicule, frecvența curselor scade, iar dacă capacitatea de transport nu acoperă numărul de pasageri, vehiculele devin aglomerate."
+    },
+    "prop_placement": {
+      "title": "Amplasare elemente decorative",
+      "body": "Aici amplasezi elemente decorative precum păduri, tufișuri și stânci. Nu costă nimic.\nCopacii presărați într-o zonă desenată contribuie la componenta de natură a condițiilor de locuire atât timp cât zona rămâne neconstruită. Elementele decorative plasate unul câte unul au doar rol vizual."
+    },
+    "city_development": {
+      "title": "Dezvoltare automată a orașului",
+      "body": "Generează automat planuri de drumuri și parcele toate odată. În fila „Extindere auto”, este suficient să alegi numărul de cvartale cu care vrei să extinzi orașul, iar sistemul alege locuri legate de zona urbană actuală și adaugă drumuri și parcele. În fila „Dezvoltare zonă”, suprafața colorată este împărțită după modele precum grilă sau suburbie rezidențială.\nDrumurile confirmate primesc starea „Construcție planificată”, iar la finalizare generează parcele de-a lungul lor. Când rămân puține parcele libere, orașul îți propune în mod similar extinderi la sfârșitul turei."
+    },
+    "construction_projects": {
+      "title": "Proiecte de construcție",
+      "body": "Verifici la un loc clădirile și drumurile planificate sau în construcție. Dacă adaugi o etichetă atunci când plasezi o construcție, lucrările cu aceeași etichetă sunt grupate într-un singur proiect, unde vezi costul total și durata rămasă.\nÎn diagrama Gantt poți modifica momentul începerii și viteza construcției. Dacă muți lucrările mai puțin urgente mai târziu, poți echilibra costurile de construcție pe tură."
+    },
+    "city_regulation": {
+      "title": "Reglementări",
+      "body": "Stabilești reguli aplicabile întregului oraș, precum programul de lucru, asigurările sociale, educația, limitele de viteză, locurile de parcare obligatorii, reparațiile clădirilor, primirea imigranților și aprobarea automată a propunerilor de la sfârșitul turei.\nTipurile și înălțimea clădirilor permise nu se stabilesc aici, ci separat pentru fiecare cartier."
+    },
+    "city_statistics": {
+      "title": "Statistici",
+      "body": "Urmărești pe categorii situația actuală a orașului și evoluția lui în timp: populație, satisfacție, sănătate, venituri, economie, ocupare, navetă, imobiliare, turism și altele. Poți compara și cartierele între ele.\nCând apare o problemă în oraș, începe de aici ca să afli ce lipsește."
+    }
+  }
+}

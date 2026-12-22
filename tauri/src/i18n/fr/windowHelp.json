@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Terrassement",
+      "body": "Le terrassement désigne les travaux publics qui façonnent le relief. À l'intérieur des terres, on déblaie ou remblaie le sol pour en égaliser l'altitude ; en bord de mer, on remblaie les eaux pour étendre la terre ferme. Aplanir les pentes facilite la construction de bâtiments et de routes, et un quai se forme sur la façade maritime d'un terrain gagné sur la mer.\nLe terrain ne change qu'une fois les travaux achevés. Ces travaux demandent de l'argent et du temps."
+    },
+    "path_build": {
+      "title": "Routes, voies ferrées et infrastructures",
+      "body": "Outre les routes et les voies ferrées, vous posez aussi ici les lignes électriques qui transportent l'électricité et les conduites qui acheminent l'eau. Tout tracé posé passe d'abord en « Construction planifiée » : tant que le chantier n'est pas terminé, ni les personnes ni les véhicules ne peuvent passer, et ni l'électricité ni l'eau ne circulent. Pendant la durée des travaux, les coûts de construction sont prélevés à chaque tour.\nUne fois une route achevée, des parcelles apparaissent en bordure. Vous pouvez choisir la taille de chaque parcelle séparément pour le côté gauche et le côté droit dans « Parcelles en bordure créées à l'achèvement ». Optez pour des parcelles plus petites pour les zones résidentielles et plus grandes pour les usines ou les terres agricoles, selon les bâtiments que vous souhaitez accueillir."
+    },
+    "parcel_creation": {
+      "title": "Parcelles",
+      "body": "Dans ce jeu, les bâtiments ne peuvent être construits que sur des parcelles. Vous pouvez créer des parcelles à l'emplacement et selon la forme de votre choix, ou les laisser se créer automatiquement en même temps que les routes."
+    },
+    "zone_edit": {
+      "title": "Quartiers",
+      "body": "Les quartiers sont des unités qui découpent la ville en plusieurs ensembles. Pour chaque quartier, vous pouvez définir la réglementation de construction, notamment les bâtiments autorisés, et consulter ensemble sa population et ses prix. Séparer les zones résidentielles des quartiers comptant de nombreuses usines évite que des usines ne se construisent juste à côté des logements.\nLes quartiers sont définis par route, et chaque parcelle appartient au quartier de la route qu'elle borde. Vous pouvez même attribuer les côtés gauche et droit d'une route à des quartiers différents. La réglementation de construction se définit dans « Détail du quartier », qui s'ouvre en cliquant sur l'étiquette d'un quartier."
+    },
+    "building_construction": {
+      "title": "Construction",
+      "body": "Les bâtiments privés tels que les logements, commerces, bureaux et usines sont construits d'eux-mêmes par les habitants et les entreprises dès qu'il y a de la demande. En tant que maire, vous construisez les équipements appartenant à la ville, comme les centrales électriques, pompes à eau, écoles, hôpitaux et logements publics.\nLes bâtiments s'élèvent sur des parcelles et ne sont utilisables qu'une fois les travaux terminés. Construire demande de l'argent et du temps, et plus un bâtiment est grand, plus le chantier est long."
+    },
+    "transit_management": {
+      "title": "Transports publics",
+      "body": "Grâce aux transports publics comme les bus urbains et le métro, les habitants sans voiture peuvent eux aussi se rendre dans des lieux de travail ou des commerces éloignés. Les lignes louent des véhicules aux dépôts pour circuler et perçoivent un tarif auprès des passagers.\nRaccourcir l'intervalle rend le service plus pratique, mais exige davantage de véhicules. Si les véhicules manquent, la fréquence diminue ; si la capacité de transport ne suffit pas au nombre de passagers, les véhicules deviennent bondés."
+    },
+    "prop_placement": {
+      "title": "Placement de décors",
+      "body": "Placez des décors tels que des forêts, des buissons et des rochers. Cela ne coûte rien.\nLes arbres dispersés en peignant une zone apportent de la nature au cadre de vie tant que le terrain reste non aménagé. Les décors posés un par un sont purement visuels."
+    },
+    "city_development": {
+      "title": "Développement urbain automatique",
+      "body": "Crée automatiquement et en une fois des plans de routes et de parcelles. Avec « Extension auto », il suffit de choisir le nombre d'îlots à ajouter pour que des routes et des parcelles soient créées aux endroits reliés à la zone urbaine actuelle. Avec « Développement de zone », la zone peinte est découpée selon des modèles comme le quadrillage ou la banlieue résidentielle.\nLes routes confirmées passent en « Construction planifiée » et génèrent des parcelles en bordure une fois achevées. Quand les parcelles vacantes se font rares, la ville propose elle aussi des extensions similaires à la fin du tour."
+    },
+    "construction_projects": {
+      "title": "Projets de construction",
+      "body": "Consultez en un seul endroit l'ensemble des bâtiments et des routes prévus ou en chantier. En ajoutant une étiquette lors de la construction, les chantiers portant la même étiquette sont regroupés en un seul projet, ce qui permet de voir le coût total et la durée restante.\nDans le diagramme de Gantt, vous pouvez modifier le moment du lancement et la vitesse de construction. Décaler les chantiers moins urgents permet de lisser le coût de construction par tour."
+    },
+    "city_regulation": {
+      "title": "Réglementations",
+      "body": "Définissez les règles applicables à toute la ville : temps de travail, protection sociale, éducation, limitations de vitesse, stationnement obligatoire, entretien des bâtiments, accueil de l'immigration et approbation automatique des propositions de fin de tour, entre autres.\nLes types et hauteurs de bâtiments autorisés ne se décident pas ici, mais par quartier."
+    },
+    "city_statistics": {
+      "title": "Statistiques",
+      "body": "Consultez par domaine l'état actuel de la ville et son évolution : population, satisfaction, santé, revenus, économie, emploi, trajets, immobilier et tourisme, entre autres. Vous pouvez aussi comparer les quartiers.\nEn cas de difficulté dans la ville, commencez par chercher ici ce qui fait défaut."
+    }
+  }
+}

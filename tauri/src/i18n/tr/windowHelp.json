@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Toprak işleri",
+      "body": "Toprak işleri, araziyi düzenleyen kamu çalışmalarıdır. İç kesimlerde toprağı kazıp doldurarak yüksekliği eşitler, denize bakan alanlarda ise denizi doldurarak karayı genişletir. Yamaçları düzleştirirseniz bina ve yol yapmak kolaylaşır; dolgu alanının denize bakan kısmında ise rıhtım oluşur.\nArazi, inşaat tamamlandığında değişir. Bu çalışmalar hem maliyet hem de zaman gerektirir."
+    },
+    "path_build": {
+      "title": "Yol, demiryolu ve altyapı",
+      "body": "Yollar ve demiryollarının yanı sıra elektrik iletimi için elektrik hatları ve su iletimi için su boruları da buradan döşenir. Yerleştirilenler önce “İnşaat planlandı” durumuna geçer; inşaat tamamlanana kadar ne insanlar ne de araçlar geçebilir, elektrik ve su da akmaz. İnşaat sürerken her tur inşaat maliyeti ödenir.\nBir yol tamamlandığında yol kenarında parseller oluşur. Her bir parselin boyutunu “Tamamlandığında oluşturulacak yol kenarı parselleri” seçeneğinden yolun sol ve sağ tarafı için ayrı ayrı belirleyebilirsiniz. Konut alanları için daha küçük, fabrika veya tarım alanları için daha büyük parseller seçerek gelmesini istediğiniz binalara göre belirleyin."
+    },
+    "parcel_creation": {
+      "title": "Parseller",
+      "body": "Bu oyunda binalar yalnızca parsellerin üzerine inşa edilir. Parselleri istediğiniz yerde ve şekilde kendiniz oluşturabileceğiniz gibi, yollarla birlikte otomatik olarak oluşturulmasını da sağlayabilirsiniz."
+    },
+    "zone_edit": {
+      "title": "Mahalleler",
+      "body": "Mahalleler, şehri birkaç bölüme ayıran birimlerdir. Her mahalle için inşa edilebilecek binalar gibi yapı yönetmeliklerini belirleyebilir, nüfus ve fiyatları da topluca inceleyebilirsiniz. Konut alanları ile fabrikaların yoğun olduğu mahalleleri ayrı tutarsanız, konutların hemen yanında fabrika yapılmasını önleyebilirsiniz.\nMahalleler her yol için ayrı belirlenir ve parseller, baktıkları yolun mahallesine dahil olur. Bir yolun sol ve sağ tarafını farklı mahallelere de atayabilirsiniz. Yapı yönetmeliklerini, mahalle etiketine tıklayarak açılan Mahalle ayrıntıları panelinden belirlersiniz."
+    },
+    "building_construction": {
+      "title": "İnşaat",
+      "body": "Konutlar, dükkânlar, ofisler ve fabrikalar gibi özel binalar, talep olduğunda vatandaşlar ve işletmeler tarafından kendiliğinden inşa edilir. Belediye başkanı olarak sizin inşa ettikleriniz ise elektrik santralleri, su pompaları, okullar, hastaneler ve kamu konutları gibi şehre ait tesislerdir.\nBinalar parsellerin üzerine yapılır ve inşaat tamamlanana kadar kullanılamaz. İnşaat hem maliyet hem de zaman gerektirir; bina büyüdükçe tamamlanma süresi de uzar."
+    },
+    "transit_management": {
+      "title": "Toplu taşıma",
+      "body": "Şehir otobüsleri ve metro gibi toplu taşıma hatları sayesinde arabası olmayan sakinler de uzaktaki iş yerlerine ve dükkânlara gidebilir. Hatlar, depolardan araç kiralayarak çalışır ve yolculardan bilet ücreti alır.\nSefer aralığını kısaltmak ulaşımı kolaylaştırır ancak bunun için daha fazla araç gerekir. Araç sayısı yetersiz kalırsa sefer sayısı azalır; taşıma kapasitesi yolcu sayısına yetmezse araçların içi kalabalıklaşır."
+    },
+    "prop_placement": {
+      "title": "Dekor nesnesi yerleştirme",
+      "body": "Orman, çalı ve kaya gibi dekor nesneleri yerleştirebilirsiniz. Herhangi bir maliyeti yoktur.\nBir alan çizerek yaydığınız ağaçlar, o alan geliştirilmeden kaldığı sürece yaşam çevresine doğa olarak katkı sağlar. Tek tek yerleştirilen dekor nesneleri ise yalnızca görsel amaçlıdır."
+    },
+    "city_development": {
+      "title": "Otomatik şehir geliştirme",
+      "body": "Yol ve parsel planlarını topluca ve otomatik olarak oluşturur. “Otomatik Genişlet” sekmesinde yalnızca genişletilecek blok sayısını belirlemeniz yeterlidir; mevcut kentsel alana bağlanan yerler seçilerek yollar ve parseller eklenir. “Alan Geliştirme” ise boyadığınız alanı ızgara veya banliyö konut alanı gibi düzenlerle böler.\nOnaylanan yollar “İnşaat planlandı” durumuna geçer ve tamamlandığında yol kenarında parseller oluşur. Boş parseller azaldığında şehir de tur sonunda benzer genişleme önerileri sunar."
+    },
+    "construction_projects": {
+      "title": "İnşaat projeleri",
+      "body": "Planlanan ve sürmekte olan bina ile yol işlerini bir arada inceleyebilirsiniz. İnşa ederken bir etiket eklerseniz aynı etikete sahip işler tek bir projede gruplanır; böylece toplam inşaat maliyetini ve kalan süreyi görebilirsiniz.\nGantt şemasında işe başlama zamanını ve inşaat hızını değiştirebilirsiniz. Acil olmayan işleri ileri tarihe kaydırarak tur başına inşaat maliyetini dengeleyebilirsiniz."
+    },
+    "city_regulation": {
+      "title": "Yönetmelikler",
+      "body": "Şehrin tamamı için geçerli kuralları buradan belirlersiniz. Çalışma saatleri, sosyal güvenlik, eğitim, hız sınırları, otopark zorunluluğu, bina onarımı, göçmen kabulü ve tur sonunda gelen önerilerin otomatik onaylanması gibi ayarlar burada yer alır.\nİnşa edilebilecek bina türleri ve yükseklikleri buradan değil, her mahalle için ayrı ayrı belirlenir."
+    },
+    "city_statistics": {
+      "title": "İstatistikler",
+      "body": "Nüfus, memnuniyet, sağlık, gelir, ekonomi, istihdam, işe gidiş geliş, emlak ve turizm gibi alanlarda şehrin mevcut durumunu ve zaman içindeki değişimini inceleyebilirsiniz. Mahalleleri birbirleriyle karşılaştırmak da mümkündür.\nŞehirde bir sorun ortaya çıktığında, neyin eksik olduğunu anlamak için önce buraya göz atın."
+    }
+  }
+}

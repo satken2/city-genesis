@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Terraplenagem",
+      "body": "A terraplenagem é uma obra pública destinada a modelar o terreno. No interior, o solo é escavado ou aterrado para nivelar a cota; nas zonas junto ao mar, realizam-se aterros para ampliar a terra firme. Nivelar encostas facilita a construção de edifícios e estradas, e na frente marítima do aterro forma-se um cais.\nO terreno só se altera quando a obra termina. Os trabalhos implicam custos e tempo."
+    },
+    "path_build": {
+      "title": "Estradas, ferrovia e infraestruturas",
+      "body": "Além de estradas e linhas férreas, é também aqui que se instalam linhas elétricas que transportam eletricidade e condutas que levam água. O que traçar fica primeiro como «Construção planeada» e, até a obra terminar, não podem passar pessoas nem veículos, nem circulam eletricidade ou água. Enquanto a obra decorre, o custo de construção é cobrado a cada turno.\nQuando uma estrada fica concluída, criam-se lotes ao longo dela. Pode escolher a dimensão de cada lote em separado para o lado esquerdo e para o direito em «Lotes junto à estrada criados na conclusão». Opte por lotes mais pequenos para zonas residenciais e maiores para fábricas ou terrenos agrícolas, consoante os edifícios que pretende atrair."
+    },
+    "parcel_creation": {
+      "title": "Lotes",
+      "body": "Neste jogo, os edifícios só podem ser construídos sobre lotes. Pode criar lotes no local e com a forma que desejar, ou deixar que sejam criados automaticamente em conjunto com as estradas."
+    },
+    "zone_edit": {
+      "title": "Bairros",
+      "body": "Os bairros são unidades que dividem a cidade em vários conjuntos. Em cada bairro pode definir os regulamentos de construção — como os edifícios permitidos — e consultar em conjunto a população e os preços. Manter as zonas residenciais separadas dos bairros com muitas fábricas evita que surjam fábricas mesmo ao lado das habitações.\nOs bairros são definidos por estrada, e cada lote integra o bairro da estrada para a qual dá frente. Também pode atribuir os lados esquerdo e direito de uma estrada a bairros distintos. Os regulamentos de construção definem-se em «Detalhes do bairro», que abre ao clicar na etiqueta do bairro."
+    },
+    "building_construction": {
+      "title": "Construção",
+      "body": "Os edifícios privados — como habitações, lojas, escritórios e fábricas — são construídos pelos próprios moradores e empresas sempre que há procura. Como presidente da câmara, cabe-lhe construir os equipamentos municipais, como centrais elétricas, estações elevatórias, escolas, hospitais e habitação pública.\nOs edifícios erguem-se sobre lotes e não podem ser utilizados enquanto a obra não terminar. A construção implica custos e prazo, e quanto maior for o edifício, mais tempo demora."
+    },
+    "transit_management": {
+      "title": "Transportes públicos",
+      "body": "Com transportes públicos como autocarros urbanos e metro, os moradores sem automóvel também conseguem deslocar-se até locais de trabalho e lojas distantes. As linhas alugam veículos aos depósitos para circular e cobram tarifas aos passageiros.\nReduzir o intervalo entre passagens torna o serviço mais cómodo, mas requer mais veículos. Se faltarem veículos, a frequência reduz-se; se a capacidade de transporte não chegar para os passageiros, os veículos ficam sobrelotados."
+    },
+    "prop_placement": {
+      "title": "Colocar elementos decorativos",
+      "body": "Coloque elementos decorativos como florestas, arbustos e rochas. Não têm qualquer custo.\nAs árvores espalhadas ao pintar uma área contribuem para a natureza do ambiente residencial enquanto o terreno permanecer sem urbanização. Os elementos colocados um a um são puramente visuais."
+    },
+    "city_development": {
+      "title": "Desenvolvimento urbano automático",
+      "body": "Cria automaticamente planos de estradas e lotes de uma só vez. Em «Expansão automática», basta escolher quantos quarteirões ampliar para que sejam acrescentadas estradas e lotes em locais ligados à malha urbana atual. Em «Desenvolvimento de área», a área pintada é dividida segundo modelos como quadrícula ou subúrbio residencial.\nAs estradas confirmadas ficam como «Construção planeada» e, ao serem concluídas, geram lotes junto a elas. Quando restam poucos lotes vagos, a cidade propõe também ampliações semelhantes no fim do turno."
+    },
+    "construction_projects": {
+      "title": "Projetos de construção",
+      "body": "Consulte num só local todos os edifícios e estradas planeados ou em obra. Ao atribuir uma etiqueta durante a construção, as obras com a mesma etiqueta agrupam-se num único projeto, mostrando o custo total e a duração restante.\nNo gráfico de Gantt pode ajustar o início e a velocidade de construção. Adiar obras menos urgentes permite equilibrar o custo de construção por turno."
+    },
+    "city_regulation": {
+      "title": "Regulamentos",
+      "body": "Define regras aplicáveis a toda a cidade, incluindo horário de trabalho, segurança social, educação, limites de velocidade, obrigação de estacionamento, reparação de edifícios, acolhimento de imigrantes e aprovação automática das propostas apresentadas no fim do turno.\nOs tipos e alturas de edifícios permitidos definem-se por bairro, não aqui."
+    },
+    "city_statistics": {
+      "title": "Estatísticas",
+      "body": "Consulte por área o estado atual da cidade e a sua evolução em população, satisfação, saúde, rendimento, economia, emprego, deslocações, imobiliário e turismo, entre outros. Também pode comparar bairros.\nQuando surgir algum problema na cidade, comece por procurar aqui o que está em falta."
+    }
+  }
+}

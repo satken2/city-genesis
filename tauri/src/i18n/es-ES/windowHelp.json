@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Movimiento de tierras",
+      "body": "El movimiento de tierras es una obra pública para moldear el terreno. Tierra adentro, se rebaja o se rellena el suelo para igualar su altura; en las zonas frente al mar, se rellena para ganar terreno y ampliar la superficie. Allanar las pendientes facilita levantar edificios y vías, y en el borde marítimo del terreno ganado al mar se forma un muelle.\nEl terreno cambia una vez terminada la obra. Los trabajos conllevan coste y tiempo."
+    },
+    "path_build": {
+      "title": "Vías, ferrocarril e infraestructura",
+      "body": "Además de vías y vías férreas, aquí también tiendes líneas eléctricas que llevan electricidad y tuberías que transportan agua. Lo que trazas pasa primero a «Construcción planificada» y, hasta que termine la obra, no pueden pasar ni personas ni vehículos, ni circulan la electricidad o el agua. Mientras dure la obra, se cobra el coste de construcción cada turno.\nAl completarse una vía, se crean parcelas a lo largo de ella. Puedes elegir el tamaño de cada parcela por separado para el lado izquierdo y el derecho en «Parcelas junto a la vía al terminarla». Escoge tamaños más pequeños para zonas residenciales y más grandes para fábricas o tierras agrícolas, según los edificios que quieras atraer."
+    },
+    "parcel_creation": {
+      "title": "Parcelas",
+      "body": "En este juego, los edificios solo pueden levantarse sobre parcelas. Puedes crear parcelas en cualquier lugar y con la forma que prefieras, o hacer que se generen automáticamente junto con las vías."
+    },
+    "zone_edit": {
+      "title": "Distritos",
+      "body": "Los distritos son unidades que dividen la ciudad en varias zonas. En cada distrito puedes fijar la normativa de construcción, como qué edificios se permiten, y consultar en conjunto su población y precios. Si mantienes separadas las zonas residenciales de los distritos con muchas fábricas, evitarás que se levanten fábricas justo al lado de las viviendas.\nLos distritos se asignan por vía, y cada parcela pertenece al distrito de la vía a la que da frente. También puedes asignar el lado izquierdo y el derecho de una vía a distritos distintos. La normativa de construcción se establece en «Detalle del distrito», que se abre al hacer clic en la etiqueta del distrito."
+    },
+    "building_construction": {
+      "title": "Construcción",
+      "body": "Los edificios privados, como viviendas, comercios, oficinas y fábricas, los construyen los propios residentes y empresas cuando existe demanda. Como alcalde, construyes las instalaciones municipales, como centrales eléctricas, bombas de agua, colegios, hospitales y viviendas públicas.\nLos edificios se levantan sobre parcelas y no pueden utilizarse hasta que concluye la obra. Construir requiere coste y tiempo, y cuanto mayor es el edificio, más tarda en terminarse."
+    },
+    "transit_management": {
+      "title": "Transporte público",
+      "body": "Con transporte público como autobuses urbanos y metro, los residentes sin coche también pueden desplazarse a centros de trabajo y comercios lejanos. Las líneas alquilan vehículos de las cocheras para operar y cobran tarifas a los pasajeros.\nAcortar el intervalo de paso hace el servicio más cómodo, pero exige más vehículos. Si faltan vehículos, disminuye la frecuencia; si la capacidad de transporte no basta para los pasajeros, los vehículos se saturan."
+    },
+    "prop_placement": {
+      "title": "Colocación de elementos decorativos",
+      "body": "Coloca elementos decorativos como bosques, arbustos y rocas. No tienen ningún coste.\nLos árboles distribuidos al pintar una zona aportan naturaleza al entorno residencial mientras el terreno siga sin urbanizar. Los adornos colocados uno a uno son puramente visuales."
+    },
+    "city_development": {
+      "title": "Desarrollo urbano automático",
+      "body": "Crea automáticamente planes de vías y parcelas de una sola vez. En «Expansión automática», basta con elegir cuántas manzanas ampliar para que se añadan vías y parcelas en puntos conectados al casco urbano actual. En «Desarrollo de área», la zona que pintes se divide siguiendo patrones como cuadrícula o barrio residencial suburbano.\nLas vías confirmadas pasan a «Construcción planificada» y, al terminarse, generan parcelas a sus lados. Cuando quedan pocas parcelas vacías, la ciudad también propondrá ampliaciones similares al final del turno."
+    },
+    "construction_projects": {
+      "title": "Proyectos de construcción",
+      "body": "Consulta de una vez todos los edificios y vías planificados o en obra. Si añades una etiqueta al construir, las obras con la misma etiqueta se agrupan en un solo proyecto, donde puedes comprobar el coste total y el tiempo restante.\nEn el diagrama de Gantt puedes modificar el inicio y la velocidad de construcción. Si aplazas las obras menos urgentes, podrás repartir de forma más uniforme el coste de construcción por turno."
+    },
+    "city_regulation": {
+      "title": "Normativa",
+      "body": "Establece las reglas que rigen en toda la ciudad: jornada laboral, seguridad social, educación, límites de velocidad, aparcamiento obligatorio, reparación de edificios, acogida de inmigrantes y aprobación automática de las propuestas de fin de turno, entre otras.\nLos tipos y alturas de edificios permitidos no se deciden aquí, sino en cada distrito."
+    },
+    "city_statistics": {
+      "title": "Estadísticas",
+      "body": "Consulta por ámbitos la situación actual de la ciudad y su evolución en población, satisfacción, salud, ingresos, economía, empleo, desplazamientos, inmuebles y turismo, entre otros. También puedes comparar distritos.\nSi surge algún problema en la ciudad, empieza buscando aquí qué es lo que falta."
+    }
+  }
+}

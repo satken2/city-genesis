@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Terraplenagem",
+      "body": "A terraplenagem é uma obra pública para moldar o terreno. No interior, o solo é cortado ou aterrado para nivelar a altura; nas áreas voltadas para o mar, o mar é aterrado para ampliar a terra firme. Aplainar encostas facilita construir edifícios e vias, e um cais se forma na margem do aterro voltada para o mar.\nO terreno só muda quando a obra termina. A obra tem custo e leva tempo."
+    },
+    "path_build": {
+      "title": "Vias, ferrovias e infraestrutura",
+      "body": "Além de vias e trilhos, aqui você também instala linhas de transmissão para levar energia elétrica e adutoras para levar água. O que você traça entra primeiro como “Construção planejada” e, até a obra terminar, nem pessoas nem veículos podem passar, e energia ou água também não circulam. Durante a obra, o custo de construção é cobrado a cada turno.\nQuando uma via é concluída, surgem lotes ao longo dela. Você pode escolher o tamanho de cada lote separadamente para o lado esquerdo e o direito em “Lotes ao longo da via criados na conclusão”. Escolha lotes menores para áreas residenciais e maiores para fábricas ou terras agrícolas, conforme os edifícios que deseja atrair."
+    },
+    "parcel_creation": {
+      "title": "Lotes",
+      "body": "Neste jogo, os edifícios só podem ser construídos sobre lotes. Você pode criar lotes no local e no formato que quiser, ou deixar que sejam criados automaticamente junto com as vias."
+    },
+    "zone_edit": {
+      "title": "Bairros",
+      "body": "Os bairros são unidades que dividem a cidade em setores. Em cada bairro, você define normas de construção — como quais edifícios podem ser erguidos — e acompanha a população e os preços em conjunto. Separar áreas residenciais de bairros com muitas fábricas evita que fábricas sejam construídas bem ao lado das casas.\nOs bairros são definidos por via, e cada lote passa a pertencer ao bairro da via para a qual dá frente. Você também pode atribuir os lados esquerdo e direito de uma via a bairros diferentes. As normas de construção são definidas em “Detalhes do bairro”, que abre ao clicar no rótulo do bairro."
+    },
+    "building_construction": {
+      "title": "Construção",
+      "body": "Edifícios privados — como casas, lojas, escritórios e fábricas — são construídos pelos próprios moradores e empresas quando há demanda. Como prefeito, você constrói instalações pertencentes à cidade, como usinas de energia, bombas de água, escolas, hospitais e habitação pública.\nOs edifícios são construídos sobre lotes e não podem ser usados até a obra terminar. A construção exige dinheiro e tempo, e edifícios maiores levam mais tempo para ficar prontos."
+    },
+    "transit_management": {
+      "title": "Transporte público",
+      "body": "Com transporte público como ônibus urbanos e metrô, moradores sem carro também conseguem ir a empregos e lojas distantes. As linhas alugam veículos dos depósitos para operar e cobram tarifas dos passageiros.\nReduzir o intervalo entre partidas deixa o serviço mais prático, mas exige mais veículos. Se faltarem veículos, o número de viagens diminui; se a capacidade de transporte não der conta dos passageiros, os veículos ficam lotados."
+    },
+    "prop_placement": {
+      "title": "Posicionar objetos decorativos",
+      "body": "Posicione objetos decorativos como florestas, arbustos e rochas. Não há custo algum.\nÁrvores espalhadas ao pintar uma área contam como natureza para o ambiente residencial enquanto o local permanecer sem urbanização. Objetos colocados um a um são apenas visuais."
+    },
+    "city_development": {
+      "title": "Desenvolvimento automático da cidade",
+      "body": "Cria automaticamente planos de vias e lotes de uma só vez. Em “Expansão automática”, basta definir quantos quarteirões expandir para que vias e lotes sejam adicionados em locais ligados à área urbana atual. Em “Desenvolvimento de área”, a região pintada é dividida em padrões como quadriculado ou subúrbio residencial.\nAs vias confirmadas entram como “Construção planejada” e geram lotes ao longo delas quando concluídas. Quando restam poucos lotes vagos, a cidade também propõe expansões semelhantes ao fim do turno."
+    },
+    "construction_projects": {
+      "title": "Projetos de construção",
+      "body": "Confira em um só lugar todos os edifícios e vias planejados ou em obra. Ao atribuir uma tag durante a construção, as obras com a mesma tag são agrupadas em um único projeto, mostrando o custo total e o prazo restante.\nNo gráfico de Gantt, você pode alterar quando cada obra começa e a velocidade de construção. Adiar obras menos urgentes ajuda a equilibrar o custo de construção por turno."
+    },
+    "city_regulation": {
+      "title": "Regulamentos",
+      "body": "Define regras válidas para toda a cidade, como jornada de trabalho, seguridade social, educação, limites de velocidade, exigência de estacionamento, reparo de edifícios, recebimento de imigrantes e aprovação automática das propostas que surgem ao fim do turno.\nOs tipos e as alturas de edifícios permitidos são definidos por bairro, não aqui."
+    },
+    "city_statistics": {
+      "title": "Estatísticas",
+      "body": "Acompanhe por categoria a situação atual da cidade e sua evolução ao longo do tempo em população, satisfação, saúde, renda, economia, emprego, deslocamentos, imóveis e turismo, entre outros. Também é possível comparar bairros.\nQuando surgir um problema na cidade, comece procurando aqui o que está faltando."
+    }
+  }
+}

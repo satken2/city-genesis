@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Kerja tanah",
+      "body": "Kerja tanah ialah kerja awam untuk membentuk rupa bumi. Di kawasan darat, tanah dikorek atau ditambak untuk menyamakan ketinggian; di kawasan yang menghadap laut, laut ditambak untuk meluaskan daratan. Meratakan cerun memudahkan pembinaan bangunan dan jalan, dan tembok dermaga akan terbentuk di bahagian tanah tebus guna yang menghadap laut.\nRupa bumi hanya berubah apabila pembinaan siap. Kerja ini memerlukan kos dan masa."
+    },
+    "path_build": {
+      "title": "Jalan, kereta api & infrastruktur",
+      "body": "Selain jalan dan landasan, talian elektrik yang menyalurkan elektrik serta paip air yang menyalurkan air juga dipasang di sini. Apa yang dipasang bermula sebagai “Pembinaan dirancang”; selagi pembinaan belum siap, orang dan kenderaan tidak boleh lalu, dan elektrik serta air juga belum mengalir. Sepanjang pembinaan, kos pembinaan dikenakan pada setiap giliran.\nApabila jalan siap, lot tanah akan tercipta di tepi jalan. Keluasan setiap lot boleh dipilih secara berasingan bagi sebelah kiri dan kanan jalan di bawah “Lot tepi jalan yang dicipta apabila siap”. Pilih mengikut jenis bangunan yang ingin ditarik, seperti lebih kecil untuk kawasan perumahan dan lebih luas untuk kilang atau tanah pertanian."
+    },
+    "parcel_creation": {
+      "title": "Lot tanah",
+      "body": "Dalam permainan ini, bangunan hanya boleh dibina di atas lot tanah. Selain boleh dicipta sendiri oleh pemain di mana-mana lokasi dan dalam apa jua bentuk, lot tanah juga boleh dicipta secara automatik bersama jalan."
+    },
+    "zone_edit": {
+      "title": "Daerah",
+      "body": "Daerah ialah unit yang membahagikan bandar kepada beberapa bahagian. Bagi setiap daerah, anda boleh menetapkan peraturan bangunan seperti jenis bangunan yang dibenarkan serta menyemak penduduk dan harga secara tergabung. Memisahkan daerah perumahan daripada daerah yang banyak kilang mengelakkan kilang dibina betul-betul di sebelah rumah.\nDaerah ditentukan mengikut jalan, dan lot tanah tergolong dalam daerah jalan yang dihadapinya. Sebelah kiri dan kanan jalan juga boleh ditetapkan ke daerah yang berbeza. Peraturan bangunan ditetapkan dalam Butiran daerah yang dibuka dengan mengklik label daerah."
+    },
+    "building_construction": {
+      "title": "Pembinaan",
+      "body": "Bangunan swasta seperti rumah, kedai, pejabat dan kilang akan dibina sendiri oleh penduduk dan syarikat apabila ada permintaan. Yang dibina oleh datuk bandar ialah kemudahan milik bandar seperti stesen jana kuasa, stesen pam air, sekolah, hospital dan perumahan awam.\nBangunan dibina di atas lot tanah dan tidak boleh digunakan sehingga pembinaan siap. Pembinaan memerlukan kos dan masa, dan bangunan yang lebih besar mengambil masa yang lebih lama."
+    },
+    "transit_management": {
+      "title": "Pengangkutan awam",
+      "body": "Dengan adanya pengangkutan awam seperti bas bandar dan metro, penduduk yang tidak memiliki kereta juga dapat berulang-alik ke tempat kerja atau kedai yang jauh. Laluan beroperasi dengan menyewa kenderaan daripada depoh dan mengutip tambang daripada penumpang.\nMemendekkan sela masa menjadikannya lebih mudah, tetapi memerlukan lebih banyak kenderaan. Jika kenderaan tidak mencukupi, kekerapan perjalanan akan berkurang; jika kapasiti pengangkutan tidak cukup bagi menampung penumpang, bahagian dalam kenderaan akan menjadi sesak."
+    },
+    "prop_placement": {
+      "title": "Letak objek hiasan",
+      "body": "Meletakkan hiasan seperti hutan, semak dan batu tanpa sebarang kos.\nPokok yang ditabur dengan melukis kawasan menjadi unsur alam semula jadi bagi persekitaran kediaman selagi kawasan itu kekal tidak dibangunkan. Hiasan yang diletakkan satu demi satu hanyalah untuk tujuan visual semata-mata."
+    },
+    "city_development": {
+      "title": "Pembangunan bandar automatik",
+      "body": "Menjana pelan jalan dan lot tanah secara automatik serentak. Dalam “Peluasan Auto”, anda hanya perlu menentukan bilangan blok untuk diluaskan, lalu sistem akan memilih lokasi yang bersambung dengan kawasan bandar sedia ada untuk menambah jalan dan lot. Dalam “Pembangunan Kawasan”, kawasan yang dilorek akan dibahagikan mengikut corak seperti grid atau perumahan pinggir bandar.\nJalan yang disahkan akan menjadi “Pembinaan dirancang”, dan apabila siap, lot akan tercipta di tepi jalan. Apabila lot kosong semakin berkurangan, pihak bandar juga akan mencadangkan peluasan serupa pada akhir giliran."
+    },
+    "construction_projects": {
+      "title": "Projek pembinaan",
+      "body": "Menyemak semua bangunan dan jalan yang dirancang serta sedang dibina di satu tempat. Apabila anda meletakkan tag semasa membina, kerja yang mempunyai tag sama akan digabungkan menjadi satu projek, memaparkan jumlah kos pembinaan dan baki tempoh pembinaan.\nPada carta Gantt, anda boleh mengubah masa mula dan kelajuan pembinaan. Menganjakkan kerja yang tidak mendesak ke belakang membantu menyamaratakan kos pembinaan setiap giliran."
+    },
+    "city_regulation": {
+      "title": "Peraturan",
+      "body": "Menetapkan peraturan yang berkuat kuasa di seluruh bandar, termasuk waktu bekerja, keselamatan sosial, pendidikan, had laju, keperluan tempat letak kereta, pembaikan bangunan, penerimaan imigran serta kelulusan automatik bagi cadangan yang muncul pada akhir giliran.\nJenis dan ketinggian bangunan yang boleh dibina tidak ditetapkan di sini, sebaliknya ditentukan mengikut daerah."
+    },
+    "city_statistics": {
+      "title": "Statistik",
+      "body": "Menyemak keadaan semasa bandar dan perubahannya mengikut bidang seperti penduduk, kepuasan, kesihatan, pendapatan, ekonomi, pekerjaan, perjalanan kerja, hartanah dan pelancongan. Perbandingan antara daerah juga boleh dilakukan.\nApabila masalah timbul di bandar, mulakan di sini untuk mengenal pasti apa yang masih kurang."
+    }
+  }
+}

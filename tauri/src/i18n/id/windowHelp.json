@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Pekerjaan tanah",
+      "body": "Pekerjaan tanah adalah pekerjaan umum untuk membentuk medan. Di daratan, tanah digali atau diuruk untuk meratakan ketinggiannya; di area yang menghadap laut, laut direklamasi untuk memperluas daratan. Meratakan lereng memudahkan pembangunan bangunan dan jalan, dan pada sisi lahan reklamasi yang menghadap laut akan terbentuk dinding dermaga.\nMedan baru berubah setelah pekerjaan selesai. Pekerjaan ini memerlukan biaya dan waktu."
+    },
+    "path_build": {
+      "title": "Jalan, rel, dan infrastruktur",
+      "body": "Selain jalan dan rel kereta, saluran listrik untuk mengalirkan listrik serta pipa air untuk menyalurkan air juga dipasang di sini. Yang baru dipasang akan berstatus “Pembangunan direncanakan” terlebih dahulu; hingga pembangunan selesai, orang maupun kendaraan belum bisa lewat, dan listrik serta air pun belum mengalir. Selama pembangunan berlangsung, biaya pembangunan dikenakan setiap giliran.\nSaat jalan selesai dibangun, kavling akan terbentuk di tepi jalan. Luas satu kavling dapat dipilih terpisah untuk sisi kiri dan kanan jalan di “Kavling tepi jalan yang dibuat saat selesai”. Sesuaikan dengan bangunan yang ingin dihadirkan—lebih kecil untuk permukiman, dan lebih luas untuk pabrik atau lahan pertanian."
+    },
+    "parcel_creation": {
+      "title": "Kavling",
+      "body": "Dalam permainan ini, bangunan hanya bisa berdiri di atas kavling. Selain dapat dibuat sendiri oleh pemain di lokasi dan bentuk sesuka hati, kavling juga bisa terbentuk otomatis bersama pembangunan jalan."
+    },
+    "zone_edit": {
+      "title": "Distrik",
+      "body": "Distrik adalah satuan yang membagi kota menjadi beberapa wilayah. Untuk tiap distrik, Anda dapat menetapkan peraturan bangunan seperti jenis bangunan yang boleh didirikan, serta memeriksa populasi dan harga secara terpadu. Memisahkan distrik permukiman dari distrik yang banyak pabriknya mencegah pabrik berdiri tepat di sebelah rumah warga.\nDistrik ditentukan per jalan, dan kavling masuk ke distrik jalan yang dihadapinya. Sisi kiri dan kanan jalan pun dapat dimasukkan ke distrik yang berbeda. Peraturan bangunan diatur melalui Detail distrik yang dibuka dengan mengeklik label distrik."
+    },
+    "building_construction": {
+      "title": "Konstruksi",
+      "body": "Bangunan swasta seperti rumah, toko, kantor, dan pabrik akan dibangun sendiri oleh warga maupun perusahaan jika ada permintaan. Yang dibangun oleh wali kota adalah fasilitas milik kota, seperti pembangkit listrik, pompa air, sekolah, rumah sakit, dan perumahan milik kota.\nBangunan berdiri di atas kavling dan belum bisa digunakan hingga pembangunan selesai. Pembangunan membutuhkan biaya dan waktu, dan makin besar bangunannya makin lama pula pengerjaannya."
+    },
+    "transit_management": {
+      "title": "Transportasi umum",
+      "body": "Dengan transportasi umum seperti bus kota dan metro, warga yang tidak punya mobil pun dapat bepergian ke tempat kerja atau toko yang jauh. Rute beroperasi dengan menyewa kendaraan dari depo dan memungut tarif dari penumpang.\nMemperpendek selang keberangkatan memang membuat layanan lebih praktis, tetapi membutuhkan lebih banyak kendaraan. Jika kendaraan kurang, jumlah perjalanan akan berkurang; jika kapasitas angkut tidak mencukupi jumlah penumpang, kondisi di dalam kendaraan akan sesak."
+    },
+    "prop_placement": {
+      "title": "Penempatan objek dekoratif",
+      "body": "Menempatkan hiasan seperti hutan, semak, dan batu tanpa biaya.\nPepohonan yang ditebar dengan menggambar area akan menjadi unsur alam bagi lingkungan tempat tinggal selama area tersebut tetap tidak dikembangkan. Hiasan yang diletakkan satu per satu hanya bersifat visual."
+    },
+    "city_development": {
+      "title": "Pengembangan kota otomatis",
+      "body": "Membuat rencana jalan dan kavling secara otomatis sekaligus. Pada “Perluasan Otomatis”, Anda cukup menentukan jumlah blok yang ingin diperluas, lalu sistem akan memilih lokasi yang terhubung dengan kawasan perkotaan saat ini untuk menambahkan jalan dan kavling. Pada “Pengembangan Area”, area yang Anda warnai akan dibagi dengan pola seperti kisi atau permukiman pinggiran kota.\nJalan yang sudah dikonfirmasi akan berstatus “Pembangunan direncanakan” dan membentuk kavling di tepi jalan setelah selesai. Ketika kavling kosong menipis, pemerintah kota juga akan mengajukan usulan perluasan serupa pada akhir giliran."
+    },
+    "construction_projects": {
+      "title": "Proyek konstruksi",
+      "body": "Memeriksa seluruh bangunan dan jalan yang direncanakan maupun sedang dibangun sekaligus. Jika Anda memberi tag saat membangun, pekerjaan dengan tag yang sama akan digabungkan menjadi satu proyek sehingga total biaya pembangunan dan sisa durasi pengerjaannya dapat terlihat.\nPada diagram Gantt, Anda dapat mengubah waktu mulai dan kecepatan pembangunan. Menggeser pekerjaan yang tidak mendesak ke belakang membantu meratakan biaya pembangunan per giliran."
+    },
+    "city_regulation": {
+      "title": "Peraturan",
+      "body": "Menetapkan aturan yang berlaku untuk seluruh kota, mencakup jam kerja, jaminan sosial, pendidikan, batas kecepatan, kewajiban penyediaan parkir, perbaikan bangunan, penerimaan pendatang, serta persetujuan otomatis untuk usulan yang muncul di akhir giliran.\nJenis dan ketinggian bangunan yang boleh didirikan tidak diatur di sini, melainkan ditetapkan per distrik."
+    },
+    "city_statistics": {
+      "title": "Statistik",
+      "body": "Memeriksa kondisi kota saat ini beserta perkembangannya per bidang, seperti populasi, kepuasan, kesehatan, pendapatan, ekonomi, ketenagakerjaan, komuter, properti, dan pariwisata. Anda juga dapat membandingkan antardistrik.\nJika timbul masalah di kota, mulailah dari sini untuk mencari tahu apa yang masih kurang."
+    }
+  }
+}

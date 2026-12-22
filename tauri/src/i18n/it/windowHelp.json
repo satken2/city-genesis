@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Movimento terra",
+      "body": "Il movimento terra è un'opera pubblica che modella il terreno. Nell'entroterra si scava o si riporta terra per livellare la quota; lungo le aree affacciate sul mare si esegue una colmata per estendere la terraferma. Spianare i pendii rende più facile costruire edifici e strade, e lungo il lato rivolto al mare del terreno di colmata si forma un muro di sponda.\nIl terreno cambia solo a lavori ultimati. Le opere richiedono denaro e tempo."
+    },
+    "path_build": {
+      "title": "Strade, ferrovie e infrastrutture",
+      "body": "Oltre a strade e binari, qui posi anche le linee elettriche che portano elettricità e le condotte idriche che portano acqua. Ciò che posi passa prima in “Costruzione pianificata”: finché i lavori non sono finiti, non possono passare né persone né veicoli, e non scorrono né elettricità né acqua. Per tutta la durata dei lavori, il costo di costruzione viene addebitato ogni turno.\nUna volta completata una strada, lungo i suoi lati nascono dei lotti. Puoi scegliere la dimensione di ciascun lotto separatamente per il lato sinistro e quello destro in “Lotti lungo la strada creati al completamento”. Scegli lotti più piccoli per le zone residenziali e più ampi per fabbriche o terreni agricoli, in base agli edifici che vuoi accogliere."
+    },
+    "parcel_creation": {
+      "title": "Lotti",
+      "body": "In questo gioco gli edifici possono sorgere solo sui lotti. Puoi creare lotti nel punto e con la forma che preferisci, oppure farli generare automaticamente insieme alle strade."
+    },
+    "zone_edit": {
+      "title": "Quartieri",
+      "body": "I quartieri sono le unità che dividono la città in più aree. Per ciascun quartiere puoi fissare norme edilizie, come i tipi di edifici consentiti, e consultare insieme popolazione e prezzi. Tenere separate le zone residenziali dai quartieri con molte fabbriche evita che sorgano fabbriche proprio accanto alle abitazioni.\nI quartieri si definiscono per strada, e ogni lotto rientra nel quartiere della strada su cui si affaccia. Puoi anche assegnare il lato sinistro e quello destro di una strada a quartieri diversi. Le norme edilizie si impostano in “Dettagli del quartiere”, che si apre cliccando sull'etichetta del quartiere."
+    },
+    "building_construction": {
+      "title": "Costruzione",
+      "body": "Gli edifici privati, come abitazioni, negozi, uffici e fabbriche, vengono costruiti in autonomia da abitanti e imprese quando c'è domanda. Come sindaco, costruisci le strutture di proprietà comunale come centrali elettriche, pompe idriche, scuole, ospedali e case popolari.\nGli edifici sorgono sui lotti e non possono essere utilizzati finché i lavori non terminano. Costruire richiede denaro e tempo, e più grande è l'edificio, più tempo occorre."
+    },
+    "transit_management": {
+      "title": "Trasporto pubblico",
+      "body": "Con il trasporto pubblico, come autobus urbani e metropolitana, anche i residenti senza auto possono raggiungere posti di lavoro e negozi lontani. Le linee noleggiano i veicoli dai depositi per circolare e incassano le tariffe dai passeggeri.\nRidurre l'intervallo tra le corse rende il servizio più comodo, ma richiede più veicoli. Se i veicoli non bastano, il numero di corse cala; se la capacità di trasporto non è sufficiente per i passeggeri, i mezzi si affollano."
+    },
+    "prop_placement": {
+      "title": "Posizionamento elementi decorativi",
+      "body": "Posiziona elementi decorativi come boschi, cespugli e rocce. Non comporta alcun costo.\nGli alberi sparsi tracciando un'area contribuiscono alla natura dell'ambiente residenziale finché il terreno resta inedificato. Gli elementi posizionati uno per uno hanno uno scopo puramente estetico."
+    },
+    "city_development": {
+      "title": "Sviluppo automatico della città",
+      "body": "Crea automaticamente in un colpo solo piani di strade e lotti. In “Espansione auto” basta decidere di quanti isolati espandersi per aggiungere strade e lotti in punti collegati all'area urbana attuale. In “Sviluppo area” la zona tracciata viene suddivisa secondo schemi come la griglia o il sobborgo residenziale.\nLe strade confermate passano in “Costruzione pianificata” e, una volta ultimate, creano lotti lungo i lati. Quando i lotti liberi scarseggiano, a fine turno è la città stessa a proporre espansioni simili."
+    },
+    "construction_projects": {
+      "title": "Progetti di costruzione",
+      "body": "Controlla in un solo posto tutti gli edifici e le strade pianificati o in costruzione. Assegnando un tag al momento della costruzione, i lavori con lo stesso tag vengono raggruppati in un unico progetto, mostrando il costo totale e il tempo di costruzione residuo.\nNel diagramma di Gantt puoi modificare l'avvio dei lavori e la velocità di costruzione. Rimandare i lavori meno urgenti aiuta a distribuire in modo più uniforme il costo di costruzione per turno."
+    },
+    "city_regulation": {
+      "title": "Norme",
+      "body": "Imposta le regole valide per tutta la città: orari di lavoro, previdenza sociale, istruzione, limiti di velocità, obbligo di parcheggio, riparazione degli edifici, accoglienza dell'immigrazione e approvazione automatica delle proposte di fine turno, tra le altre.\nI tipi e le altezze degli edifici consentiti non si decidono qui, ma quartiere per quartiere."
+    },
+    "city_statistics": {
+      "title": "Statistiche",
+      "body": "Controlla per settore lo stato attuale della città e la sua evoluzione: popolazione, soddisfazione, salute, reddito, economia, occupazione, pendolarismo, immobiliare e turismo, tra gli altri. Puoi anche confrontare i quartieri.\nQuando in città sorge un problema, inizia da qui per scoprire cosa manca."
+    }
+  }
+}

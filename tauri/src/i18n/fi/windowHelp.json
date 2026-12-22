@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Maanrakennus",
+      "body": "Maanrakennus on julkista työtä, jolla muokataan maastoa. Sisämaassa maata leikataan tai täytetään korkeuden tasaamiseksi, ja mereen rajoittuvilla alueilla merta täytetään lisämaan luomiseksi. Rinteiden tasoittaminen helpottaa rakennusten ja teiden rakentamista, ja täyttömaan merenpuoleiselle reunalle syntyy laiturimuuri.\nMaasto muuttuu vasta, kun työ valmistuu. Rakentaminen vaatii rahaa ja aikaa."
+    },
+    "path_build": {
+      "title": "Tiet, raiteet ja infra",
+      "body": "Teiden ja raiteiden lisäksi täällä vedetään sähköä kuljettavia voimalinjoja ja vettä kuljettavia vesiputkia. Sijoitetut kohteet saavat ensin tilan ”Rakentaminen suunniteltu”, eivätkä ihmiset tai ajoneuvot pääse kulkemaan eivätkä sähkö tai vesi virtaa ennen kuin työ on valmis. Rakentamisen aikana rakennuskustannuksia kuluu jokaisella vuorolla.\nKun tie valmistuu, sen varteen syntyy tontteja. Yksittäisen tontin koon voit valita tien vasemmalle ja oikealle puolelle erikseen kohdasta ”Valmistuessa luotavat tienvarsitontit”. Valitse tonttikoko toivomiesi rakennusten mukaan: asuinalueille pienempiä, tehtaille ja viljelysmaille suurempia."
+    },
+    "parcel_creation": {
+      "title": "Tontit",
+      "body": "Tässä pelissä rakennuksia voi rakentaa vain tonteille. Voit luoda tontteja itse haluamaasi paikkaan ja muotoon, ja niitä voidaan myös luoda automaattisesti teiden yhteydessä."
+    },
+    "zone_edit": {
+      "title": "Kaupunginosat",
+      "body": "Kaupunginosa on yksikkö, joka jakaa kaupungin pienempiin kokonaisuuksiin. Kullekin kaupunginosalle voi määrittää rakentamismääräykset, kuten sallitut rakennukset, ja sen väestöä ja hintatasoa voi tarkastella yhdessä. Pitämällä asuinalueet ja runsaasti tehtaita sisältävät kaupunginosat erillään estät tehtaiden rakentamisen aivan asuntojen viereen.\nKaupunginosat määräytyvät teittäin, ja jokainen tontti kuuluu sen tien kaupunginosaan, jonka varressa se on. Tien vasen ja oikea puoli voivat kuulua myös eri kaupunginosiin. Rakentamismääräykset asetetaan Kaupunginosan tiedot -ikkunassa, joka avautuu napsauttamalla kaupunginosan nimiötä."
+    },
+    "building_construction": {
+      "title": "Rakentaminen",
+      "body": "Yksityiset rakennukset, kuten asunnot, kaupat, toimistot ja tehtaat, syntyvät asukkaiden ja yritysten rakentamina aina, kun kysyntää on. Pormestarina rakennat kaupungin omistamia laitoksia, kuten voimalaitoksia, vesipumppaamoja, kouluja, sairaaloita ja kunnallisia asuntoja.\nRakennukset nousevat tonteille, eikä niitä voi käyttää ennen kuin rakentaminen valmistuu. Rakentaminen vaatii rahaa ja aikaa, ja mitä suurempi rakennus on, sitä kauemmin se kestää."
+    },
+    "transit_management": {
+      "title": "Joukkoliikenne",
+      "body": "Joukkoliikenteen, kuten kaupunkibussien ja metron, ansiosta myös autottomat asukkaat pääsevät kauempana sijaitseville työpaikoille ja kauppoihin. Linjat vuokraavat kalustonsa varikoilta liikennöintiä varten ja keräävät matkustajilta lipun hinnan.\nLyhyempi vuoroväli tekee linjasta kätevämmän, mutta vaatii vastaavasti enemmän kalustoa. Jos kalustoa ei ole tarpeeksi, vuorojen määrä vähenee, ja jos kuljetuskapasiteetti ei riitä matkustajamäärälle, kulkuneuvot ruuhkautuvat."
+    },
+    "prop_placement": {
+      "title": "Koriste-esineiden sijoittelu",
+      "body": "Sijoita koristeita, kuten metsiä, pensaita ja kiviä. Se ei maksa mitään.\nAlueen piirtämällä sirotellut puut toimivat asuinympäristön luontona niin kauan kuin alue pysyy rakentamattomana. Yksitellen sijoitetut koristeet ovat pelkästään visuaalisia."
+    },
+    "city_development": {
+      "title": "Kaupungin automaattinen kehitys",
+      "body": "Luo teiden ja tonttien suunnitelmat yhdellä kertaa automaattisesti. Toiminnossa ”Automaattilaajennus” valitset vain laajennettavien korttelien määrän, jolloin nykyiseen kaupunkialueeseen liittyvistä kohdista valitaan paikat uusille teille ja tonteille. Toiminnossa ”Aluekehitys” maalaamasi alue jaetaan mallin mukaan, kuten ruutukaavaan tai esikaupunkialueeksi.\nVahvistetut tiet saavat tilan ”Rakentaminen suunniteltu”, ja niiden valmistuttua tien varteen syntyy tontteja. Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa samanlaista laajennusta vuoron lopussa."
+    },
+    "construction_projects": {
+      "title": "Rakennushankkeet",
+      "body": "Tarkastele kaikkia suunnitteilla ja rakenteilla olevia rakennuksia ja teitä yhdessä paikassa. Kun lisäät rakentaessasi tunnisteen, saman tunnisteen työt kootaan yhdeksi hankkeeksi, josta näet kokonaiskustannukset ja jäljellä olevan rakennusajan.\nGantt-kaaviossa voit muuttaa aloitusaikaa ja rakennusnopeutta. Siirtämällä vähemmän kiireellisiä töitä myöhemmäksi voit tasata vuorokohtaisia rakennuskustannuksia."
+    },
+    "city_regulation": {
+      "title": "Määräykset",
+      "body": "Päätä koko kaupunkia koskevista säännöistä. Niihin kuuluvat työajat, sosiaaliturva, koulutus, nopeusrajoitukset, pysäköintivelvoite, rakennusten korjaus, tulomuuton salliminen sekä vuoron lopussa tulevien ehdotusten automaattinen hyväksyminen.\nSallitut rakennustyypit ja -korkeudet päätetään kaupunginosittain eikä täällä."
+    },
+    "city_statistics": {
+      "title": "Tilastot",
+      "body": "Tarkastele kaupungin nykytilaa ja kehitystä osa-alueittain, kuten väestö, tyytyväisyys, terveys, tulot, talous, työllisyys, työmatkat, kiinteistöt ja matkailu. Voit myös vertailla kaupunginosia keskenään.\nKun kaupungissa ilmenee ongelmia, etsi ensin täältä, mistä on puutetta."
+    }
+  }
+}

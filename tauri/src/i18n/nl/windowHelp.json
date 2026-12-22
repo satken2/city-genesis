@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Grondwerk",
+      "body": "Grondwerk bestaat uit openbare werken om het terrein vorm te geven. Landinwaarts wordt grond afgegraven of opgehoogd om de hoogte gelijk te maken; langs de kust wordt zee opgespoten om extra land te winnen. Door hellingen af te vlakken wordt het makkelijker om gebouwen en wegen aan te leggen, en langs de zeezijde van opgespoten land ontstaat een kade.\nHet terrein verandert pas wanneer het werk klaar is. Grondwerk kost geld en tijd."
+    },
+    "path_build": {
+      "title": "Wegen, spoor en infrastructuur",
+      "body": "Naast wegen en sporen leg je hier ook hoogspanningsleidingen voor elektriciteit en waterleidingen voor water aan. Alles wat je aanlegt krijgt eerst de status “Bouw gepland”; tot de oplevering kunnen er geen mensen of voertuigen overheen en stroomt er geen elektriciteit of water. Zolang de bouw loopt, betaal je elke beurt bouwkosten.\nZodra een weg klaar is, ontstaan er percelen langs de weg. Hoe groot elk perceel wordt, kies je voor links en rechts apart onder “Percelen langs de weg na oplevering”. Kies kleiner voor woonwijken en groter voor fabrieken of landbouwgrond, afgestemd op de gebouwen die je wilt aantrekken."
+    },
+    "parcel_creation": {
+      "title": "Percelen",
+      "body": "In dit spel kunnen gebouwen alleen op percelen worden gebouwd. Je kunt zelf percelen aanmaken op elke gewenste plek en in elke vorm, of ze automatisch samen met wegen laten ontstaan."
+    },
+    "zone_edit": {
+      "title": "Wijken",
+      "body": "Wijken verdelen de stad in afzonderlijke gebieden. Per wijk kun je bouwvoorschriften instellen, zoals welke gebouwen zijn toegestaan, en de bevolking en prijzen overzichtelijk bekijken. Door woonwijken en wijken met veel fabrieken gescheiden te houden, voorkom je dat fabrieken vlak naast woningen verrijzen.\nWijken worden per weg bepaald, en elk perceel hoort bij de wijk van de weg waaraan het ligt. De linker- en rechterkant van een weg kunnen ook bij verschillende wijken horen. Bouwvoorschriften stel je in via Wijkgegevens, dat je opent door op het wijklabel te klikken."
+    },
+    "building_construction": {
+      "title": "Bouwen",
+      "body": "Particuliere gebouwen zoals woningen, winkels, kantoren en fabrieken bouwen inwoners en bedrijven zelf zodra er vraag naar is. Als burgemeester bouw je gemeentelijke voorzieningen, zoals energiecentrales, waterpompen, scholen, ziekenhuizen en gemeentelijke woningen.\nGebouwen staan op percelen en kunnen pas worden gebruikt nadat de bouw is voltooid. Bouwen kost geld en tijd, en grotere gebouwen kosten meer tijd."
+    },
+    "transit_management": {
+      "title": "Openbaar vervoer",
+      "body": "Met openbaar vervoer zoals stadsbussen en metro kunnen ook inwoners zonder auto naar verre werkplekken en winkels reizen. Lijnen huren voertuigen van depots om te rijden en innen de ritprijs bij reizigers.\nEen korter interval maakt een lijn handiger, maar vereist ook meer voertuigen. Bij een tekort aan voertuigen rijden er minder ritten, en als de vervoerscapaciteit te klein is voor het aantal reizigers, raken de voertuigen overvol."
+    },
+    "prop_placement": {
+      "title": "Decorobjecten plaatsen",
+      "body": "Plaats decoraties zoals bossen, struiken en rotsen. Hier zijn geen kosten aan verbonden.\nBomen die je verspreidt binnen een getekend gebied tellen als natuur voor de woonomgeving zolang dat gebied onbebouwd blijft. Los geplaatste decoraties zijn puur voor het uiterlijk."
+    },
+    "city_development": {
+      "title": "Automatische stadsontwikkeling",
+      "body": "Maakt in één keer automatisch plannen voor wegen en percelen. Bij “Auto-uitbreiding” geef je alleen aan met hoeveel blokken je wilt uitbreiden; de stad kiest dan plekken die aansluiten op het bestaande stedelijke gebied en voegt daar wegen en percelen toe. Bij “Gebiedsontwikkeling” wordt het ingekleurde gebied ingedeeld volgens een patroon, zoals een raster of een voorstad.\nBevestigde wegen krijgen de status “Bouw gepland” en vormen na oplevering percelen langs de weg. Wanneer vrije percelen schaars worden, stelt de stad aan het einde van een beurt op dezelfde manier een uitbreiding voor."
+    },
+    "construction_projects": {
+      "title": "Bouwprojecten",
+      "body": "Bekijk alle geplande en lopende gebouwen en wegen op één plek. Als je bij het bouwen een tag toevoegt, worden werken met dezelfde tag gebundeld in één project en zie je de totale bouwkosten en de resterende bouwtijd.\nIn het Gantt-diagram kun je het startmoment en de bouwsnelheid aanpassen. Door minder urgente werken naar achteren te schuiven, spreid je de bouwkosten per beurt gelijkmatiger."
+    },
+    "city_regulation": {
+      "title": "Voorschriften",
+      "body": "Stel regels in die voor de hele stad gelden, waaronder werktijden, sociale zekerheid, onderwijs, maximumsnelheden, parkeernorm, herstel van gebouwen, immigratie en het automatisch goedkeuren van voorstellen aan het einde van een beurt.\nWelke gebouwtypes en -hoogten zijn toegestaan, bepaal je niet hier maar per wijk."
+    },
+    "city_statistics": {
+      "title": "Statistieken",
+      "body": "Bekijk de huidige stand van de stad en de ontwikkeling ervan per categorie, zoals bevolking, tevredenheid, gezondheid, inkomen, economie, werkgelegenheid, woon-werkverkeer, vastgoed en toerisme. Je kunt ook wijken onderling vergelijken.\nAls er problemen ontstaan in de stad, zoek dan eerst hier uit wat er ontbreekt."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "windowHelp": {
+    "grading": {
+      "title": "Earthworks",
+      "body": "Earthworks are public works that shape the terrain. Inland, land is cut or filled to level its elevation; along the coast, sea is reclaimed to expand the land. Flattening slopes makes it easier to place buildings and roads, and a quay forms along the seaward edge of reclaimed land.\nThe terrain changes once construction is complete. Earthworks take both money and time."
+    },
+    "path_build": {
+      "title": "Roads, Rail & Infrastructure",
+      "body": "Lay roads and railway tracks here, along with power lines for electricity and water pipes for water. Newly placed plans start as “Construction Planned”—until construction finishes, neither people nor vehicles can pass, and no power or water flows. Construction costs are charged each turn while work is underway.\nWhen a road is completed, land parcels are created along it. You can choose the size of each parcel separately for the left and right sides under “Roadside parcels made on completion.” Pick smaller parcels for housing and larger ones for factories or farms to match the buildings you want."
+    },
+    "parcel_creation": {
+      "title": "Land Parcels",
+      "body": "In this game, buildings can only be built on land parcels. You can create land parcels anywhere in any shape you like, or have them created automatically along with roads."
+    },
+    "zone_edit": {
+      "title": "Districts",
+      "body": "Districts divide the city into manageable areas. For each district, you can set building regulations—such as what types of buildings are allowed—and view its population and prices together. Keeping residential areas separate from industrial ones prevents factories from being built right next to homes.\nDistricts are assigned per road, and each land parcel belongs to the district of the road it faces. You can even assign the left and right sides of a road to different districts. To set building regulations, click a district label to open its detail panel."
+    },
+    "building_construction": {
+      "title": "Construction",
+      "body": "Private buildings such as homes, shops, offices, and factories are built automatically by residents and businesses whenever there is demand. As mayor, you build city-owned facilities like power plants, water pumps, schools, hospitals, and public housing.\nBuildings go up on land parcels and cannot be used until construction finishes. Building takes both money and time, and larger buildings take longer to complete."
+    },
+    "transit_management": {
+      "title": "Public Transit",
+      "body": "Public transit such as city buses and metro lines lets residents without cars commute to distant workplaces and shops. Lines lease vehicles from depots to operate and collect fares from passengers.\nShorter headways make a line more convenient, but require more vehicles. If there aren't enough vehicles, service frequency drops; if capacity falls short of passenger demand, vehicles become crowded."
+    },
+    "prop_placement": {
+      "title": "Prop Placement",
+      "body": "Place decorative props such as forests, bushes, and rocks at no cost.\nTrees scattered by painting an area contribute to the natural surroundings of the living environment for as long as the area remains undeveloped. Props placed individually are purely visual."
+    },
+    "city_development": {
+      "title": "Automatic City Development",
+      "body": "Automatically generate road and land parcel plans all at once. In “Auto Expand,” simply choose how many blocks to expand by, and roads and parcels will be added in spots connected to the existing city. In “Area Fill,” the area you paint is laid out using patterns such as grid or suburban layouts.\nConfirmed roads start as “Construction Planned” and generate roadside parcels once completed. When vacant parcels run low, the city will also propose similar expansions at the end of a turn."
+    },
+    "construction_projects": {
+      "title": "Construction Projects",
+      "body": "Review all planned and ongoing buildings and roads in one place. Assigning a tag when placing construction groups works with the same tag into a single project, showing total construction cost and remaining duration.\nOn the Gantt chart, you can adjust start timing and construction speed. Delaying less urgent works helps smooth out construction costs per turn."
+    },
+    "city_regulation": {
+      "title": "Regulations",
+      "body": "Set rules that apply across the entire city, including working hours, social security, education, speed limits, parking requirements, building maintenance, immigration, and auto-approval for end-of-turn proposals.\nRules on allowed building types and heights are set per district rather than here."
+    },
+    "city_statistics": {
+      "title": "Statistics",
+      "body": "Inspect the current state of your city and how it changes over time across categories such as population, satisfaction, health, income, economy, employment, commuting, real estate, and tourism. You can also compare districts.\nWhenever a problem arises in your city, start here to find out what is lacking."
+    }
+  }
+}
