@@ -52,6 +52,7 @@
     "transitDetail": "Xem lượng khách và thu chi của tuyến. Đổi giá vé, giãn cách chuyến, số toa xe và màu trong thẻ “Cài đặt” rồi lưu; sửa lộ trình và bãi bỏ tuyến cũng ở đó.",
     "citizenList": "Tìm công dân theo tên hoặc tuổi và thêm vào danh sách theo dõi. Nút camera để camera đi theo công dân đó.",
     "citizenDetail": "Xem hộ gia đình, việc làm, đời sống và hoạt động của công dân. Có thể theo dõi bằng camera, hoặc tác động đến họ như trao tiền thưởng hay buộc chuyển đi.",
+    "vehicleDetail": "Xem hành khách và điểm đến của phương tiện đã nhấp. Nhấn Lên xe để đi cùng, rồi chuyển giữa ghế lái, ghế hành khách và góc nhìn bên ngoài.",
     "citizenRelations": "Nhấp vào một người để hiện cha mẹ, con cái và vợ hoặc chồng của họ. Đồng nghiệp, Bạn cùng lớp và Hàng xóm hiện những người ở nơi làm việc, trường học và khu xóm. Khung chấm bao quanh một hộ gia đình. Hiển thị tối đa 20 người, người cũ nhất sẽ biến mất trước.",
     "cityBudget": "Đặt ngân sách y tế, giáo dục… và thuế suất. Nhấn “Sửa” để đặt từng khoản theo tỷ lệ so với mức cần; giảm thì cơ sở đó hoạt động hạn chế. Khi thiếu tiền, mục ưu tiên thấp bị cắt trước.",
     "constructionProjects": "Công trình gom theo dự án, kèm tổng chi phí, thời gian còn lại và tiến độ. Biểu tượng con mắt để hiện/ẩn trong chế độ xem 3D. Trong biểu đồ Gantt, kéo thanh để đổi thời điểm bắt đầu, kéo đầu bên phải để đổi thời điểm kết thúc.",

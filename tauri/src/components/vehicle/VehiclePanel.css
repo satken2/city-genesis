@@ -1,0 +1,44 @@
+/* The small window leaves no room for the shared 130px label column. */
+.agent-detail-grid.vehicle-panel__rows {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.vehicle-panel__row {
+  display: contents;
+}
+
+/* Share the row by label length so the longest view name is not cut. */
+.vehicle-panel__views .agent-detail-tab {
+  flex: 1 1 auto;
+}
+
+.vehicle-panel__board {
+  padding: 6px 18px;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.vehicle-panel__board:hover {
+  background: var(--ui-key-hover);
+}
+
+.vehicle-panel__board--primary {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+  font-weight: 600;
+}
+
+.vehicle-panel__board--primary:hover {
+  background: var(--ui-key-on-hover);
+}
+
+.vehicle-panel__gone {
+  margin: 0;
+  color: var(--ui-text-muted);
+}

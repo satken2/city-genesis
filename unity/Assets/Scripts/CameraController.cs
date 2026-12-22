@@ -439,7 +439,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (DriveMode.IsOpen || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
+        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -540,7 +540,7 @@ public partial class CameraController : MonoBehaviour
             return;
         }
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible) return;
-        if (DriveMode.BlocksCamera || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera || AerialPhotoCapture.IsCapturing) return;
+        if (DriveMode.BlocksCamera || VehicleRide.IsRiding || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera || AerialPhotoCapture.IsCapturing) return;
         // In scenes with GameStateManager (the main game), reject all camera controls before game start
         // or while loading locks the camera.
         // Scenes without GameStateManager, such as standalone mesh tests,
@@ -852,7 +852,7 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleTopDownMode()
     {
-        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
+        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive) return;
         SetTopDownMode(!isTopDownMode);
     }
 
@@ -913,10 +913,10 @@ public partial class CameraController : MonoBehaviour
         Cursor.lockState = exclusive ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !exclusive;
         bool interiorHidesUi = InteriorMode.HidesGameplayUi;
-        bool hideUi = exclusive || DriveMode.IsRiding || interiorHidesUi;
-        string[] keepTypes = (!exclusive && !DriveMode.IsRiding && interiorHidesUi)
-            ? InteriorMode.ActiveKeepWindowTypes
-            : null;
+        bool hideUi = exclusive || DriveMode.IsRiding || VehicleRide.IsRiding || interiorHidesUi;
+        string[] keepTypes = exclusive || DriveMode.IsRiding ? null
+            : interiorHidesUi ? InteriorMode.ActiveKeepWindowTypes
+            : VehicleRide.KeepWindowTypes;
         string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";
         if (tauriUiHidden != hideUi || (hideUi && tauriUiKeepKey != keepKey))
         {
@@ -985,7 +985,7 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleFlyMode()
     {
-        if (DriveMode.IsOpen || InteriorMode.IsActive) return;
+        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive) return;
         SetFlyMode(!isFlyMode);
     }
 
@@ -1233,7 +1233,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void FocusOnArea(float minX, float minZ, float maxX, float maxZ)
     {
-        if (DriveMode.IsRiding || CitizenFollow.IsFollowing || InteriorMode.IsActive) return;
+        if (DriveMode.IsRiding || VehicleRide.IsRiding || CitizenFollow.IsFollowing || InteriorMode.IsActive) return;
         if (cam == null) cam = GetComponent<Camera>();
 
         Vector3 pivot = new Vector3((minX + maxX) * 0.5f, 0f, (minZ + maxZ) * 0.5f);

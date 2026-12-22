@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Driver",
+    "destination": "Destination",
+    "nextStop": "Next stop",
+    "stoppedAt": "Now at",
+    "outsideCity": "Outside the city",
+    "passengers": "Passengers",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Cargo",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Ride",
+    "leave": "Get off",
+    "view": {
+      "driver": "Driver",
+      "left": "Left seat",
+      "right": "Right seat",
+      "outside": "Outside"
+    },
+    "gone": "This vehicle is gone.",
+    "bulkCarrier": "Bulk carrier"
+  }
+}

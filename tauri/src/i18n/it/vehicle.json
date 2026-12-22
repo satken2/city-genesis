@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Conducente",
+    "destination": "Destinazione",
+    "nextStop": "Prossima fermata",
+    "stoppedAt": "Ora a",
+    "outsideCity": "Fuori città",
+    "passengers": "Passeggeri",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Carico",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Sali",
+    "leave": "Scendi",
+    "view": {
+      "driver": "Conducente",
+      "left": "Sinistra",
+      "right": "Destra",
+      "outside": "Esterno"
+    },
+    "gone": "Questo veicolo non c’è più.",
+    "bulkCarrier": "Portarinfuse"
+  }
+}

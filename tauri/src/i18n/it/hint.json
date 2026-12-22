@@ -52,6 +52,7 @@
     "transitDetail": "Controlla passeggeri e bilancio della linea. Cambia tariffa, intervallo, veicoli e colore nella scheda “Impostazioni” e salva; da lì modifichi anche il percorso o sopprimi la linea.",
     "citizenList": "Cerca i cittadini per nome o età e aggiungili alla lista dei seguiti. Il pulsante della telecamera segue il cittadino.",
     "citizenDetail": "Controlla nucleo familiare, lavoro, condizioni di vita e attività del cittadino. Seguilo con la telecamera o agisci su di lui, dal premio all'allontanamento.",
+    "vehicleDetail": "Controlla i passeggeri e la destinazione del veicolo selezionato. Premi Sali per salire a bordo e passare dal posto di guida ai sedili o alla vista esterna.",
     "citizenRelations": "Fai clic su una persona per mostrarne genitori, figli e coniuge. Colleghi, Compagni di classe e Vicini mostrano persone del lavoro, della scuola e del vicinato. Una cornice tratteggiata racchiude un nucleo familiare. Si vedono fino a 20 persone e le più vecchie scompaiono per prime.",
     "cityBudget": "Imposta i budget di sanità, istruzione ecc. e le aliquote. Con “Modifica” fissa ogni budget in % del fabbisogno; ridurlo limita l'attività delle strutture interessate. Se i fondi non bastano, si taglia prima ciò che ha priorità più bassa.",
     "constructionProjects": "Lavori raggruppati per progetto, con costo totale, tempo residuo e avanzamento. Le icone a occhio li mostrano o nascondono nella vista 3D. Nel diagramma di Gantt, trascina una barra per cambiarne l'inizio e la sua estremità destra per cambiarne la fine.",

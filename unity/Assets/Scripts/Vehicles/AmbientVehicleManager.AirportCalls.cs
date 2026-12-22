@@ -108,8 +108,9 @@ public sealed partial class AmbientVehicleManager
 
             if (airportEpoch != epoch)
             {
-                RemoveVehicles(v => v.flight != null);
+                RemoveVehicles(v => v.flight != null && v != ridden);
                 rolledTerminals.Clear();
+                if (ridden?.flight != null) rolledTerminals.Add(ridden.flight.agentId);
                 airportEpoch = epoch;
             }
             var active = new HashSet<int>();

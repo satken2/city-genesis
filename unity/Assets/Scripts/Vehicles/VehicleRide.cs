@@ -1,0 +1,350 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>Ride camera placement. Left/Right are passenger seats looking out of that side; Outside follows the vehicle from behind.</summary>
+public enum RideView { Driver, Left, Right, Outside }
+
+/// <summary>One selected vehicle, hiding which manager moves it. Rendering only; never changes city state.</summary>
+public abstract class RideTarget
+{
+    /// <summary>False once the vehicle has left the scene, such as a car entering its destination.</summary>
+    public abstract bool Alive { get; }
+
+    /// <summary>False for vehicles carrying only cargo, which offer the driver's view but no passenger seats.</summary>
+    public abstract bool HasSeats { get; }
+
+    /// <summary>Pose of the body being ridden (+Z forward). For trains, the leading car, available only while boarded.</summary>
+    public abstract bool TryGetPose(out Vector3 position, out Quaternion rotation);
+
+    /// <summary>Eye position in body space for the driver and seat views of a vehicle without a cabin model. False until the body is rendered.</summary>
+    public abstract bool TryGetEye(RideView view, out Vector3 eye);
+
+    /// <summary>Vehicle-specific fields of vehicle:state.</summary>
+    public abstract void Describe(Dictionary<string, object> state);
+
+    /// <summary>Name of the cabin model (<see cref="RideCabin"/>) shown instead of the body in the driver and seat views, if it exists.</summary>
+    public virtual string Cabin => null;
+
+    /// <summary>Rendered body that the cabin model replaces.</summary>
+    public virtual GameObject Body => null;
+
+    /// <summary>Crowding (0-1) of the cabin, and the seed fixing who sits where until everyone gets off.</summary>
+    public virtual void GetCrowding(out float crowding, out int seed) { crowding = 0; seed = 0; }
+
+    public virtual void Selected() { }
+    public virtual void Deselected() { }
+    public virtual bool Board() => true;
+    public virtual void Leave() { }
+
+    /// <summary>
+    /// Load of one run whose daily average is known. The core has no load per run, so runs vary within ±20% of the average;
+    /// keys identify the run, which keeps its load until people get on or off.
+    /// </summary>
+    protected static int RunLoad(float average, float capacity, params int[] keys)
+    {
+        const float Spread = .2f;
+        return Mathf.FloorToInt(Mathf.Min(capacity, average * Mathf.Lerp(1 - Spread, 1 + Spread, Noise(1, keys)) + Noise(2, keys)));
+    }
+
+    /// <summary>Fixed noise in [0, 1) for a set of integers.</summary>
+    private static float Noise(int salt, int[] keys)
+    {
+        unchecked
+        {
+            uint h = 0x9E3779B9u ^ (uint)salt;
+            foreach (int key in keys)
+            {
+                h = (h ^ (uint)key) * 0x7FEB352Du;
+                h = (h ^ (h >> 15)) * 0x846CA68Bu;
+                h ^= h >> 16;
+            }
+            return (h >> 8) / (float)(1 << 24);
+        }
+    }
+
+    private GameObject measured;
+    private Vector3 extent;
+
+    /// <summary>
+    /// Eye just outside a road or rail body, so the opaque shell stays out of the picture. Heights follow body height:
+    /// drivers and seated passengers of cars, buses, trucks, and trains sit around 3/4 of it.
+    /// </summary>
+    protected bool TryGetEyeOutside(GameObject body, RideView view, out Vector3 eye)
+    {
+        const float HeightRatio = .75f, Gap = 1f;
+        eye = default;
+        if (body == null) return false;
+        if (measured != body)
+        {
+            measured = body;
+            extent = Vector3.Scale(VehicleModelResolver.ModelBounds(body.transform).max, body.transform.localScale);
+        }
+        eye = view == RideView.Driver ? new Vector3(0, HeightRatio * extent.y, extent.z + Gap)
+            : new Vector3((extent.x + Gap) * (view == RideView.Left ? -1 : 1), HeightRatio * extent.y, 0);
+        return true;
+    }
+}
+
+/// <summary>
+/// Vehicle clicked in the 3D view: reports it to the vehicle panel (vehicle:state) and rides it with the camera on the panel's request.
+/// While riding, only the vehicle panel stays visible because it switches views; leaving returns to the view from before boarding.
+/// </summary>
+[DefaultExecutionOrder(100)]
+public sealed class VehicleRide : MonoBehaviour
+{
+    private static readonly string[] PanelWindow = { "vehicle_detail" };
+    private const float StateInterval = .25f;   // Interval for checking whether vehicle:state has changed.
+
+    public static VehicleRide Instance { get; private set; }
+    public static bool IsRiding => Instance != null && Instance.riding;
+    /// <summary>Whether a cabin model surrounds the camera. It moves with the view, so camera motion blur would smear it.</summary>
+    public static bool IsInCabin => Instance != null && Instance.cabin != null && Instance.cabin.Visible;
+    public static string[] KeepWindowTypes => IsRiding ? PanelWindow : null;
+
+    private RideTarget target;
+    private Dictionary<string, object> state = new() { ["alive"] = false };
+    private float nextState;
+    private bool riding, placed;
+    private RideView view;
+    private Camera cam;
+    private Vector3 position, savedPosition;
+    private Quaternion rotation = Quaternion.identity, savedRotation;
+    private float savedFov, savedNear;
+    private readonly ChaseCamera chase = new();
+    private RideCabin cabin;
+    private GameObject hiddenBody;
+    private IpcClient ipc;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Bootstrap() => Ensure();
+
+    public static VehicleRide Ensure()
+    {
+        if (Instance == null) new GameObject("VehicleRide").AddComponent<VehicleRide>();
+        return Instance;
+    }
+
+    private void Awake() { Instance = this; }
+    private void OnDestroy() { RemoveCabin(); UnbindEvents(); if (Instance == this) Instance = null; }
+
+    public static bool TryGetLoadCenter(out Vector3 center)
+    {
+        center = IsRiding ? Instance.position : default;
+        return IsRiding;
+    }
+
+    /// <summary>Viewpoint and view direction inside a cabin, for keeping rain and snow outside its windows.</summary>
+    public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
+    {
+        origin = IsInCabin ? Instance.cam.transform.position : default;
+        outward = IsInCabin ? Instance.cam.transform.forward : default;
+        return IsInCabin;
+    }
+
+    // ------------------------------------------------------------------
+    // Selection and the panel.
+    // ------------------------------------------------------------------
+
+    public void Select(RideTarget next)
+    {
+        Clear();
+        target = next;
+        IpcClient.Instance?.EmitOpenVehiclePanel();
+        EmitState(true);
+        target.Selected();
+    }
+
+    /// <summary>Reply to a newly opened panel, or repeat the last state after the vehicle is gone.</summary>
+    public void SendState() => EmitState(true);
+
+    /// <summary>The panel closed, or the city changed. Stop riding and return the vehicle to normal traffic.</summary>
+    public void Clear()
+    {
+        Leave();
+        target?.Deselected();
+        target = null;
+        state["alive"] = false;
+    }
+
+    private void EmitState(bool force)
+    {
+        nextState = Time.unscaledTime + StateInterval;
+        if (target != null)
+        {
+            var next = new Dictionary<string, object> { ["alive"] = target.Alive, ["seats"] = target.HasSeats,
+                ["view"] = riding ? view.ToString().ToLowerInvariant() : null };
+            target.Describe(next);
+            if (!force && Same(state, next)) return;
+            state = next;
+        }
+        else if (!force) return;
+        IpcClient.Instance?.EmitVehicleState(state);
+    }
+
+    private static bool Same(Dictionary<string, object> a, Dictionary<string, object> b)
+    {
+        if (a.Count != b.Count) return false;
+        foreach (var entry in b)
+            if (!a.TryGetValue(entry.Key, out var value) || !Equals(value, entry.Value)) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    // Riding.
+    // ------------------------------------------------------------------
+
+    /// <summary>Board, or switch views while riding.</summary>
+    public void Ride(string viewName)
+    {
+        if (target == null || !target.Alive || !Enum.TryParse(viewName, true, out RideView next)) return;
+        if (!target.HasSeats && (next == RideView.Left || next == RideView.Right)) return;
+        if (!riding && !Board()) return;
+        view = next;
+        placed = false;
+        chase.Reset();
+        ApplyCamera();
+        EmitState(false);
+    }
+
+    private bool Board()
+    {
+        var input = InputHandler.Instance;
+        if (InteriorMode.IsActive || (input != null && !input.IsNormalMode)) return false;
+        DriveMode.Instance?.Close(true);
+        CitizenFollow.Instance?.Stop(true);
+        var controller = CameraController.Instance;
+        if (controller != null) { controller.StopCinematicMode(); controller.SetFlyMode(false); controller.SetTopDownMode(false); }
+        RadialMenuController.Instance?.CloseAndCancel();
+        cam = Camera.main;
+        if (cam == null || !target.Board()) return false;
+        if (!target.TryGetPose(out position, out rotation)) { target.Leave(); return false; }
+        savedPosition = cam.transform.position; savedRotation = cam.transform.rotation;
+        savedFov = cam.fieldOfView; savedNear = cam.nearClipPlane;
+        cam.fieldOfView = 65; cam.nearClipPlane = .1f;
+        riding = true;
+        cabin = target.Cabin != null ? RideCabin.Create(target.Cabin) : null;
+        UpdatePassengers();
+        TrafficClock.SetPaused(false);
+        controller?.RefreshCameraModePresentation();
+        CameraCellChecker.Instance?.ResetViewState();
+        return true;
+    }
+
+    public void Leave()
+    {
+        if (!riding) return;
+        riding = false;
+        RemoveCabin();
+        target?.Leave();
+        if (cam != null)
+        {
+            cam.fieldOfView = savedFov; cam.nearClipPlane = savedNear;
+            CameraController.Instance?.SetView(savedPosition, savedRotation);
+        }
+        CameraController.Instance?.RefreshCameraModePresentation();
+        CameraCellChecker.Instance?.ResetViewState();
+        EmitState(false);
+    }
+
+    private void Update()
+    {
+        BindEvents();
+        if (target == null) return;
+        if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { Clear(); return; }
+        if (riding && (!target.Alive || DriveMode.IsOpen || CitizenFollow.IsFollowing
+            || (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape)))) Leave();
+        if (!target.Alive)
+        {
+            EmitState(false);
+            Clear();
+            return;
+        }
+        if (Time.unscaledTime >= nextState) { EmitState(false); UpdatePassengers(); }
+    }
+
+    private void LateUpdate()
+    {
+        if (!riding || cam == null) return;
+        if (target.TryGetPose(out var nextPosition, out var nextRotation)) { position = nextPosition; rotation = nextRotation; }
+        ApplyCamera();
+    }
+
+    private void ApplyCamera()
+    {
+        ShowCabin(view != RideView.Outside);
+        if (view == RideView.Outside) { chase.Apply(cam, position, rotation * Vector3.forward, Time.unscaledDeltaTime); return; }
+        Vector3 eye;
+        if (cabin != null) { if (!cabin.Visible) return; eye = cabin.Eye(view); }
+        else if (!target.TryGetEye(view, out eye)) return;
+        Vector3 facing = view == RideView.Driver ? Vector3.forward : view == RideView.Left ? Vector3.left : Vector3.right;
+        Quaternion look = Quaternion.LookRotation(rotation * facing, Vector3.up) * Quaternion.Euler(5, 0, 0);
+        // Smooth only rotation; a lagging position would sink into the body at speed.
+        cam.transform.SetPositionAndRotation(position + rotation * eye, !placed ? look
+            : Quaternion.Slerp(cam.transform.rotation, look, 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime)));
+        placed = true;
+    }
+
+    /// <summary>Put the cabin model where the body is and hide the body. The leading car, and so the body, changes when a train reverses.</summary>
+    private void ShowCabin(bool inside)
+    {
+        if (cabin == null) return;
+        var body = inside ? target.Body : null;
+        cabin.Visible = body != null;
+        if (hiddenBody != body)
+        {
+            SetBodyHidden(hiddenBody, false);
+            SetBodyHidden(body, true);
+            hiddenBody = body;
+        }
+        if (body != null) cabin.Place(position, rotation, body.transform.localScale.z);
+    }
+
+    private void UpdatePassengers()
+    {
+        if (cabin == null) return;
+        target.GetCrowding(out float crowding, out int seed);
+        cabin.ShowPassengers(crowding, seed);
+    }
+
+    private void RemoveCabin()
+    {
+        SetBodyHidden(hiddenBody, false);
+        hiddenBody = null;
+        cabin?.Dispose();
+        cabin = null;
+    }
+
+    private static void SetBodyHidden(GameObject body, bool hidden)
+    {
+        if (body == null) return;
+        foreach (var renderer in body.GetComponentsInChildren<Renderer>(true)) renderer.forceRenderingOff = hidden;
+    }
+
+    // ------------------------------------------------------------------
+    // Session.
+    // ------------------------------------------------------------------
+
+    private void BindEvents()
+    {
+        if (ipc == IpcClient.Instance) return;
+        UnbindEvents(); ipc = IpcClient.Instance;
+        if (ipc == null) return;
+        ipc.OnSessionReset += Clear; ipc.OnGameEnd += Clear; ipc.OnSessionForceReload += Clear;
+        ipc.OnWorldChangeState += ChangeState;
+    }
+
+    private void UnbindEvents()
+    {
+        if (ipc == null) return;
+        ipc.OnSessionReset -= Clear; ipc.OnGameEnd -= Clear; ipc.OnSessionForceReload -= Clear;
+        ipc.OnWorldChangeState -= ChangeState;
+        ipc = null;
+    }
+
+    private void ChangeState(string next, Dictionary<string, object> parameters)
+    {
+        if (next != "STATE_NORMAL") Leave();
+    }
+}

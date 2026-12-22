@@ -24,7 +24,7 @@ public partial class VehicleManager
         }
     }
 
-    /// <summary>Ray intersection with a body-oriented box, using the same test as <see cref="TransitVehicleManager.TryPick"/>.</summary>
+    /// <summary>Ray intersection with a body-oriented box, using the same test as <see cref="TransitVehicleManager.TryPickTrain"/>.</summary>
     public bool RayHit(Vehicle v, Ray ray, out float distance)
     {
         distance = float.PositiveInfinity;

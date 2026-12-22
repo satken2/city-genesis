@@ -244,15 +244,15 @@ public class InputHandler : MonoBehaviour
     private void Update()
     {
         if (!ApiClient.BackendConnected && isDragging) EndDrag();
-        // Block all mouse input (click/hover/drag) in fly/photography/drive/interior/tutorial modes.
+        // Block all mouse input (click/hover/drag) in fly/photography/drive/ride/interior/tutorial modes.
         // Disable 3D object selection and hover (including tooltips) completely during free flight,
         // returning before any other checks.
-        if (!ApiClient.BackendConnected || TutorialRuntime.BlocksWorldInput || DriveMode.IsOpen || InteriorMode.BlocksWorldInput || (CameraController.Instance != null && CameraController.Instance.BlocksWorldInput))
+        if (!ApiClient.BackendConnected || TutorialRuntime.BlocksWorldInput || DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.BlocksWorldInput || (CameraController.Instance != null && CameraController.Instance.BlocksWorldInput))
         {
             ClearHover();
             TooltipManager.Instance?.Hide();
             TransitSelection.Cancel();
-            CitizenPickSelection.Cancel();
+            MovingObjectSelection.Cancel();
             hasPendingClick = false;
             hasPendingTerrainClick = false;
             hasPendingRightClick = false;
@@ -268,7 +268,7 @@ public class InputHandler : MonoBehaviour
             ClearHover();
             TooltipManager.Instance?.Hide();
             TransitSelection.Cancel();
-            CitizenPickSelection.Cancel();
+            MovingObjectSelection.Cancel();
             hasPendingClick = false;
             hasPendingTerrainClick = false;
             hasPendingRightClick = false;
@@ -312,7 +312,7 @@ public class InputHandler : MonoBehaviour
             TooltipManager.Instance?.Hide();
             // Discard pending clicks on UI clicks.
             TransitSelection.Cancel();
-            CitizenPickSelection.Cancel();
+            MovingObjectSelection.Cancel();
             hasPendingClick = false;
             hasPendingTerrainClick = false;
             hasPendingRightClick = false;
@@ -331,7 +331,7 @@ public class InputHandler : MonoBehaviour
             TooltipManager.Instance?.Hide();
             // Discard pending clicks when camera dragging is confirmed.
             TransitSelection.Cancel();
-            CitizenPickSelection.Cancel();
+            MovingObjectSelection.Cancel();
             hasPendingClick = false;
             hasPendingTerrainClick = false;
             hasPendingRightClick = false;
@@ -350,19 +350,16 @@ public class InputHandler : MonoBehaviour
         if (GetModeForObjectType(InputObjectType.PATH) == InputMode.MODE_NORMAL
             && GetModeForObjectType(InputObjectType.TERRAIN) == InputMode.MODE_NORMAL)
         {
-            // Skip citizen picking during epoch execution because /citizens/pick always reports busy
+            // Skip objects needing a sampled citizen during epoch execution because /citizens/pick always reports busy
             // and would otherwise steal clicks from underlying roads.
-            bool pickedCitizen = false;
-            if (epochExecuting) CitizenPickSelection.Cancel();
-            else pickedCitizen = CitizenPickSelection.ProcessPointer(Camera.main);
-            if (pickedCitizen || TransitSelection.ProcessPointer(Camera.main))
+            if (MovingObjectSelection.ProcessPointer(Camera.main, !epochExecuting) || TransitSelection.ProcessPointer(Camera.main))
             {
                 ClearHover(); TooltipManager.Instance?.Hide();
                 hasPendingClick = false; hasPendingTerrainClick = false;
                 return;
             }
         }
-        else { CitizenPickSelection.Cancel(); TransitSelection.Cancel(); }
+        else { MovingObjectSelection.Cancel(); TransitSelection.Cancel(); }
 
         // Cast a ray from the camera through the mouse position.
         Vector3 mousePosition = InputUtil.MousePosition;

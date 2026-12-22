@@ -116,8 +116,9 @@ public sealed partial class AmbientVehicleManager
 
             if (portEpoch != epoch)
             {
-                RemoveVehicles(v => v.call != null);
+                RemoveVehicles(v => v.call != null && v != ridden);
                 rolledPorts.Clear();
+                if (ridden?.call != null) rolledPorts.Add(ridden.call.agentId);
                 portEpoch = epoch;
             }
             var active = new HashSet<int>();

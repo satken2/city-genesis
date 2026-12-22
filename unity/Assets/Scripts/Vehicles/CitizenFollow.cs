@@ -18,6 +18,26 @@ public sealed class FollowRun
     public Vector3 arrivalPoint;
     public bool done;
     public const float ArrivalReach = 60f;
+
+    /// <summary>
+    /// Section of a car trip from steps[start]. Stops before the car boards a ferry, where it leaves the road; otherwise it ends at arrival.
+    /// </summary>
+    public static FollowRun ForCar(CitizenTrip trip, int start, Vector3? arrival)
+    {
+        var run = new FollowRun();
+        for (int i = start; i < trip.steps.Count; i++)
+        {
+            var step = trip.steps[i];
+            if (step.type != Constants.PATH_STREET && step.type != Constants.PATH_MOTORWAY) return run;
+            if (i > start)
+                for (int leg = trip.steps[i - 1].leg + 1; leg < step.leg; leg++)
+                    if (trip.legs[leg].kind == "transit") return run;
+            run.paths.Add(step.path_id);
+            run.forwards.Add(step.forward);
+        }
+        if (arrival.HasValue) { run.hasArrival = true; run.arrivalPoint = arrival.Value; }
+        return run;
+    }
 }
 
 /// <summary>
@@ -97,10 +117,10 @@ public sealed class CitizenFollow : MonoBehaviour
     // Citizen represented by the clicked entity.
     // ------------------------------------------------------------------
 
-    /// <summary>Ask the core to sample a citizen for a clicked car/pedestrian and open the citizen panel. Do not resample the same entity.</summary>
-    public void RequestPick(object target)
+    /// <summary>Ask the core to sample a citizen for a clicked car/pedestrian. Do not resample the same entity. Failures are reported to the UI without calling picked.</summary>
+    public void RequestPick(object target, System.Action<CitizenPickResult> picked)
     {
-        if (picks.TryGetValue(target, out var known)) { OpenPanel(known.citizen_id); return; }
+        if (picks.TryGetValue(target, out var known)) { picked(known); return; }
         string mode; int path, previous1, previous2; bool forward;
         if (target is Vehicle v) { mode = "automobile"; path = v.pathId; forward = v.forward; previous1 = v.previousPath; previous2 = v.previousPath2; }
         else if (target is Pedestrian p) { mode = "pedestrian"; path = p.pathId; forward = p.forward; previous1 = p.previousPath; previous2 = p.previousPath2; }
@@ -113,11 +133,11 @@ public sealed class CitizenFollow : MonoBehaviour
         {
             if (result == null || result.status != "ok") { IpcClient.Instance?.EmitCitizenPickFailed(result?.status ?? "error"); return; }
             Remember(target, result);
-            OpenPanel(result.citizen_id);
+            picked(result);
         }, (_, __) => IpcClient.Instance?.EmitCitizenPickFailed("error")));
     }
 
-    private static void OpenPanel(int id) => IpcClient.Instance?.EmitSelectObject("citizen_detail", "citizen", id.ToString());
+    public static void OpenPanel(int id) => IpcClient.Instance?.EmitSelectObject("citizen_detail", "citizen", id.ToString());
 
     private void Remember(object target, CitizenPickResult result)
     {
@@ -140,6 +160,7 @@ public sealed class CitizenFollow : MonoBehaviour
         if (id <= 0 || (input != null && !input.IsNormalMode)) { IpcClient.Instance?.EmitCitizenFollowState(id, false); return; }
         Stop(true);
         if (DriveMode.IsOpen) DriveMode.Instance.Close(false);
+        VehicleRide.Instance?.Leave();
         if (InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
             InteriorMode.Instance.ForceCloseImmediate(restoreCamera: true);
         var controller = CameraController.Instance;
@@ -293,7 +314,9 @@ public sealed class CitizenFollow : MonoBehaviour
 
     private Vector3? VisitPoint(int index) => TryVisitPoint(index, out var point) ? point : (Vector3?)null;
 
-    private bool TryVisitPoint(int index, out Vector3 point)
+    private bool TryVisitPoint(int index, out Vector3 point) => TryVisitPoint(itinerary, index, out point);
+
+    public static bool TryVisitPoint(CitizenItinerary itinerary, int index, out Vector3 point)
     {
         point = default;
         if (itinerary == null || index < 0 || index >= itinerary.visits.Count) return false;

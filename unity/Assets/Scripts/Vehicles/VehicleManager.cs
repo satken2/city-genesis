@@ -208,13 +208,13 @@ public partial class VehicleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Management center for moving/parked vehicles and pedestrians: ride position while driving, target position while following a citizen; otherwise clamp the view target (y=0 intersection)
+    /// Management center for moving/parked vehicles and pedestrians: ride position while driving or riding, target position while following a citizen; otherwise clamp the view target (y=0 intersection)
     /// within horizontal maxLead of the camera. At shallow pitch, the intersection can lie kilometers away, managing invisible distant areas,
     /// and small pitch changes make it jump. Do not change the loading center in CameraCellChecker.
     /// </summary>
     public static Vector3 ResolveTrafficCenter(CameraCellChecker checker, float maxLead)
     {
-        if (DriveMode.TryGetLoadCenter(out var ride)) return ride;
+        if (DriveMode.TryGetLoadCenter(out var ride) || VehicleRide.TryGetLoadCenter(out ride)) return ride;
         if (CitizenFollow.TryGetLoadCenter(out var follow)) return follow;
         var camera = Camera.main;
         Vector3 center = checker != null ? checker.CurrentWorldPosition : (camera != null ? camera.transform.position : Vector3.zero);

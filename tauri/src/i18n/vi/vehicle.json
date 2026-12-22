@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Người lái",
+    "destination": "Điểm đến",
+    "nextStop": "Điểm dừng tiếp theo",
+    "stoppedAt": "Đang ở",
+    "outsideCity": "Ngoài thành phố",
+    "passengers": "Hành khách",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Hàng hóa",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Lên xe",
+    "leave": "Xuống xe",
+    "view": {
+      "driver": "Ghế lái",
+      "left": "Ghế trái",
+      "right": "Ghế phải",
+      "outside": "Bên ngoài"
+    },
+    "gone": "Phương tiện này không còn nữa.",
+    "bulkCarrier": "Tàu chở hàng rời"
+  }
+}

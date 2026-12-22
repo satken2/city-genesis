@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "السائق",
+    "destination": "الوجهة",
+    "nextStop": "الموقف التالي",
+    "stoppedAt": "الموقع الحالي",
+    "outsideCity": "خارج المدينة",
+    "passengers": "الركاب",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "الحمولة",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "اركب",
+    "leave": "انزل",
+    "view": {
+      "driver": "السائق",
+      "left": "يسار",
+      "right": "يمين",
+      "outside": "من الخارج"
+    },
+    "gone": "لم تعد هذه المركبة موجودة.",
+    "bulkCarrier": "سفينة بضائع سائبة"
+  }
+}

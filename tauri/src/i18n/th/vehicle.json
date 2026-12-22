@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "ผู้ขับขี่",
+    "destination": "ปลายทาง",
+    "nextStop": "จุดจอดถัดไป",
+    "stoppedAt": "ตำแหน่งปัจจุบัน",
+    "outsideCity": "นอกเมือง",
+    "passengers": "ผู้โดยสาร",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "สินค้า",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "ขึ้น",
+    "leave": "ลง",
+    "view": {
+      "driver": "ที่นั่งคนขับ",
+      "left": "ที่นั่งซ้าย",
+      "right": "ที่นั่งขวา",
+      "outside": "ภายนอก"
+    },
+    "gone": "ยานพาหนะนี้ไม่อยู่แล้ว",
+    "bulkCarrier": "เรือบรรทุกสินค้าเทกอง"
+  }
+}

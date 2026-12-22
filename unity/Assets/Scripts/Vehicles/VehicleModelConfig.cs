@@ -37,15 +37,18 @@ public static class VehicleModelConfig
         return transitTypes.TryGetValue(pathVariant, out var definition) ? definition : null;
     }
 
-    /// <summary>Vehicle type (Constants.VEHICLE_*) of the transit type whose section paths use the variant; 0 if none.</summary>
-    public static int GetTransitVehicleType(int pathVariant)
+    /// <summary>Transit type whose section paths use the variant; null if none.</summary>
+    public static MasterDataStore.TransitMasterItem GetTransitMaster(int pathVariant)
     {
         var transit = MasterDataStore.Instance?.GetTransitMasterDictionary();
-        if (transit == null) return 0;
+        if (transit == null) return null;
         foreach (var item in transit.Values)
-            if (item.transit_path_id == pathVariant) return item.vehicle_type ?? 0;
-        return 0;
+            if (item.transit_path_id == pathVariant) return item;
+        return null;
     }
+
+    /// <summary>Vehicle type (Constants.VEHICLE_*) of the transit type whose section paths use the variant; 0 if none.</summary>
+    public static int GetTransitVehicleType(int pathVariant) => GetTransitMaster(pathVariant)?.vehicle_type ?? 0;
 
     /// <summary>
     /// Running sounds by public transport appearance (vehicle type and option index), defined by Resources/Config/transit_vehicle_sounds.json.

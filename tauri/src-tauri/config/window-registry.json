@@ -60,6 +60,15 @@
       }
     ]
   },
+  "vehicle_detail": {
+    "title": "Vehicle",
+    "width": 340,
+    "height": 320,
+    "resizable": true,
+    "policy": "single",
+    "layout": "left_top",
+    "actions": []
+  },
   "household_demand": {
     "title": "Household demand",
     "width": 820,

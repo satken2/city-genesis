@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "運転者",
+    "destination": "行き先",
+    "nextStop": "次の停車",
+    "stoppedAt": "現在地",
+    "outsideCity": "都市の外",
+    "passengers": "乗客",
+    "passengerLoad": "{{amount}} / {{capacity}}人",
+    "passengerCount": "{{amount}}人",
+    "cargo": "積荷",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "乗る",
+    "leave": "降りる",
+    "view": {
+      "driver": "運転席",
+      "left": "客席(左)",
+      "right": "客席(右)",
+      "outside": "外から"
+    },
+    "gone": "この乗り物はもういません。",
+    "bulkCarrier": "ばら積み船"
+  }
+}

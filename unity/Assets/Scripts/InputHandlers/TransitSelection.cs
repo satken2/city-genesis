@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>Selects foreground line bands and vehicles. Retains press-time candidates; movement of 5px or more yields to camera controls.</summary>
+/// <summary>Selects foreground line bands. Retains press-time candidates; movement of 5px or more yields to camera controls.</summary>
 public sealed class TransitSelection : MonoBehaviour
 {
     private static List<int> pending, choices;
@@ -38,8 +38,7 @@ public sealed class TransitSelection : MonoBehaviour
             }
             else
             {
-                if (TransitVehicleManager.Instance != null && TransitVehicleManager.Instance.TryPick(cam.ScreenPointToRay(point), out int id)) pending = new List<int> { id };
-                else pending = TransitOverlayManager.Instance?.Pick(cam, point);
+                pending = TransitOverlayManager.Instance?.Pick(cam, point);
                 if (pending?.Count == 0) pending = null;
             }
         }

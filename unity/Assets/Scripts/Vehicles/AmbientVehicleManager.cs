@@ -71,6 +71,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         public float climb;             // Vertical slope of the nose (rise per horizontal metre); 0 keeps the model level.
         public DrawLod lod = DrawLod.Normal;   // Previous frame's rendering LOD, allowing separate promotion/demotion thresholds.
         public Vector3 Direction => new Vector3(Mathf.Sin(heading * Mathf.Deg2Rad), 0, Mathf.Cos(heading * Mathf.Deg2Rad));
+        public Quaternion Rotation => Quaternion.LookRotation(Direction + Vector3.up * climb, Vector3.up);
     }
 
     // Maintain expected ship count as open-sea area x density through spawning with lifetimes, proportional to sea area and rare enough for occasional sightings.
@@ -235,8 +236,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         {
             if ((v.position - camera).sqrMagnitude > DrawDistance * DrawDistance) continue;
             // Models must face +Z. Place ship origins at sea level, representing the waterline.
-            Vector3 forward = v.Direction + Vector3.up * v.climb;
-            var matrix = Matrix4x4.TRS(v.position + offset, Quaternion.LookRotation(forward, Vector3.up), Vector3.one);
+            var matrix = Matrix4x4.TRS(v.position + offset, v.Rotation, Vector3.one);
             var bounds = Utils.TransformBounds(v.model.bounds, matrix);
             v.lod = view != null
                 ? SelectLod(v, Vector3.Distance(view.transform.position, bounds.center), tanHalfFov, view.orthographic)

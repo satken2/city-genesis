@@ -36,7 +36,7 @@ public partial class CameraController
         // 同じレイヤーを使う別カメラや保存用の臨時描画には、街を見ていたときの動きを渡さない。
         motionBlurVolume.weight = 0f;
         if (renderingCamera != cam || CameraCaptureUtil.IsCapturing) return;
-        if (!GraphicsConfig.MotionBlur || IsMenuBlurActive || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing
+        if (!GraphicsConfig.MotionBlur || IsMenuBlurActive || InteriorMode.IsActive || VehicleRide.IsInCabin || AerialPhotoCapture.IsCapturing
             || (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible))
         {
             previousViewProjection = null;

@@ -13,7 +13,8 @@ const thumbnails = import.meta.glob<string>("../assets/images/props/*.png", {
 
 /**
  * Return a prop type's thumbnail URL. undefined if not generated; callers display a named fallback.
+ * Models without a prop type (ambient_bulk_carrier) use the Unity model name.
  */
-export function resolvePropThumbnail(id: number): string | undefined {
+export function resolvePropThumbnail(id: number | string): string | undefined {
   return thumbnails[`../assets/images/props/${id}.png`];
 }

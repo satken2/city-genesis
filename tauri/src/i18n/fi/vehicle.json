@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Kuljettaja",
+    "destination": "Määränpää",
+    "nextStop": "Seuraava pysäkki",
+    "stoppedAt": "Nyt kohteessa",
+    "outsideCity": "Kaupungin ulkopuolelle",
+    "passengers": "Matkustajat",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Lasti",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Nouse kyytiin",
+    "leave": "Poistu kyydistä",
+    "view": {
+      "driver": "Kuljettaja",
+      "left": "Vasen",
+      "right": "Oikea",
+      "outside": "Ulkoa"
+    },
+    "gone": "Tätä ajoneuvoa ei enää ole.",
+    "bulkCarrier": "Irtolastialus"
+  }
+}

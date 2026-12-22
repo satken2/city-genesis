@@ -128,6 +128,46 @@ export async function requestAerialCapture(saveId: string): Promise<void> {
     windowType: "aerial_capture", entity: null, action: "aerial:capture", params: { save_id: saveId },
   });
 }
+export type VehicleView = "driver" | "left" | "right" | "outside";
+/**
+ * Vehicle clicked in the 3D view. Unity sends the whole state on every change and in reply to `queryVehicle`.
+ * alive turns false when the vehicle leaves the scene; view is the current ride view, null while not riding.
+ */
+export type VehicleState = {
+  alive: boolean;
+  /** Whether it has passenger seats (left/right views). Cargo vehicles only offer the driver's view. */
+  seats?: boolean;
+  view?: VehicleView | null;
+} & (
+  | { kind?: undefined }
+  /** Private car, van, or truck. destination_id is set only while the car actually drives to it. */
+  | { kind: "road"; vehicle_type: number; variant: number; citizen_id: number | null; destination_id: number | null }
+  /**
+   * Train, bus, or ferry. stopped means standing at next_stop_id. terminal_stop_id is null on loop lines.
+   * load is people, or tonnes on freight lines, out of capacity; both are null before the core has the crowding of the section.
+   */
+  | {
+      kind: "transit"; line_id: number; stopped: boolean; next_stop_id: number; terminal_stop_id: number | null;
+      load: number | null; capacity: number | null;
+    }
+  /**
+   * Aircraft or ship. facility_id is the port or terminal being visited; scenery vehicles have neither facility nor phase.
+   * load is the people on board, set only for airliners arriving or departing.
+   */
+  | { kind: "ambient"; model: string; facility_id: number | null; phase: "arriving" | "stopped" | "departing" | null; load: number | null }
+);
+export const IPC_EVENT_VEHICLE_STATE = "vehicle:state";
+/** Ask Unity to repeat `vehicle:state` for a panel that has just started listening. */
+export async function queryVehicle(): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:query", params: {} });
+}
+/** Board the clicked vehicle, or switch views while riding. Unity hides every window except the vehicle panel meanwhile. */
+export async function rideVehicle(view: VehicleView): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:ride", params: { view } });
+}
+export async function leaveVehicle(): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:leave", params: {} });
+}
 /** The 3D drive button was pressed. The cockpit holds current-language wording and responds with `openDriveMode` to start. */
 export const IPC_EVENT_DRIVE_REQUEST = "drive:request";
 /** Unity displays the boarding selection screen. Supply all wording together in the UI's current language. */

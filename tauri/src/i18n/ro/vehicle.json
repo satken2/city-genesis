@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Șofer",
+    "destination": "Destinație",
+    "nextStop": "Stația următoare",
+    "stoppedAt": "Acum la",
+    "outsideCity": "În afara orașului",
+    "passengers": "Pasageri",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Marfă",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Urcă",
+    "leave": "Coboară",
+    "view": {
+      "driver": "Șofer",
+      "left": "Stânga",
+      "right": "Dreapta",
+      "outside": "Exterior"
+    },
+    "gone": "Acest vehicul nu mai este aici.",
+    "bulkCarrier": "Vrachier"
+  }
+}
