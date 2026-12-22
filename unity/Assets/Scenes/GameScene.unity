@@ -1204,9 +1204,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxDetailedBuildingObjects: 2000
-  plannedBuildingIcon: {fileID: 21300000, guid: 433d8db156765bb4881ca5edfff7dbf7, type: 3}
-  plannedBuildingIconScale: 15
-  plannedBuildingIconYOffset: 10
 --- !u!4 &361604310
 Transform:
   m_ObjectHideFlags: 0

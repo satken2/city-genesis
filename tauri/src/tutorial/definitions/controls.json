@@ -332,13 +332,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -91.5,
-                3,
-                8
+                -90.5,
+                1.2,
+                11
               ],
-              "distance": 28,
-              "yaw": 326,
-              "pitch": 15
+              "distance": 13,
+              "yaw": 336,
+              "pitch": 13
             }
           },
           "until": {

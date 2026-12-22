@@ -206,14 +206,6 @@ public class BuildingManager : BaseApiDataManager
     private readonly HashSet<Vector2Int> previewCellsWithObjects = new HashSet<Vector2Int>();
     private int preparingRepresentations;
 
-    [Header("計画中アイコン設定")]
-    [Tooltip("計画中(status=3)の建物に表示する2Dアイコン")]
-    public Sprite plannedBuildingIcon;
-    [Tooltip("アイコンの大きさ")]
-    public float plannedBuildingIconScale = 1f;
-    [Tooltip("アイコンを建物の中心からどれだけ上にずらすか")]
-    public float plannedBuildingIconYOffset = 2f;
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -1926,7 +1918,6 @@ public class BuildingManager : BaseApiDataManager
         if (terrain == null || terrain.HasSurfaceTile(TerrainManager.WorldToCell(ready.transform.position))) UpdateBuildingHeight(ready);
         RecordBuildingTerrainSignature(data);
         RegisterBuildingCell(data.agent_id, ready.transform.position);
-        UpdatePlannedIcon(ready, data);
         if (lod == DrawLod.Far) detailedBuildingIds.Remove(data.agent_id);
         else MarkBuildingDetailed(data.agent_id);
         FinishDeferredDetail(data.agent_id);
@@ -1959,7 +1950,6 @@ public class BuildingManager : BaseApiDataManager
                     UpdateBuildingHeight(existing);
                     RecordBuildingTerrainSignature(buildingData);
                     RegisterBuildingCell(buildingData.agent_id, existing.transform.position);
-                    UpdatePlannedIcon(existing, buildingData);
                     // The tier is now Far, so invalidate any remaining deferred detail request.
                     FinishDeferredDetail(buildingData.agent_id);
                     return;
@@ -2047,8 +2037,6 @@ public class BuildingManager : BaseApiDataManager
             RecordBuildingTerrainSignature(buildingData);
             RegisterBuildingCell(buildingData.agent_id, buildingGO.transform.position);
         }
-
-        UpdatePlannedIcon(buildingGO, buildingData);
 
         if (meshResult?.Mesh != null) buildingGO.AddComponent<FarBuildingMember>().Configure(mr, meshResult.Mesh, this);
         buildingGO.AddComponent<UndergroundGhostObject>();
@@ -2746,7 +2734,6 @@ public class BuildingManager : BaseApiDataManager
                         vmo.useChildRenderers = true;
                         vmo.InitializeMaterials();
                     }
-                    UpdatePlannedIcon(existingBuilding, buildingData);
                     return;
                 }
                 // On tier or status changes, generate the new mesh before destroying the old one.
@@ -2859,7 +2846,6 @@ public class BuildingManager : BaseApiDataManager
 
         // 敷地内の歩行線は取り付け時にワールド座標へ変換するため、建物の接地後に登録する。
         BuildingAnimations.Attach(buildingGO, meshResult, buildingData);
-        UpdatePlannedIcon(buildingGO, buildingData);
 
         if (selectable)
         {
@@ -2926,59 +2912,6 @@ public class BuildingManager : BaseApiDataManager
     private IEnumerator DestroyObjectAfterFrames(GameObject obj)
     {
         return Utils.DestroyObjectAfterFrames(this, obj);
-    }
-
-    /// <summary>
-    /// Create, update, or delete the building's planning icon.
-    /// Display a 2D icon above the roof for planned buildings (status=3).
-    /// Manage the icon as a child of the building object, subject to VisualModeObject visibility control.
-    /// </summary>
-    private void UpdatePlannedIcon(GameObject buildingGO, BuildingSummary buildingData)
-    {
-        bool isPlanned = buildingData.status == Constants.STATUS_PENDING;
-        Transform iconTrans = buildingGO.transform.Find("PlannedIcon");
-        if (!isPlanned)
-        {
-            if (iconTrans != null)
-                Destroy(iconTrans.gameObject);
-            return;
-        }
-
-        if (plannedBuildingIcon == null)
-            return;
-
-        GameObject iconGO;
-        if (iconTrans == null)
-        {
-            iconGO = new GameObject("PlannedIcon");
-            iconGO.transform.SetParent(buildingGO.transform, false);
-            SpriteRenderer sr = iconGO.AddComponent<SpriteRenderer>();
-            sr.sprite = plannedBuildingIcon;
-            sr.sortingOrder = 10;
-            iconGO.AddComponent<Billboard>();
-        }
-        else
-        {
-            iconGO = iconTrans.gameObject;
-            if (!iconGO.activeSelf)
-                iconGO.SetActive(true);
-        }
-
-        // Get the building mesh height and place the icon above the roof
-        float buildingHeight = 0f;
-        MeshFilter mf = buildingGO.GetComponent<MeshFilter>();
-        if (mf != null && mf.sharedMesh != null)
-        {
-            buildingHeight = mf.sharedMesh.bounds.size.y;
-        }
-        else if (buildingData != null && buildingData.floors > 0)
-        {
-            // Without a mesh, estimate using floors * default floor height (3.5m)
-            buildingHeight = (buildingData.floors ?? 0) * 3.5f;
-        }
-
-        iconGO.transform.localPosition = Vector3.up * (buildingHeight + plannedBuildingIconYOffset);
-        iconGO.transform.localScale = Vector3.one * plannedBuildingIconScale;
     }
 
     /// <summary>Refetch one building. Only explosion success notifications add a one-shot effect while switching to rubble.</summary>
