@@ -7,6 +7,7 @@ Shader "Custom/OverlayLine"
         _OffsetUnits ("Offset Units", Float) = -20.0
         _Tint ("Tint", Color) = (1, 1, 1, 1)
         _DistanceFadeRange ("Distance Fade Range (Full, Hidden)", Vector) = (600, 1000, 0, 0)
+        _DistanceFadeCenter ("Distance Fade Center (XZ, Enabled)", Vector) = (0, 0, 0, 0)
         _WorldGrid ("World Grid (Spacing, Line Pixels)", Vector) = (20, 1.5, 0, 0)
         // 加算合成に切り替えるための混合係数。既定は通常のアルファブレンド
         // (SrcAlpha=5 / OneMinusSrcAlpha=10)。DstBlend=One(1) にすると光の加算表現になる。
@@ -46,6 +47,7 @@ Shader "Custom/OverlayLine"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Tint;
                 float4 _DistanceFadeRange;
+                float4 _DistanceFadeCenter;
                 float4 _WorldGrid;
             CBUFFER_END
 
@@ -108,7 +110,10 @@ Shader "Custom/OverlayLine"
                 #endif
                 #if defined(OVERLAY_DISTANCE_FADE)
                     // 画素ごとの実距離で減衰させ、長い線でも場所に応じて連続した透明度にする。
-                    float cameraDistance = distance(input.positionWS, _WorldSpaceCameraPos);
+                    // 道路の候補は画面中央の地面から測り、ズームアウトしても中央に残す。
+                    float cameraDistance = _DistanceFadeCenter.z > .5
+                        ? distance(input.positionWS.xz, _DistanceFadeCenter.xy)
+                        : distance(input.positionWS, _WorldSpaceCameraPos);
                     color.a *= 1 - smoothstep(_DistanceFadeRange.x, _DistanceFadeRange.y, cameraDistance);
                 #endif
                 #if defined(OVERLAY_GPU_BILLBOARD)

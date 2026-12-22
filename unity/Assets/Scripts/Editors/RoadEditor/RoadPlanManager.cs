@@ -330,8 +330,17 @@ public partial class RoadPlanManager : MonoBehaviour
         UpdateOverlay();
     }
 
+    private void OnDisable()
+    {
+        ClearConnectionView();
+        if (overlayRenderer != null) overlayRenderer.ClearMesh();
+        if (backgroundRenderer != null) backgroundRenderer.ClearMesh();
+    }
+
     private void OnDestroy()
     {
+        if (overlayMeshObj != null) Destroy(overlayMeshObj);
+        if (backgroundMeshObj != null) Destroy(backgroundMeshObj);
         if (airspaceRenderer != null)
         {
             Destroy(airspaceRenderer.gameObject);
@@ -497,6 +506,7 @@ public partial class RoadPlanManager : MonoBehaviour
         EnsureOverlayRenderer();
 
         phase = RoadEditorPhase.Placing;
+        hoverSnapped = hoverSnapWasElevated = lastSnapWasElevated = false;
         points.Clear();
         gridLayoutLines = null;
         selectedPointIndex = -1;
@@ -716,6 +726,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
     public void FinishRoadPlacement()
     {
+        ClearConnectionView();
         earthworkPreview?.Clear();
         ResetParallelSnap();
         hasRawSnapPosition = false;
@@ -808,7 +819,12 @@ public partial class RoadPlanManager : MonoBehaviour
         if (phase == RoadEditorPhase.Placing)
         {
             UpdateHoverSnapping(worldPos);
-            if (IsGridBuild && points.Count == 2) hoverWorldPosition = ConstrainGridCorner(hoverWorldPosition);
+            if (IsGridBuild && points.Count == 2)
+            {
+                var corner = ConstrainGridCorner(hoverWorldPosition);
+                hoverSnapped &= corner == hoverWorldPosition;
+                hoverWorldPosition = corner;
+            }
             UpdateShapePreview();
         }
         else if (phase == RoadEditorPhase.Editing) hoverWorldPosition = worldPos;
@@ -817,6 +833,7 @@ public partial class RoadPlanManager : MonoBehaviour
     private void UpdateHoverSnapping(Vector3 worldPos)
     {
         hoverWorldPosition = ApplySnapping(worldPos);
+        hoverSnapped = lastSnapWasElevated;
         hoverSnapWasElevated = lastSnapWasElevated && IsHeightEditable();
         hoverSnapRelHeight = lastSnapRelHeight;
     }

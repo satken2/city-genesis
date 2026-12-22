@@ -7,7 +7,19 @@ public partial class RoadPlanManager
     // Background overlay (existing path edges/nodes). Rebuild on camera movement, node updates, or underground display changes.
     private OverlayMeshRenderer backgroundRenderer;
     private GameObject backgroundMeshObj;
+    private PathConnectionView connections;
+    private bool hoverSnapped;
+
+    private void ClearConnectionView()
+    {
+        connections?.Dispose();
+        connections = null;
+        bgDirty = true;
+    }
     private Vector3 lastBgCameraPos = Vector3.zero;
+    private Quaternion lastBgCameraRotation;
+    private Matrix4x4 lastBgProjection;
+    private int lastBgPixelHeight;
     private bool bgDirty = true;
     private const float BG_REBUILD_THRESHOLD_SQ = 25f;
 
@@ -20,8 +32,8 @@ public partial class RoadPlanManager
     private bool lastBgUndergroundView;
 
     // Distance fade (same constants as ParcelManager)
-    private const float DISTANCE_START_FADE = 280f;
-    private const float DISTANCE_INVISIBLE = 480f;
+    internal const float DISTANCE_START_FADE = 280f;
+    internal const float DISTANCE_INVISIBLE = 480f;
 
     // Roadside parcels the planned paths would receive on completion (ApplyLotOutlines). null = none.
     private List<Vector3[]> lotOutlines;
@@ -53,10 +65,6 @@ public partial class RoadPlanManager
         }
 
         DrawPlacedEdges(cam);
-
-        // Infrastructure terminal markers (draw here every frame instead of in the background mesh
-        // to animate rotation and bobbing).
-        DrawInfraTerminalMarkers(cam);
 
         if (phase == RoadEditorPhase.Placing)
         {
@@ -171,22 +179,39 @@ public partial class RoadPlanManager
     {
         if (backgroundRenderer == null) return;
 
+        var store = MasterDataStore.Instance;
+        int type = store != null && store.GetPathMasterDictionary().TryGetValue(PathSubtype, out var master)
+            ? master.type : Constants.PATH_DEFAULT;
+        Color? color = PathConnectionView.NetworkColor(type);
+        bool active = color.HasValue && pathManager != null && CityDataCache.Instance != null;
+        if (connections != null && (!active || !connections.Matches(this))) ClearConnectionView();
         Vector3 camPos = cam.transform.position;
+        // 毎フレームの視錐台判定と、近くの全ノードを調べ直すタイミングを分ける。
+        bool cameraChanged = (camPos - lastBgCameraPos).sqrMagnitude >= BG_REBUILD_THRESHOLD_SQ
+            || Quaternion.Angle(lastBgCameraRotation, cam.transform.rotation) >= 2f
+            || cam.nonJitteredProjectionMatrix != lastBgProjection || cam.pixelHeight != lastBgPixelHeight;
+        if (active)
+        {
+            connections ??= new PathConnectionView(this, backgroundRenderer, overlayRenderer, color.Value, type);
+            bgDirty |= connections.Refresh(cam, cameraChanged);
+        }
         // Also rebuild on actual node cache changes (asynchronous arrivals/deletions).
         bool nodeDataChanged = pathManager != null && pathManager.NodeDataVersion != lastBgNodeDataVersion;
         bool undergroundChanged = lastBgUndergroundView != UndergroundView.IsActive;
-        if (!bgDirty && !nodeDataChanged && !undergroundChanged
-            && (camPos - lastBgCameraPos).sqrMagnitude < BG_REBUILD_THRESHOLD_SQ)
-            return;
+        if (!bgDirty && !nodeDataChanged && !undergroundChanged && !cameraChanged) return;
 
         bgDirty = false;
         lastBgCameraPos = camPos;
+        lastBgCameraRotation = cam.transform.rotation;
+        lastBgProjection = cam.nonJitteredProjectionMatrix;
+        lastBgPixelHeight = cam.pixelHeight;
         lastBgNodeDataVersion = pathManager != null ? pathManager.NodeDataVersion : -1;
         lastBgUndergroundView = UndergroundView.IsActive;
 
         backgroundRenderer.BeginFrame();
-        DrawExistingEdges(cam);
+        if (connections == null) DrawExistingEdges(cam);
         DrawExistingNodes(cam);
+        connections?.DrawTerminals(cam, backgroundRenderer);
         backgroundRenderer.EndFrame(cam);
     }
 
@@ -241,12 +266,7 @@ public partial class RoadPlanManager
     }
 
     /// <summary>
-    /// Draws existing nodes.
-    /// Visually emphasizes connectable nodes (infrastructure or road nodes) according to the path being laid,
-    /// fading incompatible targets to light gray.
-    /// Called only inside UpdateBackgroundOverlay's backgroundRenderer.BeginFrame/EndFrame,
-    /// so always target backgroundRenderer. Output to overlayRenderer would be cleared
-    /// by BeginFrame at the start of each UpdateOverlay and disappear in the same frame.
+    /// 接続候補を表示中は、施設端子と重ならない吸着先だけを四角で示す。
     /// </summary>
     private void DrawExistingNodes(Camera cam)
     {
@@ -257,13 +277,13 @@ public partial class RoadPlanManager
         var nodes = pathManager.QueryNearbyNodes(camPos, DISTANCE_INVISIBLE);
         if (nodes == null) return;
 
-        bool drawingInfra = InfraNetworkUtil.IsInfraPathType(PathType);
-
         foreach (var node in nodes)
         {
+            bool snappable = InfraNetworkUtil.IsNodeSnappable(node, PathSubtype, pathManager);
+            if (connections != null && (!snappable || !connections.ShowNode(node))) continue;
             if (!TerrainInputHandler.IsNodeSnapVisible(node, pathManager)) continue;
-            Vector3 worldPos = node.GetAbsolutePosition();
-            float dist = Vector3.Distance(camPos, worldPos);
+            Vector3 worldPos = connections != null ? pathManager.GetNodeSnapPosition(node) : node.GetAbsolutePosition();
+            float dist = connections?.NodeDistance(camPos, worldPos) ?? Vector3.Distance(camPos, worldPos);
             float alpha = CalculateAlphaByDistance(dist);
             if (alpha <= 0.01f) continue;
 
@@ -272,24 +292,20 @@ public partial class RoadPlanManager
 
             worldPos.y += 0.1f;
 
-            // Whether snapping is allowed (includes network compatibility: road × infrastructure is invalid, as are
-            // distinct infrastructure networks such as power lines × water conduits; see InfraNetworkUtil.IsNodeSnappable).
-            bool snappable = InfraNetworkUtil.IsNodeSnappable(node, PathSubtype, pathManager);
-            bool isInfraNode = InfraNetworkUtil.IsInfraMask(node.type);
-
-            if (!snappable)
+            if (connections != null)
+            {
+                Color c = connections.Color;
+                c.a = alpha;
+                Color edge = PathConnectionView.Border;
+                edge.a *= alpha;
+                backgroundRenderer.AddSquare(worldPos, existingNodeHalfSize + 1.5f, edge);
+                backgroundRenderer.AddSquare(worldPos, existingNodeHalfSize, c);
+            }
+            else if (!snappable)
             {
                 // Fade unsnappable nodes to light gray to indicate they are not connection targets.
                 Color c = new Color(0.5f, 0.5f, 0.5f, alpha * 0.3f);
                 backgroundRenderer.AddSquare(worldPos, existingNodeHalfSize * 0.8f, c);
-            }
-            else if (drawingInfra && isInfraNode)
-            {
-                // During infrastructure construction, emphasize same-network infrastructure nodes
-                // (including facility terminals) in large cyan with an inner white border.
-                Color c = new Color(0f, 0.8f, 1f, alpha);
-                backgroundRenderer.AddSquare(worldPos, existingNodeHalfSize * 1.8f, c);
-                backgroundRenderer.AddSquare(worldPos, existingNodeHalfSize * 0.8f, new Color(1f, 1f, 1f, alpha));
             }
             else
             {
@@ -302,64 +318,13 @@ public partial class RoadPlanManager
     }
 
     /// <summary>
-    /// During infrastructure path construction, draw inverted red square pyramid markers above connectable facility terminals
-    /// (slow rotation + vertical bobbing).
-    /// Since they animate, draw them in overlayRenderer, rebuilt each frame, rather than backgroundRenderer,
-    /// which rebuilds only on camera movement (terminal counts are small, so the cost is negligible).
-    /// Show only facility terminals network-compatible with the current variant. Leave other-network terminals
-    /// to DrawExistingNodes' gray fading, and show none during road construction.
-    /// </summary>
-    private void DrawInfraTerminalMarkers(Camera cam)
-    {
-        if (pathManager == null) return;
-
-        // Show only during infrastructure path construction (also derive from master data
-        // in case PathType is unset).
-        bool drawingInfra = InfraNetworkUtil.IsInfraPathType(PathType)
-            || InfraNetworkUtil.IsInfraPathVariant(PathSubtype);
-        if (!drawingInfra) return;
-
-        Vector3 camPos = cam.transform.position;
-        Vector3 camFwd = cam.transform.forward;
-
-        // Search radius matches DrawExistingNodes at 480m. Do not increase it:
-        // huge-radius SpatialHash queries can freeze the application.
-        var nodes = pathManager.QueryNearbyNodes(camPos, DISTANCE_INVISIBLE);
-        if (nodes == null) return;
-
-        foreach (var node in nodes)
-        {
-            // Centralize display eligibility here:
-            // an infrastructure node that is a facility terminal (BuildingManager infra_node_id reverse lookup)
-            // and network-compatible (snappable) with the current variant.
-            if (!InfraNetworkUtil.IsInfraMask(node.type)) continue;
-            if (BuildingManager.Instance == null
-                || !BuildingManager.Instance.TryGetInfraTerminalOwner(node.node_id, out _)) continue;
-            if (!InfraNetworkUtil.IsNodeSnappable(node, PathSubtype, pathManager)) continue;
-            if (!TerrainInputHandler.IsNodeSnapVisible(node, pathManager)) continue;
-
-            Vector3 worldPos = node.GetAbsolutePosition();
-            float dist = Vector3.Distance(camPos, worldPos);
-            float alpha = CalculateAlphaByDistance(dist);
-            if (alpha <= 0.01f) continue;
-
-            // Cull behind the near plane.
-            if (Vector3.Dot(worldPos - camPos, camFwd) < 0f) continue;
-
-            // Call the shared drawing utility to use identical logic and material.
-            InfrastructureMarkerUtility.DrawPyramid(overlayRenderer, worldPos, InfrastructureMarkerUtility.COLOR_BRIGHT, alpha);
-        }
-    }
-
-    /// <summary>
-    /// Draws point connections as blue solid lines (Editing) or dotted lines (Placing).
-    /// Passes world coordinates directly to OverlayMeshRenderer.
+    /// 接続候補の色と重なるのを避け、敷設中は白で示す。
     /// </summary>
     private void DrawPlacedEdges(Camera cam)
     {
         if (points.Count < 2) return;
 
-        Color edgeColor = new Color(0.3f, 0.6f, 1f);
+        Color edgeColor = connections != null ? Color.white : new Color(0.3f, 0.6f, 1f);
         Vector3 camPos = cam.transform.position;
         Vector3 camFwd = cam.transform.forward;
 
@@ -389,11 +354,10 @@ public partial class RoadPlanManager
     private void DrawPreviewLine(Camera cam)
     {
         Vector3 lastPos = points[points.Count - 1].position;
-        Vector3 hoverPos = hoverWorldPosition;
-        hoverPos.y = Utils.GetPathSurfaceHeight(hoverPos)
-            + (TryGetWaterBedHeight(hoverPos, out float bedHeight) ? bedHeight : currentHeight);
-
-        Color previewColor = new Color(0.3f, 0.6f, 1f, 0.5f);
+        Vector3 hoverPos = GetHoverPoint().position;
+        Color previewColor = connections != null ? Color.white : new Color(0.3f, 0.6f, 1f, 0.5f);
+        if (connections != null)
+            overlayRenderer.AddDashedLine(lastPos, hoverPos, PathConnectionView.Border, dashedLineThickness + 2f);
         overlayRenderer.AddDashedLine(lastPos, hoverPos, previewColor, dashedLineThickness);
     }
 
@@ -406,12 +370,35 @@ public partial class RoadPlanManager
     private void DrawPlacingMarker(Camera cam)
     {
         Vector3 markerPos = hoverWorldPosition;
-        markerPos.y = Utils.GetPathSurfaceHeight(markerPos);
+        bool snapped = connections != null && hoverSnapped;
+        markerPos.y = Utils.GetPathSurfaceHeight(markerPos) + (snapped ? hoverSnapRelHeight : 0f);
 
         if (Vector3.Dot(markerPos - cam.transform.position, cam.transform.forward) < 0f)
             return;
 
-        overlayRenderer.AddCircle(markerPos, pointCircleRadius * 1.2f, PlacingMarkerColor);
+        if (snapped) DrawSnapRing(cam, markerPos);
+        else overlayRenderer.AddCircle(markerPos, pointCircleRadius * 1.2f, PlacingMarkerColor);
+    }
+
+    // 白い輪の中央は空けて、施設の端子やノードの形を残す。
+    private void DrawSnapRing(Camera cam, Vector3 center)
+    {
+        float depth = Vector3.Dot(center - cam.transform.position, cam.transform.forward);
+        if (depth <= cam.nearClipPlane) return;
+        float halfHeight = cam.orthographic ? cam.orthographicSize : depth * Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad * .5f);
+        float radius = 2f * halfHeight * 14f / Mathf.Max(1, cam.pixelHeight);
+        Vector3 right = cam.transform.right * radius, up = cam.transform.up * radius;
+        for (int pass = 0; pass < 2; pass++)
+        {
+            Vector3 previous = center + right;
+            for (int i = 1; i <= 32; i++)
+            {
+                float angle = i * Mathf.PI / 16;
+                Vector3 next = center + right * Mathf.Cos(angle) + up * Mathf.Sin(angle);
+                overlayRenderer.AddSolidLine(previous, next, pass == 0 ? PathConnectionView.Border : Color.white, pass == 0 ? 5f : 2.5f);
+                previous = next;
+            }
+        }
     }
 
     /// <summary>
@@ -454,6 +441,9 @@ public partial class RoadPlanManager
             }
 
             overlayRenderer.AddCircle(groundPos, pointCircleRadius, c);
+            if (connections != null && isDragging && dragTarget == DragTarget.Point && dragPointIndex == i
+                && anchorDragAxis == AnchorDragAxis.XZ && lastSnapWasElevated)
+                DrawSnapRing(cam, points[i].position);
         }
     }
 

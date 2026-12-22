@@ -100,7 +100,10 @@ public class HighlightManager
         // Depth-test occupied boxes and terrain patches for natural 3D occlusion by buildings/terrain.
         bool hasVolume = triangles.Count > 0 || airspaceTerrainTriangles.Count > 0 || !buildings.IsEmpty;
         if (occupancyOverlay == null && hasVolume)
+        {
             occupancyOverlay = OverlayMeshRenderer.Create("InterferenceOccupancy", alwaysOnTop: false);
+            OverlayMeshRenderer.PlacementWarnings.Add(occupancyOverlay);
+        }
         if (occupancyOverlay != null)
         {
             occupancyOverlay.BeginFrame();

@@ -25,6 +25,7 @@ internal static class Program
         CheckSegmentProjection();
         CheckRailProjection();
         CheckRailSnapTargets();
+        CheckConnectionColors();
         // Verify that lateral spacing and height remain unchanged and both ends align after translation, rotation, or direction reversal.
         foreach (float degrees in new[] { 0f, 17f, 45f, 90f, 179f, 270f })
         foreach (int sign in new[] { -1, 1 })
@@ -77,6 +78,30 @@ internal static class Program
         Console.WriteLine($"Road snapping: {checks} checks passed.");
     }
 
+    private static void CheckConnectionColors()
+    {
+        var color = typeof(InfraNetworkUtil).Assembly.GetType("PathConnectionView")
+            .GetMethod("NetworkColor", BindingFlags.Static | BindingFlags.NonPublic)
+            .CreateDelegate<Func<int, Color?>>();
+        var colors = new HashSet<Color>();
+        foreach (int type in new[] { Constants.PATH_STREET, Constants.PATH_ELECTRICITY, Constants.PATH_WATER,
+            Constants.PATH_PIPELINE, Constants.PATH_TRACK, Constants.PATH_MONORAIL, Constants.PATH_FERRY, Constants.PATH_CONVEYOR })
+        {
+            Check(color(type) is Color c && colors.Add(c), $"Missing or duplicate connection color for {type}");
+        }
+        Check(color(Constants.PATH_STREET) == color(Constants.PATH_MOTORWAY)
+            && color(Constants.PATH_STREET) == color(Constants.PATH_WALKWAY), "Road tools share a connection color");
+        var local = typeof(InfraNetworkUtil).GetMethod("IsRoadType", BindingFlags.Static | BindingFlags.NonPublic)
+            .CreateDelegate<Func<int, bool>>();
+        foreach (int type in new[] { Constants.PATH_STREET, Constants.PATH_MOTORWAY, Constants.PATH_WALKWAY })
+            Check(local(type), $"Limit road guides to the local area for {type}");
+        foreach (int type in new[] { Constants.PATH_ELECTRICITY, Constants.PATH_WATER, Constants.PATH_PIPELINE,
+            Constants.PATH_TRACK, Constants.PATH_MONORAIL, Constants.PATH_FERRY, Constants.PATH_CONVEYOR })
+            Check(!local(type), $"Keep long-distance connections visible for {type}");
+        Check(!color(Constants.PATH_RUNWAY).HasValue && !color(Constants.PATH_STATION_HOUSE).HasValue
+            && !color(Constants.PATH_TRANSPORT).HasValue, "Non-connecting tools leave city colors alone");
+    }
+
     private static void CheckRailProjection()
     {
         Vector3 a = new Vector3(0, 0, 0), b = new Vector3(70, 0, 0);
@@ -123,12 +148,14 @@ internal static class Program
                 [511] = new PathMasterItem { type = Constants.PATH_MONORAIL, infra_products = new List<int> { 1 } },
                 [1101] = new PathMasterItem { type = Constants.PATH_ELECTRICITY, infra_products = new List<int> { 1 } },
                 [1201] = new PathMasterItem { type = Constants.PATH_WATER, infra_products = new List<int> { 2 } },
+                [1301] = new PathMasterItem { type = Constants.PATH_PIPELINE, infra_products = new List<int> { 3 } },
                 [221] = new PathMasterItem { type = Constants.PATH_STREET },
             };
             SetField(store, "pathMasterById", masters);
             SetField(store, "productMasterByKey", new Dictionary<string, MasterDataStore.ProductItem> {
                 ["1"] = new MasterDataStore.ProductItem { type = Constants.GOODS_INFRASTRUCTURE },
                 ["2"] = new MasterDataStore.ProductItem { type = Constants.GOODS_INFRASTRUCTURE },
+                ["3"] = new MasterDataStore.ProductItem { type = Constants.GOODS_INFRASTRUCTURE },
             });
             var manager = ManagedFixture<PathManager>();
             var paths = new Dictionary<int, PathSummary>();
@@ -154,10 +181,19 @@ internal static class Program
             var crossing = new NodeData { node_id = 1, type = InfraNetworkUtil.GetRequiredNodeTypeForPath(411) };
             Check(InfraNetworkUtil.IsNodeSnappable(crossing, 411, manager), "railway crossing stays snappable");
             var terminal = new NodeData { node_id = 2, type = crossing.type };
-            Check(!InfraNetworkUtil.IsNodeSnappable(terminal, 411, manager), "shared terminal without a railway is not a rail target");
+            Check(InfraNetworkUtil.IsNodeSnappable(terminal, 411, manager), "isolated shared terminal accepts its first railway");
+            index[2] = new HashSet<int> { 1101 };
+            Check(!InfraNetworkUtil.IsNodeSnappable(terminal, 411, manager), "terminal connected only to a power line is not a rail target");
             Check(InfraNetworkUtil.IsNodeConnectable(terminal, 411), "railway retains infrastructure connectivity");
             Check(InfraNetworkUtil.IsPathSnappable(411, 1101), "power line can still supply an electrified railway");
             Check(!InfraNetworkUtil.IsPathSnappable(411, 1201), "water and electricity networks stay separate");
+            foreach (int drawing in new[] { 1101, 1201, 1301 })
+            foreach (int existing in new[] { 1101, 1201, 1301 })
+            {
+                var node = new NodeData { node_id = existing, type = InfraNetworkUtil.GetRequiredNodeTypeForPath(existing) };
+                Check(InfraNetworkUtil.IsPathSnappable(existing, drawing) == (drawing == existing), "infrastructure path by product");
+                Check(InfraNetworkUtil.IsNodeSnappable(node, drawing, manager) == (drawing == existing), "infrastructure terminal by product");
+            }
             Check(InfraNetworkUtil.IsPathSnappable(411, 221), "road can still snap for a crossing");
             Check(InfraNetworkUtil.IsNodeSnappable(terminal, -1, manager), "generic node snapping remains unrestricted");
             Check(InfraNetworkUtil.IsPathSnappable(1101, -1), "generic path snapping remains unrestricted");

@@ -348,6 +348,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
 
         // Render outlines/highlights without depth testing (alwaysOnTop) to keep them above uneven terrain.
         overlayRenderer = OverlayMeshRenderer.Create("ParcelOverlayMesh", alwaysOnTop: true, persistent: true);
+        OverlayMeshRenderer.PlacementWarnings.Add(overlayRenderer);
         overlayMeshObj = overlayRenderer.gameObject;
 
         outlineChunkMaterial = OverlayMeshRenderer.CreateBillboardMaterial(alwaysOnTop: true);

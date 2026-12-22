@@ -50,6 +50,20 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly SpatialTable<ConstructionPathSummary> paths = new(p => p.path_id, p => p.version, PathBounds);
     private readonly SpatialTable<ParcelSummary> parcels = new(p => p.parcel_id, p => p.version, PolygonBounds<ParcelSummary>(p => p.GetPolygonArray()));
     private readonly SpatialTable<NodeData> nodes = new(n => n.node_id, n => 0, NodeBounds);
+    // 描画物がまだない遠景でも、端子のある施設だけを全建物の走査なしに引く。
+    private readonly Dictionary<int, BuildingSummary> connectionFacilities = new();
+    internal IEnumerable<BuildingSummary> ConnectionFacilities => connectionFacilities.Values;
+    // 広域表示用には普通の道路を含めず、位置や形状は元の空間索引を共有する。
+    private readonly HashSet<int> networkPathIds = new();
+    internal IEnumerable<(ConstructionPathSummary path, Rect bounds)> NetworkPaths
+    {
+        get
+        {
+            foreach (var id in networkPathIds)
+                if (paths.TryGetBounds(id, out var bounds) && paths.TryGet(id, out var path))
+                    yield return (path, bounds);
+        }
+    }
     private readonly SpatialTable<PropScatterItem> scatters = new(s => s.prop_scatter_id, s => s.version, ScatterBounds);
     private readonly SpatialTable<PropInstanceItem> instances = new(i => i.prop_instance_id, i => i.version, i => new Rect(i.x, i.z, 0, 0));
     private readonly List<(PropObstacleItem item, Rect bounds)> water = new();
@@ -94,9 +108,21 @@ public sealed class CityDataCache : MonoBehaviour
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
         buildings.Updated += FacilityNameplate.Refresh;
+        buildings.Updated += b =>
+        {
+            if (b.infra_node_id > 0 || b.depot_node_id > 0) connectionFacilities[b.agent_id] = b;
+            else connectionFacilities.Remove(b.agent_id);
+        };
+        buildings.Removed += id => connectionFacilities.Remove(id);
         paths.Updated += FacilityNameplate.RefreshStation;
+        paths.Updated += p =>
+        {
+            if (p.path_id > 0 && !InfraNetworkUtil.IsRoadType(p.path_type)) networkPathIds.Add(p.path_id);
+            else networkPathIds.Remove(p.path_id);
+        };
         parcels.Removed = id => parcelObstacles.Remove(id);
         paths.Removed = id => { pathObstacles.Remove(id); runwayPavement.Remove(id); };
+        paths.Removed += id => networkPathIds.Remove(id);
     }
 
     private void OnDestroy()
@@ -141,6 +167,8 @@ public sealed class CityDataCache : MonoBehaviour
         // 通常の建物だけを再描画するときには、超遠景のメッシュが引き続き同じ画素を参照する。
         BuildingWindowLights.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
+        connectionFacilities.Clear();
+        networkPathIds.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
         suburbVisualBlocks.Clear(); unannexedSuburbParcelIds.Clear();
         suburbSyntheticBuildingIds.Clear(); suburbSyntheticPathIds.Clear(); suburbSyntheticNodeIds.Clear();
@@ -855,10 +883,11 @@ public sealed class CityDataCache : MonoBehaviour
         return BoundsOf(points) ?? new Rect();
     }
 
+    internal const float GridSize = 500f;
+
     /// <summary>Records indexed by ID and by the grid squares their bounds touch.</summary>
     private sealed class SpatialTable<T> where T : class
     {
-        private const float GridSize = 500f;
         private readonly Func<T, int> idOf;
         private readonly Func<T, int> versionOf;
         private readonly Func<T, Rect?> boundsOf;
@@ -880,6 +909,7 @@ public sealed class CityDataCache : MonoBehaviour
         public int IdOf(T item) => idOf(item);
         public IEnumerable<int> Ids() => new List<int>(rows.Keys);
         public IEnumerable<T> Rows() => rows.Values;
+        public bool TryGetBounds(int id, out Rect rect) => bounds.TryGetValue(id, out rect);
         public bool TryGet(int id, out T item) => rows.TryGetValue(id, out item);
 
         /// <summary>Fingerprint of the version-free fields the held record was synchronized with. Absent after Put.</summary>

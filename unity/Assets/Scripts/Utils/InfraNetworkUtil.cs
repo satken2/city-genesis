@@ -104,6 +104,9 @@ public static class InfraNetworkUtil
             || pathType == Constants.PATH_PIPELINE;
     }
 
+    internal static bool IsRoadType(int type) =>
+        type is Constants.PATH_STREET or Constants.PATH_MOTORWAY or Constants.PATH_WALKWAY;
+
     /// <summary>
     /// Return whether a path variant is infrastructure, such as a power line or water pipe.
     /// </summary>
@@ -152,7 +155,7 @@ public static class InfraNetworkUtil
         }
 
         // OR infrastructure bits into variants that carry infrastructure goods, including infrastructure paths and electrified tracks.
-        var products = GetPathInfraProducts(pathVariant);
+        var products = master.infra_products;
         if (products != null)
         {
             foreach (var pid in products)

@@ -20,6 +20,10 @@ Distinguish the user's ordinary display choices from temporary views for editing
 
 Ordinary changes use `view:change_view`; temporary views from screens without editing states use presets. Bypassing common management can make the UI and actual rendering disagree. See [IPC](ipc.md) for synchronization.
 
+When editing temporarily desaturates the city, draw connection candidates, editing guides, and interference warnings over the city to preserve their colors. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
+
+When laying roads, motorways, or walkways, highlight only candidates near the ground at the center of the screen. The highlighted area moves with the view. For power lines, water pipes, oil pipelines, railways, monorails, ropeways, and ferry routes, the entire city is in scope. Generate guides as areas come into view so players can trace connections over long distances.
+
 ## Display and city data
 
 Underground display makes terrain and surface objects transparent to reveal subsurface structures. It does not change terrain height or colliders, preserving camera, placement, and editing references.

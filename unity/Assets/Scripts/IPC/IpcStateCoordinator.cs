@@ -133,6 +133,9 @@ public class IpcStateCoordinator : MonoBehaviour
     {
         Debug.Log($"IpcStateCoordinator: ステート変更 -> {state}");
 
+        // 通常表示を挟まずに別の編集へ移るときも、敷設の案内を次の画面へ持ち越さない。
+        if (state != "STATE_EDIT_PATH" && state != "STATE_NORMAL") EndPathPlacement();
+
         // On state changes, cancel active grid angle setting unless the destination is STATE_SET_GRID.
         if (state != "STATE_SET_GRID" && GridSetManager.Instance != null)
         {
@@ -333,12 +336,7 @@ public class IpcStateCoordinator : MonoBehaviour
         // at this point. Applying them before restoring remembered normal state
         // would leave the edit display active.
 
-        // Return the road editor to its finished state.
-        var roadPlanManager = FindAnyObjectByType<RoadPlanManager>();
-        if (roadPlanManager != null)
-        {
-            roadPlanManager.FinishRoadPlacement();
-        }
+        EndPathPlacement();
 
         // End parcel shape editing.
         var parcelShapeEditManager = FindAnyObjectByType<ParcelShapeEditManager>();
@@ -1460,6 +1458,12 @@ public class IpcStateCoordinator : MonoBehaviour
         parcelEditorManager.SetRectPreviewSize(width, height);
     }
 
+    private static void EndPathPlacement()
+    {
+        var editor = FindAnyObjectByType<RoadPlanManager>();
+        if (editor != null && editor.IsSessionActive) editor.FinishRoadPlacement();
+    }
+
     /// <summary>
     /// session.reset: clear all current 3D object and terrain data.
     /// </summary>
@@ -1474,6 +1478,7 @@ public class IpcStateCoordinator : MonoBehaviour
         // Clear direction arrow flags on resets during road construction
         // to prevent regenerated tracks showing arrows in normal view.
         TrackDirectionArrows.SetVisible(false);
+        EndPathPlacement();
 
         // Per-object filters store building/path ID sets, which would identify unrelated objects
         // in another city. Always discard on session switches.

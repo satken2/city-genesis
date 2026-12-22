@@ -5209,7 +5209,7 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>水上の航路は布設時の案内線として扱い、実体を持つ桟橋とは表示を分ける。</summary>
-    private static bool IsNavigationGuide(PathSummary path)
+    internal static bool IsNavigationGuide(PathSummary path)
     {
         if (path.path_type != Constants.PATH_FERRY) return false;
         var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);

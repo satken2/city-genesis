@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Shared overlay renderer building meshes directly in 3D space.
@@ -200,6 +201,14 @@ public class OverlayMeshRenderer : MonoBehaviour
     /// </summary>
     public Material Material => meshRenderer != null ? meshRenderer.sharedMaterial : null;
 
+    // 敷設時は街の彩度を落とした後に同じメッシュを重ね、警告色を保つ。
+    internal static readonly HashSet<OverlayMeshRenderer> PlacementWarnings = new();
+    internal Mesh OverlayMesh => mesh;
+    internal void SetManualDraw(bool manual)
+    {
+        if (meshRenderer != null) meshRenderer.forceRenderingOff = manual;
+    }
+
     /// <summary>
     /// Initialize with the specified material, automatically adding MeshFilter/MeshRenderer.
     /// Release exclusive materials with the mesh; release CreateStatic's shared material when its last user is destroyed.
@@ -234,16 +243,17 @@ public class OverlayMeshRenderer : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (mesh != null) Destroy(mesh);
+        PlacementWarnings.Remove(this);
+        CoreUtils.Destroy(mesh);
         if (materialOwner == MaterialOwner.BillboardPool)
         {
             if (--billboardUsers == 0)
                 for (int i = 0; i < billboardMaterials.Length; i++)
                 {
-                    Destroy(billboardMaterials[i]); billboardMaterials[i] = null;
+                    CoreUtils.Destroy(billboardMaterials[i]); billboardMaterials[i] = null;
                 }
         }
-        else if (materialOwner == MaterialOwner.Self && meshRenderer != null && meshRenderer.sharedMaterial != null) Destroy(meshRenderer.sharedMaterial);
+        else if (materialOwner == MaterialOwner.Self && meshRenderer != null) CoreUtils.Destroy(meshRenderer.sharedMaterial);
     }
 
     /// <summary>
