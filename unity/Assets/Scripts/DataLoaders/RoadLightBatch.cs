@@ -19,10 +19,10 @@ internal sealed class RoadLightBatch : System.IDisposable
     internal static InstancedPartRenderer.Instance ObstructionFlash(Vector3 position) =>
         new() { lamp = Kind.ObstructionFlash, local = Matrix4x4.Translate(position) };
 
-    // 主塔の左右と風車群は昼夜とも短い白色閃光を同期させる。消灯中は描画を送らず、交通の一時停止では点滅も止める。
+    // 主塔と風車群は昼夜とも白色閃光を同期させ、1回ごとに少しの間光らせ続ける。消灯中は描画を送らず、交通の一時停止では点滅も止める。
     private bool Lit => kind switch
     {
-        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .09f,
+        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .4f,
         Kind.WingtipFlash => GraphicsConfig.Vehicles && TrafficClock.Time % 1.15f < .1f,
         _ => NightLights.Level > 0f,
     };

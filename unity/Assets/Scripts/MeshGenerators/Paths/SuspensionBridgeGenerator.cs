@@ -20,8 +20,8 @@ using UnityEngine;
 public static class SuspensionBridgeGenerator
 {
     private const float SIDE_SPAN_RATIO = 0.2f;        // End-to-tower distance as a share of the end span.
-    private const float TOWER_HEIGHT_PER_SPAN = 0.08f; // Tower height above the deck per metre of the adjacent main span (12m two-lane reference).
-    private const float MIN_TOWER_HEIGHT = 3.2f;
+    private const float TOWER_HEIGHT_PER_SPAN = 0.12f; // Tower height above the deck per metre of the adjacent main span (12m two-lane reference).
+    private const float MIN_TOWER_HEIGHT = 8f;         // Keeps the lower cross beam (7/12 of the tower height) above truck height.
     private const float LEG_OFFSET = 1.2f;             // Column centre beyond the deck edge. This and the sizes below are per width scale and match the tower model.
     private const float LEG_WIDTH = 2.0f;              // Column section across the bridge.
     private const float LEG_DEPTH = 3.0f;              // Column section along the bridge.
@@ -93,6 +93,7 @@ public static class SuspensionBridgeGenerator
                 : deck.Project(PlanPoint(anchors, stations[k]));
 
         float lateral = width*.5f + LEG_OFFSET * widthScale;
+        float towerEdge = Mathf.Abs(prefab.transform.InverseTransformPoint(filter.transform.TransformPoint(filter.sharedMesh.bounds.max)).x);
         Color? paint = RoadPath.PaintColorOf(path);
         // Cables and the tower legs below the deck share the tower's painted steel.
         var steel = System.Array.Find(renderer.sharedMaterials, m => m != null && m.name.StartsWith(RoadPath.PAINT_MATERIAL));
@@ -119,13 +120,16 @@ public static class SuspensionBridgeGenerator
                 for (int i=0;i<mats.Length;i++) mats[i]=RoadPath.GetOrCreatePartMaterial(mats[i], paint);
                 r.sharedMaterials=mats;
             }
-            // ケーブルの支持点より上にある柱頭も含める。接続部の共用主塔は主塔を描いた側だけが点灯する。
-            var flashes = new List<InstancedPartRenderer.Instance>(2);
+            // 閃光灯は柱頭の上と、路面から塔頂までの中間の高さに置く。中間の灯りは柱に隠れないよう外側の面から離す。
+            // 接続部の共用主塔は主塔を描いた側だけが点灯する。
+            var flashes = new List<InstancedPartRenderer.Instance>(4);
             for (int side=-1;side<=1;side+=2)
             {
                 Vector3 top=DeckPoint(distances[k], right, side*lateral);
                 Vector3 lamp = new Vector3(top.x, summit + .2f, top.z);
                 flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(lamp)));
+                Vector3 middleLamp = DeckPoint(distances[k], right, side*(towerEdge + .2f)) + Vector3.up*(heights[k]*.5f);
+                flashes.Add(RoadLightBatch.ObstructionFlash(tower.transform.InverseTransformPoint(middleLamp)));
                 // The footing spans the terrain under its whole footprint: buried below the lowest corner
                 // (15cm, as the anchorage is) and rising from the highest ground or water surface.
                 float low=float.MaxValue, high=float.MinValue;

@@ -209,7 +209,7 @@ public static class LandmarkPathsQA
         foreach(var tower in towers)
         {
             var points=tower.GetComponentsInChildren<MeshFilter>().SelectMany(f=>f.sharedMesh.vertices.Select(f.transform.TransformPoint)).ToArray();
-            Require(Mathf.Abs(points.Max(v=>v.y)-12.1f-Mathf.Max(length*.6f*.08f,3.2f)*widthScale)<.02f,"tower height follows road width");
+            Require(Mathf.Abs(points.Max(v=>v.y)-12.1f-Mathf.Max(length*.6f*.12f,8f)*widthScale)<.02f,"tower height follows road width");
             Require(Mathf.Abs(points.Max(v=>v.z)-points.Min(v=>v.z)-3f*widthScale)<.02f,"tower thickness follows road width");
             Require(Mathf.Abs(points.Max(v=>Mathf.Abs(v.x))-(lateral+widthScale))<.02f,"tower columns over the legs");
         }
