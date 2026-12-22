@@ -71,6 +71,7 @@ public static partial class VehicleQA
         }
         finally { handProperty.SetValue(null,oldHand); }
         BusLaneBlendGeometry(geometry,g,polyline,distances);
+        FerryCenterlinePlacement();
     }
 
     static void BusLaneBlendGeometry(object geometry, object g, object polyline, float[] distances)
@@ -135,6 +136,95 @@ public static partial class VehicleQA
                 Check(Vector3.Angle(((GameObject)entry.Value).transform.forward,direction)<.03f,"Bus renderer ignores sampled attitude");
         }
         Call(manager,"HideUnused",true); sourceList.Clear(); Call(manager,"RebuildLines",sourceList);
+    }
+
+    static void FerryCenterlinePlacement()
+    {
+        var masterType = game.GetType("MasterDataStore");
+        var previousMaster = masterType.GetProperty("Instance").GetValue(null);
+        var master = new GameObject("FerryCenterlineMasterQA").AddComponent(masterType);
+        var paths = new GameObject("FerryCenterlinePathsQA").AddComponent(game.GetType("PathManager"));
+        var handProperty = game.GetType("CityInfoStore").GetProperty("TrafficHand");
+        int oldHand = (int)handProperty.GetValue(null);
+        try
+        {
+            masterType.GetField("<Instance>k__BackingField", Flags).SetValue(null, master);
+            StandardCityValues(master);
+            var constants = game.GetType("Constants");
+            int active = (int)constants.GetField("STATUS_ACTIVE").GetRawConstantValue();
+            int ferryType = (int)constants.GetField("PATH_FERRY").GetRawConstantValue();
+            int walkwayType = (int)constants.GetField("PATH_WALKWAY").GetRawConstantValue();
+            int streetType = (int)constants.GetField("PATH_STREET").GetRawConstantValue();
+            var masters = (IDictionary)Get(master, "pathMasterById");
+            var cache = (IDictionary)Get(paths, "pathDataCache");
+            var specs = new (int id, int type, float width)[]
+            {
+                (702, ferryType, 32f),
+                (701, ferryType, 20f),
+                (303, walkwayType, 12f),
+                (212, streetType, 6f),
+            };
+            var summaries = Array.CreateInstance(game.GetType("GeneratedModels.PathSummary"), specs.Length);
+            var routeIds = new HashSet<int>();
+            for (int i = 0; i < specs.Length; i++)
+            {
+                var (id, type, width) = specs[i];
+                var item = New("PathMasterItem");
+                Set(item, "type", type); Set(item, "width", width); Set(item, "lanes", 1);
+                Set(item, "sidewalk_width", (float?)0f); Set(item, "side_width", (float?)0f);
+                masters[id] = item;
+                var summary = New("GeneratedModels.PathSummary");
+                Set(summary, "path_id", id); Set(summary, "path_variant", id); Set(summary, "path_type", type);
+                Set(summary, "width", width); Set(summary, "status", active); Set(summary, "travel_direction", 0);
+                Set(summary, "start_node_id", id * 10); Set(summary, "end_node_id", id * 10 + 1);
+                Set(summary, "start_point", new List<object> { 0f, 0f, 0f });
+                Set(summary, "end_point", new List<object> { 0f, 0f, 120f });
+                cache[id] = summary;
+                summaries.SetValue(summary, i);
+                routeIds.Add(id);
+            }
+            var geometry = New("TransitRouteGeometry", paths);
+            float busHalfWidth = (float)game.GetType("VehicleModelResolver").GetMethod("GetVehicleWidth")
+                .Invoke(null, new object[] { (int)constants.GetField("VEHICLE_BUS").GetRawConstantValue(), 0 }) * .5f;
+            var positions = new Vector3[1];
+            var directions = new Vector3[1];
+            foreach (int hand in new[] { 0, 1 })
+            {
+                handProperty.SetValue(null, hand);
+                Call(geometry, "Refresh", routeIds, summaries);
+                Near((float)Call(geometry, "GetOffset", 702), 0f, .001f, "Ferry pier applies road lateral offset");
+                Near((float)Call(geometry, "GetOffset", 701), 0f, .001f, "Ferry route applies road lateral offset");
+                Near((float)Call(geometry, "GetOffset", 212), Mathf.Max(0f, 3f - busHalfWidth), .001f, "Single-lane two-way street lost traffic-side offset");
+                foreach (bool forward in new[] { true, false })
+                {
+                    foreach (int id in new[] { 702, 701 })
+                    {
+                        var route = ConsistRoute(120, !forward);
+                        Set(route, "VehicleType", (int)constants.GetField("VEHICLE_FERRY").GetRawConstantValue());
+                        Set(((IList)Get(route, "runs"))[0], "path", id);
+                        object[] highlight = { route, 60.0, 60.0, forward, null, null };
+                        Check((bool)Call(geometry, "Sample", highlight), "Ferry route sample missing: " + id);
+                        Near(((Vector3)highlight[4]).x, 0f, .001f, "Ferry highlight leaves centerline on " + id);
+                        Check((bool)Call(geometry, "SampleConsist", route, 60.0, forward, 62f, positions, directions), "Ferry hull sample missing: " + id);
+                        Near(positions[0].x, 0f, .001f, "Ferry leaves pier/route centerline on " + id);
+                    }
+                    var tramRoute = ConsistRoute(120, !forward);
+                    Set(tramRoute, "VehicleType", (int)constants.GetField("VEHICLE_TRAM").GetRawConstantValue());
+                    Set(((IList)Get(tramRoute, "runs"))[0], "path", 303);
+                    object[] tramSample = { tramRoute, 60.0, 60.0, forward, null, null };
+                    Check((bool)Call(geometry, "Sample", tramSample), "LRT walkway sample missing");
+                    float expectedTramX = 1.75f * (hand == 0 ? -1f : 1f) * (forward ? 1f : -1f);
+                    Near(((Vector3)tramSample[4]).x, expectedTramX, .001f, "LRT walkway lost double-track offset");
+                }
+            }
+        }
+        finally
+        {
+            handProperty.SetValue(null, oldHand);
+            masterType.GetField("<Instance>k__BackingField", Flags).SetValue(null, previousMaster);
+            UnityEngine.Object.DestroyImmediate(paths.gameObject);
+            UnityEngine.Object.DestroyImmediate(master.gameObject);
+        }
     }
 
     /// <summary>Check the actual cargo FBXs and the vehicles in a consist using the same clock and track fixture as the passenger-placement verification.</summary>

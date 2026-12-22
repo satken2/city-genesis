@@ -139,7 +139,8 @@ public sealed class TransitRouteGeometry
                 g.island = TrackPath.IsIslandPlatform(data);
                 ReadRailConnectors(data.start_node_id); ReadRailConnectors(data.end_node_id);
             }
-            else
+            // Non-road, non-rail paths (such as ferry piers and routes) travel on the centerline; LRT walkways use tramOffset below.
+            else if (RoadMarkingRules.IsRoad(data))
             {
                 RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
                 g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
