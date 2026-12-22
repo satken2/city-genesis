@@ -19,6 +19,7 @@ import {
   closeParameterSetupWindow,
   closeTipsWindow,
   dismissNotification,
+  layoutHudWindows,
   openParameterSetupWindow,
   openTipsWindow,
   openWindow,
@@ -174,6 +175,7 @@ export function beginInitialLoading(needsSetup: boolean): number {
   setHudVisible(false);
   host.hide("hintbar");
   host.hide("tutorial");
+  layoutHudWindows(null, null);
   emit("tutorial:hide", null);
   try {
     sendUiAction("", null, "game:loading", {});
@@ -300,6 +302,7 @@ function returnToTopmenu(): number {
   setHudVisible(false);
   host.hide("hintbar");
   host.hide("tutorial");
+  layoutHudWindows(null, null);
   emit("tutorial:hide", null);
   try {
     sendUiAction("", null, "game:end", {});
@@ -418,7 +421,15 @@ export async function startSessionPolling(): Promise<void> {
     if (state.loadingId !== expectedLoadingId) continue;
     const verificationChanged = sessionVerificationStatus(state.sessionState) !== sessionVerificationStatus(sessionData);
     state.sessionState = sessionData;
-    if (!state.isLoading && sessionData.play_mode !== PLAY_MODE_TUTORIAL) state.tutorialId = null;
+    if (!state.isLoading && sessionData.play_mode !== PLAY_MODE_TUTORIAL) {
+      const tutorialEnded = state.tutorialId !== null;
+      state.tutorialId = null;
+      if (tutorialEnded) {
+        // Discard heights clamped for the top tutorial bar so panels reopen at full height in normal play.
+        state.savedGeometries.clear();
+        layoutHudWindows(null, null);
+      }
+    }
     if (verificationChanged) publishVerification();
     // 復旧時は、セッションの消失・切り替えを反映してから操作を解禁する。
     if (!observeBackend(true)) break;

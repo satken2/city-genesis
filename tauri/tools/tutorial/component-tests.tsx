@@ -44,23 +44,41 @@ try {
   assert.equal(container.querySelector("button"), null, "guidance waits while the HUD guide covers the screen");
   await settle(() => emit("hud-guide:active", false));
   assert.equal(introRequests(), 0, "the tutorial introduction is shown in the mayor's office instead of a separate info dialog");
-  assert.ok(button("tutorial.nextButton"), "guidance starts directly once the HUD guide closes");
+  const initialNext = button("tutorial.nextButton");
+  assert.ok(initialNext, "guidance starts directly once the HUD guide closes");
+  assert.ok(initialNext.classList.contains("tutorial-next-button--blink"), "the visible next button blinks slowly");
+  assert.ok(container.querySelector(".tutorial-step-number"), "step number stays visible in the subtitle meta area");
+  assert.ok(container.querySelector(".tutorial-step-title"), "step title stays visible in the subtitle meta area");
+  assert.equal(container.querySelector(".tutorial-progress"), null, "progress dots are omitted in subtitle style");
   for (const powered of [false, true]) {
     room.visit = { householdId: 13, powered };
     await settle(() => root.render(<Tutorial />));
     assert.equal(button("tutorial.nextButton"), undefined);
-    assert.equal(container.querySelector(".tutorial-step-description")?.textContent, powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark");
+    const expected = powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark";
+    const description = container.querySelector<HTMLElement>(".tutorial-step-description")!;
+    assert.equal(description.getAttribute("aria-label"), expected);
+    await settle(() => description.click());
+    assert.equal(description.textContent, expected, "clicking the subtitle reveals the full text immediately");
     assert.equal(container.querySelector("kbd")?.textContent, "Esc");
   }
   room.visit = undefined;
-  await settle(() => root.render(<Tutorial />));
+  await act(async () => { root.render(<Tutorial />); });
   assert.ok(button("tutorial.nextButton"));
   assert.equal(button("tutorial.guide.exit"), undefined, "steps have no exit button (the system tray ends the game)");
-  for (let step = 0; step < 3; step++) await settle(() => button("tutorial.nextButton")!.click());
+  // Clicking Next while text is still revealing completes the current line without skipping the step.
+  assert.notEqual(container.querySelector(".tutorial-step-description")?.textContent, "description1");
+  for (let step = 0; step < 3; step++) {
+    await settle(() => button("tutorial.nextButton")!.click());
+    assert.equal(container.querySelector(".tutorial-step-description")?.textContent, `description${step + 1}`);
+    await settle(() => button("tutorial.nextButton")!.click());
+  }
   assert.equal(button("tutorial.nextButton"), undefined, "the last step leads to the completion message");
   assert.equal(requests.some(r => r.method === "DELETE"), false, "completion does not end the session");
+  assert.ok(button("tutorial.complete.button")!.classList.contains("tutorial-next-button--blink"), "the completion finish button blinks slowly");
+  await settle(() => container.querySelector<HTMLElement>(".tutorial-step-description")!.click());
   await settle(() => button("tutorial.complete.button")!.click());
   assert.equal(button("tutorial.complete.button")!.disabled, true);
+  assert.equal(button("tutorial.complete.button")!.classList.contains("tutorial-next-button--blink"), false, "blinking pauses while finish is pending");
   await settle(() => button("tutorial.complete.button")!.click());
   assert.equal(patches().length, 1, "pending finish blocks duplicate requests");
   assert.deepEqual(JSON.parse(patches()[0].body!), { play_mode: PLAY_MODE_NORMAL }, "finish returns to normal mode");

@@ -3,8 +3,9 @@ use tauri::{AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor};
 
 /// 字幕を出す最後の場面。Unity の `InteriorMode.OpeningScenes` と React の `captionsByStage` の場面の数と揃える。
 const LAST_SCENE: u8 = 3;
-/// 字幕ウィンドウを重ねる下の黒帯の高さ(画面の高さに対する比)。Unity の `InteriorMode.CinemaBarRatio` と揃える。
-const CINEMA_BAR_RATIO: f64 = 0.125;
+/// Height ratio of the cinema subtitle bar relative to the monitor height (shared by the first-launch bottom bar,
+/// the tutorial top bar, and Unity's `InteriorMode.CinemaBarRatio`).
+pub const CINEMA_BAR_RATIO: f64 = 0.125;
 /// 初回字幕の版。保存済みの版がこれより小さいと起動時に字幕を出す。プレイテストを見たプレイヤーにも製品版で見せ直すため、製品版の公開時に上げる。
 pub const OPENING_EDITION: u32 = 1;
 

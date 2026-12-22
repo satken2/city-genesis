@@ -1,13 +1,14 @@
+/// <reference lib="es2022.intl" />
 /**
  * Tutorial window component
  *
- * Step-based tutorial shown immediately after starting a new game.
- * The dedicated `useTutorialGuide` manages instructions and completion checks. Next verifies conditions and
- * advances when satisfied.
+ * Step-based tutorial shown in a full-width top cinema subtitle bar matching the first-launch
+ * mayor's office captions. The dedicated `useTutorialGuide` manages instructions and completion checks.
  *
- * - Simple hint-bar-like display without a title bar or close button.
- * - Fixed at top center where the hint bar is; the hint bar stays hidden during the tutorial.
- * - Text and buttons only, no images.
+ * - Full-width black subtitle bar pinned to the top edge of the monitor so it never interferes with the cockpit.
+ * - Step number and title sit quietly on the start side; centered white body text reveals one grapheme at a time
+ *   (clicking the text or Next reveals the full line immediately); the Next button sits on the end side and
+ *   pulses slowly while available.
  * - Progress persists in localStorage per save ID.
  * - No Quit button; players can exit/save through the system tray.
  * - After all steps, show completion. Finish exits scenario mode and hides this window, preserving the city for
@@ -22,7 +23,6 @@
  */
 import { PLAY_MODE_NORMAL } from "../../constants";
 
-
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWindow } from "@tauri-apps/api/window";
@@ -32,6 +32,7 @@ import { useTutorialGuide } from "../../tutorial/useTutorialGuide";
 import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
 import { useHudGuideActive } from "../hud/useHudGuide";
 import { fetchApi } from "../../utils/api";
+import { resolveIntlLocale } from "../../utils/locale";
 import { showNotification } from "../../utils/notification";
 import "./Tutorial.css";
 
@@ -89,8 +90,144 @@ type SessionStatePayload = {
 /** Completion button validation state */
 type CheckState = "idle" | "checking" | "failed" | "success";
 
+/** Short lines match OpeningCaption's 30ms/grapheme cadence; longer tutorial instructions cap total reveal time. */
+const MAX_CHAR_INTERVAL_MS = 30;
+const MAX_REVEAL_DURATION_MS = 2400;
+
+type TutorialCaptionProps = {
+  stepNumber?: string;
+  stepTitle: string;
+  descriptionKey: string;
+  descriptionText: string;
+  language?: string;
+  statusKind?: "error" | "success" | null;
+  statusText?: string;
+  leaveHomeText?: string;
+  retryLabel?: string;
+  onRetry?: () => void;
+  primaryLabel?: string;
+  primaryDisabled?: boolean;
+  primaryBlink?: boolean;
+  onPrimary?: () => void;
+  debugText?: string;
+};
+
+function TutorialCaption({
+  stepNumber,
+  stepTitle,
+  descriptionKey,
+  descriptionText,
+  language,
+  statusKind = null,
+  statusText,
+  leaveHomeText,
+  retryLabel,
+  onRetry,
+  primaryLabel,
+  primaryDisabled = false,
+  primaryBlink = false,
+  onPrimary,
+  debugText,
+}: TutorialCaptionProps) {
+  const effectiveKey = `${descriptionKey}\0${descriptionText}`;
+  const ends = useMemo(() => {
+    if (!descriptionText) return [];
+    if (typeof Intl === "undefined" || !Intl.Segmenter) return [descriptionText.length];
+    const segmenter = new Intl.Segmenter(resolveIntlLocale(language), { granularity: "grapheme" });
+    return Array.from(segmenter.segment(descriptionText), (part) => part.index + part.segment.length);
+  }, [descriptionText, language]);
+  const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+  const [revealState, setRevealState] = useState(() => ({
+    key: effectiveKey,
+    count: ends.length > 0 ? 1 : 0,
+    revealed: reducedMotion,
+  }));
+  const isCurrent = revealState.key === effectiveKey;
+  const count = isCurrent ? revealState.count : (ends.length > 0 ? 1 : 0);
+  const revealed = isCurrent ? revealState.revealed : reducedMotion;
+
+  useEffect(() => {
+    if (revealed || ends.length <= 1) return;
+    const msPerGrapheme = Math.min(MAX_CHAR_INTERVAL_MS, MAX_REVEAL_DURATION_MS / ends.length);
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      const visible = Math.min(ends.length, 1 + Math.floor((performance.now() - start) / msPerGrapheme));
+      setRevealState((prev) =>
+        prev.key === effectiveKey && (prev.revealed || prev.count === visible)
+          ? prev
+          : { key: effectiveKey, count: visible, revealed: false }
+      );
+      if (visible >= ends.length) window.clearInterval(timer);
+    }, msPerGrapheme);
+    return () => window.clearInterval(timer);
+  }, [ends, revealed, effectiveKey]);
+
+  const textComplete = revealed || count >= ends.length;
+  const displayedText = textComplete ? descriptionText : descriptionText.slice(0, ends[count - 1] ?? 0);
+  const revealAll = useCallback(() => {
+    setRevealState({ key: effectiveKey, count: ends.length, revealed: true });
+  }, [effectiveKey, ends.length]);
+
+  return (
+    <section className="tutorial-caption">
+      <div className="tutorial-step-meta">
+        {stepNumber && <div className="tutorial-step-number">{stepNumber}</div>}
+        <div className="tutorial-step-title">{stepTitle}</div>
+      </div>
+      <div className="tutorial-caption-body">
+        <p
+          className={`tutorial-step-description${textComplete ? "" : " tutorial-step-description--revealing"}`}
+          aria-label={descriptionText}
+          onClick={textComplete ? undefined : revealAll}
+        >
+          <span aria-hidden="true">{displayedText}</span>
+        </p>
+        {statusKind && statusText && (
+          <span className={`tutorial-status tutorial-status--${statusKind}`} role="status">
+            {statusText}
+          </span>
+        )}
+      </div>
+      <div className="tutorial-actions">
+        {leaveHomeText ? (
+          <div className="tutorial-leave-hint">
+            <kbd className="tutorial-kbd">Esc</kbd> {leaveHomeText}
+          </div>
+        ) : (
+          <>
+            {retryLabel && onRetry && (
+              <button className="tutorial-retry-button" type="button" onClick={onRetry}>
+                {retryLabel}
+              </button>
+            )}
+            {primaryLabel && onPrimary && (
+              <button
+                className={`tutorial-next-button${primaryBlink && !primaryDisabled ? " tutorial-next-button--blink" : ""}`}
+                onClick={() => {
+                  if (!textComplete) {
+                    revealAll();
+                    return;
+                  }
+                  onPrimary();
+                }}
+                disabled={primaryDisabled}
+                type="button"
+              >
+                {primaryLabel}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+      {import.meta.env.DEV && debugText && (
+        <details className="tutorial-guide-debug"><summary>Guide</summary>{debugText}</details>
+      )}
+    </section>
+  );
+}
+
 export function Tutorial() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [tutorialId, setTutorialId] = useState<string>("controls");
   const [currentStep, setCurrentStep] = useState(0);
@@ -321,103 +458,55 @@ export function Tutorial() {
     return null;
   }
 
-  /** Render progress dots at the bottom inside the frame. */
-  const renderProgress = () => (
-    <div className="tutorial-progress">
-      {Array.from({ length: totalSteps }, (_, i) => (
-        <div
-          key={i}
-          className={`tutorial-progress-dot ${
-            i < currentStep
-              ? "tutorial-progress-dot--completed"
-              : i === currentStep
-                ? "tutorial-progress-dot--active"
-                : ""
-          }`}
-        />
-      ))}
-    </div>
-  );
-
   // Completion message after all steps
   if (showComplete) {
     return (
-      <div className="tutorial-root">
-        <div className="tutorial-frame">
-          <div className="tutorial-frame-content">
-            <div className="tutorial-step-content">
-              <div className="tutorial-step-title">
-                {t("tutorial.complete.title")}
-              </div>
-              <div className="tutorial-step-description">
-                {t("tutorial.complete.description")}
-              </div>
-              <div className="tutorial-actions">
-                <button
-                  className="tutorial-complete-button"
-                  onClick={() => void handleFinish()}
-                  disabled={finishing}
-                  type="button"
-                >
-                  {t("tutorial.complete.button")}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <TutorialCaption
+        stepTitle={t("tutorial.complete.title")}
+        descriptionKey="complete"
+        descriptionText={t("tutorial.complete.description")}
+        language={i18n?.language}
+        primaryLabel={t("tutorial.complete.button")}
+        primaryDisabled={finishing}
+        primaryBlink={!finishing}
+        onPrimary={() => void handleFinish()}
+      />
     );
   }
 
   const step = steps[currentStep];
+  const descriptionKey = guide.visit
+    ? (guide.visit.powered ? "visit:lit" : "visit:dark")
+    : guide.failed
+      ? "failed"
+      : `${currentStep}:${guide.textKey || step?.descriptionKey || ""}`;
+  const descriptionText = guide.visit
+    ? t(guide.visit.powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark")
+    : guide.failed
+      ? t("tutorial.guide.failed")
+      : guide.textKey
+        ? t(guide.textKey, { context: periodUnit })
+        : step
+          ? t(step.descriptionKey, { context: periodUnit })
+          : "";
 
   return (
-    <div className="tutorial-root">
-      <div className="tutorial-frame">
-        <div className="tutorial-frame-content">
-          <div className="tutorial-step-content">
-            <div className="tutorial-step-number">
-              {t("tutorial.stepProgress", { current: step?.id ?? 0, total: totalSteps })}
-            </div>
-            <div className="tutorial-step-title">
-              {step ? t(step.titleKey) : ""}
-            </div>
-            <div className="tutorial-step-description" key={guide.failed ? "failed" : guide.textKey || step?.descriptionKey}>
-              {guide.visit ? t(guide.visit.powered ? "tutorial.guide.homeLit" : "tutorial.guide.homeDark")
-                : guide.failed ? t("tutorial.guide.failed") : guide.textKey ? t(guide.textKey, { context: periodUnit }) : step ? t(step.descriptionKey, { context: periodUnit }) : ""}
-            </div>
-            {guide.visit ? (
-              <div className="tutorial-actions"><kbd>Esc</kbd> {t("tutorial.guide.leaveHome")}</div>
-            ) : (
-              <div className="tutorial-actions">
-                {guide.failed && <button className="tutorial-complete-button" type="button" onClick={guide.retry}>{t("tutorial.guide.retry")}</button>}
-                {checkState === "failed" && (
-                  <span className="tutorial-status tutorial-status--error">
-                    {t("tutorial.failed")}
-                  </span>
-                )}
-                {checkState === "success" && (
-                  <span className="tutorial-status tutorial-status--success">
-                    {t("tutorial.completed")}
-                  </span>
-                )}
-                <button
-                  className="tutorial-complete-button"
-                  onClick={() => void handleComplete()}
-                  disabled={checkState === "checking" || !guide.ready}
-                  type="button"
-                >
-                  {checkState === "checking"
-                    ? t("tutorial.checking")
-                    : t("tutorial.nextButton")}
-                </button>
-              </div>
-            )}
-            {import.meta.env.DEV && guide.managed && !guide.visit && <details className="tutorial-guide-debug"><summary>Guide</summary>{guide.debug}</details>}
-          </div>
-        </div>
-        {renderProgress()}
-      </div>
-    </div>
+    <TutorialCaption
+      stepNumber={t("tutorial.stepProgress", { current: step?.id ?? 0, total: totalSteps })}
+      stepTitle={step ? t(step.titleKey) : ""}
+      descriptionKey={descriptionKey}
+      descriptionText={descriptionText}
+      language={i18n?.language}
+      statusKind={checkState === "failed" ? "error" : checkState === "success" ? "success" : null}
+      statusText={checkState === "failed" ? t("tutorial.failed") : checkState === "success" ? t("tutorial.completed") : undefined}
+      leaveHomeText={guide.visit ? t("tutorial.guide.leaveHome") : undefined}
+      retryLabel={guide.failed ? t("tutorial.guide.retry") : undefined}
+      onRetry={guide.failed ? guide.retry : undefined}
+      primaryLabel={checkState === "checking" ? t("tutorial.checking") : t("tutorial.nextButton")}
+      primaryDisabled={checkState === "checking" || !guide.ready}
+      primaryBlink={checkState !== "checking" && guide.ready}
+      onPrimary={() => void handleComplete()}
+      debugText={import.meta.env.DEV && guide.managed && !guide.visit ? guide.debug : undefined}
+    />
   );
 }

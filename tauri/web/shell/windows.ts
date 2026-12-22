@@ -44,7 +44,8 @@ const HUD_LEFT_RESERVED = ICON_PANEL_WIDTH + HUD_MARGIN;
 const TOPMENU_WIDTH = 200;
 const TOPMENU_HEIGHT = 88;
 const HINTBAR_HEIGHT = 68;
-const TUTORIAL_HEIGHT = 200;
+/** Height ratio of the cinema subtitle bar (`opening.rs` CINEMA_BAR_RATIO), shared by the opening bottom bar and tutorial top bar. */
+const CINEMA_BAR_RATIO = 0.125;
 const TIPS_WIDTH = 680;
 const TIPS_HEIGHT = 380;
 const PARAMETER_SETUP_WIDTH = 800;
@@ -117,14 +118,20 @@ function hintbarPlacement(): Placement {
 /** 字幕は Unity が描く下の黒帯に重ねる。帯の高さの比は `opening.rs` の CINEMA_BAR_RATIO と揃える。 */
 function openingPlacement(): Placement {
   const m = host.monitor();
-  const height = m.height * 0.125;
+  const height = m.height * CINEMA_BAR_RATIO;
   return host.fitToViewport({ x: m.x, y: m.y + m.height - height, width: m.width, height }, m);
 }
 
+/** Tutorial subtitle bar along the monitor top edge with the same height ratio as the opening cinema bar. */
 function tutorialPlacement(): Placement {
   const m = host.monitor();
-  const width = m.width * 0.55;
-  return { x: m.x + (m.width - width) / 2, y: m.y + 4, width, height: TUTORIAL_HEIGHT };
+  const height = m.height * CINEMA_BAR_RATIO;
+  return host.fitToViewport({ x: m.x, y: m.y, width: m.width, height }, m);
+}
+
+/** Top height occupied by the tutorial subtitle bar while visible (`tutorial_top_reserved`). */
+function hudTopReserved(): number {
+  return host.isVisible("tutorial") ? host.monitor().height * CINEMA_BAR_RATIO : 0;
 }
 
 /** 右下のシステムトレイが占める高さ(`hud_right_bottom_reserved`)。未認証のラベルで伸びるので、トレイの今の高さを使う。 */
@@ -177,11 +184,11 @@ export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, guides 
 
 /** 表示領域の大きさが変わったとき、モニターに合わせて置く固定のウィンドウを置き直す。 */
 export function relayoutForViewport(): void {
+  if (host.hasWindow("tutorial")) host.place("tutorial", tutorialPlacement());
   layoutHudWindows(null, null);
   if (host.hasWindow("topmenu")) host.place("topmenu", topmenuPlacement());
   if (host.hasWindow("hintbar")) host.place("hintbar", hintbarPlacement());
   if (host.hasWindow("opening-caption")) host.place("opening-caption", openingPlacement());
-  if (host.hasWindow("tutorial")) host.place("tutorial", tutorialPlacement());
   if (host.hasWindow(HUD_GUIDE_LABEL)) host.place(HUD_GUIDE_LABEL, host.monitor());
   if (host.hasWindow("tips")) host.place("tips", centeredOnMonitor(TIPS_WIDTH, TIPS_HEIGHT));
   if (host.hasWindow("parameter-setup")) host.place("parameter-setup", centeredOnMonitor(PARAMETER_SETUP_WIDTH, PARAMETER_SETUP_HEIGHT));
@@ -203,11 +210,13 @@ export function layoutHudWindows(
   displayTraySize: { width: number; height: number } | null = null,
 ): void {
   const m = host.monitor();
+  const topReserved = hudTopReserved();
   const iconPanel = host.rect(LABEL_ICON_PANEL);
   if (iconPanel) {
     const current = iconPanel.height > 1 ? iconPanel.height : ICON_PANEL_DEFAULT_HEIGHT;
-    const height = clamp(iconPanelHeight ?? current, 1, m.height - HUD_MARGIN * 2);
-    host.place(LABEL_ICON_PANEL, { x: m.x + HUD_MARGIN, y: m.y + (m.height - height) / 2, width: ICON_PANEL_WIDTH, height });
+    const usableH = Math.max(m.height - topReserved, 1);
+    const height = clamp(iconPanelHeight ?? current, 1, Math.max(usableH - HUD_MARGIN * 2, 1));
+    host.place(LABEL_ICON_PANEL, { x: m.x + HUD_MARGIN, y: m.y + topReserved + (usableH - height) / 2, width: ICON_PANEL_WIDTH, height });
   }
   const cockpit = host.rect(LABEL_COCKPIT);
   if (cockpit) {
@@ -265,12 +274,12 @@ export function layoutHudWindows(
   const citizenVoice = host.rect(LABEL_CITIZEN_VOICE);
   if (citizenVoice) {
     const { width, height } = cardSize(citizenVoice, citizenVoiceSize);
-    host.place(LABEL_CITIZEN_VOICE, { x: m.x + m.width - width - HUD_MARGIN, y: m.y + HUD_MARGIN, width, height });
+    host.place(LABEL_CITIZEN_VOICE, { x: m.x + m.width - width - HUD_MARGIN, y: m.y + topReserved + HUD_MARGIN, width, height });
   }
   const epochResultCard = host.rect(LABEL_EPOCH_RESULT_CARD);
   if (epochResultCard) {
     const { width, height } = cardSize(epochResultCard, epochResultCardSize);
-    host.place(LABEL_EPOCH_RESULT_CARD, { x: m.x + HUD_MARGIN, y: m.y + HUD_MARGIN, width, height });
+    host.place(LABEL_EPOCH_RESULT_CARD, { x: m.x + HUD_MARGIN, y: m.y + topReserved + HUD_MARGIN, width, height });
   }
 }
 
@@ -362,43 +371,57 @@ export function recordWindowGeometry(label: string, recordPosition: boolean): vo
  */
 function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindowPayload, saved: WindowGeometry | null): Placement {
   const m = host.monitor();
-  const [leftReserved, bottomReserved, rightBottomReserved] = [HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, hudRightBottomReserved()];
+  const [topReserved, leftReserved, bottomReserved, rightBottomReserved] = [
+    hudTopReserved(),
+    HUD_LEFT_RESERVED,
+    HUD_BOTTOM_RESERVED,
+    hudRightBottomReserved(),
+  ];
   const margin = HUD_MARGIN;
+  let placement: Placement;
   switch (definition.layout) {
     case "left_panel":
     case "left_panel_narrow": {
       const defaultRatio = definition.layout === "left_panel_narrow" ? 0.2 : 0.4;
       const widthRatio = definition.width_ratio !== null && definition.width_ratio > 0 ? definition.width_ratio : defaultRatio;
-      return {
+      const computedHeight = Math.max(m.height - topReserved - bottomReserved - margin * 2, 100);
+      placement = {
         x: m.x + leftReserved + margin,
-        y: m.y + margin,
+        y: m.y + topReserved + margin,
         width: saved?.width ?? Math.round(m.width * widthRatio),
-        height: saved?.height ?? m.height - bottomReserved - margin * 2,
+        height: saved ? Math.min(saved.height, computedHeight) : computedHeight,
       };
+      break;
     }
     case "right_panel": {
       const width = saved?.width ?? Math.round(m.width * 0.2);
-      return {
+      const computedHeight = Math.max(m.height - topReserved - rightBottomReserved - margin * 2, 100);
+      placement = {
         x: m.x + m.width - width - margin,
-        y: m.y + margin,
+        y: m.y + topReserved + margin,
         width,
-        height: saved?.height ?? m.height - rightBottomReserved - margin * 2,
+        height: saved ? Math.min(saved.height, computedHeight) : computedHeight,
       };
+      break;
     }
     case "bottom_center": {
       const width = saved?.width ?? Math.round(m.width * (definition.width_ratio ?? 0.55));
       const height = saved?.height ?? definition.height;
-      return { x: m.x + (m.width - width) / 2, y: m.y + m.height - bottomReserved - height - margin, width, height };
+      placement = { x: m.x + (m.width - width) / 2, y: m.y + m.height - bottomReserved - height - margin, width, height };
+      break;
     }
-    case "left_top":
-      return {
+    case "left_top": {
+      const maxHeight = Math.max(m.height - topReserved - bottomReserved - margin * 2, 100);
+      placement = {
         x: m.x + leftReserved + margin,
-        y: m.y + margin,
+        y: m.y + topReserved + margin,
         width: saved?.width ?? definition.width,
-        height: saved?.height ?? definition.height,
+        height: Math.min(saved?.height ?? definition.height, maxHeight),
       };
+      break;
+    }
     case "right_top": {
-      const workHeight = Math.max(m.height - bottomReserved - margin * 2, 200);
+      const workHeight = Math.max(m.height - topReserved - bottomReserved - margin * 2, 200);
       let defaultWidth = definition.width;
       let defaultHeight = definition.height;
       if (definition.width_ratio !== null && definition.width_ratio > 0) {
@@ -409,24 +432,38 @@ function computeWindowGeometry(definition: WindowDefinition, payload: OpenWindow
             : Math.min(defaultWidth, workHeight);
       }
       const width = saved?.width ?? defaultWidth;
-      return { x: m.x + m.width - width - margin, y: m.y + margin, width, height: saved?.height ?? defaultHeight };
+      placement = {
+        x: m.x + m.width - width - margin,
+        y: m.y + topReserved + margin,
+        width,
+        height: saved ? Math.min(saved.height, workHeight) : defaultHeight,
+      };
+      break;
     }
     default: {
-      if (saved) return { x: saved.x, y: saved.y, width: saved.width, height: saved.height };
+      if (saved) {
+        placement = { x: saved.x, y: saved.y, width: saved.width, height: saved.height };
+        break;
+      }
       let width = definition.width;
       let height = definition.height;
       if (definition.width_ratio !== null && definition.width_ratio > 0 && definition.height_ratio !== null && definition.height_ratio > 0) {
         width = Math.round(m.width * definition.width_ratio);
-        height = Math.round(Math.max(m.height - bottomReserved, 100) * definition.height_ratio);
+        height = Math.round(Math.max(m.height - topReserved - bottomReserved, 100) * definition.height_ratio);
       }
       const preferred = payload.params?.preferred_position;
+      const availHeight = Math.max(m.height - topReserved - bottomReserved, 100);
       const position =
         preferred && preferred.x !== null && preferred.y !== null
           ? { x: preferred.x, y: preferred.y }
-          : { x: m.x + (m.width - width) / 2, y: m.y + (m.height - bottomReserved - height) / 2 };
-      return { ...position, width, height };
+          : { x: m.x + (m.width - width) / 2, y: m.y + topReserved + (availHeight - height) / 2 };
+      placement = { ...position, width, height };
+      break;
     }
   }
+  return topReserved > 0
+    ? host.fitToViewport(placement, { x: m.x, y: m.y + topReserved, width: m.width, height: Math.max(m.height - topReserved, 1) })
+    : placement;
 }
 
 /** JSON で届いた開く要求を serde の既定値で埋める(`OpenWindowPayload` の Deserialize に当たる)。 */

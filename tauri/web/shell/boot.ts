@@ -15,7 +15,7 @@ import { closePopupMenu, showPopupMenu } from "./popupMenu";
 import { loadSettings } from "./settings";
 import { state } from "./state";
 import { definition } from "./version";
-import { onWindowDestroyed, prewarmPopups, recordWindowGeometry, relayoutForViewport } from "./windows";
+import { layoutHudWindows, onWindowDestroyed, prewarmPopups, recordWindowGeometry, relayoutForViewport } from "./windows";
 
 function errorValue(error: unknown): ErrorInfo {
   const info = errorInfo(error);
@@ -37,9 +37,13 @@ async function reply(run: () => unknown): Promise<string> {
 function windowOperation(label: string, op: WindowOp, args: Record<string, unknown>): unknown {
   switch (op) {
     case "show":
-      return host.show(label);
+      host.show(label);
+      if (label === "tutorial") layoutHudWindows(null, null);
+      return;
     case "hide":
-      return host.hide(label);
+      host.hide(label);
+      if (label === "tutorial") layoutHudWindows(null, null);
+      return;
     case "isVisible":
       return host.isVisible(label);
     case "setSize":

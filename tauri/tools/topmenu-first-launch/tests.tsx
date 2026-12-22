@@ -8,7 +8,7 @@ import { OpeningCaption } from "../../src/components/topmenu/OpeningCaption";
 import { ConfirmDialogWindow } from "../../src/components/common/ConfirmDialogWindow";
 import { installGraphicBridge, makeEnvelope } from "../../web/shell/ipc";
 import * as host from "../../web/shell/host";
-import { closeWindowByLabel, createStartupWindows } from "../../web/shell/windows";
+import { closeWindowByLabel, createStartupWindows, layoutHudWindows, openWindow } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
 import { emit } from "../../web/shell/events";
 import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
@@ -356,6 +356,33 @@ if (mode === "first") {
   assert.match(played.at(-1)!.src, /bgm-topmenu-/, "トップページ復帰でラウンジBGMへ切り替わる");
   assert.equal(played.at(-1)!.paused, false);
   assertClose(played.at(-1)!.volume, 0.2 * 0.2);
+
+  // Tutorial subtitle bar spans the top edge at 12.5% height and shifts docked panels / top HUD cards below it while shown.
+  const monitor = host.monitor();
+  const barHeight = monitor.height * 0.125;
+  assert.deepEqual(host.rect("tutorial"), { x: monitor.x, y: monitor.y, width: monitor.width, height: barHeight });
+  assert.equal(host.rect("citizen-voice")?.y, monitor.y + 8);
+  assert.equal(host.rect("epoch-result-card")?.y, monitor.y + 8);
+  host.show("tutorial");
+  layoutHudWindows(null, null);
+  assert.equal(host.rect("citizen-voice")?.y, monitor.y + barHeight + 8);
+  assert.equal(host.rect("epoch-result-card")?.y, monitor.y + barHeight + 8);
+  state.registry = {
+    path_build: { title: "Path Construction", width: 800, height: 600, resizable: true, policy: "single", entity_type: null, layout: "left_panel_narrow", width_ratio: null, height_ratio: null, maximized: false, chromeless: false, empty_shell: true, headless: false, html_path: null, fetch: null, actions: [] },
+    agent_detail: { title: "Facility Details", width: 460, height: 520, resizable: true, policy: "single_per_entity", entity_type: "agent", layout: "right_panel", width_ratio: null, height_ratio: null, maximized: false, chromeless: false, empty_shell: false, headless: false, html_path: null, fetch: null, actions: [] },
+  };
+  await openWindow({ window_type: "path_build", entity: null, params: null });
+  await openWindow({ window_type: "agent_detail", entity: { type: "agent", id: "1" }, params: null });
+  const pathBuild = [...state.openWindows.values()].find((w) => w.windowType === "path_build")!;
+  const agentDetail = [...state.openWindows.values()].find((w) => w.windowType === "agent_detail")!;
+  assert.equal(host.rect(pathBuild.label)?.y, monitor.y + barHeight + 8);
+  assert.equal(host.rect(agentDetail.label)?.y, monitor.y + barHeight + 8);
+  closeWindowByLabel(pathBuild.label);
+  closeWindowByLabel(agentDetail.label);
+  host.hide("tutorial");
+  layoutHudWindows(null, null);
+  assert.equal(host.rect("citizen-voice")?.y, monitor.y + 8);
+  assert.equal(host.rect("epoch-result-card")?.y, monitor.y + 8);
 }
 bgm.destroy();
 layer.remove();

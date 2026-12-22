@@ -54,7 +54,6 @@ const TOPMENU_HEIGHT: f64 = 88.0;
 /// Hint bar height. Match the actual CSS display size (padding + border +
 /// two text lines) exactly to avoid transparent, noninteractive margins.
 const HINTBAR_HEIGHT: f64 = 68.0;
-const TUTORIAL_HEIGHT: f64 = 200.0;
 
 /// Monitor position and size in logical coordinates. Fall back to 1920x1080 at the origin if unavailable.
 fn monitor_frame(monitor: Option<&Monitor>) -> (LogicalPosition<f64>, LogicalSize<f64>) {
@@ -88,14 +87,15 @@ fn hintbar_placement(monitor: Option<&Monitor>) -> window::Placement {
     )
 }
 
-/// チュートリアルの配置: ヒントバーと同じ上端・同じ幅。チュートリアル中はヒントバーを出さない。
+/// Tutorial subtitle bar placement: full width along the monitor top edge with the same height ratio as the
+/// first-launch cinema bar. The hint bar stays hidden during the tutorial.
 fn tutorial_placement(monitor: Option<&Monitor>) -> window::Placement {
     let (pos, size) = monitor_frame(monitor);
-    let width = size.width * 0.55;
+    let height = size.height * opening::CINEMA_BAR_RATIO;
     window::Placement::on_monitor(
         monitor,
-        LogicalSize::new(width, TUTORIAL_HEIGHT),
-        LogicalPosition::new(pos.x + (size.width - width) / 2.0, pos.y + 4.0),
+        LogicalSize::new(size.width, height),
+        LogicalPosition::new(pos.x, pos.y),
     )
 }
 
@@ -346,12 +346,12 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(caption) = app.get_webview_window("opening-caption") {
         opening::placement(Some(monitor)).apply(&caption);
     }
+    if let Some(tutorial) = app.get_webview_window("tutorial") {
+        tutorial_placement(Some(monitor)).apply(&tutorial);
+    }
     window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None, None, None);
     if let Some(hintbar) = app.get_webview_window("hintbar") {
         hintbar_placement(Some(monitor)).apply(&hintbar);
-    }
-    if let Some(tutorial) = app.get_webview_window("tutorial") {
-        tutorial_placement(Some(monitor)).apply(&tutorial);
     }
     hud_guide::reposition(&app, state.inner());
     // Synchronize the position here so the top menu tray stays anchored to the bottom-right corner of the HUD monitor.
@@ -1443,6 +1443,7 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
     window::set_hud_visible(app, false);
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
     if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = tutorial.hide(); }
+    window::relayout_hud_windows(app, state, Some(false));
     let _ = app.emit("tutorial:hide", ());
     let result = ipc::send_ui_action(state, "".into(), None, "game:loading".into(), serde_json::json!({}))
         .and_then(|_| window::open_tips_window(app, state));
@@ -1535,6 +1536,7 @@ pub(crate) fn start_post_intro_guides_if_due(app: &tauri::AppHandle, state: &Sha
         if let Some(tutorial) = app.get_webview_window("tutorial") {
             let _ = window::show_window(&tutorial);
         }
+        window::relayout_hud_windows(app, state, Some(true));
     }
     hud_guide::start_if_due(app, state);
     if let Some(tid) = tutorial_to_show {
@@ -1721,6 +1723,7 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
     window::set_hud_visible(app, false);
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
     if let Some(tutorial) = app.get_webview_window("tutorial") { let _ = tutorial.hide(); }
+    window::relayout_hud_windows(app, state, Some(false));
     let _ = app.emit("tutorial:hide", ());
     // Send game:end before showing the menu so Unity tears down the city before entering the main-menu mayor's office.
     let _ = ipc::send_ui_action(state, "".into(), None, "game:end".into(), serde_json::json!({}));
@@ -1969,7 +1972,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
             }
 
             // Save session state unless a concurrent transition superseded this poll.
-            let verification_changed = {
+            let (verification_changed, tutorial_ended) = {
                 let mut guard = state.lock();
                 if guard.loading_id != expected_loading_id {
                     continue;
@@ -1977,6 +1980,7 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                 let changed = session_verification_status(guard.session_state.as_ref())
                     != session_verification_status(session_data.as_ref());
                 guard.session_state = session_data.clone();
+                let mut ended = false;
                 if !guard.is_loading
                     && session_data
                         .as_ref()
@@ -1984,10 +1988,17 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                         .and_then(Value::as_i64)
                         != Some(PLAY_MODE_TUTORIAL as i64)
                 {
-                    guard.tutorial_id = None;
+                    ended = guard.tutorial_id.take().is_some();
+                    if ended {
+                        // Discard heights clamped for the top tutorial bar so panels reopen at full height in normal play.
+                        guard.saved_geometries.clear();
+                    }
                 }
-                changed
+                (changed, ended)
             };
+            if tutorial_ended {
+                window::relayout_hud_windows(&app, &state, Some(false));
+            }
             if verification_changed { publish_verification(&state); }
             // On recovery, apply session disappearance or switches before allowing
             // interaction. This order prevents stale screens from updating the newly connected city.
@@ -2220,8 +2231,8 @@ pub fn run() {
                 .expect("failed to create hintbar window");
             let _ = hintbar.set_ignore_cursor_events(true);
 
-            // Create the tutorial window at the hint bar's position.
-            // Initially hidden; show when starting a new game from a scenario.
+            // Create the full-width top tutorial subtitle window.
+            // Initially hidden; show when starting a tutorial session.
             let tutorial_builder = WebviewWindowBuilder::new(
                 app,
                 "tutorial",

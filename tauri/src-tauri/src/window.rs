@@ -264,9 +264,15 @@ impl Placement {
     }
 
     fn fit_to_monitor(self, monitor: Option<&Monitor>) -> Self {
+        self.fit_to_monitor_with_top(monitor, 0.0)
+    }
+
+    fn fit_to_monitor_with_top(self, monitor: Option<&Monitor>, top_reserved: f64) -> Self {
         let Some(monitor) = monitor else { return self };
         let area = monitor.work_area();
-        self.fit_to_area(area.position, area.size, monitor.scale_factor())
+        let scale = monitor.scale_factor();
+        let (position, size) = trim_area_top(area.position, area.size, monitor.position().y, top_reserved, scale);
+        self.fit_to_area(position, size, scale)
     }
 
     fn fit_to_area(mut self, origin: PhysicalPosition<i32>, area: PhysicalSize<u32>, scale: f64) -> Self {
@@ -362,20 +368,61 @@ fn popup_monitor_of(state: &AppState, monitor_count: usize) -> (usize, bool) {
     (index, index == state.current_monitor_index)
 }
 
+/// Exclude the top tutorial subtitle bar from a monitor work area so popups never overlap it.
+fn trim_area_top(
+    area_pos: PhysicalPosition<i32>,
+    area_size: PhysicalSize<u32>,
+    monitor_top: i32,
+    top_reserved: f64,
+    scale: f64,
+) -> (PhysicalPosition<i32>, PhysicalSize<u32>) {
+    if top_reserved <= 0.0 {
+        return (area_pos, area_size);
+    }
+    let min_y = area_pos.y.max(monitor_top + (top_reserved * scale).round() as i32);
+    let bottom = area_pos.y + area_size.height as i32;
+    let height = (bottom - min_y).max(1) as u32;
+    (PhysicalPosition::new(area_pos.x, min_y), PhysicalSize::new(area_size.width, height))
+}
+
+/// Whether the top tutorial subtitle window is currently visible.
+pub fn is_tutorial_visible(app: &AppHandle) -> bool {
+    app.get_webview_window("tutorial")
+        .and_then(|win| win.is_visible().ok())
+        .unwrap_or(false)
+}
+
+/// Height reserved at the top edge while the tutorial subtitle bar is shown; docked panels and top HUD cards sit below it.
+pub fn tutorial_top_reserved(monitor: Option<&Monitor>, tutorial_visible: bool) -> f64 {
+    if !tutorial_visible {
+        return 0.0;
+    }
+    let (_, size) = crate::monitor_frame(monitor);
+    size.height * crate::opening::CINEMA_BAR_RATIO
+}
+
 /// Destination for popups (windows driven by `window-registry.json`).
 struct PopupTarget {
     monitor: Option<Monitor>,
     /// Whether the destination monitor contains the HUD. If so, avoid HUD-occupied areas.
     has_hud: bool,
+    top_reserved: f64,
     right_bottom_reserved: f64,
 }
 
 fn popup_target(app: &AppHandle, state: &SharedState) -> PopupTarget {
     let monitors = app.available_monitors().unwrap_or_default();
     let (index, has_hud) = popup_monitor_of(&state.lock(), monitors.len());
+    let monitor = monitors.into_iter().nth(index);
+    let top_reserved = if has_hud {
+        tutorial_top_reserved(monitor.as_ref(), is_tutorial_visible(app))
+    } else {
+        0.0
+    };
     PopupTarget {
-        monitor: monitors.into_iter().nth(index),
+        monitor,
         has_hud,
+        top_reserved,
         right_bottom_reserved: hud_right_bottom_reserved(app),
     }
 }
@@ -458,12 +505,48 @@ pub fn layout_hud_windows(
     epoch_result_card_size: Option<LogicalSize<f64>>,
     display_tray_size: Option<LogicalSize<f64>>,
 ) {
+    layout_hud_windows_inner(
+        app,
+        monitors,
+        monitor_index,
+        icon_panel_height,
+        system_tray_size,
+        cockpit_size,
+        citizen_voice_size,
+        epoch_result_card_size,
+        display_tray_size,
+        is_tutorial_visible(app),
+    );
+}
+
+/// Reposition HUD windows on the current monitor, optionally overriding tutorial visibility to avoid
+/// main-thread show/hide latency on macOS panels.
+pub fn relayout_hud_windows(app: &AppHandle, state: &SharedState, tutorial_visible_override: Option<bool>) {
+    let monitor_index = state.lock().current_monitor_index;
+    let monitors = app.available_monitors().unwrap_or_default();
+    let tutorial_visible = tutorial_visible_override.unwrap_or_else(|| is_tutorial_visible(app));
+    layout_hud_windows_inner(app, &monitors, monitor_index, None, None, None, None, None, None, tutorial_visible);
+}
+
+fn layout_hud_windows_inner(
+    app: &AppHandle,
+    monitors: &[Monitor],
+    monitor_index: usize,
+    icon_panel_height: Option<f64>,
+    system_tray_size: Option<LogicalSize<f64>>,
+    cockpit_size: Option<LogicalSize<f64>>,
+    citizen_voice_size: Option<LogicalSize<f64>>,
+    epoch_result_card_size: Option<LogicalSize<f64>>,
+    display_tray_size: Option<LogicalSize<f64>>,
+    tutorial_visible: bool,
+) {
     let Some(monitor) = monitors.get(monitor_index) else {
         return;
     };
     let scale = monitor.scale_factor();
     let m_size = monitor.size().to_logical::<f64>(scale);
     let m_pos = monitor.position().to_logical::<f64>(scale);
+    let top_reserved = tutorial_top_reserved(Some(monitor), tutorial_visible);
     let place = |win: &WebviewWindow, width: f64, height: f64, x: f64, y: f64| {
         Placement::on_monitor(Some(monitor), LogicalSize::new(width, height), LogicalPosition::new(x, y)).apply(win);
     };
@@ -473,21 +556,22 @@ pub fn layout_hud_windows(
         win.inner_size().ok().map(|s| s.to_logical::<f64>(win_scale))
     };
 
-    // Icon panel: vertical at the left edge, centered vertically.
+    // Icon panel: vertical at the left edge, centered in the area below any active tutorial bar.
     if let Some(win) = app.get_webview_window(LABEL_ICON_PANEL) {
         let current = current_size(&win)
             .map(|s| s.height)
             .filter(|h| *h > 1.0)
             .unwrap_or(ICON_PANEL_DEFAULT_HEIGHT);
+        let usable_h = (m_size.height - top_reserved).max(1.0);
         let height = icon_panel_height
             .unwrap_or(current)
-            .clamp(1.0, m_size.height - HUD_MARGIN * 2.0);
+            .clamp(1.0, (usable_h - HUD_MARGIN * 2.0).max(1.0));
         place(
             &win,
             ICON_PANEL_WIDTH,
             height,
             m_pos.x + HUD_MARGIN,
-            m_pos.y + (m_size.height - height) / 2.0,
+            m_pos.y + top_reserved + (usable_h - height) / 2.0,
         );
     }
 
@@ -556,11 +640,11 @@ pub fn layout_hud_windows(
     };
     if let Some(win) = app.get_webview_window(LABEL_CITIZEN_VOICE) {
         let size = card_size(&win, citizen_voice_size);
-        place(&win, size.width, size.height, m_pos.x + m_size.width - size.width - HUD_MARGIN, m_pos.y + HUD_MARGIN);
+        place(&win, size.width, size.height, m_pos.x + m_size.width - size.width - HUD_MARGIN, m_pos.y + top_reserved + HUD_MARGIN);
     }
     if let Some(win) = app.get_webview_window(LABEL_EPOCH_RESULT_CARD) {
         let size = card_size(&win, epoch_result_card_size);
-        place(&win, size.width, size.height, m_pos.x + HUD_MARGIN, m_pos.y + HUD_MARGIN);
+        place(&win, size.width, size.height, m_pos.x + HUD_MARGIN, m_pos.y + top_reserved + HUD_MARGIN);
     }
 }
 
@@ -889,10 +973,10 @@ pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str,
 /// changes. Centralized layout calculation applies identical positions/sizes on every path.
 ///
 /// When the destination monitor contains the HUD, docked layouts avoid persistent HUD areas (left icon
-/// panel, bottom-center cockpit, bottom-right system tray). Shift left docks by `HUD_LEFT_RESERVED` and
-/// subtract reserved bottom height. The top-right citizen voice and the display tray's missing-facility cards are
-/// not avoided: they need not stay visible, so docked panels cover them. In multi-display mode on a monitor without
-/// HUD, use the full screen edges.
+/// panel, bottom-center cockpit, bottom-right system tray, and the top tutorial subtitle bar while visible).
+/// Shift left docks by `HUD_LEFT_RESERVED`, top edges by `top_reserved`, and subtract reserved bottom height.
+/// The top-right citizen voice and the display tray's missing-facility cards are not avoided: they need not stay
+/// visible, so docked panels cover them. In multi-display mode on a monitor without HUD, use the full screen edges.
 ///
 /// Docked layouts (LeftPanel/RightPanel/BottomCenter/LeftTop/RightTop)
 ///   derive position from monitor data; saved_geometry overrides size only.
@@ -907,8 +991,9 @@ fn compute_window_geometry(
     saved_geometry: Option<WindowGeometry>,
     target: &PopupTarget,
 ) -> Placement {
+    let top_reserved = if target.has_hud { target.top_reserved } else { 0.0 };
     requested_window_geometry(definition, payload, saved_geometry, target)
-        .fit_to_monitor(target.monitor.as_ref())
+        .fit_to_monitor_with_top(target.monitor.as_ref(), top_reserved)
 }
 
 fn requested_window_geometry(
@@ -918,16 +1003,16 @@ fn requested_window_geometry(
     target: &PopupTarget,
 ) -> Placement {
     let monitor = target.monitor.as_ref();
-    let (left_reserved, bottom_reserved, right_bottom_reserved) = if target.has_hud {
-        (HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved)
+    let (top_reserved, left_reserved, bottom_reserved, right_bottom_reserved) = if target.has_hud {
+        (target.top_reserved, HUD_LEFT_RESERVED, HUD_BOTTOM_RESERVED, target.right_bottom_reserved)
     } else {
-        (0.0, 0.0, 0.0)
+        (0.0, 0.0, 0.0, 0.0)
     };
 
     if definition.layout == WindowLayout::LeftPanel
         || definition.layout == WindowLayout::LeftPanelNarrow
     {
-        // Left side panel: fill the height beside the icon panel.
+        // Left side panel: fill the height beside the icon panel (and below any active tutorial bar).
         if let Some(monitor) = monitor {
             let scale = monitor.scale_factor();
             let m_size = monitor.size().to_logical::<f64>(scale);
@@ -946,20 +1031,20 @@ fn requested_window_geometry(
                 .filter(|r| *r > 0.0)
                 .unwrap_or(default_ratio);
             let computed_width = (m_size.width * width_ratio).round();
-            let computed_height = m_size.height - bottom_reserved - margin * 2.0;
+            let computed_height = (m_size.height - top_reserved - bottom_reserved - margin * 2.0).max(100.0);
 
-            // Prefer remembered size when available (position follows the layout).
+            // Prefer remembered size when available (position follows the layout), clamped to available height.
             let panel_width = saved_geometry.map(|g| g.width).unwrap_or(computed_width);
-            let panel_height = saved_geometry.map(|g| g.height).unwrap_or(computed_height);
+            let panel_height = saved_geometry.map(|g| g.height.min(computed_height)).unwrap_or(computed_height);
 
             return Placement::on_monitor(
                 Some(monitor),
                 LogicalSize::new(panel_width, panel_height),
-                LogicalPosition::new(m_pos.x + left_reserved + margin, m_pos.y + margin),
+                LogicalPosition::new(m_pos.x + left_reserved + margin, m_pos.y + top_reserved + margin),
             );
         }
     } else if definition.layout == WindowLayout::RightPanel {
-        // Right side panel: fill the height at the monitor's right edge.
+        // Right side panel: fill the height at the monitor's right edge (and below any active tutorial bar).
         if let Some(monitor) = monitor {
             let scale = monitor.scale_factor();
             let m_size = monitor.size().to_logical::<f64>(scale);
@@ -967,18 +1052,18 @@ fn requested_window_geometry(
 
             let margin = HUD_MARGIN;
             let computed_width = (m_size.width * 0.20).round();
-            let computed_height = m_size.height - right_bottom_reserved - margin * 2.0;
+            let computed_height = (m_size.height - top_reserved - right_bottom_reserved - margin * 2.0).max(100.0);
 
             // Prefer remembered size when available. Right-edge placement depends on width.
             let panel_width = saved_geometry.map(|g| g.width).unwrap_or(computed_width);
-            let panel_height = saved_geometry.map(|g| g.height).unwrap_or(computed_height);
+            let panel_height = saved_geometry.map(|g| g.height.min(computed_height)).unwrap_or(computed_height);
 
             return Placement::on_monitor(
                 Some(monitor),
                 LogicalSize::new(panel_width, panel_height),
                 LogicalPosition::new(
                     m_pos.x + m_size.width - panel_width - margin,
-                    m_pos.y + margin,
+                    m_pos.y + top_reserved + margin,
                 ),
             );
         }
@@ -1009,25 +1094,27 @@ fn requested_window_geometry(
             );
         }
     } else if definition.layout == WindowLayout::LeftTop {
-        // Top-left placement: beside the icon panel at the screen top, using registry size.
+        // Top-left placement: beside the icon panel at the screen top (below any active tutorial bar), using registry size.
         if let Some(monitor) = monitor {
             let scale = monitor.scale_factor();
             let m_pos = monitor.position().to_logical::<f64>(scale);
+            let m_size = monitor.size().to_logical::<f64>(scale);
 
             let margin = HUD_MARGIN;
+            let max_h = (m_size.height - top_reserved - bottom_reserved - margin * 2.0).max(100.0);
             // Prefer remembered size when available (position follows top-left layout).
             let w = saved_geometry.map(|g| g.width).unwrap_or(definition.width as f64);
-            let h = saved_geometry.map(|g| g.height).unwrap_or(definition.height as f64);
+            let h = saved_geometry.map(|g| g.height).unwrap_or(definition.height as f64).min(max_h);
 
             return Placement::on_monitor(
                 Some(monitor),
                 LogicalSize::new(w, h),
-                LogicalPosition::new(m_pos.x + left_reserved + margin, m_pos.y + margin),
+                LogicalPosition::new(m_pos.x + left_reserved + margin, m_pos.y + top_reserved + margin),
             );
         }
     } else if definition.layout == WindowLayout::RightTop {
         // Top-right placement: use registry size with margins from the
-        // top/right edges. Intended for windows such as the 2D path shape editor
+        // top/right edges (below any active tutorial bar). Intended for windows such as the 2D path shape editor
         // used alongside the left placement panel, keeping the 3D view center clear.
         if let Some(monitor) = monitor {
             let scale = monitor.scale_factor();
@@ -1036,8 +1123,8 @@ fn requested_window_geometry(
 
             let margin = HUD_MARGIN;
             // Default size: use width_ratio of monitor width if specified; without height_ratio, make a
-            // square (clamped to work area height excluding the cockpit). Without ratios, use registry dimensions.
-            let work_h = (m_size.height - bottom_reserved - margin * 2.0).max(200.0);
+            // square (clamped to work area height excluding the cockpit and tutorial bar). Without ratios, use registry dimensions.
+            let work_h = (m_size.height - top_reserved - bottom_reserved - margin * 2.0).max(200.0);
             let (default_w, default_h) = match definition.width_ratio {
                 Some(rw) if rw > 0.0 => {
                     let w = (m_size.width * rw).round();
@@ -1050,12 +1137,12 @@ fn requested_window_geometry(
                 _ => (definition.width as f64, definition.height as f64),
             };
             let w = saved_geometry.map(|g| g.width).unwrap_or(default_w);
-            let h = saved_geometry.map(|g| g.height).unwrap_or(default_h);
+            let h = saved_geometry.map(|g| g.height.min(work_h)).unwrap_or(default_h);
 
             return Placement::on_monitor(
                 Some(monitor),
                 LogicalSize::new(w, h),
-                LogicalPosition::new(m_pos.x + m_size.width - w - margin, m_pos.y + margin),
+                LogicalPosition::new(m_pos.x + m_size.width - w - margin, m_pos.y + top_reserved + margin),
             );
         }
     } else {
@@ -1075,22 +1162,25 @@ fn requested_window_geometry(
             (Some(rw), Some(rh), Some(monitor)) if rw > 0.0 && rh > 0.0 => {
                 let scale = monitor.scale_factor();
                 let m_size = monitor.size().to_logical::<f64>(scale);
-                let work_h = (m_size.height - bottom_reserved).max(100.0);
+                let work_h = (m_size.height - top_reserved - bottom_reserved).max(100.0);
                 ((m_size.width * rw).round(), (work_h * rh).round())
             }
             _ => (definition.width as f64, definition.height as f64),
         };
 
-        // Use an explicit parent-specified position if supplied; otherwise center on the destination monitor.
+        // Use an explicit parent-specified position if supplied; otherwise center on the destination monitor below any tutorial bar.
         let centered = || match monitor {
             Some(monitor) => {
                 let scale = monitor.scale_factor();
                 let area = monitor.work_area();
                 let m_size = area.size.to_logical::<f64>(scale);
                 let m_pos = area.position.to_logical::<f64>(scale);
+                let monitor_pos = monitor.position().to_logical::<f64>(scale);
+                let top_y = m_pos.y.max(monitor_pos.y + top_reserved);
+                let avail_h = (m_pos.y + m_size.height - bottom_reserved - top_y).max(100.0);
                 LogicalPosition::new(
                     m_pos.x + (m_size.width - win_w) / 2.0,
-                    m_pos.y + (m_size.height - bottom_reserved - win_h) / 2.0,
+                    top_y + (avail_h - win_h) / 2.0,
                 )
             }
             None => LogicalPosition::new(0.0, 0.0),
@@ -2218,6 +2308,22 @@ mod tests {
         let fitted = placement.fit_to_area(PhysicalPosition::new(-1024, 30), PhysicalSize::new(1024, 720), 1.5);
         assert_eq!(fitted.position, PhysicalPosition::new(-1000, 30));
         assert_eq!(fitted.size, LogicalSize::new(640.0, 480.0));
+    }
+
+    #[test]
+    fn tutorial_top_reserve_trims_work_area_top() {
+        use super::trim_area_top;
+        let (pos, size) = trim_area_top(PhysicalPosition::new(0, 0), PhysicalSize::new(1920, 1040), 0, 135.0, 1.0);
+        assert_eq!(pos, PhysicalPosition::new(0, 135));
+        assert_eq!(size, PhysicalSize::new(1920, 905));
+
+        let (pos_scaled, size_scaled) = trim_area_top(PhysicalPosition::new(0, 20), PhysicalSize::new(2560, 1420), 0, 120.0, 1.5);
+        assert_eq!(pos_scaled, PhysicalPosition::new(0, 180));
+        assert_eq!(size_scaled, PhysicalSize::new(2560, 1260));
+
+        let (pos_zero, size_zero) = trim_area_top(PhysicalPosition::new(0, 20), PhysicalSize::new(1920, 1060), 0, 0.0, 1.0);
+        assert_eq!(pos_zero, PhysicalPosition::new(0, 20));
+        assert_eq!(size_zero, PhysicalSize::new(1920, 1060));
     }
 
     #[test]

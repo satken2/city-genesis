@@ -6,6 +6,7 @@ import { emit, emitTo } from "./events";
 import * as host from "./host";
 import { loadSettings, saveSettings } from "./settings";
 import { state } from "./state";
+import { layoutHudWindows } from "./windows";
 
 export const LABEL = "hud-guide";
 const STARTUP_WINDOW_TYPES = ["scenario_start", "mayor_office_letter"];
@@ -52,7 +53,10 @@ export function startPostIntroGuidesIfDue(): void {
   if (isIntroBlocking()) return;
   const tutorialToShow = state.tutorialPendingShow ? state.tutorialId : null;
   if (state.tutorialPendingShow) state.tutorialPendingShow = false;
-  if (tutorialToShow !== null) host.show("tutorial");
+  if (tutorialToShow !== null) {
+    host.show("tutorial");
+    layoutHudWindows(null, null);
+  }
   startHudGuideIfDue();
   if (tutorialToShow !== null) emit("tutorial:show", tutorialToShow);
 }
