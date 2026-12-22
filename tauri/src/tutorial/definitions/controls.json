@@ -170,13 +170,13 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -223.5,
+                -257,
                 9,
-                19
+                46
               ],
-              "distance": 39,
-              "yaw": 23,
-              "pitch": 20
+              "distance": 34,
+              "yaw": 294,
+              "pitch": 17
             }
           },
           "until": {
@@ -211,6 +211,32 @@
           }
         },
         {
+          "id": "shop",
+          "textKey": "tutorial.controls.step5.shop",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -221.2,
+                1.65,
+                12.9
+              ],
+              "distance": 16,
+              "yaw": 344,
+              "pitch": 5
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.shop"
+          }
+        },
+        {
           "id": "closed",
           "textKey": "tutorial.controls.step5.closed",
           "ui": {
@@ -222,9 +248,9 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -199.5,
+                -197.2,
                 1.65,
-                16.5
+                12.9
               ],
               "distance": 16,
               "yaw": 344,
@@ -496,13 +522,14 @@
             "mode": "observe",
             "camera": {
               "target": [
-                28,
+                10,
                 5,
                 1
               ],
-              "distance": 43,
-              "yaw": 68,
-              "pitch": 8
+              "distance": 14,
+              "yaw": 80,
+              "pitch": 5,
+              "lookUp": true
             }
           },
           "until": {
@@ -586,32 +613,6 @@
               "distance": 69,
               "yaw": 324,
               "pitch": 29
-            }
-          },
-          "until": {
-            "type": "page",
-            "id": "tour.far"
-          }
-        },
-        {
-          "id": "resource",
-          "textKey": "tutorial.controls.step8.resource",
-          "ui": {
-            "policy": "highlight",
-            "allow": [],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                139,
-                1,
-                122
-              ],
-              "distance": 49,
-              "yaw": 28,
-              "pitch": 32
             }
           },
           "until": {
@@ -985,13 +986,12 @@
             "camera": {
               "target": [
                 127.5,
-                12.3,
-                -279
+                7,
+                -277
               ],
-              "distance": 26,
+              "distance": 25,
               "yaw": 224,
-              "pitch": 5,
-              "lookUp": true
+              "pitch": 19
             }
           },
           "until": {
@@ -1320,17 +1320,7 @@
             ]
           },
           "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                -98,
-                1,
-                -304
-              ],
-              "distance": 207,
-              "yaw": 350,
-              "pitch": 52
-            }
+            "mode": "observe"
           },
           "until": {
             "type": "window",
@@ -1353,9 +1343,9 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -98,
+                -97.875,
                 1,
-                -304
+                -50
               ],
               "distance": 207,
               "yaw": 350,
@@ -1387,9 +1377,9 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -98,
+                -97.875,
                 1,
-                -304
+                -50
               ],
               "distance": 207,
               "yaw": 350,
@@ -3186,7 +3176,7 @@
             "mode": "observe",
             "markers": [
               [
-                422,
+                355,
                 0,
                 15.5
               ],
@@ -3198,7 +3188,7 @@
             ],
             "camera": {
               "target": [
-                455,
+                388,
                 2,
                 15.5
               ],
@@ -3238,7 +3228,7 @@
             "mode": "observe",
             "markers": [
               [
-                422,
+                355,
                 0,
                 15.5
               ],
@@ -3250,7 +3240,7 @@
             ],
             "camera": {
               "target": [
-                455,
+                388,
                 2,
                 15.5
               ],
@@ -3284,7 +3274,7 @@
             "mode": "observe",
             "markers": [
               [
-                422,
+                355,
                 0,
                 15.5
               ],
@@ -3296,7 +3286,7 @@
             ],
             "camera": {
               "target": [
-                455,
+                388,
                 2,
                 15.5
               ],
@@ -3341,7 +3331,7 @@
             "mode": "observe",
             "camera": {
               "target": [
-                444,
+                377,
                 3,
                 15.5
               ],
@@ -3373,7 +3363,7 @@
             "mode": "observe",
             "camera": {
               "target": [
-                444,
+                377,
                 3,
                 15.5
               ],

@@ -28,6 +28,7 @@
         "title": "Slitte bygninger og veier",
         "aged": "Dette er samme type bygning som leilighetsbygget du nettopp så, men veggene er skitne. Skitne vegger betyr at en bygning er blitt gammel og slitt.",
         "cracks": "Ser du sprekkene i veibanen? De viser at veien er slitt.",
+        "shop": "Denne butikken er åpen, og innbyggerne handler her. Sammenlign fasaden med nabobutikken.",
         "closed": "En bygning med nedrullede sjalusier og ugress på tomten har lagt ned driften.",
         "collapsed": "En haug med murbrokker er en bygning som har rast sammen på grunn av forfall eller brann. Den er merket med dette ikonet og blir liggende til du som ordfører får den ryddet bort."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemer med plasseringen",
         "nonconforming": "Dette ikonet viser en bygning som ikke følger byggereguleringen for parsellen. Den blir ikke reparert, og derfor rives den når den er blitt for slitt.",
-        "far": "Dette ikonet viser en bygning som ligger langt fra nærmeste vei. Folk og varer har vanskelig for å komme til og fra, så forleng en vei nærmere bygningen.",
-        "resource": "Dette ikonet viser en naturressurs som snart er brukt opp. Når det er tomt, kan anleggene som utvinner den eller henter vann der, ikke lenger være i drift."
+        "far": "Dette ikonet viser en bygning som ligger langt fra nærmeste vei. Folk og varer har vanskelig for å komme til og fra, så forleng en vei nærmere bygningen."
       },
       "step9": {
         "title": "Varsler fra anlegg",
-        "capacity": "Dette ikonet viser et anlegg som går nær kapasitetsgrensen. Det klarer knapt å dekke større etterspørsel, så vurder å bygge et til.",
-        "disconnected": "Ikonet viser at det mangler en kraftledning eller et vannrør. Denne grunnvannspumpen trenger et rør for å føre vannet videre.",
-        "stopped": "Ikonet viser et forsyningsanlegg som har stanset eller rast sammen. Dette solkraftverket står stille.",
-        "understaffed": "Dette ikonet viser et offentlig anlegg som ikke kan gjøre jobben sin. Dette sykehuset har for få arbeidere. Klikk på et anlegg for å se hva det mangler."
+        "capacity": "Radiomaster sørger for kommunikasjon i byen. Dette ikonet viser et anlegg som går nær kapasitetsgrensen. Det klarer knapt å dekke større etterspørsel, så vurder å bygge et til.",
+        "disconnected": "Grunnvannspumper henter vann fra grunnvannsmagasiner. Her finnes det ikke noe slikt magasin, så pumpen kan ikke gå. Ikonet viser at det mangler en kraftledning eller et vannrør. Denne grunnvannspumpen trenger et rør for å føre vannet videre.",
+        "stopped": "Etter montering gjør solcellepaneler sollys om til strøm uten brensel. Ikonet viser et forsyningsanlegg som har stanset eller rast sammen. Dette solkraftverket står stille.",
+        "understaffed": "Innbyggerne drar til sykehuset når de føler seg syke. Dette ikonet viser et offentlig anlegg som ikke kan gjøre jobben sin. Dette sykehuset har for få arbeidere. Klikk på et anlegg for å se hva det mangler."
       },
       "step10": {
         "title": "Østsiden",

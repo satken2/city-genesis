@@ -28,6 +28,7 @@
         "title": "Bangunan dan jalan yang menua",
         "aged": "Ini bangunan yang sama dengan kompleks apartemen tadi, tetapi dindingnya kotor. Dinding yang kotor menandakan bangunan itu semakin tua dan lapuk.",
         "cracks": "Lihat retakan di permukaan jalan ini? Retakan menandakan bahwa jalan mulai aus.",
+        "shop": "Toko ini buka dan warga berbelanja di sini. Bandingkan bagian depannya dengan toko di sebelahnya.",
         "closed": "Bangunan yang pintu gulungnya tertutup dan lahannya ditumbuhi rumput liar sudah berhenti beroperasi.",
         "collapsed": "Tumpukan puing adalah bangunan yang runtuh karena usia atau kebakaran. Tandanya adalah ikon ini, dan puing itu tetap di sana sampai Anda sebagai wali kota membersihkannya."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Masalah lokasi",
         "nonconforming": "Ikon ini menandai bangunan yang tidak sesuai dengan peraturan bangunan di kavlingnya. Bangunan ini tidak diperbaiki, sehingga akan dibongkar jika sudah rusak.",
-        "far": "Ikon ini menandai bangunan yang jauh dari jalan. Orang dan barang sulit keluar masuk, jadi perpanjang jalan sampai ke dekatnya.",
-        "resource": "Ikon ini menandai sumber daya alam yang hampir habis. Jika sudah habis, fasilitas yang menambang atau mengambil air di sana tidak dapat bekerja lagi."
+        "far": "Ikon ini menandai bangunan yang jauh dari jalan. Orang dan barang sulit keluar masuk, jadi perpanjang jalan sampai ke dekatnya."
       },
       "step9": {
         "title": "Peringatan dari fasilitas",
-        "capacity": "Ikon ini menandai fasilitas yang beroperasi mendekati batas kapasitasnya. Fasilitas ini hampir tidak bisa memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah fasilitas.",
-        "disconnected": "Ikon ini menandakan saluran listrik atau pipa air belum tersambung. Pompa air tanah ini perlu pipa untuk menyalurkan air.",
-        "stopped": "Ikon ini menandai fasilitas utilitas yang berhenti atau runtuh. Pembangkit listrik tenaga surya ini sedang tidak beroperasi.",
-        "understaffed": "Ikon ini menandai fasilitas umum yang tidak dapat menjalankan fungsinya. Rumah sakit umum ini kekurangan pekerja. Klik fasilitasnya untuk memeriksa apa yang kurang."
+        "capacity": "Menara pemancar menyediakan layanan komunikasi bagi kota. Ikon ini menandai fasilitas yang beroperasi mendekati batas kapasitasnya. Fasilitas ini hampir tidak bisa memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah fasilitas.",
+        "disconnected": "Pompa air tanah menyedot air dari akuifer. Di sini tidak ada akuifer, jadi pompa ini tidak bisa beroperasi. Ikon ini menandakan saluran listrik atau pipa air belum tersambung. Pompa air tanah ini perlu pipa untuk menyalurkan air.",
+        "stopped": "Setelah dipasang, panel surya mengubah sinar matahari menjadi listrik tanpa bahan bakar. Ikon ini menandai fasilitas utilitas yang berhenti atau runtuh. Pembangkit listrik tenaga surya ini sedang tidak beroperasi.",
+        "understaffed": "Warga datang ke rumah sakit saat merasa kurang sehat. Ikon ini menandai fasilitas umum yang tidak dapat menjalankan fungsinya. Rumah sakit umum ini kekurangan pekerja. Klik fasilitasnya untuk memeriksa apa yang kurang."
       },
       "step10": {
         "title": "Sisi Timur",

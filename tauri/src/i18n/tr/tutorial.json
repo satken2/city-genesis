@@ -28,6 +28,7 @@
         "title": "Yıpranmış binalar ve yollar",
         "aged": "Bu, az önceki konut sitesiyle aynı bina, ancak duvarları kirli. Duvarların kirli olması, binanın eskiyip yıprandığını gösterir.",
         "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
+        "shop": "Bu dükkân açık. Şehir sakinleri burada alışveriş yapar. Vitrinini yan dükkânın vitriniyle karşılaştırın.",
         "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
         "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler ve siz belediye başkanı olarak kaldırtana kadar yerlerinde kalırlar."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Konumla ilgili sorunlar",
         "nonconforming": "Bu simge, parselinin yapı yönetmeliklerine uymayan binaları gösterir. Bu binalar onarılmaz, bu yüzden yıprandıklarında yıkılırlar.",
-        "far": "Bu simge, yoldan uzakta kalan binaları gösterir. İnsanların ve malların giriş çıkışı zor olduğundan yakınına kadar yol uzatın.",
-        "resource": "Bu simge, yakında tükenecek doğal kaynakları gösterir. Kaynak tükendiğinde orada maden çıkaran veya su alan tesisler çalışamaz hâle gelir."
+        "far": "Bu simge, yoldan uzakta kalan binaları gösterir. İnsanların ve malların giriş çıkışı zor olduğundan yakınına kadar yol uzatın."
       },
       "step9": {
         "title": "Tesislerden gelen uyarılar",
-        "capacity": "Bu simge, kapasitesinin sınırına yakın çalışan tesisleri gösterir. Daha fazla talebi neredeyse karşılayamayacakları için yeni tesis yapmayı düşünün.",
-        "disconnected": "Bu simge elektrik hattı veya su borusu eksikliğini gösterir. Bu yer altı suyu pompasına suyu iletmek için boru gerekir.",
-        "stopped": "Bu simge durmuş veya çökmüş bir altyapı tesisini gösterir. Bu güneş enerjisi santrali çalışmıyor.",
-        "understaffed": "Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanenin yeterli çalışanı yok. Neyin eksik olduğunu görmek için tesise tıklayabilirsiniz."
+        "capacity": "İletişim kuleleri şehre haberleşme hizmeti sağlar. Bu simge, kapasitesinin sınırına yakın çalışan tesisleri gösterir. Daha fazla talebi neredeyse karşılayamayacakları için yeni tesis yapmayı düşünün.",
+        "disconnected": "Yer altı suyu pompaları akiferlerden su çeker. Burada akifer olmadığı için bu pompa çalışamaz. Bu simge elektrik hattı veya su borusu eksikliğini gösterir. Bu yer altı suyu pompasına suyu iletmek için boru gerekir.",
+        "stopped": "Güneş panelleri kurulduktan sonra yakıt kullanmadan güneş ışığını elektriğe dönüştürür. Bu simge durmuş veya çökmüş bir altyapı tesisini gösterir. Bu güneş enerjisi santrali çalışmıyor.",
+        "understaffed": "Şehir sakinleri kendilerini iyi hissetmediklerinde hastaneye gider. Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanenin yeterli çalışanı yok. Neyin eksik olduğunu görmek için tesise tıklayabilirsiniz."
       },
       "step10": {
         "title": "Doğu Yakası",

@@ -28,6 +28,7 @@
         "title": "Edificios y vías deteriorados",
         "aged": "Es el mismo edificio de apartamentos de antes, pero tiene las paredes sucias. Las paredes sucias indican que un edificio está envejeciendo y deteriorándose.",
         "cracks": "¿Ves las grietas en el pavimento? Indican que la carretera se está deteriorando.",
+        "shop": "Esta tienda está abierta y los habitantes vienen a comprar aquí. Compara su fachada con la de la tienda de al lado.",
         "closed": "Un edificio con las cortinas metálicas cerradas y maleza en el predio dejó de operar.",
         "collapsed": "Una pila de escombros es un edificio que se derrumbó por deterioro o por un incendio. Se identifica con este icono y permanece ahí hasta que tú, el alcalde, ordenes retirarlo."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemas de ubicación",
         "nonconforming": "Este icono señala un edificio que no cumple la normativa de construcción de su parcela. No se repara, así que será demolido cuando se deteriore.",
-        "far": "Este icono señala un edificio que está lejos de la calle. A las personas y las mercancías les cuesta entrar y salir, así que prolonga una calle hasta cerca de él.",
-        "resource": "Este icono señala un recurso natural a punto de agotarse. Cuando se agote, las instalaciones que lo extraen o que toman agua de él ya no podrán funcionar."
+        "far": "Este icono señala un edificio que está lejos de la calle. A las personas y las mercancías les cuesta entrar y salir, así que prolonga una calle hasta cerca de él."
       },
       "step9": {
         "title": "Alertas de las instalaciones",
-        "capacity": "Este icono señala una instalación que funciona casi al límite de su capacidad. Apenas puede atender más demanda, así que considera construir otra.",
-        "disconnected": "Este ícono indica que falta una línea eléctrica o una tubería de agua. Esta bomba de agua subterránea necesita una tubería para enviar el agua.",
-        "stopped": "Este ícono marca una instalación de servicios que se detuvo o se derrumbó. Esta planta solar está detenida.",
-        "understaffed": "Este icono señala una instalación pública que no logra cumplir su función. A este hospital le faltan trabajadores. Haz clic en una instalación para ver qué le falta."
+        "capacity": "Las torres de comunicaciones brindan servicios de comunicación a la ciudad. Este icono señala una instalación que funciona casi al límite de su capacidad. Apenas puede atender más demanda, así que considera construir otra.",
+        "disconnected": "Las bombas de agua subterránea extraen agua de los acuíferos. Aquí no hay ninguno, así que esta bomba no puede funcionar. Este ícono indica que falta una línea eléctrica o una tubería de agua. Esta bomba de agua subterránea necesita una tubería para enviar el agua.",
+        "stopped": "Una vez instalados, los paneles solares convierten la luz del sol en electricidad sin usar combustible. Este ícono marca una instalación de servicios que se detuvo o se derrumbó. Esta planta solar está detenida.",
+        "understaffed": "Los habitantes acuden al hospital cuando se sienten mal. Este icono señala una instalación pública que no logra cumplir su función. A este hospital le faltan trabajadores. Haz clic en una instalación para ver qué le falta."
       },
       "step10": {
         "title": "El lado este",

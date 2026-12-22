@@ -28,6 +28,7 @@
         "title": "Clădiri și drumuri degradate",
         "aged": "Este același bloc de locuințe ca mai devreme, dar are pereții murdari. Pereții murdari arată că o clădire îmbătrânește și se degradează.",
         "cracks": "Vezi crăpăturile din asfalt? Ele arată că drumul se degradează.",
+        "shop": "Acest magazin este deschis. Locuitorii vin aici la cumpărături. Compară vitrina cu cea a magazinului de alături.",
         "closed": "O clădire cu obloanele trase și cu buruieni în jur și-a încetat activitatea.",
         "collapsed": "Un morman de moloz este o clădire care s-a prăbușit din cauza vechimii sau a unui incendiu. Este marcat cu această pictogramă și rămâne acolo până când tu, primarul, ceri să fie îndepărtat."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Probleme de amplasare",
         "nonconforming": "Această pictogramă marchează o clădire care nu respectă reglementările de construcție ale parcelei. Nu este reparată, așa că va fi demolată când se degradează.",
-        "far": "Această pictogramă marchează o clădire aflată departe de drum. Oamenii și mărfurile intră și ies cu greu, așa că prelungește un drum până în apropierea ei.",
-        "resource": "Această pictogramă marchează o resursă naturală care e pe cale să se epuizeze. După ce se termină, facilitățile care o extrag sau care captează apă din ea nu mai pot funcționa."
+        "far": "Această pictogramă marchează o clădire aflată departe de drum. Oamenii și mărfurile intră și ies cu greu, așa că prelungește un drum până în apropierea ei."
       },
       "step9": {
         "title": "Alerte de la facilități",
-        "capacity": "Această pictogramă marchează o facilitate care funcționează aproape de limita capacității. Nu mai poate acoperi decât foarte puțină cerere în plus, așa că ia în calcul să mai construiești una.",
-        "disconnected": "Pictograma arată că lipsește o linie electrică sau o conductă. Această pompă de apă subterană are nevoie de o conductă pentru transportul apei.",
-        "stopped": "Pictograma indică o instalație oprită sau prăbușită. Această centrală solară este oprită.",
-        "understaffed": "Această pictogramă marchează o facilitate publică ce nu își poate îndeplini rolul. Acest spital nu are destui lucrători. Fă clic pe o facilitate ca să vezi ce îi lipsește."
+        "capacity": "Turnurile radio asigură comunicațiile în oraș. Această pictogramă marchează o facilitate care funcționează aproape de limita capacității. Nu mai poate acoperi decât foarte puțină cerere în plus, așa că ia în calcul să mai construiești una.",
+        "disconnected": "Pompele de apă subterană extrag apă din acvifere. Aici nu există niciun acvifer, deci pompa nu poate funcționa. Pictograma arată că lipsește o linie electrică sau o conductă. Această pompă de apă subterană are nevoie de o conductă pentru transportul apei.",
+        "stopped": "Odată instalate, panourile solare transformă lumina soarelui în electricitate fără combustibil. Pictograma indică o instalație oprită sau prăbușită. Această centrală solară este oprită.",
+        "understaffed": "Locuitorii merg la spital când nu se simt bine. Această pictogramă marchează o facilitate publică ce nu își poate îndeplini rolul. Acest spital nu are destui lucrători. Fă clic pe o facilitate ca să vezi ce îi lipsește."
       },
       "step10": {
         "title": "Partea de est",

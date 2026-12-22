@@ -28,6 +28,7 @@
         "title": "Aging buildings and roads",
         "aged": "This is the same apartment building as before, but its walls are dirty. Dirty walls mean that a building is getting old and worn.",
         "cracks": "See the cracks in the road? They show that the road is wearing out.",
+        "shop": "This shop is open for business. Residents come here to shop. Compare its storefront with the one next door.",
         "closed": "A building with its shutters down and weeds growing on its grounds has gone out of business.",
         "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon and stays there until you, the mayor, have it removed."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problems with the Location",
         "nonconforming": "This icon marks a building that doesn't meet the building regulations of its parcel. It won't be repaired, so it will be demolished once it wears out.",
-        "far": "This icon marks a building that is far from any road. People and goods have trouble getting in and out, so extend a road closer to it.",
-        "resource": "This icon marks a natural resource that is about to run out. Once it is gone, facilities that mine it or draw water from it can no longer work."
+        "far": "This icon marks a building that is far from any road. People and goods have trouble getting in and out, so extend a road closer to it."
       },
       "step9": {
         "title": "Warnings from Facilities",
-        "capacity": "This icon marks a facility running close to its limit. It can hardly meet any more demand, so consider building another one.",
-        "disconnected": "This icon marks a missing power line or water pipe. This groundwater pump needs a pipe to carry the water away.",
-        "stopped": "This icon marks a utility facility that has stopped or collapsed. This solar power plant is offline.",
-        "understaffed": "This icon marks a public facility that can't do its job. This hospital doesn't have enough workers. Click a facility to find out what it is short of."
+        "capacity": "Radio towers provide communication services to the city. This icon means a facility is near capacity. Consider building another one if demand grows.",
+        "disconnected": "Groundwater pumps draw water from aquifers. There is no aquifer here, so this pump cannot run. The icon indicates a missing power line or water pipe. This pump also needs a water pipe.",
+        "stopped": "Once installed, solar panels turn sunlight into electricity without fuel. This plant is offline. The icon marks a utility facility that has stopped or collapsed.",
+        "understaffed": "Residents visit the hospital when they feel unwell. This icon means a public facility cannot do its job. Click the hospital to see that it needs more staff."
       },
       "step10": {
         "title": "The East Side",

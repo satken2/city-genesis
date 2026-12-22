@@ -28,6 +28,7 @@
         "title": "Bâtiments et routes vétustes",
         "aged": "C’est le même immeuble résidentiel que tout à l’heure, mais ses murs sont sales. Des murs sales signalent un bâtiment qui vieillit et se dégrade.",
         "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
+        "shop": "Ce magasin est ouvert. Les habitants viennent y faire leurs achats. Comparez sa devanture à celle du magasin voisin.",
         "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
         "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale, et il reste en place jusqu’à ce que vous, le maire, le fassiez déblayer."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problèmes d’emplacement",
         "nonconforming": "Cette icône signale un bâtiment non conforme à la réglementation de construction de sa parcelle. Il n’est pas réparé et sera donc démoli une fois délabré.",
-        "far": "Cette icône signale un bâtiment éloigné de la route. Les personnes et les marchandises y accèdent difficilement : prolongez une route jusqu’à proximité.",
-        "resource": "Cette icône signale une ressource naturelle bientôt épuisée. Quand il n’en restera plus, les installations qui l’exploitent ou y captent de l’eau ne pourront plus fonctionner."
+        "far": "Cette icône signale un bâtiment éloigné de la route. Les personnes et les marchandises y accèdent difficilement : prolongez une route jusqu’à proximité."
       },
       "step9": {
         "title": "Alertes des installations",
-        "capacity": "Cette icône signale une installation qui fonctionne presque au maximum de sa capacité. Elle ne peut guère répondre à une demande plus forte : envisagez d’en construire une autre.",
-        "disconnected": "Cette icône signale une ligne électrique ou une conduite manquante. Cette pompe à eau souterraine a besoin d’une conduite pour acheminer l’eau.",
-        "stopped": "Cette icône indique qu’une installation de service public est à l’arrêt ou s’est effondrée. Cette centrale solaire est à l’arrêt.",
-        "understaffed": "Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital manque de personnel. Cliquez sur un équipement pour voir ce qui lui manque."
+        "capacity": "Les antennes-relais assurent les communications dans la ville. Cette icône signale une installation qui fonctionne presque au maximum de sa capacité. Elle ne peut guère répondre à une demande plus forte : envisagez d’en construire une autre.",
+        "disconnected": "Les pompes puisent l’eau dans les nappes souterraines. Il n’y a pas de nappe ici, cette pompe ne peut donc pas fonctionner. Cette icône signale une ligne électrique ou une conduite manquante. Cette pompe à eau souterraine a besoin d’une conduite pour acheminer l’eau.",
+        "stopped": "Une fois installés, les panneaux solaires transforment la lumière du soleil en électricité sans combustible. Cette icône indique qu’une installation de service public est à l’arrêt ou s’est effondrée. Cette centrale solaire est à l’arrêt.",
+        "understaffed": "Les habitants se rendent à l’hôpital quand ils se sentent mal. Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital manque de personnel. Cliquez sur un équipement pour voir ce qui lui manque."
       },
       "step10": {
         "title": "Le côté est",

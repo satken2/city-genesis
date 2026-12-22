@@ -376,10 +376,14 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   const sanitation = stops.find(p => p.id === "sanitation")!.world.camera!;
   const eye = sanitation.target[1] - sanitation.distance * Math.sin(sanitation.pitch * Math.PI / 180);
   check(sanitation.lookUp && Math.abs(eye - 2) < 0.1, true, "see the rubbish from street level");
-  for (const [before, after] of [["aged", "cracks"], ["crime", "accident"], ["stations", "platform"], ["freight", "depot"], ["ore", "suburb"]]) {
+  for (const [before, after] of [["aged", "cracks"], ["cracks", "shop"], ["shop", "closed"], ["crime", "accident"], ["stations", "platform"], ["freight", "depot"], ["ore", "suburb"]]) {
     check(stops[stops.findIndex(p => p.id === before) + 1].id, after, "show " + after + " after " + before);
   }
   const tourCamera = (id: string) => stops.find(p => p.id === id)!.world.camera!;
+  check(stops.some(p => p.id === "resource"), false, "omit the depleted deposit");
+  const signs = tourCamera("signs");
+  const signsZ = signs.target[2] - signs.distance * Math.cos(signs.pitch * Math.PI / 180) * Math.cos(signs.yaw * Math.PI / 180);
+  check(signs.distance < 18 && signsZ < 0 && signsZ > -3, true, "see the sign up close from just south of the road center");
   check(tourCamera("cracks").target[0], -241.5, "show cracks on the western road");
   check(tourCamera("depot").target[0] < tourCamera("freight").target[0], true, "move west from the freight station");
   const logo = DEFINITIONS.controls.steps.at(-1)!.phases[0].world.camera!;
@@ -388,8 +392,12 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   const airport = tourCamera("airport");
   const pitch = airport.pitch * Math.PI / 180;
   const z = airport.target[2] - airport.distance * Math.cos(pitch) * Math.cos(airport.yaw * Math.PI / 180);
-  check(airport.lookUp && Math.abs(airport.target[1] - airport.distance * Math.sin(pitch) - 10) < 0.5
-    && z < -253 && z > -273 && airport.yaw > 180 && airport.yaw < 270, true, "face the entrance from below the sign, clear of the monorail");
+  check(!airport.lookUp && Math.abs(airport.target[1] + airport.distance * Math.sin(pitch) - 15) < 0.5
+    && z < -253 && z > -273 && airport.yaw > 180 && airport.yaw < 270, true, "look down at the entrance from 15 m, clear of the monorail");
+  const metro = DEFINITIONS.controls.steps.find(s => s.id === "controls.metro_line")!;
+  for (const phase of metro.phases) {
+    check(phase.world.markers, [[355, 0, 15.5], [590, 0, 15.5]], "link the westernmost platform to the platform beyond the border");
+  }
   const ore = tourCamera("ore");
   check(ore.target[0] < 124 && ore.yaw > 90 && ore.yaw < 180, true, "look east from north of the western ore platform");
   for (const id of ["overpass", "freight", "ore"]) {

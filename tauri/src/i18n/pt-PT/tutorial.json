@@ -28,6 +28,7 @@
         "title": "Edifícios e estradas degradados",
         "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
         "cracks": "Vês as fissuras no pavimento? Indicam que a estrada se está a degradar.",
+        "shop": "Esta loja está aberta e os habitantes vêm cá fazer compras. Compara a fachada com a da loja ao lado.",
         "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
         "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemas de localização",
         "nonconforming": "Este ícone assinala um edifício que não cumpre os regulamentos de construção do seu lote. Não é reparado, por isso será demolido quando se degradar.",
-        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele.",
-        "resource": "Este ícone assinala um recurso natural prestes a esgotar-se. Quando se esgotar, as instalações que o extraem ou que dele captam água deixam de poder funcionar."
+        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele."
       },
       "step9": {
         "title": "Alertas das instalações",
-        "capacity": "Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
-        "disconnected": "Este ícone indica que falta uma linha elétrica ou uma conduta. Esta bomba de água subterrânea precisa de uma conduta para transportar a água.",
-        "stopped": "Este ícone indica que uma instalação de serviços parou ou desabou. Esta central solar está parada.",
-        "understaffed": "Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
+        "capacity": "As torres de comunicações fornecem serviços de telecomunicações à cidade. Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
+        "disconnected": "As bombas de água subterrânea extraem água dos aquíferos. Não há nenhum aquífero aqui, pelo que esta bomba não pode funcionar. Este ícone indica que falta uma linha elétrica ou uma conduta. Esta bomba de água subterrânea precisa de uma conduta para transportar a água.",
+        "stopped": "Depois de instalados, os painéis solares transformam a luz do sol em eletricidade sem usar combustível. Este ícone indica que uma instalação de serviços parou ou desabou. Esta central solar está parada.",
+        "understaffed": "Os habitantes vão ao hospital quando se sentem mal. Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
       },
       "step10": {
         "title": "O lado leste",

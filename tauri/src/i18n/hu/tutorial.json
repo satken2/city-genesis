@@ -28,6 +28,7 @@
         "title": "Elöregedett épületek és utak",
         "aged": "Ez ugyanolyan társasház, mint az előbbi, de koszosak a falai. A koszos fal azt jelzi, hogy az épület öregszik, és romlik az állapota.",
         "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
+        "shop": "Ez az üzlet nyitva van, a lakók ide járnak vásárolni. Hasonlítsd össze a kirakatát a szomszéd üzletével.",
         "closed": "Ha le van húzva a redőny, és gaz nő az épület telkén, az azt jelenti, hogy bezárt.",
         "collapsed": "A törmelékhalom olyan épület, amely az elöregedés vagy tűz miatt összeomlott. Ez az ikon jelöli, és addig marad ott, amíg polgármesterként el nem takaríttatod."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Gondok a helyszínnel",
         "nonconforming": "Ez az ikon olyan épületet jelöl, amely nem felel meg a telek építési szabályozásának. Nem javítják, ezért ha leromlik, lebontják.",
-        "far": "Ez az ikon olyan épületet jelöl, amely messze van az utaktól. Az emberek és az áruk nehezen jutnak ki-be, ezért vezess közelebb egy utat.",
-        "resource": "Ez az ikon olyan természeti erőforrást jelöl, amely hamarosan kimerül. Ha elfogy, az ott bányászó vagy vizet kivevő létesítmények nem tudnak tovább működni."
+        "far": "Ez az ikon olyan épületet jelöl, amely messze van az utaktól. Az emberek és az áruk nehezen jutnak ki-be, ezért vezess közelebb egy utat."
       },
       "step9": {
         "title": "Figyelmeztetések a létesítményektől",
-        "capacity": "Ez az ikon olyan létesítményt jelöl, amely a teljesítőképessége határának közelében működik. Ennél több igényt már alig tud kielégíteni, ezért érdemes újabbat építeni.",
-        "disconnected": "Ez az ikon hiányzó villamos vezetéket vagy vízcsövet jelez. Ennek a kútszivattyúnak csőre van szüksége a víz továbbításához.",
-        "stopped": "Az ikon leállt vagy összeomlott közművet jelöl. Ez a naperőmű nem üzemel.",
-        "understaffed": "Ez az ikon olyan közlétesítményt jelöl, amely nem tudja ellátni a feladatát. Ebben a kórházban nincs elég dolgozó. Kattints a létesítményre, és megtudod, mi hiányzik."
+        "capacity": "Az adótornyok távközlési szolgáltatásokat biztosítanak a városnak. Ez az ikon olyan létesítményt jelöl, amely a teljesítőképessége határának közelében működik. Ennél több igényt már alig tud kielégíteni, ezért érdemes újabbat építeni.",
+        "disconnected": "A talajvízszivattyúk vízadó rétegekből nyernek vizet. Itt nincs ilyen réteg, így a szivattyú nem tud működni. Ez az ikon hiányzó villamos vezetéket vagy vízcsövet jelez. Ennek a kútszivattyúnak csőre van szüksége a víz továbbításához.",
+        "stopped": "A telepítés után a napelemek üzemanyag nélkül alakítják árammá a napfényt. Az ikon leállt vagy összeomlott közművet jelöl. Ez a naperőmű nem üzemel.",
+        "understaffed": "A lakók a kórházba mennek, ha rosszul érzik magukat. Ez az ikon olyan közlétesítményt jelöl, amely nem tudja ellátni a feladatát. Ebben a kórházban nincs elég dolgozó. Kattints a létesítményre, és megtudod, mi hiányzik."
       },
       "step10": {
         "title": "A keleti oldal",

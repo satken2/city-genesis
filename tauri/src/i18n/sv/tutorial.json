@@ -28,6 +28,7 @@
         "title": "Slitna byggnader och vägar",
         "aged": "Det här är samma sorts byggnad som flerbostadshuset nyss, men väggarna är smutsiga. Smutsiga väggar betyder att en byggnad har blivit gammal och sliten.",
         "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
+        "shop": "Den här butiken är öppen och invånarna handlar här. Jämför skyltfönstret med butikens intill.",
         "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
         "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen och ligger kvar tills du som borgmästare låter röja bort den."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problem med platsen",
         "nonconforming": "Den här ikonen visar en byggnad som inte följer byggreglerna för sin tomt. Den repareras inte och rivs därför när den har blivit för sliten.",
-        "far": "Den här ikonen visar en byggnad som ligger långt från närmaste väg. Människor och varor har svårt att ta sig dit och därifrån, så förläng en väg närmare byggnaden.",
-        "resource": "Den här ikonen visar en naturresurs som snart är slut. När den är förbrukad kan anläggningarna som bryter den eller hämtar vatten där inte längre arbeta."
+        "far": "Den här ikonen visar en byggnad som ligger långt från närmaste väg. Människor och varor har svårt att ta sig dit och därifrån, så förläng en väg närmare byggnaden."
       },
       "step9": {
         "title": "Varningar från anläggningar",
-        "capacity": "Den här ikonen visar en anläggning som går nära sin kapacitetsgräns. Den klarar knappt någon större efterfrågan, så överväg att bygga en till.",
-        "disconnected": "Ikonen visar att en kraftledning eller vattenledning saknas. Den här grundvattenpumpen behöver ett rör för att leda vattnet vidare.",
-        "stopped": "Ikonen visar en anläggning som har stannat eller rasat. Det här solkraftverket står stilla.",
-        "understaffed": "Den här ikonen visar en offentlig anläggning som inte kan fylla sin uppgift. Det här sjukhuset har för lite personal. Klicka på en anläggning för att se vad den saknar."
+        "capacity": "Radiomaster förser staden med kommunikationstjänster. Den här ikonen visar en anläggning som går nära sin kapacitetsgräns. Den klarar knappt någon större efterfrågan, så överväg att bygga en till.",
+        "disconnected": "Grundvattenpumpar hämtar vatten ur grundvattenmagasin. Här finns inget sådant magasin, så pumpen kan inte användas. Ikonen visar att en kraftledning eller vattenledning saknas. Den här grundvattenpumpen behöver ett rör för att leda vattnet vidare.",
+        "stopped": "När solpanelerna är installerade omvandlar de solljus till el utan bränsle. Ikonen visar en anläggning som har stannat eller rasat. Det här solkraftverket står stilla.",
+        "understaffed": "Invånarna besöker sjukhuset när de mår dåligt. Den här ikonen visar en offentlig anläggning som inte kan fylla sin uppgift. Det här sjukhuset har för lite personal. Klicka på en anläggning för att se vad den saknar."
       },
       "step10": {
         "title": "Östra sidan",

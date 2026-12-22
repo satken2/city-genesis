@@ -28,6 +28,7 @@
         "title": "Edifícios e vias desgastados",
         "aged": "É o mesmo condomínio residencial de antes, mas as paredes estão sujas. Paredes sujas indicam que um edifício está ficando velho e desgastado.",
         "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
+        "shop": "Esta loja está aberta e os moradores fazem compras aqui. Compare a fachada com a da loja ao lado.",
         "closed": "Um edifício com as portas de aço abaixadas e mato crescendo no terreno encerrou as atividades.",
         "collapsed": "Um monte de escombros é um edifício que desabou por desgaste ou incêndio. Ele é marcado com este ícone e fica ali até que você, o prefeito, mande removê-lo."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemas de localização",
         "nonconforming": "Este ícone marca um edifício que não atende aos regulamentos de construção do seu lote. Ele não recebe reparos, por isso será demolido quando se desgastar.",
-        "far": "Este ícone marca um edifício que está longe da via. Pessoas e mercadorias têm dificuldade para entrar e sair, então prolongue uma via até perto dele.",
-        "resource": "Este ícone marca um recurso natural prestes a se esgotar. Quando ele acabar, as instalações que o extraem ou que captam água dele não poderão mais funcionar."
+        "far": "Este ícone marca um edifício que está longe da via. Pessoas e mercadorias têm dificuldade para entrar e sair, então prolongue uma via até perto dele."
       },
       "step9": {
         "title": "Alertas das instalações",
-        "capacity": "Este ícone marca uma instalação que está operando perto do limite. Ela quase não consegue atender a mais demanda, então pense em construir outra.",
-        "disconnected": "Este ícone indica que falta uma linha elétrica ou tubulação. Esta bomba de água subterrânea precisa de uma tubulação para enviar a água.",
-        "stopped": "Este ícone indica uma instalação de serviços que parou ou desabou. Esta usina solar está parada.",
-        "understaffed": "Este ícone marca uma instalação pública que não consegue cumprir sua função. Faltam trabalhadores neste hospital. Clique em uma instalação para ver o que está faltando."
+        "capacity": "As torres de comunicação oferecem serviços de telecomunicações à cidade. Este ícone marca uma instalação que está operando perto do limite. Ela quase não consegue atender a mais demanda, então pense em construir outra.",
+        "disconnected": "As bombas de água subterrânea extraem água dos aquíferos. Não há aquífero aqui, então esta bomba não pode funcionar. Este ícone indica que falta uma linha elétrica ou tubulação. Esta bomba de água subterrânea precisa de uma tubulação para enviar a água.",
+        "stopped": "Depois de instalados, os painéis solares transformam a luz do sol em eletricidade sem usar combustível. Este ícone indica uma instalação de serviços que parou ou desabou. Esta usina solar está parada.",
+        "understaffed": "Os moradores vão ao hospital quando se sentem mal. Este ícone marca uma instalação pública que não consegue cumprir sua função. Faltam trabalhadores neste hospital. Clique em uma instalação para ver o que está faltando."
       },
       "step10": {
         "title": "O lado leste",

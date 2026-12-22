@@ -30,7 +30,7 @@ When the guide prompts the player to confirm a new path, successful placement cl
 
 The lesson specifies the camera target, distance, bearing, and angle looking down or up. Unity places accident vehicles at render time, so Tauri sends the road ID. Unity aims at the center of the vehicle on that road if one is present. Otherwise it uses the lesson's target.
 
-When an automatic city expansion proposal opens, Tauri centers the camera on the area covered by its roads and parcels. The camera stays there after approval so the player can compare the proposal map with the new construction plans.
+During automatic city expansion, the camera stays in place until a proposal arrives. When the proposal opens, Tauri centers the camera on the area covered by the proposed roads. The camera stays there after approval so the player can compare the proposal map with the new construction plans.
 
 Synchronize complete current instructions to Unity so reconnection can restore them. Guidance markers are rendering objects, not city data. Follow [IPC](ipc.md) for synchronization and the schema and source in `tauri/src/tutorial/` for definition formats.
 

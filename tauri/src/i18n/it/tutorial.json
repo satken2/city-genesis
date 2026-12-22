@@ -28,6 +28,7 @@
         "title": "Edifici e strade deteriorati",
         "aged": "È lo stesso complesso residenziale di prima, ma le pareti sono sporche. Le pareti sporche indicano che un edificio sta invecchiando e si sta deteriorando.",
         "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
+        "shop": "Questo negozio è aperto. Gli abitanti vengono qui a fare acquisti. Confronta la sua vetrina con quella del negozio accanto.",
         "closed": "Un edificio con le serrande abbassate e le erbacce intorno ha cessato l'attività.",
         "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona e resta lì finché tu, il sindaco, non lo fai rimuovere."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemi di posizione",
         "nonconforming": "Questa icona segnala un edificio che non rispetta le norme edilizie del suo lotto. Non viene riparato, quindi una volta deteriorato sarà demolito.",
-        "far": "Questa icona segnala un edificio lontano dalla strada. Persone e merci fanno fatica a entrare e uscire, quindi prolunga una strada fin lì vicino.",
-        "resource": "Questa icona segnala una risorsa naturale che sta per esaurirsi. Quando sarà esaurita, le strutture che la estraggono o che ne prelevano acqua non potranno più lavorare."
+        "far": "Questa icona segnala un edificio lontano dalla strada. Persone e merci fanno fatica a entrare e uscire, quindi prolunga una strada fin lì vicino."
       },
       "step9": {
         "title": "Avvisi dalle strutture",
-        "capacity": "Questa icona segnala una struttura che lavora quasi al limite delle sue capacità. Non può soddisfare molta altra domanda, quindi valuta di costruirne un'altra.",
-        "disconnected": "Questa icona indica che manca una linea elettrica o una condotta. Questa pompa per l’acqua di falda ha bisogno di una condotta per inviare l’acqua.",
-        "stopped": "Questa icona indica un impianto di servizio fermo o crollato. Questa centrale solare è ferma.",
-        "understaffed": "Questa icona segnala una struttura pubblica che non riesce a svolgere la sua funzione. In questo ospedale mancano lavoratori. Clicca su una struttura per scoprire che cosa le manca."
+        "capacity": "Le torri radio forniscono servizi di comunicazione alla città. Questa icona segnala una struttura che lavora quasi al limite delle sue capacità. Non può soddisfare molta altra domanda, quindi valuta di costruirne un'altra.",
+        "disconnected": "Le pompe per le acque sotterranee estraggono acqua dalle falde. Qui non ci sono falde, quindi la pompa non può funzionare. Questa icona indica che manca una linea elettrica o una condotta. Questa pompa per l’acqua di falda ha bisogno di una condotta per inviare l’acqua.",
+        "stopped": "Una volta installati, i pannelli solari trasformano la luce del sole in elettricità senza usare combustibile. Questa icona indica un impianto di servizio fermo o crollato. Questa centrale solare è ferma.",
+        "understaffed": "Gli abitanti si recano in ospedale quando non si sentono bene. Questa icona segnala una struttura pubblica che non riesce a svolgere la sua funzione. In questo ospedale mancano lavoratori. Clicca su una struttura per scoprire che cosa le manca."
       },
       "step10": {
         "title": "Il lato est",

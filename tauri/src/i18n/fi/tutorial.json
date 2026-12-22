@@ -28,6 +28,7 @@
         "title": "Kuluneet rakennukset ja tiet",
         "aged": "Tämä on samanlainen kerrostalo kuin äskeinen, mutta sen seinät ovat likaiset. Likaiset seinät kertovat, että rakennus on ikääntynyt ja kulunut.",
         "cracks": "Näetkö halkeamat tien pinnassa? Ne kertovat tien kulumisesta.",
+        "shop": "Tämä kauppa on auki, ja asukkaat käyvät täällä ostoksilla. Vertaa sen julkisivua viereiseen kauppaan.",
         "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
         "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Sijainnin ongelmat",
         "nonconforming": "Tämä kuvake merkitsee rakennusta, joka ei ole tontin rakentamismääräysten mukainen. Sitä ei korjata, joten se puretaan, kun se rapistuu.",
-        "far": "Tämä kuvake merkitsee rakennusta, joka on kaukana tiestä. Ihmisten ja tavaroiden on vaikea päästä sinne ja sieltä pois, joten jatka tie sen lähelle.",
-        "resource": "Tämä kuvake merkitsee luonnonvaraa, joka on pian lopussa. Kun se on käytetty loppuun, sitä louhivat tai siitä vettä ottavat laitokset eivät enää voi toimia."
+        "far": "Tämä kuvake merkitsee rakennusta, joka on kaukana tiestä. Ihmisten ja tavaroiden on vaikea päästä sinne ja sieltä pois, joten jatka tie sen lähelle."
       },
       "step9": {
         "title": "Laitosten hälytykset",
-        "capacity": "Tämä kuvake merkitsee laitosta, joka toimii lähellä kapasiteettinsa rajaa. Se ei juuri pysty vastaamaan suurempaan kysyntään, joten harkitse uuden laitoksen rakentamista.",
-        "disconnected": "Kuvake osoittaa, että sähkölinja tai vesiputki puuttuu. Tämä pohjavesipumppu tarvitsee putken veden siirtämiseen.",
-        "stopped": "Kuvake osoittaa, että laitos on pysähtynyt tai sortunut. Tämä aurinkovoimala on pysähdyksissä.",
-        "understaffed": "Tämä kuvake merkitsee julkista laitosta, joka ei pysty hoitamaan tehtäväänsä. Tällä sairaalalla ei ole tarpeeksi työntekijöitä. Napsauttamalla laitosta näet, mitä siltä puuttuu."
+        "capacity": "Radiomastot tarjoavat kaupungille viestintäpalveluja. Tämä kuvake merkitsee laitosta, joka toimii lähellä kapasiteettinsa rajaa. Se ei juuri pysty vastaamaan suurempaan kysyntään, joten harkitse uuden laitoksen rakentamista.",
+        "disconnected": "Pohjavesipumput nostavat vettä pohjavesiesiintymistä. Täällä ei ole pohjavettä, joten pumppu ei voi toimia. Kuvake osoittaa, että sähkölinja tai vesiputki puuttuu. Tämä pohjavesipumppu tarvitsee putken veden siirtämiseen.",
+        "stopped": "Asennuksen jälkeen aurinkopaneelit muuttavat auringonvalon sähköksi ilman polttoainetta. Kuvake osoittaa, että laitos on pysähtynyt tai sortunut. Tämä aurinkovoimala on pysähdyksissä.",
+        "understaffed": "Asukkaat käyvät sairaalassa, kun he tuntevat olonsa sairaaksi. Tämä kuvake merkitsee julkista laitosta, joka ei pysty hoitamaan tehtäväänsä. Tällä sairaalalla ei ole tarpeeksi työntekijöitä. Napsauttamalla laitosta näet, mitä siltä puuttuu."
       },
       "step10": {
         "title": "Itäpuoli",

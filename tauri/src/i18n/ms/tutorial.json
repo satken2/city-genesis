@@ -28,6 +28,7 @@
         "title": "Bangunan dan jalan yang usang",
         "aged": "Ini bangunan yang sama dengan pangsapuri tadi, tetapi dindingnya kotor. Dinding yang kotor menandakan bangunan itu semakin usang.",
         "cracks": "Nampak rekahan pada permukaan jalan ini? Rekahan menandakan jalan semakin usang.",
+        "shop": "Kedai ini dibuka dan penduduk datang ke sini untuk membeli-belah. Bandingkan bahagian hadapannya dengan kedai di sebelah.",
         "closed": "Bangunan yang bidai gulungnya ditutup dan tapaknya ditumbuhi rumpai telah berhenti beroperasi.",
         "collapsed": "Timbunan runtuhan ialah bangunan yang runtuh akibat usang atau kebakaran. Ia ditandai dengan ikon ini dan kekal di situ sehingga anda sebagai datuk bandar mengalihkannya."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Masalah lokasi",
         "nonconforming": "Ikon ini menandakan bangunan yang tidak mematuhi peraturan bangunan lotnya. Bangunan ini tidak dibaiki, jadi ia akan dirobohkan apabila usang.",
-        "far": "Ikon ini menandakan bangunan yang jauh dari jalan. Orang dan barangan sukar keluar masuk, jadi panjangkan jalan sehingga berhampiran dengannya.",
-        "resource": "Ikon ini menandakan sumber asli yang hampir habis. Apabila sumber itu habis, kemudahan yang melombong atau mengambil air di situ tidak dapat beroperasi lagi."
+        "far": "Ikon ini menandakan bangunan yang jauh dari jalan. Orang dan barangan sukar keluar masuk, jadi panjangkan jalan sehingga berhampiran dengannya."
       },
       "step9": {
         "title": "Amaran daripada kemudahan",
-        "capacity": "Ikon ini menandakan kemudahan yang beroperasi hampir pada had kapasitinya. Ia hampir tidak dapat memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah kemudahan.",
-        "disconnected": "Ikon ini menandakan talian elektrik atau paip air belum disambungkan. Pam air bawah tanah ini memerlukan paip untuk menyalurkan air.",
-        "stopped": "Ikon ini menandakan kemudahan utiliti yang terhenti atau runtuh. Loji tenaga suria ini tidak beroperasi.",
-        "understaffed": "Ikon ini menandakan kemudahan awam yang tidak dapat menjalankan fungsinya. Hospital ini kekurangan pekerja. Klik kemudahan itu untuk melihat apa yang tidak mencukupi."
+        "capacity": "Menara radio menyediakan perkhidmatan komunikasi untuk bandar. Ikon ini menandakan kemudahan yang beroperasi hampir pada had kapasitinya. Ia hampir tidak dapat memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah kemudahan.",
+        "disconnected": "Pam air bawah tanah menyedut air daripada akuifer. Tiada akuifer di sini, jadi pam ini tidak boleh beroperasi. Ikon ini menandakan talian elektrik atau paip air belum disambungkan. Pam air bawah tanah ini memerlukan paip untuk menyalurkan air.",
+        "stopped": "Setelah dipasang, panel solar menukarkan cahaya matahari kepada elektrik tanpa bahan api. Ikon ini menandakan kemudahan utiliti yang terhenti atau runtuh. Loji tenaga suria ini tidak beroperasi.",
+        "understaffed": "Penduduk mengunjungi hospital apabila kurang sihat. Ikon ini menandakan kemudahan awam yang tidak dapat menjalankan fungsinya. Hospital ini kekurangan pekerja. Klik kemudahan itu untuk melihat apa yang tidak mencukupi."
       },
       "step10": {
         "title": "Bahagian Timur",

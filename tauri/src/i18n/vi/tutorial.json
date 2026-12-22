@@ -28,6 +28,7 @@
         "title": "Nhà cửa và đường sá xuống cấp",
         "aged": "Đây cũng là chung cư giống tòa nhà vừa rồi, nhưng tường đã bám bẩn. Tường bám bẩn cho thấy tòa nhà đã xuống cấp nhiều.",
         "cracks": "Bạn có thấy những vết nứt trên mặt đường không? Chúng là dấu hiệu cho thấy con đường đang xuống cấp.",
+        "shop": "Cửa hàng này đang mở cửa. Người dân đến đây mua sắm. Hãy so sánh mặt tiền của cửa hàng này với cửa hàng bên cạnh.",
         "closed": "Tòa nhà đóng kín cửa cuốn và có cỏ dại mọc trong khuôn viên là nơi đã ngừng kinh doanh.",
         "collapsed": "Đống đổ nát là tòa nhà đã sập do xuống cấp hoặc hỏa hoạn. Bạn có thể nhận ra nhờ biểu tượng này, và nó sẽ còn đó cho đến khi thị trưởng cho dọn đi."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Vấn đề về vị trí",
         "nonconforming": "Biểu tượng này đánh dấu tòa nhà không phù hợp với quy định xây dựng của lô đất. Tòa nhà sẽ không được sửa chữa, nên khi xuống cấp sẽ bị phá dỡ.",
-        "far": "Biểu tượng này đánh dấu tòa nhà nằm xa đường. Người và hàng hóa khó ra vào, nên hãy kéo dài đường đến gần đó.",
-        "resource": "Biểu tượng này đánh dấu tài nguyên thiên nhiên sắp cạn kiệt. Khi tài nguyên hết, các công trình khai thác hoặc lấy nước tại đó sẽ không hoạt động được nữa."
+        "far": "Biểu tượng này đánh dấu tòa nhà nằm xa đường. Người và hàng hóa khó ra vào, nên hãy kéo dài đường đến gần đó."
       },
       "step9": {
         "title": "Cảnh báo từ các công trình",
-        "capacity": "Biểu tượng này đánh dấu công trình đang hoạt động gần hết công suất. Công trình gần như không thể đáp ứng thêm nhu cầu, nên hãy cân nhắc xây thêm.",
-        "disconnected": "Biểu tượng này cho biết công trình chưa nối đường điện hoặc ống nước. Máy bơm nước ngầm này cần có ống để dẫn nước đi.",
-        "stopped": "Biểu tượng này đánh dấu công trình tiện ích đã ngừng hoạt động hoặc bị sập. Nhà máy điện mặt trời này đang ngừng hoạt động.",
-        "understaffed": "Biểu tượng này đánh dấu công trình công cộng không thực hiện được chức năng của mình. Bệnh viện này đang thiếu người làm. Hãy nhấp vào công trình để xem còn thiếu gì."
+        "capacity": "Tháp phát sóng cung cấp dịch vụ liên lạc cho thành phố. Biểu tượng này đánh dấu công trình đang hoạt động gần hết công suất. Công trình gần như không thể đáp ứng thêm nhu cầu, nên hãy cân nhắc xây thêm.",
+        "disconnected": "Máy bơm nước ngầm hút nước từ các tầng chứa nước. Ở đây không có tầng chứa nước nên máy bơm không thể hoạt động. Biểu tượng này cho biết công trình chưa nối đường điện hoặc ống nước. Máy bơm nước ngầm này cần có ống để dẫn nước đi.",
+        "stopped": "Sau khi lắp đặt, các tấm pin mặt trời chuyển ánh sáng thành điện mà không cần nhiên liệu. Biểu tượng này đánh dấu công trình tiện ích đã ngừng hoạt động hoặc bị sập. Nhà máy điện mặt trời này đang ngừng hoạt động.",
+        "understaffed": "Người dân đến bệnh viện khám khi cảm thấy không khỏe. Biểu tượng này đánh dấu công trình công cộng không thực hiện được chức năng của mình. Bệnh viện này đang thiếu người làm. Hãy nhấp vào công trình để xem còn thiếu gì."
       },
       "step10": {
         "title": "Phía đông",

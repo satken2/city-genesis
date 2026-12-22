@@ -59,7 +59,7 @@ for (const id of ["sanitation", "crime", "accident"]) {
 assert.equal(snapshot()?.world.camera?.accidentPath, 17);
 fixture.records.set("tutorial:1", { id: 1, checks: { expansion: false } });
 await settle(() => root.render(<Harness scenario="controls" step={14} save="growth" />));
-assert.deepEqual(snapshot()?.world.camera?.target, [-98, 1, -304]);
+assert.equal(snapshot()?.world.camera, undefined, "keep the current view until a road is proposed");
 await observation({ expansionBounds: [-220, -120, 20, 0] });
 await observation({ label: "growth", window: "city_expansion_proposal", visible: true });
 assert.equal(snapshot()?.phaseId, "proposal");

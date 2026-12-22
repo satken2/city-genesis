@@ -28,6 +28,7 @@
         "title": "Alternde Gebäude und Straßen",
         "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
         "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
+        "shop": "Dieser Laden ist geöffnet. Hier kaufen die Einwohner ein. Vergleiche die Ladenfront mit der des Nachbarladens.",
         "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
         "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Probleme mit dem Standort",
         "nonconforming": "Dieses Symbol kennzeichnet ein Gebäude, das nicht den Bauvorschriften seines Grundstücks entspricht. Es wird nicht instand gesetzt und daher abgerissen, sobald es heruntergekommen ist.",
-        "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe.",
-        "resource": "Dieses Symbol kennzeichnet eine natürliche Ressource, die bald erschöpft ist. Ist sie aufgebraucht, können die Einrichtungen, die sie abbauen oder dort Wasser entnehmen, nicht mehr arbeiten."
+        "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe."
       },
       "step9": {
         "title": "Warnungen von Einrichtungen",
-        "capacity": "Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
-        "disconnected": "Dieses Symbol weist auf eine fehlende Strom- oder Wasserleitung hin. Diese Grundwasserpumpe braucht eine Leitung, um Wasser zu liefern.",
-        "stopped": "Dieses Symbol kennzeichnet eine stillgelegte oder eingestürzte Versorgungsanlage. Dieses Solarkraftwerk ist außer Betrieb.",
-        "understaffed": "Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
+        "capacity": "Funktürme versorgen die Stadt mit Kommunikationsdiensten. Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
+        "disconnected": "Grundwasserpumpen fördern Wasser aus Grundwasserleitern. Hier gibt es keinen, daher kann die Pumpe nicht arbeiten. Dieses Symbol weist auf eine fehlende Strom- oder Wasserleitung hin. Diese Grundwasserpumpe braucht eine Leitung, um Wasser zu liefern.",
+        "stopped": "Nach der Installation erzeugen Solarmodule aus Sonnenlicht Strom ganz ohne Brennstoff. Dieses Symbol kennzeichnet eine stillgelegte oder eingestürzte Versorgungsanlage. Dieses Solarkraftwerk ist außer Betrieb.",
+        "understaffed": "Wer sich krank fühlt, geht zur Untersuchung ins Krankenhaus. Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
       },
       "step10": {
         "title": "Die Ostseite",

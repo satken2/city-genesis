@@ -28,6 +28,7 @@
         "title": "Chátrající budovy a silnice",
         "aged": "Je to stejný bytový dům jako ten předchozí, ale má špinavé stěny. Špinavé stěny znamenají, že budova stárne a chátrá.",
         "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
+        "shop": "Tento obchod je otevřený a obyvatelé sem chodí nakupovat. Porovnejte jeho výlohu s výlohou vedlejšího obchodu.",
         "closed": "Budova se staženými roletami a pozemkem zarostlým plevelem ukončila provoz.",
         "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona a zůstane na místě, dokud ji starosta neodklidí."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problémy s umístěním",
         "nonconforming": "Tato ikona označuje budovu, která nesplňuje stavební regulace své parcely. Neopravuje se, takže až zchátrá, bude zbourána.",
-        "far": "Tato ikona označuje budovu, která stojí daleko od silnice. Lidé a zboží se k ní těžko dostávají, proto přiveďte silnici blíž.",
-        "resource": "Tato ikona označuje přírodní zdroj, který se brzy vyčerpá. Až dojde, zařízení, která tam těží nebo odebírají vodu, už nebudou moci fungovat."
+        "far": "Tato ikona označuje budovu, která stojí daleko od silnice. Lidé a zboží se k ní těžko dostávají, proto přiveďte silnici blíž."
       },
       "step9": {
         "title": "Varování ze zařízení",
-        "capacity": "Tato ikona označuje zařízení, které pracuje téměř na hranici své kapacity. Další poptávku už téměř nepokryje, proto zvažte stavbu dalšího.",
-        "disconnected": "Ikona značí chybějící elektrické vedení nebo potrubí. Toto čerpadlo podzemní vody potřebuje potrubí k dopravě vody.",
-        "stopped": "Ikona značí nefunkční nebo zřícené zařízení infrastruktury. Tato solární elektrárna je mimo provoz.",
-        "understaffed": "Tato ikona označuje veřejné zařízení, které neplní svůj úkol. Této nemocnici chybějí pracovníci. Kliknutím na zařízení zjistíte, co mu chybí."
+        "capacity": "Vysílače zajišťují ve městě komunikační služby. Tato ikona označuje zařízení, které pracuje téměř na hranici své kapacity. Další poptávku už téměř nepokryje, proto zvažte stavbu dalšího.",
+        "disconnected": "Čerpadla podzemní vody čerpají vodu ze zvodní. Tady žádná zvodeň není, takže čerpadlo nemůže fungovat. Ikona značí chybějící elektrické vedení nebo potrubí. Toto čerpadlo podzemní vody potřebuje potrubí k dopravě vody.",
+        "stopped": "Po instalaci vyrábějí solární panely ze slunečního světla elektřinu bez paliva. Ikona značí nefunkční nebo zřícené zařízení infrastruktury. Tato solární elektrárna je mimo provoz.",
+        "understaffed": "Obyvatelé navštěvují nemocnici, když jim není dobře. Tato ikona označuje veřejné zařízení, které neplní svůj úkol. Této nemocnici chybějí pracovníci. Kliknutím na zařízení zjistíte, co mu chybí."
       },
       "step10": {
         "title": "Východní strana",

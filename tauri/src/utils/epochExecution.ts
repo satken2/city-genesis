@@ -150,8 +150,13 @@ export async function executeEpochs(options: {
       });
     }
     if (data.expansion_proposal) {
-      // 拡張提案を開くと案内が次の段階に進むので、先に地図と同じ表示範囲を渡す。
-      await observe({ expansionBounds: data.expansion_proposal.bounds }).catch(console.error);
+      // 提案を開く前に、新設道路の範囲を案内へ渡す。片側だけに区画ができても道路を中心に見る。
+      const points = data.expansion_proposal.roads.flatMap(road => road.points);
+      if (points.length) {
+        const xs = points.map(([x]) => x);
+        const zs = points.map(([, z]) => z);
+        await observe({ expansionBounds: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }).catch(console.error);
+      }
       await invoke("open_registered_window", {
         windowType: "city_expansion_proposal",
         params: { extra: { proposal: data.expansion_proposal } },

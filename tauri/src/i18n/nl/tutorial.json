@@ -28,6 +28,7 @@
         "title": "Verouderde gebouwen en wegen",
         "aged": "Dit is hetzelfde soort gebouw als het appartementencomplex van daarnet, maar de muren zijn vuil. Vuile muren betekenen dat een gebouw oud en versleten raakt.",
         "cracks": "Zie je de scheuren in het wegdek? Die geven aan dat de weg versleten raakt.",
+        "shop": "Deze winkel is open. Inwoners doen hier hun inkopen. Vergelijk de winkelpui met die van de buren.",
         "closed": "Een gebouw met gesloten rolluiken en onkruid op het terrein is niet meer in bedrijf.",
         "collapsed": "Een berg puin is een gebouw dat door ouderdom of brand is ingestort. Je herkent het aan dit pictogram. Het puin blijft liggen tot jij het als burgemeester laat opruimen."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemen met de locatie",
         "nonconforming": "Dit pictogram staat bij een gebouw dat niet voldoet aan de bouwvoorschriften van het perceel. Het wordt niet gerepareerd en dus gesloopt zodra het vervallen is.",
-        "far": "Dit pictogram staat bij een gebouw dat ver van een weg ligt. Mensen en goederen kunnen er moeilijk komen en gaan, dus trek een weg door tot in de buurt.",
-        "resource": "Dit pictogram staat bij een natuurlijke hulpbron die bijna is uitgeput. Als die op is, kunnen de voorzieningen die er delfstoffen of water winnen niet meer werken."
+        "far": "Dit pictogram staat bij een gebouw dat ver van een weg ligt. Mensen en goederen kunnen er moeilijk komen en gaan, dus trek een weg door tot in de buurt."
       },
       "step9": {
         "title": "Waarschuwingen van voorzieningen",
-        "capacity": "Dit pictogram staat bij een voorziening die bijna op volle capaciteit draait. Meer vraag kan ze nauwelijks aan, dus overweeg er een bij te bouwen.",
-        "disconnected": "Dit pictogram geeft aan dat er een stroomkabel of waterleiding ontbreekt. Deze grondwaterpomp heeft een leiding nodig om water af te voeren.",
-        "stopped": "Dit pictogram markeert een nutsvoorziening die is stilgevallen of ingestort. Deze zonnecentrale ligt stil.",
-        "understaffed": "Dit pictogram staat bij een openbare voorziening die haar werk niet kan doen. Dit ziekenhuis heeft te weinig personeel. Klik op een voorziening om te zien wat er ontbreekt."
+        "capacity": "Zendmasten zorgen voor communicatie in de stad. Dit pictogram staat bij een voorziening die bijna op volle capaciteit draait. Meer vraag kan ze nauwelijks aan, dus overweeg er een bij te bouwen.",
+        "disconnected": "Grondwaterpompen halen water uit watervoerende lagen. Hier is geen watervoerende laag, dus deze pomp kan niet werken. Dit pictogram geeft aan dat er een stroomkabel of waterleiding ontbreekt. Deze grondwaterpomp heeft een leiding nodig om water af te voeren.",
+        "stopped": "Na installatie zetten zonnepanelen zonlicht om in elektriciteit zonder brandstof. Dit pictogram markeert een nutsvoorziening die is stilgevallen of ingestort. Deze zonnecentrale ligt stil.",
+        "understaffed": "Inwoners gaan naar het ziekenhuis als ze zich ziek voelen. Dit pictogram staat bij een openbare voorziening die haar werk niet kan doen. Dit ziekenhuis heeft te weinig personeel. Klik op een voorziening om te zien wat er ontbreekt."
       },
       "step10": {
         "title": "De oostkant",

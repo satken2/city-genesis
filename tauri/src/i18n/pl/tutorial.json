@@ -28,6 +28,7 @@
         "title": "Zużyte budynki i drogi",
         "aged": "To taki sam kompleks mieszkaniowy jak poprzedni, ale ma brudne ściany. Brudne ściany oznaczają, że budynek się starzeje i niszczeje.",
         "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
+        "shop": "Ten sklep jest otwarty. Mieszkańcy robią tu zakupy. Porównaj jego witrynę z witryną sąsiedniego sklepu.",
         "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
         "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną i nie zniknie, dopóki burmistrz jej nie usunie."
       },
@@ -50,15 +51,14 @@
       "step8": {
         "title": "Problemy z lokalizacją",
         "nonconforming": "Ta ikona oznacza budynek, który nie spełnia przepisów budowlanych swojej działki. Nie jest naprawiany, więc gdy się zużyje, zostanie rozebrany.",
-        "far": "Ta ikona oznacza budynek położony daleko od drogi. Ludziom i towarom trudno do niego dotrzeć, więc doprowadź drogę bliżej.",
-        "resource": "Ta ikona oznacza zasób naturalny, który wkrótce się wyczerpie. Gdy go zabraknie, obiekty, które prowadzą tam wydobycie lub pobierają wodę, nie będą mogły działać."
+        "far": "Ta ikona oznacza budynek położony daleko od drogi. Ludziom i towarom trudno do niego dotrzeć, więc doprowadź drogę bliżej."
       },
       "step9": {
         "title": "Ostrzeżenia z obiektów",
-        "capacity": "Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
-        "disconnected": "Ta ikona oznacza brak linii energetycznej lub rurociągu. Ta pompa głębinowa potrzebuje rurociągu do przesyłu wody.",
-        "stopped": "Ta ikona oznacza, że obiekt infrastruktury nie działa lub się zawalił. Ta elektrownia słoneczna nie pracuje.",
-        "understaffed": "Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
+        "capacity": "Wieże radiowe zapewniają łączność w mieście. Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
+        "disconnected": "Pompy wód gruntowych pobierają wodę z warstw wodonośnych. Tutaj nie ma takiej warstwy, więc pompa nie może działać. Ta ikona oznacza brak linii energetycznej lub rurociągu. Ta pompa głębinowa potrzebuje rurociągu do przesyłu wody.",
+        "stopped": "Po zamontowaniu panele słoneczne wytwarzają prąd ze światła słonecznego bez użycia paliwa. Ta ikona oznacza, że obiekt infrastruktury nie działa lub się zawalił. Ta elektrownia słoneczna nie pracuje.",
+        "understaffed": "Mieszkańcy zgłaszają się do szpitala, gdy źle się czują. Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
       },
       "step10": {
         "title": "Wschodnia strona",
