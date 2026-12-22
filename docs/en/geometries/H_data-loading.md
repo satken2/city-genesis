@@ -2,6 +2,10 @@
 
 Unity renders city data from the core's HTTP API within resident cells. It keeps a whole-city copy (`CityDataCache`) of buildings, roads, nodes, parcels, props, and ordinary-car travel times, and draws resident ranges from that copy. Terrain tiles are also built locally from core elevations ([terrain](D_terrain.md)). Camera movement therefore never queries the core, and the camera can explore the city while an epoch runs. `CellDataLoader` owns load triggers and ordering; `TerrainManager` publishes terrain tiles; each `*Manager` owns its data and rendering lifetimes. See [LOD](E_lod.md) for residency and quality and [terrain](D_terrain.md) for formats.
 
+Streets, internal nodes, individual lots and homes in a suburban residential block have positive IDs and use the same lists and incremental updates as other map objects. Each home references its lot, and each lot references its frontage road. The usual residential processes handle subdivision, home placement, grading and the rendering of gardens, fences, road edges and intersections.
+
+`suburb_block_id` identifies the parent building that manages these objects as a group. Members cannot be edited individually. External roads can connect at shared entrance nodes. The economy uses the perimeter parcel and one parent building. The parent is the target for annexation, while the individual homes provide the geometry for rendering.
+
 ## Update triggers
 
 | Trigger | Update |

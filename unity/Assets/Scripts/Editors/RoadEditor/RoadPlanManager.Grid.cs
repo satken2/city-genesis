@@ -28,7 +28,6 @@ public partial class RoadPlanManager
     private Vector3 gridGuideP1, gridGuideP2, gridGuideP3;
     private int gridGuideDiv1, gridGuideDiv2;
 
-    private const float GridLineSampleStep = 5f;
     private static readonly Color GridGuideColor = new Color(0.3f, 0.6f, 1f, 0.6f);
 
     /// <summary>edit_path:change_grid_divisions. Redraws the provisional grid; after point 3, waits for expansion returned by the UI.</summary>
@@ -150,15 +149,8 @@ public partial class RoadPlanManager
 
     private static List<Vector3> SampleGroundLine(Vector2 a, Vector2 b, float lift)
     {
-        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b) / GridLineSampleStep));
-        var line = new List<Vector3>(steps + 1);
-        for (int i = 0; i <= steps; i++)
-        {
-            Vector2 p = Vector2.Lerp(a, b, (float)i / steps);
-            var position = new Vector3(p.x, 0f, p.y);
-            position.y = Utils.GetPathSurfaceHeight(position) + lift;
-            line.Add(position);
-        }
+        var line = new List<Vector3>();
+        RoadRenderer.AppendGroundLine(line, a, b, lift);
         return line;
     }
 }

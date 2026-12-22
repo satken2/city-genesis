@@ -27,6 +27,7 @@ namespace GeneratedModels
     [Serializable]
     public class BuildingSummary : AgentData
     {
+        public int suburb_block_id;
         public List<object> polygon;
         public List<object> center_point;
         // 共用部を含めて直近のエポックに受電したか。建物の形状が同じでも同期で変わる。

@@ -120,6 +120,8 @@ export type AgentSummary = {
   color2?: any;
   /** Whether repairs are in progress (0 or 1). */
   under_maintenance?: boolean;
+  /** ID of the suburban block that manages this object, or VALUE_NONE for an independent object. */
+  suburb_block_id: number;
 };
 
 export type AgentData = {
@@ -397,6 +399,8 @@ export type PathSummary = {
   color?: string;
   /** Whether repairs are in progress (0 or 1). */
   under_maintenance: number;
+  /** ID of the suburban block that manages this object, or VALUE_NONE for an independent object. */
+  suburb_block_id: number;
 };
 
 export type PathData = {
@@ -585,6 +589,8 @@ export type ParcelSummary = {
   site_strip_width: number;
   /** Unsanitary load that has built up on the parcel, from 0.0 (clean) to 1.0 (worst). It rises while sewage treatment or garbage collection falls short of what residents need, following the scarcer of the two, and eases once both are supplied. */
   sanitation_load: number;
+  /** ID of the suburban block that manages this object, or VALUE_NONE for an independent object. */
+  suburb_block_id: number;
 };
 
 export type ParcelData = {

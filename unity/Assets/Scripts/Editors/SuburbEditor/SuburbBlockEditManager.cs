@@ -32,9 +32,7 @@ public class SuburbBlockEditManager : PolygonAreaEditManager
 
     private const float MinEntranceSpacingMeters = 6.5f;
     private const float EntranceRemoveScreenRadius = 18f;
-    private const float RoadSampleStepMeters = 4.0f;
     private const float RoadSurfaceLiftMeters = 0.35f;
-    private const float FloorHeightMeters = 3.0f;
 
     private readonly List<Vector3> entrances = new List<Vector3>();
     private string activeTool = "polygon";
@@ -76,14 +74,69 @@ public class SuburbBlockEditManager : PolygonAreaEditManager
         var triVerts = new List<Vector3>(2048);
         var triColors = new List<Color>(2048);
 
-        float roadWidth = preview.road_width > 0.5f ? preview.road_width : 6.0f;
+        var vertices = new List<Vector3>();
+        var indices = new List<int>();
         if (hasStreets)
         {
-            BuildStreetPreview(preview.streets, roadWidth, triVerts, triColors);
+            float half = (preview.road_width > 0.5f ? preview.road_width : 6f) * 0.5f;
+            float stripe = Mathf.Min(0.45f, half * 0.18f);
+            var line = new List<Vector3>();
+            foreach (var street in preview.streets)
+            {
+                if (street == null) continue;
+                line.Clear();
+                for (int i = 1; i < street.Length; i++)
+                {
+                    var a = street[i - 1];
+                    var b = street[i];
+                    if (a == null || a.Length < 2 || b == null || b.Length < 2) continue;
+                    RoadRenderer.AppendGroundLine(line, new Vector2(a[0], a[1]), new Vector2(b[0], b[1]), RoadSurfaceLiftMeters);
+                }
+                if (line.Count < 2) continue;
+                RoadRenderer.AppendStrip(line, -half, half, 0f, vertices, indices);
+                AddTriangles(PreviewRoadColor);
+                RoadRenderer.AppendStrip(line, -stripe, stripe, 0.08f, vertices, indices);
+                AddTriangles(PreviewRoadCenterColor);
+            }
         }
         if (hasHouses)
         {
-            BuildHousePreview(preview.houses, triVerts, triColors);
+            foreach (var house in preview.houses)
+            {
+                if (house?.polygon == null || house.polygon.Length < 3) continue;
+                var ring = new Vector2[house.polygon.Length];
+                float low = float.MaxValue, high = float.MinValue;
+                for (int i = 0; i < ring.Length; i++)
+                {
+                    float[] p = house.polygon[i];
+                    ring[i] = new Vector2(p[0], p[1]);
+                    float y = Utils.GetGroundHeight(new Vector3(p[0], 0f, p[1]));
+                    low = Mathf.Min(low, y);
+                    high = Mathf.Max(high, y);
+                }
+                float height = BuildingMeshBuilder.GetFarBoxHeight(house.variant, Constants.VALUE_NONE, house.floors, Constants.STATUS_ACTIVE);
+                BuildingMeshBuilder.AppendExtrudedFootprint(ring, high - low + height, Vector3.up * low, vertices, indices);
+                AddTriangles(PreviewHouseRoofColor, shadeWalls: true);
+            }
+        }
+
+        void AddTriangles(Color color, bool shadeWalls = false)
+        {
+            for (int i = 0; i < indices.Count; i += 3)
+            {
+                Vector3 a = vertices[indices[i]], b = vertices[indices[i + 1]], c = vertices[indices[i + 2]];
+                Color tint = color;
+                if (shadeWalls && (a.y != b.y || a.y != c.y))
+                {
+                    var normal = Vector3.Cross(b - a, c - a).normalized;
+                    float shade = 0.5f + 0.5f * (0.6f * normal.x + 0.8f * normal.z);
+                    tint = Color.Lerp(PreviewHouseWallDark, PreviewHouseWallBright, shade);
+                }
+                triVerts.Add(a); triVerts.Add(b); triVerts.Add(c);
+                triColors.Add(tint); triColors.Add(tint); triColors.Add(tint);
+            }
+            vertices.Clear();
+            indices.Clear();
         }
 
         previewRenderer.BeginFrame();
@@ -159,177 +212,6 @@ public class SuburbBlockEditManager : PolygonAreaEditManager
             overlayRenderer.AddCircle(screen.x, screen.y, pointCircleRadius * 1.55f, EntranceRingColor);
             overlayRenderer.AddCircle(screen.x, screen.y, pointCircleRadius * 1.15f, EntranceColor);
         }
-    }
-
-    private static void BuildStreetPreview(
-        float[][][] streets,
-        float roadWidth,
-        List<Vector3> triVerts,
-        List<Color> triColors)
-    {
-        float halfRoad = roadWidth * 0.5f;
-        float halfCenter = Mathf.Min(0.45f, halfRoad * 0.18f);
-        var sampled = new List<Vector3>(32);
-
-        foreach (float[][] line in streets)
-        {
-            if (line == null || line.Length < 2) continue;
-
-            sampled.Clear();
-            for (int i = 0; i < line.Length - 1; i++)
-            {
-                float[] p0 = line[i];
-                float[] p1 = line[i + 1];
-                if (p0 == null || p1 == null || p0.Length < 2 || p1.Length < 2) continue;
-
-                Vector2 a = new Vector2(p0[0], p0[1]);
-                Vector2 b = new Vector2(p1[0], p1[1]);
-                float segLen = Vector2.Distance(a, b);
-                if (segLen < 1e-4f) continue;
-
-                int steps = Mathf.Max(1, Mathf.CeilToInt(segLen / RoadSampleStepMeters));
-                int startStep = sampled.Count == 0 ? 0 : 1;
-                for (int s = startStep; s <= steps; s++)
-                {
-                    float t = (float)s / steps;
-                    Vector2 xz = Vector2.Lerp(a, b, t);
-                    float y = Utils.GetGroundHeight(new Vector3(xz.x, 0f, xz.y)) + RoadSurfaceLiftMeters;
-                    sampled.Add(new Vector3(xz.x, y, xz.y));
-                }
-            }
-
-            if (sampled.Count < 2) continue;
-
-            AppendRibbon(sampled, halfRoad, 0f, PreviewRoadColor, triVerts, triColors);
-            AppendRibbon(sampled, halfCenter, 0.08f, PreviewRoadCenterColor, triVerts, triColors);
-        }
-    }
-
-    private static void AppendRibbon(
-        List<Vector3> pts,
-        float halfWidth,
-        float yOffset,
-        Color color,
-        List<Vector3> triVerts,
-        List<Color> triColors)
-    {
-        int n = pts.Count;
-        for (int i = 0; i < n - 1; i++)
-        {
-            Vector3 a = pts[i];
-            Vector3 b = pts[i + 1];
-            Vector2 d0 = ComputeTangent(pts, i);
-            Vector2 d1 = ComputeTangent(pts, i + 1);
-            Vector3 n0 = new Vector3(-d0.y, 0f, d0.x) * halfWidth;
-            Vector3 n1 = new Vector3(-d1.y, 0f, d1.x) * halfWidth;
-
-            Vector3 aL = new Vector3(a.x - n0.x, a.y + yOffset, a.z - n0.z);
-            Vector3 aR = new Vector3(a.x + n0.x, a.y + yOffset, a.z + n0.z);
-            Vector3 bL = new Vector3(b.x - n1.x, b.y + yOffset, b.z - n1.z);
-            Vector3 bR = new Vector3(b.x + n1.x, b.y + yOffset, b.z + n1.z);
-
-            AddQuad(aL, aR, bR, bL, color, triVerts, triColors);
-        }
-    }
-
-    private static Vector2 ComputeTangent(List<Vector3> pts, int idx)
-    {
-        Vector3 prev = pts[Mathf.Max(0, idx - 1)];
-        Vector3 next = pts[Mathf.Min(pts.Count - 1, idx + 1)];
-        Vector2 dir = new Vector2(next.x - prev.x, next.z - prev.z);
-        float len = dir.magnitude;
-        return len > 1e-5f ? dir / len : Vector2.right;
-    }
-
-    private static void BuildHousePreview(
-        SuburbPreviewHouse[] houses,
-        List<Vector3> triVerts,
-        List<Color> triColors)
-    {
-        Vector2 sunDir = new Vector2(0.6f, 0.8f).normalized;
-        var ring = new List<Vector2>(8);
-
-        foreach (SuburbPreviewHouse house in houses)
-        {
-            if (house?.polygon == null || house.polygon.Length < 3) continue;
-
-            ring.Clear();
-            float minGround = float.MaxValue;
-            float maxGround = float.MinValue;
-            float sumX = 0f;
-            float sumZ = 0f;
-
-            for (int i = 0; i < house.polygon.Length; i++)
-            {
-                float[] pt = house.polygon[i];
-                if (pt == null || pt.Length < 2) continue;
-                float x = pt[0];
-                float z = pt[1];
-                ring.Add(new Vector2(x, z));
-                sumX += x;
-                sumZ += z;
-                float g = Utils.GetGroundHeight(new Vector3(x, 0f, z));
-                if (g < minGround) minGround = g;
-                if (g > maxGround) maxGround = g;
-            }
-            if (ring.Count < 3) continue;
-
-            float centerG = Utils.GetGroundHeight(new Vector3(sumX / ring.Count, 0f, sumZ / ring.Count));
-            if (centerG < minGround) minGround = centerG;
-            if (centerG > maxGround) maxGround = centerG;
-
-            if (PolygonUtils.SignedArea(ring) < 0f) ring.Reverse();
-
-            int floors = Mathf.Clamp(house.floors, 1, 8);
-            float baseY = minGround - 0.5f;
-            float roofY = maxGround + floors * FloorHeightMeters;
-
-            Vector2[] polyArr = ring.ToArray();
-            List<int> roofIndices = BuildingMeshBuilder.TriangulateEarClip(polyArr);
-            for (int i = 0; i + 2 < roofIndices.Count; i += 3)
-            {
-                Vector2 p0 = polyArr[roofIndices[i]];
-                Vector2 p1 = polyArr[roofIndices[i + 1]];
-                Vector2 p2 = polyArr[roofIndices[i + 2]];
-                triVerts.Add(new Vector3(p0.x, roofY, p0.y));
-                triVerts.Add(new Vector3(p1.x, roofY, p1.y));
-                triVerts.Add(new Vector3(p2.x, roofY, p2.y));
-                triColors.Add(PreviewHouseRoofColor);
-                triColors.Add(PreviewHouseRoofColor);
-                triColors.Add(PreviewHouseRoofColor);
-            }
-
-            for (int i = 0; i < polyArr.Length; i++)
-            {
-                Vector2 a = polyArr[i];
-                Vector2 b = polyArr[(i + 1) % polyArr.Length];
-                Vector2 edge = b - a;
-                float len = edge.magnitude;
-                Vector2 outward = len > 1e-5f ? new Vector2(edge.y / len, -edge.x / len) : Vector2.right;
-                float shade = 0.5f + 0.5f * Vector2.Dot(outward, sunDir);
-                Color wallColor = Color.Lerp(PreviewHouseWallDark, PreviewHouseWallBright, shade);
-
-                Vector3 b0 = new Vector3(a.x, baseY, a.y);
-                Vector3 b1 = new Vector3(b.x, baseY, b.y);
-                Vector3 t1 = new Vector3(b.x, roofY, b.y);
-                Vector3 t0 = new Vector3(a.x, roofY, a.y);
-                AddQuad(b0, b1, t1, t0, wallColor, triVerts, triColors);
-            }
-        }
-    }
-
-    private static void AddQuad(
-        Vector3 v0,
-        Vector3 v1,
-        Vector3 v2,
-        Vector3 v3,
-        Color color,
-        List<Vector3> triVerts,
-        List<Color> triColors)
-    {
-        triVerts.Add(v0); triVerts.Add(v1); triVerts.Add(v2);
-        triVerts.Add(v0); triVerts.Add(v2); triVerts.Add(v3);
-        for (int i = 0; i < 6; i++) triColors.Add(color);
     }
 
     private void TryAddEntrance(Vector3 worldPos)

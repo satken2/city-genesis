@@ -2929,9 +2929,10 @@ public partial class PathManager : BaseApiDataManager
         return TrackPath.GetElevatedPercentRanges(TrackPath.RenderPoints(path, points), GetPathBaseHeight(path.path_variant));
     }
 
-    public List<PathSummary> GetAllPaths()
+    // 計画中の端点はノードの吸着索引にないため、候補を列挙する段階でも一括管理の道路を除く。
+    public IEnumerable<PathSummary> EditablePaths()
     {
-        return pathDataCache.Values.ToList();
+        return pathDataCache.Values.Where(path => path.suburb_block_id <= 0);
     }
 
     /// <summary>
@@ -3403,6 +3404,12 @@ public partial class PathManager : BaseApiDataManager
     public void CreateOrUpdateNode(NodeData node)
     {
         node = RegisterNodeData(node, out bool positionChanged);
+        // 内部の接続点には編集用のハンドルを出さない。
+        if (node.suburb_block_id > 0)
+        {
+            UpdateOrDeferNodeIntersection(node.node_id);
+            return;
+        }
 
         GameObject existingNode = GetNodeObject(node.node_id);
         if (existingNode != null)
@@ -3485,7 +3492,7 @@ public partial class PathManager : BaseApiDataManager
                     cachedNode.position = new float[] { node.position[0], node.position[1], node.position[2] };
                 }
 
-                nodeGrid?.Add(cachedNode, cachedNode.GetAbsolutePosition());
+                if (cachedNode.suburb_block_id <= 0) nodeGrid?.Add(cachedNode, cachedNode.GetAbsolutePosition());
             }
             if (positionChanged || cachedNode.type != node.type || cachedNode.station_path_id != node.station_path_id)
             {
@@ -3499,7 +3506,7 @@ public partial class PathManager : BaseApiDataManager
         {
             nodeDataCache[node.node_id] = node;
             Vector3 pos = node.GetAbsolutePosition();
-            nodeGrid?.Add(node, pos);
+            if (node.suburb_block_id <= 0) nodeGrid?.Add(node, pos);
             NodeDataVersion++;
         }
         IndexNodeCell(node.node_id);
@@ -3541,7 +3548,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     public void UpdateCachedNodePosition(int nodeId, Vector3 newPosition)
     {
-        if (nodeDataCache.TryGetValue(nodeId, out NodeData node))
+        if (nodeDataCache.TryGetValue(nodeId, out NodeData node) && node.suburb_block_id <= 0)
         {
             Vector3 oldPos = node.GetAbsolutePosition();
             nodeGrid?.Remove(node, oldPos);
@@ -4094,8 +4101,8 @@ public partial class PathManager : BaseApiDataManager
         mf.mesh = meshResult?.Mesh;
         bool modulesCreated = meshResult?.ModulesCreated ?? false;
 
-        bool isSyntheticSuburbStreet = path.path_id < 0;
-        if (!isSyntheticSuburbStreet)
+        bool selectable = path.suburb_block_id <= 0;
+        if (selectable)
         {
             if (meshResult != null && meshResult.Mesh != null)
             {
@@ -4110,7 +4117,7 @@ public partial class PathManager : BaseApiDataManager
 
         SetupVisuals(pathGO, path, status, modulesCreated);
 
-        if (!isSyntheticSuburbStreet)
+        if (selectable)
         {
             SetupWaypoints(pathGO, path.path_id, points);
 
@@ -6849,6 +6856,7 @@ public class NodeGeometryResponse
 public class NodeData
 {
     public int node_id;
+    public int suburb_block_id;
     public int? station_path_id;
     public int node_temp_id;
     public float[] position;

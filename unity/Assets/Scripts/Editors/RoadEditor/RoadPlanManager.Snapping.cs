@@ -600,10 +600,7 @@ public partial class RoadPlanManager
     /// </summary>
     private void EvaluateConstructionEndpointOffsetCandidates(Vector3 basePos, float searchRadius, ref float bestDist, ref Vector3 bestPos, ref float bestRelHeight, ref bool found)
     {
-        var allPaths = pathManager.GetAllPaths();
-        if (allPaths == null) return;
-
-        foreach (var path in allPaths)
+        foreach (var path in pathManager.EditablePaths())
         {
             if (path.status != Constants.STATUS_SCHEDULED_CONSTRUCTION &&
                 path.status != Constants.STATUS_PENDING &&

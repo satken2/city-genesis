@@ -900,13 +900,10 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         snapRelHeight = 0f;
         if (pathManager == null) return false;
 
-        var allPaths = pathManager.GetAllPaths();
-        if (allPaths == null) return false;
-
         float minDist = float.MaxValue;
         bool found = false;
 
-        foreach (var path in allPaths)
+        foreach (var path in pathManager.EditablePaths())
         {
             if (path.status != Constants.STATUS_SCHEDULED_CONSTRUCTION &&
                 path.status != Constants.STATUS_PENDING &&

@@ -908,7 +908,7 @@ export async function sendEditGradingPreviewHeight(height: number | null): Promi
 /**
  * `edit_suburb:finish`
  * End suburban block polygon drawing after successful creation. Unity cleans up overlay geometry,
- * returns to STATE_NORMAL, and reloads city data including suburb_visuals.
+ * returns to STATE_NORMAL, and reloads city data.
  */
 export async function sendEditSuburbFinish(): Promise<void> {
   await invoke("send_window_action", {
@@ -936,7 +936,7 @@ export async function sendEditSuburbSetTool(tool: "polygon" | "entrances"): Prom
 export type SuburbPreviewPayload = {
   road_width?: number;
   streets: number[][][];
-  houses: { polygon: number[][]; floors?: number }[];
+  houses: { polygon: number[][]; variant: number; floors?: number }[];
 };
 
 /**

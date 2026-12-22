@@ -492,7 +492,6 @@ export const SPACE_OFFICE: number = 16;
 export const SPACE_LODGING: number = 64;
 export const SPACE_SUBURB: number = 128;
 export const SUBURB_INITIAL_POINTS: number = 1000;
-export const SUBURB_VISUAL_ID_BASE: number = -1000000;
 export const SUBURB_PROFILE_LOW_SKILL: string = "low_skill";
 export const SUBURB_PROFILE_STANDARD: string = "standard";
 export const SUBURB_PROFILE_HIGH_SKILL: string = "high_skill";

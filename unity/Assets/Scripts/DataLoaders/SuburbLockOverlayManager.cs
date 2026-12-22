@@ -155,22 +155,14 @@ public sealed class SuburbLockOverlayManager : MonoBehaviour
         }
 
         var desired = new HashSet<int>();
-        foreach (var kv in cache.SuburbVisualBlocks)
+        foreach (BuildingSummary block in cache.Buildings)
         {
-            SuburbVisualBlock block = kv.Value;
-            if (block == null) continue;
-
-            bool isAnnexed = block.is_annexed;
-            if (cache.TryGetBuilding(block.block_agent_id, out BuildingSummary liveParent) && liveParent != null)
-            {
-                isAnnexed = liveParent.status == Constants.STATUS_ACTIVE;
-            }
-            if (isAnnexed) continue;
+            if (block.variant != Constants.VARIANT_SUBURB_BLOCK || block.status == Constants.STATUS_ACTIVE) continue;
 
             float[] cp = GeneratedModelUtils.ToFloatArray(block.center_point);
             if (cp == null || cp.Length < 2) continue;
 
-            int blockId = block.block_agent_id;
+            int blockId = block.agent_id;
             desired.Add(blockId);
 
             float groundY = Utils.GetGroundHeight(new Vector3(cp[0], 0f, cp[1]));

@@ -838,12 +838,15 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
                 mr.sharedMaterial = vacantParcelMaterial;
             }
             mr.enabled = false;
-            parcelGO.AddComponent<MeshCollider>();
+            if (parcelData.suburb_block_id <= 0) parcelGO.AddComponent<MeshCollider>();
 
             ApplyParcelGeometry(parcelGO, parcelData, polygon, center, vertexGround, centerGround);
 
-            ParcelInputHandler inputHandler = parcelGO.AddComponent<ParcelInputHandler>();
-            inputHandler.parcelId = parcelData.parcel_id;
+            if (parcelData.suburb_block_id <= 0)
+            {
+                ParcelInputHandler inputHandler = parcelGO.AddComponent<ParcelInputHandler>();
+                inputHandler.parcelId = parcelData.parcel_id;
+            }
 
             var vpoComp = parcelGO.AddComponent<VisualParcelObject>();
             parcelVisualObjects[parcelData.parcel_id] = vpoComp;
@@ -1096,6 +1099,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         foreach (int id in ids)
         {
             if (!parcelSpatialCache.TryGetValue(id, out ParcelSpatialEntry entry)) continue;
+            if (parcelCache.TryGetValue(id, out var parcel) && parcel.suburb_block_id > 0) continue;
             if (!entry.bbox.Contains(point)) continue;
             if (PolygonUtils.Contains(entry.polygon, point.x, point.y))
             {

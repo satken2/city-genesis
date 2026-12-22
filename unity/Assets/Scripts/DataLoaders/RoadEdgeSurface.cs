@@ -99,7 +99,7 @@ internal sealed class RoadEdgeSurface : MonoBehaviour
         revision = city.Revision;
         var parcels = city.ParcelsIn(area);
         parcels.RemoveAll(p => p.parcel_type == Constants.PARCEL_WATER || p.usage_id == Constants.VALUE_NONE ||
-            !city.TryGetBuilding(p.usage_id, out var building) ||
+            !city.TryGetBuilding(p.usage_id, out var building) || building.variant == Constants.VARIANT_SUBURB_BLOCK ||
             building.status is not (Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED or Constants.STATUS_SCHEDULED_DEMOLITION));
         int stamp = 0;
         foreach (var parcel in parcels)

@@ -26,6 +26,14 @@ public class ParcelInputHandler : MonoBehaviour, IInputHandler
 
     public void onClick(int mode)
     {
+        var city = CityDataCache.Instance;
+        if (city != null && city.TryGetParcel(parcelId, out var parcel) &&
+            city.TryGetBuilding(parcel.usage_id, out var building) && building.variant == Constants.VARIANT_SUBURB_BLOCK)
+        {
+            if (mode == InputMode.MODE_NORMAL)
+                IpcClient.Instance?.EmitSelectObject("suburb_detail", "agent", building.agent_id.ToString());
+            return;
+        }
         switch (mode)
         {
             case InputMode.MODE_NORMAL:

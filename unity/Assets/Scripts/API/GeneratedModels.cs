@@ -131,6 +131,8 @@ namespace GeneratedModels
         public object color2;
         /// <summary>Whether repairs are in progress (0 or 1).</summary>
         public bool? under_maintenance;
+        /// <summary>ID of the suburban block that manages this object, or VALUE_NONE for an independent object.</summary>
+        public int suburb_block_id;
     }
 
     [Serializable]
@@ -412,6 +414,8 @@ namespace GeneratedModels
         public string color;
         /// <summary>Whether repairs are in progress (0 or 1).</summary>
         public int under_maintenance;
+        /// <summary>ID of the suburban block that manages this object, or VALUE_NONE for an independent object.</summary>
+        public int suburb_block_id;
     }
 
     [Serializable]
@@ -604,6 +608,8 @@ namespace GeneratedModels
         public float site_strip_width;
         /// <summary>Unsanitary load that has built up on the parcel, from 0.0 (clean) to 1.0 (worst). It rises while sewage treatment or garbage collection falls short of what residents need, following the scarcer of the two, and eases once both are supplied.</summary>
         public float sanitation_load;
+        /// <summary>ID of the suburban block that manages this object, or VALUE_NONE for an independent object.</summary>
+        public int suburb_block_id;
     }
 
     [Serializable]

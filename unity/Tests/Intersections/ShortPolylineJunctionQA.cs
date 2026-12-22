@@ -50,7 +50,32 @@ internal static class ShortPolylineJunctionQA
             Check(trimmed.Count == 4, "交差点の外側に残る経由点が失われました。");
             checks += 4;
         }
-        return checks + CheckSpanMapping();
+        return checks + CheckSpanMapping() + CheckBlockCorner(manager, flags);
+    }
+
+    private static int CheckBlockCorner(PathManager manager, BindingFlags flags)
+    {
+        // 外部の共有ノードから街区内の角へ入る道と、そこから伸びる道を両方とも切り詰める。
+        const int node = 1001;
+        var roads = new[] {
+            new PathSummary { suburb_block_id = 12, path_id = node - 1, path_type = Constants.PATH_STREET, width = 6f,
+                start_node_id = 11, end_node_id = node, start_point = new() { 0, 0, 25 }, end_point = new() { 0, 0, 0 } },
+            new PathSummary { suburb_block_id = 12, path_id = node - 2, path_type = Constants.PATH_STREET, width = 6f,
+                start_node_id = node, end_node_id = node - 3, start_point = new() { 0, 0, 0 }, end_point = new() { 24, 0, 8 } },
+        };
+        typeof(PathManager).GetField("pathDataCache", flags).SetValue(manager, roads.ToDictionary(p => p.path_id));
+        var add = typeof(PathManager).GetMethod("AddPathToNodeIndex", flags);
+        var remove = typeof(PathManager).GetMethod("RemovePathFromNodeIndex", flags);
+        foreach (var path in roads) add.Invoke(manager, new object[] { path });
+        var connected = manager.GetPathsConnectedToNode(node);
+        Check(connected.Count == 2, "内部ノードの接続道路が揃っていません。");
+        var corner = IntersectionPolygonUtil.ComputeIntersectionPolygon(node, Vector2.zero, connected, new GeometryFactory());
+        Check(corner.Geometry.Area > 0 && roads.All(p => corner.Sections[p.path_id].Distance > 0),
+            "街区内の角で道路の端を切り詰めていません。");
+        foreach (var path in roads)
+            remove.Invoke(manager, new object[] { path.path_id, path.start_node_id, path.end_node_id });
+        Check(manager.GetPathsConnectedToNode(node).Count == 0, "削除した内部道路が接続索引に残っています。");
+        return 3;
     }
 
     private static int CheckSpanMapping()

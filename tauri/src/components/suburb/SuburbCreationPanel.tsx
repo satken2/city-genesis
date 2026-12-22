@@ -46,7 +46,7 @@ type SuburbPreview = {
   area_m2: number;
   road_width?: number;
   streets?: number[][][];
-  houses?: { polygon: number[][]; floors?: number }[];
+  houses?: { polygon: number[][]; variant: number; floors?: number }[];
   street_count: number;
   house_count: number;
   target_population: number;

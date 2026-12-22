@@ -146,22 +146,40 @@ public partial class RoadRenderer
                 AddStrip(offset - islandEdge, offset + islandEdge, RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE);
         }
 
-        void AddStrip(float left, float right, float height)
+        void AddStrip(float left, float right, float height) =>
+            AppendStrip(points, left, right, height - baseHeight, stripVertices, stripTriangles, stripNormals);
+    }
+
+    // 接続する折れ線では前の区間の終点を共有し、同じ位置に断面を重ねない。
+    internal static void AppendGroundLine(List<Vector3> line, Vector2 a, Vector2 b, float lift)
+    {
+        const float sampleStep = 5f;
+        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b) / sampleStep));
+        for (int i = line.Count == 0 ? 0 : 1; i <= steps; i++)
         {
-            var leftPoints = OffsetPolylineLateral(points, left);
-            var rightPoints = OffsetPolylineLateral(points, right);
-            int start = stripVertices.Count;
-            for (int i = 0; i < points.Count; i++)
-            {
-                stripVertices.Add(rightPoints[i] + Vector3.up * (height - baseHeight));
-                stripVertices.Add(leftPoints[i] + Vector3.up * (height - baseHeight));
-                stripNormals.Add(Vector3.up);
-                stripNormals.Add(Vector3.up);
-                if (i == points.Count - 1) continue;
-                int v = start + i * 2;
-                stripTriangles.Add(v); stripTriangles.Add(v + 1); stripTriangles.Add(v + 2);
-                stripTriangles.Add(v + 2); stripTriangles.Add(v + 1); stripTriangles.Add(v + 3);
-            }
+            Vector2 p = Vector2.Lerp(a, b, (float)i / steps);
+            var position = new Vector3(p.x, 0f, p.y);
+            position.y = Utils.GetPathSurfaceHeight(position) + lift;
+            line.Add(position);
+        }
+    }
+
+    internal static void AppendStrip(List<Vector3> points, float left, float right, float height,
+        List<Vector3> stripVertices, List<int> stripTriangles, List<Vector3> stripNormals = null)
+    {
+        var leftPoints = OffsetPolylineLateral(points, left);
+        var rightPoints = OffsetPolylineLateral(points, right);
+        int start = stripVertices.Count;
+        for (int i = 0; i < points.Count; i++)
+        {
+            stripVertices.Add(rightPoints[i] + Vector3.up * height);
+            stripVertices.Add(leftPoints[i] + Vector3.up * height);
+            stripNormals?.Add(Vector3.up);
+            stripNormals?.Add(Vector3.up);
+            if (i == points.Count - 1) continue;
+            int v = start + i * 2;
+            stripTriangles.Add(v); stripTriangles.Add(v + 1); stripTriangles.Add(v + 2);
+            stripTriangles.Add(v + 2); stripTriangles.Add(v + 1); stripTriangles.Add(v + 3);
         }
     }
 

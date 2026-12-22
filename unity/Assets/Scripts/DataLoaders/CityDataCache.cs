@@ -78,16 +78,7 @@ public sealed class CityDataCache : MonoBehaviour
     private const float SafeScore = .1f, WorstScore = .5f;   // Scores at which blight starts to show and is complete.
     /// <summary>Paths whose records were refreshed but whose travel times were not fetched yet. Kept across failed synchronizations.</summary>
     private readonly HashSet<int> motionPending = new();
-    // Frozen suburb block visuals fetched once per session (and refetched only when a new block appears).
-    private readonly Dictionary<int, SuburbVisualBlock> suburbVisualBlocks = new();
-    private readonly HashSet<int> unannexedSuburbParcelIds = new();
-    private readonly HashSet<int> suburbSyntheticBuildingIds = new();
-    private readonly HashSet<int> suburbSyntheticPathIds = new();
-    private readonly HashSet<int> suburbSyntheticNodeIds = new();
-    private bool suburbVisualsLoaded = false;
-
-    public IReadOnlyDictionary<int, SuburbVisualBlock> SuburbVisualBlocks => suburbVisualBlocks;
-    public bool IsSuburbParcelUnannexed(int parcelId) => unannexedSuburbParcelIds.Contains(parcelId);
+    internal IEnumerable<BuildingSummary> Buildings => buildings.Rows();
 
     private IpcClient boundIpc;
     /// <summary>epoch:prepare awaiting the reply. The UI starts the epoch on epoch:ready, so reply only once the cache matches the core.</summary>
@@ -176,9 +167,6 @@ public sealed class CityDataCache : MonoBehaviour
         networkPathIds.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
         parcelBlight.Clear(); streetBlight.Clear();
-        suburbVisualBlocks.Clear(); unannexedSuburbParcelIds.Clear();
-        suburbSyntheticBuildingIds.Clear(); suburbSyntheticPathIds.Clear(); suburbSyntheticNodeIds.Clear();
-        suburbVisualsLoaded = false;
         MotionActiveHours = 0;
         IsComplete = false;
         completedTicket = requestedTicket;
@@ -191,7 +179,13 @@ public sealed class CityDataCache : MonoBehaviour
     // ================================================================
 
     /// <summary>Buildings whose center lies in the rectangle (the core indexes buildings by center).</summary>
-    public List<BuildingSummary> BuildingsIn(Rect rect) => buildings.Query(rect);
+    public List<BuildingSummary> BuildingsIn(Rect rect)
+    {
+        // 管理用の親は編入操作に使う。建物の形状は区画ごとの住宅が持つ。
+        var result = buildings.Query(rect);
+        result.RemoveAll(b => b.variant == Constants.VARIANT_SUBURB_BLOCK);
+        return result;
+    }
     /// <summary>Paths whose bounds overlap the rectangle.</summary>
     public List<ConstructionPathSummary> PathsIn(Rect rect) => paths.Query(rect);
     public List<NodeData> NodesIn(Rect rect) => nodes.Query(rect);
@@ -213,7 +207,7 @@ public sealed class CityDataCache : MonoBehaviour
     {
         var result = new List<PropObstacleItem>();
         foreach (ParcelSummary parcel in parcels.Query(area))
-            if (!forGrass || !KeepsGroundGrass(parcel)) AddDeveloped(result, parcel);
+            if (forGrass ? !KeepsGroundGrass(parcel) : parcel.parcel_id > 0) AddDeveloped(result, parcel);
         foreach (ConstructionPathSummary path in paths.Query(area)) AddDeveloped(result, path, forGrass);
         foreach (var (item, bounds) in water)
             if (SpatialTable<PropObstacleItem>.Overlaps(bounds, area)) result.Add(item);
@@ -242,14 +236,15 @@ public sealed class CityDataCache : MonoBehaviour
     public List<PropObstacleItem> DevelopedObstacles()
     {
         var result = new List<PropObstacleItem>();
-        foreach (ParcelSummary parcel in parcels.Rows()) AddDeveloped(result, parcel);
+        foreach (ParcelSummary parcel in parcels.Rows())
+            if (parcel.parcel_id > 0) AddDeveloped(result, parcel);
         foreach (ConstructionPathSummary path in paths.Rows()) AddDeveloped(result, path);
         return result;
     }
 
     private void AddDeveloped(List<PropObstacleItem> result, ParcelSummary parcel)
     {
-        if (unannexedSuburbParcelIds.Contains(parcel.parcel_id)) return;
+        if (TryGetBuilding(parcel.usage_id, out var owner) && owner.variant == Constants.VARIANT_SUBURB_BLOCK) return;
         // 暫定利用区画は建物が建つまでの空き地のあいだ未開発として扱い、森を残す。
         if (parcel.parcel_type == Constants.PARCEL_TEMPORARY && parcel.usage_id == Constants.VALUE_NONE) return;
         if (!parcelObstacles.TryGetValue(parcel.parcel_id, out PropObstacleItem item))
@@ -260,7 +255,6 @@ public sealed class CityDataCache : MonoBehaviour
     private void AddDeveloped(List<PropObstacleItem> result, ConstructionPathSummary path, bool forGrass = false)
     {
         if (path.is_underground != 0 || path.path_type == Constants.PATH_TRANSPORT) return;
-        if (path.path_id < 0 && path.status != Constants.STATUS_ACTIVE) return;
         if (forGrass && path.path_type == Constants.PATH_RUNWAY && path.status != Constants.STATUS_CONSTRUCTING)
         {
             // ターミナルの増減でも接続路が変わる。都市の写しが同じ間は全ての草の小区画で輪郭を共有する。
@@ -439,7 +433,7 @@ public sealed class CityDataCache : MonoBehaviour
     public IEnumerator EnsureNodes(List<int> nodeIds, Func<bool> isCanceled)
     {
         if (IsComplete) yield break;
-        var missing = nodeIds.FindAll(id => !nodes.TryGet(id, out _));
+        var missing = nodeIds.FindAll(id => id > 0 && !nodes.TryGet(id, out _));
         int expected = generation;
         for (int i = 0; i < missing.Count; i += 100)
         {
@@ -502,7 +496,6 @@ public sealed class CityDataCache : MonoBehaviour
             if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, canceled, v => ok = v);
             if (ok) yield return SyncSafety(canceled);
             if (ok) yield return SyncNodes(canceled, v => ok = v);
-            if (ok) yield return SyncSuburbVisuals(canceled, v => ok = v);
             if (ok) yield return SyncProps(canceled, v => ok = v);
             if (ok) yield return SyncMotion(canceled, v => ok = v);
             if (canceled()) yield break;
@@ -559,7 +552,7 @@ public sealed class CityDataCache : MonoBehaviour
         }
         foreach (int id in table.Ids())
         {
-            if (id < 0 || listed.Contains(id)) continue;
+            if (listed.Contains(id)) continue;
             table.Remove(id);
             refreshed?.Add(id);
         }
@@ -638,167 +631,6 @@ public sealed class CityDataCache : MonoBehaviour
         foreach (var n in response.nodes) nodes.Put(n);
         Revision++;
         onDone(true);
-    }
-
-    private IEnumerator SyncSuburbVisuals(Func<bool> canceled, Action<bool> onDone)
-    {
-        bool needFetch = !suburbVisualsLoaded;
-        if (!needFetch)
-        {
-            int liveBlockCount = 0;
-            foreach (BuildingSummary b in buildings.Rows())
-            {
-                if (b.agent_id > 0 && b.variant == Constants.VARIANT_SUBURB_BLOCK)
-                {
-                    liveBlockCount++;
-                    if (!suburbVisualBlocks.ContainsKey(b.agent_id))
-                    {
-                        needFetch = true;
-                        break;
-                    }
-                }
-            }
-            if (!needFetch && liveBlockCount != suburbVisualBlocks.Count)
-            {
-                needFetch = true;
-            }
-        }
-
-        if (needFetch)
-        {
-            SuburbVisualsResponse response = null;
-            yield return ApiClient.GetBulk<SuburbVisualsResponse>("/suburb-visuals", r => response = r, timeoutSeconds: 60, isCanceled: canceled);
-            if (canceled()) { onDone(false); yield break; }
-            suburbVisualBlocks.Clear();
-            if (response?.blocks != null)
-            {
-                foreach (var block in response.blocks)
-                {
-                    if (block != null && block.block_agent_id > 0)
-                        suburbVisualBlocks[block.block_agent_id] = block;
-                }
-            }
-            suburbVisualsLoaded = true;
-        }
-
-        ApplySuburbVisuals();
-        onDone(true);
-    }
-
-    /// <summary>
-    /// Materializes frozen suburb houses, streets, and internal nodes into the spatial tables
-    /// using each parent block's live status (STATUS_ACTIVE when annexed, STATUS_SCHEDULED_CONSTRUCTION
-    /// when un-annexed) and updates unannexedSuburbParcelIds for forest obstacle synchronization.
-    /// </summary>
-    private void ApplySuburbVisuals()
-    {
-        foreach (int id in suburbSyntheticBuildingIds) buildings.Remove(id);
-        foreach (int id in suburbSyntheticPathIds) paths.Remove(id);
-        foreach (int id in suburbSyntheticNodeIds) nodes.Remove(id);
-        suburbSyntheticBuildingIds.Clear();
-        suburbSyntheticPathIds.Clear();
-        suburbSyntheticNodeIds.Clear();
-        unannexedSuburbParcelIds.Clear();
-
-        foreach (var block in suburbVisualBlocks.Values)
-        {
-            bool isAnnexed = block.is_annexed;
-            int parcelId = block.parcel_id;
-            if (buildings.TryGet(block.block_agent_id, out BuildingSummary liveParent) && liveParent != null)
-            {
-                isAnnexed = liveParent.status == Constants.STATUS_ACTIVE;
-                if (liveParent.parcel_id > 0) parcelId = liveParent.parcel_id;
-            }
-
-            if (!isAnnexed && parcelId > 0)
-            {
-                unannexedSuburbParcelIds.Add(parcelId);
-                parcelObstacles.Remove(parcelId);
-            }
-
-            int synthStatus = isAnnexed ? Constants.STATUS_ACTIVE : Constants.STATUS_SCHEDULED_CONSTRUCTION;
-            int synthVersion = isAnnexed ? 2 : 1;
-
-            if (block.nodes != null)
-            {
-                foreach (var n in block.nodes)
-                {
-                    if (n == null || n.node_id >= 0 || n.position == null) continue;
-                    nodes.Put(new NodeData
-                    {
-                        node_id = n.node_id,
-                        position = n.position,
-                        type = Constants.NODE_ROAD,
-                    });
-                    suburbSyntheticNodeIds.Add(n.node_id);
-                }
-            }
-
-            if (block.streets != null)
-            {
-                foreach (var s in block.streets)
-                {
-                    if (s == null || s.path_id >= 0) continue;
-                    float width = MasterDataStore.Instance?.GetPathMaster(s.path_variant)?.width ?? 6f;
-                    var pathSummary = new ConstructionPathSummary
-                    {
-                        path_id = s.path_id,
-                        name = "",
-                        version = synthVersion,
-                        path_type = s.path_type,
-                        path_variant = s.path_variant,
-                        status = synthStatus,
-                        curved = s.curved,
-                        travel_direction = s.travel_direction,
-                        start_node_id = s.start_node_id,
-                        end_node_id = s.end_node_id,
-                        start_point = s.start_point,
-                        end_point = s.end_point,
-                        start_control = s.start_control,
-                        end_control = s.end_control,
-                        waypoints = s.waypoints,
-                        width = width,
-                        durability = 1f,
-                        is_underground = 0,
-                        follow_terrain = 1,
-                    };
-                    paths.Put(pathSummary);
-                    suburbSyntheticPathIds.Add(s.path_id);
-                }
-            }
-
-            if (block.houses != null)
-            {
-                foreach (var h in block.houses)
-                {
-                    if (h == null || h.agent_id >= 0) continue;
-                    var buildingSummary = new BuildingSummary
-                    {
-                        agent_id = h.agent_id,
-                        name = "",
-                        version = synthVersion,
-                        type = Constants.TYPE_BUILDING,
-                        variant = h.variant,
-                        status = synthStatus,
-                        floors = h.floors,
-                        parcel_id = parcelId,
-                        center_point = h.center_point,
-                        polygon = h.polygon,
-                        visual_variant = h.visual_variant,
-                        visual_variant2 = h.visual_variant2,
-                        visual_variant3 = h.visual_variant3,
-                        color1 = string.IsNullOrEmpty(h.color1) ? null : h.color1,
-                        color2 = string.IsNullOrEmpty(h.color2) ? null : h.color2,
-                        has_power = isAnnexed,
-                        durability = 1f,
-                    };
-                    buildings.Put(buildingSummary);
-                    suburbSyntheticBuildingIds.Add(h.agent_id);
-                }
-            }
-        }
-
-        Revision++;
     }
 
     private IEnumerator SyncProps(Func<bool> canceled, Action<bool> onDone)
