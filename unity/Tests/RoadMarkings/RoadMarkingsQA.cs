@@ -308,7 +308,7 @@ public static class RoadMarkingsQA
         Require(edge.Length > 0 && edge.All(p => p.y < 0 && Mathf.Abs(p.x) > 3), $"Shoulder buried outside pavement ({edge.Length}, {mesh.bounds})");
         Require(vertices.Where((v,i)=>uv[i].z > .99f).All(p=>Mathf.Abs(p.y-.03f)<.003f), "Top stays at 3cm");
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
-        ground.transform.localScale = Vector3.one * 6;
+        ground.transform.localScale = Vector3.one * 12;
         var grass = new Color(.31f,.42f,.16f);
         var mat = new Material(Shader.Find("Custom/PathTriplanarLit"));
         mat.SetTexture("_BaseMap",Resources.Load<Texture2D>("Textures/site-grass-albedo"));
@@ -365,6 +365,7 @@ public static class RoadMarkingsQA
         Require(!dry.SequenceEqual(rain), "センターラインのない道路も濡れる");
         road.SetActive(false);
         CheckRain(masters, models, generator, setback, path, points);
+        CheckEndsAndWear(masters, models, generator, setback, path, points);
         camera.transform.rotation = Quaternion.Euler(90,0,0);
         ground.SetActive(false);
         report.Add($"PASS: 3cm exposure, grounded verges, wheel tracks {track:F1} vs {gap:F1}");
@@ -412,6 +413,154 @@ public static class RoadMarkingsQA
         }
         camera.orthographic = true;
         report.Add("PASS: 雨で未舗装路と細街路が濡れ、多車線道路と2車線の高速道路は変化しない");
+    }
+
+    static void CheckEndsAndWear(IDictionary masters, IDictionary models, object generator, object setback, object path, List<Vector3> points)
+    {
+        void Set(object target, string key, object value) => target.GetType().GetField(key).SetValue(target, value);
+        int active = (int)Type("Constants").GetField("STATUS_ACTIVE").GetValue(null);
+        Set(path,"status",active); Set(path,"start_node_id",85); Set(path,"end_node_id",86);
+        var paths = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(path.GetType()));
+        paths.Add(path);
+        var provider = Type("RoadMarkingRules").GetField("ConnectedPaths");
+        var node = Expression.Parameter(typeof(int));
+        provider.SetValue(null,Expression.Lambda(provider.FieldType,Expression.Constant(paths,paths.GetType()),node).Compile());
+        Set(masters[221],"sidewalk_width",2f);
+        models.Add("Models/Paths/p221/sidewalk",models["Models/Paths/p101/sidewalk"]);
+        models["Models/Paths/p100/body"] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Paths/p2/body.fbx");
+        models["Models/Paths/p221/body_elevated"] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Paths/p221/body_elevated.fbx");
+        Set(masters[241],"sidewalk_width",3f);
+        Set(masters[241],"center_width",2f);
+        foreach (string part in new[]{"body","sidewalk","center","center_start","center_end"})
+            models["Models/Paths/p241/"+part] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Paths/p241/"+part+".fbx");
+        var cache = new GameObject("WearCache").AddComponent(Type("CityDataCache"));
+        cache.SendMessage("Awake");
+        var recordType = Type("ConstructionPathSummary");
+        object Record()
+        {
+            var record = Activator.CreateInstance(recordType);
+            foreach (var field in path.GetType().GetFields(BindingFlags.Public|BindingFlags.Instance))
+                field.SetValue(record,field.GetValue(path));
+            return record;
+        }
+        GameObject Draw(int variant, out Mesh collider)
+        {
+            Set(path,"path_id",variant); Set(path,"path_variant",variant);
+            Set(path,"path_type",variant == 100 ? 2 : 1); Set(path,"durability",1f);
+            Set(path,"width",masters[variant].GetType().GetField("width").GetValue(masters[variant]));
+            cache.GetType().GetMethod("Register",new[]{recordType}).Invoke(cache,new[]{Record()});
+            var result = Method(generator,"Generate",path,points,setback,setback);
+            collider = (Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
+            Call("RoadCondition","Upload");
+            return (GameObject)result.GetType().GetProperty("GeneratedObject").GetValue(result);
+        }
+        Color32[] Wear(int percent, string image)
+        {
+            Set(path,"durability",percent * .01f);
+            Method(cache,"ReplacePath",Record()); Call("RoadCondition","Upload");
+            return Capture(image+".png");
+        }
+        var street = Draw(221, out var original);
+        camera.transform.position = new Vector3(6,11,11); camera.transform.LookAt(new Vector3(0,0,21));
+        camera.orthographicSize = 7.5f;
+        Capture("end-walk.png");
+        var wraps = street.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.StartsWith("sidewalk_")).ToList();
+        Require(wraps.Count==2 && wraps.All(f=>f.sharedMesh.vertices.All(v=>Mathf.Abs(v.x)<=6.001f && Mathf.Abs(v.z)<=25.001f)), "両端に歩道が収まる");
+        camera.transform.position = new Vector3(2,10,-6); camera.transform.LookAt(Vector3.zero);
+        camera.orthographicSize = 5.6f;
+        var fresh = Wear(100,"wear-100");
+        var light = Wear(70,"wear-70");
+        var heavy = Wear(30,"wear-30");
+        var lost = Wear(0,"wear-0");
+        Shader.SetGlobalFloat("_RoadRain",1);
+        Wear(30,"wear-rain");
+        Shader.SetGlobalFloat("_RoadRain",0);
+        var repaired = Wear(100,"wear-repaired");
+        int Changed(Color32[] a, Color32[] b) => a.Where((p,i)=>Math.Abs(p.r-b[i].r) > 10).Count();
+        int Dirt(Color32[] image) => image.Count(p=>p.r>p.b+16);
+        int Paint(Color32[] image) => image.Count(p=>p.g>175 && p.b>160);
+        report.Add($"露出した路盤 70/30/0% = {Dirt(light)}/{Dirt(heavy)}/{Dirt(lost)}px、白線 100/70/30/0% = {Paint(fresh)}/{Paint(light)}/{Paint(heavy)}/{Paint(lost)}px、修繕後の差分 {Changed(fresh,repaired)}px");
+        Require(Dirt(light)<Dirt(heavy) && Dirt(heavy)<Dirt(lost) && Paint(fresh)>Paint(light) && Paint(light)>Paint(heavy), "舗装の剥離と白線のかすれが進む");
+        street.SetActive(false);
+        foreach (int variant in new[] { 212,201,241,100 })
+        {
+            var road = Draw(variant, out _);
+            camera.transform.position = variant == 241 ? new Vector3(9,22,0) : new Vector3(4,10,13);
+            camera.transform.LookAt(new Vector3(0,0,variant == 241 ? 18 : 22));
+            camera.orthographicSize = variant == 241 ? 15 : variant == 201 ? 4 : 6;
+            // エディターが初回描画時にコンパイルする材質も比較の前に用意する。
+            camera.Render();
+            var first = Capture($"end-{variant}.png");
+            var last = Wear(0,$"end-{variant}-worn");
+            Require(Changed(first,last)>1000, $"耐久度が描画に反映される {variant}");
+            if (variant == 241 || variant == 100)
+                Require(road.GetComponentsInChildren<Renderer>().Count(r=>r.name=="RoadEndBarrier")==2, "両端の柵");
+            if (variant == 241)
+                Require(road.GetComponentsInChildren<Renderer>().Where(r=>r.name.Contains("/center")).All(r=>r.bounds.min.z>-22 && r.bounds.max.z<22),"分離帯の先に余白がある");
+            road.SetActive(false);
+        }
+        var other = Activator.CreateInstance(path.GetType());
+        Set(other,"path_id",999); Set(other,"path_type",1); Set(other,"status",active);
+        paths.Add(other);
+        var connected = Draw(221, out var joined);
+        Require(original.vertices.SequenceEqual(joined.vertices) && original.triangles.SequenceEqual(joined.triangles), "終端の有無でコライダーが変わらない");
+        Require(street.transform.Find("sidewalk_1") != null && connected.transform.Find("sidewalk_1") == null, "接続すると歩道の折り返しが消える");
+        connected.SetActive(false);
+        var through = Draw(241,out _);
+        Require(through.transform.Find("RoadEndBarrier")==null,"接続すると柵が消える");
+        through.SetActive(false);
+        paths.Remove(other);
+        Set(path, "end_point",new List<object>{0f,0f,55f});
+        var split = Draw(221,out _);
+        Require(split.transform.Find("sidewalk_0")!=null && split.transform.Find("sidewalk_1")==null,"分割区間の切り口には歩道を回さない");
+        split.SetActive(false);
+        Set(path,"end_point",new List<object>{0f,0f,3f});
+        Set(path,"start_point",new List<object>{0f,0f,-3f});
+        points = new List<Vector3>{new(0,-.07f,-3), new(0,.23f,0), new(0,.53f,3)};
+        var shortRoad = Draw(221,out _);
+        var ends = shortRoad.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.StartsWith("sidewalk_")).ToArray();
+        var walkSource = ((GameObject)models["Models/Paths/p221/sidewalk"]).GetComponent<MeshFilter>().sharedMesh;
+        var profile = walkSource.vertices.Select(v=>v.y).Distinct().ToArray();
+        foreach (var end in ends)
+        {
+            var vertices = end.sharedMesh.vertices;
+            Require(vertices.All(v=>Mathf.Abs(v.x)<=6.001f && Mathf.Abs(v.z)<=3.001f && Mathf.Abs(v.z)>.59f),
+                $"短い坂道で歩道が道路の範囲に収まる {end.sharedMesh.bounds}");
+            var error = vertices.Max(v=>profile.Min(y=>Mathf.Abs(v.y-(.1f*v.z+.33f+y))));
+            Require(error<.002f,$"坂道でもモデルの断面を保つ 誤差{error:F4}m");
+        }
+        Require(ends.Length==2,"短い坂道でも両端が閉じる");
+        shortRoad.SetActive(false);
+        points = new List<Vector3>{new(0,0,-25),new(0,0,0),new(0,0,25)};
+        var store = Property("MasterDataStore","Instance");
+        var initialized = store.GetType().GetField("backendInitialized",BindingFlags.NonPublic|BindingFlags.Instance);
+        initialized.SetValue(store,true);
+        Set(masters[221],"height",5f);
+        Set(path,"follow_terrain",0);
+        foreach (float height in new[]{7f,-7f})
+        {
+            Set(path,"start_point",new List<object>{0f,height,-25f});
+            Set(path,"end_point",new List<object>{0f,height,25f});
+            points = points.Select(p=>new Vector3(p.x,height,p.z)).ToList();
+            var grade = Draw(221,out _);
+            var barriers = grade.GetComponentsInChildren<Renderer>().Where(r=>r.name=="RoadEndBarrier").ToArray();
+            Require(barriers.Length==2 && barriers.All(r=>height>0 ? r.bounds.size.y<1.5f : r.bounds.size.y>=5f),"高架の防護壁とトンネルの閉塞壁");
+            if (height>0)
+            {
+                camera.transform.position = new Vector3(6,17,10);
+                camera.transform.LookAt(new Vector3(0,height,21)); camera.orthographicSize=7.5f;
+                camera.Render();
+                var deck = Capture("end-deck.png");
+                Require(Changed(deck,Wear(30,"end-deck-worn"))>1000,"高架上の舗装も劣化する");
+            }
+            grade.SetActive(false);
+        }
+        initialized.SetValue(store,false);
+        UnityEngine.Object.DestroyImmediate(cache.gameObject);
+        provider.SetValue(null,null);
+        Call("RoadCondition","Clear");
+        Require(Changed(fresh,light)>1000 && Changed(light,heavy)>10000 && Changed(heavy,lost)>10000 && fresh.SequenceEqual(repaired),"傷みの進行と修繕");
+        report.Add("PASS: 耐久度と修繕、道路終端の接続とコライダー");
     }
 
     static void CheckJunction()
@@ -537,6 +686,8 @@ public static class RoadMarkingsQA
         Require(prefab.GetComponent<Renderer>().sharedMaterial.name=="PATH_CONCRETE","Real street FBX has concrete as its first material");
         var path=Activator.CreateInstance(Type("GeneratedModels.PathSummary"));
         foreach(var field in new[]{("path_id",900),("path_variant",231),("path_type",1),("start_node_id",901),("end_node_id",902)}) path.GetType().GetField(field.Item1).SetValue(path,field.Item2);
+        path.GetType().GetField("status").SetValue(path,(int)Type("Constants").GetField("STATUS_ACTIVE").GetValue(null));
+        path.GetType().GetField("durability").SetValue(path,1f);
         path.GetType().GetField("width").SetValue(path,item.GetType().GetField("width").GetValue(item)); // Like the core, a path takes its variant's width when created.
         path.GetType().GetField("start_point").SetValue(path,new List<object>{0f,0f,0f});
         path.GetType().GetField("end_point").SetValue(path,new List<object>{0f,20f,400f});
@@ -560,6 +711,13 @@ public static class RoadMarkingsQA
         Require(Math.Abs(Range(normal).y-Range(second).x)<.01f,"Fixed LOD boundary has continuous dash distance");
         var segments=(IList)lod.GetType().GetField("segments",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(lod);
         var far=(GameObject)lod.GetType().GetMethod("BuildFar",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(lod,new[]{segments[0]});
+        var slots = new List<Vector3>();
+        foreach(var part in new[]{close,normal,second,far})
+        {
+            part.GetComponent<MeshFilter>().sharedMesh.GetUVs(5,slots);
+            Require(slots.Count>0 && slots.All(v=>v.x==(int)Call("RoadCondition","Slot",path)),"全LODで耐久度の参照先が一致する");
+        }
+        Call("RoadCondition","Upload");
         Require(far.GetComponent(Type("RoadMarkingSurface"))==null,"Far segment omits markings");
         Material FarMaterial(Component part)
         {
@@ -588,9 +746,14 @@ public static class RoadMarkingsQA
         camera.transform.position=new Vector3(0,90,50);camera.transform.rotation=Quaternion.Euler(90,0,0);camera.orthographicSize=60;
         Capture("four-lane-far-asphalt.png");
         var dirt = (GameObject)Call("PathFarModel","Create",new GameObject("Dirt"),"DirtFar",201,0,3f,
-            new List<Vector3>{new(25,0,0),new(25,0,100)}, null);
+            new List<Vector3>{new(25,0,0),new(25,0,100)}, null, 0);
         camera.transform.position = new Vector3(0,650,50);
         var dry = Capture("far-dry.png");
+        path.GetType().GetField("durability").SetValue(path,0f);
+        Call("RoadCondition","Refresh",path); Call("RoadCondition","Upload");
+        var farWorn = Capture("far-worn.png");
+        Require(farWorn.Where((p,i)=>Math.Abs(p.r-dry[i].r)>10).Count()>5000,"遠景の道路も耐久度で変化する");
+        Call("RoadCondition","Clear");
         Shader.SetGlobalFloat("_CitySnowCover", .25f);
         var light = Capture("far-light-snow.png");
         Shader.SetGlobalFloat("_CitySnowCover", 1);

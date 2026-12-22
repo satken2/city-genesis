@@ -1282,6 +1282,11 @@ public class RoadPath : IPathMeshGenerator
         }
         RoadEndJoin startJoin = ResolveEndJoin(pathData, true, startApproach, controlPoints);
         RoadEndJoin endJoin = ResolveEndJoin(pathData, false, endApproach, controlPoints);
+        RoadEnd End(bool start) => RoadEnd.Create(container, spline, pathData, start, grounded,
+            width, sidewalkWidth, lanes, centerWidth, access);
+        var startEnd = startApproach ? End(true) : default;
+        var finishEnd = endApproach ? End(false) : default;
+        markingContext?.SetEnds(startEnd, finishEnd);
 
         // Variants providing body_elevated (unified streets) switch deck/median/parapet rendering by above-terrain intervals,
         // matching TrackPath: ground and underground sections use standard body without parapets, elevated sections use bridge parts.
@@ -1309,6 +1314,10 @@ public class RoadPath : IPathMeshGenerator
             float length = spline.CalculateLength();
             GetSidewalkClipRange(length, startSidewalkSetback.LeftOutwardSetback, endSidewalkSetback.RightOutwardSetback, out double lf, out double lt);
             GetSidewalkClipRange(length, startSidewalkSetback.RightOutwardSetback, endSidewalkSetback.LeftOutwardSetback, out double rf, out double rt);
+            lf = Math.Max(lf, startEnd.WalkTrim);
+            rf = Math.Max(rf, startEnd.WalkTrim);
+            lt = Math.Min(lt, 1 - finishEnd.WalkTrim);
+            rt = Math.Min(rt, 1 - finishEnd.WalkTrim);
             leftWalk = access.Remaining(-1, lf, lt);
             rightWalk = access.Remaining(1, rf, rt);
         }
@@ -1410,10 +1419,12 @@ public class RoadPath : IPathMeshGenerator
                 && PathDrawContext.ResolvePrefab($"{variantBase}/center_end", $"{typeBase}/center_end", out _) != null;
             // Ends continuing directly to main lines keep medians continuous too.
             bool roundStart = rounded && !startJoin.Continuous, roundEnd = rounded && !endJoin.Continuous;
-            double from = roundStart ? ClampSplinePercent(spline.Travel(0, centerWidth * .5f, Spline.Direction.Forward)) : 0;
-            double to = roundEnd ? ClampSplinePercent(spline.Travel(1, centerWidth * .5f, Spline.Direction.Backward)) : 1;
+            double first = startEnd.Exists ? ClampSplinePercent(spline.Travel(0, startEnd.MedianInset, Spline.Direction.Forward)) : 0;
+            double last = finishEnd.Exists ? ClampSplinePercent(spline.Travel(1, finishEnd.MedianInset, Spline.Direction.Backward)) : 1;
+            double from = roundStart ? ClampSplinePercent(spline.Travel(first, centerWidth * .5f, Spline.Direction.Forward)) : first;
+            double to = roundEnd ? ClampSplinePercent(spline.Travel(last, centerWidth * .5f, Spline.Direction.Backward)) : last;
             // Avoid overlapping semicircles on short cuts; leave passage clear. Create no new ends at LOD boundaries.
-            bool fits = !rounded || length > centerWidth + .1f;
+            bool fits = !rounded || length - startEnd.MedianInset - finishEnd.MedianInset > centerWidth + .1f;
             bool hasElevatedCenter = hasElevatedBody && ModelManager.Instance != null
                 && ModelManager.Instance.GetModel($"{variantBase}/center_elevated", true) != null;
             GameObject centerObj = null;
@@ -1423,26 +1434,28 @@ public class RoadPath : IPathMeshGenerator
                 {
                     foreach (var range in groundRanges)
                     {
-                        bool capStart = roundStart && range.From <= 1e-6;
-                        bool capEnd = roundEnd && range.To >= 1.0 - 1e-6;
-                        double segFrom = capStart ? from : range.From;
-                        double segTo = capEnd ? to : range.To;
+                        bool capStart = roundStart && range.From <= first + 1e-6 && range.To >= from;
+                        bool capEnd = roundEnd && range.To >= last - 1e-6 && range.From <= to;
+                        double segFrom = Math.Max(range.From, capStart ? from : first);
+                        double segTo = Math.Min(range.To, capEnd ? to : last);
                         if (segTo > segFrom + 1e-6)
                         {
                             GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/center", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: segFrom, clipTo: segTo);
                             if (centerObj == null) centerObj = part;
                         }
-                        if (capStart && PathDrawContext.IntersectDetailRange(0, from, out _, out _))
+                        if (capStart && PathDrawContext.IntersectDetailRange(first, from, out _, out _))
                             CreateSplineMesh(container, spline, $"{variantBase}/center_start", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                                fallbackPrefabName: $"{typeBase}/center_start", clipFrom: 0, clipTo: from, maxTileLength: 0, singleSpan: true);
-                        if (capEnd && PathDrawContext.IntersectDetailRange(to, 1, out _, out _))
+                                fallbackPrefabName: $"{typeBase}/center_start", clipFrom: first, clipTo: from, maxTileLength: 0, singleSpan: true);
+                        if (capEnd && PathDrawContext.IntersectDetailRange(to, last, out _, out _))
                             CreateSplineMesh(container, spline, $"{variantBase}/center_end", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                                fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: 1, maxTileLength: 0, singleSpan: true);
+                                fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: last, maxTileLength: 0, singleSpan: true);
                     }
                 }
                 foreach (var range in elevatedRanges)
                 {
-                    GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/center_elevated", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: range.From, clipTo: range.To);
+                    double a = Math.Max(first, range.From), b = Math.Min(last, range.To);
+                    if (b <= a + 1e-6) continue;
+                    GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/center_elevated", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: a, clipTo: b);
                     if (centerObj == null) centerObj = part;
                 }
             }
@@ -1451,13 +1464,12 @@ public class RoadPath : IPathMeshGenerator
                 centerObj = fits ? CreateSplineMesh(container, spline, $"{variantBase}/center", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/center", clipFrom: from, clipTo: to) : null;
                 if (rounded && fits)
                 {
-                    // End parts stretch as single pieces over [0, from]/[to, 1]; author rounded sides toward −Z for center_start, +Z for center_end.
-                    if (roundStart && PathDrawContext.IntersectDetailRange(0, from, out _, out _))
+                    if (roundStart && PathDrawContext.IntersectDetailRange(first, from, out _, out _))
                         CreateSplineMesh(container, spline, $"{variantBase}/center_start", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                        fallbackPrefabName: $"{typeBase}/center_start", clipFrom: 0, clipTo: from, maxTileLength: 0, singleSpan: true);
-                    if (roundEnd && PathDrawContext.IntersectDetailRange(to, 1, out _, out _))
+                        fallbackPrefabName: $"{typeBase}/center_start", clipFrom: first, clipTo: from, maxTileLength: 0, singleSpan: true);
+                    if (roundEnd && PathDrawContext.IntersectDetailRange(to, last, out _, out _))
                         CreateSplineMesh(container, spline, $"{variantBase}/center_end", centerWidth, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                        fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: 1, maxTileLength: 0, singleSpan: true);
+                        fallbackPrefabName: $"{typeBase}/center_end", clipFrom: to, clipTo: last, maxTileLength: 0, singleSpan: true);
                 }
             }
             if (centerObj == null && hasLine)
@@ -1530,10 +1542,17 @@ public class RoadPath : IPathMeshGenerator
         PathTunnelParts.GenerateCeiling(container, spline, pathData, width * .5f, width * .5f, tunnels);
 
         // Joined sections form one surface; keep roadside equipment out of it.
-        RoadEquipmentGenerator.Generate(container, spline, pathData, width, sidewalkWidth, treeSpacing,
-            pathData.path_variant == 303
-                ? segmentPlatformZones ?? LrtPlatformParts.ZoneRanges(lrtPlatforms, LrtRoadParts.PlatformRampLength(303), LrtRoadParts.PLATFORM_EQUIPMENT_ZONE_MARGIN)
-                : corridor != null ? SplineDistances(corridor.GetMergedPercentRanges(null), spline.CalculateLength()) : null, access);
+        var clear = pathData.path_variant == 303
+            ? segmentPlatformZones ?? LrtPlatformParts.ZoneRanges(lrtPlatforms, LrtRoadParts.PlatformRampLength(303), LrtRoadParts.PLATFORM_EQUIPMENT_ZONE_MARGIN)
+            : corridor != null ? SplineDistances(corridor.GetMergedPercentRanges(null), spline.CalculateLength()) : null;
+        if (centerWidth > 0 && (startEnd.Exists || finishEnd.Exists))
+        {
+            float length = spline.CalculateLength();
+            clear ??= new List<Vector2>();
+            if (startEnd.Exists) clear.Add(new Vector2(0, startEnd.MedianInset + centerWidth * .5f + 1));
+            if (finishEnd.Exists) clear.Add(new Vector2(length - finishEnd.MedianInset - centerWidth * .5f - 1, length));
+        }
+        RoadEquipmentGenerator.Generate(container, spline, pathData, width, sidewalkWidth, treeSpacing, clear, access);
         SuspensionBridgeGenerator.GenerateTruss(container, spline, pathData, width);
 
         // Posts.
@@ -1875,6 +1894,7 @@ public class RoadPath : IPathMeshGenerator
                         cornerObj.transform.position = wpPos;
                         MeshFilter mf = cornerObj.AddComponent<MeshFilter>();
                         mf.mesh = cornerResult.Mesh;
+                        RoadCondition.Stamp(cornerResult.Mesh, RoadCondition.Slot(pathData));
                         cornerObj.AddComponent<IntersectionMeshOwner>().OwnedMesh = cornerResult.Mesh;
                         MeshRenderer mr = cornerObj.AddComponent<MeshRenderer>();
                         if (cornerResult.Material != null) mr.material = cornerResult.Material;
@@ -2084,7 +2104,7 @@ public class RoadPath : IPathMeshGenerator
                 ?? ModelManager.Instance.GetModel($"Models/Paths/p{connector.EndFallbackType}/{part}") : prefab;
         Mesh endSource = endPrefab != null ? endPrefab.GetComponent<MeshFilter>()?.sharedMesh : null;
         float endHeight = endSource != null ? endSource.bounds.size.y : bounds.size.y;
-        int tiles = Mathf.Max(1, Mathf.CeilToInt(length / 0.5f));
+        int tiles = connector.CrossSections != null ? connector.Points.Count - 1 : Mathf.Max(1, Mathf.CeilToInt(length / 0.5f));
         if (!ConnectorSourceCache.TryGetValue(source, out var sourceArrays))
         {
             var sourceVerts = source.vertices;
@@ -2113,12 +2133,21 @@ public class RoadPath : IPathMeshGenerator
             int offset = vertices.Count;
             foreach (var vertex in original)
             {
-                float t = (tile + (vertex.z - bounds.min.z) / bounds.size.z) / tiles;
+                float along = (vertex.z - bounds.min.z) / bounds.size.z;
+                float across = (vertex.x - bounds.center.x) / bounds.size.x;
+                if (connector.CrossSections != null)
+                {
+                    Vector3 mid = Vector3.Lerp(connector.Points[tile], connector.Points[tile + 1], along);
+                    Vector3 span = Vector3.Lerp(connector.CrossSections[tile], connector.CrossSections[tile + 1], along);
+                    vertices.Add(mid + span * across + Vector3.up * vertex.y);
+                    continue;
+                }
+                float t = (tile + along) / tiles;
                 EvaluateConnector(connector, arcLengths, t, out Vector3 position, out Vector2 forward, out float width);
                 Vector3 right = new Vector3(forward.y, 0f, -forward.x);
                 // Apply only width in X. Do not deform height through SplinePoint.size.
                 float heightScale = bounds.size.y > 1e-5f ? Mathf.Lerp(bounds.size.y, endHeight, t*t*(3f-2f*t)) / bounds.size.y : 1f;
-                vertices.Add(position + right * ((vertex.x - bounds.center.x) * width / bounds.size.x) + Vector3.Slerp(connector.StartNormal, connector.EndNormal, t*t*(3f-2f*t)).normalized * (vertex.y * heightScale));
+                vertices.Add(position + right * (across * width) + Vector3.Slerp(connector.StartNormal, connector.EndNormal, t*t*(3f-2f*t)).normalized * (vertex.y * heightScale));
             }
             for (int v = 0; v < original.Length; v++) uv.Add(v < originalUv.Length ? originalUv[v] : Vector2.zero);
             for (int sub = 0; sub < indices.Length; sub++)

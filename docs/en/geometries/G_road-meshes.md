@@ -27,6 +27,14 @@ For asphalt roads that follow the terrain, the core grades the roadbed 17 cm bel
 
 Asphalt grain and color variations use world coordinates so the pattern continues across intersections. In each lane, the shader follows the spline to draw slightly darker, smoother strips where a car's left and right tires would run. This wear pattern comes from the lane layout. It leaves the surface geometry unchanged and uses no vehicle history.
 
+## Durability and dead ends
+
+As durability falls on active streets and motorways, asphalt fades and cracks branch out from wheel tracks. At 70% durability, cracks and worn markings are noticeable. At 30%, large patches of missing pavement expose the aggregate. At 0%, only fragments of pavement remain, with soil and ruts covering most of the surface. On roads where rain forms puddles, water spreads from the damaged patches. On unpaved roads, ruts darken and more of the ground color shows through along the shoulders.
+
+Unity stores damage for each road in a shared texture. Road surface vertices reference the corresponding texel. Cracks stay fixed in world coordinates. Changes to durability alone, including repairs, appear without rebuilding the mesh. Asphalt at an intersection uses the durability of the road that determines its paving material. Distant views omit fine cracks and retain the colors of faded pavement and exposed roadbed.
+
+Markings stop short of dead ends. On smaller roads at ground level, rounded curbs connect the sidewalks across the end. Where there are no sidewalks, the surface blends into the soil and ground cover. Major roads end at a barricade with reflectors, with the median ending short of it where present. Motorways and elevated roads end at a protective barrier. A wall closes tunnels up to the ceiling. These details fit within the existing road width and leave terrain, occupied area, connectivity, and selection geometry unchanged. The end pieces disappear when the road connects to another road. Intersection cuts, tunnel portals, and render section boundaries receive no end pieces.
+
 ## Cross-sections and height
 
 Path `width`, copied from the variant when the core creates the path, is total road width. Sidewalks lie inside its edges, walls and guardrails outside, and medians at the center. Master fields such as `sidewalk_width`, `wall_width`, and `center_width` size the parts. Height has two layers: the spline floats slightly above terrain, and parts sit at fixed offsets from it. `RoadPartHeights` centralizes these values for intersections, vehicles, and pedestrians too. Models are authored with this placement position as their origin, and rendering uses vertex heights relative to that origin directly. Road surfaces and track beds place their top at the origin; structures rising above ground, such as water conduits, place their geometry above it.

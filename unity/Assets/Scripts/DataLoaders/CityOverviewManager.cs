@@ -516,6 +516,8 @@ public class CityOverviewManager : MonoBehaviour
                     ? RunwayGround.Build(path, points, true, out Material[] materials)
                     : PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
                 if (mesh == null) continue;
+                if (master?.type is Constants.PATH_STREET or Constants.PATH_MOTORWAY)
+                    RoadCondition.Stamp(mesh, RoadCondition.SlotForId(id, path));
                 temporary.Add(mesh);
                 for (int sub = 0; sub < mesh.subMeshCount; sub++)
                 {

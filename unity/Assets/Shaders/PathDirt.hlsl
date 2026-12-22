@@ -86,8 +86,15 @@ float PathDirtFbm(float2 p)
 // 路肩をノイズで抜く。全パス共通の切り抜き基準であり、ForwardLit だけでなく
 // 深度・法線・シャドウの各パスからも同じ引数で呼ぶこと(パスごとに輪郭がずれると
 // SSAOや影に抜けたはずの路肩が残る)。
-void PathDirtClip(float vertexAlpha, float3 positionWS)
+void PathDirtClip(float vertexAlpha, float3 positionWS, float end)
 {
+    // 道を延ばすと元の端が消えるように、路面の終わりだけ既存の地面をまだらにのぞかせる。
+    UNITY_BRANCH if (end < 1.5)
+    {
+        float2 p = positionWS.xz;
+        float retreat = .49 + PathDirtGradNoise(p * 1.7) * .66 + PathDirtGradNoise(p * 8.3) * .24;
+        clip(end - max(.08, retreat));
+    }
     if (vertexAlpha >= _EdgeSoftness) return;
     // α が _EdgeSoftness 以上の領域は帯の外＝絶対に抜けない中核。
     float band = saturate(vertexAlpha / max(_EdgeSoftness, 0.001));
@@ -113,7 +120,7 @@ float3 PathDirtRoadCoordinates(float across, float2 uv)
     return float3(across, uv.x * uv.y, uv.x * (1.0 - uv.y));
 }
 
-half PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 normalWS, out float3 albedo, out half polish)
+half PathDirtSurface(float3 positionWS, float3 road, float3 state, float edge, inout float3 normalWS, out float3 albedo, out half polish)
 {
     half retention = 1;
     float macro = PathDirtFbm(positionWS.xz * _MacroNoiseScale);
@@ -130,18 +137,24 @@ half PathDirtSurface(float3 positionWS, float3 road, float edge, inout float3 no
     float brush = PathDirtGradNoise(float2(road.x * 53, road.y * 3.4) + dust) * close;
     float drift = (macro - .5) * .14 + dust * .072;
     float rut = abs(abs(road.x - .5 + drift) - .25) + grain * .044;
-    float track = (1 - smoothstep(.018, .106, rut)) * smoothstep(0, 1.8, min(road.y, road.z));
+    float age = state.x;
+    float track = (1 - smoothstep(.018 + age * .025, .106 + age * .06, rut)) * smoothstep(0, 1.8, min(road.y, road.z));
     track *= saturate(.74 + dust * 1.65 + brush * .66 + grain * .72);
     float loose = 1 - track * .54;
     float shoulder = 1 - smoothstep(.20, .98, edge + grain * .74 + dust * .83);
+    float rim = abs(road.x - .5);
+    float end = RoadEndDistance(state.yz, road.yz);
+    shoulder = max(shoulder, 1 - smoothstep(.18, 1.6, end - rim * rim * 3 + dust * 1.6 + grain * .8));
+    shoulder = max(shoulder, age * smoothstep(.29, .49, rim + dust * .37 + grain * .18));
     retention = lerp(.75h, 1, shoulder) * (1 - .9h * track);
     float wet = smoothstep(.24, .88, (macro + dust) * track);
     float bank = saturate(.13 + .24 * macro + .37 * shoulder + .48 * track + .26 * wet - dust * .66);
     albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, bank);
     albedo *= max(.19, .98 + dust * .56 + grain * loose * 1.42 + brush * track * .36 - wet * .2);
+    albedo *= 1 - age * (.09 + .61 * track);
     albedo = lerp(albedo, _DirtVergeColor.rgb * max(.42, .94 + grain * 1.4), _DirtVergeColor.a * shoulder * .86);
     polish += track * .1 + wet * .24;
-    float2 bumps = (detail.rg * 1.48 + stones.rg * .87 + grit.rg * .46) * (1 + loose * 1.21);
+    float2 bumps = (detail.rg * 1.48 + stones.rg * .87 + grit.rg * .46) * (1 + loose * 1.21 + age);
 #else
     albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro) * (1 + detail.b * .85);
     float2 bumps = detail.rg * 2;
@@ -159,6 +172,7 @@ struct Attributes
     float3 normalOS   : NORMAL;
     float4 color      : COLOR;
     float2 uv         : TEXCOORD0;
+    float3 condition  : TEXCOORD5;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -172,6 +186,7 @@ struct Varyings
     float  fogFactor  : TEXCOORD2;
     float  edgeMask   : TEXCOORD3;
     float3 road       : TEXCOORD4;
+    float3 state      : TEXCOORD5;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -188,6 +203,7 @@ Varyings PathDirtVertex(Attributes IN)
     OUT.fogFactor = ComputeFogFactor(vpi.positionCS.z);
     OUT.edgeMask = IN.color.a;
     OUT.road = PathDirtRoadCoordinates(IN.color.r, IN.uv);
+    OUT.state = RoadState(IN.condition);
     return OUT;
 }
 
@@ -196,13 +212,13 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
     UNITY_SETUP_INSTANCE_ID(IN);
 
     float3 positionWS = IN.positionWS;
-    PathDirtClip(IN.edgeMask, positionWS);
+    PathDirtClip(IN.edgeMask, positionWS, RoadEndDistance(IN.state.yz, IN.road.yz));
 
     float3 albedo;
     float3 geomNormalWS = NormalizeNormalPerPixel(IN.normalWS);
     float3 normalWS = geomNormalWS;
     half polish;
-    half retention = PathDirtSurface(positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
+    half retention = PathDirtSurface(positionWS, IN.road, IN.state, IN.edgeMask, normalWS, albedo, polish);
 
     SurfaceData surfaceData = (SurfaceData)0;
     surfaceData.albedo = albedo;
@@ -216,7 +232,7 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
     half exposure = IN.road.y + IN.road.z > 0 ? 1 - smoothstep(.32, .5, abs(IN.road.x - .5)) : 1;
     half snow = SnowCoverage(positionWS, geomNormalWS.y, retention, RoadSnowThreshold);
     ApplyRoadRain(TEXTURE2D_ARGS(_DirtDetailMap, sampler_DirtDetailMap), positionWS.xz, distance(positionWS, GetCameraPositionWS()),
-        geomNormalWS, exposure * smoothstep(.55, 1, IN.edgeMask) * (1 - snow), surfaceData, normalWS);
+        geomNormalWS, exposure * smoothstep(.55, 1, IN.edgeMask) * (1 - snow), IN.state.x * (1 - retention), surfaceData, normalWS);
     ApplyWorldSnow(snow, geomNormalWS, surfaceData, normalWS);
 #endif
 
@@ -244,6 +260,8 @@ struct ShadowAttributes
     float4 positionOS : POSITION;
     float3 normalOS   : NORMAL;
     float4 color      : COLOR;
+    float2 uv         : TEXCOORD0;
+    float3 condition  : TEXCOORD5;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -252,6 +270,7 @@ struct ShadowVaryings
     float4 positionCS : SV_POSITION;
     float3 positionWS : TEXCOORD0;
     float  edgeMask   : TEXCOORD1;
+    float4 ends       : TEXCOORD2;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -272,13 +291,14 @@ ShadowVaryings PathDirtShadowVertex(ShadowAttributes IN)
     OUT.positionWS = positionWS;
     OUT.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, lightDirectionWS)));
     OUT.edgeMask = IN.color.a;
+    OUT.ends = float4(IN.condition.yz, PathDirtRoadCoordinates(IN.color.r, IN.uv).yz);
     return OUT;
 }
 
 half4 PathDirtShadowFragment(ShadowVaryings IN) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(IN);
-    PathDirtClip(IN.edgeMask, IN.positionWS);
+    PathDirtClip(IN.edgeMask, IN.positionWS, RoadEndDistance(IN.ends.xy, IN.ends.zw));
     return 0;
 }
 
@@ -291,6 +311,7 @@ struct DepthVaryings
     float3 normalWS   : TEXCOORD1;
     float  edgeMask   : TEXCOORD2;
     float3 road       : TEXCOORD3;
+    float3 state      : TEXCOORD4;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 
@@ -306,25 +327,26 @@ DepthVaryings PathDirtDepthVertex(Attributes IN)
     OUT.normalWS = TransformObjectToWorldNormal(IN.normalOS);
     OUT.edgeMask = IN.color.a;
     OUT.road = PathDirtRoadCoordinates(IN.color.r, IN.uv);
+    OUT.state = RoadState(IN.condition);
     return OUT;
 }
 
 half4 PathDirtDepthOnlyFragment(DepthVaryings IN) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(IN);
-    PathDirtClip(IN.edgeMask, IN.positionWS);
+    PathDirtClip(IN.edgeMask, IN.positionWS, RoadEndDistance(IN.state.yz, IN.road.yz));
     return 0;
 }
 
 half4 PathDirtDepthNormalsFragment(DepthVaryings IN) : SV_Target
 {
     UNITY_SETUP_INSTANCE_ID(IN);
-    PathDirtClip(IN.edgeMask, IN.positionWS);
+    PathDirtClip(IN.edgeMask, IN.positionWS, RoadEndDistance(IN.state.yz, IN.road.yz));
 
     float3 albedo;
     float3 normalWS = NormalizeNormalPerPixel(IN.normalWS);
     half polish;
-    PathDirtSurface(IN.positionWS, IN.road, IN.edgeMask, normalWS, albedo, polish);
+    PathDirtSurface(IN.positionWS, IN.road, IN.state, IN.edgeMask, normalWS, albedo, polish);
     return half4(normalWS, 0.0);
 }
 

@@ -360,6 +360,8 @@ public class SidewalkConnectorSpec
     public string Part = "sidewalk";
     public bool Dashed;
     public List<Vector2> Directions;
+    // 折り返しでは内外の縁の高さと曲がり方が異なる。各断面の左端から右端までのベクトルを渡す。
+    internal List<Vector3> CrossSections;
     public Vector3 StartNormal = Vector3.up;
     public Vector3 EndNormal = Vector3.up;
     public Vector2 StartDirection;

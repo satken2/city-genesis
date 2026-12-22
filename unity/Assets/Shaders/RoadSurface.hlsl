@@ -27,6 +27,7 @@ struct RoadAttributes
     float4 tangentOS : TANGENT;
     float2 uv : TEXCOORD0;
     float4 paint : TEXCOORD3;
+    float3 condition : TEXCOORD5;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
 struct RoadVaryings
@@ -37,6 +38,7 @@ struct RoadVaryings
     half4 tangentWS : TEXCOORD2;
     float2 uv : TEXCOORD3;
     float4 paint : TEXCOORD4;
+    float3 state : TEXCOORD5;
     UNITY_VERTEX_INPUT_INSTANCE_ID
     UNITY_VERTEX_OUTPUT_STEREO
 };
@@ -54,6 +56,7 @@ RoadVaryings RoadVertex(RoadAttributes input)
     output.tangentWS = half4(normal.tangentWS, input.tangentOS.w * GetOddNegativeScale());
     output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
     output.paint = input.paint;
+    output.state = RoadState(input.condition);
     return output;
 }
 
@@ -137,20 +140,92 @@ half3 SampleRoadTriplanarNormalWS(float3 posWS, half3 normalWS, half3 weights)
     return normalize(wX * weights.x + wY * weights.y + wZ * weights.z);
 }
 
-// 舗装の粒・色むらは交差点と同じワールド座標。車線に沿う摩耗だけをスプライン座標で求める。
-half RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceData surface, inout half3 normalWS)
+// 亀甲状の割れ目。近い二つの種までの距離が等しい所を割る。
+// 種と路盤の露出位置をワールドに固定し、耐久度で変えるのは進行範囲と幅だけにする。
+float RoadFissure(float2 p)
 {
+    float2 cell = floor(p), local = frac(p);
+    float first = 8, second = 8;
+    [unroll] for (int y = -1; y <= 1; y++)
+    [unroll] for (int x = -1; x <= 1; x++)
+    {
+        float2 offset = float2(x,y);
+        float3 h = frac((cell + offset).xyx * float3(.1031,.1030,.0973));
+        h += dot(h, h.yzx + 33.33);
+        float2 seed = frac((h.xx + h.yz) * h.zy);
+        float2 v = offset + .08 + seed * .84 - local;
+        float r = dot(v,v);
+        second = min(second, max(first, r));
+        first = min(first, r);
+    }
+    return sqrt(second) - sqrt(first);
+}
+
+// 轍の周りから枝分かれし、傷みが進むと割れた舗装の塊ごと剥がれて砕石が見える。
+// 戻り値は白線の残り具合。凹みは光と雨にだけ使い、道路の高さは変えない。
+half RoadDecay(float2 p, float damage, float tire, float end, float margin, float detail,
+    float3 grit, float scatter, float patch, inout SurfaceData surface, inout half3 normalWS, out half depression)
+{
+    depression = 0;
+    UNITY_BRANCH if (damage <= 0 && end > 3) return 1;
+    float stress = 1 - smoothstep(.06, .73, tire);
+    float coarse = SAMPLE_TEXTURE2D_LOD(_RoadGrain, sampler_RoadGrain, p * .019, 2).b - .5;
+    float field = patch * .96 + coarse * .9 + scatter * .6;
+    float damageHere = damage + field * .82 + stress * .17;
+    float edge = end - .78 * (1 - smoothstep(0, 1.4, margin)) + field * 1.25 + grit.b * .65;
+    float rubble = 1 - smoothstep(.42, 1.35, edge);
+    float pit = smoothstep(.79, .88, damageHere + grit.b * .26) * smoothstep(.34,.58,damage);
+    float broken = max(pit, rubble);
+    float bleaching = smoothstep(0, .56, damage);
+    surface.albedo = lerp(surface.albedo, half3(.175,.166,.151), bleaching * saturate(.48 + field));
+    surface.smoothness *= 1 - .42 * bleaching;
+    float crack = 0;
+    UNITY_BRANCH if (detail > 0 && damage > .065)
+    {
+        float2 warp = SAMPLE_TEXTURE2D_LOD(_RoadGrain, sampler_RoadGrain, p * .12, 2).rg - .5;
+        float2 q = p * 2.6 + warp * .5 + float2(scatter, coarse) * .92 + grit.rg * .08;
+        float gap = RoadFissure(q);
+        float network = smoothstep(.44, .66, damageHere + grit.b * .16) * smoothstep(.12, .32, damage);
+        float branch = 1 - smoothstep(.009, .046 + damage * .12 + saturate(.45 + field + grit.b) * .065, gap);
+        float seam = abs(tire - .13 + scatter * .33 + patch * .44 + grit.b * .05);
+        float longitudinal = (1 - smoothstep(.003, .012 + damage * .042, seam)) * smoothstep(.29,.52,damageHere);
+        crack = max(network * branch, longitudinal) * smoothstep(.065,.18,damage) * detail;
+        surface.albedo *= 1 - .88 * crack;
+    }
+    float lip = 4 * pit * (1 - pit);
+    float cavity = smoothstep(.94, 1.1, damageHere + scatter * .36) * (1 - smoothstep(.74, 1, damage));
+    float rut = stress * damage;
+    half3 stones = lerp(half3(.123,.103,.081), half3(.31,.245,.16), saturate(.48 + field * 1.9));
+    stones *= max(.18, 1 + scatter * 1.45 + grit.b * 2.4 - rut * .48) * (1 - .66 * cavity);
+    surface.albedo = lerp(surface.albedo, stones, broken);
+    surface.albedo *= 1 - lip * .77;
+    float grass = (1 - smoothstep(.16, .92, edge)) * _DirtVergeColor.a;
+    surface.albedo = lerp(surface.albedo, _DirtVergeColor.rgb * max(.4, 1.3 + scatter + grit.b * 2.4), grass);
+    surface.smoothness = lerp(surface.smoothness, .065, broken);
+    normalWS = normalize(normalWS + float3(grit.r,0,grit.g) * (broken * 1.6 + crack + lip) * detail);
+    depression = saturate(pit * (.36 + .52 * rut + cavity) + crack * .45);
+    float flake = smoothstep(.45, .71, damage + field * .93 + grit.b * .85);
+    return (1 - broken) * (1 - crack) * (1 - flake) * (1 - smoothstep(.04, .85, damage) * .8);
+}
+
+// 舗装の粒・色むらは交差点と同じワールド座標。車線に沿う摩耗だけをスプライン座標で求める。
+half RoadWear(float3 position, float4 st, float3 state, float distanceToCamera, inout SurfaceData surface,
+    inout half3 normalWS, out half paintLeft, out half depression)
+{
+    paintLeft = 1;
+    depression = 0;
     float detail = 1 - smoothstep(65, 190, distanceToCamera);
     float2 p = position.xz;
     float3 grit = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, p * .53).rgb - .5;
     float2 rotated = mul(float2x2(.8,-.6,.6,.8), p);
     float scatter = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, rotated * .085).b - .5;
     float patch = SAMPLE_TEXTURE2D(_RoadGrain, sampler_RoadGrain, p * .0093).b - .5;
+    float end = RoadEndDistance(state.yz, float2(st.x, _RoadDistances.x - st.x));
     if (st.w > 0 && _RoadDistances.z > 0)
     {
-        float soil = saturate(st.w * 1.65 + scatter * 1.6 + grit.b * .85);
+        float soil = saturate(st.w * 1.65 + scatter * 1.6 + grit.b * .85 + 1 - smoothstep(.75, 1.8, end));
         half3 earth = half3(.155,.117,.080) * (1 + scatter * 1.8 + grit.b * 1.65);
-        half3 verge = _DirtVergeColor.rgb * max(.4, 1 + scatter + grit.b * 2.4);
+        half3 verge = _DirtVergeColor.rgb * max(.4, 1 + scatter + grit.b * 2.4 + .3 * (1 - smoothstep(.75, 1.8, end)));
         surface.albedo = lerp(earth, verge, soil * .93 * _DirtVergeColor.a);
         surface.smoothness = .095;
         normalWS = normalize(normalWS + float3(grit.r,0,grit.g) * .9 * detail);
@@ -159,7 +234,13 @@ half RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceD
     if (_RoadAsphalt < .5) return 1;
     surface.albedo *= max(.5, 1 + patch * .48 + (scatter * .48 + grit.b * .76) * detail);
     surface.smoothness = saturate(surface.smoothness + patch * .18 + scatter * .11);
-    if (_RoadDistances.z <= 0 || st.z < .99) return .67h;
+    if (_RoadDistances.z <= 0 || st.z < .99)
+    {
+        // 交差点と遠景には車線座標がない。遠景では割れ目を省き、退色と路盤の色を残す。
+        if (_RoadDistances.z <= 0 && state.x > 0 && (_RoadPaintEnabled < .5 || st.z > .99))
+            paintLeft = RoadDecay(p, state.x, 1, 10000, 0, _RoadPaintEnabled * detail, grit, scatter, patch, surface, normalWS, depression);
+        return .67h;
+    }
 
     // 路面はへこませず、左右の車輪の通る部分だけ少し暗く滑らかにする。
     float across = abs(st.y);
@@ -174,6 +255,8 @@ half RoadWear(float3 position, float4 st, float distanceToCamera, inout SurfaceD
     surface.albedo *= 1 - wear * .38;
     surface.albedo = lerp(surface.albedo, half3(.205,.172,.126) * (1 + grit.b * 1.65), dust * .58 * detail);
     surface.smoothness = saturate(surface.smoothness + wear * .055 - dust * .08 * detail);
+    paintLeft = RoadDecay(p, state.x, d, end, _RoadDistances.z - across, detail,
+        grit, scatter, patch, surface, normalWS, depression);
     // 路肩に雪が残り、舗装の摩耗と同じ位置に轍が見える。交差点と遠景では均一な残り方に戻す。
     return lerp(.67h, 1, dust * detail) * (1 - .95h * wear);
 }
@@ -198,13 +281,13 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     half3 normalWS = SampleRoadTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
 
     float distanceToCamera = distance(input.positionWS, GetCameraPositionWS());
-    half retention = 1;
+    half retention = 1, paintLeft = 1, depression = 0;
     if (_RoadAsphalt > .5 || input.paint.w > 0)
-        retention = RoadWear(input.positionWS, input.paint, distanceToCamera, surface, normalWS);
+        retention = RoadWear(input.positionWS, input.paint, input.state, distanceToCamera, surface, normalWS, paintLeft, depression);
     float fade = 1 - smoothstep(400, 540, distanceToCamera);
     float paint = 0;
     if (_RoadPaintEnabled > .5 && input.paint.z > .99)
-        paint = max(RoadLines(input.paint.xy), RoadMask(input.paint.xy)) * fade;
+        paint = max(RoadLines(input.paint.xy), RoadMask(input.paint.xy)) * fade * paintLeft;
     surface.albedo = lerp(surface.albedo, half3(.78,.78,.72), paint);
     surface.smoothness = lerp(surface.smoothness, .28, paint);
     normalWS = normalize(lerp(normalWS, geomNormalWS, paint * 0.4h));
@@ -213,7 +296,7 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     half snow = SnowCoverage(input.positionWS, geomNormalWS.y, retention, threshold);
     if (_RoadAsphalt > .5 && _RoadDistances.w > .5 && input.paint.z > .99)
         ApplyRoadRain(TEXTURE2D_ARGS(_RoadGrain, sampler_RoadGrain), input.positionWS.xz, distanceToCamera,
-            geomNormalWS, (1 - paint * .65h) * (1 - snow), surface, normalWS);
+            geomNormalWS, (1 - paint * .65h) * (1 - snow), depression, surface, normalWS);
     ApplyWorldSnow(snow, geomNormalWS, surface, normalWS);
 
     InputData data = (InputData)0;

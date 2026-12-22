@@ -16,6 +16,9 @@ public sealed class RoadMarkingContext : MonoBehaviour
     public Vector4 WheelCenters { get; private set; }
     public Vector4 WearLimits { get; private set; } = new(-Unbounded, Unbounded, 0, 0);
     public float PavedHalfWidth { get; private set; }
+    public int RoadSlot { get; private set; }
+    private RoadEnd startEnd, finishEnd;
+    private bool dirt;
     private bool groundVerge;
     public Vector4[] Bands { get; private set; }
 
@@ -42,14 +45,19 @@ public sealed class RoadMarkingContext : MonoBehaviour
     public static RoadMarkingContext Create(GameObject parent, SplineComputer spline, PathSummary path,
         bool startApproach, bool endApproach, bool grounded)
     {
-        if (!RoadMarkingRules.HasPaint(path)) return null;
+        if (!RoadMarkingRules.IsRoad(path)) return null;
+        bool marked = RoadMarkingRules.HasPaint(path);
+        string material = MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.body_material;
+        if (!marked && material != "PATH_ASPHALT" && material != "PATH_SAND") return null;
         var context = parent.AddComponent<RoadMarkingContext>();
+        context.RoadSlot = RoadCondition.Slot(path);
+        context.dirt = material == "PATH_SAND";
+        if (context.dirt) return context;
         RoadPath.GetPathMasterParams(path, out float width, out float sidewalk, out float side, out _, out int lanes,
             out _, out float center, out _, out _, out _, out _);
         context.Lanes = new RoadLaneLayout(width, sidewalk, side, center, lanes, path.travel_direction);
         context.PavedHalfWidth = width * .5f - sidewalk;
-        context.groundVerge = sidewalk <= 0 && grounded
-            && MasterDataStore.Instance.GetPathMaster(path.path_variant)?.body_material == "PATH_ASPHALT";
+        context.groundVerge = marked && sidewalk <= 0 && grounded && material == "PATH_ASPHALT";
         // 駐車や個々の車幅で摩耗帯を動かさず、標準的な乗用車の通過位置を左右対称に渡す。
         // すれ違う余裕のない細街路では両方向が同じ帯を通る。
         var centers = Vector4.one * 1000f;
@@ -70,18 +78,22 @@ public sealed class RoadMarkingContext : MonoBehaviour
         }
         context.Length = distance;
         context.Phase = ProjectPlanDistance(path, context.points[0]);
+        context.Plan = new RoadMarkingPlan
+        {
+            ReceivesRain = RoadMarkingRules.IsSmallStreet(path)
+                && (grounded || !PathTunnelParts.IsTunnel(path, context.points[count / 2]))
+        };
+        if (!marked)
+        {
+            context.RefreshBands();
+            return context;
+        }
         // First two bands are left/right edge lines (OverrideSideLine references their indices).
         context.bandList.Add(new Vector4(-context.Lanes.Outer, context.LineWidth, 0, 0));
         context.bandList.Add(new Vector4(context.Lanes.Outer, context.LineWidth, 0, 0));
         foreach (var boundary in context.Lanes.Boundaries()) context.bandList.Add(new Vector4(boundary.offset, context.LineWidth, boundary.dashed ? 1 : 0, 1));
         foreach (var _ in context.bandList) context.spanList.Add(new Vector4(-Unbounded, Unbounded, 0, 0));
         context.RefreshBands();
-        // 坑口で分割済みの区間なので、境界にある両端を避けて判定する。
-        context.Plan = new RoadMarkingPlan
-        {
-            ReceivesRain = RoadMarkingRules.IsSmallStreet(path)
-                && (grounded || !PathTunnelParts.IsTunnel(path, context.points[count / 2]))
-        };
         if (startApproach) context.BuildApproach(path, true, sidewalk, center);
         if (endApproach) context.BuildApproach(path, false, sidewalk, center);
         return context;
@@ -94,7 +106,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
     /// </summary>
     public void OverrideSideLine(bool left, List<Vector2> ranges, bool dashed)
     {
-        if (ranges == null || ranges.Count == 0) return;
+        if (bandList.Count == 0 || ranges == null || ranges.Count == 0) return;
         int index = left ? 0 : 1;
         Vector4 band = bandList[index];
         var pieces = new List<(Vector2 span, bool inside)>();
@@ -128,6 +140,19 @@ public sealed class RoadMarkingContext : MonoBehaviour
             }
         }
         RefreshBands();
+    }
+
+    // 乗入口や合流部で分かれた線にも最後に同じ余白を設ける。
+    internal void SetEnds(RoadEnd start, RoadEnd finish)
+    {
+        startEnd = start;
+        finishEnd = finish;
+        for (int i = 0; i < BandCount; i++)
+        {
+            bool lane = Bands[i].w > .5f;
+            if (start.Exists) BandSpans[i].x = Mathf.Max(BandSpans[i].x, start.LineInset(lane));
+            if (finish.Exists) BandSpans[i].y = Mathf.Min(BandSpans[i].y, Length - finish.LineInset(lane));
+        }
     }
 
     private void RefreshBands()
@@ -284,6 +309,8 @@ public sealed class RoadMarkingContext : MonoBehaviour
         var filter = body.GetComponent<MeshFilter>(); var renderer = body.GetComponent<MeshRenderer>();
         if (filter == null || filter.sharedMesh == null || renderer == null) return;
         var mesh = filter.sharedMesh;
+        RoadCondition.Stamp(mesh, RoadSlot, startEnd.Feather, finishEnd.Feather);
+        if (dirt) return;
         var vertices = mesh.vertices; var normals = mesh.normals; var uv = new List<Vector4>(vertices.Length);
         CellSegments hintCell = null;
         int hintSlot = -1;

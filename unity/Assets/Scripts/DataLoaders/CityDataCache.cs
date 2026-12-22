@@ -111,6 +111,7 @@ public sealed class CityDataCache : MonoBehaviour
         };
         buildings.Removed += id => connectionFacilities.Remove(id);
         paths.Updated += FacilityNameplate.RefreshStation;
+        paths.Updated += RoadCondition.Refresh;
         paths.Updated += p =>
         {
             if (p.path_id > 0 && !InfraNetworkUtil.IsRoadType(p.path_type)) networkPathIds.Add(p.path_id);
@@ -162,6 +163,7 @@ public sealed class CityDataCache : MonoBehaviour
         syncCoroutine = null;
         // 通常の建物だけを再描画するときには、超遠景のメッシュが引き続き同じ画素を参照する。
         BuildingWindowLights.Clear();
+        RoadCondition.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
         connectionFacilities.Clear();
         networkPathIds.Clear();

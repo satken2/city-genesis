@@ -173,13 +173,14 @@ public static class PathFarModel
 
     /// <summary>Create a tiled distant child object under parent. Null if nothing to draw.</summary>
     public static GameObject Create(GameObject parent, string name, int variant, int appearance, float width, List<Vector3> points,
-        IReadOnlyList<TrackCorridorInfo.PercentRange> elevated = null)
+        IReadOnlyList<TrackCorridorInfo.PercentRange> elevated = null, int roadSlot = 0)
     {
         Mesh mesh = Build(variant, appearance, width, points, elevated, out Material[] materials);
         if (mesh == null)
         {
             return null;
         }
+        RoadCondition.Stamp(mesh, roadSlot);
         var go = new GameObject(name);
         go.transform.SetParent(parent.transform, false);
         go.AddComponent<MeshFilter>().sharedMesh = mesh;

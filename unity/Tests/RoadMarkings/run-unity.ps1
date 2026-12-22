@@ -16,7 +16,7 @@ foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-co
         Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Textures/$name", "$unityRoot/Assets/Resources/Textures/$name.meta" -Destination "$qaRoot/Assets/Resources/Textures" -Force
     }
 }
-foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE','PATH_SAND')) {
+foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE','PATH_SAND','BuildingMaterial')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/$name.mat", "$unityRoot/Assets/Resources/$name.mat.meta" -Destination "$qaRoot/Assets/Resources" -Force
 }
 foreach ($name in @('RoadSurface.hlsl','PathDirt.hlsl','RoadRain.hlsl','RendererFade.hlsl','BuildingWear.hlsl','SurfaceSnow.hlsl','SnowLitForwardPass.hlsl')) {
@@ -26,7 +26,10 @@ foreach ($name in @('PC_RPAsset.asset','PC_Renderer.asset','DefaultVolumeProfile
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
 }
 Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p1" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p2" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p221" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p201" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Models/Paths/p241" -Destination "$qaRoot/Assets/Paths" -Recurse -Force
 Copy-Item -LiteralPath "$unityRoot/ProjectSettings/ProjectVersion.txt" -Destination "$qaRoot/ProjectSettings" -Force
 Set-Content -LiteralPath "$qaRoot/Packages/manifest.json" -Value '{"dependencies":{"com.unity.render-pipelines.universal":"17.4.0","com.unity.nuget.newtonsoft-json":"3.2.2"}}'
 [xml]$project = Get-Content -LiteralPath "$unityRoot/Assembly-CSharp.csproj" -Raw

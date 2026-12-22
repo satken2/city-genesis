@@ -1272,8 +1272,9 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private void AddFarRemainders(GameObject pathGO, PathSummary path, List<Vector3> points, double detailFrom, double detailTo)
     {
-        if (detailFrom > 1e-4) PathFarModel.Create(pathGO, "FarRemainder_Start", path.path_variant, path.appearance, path.width, PathDrawContext.SlicePolylineByFraction(points, 0.0, detailFrom));
-        if (1.0 - detailTo > 1e-4) PathFarModel.Create(pathGO, "FarRemainder_End", path.path_variant, path.appearance, path.width, PathDrawContext.SlicePolylineByFraction(points, detailTo, 1.0));
+        int slot = RoadCondition.Slot(path);
+        if (detailFrom > 1e-4) PathFarModel.Create(pathGO, "FarRemainder_Start", path.path_variant, path.appearance, path.width, PathDrawContext.SlicePolylineByFraction(points, 0.0, detailFrom), roadSlot: slot);
+        if (1.0 - detailTo > 1e-4) PathFarModel.Create(pathGO, "FarRemainder_End", path.path_variant, path.appearance, path.width, PathDrawContext.SlicePolylineByFraction(points, detailTo, 1.0), roadSlot: slot);
     }
 
     /// <summary>
@@ -2735,7 +2736,7 @@ public partial class PathManager : BaseApiDataManager
                 UndergroundView.IsActive))
             {
                 var elevated = elevatedLook ? TrackPath.GetElevatedPercentRanges(TrackPath.RenderPoints(path, section.Points), baseHeight) : null;
-                GameObject sectionGO = PathFarModel.Create(pathGO, "PathSection", path.path_variant, path.appearance, path.width, DecimatePolyline(section.Points, FAR_SAMPLE_INTERVAL), elevated);
+                GameObject sectionGO = PathFarModel.Create(pathGO, "PathSection", path.path_variant, path.appearance, path.width, DecimatePolyline(section.Points, FAR_SAMPLE_INTERVAL), elevated, RoadCondition.Slot(path));
                 if (sectionGO != null)
                 {
                     var display = sectionGO.AddComponent<PathSection>();
@@ -2749,6 +2750,7 @@ public partial class PathManager : BaseApiDataManager
             mesh = path.path_type == Constants.PATH_RUNWAY
                 ? RunwayPath.GenerateFar(pathGO, points, path, out Material[] farMaterials)
                 : PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out farMaterials);
+            RoadCondition.Stamp(mesh, RoadCondition.Slot(path));
             if (mesh != null)
             {
                 pathGO.AddComponent<MeshFilter>().mesh = mesh;
@@ -5630,6 +5632,7 @@ public partial class PathManager : BaseApiDataManager
 
     private void LateUpdate()
     {
+        RoadCondition.Upload();
         if (isLodPathBatchActive) return;
         foreach (var entry in pendingBuildingAccessRebuilds)
             if (pathDataCache.ContainsKey(entry.Key)) EnqueueTerrainFollowPath(entry.Key, entry.Value, TerrainFollowQueueReason.Other);

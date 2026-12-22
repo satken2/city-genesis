@@ -279,7 +279,8 @@ public sealed class SplinePartLod : MonoBehaviour
             Vector3 right = Vector3.Cross(Vector3.up, sample.forward).normalized;
             points.Add(transform.InverseTransformPoint(sample.position + right*lateral + Vector3.up*height));
         }
-        return PathFarModel.Create(gameObject, "RoadSummary", farVariant, farAppearance, farWidth, points, farElevated ? PathFarModel.WholeElevated : null);
+        int slot = GetComponentInParent<RoadMarkingContext>()?.RoadSlot ?? 0;
+        return PathFarModel.Create(gameObject, "RoadSummary", farVariant, farAppearance, farWidth, points, farElevated ? PathFarModel.WholeElevated : null, slot);
     }
 
     private void OnDestroy() { cache.Clear(); }

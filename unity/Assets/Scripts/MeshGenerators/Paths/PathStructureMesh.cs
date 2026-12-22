@@ -45,6 +45,18 @@ public sealed class PathStructureMesh
         }
     }
 
+    public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, int material)
+    {
+        if (vertices.Count + 4 > RoadPath.SPLINE_MESH_VERTEX_BUDGET) Finish();
+        int start = vertices.Count;
+        vertices.Add(parent.transform.InverseTransformPoint(a));
+        vertices.Add(parent.transform.InverseTransformPoint(b));
+        vertices.Add(parent.transform.InverseTransformPoint(c));
+        vertices.Add(parent.transform.InverseTransformPoint(d));
+        uv.AddRange(new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up });
+        triangles[material].AddRange(new[] { start, start + 1, start + 2, start, start + 2, start + 3 });
+    }
+
     /// <summary>面ごとに頂点を分け、隣り合う面の法線を混ぜずに直方体を描く。</summary>
     public void Box(Vector3 center, Vector3 size, Quaternion rotation, int material = 0)
     {
@@ -54,13 +66,7 @@ public sealed class PathStructureMesh
         {
             Vector3 normal = axes[axis] * side;
             Vector3 u = axes[(axis + 1) % 3], v = axes[(axis + 2) % 3] * side;
-            int start = vertices.Count;
-            vertices.Add(parent.transform.InverseTransformPoint(center + normal - u - v));
-            vertices.Add(parent.transform.InverseTransformPoint(center + normal + u - v));
-            vertices.Add(parent.transform.InverseTransformPoint(center + normal + u + v));
-            vertices.Add(parent.transform.InverseTransformPoint(center + normal - u + v));
-            uv.AddRange(new[] { Vector2.zero, Vector2.right, Vector2.one, Vector2.up });
-            triangles[material].AddRange(new[] { start, start + 1, start + 2, start, start + 2, start + 3 });
+            Quad(center + normal - u - v, center + normal + u - v, center + normal + u + v, center + normal - u + v, material);
         }
     }
 

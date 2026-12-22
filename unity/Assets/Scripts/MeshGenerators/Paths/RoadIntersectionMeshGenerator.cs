@@ -101,7 +101,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                 return null;
             }
 
-            Material roadMaterial = railsOnly ? null : LoadRoadMaterial(paths);
+            PathSummary representative = null;
+            Material roadMaterial = railsOnly ? null : LoadRoadMaterial(paths, out representative);
             foreach (var path in paths)
             {
                 if (!roadResult.Sections.TryGetValue(path.path_id, out var section)) continue;
@@ -130,13 +131,15 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             int surfaceVertexCount = roadMesh != null ? roadMesh.vertexCount : 0;
             if (roadMesh != null) AddBodyShell(roadMesh, nodePosition, roadResult.Sections);
             RoadMarkingPlan markings = null;
-            if (roadMesh != null && paths.Exists(RoadMarkingRules.HasPaint))
+            bool marked = paths.Exists(RoadMarkingRules.HasPaint);
+            if (roadMesh != null && (marked
+                || (RoadMarkingRules.IsRoad(representative) && roadMaterial?.name == "PATH_ASPHALT")))
             {
                 // Preserve specialized edges/projection when mixed nodes select dirt/cobblestone as representative material.
                 string surfaceShader = roadMaterial != null ? roadMaterial.shader.name : "";
                 if (surfaceShader != "Custom/PathDirt" && surfaceShader != "Custom/PathPaving" && surfaceShader != "Custom/PathTriplanarLit")
                 {
-                    markings = RoadMarkingRules.Intersection(sidewalkConnectors);
+                    markings = marked ? RoadMarkingRules.Intersection(sidewalkConnectors) : new RoadMarkingPlan();
                     // 接続面は1枚なので、太い道の本線を横切る水たまりは作らない。
                     markings.ReceivesRain = paths.TrueForAll(RoadMarkingRules.IsSmallStreet)
                         && !PathTunnelParts.IsTunnel(paths[0], nodePosition);
@@ -145,6 +148,8 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                     for (int i = 0; i < vertices.Length; i++)
                         coordinates.Add(new Vector4(vertices[i].x, vertices[i].z, i < surfaceVertexCount ? 1 : 0, 0));
                     roadMesh.SetUVs(3, coordinates);
+                    // 交差点は独立した耐久度を持たない。舗装材を決めた道路に合わせる。
+                    RoadCondition.Stamp(roadMesh, RoadCondition.Slot(representative));
                 }
                 sidewalkConnectors.RemoveAll(spec => spec.Part == "line");
             }
@@ -927,7 +932,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         return result;
     }
 
-    private static Material LoadRoadMaterial(List<PathSummary> paths)
+    private static Material LoadRoadMaterial(List<PathSummary> paths, out PathSummary selectedPath)
     {
         // Intersection asphalt uses the representative connected variant's road material
         // (highest variant number), matching road-body appearance.
@@ -935,6 +940,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         // making intersections dirt (asphalt when both are paved).
         // Use the same RoadPath material cache (same-name Resources reassignment + renderQueue adjustment)
         // so intersection pavement color/render settings match ordinary roads.
+        selectedPath = null;
         if (paths != null)
         {
             // Prioritize road pavement at mixed road/track nodes (level crossings).
@@ -942,7 +948,6 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             // the entire crossing look like ballast. Correct appearance has continuous road pavement
             // with rail connectors crossing above it.
             // Within the same category (roads/tracks), retain highest-variant selection.
-            PathSummary selectedPath = null;
             foreach (var path in paths)
             {
                 if (selectedPath == null)
