@@ -10,6 +10,12 @@ Fire effects are managed independently of building GameObjects. Their origins fo
 
 Vehicles involved in traffic accidents use the same flame and smoke materials. The source follows the front of the vehicle. Flames and smoke rise upward regardless of vehicle orientation. Underground roads and tunnels omit both effects so they cannot appear above ground. Textures are generated in code without image assets.
 
+## Emergency vehicles at the scene
+
+Fire engines gather on the road in front of a burning building and throw water on it. Police cars gather in front of a building where a crime occurred (`ALERT_AGENT_CRIME`) and the sidewalk is taped off. `IncidentSceneManager` builds both as city scenery from the same alert list. They do not represent simulation results such as dispatch from a station or response time.
+
+The vehicles stand along the curb of the road the building fronts, so other rendering makes room for them. Nearby cars parked on the street and on building sites are not drawn, ordinary cars stay off that road, and pedestrians are not drawn inside the cordon. This only affects appearance: parking counts and traffic volumes stay the same. The scenes also follow the setting that turns vehicles off. Marker objects inside the vehicle models give the positions of the beacons and water nozzles.
+
 ## One-shot demolition explosion
 
 After a successful building explosion API call, the UI sends `building:exploded` to Unity ([IPC](../programs/ipc.md)). Unity reloads the building, switches to [rubble](F1_building-mesh-methods.md), and plays one-shot flames, smoke, and explosion audio at the same position through `VisualEffectManager`.

@@ -3,11 +3,12 @@ $ErrorActionPreference = 'Stop'
 $unityRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 & (Join-Path $PSScriptRoot '../BuildRuntime.ps1')
 $qaRoot = Join-Path $unityRoot 'Temp/WeatherUnityQA'
-foreach ($folder in @('Assets/Resources/Audio/Ambience', 'Assets/Resources/Audio/Construction', 'Assets/Resources/Audio/Vehicles', 'Assets/Runtime', 'Assets/Editor', 'Assets/Resources/Weather', 'Assets/Settings', 'Packages', 'ProjectSettings', 'Captures')) {
+foreach ($folder in @('Assets/Resources/Audio/Ambience', 'Assets/Resources/Audio/Construction', 'Assets/Resources/Audio/Incidents', 'Assets/Resources/Audio/Vehicles', 'Assets/Runtime', 'Assets/Editor', 'Assets/Resources/Weather', 'Assets/Settings', 'Packages', 'ProjectSettings', 'Captures')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$unityRoot/Assets/Resources/Audio/Ambience/*.ogg*" "$qaRoot/Assets/Resources/Audio/Ambience" -Force
 Copy-Item "$unityRoot/Assets/Resources/Audio/Construction/*.ogg*" "$qaRoot/Assets/Resources/Audio/Construction" -Force
+Copy-Item "$unityRoot/Assets/Resources/Audio/Incidents/*.ogg*" "$qaRoot/Assets/Resources/Audio/Incidents" -Force
 Copy-Item "$unityRoot/Assets/Resources/Audio/Vehicles/*.ogg*" "$qaRoot/Assets/Resources/Audio/Vehicles" -Force
 Remove-Item "$qaRoot/Assets/Runtime/*.cs" -Force -ErrorAction SilentlyContinue
 Copy-Item "$unityRoot/Assets/Scripts/Weather/*.cs" "$qaRoot/Assets/Runtime" -Force
@@ -19,7 +20,7 @@ Copy-Item "$unityRoot/Assets/Scripts/Utils/PolylineUtils.cs" "$qaRoot/Assets/Run
 Copy-Item "$unityRoot/Assets/Resources/Weather/*.shader" "$qaRoot/Assets/Resources/Weather" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
-Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl", "$unityRoot/Assets/Shaders/BuildingWear.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.png*" "$qaRoot/Assets/Resources/Textures" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/RoadLights.shader" "$qaRoot/Assets/Resources/Shaders" -Force

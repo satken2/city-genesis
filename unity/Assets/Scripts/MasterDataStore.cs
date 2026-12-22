@@ -58,6 +58,9 @@ public class MasterDataStore : MonoBehaviour
 		public float? labour_min;
 		public float? labour_max;
 		public Dictionary<int, float> materials = new();
+		// Goods a trade hub handles. Null for other agents.
+		public List<int> import_products;
+		public List<int> export_products;
 		public float? cost_ratio;
 		public float? min_space;
 		public float? max_space;
@@ -105,6 +108,8 @@ public class MasterDataStore : MonoBehaviour
 		// Product ID of vehicle goods procured from depots. Used to look up running networks of depots supplying that product.
 		public int? vehicle;
 		public int? vehicle_type;  // Constants.VEHICLE_*. VEHICLE_TRAM marks the LRT type.
+		public float? vehicle_capacity;  // Load of one car: people, or tonnes for freight.
+		public bool? freight;
 	}
 
 	[Serializable]

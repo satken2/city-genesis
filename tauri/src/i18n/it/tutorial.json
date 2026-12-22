@@ -3,7 +3,7 @@
     "startButton": "Inizia",
     "controls": {
       "title": "Comandi di base",
-      "description": "Scopri i tuoi obiettivi come sindaco e come pianificare prima di far avanzare il tempo. Dopo aver provato la telecamera, prolungherai una strada per creare una nuova zona residenziale, porterai case, elettricità e acqua e annetterai una zona residenziale suburbana.",
+      "description": "Scopri il tuo obiettivo da sindaco e come pianificare prima di far avanzare il tempo. Fai un giro in città per vedere come funzionano edifici, icone, ferrovie, porti e aeroporto, poi collega una strada a un sobborgo, porta elettricità e acqua in una casa e fai partire una metropolitana.",
       "step1": {
         "title": "Costruisci la tua città da sindaco",
         "role": "City Genesis è un gioco in cui fai crescere una città nei panni del sindaco. Pianifichi la costruzione di strade e strutture e decidi l'uso del territorio, le tasse e il budget dei servizi pubblici. Il compito del sindaco è creare un ambiente che sostenga la vita e le attività di residenti e imprese. Premi “Avanti” per continuare a leggere.",
@@ -20,62 +20,87 @@
         "description": "La “Modalità volo” si attiva con Maiusc+F. Con W/A/S/D ti sposti nella direzione in cui guardi, con il mouse ti guardi intorno e con R/F sali o scendi. Per uscire premi Esc. La “Modalità cinematografica” si avvia con il pulsante in alto a sinistra dello schermo: la telecamera gira intorno alla città e puoi guardarti intorno con il mouse. Maiusc alterna tra rotazione e spostamento, Spazio mette in pausa e Backspace riproduce all'indietro. In entrambe le modalità i pannelli sullo schermo vengono nascosti. Quando le hai provate, torna alla schermata normale con Esc e premi “$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Guarda il confine della città",
-        "description": "La telecamera è stata spostata al confine est della città. Puoi costruire nel rettangolo dove il terreno è visibile in dettaglio. Anche la telecamera si muove entro questi limiti. Dopo aver premuto “$t(tutorial.nextButton)”, creerai una nuova zona residenziale."
+        "title": "Fai un giro della cittadina",
+        "hall": "Prima di costruire strade, facciamo un giro di questa cittadina, da sinistra a destra. Cominciamo dal municipio: è qui che lavori come sindaco, ed è da qui che nasce ogni città.",
+        "homes": "La casetta a sinistra è una casa unifamiliare, il grande edificio a destra è un complesso residenziale. Dove ci sono lotti, residenti e imprese costruiscono da soli case, negozi e uffici."
       },
       "step5": {
-        "title": "Lascia che la città cresca da sola",
-        "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
-        "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
-        "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora prova a tracciare tu una strada. Premi “Avanti”."
+        "title": "Edifici malridotti",
+        "aged": "È lo stesso complesso residenziale di prima, ma le pareti sono sporche. Le pareti sporche indicano che un edificio sta invecchiando e si sta deteriorando.",
+        "closed": "Un edificio con le serrande abbassate e le erbacce intorno ha cessato l'attività.",
+        "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona e resta lì finché tu, il sindaco, non lo fai rimuovere."
       },
       "step6": {
-        "title": "Prolunga la strada",
-        "description": "Naturalmente, come sindaco puoi anche costruire strade manualmente. Prolunga verso ovest la via che attraversa la cittadina da est a ovest, così da aprire la strada verso la zona residenziale. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
-        "confirm": "Il terreno lungo la strada viene suddiviso in lotti quando la strada è completata. Nel pannello di costruzione, in “Lotti lungo la strada creati al completamento”, puoi scegliere la dimensione dei lotti separatamente per il lato sinistro e il lato destro della strada. Decidi in base agli edifici che vuoi accogliere: lotti piccoli per una zona residenziale, lotti ampi per fabbriche o terreni agricoli. Questa volta sarà una zona residenziale, quindi lascia tutto com'è. Premi “Conferma” nel pannello di costruzione per salvare, poi premi il pulsante “Avanti”."
+        "title": "Reati e incidenti",
+        "fire": "Fiamme e fumo indicano che in un edificio è scoppiato un incendio. Una caserma dei vigili del fuoco nelle vicinanze limita i danni.",
+        "crime": "Nell'edificio con questa icona è stato commesso un reato. I graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. Costruisci commissariati di polizia per garantire la sicurezza pubblica.",
+        "sanitation": "Dove i sacchi dell'immondizia si accumulano lungo la strada e compare questa icona, le condizioni igieniche sono pessime e la salute dei residenti ne risente. Costruisci altri impianti di incenerimento dei rifiuti e di trattamento delle acque reflue.",
+        "accident": "Un'auto distrutta sulla strada indica che c'è stato un incidente stradale. Gli incidenti sono più frequenti sulle strade trafficate e su quelle con un limite di velocità troppo alto."
       },
       "step7": {
+        "title": "Edifici e strade in costruzione",
+        "planned": "Un edificio semitrasparente è un progetto ancora da costruire. Un progetto con un'icona, come quello a destra, è in sospeso: i lavori non cominciano finché non stabilisci la data di inizio.",
+        "constructing": "Quando iniziano i lavori, il terreno viene livellato dentro una recinzione, come a sinistra; poi l'edificio cresce tra le impalcature, come a destra. L'icona a destra indica che i lavori sono in ritardo per mancanza di fondi.",
+        "demolishing": "Un edificio che si abbassa a poco a poco, a partire dai piani alti, è in fase di demolizione.",
+        "road": "Anche le strade appaiono come cantieri finché non sono completate. Questa icona indica che i lavori stradali sono in ritardo per mancanza di fondi."
+      },
+      "step8": {
+        "title": "Problemi di posizione",
+        "nonconforming": "Questa icona segnala un edificio che non rispetta le norme edilizie del suo lotto. Non viene riparato, quindi una volta deteriorato sarà demolito.",
+        "far": "Questa icona segnala un edificio lontano dalla strada. Persone e merci fanno fatica a entrare e uscire, quindi prolunga una strada fin lì vicino.",
+        "resource": "Questa icona segnala una risorsa naturale che sta per esaurirsi. Quando sarà esaurita, le strutture che la estraggono o che ne prelevano acqua non potranno più lavorare."
+      },
+      "step9": {
+        "title": "Avvisi dalle strutture",
+        "capacity": "Questa icona segnala una struttura che lavora quasi al limite delle sue capacità. Non può soddisfare molta altra domanda, quindi valuta di costruirne un'altra.",
+        "disconnected": "Questa icona segnala una struttura a cui manca il collegamento con una linea elettrica ad alta tensione o una condotta idrica principale. Anche questa sottostazione non può distribuire elettricità finché non la colleghi a una linea elettrica.",
+        "stopped": "Questa icona indica che una struttura per l'elettricità, l'acqua o altri servizi è ferma o è crollata. Finché questa stazione di pompaggio dell'acqua è ferma, l'acqua non arriva agli edifici circostanti.",
+        "understaffed": "Questa icona segnala una struttura pubblica che non riesce a svolgere la sua funzione. In questo ospedale mancano lavoratori. Clicca su una struttura per scoprire che cosa le manca."
+      },
+      "step10": {
+        "title": "Il lato est",
+        "signs": "I cartelli blu e verdi lungo il viale sono segnali stradali che puoi mettere dove vuoi. Mostrano in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
+        "slum": "Queste piccole baracche addossate l'una all'altra sono un insediamento informale. Si espande quando aumentano le persone che non trovano casa e si riduce quando gli alloggi diventano sufficienti.",
+        "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
+        "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",
+        "stations": "Su questa ferrovia ci sono due stazioni. Basta una banchina per avere una stazione, come a sinistra, ma con un fabbricato di stazione, come a destra, puoi riunire più banchine in un'unica stazione.",
+        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito.",
+        "border": "Il rettangolo dove il terreno è visibile in dettaglio è l'area in cui puoi costruire la città. La strada e la ferrovia proseguono oltre il confine, fuori dalla città, dove si vedono un punto di controllo del confine e un'altra stazione."
+      },
+      "step11": {
+        "title": "Treni merci e aeroporto",
+        "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
+        "overpass": "Il passaggio a livello a sinistra attraversa il binario alla stessa altezza; la strada sopraelevata a destra ci passa sopra.",
+        "airport": "Un aeroporto funziona quando costruisci un terminal su un lotto che tocca la pista. La pista di questa città è corta: di norma ne serve una molto più lunga.",
+        "lrt": "Al centro della strada corre l’LRT. Con una strada dotata di binari condivide la carreggiata con le auto."
+      },
+      "step12": {
+        "title": "La costa e un'attrazione turistica",
+        "port": "Alcuni edifici si possono costruire solo vicino all'acqua. Questo terminal container è uno di questi: sorge su un lotto affacciato sul mare e scambia merci via nave con l'esterno della città.",
+        "island": "Riempiendo il mare puoi creare persino un'isola artificiale come questa. Una volta collegata con un ponte, puoi costruirci come sulla terraferma.",
+        "landfill": "Una discarica è un luogo in cui si ammassano i rifiuti. Costa poco costruirla, ma occupa molto terreno e inquina l'aria intorno, quindi è meglio tenerla lontana dalle case.",
+        "offshore": "Alcune strutture si costruiscono in mare. Questo parco eolico offshore produce elettricità senza occupare terreno e la invia a riva tramite linee elettriche ad alta tensione.",
+        "landmark": "Le attrazioni turistiche richiamano visitatori da fuori città. Non puoi costruirle tu, quindi quando ne trovi una, offri hotel e trasporti per rendere la città più vivace."
+      },
+      "step13": {
+        "title": "Impianti di mare e di montagna",
+        "oil": "La piattaforma petrolifera estrae greggio dal fondo del mare. Un oleodotto sottomarino lo porta al terminale sulla costa.",
+        "ferry": "Il traghetto unisce due moli lungo una rotta e trasporta persone e auto. Il bacino di manutenzione accanto fornisce le navi.",
+        "ore": "Il minerale della miniera di metallo viene caricato sui treni nella vicina stazione di carico e portato alla stazione di scarico accanto al porto.",
+        "farewell": "Il giro della cittadina finisce qui. Gli impianti che hai visto restano qui: torna a guardarli quando vuoi capire come si costruisce qualcosa. Puoi controllare il significato delle icone in qualsiasi momento nella scheda “Avvisi” del pannello di visualizzazione."
+      },
+      "step14": {
+        "title": "Collega una strada al sobborgo",
+        "description": "Un “Quartiere residenziale suburbano” fuori città può essere accolto quando una strada raggiunge il suo ingresso. Traccia una strada dal viale fino al sobborgo in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione."
+      },
+      "step15": {
         "title": "Completa la strada",
         "description": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni mese.",
         "description_week": "La strada è ancora in stato “Costruzione pianificata”. Una strada solo pianificata non si può usare: persone e veicoli possono passare solo quando i lavori sono finiti. Premi 2-3 volte “Avvia” nel cockpit per far avanzare il tempo e attendi il completamento. Finché i lavori sono in corso, si pagano costi di costruzione ogni settimana."
       },
-      "step8": {
-        "title": "I lotti sono pronti",
-        "description": "La strada è completata e lungo di essa sono stati creati i lotti. Gli edifici si possono costruire solo sui lotti, e il fatto che un lotto si affacci su una strada permette a persone e merci di entrare e uscire. Se vuoi aggiungere lotti lungo una strada esistente, puoi crearli con “Lotti” nel pannello delle icone."
-      },
-      "step9": {
-        "title": "Crea un quartiere",
-        "description": "Prima di costruire, decidi che cosa dovrà diventare questa via. Senza un indirizzo preciso, una fabbrica potrebbe sorgere proprio accanto alle case. L'indirizzo di ogni zona si stabilisce a livello di “Quartiere”. I quartieri si assegnano strada per strada e ogni lotto appartiene al quartiere della strada su cui si affaccia. Premi “$t(taskbar.menuDistrict)” nel pannello delle icone per aprire la finestra di modifica dei quartieri: vedrai che per ora l'intera cittadina è un unico quartiere.",
-        "create": "Come modalità di pittura scegli “Per lato di strada”. Passa allo strumento “Crea nuovo quartiere” e, tenendo premuto Ctrl, trascina lungo la strada che hai prolungato. Entrambi i lati della strada tracciata e i lotti che vi si affacciano diventano un nuovo quartiere."
-      },
-      "step10": {
-        "title": "Hai diviso il quartiere",
-        "description": "Hai separato la nuova via dal centro della cittadina, assegnandola a un quartiere diverso. Per ogni quartiere puoi controllare popolazione e prezzi o decidere quali edifici si possono costruire, così puoi sviluppare ogni zona nel modo più adatto. Dopo aver controllato, chiudi la finestra di modifica dei quartieri."
-      },
-      "step11": {
-        "title": "Apri i dettagli del quartiere",
-        "description": "Rendiamo residenziale il nuovo quartiere. Mostra i quartieri con l'icona in basso a sinistra dello schermo, poi clicca sull'etichetta del quartiere appena creato per aprirne i dettagli."
-      },
-      "step12": {
-        "title": "Fanne una zona residenziale",
-        "description": "Nelle norme edilizie, nella parte bassa del pannello, puoi scegliere quali edifici si possono costruire sui lotti di questo quartiere. Qui vogliamo una zona residenziale tranquilla, quindi clicca su tutti gli edifici tranne “Condominio” e “Casa unifamiliare” per disattivarli."
-      },
-      "step13": {
-        "title": "Controlla un lotto",
-        "description": "Le norme stabilite per il quartiere valgono per tutti i suoi lotti. Mostra i lotti con l'icona in basso a sinistra dello schermo, poi clicca sul lotto con il segnalino rosso per aprirne i dettagli."
-      },
-      "step14": {
-        "title": "Le norme sono state applicate",
-        "description": "Nella parte bassa del pannello del lotto vedrai applicata la norma del quartiere che consente solo “Condominio” e “Casa unifamiliare”. Ora sui lotti di questa via si possono costruire solo abitazioni. Non serve impostare i lotti uno per uno: basta decidere l'indirizzo del quartiere e tutta la via lo segue."
-      },
-      "step15": {
-        "title": "Costruisci le abitazioni",
-        "description": "Costruiamo case popolari. Di solito le case vengono costruite automaticamente dai privati quando c'è chi vuole abitarci, ma se il comune costruisce case popolari può coprire subito la carenza di alloggi. Premi “Costruzione” nel pannello delle icone.",
-        "select": "Nella categoria “Residenziale” scegli “Complesso residenziale”, clicca su un lotto qualsiasi del nuovo quartiere per sceglierlo come luogo di costruzione, poi premi “Conferma costruzione”."
-      },
       "step16": {
-        "title": "Completa le abitazioni",
-        "description": "Come le strade, anche gli edifici non sono abitabili finché sono solo pianificati. Un complesso residenziale richiede più di sei mesi per essere completato. Fai avanzare il tempo con “Avvia” e attendi il completamento."
+        "title": "I lotti sono pronti",
+        "description": "La strada è completata e lungo di essa sono stati creati i lotti. Abitanti e aziende costruiscono da soli sui lotti. Quando costruisci tu, funziona come per una strada: scegli un tipo nel pannello di costruzione, clicca su un punto e conferma."
       },
       "step17": {
         "title": "Verifica che arrivi l'elettricità",
@@ -84,58 +109,59 @@
         "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente."
       },
       "step18": {
-        "title": "Costruisci una centrale solare",
-        "description": "Per portare l'elettricità serve innanzitutto una centrale che la produca. Costruisci una “Centrale solare” sul lotto con il segnalino rosso. Normalmente servirebbe tempo per completarla, ma dato che è un tutorial il tempo di costruzione viene saltato."
-      },
-      "step19": {
         "title": "Costruisci una sottostazione",
         "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino rosso vicino al complesso residenziale."
       },
-      "step20": {
+      "step19": {
         "title": "Collega con una linea elettrica",
-        "description": "Anche se la centrale e la sottostazione sono distanti, basta un percorso per l'elettricità a collegarle. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della centrale solare a quello della sottostazione. Se colleghi i due punti in linea retta, basta un solo tratto."
+        "description": "Una linea elettrica dal parco eolico offshore arriva già in città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della sottostazione fino al traliccio con il segnalino rosso."
+      },
+      "step20": {
+        "title": "Verifica la fornitura di elettricità",
+        "description": "Premi “Avvia” per far avanzare il tempo e attendi che l’elettricità del parco eolico offshore raggiunga la sottostazione."
       },
       "step21": {
-        "title": "Verifica la fornitura di elettricità",
-        "description": "Fai avanzare il tempo. Possono volerci alcuni mesi prima che l’elettricità della centrale solare raggiunga la sottostazione attraverso la linea elettrica."
-      },
-      "step22": {
         "title": "Controlla di nuovo le luci",
         "description": "Torna a trovare la stessa famiglia al segnale rosso. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna."
       },
-      "step23": {
+      "step22": {
         "title": "Trova una fonte d'acqua",
-        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene pompata dal sottosuolo e inviata alla cittadina. Per prima cosa scopri dove si può pompare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
+        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata da una fonte d'acqua sulla riva e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
         "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Clicca sulla fonte d'acqua con il segnalino rosso per aprirne i dettagli."
       },
+      "step23": {
+        "title": "Costruisci un'opera di presa",
+        "description": "L'opera di presa preleva l'acqua da una fonte d'acqua, quindi va costruita sulla riva, dove ce n'è una. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
+      },
       "step24": {
-        "title": "Costruisci un impianto di pompaggio delle acque sotterranee",
-        "description": "L'impianto di pompaggio delle acque sotterranee estrae l'acqua dal sottosuolo, quindi va costruito dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un “Impianto di pompaggio delle acque sotterranee” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato."
+        "title": "Costruisci una stazione di pompaggio dell'acqua",
+        "description": "L'acqua prelevata non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino rosso."
       },
       "step25": {
-        "title": "Costruisci una stazione di pompaggio dell'acqua",
-        "description": "L'acqua estratta non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di pompaggio distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di pompaggio dell’acqua” sul lotto con il segnalino rosso vicino al complesso residenziale."
+        "title": "Collega con una condotta",
+        "description": "Serve una condotta che porti l'acqua dall'opera di presa fino alla stazione di pompaggio. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'opera di presa a quello della stazione di pompaggio. Collega i due punti in linea retta, così la condotta non incrocia la via principale."
       },
       "step26": {
-        "title": "Collega con una condotta",
-        "description": "Serve una condotta che porti l'acqua estratta dall'impianto di pompaggio delle acque sotterranee fino alla stazione di pompaggio. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'impianto di pompaggio delle acque sotterranee a quello della stazione di pompaggio. Per non interferire con le strade e la linea elettrica, falla passare con un ampio giro sul lato est."
+        "title": "Verifica la fornitura d'acqua",
+        "description": "Fai avanzare il tempo con “Avvia”, clicca sulla stazione di pompaggio per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'opera di presa e l'acqua giunga a destinazione."
       },
       "step27": {
-        "title": "Verifica la fornitura d'acqua",
-        "description": "Fai avanzare il tempo con “Avvia”, clicca sulla stazione di pompaggio per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'impianto di pompaggio delle acque sotterranee e l'acqua giunga a destinazione."
+        "title": "Annetti la zona residenziale suburbana",
+        "description": "La strada è aperta e ora puoi annettere il sobborgo in fondo alla tua via. Le zone residenziali suburbane entrano a far parte della città spendendo punti di annessione una volta collegate via strada. Fai clic sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
+        "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze dei residenti, la popolazione prevista, il fabbisogno stimato di elettricità e acqua e i punti richiesti. Tutti i requisiti sono soddisfatti: premi “Annex Suburb” per integrarlo nella città, poi premi “Avanti”."
       },
       "step28": {
-        "title": "Collega una strada al sobborgo",
-        "description": "L'acqua ha raggiunto la stazione di pompaggio e le utenze di base sono pronte. Infine, annettiamo alla città una vicina “Suburban Residential Area”. Prima di poter annettere un sobborgo non ancora annesso, devi collegare una strada a un ingresso sul suo bordo esterno. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e prolunga una strada dall'estremità ovest della via che hai esteso fino all'ingresso del sobborgo occidentale. Trattandosi di un tutorial, confermare la strada e premere “Avanti” salta i tempi di costruzione."
+        "title": "Apri una linea della metropolitana",
+        "description": "Infine, apri una linea di trasporto pubblico. Premi “+ Nuova linea” in “Trasporto pubblico” nel pannello delle icone e scegli “Linea della metropolitana”. Clicca a turno sulle banchine delle due stazioni con il segnalino rosso, clicca di nuovo sulla prima fermata per chiudere il giro e premi “Conferma”."
       },
       "step29": {
-        "title": "Annetti la zona residenziale suburbana",
-        "description": "La strada è aperta e ora puoi annettere il sobborgo occidentale. Le zone residenziali suburbane entrano a far parte della città spendendo punti di annessione una volta collegate via strada. Fai clic sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
-        "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze dei residenti, la popolazione prevista, il fabbisogno stimato di elettricità e acqua e i punti richiesti. Tutti i requisiti sono soddisfatti: premi “Annex Suburb” per integrarlo nella città, poi premi “Avanti”."
+        "title": "Fai partire la metropolitana",
+        "run": "Premi “Avvia” per far avanzare il tempo. Arriveranno i veicoli e la linea entrerà in servizio.",
+        "watch": "La metropolitana è in servizio. Anche monorotaia, LRT, autobus, traghetti e treni merci partono allo stesso modo quando apri una linea."
       },
       "step30": {
         "title": "Le basi sono pronte",
-        "description": "Hai annesso la zona residenziale suburbana alla tua città. A nord si trova un altro sobborgo con un profilo di residenti diverso: prova a collegarlo con una strada e annetterlo mentre prosegui lo sviluppo. Tracciare strade, preparare lotti, definire le regole del distretto, costruire case, portare elettricità e acqua e annettere sobborghi: è questo il flusso di base della costruzione urbana. Premi “Avanti” per completare il tutorial dei comandi di base."
+        "description": "Collegare strade, portare elettricità e acqua, accogliere sobborghi e far viaggiare i mezzi pubblici: è questo il flusso di base della costruzione urbana. Puoi continuare a giocare in questa città. Premi “Avanti” per completare il tutorial dei comandi di base."
       }
     },
     "hudGuideSkip": "Salta il tutorial",
@@ -177,154 +203,6 @@
       "stat": "Qui consulti grafici dettagliati su popolazione, redditi, pendolarismo, soddisfazione, economia e prezzi.",
       "displayTray": "In basso a sinistra ci sono i pulsanti di visualizzazione. Con un clic mostri o nascondi edifici, strade, elementi decorativi come alberi, lotti, curve di livello, quartieri, avvisi e opere pianificate. Comodi quando gli edifici coprono le strade."
     },
-    "scenario4": {
-      "title": "Costruisci una ferrovia",
-      "description": "Vogliamo collegare la zona residenziale e i luoghi di lavoro con una ferrovia, ma nell'area prevista ci sono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
-      "step1": {
-        "title": "Posa le banchine sopraelevate",
-        "description": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "open": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "variant": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "start": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "end": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "confirm": "In “Strade, ferrovie e infrastrutture” → “Ferrovie”, costruisci “Banchina laterale sopraelevata” sul lato ovest della città e “Banchine laterali per doppio binario” sul lato est. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Entrambe vanno a 6 m di altezza.",
-        "town": "Posa la “Banchina laterale sopraelevata” sul lato ovest. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "new": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in “Ferrovie”. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”.",
-        "east": "Ora il lato est. Con “Indietro” nel pannello torna all'elenco dei tipi e scegli “Banchine laterali per doppio binario” in “Ferrovie”. A 6 m di altezza, clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma. Se hai chiuso il pannello, puoi riaprirlo da “Strade, ferrovie e infrastrutture”."
-      },
-      "step2": {
-        "title": "Costruisci i fabbricati di stazione e gli ingressi",
-        "description": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "open": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "variant": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "start": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "end": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "confirm": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "town": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "new": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma.",
-        "east": "Scegli “Fabbricato di stazione semplice” e, sia a ovest sia a est, collega i due segnalini con un breve passaggio che attraversa la banchina. Gli ingressi vanno posti subito ai due lati della banchina. Clicca con il tasto sinistro sul punto iniziale e su quello finale indicati dai cerchi, poi definisci la forma con il clic destro e conferma."
-      },
-      "step3": {
-        "title": "Pianifica la tratta che richiede l'acquisizione dei terreni",
-        "description": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "open": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "variant": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "start": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "end": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "confirm": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "town": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "new": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato.",
-        "east": "Scegli “Ferrovia a doppio binario” e posa un rettilineo a 6 m di altezza dall'estremità est della banchina ovest all'estremità ovest della strada principale. Poiché attraversa degli edifici, serve l'acquisizione dei terreni. Conferma il piano e premi “Avanti”. Il tempo di costruzione di questa tratta non viene saltato."
-      },
-      "step4": {
-        "title": "Ordina la demolizione dell'ospedale",
-        "description": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "open": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "variant": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "start": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "end": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "confirm": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "town": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "new": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”.",
-        "east": "Sui terreni degli edifici privati le trattative di acquisizione partono automaticamente, ma l'ospedale, che è una struttura pubblica del comune, non viene rimosso in automatico e blocca l'avvio dei lavori del binario. Clicca sull'ospedale e premi “Demolisci” tra i pulsanti in alto. Quando compare “Demolizione pianificata”, premi “Avanti”."
-      },
-      "step5": {
-        "title": "Attendi il completamento della tratta da acquisire",
-        "description": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "open": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "variant": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "start": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "end": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "confirm": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "town": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "new": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori.",
-        "east": "Fai avanzare il tempo e attendi l'acquisizione dei terreni privati, la rimozione dell'ospedale e il completamento dei lavori del binario. Servono alcuni mesi. In questa tratta il tempo di costruzione non viene saltato: verificherai che il binario venga completato con i normali lavori."
-      },
-      "step6": {
-        "title": "Posa il binario sopra la strada principale",
-        "description": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "open": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "variant": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "start": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "end": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "confirm": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "town": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "new": "Con “Ferrovia a doppio binario”, posa il binario a 6 m di altezza dall'estremità ovest a quella est della strada principale. Se lo fai passare sopra il centro della strada, non tocca i lotti privati lungo la via ed eviti l'acquisizione dei terreni. Se esce dalla strada e attraversa degli edifici, servono l'acquisizione dei terreni o la rimozione di strutture pubbliche.",
-        "east": "Infine, posa la “Ferrovia a doppio binario” a 6 m di altezza dall'estremità est della strada principale all'estremità ovest della banchina est. Quando le due banchine sono collegate, premi “Avanti” per saltare il tempo di costruzione."
-      },
-      "step7": {
-        "title": "Costruisci il deposito",
-        "description": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "open": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "variant": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "start": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "end": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "confirm": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "town": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "new": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato.",
-        "east": "Nel pannello di costruzione scegli “Deposito ferroviario” e costruiscilo sul lotto con il segnalino rosso a nord della cittadina. Anche questo va posizionato da te. Con “Avanti” il tempo di costruzione del deposito viene saltato e il deposito viene completato."
-      },
-      "step8": {
-        "title": "Regola curve e pendenze e collegati alla linea principale",
-        "description": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "open": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "variant": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "start": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "end": "Con “Binario ferroviario”, parti dal punto di allaccio a livello del suolo sul lato est del deposito, fai un ampio giro verso est passando per il segnalino a nord-est e collegati al punto di confluenza della linea principale, a 6 m di altezza. Per rispettare i limiti di curvatura e pendenza, usa come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "confirm": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "town": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "new": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo.",
-        "east": "Con “Binario ferroviario”, parti dal punto di allaccio a terra sul lato est del deposito, compi un ampio giro verso est passando per l'indicatore a nord-est e arriva al punto di innesto sulla linea principale, a 6 m di altezza. Per non superare i limiti di curvatura e pendenza, posiziona il binario usando come riferimento i punti intermedi rossi. Dopo aver confermato la forma con il clic destro, puoi regolarla trascinando i vertici e i punti di controllo."
-      },
-      "step9": {
-        "title": "Porta l'elettricità al deposito dalla centrale esistente",
-        "description": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "open": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "variant": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "start": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "end": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "confirm": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "town": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "new": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma.",
-        "east": "Per far circolare i treni devi collegare una linea elettrica dalla centrale. Con “Linea elettrica ad alta tensione”, collega il punto di allaccio della centrale al punto di allaccio condiviso sul lato est del deposito e conferma."
-      },
-      "step10": {
-        "title": "Inaugura la linea ferroviaria",
-        "description": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "open": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "variant": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "start": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "end": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "confirm": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "town": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "new": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti.",
-        "east": "Apri “Trasporto pubblico” → “+ Nuova linea” e scegli “Linea ferroviaria regionale”. Posiziona le fermate sulle banchine sopraelevate a ovest e a est, poi clicca sulla prima fermata per chiudere il giro. Conferma con tariffa 0 e intervallo obiettivo tra le corse di 5 minuti."
-      },
-      "step11": {
-        "title": "Verifica l'acquisizione dei veicoli e il servizio",
-        "description": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "open": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "variant": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "start": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "end": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "confirm": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "town": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "new": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri.",
-        "east": "Fai avanzare il tempo e controlla la capacità di trasporto e l'intervallo tra le corse della linea nella schermata di gestione del trasporto pubblico. Il deposito impiega qualche mese per procurarsi i veicoli. Quando la linea ha capacità di trasporto, l'inaugurazione è completata. I residenti scelgono il percorso considerando anche gli spostamenti a piedi, quindi con stazioni così vicine potrebbero non esserci ancora passeggeri."
-      },
-      "step12": {
-        "title": "Riepilogo della costruzione ferroviaria",
-        "description": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "open": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "variant": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "start": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "end": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "confirm": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "town": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "new": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza.",
-        "east": "La telecamera si è avvicinata alla stazione ovest. Guarda i treni fermi alla banchina. Hai realizzato banchine, fabbricato di stazione, linea principale, deposito con binario di raccordo, alimentazione elettrica e configurazione della linea. Hai affrontato l'acquisizione di terreni privati e la rimozione di una struttura pubblica, ed evitato l'acquisizione nelle tratte che passano sopra la strada. Potrai regolare allo stesso modo l'andamento del binario anche sulle altre linee, controllando raggio di curvatura e pendenza."
-      }
-    },
     "complete": {
       "title": "Tutorial completato",
       "description": "Congratulazioni! Hai completato il tutorial. Premi “Esci” per chiudere la guida e continuare a giocare liberamente con questa città.",
@@ -351,200 +229,10 @@
       "preparing": "Preparazione dello stato iniziale del tutorial in corso.",
       "finishFailed": "Impossibile terminare il tutorial. Riprova."
     },
-    "trade": {
-      "title": "Avvia il commercio internazionale",
-      "description": "Una fabbrica locale cerca sbocchi commerciali all'estero. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
-      "step1": {
-        "description": "Serve un molo da cui esportare gli alimenti prodotti su quest'isola. Costruisci un “Terminal container” sul lotto costiero con l'indicatore rosso. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
-        "title": "Costruisci un porto container"
-      },
-      "step2": {
-        "description": "Ci vogliono alcuni mesi perché la produzione e il trasporto della fabbrica entrino a regime: fai avanzare il tempo e guarda le esportazioni del porto. Chiudi e riapri i dettagli del terminal container: nella scheda “Movimentazione merci” puoi vedere i volumi di importazione ed esportazione.",
-        "title": "Verifica le esportazioni di alimenti"
-      },
-      "step3": {
-        "description": "Ora hai un luogo per importare ed esportare via nave. Adesso creiamo un luogo per importare ed esportare merci via ferrovia. Costruisci un “Scalo merci internazionale” sul lotto lungo la strada con l'indicatore rosso. Al confine orientale ci sono un binario che prosegue nel paese confinante e una stazione merci di confine.",
-        "title": "Costruisci la stazione merci internazionale"
-      },
-      "step4": {
-        "open": "Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e scegli “Banchina merci per container” in “Ferrovie”.",
-        "place": "Posa una piattaforma a nord della stazione merci internazionale, parallela alla stazione. Fai clic sinistro dentro il cerchio blu (ovest) per posizionare l'inizio e dentro il cerchio rosso (est) per posizionare la fine, poi fai clic destro nella vista 3D per confermare la forma. Imposta “Lato banchina” su “Interno”, verifica che la banchina si trovi dal lato del fabbricato di stazione (lato sud) e conferma. Quando hai finito, premi il pulsante “Avanti”.",
-        "title": "Costruisci una piattaforma accanto alla stazione"
-      },
-      "step5": {
-        "description": "Premi “Indietro” per tornare all'elenco, scegli “Binario ferroviario” e posa il binario dall'estremità est della piattaforma fino all'estremità ovest del binario che arriva dalla stazione merci di confine, fuori città.",
-        "title": "Posa il binario fino al confine"
-      },
-      "step6": {
-        "title": "Costruisci un deposito",
-        "description": "Costruisci un “Deposito ferroviario” sul lotto lungo il binario con l'indicatore rosso. Trattandosi di un tutorial, premendo “Avanti” il tempo di costruzione viene saltato e il deposito viene completato."
-      },
-      "step7": {
-        "title": "Collega il deposito alla linea principale",
-        "description": "Posa un binario di raccordo dal punto di allaccio all'estremità est del deposito fino alla linea principale. Fallo confluire nella linea principale verso est con un angolo ridotto, non ad angolo retto. Quando hai finito, premi il pulsante “Avanti”."
-      },
-      "step8": {
-        "description": "Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone e, con “Linea elettrica ad alta tensione” in “Elettricità”, collega il punto di allaccio della centrale solare a est della città a quello del deposito.",
-        "title": "Porta l'elettricità al deposito"
-      },
-      "step9": {
-        "description": "In “Trasporto pubblico” premi “+ Nuova linea” e scegli “Linea merci internazionale” come tipo. Posiziona le fermate sulle piattaforme della stazione merci internazionale e della stazione merci di confine, poi clicca sulla prima fermata per chiudere il giro e inaugurare la linea. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno.",
-        "title": "Inaugura la linea merci internazionale"
-      },
-      "step10": {
-        "description": "Fai avanzare il tempo e verifica che i treni merci inizino a circolare sulla linea merci internazionale. Il deposito impiega alcuni mesi per assumere personale, acquistare materiali e preparare i veicoli.",
-        "title": "Fai circolare i treni merci"
-      }
-    },
-    "mining": {
-      "title": "Estrai le risorse",
-      "description": "Sull'isola si nascondono risorse preziose, ma non c'è modo di trasportarle altrove. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
-      "step1": {
-        "description": "Attiva la visualizzazione delle risorse naturali e apri il pannello dei dettagli del filone a sud-est.",
-        "title": "Esamina il filone"
-      },
-      "step2": {
-        "description": "Costruisci una “Miniera di metallo” sul lotto con il segnalino rosso sopra il filone a sud-est. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
-        "title": "Costruisci la miniera"
-      },
-      "step3": {
-        "description": "Costruisci una “Stazione di carico del minerale” sul grande lotto esistente a sud-est della miniera. Nella stazione di carico il minerale estratto dalla miniera viene caricato sui treni.",
-        "title": "Costruisci una stazione di carico accanto alla miniera"
-      },
-      "step4": {
-        "description": "Costruisci una “Stazione di scarico del minerale” sul grande lotto esistente a sud del porto. Nella stazione di scarico il minerale arrivato in treno viene scaricato e portato via.",
-        "title": "Costruisci una stazione di scarico vicino al porto"
-      },
-      "step5": {
-        "description": "Costruisci un “Porto per rinfuse” sul lotto con il segnalino rosso lungo la costa.",
-        "title": "Costruisci il porto per rinfuse"
-      },
-      "step6": {
-        "open": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
-        "loading": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
-        "unloading": "Nella sezione Ferrovie scegli “Banchina merci per minerali” e collega le due coppie di indicatori: a sud-ovest della stazione di carico e a sud della stazione di scarico. Orienta ogni banchina verso la propria struttura.",
-        "title": "Costruisci una piattaforma accanto alla stazione"
-      },
-      "step7": {
-        "town": "Posa un binario merci dall'estremità est della banchina lato porto, passando a sud del punto intermedio della strada, fino all'estremità nord-ovest della banchina lato montagna. Il binario non è ancora collegato, quindi posalo tu. Usa le curve per allineare la direzione di marcia, nella tratta in salita sulla montagna imposta l'adattamento al terreno su “Non seguire” e regola la forma finché non spariscono le violazioni di pendenza e curvatura segnalate in rosso. Aggiungi punti intermedi in modo che ogni tratta non superi i 500 m.",
-        "climb": "Posa un binario merci dall'estremità est della banchina lato porto, passando a sud del punto intermedio della strada, fino all'estremità nord-ovest della banchina lato montagna. Il binario non è ancora collegato, quindi posalo tu. Usa le curve per allineare la direzione di marcia, nella tratta in salita sulla montagna imposta l'adattamento al terreno su “Non seguire” e regola la forma finché non spariscono le violazioni di pendenza e curvatura segnalate in rosso. Aggiungi punti intermedi in modo che ogni tratta non superi i 500 m.",
-        "title": "Collega le due stazioni con un binario"
-      },
-      "step8": {
-        "title": "Costruisci un deposito",
-        "description": "Costruisci un “Deposito ferroviario” sul lotto esistente a sud-ovest del porto. Orientalo in modo che dal punto di allaccio all'estremità est si possa posare un binario di raccordo fino alla banchina lato porto."
-      },
-      "step9": {
-        "title": "Collega il deposito alla linea principale",
-        "description": "Posa un binario di raccordo dal punto di allaccio a terra all'estremità est del deposito fino all'estremità ovest della banchina lato porto. Fallo confluire in modo fluido con un angolo ridotto."
-      },
-      "step10": {
-        "description": "Posa una linea elettrica dal punto di allaccio della centrale solare esistente al punto di allaccio condiviso all'estremità est del deposito.",
-        "title": "Porta l'elettricità al deposito"
-      },
-      "step11": {
-        "description": "Con “Trasporto pubblico” → “Nuova linea” → “Linea merci per minerali”, posiziona le fermate sulle banchine merci del minerale lato montagna e lato porto, poi clicca sulla prima fermata per chiudere il giro. Su un binario unico i treni non possono incrociarsi, quindi imposta l'intervallo obiettivo tra le corse a 45 minuti, il tempo che serve a un treno per fare andata e ritorno, e conferma.",
-        "title": "Inaugura la linea merci per minerali"
-      },
-      "step12": {
-        "description": "Fai avanzare il tempo per mettere in moto estrazione, carico, trasporto ferroviario, scarico ed esportazione. L'acquisizione dei veicoli e l'avvio del trasporto richiedono alcuni mesi.",
-        "title": "Fai avanzare il tempo"
-      },
-      "step13": {
-        "description": "Fai avanzare il tempo e controlla nei dettagli del porto per rinfuse sulla costa il minerale ricevuto ed esportato. L'acquisizione dei veicoli, l'estrazione e il trasporto richiedono alcuni mesi.",
-        "title": "Verifica le esportazioni di minerale"
-      }
-    },
-    "tourism": {
-      "title": "Sviluppa il turismo",
-      "description": "Mancano un porto e degli alloggi per accogliere i viaggiatori diretti alle rovine dell'isola, e non c'è nemmeno una linea di autobus per loro. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
-      "step1": {
-        "description": "Costruisci un “Hotel di villeggiatura” sul lotto con l'indicatore rosso a ovest delle rovine antiche. Trattandosi di un tutorial, il tempo di costruzione viene saltato.",
-        "title": "Costruisci un hotel vicino alle rovine"
-      },
-      "step2": {
-        "description": "Serve un porto per accogliere i turisti. Costruisci un “Terminal crociere” sul lotto del porto con l'indicatore.",
-        "title": "Costruisci il terminal per navi da crociera"
-      },
-      "step3": {
-        "description": "I turisti non hanno un'auto propria, quindi devi predisporre il trasporto pubblico. Apri “Trasporto pubblico” → “Nuova linea” e scegli “Linea di autobus”. Posiziona le fermate sulle strade con gli indicatori rossi in quest'ordine: porto → abitazioni → rovine → abitazioni, poi clicca sulla fermata del porto per chiudere il giro. Imposta la tariffa a 0 e l'intervallo obiettivo tra le corse a 1 minuto, poi conferma.",
-        "title": "Crea una linea di autobus tra il porto e le rovine"
-      },
-      "step4": {
-        "description": "Fai avanzare il tempo per accogliere i turisti. L'entrata in funzione delle strutture e l'acquisizione degli autobus richiedono alcuni mesi.",
-        "title": "Fai avanzare il tempo"
-      },
-      "step5": {
-        "description": "Controlla le vendite del ristorante davanti alle rovine e i passeggeri della linea di autobus che hai creato. L'obiettivo è raggiunto quando i turisti sono arrivati, le vendite del ristorante superano il livello iniziale e l'autobus viene usato. Se serve, fai avanzare ancora il tempo.",
-        "title": "Controlla vendite e passeggeri dell'autobus"
-      }
-    },
     "intro": {
-      "controls": "Sei il nuovo sindaco: ti chiediamo di costruire una città in cui i residenti possano vivere sereni. Questa cittadina non ha ancora né abitazioni per accogliere nuovi residenti né l'elettricità e l'acqua corrente indispensabili alla vita quotidiana. Prolunga la strada, ricava un quartiere residenziale e porta acqua ed elettricità alle nuove case.",
-      "scenario4": "Vorremmo collegare con la ferrovia la zona residenziale e i luoghi di lavoro, ma nell'area prevista sorgono edifici privati e un ospedale pubblico. Acquista i terreni e demolisci l’ospedale per fare spazio ai binari. Supera la strada con un viadotto, controllando curve e pendenze. Quando le stazioni e il deposito saranno pronti, alimenta la linea e fai partire i treni.",
-      "trade": "Una fabbrica alimentare locale ti ha chiesto aiuto per vendere i suoi prodotti anche all'estero. Sarebbe utile anche predisporre una via per far arrivare dall'estero le merci di cui la città ha bisogno. Spedisci dal porto gli alimenti della fabbrica e fai arrivare dal paese vicino, con i treni merci, quello che manca in città.",
-      "mining": "Quest'isola custodisce risorse preziose. Tuttavia non c'è modo di trasportarle dalla montagna al porto, e queste ricchezze restano inutilizzate per l'economia dell'isola. Apri una miniera in montagna e trasporta il minerale al porto con i treni merci per poterlo esportare.",
-      "tourism": "Gli abitanti dell'isola vorrebbero che sempre più persone visitassero le antiche rovine dell'entroterra. Però mancano un porto e degli alloggi per accogliere i viaggiatori, e non c'è ancora una linea di autobus dal porto alla città. Costruisci un albergo vicino alle rovine e collegale al terminal passeggeri con una linea di autobus. Quando arrivano i turisti, controlla quanti prendono l’autobus e quanto incassa il ristorante davanti alle rovine.",
+      "controls": "Hai appena assunto la carica di sindaco: costruisci una città in cui si viva sereni. Le case di questo paese non hanno ancora elettricità né acqua. Fai un giro in città, poi porta elettricità e acqua alle case, accogli il sobborgo vicino e fai partire una metropolitana diretta all’estero.",
       "heading": "Una richiesta per il sindaco",
-      "windowTitle": "Tutorial",
-      "marine": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola alla cittadina con un traghetto."
-    },
-    "marine": {
-      "title": "Sviluppa il mare",
-      "description": "Questa cittadina affacciata sulla baia non ha ancora né un porto né impianti petroliferi. Ricava dal mare il terreno per un attracco per petroliere e portaci il greggio del giacimento sottomarino con un oleodotto per esportarlo. Costruisci un ponte sospeso all’imbocco della baia e collega l’isola alla cittadina con un traghetto.",
-      "step1": {
-        "title": "Pianifica una colmata",
-        "description": "Per costruire un porto servono una banchina portuale dove possano attraccare le grandi navi e del terreno su cui costruire le strutture. Ricava dal mare il terreno per il porto colmando il fondo della baia. Premi l'icona Movimento terra, fai clic sinistro sui quattro indicatori rossi nell'ordine per tracciare l'area e fai clic destro per chiuderla. Verifica che il tipo di preventivo sia “Colmata” e conferma i lavori."
-      },
-      "step2": {
-        "title": "Completa il terreno di colmata",
-        "description": "Fai avanzare il tempo di almeno un mese con “Avvia”, poi premi “Avanti”. In questa lezione non ci sono imprese che eseguono i lavori, quindi con “Avanti” il tempo di costruzione della colmata viene saltato. Al termine, dove c'era il mare ci sarà terreno, e il bordo rivolto verso il mare diventerà una banchina portuale dove le navi possono attraccare."
-      },
-      "step3": {
-        "title": "Porta una strada fino al terreno di colmata",
-        "description": "Anche se costruisci un porto o un terminal petrolifero sul terreno di colmata, senza un collegamento stradale le persone non possono venire a lavorare e le merci non possono essere trasportate. Costruisci una strada dall'estremità della strada cittadina fino al terreno di colmata. In questa lezione la strada viene completata non appena la confermi. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione."
-      },
-      "step4": {
-        "title": "Costruisci il molo per petroliere",
-        "description": "Le petroliere che trasportano il greggio sono grandi navi, quindi un porto si può costruire solo dove il mare davanti alla banchina portuale è abbastanza profondo. La banchina del terreno di colmata si affaccia su acque profonde ed è adatta a un porto. Premi l'icona degli edifici, scegli “Pontile petroliero” nella categoria “Porti”, fai clic sinistro dentro il cerchio rosso sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
-      },
-      "step5": {
-        "title": "Getta un ponte sospeso sull'imboccatura della baia",
-        "description": "Su entrambe le sponde dell'imboccatura della baia l'autostrada si interrompe. L'imboccatura è larga ben 1,6 km: un normale ponte su una fila di piloni non basta, quindi collega le due sponde con un ponte sospeso, capace di coprire una lunga distanza in un'unica campata. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Ponte sospeso a 4 corsie” in “Autostrade” e traccialo dall'estremità nord (cerchio blu) all'estremità sud (cerchio rosso). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
-      },
-      "step6": {
-        "title": "Trova il giacimento petrolifero sottomarino",
-        "description": "Ora sfrutterai le risorse del mare. Prima di costruire il terminal petrolifero, verifica che sotto il mare vicino ci sia un giacimento di petrolio. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
-        "show": "Tra le schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Vedrai un giacimento petrolifero esteso sotto il fondale della baia. Clicca sul giacimento vicino all'indicatore rosso per aprirne i dettagli."
-      },
-      "step7": {
-        "title": "Costruisci il terminal petrolifero",
-        "description": "Il greggio estratto dal giacimento sottomarino viene inviato con un oleodotto al terminal petrolifero sulla costa e da lì immesso sul mercato. Il terminal va costruito affacciato su una banchina portuale, dove può arrivare l'oleodotto. Premi l'icona degli edifici, scegli “Terminal dell'oleodotto” nella categoria “Porti”, fai clic sinistro dentro il cerchio rosso sulla banchina per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
-      },
-      "step8": {
-        "title": "Costruisci la piattaforma petrolifera",
-        "description": "La piattaforma petrolifera che estrae il greggio deve sorgere in mare, proprio sopra il giacimento. Premi l'icona degli edifici, scegli “Piattaforma petrolifera offshore” nella categoria “Agricoltura e risorse”, fai clic sinistro dentro il cerchio rosso sul mare per scegliere la posizione e premi “Conferma costruzione” nel pannello di costruzione. In questa lezione il tempo di costruzione viene saltato."
-      },
-      "step9": {
-        "title": "Collegali con un oleodotto",
-        "description": "Invia il greggio estratto dalla piattaforma al terminal petrolifero con un oleodotto sottomarino. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Oleodotto sottomarino” in “Petrolio” e traccia la linea dal punto di allaccio della piattaforma a quello del terminal petrolifero. Dopo averlo confermato, premi “Avanti” e l'oleodotto verrà completato subito."
-      },
-      "step10": {
-        "title": "Esporta il greggio",
-        "description": "Il terminal petrolifero vende sul mercato il greggio che riceve, e il molo per petroliere lo acquista e lo esporta all'estero via nave. Ci vorranno alcuni mesi perché arrivino i lavoratori e il greggio inizi a vendersi. Fai avanzare il tempo di qualche mese con “Avvia”, poi premi “Avanti”. Se non è ancora stato esportato nulla, fai avanzare ancora un po' e premi di nuovo."
-      },
-      "step11": {
-        "title": "Costruisci un molo per traghetti",
-        "description": "L'isola al largo non ha alcun collegamento con la città. Attiva un servizio di traghetti, così che i suoi residenti possano raggiungere la città. Per prima cosa, costruisci un molo per traghetti sulla costa della città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Molo dei traghetti” in “Rotte marittime” e traccialo dalla riva (cerchio blu) verso il mare (cerchio rosso). Fai clic destro per confermare la forma, premi “Conferma” nel pannello di costruzione e poi “Avanti”."
-      },
-      "step12": {
-        "title": "Traccia la rotta dei traghetti",
-        "description": "Ora traccia la rotta che il traghetto percorrerà dal molo dell'isola a quello della città. Una rotta non può attraversare la terraferma: aggira il lato nord dell'isola, passa sotto il ponte sospeso all'imboccatura della baia ed entra nella baia, facendo clic sinistro lungo il tragitto per posizionare dei punti. Scegli “Rotta dei traghetti” in “Rotte marittime”, collega la punta del molo dell'isola alla punta del molo della città, conferma e poi premi “Avanti”."
-      },
-      "step13": {
-        "title": "Inaugura la linea di traghetti",
-        "description": "Infine, crea la linea di traghetti che percorre la rotta. Con Trasporto pubblico → Nuova linea → Linea di traghetti, posiziona le fermate sul molo dell'isola e su quello della città, clicca sulla prima fermata per chiudere il giro e conferma. Una volta creata la linea, il tutorial è completato. Per far navigare davvero le navi serve anche un bacino di manutenzione che le dia a noleggio."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

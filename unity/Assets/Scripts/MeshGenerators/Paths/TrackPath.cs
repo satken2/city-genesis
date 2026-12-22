@@ -1571,9 +1571,9 @@ public class TrackPath : IPathMeshGenerator
     public static List<TrackCorridorInfo.PercentRange> GetElevatedPercentRanges(List<Vector3> points, float baseHeight)
         => GetPredicatePercentRanges(points, i => points[i].y - baseHeight - Utils.GetGroundHeight(points[i]) > TunnelSectionUtil.GROUND_SNAP_EPSILON);
 
-    /// <summary>Return continuous point intervals away from terrain (elevated or below ground by more than GROUND_SNAP_EPSILON).</summary>
-    internal static List<TrackCorridorInfo.PercentRange> GetNonGroundPercentRanges(List<Vector3> points, float baseHeight)
-        => GetPredicatePercentRanges(points, i => Mathf.Abs(points[i].y - baseHeight - Utils.GetGroundHeight(points[i])) > TunnelSectionUtil.GROUND_SNAP_EPSILON);
+    /// <summary>Return continuous point intervals below terrain (cuttings and tunnels) by more than GROUND_SNAP_EPSILON.</summary>
+    internal static List<TrackCorridorInfo.PercentRange> GetBelowGroundPercentRanges(List<Vector3> points, float baseHeight)
+        => GetPredicatePercentRanges(points, i => Utils.GetGroundHeight(points[i]) - (points[i].y - baseHeight) > TunnelSectionUtil.GROUND_SNAP_EPSILON);
 
     private static List<TrackCorridorInfo.PercentRange> GetPredicatePercentRanges(List<Vector3> points, System.Func<int, bool> predicate)
     {

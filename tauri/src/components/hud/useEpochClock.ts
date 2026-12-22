@@ -1,20 +1,20 @@
 /**
  * 次のエポックまでの残り時間と、時間を止める操作(コックピットが持つ)
  *
- * 時計の正は Unity の太陽で、1周期は朝から始まり、終わりより手前で日が沈んで残りは夜。周期が終わると Unity が `epoch:due` を送り、
+ * 時計の正は Unity の太陽で、1周期は朝から始まり、設定の「ターン中の空」に従って進む。周期が終わると Unity が `epoch:due` を送り、
  * onDue が開始ボタンと同じ手順でエポックを始める。始められなかったら、渡された stop で時間を止める。
- * UI が持つのは周期の長さ・時間を止めているか・正午に置くかだけで、変わったときと Unity の再起動時に送る。
+ * UI が持つのは周期の長さ・時間を止めているか・空の選択だけで、変わったときと Unity の再起動時に送る。
  * 開始ボタンが押せない間(市庁舎の建設前)も止めて送る。時間を止めても交通の演出は止めない。
  *
  * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(記録が無ければ2分、最短30秒)。かけた時間は
  * 前のエポックの完了から次のエポックの開始までの実時間で、時間を止めていても延長しても固定していても同じに数える。
  * 記録は保存せず、下の停止状態と同じく都市を開く・切り替えるたびとモードが変わるたびに捨てる。
- * 残り時間の延長(`extendClock`)は Unity がその日だけ時計を遅くするもので、UI の周期の長さは変えない。
+ * 残り時間の延長(`extendClock`)は Unity がその日だけ残り時間を延ばすもので、UI の周期の長さは変えない。
  *
  * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開く・切り替えるたびとモードが変わるたびに
  * この既定へ戻す。通常モードではエポック完了時や誰も住んでいない待機状態の解除時にも手動停止を解除し、
  * 次のエポックへ進んだあとに止まったままにならないようにする。
- * 時間を固定する間は、止めたまま太陽を正午に置き、止める・進めるの切り替えもさせない(開始だけで進む)。
+ * 時間を固定する間は、設定によらず止めたまま太陽を正午に置き、止める・進めるの切り替えもさせない(開始だけで進む)。
  * - チュートリアル: 案内を読む間にターンが始まらず、明るい街で説明できるようにするため。
  * - 通常モードで誰も住んでいない間: 最初のターンをプレイヤーの手で始めさせ、開始ボタンを知らないまま待たせないため。
  */
@@ -26,7 +26,7 @@ import {
   IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockExtension, sendClockSettings, type ClockState,
 } from "../../utils/ipc";
 import { resolveSfxVolume } from "../../utils/playSound";
-import { loadAppSettings, type AppSettings } from "../../utils/settings";
+import { loadAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
 
 const FIRST_CYCLE_SECONDS = 120;
 const MIN_CYCLE_SECONDS = 30;
@@ -105,6 +105,7 @@ export function useEpochClock(options: {
     }
   }
   const [sfxVolume, setSfxVolume] = useState(() => resolveSfxVolume());
+  const [turnSky, setTurnSky] = useState<TurnSky>("evening");
   const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
   const [listening, setListening] = useState(false);
   const onDueRef = useRef(onDue);
@@ -116,6 +117,7 @@ export function useEpochClock(options: {
     const apply = (settings: AppSettings) => {
       if (disposed) return;
       setSfxVolume(resolveSfxVolume(settings.volumes));
+      setTurnSky(settings.turn_sky);
     };
     void loadAppSettings().then(apply).catch(console.error);
     const unsubscribe = subscribe<AppSettings>("settings-updated", apply);
@@ -125,12 +127,13 @@ export function useEpochClock(options: {
     };
   }, []);
 
-  const holdNoon = playMode === PLAY_MODE_TUTORIAL || awaitingResidents;
-  const shownStopped = stopped || holdNoon;
+  const fixed = playMode === PLAY_MODE_TUTORIAL || awaitingResidents;
+  const sky: TurnSky = fixed ? "noon" : turnSky;
+  const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;
   const cycleSeconds = epochCycleSeconds(turns.seconds);
-  const latestSettingsRef = useRef({ cycleSeconds, stopped: sentStopped, holdNoon });
-  latestSettingsRef.current = { cycleSeconds, stopped: sentStopped, holdNoon };
+  const latestSettingsRef = useRef({ cycleSeconds, stopped: sentStopped, sky });
+  latestSettingsRef.current = { cycleSeconds, stopped: sentStopped, sky };
 
   // Unity は clock:set に即座に clock:state で応えるため、受信リスナーの登録完了を待ってから設定を送る。
   // graphic-reconnected もここで1度だけ購読し、設定変更時の再登録による送信遅延を避ける。
@@ -160,7 +163,7 @@ export function useEpochClock(options: {
       listen("graphic-reconnected", () => {
         if (disposed) return;
         const current = latestSettingsRef.current;
-        void sendClockSettings(current.cycleSeconds, current.stopped, current.holdNoon).catch(console.error);
+        void sendClockSettings(current.cycleSeconds, current.stopped, current.sky).catch(console.error);
       }),
     ])
       .then(([fnState, fnDue, fnReconnect]) => {
@@ -187,14 +190,14 @@ export function useEpochClock(options: {
 
   useEffect(() => {
     if (!visible || !listening) return;
-    void sendClockSettings(cycleSeconds, sentStopped, holdNoon).catch(console.error);
-  }, [visible, listening, sessionId, cycleSeconds, sentStopped, holdNoon]);
+    void sendClockSettings(cycleSeconds, sentStopped, sky).catch(console.error);
+  }, [visible, listening, sessionId, cycleSeconds, sentStopped, sky]);
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
   const extendClock = useCallback(() => void sendClockExtension(CLOCK_EXTENSION_SECONDS).catch(console.error), []);
 
   const worldPaused = clock?.worldPaused === true;
-  return { clock, stopped: shownStopped, holdNoon, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock };
+  return { clock, stopped: shownStopped, fixed, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock };
 }
 
 /** 手元で減らした残り秒数。 */

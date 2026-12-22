@@ -12,6 +12,7 @@
 | `collapsed-rubble-normal.png` | 倒壊した建物の瓦礫の法線マップ(6m周期、NormalGL) | 同上 | 自作 |
 | `collapsed-sand-albedo.png` / `collapsed-sand-normal.png` | 倒壊した建物の砂の山のアルベドと法線マップ(3m周期、NormalGL) | 同上 | 自作 |
 | `site-grass-albedo.png` / `site-grass-normal.png` | 建物の敷地の芝生（BD_GRASS）のアルベドと法線マップ（4m周期、NormalGL） | 自作（手続き生成。非公開の制作ツール `genesis-gallery` の `pipeline/jobs/build_site_grass_textures.py`） | 自作 |
+| `graffiti-atlas.png` | 治安の悪い区画の壁に重ねる落書き(4列4段。Aが塗料の濃さ) | 自作(手続き生成。非公開の制作ツール `genesis-gallery` の `pipeline/jobs/build_street_decay_textures.py`) | 自作 |
 | `path-ballast-albedo.png` / `path-ballast-normal.png` | 線路バラスト(PATH_ROADBED)のアルベドと法線マップ(2m周期、NormalGL) | 自作(手続き生成。非公開の制作ツール `genesis-gallery` の `pipeline/jobs/build_path_surface_textures.py`) | 自作 |
 | `path-concrete-albedo.png` / `path-concrete-normal.png` | パス共通コンクリート(PATH_CONCRETE、4m周期)と枕木(MAT_RAIL_SLEEPER、2m周期)のアルベドと法線マップ(NormalGL) | 同上 | 自作 |
 | `path-asphalt-albedo.png` / `path-asphalt-normal.png` | 舗装アスファルト(PATH_ASPHALT)のアルベド濃淡と法線マップ(2m周期、NormalGL)。アルベドの濃淡はレールの踏面(PATH_RAIL)の筋にも使う | 自作(手続き生成。非公開の制作ツール `genesis-gallery` の `pipeline/jobs/build_path_surface_textures.py`) | 自作 |

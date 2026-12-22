@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "운전자",
+    "destination": "목적지",
+    "nextStop": "다음 정차",
+    "stoppedAt": "현재 위치",
+    "outsideCity": "도시 밖",
+    "passengers": "승객",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "화물",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "타기",
+    "leave": "내리기",
+    "view": {
+      "driver": "운전석",
+      "left": "왼쪽 좌석",
+      "right": "오른쪽 좌석",
+      "outside": "외부"
+    },
+    "gone": "이 탈것은 더 이상 없습니다.",
+    "bulkCarrier": "벌크선"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Fører",
+    "destination": "Mål",
+    "nextStop": "Næste stop",
+    "stoppedAt": "Nu ved",
+    "outsideCity": "Uden for byen",
+    "passengers": "Passagerer",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Last",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Stig på",
+    "leave": "Stig af",
+    "view": {
+      "driver": "Førerplads",
+      "left": "Venstre",
+      "right": "Højre",
+      "outside": "Udefra"
+    },
+    "gone": "Dette køretøj er væk.",
+    "bulkCarrier": "Bulkskib"
+  }
+}

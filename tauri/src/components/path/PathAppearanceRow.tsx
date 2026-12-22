@@ -13,7 +13,7 @@ import "./PathDetailPanel.css";
  * Appearance numbers the variant has in the open city (asked from Unity, which alone knows the models).
  * Empty until Unity replies, and stays empty when Unity is not connected.
  */
-export function usePathAppearances(variant: number | undefined): number[] {
+export function usePathAppearances(windowType: string, variant: number | undefined): number[] {
   const [appearances, setAppearances] = useState<number[]>([]);
   useEffect(() => {
     setAppearances([]);
@@ -22,17 +22,31 @@ export function usePathAppearances(variant: number | undefined): number[] {
     const unlisten = listen<PathAppearances>(IPC_EVENT_PATH_APPEARANCES, event => {
       if (!disposed && event.payload.variant === variant) setAppearances(event.payload.appearances);
     });
-    void unlisten.then(() => disposed ? undefined : queryPathAppearances("path_detail", variant)).catch(() => undefined);
+    void unlisten.then(() => disposed ? undefined : queryPathAppearances(windowType, variant)).catch(() => undefined);
     return () => { disposed = true; void unlisten.then(off => off()); };
-  }, [variant]);
+  }, [windowType, variant]);
   return appearances;
 }
 
 /**
+ * Select listing the standard appearance and the variant's appearances. A number the open city's models lack (another
+ * pack, or a rebuilt variant) stays selectable so the player can see and change it; Unity draws it as standard.
+ */
+export function PathAppearanceSelect({ value, appearances, disabled, onChange }: {
+  value: number; appearances: number[]; disabled: boolean; onChange: (appearance: number) => void;
+}) {
+  const { t } = useTranslation();
+  const options = [...new Set([PATH_APPEARANCE_STANDARD, ...appearances, value])].sort((a, b) => a - b);
+  return <select id="path-appearance" className="zone-change-select" value={value} disabled={disabled}
+    onChange={e => onChange(Number(e.target.value))}>
+    {options.map(number => <option key={number} value={number}>
+      {number === PATH_APPEARANCE_STANDARD ? t("path.appearanceStandard") : t("path.appearanceNumber", { number })}
+    </option>)}
+  </select>;
+}
+
+/**
  * Appearance row of the path detail basic information grid (label + value cells).
- *
- * Lists the standard appearance and the variant's appearances. A number the open city's models lack (another pack,
- * or a rebuilt variant) stays selectable so the player can see and change it; Unity draws it as standard.
  * The choice is saved immediately, and Unity redraws the path.
  */
 export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved, disabled = false }: {
@@ -56,16 +70,11 @@ export function PathAppearanceRow({ path, appearances, apiBaseUrl, onSaved, disa
     finally { setSaving(false); }
   }
 
-  const options = [...new Set([PATH_APPEARANCE_STANDARD, ...appearances, path.appearance])].sort((a, b) => a - b);
   return <>
     <label className="agent-detail-label" htmlFor="path-appearance">{t("path.appearance")}</label>
     <span className="agent-detail-value">
-      <select id="path-appearance" className="zone-change-select" value={path.appearance} disabled={disabled || saving}
-        onChange={e => void save(Number(e.target.value))}>
-        {options.map(number => <option key={number} value={number}>
-          {number === PATH_APPEARANCE_STANDARD ? t("path.appearanceStandard") : t("path.appearanceNumber", { number })}
-        </option>)}
-      </select>
+      <PathAppearanceSelect value={path.appearance} appearances={appearances} disabled={disabled || saving}
+        onChange={appearance => void save(appearance)} />
       {error && <span className="zone-change-error" role="alert">{error}</span>}
     </span>
   </>;

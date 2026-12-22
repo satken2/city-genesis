@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Sürücü",
+    "destination": "Varış yeri",
+    "nextStop": "Sonraki durak",
+    "stoppedAt": "Şu an",
+    "outsideCity": "Şehir dışı",
+    "passengers": "Yolcular",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Yük",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Bin",
+    "leave": "İn",
+    "view": {
+      "driver": "Sürücü",
+      "left": "Sol koltuk",
+      "right": "Sağ koltuk",
+      "outside": "Dışarıdan"
+    },
+    "gone": "Bu araç artık yok.",
+    "bulkCarrier": "Dökme yük gemisi"
+  }
+}

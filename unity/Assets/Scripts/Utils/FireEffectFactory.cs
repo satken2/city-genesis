@@ -11,6 +11,7 @@ using UnityEngine.Rendering;
 /// - Chimney (outlet of an operating building): a light plume bent by the prevailing wind; the caller sets its emission.
 /// - Explosion (blasting a building): a one-shot flash, fireball, smoke, ground dust, and flying fragments.
 /// - Fireworks (achievements unlocked by an epoch): colored shells rising around the view and bursting into sparks.
+/// - Water jet (fire engines): a stream arcing from a nozzle to a burning building, with spray where it lands.
 ///
 /// Asset independence
 /// --------------
@@ -275,6 +276,66 @@ public static class FireEffectFactory
         shape.mesh = windows;
         shape.meshShapeType = ParticleSystemMeshShapeType.Vertex;
         SetRise(ps, rise);
+    }
+
+    /// <summary>
+    /// Stream of water thrown from a nozzle to a point on a burning building (world positions), falling under real gravity,
+    /// and the spray bursting there. Not yet playing; the caller starts each system through PauseableParticles.
+    /// </summary>
+    public static GameObject CreateWaterJet(Vector3 from, Vector3 to, Transform parent)
+    {
+        EnsureMaterials();
+        var root = new GameObject("WaterJet");
+        root.transform.SetParent(parent, false);
+        root.transform.position = from;
+        Vector3 path = to - from;
+        float flight = Mathf.Clamp(new Vector2(path.x, path.z).magnitude / 17f, 0.9f, 2.6f);
+        Vector3 launch = path / flight - Physics.gravity * (flight * 0.5f);
+
+        ParticleSystem jet = AddSystem(root.transform, "Jet", _smokeMaterial, 340);
+        var main = jet.main;
+        main.duration = 5f;
+        main.startLifetime = flight;
+        main.startSpeed = new ParticleSystem.MinMaxCurve(launch.magnitude * 0.985f, launch.magnitude * 1.015f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.24f, 0.4f);
+        main.gravityModifier = 1f;
+        var emission = jet.emission;
+        emission.rateOverTime = 120f;
+        var shape = jet.shape;
+        shape.shapeType = ParticleSystemShapeType.Cone;
+        shape.angle = 1.1f;
+        shape.radius = 0.04f;
+        shape.rotation = Quaternion.LookRotation(launch).eulerAngles;
+        SetColorOverLifetime(jet,
+            new[] { new GradientColorKey(new Color(0.72f, 0.82f, 0.9f), 0f), new GradientColorKey(new Color(0.86f, 0.9f, 0.93f), 1f) },
+            new[] { new GradientAlphaKey(0.85f, 0f), new GradientAlphaKey(0.7f, 0.6f), new GradientAlphaKey(0.4f, 1f) });
+        SetSizeOverLifetime(jet, AnimationCurve.Linear(0f, 0.6f, 1f, 3f));
+        SetPuffVariants(jet);
+        SetRendererFloat(jet, SoftFadeDistanceId, 0.4f);
+        var streaks = jet.GetComponent<ParticleSystemRenderer>();
+        streaks.renderMode = ParticleSystemRenderMode.Stretch;
+        streaks.velocityScale = 0.05f;
+        streaks.lengthScale = 1.5f;
+
+        ParticleSystem spray = AddSystem(root.transform, "Spray", _smokeMaterial, 45);
+        spray.transform.localPosition = path;
+        main = spray.main;
+        main.duration = 3f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.6f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(1.5f, 3.5f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.9f, 1.8f);
+        main.startRotation = new ParticleSystem.MinMaxCurve(-Mathf.PI, Mathf.PI);
+        main.gravityModifier = 0.25f;
+        emission = spray.emission;
+        emission.rateOverTime = 22f;
+        SetDomeShape(spray, 0.6f);
+        SetColorOverLifetime(spray,
+            new[] { new GradientColorKey(new Color(0.8f, 0.86f, 0.9f), 0f), new GradientColorKey(new Color(0.88f, 0.9f, 0.92f), 1f) },
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(0.45f, 0.15f), new GradientAlphaKey(0f, 1f) });
+        SetSizeOverLifetime(spray, AnimationCurve.Linear(0f, 0.6f, 1f, 2f));
+        SetPuffVariants(spray);
+        SetRendererFloat(spray, SoftFadeDistanceId, 1f);
+        return root;
     }
 
     /// <summary>

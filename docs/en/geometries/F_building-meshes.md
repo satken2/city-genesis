@@ -59,6 +59,10 @@ At close range, the building's current name appears in the nameplate cells of `B
 
 Airport terminals use extruded letters made from the outlines of the rendered text. On terminals of any height, they stand on the main roof directly above the front entrance. The lettering stays level while each support follows the height and overhang of the roof. Once the letters are ready, they replace the airport name board and its supports. The letter faces light up at night when the building has power. If extrusion fails, the flat nameplate remains in place. Departure, arrival and gate signs stay unchanged.
 
+## Closed buildings
+
+A building that has stopped operating (`STATUS_PAUSED`) has no model of its own. Rules shared by every building give it a closed look: sign materials such as `BD_SIGN_ATLAS` become blank, ground-floor glass is drawn as lowered shutters except on homes, and weeds grow over the open parts of the site. Farm fields turn to grass. A model whose sign lettering uses some other material keeps its lettering when it closes (`ClosedBuildingLook`).
+
 ## Road-access frontages
 
 Facilities can provide entrances to which road rendering blends paving ([road meshes](G_road-meshes.md)). Frontages come from markers in prebuilt and port models or station-rotary layout plans. They exist only for active, paused, or scheduled-for-demolition buildings and do not depend on draw LOD.

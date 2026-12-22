@@ -98,12 +98,718 @@
       ]
     },
     {
-      "id": "controls.boundary",
+      "id": "controls.tour_town",
       "legacyStep": 4,
       "phases": [
         {
-          "id": "edge",
-          "textKey": "tutorial.controls.step4.description",
+          "id": "hall",
+          "textKey": "tutorial.controls.step4.hall",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -337,
+                8,
+                31
+              ],
+              "distance": 110,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.hall"
+          }
+        },
+        {
+          "id": "homes",
+          "textKey": "tutorial.controls.step4.homes",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -290,
+                6,
+                18
+              ],
+              "distance": 75,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_worn",
+      "legacyStep": 5,
+      "phases": [
+        {
+          "id": "aged",
+          "textKey": "tutorial.controls.step5.aged",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -236,
+                8,
+                19
+              ],
+              "distance": 75,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.aged"
+          }
+        },
+        {
+          "id": "closed",
+          "textKey": "tutorial.controls.step5.closed",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -209,
+                5,
+                19
+              ],
+              "distance": 65,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.closed"
+          }
+        },
+        {
+          "id": "collapsed",
+          "textKey": "tutorial.controls.step5.collapsed",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -182,
+                4,
+                19
+              ],
+              "distance": 75,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_incidents",
+      "legacyStep": 6,
+      "phases": [
+        {
+          "id": "fire",
+          "textKey": "tutorial.controls.step6.fire",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -155,
+                10,
+                19
+              ],
+              "distance": 85,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.fire"
+          }
+        },
+        {
+          "id": "crime",
+          "textKey": "tutorial.controls.step6.crime",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -128,
+                8,
+                19
+              ],
+              "distance": 75,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.crime"
+          }
+        },
+        {
+          "id": "sanitation",
+          "textKey": "tutorial.controls.step6.sanitation",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -101,
+                6,
+                15
+              ],
+              "distance": 75,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.sanitation"
+          }
+        },
+        {
+          "id": "accident",
+          "textKey": "tutorial.controls.step6.accident",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -79,
+                0,
+                45
+              ],
+              "distance": 120,
+              "yaw": 0,
+              "pitch": 40
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_works",
+      "legacyStep": 7,
+      "phases": [
+        {
+          "id": "planned",
+          "textKey": "tutorial.controls.step7.planned",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -43.5,
+                8,
+                19
+              ],
+              "distance": 90,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.planned"
+          }
+        },
+        {
+          "id": "constructing",
+          "textKey": "tutorial.controls.step7.constructing",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                10.5,
+                8,
+                19
+              ],
+              "distance": 95,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.constructing"
+          }
+        },
+        {
+          "id": "demolishing",
+          "textKey": "tutorial.controls.step7.demolishing",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                51,
+                8,
+                19
+              ],
+              "distance": 80,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.demolishing"
+          }
+        },
+        {
+          "id": "road",
+          "textKey": "tutorial.controls.step7.road",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                73,
+                0,
+                -50
+              ],
+              "distance": 130,
+              "yaw": 0,
+              "pitch": 40
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_sites",
+      "legacyStep": 8,
+      "phases": [
+        {
+          "id": "nonconforming",
+          "textKey": "tutorial.controls.step8.nonconforming",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                95,
+                8,
+                19
+              ],
+              "distance": 80,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.nonconforming"
+          }
+        },
+        {
+          "id": "far",
+          "textKey": "tutorial.controls.step8.far",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                124,
+                8,
+                53
+              ],
+              "distance": 105,
+              "yaw": 0,
+              "pitch": 32
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.far"
+          }
+        },
+        {
+          "id": "resource",
+          "textKey": "tutorial.controls.step8.resource",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                124,
+                0,
+                21
+              ],
+              "distance": 80,
+              "yaw": 0,
+              "pitch": 40
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_facilities",
+      "legacyStep": 9,
+      "phases": [
+        {
+          "id": "capacity",
+          "textKey": "tutorial.controls.step9.capacity",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                154,
+                10,
+                18
+              ],
+              "distance": 95,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.capacity"
+          }
+        },
+        {
+          "id": "disconnected",
+          "textKey": "tutorial.controls.step9.disconnected",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                181.5,
+                3,
+                18.5
+              ],
+              "distance": 70,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.disconnected"
+          }
+        },
+        {
+          "id": "stopped",
+          "textKey": "tutorial.controls.step9.stopped",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                209.5,
+                3,
+                18.5
+              ],
+              "distance": 70,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.stopped"
+          }
+        },
+        {
+          "id": "understaffed",
+          "textKey": "tutorial.controls.step9.understaffed",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                239,
+                8,
+                19
+              ],
+              "distance": 85,
+              "yaw": 0,
+              "pitch": 27
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_east",
+      "legacyStep": 10,
+      "phases": [
+        {
+          "id": "signs",
+          "textKey": "tutorial.controls.step10.signs",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                25,
+                6,
+                0
+              ],
+              "distance": 45,
+              "yaw": 62,
+              "pitch": 12
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.signs"
+          }
+        },
+        {
+          "id": "slum",
+          "textKey": "tutorial.controls.step10.slum",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                281,
+                0,
+                35
+              ],
+              "distance": 130,
+              "yaw": 0,
+              "pitch": 40
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.slum"
+          }
+        },
+        {
+          "id": "monorail",
+          "textKey": "tutorial.controls.step10.monorail",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                310,
+                6,
+                -20
+              ],
+              "distance": 240,
+              "yaw": 215,
+              "pitch": 26
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.monorail"
+          }
+        },
+        {
+          "id": "ropeway",
+          "textKey": "tutorial.controls.step10.ropeway",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                368,
+                15,
+                240
+              ],
+              "distance": 210,
+              "yaw": 25,
+              "pitch": 22
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.ropeway"
+          }
+        },
+        {
+          "id": "stations",
+          "textKey": "tutorial.controls.step10.stations",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                391,
+                2,
+                34
+              ],
+              "distance": 150,
+              "yaw": 0,
+              "pitch": 32
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.stations"
+          }
+        },
+        {
+          "id": "power",
+          "textKey": "tutorial.controls.step10.power",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                455,
+                8,
+                10
+              ],
+              "distance": 130,
+              "yaw": 20,
+              "pitch": 28
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.power"
+          }
+        },
+        {
+          "id": "border",
+          "textKey": "tutorial.controls.step10.border",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -115,154 +821,379 @@
               "target": [
                 500,
                 0,
-                0
+                15
               ],
-              "distance": 71,
-              "yaw": 90,
-              "pitch": 45
+              "distance": 190,
+              "yaw": 75,
+              "pitch": 25
             }
           },
           "until": {
             "type": "ack"
           }
-        }
-      ],
-      "afterCheck": [
-        {
-          "type": "scenarioAction",
-          "scenario": "controls",
-          "action": "expansion_proposals_on"
         }
       ]
     },
     {
-      "id": "controls.expansion",
-      "legacyStep": 5,
+      "id": "controls.tour_south",
+      "legacyStep": 11,
       "phases": [
         {
-          "id": "run",
-          "textKey": "tutorial.controls.step5.run",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.execute"
-            ],
-            "highlight": [
-              "hud.execute"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                240,
-                0,
-                -110
-              ],
-              "distance": 190,
-              "yaw": 0,
-              "pitch": 45
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "city_expansion_proposal"
-          }
-        },
-        {
-          "id": "proposal",
-          "textKey": "tutorial.controls.step5.proposal",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "expansion.apply",
-              "hud.execute"
-            ],
-            "highlight": [
-              "expansion.apply"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                240,
-                0,
-                -110
-              ],
-              "distance": 190,
-              "yaw": 0,
-              "pitch": 45
-            }
-          },
-          "until": {
-            "type": "entity",
-            "resource": "paths",
-            "where": [
-              {
-                "field": "left_lot_area",
-                "greaterThan": 0
-              },
-              {
-                "field": "status",
-                "oneOf": [
-                  {
-                    "$constant": "STATUS_SCHEDULED_CONSTRUCTION"
-                  },
-                  {
-                    "$constant": "STATUS_CONSTRUCTING"
-                  },
-                  {
-                    "$constant": "STATUS_ACTIVE"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "id": "explain",
-          "textKey": "tutorial.controls.step5.explain",
+          "id": "freight",
+          "textKey": "tutorial.controls.step11.freight",
           "ui": {
             "policy": "highlight",
             "allow": [],
-            "highlight": [
-              "hud.city_development"
-            ]
+            "highlight": []
           },
           "world": {
             "mode": "observe",
             "camera": {
               "target": [
-                240,
+                -20,
                 0,
-                -110
+                -215
               ],
-              "distance": 190,
+              "distance": 260,
               "yaw": 0,
-              "pitch": 45
+              "pitch": 35
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.freight"
+          }
+        },
+        {
+          "id": "overpass",
+          "textKey": "tutorial.controls.step11.overpass",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                369,
+                3,
+                -185
+              ],
+              "distance": 180,
+              "yaw": 340,
+              "pitch": 36
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.overpass"
+          }
+        },
+        {
+          "id": "airport",
+          "textKey": "tutorial.controls.step11.airport",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                115,
+                0,
+                -330
+              ],
+              "distance": 330,
+              "yaw": 188,
+              "pitch": 28
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.airport"
+          }
+        },
+        {
+          "id": "lrt",
+          "textKey": "tutorial.controls.step11.lrt",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -258,
+                0,
+                -140
+              ],
+              "distance": 230,
+              "yaw": 300,
+              "pitch": 32
             }
           },
           "until": {
             "type": "ack"
           }
         }
-      ],
-      "afterCheck": [
+      ]
+    },
+    {
+      "id": "controls.tour_waterfront",
+      "legacyStep": 12,
+      "phases": [
         {
-          "type": "scenarioAction",
-          "scenario": "controls",
-          "action": "expansion_proposals_off"
+          "id": "port",
+          "textKey": "tutorial.controls.step12.port",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -415,
+                0,
+                66
+              ],
+              "distance": 200,
+              "yaw": 300,
+              "pitch": 35
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.port"
+          }
+        },
+        {
+          "id": "island",
+          "textKey": "tutorial.controls.step12.island",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -365,
+                0,
+                345
+              ],
+              "distance": 300,
+              "yaw": 0,
+              "pitch": 35
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.island"
+          }
+        },
+        {
+          "id": "landfill",
+          "textKey": "tutorial.controls.step12.landfill",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -331,
+                5,
+                360
+              ],
+              "distance": 120,
+              "yaw": 0,
+              "pitch": 32
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.landfill"
+          }
+        },
+        {
+          "id": "offshore",
+          "textKey": "tutorial.controls.step12.offshore",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -205,
+                42,
+                375
+              ],
+              "distance": 230,
+              "yaw": 0,
+              "pitch": 12
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.offshore"
+          }
+        },
+        {
+          "id": "landmark",
+          "textKey": "tutorial.controls.step12.landmark",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -331,
+                25,
+                125
+              ],
+              "distance": 200,
+              "yaw": 115,
+              "pitch": 22
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "controls.tour_resources",
+      "legacyStep": 13,
+      "phases": [
+        {
+          "id": "oil",
+          "textKey": "tutorial.controls.step13.oil",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -256,
+                0,
+                350
+              ],
+              "distance": 330,
+              "yaw": 0,
+              "pitch": 30
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.oil"
+          }
+        },
+        {
+          "id": "ferry",
+          "textKey": "tutorial.controls.step13.ferry",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -120,
+                0,
+                340
+              ],
+              "distance": 220,
+              "yaw": 40,
+              "pitch": 30
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.ferry"
+          }
+        },
+        {
+          "id": "ore",
+          "textKey": "tutorial.controls.step13.ore",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                215,
+                0,
+                430
+              ],
+              "distance": 430,
+              "yaw": 0,
+              "pitch": 35
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.ore"
+          }
+        },
+        {
+          "id": "farewell",
+          "textKey": "tutorial.controls.step13.farewell",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                -110,
+                0,
+                20
+              ],
+              "distance": 430,
+              "yaw": 0,
+              "pitch": 40
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
         }
       ]
     },
     {
       "id": "controls.road",
-      "legacyStep": 6,
+      "legacyStep": 14,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step6.description",
+          "textKey": "tutorial.controls.step14.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -276,27 +1207,27 @@
             "mode": "blocked",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -307,11 +1238,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -340,27 +1271,27 @@
             "mode": "blocked",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -371,11 +1302,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -402,27 +1333,27 @@
             "mode": "path",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -433,11 +1364,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -462,27 +1393,27 @@
             "mode": "path",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -493,11 +1424,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -522,27 +1453,27 @@
             "mode": "path",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -553,11 +1484,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -570,7 +1501,7 @@
         },
         {
           "id": "confirm",
-          "textKey": "tutorial.controls.step6.confirm",
+          "textKey": "tutorial.guide.confirmRoad",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -586,27 +1517,27 @@
             "mode": "path",
             "markers": [
               [
-                160,
+                73,
                 0,
-                -180
+                0
               ],
               [
-                -40,
+                73,
                 0,
-                -180
+                210
               ]
             ],
             "path": {
               "points": [
                 [
-                  160,
+                  73,
                   0,
-                  -180
+                  0
                 ],
                 [
-                  -40,
+                  73,
                   0,
-                  -180
+                  210
                 ]
               ],
               "radius": 12,
@@ -617,11 +1548,11 @@
             },
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -645,17 +1576,17 @@
           {
             "field": "start_point",
             "equals": [
-              160,
+              73,
               0,
-              -180
+              0
             ]
           },
           {
             "field": "end_point",
             "equals": [
-              -40,
+              73,
               0,
-              -180
+              210
             ]
           },
           {
@@ -681,11 +1612,11 @@
     },
     {
       "id": "controls.road_active",
-      "legacyStep": 7,
+      "legacyStep": 15,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step7.description",
+          "textKey": "tutorial.controls.step15.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -699,11 +1630,11 @@
             "mode": "observe",
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -729,11 +1660,11 @@
     },
     {
       "id": "controls.parcels",
-      "legacyStep": 8,
+      "legacyStep": 16,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step8.description",
+          "textKey": "tutorial.controls.step16.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -743,11 +1674,11 @@
             "mode": "observe",
             "camera": {
               "target": [
-                60,
+                73,
                 0,
-                -190
+                110
               ],
-              "distance": 160,
+              "distance": 260,
               "yaw": 0,
               "pitch": 50
             }
@@ -771,444 +1702,6 @@
       }
     },
     {
-      "id": "controls.zone_split",
-      "legacyStep": 9,
-      "phases": [
-        {
-          "id": "enter",
-          "textKey": "tutorial.controls.step9.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district"
-            ],
-            "highlight": [
-              "hud.district"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                150,
-                0,
-                -110
-              ],
-              "distance": 420,
-              "yaw": 0,
-              "pitch": 55
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "zone_edit"
-          }
-        },
-        {
-          "id": "create",
-          "textKey": "tutorial.controls.step9.create",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district"
-            ],
-            "highlight": [
-              "zone_edit.tool:create",
-              "zone_edit.mode:road"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                60,
-                0,
-                -180
-              ]
-            ],
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "paths",
-        "target": "controls.road",
-        "where": [
-          {
-            "field": "zone_id",
-            "greaterThan": 0
-          },
-          {
-            "field": "zone_id",
-            "notEquals": {
-              "$ref": "support.zone"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "controls.zone_explain",
-      "legacyStep": 10,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step10.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.zone_detail",
-      "legacyStep": 11,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step11.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.displayTray:district"
-            ],
-            "highlight": [
-              "hud.displayTray:district"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "zone_detail"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.regulation",
-      "legacyStep": 12,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step12.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "zones",
-        "where": [
-          {
-            "field": "allowed_bd_mask",
-            "equals": 3
-          },
-          {
-            "field": "zone_id",
-            "notEquals": {
-              "$ref": "support.zone"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "controls.parcel_detail",
-      "legacyStep": 13,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step13.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district",
-              "hud.displayTray:parcel"
-            ],
-            "highlight": [
-              "hud.displayTray:parcel"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                90,
-                0,
-                -196
-              ]
-            ],
-            "camera": {
-              "target": [
-                90,
-                0,
-                -196
-              ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "parcel_detail"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.regulation_summary",
-      "legacyStep": 14,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step14.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.district"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.home",
-      "legacyStep": 15,
-      "phases": [
-        {
-          "id": "open",
-          "textKey": "tutorial.controls.step15.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction"
-            ],
-            "highlight": [
-              "hud.construction"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "building_construction"
-          }
-        },
-        {
-          "id": "select",
-          "textKey": "tutorial.controls.step15.select",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction",
-              "building.category:1",
-              "building.variant:2001",
-              "building.back",
-              "building.cancel",
-              "building.confirm"
-            ],
-            "highlight": [
-              "building.category:1",
-              "building.variant:2001",
-              "building.confirm"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "buildings",
-        "bind": "controls.home",
-        "where": [
-          {
-            "field": "variant",
-            "equals": {
-              "$constant": "VARIANT_APARTMENT"
-            }
-          },
-          {
-            "field": "status",
-            "oneOf": [
-              {
-                "$constant": "STATUS_SCHEDULED_CONSTRUCTION"
-              },
-              {
-                "$constant": "STATUS_CONSTRUCTING"
-              },
-              {
-                "$constant": "STATUS_ACTIVE"
-              }
-            ]
-          },
-          {
-            "field": "agent_id",
-            "notEquals": {
-              "$ref": "support.housing.building"
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "controls.home_active",
-      "legacyStep": 16,
-      "phases": [
-        {
-          "id": "perform",
-          "textKey": "tutorial.controls.step16.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.execute"
-            ],
-            "highlight": [
-              "hud.execute"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                60,
-                0,
-                -190
-              ],
-              "distance": 160,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "buildings",
-        "target": "controls.home",
-        "where": [
-          {
-            "field": "status",
-            "equals": {
-              "$constant": "STATUS_ACTIVE"
-            }
-          }
-        ]
-      }
-    },
-    {
       "id": "controls.house",
       "legacyStep": 17,
       "phases": [
@@ -1226,16 +1719,16 @@
             "mode": "observe",
             "markers": [
               [
-                363.5,
+                -280,
                 0,
-                -22
+                19
               ]
             ],
             "camera": {
               "target": [
-                363.5,
+                -280,
                 0,
-                -22
+                19
               ],
               "distance": 140,
               "yaw": 0,
@@ -1309,7 +1802,7 @@
       }
     },
     {
-      "id": "controls.solar",
+      "id": "controls.substation",
       "legacyStep": 18,
       "phases": [
         {
@@ -1328,18 +1821,18 @@
             "mode": "observe",
             "markers": [
               [
-                406.5,
+                -213.5,
                 0,
-                -177.5
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                406.5,
+                -213.5,
                 0,
-                -177.5
+                -18.5
               ],
-              "distance": 152,
+              "distance": 140,
               "yaw": 0,
               "pitch": 50
             }
@@ -1357,112 +1850,6 @@
             "allow": [
               "hud.construction",
               "building.category:7",
-              "building.variant:1054",
-              "building.back",
-              "building.cancel",
-              "building.confirm"
-            ],
-            "highlight": [
-              "building.category:7",
-              "building.variant:1054",
-              "building.confirm"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                406.5,
-                0,
-                -177.5
-              ]
-            ],
-            "camera": {
-              "target": [
-                406.5,
-                0,
-                -177.5
-              ],
-              "distance": 152,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "tutorial",
-        "where": [
-          {
-            "field": "checks.solar",
-            "equals": true
-          }
-        ]
-      },
-      "afterCheck": [
-        {
-          "type": "scenarioAction",
-          "scenario": "controls",
-          "action": "commission_solar"
-        },
-        {
-          "type": "reload"
-        }
-      ]
-    },
-    {
-      "id": "controls.substation",
-      "legacyStep": 19,
-      "phases": [
-        {
-          "id": "open",
-          "textKey": "tutorial.controls.step19.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction"
-            ],
-            "highlight": [
-              "hud.construction"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                364,
-                0,
-                -60
-              ]
-            ],
-            "camera": {
-              "target": [
-                364,
-                0,
-                -60
-              ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "building_construction"
-          }
-        },
-        {
-          "id": "select",
-          "textKey": "tutorial.controls.step19.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction",
-              "building.category:7",
               "building.variant:1062",
               "building.back",
               "building.cancel",
@@ -1478,16 +1865,16 @@
             "mode": "observe",
             "markers": [
               [
-                364,
+                -213.5,
                 0,
-                -60
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                364,
+                -213.5,
                 0,
-                -60
+                -18.5
               ],
               "distance": 140,
               "yaw": 0,
@@ -1522,11 +1909,11 @@
     },
     {
       "id": "controls.powerline",
-      "legacyStep": 20,
+      "legacyStep": 19,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step20.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1540,23 +1927,23 @@
             "mode": "observe",
             "markers": [
               [
-                461.5,
+                -213.5,
                 0,
-                -177.5
+                -31
               ],
               [
-                376.5,
+                -79,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                412.75,
+                -146,
                 0,
-                -125
+                -45
               ],
-              "distance": 172,
+              "distance": 190,
               "yaw": 0,
               "pitch": 60
             }
@@ -1568,7 +1955,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step20.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1586,23 +1973,23 @@
             "mode": "observe",
             "markers": [
               [
-                461.5,
+                -213.5,
                 0,
-                -177.5
+                -31
               ],
               [
-                376.5,
+                -79,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                412.75,
+                -146,
                 0,
-                -125
+                -45
               ],
-              "distance": 172,
+              "distance": 190,
               "yaw": 0,
               "pitch": 60
             }
@@ -1614,7 +2001,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step20.description",
+          "textKey": "tutorial.controls.step19.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -1638,23 +2025,23 @@
             "mode": "observe",
             "markers": [
               [
-                461.5,
+                -213.5,
                 0,
-                -177.5
+                -31
               ],
               [
-                376.5,
+                -79,
                 0,
                 -60
               ]
             ],
             "camera": {
               "target": [
-                412.75,
+                -146,
                 0,
-                -125
+                -45
               ],
-              "distance": 172,
+              "distance": 190,
               "yaw": 0,
               "pitch": 60
             }
@@ -1687,11 +2074,11 @@
     },
     {
       "id": "controls.power_received",
-      "legacyStep": 21,
+      "legacyStep": 20,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step21.description",
+          "textKey": "tutorial.controls.step20.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1705,16 +2092,16 @@
             "mode": "observe",
             "markers": [
               [
-                364,
+                -213.5,
                 0,
-                -60
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                364,
+                -213.5,
                 0,
-                -60
+                -18.5
               ],
               "distance": 140,
               "yaw": 0,
@@ -1739,11 +2126,11 @@
     },
     {
       "id": "controls.power_home",
-      "legacyStep": 22,
+      "legacyStep": 21,
       "phases": [
         {
           "id": "visit",
-          "textKey": "tutorial.controls.step22.description",
+          "textKey": "tutorial.controls.step21.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1758,16 +2145,16 @@
             "mode": "observe",
             "markers": [
               [
-                363.5,
+                -280,
                 0,
-                -22
+                19
               ]
             ],
             "camera": {
               "target": [
-                363.5,
+                -280,
                 0,
-                -22
+                19
               ],
               "distance": 140,
               "yaw": 0,
@@ -1799,11 +2186,11 @@
     },
     {
       "id": "controls.water_source",
-      "legacyStep": 23,
+      "legacyStep": 22,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1817,16 +2204,16 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -415,
                 0,
-                -205
+                -26
               ]
             ],
             "camera": {
               "target": [
-                200,
+                -415,
                 0,
-                -205
+                -26
               ],
               "distance": 140,
               "yaw": 0,
@@ -1840,7 +2227,7 @@
         },
         {
           "id": "show",
-          "textKey": "tutorial.controls.step23.show",
+          "textKey": "tutorial.controls.step22.show",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -1855,16 +2242,16 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -415,
                 0,
-                -205
+                -26
               ]
             ],
             "camera": {
               "target": [
-                200,
+                -415,
                 0,
-                -205
+                -26
               ],
               "distance": 140,
               "yaw": 0,
@@ -1879,7 +2266,113 @@
       ]
     },
     {
-      "id": "controls.groundwater",
+      "id": "controls.intake",
+      "legacyStep": 23,
+      "phases": [
+        {
+          "id": "open",
+          "textKey": "tutorial.controls.step23.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.construction"
+            ],
+            "highlight": [
+              "hud.construction"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                -420,
+                0,
+                -26
+              ]
+            ],
+            "camera": {
+              "target": [
+                -420,
+                0,
+                -26
+              ],
+              "distance": 140,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "window",
+            "window": "building_construction"
+          }
+        },
+        {
+          "id": "select",
+          "textKey": "tutorial.controls.step23.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.construction",
+              "building.category:8",
+              "building.variant:1048",
+              "building.back",
+              "building.cancel",
+              "building.confirm"
+            ],
+            "highlight": [
+              "building.category:8",
+              "building.variant:1048",
+              "building.confirm"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                -420,
+                0,
+                -26
+              ]
+            ],
+            "camera": {
+              "target": [
+                -420,
+                0,
+                -26
+              ],
+              "distance": 140,
+              "yaw": 0,
+              "pitch": 50
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.intake",
+            "equals": true
+          }
+        ]
+      },
+      "afterCheck": [
+        {
+          "type": "scenarioAction",
+          "scenario": "controls",
+          "action": "commission_intake"
+        },
+        {
+          "type": "reload"
+        }
+      ]
+    },
+    {
+      "id": "controls.water_pump",
       "legacyStep": 24,
       "phases": [
         {
@@ -1898,16 +2391,16 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -309.5,
                 0,
-                -206.5
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                200,
+                -309.5,
                 0,
-                -206.5
+                -18.5
               ],
               "distance": 140,
               "yaw": 0,
@@ -1927,112 +2420,6 @@
             "allow": [
               "hud.construction",
               "building.category:8",
-              "building.variant:1049",
-              "building.back",
-              "building.cancel",
-              "building.confirm"
-            ],
-            "highlight": [
-              "building.category:8",
-              "building.variant:1049",
-              "building.confirm"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                200,
-                0,
-                -206.5
-              ]
-            ],
-            "camera": {
-              "target": [
-                200,
-                0,
-                -206.5
-              ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "tutorial",
-        "where": [
-          {
-            "field": "checks.groundwater",
-            "equals": true
-          }
-        ]
-      },
-      "afterCheck": [
-        {
-          "type": "scenarioAction",
-          "scenario": "controls",
-          "action": "commission_groundwater"
-        },
-        {
-          "type": "reload"
-        }
-      ]
-    },
-    {
-      "id": "controls.water_pump",
-      "legacyStep": 25,
-      "phases": [
-        {
-          "id": "open",
-          "textKey": "tutorial.controls.step25.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction"
-            ],
-            "highlight": [
-              "hud.construction"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "markers": [
-              [
-                364,
-                0,
-                -97.5
-              ]
-            ],
-            "camera": {
-              "target": [
-                364,
-                0,
-                -97.5
-              ],
-              "distance": 140,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "building_construction"
-          }
-        },
-        {
-          "id": "select",
-          "textKey": "tutorial.controls.step25.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.construction",
-              "building.category:8",
               "building.variant:1063",
               "building.back",
               "building.cancel",
@@ -2048,16 +2435,16 @@
             "mode": "observe",
             "markers": [
               [
-                364,
+                -309.5,
                 0,
-                -97.5
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                364,
+                -309.5,
                 0,
-                -97.5
+                -18.5
               ],
               "distance": 140,
               "yaw": 0,
@@ -2092,11 +2479,11 @@
     },
     {
       "id": "controls.pipeline",
-      "legacyStep": 26,
+      "legacyStep": 25,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2110,23 +2497,23 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -400,
                 0,
-                -226.5
+                -26
               ],
               [
-                376.5,
+                -309.5,
                 0,
-                -97.5
+                -31
               ]
             ],
             "camera": {
               "target": [
-                282,
+                -355,
                 0,
-                -168.25
+                -28
               ],
-              "distance": 183,
+              "distance": 150,
               "yaw": 0,
               "pitch": 60
             }
@@ -2138,7 +2525,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2156,23 +2543,23 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -400,
                 0,
-                -226.5
+                -26
               ],
               [
-                376.5,
+                -309.5,
                 0,
-                -97.5
+                -31
               ]
             ],
             "camera": {
               "target": [
-                282,
+                -355,
                 0,
-                -168.25
+                -28
               ],
-              "distance": 183,
+              "distance": 150,
               "yaw": 0,
               "pitch": 60
             }
@@ -2184,7 +2571,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2208,23 +2595,23 @@
             "mode": "observe",
             "markers": [
               [
-                200,
+                -400,
                 0,
-                -226.5
+                -26
               ],
               [
-                376.5,
+                -309.5,
                 0,
-                -97.5
+                -31
               ]
             ],
             "camera": {
               "target": [
-                282,
+                -355,
                 0,
-                -168.25
+                -28
               ],
-              "distance": 183,
+              "distance": 150,
               "yaw": 0,
               "pitch": 60
             }
@@ -2257,11 +2644,11 @@
     },
     {
       "id": "controls.water_received",
-      "legacyStep": 27,
+      "legacyStep": 26,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -2275,16 +2662,16 @@
             "mode": "observe",
             "markers": [
               [
-                364,
+                -309.5,
                 0,
-                -97.5
+                -18.5
               ]
             ],
             "camera": {
               "target": [
-                364,
+                -309.5,
                 0,
-                -97.5
+                -18.5
               ],
               "distance": 140,
               "yaw": 0,
@@ -2308,408 +2695,12 @@
       }
     },
     {
-      "id": "controls.suburb_road",
-      "legacyStep": 28,
-      "phases": [
-        {
-          "id": "open",
-          "textKey": "tutorial.controls.step28.description",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road"
-            ],
-            "highlight": [
-              "hud.road"
-            ]
-          },
-          "world": {
-            "mode": "blocked",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "path_build"
-          }
-        },
-        {
-          "id": "variant",
-          "textKey": "tutorial.guide.selectRoad",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road",
-              "path.type",
-              "path.variant"
-            ],
-            "highlight": [
-              "path.type",
-              "path.variant"
-            ]
-          },
-          "world": {
-            "mode": "blocked",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "pathVariant",
-            "value": {
-              "$constant": "TUTORIAL_STREET"
-            }
-          }
-        },
-        {
-          "id": "start",
-          "textKey": "tutorial.guide.placeStart",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road",
-              "path.cancel"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "path",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "pathPoints",
-            "count": 1
-          }
-        },
-        {
-          "id": "end",
-          "textKey": "tutorial.guide.placeEnd",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road",
-              "path.cancel"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "path",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "pathPoints",
-            "count": 2
-          }
-        },
-        {
-          "id": "finalize",
-          "textKey": "tutorial.guide.finalizeRoad",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road",
-              "path.cancel"
-            ],
-            "highlight": []
-          },
-          "world": {
-            "mode": "path",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "pathPoints",
-            "count": 2,
-            "phase": "editing"
-          }
-        },
-        {
-          "id": "confirm",
-          "textKey": "tutorial.guide.confirmRoad",
-          "ui": {
-            "policy": "strict",
-            "allow": [
-              "hud.road",
-              "path.cancel",
-              "path.confirm"
-            ],
-            "highlight": [
-              "path.confirm"
-            ]
-          },
-          "world": {
-            "mode": "path",
-            "markers": [
-              [
-                -40,
-                0,
-                -180
-              ],
-              [
-                -100,
-                0,
-                -180
-              ]
-            ],
-            "path": {
-              "points": [
-                [
-                  -40,
-                  0,
-                  -180
-                ],
-                [
-                  -100,
-                  0,
-                  -180
-                ]
-              ],
-              "radius": 12,
-              "variant": {
-                "$constant": "TUTORIAL_STREET"
-              },
-              "bind": "controls.suburb_road"
-            },
-            "camera": {
-              "target": [
-                -110,
-                0,
-                -180
-              ],
-              "distance": 210,
-              "yaw": 0,
-              "pitch": 50
-            }
-          },
-          "until": {
-            "type": "ack"
-          }
-        }
-      ],
-      "complete": {
-        "type": "entity",
-        "resource": "tutorial",
-        "where": [
-          {
-            "field": "checks.suburb_road",
-            "equals": true
-          }
-        ]
-      },
-      "afterCheck": [
-        {
-          "type": "scenarioAction",
-          "scenario": "controls",
-          "action": "commission_suburb_road"
-        },
-        {
-          "type": "reload"
-        }
-      ]
-    },
-    {
       "id": "controls.suburb_annex",
-      "legacyStep": 29,
+      "legacyStep": 27,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step29.description",
+          "textKey": "tutorial.controls.step27.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -2719,18 +2710,18 @@
             "mode": "observe",
             "markers": [
               [
-                -169.4,
+                73,
                 0,
-                -178.1
+                275
               ]
             ],
             "camera": {
               "target": [
-                -169.4,
+                73,
                 0,
-                -178.1
+                275
               ],
-              "distance": 200,
+              "distance": 220,
               "yaw": 0,
               "pitch": 50
             }
@@ -2738,12 +2729,12 @@
           "until": {
             "type": "window",
             "window": "suburb_detail",
-            "target": "lesson.suburb_west"
+            "target": "lesson.suburb"
           }
         },
         {
           "id": "annex",
-          "textKey": "tutorial.controls.step29.annex",
+          "textKey": "tutorial.controls.step27.annex",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2757,18 +2748,18 @@
             "mode": "observe",
             "markers": [
               [
-                -169.4,
+                73,
                 0,
-                -178.1
+                275
               ]
             ],
             "camera": {
               "target": [
-                -169.4,
+                73,
                 0,
-                -178.1
+                275
               ],
-              "distance": 200,
+              "distance": 220,
               "yaw": 0,
               "pitch": 50
             }
@@ -2790,6 +2781,238 @@
       }
     },
     {
+      "id": "controls.metro_line",
+      "legacyStep": 28,
+      "phases": [
+        {
+          "id": "open",
+          "textKey": "tutorial.controls.step28.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.transport"
+            ],
+            "highlight": [
+              "hud.transport"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                422,
+                0,
+                34
+              ],
+              [
+                590,
+                0,
+                34
+              ]
+            ],
+            "camera": {
+              "target": [
+                505,
+                0,
+                34
+              ],
+              "distance": 260,
+              "yaw": 0,
+              "pitch": 45
+            }
+          },
+          "until": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "window",
+                "window": "transit_management"
+              },
+              {
+                "type": "window",
+                "window": "transit_creation"
+              }
+            ]
+          }
+        },
+        {
+          "id": "new",
+          "textKey": "tutorial.controls.step28.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.transport",
+              "transit.new"
+            ],
+            "highlight": [
+              "transit.new"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                422,
+                0,
+                34
+              ],
+              [
+                590,
+                0,
+                34
+              ]
+            ],
+            "camera": {
+              "target": [
+                505,
+                0,
+                34
+              ],
+              "distance": 260,
+              "yaw": 0,
+              "pitch": 45
+            }
+          },
+          "until": {
+            "type": "window",
+            "window": "transit_creation"
+          }
+        },
+        {
+          "id": "create",
+          "textKey": "tutorial.controls.step28.description",
+          "ui": {
+            "policy": "strict",
+            "allow": [
+              "hud.transport",
+              "transit.type",
+              "transit.confirm",
+              "transit.cancel"
+            ],
+            "highlight": [
+              "transit.type",
+              "transit.confirm"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "markers": [
+              [
+                422,
+                0,
+                34
+              ],
+              [
+                590,
+                0,
+                34
+              ]
+            ],
+            "camera": {
+              "target": [
+                505,
+                0,
+                34
+              ],
+              "distance": 260,
+              "yaw": 0,
+              "pitch": 45
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.metro_line",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "controls.metro_running",
+      "legacyStep": 29,
+      "phases": [
+        {
+          "id": "run",
+          "textKey": "tutorial.controls.step29.run",
+          "ui": {
+            "policy": "highlight",
+            "allow": [
+              "hud.execute"
+            ],
+            "highlight": [
+              "hud.execute"
+            ]
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                505,
+                0,
+                34
+              ],
+              "distance": 200,
+              "yaw": 0,
+              "pitch": 28
+            }
+          },
+          "until": {
+            "type": "entity",
+            "resource": "tutorial",
+            "where": [
+              {
+                "field": "checks.metro_running",
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "watch",
+          "textKey": "tutorial.controls.step29.watch",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                505,
+                0,
+                34
+              ],
+              "distance": 200,
+              "yaw": 0,
+              "pitch": 28
+            }
+          },
+          "until": {
+            "type": "ack"
+          }
+        }
+      ],
+      "complete": {
+        "type": "entity",
+        "resource": "tutorial",
+        "where": [
+          {
+            "field": "checks.metro_running",
+            "equals": true
+          }
+        ]
+      }
+    },
+    {
       "id": "controls.summary",
       "legacyStep": 30,
       "phases": [
@@ -2802,7 +3025,17 @@
             "highlight": []
           },
           "world": {
-            "mode": "observe"
+            "mode": "observe",
+            "camera": {
+              "target": [
+                480,
+                4.5,
+                -145
+              ],
+              "distance": 28,
+              "yaw": 305,
+              "pitch": 8
+            }
           },
           "until": {
             "type": "ack"

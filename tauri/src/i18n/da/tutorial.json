@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grundlæggende styring",
-      "description": "Lær dine mål som borgmester, og hvordan du planlægger, før du lader tiden gå. Når du har prøvet kameraet, forlænger du en vej for at skabe et nyt boligområde, sørger for boliger, el og vand og indlemmer et forstadsboligområde.",
+      "description": "Lær, hvad du sigter efter som borgmester, og hvordan du planlægger, før du lader tiden gå. Se dig omkring i byen for at forstå, hvordan bygninger, ikoner, jernbaner, havne og lufthavn fungerer. Forbind derefter en vej til en forstad, skaf el og vand til et hjem, og få en metro til at køre.",
       "step1": {
         "title": "Byg en by som borgmester",
         "role": "I City Genesis får du en by til at vokse som dens borgmester. Du planlægger veje og anlæg, bestemmer, hvordan jorden bruges, og fastsætter skatter og budgetter til offentlig service. Din opgave er at skabe gode rammer for indbyggernes liv og virksomhedernes aktiviteter. Tryk på »Næste« for at læse videre.",
@@ -20,62 +20,87 @@
         "description": "»Flyvetilstand« starter du med Shift+F. Med W/A/S/D bevæger du dig i synsretningen, med musen ser du dig omkring, og med R/F stiger og daler du. Afslut med Esc. »Filmtilstand« starter du med knappen øverst til venstre på skærmen. Kameraet kredser rundt om byen, og du kan se dig omkring med musen. Shift skifter mellem kredsning og bevægelse, Space sætter på pause, og Backspace afspiller baglæns. I begge tilstande er panelerne på skærmen skjult. Når du har prøvet dem, så vend tilbage til den normale visning med Esc, og tryk på »$t(tutorial.nextButton)«."
       },
       "step4": {
-        "title": "Se byens grænse",
-        "description": "Kameraet er ved byens østlige grænse. Du kan bygge inden for rektanglet, hvor terrænet er tegnet i detaljer. Kameraet bliver også inden for grænsen. Tryk på »$t(tutorial.nextButton)« for at begynde på et nyt boligkvarter."
+        "title": "Se dig omkring i byen",
+        "hall": "Før du begynder at anlægge veje, ser vi os omkring i byen fra venstre mod højre. Først kommer rådhuset. Her arbejder du som borgmester, og alle byer begynder med, at rådhuset placeres.",
+        "homes": "Det lille hus til venstre er et enfamiliehus, og den store bygning til højre er en etageboligblok. Boliger, butikker og kontorer opfører indbyggere og virksomheder selv, så længe der er parceller."
       },
       "step5": {
-        "title": "Lad byen vokse af sig selv",
-        "run": "Lad først tiden gå. Tryk på »Start« i cockpittet én gang.",
-        "proposal": "Når der bliver få ledige parceller, foreslår byen ved slutningen af en runde at udbygge vejnettet. På kortet er stregerne nye veje, og firkanterne er de parceller, der laves, når vejene er færdige. Tjek de anslåede omkostninger, og tryk derefter på »OK« for at godkende forslaget.",
-        "explain": "Godkendte veje får status »Byggeri planlagt«. Når de er færdige, opstår der parceller langs dem, og indbyggere og virksomheder begynder at opføre bygninger. Du behøver ikke vente på et forslag: Du kan også male et område med »Automatisk byudvikling« i ikonpanelet for at udvide byen. Nu skal du selv anlægge en vej. Tryk på »Næste«."
+        "title": "Slidte bygninger",
+        "aged": "Det er den samme slags bygning som etageboligblokken før, men væggene er snavsede. Snavsede vægge betyder, at en bygning er blevet gammel og slidt.",
+        "closed": "En bygning med nedrullede skodder og ukrudt på grunden har indstillet driften.",
+        "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon og bliver liggende, indtil du som borgmester får den ryddet væk."
       },
       "step6": {
-        "title": "Forlæng vejen",
-        "description": "Som borgmester kan du selvfølgelig også anlægge veje selv i hånden. Prøv at forlænge byens øst-vest-gående gade mod vest for at anlægge en vej ind til boligområdet. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet.",
-        "confirm": "Jorden langs en vej bliver delt op i parceller, når vejen er færdig. Under »Parceller langs vejen ved færdiggørelse« i byggepanelet kan du vælge parcellernes størrelse for hver side af vejen. Vælg ud fra, hvilke bygninger du gerne vil have: Små parceller passer til boliger, store til fabrikker og landbrug. Denne vej skal føre til et boligområde, så lad indstillingen være. Tryk på »Bekræft« i byggepanelet for at gemme vejen, og tryk derefter på »Næste«."
+        "title": "Hændelser og ulykker",
+        "fire": "Flammer og røg betyder, at der er brand i bygningen. En brandstation i nærheden begrænser skaderne.",
+        "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
+        "sanitation": "Hvor affaldssække hober sig op langs vejen, og dette ikon vises, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Byg flere affaldsanlæg og rensningsanlæg.",
+        "accident": "Holder der en ødelagt bil på vejen, er der sket en trafikulykke. Ulykker sker oftere på stærkt trafikerede veje og på veje, hvor fartgrænsen er for høj."
       },
       "step7": {
+        "title": "Bygninger og veje under opførelse",
+        "planned": "En halvgennemsigtig bygning er planlagt, men endnu ikke bygget. Har den et ikon som den til højre, afventer den byggestart: Arbejdet går først i gang, når du fastsætter en startdato.",
+        "constructing": "Når byggeriet går i gang, jævnes jorden bag et hegn, som til venstre. Siden rejser bygningen sig inden for stilladser, som til højre. Ikonet til højre betyder, at byggeriet er forsinket, fordi der mangler penge.",
+        "demolishing": "En bygning, der bliver lavere etage for etage oppefra, er ved at blive revet ned.",
+        "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge."
+      },
+      "step8": {
+        "title": "Problemer med placeringen",
+        "nonconforming": "Dette ikon viser en bygning, der ikke overholder byggebestemmelserne for sin parcel. Den bliver ikke repareret og rives derfor ned, når den er blevet for slidt.",
+        "far": "Dette ikon viser en bygning, der ligger langt fra nærmeste vej. Folk og varer har svært ved at komme til og fra, så forlæng en vej tættere på bygningen.",
+        "resource": "Dette ikon viser en naturressource, der snart er brugt op. Når den er væk, kan de anlæg, der udvinder den eller henter vand der, ikke længere fungere."
+      },
+      "step9": {
+        "title": "Advarsler fra anlæg",
+        "capacity": "Dette ikon viser et anlæg, der kører tæt på sin kapacitetsgrænse. Det kan næsten ikke dække mere efterspørgsel, så overvej at bygge et til.",
+        "disconnected": "Dette ikon viser et anlæg, der ikke er forbundet med en elledning eller vandledning. Denne transformerstation kan for eksempel ikke fordele el, før du tilslutter en elledning.",
+        "stopped": "Dette ikon betyder, at et anlæg til el, vand eller lignende er gået i stå eller styrtet sammen. Så længe dette vandværk står stille, når der ikke vand frem til de omkringliggende bygninger.",
+        "understaffed": "Dette ikon viser et offentligt anlæg, der ikke kan udføre sin opgave. Dette hospital har ikke nok arbejdskraft. Klik på et anlæg for at se, hvad det mangler."
+      },
+      "step10": {
+        "title": "Østsiden",
+        "signs": "De blå og grønne skilte langs hovedgaden er vejskilte, som du kan sætte, hvor du vil. De viser automatisk det næste kryds og navnene på bydelene bagved.",
+        "slum": "Små skure, der ligger tæt sammen, er et slumkvarter. Det breder sig, når flere ikke kan finde en bolig, og skrumper, når der er boliger nok.",
+        "monorail": "Toget over vejen er en monorail. Banen kan bygges lige over en vej, så den kan krydse hovedgaden og godssporet helt ud til lufthavnen.",
+        "ropeway": "En svævebane går op ad bjerget. Placer to stationer, og forbind dem, så transporterer den folk selv op ad stejle skråninger.",
+        "stations": "Langs sporet ligger der to stationer. En perron alene kan fungere som station, som til venstre, men med en stationsbygning, som til højre, kan du samle flere perroner i én station.",
+        "power": "Elledningen fra havvindmølleparken er forbundet med jernbanesporet. Spor leder også strøm, så én tilslutning er nok til hele linjen og depotet.",
+        "border": "Rektanglet, hvor terrænet er tegnet i detaljer, er det land, du kan bygge på. Vejen og sporet fortsætter over grænsen og ud af byen, og på den anden side kan du se en grænseovergang og endnu en station."
+      },
+      "step11": {
+        "title": "Godstog og lufthavn",
+        "freight": "Godstog kører mellem den internationale godsterminal og en godsstation uden for byen og udveksler varer med udlandet. Læg en godsperron ved siden af terminalen, og forbind den med spor.",
+        "overpass": "Jernbaneoverskæringen til venstre krydser sporet i samme højde, mens den hævede vej til højre går henover.",
+        "airport": "En lufthavn virker, når du bygger en terminal på en parcel, der støder op til en landingsbane. Banen i denne by er kort; normalt skal der en meget længere til.",
+        "lrt": "Midt på vejen kører LRT. På en vej med spor deler den kørebanen med bilerne."
+      },
+      "step12": {
+        "title": "Havnefronten og en turistattraktion",
+        "port": "Nogle bygninger kan kun opføres ved vandet. Denne containerhavn er en af dem: Den ligger på en parcel ud til havet og udveksler varer med omverdenen med skib.",
+        "island": "Ved at fylde havet op kan du endda lave en kunstig ø som denne. Når en bro forbinder den med land, kan du opføre bygninger på den ligesom på fastlandet.",
+        "landfill": "En losseplads er et sted, hvor affald hobes op. Den er billig at bygge, men kræver meget jord og forurener luften omkring sig, så den hører til langt fra boliger.",
+        "offshore": "Nogle anlæg står ude i havet. Denne havvindmøllepark producerer strøm uden at optage plads på land og sender den i land gennem elledninger.",
+        "landmark": "Turistattraktioner trækker gæster til uden for byen. Du kan ikke selv bygge dem, så når du finder en, bør du sørge for hoteller og transport, der kan skabe liv i byen."
+      },
+      "step13": {
+        "title": "Anlæg ved hav og bjerg",
+        "oil": "Olieplatformen pumper råolie op fra havbunden. En rørledning på havbunden fører den til olieterminalen ved kysten.",
+        "ferry": "Færgen sejler mellem to færgelejer ad en færgerute og tager folk og biler med. Serviceværftet ved siden af leverer skibene.",
+        "ore": "Malmen fra metalminen læsses på tog på læssestationen ved siden af og køres til lossestationen ved havnen.",
+        "farewell": "Her slutter rundturen. Anlæggene bliver stående, så kom gerne tilbage, når du vil se, hvordan noget bygges. Du kan altid se, hvad ikonerne betyder, under fanen »Advarsler« i visningspanelet."
+      },
+      "step14": {
+        "title": "Forbind en vej til forstaden",
+        "description": "Et »Forstadsboligkvarter« uden for byen kan optages, når en vej når dets indgang. Træk en vej fra hovedgaden hen til forstaden. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet."
+      },
+      "step15": {
         "title": "Gør vejen færdig",
         "description": "Vejen står stadig som »Byggeri planlagt«. En planlagt vej kan ikke bruges endnu – folk og biler kan først køre på den, når arbejdet er færdigt. Tryk på »Start« i cockpittet 2–3 gange for at lade tiden gå, og vent på, at den bliver færdig. Byggeriet koster penge hver måned, så længe det står på.",
         "description_week": "Vejen står stadig som »Byggeri planlagt«. En planlagt vej kan ikke bruges endnu – folk og biler kan først køre på den, når arbejdet er færdigt. Tryk på »Start« i cockpittet 2–3 gange for at lade tiden gå, og vent på, at den bliver færdig. Byggeriet koster penge hver uge, så længe det står på."
       },
-      "step8": {
-        "title": "Parcellerne er klar",
-        "description": "Vejen er færdig, og der er opstået parceller langs den. Bygninger kan kun opføres på parceller, og når en parcel ligger ud til en vej, kan folk og varer komme til og fra. Vil du tilføje parceller langs en eksisterende vej, kan du gøre det med »Parceller« i ikonpanelet."
-      },
-      "step9": {
-        "title": "Opret en bydel",
-        "description": "Før der bygges, skal du beslutte, hvad denne gade skal udvikle sig til. Uden en plan kan der dukke en fabrik op lige ved siden af boligerne. Den slags retningslinjer fastlægges pr. bydel. Bydele tildeles vej for vej, og en parcel hører til den bydel, som vejen ud for den tilhører. Tryk på »Bydele« i ikonpanelet for at åbne vinduet »Rediger bydele«: Lige nu er hele byen én bydel.",
-        "create": "Brug valgmetoden »Vejside«. Skift værktøjet til »Opret ny bydel«, hold Ctrl nede, og træk hen ad den vej, du har forlænget. Begge sider af den vej, du maler, og parcellerne ud til den bliver til en ny bydel."
-      },
-      "step10": {
-        "title": "Bydelen er oprettet",
-        "description": "Den nye gade er nu skilt ud fra bymidten som sin egen bydel. Du kan følge befolkning og priser pr. bydel og bestemme, hvilke bygninger der må opføres, så hvert område kan udvikle sig på den måde, der passer til det. Luk vinduet »Rediger bydele«, når du har set det."
-      },
-      "step11": {
-        "title": "Åbn bydelens detaljer",
-        "description": "Nu skal den nye bydel gøres til et boligområde. Vis bydelene med ikonet nederst til venstre på skærmen, og klik på navnet på den bydel, du lige har oprettet, for at åbne dens detaljer."
-      },
-      "step12": {
-        "title": "Gør den til et boligområde",
-        "description": "Med byggebestemmelserne nederst i panelet vælger du, hvilke bygninger der må opføres på bydelens parceller. Her skal være et roligt sted at bo, så klik på alle bygninger undtagen »Etageboliger« og »Enfamiliehuse« for at slå dem fra."
-      },
-      "step13": {
-        "title": "Tjek en parcel",
-        "description": "Bydelens bestemmelser gælder for alle dens parceller. Vis parcellerne med ikonet nederst til venstre på skærmen, og klik på parcellen med den røde markør for at åbne dens detaljer."
-      },
-      "step14": {
-        "title": "Bestemmelserne er overført",
-        "description": "Nederst i parcelpanelet kan du se bydelens bestemmelse, som kun tillader »Etageboliger« og »Enfamiliehuse«. Nu kan der kun bygges boliger på denne gade. I stedet for at indstille parcellerne én ad gangen kan du give bydelen en retning, så hele gaden følger den."
-      },
-      "step15": {
-        "title": "Byg boliger",
-        "description": "Lad os bygge almene boliger. Normalt bygger private boliger af sig selv, når folk gerne vil bo her, men almene boliger opført af kommunen kan hurtigt afhjælpe mangel på boliger. Tryk på »Byggeri« i ikonpanelet.",
-        "select": "Vælg »Etageboligblok« i kategorien »Bolig«, klik på en vilkårlig parcel i den nye bydel som byggegrund, og tryk på »Bekræft«."
-      },
       "step16": {
-        "title": "Gør boligerne færdige",
-        "description": "Ligesom veje kan bygninger ikke bebos, bare fordi de er planlagt. En etageboligblok tager mere end et halvt år at bygge. Tryk på »Start« for at lade tiden gå, og vent på, at den bliver færdig."
+        "title": "Parcellerne er klar",
+        "description": "Vejen er færdig, og der er opstået parceller langs den. Beboere og virksomheder bygger selv på parcellerne. Når du bygger, er det ligesom med en vej: vælg en type i byggepanelet, klik på et sted, og bekræft."
       },
       "step17": {
         "title": "Tjek, om der er el",
@@ -84,58 +109,59 @@
         "night": "Om natten er strømmangel let at se. Lyset tændes ikke i bygninger uden beboere eller uden strøm."
       },
       "step18": {
-        "title": "Byg en solcellepark",
-        "description": "For at levere el skal du først have et kraftværk, der producerer den. Byg en »Solcellepark« på parcellen med den røde markør. Normalt tager det tid at bygge, men da det er en tutorial, springes byggetiden over."
-      },
-      "step19": {
         "title": "Byg en transformerstation",
         "description": "Højspændingsstrømmen fra et kraftværk kan ikke bruges direkte i husstandene. En transformerstation omdanner den til strøm, som boligerne kan bruge, og fordeler den til de omkringliggende bygninger, der er forbundet med vej. Byg en »Transformerstation« på parcellen med den røde markør ved etageboligblokken."
       },
-      "step20": {
+      "step19": {
         "title": "Forbind med en elledning",
-        "description": "Selv om kraftværket og transformerstationen ligger langt fra hinanden, kan de forbindes, hvis strømmen har en vej at løbe ad. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra solcelleparkens tilslutningspunkt til transformerstationens tilslutningspunkt. Forbinder du punkterne i en lige linje, klares det med én ledning."
+        "description": "En elledning fra havvindmølleparken når allerede byen. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra transformerstationens tilslutningspunkt til masten med den røde markør."
+      },
+      "step20": {
+        "title": "Bekræft elforsyningen",
+        "description": "Tryk på »Start« for at lade tiden gå, og vent på, at strømmen fra havvindmølleparken når transformerstationen."
       },
       "step21": {
-        "title": "Bekræft elforsyningen",
-        "description": "Lad tiden gå. Der kan gå et par måneder, før strømmen fra solcelleanlægget når frem til transformerstationen via ledningen."
-      },
-      "step22": {
         "title": "Tjek lyset igen",
         "description": "Besøg den samme husstand ved den røde markør igen. Er der stadig mørkt, så gå ud med Esc, lad tiden gå, og kom tilbage."
       },
-      "step23": {
+      "step22": {
         "title": "Find en vandkilde",
-        "description": "Nu er det vandets tur. Vandet i hanerne er grundvand, der pumpes op og sendes ud til byen. Find først ud af, hvor der kan pumpes vand op. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
+        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra en vandkilde ved vandkanten og sendes ud til byen. Find først ud af, hvor der kan hentes vand ind. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
         "show": "Vælg »Naturressourcer« blandt de lodrette faner, og skift til »Vis«. Vandkilder vises med lyseblåt på kortet. Klik på vandkilden med den røde markør for at åbne dens detaljer."
       },
+      "step23": {
+        "title": "Byg et vandindtag",
+        "description": "Et vandindtag henter vand fra en vandkilde og skal derfor bygges ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over."
+      },
       "step24": {
-        "title": "Byg en grundvandspumpe",
-        "description": "En grundvandspumpe henter vand op fra undergrunden og skal derfor bygges, hvor der er en vandkilde. Den skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg en »Grundvandspumpe« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over."
+        "title": "Byg et vandværk",
+        "description": "Det vand, der hentes ind, kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler et vandværk vand til de omkringliggende bygninger, der er forbundet med vej. Byg et »Vandværk« på parcellen med den røde markør."
       },
       "step25": {
-        "title": "Byg et vandværk",
-        "description": "Oppumpet vand kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler et vandværk vand til de omkringliggende bygninger, der er forbundet med vej. Byg et »Vandværk« på parcellen med den røde markør ved etageboligblokken."
+        "title": "Forbind med en vandledning",
+        "description": "Der skal en ledning til at føre vandet fra vandindtaget til vandværket. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Vandledning« under »Vand«, og læg den fra vandindtagets tilslutningspunkt til vandværkets tilslutningspunkt. Forbind punkterne i en lige linje, så ledningen ikke krydser hovedgaden."
       },
       "step26": {
-        "title": "Forbind med en vandledning",
-        "description": "Der skal en ledning til at føre vandet fra grundvandspumpen til vandværket. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Vandledning« under »Vand«, og læg den fra grundvandspumpens tilslutningspunkt til vandværkets tilslutningspunkt. Tag en stor omvej mod øst, så den ikke kommer i vejen for vejene og elledningen."
+        "title": "Bekræft vandforsyningen",
+        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
       "step27": {
-        "title": "Bekræft vandforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til grundvandspumpen, og vandet når frem."
+        "title": "Indlem forstadsboligområdet",
+        "description": "Vejen er åben, så du nu kan indlemme forstaden for enden af din gade. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
+        "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
       },
       "step28": {
-        "title": "Forbind en vej til forstaden",
-        "description": "Vandet er nået frem til vandpumpestationen, så den grundlæggende forsyning er på plads. Til sidst indlemmer vi et nærliggende »Suburban Residential Area« i byen. Før en ikke-indlemmet forstad kan indlemmes, skal du forbinde en vej til en indgang langs dens yderkant. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og træk en vej fra den vestlige ende af gaden, du forlængede, til indgangen ved den vestlige forstad. Da dette er en vejledning, springer bekræftelse og »Næste« anlægsperioden over."
+        "title": "Åbn en metrolinje",
+        "description": "Til sidst åbner vi en linje i den kollektive trafik. Tryk på »+ Ny linje« under »Kollektiv trafik« i ikonpanelet, og vælg »Metrolinje«. Klik efter tur på perronerne ved de to stationer med rød markør, klik på det første stoppested igen for at lukke sløjfen, og tryk på »Bekræft«."
       },
       "step29": {
-        "title": "Indlem forstadsboligområdet",
-        "description": "Vejen er åben, så du nu kan indlemme den vestlige forstad. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
-        "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
+        "title": "Få metroen til at køre",
+        "run": "Tryk på »Start« for at lade tiden gå. Togene ankommer, og linjen begynder at køre.",
+        "watch": "Metroen kører. Monorail, LRT, busser, færger og godstog kommer i gang på samme måde, når du åbner en linje."
       },
       "step30": {
         "title": "Grundstenene er lagt",
-        "description": "Du har indlemmet forstadsboligområdet i din by. Mod nord ligger endnu en forstad med en anden beboerprofil, som du kan forbinde med vej og indlemme, når du bygger videre. Anlæg veje, klargør grunde, fastlæg bydelens regler, byg boliger, skaf el og vand, og indlem forstæder. Det er grundrytmen i byplanlægning. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
+        "description": "Forbind veje, skaf el og vand, indlem forstæder, og kør kollektiv trafik. Det er grundrytmen i byplanlægning. Du kan spille videre i denne by. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
       }
     },
     "hudGuideSkip": "Spring tutorialen over",
@@ -177,154 +203,6 @@
       "stat": "Her kan du følge udviklingen i befolkning, indkomst, pendling, tilfredshed, økonomi og priser i detaljerede grafer.",
       "displayTray": "Nederst til venstre ligger visningsknapperne. Med ét klik slår du bygninger, veje, dekorationsobjekter som træer, parceller, højdekurver, bydele, advarsler og planlagte arbejder til eller fra. Brug dem, når bygninger dækker for vejene."
     },
-    "scenario4": {
-      "title": "Byg en jernbane",
-      "description": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
-      "step1": {
-        "title": "Placer højbaneperroner",
-        "description": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "open": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "variant": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "start": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "end": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "confirm": "Åbn »Veje, jernbane og infrastruktur« → »Jernbane«, og byg en »Højbaneperron af høj standard (sideperroner)« i byens vestlige del og en »Dobbeltsporet perron (sideperroner)« i den østlige del. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Begge skal ligge i 6 m højde.",
-        "town": "Anlæg den vestlige »Højbaneperron af høj standard (sideperroner)«. Venstreklik i 6 m højde på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "new": "Nu er det den østlige side. Tryk på »Tilbage« i panelet for at vende tilbage til listen over typer, og vælg »Dobbeltsporet perron (sideperroner)« under »Jernbane«. Venstreklik i 6 m højde på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Har du lukket panelet, kan du åbne det igen via »Veje, jernbane og infrastruktur«.",
-        "east": "Nu er det den østlige side. Tryk på »Tilbage« i panelet for at vende tilbage til listen over typer, og vælg »Dobbeltsporet perron (sideperroner)« under »Jernbane«. Venstreklik i 6 m højde på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft. Har du lukket panelet, kan du åbne det igen via »Veje, jernbane og infrastruktur«."
-      },
-      "step2": {
-        "title": "Byg stationsbygninger og indgange",
-        "description": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "open": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "variant": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "start": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "end": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "confirm": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "town": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "new": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft.",
-        "east": "Vælg »Enkel stationsbygning«, og forbind de to markører i vest og de to i øst, så der bliver en kort gang på tværs af hver perron. Indgangene placeres lige på begge sider af perronen. Venstreklik på cirklernes start- og slutpunkt, højreklik for at fastlægge formen, og bekræft."
-      },
-      "step3": {
-        "title": "Planlæg strækningen med arealerhvervelse",
-        "description": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "open": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "variant": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "start": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "end": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "confirm": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "town": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "new": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning.",
-        "east": "Vælg »Dobbeltspor«, og læg et lige spor i 6 m højde fra den vestlige perrons østende til hovedvejens vestende. Sporet går hen over bygninger, så det kræver arealerhvervelse. Bekræft planen, og tryk på »Næste«. Byggetiden springes ikke over på denne strækning."
-      },
-      "step4": {
-        "title": "Giv ordre til at rive hospitalet ned",
-        "description": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "open": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "variant": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "start": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "end": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "confirm": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "town": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "new": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«.",
-        "east": "På private grunde går forhandlingerne om opkøb i gang automatisk, men hospitalet er et kommunalt offentligt anlæg. Det fjernes ikke automatisk og forhindrer byggestart på sporet. Klik på hospitalet, og tryk på »Riv ned« blandt knapperne øverst. Når der står »Nedrivning planlagt«, trykker du på »Næste«."
-      },
-      "step5": {
-        "title": "Vent på, at strækningen bliver færdig",
-        "description": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "open": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "variant": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "start": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "end": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "confirm": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "town": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "new": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri.",
-        "east": "Lad tiden gå, og vent på opkøbet af de private grunde, nedrivningen af hospitalet og færdiggørelsen af sporarbejdet. Det tager flere måneder. Her springes byggetiden ikke over, så du ser sporet blive færdigt ved almindeligt byggeri."
-      },
-      "step6": {
-        "title": "Læg spor lige over hovedvejen",
-        "description": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "open": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "variant": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "start": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "end": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "confirm": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "town": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "new": "Læg »Dobbeltspor« i 6 m højde fra hovedvejens vestende til dens østende. Følger du vejens midte, rører sporet ikke de private parceller langs vejen, og du undgår arealerhvervelse. Kommer du væk fra vejen og ind over bygninger, kræver det opkøb eller fjernelse af offentlige anlæg.",
-        "east": "Til sidst lægger du »Dobbeltspor« i 6 m højde fra hovedvejens østende til den østlige perrons vestende. Når de to perroner er forbundet, springer »Næste« byggetiden over."
-      },
-      "step7": {
-        "title": "Byg depotet",
-        "description": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "open": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "variant": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "start": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "end": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "confirm": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "town": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "new": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt.",
-        "east": "Vælg »Togdepot« i byggepanelet, og byg det på parcellen med den røde markør nord for byen. Også her placerer du det selv. »Næste« springer depotets byggetid over og gør det færdigt."
-      },
-      "step8": {
-        "title": "Tilpas kurver og stigning, og tilslut hovedsporet",
-        "description": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "open": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "variant": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "start": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "end": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "confirm": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "town": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "new": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter.",
-        "east": "Vælg »Jernbanespor«, og læg en bred bue mod øst fra tilslutningspunktet i terrænniveau på depotets østside, forbi markøren i nordøst og frem til sammenløbspunktet på hovedsporet i 6 m højde. Brug de røde mellempunkter som rettesnor, så du holder dig inden for grænserne for kurveradius og stigning. Når du har fastlagt formen med højreklik, kan du justere den ved at trække i knudepunkter og kontrolpunkter."
-      },
-      "step9": {
-        "title": "Før strøm fra kraftværket til depotet",
-        "description": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "open": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "variant": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "start": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "end": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "confirm": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "town": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "new": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft.",
-        "east": "For at køre med eltog skal der trækkes en elledning fra kraftværket. Vælg »Elledning«, forbind kraftværkets tilslutningspunkt med det fælles tilslutningspunkt på depotets østside, og bekræft."
-      },
-      "step10": {
-        "title": "Åbn jernbanelinjen",
-        "description": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "open": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "variant": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "start": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "end": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "confirm": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "town": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "new": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter.",
-        "east": "Vælg »Regionaltogslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på den vestlige og den østlige højbaneperron, og klik på det første stoppested for at lukke sløjfen. Bekræft med billetpris 0 og et ønsket afgangsinterval på 5 minutter."
-      },
-      "step11": {
-        "title": "Tjek materiel og drift",
-        "description": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "open": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "variant": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "start": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "end": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "confirm": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "town": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "new": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer.",
-        "east": "Lad tiden gå, og tjek linjens kapacitet og afgangsinterval i oversigten over kollektiv trafik. Det tager flere måneder, før depotet har skaffet materiel. Når linjen har kapacitet, er den åbnet. Indbyggerne sammenligner også med at gå, når de vælger rute, så på en kort strækning mellem stationerne er der måske endnu ingen passagerer."
-      },
-      "step12": {
-        "title": "Tilbageblik på jernbanebyggeriet",
-        "description": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "open": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "variant": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "start": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "end": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "confirm": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "town": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "new": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner.",
-        "east": "Kameraet er flyttet hen til den vestlige station. Se togene holde ved perronen. Du har anlagt perroner, stationsbygninger, hovedspor, depot med tilslutningsspor, elforsyning og en linje. Du har prøvet arealerhvervelse af private grunde og fjernelse af et offentligt anlæg, og på strækningen lige over vejen undgik du opkøb. Brug også det, du har lært om at justere linjeføringen efter kurveradius og stigning, når du bygger andre jernbaner."
-      }
-    },
     "complete": {
       "title": "Tutorial gennemført",
       "description": "Tillykke! Du har gennemført tutorialen. Tryk på »Afslut« for at lukke vejledningen og fortsætte frit med denne by.",
@@ -351,200 +229,10 @@
       "preparing": "Gør tutorialens udgangspunkt klar.",
       "finishFailed": "Tutorialen kunne ikke afsluttes. Prøv igen."
     },
-    "trade": {
-      "title": "Kom i gang med international handel",
-      "description": "En lokal fabrik vil gerne sælge til udlandet. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
-      "step1": {
-        "description": "Der skal bruges en eksportkaj for at sende øens fødevarer til udlandet. Byg en »Containerhavn« på parcellen med den røde markør ved kysten. Da det er en tutorial, springes byggetiden over.",
-        "title": "Byg en containerhavn"
-      },
-      "step2": {
-        "description": "Det tager nogle måneder, før fabrikkens produktion og transport kommer i gang, så lad tiden gå, og se på havnens eksport. Luk containerhavnens detaljer, og åbn dem igen – så kan du se import og eksport under »Godshåndtering«.",
-        "title": "Tjek eksporten af fødevarer"
-      },
-      "step3": {
-        "description": "Nu har du et sted til import og eksport med skib. Byg nu et sted til import og eksport med tog. Byg en »International godsterminal« på parcellen med den røde markør langs vejen. Ved den østlige grænse er der et spor ind i nabolandet og en grænsegodsterminal.",
-        "title": "Byg en international godsterminal"
-      },
-      "step4": {
-        "open": "Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og vælg »Containerperron« under »Jernbane«.",
-        "place": "Læg en perron nord for den internationale godsterminal, parallelt med den. Venstreklik inde i den blå cirkel (vest) for at placere startpunktet og inde i den røde cirkel (øst) for at placere slutpunktet, og højreklik i 3D-visningen for at fastlægge formen. Skift »Perronside« til »Indvendig«, og tjek, at perronen ligger på stationsbygningens side (sydsiden), før du bekræfter. Tryk på »Næste«, når du er færdig.",
-        "title": "Byg en perron ved siden af stationen"
-      },
-      "step5": {
-        "description": "Tryk på »Tilbage« for at gå tilbage til listen, vælg »Jernbanespor«, og læg spor fra perronens østende til vestenden af det spor, der kommer fra grænsegodsterminalen uden for byen.",
-        "title": "Læg spor til grænsen"
-      },
-      "step6": {
-        "title": "Byg et depot",
-        "description": "Byg et »Togdepot« på parcellen med den røde markør langs sporet. Når du trykker på »Næste«, springes byggetiden over, da det er en tutorial, og depotet bliver færdigt."
-      },
-      "step7": {
-        "title": "Forbind depotet med hovedsporet",
-        "description": "Læg et tilslutningsspor fra tilslutningspunktet i depotets østende til hovedsporet. Lad sporet løbe ind på hovedsporet i en flad vinkel mod øst i stedet for i en ret vinkel. Tryk på »Næste«, når du er færdig."
-      },
-      "step8": {
-        "description": "Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, og brug »Elledning« under »El« til at forbinde solcelleparkens tilslutningspunkt øst for byen med depotets tilslutningspunkt.",
-        "title": "Før strøm til depotet"
-      },
-      "step9": {
-        "description": "Tryk på »+ Ny linje« under »Kollektiv trafik«, og vælg »International godslinje« som type. Placer stoppesteder på perronerne ved den internationale godsterminal og grænsegodsterminalen, klik på det første stoppested for at lukke sløjfen, og åbn linjen. Togene kan ikke krydse hinanden på enkeltsporet, så sæt det ønskede afgangsinterval til 45 minutter, så ét togsæt kan nå frem og tilbage.",
-        "title": "Åbn den internationale godslinje"
-      },
-      "step10": {
-        "description": "Lad tiden gå, og se godstogene begynde at køre på den internationale godslinje. Det tager nogle måneder, før depotet har ansat personale, købt materialer og gjort materiellet klar.",
-        "title": "Sæt godstogene i drift"
-      }
-    },
-    "mining": {
-      "title": "Udvind råstoffer",
-      "description": "Under øen ligger værdifulde råstoffer, men der er ingen måde at få dem fragtet væk på. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
-      "step1": {
-        "description": "Slå visning af naturressourcer til, og åbn detaljepanelet for malmforekomsten i sydøst.",
-        "title": "Undersøg malmforekomsten"
-      },
-      "step2": {
-        "description": "Byg en »Metalmine« på parcellen med den røde markør oven på malmforekomsten i sydøst. Da det er en tutorial, springes byggetiden over.",
-        "title": "Byg en mine"
-      },
-      "step3": {
-        "description": "Byg en »Malmlæssestation« på den store eksisterende parcel sydøst for minen. På malmlæssestationen bliver malmen fra minen læsset på togene.",
-        "title": "Byg en læssestation ved minen"
-      },
-      "step4": {
-        "description": "Byg en »Malmlossestation« på den store eksisterende parcel syd for havnen. På malmlossestationen bliver malmen, som togene har bragt, losset og ført videre.",
-        "title": "Byg en lossestation nær havnen"
-      },
-      "step5": {
-        "description": "Byg en »Bulkhavn« på parcellen med den røde markør ved kysten.",
-        "title": "Byg en bulkhavn"
-      },
-      "step6": {
-        "open": "Vælg »Malmperron« under »Jernbane«, og forbind de to markører sydvest for læssestationen og de to markører syd for lossestationen. Vend begge perroner mod deres anlæg.",
-        "loading": "Vælg »Malmperron« under »Jernbane«, og forbind de to markører sydvest for læssestationen og de to markører syd for lossestationen. Vend begge perroner mod deres anlæg.",
-        "unloading": "Vælg »Malmperron« under »Jernbane«, og forbind de to markører sydvest for læssestationen og de to markører syd for lossestationen. Vend begge perroner mod deres anlæg.",
-        "title": "Byg perroner ved siden af stationerne"
-      },
-      "step7": {
-        "town": "Læg et godsspor fra havneperronens østende, syd om vejens mellempunkt, til bjergperronens nordvestende. Sporet er ikke forbundet endnu, så du skal selv anlægge det. Brug kurver til at rette køreretningen ind, sæt »Følg terræn« til »Følg ikke« på stigningen op ad bjerget, og juster formen, til der ikke er flere røde overtrædelser af stigning eller kurveradius. Tilføj mellempunkter, så hver strækning højst er 500 m.",
-        "climb": "Læg et godsspor fra havneperronens østende, syd om vejens mellempunkt, til bjergperronens nordvestende. Sporet er ikke forbundet endnu, så du skal selv anlægge det. Brug kurver til at rette køreretningen ind, sæt »Følg terræn« til »Følg ikke« på stigningen op ad bjerget, og juster formen, til der ikke er flere røde overtrædelser af stigning eller kurveradius. Tilføj mellempunkter, så hver strækning højst er 500 m.",
-        "title": "Forbind de to stationer med spor"
-      },
-      "step8": {
-        "title": "Byg et depot",
-        "description": "Byg et »Togdepot« på den eksisterende parcel sydvest for havnen. Vend det, så der kan føres et spor fra tilslutningspunktet i østenden til havneperronen."
-      },
-      "step9": {
-        "title": "Forbind depotet med hovedsporet",
-        "description": "Læg et tilslutningsspor fra tilslutningspunktet i terrænniveau i depotets østende til havneperronens vestende. Lad det løbe jævnt ind i en flad vinkel."
-      },
-      "step10": {
-        "description": "Træk en elledning fra den eksisterende solcelleparks tilslutningspunkt til det fælles tilslutningspunkt i depotets østende.",
-        "title": "Før strøm til depotet"
-      },
-      "step11": {
-        "description": "Vælg »Kollektiv trafik« → »+ Ny linje« → »Malmlinje«, placer stoppesteder på malmperronerne ved bjerget og ved havnen, og klik på det første stoppested for at lukke sløjfen. Togene kan ikke krydse hinanden på enkeltsporet, så sæt det ønskede afgangsinterval til 45 minutter, så ét togsæt kan nå frem og tilbage, og bekræft.",
-        "title": "Åbn malmlinjen"
-      },
-      "step12": {
-        "description": "Lad tiden gå, og få udvinding, lastning, togtransport, losning og eksport i gang. Det tager nogle måneder at skaffe materiel og få transporten op at køre.",
-        "title": "Lad tiden gå"
-      },
-      "step13": {
-        "description": "Lad tiden gå, og tjek modtagelse og eksport af malm i detaljerne for bulkhavnen ved kysten. Det tager flere måneder at skaffe materiel og få udvinding og transport i gang.",
-        "title": "Tjek eksporten af malm"
-      }
-    },
-    "tourism": {
-      "title": "Udvikl turismen",
-      "description": "Der er hverken havn eller overnatning til rejsende, der vil se øens ruiner, og der er heller ingen buslinje for turister. Byg et hotel ved ruinerne, og sæt en bus ind fra krydstogtterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
-      "step1": {
-        "description": "Byg et »Ferieresort« på parcellen med den røde markør vest for oldtidsruinerne. Da det er en tutorial, springes byggetiden over.",
-        "title": "Byg et hotel ved ruinerne"
-      },
-      "step2": {
-        "description": "Der skal være en havn til at tage imod turister. Byg en »Krydstogtterminal« på parcellen med havnemarkøren.",
-        "title": "Byg en krydstogtterminal"
-      },
-      "step3": {
-        "description": "Turister har ikke egen bil, så der skal være kollektiv trafik. Vælg »Buslinje« under »Kollektiv trafik« → »+ Ny linje«. Placer stoppesteder på vejene ved de røde markører i rækkefølgen havn → boliger → ruiner → boliger, og klik til sidst på havnens stoppested for at lukke sløjfen. Sæt billetprisen til 0 og det ønskede afgangsinterval til 1 minut, og bekræft.",
-        "title": "Opret en buslinje mellem havnen og ruinerne"
-      },
-      "step4": {
-        "description": "Lad tiden gå, og tag imod turisterne. Det tager nogle måneder, før anlæggene er i drift, og busserne er skaffet.",
-        "title": "Lad tiden gå"
-      },
-      "step5": {
-        "description": "Tjek omsætningen i restauranten ved ruinerne og passagererne på den buslinje, du har oprettet. Trinnet er klaret, når turisterne er ankommet, restaurantens omsætning er højere end ved start, og bussen bliver brugt. Lad om nødvendigt tiden gå lidt endnu.",
-        "title": "Tjek omsætning og buspassagerer"
-      }
-    },
     "intro": {
-      "controls": "Du er netop valgt som borgmester, og vi beder dig skabe en by, hvor indbyggerne kan leve trygt. Byen har endnu hverken boliger til nye indbyggere eller den el og det vand, man ikke kan undvære i hverdagen. Forlæng vejen, anlæg et boligkvarter, og sørg for strøm og vand til de nye huse.",
-      "scenario4": "Vi vil gerne forbinde boligkvarteret og arbejdspladserne med jernbane, men på det planlagte tracé står der private bygninger og et offentligt hospital. Køb jorden, og riv hospitalet ned for at gøre plads til sporene. Før banen over vejen på en viadukt, og hold øje med kurver og stigninger. Når stationerne og depotet er klar, kan du sætte strøm til banen og lade togene køre.",
-      "trade": "En lokal fødevarefabrik har spurgt, om den kan få hjælp til også at sælge sine varer i udlandet. Byen vil samtidig gerne have en vej til at hente de varer hjem fra udlandet, som den har brug for. Udskib fabrikkens fødevarer fra havnen, og hent de varer, byen mangler, med godstog fra nabolandet.",
-      "mining": "Under øen ligger værdifulde råstoffer. Men der er ingen måde at fragte dem fra bjerget til havnen, så øens erhvervsliv kan ikke få glæde af dem. Åbn en mine i bjergene, og kør malmen til havnen med godstog, så øen kan eksportere den.",
-      "tourism": "Øboerne ønsker, at flere skal se oldtidsruinerne inde i landet. Men der er hverken havn eller overnatning til de rejsende, og der går endnu ingen buslinje fra havnen til byen. Byg et hotel ved ruinerne, og sæt en bus ind fra krydstogtterminalen. Når turisterne kommer, så se, hvor mange der tager bussen, og hvor meget restauranten ved ruinerne sælger.",
+      "controls": "Som nyvalgt borgmester skal du bygge en by, hvor folk kan leve trygt. Husene her mangler stadig el og vand. Se dig omkring i byen, skaf så el og vand til husene, tag imod den nærliggende forstad, og kør en metro til udlandet.",
       "heading": "En bøn til borgmesteren",
-      "windowTitle": "Tutorial",
-      "marine": "Byen ved bugten har endnu hverken havn eller olieanlæg. Indvind land til en kaj for tankskibe, og før råolien fra feltet under havbunden til kajen gennem en rørledning, så den kan eksporteres. Byg en hængebro over indsejlingen til bugten, og opret en færgeforbindelse mellem byen og øen."
-    },
-    "marine": {
-      "title": "Tag havet i brug",
-      "description": "Byen ved bugten har endnu hverken havn eller olieanlæg. Indvind land til en kaj for tankskibe, og før råolien fra feltet under havbunden til kajen gennem en rørledning, så den kan eksporteres. Byg en hængebro over indsejlingen til bugten, og opret en færgeforbindelse mellem byen og øen.",
-      "step1": {
-        "title": "Planlæg en opfyldning",
-        "description": "En havn kræver en kaj, hvor store skibe kan lægge til, og land til anlæggene. Fyld havet op inderst i bugten, så der bliver land til en havn. Tryk på ikonet for jordarbejde, venstreklik på de fire røde markører i rækkefølge for at tegne området, og højreklik for at lukke det. Tjek, at overslaget er af typen »Opfyldning«, og bekræft arbejdet."
-      },
-      "step2": {
-        "title": "Gør det opfyldte land færdigt",
-        "description": "Lad tiden gå mindst én måned med »Start«, og tryk derefter på »Næste«. Der er ingen entreprenører i denne lektion, så »Næste« springer resten af byggetiden for opfyldningen over. Når den er færdig, er havet blevet til land, og kanten ud mod havet er blevet en kaj, hvor skibe kan lægge til."
-      },
-      "step3": {
-        "title": "Byg en vej ud til det opfyldte land",
-        "description": "Bygger du en havn eller en olieterminal på det opfyldte land uden vejforbindelse, kan folk ikke komme på arbejde, og varer kan ikke fragtes. Byg en vej fra enden af byens vej ud på det opfyldte land. I denne lektion bliver vejen færdig, så snart du bekræfter den. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet."
-      },
-      "step4": {
-        "title": "Byg tankskibshavnen",
-        "description": "Tankskibe med råolie er store, så en havn kan kun bygges, hvor havet foran kajen er dybt nok. Foran kajen ved det opfyldte land er havet dybt, så den egner sig til en havn. Tryk på bygningsikonet, vælg »Tankskibshavn« i kategorien »Havne«, venstreklik inde i den røde cirkel på kajen for at vælge placeringen, og tryk på »Bekræft« i byggepanelet. I denne lektion springes byggetiden over."
-      },
-      "step5": {
-        "title": "Slå en hængebro over bugtens munding",
-        "description": "Motorvejen er afbrudt på begge sider af indsejlingen til bugten. Mundingen er hele 1,6 km bred, for bred til en almindelig bro på rækker af bropiller, så forbind den med en hængebro, der kan klare en lang strækning i ét spænd. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Firesporet hængebro« under »Motorvej«, og træk den fra den nordlige ende (blå cirkel) til den sydlige ende (rød cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
-      },
-      "step6": {
-        "title": "Find oliefeltet under havbunden",
-        "description": "Nu skal havets ressourcer i brug. Før du bygger en olieterminal, skal du tjekke, om der er et oliefelt under havbunden i nærheden. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
-        "show": "Vælg »Naturressourcer« blandt de lodrette faner, og skift til »Vis«. Nu kan du se et oliefelt brede sig under havbunden i bugten. Klik på oliefeltet ved den røde markør for at åbne detaljerne."
-      },
-      "step7": {
-        "title": "Byg olieterminalen",
-        "description": "Råolien, der pumpes op fra oliefeltet under havbunden, sendes gennem en rørledning til olieterminalen på land og sælges derfra. Olieterminalen bygges ud mod kajen, hvor rørledningen kan føres ind. Tryk på bygningsikonet, vælg »Modtageterminal for olierørledning« i kategorien »Havne«, venstreklik inde i den røde cirkel på kajen for at vælge placeringen, og tryk på »Bekræft« i byggepanelet. I denne lektion springes byggetiden over."
-      },
-      "step8": {
-        "title": "Byg olieplatformen",
-        "description": "Olieplatformen, der pumper råolien op, skal stå i havet lige over oliefeltet. Tryk på bygningsikonet, vælg »Offshore-olieplatform« i kategorien »Landbrug og råstoffer«, venstreklik inde i den røde cirkel på havet for at vælge placeringen, og tryk på »Bekræft« i byggepanelet. I denne lektion springes byggetiden over."
-      },
-      "step9": {
-        "title": "Forbind dem med en rørledning",
-        "description": "Send råolien fra platformen til olieterminalen gennem en rørledning på havbunden. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Olierørledning på havbunden« under »Olie«, og træk en linje fra platformens tilslutningspunkt til olieterminalens tilslutningspunkt. Når du har bekræftet og trykker på »Næste«, bliver rørledningen færdig med det samme."
-      },
-      "step10": {
-        "title": "Eksportér råolien",
-        "description": "Olieterminalen sælger den råolie, den modtager, på markedet, og tankskibshavnen køber den og eksporterer den med skib. Der går nogle måneder, før der er kommet arbejdskraft, og olien begynder at blive solgt. Lad tiden gå nogle måneder med »Start«, og tryk derefter på »Næste«. Er der endnu ikke eksporteret noget, så lad tiden gå lidt længere, og tryk igen."
-      },
-      "step11": {
-        "title": "Byg et færgeleje",
-        "description": "Øen ude i havet har ingen forbindelse til byen. Opret en færgeforbindelse, så øens indbyggere kan komme til byen. Først bygger du et færgeleje ved byens kyst. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Færgeleje« under »Sejlrute«, og træk det fra land (blå cirkel) ud over havet (rød cirkel). Højreklik for at fastlægge formen, tryk på »Bekræft« i byggepanelet, og tryk derefter på »Næste«."
-      },
-      "step12": {
-        "title": "Træk færgeruten",
-        "description": "Træk derefter den sejlrute, færgen skal følge, fra øens færgeleje til byens færgeleje. En sejlrute kan ikke gå over land, så før den nord om øen, under hængebroen ved bugtens munding og ind i bugten, og venstreklik undervejs for at sætte punkter. Vælg »Færgerute« under »Sejlrute«, forbind spidsen af øens færgeleje med spidsen af byens færgeleje, bekræft, og tryk derefter på »Næste«."
-      },
-      "step13": {
-        "title": "Åbn færgelinjen",
-        "description": "Til sidst opretter du den færgelinje, der sejler på ruten. Vælg »Kollektiv trafik« → »+ Ny linje« → »Færgelinje«, placer stoppesteder ved øens og byens færgeleje, klik på det første stoppested for at lukke sløjfen, og bekræft. Når linjen er oprettet, er tutorialen gennemført. For rent faktisk at sejle med skibe skal der også være en vedligeholdelsesdok, der udlejer dem."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

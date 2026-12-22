@@ -852,6 +852,10 @@ pub fn handle_incoming_message(
             // Forward citizen following start/end (including Esc or entry into editing mode in Unity) to camera buttons in the citizen panel and tracking list.
             let _ = app.emit("citizen:follow_state", envelope.payload);
         }
+        "vehicle:state" => {
+            // Forward the state of the vehicle clicked in 3D (what it carries, where it is heading, the ride view) to the vehicle panel.
+            let _ = app.emit("vehicle:state", envelope.payload);
+        }
         "citizen:pick_failed" => {
             // Reason the citizen associated with a clicked vehicle or pedestrian could not be inferred. The persistent cockpit displays a notification.
             let _ = app.emit_to(window::LABEL_COCKPIT, "citizen:pick_failed", envelope.payload);

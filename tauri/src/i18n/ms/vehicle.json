@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Pemandu",
+    "destination": "Destinasi",
+    "nextStop": "Hentian seterusnya",
+    "stoppedAt": "Kini di",
+    "outsideCity": "Luar bandar raya",
+    "passengers": "Penumpang",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Muatan",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Naik",
+    "leave": "Turun",
+    "view": {
+      "driver": "Pemandu",
+      "left": "Kiri",
+      "right": "Kanan",
+      "outside": "Luar"
+    },
+    "gone": "Kenderaan ini sudah tiada.",
+    "bulkCarrier": "Kapal pukal"
+  }
+}

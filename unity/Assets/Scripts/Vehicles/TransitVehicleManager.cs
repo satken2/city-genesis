@@ -19,14 +19,6 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     // Iterators disposed before their first step skip finally, so clear the handle here to allow prewarming after re-enabling.
     private void OnDisable() { Buses.Clear(); ClearCrossings(); RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1; scanTimer = 0; }
 
-    /// <summary>Select only rendered bodies. Vehicles behind buildings or terrain cannot be selected in normal view.</summary>
-    public bool TryPick(Ray ray, out int lineId)
-    {
-        if (!TryPickTrain(ray, out lineId, out _, out float nearest)) return false;
-        if (Physics.Raycast(ray, out _, Mathf.Max(0, nearest - .05f), ~0, QueryTriggerInteraction.Ignore)) return false;
-        return true;
-    }
-
     /// <summary>Nearest rendered train hit by the ray. The caller checks occlusion by foreground buildings/terrain.</summary>
     public bool TryPickTrain(Ray ray, out int lineId, out int train, out float nearest)
     {
@@ -118,7 +110,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             warmWorker = RenderWorkScheduler.Start(this, WarmPool(new List<Line>(lines)), "transitWarmup", () => false, RenderWorkPriority.Low);
         }
         Vector3 center = CameraCellChecker.Instance.CurrentWorldPosition;
-        if (DriveMode.TryGetLoadCenter(out var rideCenter)) center = rideCenter;
+        if (DriveMode.TryGetLoadCenter(out var rideCenter) || VehicleRide.TryGetLoadCenter(out rideCenter)) center = rideCenter;
         scanTimer -= Time.deltaTime;
         if (scanTimer <= 0) { scanTimer = .5f; RefreshGeometry(center); }
         UpdateCrossings();

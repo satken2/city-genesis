@@ -170,8 +170,9 @@ public sealed class WeatherPrecipitation : MonoBehaviour
         if (view == null || !view.isActiveAndEnabled) view = Camera.main;
         bool started = view != null && GameStateManager.Instance != null && GameStateManager.Instance.IsGameStarted();
         if (!started || InteriorMode.IsIsolatedStage) { StopAll(); return; }
-        // Keep rain/snow particles outside the window when viewing a room inside a building.
+        // Keep rain/snow particles outside the window when viewing a room inside a building or riding inside a vehicle.
         Vector3 focus = InteriorMode.TryGetWindowOutward(out Vector3 winOrigin, out Vector3 winOutward)
+            || VehicleRide.TryGetWindowOutward(out winOrigin, out winOutward)
             ? winOrigin + winOutward * 36f
             : view.transform.position + view.transform.forward * 20f;
         Place(rain, ref rainEmitting, rainLevel > 0.01f && visibility > 0.01f, focus + Vector3.up * 22f);

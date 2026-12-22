@@ -169,7 +169,7 @@ public class FireEffectManager : MonoBehaviour
     /// <summary>
     /// Determine effect type from alert bits and status. Null if not displayed.
     /// </summary>
-    private FireEffectFactory.PlumeKind? ResolveKind(AlertItem item)
+    internal static FireEffectFactory.PlumeKind? ResolveKind(AlertItem item)
     {
         if ((item.alert & Constants.ALERT_AGENT_ON_FIRE) == 0) return null;
 
@@ -241,7 +241,7 @@ public class FireEffectManager : MonoBehaviour
     /// Prefer the AABB of the rendered mesh for height; if unloaded (LOD eviction or Far),
     /// fall back to floor count × floor height, then the default if unavailable.
     /// </summary>
-    private bool TryResolvePlacement(AlertItem item, GameObject buildingGO, out Vector3 worldPos, out float radius, out float height)
+    internal static bool TryResolvePlacement(AlertItem item, GameObject buildingGO, out Vector3 worldPos, out float radius, out float height)
     {
         worldPos = Vector3.zero;
         radius = FALLBACK_RADIUS;

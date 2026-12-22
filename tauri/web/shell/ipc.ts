@@ -132,6 +132,7 @@ const BROADCAST_EVENTS = new Set([
   "camera:state",
   "world:map_pins",
   "citizen:follow_state",
+  "vehicle:state",
   "camera:thumbnail_captured",
   "path:appearances",
   "asset_manager:models",

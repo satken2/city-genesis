@@ -19,7 +19,7 @@ $manifest.dependencies.PSObject.Properties.Remove('com.rlabrecque.steamworks.net
 $manifest.dependencies.PSObject.Properties.Remove('com.siccity.gltfutility')
 $manifest | ConvertTo-Json -Depth 10 | Set-Content "$qaRoot/Packages/manifest.json"
 Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl*" "$qaRoot/Assets/Shaders" -Force
-Copy-Item "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/BuildingWear.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 foreach ($name in @('DepthOffsetLit','TowerSafety','RoadLights','PathTriplanarLit')) {
     Copy-Item "$unityRoot/Assets/Resources/Shaders/$name.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 }

@@ -44,6 +44,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 | 111・112 | 屋根付き歩道橋（24m・32m道路用、コの字階段） | `111`・`112`と専用Far | `Props/111.fbx`・`112.fbx`と`_far` |
 | 121〜126 | 片持ち青・緑・電光看板（各4/6車線用） | `121`〜`126` | `Props/121.fbx`〜。面は共有画像(青・緑は接写でUnityが描き替える) |
 | 127 | 野立て看板（面6×3m） | `127` | `Props/127.fbx`。面は `PROP_BILLBOARD`(接写でUnityが描き替える) |
+| 128 | City Genesisのロゴ（幅20m・高さ8mの自立看板） | `128`・`128_close`・`128_far` | `Props/128.fbx` と `_close`・`_far`。市長室の吊りロゴと同じ共通SVGから `prop_logo_monument.py`・`build_prop_logo_monument.py` で著作する。1基だけ置く物なので頂点予算を超えてよい |
 | 201〜204 | 工事車両 | `construction_*` のメッシュを共有する別名 `201`〜`204`(通常と `_close`) | `Props/201.fbx`〜と `_close` |
 | 205〜209 | 工事車両（杭打ち機・ブルドーザー・振動ローラー・ミキサー車・ダンプトラック） | `205`〜`209`(建物の工事現場に出る重機と同じ形。自由配置だけに使う。通常と `_close`) | `Props/205.fbx`〜 |
 | 301〜307 | 航空機・船舶 | `ambient_*` のメッシュを共有する別名 `301`〜`307` | `Props/301.fbx`〜。旅客機301と船304〜307は `_close`・`_far` も |
@@ -65,6 +66,8 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 - **葉の板**: 葉の材質の面のうち頂点色Aが0の面は、葉の房の抜き画像(材質の `_LeafMap`。UVが房の升目を指す)で抜く板として描かれる(`Assets/Shaders/Foliage.hlsl`)。
   小枝の十字の板は広葉樹と針葉樹で4列2行、ヤシの曲面は4列1行の画像を使う。板の裏面を複製せず、各FBXの取り込み設定で `PROP_BROADLEAF_TWIGS`・`PROP_PINE_GREEN`・`PROP_PALM_FRONDS` へ割り当てる。これらの材質は色・深度・影のすべてで両面を描く。道路の木も同じ割り当てを使い、植え込みの材質とは分ける。
   板は通常・接写モデルに使える。板を持つモデルには板の無い専用の `_far` を必ず著作する(自動生成の遠景は頂点を寄せ集めるので板が崩れる)。街路樹461〜466は順にp221・222・231・303・304・305の通常・接写・遠景を複製し、通常と接写の樹皮は道路と同じ共有材質を割り当てる。
+- **荒れた通りの物** `derelict_car_*`(廃車)・`litter_*`(散らばったゴミ)・`garbage_pile_*`(ゴミ袋の山)と、廃業した敷地の `weed_*`(雑草)も固定名で、`prop_master` に登録しない。寸法・再生成は非公開制作ツールの `pipeline/jobs/street_decay.md`。
+- **火災と犯罪の現場の物** `fire_engine_*`(消防車)・`fire_ladder`(はしご)・`police_car`(パトカー)・`cordon_tape`(規制線)も固定名で、`prop_master` に登録しない。警光灯・放水口・はしごの軸は、通常モデルの子の Empty(`beacon_{red|blue}_{n}`・`nozzle`・`ladder`)で示し、Unityの `IncidentSceneManager.cs` が読む。寸法・再生成は非公開制作ツールの `pipeline/jobs/incident_scenes.md`。
 - **固定名モデル**: `construction_*`(工事中のパスに置く工事車両)と `ambient_*`(空と海の環境演出の航空機・船舶。V文書)は
   同じ `props.blend` / `Props/` に置く。固定名のFBXは描画コードが直接読み、手動配置用には数値ID別名を `prop_master` に登録する。
   `ambient_*` は船が喫水線原点(船体は原点より下)なので、バリデータは接地検査をせず水平中心と専用予算だけを見る。
@@ -167,13 +170,13 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 - 乗用車・バンの車体とトラックの運転台（工事車両15/0・15/1・15/3を含む）の塗装には `SLOT_CAR_PAINT_{色}` の材質を使う。Unityがこの名前で始まる材質を1台ごとの色へ塗り替えるので、ナンバー・ホイール・荷台や、黄色を固定するクレーン車15/2には使わない。色は自由配置の別名で見える既定の色で、粗さと金属度は全色で揃える。
 - 先頭・後尾は数値バリアント、中間は `middle` / `middle_{外観}`(外観0が `middle`)。貨物22の貨車は `wagon` / `wagon_1` / `wagon_2`。最後尾の反転はUnityが行う。
 - 外観候補は `Resources/Config/model_weights.json`(Unity の `Tools/Asset Packs/Update Standard Model Weights` で実在のモデルから作り直す)、路線種別の車種は transit_master の `vehicle_type`、貨車の対応は `transit_vehicle_models.json`。既存IDを確認して登録する。
-- exportのカテゴリは `vehicles`、検証対象は `Assets/Models/Vehicles/{車種}`、ギャラリーは `Vehicles`。Unity回帰は `Tests/Vehicles/run.ps1 -TransitOnly`。自動生成されたResourcesラッパーとFBXのGUIDが対応することを確認する。
+- トラック11は、出入りする建物の扱う品目で外観を選ぶ(`Resources/Config/truck_bodies.json`)。外観を足す・番号を変えるときは対応表も直す。exportのカテゴリは `vehicles`、検証対象は `Assets/Models/Vehicles/{車種}`、ギャラリーは `Vehicles`。Unity回帰は `Tests/Vehicles/run.ps1 -TransitOnly`。自動生成されたResourcesラッパーとFBXのGUIDが対応することを確認する。
 - 再生成ジョブは非公開制作ツール `genesis-gallery/pipeline/jobs/vehicles.md`、LRTは同ディレクトリの `lrt_vehicles.md` を参照する。
 
 モノレール24の車両は、原点が走行タイヤと桁上面の接点で、床面は原点の0.30m上(桁の天端スプライン+1.2mに置くとホーム面に揃う)。床下カバーは全長で高さ-0.38m、前後の台車部で-0.90mまで桁の両脇へ下がって桁をまたぐ。bbox底面を原点に揃え直さない。負の高さでは左右0.51mの桁用離隔を維持し、`Tests/Monorail/run.ps1`で確認する。形状は非公開制作ツールの`pipeline/jobs/monorail_vehicles.py`が通常・接写・遠景を同じ寸法表から作る(寸法・再生成は同じ場所の`monorail.md`)。原本は他の走行車両と同じ `vehicles.blend` で、自由配置の308/309などは別名。
 
 
-走行車両の自由配置別名は、非公開制作ツール `genesis-gallery/pipeline/jobs/vehicle_prop_catalog.py` が対応表を持つ。`build_vehicle_props.py -- --blend <props.blend>` は隣のvehicles.blendから対応表にあるモデルの形状・UV・材質を同期する。道路車両は `build_vehicles.py --road-only` で21外観（乗用車10・トラック3・バス2・バン2・工事車両4）の通常・接写・遠景を同じ寸法表から一度に再生成し(外観は `road_vehicles.py`・`road_buses.py`・`road_trucks.py`・`road_construction.py`、形状の道具は `road_shapes.py`)、その後に別名も同期する。同期は折った稜線も写す(写さないと別名だけUnity取り込み後の頂点数が変わる)。道路車両のLODと制作規約は `Vehicles/VehicleModelResolver.cs` のコメント、制作記録・再生成手順は非公開制作ツールの `pipeline/jobs/vehicles.md`。車両のプレビューは裏面を描かない材質で確認する(Blenderの既定表示は裏返った面も描くが、UnityのURPは描かない)。鉄道/LRTを再著作した場合も同期が必要。書き出しはvehiclesとpropsの両カテゴリへ行い、Unityの `Tests/Vehicles/run.ps1 -TransitOnly` で別名も確認する。
+走行車両の自由配置別名は、非公開制作ツール `genesis-gallery/pipeline/jobs/vehicle_prop_catalog.py` が対応表を持つ。`build_vehicle_props.py -- --blend <props.blend>` は隣のvehicles.blendから対応表にあるモデルの形状・UV・材質を同期する。道路車両は `build_vehicles.py --road-only` で24外観（乗用車10・トラック6・バス2・バン2・工事車両4）の通常・接写・遠景を同じ寸法表から一度に再生成し(外観は `road_vehicles.py`・`road_buses.py`・`road_trucks.py`・`road_construction.py`、形状の道具は `road_shapes.py`)、その後に別名も同期する。同期は折った稜線も写す(写さないと別名だけUnity取り込み後の頂点数が変わる)。道路車両のLODと制作規約は `Vehicles/VehicleModelResolver.cs` のコメント、制作記録・再生成手順は非公開制作ツールの `pipeline/jobs/vehicles.md`。車両のプレビューは裏面を描かない材質で確認する(Blenderの既定表示は裏返った面も描くが、UnityのURPは描かない)。鉄道/LRTを再著作した場合も同期が必要。書き出しはvehiclesとpropsの両カテゴリへ行い、Unityの `Tests/Vehicles/run.ps1 -TransitOnly` で別名も確認する。
 
 LRT14・メトロ20・中距離21・モノレール24は各5外観(0=スタンダード・1=近未来・2=レトロ・3=旧ソ連風・4=インド風、各1配色)、高速鉄道23は3外観(0〜2)。LRT・メトロ・中距離・モノレールは路線ごとにプレイヤーが選ぶ(API `vehicle_model`)。高速鉄道は公共交通の路線種別が無く、自由配置と候補だけを持つ。非公開制作ツールの外観モジュール`lrt_vehicles.py`(外観1〜4。外観0は`build_lrt_vehicles.py`)・`metro_vehicles.py`・`intercity_vehicles.py`・`high_speed_vehicles.py`・`monorail_vehicles.py`が通常・接写・遠景を同じ寸法表から著作する(`build_vehicles.py`/`build_rail_close.py`/`build_rail_far.py`の`--lrt-only`・`--metro-only`・`--intercity-only`・`--high-speed-only`・`--monorail-only`)。共通の組み立て手順は`rail_design.py`(断面を長手に並べるロフト外板の`LoftDesign`を含む)、形状の道具は`rail_shapes.py`。外観を直すときは外観モジュールだけを編集し、旧来の車体を後から張り直す処理を足さない。自由配置別名はLRT370・371・310〜317、モノレール308・309・318〜325、メトロ372〜375・388・389・326〜329、中距離376〜379・390・391・330〜333、高速384〜387・392・393。仕様・再生成・制作記録は非公開制作ツールの`pipeline/jobs/lrt_vehicles.md`・`metro_vehicles.md`・`rail_designs.md`・`monorail.md`。外観を増やすときは、Unityの`model_weights.json`(メニューで作り直す)、UIの`transitVehicleModels.json`と7言語の表示名、`prop_master`、`vehicle_prop_catalog.py`、バリデータの別名範囲、`Tests/Vehicles`の候補数と別名IDを揃える。
 

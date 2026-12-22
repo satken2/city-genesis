@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Pengemudi",
+    "destination": "Tujuan",
+    "nextStop": "Halte berikutnya",
+    "stoppedAt": "Lokasi kini",
+    "outsideCity": "Luar kota",
+    "passengers": "Penumpang",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Muatan",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Naik",
+    "leave": "Turun",
+    "view": {
+      "driver": "Pengemudi",
+      "left": "Kursi kiri",
+      "right": "Kursi kanan",
+      "outside": "Luar"
+    },
+    "gone": "Kendaraan ini sudah tidak ada.",
+    "bulkCarrier": "Kapal curah"
+  }
+}

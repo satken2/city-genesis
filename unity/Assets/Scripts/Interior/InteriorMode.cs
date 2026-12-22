@@ -131,12 +131,6 @@ public sealed partial class InteriorMode : MonoBehaviour
     private Vector2 clickDownPos;
     private InteriorHotspot pressedHotspot;
 
-    // Saved sun light-layer state so outdoor sunlight is excluded from InteriorLightLayer only while inside a room.
-    private Light isolatedSun;
-    private UniversalAdditionalLightData isolatedSunData;
-    private RenderingLayerMask savedSunLightLayers;
-    private bool savedSunCustomShadowLayers;
-    private RenderingLayerMask savedSunShadowLayers;
 
     // Interior-scale SSAO renderer override and local reflection probe refreshed once the room becomes visible.
     private UniversalAdditionalCameraData interiorRendererCameraData;
@@ -677,6 +671,7 @@ public sealed partial class InteriorMode : MonoBehaviour
     private void CloseCompetingModes()
     {
         DriveMode.Instance?.Close(true);
+        VehicleRide.Instance?.Leave();
         CitizenFollow.Instance?.Stop(true);
         RadialMenuController.Instance?.CloseAndCancel();
         if (CameraController.Instance != null)
@@ -1041,7 +1036,7 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     private void SetupInteriorLighting(Transform parent, Camera viewCam)
     {
-        IsolateOutdoorSun();
+        OutdoorSunIsolation.Begin();
         ApplyInteriorRenderer(viewCam);
 
         // Provide generic warm indoor lighting if a room builder did not author fixture-specific lights.
@@ -1275,43 +1270,6 @@ public sealed partial class InteriorMode : MonoBehaviour
         block.SetVector(ShCId, coeffs.SHC);
         block.SetVector(ProbesOcclusionId, coeffs.ProbesOcclusion);
         return block;
-    }
-
-    private void IsolateOutdoorSun()
-    {
-        RestoreOutdoorSun();
-        Light sun = RenderSettings.sun;
-        if (sun == null) return;
-        var data = sun.GetUniversalAdditionalLightData();
-        if (data == null) return;
-
-        isolatedSun = sun;
-        isolatedSunData = data;
-        savedSunLightLayers = data.renderingLayers;
-        savedSunCustomShadowLayers = data.customShadowLayers;
-        savedSunShadowLayers = data.shadowRenderingLayers;
-
-        uint sunMask = (uint)savedSunLightLayers & ~InteriorLightLayer;
-        if (sunMask == 0u) sunMask = 1u;
-        data.renderingLayers = sunMask;
-        if (savedSunCustomShadowLayers)
-        {
-            uint shadowMask = (uint)savedSunShadowLayers & ~InteriorLightLayer;
-            if (shadowMask == 0u) shadowMask = 1u;
-            data.shadowRenderingLayers = shadowMask;
-        }
-    }
-
-    private void RestoreOutdoorSun()
-    {
-        if (isolatedSun != null && isolatedSunData != null)
-        {
-            isolatedSunData.renderingLayers = savedSunLightLayers;
-            isolatedSunData.customShadowLayers = savedSunCustomShadowLayers;
-            isolatedSunData.shadowRenderingLayers = savedSunShadowLayers;
-        }
-        isolatedSun = null;
-        isolatedSunData = null;
     }
 
     private ReflectionProbe CreateRoomReflectionProbe(Transform parent)
@@ -2203,7 +2161,7 @@ public sealed partial class InteriorMode : MonoBehaviour
         suspended = false;
         RestoreInteriorRenderer();
         DestroyIsolatedCamera();
-        RestoreOutdoorSun();
+        OutdoorSunIsolation.End();
         roomReflectionProbe = null;
         roomAmbient = null;
         if (closedRoomReflection != null) Destroy(closedRoomReflection);

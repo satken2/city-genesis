@@ -3,7 +3,7 @@
     "startButton": "Începe",
     "controls": {
       "title": "Comenzi de bază",
-      "description": "Vei învăța obiectivele tale ca primar și modul de planificare înainte de a avansa timpul. După ce testezi camera, vei prelungi un drum pentru a crea o nouă zonă rezidențială, vei asigura locuințe, electricitate și apă și vei anexa o zonă rezidențială suburbană.",
+      "description": "Află ce urmărești ca primar și cum să planifici înainte să lași timpul să treacă. Plimbă-te prin oraș ca să vezi cum funcționează clădirile, pictogramele, căile ferate, porturile și aeroportul, apoi leagă un drum de o suburbie, adu curent și apă într-o locuință și pornește un metrou.",
       "step1": {
         "title": "Începe să construiești orașul ca primar",
         "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua.",
@@ -20,62 +20,87 @@
         "description": "În „modul zbor” intri cu Shift+F. W, A, S, D te deplasează în direcția în care privești, cu mouse-ul te uiți în jur, iar cu R și F urci și cobori. Ieși cu Esc. „Modul foto” pornește din butonul din stânga sus. Camera se rotește în jurul orașului și te poți uita în jur cu mouse-ul. Shift comută între rotire și deplasare, Space pune pauză, iar Backspace redă invers. În ambele moduri panourile de pe ecran se ascund. După ce le-ai încercat, revino la ecranul obișnuit cu Esc și apasă „$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Vezi limitele orașului",
-        "description": "Am mutat camera la marginea de est a orașului. Dreptunghiul în care terenul se vede în detaliu este terenul pe care poți construi. Și camera se mișcă doar în aceste limite. După ce apeși „$t(tutorial.nextButton)”, vei crea o zonă rezidențială nouă."
+        "title": "Fă un tur al orașului",
+        "hall": "Înainte să construiești drumuri, hai să vedem orașul de la stânga la dreapta. Mai întâi, municipalitatea: aici lucrezi ca primar, iar orice oraș începe cu această clădire.",
+        "homes": "Căsuța din stânga este o casă individuală, iar clădirea mare din dreapta este un bloc de locuințe. Acolo unde există parcele, locuitorii și firmele își construiesc singuri locuințe, magazine și birouri."
       },
       "step5": {
-        "title": "Lasă orașul să crească singur",
-        "run": "Mai întâi, dă timpul înainte: apasă o singură dată „Start” în cockpit.",
-        "proposal": "Când rămân puține parcele libere, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
-        "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum construiește tu însuți un drum. Apasă „Următorul”."
+        "title": "Clădiri degradate",
+        "aged": "Este același bloc de locuințe ca mai devreme, dar are pereții murdari. Pereții murdari arată că o clădire îmbătrânește și se degradează.",
+        "closed": "O clădire cu obloanele trase și cu buruieni în jur și-a încetat activitatea.",
+        "collapsed": "Un morman de moloz este o clădire care s-a prăbușit din cauza vechimii sau a unui incendiu. Este marcat cu această pictogramă și rămâne acolo până când tu, primarul, ceri să fie îndepărtat."
       },
       "step6": {
-        "title": "Prelungește drumul",
-        "description": "Desigur, ca primar poți construi drumuri și manual. Prelungește spre vest strada est-vest a orașului, ca să faci drum spre zona rezidențială. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
-        "confirm": "Terenul de-a lungul drumului se împarte în parcele când drumul e finalizat. În panoul de construcție, la „Parcele de-a lungul drumului create la finalizare”, poți alege mărimea parcelelor separat pentru partea stângă și cea dreaptă. Alege după tipul de clădiri pe care le vrei: parcele mai mici pentru locuințe, parcele mari pentru fabrici sau ferme. De data asta faci un cartier rezidențial, așa că lasă setarea cum e. Apasă „Confirmă” în panoul de construcție ca să salvezi, apoi apasă butonul „Următorul”."
+        "title": "Incidente și accidente",
+        "fire": "Flăcările și fumul arată că o clădire a luat foc. O stație de pompieri în apropiere limitează pagubele.",
+        "crime": "În clădirea cu această pictogramă a avut loc o infracțiune. Desenele de pe pereți și gunoaiele împrăștiate sunt semnele unui loc nesigur. Construiește secții de poliție ca să menții siguranța publică.",
+        "sanitation": "Acolo unde sacii de gunoi se adună pe marginea drumului și apare această pictogramă, igiena este precară, iar sănătatea locuitorilor are de suferit. Construiește mai multe stații de tratare a deșeurilor și stații de epurare.",
+        "accident": "O mașină distrusă pe drum arată că a avut loc un accident rutier. Accidentele sunt mai frecvente pe drumurile aglomerate și pe cele cu o limită de viteză prea mare."
       },
       "step7": {
+        "title": "Clădiri și drumuri în construcție",
+        "planned": "O clădire translucidă este un plan care urmează să fie construit. Un plan cu pictogramă, ca acela din dreapta, este în așteptare: lucrările nu încep până nu stabilești data începerii.",
+        "constructing": "Când încep lucrările, terenul este nivelat în interiorul unui gard, ca în stânga, iar apoi clădirea se ridică între schele, ca în dreapta. Pictograma din dreapta arată că lucrările întârzie din lipsă de fonduri.",
+        "demolishing": "O clădire care devine treptat tot mai joasă, începând cu etajele de sus, este în curs de demolare.",
+        "road": "Și drumurile arată ca niște șantiere până când sunt finalizate. Această pictogramă arată că lucrările la drum întârzie din lipsă de fonduri."
+      },
+      "step8": {
+        "title": "Probleme de amplasare",
+        "nonconforming": "Această pictogramă marchează o clădire care nu respectă reglementările de construcție ale parcelei. Nu este reparată, așa că va fi demolată când se degradează.",
+        "far": "Această pictogramă marchează o clădire aflată departe de drum. Oamenii și mărfurile intră și ies cu greu, așa că prelungește un drum până în apropierea ei.",
+        "resource": "Această pictogramă marchează o resursă naturală care e pe cale să se epuizeze. După ce se termină, facilitățile care o extrag sau care captează apă din ea nu mai pot funcționa."
+      },
+      "step9": {
+        "title": "Alerte de la facilități",
+        "capacity": "Această pictogramă marchează o facilitate care funcționează aproape de limita capacității. Nu mai poate acoperi decât foarte puțină cerere în plus, așa că ia în calcul să mai construiești una.",
+        "disconnected": "Această pictogramă marchează o facilitate la care nu este racordată o linie electrică sau o conductă de aducțiune. Nici această stație de transformare nu poate distribui curent până nu o racordezi la o linie electrică.",
+        "stopped": "Această pictogramă arată că o facilitate pentru curent, apă sau alte utilități este oprită ori s-a prăbușit. Cât timp această stație de pompare a apei este oprită, apa nu ajunge la clădirile din jur.",
+        "understaffed": "Această pictogramă marchează o facilitate publică ce nu își poate îndeplini rolul. Acest spital nu are destui lucrători. Fă clic pe o facilitate ca să vezi ce îi lipsește."
+      },
+      "step10": {
+        "title": "Partea de est",
+        "signs": "Panourile albastre și verzi de pe bulevard sunt indicatoare rutiere pe care le poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
+        "slum": "Aceste cocioabe înghesuite formează o mahala. Se extinde când tot mai mulți oameni nu găsesc locuință și se micșorează când sunt destule locuințe.",
+        "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
+        "ropeway": "Pe munte urcă o telecabină. Pune două stații și leagă-le: transportă oameni chiar și pe pante abrupte.",
+        "stations": "Pe această cale ferată sunt două stații. Un peron singur poate fi folosit ca stație, ca în stânga, dar dacă adaugi o clădire a stației, ca în dreapta, poți reuni mai multe peroane într-o singură stație.",
+        "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul.",
+        "border": "Dreptunghiul în care terenul se vede în detaliu este terenul pe care îți poți construi orașul. Drumul și calea ferată continuă dincolo de această limită, în afara orașului, unde se văd un punct de trecere a frontierei și o altă stație."
+      },
+      "step11": {
+        "title": "Trenuri de marfă și aeroport",
+        "freight": "Trenurile de marfă leagă gara internațională de marfă de o gară din afara orașului și schimbă mărfuri cu străinătatea. Adaugă un peron de marfă lângă gară și leagă-l prin șine.",
+        "overpass": "Trecerea la nivel din stânga traversează șina la aceeași înălțime, iar drumul suspendat din dreapta trece pe deasupra.",
+        "airport": "Un aeroport funcționează când construiești un terminal pe o parcelă lipită de pistă. Pista din acest oraș e scurtă; de obicei e nevoie de una mult mai lungă.",
+        "lrt": "Pe mijlocul drumului circulă LRT-ul. Pe un drum cu șine împarte carosabilul cu mașinile."
+      },
+      "step12": {
+        "title": "Malul mării și un obiectiv turistic",
+        "port": "Unele clădiri se pot construi doar lângă apă. Acest terminal de containere este una dintre ele: ocupă o parcelă cu ieșire la mare și face schimb de mărfuri, cu ajutorul navelor, cu exteriorul orașului.",
+        "island": "Umplând marea, poți crea chiar și o insulă artificială ca aceasta. Odată legată printr-un pod, poți construi pe ea la fel ca pe uscat.",
+        "landfill": "O groapă de gunoi este un loc unde se îngrămădesc deșeurile. Se construiește ieftin, dar ocupă mult teren și poluează aerul din jur, așa că e bine să fie departe de locuințe.",
+        "offshore": "Unele instalații se construiesc în larg. Acest parc eolian offshore produce curent fără să ocupe teren pe uscat și îl trimite la țărm prin linii electrice.",
+        "landmark": "Obiectivele turistice aduc vizitatori din afara orașului. Nu le poți construi, așa că, atunci când găsești unul, asigură hoteluri și transport ca să însuflețești orașul."
+      },
+      "step13": {
+        "title": "Instalații la mare și la munte",
+        "oil": "Platforma petrolieră extrage țiței de pe fundul mării. O conductă submarină îl duce la terminalul de pe coastă.",
+        "ferry": "Feribotul circulă pe rută între două debarcadere și transportă oameni și mașini. Docul de întreținere de alături asigură navele.",
+        "ore": "Minereul din mina de metale este încărcat în trenuri la gara de încărcare vecină și dus la gara de descărcare de lângă port.",
+        "farewell": "Turul orașului se încheie aici. Instalațiile văzute rămân aici, așa că revino oricând vrei să vezi cum se construiește ceva. Poți verifica oricând ce înseamnă pictogramele în fila „Alerte” din panoul de afișare."
+      },
+      "step14": {
+        "title": "Conectează un drum la suburbie",
+        "description": "Un „Cartier rezidențial suburban” din afara orașului poate fi primit când un drum ajunge la intrarea lui. Trage un drum de la bulevard până la suburbia din spate. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție."
+      },
+      "step15": {
         "title": "Finalizează drumul",
         "description": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare lună.",
         "description_week": "Drumul este încă în starea „Construcție planificată”. Un drum doar planificat nu poate fi folosit: oamenii și mașinile circulă pe el abia după terminarea lucrărilor. Apasă de 2–3 ori „Start” în cockpit ca să dai timpul înainte și așteaptă finalizarea. Pe durata lucrărilor plătești costuri de construcție în fiecare săptămână."
       },
-      "step8": {
-        "title": "Au apărut parcelele",
-        "description": "Drumul e gata, iar de-a lungul lui au apărut parcele. Clădirile se pot construi doar pe parcele, iar pentru că parcelele dau în drum, oamenii și mărfurile pot intra și ieși. Dacă vrei să adaugi parcele de-a lungul unui drum existent, le poți crea din „Parcele” pe panoul cu pictograme."
-      },
-      "step9": {
-        "title": "Creează un cartier",
-        "description": "Înainte de a construi, hotărăște ce vrei să devină strada aceasta. Fără o politică, s-ar putea ridica o fabrică chiar lângă locuințe. Politicile pentru fiecare zonă se stabilesc la nivel de „cartier”. Cartierele se atribuie pe drumuri, iar o parcelă aparține cartierului drumului la care dă. Apasă „Cartiere” pe panoul cu pictograme ca să deschizi fereastra de editare a cartierelor: vei vedea că acum tot orașul e un singur cartier.",
-        "create": "Alege modul de selecție „Pe latură de stradă”. Comută unealta pe „Creează un cartier nou”, ține apăsat Ctrl și trage de-a lungul drumului pe care l-ai prelungit. Ambele laturi ale drumului colorat, împreună cu parcelele care dau în el, devin un cartier nou."
-      },
-      "step10": {
-        "title": "Cartierul a fost separat",
-        "description": "Noua stradă a fost separată într-un cartier diferit de centrul orașului. Pentru fiecare cartier poți urmări populația și prețurile sau poți stabili ce clădiri se pot construi, așa că poți dezvolta orașul potrivit fiecărui loc. După ce te-ai uitat, închide fereastra de editare a cartierelor."
-      },
-      "step11": {
-        "title": "Deschide detaliile cartierului",
-        "description": "Acum setează noul cartier ca zonă rezidențială. Afișează cartierele cu pictograma din stânga jos a ecranului, fă clic pe eticheta cartierului creat adineauri și deschide detaliile lui."
-      },
-      "step12": {
-        "title": "Fă din el un cartier rezidențial",
-        "description": "În reglementările de construcție din partea de jos a panoului alegi ce clădiri pot fi ridicate pe parcelele cartierului. Aici vrei o zonă rezidențială liniștită, așa că fă clic pe toate clădirile în afară de „Bloc de locuințe” și „Casă individuală” ca să le dezactivezi."
-      },
-      "step13": {
-        "title": "Verifică parcelele",
-        "description": "Reglementările stabilite pentru cartier se aplică tuturor parcelelor din el. Afișează parcelele cu pictograma din stânga jos a ecranului, apoi fă clic pe parcela cu marcaj roșu ca să-i deschizi detaliile."
-      },
-      "step14": {
-        "title": "Reglementarea a fost aplicată",
-        "description": "În partea de jos a panoului parcelei vezi reglementarea cartierului, care permite doar „Bloc de locuințe” și „Casă individuală”. Acum pe parcelele acestei străzi se pot construi doar locuințe. Nu trebuie să setezi parcelele una câte una: dacă stabilești politica la nivel de cartier, toată strada o urmează."
-      },
-      "step15": {
-        "title": "Construiește locuințe",
-        "description": "Hai să construim locuințe publice. De obicei, locuințele sunt construite automat de sectorul privat când există oameni care vor să locuiască aici, dar dacă orașul construiește locuințe publice, lipsa e acoperită imediat. Apasă „Construcție” pe panoul cu pictograme.",
-        "select": "Din categoria „Rezidențial” alege „Bloc de locuințe”, fă clic pe orice parcelă din noul cartier ca să o alegi drept amplasament și apasă „Confirmă”."
-      },
       "step16": {
-        "title": "Finalizează locuințele",
-        "description": "Ca și drumurile, clădirile doar planificate nu pot fi încă locuite. Un bloc de locuințe are nevoie de peste jumătate de an până la finalizare. Dă timpul înainte cu „Start” și așteaptă să fie gata."
+        "title": "Au apărut parcelele",
+        "description": "Drumul e gata, iar de-a lungul lui au apărut parcele. Locuitorii și firmele construiesc singuri pe parcele. Când construiești tu, e ca la un drum: alege un tip în panoul de construcție, fă clic pe un loc și confirmă."
       },
       "step17": {
         "title": "Verifică dacă ajunge curentul",
@@ -84,58 +109,59 @@
         "night": "Noaptea, lipsa curentului se vede ușor. Luminile nu se aprind în clădirile fără ocupanți sau fără curent."
       },
       "step18": {
-        "title": "Construiește o centrală solară",
-        "description": "Ca să aduci curent, ai nevoie mai întâi de o centrală care să-l producă. Construiește o „Centrală solară” pe parcela cu marcaj roșu. În mod normal construcția durează, dar fiindcă acesta e un tutorial, durata lucrărilor se omite și centrala e gata imediat."
-      },
-      "step19": {
         "title": "Construiește o stație de transformare",
         "description": "Curentul de înaltă tensiune produs de centrală nu poate fi folosit așa cum e în locuințe. Stația de transformare îl transformă în curent pentru consumatorii casnici și îl distribuie clădirilor din jur legate prin drumuri. Construiește o „Stație de transformare” pe parcela cu marcaj roșu de lângă blocul de locuințe."
       },
-      "step20": {
+      "step19": {
         "title": "Leagă-le cu o linie electrică",
-        "description": "Chiar dacă centrala și stația de transformare sunt departe una de alta, le leagă o cale pe care circulă curentul. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Linie electrică” din „Electricitate” și trage o linie de la punctul de racord al centralei solare până la punctul de racord al stației de transformare. Dacă legi punctele în linie dreaptă, o tragi dintr-o singură bucată."
+        "description": "O linie electrică de la parcul eolian offshore ajunge deja în oraș. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Linie electrică” din „Electricitate” și trage o linie de la punctul de racord al stației de transformare până la stâlpul cu marcaj roșu."
+      },
+      "step20": {
+        "title": "Verifică alimentarea cu energie",
+        "description": "Apasă „Start” ca să treacă timpul și așteaptă ca electricitatea de la parcul eolian offshore să ajungă la stația de transformare."
       },
       "step21": {
-        "title": "Verifică alimentarea cu energie",
-        "description": "Lasă timpul să treacă. Pot trece câteva luni până când curentul de la centrala solară ajunge prin linia electrică la stația de transformare."
-      },
-      "step22": {
         "title": "Verifică din nou lumina",
         "description": "Vizitează din nou aceeași familie la marcajul roșu. Dacă e încă întuneric, ieși cu Esc, avansează timpul și revino."
       },
-      "step23": {
+      "step22": {
         "title": "Caută o sursă de apă",
-        "description": "Urmează apa. Apa de la robinet este apă subterană pompată la suprafață și trimisă în oraș. Mai întâi află unde se poate pompa apă. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
+        "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal și trimisă în oraș. Mai întâi află unde se poate capta apa. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
         "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe sursa de apă cu marcaj roșu ca să-i deschizi detaliile."
       },
+      "step23": {
+        "title": "Construiește o stație de captare a apei",
+        "description": "Stația de captare a apei ia apa dintr-o sursă, așa că trebuie construită pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite."
+      },
       "step24": {
-        "title": "Construiește o pompă de apă subterană",
-        "description": "Pompa de apă subterană scoate apa din pământ, așa că trebuie construită acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Pompă de apă subterană” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite."
+        "title": "Construiește o stație de pompare a apei",
+        "description": "Apa captată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj roșu."
       },
       "step25": {
-        "title": "Construiește o stație de pompare a apei",
-        "description": "Apa pompată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj roșu de lângă blocul de locuințe."
+        "title": "Leagă-le cu o conductă de apă",
+        "description": "Ai nevoie de o conductă care să ducă apa de la stația de captare la stația de pompare. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al stației de captare până la punctul de racord al stației de pompare. Leagă cele două puncte în linie dreaptă, ca să nu traversezi strada principală."
       },
       "step26": {
-        "title": "Leagă-le cu o conductă de apă",
-        "description": "Ai nevoie de o conductă care să ducă apa de la pompa de apă subterană la stația de pompare. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al pompei de apă subterană până la punctul de racord al stației de pompare. Ca să nu intre în conflict cu drumurile și linia electrică, ocolește larg prin partea de est."
+        "title": "Verifică alimentarea cu apă",
+        "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la stația de captare și ajunge apa."
       },
       "step27": {
-        "title": "Verifică alimentarea cu apă",
-        "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la pompa de apă subterană și ajunge apa."
+        "title": "Anexează zona rezidențială suburbană",
+        "description": "Drumul este acum deschis și poți anexa suburbia din capătul străzii tale. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
+        "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
       },
       "step28": {
-        "title": "Conectează un drum la suburbie",
-        "description": "Apa a ajuns la stația de pompare, așa că utilitățile de bază sunt pregătite. În final, hai să anexăm la oraș o „Suburban Residential Area” din apropiere. Înainte să poți anexa o suburbie neanexată, trebuie să conectezi un drum la o intrare de pe marginea ei exterioară. Deschide „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme și prelungește un drum din capătul vestic al străzii pe care ai extins-o până la intrarea suburbiei din vest. Fiind un tutorial, confirmarea drumului și apăsarea pe „Următorul” sar peste durata construcției."
+        "title": "Deschide o linie de metrou",
+        "description": "La final, deschide o linie de transport public. Pe panoul cu pictograme, la „Transport public”, apasă „＋ Linie nouă” și alege „Linie de metrou”. Fă clic pe rând pe peroanele celor două stații cu marcaj roșu, fă clic din nou pe prima stație ca să închizi circuitul și apasă „Confirmă”."
       },
       "step29": {
-        "title": "Anexează zona rezidențială suburbană",
-        "description": "Drumul este acum deschis și poți anexa suburbia vestică. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
-        "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
+        "title": "Pornește metroul",
+        "run": "Apasă „Start” ca să treacă timpul. Sosesc vehiculele și linia începe să circule.",
+        "watch": "Metroul circulă. Monoraiul, LRT-ul, autobuzele, feriboturile și trenurile de marfă pornesc la fel când deschizi o linie."
       },
       "step30": {
         "title": "Ai învățat bazele construirii orașului",
-        "description": "Ai anexat zona rezidențială suburbană la orașul tău. În partea de nord mai există o suburbie cu un profil diferit de locuitori, așa că încearcă să o conectezi cu un drum și să o anexezi pe măsură ce continui dezvoltarea. Construirea drumurilor, pregătirea parcelelor, stabilirea regulilor de cartier, construirea locuințelor, asigurarea curentului și apei și anexarea suburbiilor: acesta este fluxul de bază al dezvoltării urbane. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
+        "description": "Legarea drumurilor, asigurarea curentului și apei, anexarea suburbiilor și pornirea transportului public: acesta este fluxul de bază al dezvoltării urbane. Poți continua să joci în acest oraș. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }
     },
     "hudGuideSkip": "Sari peste tutorial",
@@ -177,154 +203,6 @@
       "stat": "Aici urmărești în grafice detaliate populația, veniturile, naveta, mulțumirea locuitorilor, economia și prețurile.",
       "displayTray": "În stânga jos sunt butoanele de afișare. Dintr-un singur buton arăți sau ascunzi clădiri, drumuri, elemente decorative ca copacii, parcele, curbe de nivel, cartiere, alerte și lucrări planificate. Folosește-le când clădirile acoperă drumurile."
     },
-    "scenario4": {
-      "title": "Construiește o cale ferată",
-      "description": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
-      "step1": {
-        "title": "Amplasează peroanele înălțate",
-        "description": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "open": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "variant": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "start": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "end": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "confirm": "Din „Drumuri, căi ferate și infrastructură” → „Căi ferate”, construiește „Peron pe viaduct (lateral)” în vestul orașului și „Peron de cale dublă (lateral)” în estul orașului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Ambele se construiesc la 6 m înălțime.",
-        "town": "Construiește „Peron pe viaduct (lateral)” în vest, la 6 m înălțime. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "new": "Acum construiește peronul din est. Apasă pe „Înapoi” în panou ca să revii la lista de tipuri și alege „Peron de cale dublă (lateral)” din „Căi ferate”. La 6 m înălțime, fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Dacă ai închis panoul, îl poți redeschide din „Drumuri, căi ferate și infrastructură”.",
-        "east": "Acum construiește peronul din est. Apasă pe „Înapoi” în panou ca să revii la lista de tipuri și alege „Peron de cale dublă (lateral)” din „Căi ferate”. La 6 m înălțime, fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă. Dacă ai închis panoul, îl poți redeschide din „Drumuri, căi ferate și infrastructură”."
-      },
-      "step2": {
-        "title": "Construiește clădirile stațiilor și intrările",
-        "description": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "open": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "variant": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "start": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "end": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "confirm": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "town": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "new": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă.",
-        "east": "Alege „Clădire de stație simplă” și unește cele două marcaje din vest, apoi cele două din est, cu câte un pasaj scurt care traversează peronul. Intrările se pun imediat de o parte și de alta a peronului. Fă clic stânga pe punctul de început și pe cel de sfârșit marcate cu cercuri, apoi clic dreapta ca să fixezi forma și confirmă."
-      },
-      "step3": {
-        "title": "Planifică tronsonul cu achiziție de terenuri",
-        "description": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "open": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "variant": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "start": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "end": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "confirm": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "town": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "new": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite.",
-        "east": "Alege „Cale ferată dublă” și trasează o linie dreaptă, la 6 m înălțime, de la capătul estic al peronului de vest până la capătul vestic al drumului principal. Tronsonul trece peste clădiri, așa că necesită achiziție de terenuri. Confirmă planul și apasă pe „Următorul”. Pentru acest tronson, durata lucrărilor nu se omite."
-      },
-      "step4": {
-        "title": "Dispune dărâmarea spitalului",
-        "description": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "open": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "variant": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "start": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "end": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "confirm": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "town": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "new": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”.",
-        "east": "Pe terenurile clădirilor private, negocierile de cumpărare încep automat, dar spitalul, fiind o facilitate publică a orașului, nu este îndepărtat automat și împiedică începerea lucrărilor la calea ferată. Fă clic pe spital și apasă pe „Dărâmă” dintre butoanele de sus. Când apare „Demolare planificată”, apasă pe „Următorul”."
-      },
-      "step5": {
-        "title": "Așteaptă finalizarea tronsonului cu achiziție",
-        "description": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "open": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "variant": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "start": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "end": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "confirm": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "town": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "new": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite.",
-        "east": "Avansează timpul și așteaptă cumpărarea terenurilor private, îndepărtarea spitalului și finalizarea lucrărilor la calea ferată. Va dura câteva luni. Pe acest tronson durata lucrărilor nu se omite, ca să vezi cum se finalizează calea ferată prin lucrări obișnuite."
-      },
-      "step6": {
-        "title": "Pune calea ferată chiar deasupra drumului principal",
-        "description": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "open": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "variant": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "start": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "end": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "confirm": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "town": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "new": "Cu „Cale ferată dublă”, construiește linia la 6 m înălțime de la capătul vestic până la capătul estic al drumului principal. Dacă o duci pe deasupra axului drumului, nu atinge parcelele private de pe margini și eviți achiziția de terenuri. Dacă ieși de pe drum și treci peste clădiri, vor fi necesare achiziții sau demolarea unor facilități publice.",
-        "east": "În final, construiește „Cale ferată dublă” la 6 m înălțime de la capătul estic al drumului principal până la capătul vestic al peronului de est. După ce cele două peroane sunt legate, apasă pe „Următorul” ca să omiți durata lucrărilor."
-      },
-      "step7": {
-        "title": "Construiește depoul",
-        "description": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "open": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "variant": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "start": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "end": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "confirm": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "town": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "new": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul.",
-        "east": "În panoul de construcție, alege „Depou feroviar” și construiește-l pe parcela cu marcaj roșu din nordul orașului. Și pe acesta îl amplasezi singur. Apasă pe „Următorul” ca să omiți durata lucrărilor și să finalizezi depoul."
-      },
-      "step8": {
-        "title": "Ajustează curbele și pantele și leagă-te de calea principală",
-        "description": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "open": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "variant": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "start": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "end": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "confirm": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "town": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "new": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control.",
-        "east": "Cu „Cale ferată simplă”, pornește din punctul de racord de la sol din estul depoului, fă o buclă largă spre est, treci prin marcajul din nord-est și leagă-te de punctul de joncțiune al căii principale, aflat la 6 m înălțime. Ca să nu depășești limitele de curbură și de pantă, folosește punctele intermediare roșii drept reper. După ce fixezi forma cu clic dreapta, o poți ajusta trăgând de vârfuri și de punctele de control."
-      },
-      "step9": {
-        "title": "Adu curent la depou de la centrala existentă",
-        "description": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "open": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "variant": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "start": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "end": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "confirm": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "town": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "new": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă.",
-        "east": "Ca să circule trenuri electrice, trebuie să tragi o linie electrică de la centrală. Cu „Linie electrică”, leagă punctul de racord al centralei de punctul de racord comun din estul depoului și confirmă."
-      },
-      "step10": {
-        "title": "Deschide linia feroviară",
-        "description": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "open": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "variant": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "start": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "end": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "confirm": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "town": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "new": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă.",
-        "east": "Din „Transport public” → „＋ Linie nouă”, alege „Linie feroviară regională”. Pune stații pe peroanele înălțate din vest și din est, apoi fă clic pe prima stație ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 5 minute, apoi confirmă."
-      },
-      "step11": {
-        "title": "Verifică garniturile și circulația",
-        "description": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "open": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "variant": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "start": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "end": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "confirm": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "town": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "new": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri.",
-        "east": "Avansează timpul și verifică, în ecranul de administrare a transportului public, capacitatea de transport și intervalul între curse ale liniei. Depoul are nevoie de câteva luni ca să procure garniturile. Când apare capacitate de transport, linia este deschisă. Locuitorii își aleg itinerariul luând în calcul și mersul pe jos, așa că, pe o distanță scurtă între stații, s-ar putea să nu existe încă pasageri."
-      },
-      "step12": {
-        "title": "Recapitulare: construcția căii ferate",
-        "description": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "open": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "variant": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "start": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "end": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "confirm": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "town": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "new": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii.",
-        "east": "Am mutat camera la stația din vest. Uită-te la trenurile care opresc la peron. Ai construit peroanele, clădirile stațiilor, calea principală, depoul cu linia de racord, alimentarea cu energie și ai configurat linia. Ai trecut prin achiziția terenurilor private și prin demolarea unei facilități publice, iar pe tronsonul de deasupra drumului ai evitat achiziția. Metoda de a ajusta traseul urmărind raza curbelor și pantele îți va folosi și când construiești alte linii."
-      }
-    },
     "complete": {
       "title": "Tutorial finalizat",
       "description": "Felicitări! Ai terminat tutorialul. Apasă pe „Încheie” ca să închizi ghidul și să joci liber mai departe în acest oraș.",
@@ -351,200 +229,10 @@
       "preparing": "Se pregătește starea inițială a tutorialului.",
       "finishFailed": "Tutorialul nu a putut fi încheiat. Încearcă din nou."
     },
-    "trade": {
-      "title": "Pornește comerțul internațional",
-      "description": "O fabrică locală vrea să-și vândă produsele peste hotare. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
-      "step1": {
-        "description": "Ca să exporți alimentele produse pe această insulă, ai nevoie de un terminal de export. Construiește „Terminal de containere” pe parcela de pe coastă marcată cu roșu. Fiind un tutorial, durata lucrărilor se omite.",
-        "title": "Construiește un port de containere"
-      },
-      "step2": {
-        "description": "Producția și transportul fabricii au nevoie de câteva luni ca să pornească, așa că avansează timpul și urmărește rezultatele exportului din port. Închide o dată detaliile terminalului de containere și redeschide-le: în „Operațiuni de marfă” poți vedea rezultatele de import și export.",
-        "title": "Verifică exportul de alimente"
-      },
-      "step3": {
-        "description": "Acum ai un loc de unde poți face import și export pe mare. Urmează un loc pentru import și export pe calea ferată. Construiește „Gară internațională de marfă” pe parcela de lângă drum marcată cu roșu. La granița de est există o cale ferată care duce în țara vecină și o gară de marfă de frontieră.",
-        "title": "Construiește o gară internațională de marfă"
-      },
-      "step4": {
-        "open": "Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme și alege „Peron pentru containere” din „Căi ferate”.",
-        "place": "Construiește peronul la nord de gara internațională de marfă, paralel cu aceasta. Fă clic stânga în cercul albastru (vest) pentru început și în cercul roșu (est) pentru capăt, apoi clic dreapta în vizualizarea 3D ca să fixezi forma. Comută „Partea peronului” pe „Interior” și verifică dacă peronul se află spre clădirea gării (spre sud) înainte să confirmi. Când ai terminat, apasă pe butonul „Următorul”.",
-        "title": "Construiește un peron lângă gară"
-      },
-      "step5": {
-        "description": "Apasă pe „Înapoi” ca să revii la listă, alege „Cale ferată simplă” și construiește linia de la capătul estic al peronului până la capătul vestic al căii ferate care vine de la gara de marfă de frontieră, din afara orașului.",
-        "title": "Construiește calea ferată până la graniță"
-      },
-      "step6": {
-        "title": "Construiește depoul",
-        "description": "Construiește „Depou feroviar” pe parcela de lângă calea ferată marcată cu roșu. Când apeși pe „Următorul”, fiind un tutorial, durata lucrărilor se omite și depoul se finalizează."
-      },
-      "step7": {
-        "title": "Leagă depoul de calea principală",
-        "description": "Construiește o linie de racord de la punctul de racord din capătul estic al depoului până la calea principală. Nu o lega în unghi drept, ci sub un unghi mic, în direcția est. Când ai terminat, apasă pe butonul „Următorul”."
-      },
-      "step8": {
-        "description": "Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme și, cu „Linie electrică” din „Electricitate”, leagă punctul de racord al centralei solare din estul orașului de punctul de racord al depoului.",
-        "title": "Adu curent la depou"
-      },
-      "step9": {
-        "description": "În „Transport public”, apasă pe „＋ Linie nouă” și alege tipul „Linie internațională de marfă”. Pune stații pe peroanele gării internaționale de marfă și ale gării de marfă de frontieră, apoi fă clic pe prima stație ca să închizi circuitul și deschide linia. Pe o cale simplă trenurile nu se pot încrucișa, așa că setează intervalul țintă între curse la 45 de minute, cât îi trebuie unei garnituri pentru un drum dus-întors.",
-        "title": "Deschide linia internațională de marfă"
-      },
-      "step10": {
-        "description": "Avansează timpul și verifică dacă trenurile de marfă încep să circule pe linia internațională de marfă. Depoul are nevoie de câteva luni ca să angajeze personal, să cumpere materiale și să pregătească garniturile.",
-        "title": "Pune în circulație trenurile de marfă"
-      }
-    },
-    "mining": {
-      "title": "Exploatează resursele",
-      "description": "Sub insulă zac resurse prețioase, dar nu există niciun mijloc de a le scoate de acolo. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
-      "step1": {
-        "description": "Activează afișarea resurselor naturale și deschide panoul de detalii al zăcământului de minereu din sud-est.",
-        "title": "Examinează zăcământul"
-      },
-      "step2": {
-        "description": "Construiește „Mină de metale” pe parcela cu marcaj roșu de deasupra zăcământului din sud-est. Fiind un tutorial, durata lucrărilor se omite.",
-        "title": "Construiește o mină"
-      },
-      "step3": {
-        "description": "Construiește „Gară de încărcare a minereului” pe parcela mare existentă din sud-estul minei. În gara de încărcare, minereul extras din mină este încărcat în trenuri.",
-        "title": "Construiește o gară de încărcare lângă mină"
-      },
-      "step4": {
-        "description": "Construiește „Gară de descărcare a minereului” pe parcela mare existentă din sudul portului. În gara de descărcare, minereul adus cu trenul este descărcat și dus mai departe.",
-        "title": "Construiește o gară de descărcare lângă port"
-      },
-      "step5": {
-        "description": "Construiește „Port pentru mărfuri în vrac” pe parcela cu marcaj roșu de pe coastă.",
-        "title": "Construiește un port pentru mărfuri în vrac"
-      },
-      "step6": {
-        "open": "Alege „Peron pentru minereu” din „Căi ferate” și unește cele două marcaje din sud-vestul gării de încărcare, apoi cele două din sudul gării de descărcare. Orientează fiecare peron spre facilitatea lui.",
-        "loading": "Alege „Peron pentru minereu” din „Căi ferate” și unește cele două marcaje din sud-vestul gării de încărcare, apoi cele două din sudul gării de descărcare. Orientează fiecare peron spre facilitatea lui.",
-        "unloading": "Alege „Peron pentru minereu” din „Căi ferate” și unește cele două marcaje din sud-vestul gării de încărcare, apoi cele două din sudul gării de descărcare. Orientează fiecare peron spre facilitatea lui.",
-        "title": "Construiește un peron lângă gară"
-      },
-      "step7": {
-        "town": "Construiește o cale ferată de marfă de la capătul estic al peronului din port, pe la sud de punctul intermediar al drumului, până la capătul nord-vestic al peronului de lângă munte. Calea nu este încă legată, așa că trebuie s-o construiești singur. Aliniază direcția de mers cu ajutorul curbelor, iar pe tronsonul care urcă muntele setează „Urmărește terenul” pe „Nu urmări” și ajustează forma până nu mai rămâne nicio încălcare roșie de pantă sau de curbură. Adaugă puncte intermediare, astfel încât fiecare tronson să aibă cel mult 500 m.",
-        "climb": "Construiește o cale ferată de marfă de la capătul estic al peronului din port, pe la sud de punctul intermediar al drumului, până la capătul nord-vestic al peronului de lângă munte. Calea nu este încă legată, așa că trebuie s-o construiești singur. Aliniază direcția de mers cu ajutorul curbelor, iar pe tronsonul care urcă muntele setează „Urmărește terenul” pe „Nu urmări” și ajustează forma până nu mai rămâne nicio încălcare roșie de pantă sau de curbură. Adaugă puncte intermediare, astfel încât fiecare tronson să aibă cel mult 500 m.",
-        "title": "Leagă cele două stații cu o cale ferată"
-      },
-      "step8": {
-        "title": "Construiește depoul",
-        "description": "Construiește „Depou feroviar” pe parcela existentă din sud-vestul portului. Orientează-l astfel încât să poți duce o linie de racord de la punctul de racord din capătul lui estic până la peronul din port."
-      },
-      "step9": {
-        "title": "Leagă depoul de calea principală",
-        "description": "Construiește o linie de racord de la punctul de racord de la sol din capătul estic al depoului până la capătul vestic al peronului din port. Fă joncțiunea lin, sub un unghi mic."
-      },
-      "step10": {
-        "description": "Construiește o linie electrică de la punctul de racord al centralei solare existente până la punctul de racord comun din capătul estic al depoului.",
-        "title": "Adu curent la depou"
-      },
-      "step11": {
-        "description": "Din „Transport public” → „Linie nouă” → „Linie de transport minereu”, pune stații pe peroanele de marfă pentru minereu de lângă munte și din port, apoi fă clic pe prima stație ca să închizi circuitul. Pe o cale simplă trenurile nu se pot încrucișa, așa că setează intervalul țintă între curse la 45 de minute, cât îi trebuie unei garnituri pentru un drum dus-întors, și confirmă.",
-        "title": "Deschide linia de transport minereu"
-      },
-      "step12": {
-        "description": "Avansează timpul ca să pornească extracția, încărcarea, transportul feroviar, descărcarea și exportul. Procurarea garniturilor și pornirea transportului durează câteva luni.",
-        "title": "Avansează timpul"
-      },
-      "step13": {
-        "description": "Avansează timpul și verifică, în detaliile portului pentru mărfuri în vrac de pe coastă, minereul primit și exportat. Procurarea garniturilor, extracția și transportul durează câteva luni.",
-        "title": "Verifică exportul de minereu"
-      }
-    },
-    "tourism": {
-      "title": "Dezvoltă turismul",
-      "description": "Pe insulă nu există un port și cazare pentru turiștii care vin la ruine și nici o linie de autobuz pentru ei. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de croazieră până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
-      "step1": {
-        "description": "Construiește „Hotel turistic” pe parcela marcată cu roșu din vestul ruinelor antice. Fiind un tutorial, durata lucrărilor se omite.",
-        "title": "Construiește un hotel lângă ruine"
-      },
-      "step2": {
-        "description": "Ca să primești turiști, ai nevoie de un port. Construiește „Terminal de croazieră” pe parcela marcată din port.",
-        "title": "Construiește un terminal de croazieră"
-      },
-      "step3": {
-        "description": "Turiștii nu au mașini proprii, așa că trebuie să organizezi transportul public. Din „Transport public” → „Linie nouă”, alege „Linie de autobuz”. Pe drumurile cu marcaje roșii, pune stații în ordinea port → în fața locuințelor → în fața ruinelor → în fața locuințelor, apoi fă clic pe stația din port ca să închizi circuitul. Setează tariful la 0 și intervalul țintă între curse la 1 minut, apoi confirmă.",
-        "title": "Creează o linie de autobuz între port și ruine"
-      },
-      "step4": {
-        "description": "Avansează timpul ca să primești turiști. Pornirea facilităților și procurarea autobuzelor durează câteva luni.",
-        "title": "Avansează timpul"
-      },
-      "step5": {
-        "description": "Verifică vânzările restaurantului de lângă ruine și pasagerii liniei de autobuz pe care ai creat-o. Pasul este îndeplinit când au sosit turiști, vânzările restaurantului au crescut față de început și autobuzul are pasageri. Dacă e nevoie, avansează timpul în continuare.",
-        "title": "Verifică vânzările și pasagerii autobuzului"
-      }
-    },
     "intro": {
-      "controls": "Ca nou primar, ți se cere să construiești un oraș în care locuitorii să trăiască fără griji. Orașul acesta nu are încă locuințe pentru noii veniți și nici curent electric sau apă, de care viața de zi cu zi nu se poate lipsi. Prelungește strada, amenajează o zonă rezidențială și adu curent și apă în noile locuințe.",
-      "scenario4": "Vrem să legăm cartierul de locuințe de zona cu locuri de muncă printr-o cale ferată, dar pe traseul planificat se află clădiri private și un spital public. Cumpără terenurile și demolează spitalul pentru a face loc căii ferate. Traversează drumul pe un viaduct, ținând cont de curbe și de pante. Când gările și depoul sunt gata, electrifică linia și pune trenurile în circulație.",
-      "trade": "O fabrică locală de alimente ți-a cerut ajutorul ca să-și vândă produsele și peste hotare. Ar fi bine ca orașul să aibă și o cale de a aduce din străinătate mărfurile de care are nevoie. Trimite la export alimentele fabricii prin port și adu din țara vecină, cu trenul de marfă, bunurile care lipsesc în oraș.",
-      "mining": "Sub această insulă zac resurse prețioase. Dar nu există niciun mijloc de a le transporta de la munte la port, iar insula nu le poate pune în folosul industriei sale. Deschide o mină în munți și transportă minereul cu trenul la port, ca insula să îl poată exporta.",
-      "tourism": "Locuitorii insulei vor ca tot mai mulți oameni să le vadă ruinele antice din interior. Dar nu există un port și cazare pentru turiști și nici o linie de autobuz de la port spre oraș. Construiește un hotel lângă ruine și deschide o linie de autobuz de la terminalul de croazieră până acolo. După ce sosesc turiștii, verifică numărul călătorilor și încasările restaurantului din fața ruinelor.",
+      "controls": "Tocmai ai preluat primăria: construiește un oraș în care se trăiește liniștit. Casele din această localitate nu au încă nici curent, nici apă. Plimbă-te prin oraș, apoi adu curent și apă în case, primește suburbia din apropiere și pornește un metrou spre străinătate.",
       "heading": "O rugăminte pentru primar",
-      "windowTitle": "Tutorial",
-      "marine": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. Câștigă teren din mare pentru un cheu de petroliere și adu acolo prin conductă țițeiul din zăcământul submarin, pentru export. Construiește un pod suspendat la intrarea în golf și leagă insula de oraș printr-o linie de feribot."
-    },
-    "marine": {
-      "title": "Valorifică marea",
-      "description": "Acest oraș de la malul golfului nu are încă nici port, nici instalații petroliere. Câștigă teren din mare pentru un cheu de petroliere și adu acolo prin conductă țițeiul din zăcământul submarin, pentru export. Construiește un pod suspendat la intrarea în golf și leagă insula de oraș printr-o linie de feribot.",
-      "step1": {
-        "title": "Planifică lucrările de umplere",
-        "description": "Un port are nevoie de un cheu la care să poată acosta navele mari și de teren pentru facilități. Umple marea din fundul golfului ca să creezi teren pentru port. Apasă pe pictograma „Terasamente”, fă clic stânga pe rând pe cele 4 marcaje roșii ca să desenezi zona și închide-o cu clic dreapta. Verifică dacă tipul din deviz este „Umplere” și confirmă lucrarea."
-      },
-      "step2": {
-        "title": "Finalizează terenul câștigat din mare",
-        "description": "Avansează timpul cel puțin o lună cu „Start”, apoi apasă pe „Următorul”. În acest tutorial nu există firme de construcții, așa că „Următorul” omite durata lucrărilor de umplere. După finalizare, locul unde era mare devine uscat, iar marginea dinspre mare devine un cheu la care pot acosta navele."
-      },
-      "step3": {
-        "title": "Construiește un drum până pe terenul câștigat din mare",
-        "description": "Chiar dacă pe terenul câștigat din mare construiești un port sau un terminal petrolier, fără o legătură rutieră oamenii nu pot veni la muncă, iar mărfurile nu pot fi transportate. Construiește un drum de la capătul drumului din oraș până pe terenul câștigat din mare. În acest tutorial, drumul se finalizează imediat ce îl confirmi. Apasă pe „Drumuri, căi ferate și infrastructură” din panoul de pictograme ca să deschizi panoul de construcție."
-      },
-      "step4": {
-        "title": "Construiește dana pentru petroliere",
-        "description": "Petrolierele care transportă țiței sunt nave mari, așa că un port se poate construi doar acolo unde marea din fața cheiului este suficient de adâncă. Cheiul terenului câștigat din mare are în față ape adânci, deci e potrivit pentru port. Apasă pe pictograma de clădiri, alege „Dană pentru petroliere” din categoria „Porturi”, fă clic stânga în cercul roșu de pe cheu ca să stabilești locul și apasă pe „Confirmă” în panoul de construcție. În acest tutorial durata lucrărilor se omite."
-      },
-      "step5": {
-        "title": "Aruncă un pod suspendat peste gura golfului",
-        "description": "Autostrada se întrerupe pe ambele maluri ale gurii golfului. Gura golfului are 1,6 km lățime, prea mult pentru un pod obișnuit pe șiruri de pile, așa că leagă malurile cu un pod suspendat, care poate traversa o distanță mare dintr-o singură deschidere. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Pod suspendat cu 4 benzi” din „Autostrăzi” și trasează-l de la capătul nordic (cercul albastru) până la capătul sudic (cercul roșu). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
-      },
-      "step6": {
-        "title": "Caută zăcământul de petrol submarin",
-        "description": "Acum vei folosi resursele mării. Înainte să construiești un terminal petrolier, verifică dacă pe fundul mării din apropiere există un zăcământ de petrol. Apasă pe „Afișare” în cockpit ca să deschizi panoul de afișare.",
-        "show": "Alege „Resurse naturale” din filele verticale și comută pe „Vizibil”. Vei vedea un zăcământ de petrol întins sub fundul golfului. Fă clic pe zăcământul din dreptul marcajului roșu ca să-i deschizi detaliile."
-      },
-      "step7": {
-        "title": "Construiește terminalul petrolier",
-        "description": "Țițeiul extras din zăcământul submarin este trimis printr-o conductă petrolieră la terminalul petrolier de pe țărm și de acolo ajunge pe piață. Terminalul se construiește la cheu, acolo unde poate intra conducta. Apasă pe pictograma de clădiri, alege „Terminal de conducte petroliere” din categoria „Porturi”, fă clic stânga în cercul roșu de pe cheu ca să stabilești locul și apasă pe „Confirmă” în panoul de construcție. În acest tutorial durata lucrărilor se omite."
-      },
-      "step8": {
-        "title": "Construiește platforma petrolieră",
-        "description": "Platforma petrolieră care extrage țițeiul trebuie construită pe mare, chiar deasupra zăcământului. Apasă pe pictograma de clădiri, alege „Platformă petrolieră offshore” din categoria „Agricultură și resurse”, fă clic stânga în cercul roșu de pe mare ca să stabilești locul și apasă pe „Confirmă” în panoul de construcție. În acest tutorial durata lucrărilor se omite."
-      },
-      "step9": {
-        "title": "Leagă-le cu o conductă petrolieră",
-        "description": "Trimite țițeiul extras de platformă la terminalul petrolier printr-o conductă petrolieră submarină. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Conductă petrolieră submarină” din „Petrol” și trasează-o de la punctul de racord al platformei până la punctul de racord al terminalului. După ce confirmi, apasă pe „Următorul”, iar conducta se finalizează imediat."
-      },
-      "step10": {
-        "title": "Exportă țițeiul",
-        "description": "Terminalul petrolier vinde pe piață țițeiul primit, iar dana pentru petroliere îl cumpără și îl exportă cu nave peste hotare. Până se strâng lucrători și țițeiul începe să se vândă trec câteva luni. Avansează timpul câteva luni cu „Start”, apoi apasă pe „Următorul”. Dacă încă nu s-a exportat nimic, mai avansează puțin și apasă din nou."
-      },
-      "step11": {
-        "title": "Construiește un debarcader de feribot",
-        "description": "Locuitorii insulei din larg nu au cum să ajungă în oraș. Deschide o linie de feribot, ca locuitorii insulei să poată face naveta spre oraș. Mai întâi construiește un debarcader de feribot pe malul orașului. Deschide „Drumuri, căi ferate și infrastructură” din panoul de pictograme, alege „Debarcader de feribot” din „Rute navale” și trasează-l de pe mal (cercul albastru) spre mare (cercul roșu). Fixează forma cu clic dreapta, apasă pe „Confirmă” în panoul de construcție, apoi apasă pe „Următorul”."
-      },
-      "step12": {
-        "title": "Trasează ruta feribotului",
-        "description": "Apoi trasează ruta pe care va naviga feribotul, de la debarcaderul insulei până la debarcaderul orașului. Ruta nu poate trece peste uscat, așa că ocolește insula prin nord, treci pe sub podul suspendat de la gura golfului și intră în golf, punând puncte cu clic stânga pe parcurs. Alege „Rută de feribot” din „Rute navale”, leagă vârful debarcaderului insulei de vârful debarcaderului orașului, confirmă, apoi apasă pe „Următorul”."
-      },
-      "step13": {
-        "title": "Deschide linia de feribot",
-        "description": "În final, creează linia de feribot care circulă pe această rută. Din „Transport public” → „Linie nouă” → „Linie de feribot”, pune stații la debarcaderul insulei și la cel al orașului, fă clic pe prima stație ca să închizi circuitul și confirmă. Odată creată linia, tutorialul este încheiat. Ca navele să circule efectiv, ai nevoie și de un doc de întreținere, care le închiriază."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Водитель",
+    "destination": "Пункт назначения",
+    "nextStop": "Следующая остановка",
+    "stoppedAt": "Сейчас",
+    "outsideCity": "За пределы города",
+    "passengers": "Пассажиры",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Груз",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Сесть",
+    "leave": "Выйти",
+    "view": {
+      "driver": "Водитель",
+      "left": "Слева",
+      "right": "Справа",
+      "outside": "Снаружи"
+    },
+    "gone": "Этого транспорта больше нет.",
+    "bulkCarrier": "Балкер"
+  }
+}

@@ -7,6 +7,10 @@
 void InitializeSnowSurface(float2 uv, float3 positionWS, half3 normalWS, out SurfaceData surface)
 {
     InitializeStandardLitSurfaceData(uv, surface);
+    #if defined(CITY_BUILDING_PANE)
+        // 傷みや落書きを下地に反映してから、面の傾きに応じて雪で覆う。
+        BuildingSurface(CITY_BUILDING_PANE, surface.albedo, surface.smoothness, surface.metallic);
+    #endif
     half retention = CITY_ROAD_SNOW ? .75h : 1;
     half threshold = CITY_ROAD_SNOW ? RoadSnowThreshold : 0;
     ApplySurfaceSnow(SnowCoverage(positionWS, normalize(normalWS).y, retention, threshold), surface);

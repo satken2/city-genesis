@@ -461,8 +461,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         var instances=new List<CombineInstance>();var materials=new List<Material>();var owned=new List<Mesh>();
         var colliders=new List<CombineInstance>();
         var loaded=new Dictionary<string,Mesh>();var loadedMaterials=new Dictionary<string,Material[]>();
+        bool closed=owner!=null && ClosedBuildingLook.IsClosed(owner);
         Material Resolve(string key)
         {
+            if(closed && key=="site_crop")return AssetPackStore.LoadNamedMaterial(ClosedBuildingLook.FieldMaterial);
             if(parts.TryGetValue(key,out var prefab))
             {
                 var mats=BuildingMeshUtils.GetModuleMaterials(prefab);
@@ -581,7 +583,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if(mesh==null)continue;
                 Edge(mesh,surface,mat);
                 owned.Add(mesh);Append(mesh,new[]{mat},Matrix4x4.identity);
-                if(surface.CropHeight>0 && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
+                if(surface.CropHeight>0 && !closed && BuildingExteriorRenderer.Capture is BuildingExteriorRenderer.Jobs jobs)
                     jobs.Crops=(plan,mat);
             }
             // A raised surface meets its sides, which read the terrain, so it is cut by the terrain grid instead of lying on the panel.
@@ -628,6 +630,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             }
             if (lot?.Pass != LotPass.Paving) foreach(var prop in props)
             {
+                if(closed && prop.Part.StartsWith("site_animal",System.StringComparison.Ordinal))continue;
                 if(!parts.TryGetValue(prop.Part,out var prefab))continue;
                 if (prop is OpenSpaceLayout.EmergencyBody body)
                 {
@@ -671,6 +674,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if (propsOnly && (size >= 2f) != (lot.Pass == LotPass.LargeProps)) continue;
                 // Props are authored at actual size with origin at horizontal contact-plane center and front toward local +Z (Blender −Y).
                 Quaternion rotation=Quaternion.LookRotation(new Vector3(prop.Forward.x,0,prop.Forward.y));
+                if(prop.Lean && terrain)rotation=LeanOn(HeightAt,prop.Position,prop.Forward,Vector2.Scale(new Vector2(b.extents.x,b.extents.z),new Vector2(prop.Scale.x,prop.Scale.z)))*rotation;
                 var rect=new Vector2[4];
                 for(int i=0;i<4;i++)
                 {
@@ -989,6 +993,14 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             Stand("site_heap1",spots[i].point-boom*PitTruckReach,facing);
             if(placed.Count==1)Stand("site_drill",spots[i].point-facing*PitTruckReach*2f,boom);
         }
+    }
+    /// <summary>The turn from upright to square on the ground, whose slope is read across the part's own width and depth (half sizes in reach).</summary>
+    static Quaternion LeanOn(System.Func<Vector2,float> height,Vector2 at,Vector2 forward,Vector2 reach)
+    {
+        Vector2 ahead=forward.normalized*Mathf.Max(reach.y,.5f),aside=new Vector2(forward.y,-forward.x).normalized*Mathf.Max(reach.x,.5f);
+        var along=new Vector3(2*ahead.x,height(at+ahead)-height(at-ahead),2*ahead.y);
+        var across=new Vector3(2*aside.x,height(at+aside)-height(at-aside),2*aside.y);
+        return Quaternion.FromToRotation(Vector3.up,Vector3.Cross(along,across));
     }
     /// <summary>Decorations rest on the curb-raised top (sidewalk/island) at their placement.</summary>
     static float PropLift(List<OpenSpaceLayout.Surface> raised,Vector2 position)

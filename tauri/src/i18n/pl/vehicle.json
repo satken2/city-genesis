@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Kierowca",
+    "destination": "Cel podróży",
+    "nextStop": "Następny przystanek",
+    "stoppedAt": "Obecnie",
+    "outsideCity": "Poza miastem",
+    "passengers": "Pasażerowie",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Ładunek",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Wsiądź",
+    "leave": "Wysiądź",
+    "view": {
+      "driver": "Kierowca",
+      "left": "Lewa strona",
+      "right": "Prawa strona",
+      "outside": "Z zewnątrz"
+    },
+    "gone": "Tego pojazdu już nie ma.",
+    "bulkCarrier": "Masowiec"
+  }
+}

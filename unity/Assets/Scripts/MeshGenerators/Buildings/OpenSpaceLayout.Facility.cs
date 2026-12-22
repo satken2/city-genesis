@@ -40,7 +40,7 @@ public static partial class OpenSpaceLayout
         "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
         "site_loco", "site_portal", "site_utility", "site_loading", "site_guard", "site_logs", "site_lumber", "site_cracker", "site_flare",
         "site_tower", "site_bridge", "site_well", "site_panel", "site_valve", "site_filter", "site_outfall",
-        "site_crop", "site_ears", "site_yard" };
+        "site_crop", "site_ears", "site_yard", "site_garbage", "site_compactor" };
     /// <summary>Numbered parts the plant plans place: as many as are numbered consecutively from 1.</summary>
     public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut", "site_storage",
         "site_ore", "site_vessel", "site_bay", "site_wagon", "site_coil",
@@ -48,6 +48,7 @@ public static partial class OpenSpaceLayout
 
     public static bool IsFacilityModel(int modelType) => modelType == Constants.MODEL_SUBSTATION
         || modelType == Constants.MODEL_WATER_STATION || modelType == Constants.MODEL_SEWAGE_PLANT || modelType == Constants.MODEL_WASTE_PLANT
+        || modelType == Constants.MODEL_LANDFILL
         || modelType == Constants.MODEL_OPEN_PIT || modelType == Constants.MODEL_QUARRY || modelType == Constants.MODEL_GAS_STATION
         || modelType == Constants.MODEL_HUTS || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_EMERGENCY_SERVICES || IsWorksModel(modelType)
         || IsWaterSourceModel(modelType);
@@ -401,6 +402,17 @@ public static partial class OpenSpaceLayout
                     Take(box);
                     Add(part, ps, pt, fs, ft, unit);
                 }
+        }
+
+        /// <summary>Place a loose part within a region off the field (a landfill's mound), clear of everything placed.</summary>
+        public bool PutOn(IPreparedGeometry region, string part, double s, double t, double fs, double ft)
+        {
+            if (!Sizes.TryGetValue(part, out var size) || Plan.Props.Count >= MaxFacilityProps) return false;
+            var box = ParkBox(s, t, fs, ft, size.x, size.y);
+            if (!region.Covers(box) || Taken(box)) return false;
+            Take(box);
+            Add(part, s, t, fs, ft, false);
+            return true;
         }
 
         /// <summary>Emit the roads, the gate, and the yard lights along the cross roads.</summary>

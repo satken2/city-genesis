@@ -52,7 +52,7 @@ public static partial class OpenSpaceLayout
         foreach (var (building, parking) in new[] { ("site_store", true), ("site_store", false), ("site_office", false), ((string)null, false) })
         {
             int props = p.Props.Count, surfaces = p.Surfaces.Count;
-            y = new FacilityYard { Plan = p, F = f, Sizes = sizes, Site = site, Env = lot.EnvelopeInternal, Edge = edge, Field = lot };
+            y = new FacilityYard { Plan = p, F = f, Sizes = sizes, Site = site, Env = lot.EnvelopeInternal, Edge = edge, Field = lot, CarsFollowUse = true };
             y.Prepare();
             if (GasForecourt(y, seed, building, parking, bays)) break;
             p.Props.RemoveRange(props, p.Props.Count - props);
@@ -117,9 +117,9 @@ public static partial class OpenSpaceLayout
                 foreach (int lane in new[] { -1, 1 })
                 {
                     draw += 3;
-                    if (Rand(seed, 100 + draw) >= GasCarAtPump) continue;
                     double along = (Rand(seed, 102 + draw) - .5) * 1.6, across = lane * GasFuelingLane;
-                    y.Add(LotPick(y, "site_car", seed, 101 + draw), s + (turned ? across : along), t + (turned ? along : across), turned ? 0 : lane, turned ? lane : 0, false);
+                    y.Car(LotPick(y, "site_car", seed, 101 + draw), s + (turned ? across : along), t + (turned ? along : across), turned ? 0 : lane, turned ? lane : 0,
+                        GasCarAtPump, Rand(seed, 100 + draw));
                 }
             }
         if (roofed.Count == 0) return false;

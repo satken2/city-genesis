@@ -12,6 +12,8 @@ Movement and count adjustment are separate. Vehicles continue through intersecti
 
 The managed area is a circle around the camera focus, or the ride position when aboard, or the followed target when tracking a citizen. Parking and pedestrians use the same center. Lane boundaries and road markings share `RoadLaneLayout`. Parking positions follow the carriageway edge. On two-lane streets with vehicles parked on one side, ordinary vehicles and buses share the remaining carriageway width while the markings stay in place. At intersections, next roads are sampled by same-type traffic volume. Ordinary cars and route buses [queue together](T_traffic-and-rendering.md) behind preceding vehicles and stop at [level crossing](N_track-meshes.md#level-crossings) warnings. Road intersection signals, yielding, and collisions are not modeled. These visual rules do not alter routing or core travel times.
 
+Road traffic volumes count trucks but not what they carry. A truck therefore takes its body from the goods handled by the building it leaves, and enters and leaves only buildings that handle goods. `Resources/Config/truck_bodies.json` maps goods to appearances.
+
 Ordinary vehicles and pedestrians represent traffic rather than individual citizens one-to-one. Selection requests a core estimate; tracking visualizes that itinerary. Neither estimation nor tracking changes city state.
 
 ## Street parking
@@ -19,6 +21,8 @@ Ordinary vehicles and pedestrians represent traffic rather than individual citiz
 `parked_cars` is the simultaneous parked count, including legal and excess parking, and needs no daily-traffic conversion. `ParkedVehicleManager` places stationary cars on streets with positive `street_parking_capacity`. The number of available slots limits how many cars are drawn. Road-ID-based layouts remain stable as the camera moves.
 
 On a street under repair (`under_maintenance` at 1), no cars are drawn, and the same slots hold roadworks: stripped pavement (`construction_patch`), materials (`construction_material`), cones (`construction_cones`), and paving machines. Only the display is swapped; `parked_cars` does not change.
+
+On unsafe streets, rusted wrecks (`derelict_car_{n}`) take some of the slots. They are not part of `parked_cars`. Litter (`litter_{n}`) lies on the sidewalks and building sites of those streets, and garbage bags (`garbage_pile_{n}`) pile up at the curb in front of parcels with poor sanitation (the parcel's `sanitation_load`), both drawn by `StreetLitterManager`. All of them are fixed-name models in `Assets/Models/Props/`. Their spots come from the roads and parcels, and fill up or clear in place as the values change.
 
 ## Line-operated vehicles
 

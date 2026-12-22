@@ -3,7 +3,7 @@
     "startButton": "Başla",
     "controls": {
       "title": "Temel kontroller",
-      "description": "Belediye başkanı olarak hedeflerinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Kamerayı denedikten sonra yeni bir konut bölgesi için yolu uzatacak, konut, elektrik ve su sağlayacak ve bir banliyö konut bölgesini şehre katacaksınız.",
+      "description": "Belediye başkanı olarak neyi hedeflediğinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Şehri gezip binaların, simgelerin, demiryollarının, limanların ve havalimanının nasıl çalıştığını görün; ardından bir banliyöye yol bağlayın, bir eve elektrik ve su götürün ve bir metroyu çalıştırın.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
         "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Sakinlerin ve şirketlerin yaşamını ve faaliyetlerini destekleyecek ortamı hazırlamak belediye başkanının görevidir. Açıklamaları okumaya devam etmek için “İleri” düğmesine basın.",
@@ -20,62 +20,87 @@
         "description": "“Uçuş modu” Shift+F ile başlar. W/A/S/D ile baktığınız yöne göre ilerler, fareyle etrafa bakar, R/F ile yükselip alçalırsınız. Esc ile çıkılır. “Sinema modu” ekranın sol üstündeki düğmeyle başlar. Kamera şehrin çevresinde döner, siz de fareyle etrafa bakabilirsiniz. Shift ile çevresinde dönme ve ilerleme arasında geçiş yapın, Space ile duraklatın, Backspace ile geri oynatın. İki modda da ekrandaki paneller gizlenir. Denedikten sonra Esc ile normal ekrana dönün ve “$t(tutorial.nextButton)” düğmesine basın."
       },
       "step4": {
-        "title": "Şehrin sınırına göz atın",
-        "description": "Kamera şehrin doğu sınırında. Arazinin ayrıntılı göründüğü dikdörtgen alanın içine yapı inşa edebilirsiniz. Kamera da bu sınırlar içinde hareket eder. Yeni bir konut bölgesi kurmaya başlamak için “$t(tutorial.nextButton)” düğmesine basın."
+        "title": "Kasabayı gezin",
+        "hall": "Yol yapmaya başlamadan önce bu kasabayı soldan sağa sırayla gezelim. İlk durağımız belediye binası. Belediye başkanı olarak çalışma yeriniz burasıdır ve her şehir bir belediye binası yerleştirilerek kurulmaya başlar.",
+        "homes": "Soldaki küçük yapı müstakil ev, sağdaki büyük bina ise konut sitesi. Parsel olduğu sürece konut, dükkân ve ofis gibi binaları sakinler ve şirketler kendileri inşa eder."
       },
       "step5": {
-        "title": "Şehir kendi kendine büyüsün",
-        "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine basarak zamanı yalnızca bir kez ilerletin.",
-        "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
-        "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
+        "title": "Yıpranmış binalar",
+        "aged": "Bu, az önceki konut sitesiyle aynı bina, ancak duvarları kirli. Duvarların kirli olması, binanın eskiyip yıprandığını gösterir.",
+        "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
+        "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler ve siz belediye başkanı olarak kaldırtana kadar yerlerinde kalırlar."
       },
       "step6": {
-        "title": "Yolu uzatın",
-        "description": "Elbette belediye başkanı olarak yolları kendiniz de elle inşa edebilirsiniz. Kasabanın doğu-batı yönündeki caddesini batıya doğru uzatarak konut bölgesine giden yolu açmayı deneyin. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın.",
-        "confirm": "Yol boyundaki arazi, yol tamamlandığında parsellere ayrılır. Bir parselin büyüklüğünü inşaat panelindeki “Tamamlandığında oluşturulacak yol kenarı parselleri” ayarından yolun sağı ve solu için ayrı ayrı seçebilirsiniz. Konut bölgesi için küçük, fabrika veya tarım arazisi için geniş parseller gibi, hangi binaları istediğinize göre karar verin. Bu kez konut bölgesi yapacağımız için ayarı olduğu gibi bırakın. İnşaat panelindeki “Onayla” düğmesine basıp kaydettikten sonra “İleri” düğmesine basın."
+        "title": "Olaylar ve kazalar",
+        "fire": "Alev ve duman yükselen bir binada yangın çıkmış demektir. Yakında bir itfaiye istasyonu varsa hasar sınırlı kalır.",
+        "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
+        "sanitation": "Yol kenarında çöp torbalarının yığıldığı ve bu simgenin göründüğü yerlerde hijyen koşulları kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesislerinin ve atıksu arıtma tesislerinin sayısını artırın.",
+        "accident": "Yolda hasarlı bir araç görüyorsanız trafik kazası olmuş demektir. Kazalar, araçların yoğunlaştığı yollarda ve hız sınırının fazla yüksek olduğu yollarda daha sık görülür."
       },
       "step7": {
+        "title": "İnşaat hâlindeki binalar ve yollar",
+        "planned": "Yarı saydam binalar, henüz yapılmamış inşaat planlarıdır. Sağdaki gibi üzerinde simge bulunan planlar beklemeye alınmıştır; siz başlangıç tarihini belirleyene kadar inşaat başlamaz.",
+        "constructing": "İnşaat başlayınca önce soldaki gibi çitlerin içinde arazi düzlenir, ardından sağdaki gibi iskeleyle çevrili bina yükselmeye başlar. Sağdaki simge, para yetmediği için inşaatın geciktiğini gösterir.",
+        "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir.",
+        "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir."
+      },
+      "step8": {
+        "title": "Konumla ilgili sorunlar",
+        "nonconforming": "Bu simge, parselinin yapı yönetmeliklerine uymayan binaları gösterir. Bu binalar onarılmaz, bu yüzden yıprandıklarında yıkılırlar.",
+        "far": "Bu simge, yoldan uzakta kalan binaları gösterir. İnsanların ve malların giriş çıkışı zor olduğundan yakınına kadar yol uzatın.",
+        "resource": "Bu simge, yakında tükenecek doğal kaynakları gösterir. Kaynak tükendiğinde orada maden çıkaran veya su alan tesisler çalışamaz hâle gelir."
+      },
+      "step9": {
+        "title": "Tesislerden gelen uyarılar",
+        "capacity": "Bu simge, kapasitesinin sınırına yakın çalışan tesisleri gösterir. Daha fazla talebi neredeyse karşılayamayacakları için yeni tesis yapmayı düşünün.",
+        "disconnected": "Bu simge, elektrik hattı veya ana su iletim hattı bağlı olmayan tesisleri gösterir. Bu trafo merkezi de elektrik hattı bağlanana kadar elektrik dağıtamaz.",
+        "stopped": "Bu simge, elektrik veya su gibi hizmetleri sağlayan bir tesisin durduğunu ya da çöktüğünü gösterir. Bu su pompa istasyonu çalışmadığı sürece çevredeki binalara su ulaşmaz.",
+        "understaffed": "Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanenin yeterli çalışanı yok. Neyin eksik olduğunu görmek için tesise tıklayabilirsiniz."
+      },
+      "step10": {
+        "title": "Doğu Yakası",
+        "signs": "Caddedeki mavi ve yeşil levhalar, istediğiniz yere koyabileceğiniz yol levhalarıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterirler.",
+        "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yer, gecekondu bölgesidir. Ev bulamayan insanlar arttıkça büyür, konut yeterli hâle geldikçe küçülür.",
+        "monorail": "Yolun üzerinde giden araç monoraydır. Rayı doğrudan yolun üzerine kurulabildiği için caddeyi ve yük hattını aşıp havalimanına kadar uzanır.",
+        "ropeway": "Dağa bir teleferik çıkıyor. İki istasyon koyup bağladığınızda dik yamaçlarda bile insan taşır.",
+        "stations": "Bu demiryolu hattında iki istasyon var. Soldaki gibi yalnızca bir peron da istasyon olarak kullanılabilir; ancak sağdaki gibi bir istasyon binası yerleştirirseniz birden fazla peronu tek bir istasyonda birleştirebilirsiniz.",
+        "power": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı tren rayına bağlı. Raylar elektrik de taşır; tek bir noktadan bağlamak bütün hattı ve depoyu besler.",
+        "border": "Arazinin ayrıntılı göründüğü dikdörtgen alan, şehrinizi kurabileceğiniz yerdir. Yol ve demiryolu bu sınırı aşıp şehrin dışına uzanır; ötede bir sınır kontrol noktası ve başka bir istasyon görünür."
+      },
+      "step11": {
+        "title": "Yük Trenleri ve Havalimanı",
+        "freight": "Yük trenleri uluslararası yük istasyonunu şehir dışındaki bir yük istasyonuna bağlar ve yurt dışıyla mal alışverişi yapar. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
+        "overpass": "Soldaki hemzemin geçit rayı aynı yükseklikte keser, sağdaki yükseltilmiş yol ise üzerinden geçer.",
+        "airport": "Havalimanı, piste bitişik bir parsele terminal yapınca çalışır. Bu şehrin pisti kısa; normalde çok daha uzunu gerekir.",
+        "lrt": "Yolun ortasında giden araç LRT'dir. Raylı bir yolda otomobillerle aynı yolu paylaşır."
+      },
+      "step12": {
+        "title": "Kıyı ve turistik bir yer",
+        "port": "Bazı binalar yalnızca su kıyısına inşa edilebilir. Bu konteyner terminali de onlardan biri: denize bakan bir parselde yer alır ve gemilerle şehir dışıyla mal alışverişi yapar.",
+        "island": "Denizi doldurarak bunun gibi yapay bir ada bile oluşturabilirsiniz. Bir köprüyle bağlandığında, orada da karadaki gibi bina yapabilirsiniz.",
+        "landfill": "Çöplük, çöplerin yığıldığı yerdir. Yapımı ucuzdur ama çok arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzakta olması daha iyidir.",
+        "offshore": "Bazı tesisler denizin üzerine kurulur. Bu açık deniz rüzgar çiftliği, karada yer kaplamadan elektrik üretir ve onu elektrik hatlarıyla kıyıya gönderir.",
+        "landmark": "Turistik yerler şehir dışından ziyaretçi çeker. Bunları kendiniz inşa edemezsiniz; bu yüzden bir tane bulduğunuzda oteller ve ulaşım sağlayarak şehri canlandırın."
+      },
+      "step13": {
+        "title": "Deniz ve Dağ Tesisleri",
+        "oil": "Açıktaki petrol platformu deniz tabanından ham petrol çıkarır. Denizaltı boru hattı onu kıyıdaki terminale taşır.",
+        "ferry": "Feribot iki iskele arasında feribot yolundan gider, insan ve araç taşır. Yanındaki bakım havuzu gemileri sağlar.",
+        "ore": "Metal madeninden çıkan cevher, yandaki yükleme istasyonunda trenlere yüklenip limanın yanındaki boşaltma istasyonuna taşınır.",
+        "farewell": "Kasaba gezimiz burada bitiyor. Gördüğünüz tesisler yerinde kalacak; bir şeyin nasıl yapıldığını merak ettiğinizde tekrar bakın. Simgelerin anlamına istediğiniz zaman görünüm panelindeki “Uyarılar” sekmesinden bakabilirsiniz."
+      },
+      "step14": {
+        "title": "Banliyöye Yol Bağlayın",
+        "description": "Şehir dışındaki “Banliyö Yerleşim Bloğu”, girişine yol ulaşınca şehre katılabilir. Caddeden arkadaki banliyöye bir yol çekin. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın."
+      },
+      "step15": {
         "title": "Yolu tamamlayın",
         "description": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her ay inşaat maliyeti ödenir.",
         "description_week": "Yolun durumu hâlâ “İnşaat planlandı”. Yalnızca planlanmış bir yol kullanılamaz; insanlar ve araçlar ancak inşaat bittiğinde geçebilir. Kokpitteki “Başlat” düğmesine 2-3 kez basarak zamanı ilerletin ve yolun tamamlanmasını bekleyin. İnşaat süresince her hafta inşaat maliyeti ödenir."
       },
-      "step8": {
-        "title": "Parseller oluşturuldu",
-        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Binalar yalnızca parsellerin üzerine yapılabilir; parseller yola baktığı için insanlar ve mallar girip çıkabilir. Mevcut bir yol boyuna parsel eklemek istediğinizde simge panelindeki “Parseller” düğmesinden oluşturabilirsiniz."
-      },
-      "step9": {
-        "title": "Mahalle oluşturun",
-        "description": "Bina yapmadan önce bu caddeyi nasıl bir yere dönüştüreceğinize karar verin. Bir politika belirlemezseniz konutların hemen yanına fabrika yapılabilir. Yerlere göre politikalar “Mahalle” birimiyle belirlenir. Mahalleler yol yol atanır; parseller baktıkları yolun mahallesine dahil olur. Simge panelindeki “$t(taskbar.menuDistrict)” düğmesine basıp mahalle düzenleme penceresini açtığınızda şu anda tüm kasabanın tek bir mahalle olduğunu görürsünüz.",
-        "create": "Boyama yöntemi olarak “Yol kenarı” seçeneğini seçin. Aracı “Yeni mahalle oluştur” olarak değiştirin ve Ctrl tuşunu basılı tutarak uzattığınız yolun üzerinden geçin. Üzerinden geçtiğiniz yolun iki yakası ve bu yola bakan parseller yeni mahalle olur."
-      },
-      "step10": {
-        "title": "Mahalle ayrıldı",
-        "description": "Yeni caddeyi kasaba merkezinden ayrı bir mahalle hâline getirdiniz. Her mahallenin nüfusunu ve fiyatlarını topluca görebilir, yapılabilecek binaları belirleyebilirsiniz; böylece her yere uygun bir şehir kurabilirsiniz. Kontrol ettikten sonra mahalle düzenleme penceresini kapatın."
-      },
-      "step11": {
-        "title": "Mahalle ayrıntılarını açın",
-        "description": "Yeni mahalleyi konut bölgesi olarak ayarlayalım. Ekranın sol altındaki simgeyle mahalleleri görüntüleyin, az önce oluşturduğunuz mahallenin etiketine tıklayarak ayrıntılarını açın."
-      },
-      "step12": {
-        "title": "Konut bölgesi yapın",
-        "description": "Panelin alt kısmındaki yapı yönetmelikleriyle bu mahallenin parsellerine yapılabilecek binaları seçebilirsiniz. Burayı huzurlu bir konut bölgesi yapmak istediğimiz için “Apartman” ve “Müstakil ev” dışındaki tüm binalara tıklayarak devre dışı bırakın."
-      },
-      "step13": {
-        "title": "Bir parseli inceleyin",
-        "description": "Mahallede belirlediğiniz yönetmelikler o mahalledeki tüm parsellere uygulanır. Ekranın sol altındaki simgeyle parselleri görüntüleyin, ardından kırmızı işaretli parsele tıklayarak parsel ayrıntılarını açın."
-      },
-      "step14": {
-        "title": "Yönetmelikler uygulandı",
-        "description": "Parsel panelinin alt kısmına bakın: mahallede belirlediğiniz, yalnızca “Apartman” ve “Müstakil ev” binalarına izin veren yönetmelik uygulanmış. Artık bu caddedeki parsellere yalnızca konut yapılabilir. Parselleri tek tek ayarlamanıza gerek yok; mahalle için bir politika belirlediğinizde bütün cadde o politikaya uyar."
-      },
-      "step15": {
-        "title": "Konut inşa edin",
-        "description": "Belediye konutu inşa etmeyi deneyelim. Konutları normalde, oturmak isteyen insanlar olduğunda özel sektör kendiliğinden inşa eder; ancak belediye konutu inşa ederek konut açığını hemen kapatabilirsiniz. Simge panelindeki “İnşaat” düğmesine basın.",
-        "select": "“Konut” kategorisinden “Konut sitesi” seçeneğini seçin, yeni mahalledeki parsellerden istediğinize tıklayarak inşaat yeri olarak belirleyin ve “Onayla” düğmesine basın."
-      },
       "step16": {
-        "title": "Konutu tamamlayın",
-        "description": "Yollarda olduğu gibi binalarda da yalnızca planlamak yetmez; içinde henüz oturulamaz. Bir apartmanın tamamlanması altı aydan uzun sürer. “Başlat” ile zamanı ilerletip binanın tamamlanmasını bekleyin."
+        "title": "Parseller oluşturuldu",
+        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Sakinler ve şirketler parsellere kendileri bina yapar. Siz yaparken de yoldaki gibidir: inşaat panelinden türü seçin, bir yere tıklayın ve onaylayın."
       },
       "step17": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
@@ -84,58 +109,59 @@
         "night": "Gece olunca elektrik eksikliği kolayca görülür. Kullanıcısı olmayan ya da elektriğin ulaşmadığı binalarda ışıklar yanmaz."
       },
       "step18": {
-        "title": "Güneş enerjisi santrali inşa edin",
-        "description": "Elektrik ulaştırmak için önce elektriği üretecek bir santral gerekir. Kırmızı işaretli parsele bir “Güneş enerjisi santrali” inşa edin. Normalde tamamlanması zaman alır, ancak bu bir eğitim olduğu için inşaat süresi atlanarak santral hemen tamamlanacak."
-      },
-      "step19": {
         "title": "Trafo merkezi inşa edin",
         "description": "Santralin ürettiği yüksek gerilimli elektrik evlerde olduğu gibi kullanılamaz. Bunu evlerde kullanılabilecek elektriğe dönüştürüp yolla bağlı çevredeki binalara dağıtan tesis trafo merkezidir. Apartmanın yakınındaki kırmızı işaretli parsele bir “Trafo merkezi” inşa edin."
       },
-      "step20": {
+      "step19": {
         "title": "Elektrik hattıyla bağlayın",
-        "description": "Santral ile trafo merkezi birbirinden uzak olsa bile elektriği taşıyacak bir güzergâh olursa bağlanırlar. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve güneş enerjisi santralinin bağlantı noktasından trafo merkezinin bağlantı noktasına bir hat çekin. Bağlantı noktalarını düz bir çizgiyle birleştirirseniz hattı tek seferde çekebilirsiniz."
+        "description": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı şehre kadar ulaşıyor. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve trafo merkezinin bağlantı noktasından kırmızı işaretli direğe bir hat çekin."
+      },
+      "step20": {
+        "title": "Elektrik arzını kontrol edin",
+        "description": "“Başlat”a basıp zamanı ilerletin ve açık deniz rüzgar çiftliğinin elektriğinin trafo merkezine ulaşmasını bekleyin."
       },
       "step21": {
-        "title": "Elektrik arzını kontrol edin",
-        "description": "Zamanı ilerletin. Güneş santralinden gelen elektriğin hat üzerinden trafo merkezine ulaşması birkaç ay sürebilir."
-      },
-      "step22": {
         "title": "Işığı tekrar kontrol edin",
         "description": "Kırmızı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, zamanı ilerletin ve tekrar gelin."
       },
-      "step23": {
+      "step22": {
         "title": "Su kaynağı bulun",
-        "description": "Sırada su var. Şebeke suyu, yeraltındaki suyun pompalanıp kasabaya gönderilmesiyle sağlanır. Önce suyun pompalanabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
+        "description": "Sırada su var. Şebeke suyu, su kıyısındaki bir su kaynağından alınıp kasabaya gönderilir. Önce suyun alınabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
         "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Haritada açık maviyle gösterilen yerler su kaynaklarıdır. Kırmızı işaretli su kaynağına tıklayarak ayrıntılarını açın."
       },
+      "step23": {
+        "title": "Su alma tesisi inşa edin",
+        "description": "Su alma tesisi, su kaynağından su alan bir tesis olduğundan su kıyısında, su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
+      },
       "step24": {
-        "title": "Yeraltı suyu pompası inşa edin",
-        "description": "Yeraltı suyu pompası yeraltındaki suyu çeken bir tesis olduğundan su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Yeraltı suyu pompa istasyonu” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak."
+        "title": "Su pompa istasyonu inşa edin",
+        "description": "Alınan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su pompa istasyonu da yolla bağlı çevredeki binalara su dağıtır. Kırmızı işaretli parsele bir “Su pompa istasyonu” inşa edin."
       },
       "step25": {
-        "title": "Su pompa istasyonu inşa edin",
-        "description": "Pompalanan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su pompa istasyonu da yolla bağlı çevredeki binalara su dağıtır. Apartmanın yakınındaki kırmızı işaretli parsele bir “Su pompa istasyonu” inşa edin."
+        "title": "Su iletim hattıyla bağlayın",
+        "description": "Su alma tesisinin aldığı suyu su pompa istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve su alma tesisinin bağlantı noktasından su pompa istasyonunun bağlantı noktasına boru hattını çekin. Hattın ana caddeyle kesişmemesi için bağlantı noktalarını düz bir çizgiyle birleştirin."
       },
       "step26": {
-        "title": "Su iletim hattıyla bağlayın",
-        "description": "Yeraltı suyu pompasının çektiği suyu su pompa istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve yeraltı suyu pompasının bağlantı noktasından su pompa istasyonunun bağlantı noktasına boru hattını çekin. Yollar ve elektrik hattıyla çakışmaması için hattı doğu tarafından geniş bir dolambaçla döşeyin."
+        "title": "Su arzını kontrol edin",
+        "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
       "step27": {
-        "title": "Su arzını kontrol edin",
-        "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Yeraltı suyu pompasına çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
+        "title": "Banliyö Konut Bölgesini Şehre Katın",
+        "description": "Yol açıldı, artık caddenin ucundaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
+        "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
       },
       "step28": {
-        "title": "Banliyöye Yol Bağlayın",
-        "description": "Su pompa istasyonuna ulaştı ve temel altyapı hazır. Son olarak yakınlardaki bir “Suburban Residential Area” bölgesini şehre katalım. Henüz katılmamış bir banliyöyü şehre katmak için önce dış sınırındaki girişe bir yol bağlamanız gerekir. Simge panelinden “Yol, demiryolu ve altyapı” menüsünü açın ve az önce uzattığınız caddenin batı ucundan batıdaki banliyönün girişine bir yol bağlayın. Bu bir eğitim olduğu için yolu onaylayıp “İleri” düğmesine bastığınızda inşaat süresi atlanır."
+        "title": "Bir Metro Hattı Açın",
+        "description": "Son olarak bir toplu taşıma hattı açalım. Simge panelindeki “Toplu taşıma” altında “Yeni hat”a basın ve “Metro hattı”nı seçin. Kırmızı işaretli iki istasyonun peronlarına sırayla tıklayın, döngüyü kapatmak için ilk durağa yeniden tıklayın ve “Onayla”ya basın."
       },
       "step29": {
-        "title": "Banliyö Konut Bölgesini Şehre Katın",
-        "description": "Yol açıldı, artık batıdaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
-        "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
+        "title": "Metroyu Çalıştırın",
+        "run": "“Başlat”a basıp zamanı ilerletin. Araçlar gelir ve hat çalışmaya başlar.",
+        "watch": "Metro çalışıyor. Monoray, LRT, otobüs, feribot ve yük trenleri de bir hat açtığınızda aynı şekilde hareket eder."
       },
       "step30": {
         "title": "Şehir kurmanın temelleri tamam",
-        "description": "Banliyö konut bölgesini şehrinize kattınız. Haritanın kuzeyinde farklı sakin profiline sahip bir banliyö daha bulunuyor; şehri geliştirirken oraya da yol bağlayıp katmayı deneyin. Yol döşemek, parsel hazırlamak, bölge kurallarını belirlemek, konut inşa etmek, elektrik ile su getirmek ve banliyöleri katmak şehir kurmanın temel akışıdır. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
+        "description": "Yolları bağlamak, elektrik ile su getirmek, banliyöleri katmak ve toplu taşımayı çalıştırmak şehir kurmanın temel akışıdır. Bu şehirde oynamaya devam edebilirsiniz. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
       }
     },
     "hudGuideSkip": "Eğitimi atla",
@@ -177,154 +203,6 @@
       "stat": "Burada nüfus, gelir, işe gidiş geliş, memnuniyet, ekonomi büyüklüğü ve fiyatlardaki değişimleri ayrıntılı grafiklerle görebilirsiniz.",
       "displayTray": "Sol alttaki düğmeler görünüm anahtarlarıdır. Tek düğmeyle binaları, yolları, ağaç gibi dekor nesnelerini, parselleri, eş yükselti eğrilerini, mahalleleri, uyarıları ve planlanan işleri açıp kapatabilirsiniz. Binalar yolları kapattığında kullanın."
     },
-    "scenario4": {
-      "title": "Demiryolu inşa edin",
-      "description": "Konut bölgesini ve iş yerlerini demiryoluyla bağlamak istiyoruz, ancak planlanan güzergâhta özel binalar ve bir kamu hastanesi var. Raylara yer açmak için arsaları satın alıp hastaneyi yıkın. Virajları ve eğimi kontrol ederek hattı bir viyadükle yolun üzerinden geçirin. İstasyonlar ve depo hazır olduğunda hatta elektrik verip tren seferlerini başlatın.",
-      "step1": {
-        "title": "Yükseltilmiş peronları yerleştirin",
-        "description": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "open": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "variant": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "start": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "end": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "confirm": "“Yol, demiryolu ve altyapı” → Demiryolu bölümünden kasabanın batısına “Yükseltilmiş yan peron”, doğusuna “Çift hatlı yan peronlar” inşa edin. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. İkisinin de yüksekliği 6 m.",
-        "town": "Batı tarafına “Yükseltilmiş yan peron” döşeyin. 6 m yükseklikte, daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "new": "Şimdi doğu tarafını döşeyin. Paneldeki “Geri” düğmesiyle tür listesine dönün ve Demiryolu altından “Çift hatlı yan peronlar” seçeneğini seçin. 6 m yükseklikte, daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. Paneli kapattıysanız “Yol, demiryolu ve altyapı” düğmesinden yeniden açabilirsiniz.",
-        "east": "Şimdi doğu tarafını döşeyin. Paneldeki “Geri” düğmesiyle tür listesine dönün ve Demiryolu altından “Çift hatlı yan peronlar” seçeneğini seçin. 6 m yükseklikte, daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın. Paneli kapattıysanız “Yol, demiryolu ve altyapı” düğmesinden yeniden açabilirsiniz."
-      },
-      "step2": {
-        "title": "İstasyon binasını ve girişleri yapın",
-        "description": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "open": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "variant": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "start": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "end": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "confirm": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "town": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "new": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın.",
-        "east": "“Basit istasyon binası” seçeneğini seçin; batıda ve doğuda ikişer işareti birleştirerek peronu enine kesen kısa birer geçit yapın. Girişler peronun hemen iki yanına yerleştirilir. Daireyle işaretli başlangıç ve bitiş noktalarına sol tıklayın; sağ tıklayarak şekli belirleyip onaylayın."
-      },
-      "step3": {
-        "title": "Arazi edinimi gereken kesimi planlayın",
-        "description": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "open": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "variant": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "start": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "end": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "confirm": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "town": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "new": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak.",
-        "east": "“Çift hatlı demiryolu” seçeneğini seçin ve batı peronunun doğu ucundan ana caddenin batı ucuna 6 m yükseklikte düz bir hat döşeyin. Hat binaların üzerinden geçtiği için arazi edinimi gerekir. Planı onaylayıp “İleri” düğmesine basın. Bu kesimin inşaat süresi atlanmayacak."
-      },
-      "step4": {
-        "title": "Hastanenin yıkılması için talimat verin",
-        "description": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "open": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "variant": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "start": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "end": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "confirm": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "town": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "new": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın.",
-        "east": "Özel binaların bulunduğu arsalarda satın alma görüşmeleri kendiliğinden başlar; ancak belediyenin kamu tesisi olan hastane kendiliğinden kaldırılmaz ve hattın inşaatına başlanmasını engelliyor. Hastaneye tıklayın ve üstteki düğmelerden “Yık” düğmesine basın. Durum “Yıkım planlandı” olunca “İleri” düğmesine basın."
-      },
-      "step5": {
-        "title": "Arazi edinimi yapılan kesimin tamamlanmasını bekleyin",
-        "description": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "open": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "variant": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "start": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "end": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "confirm": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "town": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "new": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz.",
-        "east": "Zamanı ilerletin ve özel arsaların edinilmesini, hastanenin kaldırılmasını ve hat inşaatının tamamlanmasını bekleyin. Bu birkaç ay sürer. Bu kesimde inşaat süresi atlanmaz; hattın normal inşaatla tamamlandığını burada görürsünüz."
-      },
-      "step6": {
-        "title": "Ana caddenin tam üzerine hat döşeyin",
-        "description": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "open": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "variant": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "start": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "end": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "confirm": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "town": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "new": "“Çift hatlı demiryolu” ile ana caddenin batı ucundan doğu ucuna kadar 6 m yükseklikte hat döşeyin. Hattı yolun ortasının üzerinden geçirirseniz yol kenarındaki özel parsellere değmez ve arazi edinimine gerek kalmaz. Hat yoldan sapıp binaların üzerinden geçerse arazi edinimi veya kamu tesislerinin kaldırılması gerekir.",
-        "east": "Son olarak ana caddenin doğu ucundan doğu peronunun batı ucuna 6 m yükseklikte “Çift hatlı demiryolu” döşeyin. İki peron birbirine bağlanınca “İleri” düğmesine basın; inşaat süresi atlanacak."
-      },
-      "step7": {
-        "title": "Tren deposunu inşa edin",
-        "description": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "open": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "variant": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "start": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "end": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "confirm": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "town": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "new": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır.",
-        "east": "İnşaat panelinde “Tren deposu” seçeneğini seçin ve kasabanın kuzeyindeki kırmızı işaretli parsele inşa edin. Bunu da kendiniz yerleştirin. “İleri” düğmesine bastığınızda deponun inşaat süresi atlanır ve depo tamamlanır."
-      },
-      "step8": {
-        "title": "Eğri ve eğimi ayarlayarak ana hatta bağlayın",
-        "description": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "open": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "variant": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "start": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "end": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "confirm": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "town": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "new": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz.",
-        "east": "“Demiryolu hattı” ile deponun doğu tarafındaki zemin seviyesindeki bağlantı noktasından başlayıp doğuya doğru geniş bir kavis çizin, kuzeydoğudaki işaretten geçerek ana hattın 6 m yükseklikteki birleşme noktasına bağlayın. Eğrilik ve eğim sınırlarına takılmamak için kırmızı ara noktaları rehber alarak yerleştirin. Sağ tıklayarak şekli onayladıktan sonra köşe noktalarını ve kontrol noktalarını sürükleyerek şekli ayarlayabilirsiniz."
-      },
-      "step9": {
-        "title": "Mevcut santralden depoya elektrik iletin",
-        "description": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "open": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "variant": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "start": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "end": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "confirm": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "town": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "new": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın.",
-        "east": "Trenleri çalıştırmak için santralden bir elektrik hattı bağlamanız gerekir. “Elektrik hattı” ile santralin bağlantı noktasından deponun doğu tarafındaki ortak bağlantı noktasına bağlayıp onaylayın."
-      },
-      "step10": {
-        "title": "Demiryolu hattını hizmete açın",
-        "description": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "open": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "variant": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "start": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "end": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "confirm": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "town": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "new": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın.",
-        "east": "“Toplu taşıma” → “Yeni hat” adımlarını izleyip “Bölgesel demiryolu hattı” türünü seçin. Batıdaki ve doğudaki yükseltilmiş peronların üzerine duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 5 dakika olarak ayarlayıp onaylayın."
-      },
-      "step11": {
-        "title": "Araç tedarikini ve seferleri kontrol edin",
-        "description": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "open": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "variant": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "start": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "end": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "confirm": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "town": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "new": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir.",
-        "east": "Zamanı ilerletin ve toplu taşıma yönetim ekranında hattın taşıma kapasitesini ve sefer aralığını kontrol edin. Deponun araç tedarik etmesi birkaç ay sürer. Taşıma kapasitesi oluştuğunda hat hizmete açılmış olur. Sakinler rotalarını yürüyüşü de hesaba katarak seçtiği için, istasyonları birbirine yakın olan bu hatta henüz yolcu olmayabilir."
-      },
-      "step12": {
-        "title": "Demiryolu inşaatını gözden geçirin",
-        "description": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "open": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "variant": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "start": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "end": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "confirm": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "town": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "new": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz.",
-        "east": "Kamerayı batıdaki istasyona yaklaştırdık. Perona yanaşan trenlere bir göz atın. Peronları, istasyon binasını, ana hattı, depoyu ve bağlantı hattını kurdunuz; elektriği bağlayıp hattın ayarlarını yaptınız. Özel arazilerin edinimini ve bir kamu tesisinin kaldırılmasını deneyimlediniz; yolun hemen üzerinden geçen kesimlerde arazi ediniminden kaçındınız. Kurp yarıçapını ve eğimi kontrol ederek hat geometrisini ayarlama yöntemini başka hatlar döşerken de kullanabilirsiniz."
-      }
-    },
     "complete": {
       "title": "Eğitim tamamlandı",
       "description": "Tebrikler! Eğitimi tamamladınız. “Bitir” düğmesine bastığınızda rehber kapanır ve bu şehirde serbestçe oynamaya devam edebilirsiniz.",
@@ -351,200 +229,10 @@
       "preparing": "Eğitimin başlangıç durumu hazırlanıyor.",
       "finishFailed": "Eğitim sonlandırılamadı. Lütfen tekrar deneyin."
     },
-    "trade": {
-      "title": "Uluslararası ticaret yapalım",
-      "description": "Yerel bir fabrika ürünlerini yurt dışında satmak istiyor. Fabrikanın gıda ürünlerini limandan ihraç edin. Kasabada eksik olan malları da komşu ülkeden yük treniyle getirin.",
-      "step1": {
-        "description": "Bu adada üretilen gıdaları ihraç etmek için bir ihracat rıhtımı gerekiyor. Kıyıdaki kırmızı işaretli parsele “Konteyner terminali” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanır.",
-        "title": "Konteyner limanı kurun"
-      },
-      "step2": {
-        "description": "Fabrikanın üretiminin ve taşımacılığın işlemeye başlaması birkaç ay sürer; zamanı ilerletip limanın ihracat sonuçlarına bakalım. Konteyner terminalinin ayrıntı penceresini bir kez kapatıp yeniden açın; yük elleçleme bilgilerinden ithalat ve ihracat sonuçlarını görebilirsiniz.",
-        "title": "Gıda ihracatını kontrol edin"
-      },
-      "step3": {
-        "description": "Böylece gemiyle ithalat ve ihracat yapılacak bir yer kurmuş oldunuz. Sırada demiryoluyla mal ithal edip ihraç edeceğimiz bir yer var. Yol kenarındaki kırmızı işaretli parsele “Uluslararası yük istasyonu” inşa edin. Doğudaki sınırda komşu ülkeye uzanan bir hat ve bir sınır yük istasyonu bulunuyor.",
-        "title": "Uluslararası yük istasyonu inşa edin"
-      },
-      "step4": {
-        "open": "Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın ve “Demiryolu” altından “Konteyner yük peronu” seçeneğini seçin.",
-        "place": "Uluslararası yük istasyonunun kuzeyine, binaya paralel bir platform döşeyin. Başlangıç noktası için mavi dairenin (batı), bitiş noktası için kırmızı dairenin (doğu) içine sol tıklayın, ardından 3D ekranda sağ tıklayarak şekli onaylayın. “Peron tarafı” ayarını “İç” olarak değiştirin ve peronun istasyon binası tarafında (güney tarafında) olduğunu kontrol ettikten sonra onaylayın. Döşemeyi bitirince “İleri” düğmesine basın.",
-        "title": "İstasyonun yanına platform kurun"
-      },
-      "step5": {
-        "description": "“Geri” ile listeye dönüp “Demiryolu hattı” seçeneğini seçin; platformun doğu ucundan, şehir dışındaki sınır yük istasyonundan uzanan hattın batı ucuna kadar hat döşeyin.",
-        "title": "Sınıra kadar hat döşeyin"
-      },
-      "step6": {
-        "title": "Depo inşa edin",
-        "description": "Hat boyundaki kırmızı işaretli parsele “Tren deposu” inşa edin. Bu bir eğitim olduğu için “İleri” düğmesine bastığınızda inşaat süresi atlanır ve depo tamamlanır."
-      },
-      "step7": {
-        "title": "Depoyu ana hatta bağlayın",
-        "description": "Deponun doğu ucundaki bağlantı noktasından ana hatta bir bağlantı hattı döşeyin. Bağlantı hattını ana hatta dik açıyla değil, doğuya doğru küçük bir açıyla birleştirin. Döşemeyi bitirince “İleri” düğmesine basın."
-      },
-      "step8": {
-        "description": "Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın ve “Elektrik” altındaki “Elektrik hattı” ile kasabanın doğusundaki güneş enerjisi santralinin bağlantı noktasını deponun bağlantı noktasına bağlayın.",
-        "title": "Depoya elektrik verin"
-      },
-      "step9": {
-        "description": "“Toplu taşıma” bölümünde “Yeni hat” düğmesine basın ve tür olarak “Uluslararası yük hattı” seçeneğini seçin. Uluslararası yük istasyonunun ve sınır yük istasyonunun platformlarına duraklar koyun, ilk durağa tıklayarak döngüyü kapatın ve hattı hizmete açın. Tek hat üzerinde trenler birbirinin yanından geçemediği için hedef sefer aralığını, bir trenin gidiş-dönüş yapabileceği 45 dakikaya ayarlayın.",
-        "title": "Uluslararası yük hattını hizmete açın"
-      },
-      "step10": {
-        "description": "Zamanı ilerletin ve uluslararası yük hattında yük trenlerinin çalışmaya başladığını kontrol edin. Deponun personel alması, malzeme tedarik etmesi ve araçları hazırlaması birkaç ay sürer.",
-        "title": "Yük trenlerini çalıştırın"
-      }
-    },
-    "mining": {
-      "title": "Kaynak çıkaralım",
-      "description": "Adada değerli kaynaklar yatıyor ama onları dışarı taşımanın bir yolu yok. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
-      "step1": {
-        "description": "Doğal kaynakları görünür yapın ve güneydoğudaki maden damarının ayrıntı panelini açın.",
-        "title": "Maden damarını inceleyin"
-      },
-      "step2": {
-        "description": "Güneydoğudaki maden damarının üzerindeki kırmızı işaretli parsele “Metal madeni” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanır.",
-        "title": "Maden inşa edin"
-      },
-      "step3": {
-        "description": "Madenin güneydoğusundaki büyük mevcut parsele “Cevher yükleme istasyonu” inşa edin. Cevher yükleme istasyonunda, madenden çıkarılan cevher yüklenip trenlere aktarılır.",
-        "title": "Madenin yanına yükleme istasyonu inşa edin"
-      },
-      "step4": {
-        "description": "Limanın güneyindeki büyük mevcut parsele “Cevher boşaltma istasyonu” inşa edin. Cevher boşaltma istasyonunda, trenle getirilen cevher boşaltılıp sevk edilir.",
-        "title": "Limanın yakınına boşaltma istasyonu inşa edin"
-      },
-      "step5": {
-        "description": "Kıyıdaki kırmızı işaretli parsele “Dökme yük limanı” inşa edin.",
-        "title": "Dökme yük limanı inşa edin"
-      },
-      "step6": {
-        "open": "Demiryolu kategorisinden “Cevher yük peronu” seçeneğini seçin; yükleme istasyonunun güneybatısındaki ve boşaltma istasyonunun güneyindeki ikişer işareti birbirine bağlayın. Her iki platformda da peronu tesis tarafına yönlendirin.",
-        "loading": "Demiryolu kategorisinden “Cevher yük peronu” seçeneğini seçin; yükleme istasyonunun güneybatısındaki ve boşaltma istasyonunun güneyindeki ikişer işareti birbirine bağlayın. Her iki platformda da peronu tesis tarafına yönlendirin.",
-        "unloading": "Demiryolu kategorisinden “Cevher yük peronu” seçeneğini seçin; yükleme istasyonunun güneybatısındaki ve boşaltma istasyonunun güneyindeki ikişer işareti birbirine bağlayın. Her iki platformda da peronu tesis tarafına yönlendirin.",
-        "title": "İstasyonun yanına platform kurun"
-      },
-      "step7": {
-        "town": "Liman tarafındaki peronun doğu ucundan, yol üzerindeki ara noktanın güneyinden geçerek dağ tarafındaki peronun kuzeybatı ucuna bir yük hattı döşeyin. Hat henüz bağlı olmadığı için kendiniz döşemelisiniz. Eğrilerle gidiş yönünü hizalayın; dağa tırmanan kesimde arazi takibini “Takip etme” olarak ayarlayın ve kırmızıyla gösterilen eğim ve eğrilik ihlalleri kalmayacak şekilde düzenleyin. Ara noktalar ekleyerek her kesimi 500 m veya daha kısa tutun.",
-        "climb": "Liman tarafındaki peronun doğu ucundan, yol üzerindeki ara noktanın güneyinden geçerek dağ tarafındaki peronun kuzeybatı ucuna bir yük hattı döşeyin. Hat henüz bağlı olmadığı için kendiniz döşemelisiniz. Eğrilerle gidiş yönünü hizalayın; dağa tırmanan kesimde arazi takibini “Takip etme” olarak ayarlayın ve kırmızıyla gösterilen eğim ve eğrilik ihlalleri kalmayacak şekilde düzenleyin. Ara noktalar ekleyerek her kesimi 500 m veya daha kısa tutun.",
-        "title": "İki istasyonu hatla birbirine bağlayın"
-      },
-      "step8": {
-        "title": "Depo inşa edin",
-        "description": "Limanın güneybatısındaki mevcut parsele “Tren deposu” inşa edin. Doğu ucundaki bağlantı noktasından liman tarafındaki perona hat çekilebilecek bir yönde yerleştirin."
-      },
-      "step9": {
-        "title": "Depoyu ana hatta bağlayın",
-        "description": "Deponun doğu ucundaki zemin seviyesindeki bağlantı noktasından liman tarafındaki peronun batı ucuna bir bağlantı hattı döşeyin. Hattı küçük bir açıyla, yumuşak biçimde birleştirin."
-      },
-      "step10": {
-        "description": "Mevcut güneş enerjisi santralinin bağlantı noktasından deponun doğu ucundaki ortak bağlantı noktasına bir elektrik hattı çekin.",
-        "title": "Depoya elektrik verin"
-      },
-      "step11": {
-        "description": "Toplu taşıma → Yeni hat → Cevher taşıma hattı adımlarını izleyip dağ tarafındaki ve liman tarafındaki cevher yük peronlarına duraklar koyun, ardından ilk durağa tıklayarak döngüyü kapatın. Tek hat üzerinde trenler birbirinin yanından geçemediği için hedef sefer aralığını, bir trenin gidiş-dönüş yapabileceği 45 dakikaya ayarlayıp onaylayın.",
-        "title": "Cevher taşıma hattını hizmete açın"
-      },
-      "step12": {
-        "description": "Zamanı ilerleterek madenciliği, yüklemeyi, demiryolu taşımacılığını, boşaltmayı ve ihracatı çalıştıralım. Araç tedariki ve taşımacılığın işlemeye başlaması birkaç ay sürer.",
-        "title": "Zamanı ilerletin"
-      },
-      "step13": {
-        "description": "Zamanı ilerletin ve kıyıdaki dökme yük limanının ayrıntılarında cevherin teslim alınmasını ve ihracatını kontrol edin. Araç tedariki, madencilik ve taşımacılık birkaç ay sürer.",
-        "title": "Cevher ihracatını kontrol edin"
-      }
-    },
-    "tourism": {
-      "title": "Turizmi geliştirelim",
-      "description": "Adadaki antik kalıntılara gelecek ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; ziyaretçiler için bir otobüs hattı da bulunmuyor. Kalıntıların yakınına bir otel kurun ve yolcu terminalinden oraya bir otobüs hattı açın. Turistler geldiğinde otobüse kaç kişinin bindiğine ve kalıntıların önündeki restoranın satışlarına bakın.",
-      "step1": {
-        "description": "Antik kalıntıların batısındaki kırmızı işaretli parsele “Tatil oteli” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanır.",
-        "title": "Kalıntıların yanına otel inşa edin"
-      },
-      "step2": {
-        "description": "Turistleri karşılamak için bir liman gerekiyor. Limandaki işaretli parsele “Yolcu gemisi terminali” inşa edin.",
-        "title": "Yolcu gemisi terminali inşa edin"
-      },
-      "step3": {
-        "description": "Turistlerin kendi arabası olmadığı için toplu taşıma hizmeti sunmanız gerekiyor. “Toplu taşıma” → “Yeni hat” adımlarını izleyip “Otobüs hattı” türünü seçin. Kırmızı işaretli yolların üzerine liman → konutların önü → kalıntıların önü → konutların önü sırasıyla duraklar koyun, son olarak liman durağına tıklayarak döngüyü kapatın. Ücreti 0, hedef sefer aralığını 1 dakika olarak ayarlayıp onaylayın.",
-        "title": "Limanı kalıntılara bağlayan bir otobüs hattı oluşturun"
-      },
-      "step4": {
-        "description": "Zamanı ilerletip turistleri karşılayalım. Tesislerin çalışmaya başlaması ve otobüslerin tedariki birkaç ay sürer.",
-        "title": "Zamanı ilerletin"
-      },
-      "step5": {
-        "description": "Kalıntıların önündeki restoranın satışlarını ve oluşturduğunuz otobüs hattının yolcularını kontrol edin. Turistler geldiyse, restoranın satışları başlangıca göre arttıysa ve otobüs kullanılıyorsa bu adım tamamlanır. Gerekirse zamanı biraz daha ilerletin.",
-        "title": "Satışları ve otobüs yolcularını kontrol edin"
-      }
-    },
     "intro": {
-      "controls": "Yeni belediye başkanımız olarak sizden, sakinlerin güven içinde yaşayabileceği bir şehir kurmanızı rica ediyoruz. Bu kasabada henüz yeni sakinleri karşılayacak konutlar da, yaşam için vazgeçilmez olan elektrik ve su da yok. Yolu uzatıp bir konut bölgesi kurun ve yeni evlere su ve elektrik götürün.",
-      "scenario4": "Konut bölgesini iş yerlerine demiryoluyla bağlamak istiyoruz, ancak planlanan alanda özel binalar ve bir kamu hastanesi bulunuyor. Raylara yer açmak için arsaları satın alıp hastaneyi yıkın. Virajları ve eğimi kontrol ederek hattı bir viyadükle yolun üzerinden geçirin. İstasyonlar ve depo hazır olduğunda hatta elektrik verip tren seferlerini başlatın.",
-      "trade": "Yerel bir gıda fabrikası, ürünlerini yurt dışına da ulaştırmak istediğini söyleyerek bize danıştı. Kasabanın ihtiyaç duyduğu malları yurt dışından getirmek için bir tedarik yolu da kurmak istiyoruz. Fabrikanın gıda ürünlerini limandan ihraç edin. Kasabada eksik olan malları da komşu ülkeden yük treniyle getirin.",
-      "mining": "Bu adada değerli kaynaklar yatıyor. Ancak onları dağdan limana taşımanın bir yolu olmadığı için bu kıymetli kaynaklar adanın sanayisine kazandırılamıyor. Dağda bir maden ocağı açın ve cevheri ihraç edebilmek için yük treniyle limana taşıyın.",
-      "tourism": "Ada halkı, iç kesimlerdeki antik kalıntıları daha çok insanın görmesini istiyor. Ancak ziyaretçileri karşılayacak bir liman ve konaklama yeri yok; limandan kasabaya giden bir otobüs hattı da henüz bulunmuyor. Kalıntıların yakınına bir otel kurun ve yolcu terminalinden oraya bir otobüs hattı açın. Turistler geldiğinde otobüse kaç kişinin bindiğine ve kalıntıların önündeki restoranın satışlarına bakın.",
+      "controls": "Belediye başkanlığına yeni başladınız: İnsanların huzurla yaşadığı bir şehir kurun. Bu kasabadaki evlerde henüz elektrik ve su yok. Şehri gezin, sonra evlere elektrik ve su götürün, yakındaki banliyöyü şehre katın ve yurt dışına giden bir metro çalıştırın.",
       "heading": "Belediye başkanına bir rica",
-      "windowTitle": "Eğitim",
-      "marine": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Denizi doldurarak tanker iskelesine yer açın ve deniz altındaki sahadan çıkan ham petrolü ihraç etmek için iskeleye boru hattıyla taşıyın. Körfezin girişine bir asma köprü kurun ve kasaba ile ada arasında feribot seferleri başlatın."
-    },
-    "marine": {
-      "title": "Denizi değerlendirelim",
-      "description": "Körfeze bakan bu kasabada henüz ne bir liman ne de petrol tesisi var. Denizi doldurarak tanker iskelesine yer açın ve deniz altındaki sahadan çıkan ham petrolü ihraç etmek için iskeleye boru hattıyla taşıyın. Körfezin girişine bir asma köprü kurun ve kasaba ile ada arasında feribot seferleri başlatın.",
-      "step1": {
-        "title": "Dolgu çalışmasını planlayalım",
-        "description": "Liman kurmak için büyük gemilerin yanaşabileceği bir rıhtım ve tesislerin inşa edileceği arazi gerekir. Körfezin iç kısmındaki denizi doldurarak limanın kurulacağı araziyi oluşturalım. Toprak işleri simgesine basın, dört kırmızı işarete sırayla sol tıklayarak alanı çizin ve sağ tıklayarak kapatın. Maliyet tahmininde türün “Dolgu” olarak göründüğünü kontrol edip çalışmayı onaylayın."
-      },
-      "step2": {
-        "title": "Dolgu alanını tamamlayalım",
-        "description": "“Başlat” ile zamanı en az bir ay ilerletin, ardından “İleri” düğmesine basın. Bu eğitimde inşaatı yapacak bir müteahhit olmadığı için “İleri” düğmesi dolgu çalışmasının inşaat süresini atlar. Çalışma tamamlandığında deniz olan yer karaya dönüşür ve denize bakan kenarı gemilerin yanaşabileceği bir rıhtım olur."
-      },
-      "step3": {
-        "title": "Dolgu alanına yol yapalım",
-        "description": "Dolgu alanına liman veya petrol terminali kursanız bile, yolla bağlı değilse insanlar çalışmaya gelemez, mallar da taşınamaz. Kasabadaki yolun ucundan dolgu alanına kadar bir yol yapın. Bu eğitimde yollar onaylandığı anda tamamlanır. Simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basarak inşaat panelini açın."
-      },
-      "step4": {
-        "title": "Tanker iskelesi inşa edelim",
-        "description": "Ham petrol taşıyan tankerler büyük gemiler olduğundan, liman yalnızca rıhtımın önündeki denizin yeterince derin olduğu yerlere kurulabilir. Doldurulan arazinin rıhtımının önündeki deniz derin olduğu için burası limana uygundur. Bina simgesine basın, “Limanlar” kategorisinden “Tanker iskelesi” seçeneğini seçin, rıhtımın üzerindeki kırmızı dairenin içine sol tıklayarak yerini belirleyin ve inşaat panelindeki “Onayla” düğmesine basın. Bu eğitimde inşaat süresi atlanır."
-      },
-      "step5": {
-        "title": "Körfez ağzına asma köprü kuralım",
-        "description": "Körfezin girişinde otoyol iki kıyıda da kesiliyor. Körfez ağzı tam 1,6 km genişliğinde; sıra sıra ayaklara oturan sıradan bir köprüyle geçilemeyeceği için uzun bir mesafeyi tek açıklıkla geçebilen bir asma köprüyle bağlayalım. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın, “Otoyollar” altından “4 şeritli asma köprü” seçeneğini seçin ve kuzey uçtan (mavi daire) güney uca (kırmızı daire) kadar çizin. Sağ tıklayarak şekli onaylayın, inşaat panelindeki “Onayla” düğmesine basın, ardından “İleri” düğmesine basın."
-      },
-      "step6": {
-        "title": "Deniz tabanındaki petrol sahasını bulalım",
-        "description": "Sırada denizin kaynaklarından yararlanmak var. Petrol terminalini kurmadan önce yakındaki deniz tabanında petrol sahası olup olmadığını kontrol edelim. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
-        "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Körfezin içinde deniz tabanına yayılmış petrol sahasını görebilirsiniz. Kırmızı işaretin yakınındaki petrol sahasına tıklayarak ayrıntılarını açın."
-      },
-      "step7": {
-        "title": "Petrol terminalini inşa edelim",
-        "description": "Deniz tabanındaki petrol sahasından çıkarılan ham petrol, boru hattıyla kıyıdaki petrol terminaline gönderilir ve oradan piyasaya sürülür. Petrol terminali, boru hattının bağlanabileceği bir rıhtıma bakacak şekilde inşa edilir. Bina simgesine basın, “Limanlar” kategorisinden “Petrol boru hattı terminali” seçeneğini seçin, rıhtımın üzerindeki kırmızı dairenin içine sol tıklayarak yerini belirleyin ve inşaat panelindeki “Onayla” düğmesine basın. Bu eğitimde inşaat süresi atlanır."
-      },
-      "step8": {
-        "title": "Petrol platformunu inşa edelim",
-        "description": "Ham petrol çıkaran petrol platformunun, petrol sahasının tam üzerindeki denize kurulması gerekir. Bina simgesine basın, “Tarım ve kaynaklar” kategorisinden “Açık deniz petrol platformu” seçeneğini seçin, denizin üzerindeki kırmızı dairenin içine sol tıklayarak yerini belirleyin ve inşaat panelindeki “Onayla” düğmesine basın. Bu eğitimde inşaat süresi atlanır."
-      },
-      "step9": {
-        "title": "Boru hattıyla bağlayalım",
-        "description": "Platformda çıkarılan ham petrolü deniz tabanındaki boru hattıyla petrol terminaline gönderelim. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın, “Petrol” altından “Denizaltı petrol boru hattı” seçeneğini seçin ve platformun bağlantı noktasından petrol terminalinin bağlantı noktasına kadar bir hat çizin. Onayladıktan sonra “İleri” düğmesine bastığınızda boru hattı hemen tamamlanır."
-      },
-      "step10": {
-        "title": "Ham petrolü ihraç edelim",
-        "description": "Petrol terminali kendisine ulaşan ham petrolü piyasaya satar, tanker iskelesi de onu satın alıp gemiyle yurt dışına ihraç eder. Çalışanların toplanıp ham petrolün satılmaya başlaması birkaç ay sürer. “Başlat” ile zamanı birkaç ay ilerletin, ardından “İleri” düğmesine basın. Henüz ihracat yapılmadıysa zamanı biraz daha ilerletip düğmeye yeniden basın."
-      },
-      "step11": {
-        "title": "Feribot iskelesi yapalım",
-        "description": "Açıktaki adadan kasabaya geçmenin bir yolu yok. Adanın sakinleri kasabaya gidip gelebilsin diye bir feribot hattı açalım. Önce kasabanın kıyısına bir feribot iskelesi yapın. Simge panelinde “Yol, demiryolu ve altyapı” bölümünü açın, “Deniz yolu” altından “Feribot iskelesi” seçeneğini seçin ve kıyıdan (mavi daire) denizin üzerine (kırmızı daire) doğru çizin. Sağ tıklayarak şekli onaylayın, inşaat panelindeki “Onayla” düğmesine basın, ardından “İleri” düğmesine basın."
-      },
-      "step12": {
-        "title": "Feribot yolunu çizelim",
-        "description": "Şimdi adanın iskelesinden kasabanın iskelesine kadar geminin izleyeceği deniz yolunu çizin. Deniz yolu karanın üzerinden geçemez; bu yüzden adanın kuzeyinden dolaşıp körfez ağzındaki asma köprünün altından geçerek körfeze girecek şekilde, yol boyunca sol tıklayıp noktalar koyarak çizin. “Deniz yolu” altından “Feribot yolu” seçeneğini seçin, adanın iskelesinin ucundan kasabanın iskelesinin ucuna kadar bağlayıp onaylayın, ardından “İleri” düğmesine basın."
-      },
-      "step13": {
-        "title": "Feribot hattını açalım",
-        "description": "Son olarak, deniz yolunda çalışacak feribotun hattını oluşturun. Toplu taşıma → Yeni hat → Feribot hattı adımlarını izleyip adanın iskelesine ve kasabanın iskelesine duraklar koyun, ilk durağa tıklayarak döngüyü kapatın ve onaylayın. Hat oluşturulunca bu eğitim tamamlanır. Gemileri gerçekten çalıştırmak için gemileri kiraya veren bir bakım havuzu da gerekir."
-      }
+      "windowTitle": "Eğitim"
     }
   },
   "tips": {

@@ -332,8 +332,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
               IPC_EVENT_CLOCK_STATE: "clock:state",
               IPC_EVENT_EPOCH_DUE: "epoch:due",
               sendClockExtension: async () => {},
-              sendClockSettings: async (cycleSeconds, stopped, holdNoon) => {
-                sent.push({ cycleSeconds, stopped, holdNoon });
+              sendClockSettings: async (cycleSeconds, stopped, sky) => {
+                sent.push({ cycleSeconds, stopped, sky });
                 // Unity の応答を模擬し、送信時点の購読者へ即座に clock:state を返す。
                 const listeners = [...(activeListeners.get("clock:state") ?? [])];
                 for (const entry of listeners) {
@@ -344,7 +344,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           }
           if (name.endsWith("/playSound")) return { resolveSfxVolume: () => 0.56 };
           if (name.endsWith("/settings")) {
-            return { loadAppSettings: async () => ({ volumes: { master: 80, sfx: 70 } }) };
+            return { loadAppSettings: async () => ({ volumes: { master: 80, sfx: 70 }, turn_sky: "evening" }) };
           }
           throw new Error(`unexpected import: ${name}`);
         },
@@ -399,7 +399,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       // clock:state / epoch:due の登録完了後に graphic-reconnected 購読を経て 1 回だけ stopped: false を送る。
       await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
       await drainListens((ev) => ev === "graphic-reconnected");
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, holdNoon: false }], `strict=${strict}: single running clock:set`);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, sky: "evening" }], `strict=${strict}: single running clock:set`);
       assert.equal(latest.stopped, false);
       assert.equal(latest.clock?.running, true);
       assert.equal(latest.clock?.remainingSeconds, 120);
@@ -425,7 +425,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.deepEqual(sent, []);
       await drainListens((ev) => ev === "clock:state" || ev === "epoch:due");
       await drainListens((ev) => ev === "graphic-reconnected");
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, sky: "evening" }]);
       assert.equal(latest.clock?.running, true);
 
       // 4. シナリオ作成モードへ切り替えると既定の stopped: true を 1 回だけ送る。
@@ -435,7 +435,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "evening" }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.clock?.running, false);
 
@@ -446,9 +446,9 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, holdNoon: true }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "noon" }]);
       assert.equal(latest.stopped, true);
-      assert.equal(latest.holdNoon, true);
+      assert.equal(latest.fixed, true);
 
       // 6. 通常モードで誰も住んでいない間も、止めたまま正午に置く。住み始めると、手で止めていなければ進める。
       await React.act(async () => {
@@ -462,7 +462,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, holdNoon: true }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "noon" }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.awaitingResidents, true);
       sent.length = 0;
@@ -471,7 +471,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, sky: "evening" }]);
       assert.equal(latest.stopped, false);
       assert.equal(latest.awaitingResidents, false);
 
@@ -490,7 +490,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       };
       sent.length = 0;
       await turn({ epochSeq: 0, epochExecuting: false });
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: false, sky: "evening" }]);
       await React.act(async () => {
         latest.toggleStopped();
         await flush();
@@ -501,7 +501,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       now += 30_000;
       sent.length = 0;
       await turn({ epochSeq: 1, epochExecuting: true });
-      assert.deepEqual(sent, [{ cycleSeconds: 50, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 50, stopped: false, sky: "evening" }]);
       assert.equal(latest.stopped, false);
       assert.equal(latest.clock?.running, true);
       sent.length = 0;
@@ -515,13 +515,13 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       await turn({ epochSeq: 1, epochExecuting: true });
       now += 30_000;
       await turn({ epochSeq: 2, epochExecuting: true });
-      assert.deepEqual(sent.at(-1), { cycleSeconds: 80, stopped: false, holdNoon: false });
+      assert.deepEqual(sent.at(-1), { cycleSeconds: 80, stopped: false, sky: "evening" });
       for (const [seconds, epochSeq, cycleSeconds] of [[31, 3, 60], [200, 4, 120]]) {
         await turn({ epochSeq: epochSeq - 1, epochExecuting: false });
         now += seconds * 1000;
         await turn({ epochSeq: epochSeq - 1, epochExecuting: true });
         await turn({ epochSeq, epochExecuting: true });
-        assert.deepEqual(sent.at(-1), { cycleSeconds, stopped: false, holdNoon: false });
+        assert.deepEqual(sent.at(-1), { cycleSeconds, stopped: false, sky: "evening" });
       }
       await turn({ epochSeq: 4, epochExecuting: false });
 
@@ -537,18 +537,18 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 4, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, holdNoon: true }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "noon" }]);
       assert.equal(latest.stopped, true);
-      assert.equal(latest.holdNoon, true);
+      assert.equal(latest.fixed, true);
       sent.length = 0;
       now += 30_000;
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 0, population: 12, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: false, sky: "evening" }]);
       assert.equal(latest.stopped, false);
-      assert.equal(latest.holdNoon, false);
+      assert.equal(latest.fixed, false);
       assert.equal(latest.clock?.running, true);
       assert.equal(latest.clock?.remainingSeconds, 30);
 
@@ -563,13 +563,13 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, holdNoon: true }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "noon" }]);
       sent.length = 0;
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 0, population: 20, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: false, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: false, sky: "evening" }]);
       assert.equal(latest.stopped, false);
       assert.equal(latest.clock?.running, true);
 
@@ -579,14 +579,14 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 1, population: 500, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "evening" }]);
       sent.length = 0;
       now += 20_000;
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 1, population: 500, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "evening" }]);
       assert.equal(latest.stopped, true);
 
       // 12. graphic-reconnected 受信時に最新設定を再送する。
@@ -597,7 +597,26 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         }
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, holdNoon: false }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "evening" }]);
+
+      // 13. 空の設定を変えるとすぐ送る。時間を固定している間は設定によらず正午のまま。
+      const changeTurnSky = (turn_sky) => React.act(async () => {
+        for (const entry of activeListeners.get("settings-updated") ?? []) {
+          entry.handler({ payload: { volumes: { master: 80, sfx: 70 }, turn_sky } });
+        }
+        await flush();
+      });
+      sent.length = 0;
+      await changeTurnSky("night");
+      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "night" }]);
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 2, population: 500, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
+        await flush();
+      });
+      assert.equal(sent.at(-1).sky, "noon");
+      sent.length = 0;
+      await changeTurnSky("evening");
+      assert.deepEqual(sent, []);
 
       await React.act(async () => {
         root.unmount();

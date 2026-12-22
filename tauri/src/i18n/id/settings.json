@@ -74,6 +74,13 @@
       "on": "Aktif",
       "off": "Nonaktif"
     },
+    "turnSky": {
+      "label": "Langit selama giliran",
+      "description": "Perubahan langit selama waktu berjalan. Saat giliran dihitung, langit selalu malam",
+      "noon": "Selalu siang",
+      "evening": "Hingga petang",
+      "night": "Hingga malam"
+    },
     "language": {
       "label": "Bahasa",
       "description": "Bahasa tampilan menu dan layar. Nama fasilitas dan penduduk di dalam kota tidak berubah",

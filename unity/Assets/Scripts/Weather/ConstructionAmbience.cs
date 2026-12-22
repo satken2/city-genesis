@@ -2,14 +2,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Loop 3D construction sounds at under-construction buildings/paths without changing economic state.
-/// BuildingManager / PathManager register sites when synchronizing data caches,
-/// independently of GameObjects so LOD regeneration/unloading has no effect.
+/// Loop 3D sounds at fixed sites without changing economic state: under-construction buildings/paths, and sirens at fires and crime scenes.
+/// BuildingManager / PathManager register construction sites when synchronizing data caches,
+/// independently of GameObjects so LOD regeneration/unloading has no effect. IncidentSceneManager registers the scenes it shows.
 /// Receive backend coordinates without FloatingOrigin displacement and add the offset during playback.
 /// </summary>
 public sealed class ConstructionAmbience : MonoBehaviour
 {
-    public enum Kind { Building = 0, Path = 1 }
+    public enum Kind { Building = 0, Path = 1, Fire = 2, Crime = 3 }
 
     public const int MaxVoices = 8;
     public const float MinDistance = 15f, MaxDistance = 250f, RefreshSeconds = 0.25f, FadeSeconds = 0.5f;
@@ -32,8 +32,10 @@ public sealed class ConstructionAmbience : MonoBehaviour
     }
 
     private static readonly Dictionary<long, Site> sites = new Dictionary<long, Site>();
-    private static readonly string[] clipNames = { "construction-building", "construction-path" };
-    private readonly AudioClip[] clips = new AudioClip[2];
+    // Indexed by Kind, under Resources/Audio.
+    private static readonly string[] clipNames =
+        { "Construction/construction-building", "Construction/construction-path", "Incidents/siren-fire", "Incidents/siren-police" };
+    private readonly AudioClip[] clips = new AudioClip[clipNames.Length];
     private readonly Voice[] voices = new Voice[MaxVoices];
     private readonly List<Site> candidates = new List<Site>();
     private Transform anchor;
@@ -95,7 +97,7 @@ public sealed class ConstructionAmbience : MonoBehaviour
         anchor = new GameObject("Construction ambience anchor").transform;
         for (int i = 0; i < clips.Length; i++)
         {
-            clips[i] = Resources.Load<AudioClip>("Audio/Construction/" + clipNames[i]);
+            clips[i] = Resources.Load<AudioClip>("Audio/" + clipNames[i]);
             if (clips[i] == null) Debug.LogError("ConstructionAmbience: 音源がありません: " + clipNames[i]);
         }
         float near = MinDistance / MaxDistance;

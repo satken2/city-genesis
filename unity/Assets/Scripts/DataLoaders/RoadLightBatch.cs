@@ -10,7 +10,8 @@ internal sealed class RoadLightBatch : System.IDisposable
 {
     internal enum Kind { None, Street, Park, Floodlight, Stadium, Headlights, WorkLight, Crane, Rooftop, SiteLamp,
         RunwayEdge, RunwayThreshold, RunwayEnd, RunwayApproach, ApronCenter, ApronEdge, ApronStop,
-        ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight, RunwayCenter, RunwayTouchdown, TaxiwayCenter, TaxiwayEdge }
+        ObstructionFlash, WingtipFlash, RunwayFlash, DeckLight, RunwayCenter, RunwayTouchdown, TaxiwayCenter, TaxiwayEdge,
+        BeaconRed, BeaconBlue }
     private readonly Kind kind;
     private Mesh mesh;
     private Material material;
@@ -19,11 +20,13 @@ internal sealed class RoadLightBatch : System.IDisposable
     internal static InstancedPartRenderer.Instance ObstructionFlash(Vector3 position) =>
         new() { lamp = Kind.ObstructionFlash, local = Matrix4x4.Translate(position) };
 
-    // 主塔の左右と風車群は昼夜とも短い白色閃光を同期させる。消灯中は描画を送らず、交通の一時停止では点滅も止める。
+    // 主塔と風車群は昼夜とも白色閃光を同期させ、1回ごとに少しの間光らせ続ける。消灯中は描画を送らず、交通の一時停止では点滅も止める。
     private bool Lit => kind switch
     {
-        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .09f,
+        Kind.ObstructionFlash => GraphicsConfig.BuildingAnimations && TrafficClock.Time % 1.65f < .4f,
         Kind.WingtipFlash => GraphicsConfig.Vehicles && TrafficClock.Time % 1.15f < .1f,
+        // Emergency vehicles flash by day too. IncidentSceneManager passes only the lamps that are on.
+        Kind.BeaconRed or Kind.BeaconBlue => true,
         _ => NightLights.Level > 0f,
     };
 
@@ -40,6 +43,8 @@ internal sealed class RoadLightBatch : System.IDisposable
             Kind.Crane or Kind.Rooftop => new Vector4(1.65f, .018f, .009f, 1.55f),
             Kind.ObstructionFlash => new Vector4(4f, 4f, 4f, 1.35f),
             Kind.WingtipFlash => new Vector4(2.4f, 2.55f, 2.8f, 1.05f),
+            Kind.BeaconRed => new Vector4(4.4f, .09f, .05f, 1.25f),
+            Kind.BeaconBlue => new Vector4(.07f, .42f, 4.8f, 1.25f),
             Kind.Stadium => new Vector4(1.45f, 1.52f, 1.6f, 4.2f),
             Kind.Headlights => new Vector4(.88f, .95f, 1f, .49f),
             Kind.RunwayEdge => new Vector4(2.45f, 1.85f, 1.18f, 1.55f),
@@ -129,7 +134,7 @@ internal sealed class RoadLightBatch : System.IDisposable
             {
                 Kind.Headlights => 2,
                 Kind.Crane or Kind.Rooftop => 3,
-                Kind.ObstructionFlash or Kind.WingtipFlash => 4,
+                Kind.ObstructionFlash or Kind.WingtipFlash or Kind.BeaconRed or Kind.BeaconBlue => 4,
                 Kind.RunwayFlash => 5,
                 Kind.RunwayApproach => 6,
                 Kind.RunwayThreshold or Kind.RunwayEnd or Kind.RunwayCenter or Kind.RunwayTouchdown => 7,

@@ -74,6 +74,13 @@
       "on": "På",
       "off": "Av"
     },
+    "turnSky": {
+      "label": "Himlen under en omgång",
+      "description": "Hur himlen förändras medan tiden går. Det är alltid natt medan en omgång beräknas",
+      "noon": "Alltid dag",
+      "evening": "Till kvällen",
+      "night": "Till natten"
+    },
     "language": {
       "label": "Språk",
       "description": "Visningsspråk för menyer och skärmar. Namnen på anläggningar och invånare i staden ändras inte",

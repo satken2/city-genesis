@@ -20,7 +20,7 @@ foreach ($asset in 'PC_RPAsset','PC_Renderer','UniversalRenderPipelineGlobalSett
     Copy-Item "$root/Assets/Settings/$asset.asset*" "$qa/Assets/Settings" -Force
 }
 Copy-Item "$root/Assets/Resources/Shaders/DepthOffsetLit.shader*", "$root/Assets/Shaders/RendererFade.hlsl*" "$qa/Assets/Shaders" -Force
-Copy-Item "$root/Assets/Shaders/SurfaceSnow.hlsl", "$root/Assets/Shaders/SnowLitForwardPass.hlsl" "$qa/Assets/Shaders" -Force
+Copy-Item "$root/Assets/Shaders/BuildingWear.hlsl", "$root/Assets/Shaders/SurfaceSnow.hlsl", "$root/Assets/Shaders/SnowLitForwardPass.hlsl" "$qa/Assets/Shaders" -Force
 $models = 'Assets/Models/Buildings'
 foreach ($folder in 'Textures','Materials') {
     Copy-Item -LiteralPath "$root/$models/$folder" -Destination "$qa/$models" -Recurse -Force

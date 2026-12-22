@@ -14,6 +14,7 @@ public class IpcClient : MonoBehaviour
     public event Action<string> OnWeatherSet;
     public event Action<bool, int?> OnNightViewSet;
     public event Action<float> OnClockExtend;
+    public void ExtendClock(float seconds) => OnClockExtend?.Invoke(seconds);
     public bool Night;
     public int NightBrightness;
     public void SetNight(bool value, int? brightness = null) => OnNightViewSet?.Invoke(value, brightness);
@@ -22,11 +23,11 @@ public class IpcClient : MonoBehaviour
     public event Action<bool> OnEpochExecuting;
     public bool EpochExecuting;
     public void Prepare(string id) { EpochExecuting = true; OnEpochPrepare?.Invoke(id); }
-    public event Action<float, bool, bool> OnClockSet;
+    public event Action<float, bool, WeatherClock.TurnSky> OnClockSet;
     public int ClockStates, Dues;
     public float ClockRemaining;
     public bool ClockRunning;
-    public void SetClock(float cycleSeconds, bool stopped, bool holdNoon = false) => OnClockSet?.Invoke(cycleSeconds, stopped, holdNoon);
+    public void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky sky = WeatherClock.TurnSky.Evening) => OnClockSet?.Invoke(cycleSeconds, stopped, sky);
     public void EmitClockState(float remainingSeconds, bool running, bool worldPaused) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; }
     public void EmitEpochDue() => Dues++;
     public void Complete(string id) => OnEpochCompleted?.Invoke(id);
@@ -99,6 +100,11 @@ public static class Utils
 public static class InteriorMode
 {
     public static bool IsActive, IsIsolatedStage, SuppressesWorldAudio;
+    public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
+    { origin = outward = default; return false; }
+}
+public static class VehicleRide
+{
     public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
     { origin = outward = default; return false; }
 }
@@ -213,7 +219,14 @@ public sealed class WeatherQaHost : MonoBehaviour
         float hoursBefore = clock.Hours;
         clock.Step(-3f); Check(Mathf.Abs(clock.Hours - (hoursBefore - 3f)) < 0.01f, "stepping moves by hours");
         clock.Paused = false;
-        var night = new WeatherClock { Stopped = false };
+        var evening = new WeatherClock { Sky = WeatherClock.TurnSky.Evening, Stopped = false };
+        evening.Advance(evening.CycleSeconds + 1f, false);
+        Check(evening.CycleEnded && Mathf.Approximately(evening.Phase, WeatherClock.EveningPhase) && evening.Elevation > 3f && evening.Darkness == 0f,
+            "an evening sky ends the cycle under a low sun without darkening");
+        evening.Advance(0f, true);
+        evening.Advance(WeatherClock.SunsetSeconds, true);
+        Check(evening.Darkness == 1f, "an evening sky still turns to night during an epoch");
+        var night = new WeatherClock { Sky = WeatherClock.TurnSky.Night, Stopped = false };
         night.Advance(night.CycleSeconds * (WeatherClock.NightFraction - 0.1f), false);
         Check(night.Elevation > 3f && night.Darkness == 0f, "the sun is still up shortly before night");
         night.Advance(night.CycleSeconds * 0.1f + 0.01f, false);
@@ -223,6 +236,15 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(night.CycleEnded && night.Darkness == 1f && !night.Running && night.RemainingSeconds == 0f, "a cycle ends at night");
         night.Advance(100f, false);
         Check(night.CycleEnded && night.Darkness == 1f, "the night holds until the next epoch");
+        night.Extend(60f);
+        night.Advance(0f, false);
+        Check(night.Running && Mathf.Abs(night.RemainingSeconds - 60f) < 0.01f && night.Darkness == 1f && night.Gliding, "an extension after the cycle's end restarts the countdown and the sun begins to return");
+        night.Advance(WeatherClock.SunriseSeconds, false);
+        Check(!night.Gliding && night.Darkness == 0f && Mathf.Abs(night.Phase - WeatherClock.NoonPhase) < 0.02f, "the extended day is back at noon");
+        night.Advance(30f, false);
+        Check(night.Darkness == 0f, "most of the extended time is in daylight");
+        night.Advance(100f, false);
+        Check(night.CycleEnded && night.Darkness == 1f, "the extended day ends at night again");
         night.Advance(0f, true);
         night.Advance(100f, true);
         Check(night.Current == WeatherClock.Stage.Dusk && night.Darkness == 1f && !night.CycleEnded,
@@ -287,12 +309,42 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(clock.Advance(0f, false), "early close starts dawn after the sunset");
         clock.StartMorning();
         Check(!clock.IsPresenting, "session reset clears the pending dawn");
-        var noon = new WeatherClock { HoldNoon = true, Stopped = false };
-        noon.Advance(1000f, false);
-        Check(!noon.CycleEnded && noon.Phase == WeatherClock.NoonPhase && !noon.Running, "a noon hold rests the day at noon without counting down");
+        var extended = new WeatherClock { Sky = WeatherClock.TurnSky.Night, Stopped = false };
+        extended.Advance(extended.CycleSeconds * 0.1f, false);
+        float morningPhase = extended.Phase, morningRemaining = extended.RemainingSeconds;
+        extended.Extend(60f);
+        extended.Advance(0f, false);
+        Check(extended.Phase == morningPhase && !extended.Gliding && Mathf.Abs(extended.RemainingSeconds - morningRemaining - 60f) < 0.01f, "an extension before noon only slows the countdown");
+        extended.Stopped = true;
+        extended.Advance(100f, false);
+        Check(extended.Phase == morningPhase, "stopped time holds the extended day");
+        extended.Stopped = false;
+        extended.Advance(extended.RemainingSeconds * 0.9f, false);
+        extended.Stopped = true;
+        float lateRemaining = extended.RemainingSeconds;
+        Check(extended.Darkness == 1f, "the last part of an extended day is still night");
+        extended.Extend(60f);
+        extended.Advance(WeatherClock.SunriseSeconds, false);
+        Check(Mathf.Approximately(extended.Phase, WeatherClock.NoonPhase) && extended.Darkness == 0f && Mathf.Abs(extended.RemainingSeconds - lateRemaining - 60f) < 0.01f,
+            "an extension brightens the city even while time is stopped");
+        extended.Sky = WeatherClock.TurnSky.Evening;
+        Check(extended.Gliding && Mathf.Abs(extended.RemainingSeconds - lateRemaining - 60f) < 0.01f, "changing the sky keeps the remaining time");
+        extended.Stopped = false;
+        extended.Advance(0f, true);
+        extended.Extend(60f);
+        Check(extended.RemainingSeconds == 0f, "a running epoch cannot be extended");
+        extended.CompleteEpoch();
+        extended.Advance(WeatherClock.SunsetSeconds, true);
+        extended.RequestDawn();
+        extended.Advance(0f, false);
+        extended.Advance(WeatherClock.SunriseSeconds, false);
+        Check(Mathf.Abs(extended.RemainingSeconds - extended.CycleSeconds) < 0.01f, "the next day runs at the usual speed");
+        var noon = new WeatherClock { Sky = WeatherClock.TurnSky.Noon, Stopped = false };
+        noon.Advance(noon.CycleSeconds * 0.9f, false);
+        Check(noon.Running && noon.Phase == WeatherClock.NoonPhase && Mathf.Abs(noon.RemainingSeconds - noon.CycleSeconds * 0.1f) < 0.01f, "a noon sky rests the sun at noon while the countdown goes on");
         noon.Advance(0f, true);
         noon.Advance(WeatherClock.SunsetSeconds, true);
-        Check(noon.Darkness == 1f, "a noon hold still turns to night during an epoch");
+        Check(noon.Darkness == 1f, "a noon sky still turns to night during an epoch");
         noon.CompleteEpoch();
         noon.Advance(0f, true);
         noon.RequestDawn();
@@ -300,7 +352,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         noon.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
         Check(noon.Phase > WeatherClock.MorningPhase && noon.Phase < WeatherClock.NoonPhase, "the sunrise climbs toward noon");
         noon.Advance(WeatherClock.SunriseSeconds, false);
-        Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon hold returns to noon after the presentation");
+        Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon sky returns to noon after the presentation");
 
         // WeatherController and IPC
         var ipc = new GameObject("IPC").AddComponent<IpcClient>();
@@ -337,10 +389,15 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(4);
         Check(ipc.ClockStates == clockStates, "a steady countdown sends nothing");
         IpcStateCoordinator.Apply("STATE_EDIT_PATH");
-        // 日没後の待ち時間も含めて周期の末尾まで送る。
-        controller.Clock.Step(12f / WeatherClock.NightFraction);
+        controller.Clock.Step(24f);
         yield return Frames(2);
         Check(ipc.Dues == 0 && !ipc.ClockRunning && ipc.ClockRemaining == 0f, "the cycle's end waits while editing");
+        ipc.ExtendClock(60f);
+        yield return Frames(2);
+        Check(ipc.Dues == 0 && ipc.ClockRunning && ipc.ClockRemaining > 59f, "an extension while editing restarts the countdown");
+        yield return Until(() => !controller.Clock.Gliding, 5f, "the extended day returns to noon");
+        controller.Clock.Step(24f);
+        yield return Frames(2);
         IpcStateCoordinator.Apply("STATE_NORMAL");
         yield return Frames(2);
         Check(ipc.Dues == 1, "ending the edit makes the epoch due");
@@ -359,10 +416,9 @@ public sealed class WeatherQaHost : MonoBehaviour
         controller.Clock.StartMorning();
         yield return Frames(2);
         Check(ipc.ClockRunning && Mathf.Abs(ipc.ClockRemaining - 120f) < 0.5f, "a new cycle sends the full countdown");
-        ipc.SetClock(120f, true, true);
-        yield return Frames(2);
-        Check(controller.Clock.Phase == WeatherClock.NoonPhase && ipc.Dues == 2 && !ipc.ClockRunning,
-            "a noon hold rests the day at noon without becoming due");
+        ipc.SetClock(120f, true, WeatherClock.TurnSky.Noon);
+        yield return Until(() => controller.Clock.Phase == WeatherClock.NoonPhase, 5f, "a noon sky moves the sun to noon");
+        Check(ipc.Dues == 2 && !ipc.ClockRunning, "stopped time under a noon sky does not become due");
         ipc.SetClock(WeatherClock.DefaultCycleSeconds, true);
         controller.Clock.StartMorning();
         int reads = ApiClient.Reads;
@@ -667,7 +723,7 @@ public sealed class WeatherQaHost : MonoBehaviour
             lights.GetMethod("AppendOverview").Invoke(null, new object[] { ++id, type, 0, Constants.STATUS_ACTIVE,
                 new Vector3(x*38,0,z*38), 4f, points, new List<int>(mesh.triangles), 0, panes });
             mesh.SetUVs(4, panes);
-            var pane = panes.Find(p => p.z > 0);
+            var pane = panes.Find(p => p.z > 0 && p.w < 0);
             Check(pane.z == id && pane.w == (x < 0 ? -1 : x <= 2 ? -2 : -3), "overview window slot and pattern");
             var record = Activator.CreateInstance(recordType);
             recordType.GetField("agent_id").SetValue(record, id);
@@ -683,7 +739,7 @@ public sealed class WeatherQaHost : MonoBehaviour
                     rates[0] = rate;
                     lights.GetMethod("Refresh").Invoke(null, new[] { record });
                     lights.GetMethod("Upload").Invoke(null, null);
-                    var map = (Texture2D)Shader.GetGlobalTexture("_BuildingWindowRates");
+                    var map = (Texture2D)Shader.GetGlobalTexture("_BuildingStates");
                     var pixel = map.GetPixel((int)pane.z, 0);
                     Check(Mathf.Abs(pixel.r - (powered ? rate : 0f)) < 0.005f && (pixel.g > 0) == powered, "window power and occupancy change in place");
                 }

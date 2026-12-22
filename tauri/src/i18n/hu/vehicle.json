@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Vezető",
+    "destination": "Úti cél",
+    "nextStop": "Következő megálló",
+    "stoppedAt": "Jelenleg itt",
+    "outsideCity": "A városon kívül",
+    "passengers": "Utasok",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Rakomány",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Felszállás",
+    "leave": "Leszállás",
+    "view": {
+      "driver": "Vezetőülés",
+      "left": "Bal ülés",
+      "right": "Jobb ülés",
+      "outside": "Kívülről"
+    },
+    "gone": "Ez a jármű már nincs itt.",
+    "bulkCarrier": "Ömlesztettáru-szállító"
+  }
+}

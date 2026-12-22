@@ -30,7 +30,7 @@ Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettin
 # The game's depth offsets: buildings use Custom/DepthOffsetLit (-1,-1); the same shader with (1,1) stands in for the terrain shader.
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl" "$qaRoot/Assets/Shaders" -Force
-Copy-Item "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/BuildingWear.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl" "$qaRoot/Assets/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Shaders/GroundGrass.shader*" "$qaRoot/Assets/Resources/Shaders" -Force

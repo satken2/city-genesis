@@ -1588,6 +1588,15 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
                 "aerial:cancel".to_string(),
                 json!({}),
             );
+        } else if wt == "vehicle_detail" {
+            // Closing the vehicle panel ends the ride and lets the clicked car return to normal traffic.
+            let _ = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "vehicle:close".to_string(),
+                json!({}),
+            );
         } else if wt == "mayor_office_letter" {
             // Exit Unity's interior mode and close companion dialogs even when hidden by Escape (no React unmount).
             // Scope the exit to mayor_office so closing after switching directly to a household visit never closes that visit.

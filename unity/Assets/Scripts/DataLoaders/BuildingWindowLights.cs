@@ -3,17 +3,22 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// 窓の位置は建物メッシュに、エポックで変わる入居率と通電状態は全棟共通のテクスチャに持つ。
+/// 窓と外壁の位置は建物メッシュに、形状の版を進めずに変わる棟ごとの値(入居率・通電・傷み・治安)は全棟共通のテクスチャに持つ。
 /// 結合済みの遠景と退避中のメッシュも同じ画素を参照するので、これらの変化だけで作り直さない。
+/// 値と UV4 の並びは Assets/Shaders/BuildingWear.hlsl の冒頭に定める。
 /// </summary>
 internal static class BuildingWindowLights
 {
     private const int Width = 1024;
-    private const int Stride = 2; // R は窓の点灯率、G は入居率に依存しない施設照明の通電状態。
+    private const int Stride = 4; // R 窓の点灯率、G 入居率に依存しない施設照明の通電状態、B 外壁の傷み、A 落書きの多さ。
     private const int RowBytes = Width * Stride;
     private const int SportsPark = 3008;
     private const float GroundLight = 0.25f;
-    private static readonly int RatesId = Shader.PropertyToID("_BuildingWindowRates");
+    private const float WallCode = 0f, RoofCode = 0.2f, GroundCode = 0.4f, ShutterCode = 6f; // UV4.w の用途の番号。
+    private const float RoofMinHeight = 2f;   // これより低い上向きの面は敷地の地面とみなし、傷みを描かない(m)。
+    private const float NewDurability = 0.8f, WornDurability = 0.3f; // 傷みが見え始める耐久度と、最も傷んで見える耐久度。
+    private static readonly int StatesId = Shader.PropertyToID("_BuildingStates");
+    private static readonly int GraffitiId = Shader.PropertyToID("_GraffitiAtlas");
     private static readonly Dictionary<int, int> slots = new();
     private static byte[] rates = new byte[RowBytes];
     private static Texture2D texture;
@@ -31,7 +36,7 @@ internal static class BuildingWindowLights
         dirty = false;
         if (texture != null) Object.Destroy(texture);
         texture = null;
-        Shader.SetGlobalTexture(RatesId, Texture2D.blackTexture);
+        Shader.SetGlobalTexture(StatesId, Texture2D.blackTexture);
     }
 
     internal static int FacilitySlot(BuildingSummary building) =>
@@ -58,10 +63,27 @@ internal static class BuildingWindowLights
         if (!slots.TryGetValue(building.agent_id, out int slot)) return;
         int index = slot * Stride;
         byte power = building.has_power ? byte.MaxValue : (byte)0;
-        byte rate = (byte)Mathf.RoundToInt(power * BuildingMotion.OperationRate(building));
-        if (rates[index] == rate && rates[index + 1] == power) return;
-        rates[index] = rate;
-        rates[index + 1] = power;
+        Set(index, (byte)Mathf.RoundToInt(power * BuildingMotion.OperationRate(building)));
+        Set(index + 1, power);
+        Set(index + 2, ToByte(Mathf.InverseLerp(NewDurability, WornDurability, building.durability ?? 1f)));
+        Set(index + 3, ToByte(CityDataCache.Instance != null ? CityDataCache.Instance.ParcelBlight(building.parcel_id) : 0f));
+    }
+
+    /// <summary>治安の値は建物の記録に含まれないので、取り直した後に全棟を更新する。</summary>
+    public static void RefreshAll()
+    {
+        var cache = CityDataCache.Instance;
+        if (cache == null) return;
+        foreach (int id in slots.Keys)
+            if (cache.TryGetBuilding(id, out var building)) Refresh(building);
+    }
+
+    private static byte ToByte(float value) => (byte)Mathf.RoundToInt(Mathf.Clamp01(value) * 255f);
+
+    private static void Set(int index, byte value)
+    {
+        if (rates[index] == value) return;
+        rates[index] = value;
         dirty = true;
     }
 
@@ -71,9 +93,10 @@ internal static class BuildingWindowLights
         if (texture == null || texture.height != rates.Length / RowBytes)
         {
             if (texture != null) Object.Destroy(texture);
-            texture = new Texture2D(Width, rates.Length / RowBytes, TextureFormat.RG16, false, true)
-                { name = "Window occupancy", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            Shader.SetGlobalTexture(RatesId, texture);
+            texture = new Texture2D(Width, rates.Length / RowBytes, TextureFormat.RGBA32, false, true)
+                { name = "Building states", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            Shader.SetGlobalTexture(StatesId, texture);
+            Shader.SetGlobalTexture(GraffitiId, Resources.Load<Texture2D>("Textures/graffiti-atlas"));
         }
         texture.SetPixelData(rates, 0);
         texture.Apply(false, false);
@@ -114,52 +137,79 @@ internal static class BuildingWindowLights
             result.Scatter ??= new();
             result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
         }
-        if (building.status != Constants.STATUS_ACTIVE) return null;
+        bool active = building.status == Constants.STATUS_ACTIVE, closed = ClosedBuildingLook.IsClosed(building);
+        if (!active && !closed && building.status != Constants.STATUS_SCHEDULED_DEMOLITION) return null;
         int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
             foreach (var material in result.Materials)
                 if (NightLights.IsWindow(material)) { glass = true; break; }
-        bool stadium = building.variant == Constants.VARIANT_STADIUM;
-        bool parkGround = far && building.variant == SportsPark;
+        bool stadium = active && building.variant == Constants.VARIANT_STADIUM;
+        bool parkGround = active && far && building.variant == SportsPark;
         // 棟が収まらない砂浜には、窓を省略した遠景の代わりになる壁もない。
-        bool hasWindows = glass || (far && pattern != 4 && building.variant != OpenSpaceLayout.BeachResort);
-        bool surfaceLights = hasWindows || stadium || parkGround;
+        bool hasWindows = active && (glass || (far && pattern != 4 && building.variant != OpenSpaceLayout.BeachResort));
         float? roofHeight = BeaconRoofHeight(building);
-        bool beacons = roofHeight >= CityInfoStore.ObstructionLightHeight;
-        if (!surfaceLights && !beacons) return null;
         mesh.GetVertices(vertices);
-        if (beacons) AddRooftopBeacons(result, building, roofHeight.Value);
-        if (!surfaceLights) return null;
+        if (roofHeight >= CityInfoStore.ObstructionLightHeight) AddRooftopBeacons(result, building, roofHeight.Value);
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
         int slot = Slot(building.agent_id, building);
         // カフェと屋上ラウンジの大窓は一室分。ホテルの遠景だけが複数の客室を一枚のガラスで表す。
         bool splitStrips = pattern != Resort || (far && building.variant == OpenSpaceLayout.ResortHotel);
+        // 閉めた店や工場は1階のガラスにシャッターを下ろす。住宅は窓のまま残す。
+        float shutterTop = closed && glass && pattern != 1 ? floorHeight : 0f;
+        // 地形に沿う敷地では、高い所の地面を屋根と見分けられない。
+        bool roofs = MasterDataStore.Instance == null
+            || !MasterDataStore.Instance.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) || master.keep_terrain != true;
         var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
+        for (int pass = 0; pass < 2; pass++)
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
             var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
             // 空港の室内照明はカーテンウォールに限る。屋根の飾りガラスや作業車の窓には室内がない。
-            if (building.variant == OpenSpaceLayout.AirportTerminal && material?.name != "MAT_GLASS_CURTAIN")
+            bool airport = building.variant == OpenSpaceLayout.AirportTerminal && material?.name != "MAT_GLASS_CURTAIN";
+            bool window = hasWindows && !airport && (!glass || NightLights.IsWindow(material));
+            if (pass == 0)
             {
-                if (material?.name == "BD_LABEL_ATLAS") LightSurface(mesh, sub, slot, 1.15f);
-                continue;
-            }
-            if (!hasWindows || (glass && !NightLights.IsWindow(material)))
-            {
+                if (airport && active && material?.name == "BD_LABEL_ATLAS") LightSurface(mesh, sub, slot, 1.15f);
                 if (stadium) LightStadium(result, sub, material?.name, slot);
                 if (parkGround && material?.name == "BD_GRASS") LightSurface(mesh, sub, slot, GroundLight);
+                if (!window) continue;
+                mesh.GetTriangles(indices, sub);
+                for (int i = 0; i < indices.Count; i += 3)
+                    SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips, fire: fire);
                 continue;
             }
+            // 窓と照明の値を持つ頂点を残し、残りの面に傷みと落書きの位置を書く。
+            bool pane = NightLights.IsWindow(material);
+            if (pane && shutterTop <= 0f) continue;
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
-                SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips, fire: fire);
+                SetSurface(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, roofs, pane ? shutterTop : 0f, pane);
         }
         mesh.SetUVs(4, windows);
         return fire?.Build();
+    }
+
+    /// <summary>
+    /// 壁・屋根・地面のどれかを頂点に書く。すでに値を持つ頂点は変えない。glass はガラスの面で、shutterTop より下の縦の面だけをシャッターにする。
+    /// </summary>
+    private static void SetSurface(List<Vector3> points, List<Vector4> data, int a, int b, int c, int slot, bool roofs,
+        float shutterTop = 0f, bool glass = false, Vector3 origin = default)
+    {
+        Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
+        Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
+        bool wall = Mathf.Abs(normal.y) <= 0.3f;
+        if (glass && (!wall || Mathf.Max(p.y, Mathf.Max(q.y, r.y)) > shutterTop + 0.3f)) return;
+        Vector3 along = new Vector3(normal.z, 0f, -normal.x);
+        float code = glass ? ShutterCode : wall || normal.y < 0f ? WallCode
+            : roofs && Mathf.Max(p.y, Mathf.Max(q.y, r.y)) >= RoofMinHeight ? RoofCode : GroundCode;
+        Vector4 Surface(Vector3 at) => wall ? new Vector4(Vector3.Dot(along, at), at.y, slot, code) : new Vector4(at.x, code == WallCode ? at.y : at.z, slot, code);
+        if (data[a].z == 0f) data[a] = Surface(p);
+        if (data[b].z == 0f) data[b] = Surface(q);
+        if (data[c].z == 0f) data[c] = Surface(r);
     }
 
     /// <summary>
@@ -297,17 +347,20 @@ internal static class BuildingWindowLights
         }
     }
 
-    // 超遠景はセル内の建物を初めから一枚にまとめる。屋根・底面には窓を付けない。
+    // 超遠景はセル内の建物を初めから一枚にまとめる。
     public static void AppendOverview(int id, int? type, int variant, int status, Vector3 center, float floorHeight,
         List<Vector3> points, List<int> triangles, int firstTriangle, List<Vector4> data)
     {
         while (data.Count < points.Count) data.Add(default);
-        if (status != Constants.STATUS_ACTIVE) return;
+        if (status is not (Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED or Constants.STATUS_SCHEDULED_DEMOLITION)) return;
         int pattern = Pattern(type, variant);
-        if (pattern == 4) return;
         int slot = Slot(id);
         for (int i = firstTriangle; i < triangles.Count; i += 3)
-            SetFace(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, pattern, floorHeight, true, true, center);
+        {
+            if (pattern != 4 && status == Constants.STATUS_ACTIVE)
+                SetFace(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, pattern, floorHeight, true, true, center);
+            SetSurface(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, true, origin: center);
+        }
     }
 
     private static void SetFace(List<Vector3> points, List<Vector4> data, int a, int b, int c,

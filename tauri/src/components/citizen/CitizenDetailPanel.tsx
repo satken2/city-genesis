@@ -5,8 +5,8 @@ import { describeError } from "../../utils/errors";
  *
  * Dedicated panel for the window_type="citizen_detail" popup.
  * Opens when clicking a household member (CitizenLink) in the household details (HouseholdInfoPanel in
- * AgentDetailPanel), clicking a car or pedestrian in the paused 3D view (Unity selects a citizen and opens via
- * world:select_object), opening from the tracking list, or clicking a citizen voice card.
+ * AgentDetailPanel) or the driver in the vehicle panel, clicking a pedestrian in the 3D view (Unity selects a citizen and
+ * opens via world:select_object), opening from the tracking list, or clicking a citizen voice card.
  *
  * The heading shows age, marital status, and gender above the name. Below it, a full-width speech bubble pointing at
  * the portrait holds the citizen's voice (`citizenVoiceRemark.ts`). Opened from a voice card, the bubble repeats that

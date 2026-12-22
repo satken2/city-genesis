@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Bestuurder",
+    "destination": "Bestemming",
+    "nextStop": "Volgende halte",
+    "stoppedAt": "Nu bij",
+    "outsideCity": "Buiten de stad",
+    "passengers": "Passagiers",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Lading",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Instappen",
+    "leave": "Uitstappen",
+    "view": {
+      "driver": "Bestuurder",
+      "left": "Links",
+      "right": "Rechts",
+      "outside": "Buiten"
+    },
+    "gone": "Dit voertuig is er niet meer.",
+    "bulkCarrier": "Bulkcarrier"
+  }
+}

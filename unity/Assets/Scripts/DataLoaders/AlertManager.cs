@@ -41,8 +41,8 @@ using UnityEngine.UI;
 /// Bits represented without icons
 /// --------------------------
 /// Fire (ALERT_AGENT_ON_FIRE) has no icon; FireEffectManager draws flames and smoke. Traffic accidents get an icon
-/// plus a wrecked car from TrafficAccidentEffectManager. Both receive the same response but are 3D scenery, so they
-/// ignore this manager's visibility toggle and filter.
+/// plus a wrecked car from TrafficAccidentEffectManager. IncidentSceneManager gathers emergency vehicles at fires and crimes.
+/// All receive the same response but are 3D scenery, so they ignore this manager's visibility toggle and filter.
 ///
 /// Display filter
 /// ------------
@@ -286,7 +286,7 @@ public class AlertManager : MonoBehaviour
     }
 
     /// <summary>
-    /// すべてのアラート表現（アイコン・火災・事故車）を消去する。
+    /// すべてのアラート表現（アイコン・火災・事故車・緊急車両）を消去する。
     /// Called by ForceReloadAllData and session resets; also discard in-flight responses and pending requests.
     /// </summary>
     public void ClearAll()
@@ -303,6 +303,7 @@ public class AlertManager : MonoBehaviour
             FireEffectManager.Instance.ClearAll();
         }
         TrafficAccidentEffectManager.Instance?.ClearAll();
+        IncidentSceneManager.Instance?.ClearAll();
     }
 
     /// <summary>Clear icons only. FireEffectManager retains fire effects separately.</summary>
@@ -379,6 +380,7 @@ public class AlertManager : MonoBehaviour
         // synchronize them first regardless of whether the icon prerequisites are ready.
         FireEffectManager.Instance?.ApplyAlerts(response.agents);
         TrafficAccidentEffectManager.Instance?.ApplyAlerts(response.paths, response.epoch);
+        IncidentSceneManager.Instance?.ApplyAlerts(response.agents);
 
         EnsureUICanvas();
         if (_uiCanvasRect == null) return;

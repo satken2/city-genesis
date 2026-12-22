@@ -3,7 +3,7 @@
     "startButton": "Začít",
     "controls": {
       "title": "Základní ovládání",
-      "description": "Seznámíte se s cíli starosty i se způsobem hraní, kdy nejprve plánujete a teprve pak posouváte čas. Po vyzkoušení ovládání kamery prodloužíte silnici, založíte novou obytnou čtvrť, zajistíte bydlení, elektřinu a vodu a připojíte příměstskou obytnou oblast.",
+      "description": "Zjistěte, o co na radnici usilovat a jak nejdřív plánovat a pak pouštět čas. Projděte si město a podívejte se, jak fungují budovy, ikony, železnice, přístavy a letiště. Potom připojte silnici k předměstí, zajistěte domácnosti elektřinu a vodu a rozjeďte metro.",
       "step1": {
         "title": "Začněte budovat město jako starosta",
         "role": "V City Genesis vedete město jako jeho starosta. Plánujete stavbu silnic a zařízení, rozhodujete o využití pozemků, o daních a o rozpočtu na veřejné služby. Vaším úkolem je vytvářet podmínky, ve kterých se obyvatelům i firmám dobře žije a daří. Ve čtení pokračujte tlačítkem „Další“.",
@@ -20,62 +20,87 @@
         "description": "„Režim letu“ zapnete klávesami Shift+F. Klávesami W/A/S/D se pohybujete ve směru pohledu, myší se rozhlížíte a R/F stoupáte a klesáte. Klávesou Esc režim ukončíte. „Filmový režim“ spustíte tlačítkem v levém horním rohu obrazovky. Kamera krouží kolem města a myší se můžete rozhlížet. Shift přepíná mezi kroužením a pohybem, mezerník pozastaví a Backspace přehrává pozpátku. V obou režimech jsou panely na obrazovce skryté. Až si ovládání vyzkoušíte, vraťte se klávesou Esc do běžného zobrazení a stiskněte „$t(tutorial.nextButton)“."
       },
       "step4": {
-        "title": "Prohlédněte si hranici města",
-        "description": "Kamera je na východním okraji města. Stavět můžete v obdélníku s podrobně vykresleným terénem. Ani kamera se za jeho hranice nedostane. Stiskněte „$t(tutorial.nextButton)“ a pusťte se do stavby obytné čtvrti."
+        "title": "Prohlédněte si město",
+        "hall": "Než začnete stavět silnice, projděme si město zleva doprava. První je radnice: tady jako starosta pracujete a právě radnicí začíná každé město.",
+        "homes": "Malý dům vlevo je rodinný dům, velká budova vpravo je bytový dům. Kde jsou parcely, tam si obyvatelé a firmy sami stavějí domy, obchody i kanceláře."
       },
       "step5": {
-        "title": "Nechte město růst samo",
-        "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
-        "proposal": "Když docházejí volné parcely, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
-        "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici sami. Stiskněte „Další“."
+        "title": "Budovy ve špatném stavu",
+        "aged": "Je to stejný bytový dům jako ten předchozí, ale má špinavé stěny. Špinavé stěny znamenají, že budova stárne a chátrá.",
+        "closed": "Budova se staženými roletami a pozemkem zarostlým plevelem ukončila provoz.",
+        "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona a zůstane na místě, dokud ji starosta neodklidí."
       },
       "step6": {
-        "title": "Prodlužte silnici",
-        "description": "Jako starosta samozřejmě můžete stavět silnice i ručně. Zkuste prodloužit hlavní ulici, která vede městem z východu na západ, dál na západ, aby vznikla cesta do obytné oblasti. Stiskněte na panelu ikon „Silnice, železnice a infrastruktura“ a otevřete stavební panel.",
-        "confirm": "Pozemky podél silnice se po jejím dokončení rozdělí na parcely. Velikost parcel můžete ve stavebním panelu v části „Parcely podél silnice vytvořené po dokončení“ zvolit zvlášť pro levou a pravou stranu silnice. Rozhodněte se podle toho, jaké budovy chcete přilákat: pro bydlení se hodí menší parcely, pro továrny a farmy větší. Tato silnice povede do obytné oblasti, takže nastavení ponechte. Silnici uložte tlačítkem „Potvrdit“ ve stavebním panelu a pak stiskněte „Další“."
+        "title": "Incidenty a nehody",
+        "fire": "Plameny a kouř znamenají, že v budově hoří. Hasičská stanice poblíž pomáhá omezit škody.",
+        "crime": "V budově s touto ikonou došlo k trestnému činu. Graffiti na stěnách a rozházené odpadky jsou známkou nebezpečného místa. Bezpečnost udržíte stavbou policejních stanic.",
+        "sanitation": "Kde se u silnice hromadí pytle s odpadky a objeví se tato ikona, jsou špatné hygienické podmínky, které škodí zdraví obyvatel. Postavte další spalovny odpadu a čistírny odpadních vod.",
+        "accident": "Rozbité auto na silnici znamená, že došlo k dopravní nehodě. Nehody jsou častější na přetížených silnicích a tam, kde je povolená rychlost příliš vysoká."
       },
       "step7": {
+        "title": "Rozestavěné budovy a silnice",
+        "planned": "Poloprůhledná budova je plán, který se teprve bude stavět. Plán s ikonou, jako ten vpravo, je odložený: stavba nezačne, dokud neurčíte datum zahájení.",
+        "constructing": "Po zahájení stavby se za ohrazením nejprve srovná terén, jako vlevo, a potom v lešení roste budova, jako vpravo. Ikona vpravo znamená, že se stavba zpožďuje kvůli nedostatku peněz.",
+        "demolishing": "Budova, která se patro po patře snižuje, se právě bourá.",
+        "road": "I silnice vypadají až do dokončení jako staveniště. Tato ikona znamená, že se stavba silnice zpožďuje kvůli nedostatku peněz."
+      },
+      "step8": {
+        "title": "Problémy s umístěním",
+        "nonconforming": "Tato ikona označuje budovu, která nesplňuje stavební regulace své parcely. Neopravuje se, takže až zchátrá, bude zbourána.",
+        "far": "Tato ikona označuje budovu, která stojí daleko od silnice. Lidé a zboží se k ní těžko dostávají, proto přiveďte silnici blíž.",
+        "resource": "Tato ikona označuje přírodní zdroj, který se brzy vyčerpá. Až dojde, zařízení, která tam těží nebo odebírají vodu, už nebudou moci fungovat."
+      },
+      "step9": {
+        "title": "Varování ze zařízení",
+        "capacity": "Tato ikona označuje zařízení, které pracuje téměř na hranici své kapacity. Další poptávku už téměř nepokryje, proto zvažte stavbu dalšího.",
+        "disconnected": "Tato ikona označuje zařízení, ke kterému není připojeno elektrické vedení nebo vodovodní přivaděč. Ani tato rozvodna nemůže rozvádět elektřinu, dokud k ní nepřipojíte elektrické vedení.",
+        "stopped": "Tato ikona znamená, že se zařízení dodávající elektřinu, vodu apod. zastavilo nebo zřítilo. Dokud tato vodárenská čerpací stanice nefunguje, voda se do okolních budov nedostane.",
+        "understaffed": "Tato ikona označuje veřejné zařízení, které neplní svůj úkol. Této nemocnici chybějí pracovníci. Kliknutím na zařízení zjistíte, co mu chybí."
+      },
+      "step10": {
+        "title": "Východní strana",
+        "signs": "Modré a zelené cedule u hlavní ulice jsou dopravní značky, které můžete postavit kdekoli. Samy ukazují nejbližší křižovatku a názvy čtvrtí za ní.",
+        "slum": "Shluk malých chatrčí je slum. Rozrůstá se, když čím dál víc lidí nemůže najít bydlení, a zmenšuje se, jakmile je bydlení dost.",
+        "monorail": "Nad silnicí jezdí monorail. Jeho trať lze postavit přímo nad silnicí, takže překoná hlavní ulici i nákladní trať až k letišti.",
+        "ropeway": "Na horu vede lanovka. Postavte dvě stanice a spojte je – přepraví lidi i do prudkého svahu.",
+        "stations": "Na této trati jsou dvě stanice. Jako stanice může sloužit i samotné nástupiště, jako vlevo, ale nádražní budova, jako vpravo, umožní spojit více nástupišť do jedné stanice.",
+        "power": "Elektrické vedení z mořské větrné farmy je napojené na koleje. Koleje vedou i elektřinu, takže jediné napojení stačí pro celou trať i depo.",
+        "border": "Obdélník s podrobně vykresleným terénem je území, kde můžete stavět město. Silnice a kolej pokračují za jeho hranici a v dálce je vidět hraniční přechod a další stanice."
+      },
+      "step11": {
+        "title": "Nákladní vlaky a letiště",
+        "freight": "Nákladní vlaky spojují mezinárodní nákladní nádraží s nádražím za městem a vozí zboží do zahraničí a zpět. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
+        "overpass": "Přejezd vlevo kříží koleje ve stejné výšce, nadzemní silnice vpravo je překonává shora.",
+        "airport": "Letiště funguje, když postavíte terminál na parcele, která se dotýká dráhy. Zdejší dráha je krátká; běžně je potřeba mnohem delší.",
+        "lrt": "Středem silnice jezdí LRT. Na silnici s kolejemi sdílí vozovku s auty."
+      },
+      "step12": {
+        "title": "Pobřeží a turistická památka",
+        "port": "Některé budovy lze stavět jen u vody. Patří k nim i tento kontejnerový terminál: stojí na parcele u moře a loděmi si vyměňuje zboží s okolním světem.",
+        "island": "Zasypáním moře můžete vytvořit i umělý ostrov, jako je tento. Jakmile k němu vede most, dá se na něm stavět stejně jako na pevnině.",
+        "landfill": "Skládka odpadu je místo, kde se hromadí odpadky. Její stavba je levná, zabere však hodně půdy a znečišťuje okolní ovzduší, takže patří spíš dál od obydlí.",
+        "offshore": "Některá zařízení se stavějí na moři. Tato větrná farma vyrábí elektřinu, aniž by zabírala půdu na pevnině, a na břeh ji posílá elektrickým vedením.",
+        "landmark": "Turistické památky lákají návštěvníky z okolí města. Sami je postavit nemůžete, a tak u každé, kterou najdete, zajistěte hotely a dopravu, ať město ožije."
+      },
+      "step13": {
+        "title": "Zařízení u moře a v horách",
+        "oil": "Ropná plošina čerpá ropu z mořského dna. Podmořský ropovod ji dopraví do terminálu na pobřeží.",
+        "ferry": "Trajekt jezdí po plavební dráze mezi dvěma moly a vozí lidi i auta. Servisní dok vedle něj zajišťuje lodě.",
+        "ore": "Ruda z rudného dolu se ve vedlejší nakládací stanici nakládá na vlaky a odváží do vykládací stanice u přístavu.",
+        "farewell": "Tím prohlídka města končí. Zařízení, která jste viděli, tu zůstanou – vraťte se, kdykoli budete chtít vidět, jak se něco staví. Význam ikon si můžete kdykoli ověřit na kartě „Upozornění“ v panelu zobrazení."
+      },
+      "step14": {
+        "title": "Připojte silnici k předměstí",
+        "description": "„Předměstská obytná čtvrť“ za městem se dá připojit, jakmile k jejímu vjezdu vede silnice. Protáhněte silnici od hlavní ulice k předměstí vzadu. Stiskněte na panelu ikon „Silnice, železnice a infrastruktura“ a otevřete stavební panel."
+      },
+      "step15": {
         "title": "Dokončete silnici",
         "description": "Silnice je zatím ve stavu „Plánovaná výstavba“. Pouze naplánovanou silnici nelze používat – lidé a auta po ní mohou jezdit až po dokončení prací. Stiskněte v kokpitu 2–3krát „Spustit“, posuňte tak čas a počkejte na dokončení. Během stavby se každý měsíc platí stavební náklady.",
         "description_week": "Silnice je zatím ve stavu „Plánovaná výstavba“. Pouze naplánovanou silnici nelze používat – lidé a auta po ní mohou jezdit až po dokončení prací. Stiskněte v kokpitu 2–3krát „Spustit“, posuňte tak čas a počkejte na dokončení. Během stavby se každý týden platí stavební náklady."
       },
-      "step8": {
-        "title": "Parcely jsou vytvořeny",
-        "description": "Silnice je hotová a podél ní vznikly parcely. Budovy mohou stát jen na parcelách, a protože parcela sousedí se silnicí, mohou se k ní dostat lidé i zboží. Chcete-li přidat parcely podél existující silnice, použijte na panelu ikon „Parcely“."
-      },
-      "step9": {
-        "title": "Vytvořte čtvrť",
-        "description": "Než začnete stavět, rozhodněte, čím se má tato ulice stát. Bez jasného zaměření by mohla hned vedle domů vyrůst továrna. Zaměření jednotlivých míst se určuje po „čtvrtích“. Čtvrti se přiřazují po silnicích a parcela patří do čtvrti silnice, ke které přiléhá. Stiskněte na panelu ikon „Čtvrti“ a otevřete okno Úprava čtvrtí: uvidíte, že celé město teď tvoří jedinou čtvrť.",
-        "create": "Jako způsob výběru zvolte „Strana ulice“. Přepněte nástroj na „Vytvořit novou čtvrť“, podržte klávesu Ctrl a táhněte po prodloužené silnici. Obě strany silnice, po které táhnete, se i s přiléhajícími parcelami stanou novou čtvrtí."
-      },
-      "step10": {
-        "title": "Čtvrť je vytvořena",
-        "description": "Novou ulici se podařilo oddělit od centra města jako samostatnou čtvrť. V každé čtvrti můžete souhrnně sledovat počet obyvatel a ceny a určovat, jaké budovy se v ní smějí stavět, takže můžete každé místo rozvíjet podle toho, k čemu se hodí. Až si to prohlédnete, zavřete okno Úprava čtvrtí."
-      },
-      "step11": {
-        "title": "Otevřete detail čtvrti",
-        "description": "Nastavte novou čtvrť jako obytnou. Ikonou vlevo dole na obrazovce zobrazte čtvrti, klikněte na popisek nově vytvořené čtvrti a otevřete její detail."
-      },
-      "step12": {
-        "title": "Určete ji jako obytnou",
-        "description": "Ve stavebních regulacích v dolní části panelu vyberete, jaké budovy se mohou na parcelách této čtvrti stavět. Tady chceme klidné místo k bydlení, proto kliknutím zakažte všechny budovy kromě „Bytový dům“ a „Rodinný dům“."
-      },
-      "step13": {
-        "title": "Prohlédněte si parcelu",
-        "description": "Regulace určené ve čtvrti platí pro všechny její parcely. Ikonou vlevo dole na obrazovce zobrazte parcely, klikněte na parcelu s červenou značkou a otevřete její detail."
-      },
-      "step14": {
-        "title": "Regulace se uplatnila",
-        "description": "V dolní části panelu parcely vidíte, že se uplatnila regulace čtvrti povolující jen „Bytový dům“ a „Rodinný dům“. Na této ulici se teď mohou stavět jen obytné domy. Parcely nemusíte nastavovat jednu po druhé – stačí určit zaměření čtvrti a celá ulice se jím bude řídit."
-      },
-      "step15": {
-        "title": "Postavte bydlení",
-        "description": "Postavme obecní bydlení. Obytné domy obvykle staví soukromý sektor automaticky, pokud tu chtějí lidé bydlet, ale obecní byty postavené městem nedostatek bydlení rychle vyřeší. Stiskněte na panelu ikon „Stavba“.",
-        "select": "V kategorii „Bydlení“ vyberte „Bytový dům“, klikněte na libovolnou parcelu v nové čtvrti jako místo stavby a stiskněte „Potvrdit“."
-      },
       "step16": {
-        "title": "Dokončete bydlení",
-        "description": "Stejně jako u silnic se v budově nedá bydlet jen proto, že je naplánovaná. Bytový dům se staví déle než půl roku. Posuňte čas tlačítkem „Spustit“ a počkejte na dokončení."
+        "title": "Parcely jsou vytvořeny",
+        "description": "Silnice je hotová a podél ní vznikly parcely. Obyvatelé a firmy staví na parcelách sami. Když stavíte vy, je to jako se silnicí: vyberte typ ve stavebním panelu, klikněte na místo a potvrďte."
       },
       "step17": {
         "title": "Ověřte, zda dorazila elektřina",
@@ -84,58 +109,59 @@
         "night": "V noci je nedostatek elektřiny dobře vidět. V budovách bez obyvatel nebo bez elektřiny se nesvítí."
       },
       "step18": {
-        "title": "Postavte solární elektrárnu",
-        "description": "Aby mohla elektřina dorazit, potřebujete nejprve elektrárnu, která ji vyrobí. Postavte na parcele s červenou značkou budovu „Solární elektrárna“. Normálně by stavba nějakou dobu trvala, ale protože jde o tutoriál, doba výstavby se přeskočí."
-      },
-      "step19": {
         "title": "Postavte rozvodnu",
         "description": "Vysokonapěťovou elektřinu z elektrárny nemohou domácnosti použít přímo. Rozvodna ji převádí na elektřinu pro domácnosti a rozvádí ji do okolních budov napojených silnicí. Postavte budovu „Rozvodna“ na parcele s červenou značkou poblíž bytového domu."
       },
-      "step20": {
+      "step19": {
         "title": "Propojte je elektrickým vedením",
-        "description": "I když jsou elektrárna a rozvodna od sebe daleko, propojí je cesta, po které elektřina poteče. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Elektřina“ zvolte „Elektrické vedení“ a veďte ho od přípojného bodu solární elektrárny k přípojnému bodu rozvodny. Pokud body spojíte rovnou čarou, stačí jedno vedení."
+        "description": "Vedení z mořské větrné farmy už do města sahá. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Elektřina“ zvolte „Elektrické vedení“ a veďte ho od přípojného bodu rozvodny ke stožáru s červenou značkou."
+      },
+      "step20": {
+        "title": "Ověřte dodávku elektřiny",
+        "description": "Stisknutím „Spustit“ posuňte čas a počkejte, až elektřina z mořské větrné farmy dorazí do rozvodny."
       },
       "step21": {
-        "title": "Ověřte dodávku elektřiny",
-        "description": "Nechte běžet čas. Než elektřina ze solární elektrárny dorazí po vedení do rozvodny, může uplynout několik měsíců."
-      },
-      "step22": {
         "title": "Znovu zkontrolujte světla",
         "description": "Navštivte stejnou domácnost u červené značky. Pokud je stále tma, odejděte klávesou Esc, posuňte čas a vraťte se."
       },
-      "step23": {
+      "step22": {
         "title": "Najděte vodní zdroj",
-        "description": "Teď přijde na řadu voda. Voda z vodovodu se čerpá z podzemí a posílá do města. Nejprve zjistěte, kde se dá voda čerpat. Stiskněte v kokpitu „Zobrazení“ a otevřete panel zobrazení.",
+        "description": "Teď přijde na řadu voda. Voda z vodovodu se odebírá z vodního zdroje u břehu a posílá do města. Nejprve zjistěte, kde se dá voda odebírat. Stiskněte v kokpitu „Zobrazení“ a otevřete panel zobrazení.",
         "show": "Na svislých kartách vyberte „Přírodní zdroje“ a přepněte na „Zobrazit“. Vodní zdroje jsou na mapě vyznačeny světle modře. Klikněte na vodní zdroj s červenou značkou a otevřete jeho detail."
       },
+      "step23": {
+        "title": "Postavte vodní jímací objekt",
+        "description": "Vodní jímací objekt odebírá vodu z vodního zdroje, a proto musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí."
+      },
       "step24": {
-        "title": "Postavte čerpadlo podzemní vody",
-        "description": "Čerpadlo podzemní vody čerpá vodu z podzemí, a proto musí stát tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Čerpadlo podzemní vody“ na parcele s červenou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí."
+        "title": "Postavte vodárenskou čerpací stanici",
+        "description": "Odebranou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, vodárenská čerpací stanice rozvádí vodu do okolních budov napojených silnicí. Postavte budovu „Vodárenská čerpací stanice“ na parcele s červenou značkou."
       },
       "step25": {
-        "title": "Postavte vodárenskou čerpací stanici",
-        "description": "Načerpanou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, vodárenská čerpací stanice rozvádí vodu do okolních budov napojených silnicí. Postavte budovu „Vodárenská čerpací stanice“ na parcele s červenou značkou poblíž bytového domu."
+        "title": "Propojte je přivaděčem",
+        "description": "K dopravě vody z vodního jímacího objektu do čerpací stanice potřebujete potrubí. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte „Vodovodní přivaděč“ a veďte ho od přípojného bodu vodního jímacího objektu k přípojnému bodu čerpací stanice. Spojte oba body rovnou čarou, aby přivaděč nekřížil hlavní ulici."
       },
       "step26": {
-        "title": "Propojte je přivaděčem",
-        "description": "K dopravě vody z čerpadla podzemní vody do čerpací stanice potřebujete potrubí. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte „Vodovodní přivaděč“ a veďte ho od přípojného bodu čerpadla podzemní vody k přípojnému bodu čerpací stanice. Aby nekolidoval se silnicemi a elektrickým vedením, veďte ho velkým obloukem po východní straně."
+        "title": "Ověřte dodávku vody",
+        "description": "Posuňte čas tlačítkem „Spustit“, klikněte na vodárenskou čerpací stanici, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u vodního jímacího objektu sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
       "step27": {
-        "title": "Ověřte dodávku vody",
-        "description": "Posuňte čas tlačítkem „Spustit“, klikněte na vodárenskou čerpací stanici, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u čerpadla podzemní vody sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
+        "title": "Připojte příměstskou obytnou oblast",
+        "description": "Silnice je zprovozněná a předměstí na konci ulice už lze připojit. Příměstské obytné oblasti se po napojení na silnici začleňují do města pomocí bodů připojení. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
+        "annex": "V panelu podrobností si můžete prohlédnout zaměření dovedností obyvatel, očekávaný počet obyvatel, odhadovanou spotřebu elektřiny a vody i potřebné body. Všechny podmínky jsou splněny, proto stiskněte „Annex Suburb“ a po dokončení připojení stiskněte „Další“."
       },
       "step28": {
-        "title": "Připojte silnici k předměstí",
-        "description": "Voda dorazila do vodárny a základní inženýrské sítě jsou připravené. Nakonec zkusme k městu připojit blízkou „Suburban Residential Area“. Než lze nepřipojené předměstí začlenit, musíte přivést silnici ke vstupu na jeho okraji. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“ a protáhněte silnici ze západního konce dříve prodloužené ulice ke vstupu západního předměstí. Protože jde o výuku, potvrzení a stisknutí „Další“ přeskočí dobu výstavby."
+        "title": "Otevřete linku metra",
+        "description": "Nakonec otevřeme linku veřejné dopravy. Na panelu ikon v části „Veřejná doprava“ stiskněte „+ Nová linka“ a vyberte „Linka metra“. Postupně klikněte na nástupiště obou stanic s červenou značkou, dalším kliknutím na první zastávku uzavřete okruh a stiskněte „Potvrdit“."
       },
       "step29": {
-        "title": "Připojte příměstskou obytnou oblast",
-        "description": "Silnice je zprovozněná a západní předměstí už lze připojit. Příměstské obytné oblasti se po napojení na silnici začleňují do města pomocí bodů připojení. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
-        "annex": "V panelu podrobností si můžete prohlédnout zaměření dovedností obyvatel, očekávaný počet obyvatel, odhadovanou spotřebu elektřiny a vody i potřebné body. Všechny podmínky jsou splněny, proto stiskněte „Annex Suburb“ a po dokončení připojení stiskněte „Další“."
+        "title": "Rozjeďte metro",
+        "run": "Stisknutím „Spustit“ posuňte čas. Vozidla dorazí a linka se rozjede.",
+        "watch": "Metro jezdí. Monorail, LRT, autobusy, trajekty i nákladní vlaky se rozjedou stejně, jakmile otevřete linku."
       },
       "step30": {
         "title": "Základy budování města jsou hotové",
-        "description": "Příměstská obytná oblast byla připojena k městu. Na severu mapy leží ještě jedno předměstí s jiným profilem obyvatel, takže ho můžete při dalším rozvoji také napojit silnicí a připojit. Vést silnice, připravit parcely, určit zaměření čtvrti, postavit domy, zajistit elektřinu s vodou a připojovat předměstí – to je základní postup budování města. Stiskněte „Další“ a dokončete výuku základního ovládání."
+        "description": "Propojit silnice, zajistit elektřinu s vodou, připojovat předměstí a rozjet veřejnou dopravu – to je základní postup budování města. V tomto městě můžete hrát dál. Stiskněte „Další“ a dokončete výuku základního ovládání."
       }
     },
     "hudGuideSkip": "Přeskočit tutoriál",
@@ -177,154 +203,6 @@
       "stat": "Tady najdete podrobné grafy vývoje obyvatelstva, příjmů, dojíždění, spokojenosti, velikosti ekonomiky i cen.",
       "displayTray": "Vlevo dole jsou tlačítka přepínání zobrazení. Jedním kliknutím zapnete či vypnete budovy, silnice, dekorativní objekty jako stromy, parcely, vrstevnice, čtvrti, upozornění a plánované stavby. Hodí se, když budovy zakrývají silnice."
     },
-    "scenario4": {
-      "title": "Postavte železnici",
-      "description": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
-      "step1": {
-        "title": "Postavte nástupiště na estakádě",
-        "description": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "open": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "variant": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "start": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "end": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "confirm": "V nabídce „Silnice, železnice a infrastruktura“ → „Železnice“ postavte na západní straně města „Vnější nástupiště na estakádě“ a na východní straně „Dvoukolejné nástupiště (vnější)“. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Obě nástupiště jsou ve výšce 6 m.",
-        "town": "Postavte západní „Vnější nástupiště na estakádě“. Ve výšce 6 m klikněte levým tlačítkem na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "new": "Teď postavte východní nástupiště. Tlačítkem „Zpět“ v panelu se vraťte na seznam typů a v části „Železnice“ vyberte „Dvoukolejné nástupiště (vnější)“. Ve výšce 6 m klikněte levým tlačítkem na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Pokud panel zavřete, otevřete ho znovu přes „Silnice, železnice a infrastruktura“.",
-        "east": "Teď postavte východní nástupiště. Tlačítkem „Zpět“ v panelu se vraťte na seznam typů a v části „Železnice“ vyberte „Dvoukolejné nástupiště (vnější)“. Ve výšce 6 m klikněte levým tlačítkem na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte. Pokud panel zavřete, otevřete ho znovu přes „Silnice, železnice a infrastruktura“."
-      },
-      "step2": {
-        "title": "Postavte nádražní budovy a vstupy",
-        "description": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "open": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "variant": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "start": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "end": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "confirm": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "town": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "new": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte.",
-        "east": "Vyberte „Jednoduchá nádražní budova“ a na západě i na východě propojte vždy dvě značky krátkou chodbou napříč nástupištěm. Vstupy umístěte těsně po obou stranách nástupiště. Levým tlačítkem klikněte na počáteční a koncový bod v kruzích, pravým tlačítkem dokončete tvar a potvrďte."
-      },
-      "step3": {
-        "title": "Naplánujte úsek s výkupem pozemků",
-        "description": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "open": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "variant": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "start": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "end": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "confirm": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "town": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "new": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí.",
-        "east": "Vyberte „Dvoukolejná trať“ a veďte přímou kolej ve výšce 6 m od východního konce západního nástupiště k západnímu konci hlavní silnice. Úsek zasahuje do budov, proto je nutný výkup pozemků. Potvrďte plán a stiskněte „Další“. V tomto úseku se doba výstavby nepřeskočí."
-      },
-      "step4": {
-        "title": "Nařiďte zbourání nemocnice",
-        "description": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "open": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "variant": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "start": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "end": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "confirm": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "town": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "new": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“.",
-        "east": "Na pozemcích soukromých budov začne vyjednávání o výkupu automaticky, ale nemocnice jako veřejné zařízení města se sama neodstraní a brání zahájení stavby koleje. Klikněte na nemocnici a v tlačítkách nahoře stiskněte „Zbourat“. Jakmile se zobrazí stav „Plánovaná demolice“, stiskněte „Další“."
-      },
-      "step5": {
-        "title": "Počkejte na dokončení úseku s výkupem",
-        "description": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "open": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "variant": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "start": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "end": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "confirm": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "town": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "new": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou.",
-        "east": "Nechte běžet čas a počkejte na výkup soukromých pozemků, zbourání nemocnice a dokončení stavby koleje. Potrvá to několik měsíců. Doba výstavby se v tomto úseku nepřeskakuje, takže uvidíte, jak kolej vznikne běžnou stavbou."
-      },
-      "step6": {
-        "title": "Položte kolej přímo nad hlavní silnici",
-        "description": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "open": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "variant": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "start": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "end": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "confirm": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "town": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "new": "Typem „Dvoukolejná trať“ veďte kolej ve výšce 6 m od západního ke východnímu konci hlavní silnice. Povede-li přímo nad osou silnice, nezasáhne soukromé parcely podél ní a výkupu se vyhnete. Pokud ze silnice odbočí do budov, bude potřeba výkup nebo odstranění veřejných zařízení.",
-        "east": "Nakonec veďte ve výšce 6 m kolej typu „Dvoukolejná trať“ od východního konce hlavní silnice k západnímu konci východního nástupiště. Jakmile budou obě nástupiště propojena, stiskněte „Další“ a doba výstavby se přeskočí."
-      },
-      "step7": {
-        "title": "Postavte depo",
-        "description": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "open": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "variant": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "start": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "end": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "confirm": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "town": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "new": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí.",
-        "east": "V panelu výstavby vyberte „Železniční depo“ a postavte ho na parcele s červenou značkou severně od města. I tentokrát zvolte umístění podle sebe. Tlačítko „Další“ přeskočí dobu výstavby a depo dokončí."
-      },
-      "step8": {
-        "title": "Upravte oblouk a sklon a napojte se na hlavní trať",
-        "description": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "open": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "variant": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "start": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "end": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "confirm": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "town": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "new": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů.",
-        "east": "Typem „Železniční kolej“ veďte trať od přípojného bodu na úrovni terénu na východní straně depa širokým obloukem na východ přes značku na severovýchodě až k bodu napojení na hlavní trať ve výšce 6 m. Abyste nepřekročili limity zakřivení a sklonu, řiďte s červenými mezilehlými body. Po potvrzení tvaru pravým tlačítkem můžete tvar doladit přetažením vrcholů a řídicích bodů."
-      },
-      "step9": {
-        "title": "Přiveďte do depa elektřinu ze stávající elektrárny",
-        "description": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "open": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "variant": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "start": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "end": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "confirm": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "town": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "new": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte.",
-        "east": "Aby mohly vlaky jezdit, je potřeba připojit je elektrickým vedením k elektrárně. Typem „Elektrické vedení“ propojte přípojný bod elektrárny se sdíleným přípojným bodem na východní straně depa a potvrďte."
-      },
-      "step10": {
-        "title": "Zahajte provoz železniční linky",
-        "description": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "open": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "variant": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "start": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "end": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "confirm": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "town": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "new": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte.",
-        "east": "V části „Veřejná doprava“ → „+ Nová linka“ vyberte „Linka regionální železnice“. Umístěte zastávky na západní a východní nástupiště na estakádě a kliknutím na první zastávku uzavřete okruh. Nastavte jízdné 0 a cílový interval 5 minut a potvrďte."
-      },
-      "step11": {
-        "title": "Ověřte vozidla a provoz",
-        "description": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "open": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "variant": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "start": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "end": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "confirm": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "town": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "new": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující.",
-        "east": "Nechte běžet čas a ve správě veřejné dopravy zkontrolujte přepravní kapacitu a interval linky. Depo potřebuje několik měsíců na pořízení vozidel. Jakmile má linka nenulovou kapacitu, provoz je zahájen. Obyvatelé při volbě trasy zvažují i chůzi pěšky, takže na krátkém úseku mezi stanicemi zatím nemusí být žádní cestující."
-      },
-      "step12": {
-        "title": "Ohlédnutí za stavbou železnice",
-        "description": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "open": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "variant": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "start": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "end": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "confirm": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "town": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "new": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic.",
-        "east": "Kamera se přesunula k západní stanici. Podívejte se na vlaky, které stojí u nástupiště. Hotová jsou nástupiště, nádražní budovy, hlavní trať, depo s vlečkou, napájení i nastavení linky. Na řadu přišel výkup soukromých pozemků i odstranění veřejného zařízení a v úseku nad silnicí se výkupu podařilo vyhnout. Ladění vedení trati podle poloměru oblouku a sklonu využijte i při dalších stavbách železnic."
-      }
-    },
     "complete": {
       "title": "Tutoriál dokončen",
       "description": "Gratulujeme! Tutoriál je u konce. Stisknutím „Ukončit“ zavřete průvodce a v tomto městě můžete dál volně hrát.",
@@ -351,200 +229,10 @@
       "preparing": "Připravuje se výchozí stav tutoriálu.",
       "finishFailed": "Tutoriál se nepodařilo ukončit. Zkuste to prosím znovu."
     },
-    "trade": {
-      "title": "Zahajte mezinárodní obchod",
-      "description": "Místní továrna hledá odbyt v zahraničí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
-      "step1": {
-        "description": "K vývozu potravin vyrobených na tomto ostrově je potřeba vývozní terminál. Na pobřežní parcele s červenou značkou postavte „Kontejnerový terminál“. V tutoriálu se doba výstavby přeskakuje.",
-        "title": "Postavte kontejnerový přístav"
-      },
-      "step2": {
-        "description": "Rozběhnutí výroby a dopravy v továrně potrvá několik měsíců, nechte tedy běžet čas a podívejte se, co přístav vyvezl. Zavřete detaily kontejnerového terminálu a znovu je otevřete – na kartě „Překládka“ uvidíte objemy dovozu a vývozu.",
-        "title": "Ověřte vývoz potravin"
-      },
-      "step3": {
-        "description": "Místo pro dovoz a vývoz po moři je hotové. Teď vybudujeme místo pro dovoz a vývoz zboží po železnici. Na parcele s červenou značkou u silnice postavte „Mezinárodní nákladové nádraží“. Na východní hranici vede trať do sousední země a stojí tam hraniční nákladové nádraží.",
-        "title": "Postavte mezinárodní nákladové nádraží"
-      },
-      "step4": {
-        "open": "Na panelu ikon otevřete „Silnice, železnice a infrastruktura“ a v části „Železnice“ vyberte „Nástupiště pro kontejnery“.",
-        "place": "Severně od mezinárodního nákladového nádraží položte nástupiště souběžně s nádražím. Levým kliknutím do modrého kruhu (západ) umístěte začátek, levým kliknutím do červeného kruhu (východ) konec a pravým kliknutím ve 3D zobrazení dokončete tvar. Přepněte „Strana nástupiště“ na „Vnitřní“, ověřte, že je nástupiště na straně nádražní budovy (na jihu), a potvrďte. Potom stiskněte „Další“.",
-        "title": "Postavte nástupiště vedle nádraží"
-      },
-      "step5": {
-        "description": "Tlačítkem „Zpět“ se vraťte na seznam, vyberte „Železniční kolej“ a položte kolej od východního konce nástupiště k západnímu konci koleje, která sem vede od hraničního nákladového nádraží za hranicí města.",
-        "title": "Položte kolej až k hranici"
-      },
-      "step6": {
-        "title": "Postavte depo",
-        "description": "Na parcele s červenou značkou podél trati postavte „Železniční depo“. Po stisknutí „Další“ se v tutoriálu doba výstavby přeskočí a depo bude dokončeno."
-      },
-      "step7": {
-        "title": "Napojte depo na hlavní trať",
-        "description": "Od přípojného bodu na východním konci depa položte vlečku k hlavní trati. Nenapojujte ji v pravém úhlu, ale pod mírným úhlem směrem na východ. Potom stiskněte „Další“."
-      },
-      "step8": {
-        "description": "Na panelu ikon otevřete „Silnice, železnice a infrastruktura“ a typem „Elektrické vedení“ v části „Elektřina“ propojte přípojný bod solární elektrárny na východě města s přípojným bodem depa.",
-        "title": "Přiveďte do depa elektřinu"
-      },
-      "step9": {
-        "description": "V části „Veřejná doprava“ stiskněte „+ Nová linka“ a jako typ vyberte „Mezinárodní nákladní linka“. Umístěte zastávky na nástupiště mezinárodního a hraničního nákladového nádraží, kliknutím na první zastávku uzavřete okruh a zahajte provoz. Na jednokolejné trati se vlaky nemohou míjet, proto nastavte cílový interval 45 minut, aby jedna souprava stihla cestu tam i zpět.",
-        "title": "Zahajte provoz mezinárodní nákladní linky"
-      },
-      "step10": {
-        "description": "Nechte běžet čas a ověřte, že na mezinárodní nákladní lince začnou jezdit nákladní vlaky. Než depo najme zaměstnance, nakoupí materiál a připraví vozidla, uplyne několik měsíců.",
-        "title": "Vypravte nákladní vlaky"
-      }
-    },
-    "mining": {
-      "title": "Těžte nerostné suroviny",
-      "description": "Pod ostrovem leží cenné suroviny, ale není jak je odvézt. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
-      "step1": {
-        "description": "Zapněte zobrazení přírodních zdrojů a otevřete panel s detaily ložiska rudy na jihovýchodě.",
-        "title": "Prohlédněte si ložisko rudy"
-      },
-      "step2": {
-        "description": "Na červené parcele nad ložiskem rudy na jihovýchodě postavte „Rudný důl“. V tutoriálu se doba výstavby přeskakuje.",
-        "title": "Postavte důl"
-      },
-      "step3": {
-        "description": "Na velké stávající parcele jihovýchodně od dolu postavte „Nakládací stanice rudy“. V nakládací stanici se ruda vytěžená v dole nakládá do vlaků.",
-        "title": "Postavte vedle dolu nakládací stanici"
-      },
-      "step4": {
-        "description": "Na velké stávající parcele jižně od přístavu postavte „Vykládací stanice rudy“. Ve vykládací stanici se ruda přivezená vlakem vykládá a odváží dál.",
-        "title": "Postavte u přístavu vykládací stanici"
-      },
-      "step5": {
-        "description": "Na červené pobřežní parcele postavte „Přístav pro sypký náklad“.",
-        "title": "Postavte přístav pro sypký náklad"
-      },
-      "step6": {
-        "open": "V části „Železnice“ vyberte „Nástupiště pro rudu“ a propojte vždy dvě značky jihozápadně od nakládací stanice a jižně od vykládací stanice. Každé nástupiště natočte směrem k jeho zařízení.",
-        "loading": "V části „Železnice“ vyberte „Nástupiště pro rudu“ a propojte vždy dvě značky jihozápadně od nakládací stanice a jižně od vykládací stanice. Každé nástupiště natočte směrem k jeho zařízení.",
-        "unloading": "V části „Železnice“ vyberte „Nástupiště pro rudu“ a propojte vždy dvě značky jihozápadně od nakládací stanice a jižně od vykládací stanice. Každé nástupiště natočte směrem k jeho zařízení.",
-        "title": "Postavte nástupiště vedle stanic"
-      },
-      "step7": {
-        "town": "Položte nákladní kolej od východního konce přístavního nástupiště jižně kolem středního bodu silnice až k severozápadnímu konci horského nástupiště. Kolej ještě není propojená, takže ji musíte položit. Oblouky srovnejte směr jízdy, na úseku stoupání do kopce přepněte „Kopírování terénu“ na „Nekopírovat“ a upravujte tvar, dokud nezmizí červená porušení sklonu a zakřivení. Přidejte mezilehlé body, aby žádný úsek nebyl delší než 500 m.",
-        "climb": "Položte nákladní kolej od východního konce přístavního nástupiště jižně kolem středního bodu silnice až k severozápadnímu konci horského nástupiště. Kolej ještě není propojená, takže ji musíte položit. Oblouky srovnejte směr jízdy, na úseku stoupání do kopce přepněte „Kopírování terénu“ na „Nekopírovat“ a upravujte tvar, dokud nezmizí červená porušení sklonu a zakřivení. Přidejte mezilehlé body, aby žádný úsek nebyl delší než 500 m.",
-        "title": "Propojte obě stanice kolejí"
-      },
-      "step8": {
-        "title": "Postavte depo",
-        "description": "Na stávající parcele jihozápadně od přístavu postavte „Železniční depo“. Natočte ho tak, aby od přípojného bodu na jeho východním konci mohla vést vlečka k přístavnímu nástupišti."
-      },
-      "step9": {
-        "title": "Napojte depo na hlavní trať",
-        "description": "Od přípojného bodu na úrovni terénu na východním konci depa položte vlečku k západnímu konci přístavního nástupiště. Napojte ji plynule pod mírným úhlem."
-      },
-      "step10": {
-        "description": "Položte elektrické vedení od přípojného bodu stávající solární elektrárny ke sdílenému přípojnému bodu na východním konci depa.",
-        "title": "Přiveďte do depa elektřinu"
-      },
-      "step11": {
-        "description": "V části „Veřejná doprava“ → „Nová linka“ → „Linka pro přepravu rudy“ umístěte zastávky na nákladní nástupiště pro rudu u hor i u přístavu a kliknutím na první zastávku uzavřete okruh. Na jednokolejné trati se vlaky nemohou míjet, proto nastavte cílový interval 45 minut, aby jedna souprava stihla cestu tam i zpět, a potvrďte.",
-        "title": "Zahajte provoz linky pro přepravu rudy"
-      },
-      "step12": {
-        "description": "Nechte běžet čas a rozjeďte těžbu, nakládku, železniční přepravu, vykládku i vývoz. Pořízení vozidel a rozběh přepravy potrvá několik měsíců.",
-        "title": "Nechte běžet čas"
-      },
-      "step13": {
-        "description": "Nechte běžet čas a v detailech pobřežního přístavu pro sypký náklad zkontrolujte příjem a vývoz rudy. Pořízení vozidel, těžba i přeprava potrvají několik měsíců.",
-        "title": "Ověřte vývoz rudy"
-      }
-    },
-    "tourism": {
-      "title": "Rozviňte cestovní ruch",
-      "description": "Ostrov nemá přístav ani ubytování pro návštěvníky svých ruin a chybí i autobusová linka pro turisty. Postavte u ruin hotel a zaveďte k nim autobus od terminálu výletních lodí. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u ruin.",
-      "step1": {
-        "description": "Na parcele s červenou značkou západně od starověkých ruin postavte „Rekreační hotel“. V tutoriálu se doba výstavby přeskakuje.",
-        "title": "Postavte hotel u ruin"
-      },
-      "step2": {
-        "description": "K přijímání turistů je potřeba přístav. Na označené parcele v přístavu postavte „Terminál výletních lodí“.",
-        "title": "Postavte terminál výletních lodí"
-      },
-      "step3": {
-        "description": "Turisté nemají vlastní auta, proto je třeba zajistit veřejnou dopravu. V části „Veřejná doprava“ → „Nová linka“ vyberte „Autobusová linka“. Na silnice u červených značek umístěte zastávky v pořadí přístav → u domů → u ruin → u domů a nakonec kliknutím na zastávku v přístavu uzavřete okruh. Nastavte jízdné 0 a cílový interval 1 minutu a potvrďte.",
-        "title": "Zřiďte autobusovou linku z přístavu k ruinám"
-      },
-      "step4": {
-        "description": "Nechte běžet čas a přivítejte turisty. Rozběh zařízení a pořízení autobusů potrvá několik měsíců.",
-        "title": "Nechte běžet čas"
-      },
-      "step5": {
-        "description": "Zkontrolujte tržby restaurace u ruin a cestující na vytvořené autobusové lince. Krok je splněn, jakmile přijedou turisté, tržby restaurace převýší výchozí úroveň a autobus začne vozit cestující. V případě potřeby nechte čas běžet déle.",
-        "title": "Ověřte tržby a cestující v autobusu"
-      }
-    },
     "intro": {
-      "controls": "Ujímáte se úřadu starosty a obyvatelé od vás čekají město, kde se dá klidně a bezpečně žít. V tomto městě zatím nejsou domovy pro nové obyvatele a chybí i elektřina a voda, bez nichž se žít nedá. Prodlužte ulici, vytyčte obytnou čtvrť a přiveďte do nových domů vodu a elektřinu.",
-      "scenario4": "Chceme železnicí propojit obytnou zástavbu s pracovišti, jenže v plánované trase stojí soukromé budovy a veřejná nemocnice. Vykupte pozemky a zbourejte nemocnici, aby vzniklo místo pro koleje. Silnici překonejte po viaduktu a pohlídejte si oblouky a sklon trati. Až budou stanice a depo hotové, přiveďte k trati elektřinu a vypravte vlaky.",
-      "trade": "Místní potravinářská továrna by ráda prodávala své výrobky i v zahraničí. Město by také potřebovalo cestu, jak dovážet zboží, které mu chybí. Potraviny z továrny vyvážejte přes přístav. Co městu schází, přivezte ze sousední země nákladním vlakem.",
-      "mining": "Pod tímto ostrovem leží cenné suroviny. Není však jak je dopravit z hor do přístavu, a tak z nich ostrovní průmysl nemá žádný užitek. Otevřete v horách důl a dopravte rudu nákladním vlakem do přístavu, odkud ji ostrov může vyvážet.",
-      "tourism": "Ostrované by rádi ukázali starověké ruiny ve vnitrozemí více lidem. Chybí však přístav a ubytování pro návštěvníky a není ani autobusová linka z přístavu do města. Postavte u ruin hotel a zaveďte k nim autobus od terminálu výletních lodí. Až turisté dorazí, podívejte se, kolik lidí jezdí autobusem a jaké tržby má restaurace u ruin.",
+      "controls": "Právě se ujímáte úřadu starosty: postavte město, kde se žije v klidu. Domy v tomto městečku zatím nemají elektřinu ani vodu. Projděte si město, potom do domů přiveďte elektřinu a vodu, připojte blízké předměstí a vypravte metro do zahraničí.",
       "heading": "Prosba pro starostu",
-      "windowTitle": "Tutoriál",
-      "marine": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. Získejte násypem v moři místo pro tankerové molo a přiveďte k němu ropovod z podmořského ložiska, aby se ropa mohla vyvážet. Přes ústí zálivu postavte visutý most a spojte město s ostrovem trajektem."
-    },
-    "marine": {
-      "title": "Využijte moře",
-      "description": "Toto město na břehu zálivu zatím nemá přístav ani ropná zařízení. Získejte násypem v moři místo pro tankerové molo a přiveďte k němu ropovod z podmořského ložiska, aby se ropa mohla vyvážet. Přes ústí zálivu postavte visutý most a spojte město s ostrovem trajektem.",
-      "step1": {
-        "title": "Naplánujte navážku",
-        "description": "Přístav potřebuje nábřeží, u kterého mohou kotvit velké lodě, a pozemky pro svá zařízení. Navezte zeminu do moře v hloubi zálivu a vytvořte tak půdu pro přístav. Stiskněte ikonu „Zemní práce“, postupně klikněte levým tlačítkem na čtyři červené značky, vyznačte tak oblast a pravým tlačítkem ji uzavřete. Ověřte, že odhad je pro typ „Navážka“, a stavbu potvrďte."
-      },
-      "step2": {
-        "title": "Dokončete navážku",
-        "description": "Tlačítkem „Spustit“ posuňte čas alespoň o měsíc a poté stiskněte „Další“. V této lekci nejsou žádné stavební firmy, takže „Další“ zbytek navážky přeskočí. Po dokončení se z moře stane pevnina a její okraj obrácený k moři se změní v nábřeží, kde mohou kotvit lodě."
-      },
-      "step3": {
-        "title": "Postavte silnici na navážku",
-        "description": "Přístav nebo ropný terminál na navážce nemá bez silnice smysl: lidé se nedostanou do práce a zboží se nedá převážet. Postavte silnici od konce městské silnice až na navážku. V této lekci je silnice hotová hned po potvrzení. Na panelu ikon stiskněte „Silnice, železnice a infrastruktura“ a otevřete panel výstavby."
-      },
-      "step4": {
-        "title": "Postavte tankerové molo",
-        "description": "Tankery převážející ropu jsou velké lodě, proto lze přístav postavit jen tam, kde je moře před nábřežím dostatečně hluboké. Nábřeží navážky hledí do hluboké vody, a proto se pro přístav hodí. Stiskněte ikonu budov, v kategorii „Přístavy“ vyberte „Tankerové molo“, levým kliknutím do červeného kruhu na nábřeží určete místo a v panelu výstavby stiskněte „Potvrdit“. V této lekci se doba výstavby přeskakuje."
-      },
-      "step5": {
-        "title": "Přemostěte ústí zálivu visutým mostem",
-        "description": "Dálnice na obou březích ústí zálivu končí. Ústí je široké celých 1,6 km a běžný most na řadě pilířů ho nepřeklene, proto ho propojte visutým mostem, který dokáže překonat velkou vzdálenost jedním polem. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“, v části „Dálnice“ vyberte „Čtyřpruhový visutý most“ a veďte ho od severního konce (modrý kruh) k jižnímu konci (červený kruh). Pravým tlačítkem dokončete tvar, v panelu výstavby stiskněte „Potvrdit“ a pak „Další“."
-      },
-      "step6": {
-        "title": "Najděte podmořské ložisko ropy",
-        "description": "Teď využijete bohatství moře. Před stavbou ropného terminálu ověřte, zda je pod mořem poblíž ložisko ropy. V kokpitu stiskněte „Zobrazení“ a otevřete panel zobrazení.",
-        "show": "Ve svislých kartách vyberte „Přírodní zdroje“ a přepněte na „Zobrazit“. Uvidíte ložisko ropy, které se rozkládá pod zálivem. Klikněte na ložisko u červené značky a otevřete jeho detaily."
-      },
-      "step7": {
-        "title": "Postavte ropný terminál",
-        "description": "Ropa vytěžená z podmořského ložiska se ropovodem posílá do ropného terminálu na břehu a odtud na trh. Terminál se staví u nábřeží, kam lze přivést ropovod. Stiskněte ikonu budov, v kategorii „Přístavy“ vyberte „Pevninský ropný terminál“, levým kliknutím do červeného kruhu na nábřeží určete místo a v panelu výstavby stiskněte „Potvrdit“. V této lekci se doba výstavby přeskakuje."
-      },
-      "step8": {
-        "title": "Postavte ropnou plošinu",
-        "description": "Ropná plošina, která čerpá ropu, musí stát v moři přímo nad ložiskem. Stiskněte ikonu budov, v kategorii „Zemědělství a suroviny“ vyberte „Ropná plošina na moři“, levým kliknutím do červeného kruhu na moři určete místo a v panelu výstavby stiskněte „Potvrdit“. V této lekci se doba výstavby přeskakuje."
-      },
-      "step9": {
-        "title": "Propojte je ropovodem",
-        "description": "Ropu načerpanou plošinou pošlete podmořským ropovodem do ropného terminálu. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“, v části „Ropa“ vyberte „Podmořský ropovod“ a veďte ho od přípojného bodu plošiny k přípojnému bodu ropného terminálu. Po potvrzení stiskněte „Další“ a ropovod bude okamžitě hotový."
-      },
-      "step10": {
-        "title": "Vyvezte ropu",
-        "description": "Ropný terminál prodává přijatou ropu na trhu a tankerové molo ji vykupuje a vyváží lodí do zahraničí. Než se sejdou pracovníci a ropa se začne prodávat, uplyne několik měsíců. Tlačítkem „Spustit“ posuňte čas o několik měsíců a poté stiskněte „Další“. Pokud se ještě nic nevyvezlo, posuňte čas o kousek dál a stiskněte tlačítko znovu."
-      },
-      "step11": {
-        "title": "Postavte trajektové molo",
-        "description": "Ostrov na moři nemá žádné spojení s městem. Aby obyvatelé ostrova mohli dojíždět do města, zřiďte trajekt. Nejprve postavte trajektové molo na městském břehu. Na panelu ikon otevřete „Silnice, železnice a infrastruktura“, v části „Plavební dráha“ vyberte „Trajektové molo“ a veďte ho z břehu (modrý kruh) nad moře (červený kruh). Pravým tlačítkem dokončete tvar, v panelu výstavby stiskněte „Potvrdit“ a pak „Další“."
-      },
-      "step12": {
-        "title": "Vyznačte plavební dráhu trajektu",
-        "description": "Dále vyznačte plavební dráhu, po které popluje trajekt od ostrovního mola k městskému. Plavební dráha nemůže vést přes pevninu, proto ostrov obeplujte ze severu, proplujte pod visutým mostem v ústí zálivu a vplujte do zálivu; cestou přidávejte body levým kliknutím. V části „Plavební dráha“ vyberte „Plavební dráha trajektu“, propojte konec ostrovního mola s koncem městského mola, potvrďte a pak stiskněte „Další“."
-      },
-      "step13": {
-        "title": "Zřiďte trajektovou linku",
-        "description": "Nakonec vytvořte linku trajektu, který bude po plavební dráze jezdit. V části „Veřejná doprava“ → „Nová linka“ → „Trajektová linka“ umístěte zastávky na ostrovní a městské molo, kliknutím na první zastávku uzavřete okruh a potvrďte. Jakmile linka vznikne, je tutoriál dokončen. Aby lodě skutečně vypluly, budete potřebovat i servisní dok, který je pronajímá."
-      }
+      "windowTitle": "Tutoriál"
     }
   },
   "tips": {

@@ -3,7 +3,7 @@
     "startButton": "Rozpocznij",
     "controls": {
       "title": "Podstawy obsługi",
-      "description": "Poznasz cele burmistrza i zasady planowania przed uruchomieniem upływu czasu. Po opanowaniu kamery przedłużysz drogę, utworzysz nową dzielnicę mieszkaniową, zapewnisz mieszkania, prąd i wodę oraz przyłączysz podmiejskie osiedle.",
+      "description": "Poznaj cele burmistrza i dowiedz się, jak najpierw planować, a potem uruchamiać czas. Rozejrzyj się po mieście i zobacz, jak działają budynki, ikony, kolej, porty i lotnisko, a następnie podłącz drogę do przedmieścia, doprowadź prąd i wodę do domu i uruchom metro.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
         "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest tworzenie warunków, które sprzyjają życiu mieszkańców i działalności firm. Naciśnij „Dalej”, aby kontynuować.",
@@ -20,62 +20,87 @@
         "description": "„Tryb lotu” włączasz skrótem Shift+F. W/A/S/D przesuwają kamerę w kierunku patrzenia, myszą się rozglądasz, a R/F służą do wznoszenia się i opadania. Esc kończy ten tryb. „Tryb filmowy” uruchamiasz przyciskiem w lewym górnym rogu ekranu. Kamera krąży wokół miasta, a myszą możesz się rozglądać. Shift przełącza między krążeniem a przemieszczaniem się, Spacja wstrzymuje, a Backspace odtwarza wstecz. W obu trybach panele na ekranie są ukryte. Gdy wypróbujesz sterowanie, wróć klawiszem Esc do zwykłego widoku i naciśnij „$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Zobacz granicę miasta",
-        "description": "Kamera znajduje się na wschodnim skraju miasta. Budować można w obrębie prostokąta, w którym widać szczegóły terenu. Kamera również porusza się tylko w tych granicach. Naciśnij „$t(tutorial.nextButton)”, aby rozpocząć budowę osiedla."
+        "title": "Rozejrzyj się po mieście",
+        "hall": "Zanim zaczniesz budować drogi, obejrzyjmy miasto od lewej do prawej. Najpierw ratusz: to twoje miejsce pracy jako burmistrza i od niego zaczyna się każde miasto.",
+        "homes": "Mały dom po lewej to dom jednorodzinny, a duży budynek po prawej to kompleks mieszkaniowy. Tam, gdzie są działki, mieszkańcy i firmy sami stawiają domy, sklepy i biura."
       },
       "step5": {
-        "title": "Niech miasto rozrasta się samo",
-        "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
-        "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
-        "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz samodzielnie poprowadź drogę. Naciśnij „Dalej”."
+        "title": "Budynki w złym stanie",
+        "aged": "To taki sam kompleks mieszkaniowy jak poprzedni, ale ma brudne ściany. Brudne ściany oznaczają, że budynek się starzeje i niszczeje.",
+        "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
+        "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną i nie zniknie, dopóki burmistrz jej nie usunie."
       },
       "step6": {
-        "title": "Przedłuż drogę",
-        "description": "Oczywiście jako burmistrz możesz też budować drogi ręcznie. Przedłuż w kierunku zachodnim ulicę biegnącą przez miasteczko ze wschodu na zachód, aby wytyczyć drogę do osiedla. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
-        "confirm": "Teren wzdłuż drogi zostanie podzielony na działki, gdy droga będzie ukończona. Wielkość pojedynczej działki możesz wybrać osobno dla lewej i prawej strony drogi w opcji „Działki przydrożne tworzone po ukończeniu” w panelu budowy. Decyduj zależnie od tego, jakie budynki chcesz przyciągnąć: na osiedle mieszkaniowe mniejsze działki, na fabryki lub pola uprawne – większe. Tym razem powstanie tu osiedle mieszkaniowe, więc zostaw ustawienie bez zmian. Naciśnij „Zatwierdź” w panelu budowy, aby zapisać drogę, a potem naciśnij przycisk „Dalej”."
+        "title": "Zdarzenia i wypadki",
+        "fire": "Płomienie i dym oznaczają, że w budynku wybuchł pożar. Remiza strażacka w pobliżu ogranicza straty.",
+        "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
+        "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami i widać tę ikonę, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Zbuduj więcej spalarni odpadów i oczyszczalni ścieków.",
+        "accident": "Rozbity samochód na drodze oznacza, że doszło do wypadku. Wypadki zdarzają się częściej na zatłoczonych drogach i tam, gdzie dozwolona prędkość jest zbyt wysoka."
       },
       "step7": {
+        "title": "Budynki i drogi w budowie",
+        "planned": "Półprzezroczysty budynek to plan, który dopiero ma powstać. Plan z ikoną, jak ten po prawej, jest wstrzymany: prace nie ruszą, dopóki nie wyznaczysz daty rozpoczęcia budowy.",
+        "constructing": "Gdy prace ruszą, teren za ogrodzeniem jest najpierw wyrównywany, jak po lewej, a potem w rusztowaniach wznosi się budynek, jak po prawej. Ikona po prawej oznacza, że prace opóźniają się z powodu braku środków.",
+        "demolishing": "Budynek, który piętro po piętrze staje się coraz niższy, jest w trakcie rozbiórki.",
+        "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków."
+      },
+      "step8": {
+        "title": "Problemy z lokalizacją",
+        "nonconforming": "Ta ikona oznacza budynek, który nie spełnia przepisów budowlanych swojej działki. Nie jest naprawiany, więc gdy się zużyje, zostanie rozebrany.",
+        "far": "Ta ikona oznacza budynek położony daleko od drogi. Ludziom i towarom trudno do niego dotrzeć, więc doprowadź drogę bliżej.",
+        "resource": "Ta ikona oznacza zasób naturalny, który wkrótce się wyczerpie. Gdy go zabraknie, obiekty, które prowadzą tam wydobycie lub pobierają wodę, nie będą mogły działać."
+      },
+      "step9": {
+        "title": "Ostrzeżenia z obiektów",
+        "capacity": "Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
+        "disconnected": "Ta ikona oznacza obiekt, do którego nie podłączono linii energetycznej lub magistrali wodociągowej. Także ta podstacja nie rozprowadzi prądu, dopóki nie podłączysz do niej linii energetycznej.",
+        "stopped": "Ta ikona oznacza, że obiekt dostarczający prąd, wodę lub inne media zatrzymał się albo zawalił. Dopóki ta przepompownia wody nie działa, do okolicznych budynków nie dociera woda.",
+        "understaffed": "Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
+      },
+      "step10": {
+        "title": "Wschodnia strona",
+        "signs": "Niebieskie i zielone tablice przy głównej ulicy to znaki drogowe, które można ustawić w dowolnym miejscu. Same pokazują najbliższe skrzyżowanie i nazwy dzielnic za nim.",
+        "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
+        "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
+        "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",
+        "stations": "Na tych torach są dwie stacje. Stacją może być nawet sam peron, jak po lewej, ale budynek stacji, jak po prawej, pozwala połączyć kilka peronów w jedną stację.",
+        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe.",
+        "border": "Prostokąt, w którym widać szczegóły terenu, to obszar, na którym możesz budować miasto. Droga i tory biegną dalej poza jego granicę, a w oddali widać przejście graniczne i kolejną stację."
+      },
+      "step11": {
+        "title": "Pociągi towarowe i lotnisko",
+        "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
+        "overpass": "Przejazd po lewej przecina tor na tym samym poziomie, a estakada po prawej biegnie nad nim.",
+        "airport": "Lotnisko działa, gdy zbudujesz terminal na działce przylegającej do pasa startowego. Pas w tym mieście jest krótki; zwykle potrzeba znacznie dłuższego.",
+        "lrt": "Środkiem drogi jeździ LRT. Na drodze z torami dzieli jezdnię z samochodami."
+      },
+      "step12": {
+        "title": "Nabrzeże i atrakcja turystyczna",
+        "port": "Niektóre budynki można stawiać tylko nad wodą. Jednym z nich jest ten terminal kontenerowy: stoi na działce od strony morza i za pomocą statków wymienia towary ze światem zewnętrznym.",
+        "island": "Zasypując morze, możesz stworzyć nawet sztuczną wyspę, taką jak ta. Gdy połączysz ją mostem, da się na niej budować tak samo jak na lądzie.",
+        "landfill": "Wysypisko śmieci to miejsce, w którym gromadzi się odpady. Jego budowa jest tania, ale zajmuje dużo ziemi i zanieczyszcza okoliczne powietrze, więc najlepiej umieścić je z dala od domów.",
+        "offshore": "Niektóre obiekty buduje się na morzu. Ta morska farma wiatrowa wytwarza prąd, nie zajmując miejsca na lądzie, i przesyła go na brzeg liniami energetycznymi.",
+        "landmark": "Atrakcje turystyczne przyciągają gości spoza miasta. Nie da się ich zbudować samodzielnie, więc gdy na jakąś trafisz, zadbaj o hotele i transport, aby ożywić miasto."
+      },
+      "step13": {
+        "title": "Obiekty nad morzem i w górach",
+        "oil": "Platforma naftowa wydobywa ropę spod dna morza. Podmorski rurociąg dostarcza ją do terminalu na brzegu.",
+        "ferry": "Prom kursuje szlakiem między dwoma molami i przewozi ludzi oraz samochody. Dok konserwacyjny obok zapewnia statki.",
+        "ore": "Rudę z kopalni metalu ładuje się na pociągi na sąsiedniej stacji załadunku i przewozi do stacji rozładunku przy porcie.",
+        "farewell": "To już koniec zwiedzania miasta. Obejrzane obiekty zostają na miejscu, więc wracaj, gdy zechcesz sprawdzić, jak coś zbudować. Znaczenie ikon możesz w każdej chwili sprawdzić na karcie „Alerty” w panelu widoku."
+      },
+      "step14": {
+        "title": "Podłącz drogę do przedmieścia",
+        "description": "„Osiedle podmiejskie” za miastem można przyłączyć, gdy droga dotrze do jego wjazdu. Poprowadź drogę od głównej ulicy do przedmieścia w głębi. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy."
+      },
+      "step15": {
         "title": "Ukończ drogę",
         "description": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co miesiąc ponosisz koszty budowy.",
         "description_week": "Droga ma wciąż status „Budowa w planach”. Zaplanowanej drogi nie można jeszcze używać – ludzie i samochody mogą z niej korzystać dopiero po zakończeniu prac. Naciśnij 2–3 razy „Start” w kokpicie, aby przesunąć czas, i poczekaj na ukończenie. W trakcie prac co tydzień ponosisz koszty budowy."
       },
-      "step8": {
-        "title": "Powstały działki",
-        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki można stawiać tylko na działkach, a dzięki temu, że działka przylega do drogi, mogą do niej docierać ludzie i towary. Jeśli chcesz dodać działki wzdłuż istniejącej drogi, utworzysz je przyciskiem „Działki” w panelu ikon."
-      },
-      "step9": {
-        "title": "Utwórz dzielnicę",
-        "description": "Zanim zaczniesz budować, zdecyduj, czym ma się stać ta ulica. Bez planu tuż obok domów może wyrosnąć fabryka. Zasady dla poszczególnych miejsc ustala się w ramach „dzielnic”. Dzielnice przypisuje się do dróg, a działka należy do dzielnicy drogi, przy której leży. Naciśnij „Dzielnice” w panelu ikon, aby otworzyć okno edycji dzielnic – zobaczysz, że obecnie całe miasteczko stanowi jedną dzielnicę.",
-        "create": "Jako sposób malowania wybierz opcję „Strona ulicy”. Przełącz narzędzie na „Utwórz nową dzielnicę”, a następnie, przytrzymując Ctrl, przeciągnij po przedłużonej drodze. Obie strony zamalowanej drogi wraz z przylegającymi do niej działkami staną się nową dzielnicą."
-      },
-      "step10": {
-        "title": "Dzielnica została wydzielona",
-        "description": "Nowa ulica stanowi teraz dzielnicę odrębną od centrum miasteczka. Dla każdej dzielnicy możesz sprawdzać łącznie liczbę ludności i ceny, a także decydować, jakie budynki mogą tam powstawać, dzięki czemu każde miejsce rozwija się w odpowiedni dla siebie sposób. Gdy wszystko sprawdzisz, zamknij okno edycji dzielnic."
-      },
-      "step11": {
-        "title": "Otwórz szczegóły dzielnicy",
-        "description": "Teraz przeznaczmy nową dzielnicę pod zabudowę mieszkaniową. Włącz wyświetlanie dzielnic ikoną w lewym dolnym rogu ekranu, kliknij etykietę utworzonej przed chwilą dzielnicy i otwórz jej szczegóły."
-      },
-      "step12": {
-        "title": "Przeznacz ją pod zabudowę mieszkaniową",
-        "description": "W przepisach budowlanych na dole panelu wybierasz, jakie budynki wolno stawiać na działkach tej dzielnicy. Ma tu powstać spokojne osiedle mieszkaniowe, więc kliknij wszystkie budynki poza pozycjami „Kompleks mieszkaniowy” i „Dom jednorodzinny”, aby je wyłączyć."
-      },
-      "step13": {
-        "title": "Sprawdź działkę",
-        "description": "Przepisy ustalone dla dzielnicy obowiązują na wszystkich jej działkach. Włącz wyświetlanie działek ikoną w lewym dolnym rogu ekranu, kliknij działkę z czerwonym znacznikiem i otwórz jej szczegóły."
-      },
-      "step14": {
-        "title": "Przepisy obowiązują",
-        "description": "Na dole panelu działki widać, że obowiązują ustalone dla dzielnicy przepisy, które dopuszczają wyłącznie „Kompleks mieszkaniowy” i „Dom jednorodzinny”. Od teraz na działkach przy tej ulicy mogą powstawać tylko budynki mieszkalne. Nie musisz ustawiać działek po kolei – wystarczy ustalić kierunek dla dzielnicy, a cała ulica będzie się do niego stosować."
-      },
-      "step15": {
-        "title": "Zbuduj mieszkania",
-        "description": "Zbudujmy mieszkania komunalne. Zwykle, gdy są chętni do zamieszkania, budynki mieszkalne stawia automatycznie sektor prywatny, ale jeśli miasto zbuduje mieszkania komunalne, szybko uzupełni ich niedobór. Naciśnij „Budowa” w panelu ikon.",
-        "select": "W kategorii „Mieszkalne” wybierz „Kompleks mieszkaniowy”, kliknij dowolną działkę w nowej dzielnicy, aby wskazać miejsce budowy, i naciśnij „Zatwierdź”."
-      },
       "step16": {
-        "title": "Ukończ budowę mieszkań",
-        "description": "Podobnie jak w przypadku dróg, w samym zaplanowanym budynku nie da się jeszcze zamieszkać. Budowa budynku wielorodzinnego trwa ponad pół roku. Przesuwaj czas przyciskiem „Start” i poczekaj na ukończenie."
+        "title": "Powstały działki",
+        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Mieszkańcy i firmy sami stawiają budynki na działkach. Gdy budujesz Ty, robisz to jak z drogą: wybierz rodzaj w panelu budowy, kliknij miejsce i zatwierdź."
       },
       "step17": {
         "title": "Sprawdź, czy dociera prąd",
@@ -84,58 +109,59 @@
         "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają."
       },
       "step18": {
-        "title": "Zbuduj elektrownię słoneczną",
-        "description": "Aby dostarczać prąd, najpierw potrzebujesz elektrowni, która go wytworzy. Zbuduj obiekt „Elektrownia słoneczna” na działce z czerwonym znacznikiem. Normalnie budowa trwa pewien czas, ale ponieważ to samouczek, czas budowy zostanie pominięty."
-      },
-      "step19": {
         "title": "Zbuduj podstację",
         "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
       },
-      "step20": {
+      "step19": {
         "title": "Połącz linią energetyczną",
-        "description": "Nawet jeśli elektrownia i podstacja są od siebie oddalone, połączy je trasa przesyłu prądu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia energetyczna” i poprowadź linię od przyłącza elektrowni słonecznej do przyłącza podstacji. Jeśli połączysz przyłącza w linii prostej, wystarczy jeden odcinek."
+        "description": "Linia energetyczna z morskiej farmy wiatrowej dociera już do miasta. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz „Linia energetyczna” i poprowadź linię od przyłącza podstacji do słupa z czerwonym znacznikiem."
+      },
+      "step20": {
+        "title": "Sprawdź dostawy prądu",
+        "description": "Naciśnij „Start”, aby uruchomić czas, i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji."
       },
       "step21": {
-        "title": "Sprawdź dostawy prądu",
-        "description": "Uruchom upływ czasu. Zanim prąd z elektrowni słonecznej dotrze linią do stacji transformatorowej, może minąć kilka miesięcy."
-      },
-      "step22": {
         "title": "Sprawdź ponownie, czy jest światło",
         "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć."
       },
-      "step23": {
+      "step22": {
         "title": "Znajdź źródło wody",
-        "description": "Teraz pora na wodociąg. Woda w wodociągu to woda podziemna, którą się wypompowuje i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pompować. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
+        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródła wody przy brzegu i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
         "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij źródło wody z czerwonym znacznikiem, aby otworzyć jego szczegóły."
       },
+      "step23": {
+        "title": "Zbuduj ujęcie wody",
+        "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
+      },
       "step24": {
-        "title": "Zbuduj pompę wód podziemnych",
-        "description": "Pompa wód podziemnych wydobywa wodę spod ziemi, dlatego trzeba ją zbudować tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Pompa wód podziemnych” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty."
+        "title": "Zbuduj przepompownię wody",
+        "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem."
       },
       "step25": {
-        "title": "Zbuduj przepompownię wody",
-        "description": "Wypompowanej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, przepompownia wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Przepompownia wody” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
+        "title": "Połącz rurociągiem",
+        "description": "Potrzebny jest rurociąg, który doprowadzi wodę z ujęcia wody do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza ujęcia wody do przyłącza przepompowni. Połącz przyłącza w linii prostej, aby rurociąg nie przecinał głównej ulicy."
       },
       "step26": {
-        "title": "Połącz rurociągiem",
-        "description": "Potrzebny jest rurociąg, który doprowadzi wodę z pompy wód podziemnych do przepompowni. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza pompy wód podziemnych do przyłącza przepompowni. Aby nie kolidował z drogami i linią energetyczną, poprowadź go szerokim łukiem po wschodniej stronie."
+        "title": "Sprawdź dostawy wody",
+        "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
       "step27": {
-        "title": "Sprawdź dostawy wody",
-        "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do pompy wód podziemnych zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
+        "title": "Przyłącz podmiejskie osiedle",
+        "description": "Droga jest już gotowa, więc możesz przyłączyć przedmieście na końcu ulicy. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
+        "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
       "step28": {
-        "title": "Podłącz drogę do przedmieścia",
-        "description": "Woda dotarła do przepompowni, więc podstawowe media są gotowe. Na koniec przyłączmy do miasta pobliskie „Suburban Residential Area”. Zanim przyłączysz nieprzyłączone przedmieście, musisz podłączyć drogę do wjazdu na jego obrzeżu. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon i przedłuż drogę z zachodniego końca wcześniej dobudowanej ulicy do wjazdu na zachodnie przedmieście. Ponieważ to samouczek, zatwierdzenie drogi i naciśnięcie „Dalej” pominie czas budowy."
+        "title": "Otwórz linię metra",
+        "description": "Na koniec otwórz linię transportu publicznego. W panelu ikon w „Transport publiczny” naciśnij „+ Nowa linia” i wybierz „Linia metra”. Kliknij po kolei perony dwóch stacji z czerwonymi znacznikami, kliknij ponownie pierwszy przystanek, aby zamknąć pętlę, i naciśnij „Zatwierdź”."
       },
       "step29": {
-        "title": "Przyłącz podmiejskie osiedle",
-        "description": "Droga jest już gotowa, więc możesz przyłączyć zachodnie przedmieście. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
-        "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
+        "title": "Uruchom metro",
+        "run": "Naciśnij „Start”, aby uruchomić czas. Pojazdy dotrą na miejsce i linia zacznie działać.",
+        "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
       "step30": {
         "title": "Podstawy budowy miasta opanowane",
-        "description": "Podmiejskie osiedle zostało przyłączone do miasta. Na północy znajduje się kolejne przedmieście o innym profilu mieszkańców — podczas dalszej gry spróbuj doprowadzić do niego drogę i również je przyłączyć. Budowa dróg, przygotowanie działek, ustalenie zasad dzielnicy, budowa mieszkań, doprowadzenie prądu i wody oraz przyłączanie przedmieść to podstawowy rytm rozwoju miasta. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
+        "description": "Łączenie dróg, doprowadzanie prądu i wody, przyłączanie przedmieść i uruchamianie transportu publicznego to podstawowy rytm rozwoju miasta. Możesz dalej grać w tym mieście. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }
     },
     "hudGuideSkip": "Pomiń samouczek",
@@ -177,154 +203,6 @@
       "stat": "Tutaj przejrzysz szczegółowe wykresy liczby ludności, dochodów, dojazdów, zadowolenia mieszkańców, gospodarki i cen.",
       "displayTray": "W lewym dolnym rogu znajdują się przyciski przełączania widoku. Jednym przyciskiem włączysz lub wyłączysz budynki, drogi, obiekty dekoracyjne takie jak drzewa, działki, poziomice, dzielnice, alerty i planowane prace. Przydają się, gdy budynki zasłaniają drogi."
     },
-    "scenario4": {
-      "title": "Zbuduj kolej",
-      "description": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
-      "step1": {
-        "title": "Ułóż perony na estakadzie",
-        "description": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "open": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "variant": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "start": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "end": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "confirm": "Otwórz „Drogi, kolej i infrastruktura” → Kolej i zbuduj po zachodniej stronie miasta „Peron boczny na estakadzie”, a po wschodniej – „Perony boczne przy dwóch torach”. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Oba perony mają wysokość 6 m.",
-        "town": "Ułóż po zachodniej stronie „Peron boczny na estakadzie”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "new": "Teraz strona wschodnia. Przyciskiem „Wstecz” w panelu wróć do listy typów i w kategorii Kolej wybierz „Perony boczne przy dwóch torach”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Jeśli panel został zamknięty, otworzysz go ponownie przyciskiem „Drogi, kolej i infrastruktura”.",
-        "east": "Teraz strona wschodnia. Przyciskiem „Wstecz” w panelu wróć do listy typów i w kategorii Kolej wybierz „Perony boczne przy dwóch torach”. Na wysokości 6 m kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź. Jeśli panel został zamknięty, otworzysz go ponownie przyciskiem „Drogi, kolej i infrastruktura”."
-      },
-      "step2": {
-        "title": "Zbuduj budynki stacji i wejścia",
-        "description": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "open": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "variant": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "start": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "end": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "confirm": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "town": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "new": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź.",
-        "east": "Wybierz „Prosty budynek stacji” i połącz parę znaczników zarówno po zachodniej, jak i po wschodniej stronie, tworząc krótkie przejście w poprzek peronu. Wejścia umieść tuż po obu stronach peronu. Kliknij lewym przyciskiem punkty początkowy i końcowy oznaczone okręgami, prawym ustal kształt i zatwierdź."
-      },
-      "step3": {
-        "title": "Zaplanuj odcinek wymagający wykupu",
-        "description": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "open": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "variant": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "start": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "end": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "confirm": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "town": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "new": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty.",
-        "east": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź prosty tor na wysokości 6 m od wschodniego końca zachodniego peronu do zachodniego końca głównej arterii. Tor przechodzi przez budynki, więc potrzebny jest wykup gruntu. Zatwierdź plan i naciśnij „Dalej”. Na tym odcinku czas budowy nie zostanie pominięty."
-      },
-      "step4": {
-        "title": "Zleć rozbiórkę szpitala",
-        "description": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "open": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "variant": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "start": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "end": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "confirm": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "town": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "new": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”.",
-        "east": "Na działkach z prywatnymi budynkami negocjacje w sprawie wykupu rozpoczynają się automatycznie, ale szpital – miejski obiekt publiczny – nie zostanie usunięty automatycznie i blokuje rozpoczęcie budowy toru. Kliknij szpital i naciśnij „Wyburz” wśród przycisków u góry. Gdy pojawi się status „Rozbiórka w planach”, naciśnij „Dalej”."
-      },
-      "step5": {
-        "title": "Poczekaj na ukończenie odcinka z wykupem",
-        "description": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "open": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "variant": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "start": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "end": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "confirm": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "town": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "new": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy.",
-        "east": "Przesuwaj czas i poczekaj na wykup prywatnych gruntów, rozbiórkę szpitala i ukończenie budowy toru. Potrwa to kilka miesięcy. Na tym odcinku czas budowy nie jest pomijany – sprawdź, czy tor zostanie ukończony w normalnym trybie budowy."
-      },
-      "step6": {
-        "title": "Poprowadź tor tuż nad główną arterią",
-        "description": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "open": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "variant": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "start": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "end": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "confirm": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "town": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "new": "Wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od zachodniego do wschodniego końca głównej arterii. Jeśli poprowadzisz go nad osią drogi, nie zahaczy o prywatne działki wzdłuż niej i unikniesz wykupu gruntu. Jeśli zboczysz z drogi na budynki, konieczny będzie wykup lub rozbiórka obiektów publicznych.",
-        "east": "Na koniec wybierz pozycję „Dwutorowa linia kolejowa” i poprowadź tor na wysokości 6 m od wschodniego końca głównej arterii do zachodniego końca wschodniego peronu. Gdy oba perony zostaną połączone, naciśnij „Dalej”, aby pominąć czas budowy."
-      },
-      "step7": {
-        "title": "Zbuduj zajezdnię",
-        "description": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "open": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "variant": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "start": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "end": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "confirm": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "town": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "new": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć.",
-        "east": "W panelu budowy wybierz „Zaplecze kolejowe” i zbuduj je na działce z czerwonym znacznikiem po północnej stronie miasteczka. Tu również wybierz miejsce samodzielnie. Naciśnij „Dalej”, aby pominąć czas budowy zajezdni i ją ukończyć."
-      },
-      "step8": {
-        "title": "Dopasuj łuki i nachylenie i połącz z linią główną",
-        "description": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "open": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "variant": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "start": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "end": "Wybierz „Tor kolejowy” i poprowadź go od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez znacznik na północnym wschodzie, aż do punktu włączenia w linię główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem możesz go dopracować, przeciągając wierzchołki i punkty kontrolne.",
-        "confirm": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "town": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "new": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne.",
-        "east": "Wybierz „Tor kolejowy” i poprowadź tor od naziemnego przyłącza po wschodniej stronie zajezdni szerokim łukiem na wschód, przez północno-wschodni znacznik, do punktu połączenia z linią główną na wysokości 6 m. Aby nie przekroczyć ograniczeń krzywizny i nachylenia, kieruj się czerwonymi punktami pośrednimi. Po zatwierdzeniu kształtu prawym przyciskiem myszy możesz go jeszcze dopasować, przeciągając wierzchołki i punkty kontrolne."
-      },
-      "step9": {
-        "title": "Doprowadź prąd z istniejącej elektrowni do zajezdni",
-        "description": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "open": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "variant": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "start": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "end": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "confirm": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "town": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "new": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź.",
-        "east": "Aby pociągi elektryczne mogły jeździć, trzeba doprowadzić linię energetyczną z elektrowni. Wybierz wariant „Linia energetyczna”, połącz przyłącze elektrowni ze wspólnym przyłączem po wschodniej stronie zajezdni i zatwierdź."
-      },
-      "step10": {
-        "title": "Uruchom linię kolejową",
-        "description": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "open": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "variant": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "start": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "end": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "confirm": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "town": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "new": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź.",
-        "east": "W menu „Transport publiczny” → „+ Nowa linia” wybierz rodzaj „Linia kolejowa regionalna”. Umieść przystanki na zachodnim i wschodnim peronie na estakadzie, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 5 minut, a następnie zatwierdź."
-      },
-      "step11": {
-        "title": "Sprawdź pozyskanie taboru i kursowanie",
-        "description": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "open": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "variant": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "start": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "end": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "confirm": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "town": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "new": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być.",
-        "east": "Przesuń czas do przodu i na ekranie zarządzania transportem publicznym sprawdź zdolność przewozową linii oraz odstęp między kursami. Zanim zajezdnia pozyska tabor, minie kilka miesięcy. Gdy linia uzyska zdolność przewozową, jej uruchomienie jest zakończone. Mieszkańcy wybierają trasę przejazdu, biorąc pod uwagę także dojście pieszo, więc przy krótkim odcinku między stacjami pasażerów może jeszcze nie być."
-      },
-      "step12": {
-        "title": "Podsumowanie budowy kolei",
-        "description": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "open": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "variant": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "start": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "end": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "confirm": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "town": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "new": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei.",
-        "east": "Kamera przesunęła się do zachodniej stacji. Przyjrzyj się pociągowi stojącemu przy peronie. Gotowe są perony, budynki stacji, linia główna, zajezdnia z torem dojazdowym, zasilanie i ustawienia linii. Za tobą wykup prywatnego gruntu i usunięcie obiektu publicznego, a na odcinku biegnącym tuż nad drogą udało się uniknąć wykupu. Sposób dopasowywania przebiegu toru przy kontroli promienia łuku i nachylenia przyda się też przy kolejnych budowach kolei."
-      }
-    },
     "complete": {
       "title": "Samouczek ukończony",
       "description": "Gratulacje! Samouczek został ukończony. Kliknij „Zakończ”, aby zamknąć przewodnik i dalej swobodnie grać w tym mieście.",
@@ -351,200 +229,10 @@
       "preparing": "Przygotowywanie stanu początkowego samouczka.",
       "finishFailed": "Nie udało się zakończyć samouczka. Spróbuj ponownie."
     },
-    "trade": {
-      "title": "Rozpocznij handel międzynarodowy",
-      "description": "Miejscowa fabryka szuka rynków zbytu za granicą. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
-      "step1": {
-        "description": "Do eksportu żywności produkowanej na tej wyspie potrzebne jest nabrzeże eksportowe. Zbuduj „Terminal kontenerowy” na nadmorskiej działce oznaczonej czerwonym znacznikiem. To samouczek, więc czas budowy zostanie pominięty.",
-        "title": "Zbuduj port kontenerowy"
-      },
-      "step2": {
-        "description": "Rozruch produkcji i transportu w fabryce potrwa kilka miesięcy, więc przesuń czas do przodu i sprawdź wyniki eksportu portu. Zamknij szczegóły terminalu kontenerowego i otwórz je ponownie – w informacjach o przeładunku zobaczysz wyniki importu i eksportu.",
-        "title": "Sprawdź eksport żywności"
-      },
-      "step3": {
-        "description": "Masz już miejsce do importu i eksportu drogą morską. Teraz stwórz miejsce do importu i eksportu towarów koleją. Zbuduj obiekt „Międzynarodowa stacja towarowa” na działce przy drodze oznaczonej czerwonym znacznikiem. Na wschodniej granicy znajdują się tor prowadzący do sąsiedniego kraju i graniczna stacja towarowa.",
-        "title": "Zbuduj międzynarodową stację towarową"
-      },
-      "step4": {
-        "open": "W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i w kategorii „Kolej” wybierz wariant „Platforma frachtowa kontenerowa”.",
-        "place": "Ułóż platformę na północ od międzynarodowej stacji towarowej, równolegle do niej. Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu (zachód), aby umieścić początek, i wewnątrz czerwonego okręgu (wschód), aby umieścić koniec, a potem kliknij prawym przyciskiem w widoku 3D, aby zatwierdzić kształt. Ustaw opcję „Strona peronu” na „Wewnętrzna” i przed zatwierdzeniem sprawdź, czy peron znajduje się po stronie budynku stacji (od południa). Gdy skończysz, kliknij przycisk „Dalej”.",
-        "title": "Zbuduj platformę obok stacji"
-      },
-      "step5": {
-        "description": "Kliknij „Wstecz”, aby wrócić do listy, wybierz „Tor kolejowy” i ułóż tor od wschodniego końca platformy do zachodniego końca toru biegnącego od granicznej stacji towarowej spoza miasta.",
-        "title": "Ułóż tor do granicy"
-      },
-      "step6": {
-        "title": "Zbuduj zajezdnię",
-        "description": "Zbuduj „Zaplecze kolejowe” na działce przy torze oznaczonej czerwonym znacznikiem. To samouczek, więc po kliknięciu „Dalej” czas budowy zostanie pominięty, a obiekt od razu zostanie ukończony."
-      },
-      "step7": {
-        "title": "Połącz zajezdnię z linią główną",
-        "description": "Ułóż tor dojazdowy od przyłącza na wschodnim końcu zajezdni do linii głównej. Włącz go do linii głównej nie pod kątem prostym, lecz pod niewielkim kątem, w kierunku wschodnim. Gdy skończysz, kliknij przycisk „Dalej”."
-      },
-      "step8": {
-        "description": "W panelu ikon otwórz menu „Drogi, kolej i infrastruktura” i za pomocą wariantu „Linia energetyczna” z kategorii „Energia elektryczna” połącz przyłącze elektrowni słonecznej na wschód od miasta z przyłączem zajezdni.",
-        "title": "Doprowadź prąd do zajezdni"
-      },
-      "step9": {
-        "description": "W menu „Transport publiczny” kliknij przycisk „+ Nowa linia” i wybierz rodzaj „Międzynarodowa linia frachtowa”. Umieść przystanki na platformach międzynarodowej stacji towarowej i granicznej stacji towarowej, a potem kliknij pierwszy przystanek, aby zamknąć pętlę i uruchomić linię. Na jednym torze pociągi nie mogą się mijać, więc ustaw docelowy odstęp między kursami na 45 minut – tyle potrzebuje jeden pociąg na kurs tam i z powrotem.",
-        "title": "Uruchom międzynarodową linię frachtową"
-      },
-      "step10": {
-        "description": "Przesuń czas do przodu i sprawdź, czy na międzynarodowej linii frachtowej zaczęły kursować pociągi towarowe. Zanim zajezdnia zatrudni pracowników, kupi materiały i przygotuje tabor, minie kilka miesięcy.",
-        "title": "Uruchom pociągi towarowe"
-      }
-    },
-    "mining": {
-      "title": "Rozpocznij wydobycie surowców",
-      "description": "Na wyspie kryją się cenne surowce, ale nie ma jak ich wywieźć. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
-      "step1": {
-        "description": "Włącz wyświetlanie zasobów naturalnych i otwórz panel szczegółów żyły rudy na południowym wschodzie.",
-        "title": "Sprawdź żyłę rudy"
-      },
-      "step2": {
-        "description": "Zbuduj obiekt „Kopalnia metalu” na działce z czerwonym znacznikiem nad żyłą rudy na południowym wschodzie. To samouczek, więc czas budowy zostanie pominięty.",
-        "title": "Zbuduj kopalnię"
-      },
-      "step3": {
-        "description": "Na dużej istniejącej działce na południowy wschód od kopalni zbuduj budynek „Stacja załadunku rudy”. Na stacji załadunku rudy urobek z kopalni jest ładowany do pociągów.",
-        "title": "Zbuduj stację załadunkową obok kopalni"
-      },
-      "step4": {
-        "description": "Na dużej istniejącej działce na południe od portu zbuduj budynek „Stacja rozładunku rudy”. Na stacji rozładunku rudy ruda przywieziona pociągiem jest wyładowywana i wywożona dalej.",
-        "title": "Zbuduj stację rozładunkową w pobliżu portu"
-      },
-      "step5": {
-        "description": "Zbuduj „Port ładunków masowych” na działce z czerwonym znacznikiem przy wybrzeżu.",
-        "title": "Zbuduj port ładunków masowych"
-      },
-      "step6": {
-        "open": "W kategorii kolejowej wybierz wariant „Platforma frachtowa rudy” i połącz po dwa znaczniki: na południowy zachód od stacji załadunkowej i na południe od stacji rozładunkowej. Peron każdej platformy skieruj w stronę jej obiektu.",
-        "loading": "W kategorii kolejowej wybierz wariant „Platforma frachtowa rudy” i połącz po dwa znaczniki: na południowy zachód od stacji załadunkowej i na południe od stacji rozładunkowej. Peron każdej platformy skieruj w stronę jej obiektu.",
-        "unloading": "W kategorii kolejowej wybierz wariant „Platforma frachtowa rudy” i połącz po dwa znaczniki: na południowy zachód od stacji załadunkowej i na południe od stacji rozładunkowej. Peron każdej platformy skieruj w stronę jej obiektu.",
-        "title": "Zbuduj platformę obok stacji"
-      },
-      "step7": {
-        "town": "Ułóż tor towarowy od wschodniego końca peronu przy porcie, obok punktu pośredniego przy drodze (od jego południowej strony), do północno-zachodniego końca peronu po stronie gór. Tor nie jest jeszcze połączony, więc musisz go ułożyć samodzielnie. Za pomocą łuków wyrównaj kierunek jazdy, a na odcinku wznoszącym się pod górę ustaw dopasowanie do terenu na „Bez dopasowania” i popraw kształt tak, aby zniknęły czerwone oznaczenia przekroczenia nachylenia i krzywizny. Dodaj punkty pośrednie, aby żaden odcinek nie był dłuższy niż 500 m.",
-        "climb": "Ułóż tor towarowy od wschodniego końca peronu przy porcie, obok punktu pośredniego przy drodze (od jego południowej strony), do północno-zachodniego końca peronu po stronie gór. Tor nie jest jeszcze połączony, więc musisz go ułożyć samodzielnie. Za pomocą łuków wyrównaj kierunek jazdy, a na odcinku wznoszącym się pod górę ustaw dopasowanie do terenu na „Bez dopasowania” i popraw kształt tak, aby zniknęły czerwone oznaczenia przekroczenia nachylenia i krzywizny. Dodaj punkty pośrednie, aby żaden odcinek nie był dłuższy niż 500 m.",
-        "title": "Połącz obie stacje torem"
-      },
-      "step8": {
-        "title": "Zbuduj zajezdnię",
-        "description": "Zbuduj „Zaplecze kolejowe” na istniejącej działce na południowy zachód od portu. Ustaw je tak, aby od przyłącza na wschodnim końcu dało się poprowadzić tor do peronu przy porcie."
-      },
-      "step9": {
-        "title": "Połącz zajezdnię z linią główną",
-        "description": "Ułóż tor dojazdowy od naziemnego przyłącza na wschodnim końcu zajezdni do zachodniego końca peronu przy porcie. Włącz go płynnie, pod niewielkim kątem."
-      },
-      "step10": {
-        "description": "Poprowadź linię energetyczną od przyłącza istniejącej elektrowni słonecznej do wspólnego przyłącza na wschodnim końcu zajezdni.",
-        "title": "Doprowadź prąd do zajezdni"
-      },
-      "step11": {
-        "description": "Wybierz Transport publiczny → Nowa linia → Linia przewozu rudy, umieść przystanki na towarowych peronach dla rudy po stronie gór i po stronie portu, a potem kliknij pierwszy przystanek, aby zamknąć pętlę. Na jednym torze pociągi nie mogą się mijać, więc ustaw docelowy odstęp między kursami na 45 minut – tyle potrzebuje jeden pociąg na kurs tam i z powrotem – i zatwierdź.",
-        "title": "Uruchom linię przewozu rudy"
-      },
-      "step12": {
-        "description": "Przesuń czas do przodu, aby ruszyły wydobycie, załadunek, transport kolejowy, rozładunek i eksport. Pozyskanie taboru i rozruch transportu potrwają kilka miesięcy.",
-        "title": "Przesuń czas do przodu"
-      },
-      "step13": {
-        "description": "Przesuń czas do przodu i w szczegółach portu ładunków masowych na wybrzeżu sprawdź odbiór i eksport rudy. Pozyskanie taboru, wydobycie i transport potrwają kilka miesięcy.",
-        "title": "Sprawdź eksport rudy"
-      }
-    },
-    "tourism": {
-      "title": "Rozwiń turystykę",
-      "description": "Na wyspie brakuje portu i noclegów dla turystów odwiedzających ruiny, a także linii autobusowej dla podróżnych. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
-      "step1": {
-        "description": "Zbuduj „Hotel wypoczynkowy” na działce oznaczonej czerwonym znacznikiem na zachód od starożytnych ruin. To samouczek, więc czas budowy zostanie pominięty.",
-        "title": "Zbuduj hotel obok ruin"
-      },
-      "step2": {
-        "description": "Do przyjmowania turystów potrzebny jest port. Zbuduj „Terminal statków wycieczkowych” na oznaczonej znacznikiem działce w porcie.",
-        "title": "Zbuduj terminal statków wycieczkowych"
-      },
-      "step3": {
-        "description": "Turyści nie mają własnych samochodów, więc trzeba zapewnić transport publiczny. W menu „Transport publiczny” → „Nowa linia” wybierz rodzaj „Linia autobusowa”. Na drogach z czerwonymi znacznikami umieść przystanki w kolejności: port → osiedle → ruiny → osiedle, a na koniec kliknij przystanek w porcie, aby zamknąć pętlę. Ustaw cenę biletu na 0 i docelowy odstęp między kursami na 1 minutę, a następnie zatwierdź.",
-        "title": "Utwórz linię autobusową łączącą port z ruinami"
-      },
-      "step4": {
-        "description": "Przesuń czas do przodu i powitaj turystów. Uruchomienie obiektów i pozyskanie autobusów potrwa kilka miesięcy.",
-        "title": "Przesuń czas do przodu"
-      },
-      "step5": {
-        "description": "Sprawdź obroty lokalu gastronomicznego przy ruinach i liczbę pasażerów utworzonej linii autobusowej. Krok zostanie zaliczony, gdy przyjadą turyści, obroty lokalu przekroczą poziom z początku samouczka, a autobusy będą miały pasażerów. W razie potrzeby przesuń czas jeszcze dalej.",
-        "title": "Sprawdź obroty i pasażerów autobusów"
-      }
-    },
     "intro": {
-      "controls": "Obejmujesz właśnie urząd burmistrza – prosimy cię o zbudowanie miasta, w którym mieszkańcy będą mogli żyć spokojnie i bezpiecznie. W tym mieście nie ma jeszcze mieszkań dla nowych mieszkańców ani niezbędnego do życia prądu i wody. Przedłuż drogę, wytycz osiedle i doprowadź do nowych domów prąd i wodę.",
-      "scenario4": "Chcemy połączyć koleją osiedle mieszkaniowe z miejscami pracy, ale na planowanej trasie stoją prywatne budynki i publiczny szpital. Wykup działki i wyburz szpital, żeby zrobić miejsce na tory. Poprowadź linię wiaduktem nad drogą, zwracając uwagę na łuki i nachylenie torów. Gdy stacje i zajezdnia będą gotowe, podłącz zasilanie i uruchom pociągi.",
-      "trade": "Miejscowa fabryka żywności zwróciła się z prośbą o pomoc w sprzedaży swoich produktów za granicą. Przydałby się też sposób sprowadzania z zagranicy towarów potrzebnych w mieście. Wyślij żywność z fabryki za granicę przez port, a brakujące w mieście towary sprowadź pociągiem towarowym z sąsiedniego kraju.",
-      "mining": "Na tej wyspie kryją się cenne surowce. Nie ma jednak jak przewieźć ich z gór do portu, więc wyspa nie może wykorzystać tego bogactwa w swoim przemyśle. Otwórz kopalnię w górach i przewoź rudę koleją do portu, skąd wyspa będzie mogła ją eksportować.",
-      "tourism": "Mieszkańcy wyspy chcieliby, aby starożytne ruiny w głębi lądu mogło zobaczyć więcej osób. Brakuje jednak portu i noclegów dla podróżnych, a z portu do miasta nie kursuje jeszcze żadna linia autobusowa. Zbuduj hotel przy ruinach i uruchom linię autobusową z terminalu pasażerskiego do ruin. Gdy pojawią się turyści, sprawdź liczbę pasażerów autobusu i obroty restauracji przy ruinach.",
+      "controls": "Właśnie obejmujesz urząd burmistrza: zbuduj miasto, w którym żyje się spokojnie. Domy w tej miejscowości nie mają jeszcze prądu ani wody. Rozejrzyj się po mieście, a potem doprowadź do domów prąd i wodę, przyłącz pobliskie przedmieście i uruchom metro jadące za granicę.",
       "heading": "Prośba do burmistrza",
-      "windowTitle": "Samouczek",
-      "marine": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. Usyp w morzu teren pod nabrzeże dla tankowców i doprowadź do niego rurociąg z podmorskiego złoża, aby eksportować ropę. Przerzuć most wiszący nad wejściem do zatoki i połącz wyspę z miastem promem."
-    },
-    "marine": {
-      "title": "Zagospodaruj morze",
-      "description": "To miasto nad zatoką nie ma jeszcze ani portu, ani instalacji naftowych. Usyp w morzu teren pod nabrzeże dla tankowców i doprowadź do niego rurociąg z podmorskiego złoża, aby eksportować ropę. Przerzuć most wiszący nad wejściem do zatoki i połącz wyspę z miastem promem.",
-      "step1": {
-        "title": "Zaplanuj zasypywanie akwenu",
-        "description": "Port potrzebuje nabrzeża, przy którym mogą cumować duże statki, oraz terenu pod obiekty. Zasyp akwen w głębi zatoki, aby powstał teren pod port. Kliknij ikonę robót ziemnych, klikaj po kolei lewym przyciskiem myszy cztery czerwone znaczniki, aby wyznaczyć obszar, i zamknij go prawym przyciskiem. Sprawdź, czy w kosztorysie jako rodzaj robót widnieje „Zasypywanie akwenu”, i zatwierdź prace."
-      },
-      "step2": {
-        "title": "Ukończ teren odzyskany z morza",
-        "description": "Kliknij „Start”, aby przesunąć czas o co najmniej miesiąc, a potem kliknij „Dalej”. W tym samouczku nie ma firm budowlanych, więc „Dalej” pominie czas budowy przy zasypywaniu akwenu. Po ukończeniu w miejscu morza pojawi się ląd, a jego krawędź od strony morza stanie się nabrzeżem, przy którym mogą cumować statki."
-      },
-      "step3": {
-        "title": "Poprowadź drogę na teren odzyskany z morza",
-        "description": "Nawet jeśli na terenie odzyskanym z morza stanie port czy terminal naftowy, bez połączenia drogowego ludzie nie dojadą do pracy, a towarów nie będzie jak przewozić. Poprowadź drogę od końca drogi w mieście na teren odzyskany z morza. W tym samouczku droga zostaje ukończona od razu po zatwierdzeniu. Kliknij przycisk „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy."
-      },
-      "step4": {
-        "title": "Zbuduj molo dla tankowców",
-        "description": "Tankowce przewożące ropę to duże statki, więc port można zbudować tylko tam, gdzie morze przed nabrzeżem jest wystarczająco głębokie. Przed nabrzeżem zasypanego terenu woda jest głęboka, więc to dobre miejsce na port. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Nabrzeże tankowców”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
-      },
-      "step5": {
-        "title": "Przerzuć most wiszący nad wejściem do zatoki",
-        "description": "Autostrada urywa się na obu brzegach wejścia do zatoki. Wejście ma aż 1,6 km szerokości i zwykły most na rzędzie filarów go nie pokona, więc połącz brzegi mostem wiszącym, który pokonuje długi dystans jednym przęsłem. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Autostrady” wybierz „4-pasowy most wiszący” i poprowadź go od północnego końca (niebieski okrąg) do południowego (czerwony okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
-      },
-      "step6": {
-        "title": "Znajdź podmorskie złoże ropy",
-        "description": "Teraz wykorzystasz zasoby morza. Zanim zbudujesz terminal naftowy, sprawdź, czy pod pobliskim dnem morskim jest złoże ropy. Kliknij „Widok” w kokpicie, aby otworzyć panel widoku.",
-        "show": "Na pionowej liście kart wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Zobaczysz złoże ropy rozciągające się pod dnem zatoki. Kliknij złoże w pobliżu czerwonego znacznika, aby otworzyć jego szczegóły."
-      },
-      "step7": {
-        "title": "Zbuduj terminal naftowy",
-        "description": "Ropa wydobyta z podmorskiego złoża płynie rurociągiem do terminalu naftowego na brzegu, skąd trafia na rynek. Terminal buduje się przy nabrzeżu, do którego można doprowadzić rurociąg. Kliknij ikonę budynków, w kategorii „Porty” wybierz „Terminal rurociągu naftowego”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na nabrzeżu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
-      },
-      "step8": {
-        "title": "Zbuduj platformę naftową",
-        "description": "Platformę naftową, która wydobywa ropę, trzeba zbudować na morzu dokładnie nad złożem. Kliknij ikonę budynków, w kategorii „Rolnictwo i zasoby” wybierz obiekt „Platforma naftowa na morzu”, kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu na morzu, aby wskazać miejsce, i kliknij „Zatwierdź” w panelu budowy. W tym samouczku czas budowy zostanie pominięty."
-      },
-      "step9": {
-        "title": "Połącz je rurociągiem",
-        "description": "Prześlij ropę wydobytą przez platformę podmorskim rurociągiem do terminalu naftowego. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Ropa naftowa” wybierz „Podmorski rurociąg naftowy” i poprowadź go od przyłącza platformy do przyłącza terminalu naftowego. Po zatwierdzeniu kliknij „Dalej”, a rurociąg od razu zostanie ukończony."
-      },
-      "step10": {
-        "title": "Wyeksportuj ropę",
-        "description": "Terminal naftowy sprzedaje dostarczoną ropę na rynku, a molo dla tankowców ją skupuje i eksportuje statkami za granicę. Zanim zbiorą się pracownicy i ropa zacznie się sprzedawać, minie kilka miesięcy. Kliknij „Start”, aby przesunąć czas o kilka miesięcy, a potem kliknij „Dalej”. Jeśli eksport jeszcze się nie rozpoczął, przesuń czas nieco dalej i kliknij ponownie."
-      },
-      "step11": {
-        "title": "Zbuduj molo promowe",
-        "description": "Z wyspy u wybrzeża nie da się dostać do miasta. Uruchom prom, aby jej mieszkańcy mogli dojeżdżać do miasta. Najpierw zbuduj molo promowe na brzegu miasta. W panelu ikon otwórz menu „Drogi, kolej i infrastruktura”, w kategorii „Szlaki żeglugowe” wybierz „Molo promowe” i poprowadź je od brzegu (niebieski okrąg) w morze (czerwony okrąg). Zatwierdź kształt prawym przyciskiem myszy, kliknij „Zatwierdź” w panelu budowy, a potem „Dalej”."
-      },
-      "step12": {
-        "title": "Wytycz szlak promowy",
-        "description": "Teraz wytycz szlak, którym prom popłynie od mola na wyspie do mola w mieście. Szlak nie może przebiegać przez ląd, więc poprowadź go wokół północnej strony wyspy i pod mostem wiszącym w wejściu do zatoki, klikając po drodze lewym przyciskiem myszy, aby stawiać punkty. W kategorii „Szlaki żeglugowe” wybierz „Szlak promowy”, połącz koniec mola na wyspie z końcem mola w mieście, zatwierdź, a potem kliknij „Dalej”."
-      },
-      "step13": {
-        "title": "Uruchom linię promową",
-        "description": "Na koniec utwórz linię promową kursującą po tym szlaku. Wybierz Transport publiczny → Nowa linia → Linia promowa, umieść przystanki przy molu na wyspie i przy molu w mieście, kliknij pierwszy przystanek, aby zamknąć pętlę, i zatwierdź. Gdy linia powstanie, samouczek zostanie ukończony. Aby statki faktycznie kursowały, potrzebny jest też dok remontowy, który je wynajmuje."
-      }
+      "windowTitle": "Samouczek"
     }
   },
   "tips": {

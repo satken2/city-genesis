@@ -82,12 +82,7 @@
               },
               "scenario": {
                 "enum": [
-                  "controls",
-                  "scenario4",
-                  "trade",
-                  "mining",
-                  "tourism",
-                  "marine"
+                  "controls"
                 ]
               },
               "action": {
@@ -375,12 +370,7 @@
                     },
                     "scenario": {
                       "enum": [
-                        "controls",
-                        "scenario4",
-                        "trade",
-                        "mining",
-                        "tourism",
-                        "marine"
+                        "controls"
                       ]
                     },
                     "action": {
@@ -475,12 +465,7 @@
                     },
                     "scenario": {
                       "enum": [
-                        "controls",
-                        "scenario4",
-                        "trade",
-                        "mining",
-                        "tourism",
-                        "marine"
+                        "controls"
                       ]
                     },
                     "action": {
@@ -906,12 +891,7 @@
             },
             "scenario": {
               "enum": [
-                "controls",
-                "scenario4",
-                "trade",
-                "mining",
-                "tourism",
-                "marine"
+                "controls"
               ]
             },
             "action": {

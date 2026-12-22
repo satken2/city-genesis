@@ -126,17 +126,17 @@ public class IpcClient : MonoBehaviour
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
     public event Action<bool, int?> OnNightViewSet;
-    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, whether the day rests at noon). Sent on
+    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, the sky during the countdown). Sent on
     // changes and Unity restarts only, so deliver the latest value on subscription like the ambience volume.
-    private Action<float, bool, bool> _onClockSet;
-    private (float cycleSeconds, bool stopped, bool holdNoon)? _clockSettings;
-    public event Action<float, bool, bool> OnClockSet
+    private Action<float, bool, WeatherClock.TurnSky> _onClockSet;
+    private (float cycleSeconds, bool stopped, WeatherClock.TurnSky sky)? _clockSettings;
+    public event Action<float, bool, WeatherClock.TurnSky> OnClockSet
     {
         add
         {
             _onClockSet += value;
             if (_clockSettings.HasValue)
-                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.holdNoon);
+                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
         }
         remove { _onClockSet -= value; }
     }
@@ -1013,6 +1013,22 @@ public class IpcClient : MonoBehaviour
                     CitizenFollow.Ensure().Unfollow(GetParamInt(payload, "citizen_id"));
                     break;
 
+                case "vehicle:query":
+                    VehicleRide.Ensure().SendState();
+                    break;
+
+                case "vehicle:ride":
+                    VehicleRide.Ensure().Ride(GetParamString(payload, "view"));
+                    break;
+
+                case "vehicle:leave":
+                    VehicleRide.Ensure().Leave();
+                    break;
+
+                case "vehicle:close":
+                    VehicleRide.Ensure().Clear();
+                    break;
+
                 case "weather:set":
                     OnWeatherSet?.Invoke(GetParamString(payload, "id"));
                     break;
@@ -1026,8 +1042,8 @@ public class IpcClient : MonoBehaviour
                 case "clock:set":
                     _clockSettings = (GetParamFloat(payload, "cycle_seconds"),
                         bool.TryParse(GetParamString(payload, "stopped"), out bool stopped) && stopped,
-                        bool.TryParse(GetParamString(payload, "hold_noon"), out bool holdNoon) && holdNoon);
-                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.holdNoon);
+                        Enum.TryParse(GetParamString(payload, "sky"), true, out WeatherClock.TurnSky sky) ? sky : WeatherClock.TurnSky.Evening);
+                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
                     break;
 
                 case "clock:extend":
@@ -1784,8 +1800,20 @@ public class IpcClient : MonoBehaviour
         SendEnvelope("citizen:follow_state", new Dictionary<string, object> { ["citizen_id"] = citizenId, ["following"] = following });
     }
 
+    /// <summary>Opens the vehicle panel. One panel serves whichever vehicle was clicked last; its content comes from vehicle:state.</summary>
+    public void EmitOpenVehiclePanel()
+    {
+        SendEnvelope("world:select_object", new Dictionary<string, object> { ["window_type"] = "vehicle_detail", ["entity"] = null });
+    }
+
     /// <summary>
-    /// Sends view:ui_visibility. Hides Tauri windows during fly/capture/drive/interior mode.
+    /// Sends vehicle:state, the whole state of the clicked vehicle, on changes and in reply to vehicle:query. alive turns false when the vehicle
+    /// leaves the scene; view is the current ride view, null while not riding.
+    /// </summary>
+    public void EmitVehicleState(Dictionary<string, object> state) => SendEnvelope("vehicle:state", state);
+
+    /// <summary>
+    /// Sends view:ui_visibility. Hides Tauri windows during fly/capture/drive/ride/interior mode.
     /// keepWindowTypes lists window types that remain visible while other UI (HUD, unrelated popups) is cloaked.
     /// </summary>
     public void EmitUiVisibility(bool visible, string[] keepWindowTypes = null)

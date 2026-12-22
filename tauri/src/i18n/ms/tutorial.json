@@ -3,7 +3,7 @@
     "startButton": "Mula",
     "controls": {
       "title": "Kawalan asas",
-      "description": "Pelajari matlamat anda sebagai datuk bandar dan cara merancang sebelum memajukan masa. Selepas mencuba kawalan kamera, anda akan memanjangkan jalan untuk membina kawasan kediaman baharu, menyediakan rumah, elektrik dan air, serta menggabungkan kawasan kediaman pinggir bandar.",
+      "description": "Ketahui matlamat anda sebagai datuk bandar serta cara merancang dahulu sebelum memajukan masa. Jelajahi bandar untuk melihat cara bangunan, ikon, landasan kereta api, pelabuhan dan lapangan terbang berfungsi, kemudian sambungkan jalan ke pinggir bandar, bekalkan elektrik dan air ke rumah dan jalankan metro.",
       "step1": {
         "title": "Mulakan pembinaan bandar sebagai datuk bandar",
         "role": "City Genesis ialah permainan membangunkan bandar sebagai datuk bandar. Anda merancang pembinaan jalan dan kemudahan, menentukan kegunaan tanah, cukai serta belanjawan perkhidmatan awam. Tugas datuk bandar ialah mewujudkan persekitaran yang menyokong kehidupan dan aktiviti penduduk serta syarikat. Tekan “Seterusnya” untuk meneruskan.",
@@ -20,62 +20,87 @@
         "description": "“Mod terbang” dimulakan dengan Shift+F. Gunakan W/A/S/D untuk bergerak mengikut arah pandangan, tetikus untuk melihat sekeliling dan R/F untuk naik atau turun. Tekan Esc untuk keluar. “Mod sinematik” dimulakan dengan butang di penjuru kiri atas skrin. Kamera mengelilingi bandar dan anda boleh melihat sekeliling dengan tetikus. Shift menukar antara mengelilingi dan bergerak, Space untuk jeda dan Backspace untuk main undur. Dalam kedua-dua mod, panel di skrin disembunyikan. Selepas mencubanya, tekan Esc untuk kembali ke skrin biasa, kemudian tekan “$t(tutorial.nextButton)”."
       },
       "step4": {
-        "title": "Lihat sempadan bandar",
-        "description": "Kamera kini berada di sempadan timur bandar. Anda boleh membina di dalam kawasan segi empat tepat yang memaparkan rupa bumi secara terperinci. Kamera juga hanya bergerak di dalam sempadan ini. Tekan “$t(tutorial.nextButton)” untuk mula membina kawasan perumahan."
+        "title": "Tinjau sekeliling pekan",
+        "hall": "Sebelum mula membina jalan, mari tinjau pekan ini satu per satu dari kiri. Yang pertama ialah dewan bandaran. Di sinilah anda bekerja sebagai datuk bandar, dan setiap bandar bermula dengan menempatkan dewan bandaran.",
+        "homes": "Rumah kecil di sebelah kiri ialah rumah sesebuah dan bangunan besar di sebelah kanan ialah pangsapuri. Selagi ada lot, penduduk dan syarikat akan membina sendiri kediaman, kedai, pejabat dan bangunan lain."
       },
       "step5": {
-        "title": "Biarkan bandar berkembang sendiri",
-        "run": "Mula-mula, mari majukan masa. Tekan “Mula” di kokpit sekali sahaja.",
-        "proposal": "Apabila lot kosong tinggal sedikit, bandar akan mencadangkan peluasan rangkaian jalan pada akhir giliran. Pada peta, garisan ialah jalan baharu dan petak ialah lot yang terhasil apabila jalan siap. Semak anggaran kos, kemudian tekan “OK” untuk meluluskan cadangan.",
-        "explain": "Jalan yang diluluskan berstatus “Pembinaan dirancang”. Apabila siap, lot terhasil di sepanjang jalan, dan penduduk serta syarikat mula mendirikan bangunan. Anda tidak perlu menunggu cadangan: anda juga boleh mewarnakan kawasan dengan “Pembangunan bandar automatik” pada panel ikon untuk meluaskan bandar. Seterusnya, mari bina jalan dengan tangan anda sendiri. Tekan “Seterusnya”."
+        "title": "Bangunan yang usang",
+        "aged": "Ini bangunan yang sama dengan pangsapuri tadi, tetapi dindingnya kotor. Dinding yang kotor menandakan bangunan itu semakin usang.",
+        "closed": "Bangunan yang bidai gulungnya ditutup dan tapaknya ditumbuhi rumpai telah berhenti beroperasi.",
+        "collapsed": "Timbunan runtuhan ialah bangunan yang runtuh akibat usang atau kebakaran. Ia ditandai dengan ikon ini dan kekal di situ sehingga anda sebagai datuk bandar mengalihkannya."
       },
       "step6": {
-        "title": "Panjangkan jalan",
-        "description": "Sudah tentu, sebagai datuk bandar anda juga boleh membina jalan secara manual. Mari panjangkan jalan timur-barat pekan ini ke arah barat untuk membuka laluan ke kawasan kediaman. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan.",
-        "confirm": "Tanah di sepanjang jalan dibahagikan kepada lot apabila jalan itu siap dibina. Dalam “Lot tepi jalan yang dicipta apabila siap” pada panel pembinaan, anda boleh memilih saiz setiap lot bagi sisi kiri dan kanan jalan. Tentukan mengikut jenis bangunan yang ingin anda terima: lot kecil sesuai untuk kediaman, manakala lot besar sesuai untuk kilang dan ladang. Jalan ini untuk kawasan kediaman, jadi biarkan seperti sedia ada. Tekan “Sahkan” pada panel pembinaan untuk menyimpan, kemudian tekan butang “Seterusnya”."
+        "title": "Insiden dan kemalangan",
+        "fire": "Bangunan yang mengeluarkan api dan asap sedang terbakar. Jika ada balai bomba berhampiran, kerosakan dapat dikurangkan.",
+        "crime": "Jenayah telah berlaku di bangunan yang mempunyai ikon ini. Contengan di dinding dan sampah yang bertaburan menandakan kawasan yang tidak selamat. Bina balai polis untuk menjaga keselamatan.",
+        "sanitation": "Di tempat beg sampah bertimbun di tepi jalan dan ikon ini muncul, kebersihannya teruk dan kesihatan penduduk terjejas. Tambahkan loji pembakaran sisa dan loji rawatan kumbahan.",
+        "accident": "Kereta remuk di jalan bermakna kemalangan jalan raya telah berlaku. Kemalangan lebih mudah berlaku di jalan yang sesak dan di jalan yang had lajunya terlalu tinggi."
       },
       "step7": {
+        "title": "Bangunan dan jalan dalam pembinaan",
+        "planned": "Bangunan separa lut sinar ialah rancangan yang belum dibina. Rancangan yang mempunyai ikon, seperti di sebelah kanan, sedang ditangguhkan: kerja pembinaan tidak bermula sehingga anda menetapkan tarikh mula.",
+        "constructing": "Apabila kerja bermula, tanah diratakan di dalam kawasan berpagar seperti di sebelah kiri, kemudian bangunan meninggi di dalam perancah seperti di sebelah kanan. Ikon di sebelah kanan menandakan kerja pembinaan lewat kerana kekurangan dana.",
+        "demolishing": "Bangunan yang semakin rendah sedikit demi sedikit dari tingkat atas sedang dirobohkan.",
+        "road": "Jalan juga kelihatan seperti tapak pembinaan sehingga siap. Ikon ini menandakan kerja jalan lewat kerana kekurangan dana."
+      },
+      "step8": {
+        "title": "Masalah lokasi",
+        "nonconforming": "Ikon ini menandakan bangunan yang tidak mematuhi peraturan bangunan lotnya. Bangunan ini tidak dibaiki, jadi ia akan dirobohkan apabila usang.",
+        "far": "Ikon ini menandakan bangunan yang jauh dari jalan. Orang dan barangan sukar keluar masuk, jadi panjangkan jalan sehingga berhampiran dengannya.",
+        "resource": "Ikon ini menandakan sumber asli yang hampir habis. Apabila sumber itu habis, kemudahan yang melombong atau mengambil air di situ tidak dapat beroperasi lagi."
+      },
+      "step9": {
+        "title": "Amaran daripada kemudahan",
+        "capacity": "Ikon ini menandakan kemudahan yang beroperasi hampir pada had kapasitinya. Ia hampir tidak dapat memenuhi permintaan tambahan, jadi pertimbangkan untuk menambah kemudahan.",
+        "disconnected": "Ikon ini menandakan kemudahan yang tidak disambungkan dengan talian elektrik atau paip penyalur air. Pencawang elektrik ini juga tidak dapat mengagihkan elektrik sehingga talian elektrik disambungkan.",
+        "stopped": "Ikon ini menandakan kemudahan elektrik, air atau utiliti lain telah terhenti atau runtuh. Selagi stesen pam air ini terhenti, air tidak sampai ke bangunan di sekitarnya.",
+        "understaffed": "Ikon ini menandakan kemudahan awam yang tidak dapat menjalankan fungsinya. Hospital ini kekurangan pekerja. Klik kemudahan itu untuk melihat apa yang tidak mencukupi."
+      },
+      "step10": {
+        "title": "Bahagian Timur",
+        "signs": "Papan biru dan hijau di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
+        "slum": "Pondok-pondok kecil yang berhimpit ini ialah kawasan setinggan. Ia merebak apabila semakin ramai orang tidak menemui tempat tinggal dan mengecil apabila kediaman sudah mencukupi.",
+        "monorail": "Yang bergerak di atas jalan ialah monorel. Landasannya boleh dibina betul-betul di atas jalan, jadi monorel boleh merentasi jalan utama dan laluan kargo hingga ke lapangan terbang.",
+        "ropeway": "Kereta kabel naik ke gunung. Letakkan dua stesen dan sambungkannya, lalu orang boleh dibawa walaupun di cerun curam.",
+        "stations": "Terdapat dua stesen di landasan ini. Platform sahaja boleh digunakan sebagai stesen, seperti di sebelah kiri, tetapi jika anda menempatkan bangunan stesen, seperti di sebelah kanan, beberapa platform boleh digabungkan menjadi satu stesen.",
+        "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya.",
+        "border": "Kawasan segi empat tepat yang memaparkan rupa bumi secara terperinci ialah tanah tempat anda boleh membina bandar. Jalan dan landasan bersambung melepasi sempadannya, dan di sebelah sana kelihatan pusat pemeriksaan sempadan serta sebuah lagi stesen."
+      },
+      "step11": {
+        "title": "Kereta Api Kargo dan Lapangan Terbang",
+        "freight": "Kereta api kargo menghubungkan stesen kargo antarabangsa dengan stesen kargo di luar bandar dan berdagang dengan luar negara. Tambah platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
+        "overpass": "Lintasan searas di kiri merentasi landasan pada aras yang sama, manakala jalan bertingkat di kanan melintas di atasnya.",
+        "airport": "Lapangan terbang berfungsi apabila anda membina terminal di lot yang bersentuhan dengan landasan kapal terbang. Landasan di bandar ini pendek; biasanya yang jauh lebih panjang diperlukan.",
+        "lrt": "Yang bergerak di tengah jalan ialah LRT. Di jalan yang mempunyai landasan, LRT berkongsi jalan dengan kereta."
+      },
+      "step12": {
+        "title": "Tepi laut dan tarikan pelancongan",
+        "port": "Sesetengah bangunan hanya boleh dibina di tepi air. Terminal kontena ini salah satu daripadanya: ia terletak di lot yang menghadap laut dan bertukar barangan dengan dunia luar melalui kapal.",
+        "island": "Dengan menambak laut, anda malah boleh membina pulau buatan seperti ini. Sebaik sahaja dihubungkan dengan jambatan, bangunan boleh didirikan di situ sama seperti di tanah besar.",
+        "landfill": "Tapak pelupusan sampah ialah tempat sampah dilonggokkan. Kos pembinaannya murah, tetapi ia memerlukan tanah yang luas dan mencemarkan udara sekeliling, jadi elok dijauhkan dari perumahan.",
+        "offshore": "Ada juga kemudahan yang dibina di laut. Ladang angin luar pesisir ini menjana elektrik tanpa menggunakan tanah di darat dan menghantarnya ke pantai melalui talian elektrik.",
+        "landmark": "Tarikan pelancongan membawa pelancong dari luar bandar. Anda tidak boleh membinanya sendiri, jadi apabila menemuinya, sediakan hotel dan pengangkutan supaya bandar lebih meriah."
+      },
+      "step13": {
+        "title": "Kemudahan Laut dan Gunung",
+        "oil": "Pelantar minyak mengepam minyak mentah dari dasar laut. Saluran paip dasar laut membawanya ke terminal di pantai.",
+        "ferry": "Feri bergerak antara dua jeti melalui lorong feri dan membawa orang serta kereta. Limbungan penyelenggaraan di sebelahnya menyediakan kapal.",
+        "ore": "Bijih dari lombong logam dimuatkan ke kereta api di stesen pemuatan bersebelahan lalu dibawa ke stesen pemunggahan berhampiran pelabuhan.",
+        "farewell": "Lawatan pekan tamat di sini. Kemudahan yang anda lihat akan kekal, jadi datanglah semula apabila anda ingin tahu cara membina sesuatu. Anda boleh menyemak maksud ikon pada bila-bila masa dalam tab “Amaran” pada panel paparan."
+      },
+      "step14": {
+        "title": "Sambungkan Jalan ke Pinggir Bandar",
+        "description": "“Blok Perumahan Pinggir Bandar” di luar bandar boleh diterima apabila jalan sampai ke pintu masuknya. Tarik jalan dari jalan utama ke pinggir bandar di belakang. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan."
+      },
+      "step15": {
         "title": "Siapkan jalan",
         "description": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap bulan selagi kerja sedang berjalan.",
         "description_week": "Jalan itu masih “Pembinaan dirancang”. Jalan yang baru dirancang belum boleh digunakan; orang dan kereta hanya boleh melaluinya selepas kerja pembinaan selesai. Tekan “Mula” di kokpit 2-3 kali untuk memajukan masa dan tunggu sehingga siap. Kos pembinaan dikenakan setiap minggu selagi kerja sedang berjalan."
       },
-      "step8": {
-        "title": "Lot telah dicipta",
-        "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Bangunan hanya boleh didirikan di atas lot, dan lot yang menghadap jalan membolehkan orang dan barangan keluar masuk. Untuk menambah lot di sepanjang jalan sedia ada, gunakan “Lot tanah” pada panel ikon."
-      },
-      "step9": {
-        "title": "Cipta daerah",
-        "description": "Sebelum membina, tentukan dahulu hala tuju jalan ini. Tanpa hala tuju, kilang mungkin didirikan betul-betul di sebelah rumah. Hala tuju setiap tempat ditentukan mengikut unit “Daerah”. Daerah ditetapkan mengikut jalan, dan lot termasuk dalam daerah jalan yang dihadapinya. Tekan “Daerah” pada panel ikon untuk membuka tetingkap suntingan daerah; anda akan dapati seluruh pekan kini ialah satu daerah sahaja.",
-        "create": "Gunakan kaedah pemilihan “Mengikut sisi jalan”. Tukar alat kepada “Cipta daerah baharu”, kemudian tahan kekunci Ctrl dan seret di sepanjang jalan yang anda panjangkan tadi. Kedua-dua sisi jalan yang diwarnakan, bersama lot yang menghadapnya, akan menjadi daerah baharu."
-      },
-      "step10": {
-        "title": "Daerah telah dipisahkan",
-        "description": "Jalan baharu telah dipisahkan daripada pusat pekan sebagai daerah tersendiri. Anda boleh menyemak penduduk dan harga mengikut daerah serta menentukan bangunan yang boleh dibina di situ, jadi setiap kawasan boleh dibangunkan mengikut kesesuaiannya. Selepas menyemaknya, tutup tetingkap suntingan daerah."
-      },
-      "step11": {
-        "title": "Buka butiran daerah",
-        "description": "Mari tetapkan daerah baharu ini sebagai kawasan kediaman. Paparkan daerah dengan ikon di bahagian kiri bawah skrin, kemudian klik label daerah yang baru anda cipta untuk membuka butirannya."
-      },
-      "step12": {
-        "title": "Jadikan kawasan kediaman",
-        "description": "Peraturan bangunan di bahagian bawah panel menentukan bangunan yang boleh dibina di atas lot dalam daerah ini. Kita mahu kawasan ini menjadi tempat tinggal yang tenang, jadi klik semua bangunan selain “Pangsapuri” dan “Rumah sesebuah” untuk menyahaktifkannya."
-      },
-      "step13": {
-        "title": "Semak lot",
-        "description": "Peraturan yang ditetapkan untuk daerah dikenakan pada semua lot dalam daerah itu. Paparkan lot dengan ikon di bahagian kiri bawah skrin, kemudian klik lot yang bertanda merah untuk membuka butirannya."
-      },
-      "step14": {
-        "title": "Peraturan telah dikenakan",
-        "description": "Di bahagian bawah panel lot, anda dapat melihat peraturan daerah yang hanya membenarkan “Pangsapuri” dan “Rumah sesebuah”. Kini hanya kediaman boleh dibina di lot sepanjang jalan ini. Anda tidak perlu menetapkan lot satu per satu; apabila hala tuju daerah ditentukan, seluruh jalan akan mengikutinya."
-      },
-      "step15": {
-        "title": "Bina kediaman",
-        "description": "Mari bina perumahan awam. Biasanya, kediaman dibina secara automatik oleh pihak swasta apabila ada orang yang ingin tinggal di sini, tetapi perumahan awam yang dibina oleh kerajaan tempatan dapat menampung kekurangan tempat tinggal dengan segera. Tekan “Pembinaan” pada panel ikon.",
-        "select": "Pilih “Pangsapuri” dalam kategori “Kediaman”, klik mana-mana lot dalam daerah baharu sebagai tapak pembinaan, kemudian tekan “Sahkan”."
-      },
       "step16": {
-        "title": "Siapkan kediaman",
-        "description": "Sama seperti jalan, bangunan yang baru dirancang belum boleh didiami. Pangsapuri mengambil masa lebih setengah tahun untuk siap. Tekan “Mula” untuk memajukan masa dan tunggu sehingga siap."
+        "title": "Lot telah dicipta",
+        "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Penduduk dan syarikat membina sendiri di lot. Apabila anda yang membina, caranya sama seperti jalan: pilih jenis dalam panel pembinaan, klik tempatnya dan sahkan."
       },
       "step17": {
         "title": "Semak bekalan elektrik",
@@ -84,58 +109,59 @@
         "night": "Pada waktu malam, kekurangan elektrik mudah dilihat. Lampu tidak menyala di bangunan yang tiada penghuni atau tiada bekalan elektrik."
       },
       "step18": {
-        "title": "Bina stesen jana kuasa solar",
-        "description": "Untuk membekalkan elektrik, anda memerlukan stesen jana kuasa untuk menjananya terlebih dahulu. Bina “Stesen jana kuasa solar” di lot bertanda merah. Biasanya pembinaan mengambil masa, tetapi kerana ini tutorial, tempoh pembinaan dilangkau."
-      },
-      "step19": {
         "title": "Bina pencawang elektrik",
         "description": "Elektrik voltan tinggi dari stesen jana kuasa tidak boleh digunakan terus oleh isi rumah. Pencawang elektrik menukarnya kepada elektrik yang boleh digunakan di rumah dan mengagihkannya kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Pencawang elektrik” di lot bertanda merah berhampiran pangsapuri."
       },
-      "step20": {
+      "step19": {
         "title": "Sambungkan dengan talian elektrik",
-        "description": "Walaupun stesen jana kuasa dan pencawang elektrik berjauhan, keduanya boleh disambungkan jika ada laluan untuk elektrik. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Talian elektrik” di bawah “Elektrik”, dan tarik talian dari titik sambungan stesen jana kuasa solar ke titik sambungan pencawang elektrik. Garisan lurus antara kedua-dua titik sambungan sudah memadai."
+        "description": "Talian elektrik dari ladang angin luar pesisir sudah sampai ke bandar. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Talian elektrik” di bawah “Elektrik”, dan tarik talian dari titik sambungan pencawang elektrik ke menara bertanda merah."
+      },
+      "step20": {
+        "title": "Sahkan bekalan elektrik",
+        "description": "Tekan “Mula” untuk memajukan masa dan tunggu elektrik dari ladang angin luar pesisir sampai ke pencawang elektrik."
       },
       "step21": {
-        "title": "Sahkan bekalan elektrik",
-        "description": "Majukan masa. Bekalan elektrik dari loji solar mungkin mengambil masa beberapa bulan untuk sampai ke pencawang melalui talian penghantaran."
-      },
-      "step22": {
         "title": "Periksa lampu sekali lagi",
         "description": "Lawati semula keluarga yang sama pada penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan masa dan kembali."
       },
-      "step23": {
+      "step22": {
         "title": "Cari sumber air",
-        "description": "Seterusnya ialah bekalan air. Air paip diperoleh dengan mengepam air bawah tanah dan menyalurkannya ke pekan. Mula-mula, cari tempat air boleh dipam. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
+        "description": "Seterusnya ialah bekalan air. Air paip diambil dari sumber air di tepi perairan dan disalurkan ke pekan. Mula-mula, cari tempat air boleh diambil. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
         "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Sumber air ditunjukkan dengan warna biru muda pada peta. Klik sumber air bertanda merah untuk membuka butirannya."
       },
+      "step23": {
+        "title": "Bina kemudahan pengambilan air",
+        "description": "Kemudahan pengambilan air mengambil air dari sumber air, jadi ia mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau."
+      },
       "step24": {
-        "title": "Bina pam air bawah tanah",
-        "description": "Pam air bawah tanah ialah kemudahan yang mengepam air dari bawah tanah, jadi ia mesti dibina di tempat yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Pam air bawah tanah” di lot bertanda merah di atas sumber air. Kerana ini tutorial, tempoh pembinaan dilangkau."
+        "title": "Bina stesen pam air",
+        "description": "Air yang diambil tidak boleh diagihkan terus kepada isi rumah. Sama seperti pencawang elektrik mengagihkan elektrik, stesen pam air menyalurkan air kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Stesen pam air” di lot bertanda merah."
       },
       "step25": {
-        "title": "Bina stesen pam air",
-        "description": "Air yang dipam tidak boleh diagihkan terus kepada isi rumah. Sama seperti pencawang elektrik mengagihkan elektrik, stesen pam air menyalurkan air kepada bangunan sekitar yang dihubungkan oleh jalan. Bina “Stesen pam air” di lot bertanda merah berhampiran pangsapuri."
+        "title": "Sambungkan dengan paip penyalur air",
+        "description": "Anda memerlukan paip untuk membawa air dari kemudahan pengambilan air ke stesen pam air. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Paip penyalur air” di bawah “Bekalan air”, dan pasang paip dari titik sambungan kemudahan pengambilan air ke titik sambungan stesen pam air. Sambungkan kedua-dua titik sambungan dengan garisan lurus supaya paip tidak melintasi jalan utama."
       },
       "step26": {
-        "title": "Sambungkan dengan paip penyalur air",
-        "description": "Anda memerlukan paip untuk membawa air dari pam air bawah tanah ke stesen pam air. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Paip penyalur air” di bawah “Bekalan air”, dan pasang paip dari titik sambungan pam air bawah tanah ke titik sambungan stesen pam air. Supaya tidak bertembung dengan jalan dan talian elektrik, pasang paip dengan melencong jauh ke sebelah timur."
+        "title": "Sahkan bekalan air",
+        "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
       },
       "step27": {
-        "title": "Sahkan bekalan air",
-        "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di pam air bawah tanah dan air sampai."
+        "title": "Gabungkan Kawasan Pinggir Bandar",
+        "description": "Jalan telah dibuka dan kini anda boleh menggabungkan pinggir bandar di hujung jalan itu. Kawasan kediaman pinggir bandar digabungkan ke dalam bandar menggunakan mata penggabungan selepas disambungkan dengan jalan. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
+        "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran penduduk, anggaran populasi, jangkaan permintaan elektrik dan air serta mata yang diperlukan. Semua syarat telah dipenuhi, jadi tekan “Annex Suburb” untuk membawanya ke dalam bandar, kemudian tekan “Seterusnya”."
       },
       "step28": {
-        "title": "Sambungkan Jalan ke Pinggir Bandar",
-        "description": "Air telah sampai ke stesen pam dan utiliti asas kini sedia. Akhir sekali, mari gabungkan “Suburban Residential Area” berhampiran ke dalam bandar. Sebelum menggabungkan pinggir bandar yang belum digabungkan, anda mesti menyambungkan jalan ke pintu masuk di pinggir luarnya. Buka “Jalan, kereta api & infrastruktur” pada panel ikon dan sambungkan jalan dari hujung barat jalan yang anda panjangkan tadi ke pintu masuk pinggir bandar barat. Memandangkan ini tutorial, mengesahkan jalan dan menekan “Seterusnya” akan melangkau tempoh pembinaan."
+        "title": "Buka Laluan Metro",
+        "description": "Akhir sekali, mari buka laluan pengangkutan awam. Tekan “+ Laluan baharu” dalam “Pengangkutan awam” pada panel ikon dan pilih “Laluan metro”. Klik platform di dua stesen bertanda merah secara bergilir, klik hentian pertama sekali lagi untuk menutup pusingan, kemudian tekan “Sahkan”."
       },
       "step29": {
-        "title": "Gabungkan Kawasan Pinggir Bandar",
-        "description": "Jalan telah dibuka dan kini anda boleh menggabungkan pinggir bandar barat. Kawasan kediaman pinggir bandar digabungkan ke dalam bandar menggunakan mata penggabungan selepas disambungkan dengan jalan. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
-        "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran penduduk, anggaran populasi, jangkaan permintaan elektrik dan air serta mata yang diperlukan. Semua syarat telah dipenuhi, jadi tekan “Annex Suburb” untuk membawanya ke dalam bandar, kemudian tekan “Seterusnya”."
+        "title": "Jalankan Metro",
+        "run": "Tekan “Mula” untuk memajukan masa. Tren akan tiba dan laluan mula beroperasi.",
+        "watch": "Metro sudah bergerak. Monorel, LRT, bas, feri dan kereta api kargo juga bergerak dengan cara yang sama apabila anda membuka laluan."
       },
       "step30": {
         "title": "Asas pembinaan bandar sudah sedia",
-        "description": "Anda telah menggabungkan kawasan kediaman pinggir bandar ke dalam bandar anda. Terdapat satu lagi pinggir bandar di utara dengan profil penduduk berbeza, jadi cubalah sambungkan jalan dan gabungkannya sambil terus membina. Bina jalan, sediakan lot tanah, tetapkan dasar daerah, bina rumah, bekalkan elektrik dan air serta gabungkan pinggir bandar—itulah aliran asas pembinaan bandar. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
+        "description": "Sambungkan jalan, bekalkan elektrik dan air, gabungkan pinggir bandar serta jalankan pengangkutan awam—itulah aliran asas pembinaan bandar. Anda boleh terus bermain di bandar ini. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
       }
     },
     "hudGuideSkip": "Langkau tutorial",
@@ -177,154 +203,6 @@
       "stat": "Di sini anda boleh melihat graf terperinci bagi penduduk, pendapatan, perjalanan kerja, kepuasan penduduk, saiz ekonomi dan harga.",
       "displayTray": "Di bahagian bawah kiri ialah butang togol paparan. Dengan satu butang, anda boleh memapar atau menyembunyikan bangunan, jalan, objek hiasan seperti pokok, lot, garis kontur, daerah, amaran dan kerja terancang. Gunakan apabila bangunan melindungi jalan."
     },
-    "scenario4": {
-      "title": "Bina kereta api",
-      "description": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Beli tanah yang diperlukan dan robohkan hospital untuk memberi laluan kepada landasan. Bina landasan bertingkat merentasi jalan dan periksa selekoh serta kecerunannya. Apabila stesen dan depoh siap, bekalkan elektrik ke landasan dan mulakan perkhidmatan kereta api.",
-      "step1": {
-        "title": "Letakkan platform layang",
-        "description": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "open": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "variant": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "start": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "end": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "confirm": "Dalam “Jalan, kereta api & infrastruktur” → “Kereta api”, bina “Platform jejambat (sisi)” di sebelah barat bandar dan “Platform landasan berkembar (sisi)” di sebelah timur bandar. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Kedua-duanya pada ketinggian 6m.",
-        "town": "Bina “Platform jejambat (sisi)” di sebelah barat. Pada ketinggian 6m, klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "new": "Kini bina di sebelah timur. Tekan “Kembali” pada panel untuk kembali ke senarai jenis, kemudian pilih “Platform landasan berkembar (sisi)” di bawah “Kereta api”. Pada ketinggian 6m, klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Jika panel tertutup, buka semula melalui “Jalan, kereta api & infrastruktur”.",
-        "east": "Kini bina di sebelah timur. Tekan “Kembali” pada panel untuk kembali ke senarai jenis, kemudian pilih “Platform landasan berkembar (sisi)” di bawah “Kereta api”. Pada ketinggian 6m, klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan. Jika panel tertutup, buka semula melalui “Jalan, kereta api & infrastruktur”."
-      },
-      "step2": {
-        "title": "Bina bangunan stesen dan pintu masuk",
-        "description": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "open": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "variant": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "start": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "end": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "confirm": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "town": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "new": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan.",
-        "east": "Pilih “Bangunan stesen ringkas” dan sambungkan setiap pasangan penanda di barat dan di timur untuk membuat laluan pejalan kaki pendek yang merentasi platform. Letakkan pintu masuk betul-betul di kedua-dua sisi platform. Klik kiri pada titik mula dan titik akhir dalam bulatan, klik kanan untuk menetapkan bentuk, kemudian sahkan."
-      },
-      "step3": {
-        "title": "Rancang segmen yang memerlukan pengambilan tanah",
-        "description": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "open": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "variant": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "start": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "end": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "confirm": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "town": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "new": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau.",
-        "east": "Pilih “Landasan kereta api berkembar” dan bina garis lurus pada ketinggian 6m dari hujung timur platform barat ke hujung barat jalan utama. Segmen ini melalui bangunan, jadi pengambilan tanah diperlukan. Sahkan rancangan, kemudian tekan “Seterusnya”. Tempoh pembinaan segmen ini tidak dilangkau."
-      },
-      "step4": {
-        "title": "Arahkan perobohan hospital",
-        "description": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "open": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "variant": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "start": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "end": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "confirm": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "town": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "new": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”.",
-        "east": "Rundingan pengambilan tanah bermula secara automatik bagi tapak bangunan swasta, tetapi hospital, iaitu kemudahan awam milik bandar, tidak dirobohkan secara automatik dan menghalang pembinaan landasan daripada bermula. Klik hospital itu, kemudian tekan “Robohkan” pada butang di bahagian atas. Apabila statusnya menjadi “Perobohan dirancang”, tekan “Seterusnya”."
-      },
-      "step5": {
-        "title": "Tunggu segmen pengambilan tanah siap",
-        "description": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "open": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "variant": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "start": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "end": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "confirm": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "town": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "new": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa.",
-        "east": "Majukan masa dan tunggu sehingga pengambilan tanah swasta, perobohan hospital dan kerja landasan selesai. Proses ini mengambil masa beberapa bulan. Tempoh pembinaan segmen ini tidak dilangkau, jadi anda dapat melihat landasan siap melalui pembinaan biasa."
-      },
-      "step6": {
-        "title": "Bina landasan tepat di atas jalan utama",
-        "description": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "open": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "variant": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "start": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "end": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "confirm": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "town": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "new": "Dengan “Landasan kereta api berkembar”, bina landasan pada ketinggian 6m dari hujung barat ke hujung timur jalan utama. Jika landasan melalui bahagian tengah jalan, ia tidak menyentuh lot swasta di tepi jalan dan pengambilan tanah dapat dielakkan. Jika landasan keluar dari jalan dan melalui bangunan, pengambilan tanah atau perobohan kemudahan awam diperlukan.",
-        "east": "Akhir sekali, bina “Landasan kereta api berkembar” pada ketinggian 6m dari hujung timur jalan utama ke hujung barat platform timur. Apabila kedua-dua platform bersambung, tekan “Seterusnya” untuk melangkau tempoh pembinaan."
-      },
-      "step7": {
-        "title": "Bina depoh",
-        "description": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "open": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "variant": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "start": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "end": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "confirm": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "town": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "new": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya.",
-        "east": "Pilih “Depoh kereta api” dalam panel pembinaan dan bina di lot bertanda merah di utara bandar. Letakkan depoh ini sendiri juga. Tekan “Seterusnya” untuk melangkau tempoh pembinaan depoh dan menyiapkannya."
-      },
-      "step8": {
-        "title": "Laraskan lengkung dan kecerunan untuk bersambung ke landasan utama",
-        "description": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "open": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "variant": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "start": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "end": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "confirm": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "town": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "new": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan.",
-        "east": "Dengan “Landasan kereta api”, mulakan dari titik sambungan aras tanah di sebelah timur depoh, buat pusingan besar ke arah timur, lalui penanda di timur laut, dan sambungkan ke titik cantuman landasan utama pada ketinggian 6m. Gunakan titik perantaraan merah sebagai panduan supaya landasan tidak melanggar had kelengkungan dan kecerunan. Selepas menetapkan bentuk dengan klik kanan, anda boleh melaraskannya dengan menyeret bucu dan titik kawalan."
-      },
-      "step9": {
-        "title": "Salurkan elektrik dari stesen jana kuasa sedia ada ke depoh",
-        "description": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "open": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "variant": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "start": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "end": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "confirm": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "town": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "new": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan.",
-        "east": "Untuk menjalankan tren elektrik, talian elektrik dari stesen jana kuasa perlu disambungkan. Dengan “Talian elektrik”, sambungkan titik sambungan stesen jana kuasa ke titik sambungan kongsi di sebelah timur depoh, kemudian sahkan."
-      },
-      "step10": {
-        "title": "Buka laluan kereta api",
-        "description": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "open": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "variant": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "start": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "end": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "confirm": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "town": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "new": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan.",
-        "east": "Dalam “Pengangkutan awam” → “+ Laluan baharu”, pilih “Laluan kereta api serantau”. Letakkan hentian di atas platform layang barat dan timur, kemudian klik hentian pertama untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 5 minit, kemudian sahkan."
-      },
-      "step11": {
-        "title": "Semak perolehan kenderaan dan operasi",
-        "description": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "open": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "variant": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "start": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "end": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "confirm": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "town": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "new": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang.",
-        "east": "Majukan masa dan semak kapasiti serta sela masa laluan dalam skrin pengurusan pengangkutan awam. Depoh memerlukan beberapa bulan untuk memperoleh kenderaan. Laluan dikira dibuka sebaik sahaja ada kapasiti. Penduduk memilih rute termasuk berjalan kaki, jadi laluan dengan jarak antara stesen yang pendek mungkin belum ada penumpang."
-      },
-      "step12": {
-        "title": "Imbas kembali pembinaan kereta api",
-        "description": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "open": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "variant": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "start": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "end": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "confirm": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "town": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "new": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain.",
-        "east": "Kamera telah dialihkan ke stesen barat. Lihat tren yang berhenti di platform. Anda telah menyediakan platform, bangunan stesen, landasan utama, depoh dan landasan susurnya, bekalan elektrik serta tetapan laluan. Anda juga telah melalui pengambilan tanah swasta dan perobohan kemudahan awam, dan mengelakkan pengambilan tanah dengan menggunakan ruang di atas jalan. Cara melaraskan jajaran sambil menyemak jejari lengkung dan kecerunan ini juga boleh digunakan semasa membina landasan lain."
-      }
-    },
     "complete": {
       "title": "Tutorial selesai",
       "description": "Tahniah! Tutorial ini telah selesai. Tekan “Tamat” untuk menutup panduan dan terus bermain dengan bebas di bandar ini.",
@@ -351,200 +229,10 @@
       "preparing": "Menyediakan keadaan awal tutorial.",
       "finishFailed": "Tutorial tidak dapat ditamatkan. Sila cuba lagi."
     },
-    "trade": {
-      "title": "Mulakan perdagangan antarabangsa",
-      "description": "Sebuah kilang tempatan mahu menjual produknya ke luar negara. Eksport makanan dari kilang melalui pelabuhan dan bawa masuk barangan yang diperlukan oleh bandar dengan kereta api barang dari negara jiran.",
-      "step1": {
-        "description": "Terminal eksport diperlukan untuk mengeksport makanan yang dihasilkan di pulau ini. Bina “Terminal kontena” di lot tepi laut yang bertanda merah. Oleh sebab ini tutorial, tempoh pembinaan dilangkau.",
-        "title": "Bina pelabuhan kontena"
-      },
-      "step2": {
-        "description": "Pengeluaran dan pengangkutan kilang mengambil masa beberapa bulan untuk bermula, jadi majukan masa dan lihat rekod eksport pelabuhan. Tutup butiran terminal kontena, buka semula, dan anda boleh melihat rekod import dan eksport dalam tab “Kendalian kargo”.",
-        "title": "Semak eksport makanan"
-      },
-      "step3": {
-        "description": "Kini anda sudah mempunyai tempat untuk mengimport dan mengeksport melalui kapal. Seterusnya, bina tempat untuk mengimport dan mengeksport barangan melalui kereta api. Bina “Stesen kargo antarabangsa” di lot tepi jalan yang bertanda merah. Di sempadan timur terdapat landasan yang menuju ke negara jiran dan sebuah stesen kargo sempadan.",
-        "title": "Bina stesen kargo antarabangsa"
-      },
-      "step4": {
-        "open": "Buka “Jalan, kereta api & infrastruktur” pada panel ikon, kemudian pilih “Platform kargo kontena” di bawah “Kereta api”.",
-        "place": "Bina platform di sebelah utara stesen kargo antarabangsa, selari dengan stesen. Klik kiri di dalam bulatan biru (barat) untuk meletakkan titik mula dan di dalam bulatan merah (timur) untuk meletakkan titik akhir, kemudian klik kanan dalam paparan 3D untuk menetapkan bentuk. Tukar “Kedudukan platform” kepada “Dalam”, pastikan platform berada di sebelah bangunan stesen (sebelah selatan), kemudian sahkan. Setelah selesai, tekan butang “Seterusnya”.",
-        "title": "Bina platform di sebelah stesen"
-      },
-      "step5": {
-        "description": "Tekan “Kembali” untuk kembali ke senarai, pilih “Landasan kereta api”, dan bina landasan dari hujung timur platform ke hujung barat landasan yang datang dari stesen kargo sempadan di luar bandar.",
-        "title": "Bina landasan hingga ke sempadan"
-      },
-      "step6": {
-        "title": "Bina depoh",
-        "description": "Bina “Depoh kereta api” di lot tepi landasan yang bertanda merah. Apabila anda menekan “Seterusnya”, tempoh pembinaan dilangkau dan depoh disiapkan kerana ini tutorial."
-      },
-      "step7": {
-        "title": "Sambungkan depoh ke landasan utama",
-        "description": "Bina landasan susur dari titik sambungan di hujung timur depoh ke landasan utama. Cantumkan dengan landasan utama pada sudut landai ke arah timur, bukan pada sudut tegak. Setelah selesai, tekan butang “Seterusnya”."
-      },
-      "step8": {
-        "description": "Buka “Jalan, kereta api & infrastruktur” pada panel ikon, dan dengan “Talian elektrik” di bawah “Elektrik”, sambungkan titik sambungan stesen jana kuasa solar di timur bandar ke titik sambungan depoh.",
-        "title": "Salurkan elektrik ke depoh"
-      },
-      "step9": {
-        "description": "Dalam “Pengangkutan awam”, tekan “+ Laluan baharu” dan pilih “Laluan kargo antarabangsa” sebagai jenis. Letakkan hentian di atas platform stesen kargo antarabangsa dan stesen kargo sempadan, kemudian klik hentian pertama untuk menutup pusingan dan buka laluan. Tren tidak dapat berselisih di landasan tunggal, jadi tetapkan sela masa sasaran kepada 45 minit supaya satu tren sempat berulang-alik.",
-        "title": "Buka laluan kargo antarabangsa"
-      },
-      "step10": {
-        "description": "Majukan masa dan pastikan tren kargo mula bergerak di laluan kargo antarabangsa. Depoh memerlukan beberapa bulan untuk mengambil pekerja, membeli bahan dan menyediakan kenderaan.",
-        "title": "Jalankan tren kargo"
-      }
-    },
-    "mining": {
-      "title": "Lombong sumber asli",
-      "description": "Pulau ini kaya dengan sumber berharga, tetapi tiada cara untuk mengangkutnya keluar. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
-      "step1": {
-        "description": "Hidupkan paparan sumber asli dan buka panel butiran urat bijih di tenggara.",
-        "title": "Semak urat bijih"
-      },
-      "step2": {
-        "description": "Bina “Lombong logam” di lot bertanda merah di atas urat bijih di tenggara. Oleh sebab ini tutorial, tempoh pembinaan dilangkau.",
-        "title": "Bina lombong"
-      },
-      "step3": {
-        "description": "Bina “Stesen pemuatan bijih” di lot besar sedia ada di tenggara lombong. Di stesen pemuatan bijih, bijih yang dilombong dimuatkan ke dalam tren.",
-        "title": "Bina stesen pemuatan di sebelah lombong"
-      },
-      "step4": {
-        "description": "Bina “Stesen pemunggahan bijih” di lot besar sedia ada di selatan pelabuhan. Di stesen pemunggahan bijih, bijih yang dibawa oleh tren dipunggah dan dihantar keluar.",
-        "title": "Bina stesen pemunggahan berhampiran pelabuhan"
-      },
-      "step5": {
-        "description": "Bina “Pelabuhan pukal” di lot bertanda merah di tepi pantai.",
-        "title": "Bina pelabuhan pukal"
-      },
-      "step6": {
-        "open": "Pilih “Platform kargo bijih” di bawah “Kereta api”, kemudian sambungkan setiap pasangan penanda di barat daya stesen pemuatan dan di selatan stesen pemunggahan. Hadapkan setiap platform ke arah kemudahannya.",
-        "loading": "Pilih “Platform kargo bijih” di bawah “Kereta api”, kemudian sambungkan setiap pasangan penanda di barat daya stesen pemuatan dan di selatan stesen pemunggahan. Hadapkan setiap platform ke arah kemudahannya.",
-        "unloading": "Pilih “Platform kargo bijih” di bawah “Kereta api”, kemudian sambungkan setiap pasangan penanda di barat daya stesen pemuatan dan di selatan stesen pemunggahan. Hadapkan setiap platform ke arah kemudahannya.",
-        "title": "Bina platform di sebelah stesen"
-      },
-      "step7": {
-        "town": "Bina landasan kargo dari hujung timur platform pelabuhan, melalui sebelah selatan titik tengah jalan, ke hujung barat laut platform gunung. Landasan belum bersambung, jadi binanya sendiri. Gunakan lengkung untuk menyelaraskan arah perjalanan, tetapkan “Ikut rupa bumi” kepada “Tidak ikut” bagi segmen yang mendaki gunung, dan laraskan bentuk sehingga tiada lagi amaran merah bagi kecerunan dan kelengkungan. Tambah titik perantaraan supaya setiap segmen tidak melebihi 500m.",
-        "climb": "Bina landasan kargo dari hujung timur platform pelabuhan, melalui sebelah selatan titik tengah jalan, ke hujung barat laut platform gunung. Landasan belum bersambung, jadi binanya sendiri. Gunakan lengkung untuk menyelaraskan arah perjalanan, tetapkan “Ikut rupa bumi” kepada “Tidak ikut” bagi segmen yang mendaki gunung, dan laraskan bentuk sehingga tiada lagi amaran merah bagi kecerunan dan kelengkungan. Tambah titik perantaraan supaya setiap segmen tidak melebihi 500m.",
-        "title": "Sambungkan dua stesen dengan landasan"
-      },
-      "step8": {
-        "title": "Bina depoh",
-        "description": "Bina “Depoh kereta api” di lot sedia ada di barat daya pelabuhan. Letakkannya menghadap arah yang membolehkan landasan susur dibina dari titik sambungan di hujung timurnya ke platform pelabuhan."
-      },
-      "step9": {
-        "title": "Sambungkan depoh ke landasan utama",
-        "description": "Bina landasan susur dari titik sambungan aras tanah di hujung timur depoh ke hujung barat platform pelabuhan. Cantumkan dengan lancar pada sudut landai."
-      },
-      "step10": {
-        "description": "Bina talian elektrik dari titik sambungan stesen jana kuasa solar sedia ada ke titik sambungan kongsi di hujung timur depoh.",
-        "title": "Salurkan elektrik ke depoh"
-      },
-      "step11": {
-        "description": "Dalam “Pengangkutan awam” → “Laluan baharu” → “Laluan angkutan bijih”, letakkan hentian di platform kargo bijih sebelah gunung dan sebelah pelabuhan, kemudian klik hentian pertama untuk menutup pusingan. Tren tidak dapat berselisih di landasan tunggal, jadi tetapkan sela masa sasaran kepada 45 minit supaya satu tren sempat berulang-alik, kemudian sahkan.",
-        "title": "Buka laluan angkutan bijih"
-      },
-      "step12": {
-        "description": "Majukan masa untuk menggerakkan perlombongan, pemuatan, pengangkutan kereta api, pemunggahan dan eksport. Perolehan kenderaan dan permulaan pengangkutan mengambil masa beberapa bulan.",
-        "title": "Majukan masa"
-      },
-      "step13": {
-        "description": "Majukan masa dan semak penerimaan serta eksport bijih dalam butiran pelabuhan pukal di tepi pantai. Perolehan kenderaan, perlombongan dan pengangkutan mengambil masa beberapa bulan.",
-        "title": "Semak eksport bijih"
-      }
-    },
-    "tourism": {
-      "title": "Majukan pelancongan",
-      "description": "Pulau ini tiada pelabuhan dan penginapan untuk menyambut pelancong ke tapak runtuhannya, dan tiada juga laluan bas untuk pelancong. Bina hotel berhampiran runtuhan purba dan sediakan laluan bas ke sana dari terminal penumpang. Apabila pelancong tiba, semak bilangan penumpang bas dan jualan restoran di hadapan runtuhan itu.",
-      "step1": {
-        "description": "Bina “Hotel peranginan” di lot bertanda merah di sebelah barat runtuhan purba. Oleh sebab ini tutorial, tempoh pembinaan dilangkau.",
-        "title": "Bina hotel berhampiran runtuhan"
-      },
-      "step2": {
-        "description": "Pelabuhan diperlukan untuk menerima pelancong. Bina “Terminal kapal persiaran” di lot pelabuhan yang bertanda.",
-        "title": "Bina terminal kapal persiaran"
-      },
-      "step3": {
-        "description": "Pelancong tidak mempunyai kereta sendiri, jadi pengangkutan awam perlu disediakan. Dalam “Pengangkutan awam” → “Laluan baharu”, pilih “Laluan bas”. Letakkan hentian di atas jalan bertanda merah mengikut urutan: pelabuhan → depan perumahan → depan runtuhan → depan perumahan, kemudian klik hentian pelabuhan untuk menutup pusingan. Tetapkan tambang 0 dan sela masa sasaran 1 minit, kemudian sahkan.",
-        "title": "Wujudkan laluan bas antara pelabuhan dan runtuhan"
-      },
-      "step4": {
-        "description": "Majukan masa untuk menyambut pelancong. Operasi kemudahan dan perolehan bas mengambil masa beberapa bulan.",
-        "title": "Majukan masa"
-      },
-      "step5": {
-        "description": "Semak jualan restoran di depan runtuhan dan penumpang laluan bas yang anda wujudkan. Langkah ini selesai apabila pelancong telah tiba, jualan restoran melebihi tahap awal dan bas digunakan. Majukan masa lagi jika perlu.",
-        "title": "Semak jualan dan penumpang bas"
-      }
-    },
     "intro": {
-      "controls": "Sebagai datuk bandar yang baru dilantik, kami harap anda dapat membina bandar tempat penduduk boleh hidup dengan tenang. Bandar ini belum mempunyai kediaman untuk menyambut penduduk baharu, malah belum ada bekalan elektrik dan air yang penting untuk kehidupan. Panjangkan jalan, sediakan kawasan perumahan dan salurkan air serta elektrik ke rumah baharu.",
-      "scenario4": "Kami mahu menghubungkan kawasan perumahan dengan tempat kerja melalui kereta api, tetapi di tapak yang dirancang terdapat bangunan swasta dan sebuah hospital awam. Beli tanah yang diperlukan dan robohkan hospital untuk memberi laluan kepada landasan. Bina landasan bertingkat merentasi jalan dan periksa selekoh serta kecerunannya. Apabila stesen dan depoh siap, bekalkan elektrik ke landasan dan mulakan perkhidmatan kereta api.",
-      "trade": "Sebuah kilang makanan tempatan meminta bantuan untuk menjual produknya ke luar negara. Bandar ini juga mahu menyediakan cara untuk membawa masuk barangan yang diperlukan dari luar negara. Eksport makanan dari kilang melalui pelabuhan dan bawa masuk barangan yang diperlukan oleh bandar dengan kereta api barang dari negara jiran.",
-      "mining": "Pulau ini kaya dengan sumber berharga. Namun, tiada cara untuk mengangkutnya dari gunung ke pelabuhan, jadi sumber yang bernilai itu tidak dapat dimanfaatkan oleh industri pulau. Buka lombong di kawasan pergunungan dan angkut bijih dengan kereta api barang ke pelabuhan supaya pulau ini dapat mengeksportnya.",
-      "tourism": "Penduduk pulau ini mahu lebih ramai orang melihat runtuhan purba di kawasan pedalaman. Namun, belum ada pelabuhan dan penginapan untuk menyambut pelancong, dan belum ada juga laluan bas dari pelabuhan ke bandar. Bina hotel berhampiran runtuhan purba dan sediakan laluan bas ke sana dari terminal penumpang. Apabila pelancong tiba, semak bilangan penumpang bas dan jualan restoran di hadapan runtuhan itu.",
+      "controls": "Anda baru sahaja memegang jawatan datuk bandar: binalah bandar tempat penduduk hidup tenteram. Rumah di pekan ini masih belum mendapat elektrik dan air. Jelajahi bandar, kemudian bekalkan elektrik dan air ke rumah, terima pinggir bandar berdekatan dan jalankan metro ke luar negara.",
       "heading": "Permintaan kepada Datuk Bandar",
-      "windowTitle": "Tutorial",
-      "marine": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Tambak sebahagian kawasan laut untuk membina dermaga kapal tangki. Salurkan minyak mentah dari medan minyak bawah laut ke dermaga melalui saluran paip untuk dieksport. Bina jambatan gantung di muara teluk dan hubungkan pulau dengan bandar melalui perkhidmatan feri."
-    },
-    "marine": {
-      "title": "Bangunkan laut",
-      "description": "Bandar di tepi teluk ini belum mempunyai pelabuhan atau kemudahan minyak. Tambak sebahagian kawasan laut untuk membina dermaga kapal tangki. Salurkan minyak mentah dari medan minyak bawah laut ke dermaga melalui saluran paip untuk dieksport. Bina jambatan gantung di muara teluk dan hubungkan pulau dengan bandar melalui perkhidmatan feri.",
-      "step1": {
-        "title": "Rancang kerja tebus guna tanah",
-        "description": "Pelabuhan memerlukan dermaga tempat kapal besar boleh berlabuh dan tanah untuk membina kemudahan. Tambak laut di hujung dalam teluk untuk mewujudkan tanah bagi pelabuhan. Tekan ikon kerja tanah, klik kiri empat penanda merah mengikut urutan untuk melukis kawasan, kemudian klik kanan untuk menutupnya. Pastikan jenis anggaran kos ialah “Tebus guna tanah”, kemudian sahkan kerja tersebut."
-      },
-      "step2": {
-        "title": "Siapkan tanah tebus guna",
-        "description": "Majukan masa sekurang-kurangnya sebulan dengan “Mula”, kemudian tekan “Seterusnya”. Tiada kontraktor dalam pelajaran ini, jadi “Seterusnya” akan melangkau tempoh kerja tebus guna tanah. Setelah siap, kawasan yang dahulunya laut menjadi tanah, dan tebingnya yang menghadap laut menjadi dermaga tempat kapal boleh berlabuh."
-      },
-      "step3": {
-        "title": "Bina jalan ke tanah tebus guna",
-        "description": "Walaupun pelabuhan atau terminal minyak dibina di atas tanah tebus guna, tanpa sambungan jalan orang tidak dapat datang bekerja dan barangan tidak dapat diangkut. Bina jalan dari hujung jalan bandar hingga ke tanah tebus guna. Dalam pelajaran ini, jalan siap sebaik sahaja disahkan. Tekan “Jalan, kereta api & infrastruktur” pada panel ikon untuk membuka panel pembinaan."
-      },
-      "step4": {
-        "title": "Bina dermaga kapal tangki",
-        "description": "Kapal tangki yang membawa minyak mentah ialah kapal besar, jadi pelabuhan hanya boleh dibina di tempat laut di hadapan dermaganya cukup dalam. Laut di hadapan dermaga tanah tebus guna adalah dalam, jadi ia sesuai untuk pelabuhan. Tekan ikon bangunan, pilih “Dermaga kapal tangki” dalam kategori “Pelabuhan”, klik kiri di dalam bulatan merah di atas dermaga untuk menetapkan kedudukan, kemudian tekan “Sahkan” dalam panel pembinaan. Pelajaran ini melangkau tempoh pembinaan."
-      },
-      "step5": {
-        "title": "Rentangkan jambatan gantung di muara teluk",
-        "description": "Lebuh raya terputus di kedua-dua tebing muara teluk. Muara teluk selebar 1.6km, terlalu lebar untuk jambatan biasa yang bertiang berderet, jadi sambungkannya dengan jambatan gantung yang boleh merentasi jarak jauh sekali gus. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Jambatan gantung 4 lorong” di bawah “Lebuh raya”, dan tarik dari hujung utara (bulatan biru) ke hujung selatan (bulatan merah). Klik kanan untuk menetapkan bentuk, tekan “Sahkan” dalam panel pembinaan, kemudian tekan “Seterusnya”."
-      },
-      "step6": {
-        "title": "Cari medan minyak dasar laut",
-        "description": "Seterusnya, gunakan sumber laut. Sebelum membina terminal minyak, pastikan terdapat medan minyak di dasar laut berhampiran. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
-        "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Anda dapat melihat medan minyak yang terbentang di dasar laut dalam teluk. Klik medan minyak berhampiran penanda merah untuk membuka butirannya."
-      },
-      "step7": {
-        "title": "Bina terminal minyak",
-        "description": "Minyak mentah yang dipam dari medan minyak dasar laut dihantar melalui saluran paip ke terminal minyak di pantai, lalu dijual ke pasaran dari situ. Terminal minyak dibina menghadap dermaga supaya saluran paip boleh disambungkan. Tekan ikon bangunan, pilih “Terminal saluran paip minyak” dalam kategori “Pelabuhan”, klik kiri di dalam bulatan merah di atas dermaga untuk menetapkan kedudukan, kemudian tekan “Sahkan” dalam panel pembinaan. Pelajaran ini melangkau tempoh pembinaan."
-      },
-      "step8": {
-        "title": "Bina pelantar minyak",
-        "description": "Pelantar minyak yang mengepam minyak mentah mesti dibina di laut tepat di atas medan minyak. Tekan ikon bangunan, pilih “Pelantar minyak luar pesisir” dalam kategori “Pertanian & sumber”, klik kiri di dalam bulatan merah di atas laut untuk menetapkan kedudukan, kemudian tekan “Sahkan” dalam panel pembinaan. Pelajaran ini melangkau tempoh pembinaan."
-      },
-      "step9": {
-        "title": "Sambungkan dengan saluran paip",
-        "description": "Hantar minyak mentah yang dipam oleh pelantar ke terminal minyak melalui saluran paip dasar laut. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Saluran paip minyak dasar laut” di bawah “Minyak”, dan tarik garisan dari titik sambungan pelantar ke titik sambungan terminal minyak. Selepas mengesahkan, tekan “Seterusnya” dan saluran paip akan siap serta-merta."
-      },
-      "step10": {
-        "title": "Eksport minyak mentah",
-        "description": "Terminal minyak menjual minyak mentah yang diterimanya ke pasaran, dan dermaga kapal tangki membelinya lalu mengeksportnya ke luar negara dengan kapal. Beberapa bulan diperlukan sebelum pekerja berkumpul dan minyak mula terjual. Majukan masa beberapa bulan dengan “Mula”, kemudian tekan “Seterusnya”. Jika belum ada eksport, majukan masa sedikit lagi dan tekan semula."
-      },
-      "step11": {
-        "title": "Bina jeti feri",
-        "description": "Pulau terpencil di luar pesisir tiada cara untuk ke bandar. Buka perkhidmatan feri supaya penduduk pulau dapat berulang-alik ke bandar. Mula-mula, bina jeti feri di pantai bandar. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Jeti feri” di bawah “Lorong pelayaran”, dan tarik dari darat (bulatan biru) ke laut (bulatan merah). Klik kanan untuk menetapkan bentuk, tekan “Sahkan” dalam panel pembinaan, kemudian tekan “Seterusnya”."
-      },
-      "step12": {
-        "title": "Bina lorong feri",
-        "description": "Seterusnya, bina lorong yang dilalui kapal dari jeti pulau ke jeti bandar. Lorong tidak boleh melalui darat, jadi klik kiri untuk meletakkan titik di sepanjang jalan supaya lorong mengelilingi sebelah utara pulau, melalui bawah jambatan gantung di muara teluk dan masuk ke dalam teluk. Pilih “Lorong feri” di bawah “Lorong pelayaran”, sambungkan hujung jeti pulau ke hujung jeti bandar, sahkan, kemudian tekan “Seterusnya”."
-      },
-      "step13": {
-        "title": "Buka laluan feri",
-        "description": "Akhir sekali, wujudkan laluan feri yang bergerak di lorong tersebut. Dalam “Pengangkutan awam” → “Laluan baharu” → “Laluan feri”, letakkan hentian di jeti pulau dan jeti bandar, klik hentian pertama untuk menutup pusingan, kemudian sahkan. Apabila laluan sudah wujud, tutorial ini selesai. Untuk benar-benar menjalankan kapal, anda juga memerlukan limbungan penyelenggaraan yang menyewakan kapal."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

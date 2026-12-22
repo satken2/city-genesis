@@ -21,6 +21,7 @@ export interface AppSettings {
   hud_guide_presented: boolean;
   window_help_seen: string[];
   autosave: boolean;
+  turn_sky: string;
 }
 
 const STORAGE_KEY = "city-genesis.settings";
@@ -42,6 +43,7 @@ function defaults(): AppSettings {
     hud_guide_presented: false,
     window_help_seen: [],
     autosave: true,
+    turn_sky: "evening",
   };
 }
 
@@ -69,6 +71,7 @@ function normalize(raw: unknown): AppSettings {
     hud_guide_presented: pick("hud_guide_presented", (v) => typeof v === "boolean"),
     window_help_seen: pick("window_help_seen", (v) => Array.isArray(v) && v.every((item) => typeof item === "string")),
     autosave: pick("autosave", (v) => typeof v === "boolean"),
+    turn_sky: pick("turn_sky", (v) => typeof v === "string"),
   };
 }
 

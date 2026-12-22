@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Οδηγός",
+    "destination": "Προορισμός",
+    "nextStop": "Επόμενη στάση",
+    "stoppedAt": "Τώρα στο",
+    "outsideCity": "Εκτός πόλης",
+    "passengers": "Επιβάτες",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Φορτίο",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Επιβίβαση",
+    "leave": "Αποβίβαση",
+    "view": {
+      "driver": "Οδηγός",
+      "left": "Αριστερά",
+      "right": "Δεξιά",
+      "outside": "Εξωτερικά"
+    },
+    "gone": "Αυτό το όχημα δεν υπάρχει πια.",
+    "bulkCarrier": "Πλοίο χύδην φορτίου"
+  }
+}

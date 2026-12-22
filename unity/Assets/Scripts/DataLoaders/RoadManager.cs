@@ -315,7 +315,7 @@ public class RoadManager : MonoBehaviour
     {
         var game = GameStateManager.Instance;
         if (game == null || !game.IsWorldVisible) return false;
-        if (DriveMode.IsOpen) return false;
+        if (DriveMode.IsOpen || VehicleRide.IsRiding) return false;
         var input = InputHandler.Instance;
         if (input == null) return false;
         if (input.GetMode(InputObjectType.PATH) != InputMode.MODE_NORMAL) return false;

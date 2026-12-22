@@ -7,6 +7,7 @@
  */
 
 import { invoke } from "@tauri-apps/api/core";
+import type { TurnSky } from "./settings";
 
 /** Replace tutorial guidance in full on changes or Unity reconnection. Do not send periodically. */
 export async function sendTutorialGuide(state: import("../tutorial/model").Snapshot): Promise<void> {
@@ -25,17 +26,17 @@ export const IPC_EVENT_CLOCK_STATE = "clock:state";
 /** 周期が終わり、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
 /**
- * 周期の長さ・時間を止めているか・太陽を正午に置くか(holdNoon、時間を止めたまま)を Unity の時計へ渡す。
+ * 周期の長さ・時間を止めているか・残り時間が進む間の空を Unity の時計へ渡す。
  * 変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。
  */
-export async function sendClockSettings(cycleSeconds: number, stopped: boolean, holdNoon: boolean): Promise<void> {
+export async function sendClockSettings(cycleSeconds: number, stopped: boolean, sky: TurnSky): Promise<void> {
   await invoke("send_window_action", {
-    windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, hold_noon: holdNoon },
+    windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, sky },
   });
 }
 /**
- * 今の周期の残り時間を seconds 秒延ばす。Unity はその日の残りの時計を遅くし、次の朝から元の速さへ戻す。
- * 残り時間が無いとき(周期の終わり・実行中)は何もしない。Unity は clock:state で応える。
+ * 今の周期の残り時間を seconds 秒延ばす。編集中で周期の終わりを過ぎて待っているときも延びる。Unity は正午を過ぎた太陽を
+ * 正午へ戻し、次の朝から元の速さへ戻す。エポックの実行中は何もしない。Unity は clock:state で応える。
  */
 export async function sendClockExtension(seconds: number): Promise<void> {
   await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "clock:extend", params: { seconds } });
@@ -126,6 +127,46 @@ export async function requestAerialCapture(saveId: string): Promise<void> {
   await invoke("send_window_action", {
     windowType: "aerial_capture", entity: null, action: "aerial:capture", params: { save_id: saveId },
   });
+}
+export type VehicleView = "driver" | "left" | "right" | "outside";
+/**
+ * Vehicle clicked in the 3D view. Unity sends the whole state on every change and in reply to `queryVehicle`.
+ * alive turns false when the vehicle leaves the scene; view is the current ride view, null while not riding.
+ */
+export type VehicleState = {
+  alive: boolean;
+  /** Whether it has passenger seats (left/right views). Cargo vehicles only offer the driver's view. */
+  seats?: boolean;
+  view?: VehicleView | null;
+} & (
+  | { kind?: undefined }
+  /** Private car, van, or truck. destination_id is set only while the car actually drives to it. */
+  | { kind: "road"; vehicle_type: number; variant: number; citizen_id: number | null; destination_id: number | null }
+  /**
+   * Train, bus, or ferry. stopped means standing at next_stop_id. terminal_stop_id is null on loop lines.
+   * load is people, or tonnes on freight lines, out of capacity; both are null before the core has the crowding of the section.
+   */
+  | {
+      kind: "transit"; line_id: number; stopped: boolean; next_stop_id: number; terminal_stop_id: number | null;
+      load: number | null; capacity: number | null;
+    }
+  /**
+   * Aircraft or ship. facility_id is the port or terminal being visited; scenery vehicles have neither facility nor phase.
+   * load is the people on board, set only for airliners arriving or departing.
+   */
+  | { kind: "ambient"; model: string; facility_id: number | null; phase: "arriving" | "stopped" | "departing" | null; load: number | null }
+);
+export const IPC_EVENT_VEHICLE_STATE = "vehicle:state";
+/** Ask Unity to repeat `vehicle:state` for a panel that has just started listening. */
+export async function queryVehicle(): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:query", params: {} });
+}
+/** Board the clicked vehicle, or switch views while riding. Unity hides every window except the vehicle panel meanwhile. */
+export async function rideVehicle(view: VehicleView): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:ride", params: { view } });
+}
+export async function leaveVehicle(): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:leave", params: {} });
 }
 /** The 3D drive button was pressed. The cockpit holds current-language wording and responds with `openDriveMode` to start. */
 export const IPC_EVENT_DRIVE_REQUEST = "drive:request";

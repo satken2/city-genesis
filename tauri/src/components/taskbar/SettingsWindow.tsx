@@ -6,7 +6,8 @@
  *
  * Six groups:
  * - General: language (SUPPORTED_LANGUAGES in utils/locale.ts), font size (large/medium/small presets or 8–32px
- *   custom input), UI theme and color mode (utils/settings.ts UI_THEMES・UI_COLOR_MODES), hint bar and citizen voice visibility.
+ *   custom input), UI theme and color mode (utils/settings.ts UI_THEMES・UI_COLOR_MODES), hint bar and citizen voice visibility,
+ *   autosave, and the sky during a turn (TURN_SKIES).
  * - Display: move HUD (icon panel/cockpit/system tray) and 3D view (Unity window) independently between
  *   monitors; multi-display mode and destination for popups separate from HUD; reset window positions/sizes.
  * - Sound: master/BGM/sound effect sliders (placeholders).
@@ -25,7 +26,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import { FONT_SIZE_PRESETS, useFontSize } from "../../contexts/FontSizeContext";
-import { UI_COLOR_MODES, UI_THEMES, loadAppSettings, saveAppSettings, type AppSettings } from "../../utils/settings";
+import { TURN_SKIES, UI_COLOR_MODES, UI_THEMES, loadAppSettings, saveAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
 import { fetchApi, buildApiUrl } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { sendMoveGraphicDisplay } from "../../utils/ipc";
@@ -93,6 +94,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [uiColorMode, setUiColorMode] = useState<string>(UI_COLOR_MODES[0]);
   // undefined は読み込み前。
   const [autosave, setAutosave] = useState<boolean | undefined>(undefined);
+  const [turnSky, setTurnSky] = useState<TurnSky | undefined>(undefined);
 
   const [multiDisplay, setMultiDisplay] = useState(false);
 
@@ -127,6 +129,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         setUiTheme(settings.ui_theme);
         setUiColorMode(settings.ui_color_mode);
         setAutosave(settings.autosave);
+        setTurnSky(settings.turn_sky);
         setMultiDisplay(settings.multi_display === true);
       })
       .catch((err) => {
@@ -307,6 +310,12 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   function handleAutosaveChange(next: boolean) {
     setAutosave(next);
     void persistCurrentSettings({ autosave: next });
+  }
+
+  /** コックピットの時計(`hud/useEpochClock`)が settings-updated を受けて Unity へ送る。 */
+  function handleTurnSkyChange(next: TurnSky) {
+    setTurnSky(next);
+    void persistCurrentSettings({ turn_sky: next });
   }
 
   function handleChangeLanguage(nextLang: string) {
@@ -514,6 +523,24 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                   type="button"
                 >
                   {t(value ? "settings.autosave.on" : "settings.autosave.off")}
+                </button>
+              ))}
+            </div>
+          </SettingsRow>
+
+          <SettingsRow
+            label={t("settings.turnSky.label")}
+            description={t("settings.turnSky.description")}
+          >
+            <div className="settings-seg">
+              {TURN_SKIES.map((sky) => (
+                <button
+                  key={sky}
+                  className={`settings-seg-btn ${turnSky === sky ? "active" : ""}`}
+                  onClick={() => handleTurnSkyChange(sky)}
+                  type="button"
+                >
+                  {t(`settings.turnSky.${sky}`)}
                 </button>
               ))}
             </div>

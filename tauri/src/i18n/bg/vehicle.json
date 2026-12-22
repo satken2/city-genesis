@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Водач",
+    "destination": "Дестинация",
+    "nextStop": "Следваща спирка",
+    "stoppedAt": "Сега на",
+    "outsideCity": "Извън града",
+    "passengers": "Пътници",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Товар",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Качване",
+    "leave": "Слизане",
+    "view": {
+      "driver": "Водач",
+      "left": "Ляво",
+      "right": "Дясно",
+      "outside": "Отвън"
+    },
+    "gone": "Това превозно средство вече го няма.",
+    "bulkCarrier": "Кораб за насипни товари"
+  }
+}

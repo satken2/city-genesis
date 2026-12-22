@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "驾驶者",
+    "destination": "目的地",
+    "nextStop": "下一站",
+    "stoppedAt": "当前位置",
+    "outsideCity": "城市之外",
+    "passengers": "乘客",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "货物",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "乘坐",
+    "leave": "下车",
+    "view": {
+      "driver": "驾驶席",
+      "left": "左侧座位",
+      "right": "右侧座位",
+      "outside": "车外"
+    },
+    "gone": "该交通工具已离开。",
+    "bulkCarrier": "散货船"
+  }
+}

@@ -91,7 +91,7 @@ try {
   assert.ok(visit.hasAttribute("data-tutorial-highlight"));
   releaseHome();
   assert.deepEqual([back.inert, visit.inert, trade.inert], [false, false, false]);
-  // 採掘編の実際の許可リストで、貨物タブを開いてから指定カードを選べることを確認する。
+  // カードを1枚だけ許す案内で、貨物タブを開いてから指定カードを選べることを確認する。
   let selected = 0;
   function PlatformSelector() {
     const [active, setActive] = React.useState("track");
@@ -106,8 +106,7 @@ try {
     </>;
   }
   await settle(() => root.render(<PlatformSelector />));
-  const ui = DEFINITIONS.mining.steps.find(step => step.id === "mining.platforms")!.phases.find(phase => phase.id === "variant")!.ui;
-  const release = installUiGuide(ui, "path_build");
+  const release = installUiGuide({ policy: "strict", allow: ["path.variant:464"], highlight: ["path.variant:464"] }, "path_build");
   try {
     const freight = container.querySelector<HTMLButtonElement>("#platform-tab-freight")!;
     assert.equal(freight.inert, false, "the tab containing the permitted platform stays usable");
@@ -132,4 +131,4 @@ try {
   globalThis.fetch = originalFetch;
   await browser.happyDOM.close();
 }
-console.log("PASS: tutorial component next/finish buttons, repeated sessions and mining platform tab/card restrictions");
+console.log("PASS: tutorial component next/finish buttons, repeated sessions and tab/card restrictions");

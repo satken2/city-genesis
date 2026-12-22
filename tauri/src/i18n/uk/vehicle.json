@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Водій",
+    "destination": "Пункт призначення",
+    "nextStop": "Наступна зупинка",
+    "stoppedAt": "Зараз",
+    "outsideCity": "За межі міста",
+    "passengers": "Пасажири",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Вантаж",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Сісти",
+    "leave": "Вийти",
+    "view": {
+      "driver": "Водій",
+      "left": "Ліворуч",
+      "right": "Праворуч",
+      "outside": "Ззовні"
+    },
+    "gone": "Цього транспорту вже немає.",
+    "bulkCarrier": "Балкер"
+  }
+}

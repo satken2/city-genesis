@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Řidič",
+    "destination": "Cíl",
+    "nextStop": "Další zastávka",
+    "stoppedAt": "Nyní",
+    "outsideCity": "Mimo město",
+    "passengers": "Cestující",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Náklad",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Nastoupit",
+    "leave": "Vystoupit",
+    "view": {
+      "driver": "Řidič",
+      "left": "Vlevo",
+      "right": "Vpravo",
+      "outside": "Zvenku"
+    },
+    "gone": "Toto vozidlo už tu není.",
+    "bulkCarrier": "Loď na sypký náklad"
+  }
+}

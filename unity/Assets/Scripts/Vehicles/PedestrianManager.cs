@@ -926,7 +926,9 @@ public sealed partial class PedestrianManager : MonoBehaviour
         foreach (var p in active)
         {
             p.Sample(out Vector3 position, out Vector3 tangent);
-            figures.Add(p.set, p.variant, position, tangent, p.walked, p.moving, Mathf.Clamp01(p.fading ? 1 - p.fadeElapsed / fadeTime : p.age / fadeTime));
+            float scale = Mathf.Clamp01(p.fading ? 1 - p.fadeElapsed / fadeTime : p.age / fadeTime);
+            if (!p.InConnector) scale *= IncidentSceneManager.Passage(p.pathId, p.side, p.s);
+            if (scale > 0f) figures.Add(p.set, p.variant, position, tangent, p.walked, p.moving, scale);
         }
         AddTransitFigures();
         if (crowds) figures.AddFromSources();

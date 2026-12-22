@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Découvrez vos objectifs de maire et comment planifier avant de faire avancer le temps. Après avoir pris la caméra en main, vous prolongerez une route pour créer un nouveau quartier résidentiel, installerez logements, électricité et eau, puis annexerez une zone résidentielle de banlieue.",
+      "description": "Découvrez votre objectif de maire et comment planifier avant de faire avancer le temps. Visitez la ville pour voir à quoi servent les bâtiments, les icônes, les trains, les ports et l’aéroport, puis reliez une route à une banlieue, apportez l’électricité et l’eau à un logement et mettez un métro en service.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant ».",
@@ -20,62 +20,87 @@
         "description": "Le « mode vol » s'active avec Maj+F. W/A/S/D vous déplacent dans la direction du regard, la souris permet de regarder autour de vous et R/F de monter ou descendre. Appuyez sur Échap pour en sortir. Le « mode cinéma » se lance avec le bouton en haut à gauche de l'écran : la caméra tourne autour de la ville et vous pouvez regarder autour de vous avec la souris. Maj alterne entre orbite et déplacement, Espace met en pause et Retour arrière lit à l'envers. Dans les deux modes, les panneaux de l'écran sont masqués. Après avoir essayé, revenez à l'écran normal avec Échap et appuyez sur « $t(tutorial.nextButton) »."
       },
       "step4": {
-        "title": "Voir les limites de la ville",
-        "description": "La caméra a été déplacée à la limite est de la ville. Le rectangle où le terrain apparaît en détail délimite la zone constructible. La caméra reste elle aussi dans ce périmètre. Appuyez sur « $t(tutorial.nextButton) », puis créez un nouveau quartier résidentiel."
+        "title": "Faisons le tour de la ville",
+        "hall": "Avant de construire des routes, faisons le tour de cette ville, de gauche à droite. Voici d’abord l’hôtel de ville. C’est là que vous travaillez en tant que maire, et c’est par lui que commence toute ville.",
+        "homes": "La petite maison à gauche est une maison individuelle, et le grand bâtiment à droite un immeuble résidentiel. Dès qu’il y a des parcelles, les habitants et les entreprises construisent d’eux-mêmes logements, commerces et bureaux."
       },
       "step5": {
-        "title": "Laisser la ville s’étendre toute seule",
-        "run": "Commençons par faire avancer le temps. Appuyez une seule fois sur « Démarrer » dans le cockpit.",
-        "proposal": "Quand les parcelles libres se font rares, la ville propose d’étendre le réseau routier à la fin d’un tour. Sur la carte, les lignes sont les nouvelles routes et les carrés sont les parcelles créées à l’achèvement des routes. Vérifiez le coût estimé, puis appuyez sur « OK » pour approuver la proposition.",
-        "explain": "Les routes approuvées passent au statut « Construction planifiée ». Une fois achevées, des parcelles apparaissent le long de leur tracé, et les habitants et les entreprises commencent à y construire. Inutile d’attendre une proposition : vous pouvez aussi peindre une zone avec « Développement urbain automatique » dans le panneau d’icônes pour étendre la ville. Essayons maintenant de tracer une route vous-même. Appuyez sur « Suivant »."
+        "title": "Bâtiments délabrés",
+        "aged": "C’est le même immeuble résidentiel que tout à l’heure, mais ses murs sont sales. Des murs sales signalent un bâtiment qui vieillit et se dégrade.",
+        "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
+        "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale, et il reste en place jusqu’à ce que vous, le maire, le fassiez déblayer."
       },
       "step6": {
-        "title": "Prolongeons la route",
-        "description": "Bien sûr, en tant que maire, vous pouvez aussi construire des routes manuellement. Prolongez vers l’ouest la rue est-ouest de la ville pour ouvrir une voie vers le quartier résidentiel. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
-        "confirm": "Le terrain le long d’une route est découpé en parcelles quand la route est achevée. Dans « Parcelles en bordure créées à l'achèvement » du panneau de construction, vous choisissez la taille de chaque parcelle pour les côtés gauche et droit. Décidez selon les bâtiments que vous voulez accueillir : de petites parcelles pour l’habitat, de grandes pour les usines et les fermes. Cette route desservira un quartier résidentiel, laissez donc le réglage tel quel. Appuyez sur « Valider » dans le panneau de construction pour enregistrer la route, puis sur « Suivant »."
+        "title": "Incidents et accidents",
+        "fire": "Des flammes et de la fumée signalent un incendie dans un bâtiment. Une caserne de pompiers à proximité limite les dégâts.",
+        "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
+        "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route et où cette icône apparaît, l’état sanitaire est mauvais et la santé des habitants en souffre. Construisez davantage d’usines d’incinération des déchets et de stations d’épuration.",
+        "accident": "Une voiture accidentée sur la route signale un accident de la circulation. Les accidents sont plus fréquents sur les routes très chargées et sur celles où la limitation de vitesse est trop élevée."
       },
       "step7": {
+        "title": "Bâtiments et routes en chantier",
+        "planned": "Un bâtiment translucide est un projet qui reste à construire. Un projet qui porte une icône, comme à droite, est en attente : les travaux ne commencent pas tant que vous n’avez pas fixé leur date de début.",
+        "constructing": "Quand les travaux commencent, le terrain est nivelé derrière une clôture, comme à gauche, puis le bâtiment s’élève au milieu des échafaudages, comme à droite. L’icône de droite signale un chantier en retard faute de fonds.",
+        "demolishing": "Un bâtiment qui perd peu à peu ses étages, en commençant par le haut, est en cours de démolition.",
+        "road": "Les routes aussi apparaissent en chantier jusqu’à leur achèvement. Cette icône signale des travaux routiers en retard faute de fonds."
+      },
+      "step8": {
+        "title": "Problèmes d’emplacement",
+        "nonconforming": "Cette icône signale un bâtiment non conforme à la réglementation de construction de sa parcelle. Il n’est pas réparé et sera donc démoli une fois délabré.",
+        "far": "Cette icône signale un bâtiment éloigné de la route. Les personnes et les marchandises y accèdent difficilement : prolongez une route jusqu’à proximité.",
+        "resource": "Cette icône signale une ressource naturelle bientôt épuisée. Quand il n’en restera plus, les installations qui l’exploitent ou y captent de l’eau ne pourront plus fonctionner."
+      },
+      "step9": {
+        "title": "Alertes des installations",
+        "capacity": "Cette icône signale une installation qui fonctionne presque au maximum de sa capacité. Elle ne peut guère répondre à une demande plus forte : envisagez d’en construire une autre.",
+        "disconnected": "Cette icône signale une installation à laquelle il manque une ligne électrique haute tension ou une conduite d’eau principale. Cette sous-station, elle non plus, ne peut pas distribuer l’électricité tant qu’elle n’est pas raccordée à une ligne électrique.",
+        "stopped": "Cette icône signale qu’une installation d’électricité, d’eau ou d’un autre réseau est à l’arrêt ou s’est effondrée. Tant que cette station de pompage d’eau est à l’arrêt, l’eau n’arrive pas aux bâtiments voisins.",
+        "understaffed": "Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital manque de personnel. Cliquez sur un équipement pour voir ce qui lui manque."
+      },
+      "step10": {
+        "title": "Le côté est",
+        "signs": "Les panneaux bleus et verts de l’avenue sont des panneaux routiers à placer où vous voulez. Ils indiquent automatiquement le prochain carrefour et le nom des quartiers au-delà.",
+        "slum": "Ces petites cabanes serrées les unes contre les autres forment un bidonville. Il s’étend quand davantage de personnes ne trouvent pas de logement, et se réduit quand les logements deviennent suffisants.",
+        "monorail": "Le train qui circule au-dessus de la route est un monorail. Sa voie se construit juste au-dessus d’une route : il peut franchir l’avenue et la ligne de fret jusqu’à l’aéroport.",
+        "ropeway": "Un téléphérique grimpe vers la montagne. Placez deux stations et reliez-les : il transporte des passagers même sur les pentes raides.",
+        "stations": "Cette voie ferrée compte deux gares. Un quai seul suffit pour faire une gare, comme à gauche, mais avec un bâtiment de gare, comme à droite, vous pouvez réunir plusieurs quais en une seule gare.",
+        "power": "La ligne électrique venue du parc éolien en mer est reliée à la voie ferrée. Les voies transportent aussi l’électricité : un seul point de raccordement alimente toute la ligne et son dépôt.",
+        "border": "Le rectangle où le terrain apparaît en détail est la zone où vous pouvez bâtir votre ville. La route et la voie ferrée se prolongent au-delà de cette limite, hors de la ville, où l’on aperçoit un poste-frontière et une autre gare."
+      },
+      "step11": {
+        "title": "Trains de fret et aéroport",
+        "freight": "Les trains de fret relient la gare internationale de fret à une gare hors de la ville pour échanger des marchandises avec l’étranger. Ajoutez un quai de fret à côté de la gare et reliez-le par des voies.",
+        "overpass": "Le passage à niveau, à gauche, traverse la voie à la même hauteur ; la route surélevée, à droite, passe au-dessus.",
+        "airport": "Un aéroport fonctionne dès qu’une aérogare est construite sur une parcelle qui touche une piste. La piste de cette ville est courte ; il en faut normalement une bien plus longue.",
+        "lrt": "Le tramway circule au milieu de la route. Posez une route avec voies, et il partage la chaussée avec les voitures."
+      },
+      "step12": {
+        "title": "Le bord de mer et un site touristique",
+        "port": "Certains bâtiments ne peuvent être construits qu’au bord de l’eau. C’est le cas de ce terminal à conteneurs : il occupe une parcelle en bord de mer et échange des marchandises par bateau avec l’extérieur de la ville.",
+        "island": "En remblayant la mer, vous pouvez même créer une île artificielle comme celle-ci. Une fois reliée par un pont, on y construit comme sur la terre ferme.",
+        "landfill": "Une décharge est un endroit où l’on entasse les déchets. Elle coûte peu à construire, mais elle demande beaucoup de terrain et pollue l’air alentour : mieux vaut l’éloigner des logements.",
+        "offshore": "Certaines installations se construisent en pleine mer. Ce parc éolien en mer produit de l’électricité sans occuper de terrain et l’achemine vers la côte par des lignes électriques haute tension.",
+        "landmark": "Les sites touristiques attirent des visiteurs venus d’ailleurs. Vous ne pouvez pas en construire vous-même : quand vous en trouvez un, prévoyez des hôtels et des transports pour animer la ville."
+      },
+      "step13": {
+        "title": "Installations en mer et en montagne",
+        "oil": "La plateforme pétrolière extrait du brut sous la mer. Un oléoduc sous-marin l’amène au terminal de la côte.",
+        "ferry": "Le ferry relie deux embarcadères par un couloir et transporte passagers et voitures. La cale de maintenance voisine fournit les bateaux.",
+        "ore": "Le minerai extrait de la mine de métaux est chargé sur des trains à la gare de chargement voisine, puis transporté jusqu’à la gare de déchargement près du port.",
+        "farewell": "La visite de la ville s’arrête ici. Les installations que vous avez vues restent en place : revenez les voir quand vous hésitez sur une construction. Vous pouvez vérifier le sens des icônes à tout moment dans l’onglet « Alertes » du panneau d’affichage."
+      },
+      "step14": {
+        "title": "Relier une route à la banlieue",
+        "description": "Un « Quartier résidentiel périphérique » hors de la ville peut la rejoindre dès qu’une route atteint son entrée. Tracez une route de l’avenue jusqu’à la banlieue, au fond. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction."
+      },
+      "step15": {
         "title": "Terminons la route",
         "description": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque mois.",
         "description_week": "La route est encore au statut « Construction planifiée ». Une route planifiée n’est pas encore utilisable : piétons et voitures ne peuvent l’emprunter qu’une fois les travaux terminés. Appuyez 2 ou 3 fois sur « Démarrer » dans le cockpit pour faire avancer le temps et attendez son achèvement. Pendant les travaux, un coût de construction est prélevé chaque semaine."
       },
-      "step8": {
-        "title": "Les parcelles sont prêtes",
-        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Les bâtiments ne peuvent s’élever que sur des parcelles, et une parcelle qui borde une route permet aux personnes et aux marchandises d’entrer et de sortir. Pour ajouter des parcelles le long d’une route existante, utilisez « Parcelles » dans le panneau d’icônes."
-      },
-      "step9": {
-        "title": "Créons un quartier",
-        "description": "Avant de construire, décidez de ce que doit devenir cette rue. Sans orientation, une usine pourrait s’installer juste à côté des logements. Ces orientations se fixent à l’échelle du quartier. Les quartiers se définissent route par route, et une parcelle appartient au quartier de la route qu’elle borde. Appuyez sur « Quartiers » dans le panneau d’icônes pour ouvrir la fenêtre Modifier les quartiers : pour l’instant, toute la ville forme un seul quartier.",
-        "create": "Utilisez le mode de peinture « Côté de rue ». Passez l’outil sur « Créer un quartier », maintenez Ctrl et faites glisser le long de la route prolongée. Les deux côtés de la route peinte, avec les parcelles qui les bordent, deviennent un nouveau quartier."
-      },
-      "step10": {
-        "title": "Le quartier est découpé",
-        "description": "Vous avez séparé la nouvelle rue du centre-ville en un quartier à part. Vous pouvez consulter la population et les prix par quartier et choisir les bâtiments autorisés, pour que chaque secteur se développe comme il lui convient. Une fois vérifié, fermez la fenêtre Modifier les quartiers."
-      },
-      "step11": {
-        "title": "Ouvrons le détail du quartier",
-        "description": "Faisons du nouveau quartier une zone résidentielle. Affichez les quartiers avec l’icône en bas à gauche de l’écran, puis cliquez sur l’étiquette du quartier que vous venez de créer pour ouvrir son détail."
-      },
-      "step12": {
-        "title": "Réservons-le à l’habitat",
-        "description": "La réglementation de construction, en bas du panneau, choisit les bâtiments autorisés sur les parcelles de ce quartier. Nous voulons ici un endroit calme où vivre : cliquez sur tous les bâtiments sauf « Logement collectif » et « Maison individuelle » pour les désactiver."
-      },
-      "step13": {
-        "title": "Vérifions une parcelle",
-        "description": "La réglementation d’un quartier s’applique à toutes ses parcelles. Affichez les parcelles avec l’icône en bas à gauche de l’écran, puis cliquez sur la parcelle au repère rouge pour ouvrir son détail."
-      },
-      "step14": {
-        "title": "La réglementation est appliquée",
-        "description": "En bas du panneau de la parcelle, vous voyez la réglementation du quartier qui n’autorise que « Logement collectif » et « Maison individuelle ». Désormais, seuls des logements peuvent être construits dans cette rue. Plutôt que de régler les parcelles une à une, il suffit de fixer l’orientation du quartier pour que toute la rue la suive."
-      },
-      "step15": {
-        "title": "Construisons des logements",
-        "description": "Construisons des logements publics. D’ordinaire, le secteur privé en construit automatiquement quand des gens veulent s’installer, mais les logements publics construits par la ville comblent rapidement une pénurie. Appuyez sur « Construction » dans le panneau d’icônes.",
-        "select": "Choisissez « Immeuble résidentiel » dans la catégorie « Logement », cliquez sur n’importe quelle parcelle du nouveau quartier comme site de chantier, puis validez."
-      },
       "step16": {
-        "title": "Terminons les logements",
-        "description": "Comme la route, un bâtiment planifié n’est pas encore habitable. Un logement collectif demande plus de six mois de travaux. Appuyez sur « Démarrer » pour faire avancer le temps et attendez son achèvement."
+        "title": "Les parcelles sont prêtes",
+        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Les habitants et les entreprises construisent d’eux-mêmes sur les parcelles. Quand vous construisez, c’est comme pour une route : choisissez un type dans le panneau de construction, cliquez sur un emplacement et confirmez."
       },
       "step17": {
         "title": "Vérifions l’électricité",
@@ -84,58 +109,59 @@
         "night": "La nuit, le manque d’électricité se voit facilement. Les lumières restent éteintes dans les bâtiments sans occupants ou sans électricité."
       },
       "step18": {
-        "title": "Construisons une centrale solaire",
-        "description": "Pour apporter l’électricité, il faut d’abord une centrale pour la produire. Construisez une « Centrale solaire » sur la parcelle au repère rouge. Normalement, l’achèvement prend du temps, mais comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
-      },
-      "step19": {
         "title": "Construisons une sous-station",
         "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère rouge, près du logement collectif."
       },
-      "step20": {
+      "step19": {
         "title": "Raccordons par une ligne électrique",
-        "description": "Même si la centrale et la sous-station sont éloignées, un chemin pour l’électricité les relie. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la centrale solaire à celle de la sous-station. Une seule ligne droite entre les bornes suffit."
+        "description": "Une ligne électrique du parc éolien en mer arrive déjà en ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la sous-station jusqu’au pylône au repère rouge."
+      },
+      "step20": {
+        "title": "Vérifions l’alimentation électrique",
+        "description": "Appuyez sur « Démarrer » pour faire avancer le temps et attendez que l’électricité du parc éolien en mer arrive à la sous-station."
       },
       "step21": {
-        "title": "Vérifions l’alimentation électrique",
-        "description": "Faites avancer le temps. Il peut s’écouler quelques mois avant que l’électricité de la centrale solaire arrive au poste par la ligne électrique."
-      },
-      "step22": {
         "title": "Vérifiez à nouveau l’éclairage",
         "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez."
       },
-      "step23": {
+      "step22": {
         "title": "Cherchons une source d’eau",
-        "description": "Passons à l’eau. L’eau du robinet est de l’eau souterraine pompée puis envoyée en ville. Cherchez d’abord où l’on peut pomper de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
+        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage, puis envoyée en ville. Cherchez d’abord où l’on peut capter de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
         "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur la source d’eau au repère rouge pour ouvrir son détail."
       },
+      "step23": {
+        "title": "Construisons une station de captage d’eau",
+        "description": "Une station de captage d’eau puise l’eau d’une source d’eau : elle doit donc être construite sur le rivage, là où il y en a une. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+      },
       "step24": {
-        "title": "Construisons une pompe à eau souterraine",
-        "description": "Une pompe à eau souterraine puise l’eau du sous-sol : elle doit donc être construite là où se trouve une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Pompe à eau souterraine » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée."
+        "title": "Construisons une station de pompage",
+        "description": "L’eau captée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère rouge."
       },
       "step25": {
-        "title": "Construisons une station de pompage",
-        "description": "L’eau pompée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de pompage distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de pompage d'eau » sur la parcelle au repère rouge, près du logement collectif."
+        "title": "Raccordons par une conduite",
+        "description": "Il faut une conduite pour amener l’eau de la station de captage à la station de pompage. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la station de captage à celle de la station de pompage. Reliez les deux bornes en ligne droite pour ne pas croiser la rue principale."
       },
       "step26": {
-        "title": "Raccordons par une conduite",
-        "description": "Il faut une conduite pour amener l’eau de la pompe souterraine à la station de pompage. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la pompe à celle de la station de pompage. Pour éviter les routes et la ligne électrique, faites un large détour par l’est."
+        "title": "Vérifions l’alimentation en eau",
+        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
       },
       "step27": {
-        "title": "Vérifions l’alimentation en eau",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de pompage pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la pompe souterraine trouve des travailleurs et que l’eau arrive."
+        "title": "Annexer la zone résidentielle de banlieue",
+        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue au bout de votre rue. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
+        "annex": "Dans le panneau de détails, vous pouvez consulter les compétences des habitants, la population prévue, les besoins estimés en électricité et en eau ainsi que les points requis. Toutes les conditions sont réunies : cliquez sur « Annexer la banlieue » pour l'intégrer à la ville, puis appuyez sur « Suivant »."
       },
       "step28": {
-        "title": "Relier une route à la banlieue",
-        "description": "L'eau est arrivée à la station de pompage et les infrastructures de base sont prêtes. Pour finir, annexons une « Zone résidentielle de banlieue » voisine à la ville. Pour annexer une banlieue non annexée, il faut d'abord relier une route à une entrée sur son pourtour. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et prolongez la route depuis l'extrémité ouest de votre rue jusqu'à l'entrée de la banlieue ouest. Comme il s'agit d'un tutoriel, confirmer la route puis appuyer sur « Suivant » passe le délai de construction."
+        "title": "Ouvrir une ligne de métro",
+        "description": "Pour finir, ouvrons une ligne de transport public. Appuyez sur « ＋ Nouvelle ligne » dans « Transports publics » du panneau d’icônes et choisissez « Ligne de métro ». Cliquez tour à tour sur les quais des deux gares au repère rouge, recliquez sur le premier arrêt pour fermer la boucle, puis appuyez sur « Valider »."
       },
       "step29": {
-        "title": "Annexer la zone résidentielle de banlieue",
-        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue ouest. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
-        "annex": "Dans le panneau de détails, vous pouvez consulter les compétences des habitants, la population prévue, les besoins estimés en électricité et en eau ainsi que les points requis. Toutes les conditions sont réunies : cliquez sur « Annexer la banlieue » pour l'intégrer à la ville, puis appuyez sur « Suivant »."
+        "title": "Faire rouler le métro",
+        "run": "Appuyez sur « Démarrer » pour faire avancer le temps. Les véhicules arrivent et la ligne se met en service.",
+        "watch": "Le métro roule. Monorail, tramway, bus, ferry et trains de fret démarrent de la même façon dès que vous ouvrez une ligne."
       },
       "step30": {
         "title": "Les bases sont en place",
-        "description": "Vous avez annexé la zone résidentielle de banlieue à votre ville. Une autre banlieue au profil d'habitants différent se trouve au nord : essayez de la relier par route et de l'annexer en poursuivant votre développement. Tracer des routes, préparer des parcelles, définir les règles d'un quartier, bâtir des logements, amener l'électricité et l'eau et annexer des banlieues : voilà le rythme de base de la construction urbaine. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
+        "description": "Relier des routes, apporter l’électricité et l’eau, accueillir des banlieues et faire rouler les transports publics : voilà le rythme de base de la construction urbaine. Vous pouvez continuer à jouer dans cette ville. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }
     },
     "hudGuideSkip": "Passer le tutoriel",
@@ -177,154 +203,6 @@
       "stat": "Consultez ici des graphiques détaillés sur la population, les revenus, les trajets, la satisfaction, l’économie et les prix.",
       "displayTray": "En bas à gauche se trouvent les boutons d’affichage. D’un clic, affichez ou masquez bâtiments, routes, décors comme les arbres, parcelles, courbes de niveau, quartiers, alertes et chantiers planifiés. Utile quand les bâtiments cachent les routes."
     },
-    "scenario4": {
-      "title": "Construisons un chemin de fer",
-      "description": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
-      "step1": {
-        "title": "Poser les quais surélevés",
-        "description": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "open": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "variant": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "start": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "end": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "confirm": "Dans « Routes, voies ferrées et infrastructures » → « Chemin de fer », construisez un « Quai surélevé latéral » à l’ouest de la ville et un « Quai latéral à double voie » à l’est. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Les deux quais sont à 6 m de hauteur.",
-        "town": "Construisez le « Quai surélevé latéral » à l’ouest, à 6 m de hauteur. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "new": "Passons à l’est. Avec « Retour » dans le panneau, revenez à la liste des types et choisissez « Quai latéral à double voie » dans « Chemin de fer ». À 6 m de hauteur, faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Si vous avez fermé le panneau, rouvrez-le depuis « Routes, voies ferrées et infrastructures ».",
-        "east": "Passons à l’est. Avec « Retour » dans le panneau, revenez à la liste des types et choisissez « Quai latéral à double voie » dans « Chemin de fer ». À 6 m de hauteur, faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez. Si vous avez fermé le panneau, rouvrez-le depuis « Routes, voies ferrées et infrastructures »."
-      },
-      "step2": {
-        "title": "Construire les bâtiments de gare et les entrées",
-        "description": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "open": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "variant": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "start": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "end": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "confirm": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "town": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "new": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez.",
-        "east": "Choisissez « Halte ferroviaire simple » et, à l’ouest comme à l’est, reliez les deux repères par un court passage qui traverse le quai. Les entrées se placent juste de part et d’autre du quai. Faites un clic gauche sur le début et la fin marqués par les cercles, un clic droit pour terminer le tracé, puis validez."
-      },
-      "step3": {
-        "title": "Planifier la section à acquérir",
-        "description": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "open": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "variant": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "start": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "end": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "confirm": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "town": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "new": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée.",
-        "east": "Choisissez « Voie ferrée double » et posez une ligne droite à 6 m de hauteur, de l’extrémité est du quai ouest à l’extrémité ouest de la route principale. Comme elle traverse des bâtiments, une acquisition foncière est nécessaire. Validez le projet, puis appuyez sur « Suivant ». Sur cette section, la durée du chantier n’est pas ignorée."
-      },
-      "step4": {
-        "title": "Ordonner la démolition de l’hôpital",
-        "description": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "open": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "variant": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "start": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "end": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "confirm": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "town": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "new": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant ».",
-        "east": "Les négociations d’achat démarrent automatiquement sur les terrains des bâtiments privés, mais l’hôpital, équipement public de la ville, n’est pas démoli automatiquement et bloque le lancement du chantier de la voie. Cliquez sur l’hôpital, puis sur « Démolir » parmi les boutons du haut. Quand il passe à « Démolition planifiée », appuyez sur « Suivant »."
-      },
-      "step5": {
-        "title": "Attendre l’achèvement de la section à acquérir",
-        "description": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "open": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "variant": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "start": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "end": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "confirm": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "town": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "new": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal.",
-        "east": "Faites avancer le temps et attendez l’acquisition des terrains privés, la démolition de l’hôpital et l’achèvement de la voie. Cela prend plusieurs mois. Sur cette section, la durée du chantier n’est pas ignorée : vous verrez la voie s’achever par un chantier normal."
-      },
-      "step6": {
-        "title": "Poser la voie au-dessus de la route principale",
-        "description": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "open": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "variant": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "start": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "end": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "confirm": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "town": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "new": "Avec « Voie ferrée double », posez la voie à 6 m de hauteur, de l’extrémité ouest à l’extrémité est de la route principale. En passant au-dessus du centre de la route, elle ne touche pas les parcelles privées riveraines et évite l’acquisition foncière. Si elle sort de la route et traverse des bâtiments, il faudra acquérir des terrains ou démolir des équipements publics.",
-        "east": "Enfin, posez une « Voie ferrée double » à 6 m de hauteur, de l’extrémité est de la route principale à l’extrémité ouest du quai est. Une fois les deux quais reliés, appuyez sur « Suivant » : la durée du chantier sera ignorée."
-      },
-      "step7": {
-        "title": "Construire le dépôt ferroviaire",
-        "description": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "open": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "variant": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "start": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "end": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "confirm": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "town": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "new": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé.",
-        "east": "Dans le panneau de construction, choisissez « Dépôt ferroviaire » et construisez-le sur la parcelle au repère rouge au nord de la ville. Là aussi, placez-le vous-même. En appuyant sur « Suivant », la durée du chantier du dépôt est ignorée et il est achevé."
-      },
-      "step8": {
-        "title": "Régler courbes et pentes pour rejoindre la ligne principale",
-        "description": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "open": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "variant": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "start": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "end": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "confirm": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "town": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "new": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle.",
-        "east": "Avec « Voie ferrée », partez de la borne au sol du côté est du dépôt, faites un large détour vers l’est en passant par le repère nord-est et rejoignez le point de jonction de la ligne principale, à 6 m de hauteur. Pour respecter les limites de courbure et de pente, guidez-vous sur les points intermédiaires rouges. Après avoir terminé le tracé d’un clic droit, vous pouvez l’ajuster en faisant glisser les sommets et les points de contrôle."
-      },
-      "step9": {
-        "title": "Alimenter le dépôt depuis la centrale existante",
-        "description": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "open": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "variant": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "start": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "end": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "confirm": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "town": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "new": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez.",
-        "east": "Pour faire rouler les trains, il faut raccorder une ligne électrique depuis la centrale. Avec « Ligne électrique haute tension », reliez la borne de raccordement de la centrale à la borne partagée du côté est du dépôt, puis validez."
-      },
-      "step10": {
-        "title": "Ouvrir la ligne ferroviaire",
-        "description": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "open": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "variant": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "start": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "end": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "confirm": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "town": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "new": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes.",
-        "east": "Dans « Transports publics » → « ＋ Nouvelle ligne », choisissez « Ligne ferroviaire régionale ». Posez des arrêts sur les quais surélevés ouest et est, puis cliquez sur le premier arrêt pour fermer la boucle. Validez avec un tarif de 0 et un intervalle cible de 5 minutes."
-      },
-      "step11": {
-        "title": "Vérifier les véhicules et le service",
-        "description": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "open": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "variant": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "start": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "end": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "confirm": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "town": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "new": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs.",
-        "east": "Faites avancer le temps et vérifiez la capacité et l’intervalle de la ligne dans la gestion des transports publics. Le dépôt a besoin de plusieurs mois pour obtenir des véhicules. Une capacité positive confirme la mise en service. Les habitants peuvent aussi choisir la marche : cette courte ligne peut donc ne pas encore avoir de voyageurs."
-      },
-      "step12": {
-        "title": "Bilan de la construction ferroviaire",
-        "description": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "open": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "variant": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "start": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "end": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "confirm": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "town": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "new": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes.",
-        "east": "La caméra s'est rapprochée de la gare ouest. Regardez le train arrêté à quai. Vous avez mis en place les quais, les bâtiments de gare, la ligne principale, le dépôt et sa voie de raccordement, l’alimentation électrique et la ligne de transport. Vous avez acquis des terrains privés, démoli un équipement public et évité les acquisitions sur la section posée au-dessus de la route. Cette façon d’ajuster le tracé en surveillant le rayon de courbure et la pente vous servira aussi pour vos prochaines lignes."
-      }
-    },
     "complete": {
       "title": "Tutoriel terminé",
       "description": "Félicitations ! Le tutoriel est terminé. Appuyez sur « Terminer » pour fermer le guide et continuer à jouer librement dans cette ville.",
@@ -351,200 +229,10 @@
       "preparing": "Préparation de la ville du tutoriel.",
       "finishFailed": "Impossible de terminer le tutoriel. Veuillez réessayer."
     },
-    "trade": {
-      "title": "Développer le commerce international",
-      "description": "Une usine locale cherche des clients à l'étranger. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
-      "step1": {
-        "description": "Un terminal d'exportation est nécessaire pour expédier à l'étranger les aliments produits sur cette île. Construisez un « Terminal à conteneurs » sur la parcelle côtière au repère rouge. Comme il s'agit d'un tutoriel, la durée du chantier est ignorée.",
-        "title": "Construire un port à conteneurs"
-      },
-      "step2": {
-        "description": "La production de l'usine et le transport mettent quelques mois à démarrer : faites avancer le temps et observez les exportations du port. Fermez puis rouvrez le détail du terminal à conteneurs : l'onglet « Manutention » affiche ses importations et exportations.",
-        "title": "Vérifier les exportations alimentaires"
-      },
-      "step3": {
-        "description": "Vous disposez maintenant d'un lieu pour importer et exporter par bateau. Passons au chemin de fer : créez un lieu pour importer et exporter des marchandises par rail. Construisez une « Gare internationale de fret » sur la parcelle au repère rouge le long de la route. À la frontière est se trouvent une voie ferrée qui mène au pays voisin et une gare de fret frontalière.",
-        "title": "Construire une gare de fret internationale"
-      },
-      "step4": {
-        "open": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et choisissez « Quai de fret conteneurs » dans « Chemin de fer ».",
-        "place": "Posez un quai au nord de la gare de fret internationale, parallèlement à celle-ci. Faites un clic gauche dans le cercle bleu (ouest) pour placer le début, puis dans le cercle rouge (est) pour placer la fin, et faites un clic droit dans la vue 3D pour terminer le tracé. Réglez le « Côté du quai » sur « Intérieur » et vérifiez que le quai se trouve du côté du bâtiment de la gare (côté sud) avant de valider. Une fois la pose terminée, appuyez sur « Suivant ».",
-        "title": "Construire un quai à côté de la gare"
-      },
-      "step5": {
-        "description": "Appuyez sur « Retour » pour revenir à la liste, choisissez « Voie ferrée » et posez la voie depuis l'extrémité est du quai jusqu'à l'extrémité ouest de la voie qui arrive de la gare de fret frontalière, située hors de la ville.",
-        "title": "Poser la voie jusqu'à la frontière"
-      },
-      "step6": {
-        "title": "Construire le dépôt",
-        "description": "Construisez un « Dépôt ferroviaire » sur la parcelle au repère rouge le long de la voie. En appuyant sur « Suivant », comme il s'agit d'un tutoriel, la durée du chantier est ignorée et le dépôt est terminé."
-      },
-      "step7": {
-        "title": "Relier le dépôt à la ligne principale",
-        "description": "Posez une voie de desserte depuis la borne de raccordement située à l'extrémité est du dépôt jusqu'à la ligne principale. Raccordez-la à la ligne principale non pas à angle droit, mais avec un angle faible en direction de l'est. Une fois la pose terminée, appuyez sur « Suivant »."
-      },
-      "step8": {
-        "description": "Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d'icônes et, avec « Ligne électrique haute tension » sous « Électricité », reliez la borne de raccordement de la centrale solaire située à l'est de la ville à celle du dépôt.",
-        "title": "Alimenter le dépôt en électricité"
-      },
-      "step9": {
-        "description": "Dans « Transports publics », appuyez sur « ＋ Nouvelle ligne » et choisissez « Ligne de fret internationale » comme type de ligne. Placez des arrêts sur les quais de la gare de fret internationale et de la gare de fret frontalière, cliquez sur le premier arrêt pour fermer la boucle, puis mettez la ligne en service. Les trains ne pouvant pas se croiser sur une voie unique, réglez l'intervalle cible sur 45 minutes pour qu'un seul train fasse l'aller-retour.",
-        "title": "Mettre en service la ligne de fret internationale"
-      },
-      "step10": {
-        "description": "Faites avancer le temps et vérifiez que les trains de fret commencent à circuler sur la ligne de fret internationale. Il faut quelques mois au dépôt pour embaucher du personnel, acheter les matériaux et préparer les véhicules.",
-        "title": "Faire circuler les trains de fret"
-      }
-    },
-    "mining": {
-      "title": "Extraire des ressources",
-      "description": "L'île possède des ressources précieuses, mais aucun moyen de les acheminer. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
-      "step1": {
-        "description": "Activez les ressources naturelles et ouvrez le panneau de détail du gisement au sud-est.",
-        "title": "Inspecter le filon"
-      },
-      "step2": {
-        "description": "Construisez une « Mine de métaux » sur la parcelle au repère rouge du gisement au sud-est. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
-        "title": "Construire une mine"
-      },
-      "step3": {
-        "description": "Construisez une « Gare de chargement de minerai » sur la grande parcelle existante au sud-est de la mine. Elle permet de charger dans les trains le minerai extrait de la mine.",
-        "title": "Construire la gare de chargement à côté de la mine"
-      },
-      "step4": {
-        "description": "Construisez une « Gare de déchargement de minerai » sur la grande parcelle existante au sud du port. Elle permet d’évacuer le minerai arrivé par train.",
-        "title": "Construire la gare de déchargement près du port"
-      },
-      "step5": {
-        "description": "Construisez un « Port de vrac » sur la parcelle côtière au repère rouge.",
-        "title": "Construire un port de vrac"
-      },
-      "step6": {
-        "open": "Dans « Chemin de fer », choisissez « Quai de fret minerai » et reliez chaque paire de repères, au sud-ouest de la gare de chargement et au sud de la gare de déchargement. Orientez chaque quai vers son installation.",
-        "loading": "Dans « Chemin de fer », choisissez « Quai de fret minerai » et reliez chaque paire de repères, au sud-ouest de la gare de chargement et au sud de la gare de déchargement. Orientez chaque quai vers son installation.",
-        "unloading": "Dans « Chemin de fer », choisissez « Quai de fret minerai » et reliez chaque paire de repères, au sud-ouest de la gare de chargement et au sud de la gare de déchargement. Orientez chaque quai vers son installation.",
-        "title": "Construire des quais à côté des gares"
-      },
-      "step7": {
-        "town": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500 m au plus.",
-        "climb": "Posez la voie ferrée de fret depuis l’extrémité est du quai du port, en passant au sud du point médian de la route, jusqu’à l’extrémité nord-ouest du quai de montagne. La voie n’est pas encore reliée, posez-la donc vous-même. Utilisez des courbes pour aligner le sens de circulation, réglez le suivi du terrain sur « Ne pas suivre » pour la montée et ajustez la pente et le rayon jusqu’à supprimer les violations rouges. Ajoutez des points intermédiaires pour que chaque tronçon fasse 500 m au plus.",
-        "title": "Relier les deux gares par le rail"
-      },
-      "step8": {
-        "title": "Construire le dépôt",
-        "description": "Construisez un « Dépôt ferroviaire » sur la parcelle existante au sud-ouest du port. Orientez-le de façon qu’une voie de raccordement puisse aller de sa borne, à l’extrémité est, jusqu’au quai du port."
-      },
-      "step9": {
-        "title": "Relier le dépôt à la ligne principale",
-        "description": "Posez une voie de raccordement depuis la borne au sol de l’extrémité est du dépôt jusqu’à l’extrémité ouest du quai du port. Raccordez-la en douceur, sous un angle faible."
-      },
-      "step10": {
-        "description": "Posez une ligne électrique depuis la borne de la centrale solaire existante jusqu’à la borne partagée de l’extrémité est du dépôt.",
-        "title": "Alimenter le dépôt en électricité"
-      },
-      "step11": {
-        "description": "Dans « Transports publics » → « Nouvelle ligne » → « Ligne de transport de minerai », posez des arrêts sur les quais de fret minerai côté montagne et côté port, puis cliquez sur le premier arrêt pour fermer la boucle. Les trains ne pouvant pas se croiser sur une voie unique, réglez l’intervalle cible sur 45 minutes, le temps d’un aller-retour pour une rame, puis validez.",
-        "title": "Mettre en service la ligne de transport de minerai"
-      },
-      "step12": {
-        "description": "Faites avancer le temps pour lancer l'extraction, le chargement, le transport ferroviaire, le déchargement et l'exportation. L'acquisition des véhicules et la montée en puissance du transport prennent quelques mois.",
-        "title": "Faire avancer le temps"
-      },
-      "step13": {
-        "description": "Faites avancer le temps et consultez, dans le détail du port de vrac côtier, les réceptions et exportations de minerai. Véhicules, extraction et transport prennent plusieurs mois.",
-        "title": "Vérifier les exportations de minerai"
-      }
-    },
-    "tourism": {
-      "title": "Développer le tourisme",
-      "description": "L’île a besoin d’un port, d’hébergements et d’une ligne de bus pour accueillir les visiteurs de ses ruines. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
-      "step1": {
-        "description": "Construisez un « Hôtel de villégiature » sur la parcelle marquée en rouge à l’ouest des ruines antiques. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
-        "title": "Construire un hôtel près des ruines"
-      },
-      "step2": {
-        "description": "Il faut un port pour accueillir les touristes. Construisez un « Terminal de passagers de croisière » sur la parcelle indiquée du port.",
-        "title": "Construire un terminal de passagers"
-      },
-      "step3": {
-        "description": "Les touristes n’ont pas de voiture personnelle : il faut donc mettre en place des transports publics. Ouvrez « Transports publics » → « Nouvelle ligne » et choisissez « Ligne de bus ». Placez les arrêts sur la route aux repères rouges : port → logements → ruines → logements, puis cliquez sur l’arrêt du port pour fermer la boucle. Fixez le tarif à 0 et l’intervalle cible à 1 minute, puis confirmez.",
-        "title": "Créer une ligne de bus du port aux ruines"
-      },
-      "step4": {
-        "description": "Faites avancer le temps pour accueillir les touristes. Les installations et l’approvisionnement en bus mettent quelques mois à démarrer.",
-        "title": "Faire avancer le temps"
-      },
-      "step5": {
-        "description": "Consultez les ventes du restaurant près des ruines et les voyageurs de la ligne créée. L’étape est accomplie lorsque des touristes sont arrivés, que les ventes dépassent leur niveau initial et que le bus transporte des voyageurs. Faites encore avancer le temps si nécessaire.",
-        "title": "Vérifier les ventes et les voyageurs"
-      }
-    },
     "intro": {
-      "controls": "Vous voici nouveau maire : nous comptons sur vous pour bâtir une ville où les habitants vivent en sécurité. Cette ville n’a encore ni logements pour accueillir de nouveaux habitants, ni électricité, ni eau courante. Prolongez la route, aménagez un quartier résidentiel et raccordez les nouvelles maisons à l’eau et à l’électricité.",
-      "scenario4": "Nous voulons relier la zone résidentielle et les lieux de travail par un chemin de fer, mais des bâtiments privés et un hôpital public occupent le tracé prévu. Achetez les terrains et démolissez l’hôpital pour faire passer la voie. Franchissez la route en viaduc en surveillant les courbes et les pentes. Une fois les gares et le dépôt en place, alimentez la ligne en électricité et faites circuler les trains.",
-      "trade": "Une usine alimentaire locale souhaite vendre ses produits à l'étranger. La ville voudrait aussi disposer d'un moyen de faire venir les biens dont elle a besoin. Expédiez les produits de l’usine par le port. Faites venir du pays voisin, par train de marchandises, ce qui manque en ville.",
-      "mining": "Des ressources précieuses dorment sous cette île, mais aucun moyen de transport ne relie la montagne au port. Sans ce lien, l'île ne peut pas en faire une industrie. Ouvrez une mine en montagne et acheminez le minerai par train jusqu’au port pour l’exporter.",
-      "tourism": "Les habitants souhaitent faire découvrir leurs ruines antiques situées à l’intérieur des terres. Mais il manque un port de passagers, des hébergements et une ligne de bus vers le village. Construisez un hôtel près des ruines et ouvrez une ligne de bus depuis le terminal passagers. À l’arrivée des touristes, regardez combien prennent le bus et suivez le chiffre d’affaires du restaurant devant les ruines.",
+      "controls": "Vous venez de prendre vos fonctions à la mairie : bâtissez une ville où il fait bon vivre. Les logements de ce bourg n’ont encore ni électricité ni eau. Visitez la ville, puis apportez-leur l’électricité et l’eau, accueillez la banlieue voisine et lancez un métro vers l’étranger.",
       "heading": "Une demande au maire",
-      "windowTitle": "Tutoriel",
-      "marine": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Gagnez du terrain sur la mer pour y aménager un quai pétrolier. Acheminez-y par oléoduc le brut du gisement sous-marin pour l’exporter. Construisez un pont suspendu à l’entrée de la baie et reliez l’île à la ville par ferry."
-    },
-    "marine": {
-      "title": "Développer la mer",
-      "description": "Cette ville au bord de la baie n’a encore ni port ni installation pétrolière. Gagnez du terrain sur la mer pour y aménager un quai pétrolier. Acheminez-y par oléoduc le brut du gisement sous-marin pour l’exporter. Construisez un pont suspendu à l’entrée de la baie et reliez l’île à la ville par ferry.",
-      "step1": {
-        "title": "Planifier un remblaiement",
-        "description": "Un port a besoin d’un quai où les grands navires peuvent accoster et de terrain pour ses installations. Remblayez la mer au fond de la baie pour créer le terrain d’un port. Ouvrez l’outil de terrassement, cliquez avec le bouton gauche sur les quatre repères rouges dans l’ordre pour dessiner la zone, puis fermez-la avec un clic droit. Vérifiez que le type indiqué dans le devis est « Remblaiement sur la mer », puis validez les travaux."
-      },
-      "step2": {
-        "title": "Achever le terrain gagné",
-        "description": "Faites avancer le temps d’au moins un mois avec « Démarrer », puis appuyez sur « Suivant ». Ce tutoriel n’a pas d’entreprise de construction : « Suivant » ignore la durée du chantier de remblaiement. Une fois les travaux terminés, la mer devient terre et le bord tourné vers la mer devient un quai où les navires peuvent accoster."
-      },
-      "step3": {
-        "title": "Amener une route sur le remblai",
-        "description": "Même avec un port ou un terminal pétrolier sur le remblai, sans route personne ne peut venir y travailler et les marchandises ne peuvent pas circuler. Tracez une route depuis l’extrémité de la route de la ville jusqu’au remblai. Dans ce tutoriel, la route est achevée dès que vous la confirmez. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction."
-      },
-      "step4": {
-        "title": "Construire le quai pétrolier",
-        "description": "Les pétroliers qui transportent le brut sont de grands navires : un port ne peut donc être construit que là où la mer devant le quai est assez profonde. Le quai du remblai donne sur des eaux profondes, idéales pour un port. Ouvrez l’outil de bâtiments, choisissez « Quai pétrolier » dans la catégorie « Ports », faites un clic gauche dans le cercle rouge sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
-      },
-      "step5": {
-        "title": "Jeter un pont suspendu sur l’entrée de la baie",
-        "description": "L’autoroute s’interrompt de part et d’autre de l’entrée de la baie. Cette entrée mesure 1,6 km de large, trop pour un pont ordinaire posé sur des rangées de piles : reliez-la par un pont suspendu, capable de franchir une grande distance d’une seule portée. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Pont suspendu à 4 voies » sous « Autoroutes » et tracez-le de l’extrémité nord (cercle bleu) à l’extrémité sud (cercle rouge). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
-      },
-      "step6": {
-        "title": "Trouver le gisement sous-marin",
-        "description": "Passons maintenant aux ressources de la mer. Avant de construire un terminal pétrolier, vérifiez qu’un gisement de pétrole se trouve sous la mer toute proche. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
-        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Un gisement de pétrole s’étend sous la baie. Cliquez sur le gisement près du repère rouge pour ouvrir ses détails."
-      },
-      "step7": {
-        "title": "Construire le terminal pétrolier",
-        "description": "Le brut pompé dans le gisement sous-marin est envoyé par oléoduc à un terminal sur la côte, d’où il est vendu. Le terminal se construit face au quai, par où arrive l’oléoduc. Ouvrez l’outil de bâtiments, choisissez « Terminal pétrolier d'oléoduc » dans la catégorie « Ports », faites un clic gauche dans le cercle rouge sur le quai pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
-      },
-      "step8": {
-        "title": "Construire la plateforme pétrolière",
-        "description": "La plateforme qui pompe le brut doit se dresser en mer, juste au-dessus du gisement. Ouvrez l’outil de bâtiments, choisissez « Plateforme pétrolière offshore » dans la catégorie « Agriculture et ressources », faites un clic gauche dans le cercle rouge en mer pour fixer son emplacement, puis appuyez sur « Valider la construction » dans le panneau de construction. Cette leçon ignore la durée du chantier."
-      },
-      "step9": {
-        "title": "Les relier par un oléoduc",
-        "description": "Envoyez le brut pompé par la plateforme jusqu’au terminal par un oléoduc sous-marin. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Oléoduc sous-marin » sous « Pétrole » et tracez-le de la borne de raccordement de la plateforme à celle du terminal pétrolier. Après l’avoir confirmé, appuyez sur « Suivant » : l’oléoduc est achevé aussitôt."
-      },
-      "step10": {
-        "title": "Exporter le brut",
-        "description": "Le terminal vend sur le marché le brut qu’il reçoit, et le quai pétrolier l’achète pour l’exporter par navire. Il faut quelques mois pour que les employés arrivent et que le brut commence à se vendre. Faites avancer le temps de quelques mois avec « Démarrer », puis appuyez sur « Suivant ». Si rien n’a encore été exporté, avancez encore un peu et appuyez de nouveau."
-      },
-      "step11": {
-        "title": "Construire un embarcadère de ferry",
-        "description": "L’île au large n’a aucun moyen de rejoindre la ville. Ouvrez une liaison par ferry pour que ses habitants puissent venir en ville. Construisez d’abord un embarcadère sur la rive de la ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Embarcadère de ferry » sous « Voie navigable » et tracez-le depuis la rive (cercle bleu) jusqu’au-dessus de la mer (cercle rouge). Terminez le tracé avec un clic droit, appuyez sur « Valider » dans le panneau de construction, puis sur « Suivant »."
-      },
-      "step12": {
-        "title": "Tracer le couloir de ferry",
-        "description": "Tracez ensuite le couloir que suivra le ferry, de l’embarcadère de l’île à celui de la ville. Un couloir ne peut pas passer sur la terre : contournez le nord de l’île, passez sous le pont suspendu de l’entrée de la baie et entrez dans la baie, en cliquant avec le bouton gauche en chemin pour placer des points. Choisissez « Couloir de ferry » sous « Voie navigable », reliez l’extrémité de l’embarcadère de l’île à celle de l’embarcadère de la ville, validez, puis appuyez sur « Suivant »."
-      },
-      "step13": {
-        "title": "Ouvrir la ligne de ferry",
-        "description": "Enfin, créez la ligne de ferry qui circule sur le couloir. Dans « Transports publics » → « Nouvelle ligne » → « Ligne de ferry », posez des arrêts sur l’embarcadère de l’île et sur celui de la ville, cliquez sur le premier arrêt pour fermer la boucle, puis validez. Une fois la ligne créée, le tutoriel est terminé. Pour faire réellement naviguer des navires, il faut aussi une cale de maintenance qui les loue."
-      }
+      "windowTitle": "Tutoriel"
     }
   },
   "tips": {

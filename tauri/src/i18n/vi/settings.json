@@ -74,6 +74,13 @@
       "on": "Bật",
       "off": "Tắt"
     },
+    "turnSky": {
+      "label": "Bầu trời trong lượt",
+      "description": "Bầu trời thay đổi thế nào khi thời gian trôi. Trong lúc tính toán lượt, trời luôn là ban đêm",
+      "noon": "Luôn là ban ngày",
+      "evening": "Đến chiều tối",
+      "night": "Đến đêm"
+    },
     "language": {
       "label": "Ngôn ngữ",
       "description": "Ngôn ngữ hiển thị của menu và màn hình. Tên công trình và cư dân trong thành phố sẽ không thay đổi",

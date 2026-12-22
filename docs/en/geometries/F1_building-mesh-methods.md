@@ -183,7 +183,7 @@ At Normal and Close, the long sides of the rectangle left after the entrance set
 
 ### Ports
 
-Ports (`MODEL_PORT`) combine a docking waterfront and a landside cargo yard. `port_crane` equipment stands at the waterfront and `port_building` at parcel edge zero, the road side. Space between contains stacked `port_container{n}` or ground-level `port_cargo{n}`. Variant folders `a{variant}` define cargo types; parcel and waterfront shapes, ordinary-model dimensions, and `visual_variant2` determine placement. `port_building` markers supply road frontages. A port whose own folder has the in-site road material `site_asphalt` draws roads over the passage kept clear inward from each frontage and over the roadway on the landward side of the cranes; cargo avoids them. A port that has the quay-edge part `port_quay` tiles it along the waterfront line at the part's own length.
+Ports (`MODEL_PORT`) combine a docking waterfront and a landside cargo yard. `port_crane` equipment stands at the waterfront and `port_building` at parcel edge zero, the road side. Space between contains stacked `port_container{n}` or ground-level `port_cargo{n}`. Container stacks rise and fall with the port's operation rate, as cars in parking lots come and go. Variant folders `a{variant}` define cargo types; parcel and waterfront shapes, ordinary-model dimensions, and `visual_variant2` determine placement. `port_building` markers supply road frontages. A port whose own folder has the in-site road material `site_asphalt` draws roads over the passage kept clear inward from each frontage and over the roadway on the landward side of the cranes; cargo avoids them. A port that has the quay-edge part `port_quay` tiles it along the waterfront line at the part's own length.
 
 On natural shores, the quay line returned as building `berth_line` clips the seaward side, and a quay slab extrudes to the seabed. Unity never derives this line itself; construction previews also use the line returned in the response. See [land geometry](B_land-geometry.md) for parcel shapes and quay-line meanings. Its top uses `floor` material to blend with landside ground. Ports on reclaimed land use [terrain-rendered quays](D_terrain.md) without an extra slab. Reclamation changes do not advance building versions, so ports must also redraw when reclamation content changes. Waterfronts supply [ship docking positions](V_ambient-vehicles.md).
 
@@ -206,7 +206,15 @@ Equipment in the frontage yard is laid out from the parcel shape and the actual 
 
 On the free ground between the equipment, parked heavy machines (`site_truck`, `site_loader`, and others), rocks `site_rock1`…, small spoil heaps `site_heap1`…, and materials `site_clutter1`… are scattered without aligning their headings or positions. Rocks and heaps are also placed along the edges of the site and in the excavation area. Numbered parts are used for as many as are numbered consecutively from 1. These are drawn from shared models like the trees in a park and are not shown in the distant view. The heavy machines working where the digging is (pairs of an excavator and a dump truck) are placed by finding the level being dug in the current terrain (the lowest ground of an open pit, the floor of a quarry), so they move as the digging progresses.
 
-The building center lies in the excavation area, so center-height parcel extrusion misses the frontage yard, while a flat surface or white box would cover the hole. Selection combines a terrain-following parcel surface and equipment bounding boxes. Ground panels cover the entire parcel, including the frontage yard and the excavation area.
+### Landfills
+
+A landfill (`MODEL_LANDFILL`) is the reverse of an open pit: the terrain behind the frontage yard rises into one gentle hill by the amount of garbage taken in. The hill arrives by reloading terrain cells, so building rendering makes no model of it and draws only the surfaces that follow the ground and the things on them. The frontage yard is `LANDFILL_YARD_DEPTH` deep, and the foot of the hill is `LANDFILL_RIM_MARGIN` from the parcel boundary.
+
+The ground is covered by the garbage surface `site_garbage` over the whole hill, the soil `site_yard` spread over older parts, and the road `site_gravel` climbing from the gate to the tipping areas near the top. A larger hill has more tipping areas, and heavy machines and freshly dumped heaps `site_heap1`… gather around them. The layout is decided in plan and does not depend on the height of the hill. Things on the hill lean with the slope of the ground. The distant view also draws the ground surfaces.
+
+### Selecting sites that dig or raise the terrain
+
+On sites that dig and on sites that raise the terrain, the building center lies in the area that changes, so center-height parcel extrusion misses the frontage yard, while a flat surface or white box would cover the hole or be buried in the hill. Selection combines a terrain-following parcel surface and equipment bounding boxes. Ground panels cover the entire parcel, including the frontage yard and the area whose terrain changes.
 
 ## Construction, demolition, and collapse
 
@@ -216,7 +224,7 @@ A site under construction is enclosed by a hoarding (`hoarding-wall`, tiled with
 
 | Kind | Applies to | After the earthworks |
 | --- | --- | --- |
-| Earthwork | Ground assets, farms, open pits, quarries, and open spaces | Earthworks to completion |
+| Earthwork | Ground assets, farms, open pits, quarries, landfills, and open spaces | Earthworks to completion |
 | Facility | The facilities, mashups, ports, and depots | Stands the completed layout's units and wings in order, the share matching progress, and keeps the machines clear of what stands. `crane-*` tower cranes stand from the ground, their number following the site area. Ports and depots have nothing to stand and keep only the machines and cranes |
 | Prebuilt | Prebuilt buildings | Draws `construction-prebuilt`, the under-construction model in the building's own folder, placed as the completed parts are, until completion. Without it, earthworks to completion |
 | Building | Any other single building | The frame is erected one floor ahead, and the scaffolding follows it upward with progress. The frame stops at the roof height, where the scaffolding catches up. At the end of the progress the scaffolding comes off and only the completed body is drawn on the dirt. Above a floor-count threshold, a `city-crane-*` crane sits on the top while the scaffolding stands |

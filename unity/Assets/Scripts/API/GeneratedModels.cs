@@ -602,6 +602,8 @@ namespace GeneratedModels
         public List<object> flush_edge_index;
         /// <summary>Width (m) of the transition strip that site grading leaves along the other parcel edges, set from the parcel's area when a building is created on the parcel. -1 until then.</summary>
         public float site_strip_width;
+        /// <summary>Unsanitary load that has built up on the parcel, from 0.0 (clean) to 1.0 (worst). It rises while sewage treatment or garbage collection falls short of what residents need, following the scarcer of the two, and eases once both are supplied.</summary>
+        public float sanitation_load;
     }
 
     [Serializable]

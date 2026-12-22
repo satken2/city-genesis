@@ -1,0 +1,24 @@
+{
+  "vehicle": {
+    "driver": "Conductor",
+    "destination": "Destino",
+    "nextStop": "Próxima parada",
+    "stoppedAt": "Ubicación",
+    "outsideCity": "Fuera de la ciudad",
+    "passengers": "Pasajeros",
+    "passengerLoad": "{{amount}} / {{capacity}}",
+    "passengerCount": "{{amount}}",
+    "cargo": "Carga",
+    "cargoLoad": "{{amount}} / {{capacity}} t",
+    "board": "Subir",
+    "leave": "Bajar",
+    "view": {
+      "driver": "Conductor",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "outside": "Exterior"
+    },
+    "gone": "Este vehículo ya no está.",
+    "bulkCarrier": "Granelero"
+  }
+}

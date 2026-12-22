@@ -3,7 +3,7 @@
     "startButton": "Empezar",
     "controls": {
       "title": "Controles básicos",
-      "description": "Aprende tus objetivos como alcalde y cómo planificar antes de avanzar el tiempo. Tras probar la cámara, prolongarás una calle para crear una nueva zona residencial, proveerás viviendas, electricidad y agua, y anexarás una zona residencial suburbana.",
+      "description": "Aprende qué buscas como alcalde y cómo planificar antes de hacer avanzar el tiempo. Recorre la ciudad para ver cómo funcionan los edificios, los iconos, los trenes, los puertos y el aeropuerto; luego conecta una calle a un suburbio, lleva luz y agua a una casa y pon en marcha un metro.",
       "step1": {
         "title": "Empieza a construir como alcalde",
         "role": "En City Genesis desarrollas una ciudad como su alcalde. Planeas calles e instalaciones, decides el uso del suelo, estableces impuestos y asignas recursos a los servicios públicos. Tu trabajo es crear un entorno que apoye a los habitantes y las empresas. Presiona «Siguiente» para continuar.",
@@ -20,62 +20,87 @@
         "description": "El «modo vuelo» se activa con Shift+F: W/A/S/D te mueven en la dirección en la que miras, el mouse sirve para mirar alrededor y R/F para subir o bajar. Esc lo cierra. El «modo cine» se activa con el botón de la esquina superior izquierda de la pantalla: la cámara gira alrededor de la ciudad y puedes mirar con el mouse. Shift alterna entre órbita y desplazamiento, Espacio pausa y Retroceso invierte el recorrido. En ambos modos se ocultan los paneles de la pantalla. Cuando los hayas probado, presiona Esc para volver a la vista normal y luego presiona «$t(tutorial.nextButton)»."
       },
       "step4": {
-        "title": "Mira el límite de la ciudad",
-        "description": "La cámara está en el extremo este del pueblo. Puedes construir dentro del rectángulo donde el terreno se ve en detalle. La cámara también se mueve dentro de esos límites. Presiona «$t(tutorial.nextButton)» para empezar a trazar un barrio."
+        "title": "Recorramos el pueblo",
+        "hall": "Antes de construir calles, recorramos este pueblo de izquierda a derecha. Primero, el ayuntamiento: es tu lugar de trabajo como alcalde, y toda ciudad empieza por él.",
+        "homes": "La casa pequeña de la izquierda es una casa unifamiliar y la construcción grande de la derecha es un edificio de apartamentos. Donde hay parcelas, los residentes y las empresas construyen por su cuenta viviendas, tiendas y oficinas."
       },
       "step5": {
-        "title": "Deja que la ciudad crezca sola",
-        "run": "Primero, hagamos avanzar el tiempo. Presiona «Iniciar» en el panel de mando para avanzar el tiempo una sola vez.",
-        "proposal": "Cuando quedan pocas parcelas libres, la ciudad propone ampliar la red vial al final de un turno. En el mapa, las líneas son calles nuevas y los cuadros son las parcelas que se crearán cuando se terminen las calles. Revisa el costo estimado y presiona «Aceptar» para aprobar la propuesta.",
-        "explain": "Las calles aprobadas pasan a «Construcción planeada». Al terminarse, aparecen parcelas a lo largo de ellas, y los residentes y las empresas empiezan a levantar edificios. No hace falta esperar una propuesta: también puedes pintar una zona con «Desarrollo urbano automático» en el panel de iconos para ampliar la ciudad. Ahora traza tú mismo una calle. Presiona «Siguiente»."
+        "title": "Edificios deteriorados",
+        "aged": "Es el mismo edificio de apartamentos de antes, pero tiene las paredes sucias. Las paredes sucias indican que un edificio está envejeciendo y deteriorándose.",
+        "closed": "Un edificio con las cortinas metálicas cerradas y maleza en el predio dejó de operar.",
+        "collapsed": "Una pila de escombros es un edificio que se derrumbó por deterioro o por un incendio. Se identifica con este icono y permanece ahí hasta que tú, el alcalde, ordenes retirarlo."
       },
       "step6": {
-        "title": "Prolonguemos la calle",
-        "description": "Por supuesto, como alcalde también puedes construir calles manualmente. Prolonga hacia el oeste la calle este-oeste del pueblo para abrir el camino a la zona residencial. Presiona «Calles, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción.",
-        "confirm": "El terreno a lo largo de una calle se divide en parcelas cuando la calle se termina. En «Parcelas junto a la calle al terminarla», en el panel de construcción, puedes elegir el tamaño de cada parcela para el lado izquierdo y el derecho. Decide según los edificios que quieras recibir: las parcelas pequeñas sirven para viviendas y las grandes, para fábricas y granjas. Esta calle será residencial, así que déjalo como está. Confirma en el panel de construcción para guardar la calle y luego presiona «Siguiente»."
+        "title": "Incidentes y accidentes",
+        "fire": "Las llamas y el humo indican que un edificio se está incendiando. Una estación de bomberos cercana limita los daños.",
+        "crime": "En el edificio con este icono ocurrió un delito. Los grafitis en las paredes y la basura tirada son señales de un lugar inseguro. Construye estaciones de policía para mantener la seguridad.",
+        "sanitation": "Donde se acumulan bolsas de basura junto a la calle y aparece este icono, el saneamiento es deficiente y afecta la salud de los residentes. Construye más plantas de tratamiento de residuos y de aguas residuales.",
+        "accident": "Un auto destrozado en la calle indica que hubo un accidente de tránsito. Los accidentes son más frecuentes en las calles congestionadas y en las que tienen un límite de velocidad demasiado alto."
       },
       "step7": {
+        "title": "Edificios y calles en construcción",
+        "planned": "Un edificio translúcido es un plan que todavía no se construye. Un plan con un icono, como el de la derecha, está en espera: la obra no empieza hasta que fijes la fecha de inicio.",
+        "constructing": "Cuando empieza la obra, se nivela el terreno dentro de un cerco, como a la izquierda, y luego el edificio se va levantando entre andamios, como a la derecha. El icono de la derecha indica que la obra está atrasada por falta de fondos.",
+        "demolishing": "Un edificio que va perdiendo altura poco a poco, empezando por los pisos de arriba, está en demolición.",
+        "road": "Las calles también se ven en obra hasta que se terminan. Este icono indica que la obra de la calle está atrasada por falta de fondos."
+      },
+      "step8": {
+        "title": "Problemas de ubicación",
+        "nonconforming": "Este icono señala un edificio que no cumple la normativa de construcción de su parcela. No se repara, así que será demolido cuando se deteriore.",
+        "far": "Este icono señala un edificio que está lejos de la calle. A las personas y las mercancías les cuesta entrar y salir, así que prolonga una calle hasta cerca de él.",
+        "resource": "Este icono señala un recurso natural a punto de agotarse. Cuando se agote, las instalaciones que lo extraen o que toman agua de él ya no podrán funcionar."
+      },
+      "step9": {
+        "title": "Alertas de las instalaciones",
+        "capacity": "Este icono señala una instalación que funciona casi al límite de su capacidad. Apenas puede atender más demanda, así que considera construir otra.",
+        "disconnected": "Este icono señala una instalación a la que le falta conectar una línea de transmisión eléctrica o una tubería de aducción de agua. Esta subestación tampoco puede repartir electricidad hasta que le conectes una línea de transmisión.",
+        "stopped": "Este icono indica que una instalación de electricidad, agua u otro servicio está detenida o se derrumbó. Mientras esta estación de bombeo de agua esté detenida, el agua no llega a los edificios de alrededor.",
+        "understaffed": "Este icono señala una instalación pública que no logra cumplir su función. A este hospital le faltan trabajadores. Haz clic en una instalación para ver qué le falta."
+      },
+      "step10": {
+        "title": "El lado este",
+        "signs": "Los carteles azules y verdes de la avenida son señales viales que puedes colocar donde quieras. Muestran automáticamente el próximo cruce y los nombres de los distritos que hay más allá.",
+        "slum": "Estas casuchas amontonadas son un barrio marginal. Crece cuando aumentan las personas que no encuentran vivienda y se reduce cuando ya hay viviendas suficientes.",
+        "monorail": "El tren que corre sobre la calle es un monorriel. Su vía se construye justo encima de la calle, así que puede cruzar la avenida y la línea de carga hasta llegar al aeropuerto.",
+        "ropeway": "Un teleférico sube a la montaña. Coloca dos estaciones y conéctalas: transporta personas incluso por pendientes pronunciadas.",
+        "stations": "Hay dos estaciones en esta vía férrea. Una plataforma sola ya funciona como estación, como la de la izquierda, pero si agregas un edificio de estación, como el de la derecha, puedes reunir varias plataformas en una sola estación.",
+        "power": "La línea eléctrica que viene del parque eólico marino está conectada a la vía del tren. Las vías también llevan electricidad: basta conectar una línea en un solo punto para abastecer toda la ruta y su depósito.",
+        "border": "El rectángulo donde el terreno se ve en detalle es el área donde puedes construir tu ciudad. La calle y la vía férrea continúan más allá del límite, fuera de la ciudad, donde se ven un puesto de control fronterizo y otra estación."
+      },
+      "step11": {
+        "title": "Trenes de carga y aeropuerto",
+        "freight": "Los trenes de carga unen la estación internacional de carga con otra fuera de la ciudad para comerciar con el extranjero. Agrega una plataforma de carga junto a la estación y conéctala con vías.",
+        "overpass": "El paso a nivel de la izquierda cruza la vía a la misma altura; la calle elevada de la derecha pasa por encima.",
+        "airport": "Un aeropuerto funciona cuando construyes una terminal en una parcela que toca la pista. La pista de esta ciudad es corta; normalmente se necesita una mucho más larga.",
+        "lrt": "Lo que circula por el centro de la calle es un tren ligero. Con una calle con vías, comparte la calle con los autos."
+      },
+      "step12": {
+        "title": "La costa y una atracción turística",
+        "port": "Algunos edificios solo se pueden construir junto al agua. Esta terminal de contenedores es uno de ellos: ocupa una parcela frente al mar e intercambia mercancías por barco con el exterior de la ciudad.",
+        "island": "Si rellenas el mar, puedes crear incluso una isla artificial como esta. Cuando la conectes con un puente, podrás construir en ella igual que en tierra firme.",
+        "landfill": "Un basurero es un lugar donde se amontona la basura. Es barato de construir, pero ocupa mucho terreno y contamina el aire de los alrededores, así que conviene ubicarlo lejos de las viviendas.",
+        "offshore": "Algunas instalaciones se construyen en el mar. Este parque eólico marino genera electricidad sin ocupar terreno en tierra y la envía a la costa por líneas de transmisión eléctrica.",
+        "landmark": "Las atracciones turísticas traen visitantes de fuera de la ciudad. No puedes construirlas, así que cuando encuentres una, ofrece hoteles y transporte para darle vida a la ciudad."
+      },
+      "step13": {
+        "title": "Instalaciones de mar y montaña",
+        "oil": "La plataforma petrolera extrae crudo del fondo del mar. Un oleoducto submarino lo lleva hasta la terminal de la costa.",
+        "ferry": "El ferri une dos muelles por un canal y transporta personas y autos. El dique de mantenimiento de al lado proporciona los barcos.",
+        "ore": "El mineral de la mina de metales se carga en trenes en la estación de carga contigua y se lleva hasta la estación de descarga junto al puerto.",
+        "farewell": "El recorrido termina aquí. Las instalaciones que viste se quedan aquí: vuelve cuando quieras ver cómo se construye algo. Puedes consultar el significado de los iconos en cualquier momento en la pestaña «Alertas» del panel de visualización."
+      },
+      "step14": {
+        "title": "Conecta una calle al suburbio",
+        "description": "Un «Bloque residencial suburbano» de las afueras puede incorporarse a la ciudad cuando una calle llega a su entrada. Traza una calle desde la avenida hasta el suburbio del fondo. Presiona «Calles, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción."
+      },
+      "step15": {
         "title": "Terminemos la calle",
         "description": "La calle todavía está en «Construcción planeada». Una calle planeada aún no se puede usar: las personas y los autos solo pueden circular cuando termina la obra. Presiona 2 o 3 veces «Iniciar» en el panel de mando para avanzar el tiempo y espera a que se complete. Mientras dura la obra se paga un costo de construcción cada mes.",
         "description_week": "La calle todavía está en «Construcción planeada». Una calle planeada aún no se puede usar: las personas y los autos solo pueden circular cuando termina la obra. Presiona 2 o 3 veces «Iniciar» en el panel de mando para avanzar el tiempo y espera a que se complete. Mientras dura la obra se paga un costo de construcción cada semana."
       },
-      "step8": {
-        "title": "Ya hay parcelas",
-        "description": "La calle está terminada y a lo largo de ella se crearon parcelas. Los edificios solo pueden levantarse sobre parcelas, y una parcela que da a una calle permite la entrada y salida de personas y mercancías. Para agregar parcelas junto a una calle existente, usa «Parcelas» en el panel de iconos."
-      },
-      "step9": {
-        "title": "Creemos un distrito",
-        "description": "Antes de construir, decide en qué quieres convertir esta calle. Sin un plan, podría levantarse una fábrica justo al lado de las viviendas. Ese tipo de plan se decide por «Distritos». Los distritos se asignan calle por calle, y cada parcela pertenece al distrito de la calle a la que da. Presiona «Distritos» en el panel de iconos para abrir la ventana Editar distritos: ahora todo el pueblo es un solo distrito.",
-        "create": "Usa el modo de pintura «Lado de calle». Cambia la herramienta a «Crear distrito nuevo», mantén presionada la tecla Ctrl y arrastra sobre la calle que prolongaste. Los dos lados de la calle que pintes, con las parcelas que dan a ellos, pasarán a ser un distrito nuevo."
-      },
-      "step10": {
-        "title": "El distrito quedó dividido",
-        "description": "Separaste la nueva calle del centro del pueblo como un distrito propio. Puedes consultar la población y los precios por distrito y decidir qué edificios se pueden construir, para que cada zona crezca de la forma que le conviene. Cuando lo hayas comprobado, cierra la ventana Editar distritos."
-      },
-      "step11": {
-        "title": "Abramos el detalle del distrito",
-        "description": "Convirtamos el nuevo distrito en zona residencial. Muestra los distritos con el icono de la esquina inferior izquierda de la pantalla y haz clic en la etiqueta del distrito que acabas de crear para abrir su detalle."
-      },
-      "step12": {
-        "title": "Hagámoslo residencial",
-        "description": "En la normativa de construcción, en la parte baja del panel, eliges qué edificios pueden levantarse en las parcelas de este distrito. Aquí queremos un lugar tranquilo para vivir, así que haz clic en todos los edificios salvo «Vivienda colectiva» y «Casa unifamiliar» para desactivarlos."
-      },
-      "step13": {
-        "title": "Revisemos una parcela",
-        "description": "La normativa de un distrito se aplica a todas sus parcelas. Muestra las parcelas con el icono de la esquina inferior izquierda de la pantalla y haz clic en la parcela del marcador rojo para abrir su detalle."
-      },
-      "step14": {
-        "title": "La normativa se aplicó",
-        "description": "En la parte baja del panel de la parcela se refleja la normativa del distrito que solo permite «Vivienda colectiva» y «Casa unifamiliar». Ahora en esta calle solo se pueden construir viviendas. En lugar de configurar las parcelas una por una, basta con decidir la orientación del distrito para que toda la calle la siga."
-      },
-      "step15": {
-        "title": "Construyamos viviendas",
-        "description": "Construyamos vivienda pública. Normalmente el sector privado construye viviendas automáticamente cuando hay gente que quiere vivir aquí, pero la vivienda pública que construye la ciudad cubre rápido la falta de viviendas. Presiona «Construcción» en el panel de iconos.",
-        "select": "Elige «Edificio de apartamentos» en la categoría «Vivienda», haz clic en cualquier parcela del nuevo distrito como sitio de obra y confirma."
-      },
       "step16": {
-        "title": "Terminemos las viviendas",
-        "description": "Igual que la calle, un edificio planeado todavía no se puede habitar. Una vivienda colectiva tarda más de medio año en terminarse. Presiona «Iniciar» para avanzar el tiempo y espera a que se complete."
+        "title": "Ya hay parcelas",
+        "description": "La calle está terminada y a lo largo de ella se crearon parcelas. Los habitantes y las empresas construyen por su cuenta en las parcelas. Cuando construyes tú, es igual que con una calle: elige un tipo en el panel de construcción, haz clic en un lugar y confirma."
       },
       "step17": {
         "title": "Revisemos la electricidad",
@@ -84,58 +109,59 @@
         "night": "De noche, la falta de electricidad se nota fácilmente. Las luces no se encienden en los edificios sin ocupantes o sin electricidad."
       },
       "step18": {
-        "title": "Construyamos un parque solar",
-        "description": "Para llevar electricidad, primero hace falta una central que la genere. Construye un «Parque solar» en la parcela del marcador rojo. Normalmente tarda en terminarse, pero como es un tutorial, se omitirá el plazo de obra."
-      },
-      "step19": {
         "title": "Construyamos una subestación",
         "description": "La electricidad de alto voltaje de la central no puede usarse tal cual en los hogares. La subestación la convierte en electricidad de uso doméstico y la reparte a los edificios de alrededor conectados por calle. Construye una «Subestación eléctrica» en la parcela del marcador rojo, cerca de la vivienda colectiva."
       },
-      "step20": {
+      "step19": {
         "title": "Conectemos con una línea de transmisión",
-        "description": "Aunque la central y la subestación estén separadas, una ruta para la electricidad las une. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Línea de transmisión eléctrica» en «Electricidad» y traza la línea desde el terminal de conexión del parque solar hasta el de la subestación. Basta con una sola línea recta entre los terminales."
+        "description": "Una línea eléctrica del parque eólico marino ya llega a la ciudad. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Línea de transmisión eléctrica» en «Electricidad» y traza una línea desde el terminal de conexión de la subestación hasta la torre con el marcador rojo."
+      },
+      "step20": {
+        "title": "Comprobemos el suministro eléctrico",
+        "description": "Presiona «Iniciar» para avanzar el tiempo y espera a que la electricidad del parque eólico marino llegue a la subestación."
       },
       "step21": {
-        "title": "Comprobemos el suministro eléctrico",
-        "description": "Avanza el tiempo. La electricidad de la planta solar puede tardar unos meses en llegar a la subestación por la línea eléctrica."
-      },
-      "step22": {
         "title": "Comprueba de nuevo si hay luz",
         "description": "Vuelve a visitar a la misma familia en la marca roja. Si sigue a oscuras, sal con Esc, avanza el tiempo y vuelve."
       },
-      "step23": {
+      "step22": {
         "title": "Busquemos una fuente de agua",
-        "description": "Ahora el agua potable. El agua del grifo es agua subterránea que se bombea y se envía al pueblo. Primero averigua dónde se puede bombear agua. Presiona «Visualización» en el panel de mando para abrir el panel.",
+        "description": "Ahora el agua potable. El agua del grifo se toma de una fuente de agua en la orilla y se envía al pueblo. Primero averigua dónde se puede captar agua. Presiona «Visualización» en el panel de mando para abrir el panel.",
         "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Las fuentes de agua aparecen en azul claro en el mapa. Haz clic en la fuente de agua del marcador rojo para abrir su detalle."
       },
+      "step23": {
+        "title": "Construyamos una instalación de captación de agua",
+        "description": "La instalación de captación de agua toma el agua de una fuente, así que debe construirse en la orilla, donde haya una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Instalación de captación de agua» en la parcela del marcador rojo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
+      },
       "step24": {
-        "title": "Construyamos una bomba de agua subterránea",
-        "description": "La bomba de agua subterránea extrae agua del subsuelo, así que debe construirse donde hay una fuente de agua. Además necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Bomba de agua subterránea» en la parcela del marcador rojo, sobre la fuente de agua. Como es un tutorial, se omitirá el plazo de obra."
+        "title": "Construyamos una estación de bombeo",
+        "description": "El agua captada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de bombeo reparte el agua a los edificios de alrededor conectados por calle. Construye una «Estación de bombeo de agua» en la parcela del marcador rojo."
       },
       "step25": {
-        "title": "Construyamos una estación de bombeo",
-        "description": "El agua bombeada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de bombeo reparte el agua a los edificios de alrededor conectados por calle. Construye una «Estación de bombeo de agua» en la parcela del marcador rojo, cerca de la vivienda colectiva."
+        "title": "Conectemos con una tubería",
+        "description": "Hace falta una tubería que lleve el agua de la instalación de captación a la estación de bombeo. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Tubería de aducción de agua» en «Agua» y tiéndela desde el terminal de conexión de la instalación de captación hasta el de la estación de bombeo. Une los dos terminales en línea recta para que la tubería no cruce la avenida principal."
       },
       "step26": {
-        "title": "Conectemos con una tubería",
-        "description": "Hace falta una tubería que lleve el agua de la bomba subterránea a la estación de bombeo. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Tubería de aducción de agua» en «Agua» y tiéndela desde el terminal de conexión de la bomba hasta el de la estación de bombeo. Para que no choque con las calles ni con la línea de transmisión, rodea ampliamente por el lado este."
+        "title": "Comprobemos el suministro de agua",
+        "description": "Presiona «Iniciar» para avanzar el tiempo, haz clic en la estación de bombeo para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la instalación de captación reúna trabajadores y llegue el agua."
       },
       "step27": {
-        "title": "Comprobemos el suministro de agua",
-        "description": "Presiona «Iniciar» para avanzar el tiempo, haz clic en la estación de bombeo para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la bomba subterránea reúna trabajadores y llegue el agua."
+        "title": "Anexa la zona residencial suburbana",
+        "description": "La calle ya está habilitada y puedes anexar el suburbio que está al final. Las zonas residenciales suburbanas se incorporan a la ciudad con puntos de anexión una vez conectadas por calle. Haz clic en el icono de candado sobre el marcador rojo para abrir su panel de detalles.",
+        "annex": "En el panel de detalles puedes revisar las habilidades de los residentes, la población estimada, la demanda esperada de electricidad y agua y los puntos necesarios. Todo está listo: presiona «Anexar suburbio» para sumarlo a la ciudad y luego presiona «Siguiente»."
       },
       "step28": {
-        "title": "Conecta una calle al suburbio",
-        "description": "El agua ya llegó a la estación de bombeo y los servicios básicos están listos. Por último, anexemos una «Zona residencial suburbana» cercana a la ciudad. Para anexar un suburbio sin anexar, primero debes conectar una calle a una entrada en su perímetro. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y extiende una calle desde el extremo oeste de la calle que prolongaste hasta la entrada del suburbio occidental. Como es un tutorial, al confirmar y presionar «Siguiente» se omite el tiempo de obra."
+        "title": "Abre una línea de metro",
+        "description": "Por último, abre una línea de transporte público. Presiona «Nueva línea» en «Transporte público» del panel de iconos y elige «Línea de metro». Haz clic por turno en las plataformas de las dos estaciones con marcador rojo, vuelve a hacer clic en la primera parada para cerrar el recorrido y presiona «Confirmar»."
       },
       "step29": {
-        "title": "Anexa la zona residencial suburbana",
-        "description": "La calle ya está habilitada y puedes anexar el suburbio occidental. Las zonas residenciales suburbanas se incorporan a la ciudad con puntos de anexión una vez conectadas por calle. Haz clic en el icono de candado sobre el marcador rojo para abrir su panel de detalles.",
-        "annex": "En el panel de detalles puedes revisar las habilidades de los residentes, la población estimada, la demanda esperada de electricidad y agua y los puntos necesarios. Todo está listo: presiona «Anexar suburbio» para sumarlo a la ciudad y luego presiona «Siguiente»."
+        "title": "Pon en marcha el metro",
+        "run": "Presiona «Iniciar» para avanzar el tiempo. Llegarán los vehículos y la línea empezará a funcionar.",
+        "watch": "El metro ya está en marcha. El monorriel, el tren ligero, los autobuses, el ferri y los trenes de carga también se mueven cuando abres una línea."
       },
       "step30": {
         "title": "Las bases están listas",
-        "description": "Anexaste la zona residencial suburbana a tu ciudad. Al norte del mapa hay otro suburbio con un perfil distinto de residentes; prueba conectarlo con una calle y anexarlo al seguir construyendo. Trazar calles, preparar parcelas, fijar reglas de distrito, construir viviendas, llevar luz y agua y anexar suburbios: ese es el flujo básico para construir una ciudad. Presiona «Siguiente» para completar el tutorial de controles básicos."
+        "description": "Conectar calles, llevar luz y agua, recibir suburbios y poner en marcha el transporte público: ese es el flujo básico para construir una ciudad. Puedes seguir jugando en esta ciudad. Presiona «Siguiente» para completar el tutorial de controles básicos."
       }
     },
     "hudGuideSkip": "Saltar tutorial",
@@ -177,154 +203,6 @@
       "stat": "Aquí ves gráficos detallados sobre población, ingresos, traslados, satisfacción, tamaño de la economía y precios.",
       "displayTray": "Abajo a la izquierda están los botones de visualización. Con un botón activas o desactivas edificios, calles, props como árboles, parcelas, curvas de nivel, distritos, alertas y obras planeadas. Úsalos cuando los edificios tapen las calles."
     },
-    "scenario4": {
-      "title": "Construyamos un ferrocarril",
-      "description": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. Compra los terrenos y demuele el hospital para abrir paso a las vías. Cruza la calle con un viaducto y revisa las curvas y las pendientes. Cuando estén listas las estaciones y el depósito, conecta la línea a la red eléctrica y pon los trenes en marcha.",
-      "step1": {
-        "title": "Coloca plataformas elevadas",
-        "description": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "open": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "variant": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "start": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "end": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "confirm": "Abre Calles, ferrocarril e infraestructura → Ferrocarril. Construye una Plataforma elevada lateral de alta velocidad en el lado oeste de la ciudad y una Plataforma lateral de vía doble en el lado este. Coloca los dos extremos marcados a 6 m con clic izquierdo, termina la forma con clic derecho y confirma.",
-        "town": "Construye la Plataforma elevada lateral de alta velocidad al oeste, a 6 m. Coloca ambos extremos marcados con clic izquierdo, termina con clic derecho y confirma.",
-        "new": "Construye la Plataforma lateral de vía doble al este. Usa Volver para regresar a las tarjetas y selecciona este tipo en Ferrocarril. Coloca ambos extremos a 6 m con clic izquierdo, termina con clic derecho y confirma. Si cerraste el panel, vuelve a abrir Calles, ferrocarril e infraestructura.",
-        "east": "Construye la Plataforma lateral de vía doble al este. Usa Volver para regresar a las tarjetas y selecciona este tipo en Ferrocarril. Coloca ambos extremos a 6 m con clic izquierdo, termina con clic derecho y confirma. Si cerraste el panel, vuelve a abrir Calles, ferrocarril e infraestructura."
-      },
-      "step2": {
-        "title": "Construye entradas de estación",
-        "description": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "open": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "variant": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "start": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "end": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "confirm": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "town": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "new": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes.",
-        "east": "Elige Edificio de estación básica. Une cada par de marcadores con un pasaje corto que cruce la plataforma. Coloca las entradas justo a ambos lados de la plataforma. Marca los extremos con clic izquierdo, termina con clic derecho y confirma ambos pasajes."
-      },
-      "step3": {
-        "title": "Planea el tramo con adquisición",
-        "description": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "open": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "variant": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "start": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "end": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "confirm": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "town": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "new": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra.",
-        "east": "Elige Vía férrea doble y une en línea recta el extremo este de la plataforma oeste con el extremo oeste de la avenida, a 6 m. Los edificios obligan a adquirir el terreno. Confirma el plan y presiona «Siguiente». En este tramo no se omite el plazo de obra."
-      },
-      "step4": {
-        "title": "Ordena demoler el hospital",
-        "description": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "open": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "variant": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "start": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "end": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "confirm": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "town": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "new": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente.",
-        "east": "Las negociaciones para comprar los terrenos privados comienzan automáticamente, pero el hospital, una instalación pública de la ciudad, no se retira solo y bloquea el inicio de la obra. Haz clic en el hospital y presiona Demoler en los botones de arriba. Cuando aparezca Demolición planeada, presiona Siguiente."
-      },
-      "step5": {
-        "title": "Espera que termine el tramo",
-        "description": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "open": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "variant": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "start": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "end": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "confirm": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "town": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "new": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses.",
-        "east": "Avanza el tiempo hasta completar la adquisición privada, la demolición del hospital y la vía. Este tramo sigue la construcción normal y puede requerir varios meses."
-      },
-      "step6": {
-        "title": "Traza la vía sobre la avenida",
-        "description": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "open": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "variant": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "start": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "end": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "confirm": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "town": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "new": "Traza Vía férrea doble a 6 m directamente sobre el centro de la avenida, de oeste a este. Usar ese corredor evita adquirir las parcelas privadas contiguas. Salir de la avenida y tocar edificios puede requerir adquisición o demolición de instalaciones públicas.",
-        "east": "Por último, tiende Vía férrea doble a 6 m desde el extremo este de la avenida hasta el extremo oeste del andén oriental. Cuando los dos andenes estén conectados, Siguiente completará la construcción."
-      },
-      "step7": {
-        "title": "Construye el depósito de trenes",
-        "description": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "open": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "variant": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "start": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "end": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "confirm": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "town": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "new": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra.",
-        "east": "En Construcción elige Depósito de trenes y colócalo tú mismo en la parcela con el marcador rojo al norte. Siguiente completará su obra."
-      },
-      "step8": {
-        "title": "Ajusta la curva y la pendiente",
-        "description": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "open": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "variant": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "start": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "end": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "confirm": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "town": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "new": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control.",
-        "east": "Con Vía férrea, parte del terminal este del depósito a nivel del suelo, rodea ampliamente hacia el este pasando por el marcador noreste y conecta con el punto de unión de la vía principal a 6 m. Para no superar los límites de curvatura y pendiente, colócala guiándote por los puntos intermedios rojos. Tras confirmar la forma con clic derecho, puedes ajustarla arrastrando vértices y puntos de control."
-      },
-      "step9": {
-        "title": "Conecta la electricidad del depósito",
-        "description": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "open": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "variant": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "start": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "end": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "confirm": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "town": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "new": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma.",
-        "east": "Para que circulen los trenes, hay que conectar una línea eléctrica desde la central. Traza una línea eléctrica desde el terminal de la central al terminal compartido al este del depósito y confirma."
-      },
-      "step10": {
-        "title": "Inaugura la línea",
-        "description": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "open": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "variant": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "start": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "end": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "confirm": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "town": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "new": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma.",
-        "east": "Abre Transporte público → Nueva línea, elige Línea ferroviaria regional, coloca paradas en las plataformas elevadas del oeste y el este y haz clic en la primera parada para cerrar el recorrido. Tarifa 0 e intervalo objetivo de 5 minutos, y confirma."
-      },
-      "step11": {
-        "title": "Confirma los vehículos y el servicio",
-        "description": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "open": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "variant": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "start": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "end": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "confirm": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "town": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "new": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía.",
-        "east": "Avanza el tiempo y consulta la capacidad y el intervalo de la línea en la gestión del transporte público. El depósito necesita varios meses para conseguir vehículos. Una capacidad positiva confirma que el servicio está en marcha. Los residentes también pueden elegir caminar, por lo que esta línea corta puede no tener pasajeros todavía."
-      },
-      "step12": {
-        "title": "Repasa la construcción",
-        "description": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "open": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "variant": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "start": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "end": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "confirm": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "town": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "new": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas.",
-        "east": "La cámara se acercó a la estación oeste. Observa los trenes que se detienen en el andén. Construiste plataformas, edificios de estación, la vía principal, el depósito con su vía de acceso, el suministro eléctrico y la línea. Compraste terrenos privados, retiraste una instalación pública y, al trazar la vía sobre la avenida, evitaste comprar terrenos. Ajustar el trazado revisando el radio de las curvas y la pendiente te servirá también para otras líneas."
-      }
-    },
     "complete": {
       "title": "Tutorial completado",
       "description": "¡Felicidades! Con esto termina el tutorial. Presiona «Terminar» para cerrar la guía y seguir jugando libremente en esta ciudad.",
@@ -351,200 +229,10 @@
       "preparing": "Preparando la ciudad del tutorial.",
       "finishFailed": "No se pudo terminar el tutorial. Inténtalo de nuevo."
     },
-    "trade": {
-      "title": "Iniciar el comercio internacional",
-      "description": "Una fábrica local busca clientes en el extranjero. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de carga, lo que le falta al pueblo.",
-      "step1": {
-        "description": "Se necesita una terminal de exportación para enviar al extranjero los alimentos producidos en esta isla. Construye una «Terminal de contenedores» en la parcela costera del marcador rojo. Como es un tutorial, se omitirá el plazo de obra.",
-        "title": "Construir un puerto de contenedores"
-      },
-      "step2": {
-        "description": "La producción de la fábrica y el transporte tardan algunos meses en ponerse en marcha, así que avanza el tiempo y observa las exportaciones del puerto. Cierra una vez el detalle de la Terminal de contenedores y vuelve a abrirlo; en la pestaña Carga podrás ver sus importaciones y exportaciones.",
-        "title": "Confirmar exportaciones de alimentos"
-      },
-      "step3": {
-        "description": "Ya tienes un lugar para importar y exportar por barco. Ahora construyamos un lugar para importar y exportar mercancías por ferrocarril. Construye una «Estación internacional de carga» en la parcela del marcador rojo junto a la calle. En la frontera este hay una vía que continúa hasta el país vecino y una estación fronteriza de carga.",
-        "title": "Construir una estación internacional de carga"
-      },
-      "step4": {
-        "open": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y elige «Plataforma de carga de contenedores» en «Ferrocarril».",
-        "place": "Tiende un andén al norte de la estación internacional de carga, paralelo a ella. Haz clic izquierdo dentro del círculo azul (oeste) para colocar el inicio y dentro del círculo rojo (este) para colocar el final; luego haz clic derecho en la vista 3D para finalizar la forma. Cambia «Lado del andén» a «Interior» y comprueba que el andén quede del lado del edificio de la estación (el lado sur) antes de confirmar. Cuando termines, presiona «Siguiente».",
-        "title": "Construir un andén junto a la estación"
-      },
-      "step5": {
-        "description": "Presiona «Volver» para regresar a la lista, elige «Vía férrea» y tiende la vía desde el extremo este del andén hasta el extremo oeste de la vía que llega desde la estación fronteriza de carga, fuera de la ciudad.",
-        "title": "Tender la vía hasta la frontera"
-      },
-      "step6": {
-        "title": "Construir el depósito",
-        "description": "Construye un «Depósito de trenes» en la parcela del marcador rojo junto a la vía. Al presionar «Siguiente», como es un tutorial, se omitirá el plazo de obra y se completará el depósito."
-      },
-      "step7": {
-        "title": "Conectar el depósito a la línea principal",
-        "description": "Tiende una vía de acceso desde el terminal de conexión del extremo este del depósito hasta la línea principal. Empálmala con la línea principal en un ángulo suave hacia el este, no en ángulo recto. Cuando termines, presiona «Siguiente»."
-      },
-      "step8": {
-        "description": "Abre «Calles, ferrocarril e infraestructura» en el panel de iconos y, con «Línea de transmisión eléctrica» de «Electricidad», conecta el terminal de conexión de la central solar del este del pueblo con el terminal de conexión del depósito.",
-        "title": "Llevar electricidad al depósito"
-      },
-      "step9": {
-        "description": "En «Transporte público», presiona «＋ Nueva línea» y elige «Línea de carga internacional» como tipo de línea. Coloca paradas sobre los andenes de la estación internacional de carga y de la estación fronteriza de carga, haz clic en la primera parada para cerrar el recorrido e inaugura la línea. Como los trenes no pueden cruzarse en vía única, fija el intervalo objetivo en 45 minutos para que un solo tren haga el viaje de ida y vuelta.",
-        "title": "Inaugurar la línea internacional de carga"
-      },
-      "step10": {
-        "description": "Avanza el tiempo y comprueba que los trenes de carga empiezan a circular por la línea internacional de carga. El depósito tarda algunos meses en contratar personal, comprar materiales y preparar los vehículos.",
-        "title": "Poner en marcha los trenes de carga"
-      }
-    },
-    "mining": {
-      "title": "Extraer recursos",
-      "description": "La isla tiene recursos valiosos, pero no hay cómo transportarlos. Abre una mina en la montaña y lleva el mineral en tren de carga al puerto para que la isla pueda exportarlo.",
-      "step1": {
-        "description": "Activa Recursos naturales y abre el panel de detalle del yacimiento de mineral del sureste.",
-        "title": "Inspeccionar la veta mineral"
-      },
-      "step2": {
-        "description": "Construye una «Mina de metales» en la parcela con el marcador rojo sobre el yacimiento del sureste. Al ser un tutorial, se omite el plazo de obra.",
-        "title": "Construir una mina"
-      },
-      "step3": {
-        "description": "Construye una estación de carga de mineral en la parcela grande existente al sureste de la mina. La estación de carga de mineral permite cargar en los trenes el mineral extraído de la mina.",
-        "title": "Construir la estación de carga junto a la mina"
-      },
-      "step4": {
-        "description": "Construye una estación de descarga de mineral en la parcela grande existente al sur del puerto. La estación de descarga de mineral permite retirar el mineral transportado en tren.",
-        "title": "Construir la estación de descarga cerca del puerto"
-      },
-      "step5": {
-        "description": "Construye un puerto de carga a granel en la parcela costera con el marcador rojo.",
-        "title": "Construir un puerto de carga a granel"
-      },
-      "step6": {
-        "open": "Elige Plataforma de carga de minerales. Une cada par de marcadores, al suroeste de la estación de carga y al sur de la estación de descarga. Orienta el andén hacia la instalación.",
-        "loading": "Elige Plataforma de carga de minerales. Une cada par de marcadores, al suroeste de la estación de carga y al sur de la estación de descarga. Orienta el andén hacia la instalación.",
-        "unloading": "Elige Plataforma de carga de minerales. Une cada par de marcadores, al suroeste de la estación de carga y al sur de la estación de descarga. Orienta el andén hacia la instalación.",
-        "title": "Construir andenes junto a las estaciones"
-      },
-      "step7": {
-        "town": "Traza la vía férrea de carga desde el extremo este del andén del puerto, pasando al sur del punto medio de la calle, hasta el extremo noroeste del andén de montaña. La vía aún no está conectada, así que trázala tú. Usa curvas para alinear la dirección de avance, configura el seguimiento del terreno en «No seguir» en el tramo de subida y ajusta pendiente y radio hasta eliminar las infracciones rojas. Agrega puntos intermedios para que cada tramo mida 500 m o menos.",
-        "climb": "Traza la vía férrea de carga desde el extremo este del andén del puerto, pasando al sur del punto medio de la calle, hasta el extremo noroeste del andén de montaña. La vía aún no está conectada, así que trázala tú. Usa curvas para alinear la dirección de avance, configura el seguimiento del terreno en «No seguir» en el tramo de subida y ajusta pendiente y radio hasta eliminar las infracciones rojas. Agrega puntos intermedios para que cada tramo mida 500 m o menos.",
-        "title": "Unir las dos estaciones con vías"
-      },
-      "step8": {
-        "title": "Construir el depósito",
-        "description": "Construye el depósito de trenes en la parcela existente al suroeste del puerto. Oriéntalo de modo que desde el terminal del extremo este se pueda tender una vía hasta el andén del puerto."
-      },
-      "step9": {
-        "title": "Conectar el depósito a la línea principal",
-        "description": "Une el terminal a nivel del suelo del extremo este del depósito con el extremo oeste del andén del puerto mediante un ramal. Haz que se incorpore de forma suave y con un ángulo poco pronunciado."
-      },
-      "step10": {
-        "description": "Traza una línea eléctrica desde la central solar existente al terminal compartido al este del depósito.",
-        "title": "Llevar electricidad al depósito"
-      },
-      "step11": {
-        "description": "En Transporte público → Nueva línea, elige Línea de transporte de mineral, coloca paradas en las plataformas de mineral de la montaña y del puerto y haz clic en la primera para cerrar el recorrido. Como los trenes no pueden cruzarse en vía única, fija el intervalo objetivo en 45 minutos para que un solo tren haga el viaje de ida y vuelta, y confirma.",
-        "title": "Inaugurar la línea de transporte de mineral"
-      },
-      "step12": {
-        "description": "Avanza el tiempo para poner en marcha la extracción, la carga, el transporte ferroviario, la descarga y la exportación. Conseguir los vehículos y arrancar el transporte lleva unos meses.",
-        "title": "Avanzar el tiempo"
-      },
-      "step13": {
-        "description": "Avanza el tiempo y consulta, en los detalles del puerto de carga a granel de la costa, las recepciones y exportaciones de mineral. Vehículos, extracción y transporte pueden tardar varios meses.",
-        "title": "Confirmar exportaciones de mineral"
-      }
-    },
-    "tourism": {
-      "title": "Desarrollar el turismo",
-      "description": "La isla necesita un puerto, alojamiento y una línea de autobús para recibir visitantes en sus ruinas. Construye un hotel cerca de las ruinas y conecta la terminal de cruceros con las ruinas mediante una línea de autobús. Cuando lleguen los turistas, revisa cuántos toman el autobús y cuánto vende el restaurante frente a las ruinas.",
-      "step1": {
-        "description": "Construye un Hotel turístico en el terreno marcado en rojo al oeste de las ruinas antiguas. Como es un tutorial, se omite el plazo de obra.",
-        "title": "Construye un hotel junto a las ruinas"
-      },
-      "step2": {
-        "description": "Se necesita un puerto para recibir a los turistas. Construye una Terminal de cruceros en el terreno marcado del puerto.",
-        "title": "Construye una terminal de cruceros"
-      },
-      "step3": {
-        "description": "Los turistas no tienen vehículo propio, así que hay que preparar el transporte público. Abre Transporte público → Nueva línea y elige Línea de autobús. Coloca paradas sobre las calles en los marcadores rojos: puerto → viviendas → ruinas → viviendas, y haz clic en la parada del puerto para cerrar el recorrido. Fija la tarifa en 0 y el intervalo objetivo en 1 minuto, y confirma.",
-        "title": "Crea una línea de autobús entre el puerto y las ruinas"
-      },
-      "step4": {
-        "description": "Avanza el tiempo para recibir turistas. Las instalaciones y el suministro de autobuses tardan unos meses en ponerse en marcha.",
-        "title": "Avanza el tiempo"
-      },
-      "step5": {
-        "description": "Revisa las ventas del restaurante junto a las ruinas y los pasajeros de la línea que creaste. Completa el paso cuando lleguen turistas, las ventas superen el nivel inicial y haya pasajeros en el autobús. Avanza más el tiempo si hace falta.",
-        "title": "Revisa las ventas y los pasajeros"
-      }
-    },
     "intro": {
-      "controls": "Como nuevo alcalde, te pedimos que construyas una ciudad donde los habitantes vivan tranquilos. Este pueblo todavía no tiene viviendas para recibir a nuevos habitantes, ni electricidad ni agua potable. Prolonga la calle, traza un barrio y lleva agua y electricidad a las nuevas viviendas.",
-      "scenario4": "Queremos conectar la zona residencial y los lugares de trabajo con un ferrocarril, pero hay edificios privados y un hospital público en el trazado previsto. Compra los terrenos y demuele el hospital para abrir paso a las vías. Cruza la calle con un viaducto y revisa las curvas y las pendientes. Cuando estén listas las estaciones y el depósito, conecta la línea a la red eléctrica y pon los trenes en marcha.",
-      "trade": "Una fábrica de alimentos pide ayuda para vender sus productos en el extranjero. El pueblo también quiere contar con una vía para traer los productos que necesita de otros países. Exporta por el puerto los alimentos de la fábrica y trae del país vecino, en tren de carga, lo que le falta al pueblo.",
-      "mining": "Esta isla tiene recursos valiosos bajo tierra, pero no hay cómo llevarlos de la montaña al puerto. Sin transporte, la isla no puede convertir esa riqueza en una industria. Abre una mina en la montaña y lleva el mineral en tren de carga al puerto para que la isla pueda exportarlo.",
-      "tourism": "Los habitantes quieren compartir sus antiguas ruinas del interior con más visitantes, pero no cuentan con un puerto de pasajeros, alojamiento ni una línea de autobús al pueblo. Construye un hotel cerca de las ruinas y conecta la terminal de cruceros con las ruinas mediante una línea de autobús. Cuando lleguen los turistas, revisa cuántos toman el autobús y cuánto vende el restaurante frente a las ruinas.",
+      "controls": "Como nueva autoridad de la alcaldía, construye una ciudad donde se viva con tranquilidad. Las casas de este pueblo todavía no tienen luz ni agua. Recorre la ciudad y luego lleva luz y agua a las casas, recibe al suburbio cercano y pon en marcha un metro que vaya al extranjero.",
       "heading": "Un pedido para la alcaldía",
-      "windowTitle": "Tutorial",
-      "marine": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. Gana terreno al mar para construir un muelle para buques petroleros. Lleva el crudo del yacimiento submarino hasta el muelle por un oleoducto para exportarlo. Tiende un puente colgante sobre la entrada de la bahía y conecta la isla con el pueblo por ferri."
-    },
-    "marine": {
-      "title": "Desarrolla el mar",
-      "description": "Este pueblo junto a la bahía todavía no tiene puerto ni instalaciones petroleras. Gana terreno al mar para construir un muelle para buques petroleros. Lleva el crudo del yacimiento submarino hasta el muelle por un oleoducto para exportarlo. Tiende un puente colgante sobre la entrada de la bahía y conecta la isla con el pueblo por ferri.",
-      "step1": {
-        "title": "Planifica un relleno costero",
-        "description": "Un puerto necesita un muelle donde atraquen barcos grandes y terreno para sus instalaciones. Gana terreno al mar en el fondo de la bahía para abrir un puerto. Abre la herramienta de movimiento de tierras, haz clic izquierdo en los cuatro marcadores rojos en orden para dibujar el área y ciérrala con clic derecho. Comprueba que el presupuesto sea de relleno costero y confirma el proyecto."
-      },
-      "step2": {
-        "title": "Completa el terreno ganado al mar",
-        "description": "Avanza al menos un mes con «Iniciar» y presiona «Siguiente». Como en este tutorial no hay empresas constructoras, «Siguiente» omite el plazo de obra del relleno. Al terminar, el mar se convierte en tierra y su borde hacia el mar se convierte en un muelle donde pueden atracar barcos."
-      },
-      "step3": {
-        "title": "Lleva una calle al terreno ganado",
-        "description": "Un puerto o una terminal petrolera en el terreno ganado no sirve sin calle: nadie puede ir a trabajar y las mercancías no pueden moverse. Traza una calle desde el extremo de la calle del pueblo hasta el terreno ganado. En este tutorial, la calle se termina en cuanto la confirmas. Presiona «Calles, ferrocarril e infraestructura» en el panel de iconos para abrir el panel de construcción."
-      },
-      "step4": {
-        "title": "Construye el muelle para petroleros",
-        "description": "Los petroleros que transportan crudo son barcos grandes, así que un puerto solo puede construirse donde el mar frente al muelle tiene suficiente profundidad. El muelle del terreno ganado da a aguas profundas, ideal para un puerto. Abre la herramienta de edificios, elige «Muelle para petroleros» en la categoría «Puertos», haz clic izquierdo dentro del círculo rojo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
-      },
-      "step5": {
-        "title": "Tiende un puente sobre la boca de la bahía",
-        "description": "La autopista se interrumpe a ambos lados de la boca de la bahía. La boca mide 1,6 km de ancho, demasiado para un puente común sobre hileras de pilares, así que únela con un puente colgante que cruce una gran distancia de un solo tramo. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Puente colgante de 4 carriles» en «Autopistas» y trázalo desde el extremo norte (círculo azul) hasta el extremo sur (círculo rojo). Finaliza la forma con clic derecho, confirma en el panel de construcción y presiona «Siguiente»."
-      },
-      "step6": {
-        "title": "Busca el yacimiento submarino",
-        "description": "Ahora vas a aprovechar los recursos del mar. Antes de construir una terminal petrolera, comprueba que haya un yacimiento de petróleo bajo el mar cercano. Presiona «Visualización» en el panel de mando para abrir el panel.",
-        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Verás un yacimiento de petróleo extendido bajo la bahía. Haz clic en el yacimiento junto al marcador rojo para abrir sus detalles."
-      },
-      "step7": {
-        "title": "Construye la terminal petrolera",
-        "description": "El crudo extraído del yacimiento submarino se envía por oleoducto a una terminal en la costa y desde allí se vende. La terminal se construye frente al muelle, por donde entra el oleoducto. Abre la herramienta de edificios, elige «Terminal de recepción de oleoducto» en la categoría «Puertos», haz clic izquierdo dentro del círculo rojo sobre el muelle para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
-      },
-      "step8": {
-        "title": "Construye la plataforma petrolera",
-        "description": "La plataforma que extrae el crudo debe levantarse en el mar, justo encima del yacimiento. Abre la herramienta de edificios, elige «Plataforma petrolera marítima» en la categoría «Agricultura y recursos», haz clic izquierdo dentro del círculo rojo sobre el mar para fijar su lugar y confirma en el panel de construcción. En esta lección se omite el plazo de obra."
-      },
-      "step9": {
-        "title": "Conéctalas con un oleoducto",
-        "description": "Envía el crudo extraído por la plataforma hasta la terminal mediante un oleoducto submarino. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Oleoducto submarino» en «Petróleo» y trázalo desde el terminal de conexión de la plataforma hasta el de la terminal petrolera. Después de confirmarlo, presiona «Siguiente» y el oleoducto quedará terminado de inmediato."
-      },
-      "step10": {
-        "title": "Exporta el crudo",
-        "description": "La terminal vende en el mercado el crudo que recibe, y el muelle para petroleros lo compra y lo exporta en barco. Pasarán algunos meses hasta que lleguen trabajadores y el crudo empiece a venderse. Avanza unos meses con Iniciar y presiona «Siguiente». Si todavía no se ha exportado nada, avanza un poco más y vuelve a presionarlo."
-      },
-      "step11": {
-        "title": "Construye un muelle de ferri",
-        "description": "Los habitantes de la isla de enfrente no tienen cómo llegar al pueblo. Abre una línea de ferri para que puedan ir y venir. Primero construye un muelle de ferri en la costa del pueblo. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Muelle de ferri» en «Vía navegable» y trázalo desde tierra (círculo azul) hasta el mar (círculo rojo). Finaliza la forma con clic derecho, confirma en el panel de construcción y presiona «Siguiente»."
-      },
-      "step12": {
-        "title": "Traza el canal de ferri",
-        "description": "Ahora traza el canal por el que navegará el ferri, desde el muelle de la isla hasta el muelle del pueblo. Un canal no puede cruzar tierra, así que rodea el norte de la isla, pasa bajo el puente colgante de la boca de la bahía y entra en la bahía, haciendo clic izquierdo por el camino para colocar puntos. Elige «Canal de ferri» en «Vía navegable», une la punta del muelle de la isla con la del muelle del pueblo, confirma y presiona «Siguiente»."
-      },
-      "step13": {
-        "title": "Abre la línea de ferri",
-        "description": "Por último, crea la línea de ferri que recorre el canal. En Transporte público → Nueva línea, elige Línea de ferri, coloca paradas en el muelle de la isla y en el del pueblo, haz clic en la primera parada para cerrar el recorrido y confirma. Cuando exista la línea, el tutorial habrá terminado. Para que los barcos naveguen de verdad, también hace falta un dique de mantenimiento que los alquile."
-      }
+      "windowTitle": "Tutorial"
     }
   },
   "tips": {

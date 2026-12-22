@@ -27,6 +27,7 @@ public static partial class OpenSpaceLayout
         public Vector2 RowOrigin;
         public float RowPitch;
         public float CropHeight;   // 土の面とは独立した株の高さ。刈り跡は 0。
+        public float FarLift;      // Height above ground in the distant mesh (m), which reads the terrain coarsely and so needs more room than Lift. 0 leaves the surface out of it.
     }
     public class Prop
     {
@@ -37,6 +38,7 @@ public static partial class OpenSpaceLayout
         public bool Fitted;        // Placed from the actual model size, so the renderer skips its protrusion recheck.
         public bool Unit;          // A plant's building or equipment, or a civic square's flagpole: always combined into the building mesh. A plant's unit has its own distant model.
         public bool NoCollider;    // Ground cover is picked through to the parcel collider below it.
+        public bool Lean;          // Tilted to the slope of the ground under it, for things lying on a hillside. Others stand upright.
         public float Use;          // Drawn only while the building's operation rate (0-1) exceeds this. 0 draws always.
         public Vector2? Ground;    // Where the ground height is read for a part fixed to another unit (that unit's position). Null reads it at Position.
         public float Lift;         // Height of the part's origin above that ground (m), for a part stacked on another.
@@ -109,6 +111,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_WATER_STATION) { WaterStation(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_SEWAGE_PLANT) { SewagePlant(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_WASTE_PLANT) { WastePlant(plan, seed, partSizes); return plan; }
+        if (modelType == Constants.MODEL_LANDFILL) { Landfill(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_OPEN_PIT) { OpenPit(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_QUARRY) { Quarry(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_GAS_STATION) { GasStation(plan, seed, partSizes); return plan; }

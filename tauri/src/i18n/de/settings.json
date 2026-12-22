@@ -74,6 +74,13 @@
       "on": "Verwenden",
       "off": "Nicht verwenden"
     },
+    "turnSky": {
+      "label": "Himmel während einer Runde",
+      "description": "So verändert sich der Himmel, während die Zeit läuft. Während der Berechnung einer Runde ist es immer Nacht",
+      "noon": "Immer Tag",
+      "evening": "Bis zum Abend",
+      "night": "Bis zur Nacht"
+    },
     "language": {
       "label": "Sprache",
       "description": "Anzeigesprache für Menüs und Bildschirme. Namen von Einrichtungen und Einwohnern in der Stadt ändern sich nicht.",
