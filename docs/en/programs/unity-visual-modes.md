@@ -26,7 +26,7 @@ When laying roads, motorways, or walkways, highlight only candidates near the gr
 
 ## Display and city data
 
-Planned buildings appear in translucent blue when construction has a start date and translucent red when the date is undecided. Close and distant views use the same colors.
+Planned buildings appear in translucent blue when construction has a start date and lighter translucent red when the date is undecided. Unannexed suburban residential blocks appear in translucent white for both buildings and roads. Close and distant views use the same colors.
 
 Underground display makes terrain and surface objects transparent to reveal subsurface structures. It does not change terrain height or colliders, preserving camera, placement, and editing references.
 

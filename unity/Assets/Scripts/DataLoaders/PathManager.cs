@@ -105,7 +105,12 @@ public partial class PathManager : BaseApiDataManager
         if (updateIntersections) RegisterPathData(path); else SavePathToCache(path);
         RegisterPathCells(path);
         next.GetComponent<VisualPathStats>()?.InitFrom(path);
-        next.GetComponent<VisualModeObject>()?.SetStatus(path.status);
+        var visual = next.GetComponent<VisualModeObject>();
+        if (visual != null)
+        {
+            visual.isSuburbMember = path.suburb_block_id > 0;
+            visual.SetStatus(path.status);
+        }
         UpdatePlannedIcon(next, path, path.status == Constants.STATUS_PENDING);
         ReevaluateAwaitingIntersectionsForPath(path);
         return true;
@@ -2771,6 +2776,7 @@ public partial class PathManager : BaseApiDataManager
         visual.objectType = InputObjectType.PATH;
         visual.useChildRenderers = true;
         visual.navigationGuideOnly = IsNavigationGuide(path);
+        visual.isSuburbMember = path.suburb_block_id > 0;
         visual.SetStatus(status);
         visual.SetFilterHidden(ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, path.path_id));
         if (ReferenceEquals(path, rebuildPreviewStandIn))
@@ -5275,6 +5281,7 @@ public partial class PathManager : BaseApiDataManager
         visualModeObject.useChildRenderers = true;
         visualModeObject.ignoreSelfRenderer = true;
         visualModeObject.navigationGuideOnly = IsNavigationGuide(path);
+        visualModeObject.isSuburbMember = path.suburb_block_id > 0;
         visualModeObject.InitializeMaterials();
 
         if (ReferenceEquals(path, rebuildPreviewStandIn)) visualModeObject.SetRebuildPreview();
@@ -6161,6 +6168,7 @@ public partial class PathManager : BaseApiDataManager
         var visual = meshGO.GetComponent<VisualModeObject>();
         var connectedPaths = GetPathsConnectedToNode(nodeId);
         bool allPlanned = connectedPaths != null && connectedPaths.Count > 0;
+        bool allSuburb = allPlanned;
         if (allPlanned)
         {
             foreach (var cp in connectedPaths)
@@ -6170,9 +6178,11 @@ public partial class PathManager : BaseApiDataManager
                     allPlanned = false;
                     break;
                 }
+                if (cp.suburb_block_id <= 0) allSuburb = false;
             }
         }
         visual.preventMaterialChange = !allPlanned;
+        visual.isSuburbMember = allPlanned && allSuburb;
         visual.InitializeMaterials();
         visual.SetStatus(allPlanned ? Constants.STATUS_SCHEDULED_CONSTRUCTION : Constants.STATUS_ACTIVE);
         visual.ApplyVisualMode(VisualModeHandler.Instance != null ? VisualModeHandler.Instance.GetMode(InputObjectType.PATH) : VisualMode.MODE_NORMAL);

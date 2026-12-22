@@ -2000,7 +2000,7 @@ public class BuildingManager : BaseApiDataManager
         mr.sharedMaterials = GetSharedDepthOffsetMaterials(meshResult?.Materials) ?? new[] { GetFarBuildingMaterial() };
         if (status == Constants.STATUS_SCHEDULED_CONSTRUCTION || status == Constants.STATUS_PENDING)
         {
-            var plannedMat = VisualModeObject.BuildingPlanMaterial(status);
+            var plannedMat = VisualModeObject.BuildingPlanMaterial(status, buildingData.suburb_block_id > 0);
             if (plannedMat != null)
             {
                 int subCount = Mathf.Max(1, meshResult?.Mesh != null ? meshResult.Mesh.subMeshCount : 1);
@@ -2869,6 +2869,7 @@ public class BuildingManager : BaseApiDataManager
             VisualModeObject visualModeObject = buildingGO.AddComponent<VisualModeObject>();
             visualModeObject.objectType = InputObjectType.BUILDING;
             visualModeObject.useChildRenderers = true;
+            visualModeObject.isSuburbMember = buildingData.suburb_block_id > 0;
             visualModeObject.InitializeMaterials();
             visualModeObject.SetStatus(status);
             // The per-object display filter must also affect buildings generated later through incremental loading,

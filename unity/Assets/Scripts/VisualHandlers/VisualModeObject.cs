@@ -43,6 +43,9 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     // 航路の案内線は実体を持たないため、計画中かどうかにかかわらず専用の表示フラグに従う。
     public bool navigationGuideOnly = false;
 
+    // 郊外住宅地に所属する建物・道路・交差点は、未編入の計画状態を白い半透明で示す。
+    public bool isSuburbMember = false;
+
     [Header("Renderer Configuration")]
     [Tooltip("子オブジェクトのRendererも対象にするか")]
     public bool useChildRenderers = false;
@@ -184,9 +187,14 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         return material;
     }
 
-    // 着工日が未定の建物も通常の計画と同じ透過処理を使う。遠景の一括描画でも色を揃える。
-    internal static Material BuildingPlanMaterial(int status) =>
-        LoadDefault(status == Constants.STATUS_PENDING ? "DeferredBuildingMaterial" : "PlannedMaterial");
+    // 計画中の建物・道路・交差点は同じ透過処理を使う。未編入の郊外住宅地は白、着工日未定の建物は赤、通常の計画は青で描き、遠景の一括描画でも色を揃える。
+    internal static Material BuildingPlanMaterial(int status, bool suburbMember = false) =>
+        PlanMaterial(InputObjectType.BUILDING, status, suburbMember);
+
+    internal static Material PlanMaterial(int objectType, int status, bool suburbMember = false) =>
+        LoadDefault(suburbMember ? "SuburbPlanMaterial"
+            : objectType == InputObjectType.BUILDING && status == Constants.STATUS_PENDING ? "DeferredBuildingMaterial"
+            : "PlannedMaterial");
 
     private void LoadDefaultMaterials()
     {
@@ -385,7 +393,8 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
                 if (!preventMaterialChange)
                 {
                     Material targetMat = objectStatus == Constants.STATUS_TEMPORARY ? pendingMaterial
-                        : objectType == InputObjectType.BUILDING ? BuildingPlanMaterial(objectStatus) : plannedMaterial;
+                        : isSuburbMember || objectType == InputObjectType.BUILDING ? PlanMaterial(objectType, objectStatus, isSuburbMember)
+                        : plannedMaterial;
                     ApplyMaterialToAllSubmeshes(targetMat);
                 }
             }

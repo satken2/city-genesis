@@ -16,7 +16,7 @@ Copy-Item -LiteralPath "$PSScriptRoot/TrafficAccidentsQA.cs" -Destination "$qaRo
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Shaders/FireParticle.shader" -Destination "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Shaders/PlanSurface.shader", "$unityRoot/Assets/Resources/Shaders/PlanSurface.shader.meta" -Destination "$qaRoot/Assets/Resources/Shaders" -Force
-Copy-Item -LiteralPath "$unityRoot/Assets/Resources/PlannedMaterial.mat", "$unityRoot/Assets/Resources/DeferredBuildingMaterial.mat" -Destination "$qaRoot/Assets/Resources" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Resources/PlannedMaterial.mat", "$unityRoot/Assets/Resources/DeferredBuildingMaterial.mat", "$unityRoot/Assets/Resources/SuburbPlanMaterial.mat" -Destination "$qaRoot/Assets/Resources" -Force
 foreach ($name in @('sand-clock', 'sanitation', 'bribery', 'facility-inoperative', 'electricity', 'rubble', 'road-far')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Images/$name.png", "$unityRoot/Assets/Images/$name.png.meta" -Destination "$qaRoot/Assets/Images" -Force
 }
