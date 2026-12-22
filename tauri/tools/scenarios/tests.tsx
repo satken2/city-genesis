@@ -590,7 +590,13 @@ assert.deepEqual(newGameTabs.map(tab => tab.textContent), ["newGame.tabSelect", 
 assert.ok(newGameTabs[1].disabled);
 assert.ok(!container.textContent?.includes("newGame.fromTerrain"));
 assert.equal(container.querySelectorAll(".new-game-tile--tutorial").length > 0, true);
+assert.equal(container.querySelector("#new-game-tutorials"), null, "tutorials share the scenario grid without a separate section");
+assert.equal(container.querySelectorAll(".new-game-section").length, 0, "no section headings appear when there are no debug cities");
+assert.equal(container.querySelector(".new-game-tile--tutorial .scenario-badge--tutorial")?.textContent, "newGame.tutorialBadge",
+  "tutorial tiles carry a tutorial badge in the same slot as scenario origin badges");
 const tile = (title: string) => [...container.querySelectorAll<HTMLButtonElement>(".new-game-tile")].find(value => value.title === title)!;
+assert.equal(container.querySelector(".new-game-tile--tutorial")?.parentElement, tile("Classic city").parentElement,
+  "tutorials and ordinary scenarios share one tile grid");
 assert.equal(container.querySelectorAll(".new-game-tile").length - container.querySelectorAll(".new-game-tile--tutorial").length, 5);
 assert.ok(!tile("Bare island"), "terrains are not in Select Scenario");
 assert.equal(tile("Classic city").querySelector(".scenario-badge")?.textContent, "scenarios.origin.bundled");
@@ -725,6 +731,7 @@ root = createRoot(container);
 await act(async () => { root.render(<NewGameWindow apiBaseUrl="http://test" onClose={() => {}} />); });
 await settle();
 await act(async () => { container.querySelector<HTMLButtonElement>(".new-game-tile--tutorial")!.click(); });
+assert.equal(container.querySelector(".new-game-detail-badges .scenario-badge--tutorial")?.textContent, "newGame.tutorialBadge");
 assert.equal(facts(), null, "tutorials have no map facts");
 await act(async () => { button("newGame.startScenarioButton").click(); });
 await settle();
@@ -745,6 +752,20 @@ assert.deepEqual([tutorialSession.playMode, tutorialSession.tutorialId, tutorial
 assert.equal(tutorialSession.language, "ja", "a fixed language follows the display language");
 assert.equal(tutorialSession.scenarioIntro, null, "tutorials open their own mayor's office briefing without scenarioIntro");
 assert.ok(!("terrainMapId" in tutorialSession), "no terrain is sent for tutorials");
+await act(async () => { root.unmount(); });
+
+// デバッグ都市があるときだけデバッグ・シナリオの見出しで分け、チュートリアルはシナリオ側に並べる。
+entries.push({ ...entry, id: "debug~dev", origin: "debug", read_only: true, scenario_title: { en: "Debug city" } });
+root = createRoot(container);
+await act(async () => { root.render(<NewGameWindow apiBaseUrl="http://test" onClose={() => {}} />); });
+await settle();
+entries.pop();
+const sections = [...container.querySelectorAll<HTMLElement>(".new-game-section")];
+assert.deepEqual(sections.map(section => section.querySelector(".new-game-section-title")?.textContent),
+  ["newGame.sectionDebug", "newGame.sectionScenarios"]);
+assert.ok(sections[1].querySelector(".new-game-tile--tutorial"), "tutorials stay in the Scenarios section");
+assert.equal(sections[1].querySelector(".new-game-tile--tutorial")?.parentElement,
+  [...sections[1].querySelectorAll<HTMLButtonElement>(".new-game-tile")].find(value => value.title === "My scenario")?.parentElement);
 await act(async () => { root.unmount(); });
 
 let scenarioClosed = 0;

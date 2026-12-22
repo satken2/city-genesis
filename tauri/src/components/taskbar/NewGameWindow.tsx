@@ -6,11 +6,10 @@
  *
  * The left hero shows a subheading and heading-sized Select Scenario / Find Scenarios / Select Terrain tabs.
  * Find Scenarios is disabled because shared scenario browsing is unavailable. Select Terrain lists the scenarios
- * the bundled catalog tags terrain (bare terrains). Select Scenario shows tiled sections of collapsible tutorial
- * missions and all other scenarios, in the order of GET /api/v1/scenarios (bundled scenarios first).
- * チュートリアルの欄は閉じた状態で始め、見出しに未クリアの数を赤丸で出す。
+ * the bundled catalog tags terrain (bare terrains). Select Scenario shows tutorials followed by all other
+ * scenarios in one tile grid, in the order of GET /api/v1/scenarios (bundled scenarios first).
  * Development debug cities (source debug), included only when the core enables development debugging, appear
- * above tutorials in a separate Debug section and start like scenarios. There is no direct terrain start: import
+ * above them in a separate Debug section and start like scenarios. There is no direct terrain start: import
  * elevation files as scenarios in scenario management first. Tutorials start from core-bundled lesson cities by
  * sending only the tutorial ID. Every tutorial and scenario can start only when its list item from the core
  * reports it loadable; never assume compatibility when that is unknown.
@@ -172,6 +171,16 @@ function ClearedBadge({ className }: { className: string }) {
   return <img className={className} src={clearedBadgeImage} alt={t("newGame.cleared")} title={t("newGame.cleared")} draggable={false} />;
 }
 
+/** Tutorial badge styled identically to ScenarioOriginBadges. */
+function TutorialBadge() {
+  const { t } = useTranslation();
+  return (
+    <span className="scenario-badges">
+      <span className="scenario-badge scenario-badge--tutorial ui-status">{t("newGame.tutorialBadge")}</span>
+    </span>
+  );
+}
+
 /**
  * List tile with a full-surface image (children) and name overlaid at the bottom.
  * index staggers tile fade-ins when the list opens.
@@ -213,7 +222,6 @@ export function NewGameWindow({
   const [tutorialEntries, setTutorialEntries] = useState<Record<string, ScenarioEntry>>({});
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<ProfileEntry | null>(null);
-  const [tutorialsOpen, setTutorialsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
   const [hasCurrentGame, setHasCurrentGame] = useState<boolean | null>(null);
@@ -291,8 +299,6 @@ export function NewGameWindow({
 
   const isTutorialCleared = useCallback((id: string) => profile?.tutorials_cleared.includes(id) ?? false, [profile]);
   const isScenarioCleared = useCallback((id: string) => profile?.scenarios_cleared.includes(id) ?? false, [profile]);
-  // 記録の取得前は数えない(未取得の間はどれも未クリア扱いになり、全件の数が一瞬出るため)。
-  const unclearedTutorials = profile ? TUTORIAL_SCENARIOS.filter(scenario => !isTutorialCleared(scenario.id)).length : 0;
 
   /**
    * Start from a scenario.
@@ -476,6 +482,7 @@ export function NewGameWindow({
     />
   );
 
+  const isSelected = (kind: Selection["kind"], id: string) => selection?.kind === kind && selection.id === id;
   const debugCities = allScenarios.filter((entry) => entry.origin === "debug");
   const terrains = allScenarios.filter((entry) => entry.tag === "terrain");
   const scenarios = allScenarios.filter((entry) => entry.origin !== "debug" && entry.tag !== "terrain");
@@ -493,15 +500,38 @@ export function NewGameWindow({
       <ScenarioOriginBadges entry={entry} />
     </ScenarioTile>
   );
+  const tutorialTile = (scenario: (typeof TUTORIAL_SCENARIOS)[number], index: number) => (
+    <ScenarioTile
+      key={scenario.id}
+      className="new-game-tile--tutorial"
+      title={t(scenario.titleKey)}
+      selected={isSelected("tutorial", scenario.id)}
+      cleared={isTutorialCleared(scenario.id)}
+      disabled={busy}
+      index={index}
+      onSelect={() => setSelection({ kind: "tutorial", id: scenario.id })}
+    >
+      {scenario.image ? (
+        <img className="new-game-tile-image" src={scenario.image} alt="" draggable={false} />
+      ) : (
+        <div className={`new-game-tile-image new-game-tile-image--tutorial new-game-tile-image--${scenario.id}`} />
+      )}
+      <TutorialBadge />
+    </ScenarioTile>
+  );
   // Unreadable items can still be selected to inspect the reason in details.
-  const scenarioTiles = (entries: ScenarioEntry[], firstIndex: number) =>
+  const tileList = (tiles: ReactNode[]) =>
     loading ? (
       <div className="new-game-empty">{t("newGame.loading")}</div>
-    ) : entries.length === 0 ? (
+    ) : tiles.length === 0 ? (
       <div className="new-game-empty">{t("newGame.noScenarios")}</div>
     ) : (
-      <div className="new-game-tiles">{entries.map((entry, index) => scenarioTile(entry, firstIndex + index))}</div>
+      <div className="new-game-tiles">{tiles}</div>
     );
+  const selectTabTiles = tileList([
+    ...TUTORIAL_SCENARIOS.map((scenario, index) => tutorialTile(scenario, debugCities.length + index)),
+    ...scenarios.map((entry, index) => scenarioTile(entry, debugCities.length + TUTORIAL_SCENARIOS.length + index)),
+  ]);
 
   const confirmScenario = confirmSelection?.scenario ?? null;
   const fixedOptions = new Set<ScenarioStartOption>(confirmSelection?.fixedOptions ?? []);
@@ -515,7 +545,6 @@ export function NewGameWindow({
   });
   // Scenario starts always list the asset pack.
   const hasStartFields = confirmScenario != null || !fixedOptions.has("language");
-  const isSelected = (kind: Selection["kind"], id: string) => selection?.kind === kind && selection.id === id;
 
   // Keep the selection screen rendered beneath the settings confirmation overlay.
   return (
@@ -528,58 +557,24 @@ export function NewGameWindow({
         </header>
 
         {tab === "terrain" ? (
-          <div className="new-game-list">{scenarioTiles(terrains, 0)}</div>
+          <div className="new-game-list">{tileList(terrains.map(scenarioTile))}</div>
         ) : (
           <div className="new-game-list">
-            {debugCities.length > 0 && (
-              <section className="new-game-section">
-                <h3 className="new-game-section-title">{t("newGame.sectionDebug")}</h3>
-                <div className="new-game-tiles">{debugCities.map(scenarioTile)}</div>
-              </section>
+            {debugCities.length > 0 ? (
+              <>
+                <section className="new-game-section">
+                  <h3 className="new-game-section-title">{t("newGame.sectionDebug")}</h3>
+                  <div className="new-game-tiles">{debugCities.map(scenarioTile)}</div>
+                </section>
+
+                <section className="new-game-section">
+                  <h3 className="new-game-section-title">{t("newGame.sectionScenarios")}</h3>
+                  {selectTabTiles}
+                </section>
+              </>
+            ) : (
+              selectTabTiles
             )}
-
-            <section className="new-game-section">
-              <h3 className="new-game-section-title">
-                <button
-                  className="new-game-section-toggle"
-                  type="button"
-                  aria-expanded={tutorialsOpen}
-                  aria-controls="new-game-tutorials"
-                  onClick={() => setTutorialsOpen(!tutorialsOpen)}
-                >
-                  <span className="new-game-section-label">
-                    <span>{t("newGame.sectionTutorials")}</span>
-                    {unclearedTutorials > 0 && <span className="new-game-section-count">{unclearedTutorials}</span>}
-                  </span>
-                  <span className="new-game-section-chevron rtl-mirror" aria-hidden="true" />
-                </button>
-              </h3>
-              <div id="new-game-tutorials" className="new-game-tiles" hidden={!tutorialsOpen}>
-                {TUTORIAL_SCENARIOS.map((scenario, index) => (
-                  <ScenarioTile
-                    key={scenario.id}
-                    className="new-game-tile--tutorial"
-                    title={t(scenario.titleKey)}
-                    selected={isSelected("tutorial", scenario.id)}
-                    cleared={isTutorialCleared(scenario.id)}
-                    disabled={busy}
-                    index={debugCities.length + index}
-                    onSelect={() => setSelection({ kind: "tutorial", id: scenario.id })}
-                  >
-                    {scenario.image ? (
-                      <img className="new-game-tile-image" src={scenario.image} alt="" draggable={false} />
-                    ) : (
-                      <div className={`new-game-tile-image new-game-tile-image--tutorial new-game-tile-image--${scenario.id}`} />
-                    )}
-                  </ScenarioTile>
-                ))}
-              </div>
-            </section>
-
-            <section className="new-game-section">
-              <h3 className="new-game-section-title">{t("newGame.sectionScenarios")}</h3>
-              {scenarioTiles(scenarios, debugCities.length + TUTORIAL_SCENARIOS.length)}
-            </section>
           </div>
         )}
 
@@ -610,9 +605,7 @@ export function NewGameWindow({
             {/* Overlay the title at the image's bottom edge. */}
             <div className="new-game-detail-head">
               <div className="new-game-detail-badges">
-                {detail.scenario
-                  ? <ScenarioOriginBadges entry={detail.scenario} />
-                  : <span className="new-game-detail-kind">{t("newGame.tutorialBadge")}</span>}
+                {detail.scenario ? <ScenarioOriginBadges entry={detail.scenario} /> : <TutorialBadge />}
                 {detail.cleared && <ClearedBadge className="new-game-detail-cleared" />}
               </div>
               <h2 className="new-game-detail-title">{detail.title}</h2>

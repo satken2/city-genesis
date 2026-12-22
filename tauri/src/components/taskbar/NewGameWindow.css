@@ -5,8 +5,8 @@
  * radii, and tile card radii/shadows follow the App.css UI theme role tokens (--ui-*).
  *
  * Two-column layout:
- * - Left (.new-game-main): hero (subheading and heading-sized tabs), tiled lists by section (only this area
- *   scrolls), then Close footer.
+ * - Left (.new-game-main): hero (subheading and heading-sized tabs), scrollable tile list (grouped under
+ *   section headings only when debug cities are present), then Close footer.
  * - Right (.new-game-detail): fixed-width detail panel flush with the top, right, and bottom edges. Use a
  *   recessed translucent surface; its image fills the top, fades downward, and carries the title at its lower
  *   edge. Fix Start at the bottom. Align left footer/right Start rows to the same height so their top rule
@@ -168,44 +168,6 @@
   border-inline-start: 3px solid var(--ui-accent);
 }
 
-.new-game-section-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
-.new-game-section-toggle:focus-visible {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: 3px;
-}
-
-.new-game-section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.new-game-section-count {
-  min-width: 1.5rem;
-  height: 1.5rem;
-  padding: 0 0.4rem;
-  border-radius: 0.75rem;
-  background: var(--ui-count-badge-bg);
-  color: var(--ui-count-badge-fg);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.5rem;
-  text-align: center;
-}
-
 .new-game-section-chevron {
   width: 0.5rem;
   height: 0.5rem;
@@ -213,10 +175,6 @@
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(-45deg);
-}
-
-.new-game-section-toggle[aria-expanded="true"] .new-game-section-chevron {
-  transform: rotate(45deg);
 }
 
 .new-game-empty {
@@ -230,10 +188,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
   gap: 14px;
-}
-
-.new-game-tiles[hidden] {
-  display: none;
 }
 
 /*
@@ -454,17 +408,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 6px;
-}
-
-/* Tutorial badge, matching the position/size of ScenarioOriginBadges. */
-.new-game-detail-kind {
-  padding: 2px 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--ui-well-bg);
-  white-space: nowrap;
-  background: var(--ui-accent);
 }
 
 .new-game-detail-title {

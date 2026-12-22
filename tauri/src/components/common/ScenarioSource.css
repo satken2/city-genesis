@@ -8,7 +8,7 @@
 
 /*
  * Save source badges and required packs, drawn by App.css .ui-status. Self-authored is gray; bundled, community, DLC,
- * and official use distinct colors, and pack ownership uses the state colors.
+ * official, and tutorial use distinct colors, and pack ownership uses the state colors.
  */
 .scenario-badge,
 .required-pack {
@@ -35,7 +35,8 @@
   --status-text: var(--ui-text);
 }
 
-.scenario-badge--official {
+.scenario-badge--official,
+.scenario-badge--tutorial {
   --status-color: var(--ui-accent);
 }
 
