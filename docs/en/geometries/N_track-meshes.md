@@ -26,6 +26,8 @@ Prefabs are searched in the same order as for roads ([road meshes](G_road-meshes
 
 Absent parts are omitted. Only when both bed and track are absent does rendering use a white strip so play can continue. Monorails have no bed. On long paths the bed sections lay the far model on distant sections, so a monorail, which has no bed, places sections on its centerline that draw only the far model.
 
+On ballasted surface tracks, `track` also includes the stones around the sleepers. The ballast texture uses the same world-space projection as the `body` and turnouts, keeping the stones the same size on curves. To align iron dust along the rails and shading around the sleepers with each track, the mesh stores positions across and along the tile in vertex colors before bending it. The sides of the bed take on a soil tint, with patches of the underlying ground showing through at the foot of the slope.
+
 ## Surface, elevated, underground, and electrification
 
 Anchor relative height, rather than variant, determines surface, elevated, and underground sections ([path geometry](A_path-geometry.md)). One path can contain all three. Above-ground sections use elevated parts and parapets; fully buried sections omit wire poles. Master `wire_spacing` determines electrification; empty values omit wires and poles.

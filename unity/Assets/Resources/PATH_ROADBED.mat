@@ -11,7 +11,8 @@ Material:
   m_Shader: {fileID: 4800000, guid: 6a7bcf1d5be4415f8d1ae9af527c1eca, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _TRACK_BALLAST
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -25,6 +26,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _DirtDetailMap:
+        m_Texture: {fileID: 2800000, guid: 4cab7aa30cd44b8487cd49407ba6fe8c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 7b4f9c2e8a134560b9d1e4f2c7a83011, type: 3}
         m_Scale: {x: 0.5, y: 0.5}
@@ -39,7 +44,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.9
+    - _BumpScale: 0.78
+    - _Track: 1
+    - _SrcBlend: 5
+    - _DstBlend: 10
     - _Cull: 2
     - _Cutoff: 0.5
     - _Metallic: 0
@@ -47,7 +55,7 @@ Material:
     - _Surface: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.9, g: 0.895, b: 0.89, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

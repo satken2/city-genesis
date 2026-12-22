@@ -496,6 +496,19 @@ public class RoadPath : IPathMeshGenerator
                     cachedMaterials[i] = GetOrCreatePartMaterial(originalMaterials[i], PathDrawContext.PaintColor);
                 }
                 targetMr.sharedMaterials = cachedMaterials;
+                if (prefabName.EndsWith("/track", StringComparison.Ordinal)
+                    && Array.Exists(cachedMaterials, m => m != null && m.IsKeywordEnabled("_TRACK_BALLAST")))
+                {
+                    // 曲げる前の1タイルで軌道中心からの横位置と枕木の位相を記録する。
+                    // B=0.5 で軌道を識別し、同じ砕石を使う道床や分岐面の既定色と区別する。
+                    var tile = channel.GetMesh(0);
+                    for (int i = 0; i < tile.vertices.Length; i++)
+                    {
+                        Vector3 p = tile.vertices[i];
+                        float along = Mathf.InverseLerp(fittingBounds.min.z, fittingBounds.max.z, p.z);
+                        tile.colors[i] = new Color(.5f + p.x / 8f, along, .5f, 1f);
+                    }
+                }
                 if (isBody && meshToUse.subMeshCount == 1 && cachedMaterials.Length > 0 &&
                     cachedMaterials[0] != null && cachedMaterials[0].IsKeywordEnabled("_DIRT_WHEEL_TRACKS"))
                 {

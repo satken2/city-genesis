@@ -13,6 +13,8 @@ public static class PavingQA
         string root = Path.GetDirectoryName(Application.dataPath);
         try
         {
+            // 検証用の太陽を消したときに環境光だけが残るようにする。
+            UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene);
             GraphicsSettings.defaultRenderPipeline = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
             QualitySettings.renderPipeline = GraphicsSettings.defaultRenderPipeline;
             PlayerSettings.colorSpace = ColorSpace.Linear;
@@ -20,6 +22,7 @@ public static class PavingQA
             RenderSettings.ambientLight = Color.gray;
             var light = new GameObject("Sun").AddComponent<Light>();
             light.type = LightType.Directional;
+            RenderSettings.sun = light;
             light.transform.rotation = Quaternion.Euler(40, 25, 0);
             var camera = new GameObject("Camera").AddComponent<Camera>();
             camera.transform.position = new Vector3(0, 10, 0);
@@ -33,6 +36,7 @@ public static class PavingQA
             foreach (var message in ShaderUtil.GetShaderMessages(material.shader))
                 if (message.severity.ToString() == "Error") throw new Exception(message.message + " line=" + message.line);
             var plane = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            material = new Material(material);
             plane.GetComponent<Renderer>().sharedMaterial = material;
             Capture(camera);
             foreach (string pass in new[] { "ForwardLit", "DepthNormals", "ShadowCaster", "DepthOnly" })
@@ -47,6 +51,8 @@ public static class PavingQA
             var flat = Capture(camera);
             double normalDifference = Difference(original, flat);
             if (normalDifference < .05) throw new Exception("Normal map has no visible effect");
+            CheckTrackLighting("PATH_ROADBED", "_TRACK_BALLAST", plane, camera, light);
+            CheckTrackLighting("MAT_RAIL_SLEEPER", "_TRACK_SLEEPER", plane, camera, light);
             foreach (var message in ShaderUtil.GetShaderMessages(material.shader))
                 if (message.severity.ToString() == "Error") throw new Exception(message.message);
             var pixels = original.GetPixels32();
@@ -61,7 +67,7 @@ public static class PavingQA
                 var mesh = asset.GetComponentInChildren<MeshFilter>().sharedMesh;
                 if (mesh.triangles.Length != 36) throw new Exception(name + " must contain only 12 triangles");
             }
-            File.WriteAllText(root + "/result.txt", $"PASS: rotation error={rotationError:F4}, normal effect={normalDifference:F4}; both FBX=12 triangles; four passes valid");
+            File.WriteAllText(root + "/result.txt", $"PASS: rotation error={rotationError:F4}, normal effect={normalDifference:F4}; both FBX=12 triangles; four passes valid; ballast and sleeper lighting valid");
             EditorApplication.Exit(0);
         }
         catch (Exception e)
@@ -69,6 +75,25 @@ public static class PavingQA
             File.WriteAllText(root + "/result.txt", "FAIL " + e);
             EditorApplication.Exit(1);
         }
+    }
+
+    static void CheckTrackLighting(string name, string keyword, GameObject plane, Camera camera, Light sun)
+    {
+        var mat = Resources.Load<Material>(name);
+        if (!mat || !mat.IsKeywordEnabled(keyword) || !mat.GetTexture("_BaseMap") ||
+            !mat.GetTexture("_BumpMap") || !mat.GetTexture("_DirtDetailMap"))
+            throw new Exception("Missing track material, keyword or texture: " + name);
+        plane.GetComponent<Renderer>().sharedMaterial = mat;
+        // 法線を変えると環境光の遮蔽も変わるため、太陽だけを切り替えて直射光の寄与を測る。
+        sun.enabled = false;
+        var ambient = Capture(camera);
+        sun.enabled = true;
+        sun.transform.rotation = Quaternion.Euler(45, 25, 0);
+        double day = Difference(ambient, Capture(camera));
+        sun.transform.rotation = Quaternion.Euler(0, 25, 0);
+        double horizon = Difference(ambient, Capture(camera));
+        if (day < .05 || horizon > .05)
+            throw new Exception($"{name} sunlight: daylight={day:F4}, horizon={horizon:F4}");
     }
 
     static Texture2D Capture(Camera camera)
