@@ -59,7 +59,6 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly Dictionary<int, RoadMotionData> motion = new();
     /// <summary>
     /// How run-down unsafe areas look (0-1), from the core's public safety score: per parcel, and per street as the mean of the parcels fronting it.
-    /// The core keeps the score only while it runs, so both stay empty after loading a city until its first epoch.
     /// </summary>
     private readonly Dictionary<int, float> parcelBlight = new(), streetBlight = new();
     private const float SafeScore = .1f, WorstScore = .5f;   // Scores at which blight starts to show and is complete.
