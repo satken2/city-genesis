@@ -58,7 +58,7 @@ public readonly struct ConstructionSiteStage
     public static SiteKind KindOf(int modelType, int floors)
     {
         if (modelType == Constants.MODEL_MODULAR_GROUND || modelType == Constants.MODEL_OPEN_PIT || modelType == Constants.MODEL_QUARRY
-            || modelType == Constants.MODEL_FARM || BuildingMeshBuilder.IsOpenSpaceModel(modelType))
+            || modelType == Constants.MODEL_FARM || modelType == Constants.MODEL_LANDFILL || BuildingMeshBuilder.IsOpenSpaceModel(modelType))
         {
             return SiteKind.Earthwork;
         }

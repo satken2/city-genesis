@@ -15,6 +15,7 @@ using UnityEngine;
 ///   laid on the terrain as a crop is, under everything else. A park also stands plain pyramids on it so it does not read as a flat board.
 ///   Such a site with nothing to show from afar is the terrain itself, never a box.
 /// - 農地は地形に沿う作付けの面に畝の模様を残す。株のメッシュは遠景では使わない。
+/// - A landfill's garbage, soil, and roads (<see cref="OpenSpaceLayout.Surface.FarLift"/>) cover the hill the backend has raised.
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
@@ -160,8 +161,8 @@ public static class FarBuildingMeshBuilder
             }
             foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
             {
-                if (!crop.Rows.HasValue) continue;
-                if (ClosedBuildingLook.IsClosed(buildingData))
+                if (!crop.Rows.HasValue && crop.FarLift <= 0f) continue;
+                if (crop.Rows.HasValue && ClosedBuildingLook.IsClosed(buildingData))
                 {
                     AddSurface(crop, AssetPackStore.LoadNamedMaterial(ClosedBuildingLook.FieldMaterial), Ground, parts);
                     continue;
@@ -311,7 +312,14 @@ public static class FarBuildingMeshBuilder
         int first = parts.vertices.Count;
         List<int> triangles = parts.TrianglesFor(material);
         // 広い農地を地面すれすれで覆うため、畝のある面は地形を細かく読み、起伏で途切れるのを防ぐ。
-        float step = surface.Rows.HasValue ? SurfaceStep * .5f : SurfaceStep;
+        float step = surface.Rows.HasValue ? SurfaceStep * .5f : SurfaceStep, lift = surface.Lift;
+        if (surface.FarLift > 0f)
+        {
+            // Covers a raised hill: a triangle's flat face dips under the hill's curve between the points it reads. The curve is gentler
+            // on a larger hill, so this step keeps the dip within the lift on any size.
+            lift = surface.FarLift;
+            step = Mathf.Clamp(Mathf.Sqrt(.24f * Mathf.Sqrt(Mathf.Abs(PolygonUtils.SignedArea(surface.Polygon)))), 4f, SurfaceStep);
+        }
         foreach (var (a, b, c) in BuildingMeshBuilder.SubdivideTrianglesByEdgeLength(points, source, step))
         {
             // Plan triangles are counterclockwise in XZ, which faces down; reverse them to face up.
@@ -321,7 +329,7 @@ public static class FarBuildingMeshBuilder
         }
         foreach (Vector2 point in points)
         {
-            parts.vertices.Add(new Vector3(point.x, ground(point) + surface.Lift, point.y));
+            parts.vertices.Add(new Vector3(point.x, ground(point) + lift, point.y));
             parts.uvs.Add(new Vector2(Vector2.Dot(point - surface.RowOrigin, across), Vector2.Dot(point - surface.RowOrigin, along)));
         }
     }

@@ -21,6 +21,8 @@ Forest is lost when land is developed. Nature counts the parts of scattered tree
 
 Insufficient sewage treatment or waste collection worsens sanitation and harms residents' health. Effects accumulate over time, and recovery takes time even after supply is restored. Medical care supports recovery but cannot replace sewage treatment or waste management.
 
+At a landfill, the garbage taken in piles up and the terrain itself becomes a gentle hill. The hill remains after the facility disappears, affecting the landscape and future land use.
+
 ## 13.4. Effects on daily life
 
 Noise, public safety, sunlight, and nature affect comfort; air pollution and sanitation affect health. The living environment influences housing choices, satisfaction, and mortality risk ([scores and achievements](16_scores-and-achievements.md), [households](07_households.md)).

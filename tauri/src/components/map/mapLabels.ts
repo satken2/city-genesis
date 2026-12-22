@@ -27,7 +27,7 @@ export function facilitySymbol(variant: number | undefined, supplyProductId: num
   if (variant === VARIANT_SUBSTATION) return "substation";
   const variants: Record<number, MapSymbol> = {
     1048: "intake", 1049: "water", 1051: "hospital", 1054: "power", 1055: "power",
-    1056: "power", 1057: "power", 1058: "sewage", 1059: "waste", 1063: "water",
+    1056: "power", 1057: "power", 1058: "sewage", 1059: "waste", 1063: "water", 1105: "waste",
   };
   return (variant === undefined ? undefined : variants[variant]) ?? (isPublic ? "generic" : null);
 }
