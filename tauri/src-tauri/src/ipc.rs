@@ -907,13 +907,7 @@ pub fn handle_incoming_message(
                     let first_ready = !guard.graphic_load_ready;
                     guard.graphic_load_ready = true;
                     if first_ready {
-                        if let Some(scenario) = guard
-                            .intro_dialog
-                            .as_ref()
-                            .and_then(|v| v.get("nextScenario"))
-                            .filter(|v| !v.is_null())
-                            .cloned()
-                        {
+                        if let Some(scenario) = guard.scenario_intro.clone() {
                             Some(crate::MayorOfficeMode::Scenario(scenario))
                         } else if let Some(tid) = guard.tutorial_id.clone() {
                             Some(crate::MayorOfficeMode::Tutorial(tid))

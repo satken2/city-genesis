@@ -8,7 +8,7 @@ import { loadSettings, saveSettings } from "./settings";
 import { state } from "./state";
 
 export const LABEL = "hud-guide";
-const STARTUP_WINDOW_TYPES = ["development_notice", "scenario_start", "mayor_office_letter"];
+const STARTUP_WINDOW_TYPES = ["scenario_start", "mayor_office_letter"];
 
 export type GuideRect = { x: number; y: number; width: number; height: number };
 /** The overlay's window help: the explained window type, its area in the overlay's pixels, and whether it docks left. */
@@ -25,7 +25,7 @@ export function armHudGuide(): void {
 }
 
 export function isIntroBlocking(): boolean {
-  if (!state.gameControlsShown || state.pendingMayorOffice || state.pendingNoticeWindow || state.uiCloaked) return true;
+  if (!state.gameControlsShown || state.pendingMayorOffice || state.uiCloaked) return true;
   return [...state.openWindows.values()].some((w) => !w.hidden && STARTUP_WINDOW_TYPES.includes(w.windowType));
 }
 

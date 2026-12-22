@@ -244,11 +244,6 @@
     "tabSelect": "Pilih skenario",
     "tabBrowse": "Cari skenario",
     "tabTerrain": "Pilih medan",
-    "relocalizeNote": "Skenario ini dibuat dalam {{from}}. Jika dimulai dalam {{to}}, nama distrik, fasilitas, penduduk, stasiun, dan lainnya akan diganti dalam {{to}}.",
-    "developmentNotice": {
-      "heading": "Permainan ini adalah versi uji coba yang masih dalam pengembangan",
-      "subheading": "Harap dibaca sebelum bermain",
-      "text": "Parameter dan logika ekonomi masih dalam tahap penyesuaian, sehingga kota mungkin tidak tumbuh sebagaimana mestinya. Tingkat pengangguran bisa naik dan kota bahkan bisa bangkrut, tetapi itu sama sekali bukan karena cara bermain Anda. Nantikan pembaruan berikutnya. Tambahkan permainan ini ke wishlist Anda dan nantikan rilis resminya."
-    }
+    "relocalizeNote": "Skenario ini dibuat dalam {{from}}. Jika dimulai dalam {{to}}, nama distrik, fasilitas, penduduk, stasiun, dan lainnya akan diganti dalam {{to}}."
   }
 }

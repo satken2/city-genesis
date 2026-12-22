@@ -244,11 +244,6 @@
     "tabSelect": "Szenario wählen",
     "tabBrowse": "Szenarien finden",
     "tabTerrain": "Gelände wählen",
-    "relocalizeNote": "Dieses Szenario wurde auf {{from}} erstellt. Wenn Sie es auf {{to}} starten, werden Stadtbezirke, Einrichtungen, Einwohner, Bahnhöfe usw. auf {{to}} neu benannt.",
-    "developmentNotice": {
-      "heading": "Dieses Spiel ist eine Testversion in Entwicklung",
-      "subheading": "Bitte vor dem Spielen lesen",
-      "text": "Die Wirtschaftsparameter und -logik werden noch abgestimmt, daher kann es sein, dass Ihre Stadt nicht wie vorgesehen wächst. Die Arbeitslosigkeit kann steigen und die Stadt sogar zusammenbrechen, aber das liegt keinesfalls an Ihrer Spielweise. Freuen Sie sich auf kommende Updates! Setzen Sie das Spiel auf Ihre Wunschliste und freuen Sie sich auf die offizielle Veröffentlichung."
-    }
+    "relocalizeNote": "Dieses Szenario wurde auf {{from}} erstellt. Wenn Sie es auf {{to}} starten, werden Stadtbezirke, Einrichtungen, Einwohner, Bahnhöfe usw. auf {{to}} neu benannt."
   }
 }

@@ -462,7 +462,7 @@ fn close_registered_window(
 /// as query parameters. Construction skipping and free supply are comma-separated choices.
 /// When loading a scenario, only settings not locked by the author may override scenario values (the core
 /// rejects different values for locked settings with 422). City name and insignia are set in the mayor's office after the city appears.
-/// `intro_dialog` は都市の表示後に開く試験版の案内の内容。
+/// `scenario_intro` carries the scenario briefing passed to the mayor's office after loading finishes.
 #[tauri::command]
 async fn create_session(
     app: tauri::AppHandle,
@@ -477,7 +477,7 @@ async fn create_session(
     skip_construction: Option<String>,
     free_supply: Option<String>,
     asset_pack: Option<String>,
-    intro_dialog: Option<serde_json::Value>,
+    scenario_intro: Option<serde_json::Value>,
 ) -> Result<(), ApiFailure> {
     let play_mode = play_mode.unwrap_or(PLAY_MODE_NORMAL);
     if !matches!(play_mode, PLAY_MODE_NORMAL | PLAY_MODE_SCENARIO | PLAY_MODE_TUTORIAL) {
@@ -513,7 +513,7 @@ async fn create_session(
         } else {
             None
         };
-        guard.intro_dialog = intro_dialog;
+        guard.scenario_intro = scenario_intro;
     }
 
     let api_base_url = {
@@ -1265,10 +1265,6 @@ mod terrain_editor_tests {
         assert!(super::is_intro_blocking(&guard));
         guard.pending_mayor_office = false;
 
-        guard.pending_notice_window = true;
-        assert!(super::is_intro_blocking(&guard));
-        guard.pending_notice_window = false;
-
         guard.ui_cloaked = true;
         assert!(super::is_intro_blocking(&guard));
         guard.ui_cloaked = false;
@@ -1296,9 +1292,9 @@ mod terrain_editor_tests {
             "popup-2".into(),
             OpenWindowState {
                 label: "popup-2".into(),
-                instance_key: "development_notice".into(),
-                window_type: "development_notice".into(),
-                title: "Notice".into(),
+                instance_key: "scenario_start".into(),
+                window_type: "scenario_start".into(),
+                title: "Start Settings".into(),
                 entity: None,
                 params: Value::Null,
                 hidden: false,
@@ -1431,11 +1427,10 @@ fn begin_initial_loading(app: &tauri::AppHandle, state: &SharedState, needs_setu
         guard.needs_parameter_setup = needs_setup;
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
-        guard.intro_dialog = None;
+        guard.scenario_intro = None;
         guard.pending_load_reveal = false;
         guard.game_controls_shown = false;
         guard.pending_mayor_office = false;
-        guard.pending_notice_window = false;
         guard.tutorial_pending_show = false;
         let session = guard.session_state.clone().unwrap_or(Value::Null);
         let connected = guard.backend_health.connected;
@@ -1467,10 +1462,10 @@ fn abort_initial_loading(app: &tauri::AppHandle, state: &SharedState) {
         guard.loading_started = false;
         guard.graphic_load_ready = false;
         guard.needs_parameter_setup = false;
+        guard.scenario_intro = None;
         guard.pending_load_reveal = false;
         guard.game_controls_shown = false;
         guard.pending_mayor_office = false;
-        guard.pending_notice_window = false;
         guard.tutorial_pending_show = false;
         // If a session still exists, rebuild the display on the next poll to recover.
         guard.last_session_id = None;
@@ -1510,7 +1505,7 @@ pub(crate) enum MayorOfficeMode {
 
 /// Whether startup windows or the mayor's office presentation still block the HUD guide and tutorial.
 pub(crate) fn is_intro_blocking(guard: &state::AppState) -> bool {
-    if !guard.game_controls_shown || guard.pending_mayor_office || guard.pending_notice_window || guard.ui_cloaked {
+    if !guard.game_controls_shown || guard.pending_mayor_office || guard.ui_cloaked {
         return true;
     }
     guard
@@ -1599,42 +1594,15 @@ fn show_game_controls(app: &tauri::AppHandle, state: &SharedState) {
     window::set_hud_visible(app, true);
     show_hintbar_if_enabled(app, state);
     window::reapply_ui_cloak(app, state);
-    let (loading_id, tutorial_id, intro_dialog) = {
+    let (tutorial_id, scenario_intro) = {
         let mut guard = state.lock();
         guard.game_controls_shown = true;
         guard.tutorial_pending_show = guard.tutorial_id.is_some();
-        (guard.loading_id, guard.tutorial_id.clone(), guard.intro_dialog.take())
+        (guard.tutorial_id.clone(), guard.scenario_intro.take())
     };
     hud_guide::arm(app, state);
-    if let Some(extra) = intro_dialog {
-        if let Some(scenario) = extra.get("nextScenario").filter(|v| !v.is_null()).cloned() {
-            open_mayor_office_if_needed(app, state, MayorOfficeMode::Scenario(scenario));
-        }
-        {
-            let mut guard = state.lock();
-            if guard.loading_id == loading_id {
-                guard.pending_notice_window = true;
-            }
-        }
-        let payload = messages::OpenWindowPayload {
-            window_type: "development_notice".into(),
-            entity: None,
-            params: Some(messages::OpenWindowParams { preferred_position: None, extra: Some(extra) }),
-        };
-        // finish_parameter_setup runs on the main thread, so do not wait for window creation here.
-        let (app, state) = (app.clone(), state.clone());
-        tauri::async_runtime::spawn(async move {
-            if let Err(err) = window::open_window(app.clone(), state.clone(), payload).await {
-                log::error!("[show_game_controls] Failed to open notice window: {err}");
-            }
-            {
-                let mut guard = state.lock();
-                if guard.loading_id == loading_id {
-                    guard.pending_notice_window = false;
-                }
-            }
-            start_post_intro_guides_if_due(&app, &state);
-        });
+    if let Some(scenario) = scenario_intro {
+        open_mayor_office_if_needed(app, state, MayorOfficeMode::Scenario(scenario));
     } else if let Some(tid) = tutorial_id {
         open_mayor_office_if_needed(app, state, MayorOfficeMode::Tutorial(tid));
     }
@@ -1733,11 +1701,10 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
         guard.needs_parameter_setup = false;
         guard.awaiting_parameter_setup = false;
         guard.tutorial_id = None;
-        guard.intro_dialog = None;
+        guard.scenario_intro = None;
         guard.pending_load_reveal = false;
         guard.game_controls_shown = false;
         guard.pending_mayor_office = false;
-        guard.pending_notice_window = false;
         guard.tutorial_pending_show = false;
         guard.notification_queue.clear();
         let connected = guard.backend_health.connected;

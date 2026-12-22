@@ -244,11 +244,6 @@
     "tabSelect": "Scegli uno scenario",
     "tabBrowse": "Cerca scenari",
     "tabTerrain": "Scegli un terreno",
-    "relocalizeNote": "Questo scenario è stato creato in {{from}}. Se inizi in {{to}}, i nomi di quartieri, strutture, residenti, stazioni e altro verranno riassegnati in {{to}}.",
-    "developmentNotice": {
-      "heading": "Questo gioco è una versione sperimentale in fase di sviluppo",
-      "subheading": "Leggi prima di giocare",
-      "text": "I parametri e la logica dell'economia sono ancora in fase di messa a punto, quindi la tua città potrebbe non crescere come dovrebbe. La disoccupazione potrebbe aumentare e la città potrebbe persino andare in rovina, ma non sarà mai colpa del tuo modo di giocare. Resta sintonizzato per i prossimi aggiornamenti! Aggiungi il gioco alla tua lista dei desideri e attendi l'uscita ufficiale."
-    }
+    "relocalizeNote": "Questo scenario è stato creato in {{from}}. Se inizi in {{to}}, i nomi di quartieri, strutture, residenti, stazioni e altro verranno riassegnati in {{to}}."
   }
 }

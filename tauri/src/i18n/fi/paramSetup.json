@@ -244,11 +244,6 @@
     "tabSelect": "Valitse skenaario",
     "tabBrowse": "Etsi skenaarioita",
     "tabTerrain": "Valitse maasto",
-    "relocalizeNote": "Tämä skenaario on tehty kielellä {{from}}. Jos aloitat kielellä {{to}}, kaupunginosat, laitokset, asukkaat, asemat ja muut kohteet nimetään uudelleen kielellä {{to}}.",
-    "developmentNotice": {
-      "heading": "Tämä peli on kehitysvaiheen kokeiluversio",
-      "subheading": "Lue ennen pelaamista",
-      "text": "Talouden parametrit ja logiikka ovat vielä hiomatta, joten kaupunkisi ei välttämättä kasva niin kuin pitäisi. Työttömyys voi nousta ja kaupunki voi jopa romahtaa, mutta se ei missään nimessä johdu sinun pelaamisestasi. Odota tulevia päivityksiä. Lisää peli toivelistallesi ja odota virallista julkaisua."
-    }
+    "relocalizeNote": "Tämä skenaario on tehty kielellä {{from}}. Jos aloitat kielellä {{to}}, kaupunginosat, laitokset, asukkaat, asemat ja muut kohteet nimetään uudelleen kielellä {{to}}."
   }
 }

@@ -244,11 +244,6 @@
     "tabSelect": "Forgatókönyv választása",
     "tabBrowse": "Forgatókönyvek keresése",
     "tabTerrain": "Terep választása",
-    "relocalizeNote": "A forgatókönyv eredeti nyelve: {{from}}. Ha a következő nyelven indítod: {{to}}, a kerületek, létesítmények, lakosok, állomások és egyéb elemek ezen a nyelven kapnak új nevet.",
-    "developmentNotice": {
-      "heading": "Ez a játék fejlesztés alatt álló kísérleti változat",
-      "subheading": "Játék előtt olvasd el",
-      "text": "A gazdaság paraméterei és logikája még finomhangolás alatt állnak, ezért előfordulhat, hogy a városod nem fejlődik megfelelően. A munkanélküliség megugorhat, sőt a város akár össze is omolhat – de ez semmiképp sem a te játékod hibája. Kövesd a jövőbeli frissítéseket! Vedd fel a játékot a kívánságlistádra, és várd velünk a hivatalos megjelenést!"
-    }
+    "relocalizeNote": "A forgatókönyv eredeti nyelve: {{from}}. Ha a következő nyelven indítod: {{to}}, a kerületek, létesítmények, lakosok, állomások és egyéb elemek ezen a nyelven kapnak új nevet."
   }
 }

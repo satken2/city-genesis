@@ -29,7 +29,7 @@
  * construction skipping / free supply (which lock achievements); with none left, it only asks whether to start.
  * During play, warn about unsaved changes here. Keep the current city and Unity view until final Start.
  *
- * シナリオの都市が表示されたら試験版の案内を開く。「次へ」で市長室の導入演出を開く。
+ * Once a scenario city finishes loading, enter the 3D mayor's office introduction directly.
  *
  * Scenario introductions are author-written multilingual text resolved in the display language, falling back to
  * English; the core resolves the initial city name in the city language. City language defaults to the app language.
@@ -59,11 +59,10 @@ import clearedBadgeImage from "../../assets/images/ui/badge.png";
 import newGameBgImage from "../../assets/images/quest_complete_bg.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
-import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
 import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
-import type { InfoDialogContent, InfoDialogPage } from "../common/InfoDialogWindow";
+import type { ScenarioIntro } from "../common/InfoDialogWindow";
 
 type NewGameWindowProps = {
   apiBaseUrl: string;
@@ -157,23 +156,9 @@ function startOptionValuesOf(scenario: ScenarioEntry | null): Record<ExtraStartO
   };
 }
 
-/** First intro page during the playtest only, because the economic balance is still being tuned. */
-const DEVELOPMENT_NOTICE: InfoDialogPage = {
-  kind: "text",
-  headingKey: "newGame.developmentNotice.heading",
-  subheadingKey: "newGame.developmentNotice.subheading",
-  textKey: "newGame.developmentNotice.text",
-  link: STEAM_WISHLIST_LINK,
-};
-
-function scenarioIntroOf(scenario: ScenarioEntry): InfoDialogContent {
+function scenarioIntroOf(scenario: ScenarioEntry): ScenarioIntro {
   const { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } = scenario;
-  return {
-    titleKey: "windowType.info_dialog",
-    pages: [DEVELOPMENT_NOTICE],
-    buttonKey: "common.ok",
-    nextScenario: { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective },
-  };
+  return { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective };
 }
 
 /**
@@ -448,7 +433,7 @@ export function NewGameWindow({
         assetPack: confirmSelection.scenario ? assetPack : null,
         playMode: confirmSelection.playMode,
         tutorialId: confirmSelection.tutorialId || null,
-        introDialog: confirmSelection.scenario ? scenarioIntroOf(confirmSelection.scenario) : null,
+        scenarioIntro: confirmSelection.scenario ? scenarioIntroOf(confirmSelection.scenario) : null,
       });
       onClose();
     } catch (error) {

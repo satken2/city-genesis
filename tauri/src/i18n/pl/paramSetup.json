@@ -244,11 +244,6 @@
     "tabSelect": "Wybierz scenariusz",
     "tabBrowse": "Znajdź scenariusze",
     "tabTerrain": "Wybierz teren",
-    "relocalizeNote": "Ten scenariusz utworzono w języku: {{from}}. Jeśli rozpoczniesz grę w języku: {{to}}, nazwy dzielnic, obiektów, mieszkańców, stacji itp. zostaną nadane na nowo w języku: {{to}}.",
-    "developmentNotice": {
-      "heading": "Ta gra jest eksperymentalną wersją w fazie rozwoju",
-      "subheading": "Przeczytaj przed rozpoczęciem gry",
-      "text": "Parametry i logika gospodarki są wciąż dopracowywane, więc twoje miasto może nie rozwijać się tak, jak powinno. Bezrobocie może rosnąć, a miasto może nawet upaść, ale to w żadnym wypadku nie twoja wina. Wyczekuj kolejnych aktualizacji! Dodaj grę do listy życzeń i czekaj na oficjalną premierę."
-    }
+    "relocalizeNote": "Ten scenariusz utworzono w języku: {{from}}. Jeśli rozpoczniesz grę w języku: {{to}}, nazwy dzielnic, obiektów, mieszkańców, stacji itp. zostaną nadane na nowo w języku: {{to}}."
   }
 }

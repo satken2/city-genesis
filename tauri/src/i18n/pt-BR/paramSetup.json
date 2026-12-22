@@ -244,11 +244,6 @@
     "tabSelect": "Escolher um cenário",
     "tabBrowse": "Procurar cenários",
     "tabTerrain": "Escolher um terreno",
-    "relocalizeNote": "Este cenário foi criado no idioma {{from}}. Ao iniciar no idioma {{to}}, os nomes de bairros, instalações, moradores, estações etc. serão trocados por nomes no idioma {{to}}.",
-    "developmentNotice": {
-      "heading": "Este jogo é uma versão experimental em desenvolvimento",
-      "subheading": "Leia antes de jogar",
-      "text": "Os parâmetros e a lógica da economia ainda estão em ajuste, por isso a cidade pode não crescer como deveria. O desemprego pode subir e a cidade pode até entrar em colapso, mas isso nunca é culpa do seu jeito de jogar. Aguarde as próximas atualizações. Adicione o jogo à sua lista de desejos e espere pelo lançamento oficial."
-    }
+    "relocalizeNote": "Este cenário foi criado no idioma {{from}}. Ao iniciar no idioma {{to}}, os nomes de bairros, instalações, moradores, estações etc. serão trocados por nomes no idioma {{to}}."
   }
 }

@@ -244,11 +244,6 @@
     "tabSelect": "Vybrat scénář",
     "tabBrowse": "Hledat scénáře",
     "tabTerrain": "Vybrat terén",
-    "relocalizeNote": "Tento scénář byl vytvořen v jazyce: {{from}}. Pokud ho spustíte v jazyce {{to}}, názvy čtvrtí, zařízení, obyvatel, stanic a dalšího se přejmenují do jazyka {{to}}.",
-    "developmentNotice": {
-      "heading": "Tato hra je zkušební verze ve vývoji",
-      "subheading": "Před hraním si prosím přečtěte",
-      "text": "Ekonomické parametry a logika se stále ladí, takže se může stát, že vaše město nebude růst, jak má. Nezaměstnanost může stoupnout a město se může i zhroutit, ale v žádném případě to není vaše chyba. Těšte se na další aktualizace. Přidejte si hru do seznamu přání a počkejte na oficiální vydání."
-    }
+    "relocalizeNote": "Tento scénář byl vytvořen v jazyce: {{from}}. Pokud ho spustíte v jazyce {{to}}, názvy čtvrtí, zařízení, obyvatel, stanic a dalšího se přejmenují do jazyka {{to}}."
   }
 }

@@ -244,11 +244,6 @@
     "tabSelect": "Scenario kiezen",
     "tabBrowse": "Scenario's zoeken",
     "tabTerrain": "Terrein kiezen",
-    "relocalizeNote": "Dit scenario is gemaakt in de taal {{from}}. Start je het in {{to}}, dan krijgen wijken, voorzieningen, inwoners, stations en andere zaken nieuwe namen in die taal.",
-    "developmentNotice": {
-      "heading": "Dit spel is een testversie in ontwikkeling",
-      "subheading": "Lees dit voordat je gaat spelen",
-      "text": "De economische parameters en logica worden nog bijgesteld, dus je stad groeit misschien niet zoals het hoort. De werkloosheid kan oplopen en de stad kan zelfs failliet gaan, maar dat ligt nooit aan jouw manier van spelen. Houd de komende updates in de gaten! Zet het spel op je verlanglijst en kijk uit naar de officiële release."
-    }
+    "relocalizeNote": "Dit scenario is gemaakt in de taal {{from}}. Start je het in {{to}}, dan krijgen wijken, voorzieningen, inwoners, stations en andere zaken nieuwe namen in die taal."
   }
 }

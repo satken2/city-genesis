@@ -244,11 +244,6 @@
     "tabSelect": "Choose a scenario",
     "tabBrowse": "Find scenarios",
     "tabTerrain": "Choose a terrain",
-    "relocalizeNote": "This scenario was made in {{from}}. Starting in {{to}} renames districts, facilities, residents, stations, and other names in {{to}}.",
-    "developmentNotice": {
-      "heading": "This game is an experimental build in development",
-      "subheading": "Please read before playing",
-      "text": "Its economic parameters and logic are still being tuned, so your city may not grow as it should. Unemployment may rise and the city may even collapse, but that is never the fault of your play. Stay tuned for future updates! Add the game to your wishlist and look forward to the official release!"
-    }
+    "relocalizeNote": "This scenario was made in {{from}}. Starting in {{to}} renames districts, facilities, residents, stations, and other names in {{to}}."
   }
 }

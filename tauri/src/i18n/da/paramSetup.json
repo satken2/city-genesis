@@ -244,11 +244,6 @@
     "tabSelect": "Vælg scenarie",
     "tabBrowse": "Find scenarier",
     "tabTerrain": "Vælg terræn",
-    "relocalizeNote": "Dette scenarie er lavet på {{from}}. Starter du på {{to}}, får bydele, anlæg, indbyggere, stationer og andet nye navne på {{to}}.",
-    "developmentNotice": {
-      "heading": "Dette spil er en testversion under udvikling",
-      "subheading": "Læs dette, før du spiller",
-      "text": "Økonomiens parametre og logik er stadig ved at blive finjusteret, så din by vokser måske ikke, som den skal. Ledigheden kan stige, og byen kan endda bryde sammen – men det er aldrig din skyld. Hold øje med kommende opdateringer! Sæt spillet på din ønskeliste, og glæd dig til den officielle udgivelse."
-    }
+    "relocalizeNote": "Dette scenarie er lavet på {{from}}. Starter du på {{to}}, får bydele, anlæg, indbyggere, stationer og andet nye navne på {{to}}."
   }
 }

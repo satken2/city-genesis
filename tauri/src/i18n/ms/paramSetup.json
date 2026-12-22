@@ -244,11 +244,6 @@
     "tabSelect": "Pilih senario",
     "tabBrowse": "Cari senario",
     "tabTerrain": "Pilih rupa bumi",
-    "relocalizeNote": "Senario ini dibuat dalam {{from}}. Jika dimulakan dalam {{to}}, nama daerah, kemudahan, penduduk, stesen dan lain-lain akan dinamakan semula dalam {{to}}.",
-    "developmentNotice": {
-      "heading": "Permainan ini ialah versi percubaan yang masih dibangunkan",
-      "subheading": "Sila baca sebelum bermain",
-      "text": "Parameter dan logik ekonomi masih dalam proses penalaan, jadi bandar anda mungkin tidak berkembang seperti sepatutnya. Kadar pengangguran mungkin meningkat dan bandar mungkin runtuh, tetapi itu bukan sama sekali kesalahan cara anda bermain. Nantikan kemas kini akan datang. Tambahkan permainan ini ke senarai hajat anda dan nantikan pelancaran rasminya."
-    }
+    "relocalizeNote": "Senario ini dibuat dalam {{from}}. Jika dimulakan dalam {{to}}, nama daerah, kemudahan, penduduk, stesen dan lain-lain akan dinamakan semula dalam {{to}}."
   }
 }

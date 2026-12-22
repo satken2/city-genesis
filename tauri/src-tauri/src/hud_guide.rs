@@ -2,7 +2,7 @@
 //! operated while it shows the first-time guide or a window's help.
 //!
 //! The first-time guide to the cockpit and icon panel opens a circular hole around the explained buttons. It is shown
-//! once per installation, in any play mode, after the HUD appears and the startup windows (development notice and start
+//! once per installation, in any play mode, after the HUD appears and the startup windows (mayor's office and start
 //! settings) have closed; without startup windows it appears with the HUD. Tutorials open their introduction after it.
 //!
 //! A window's help is opened by its title-bar help button or the first time that window type opens. While the guide is
@@ -22,7 +22,7 @@ const EVENT_ACTIVE: &str = "hud-guide:active";
 const EVENT_TARGET: &str = "hud-guide:target";
 /// The help the overlay shows (`WindowHelp`, or null when closed).
 const EVENT_WINDOW_HELP: &str = "window-help:target";
-const STARTUP_WINDOW_TYPES: [&str; 3] = ["development_notice", "scenario_start", "mayor_office_letter"];
+const STARTUP_WINDOW_TYPES: [&str; 2] = ["scenario_start", "mayor_office_letter"];
 
 pub(crate) fn is_startup_window_type(window_type: &str) -> bool {
     STARTUP_WINDOW_TYPES.contains(&window_type)

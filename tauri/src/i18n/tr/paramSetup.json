@@ -244,11 +244,6 @@
     "tabSelect": "Senaryo seç",
     "tabBrowse": "Senaryo bul",
     "tabTerrain": "Arazi seç",
-    "relocalizeNote": "Bu senaryo {{from}} dilinde oluşturuldu. Oyunu {{to}} dilinde başlatırsanız mahalle, tesis, sakin, istasyon ve diğer adlar {{to}} diline göre yeniden verilir.",
-    "developmentNotice": {
-      "heading": "Bu oyun geliştirme aşamasında olan deneysel bir sürümdür",
-      "subheading": "Lütfen oynamadan önce okuyun",
-      "text": "Ekonomi parametreleri ve mantığı hâlâ ayarlanmakta olduğundan şehriniz olması gerektiği gibi büyümeyebilir. İşsizlik artabilir, hatta şehir çökebilir; ancak bu asla sizin oyun tarzınızın suçu değildir. Gelecek güncellemeleri bekleyin! Oyunu istek listenize ekleyin ve resmî çıkışı bekleyin!"
-    }
+    "relocalizeNote": "Bu senaryo {{from}} dilinde oluşturuldu. Oyunu {{to}} dilinde başlatırsanız mahalle, tesis, sakin, istasyon ve diğer adlar {{to}} diline göre yeniden verilir."
   }
 }

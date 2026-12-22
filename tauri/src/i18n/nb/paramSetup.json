@@ -244,11 +244,6 @@
     "tabSelect": "Velg scenario",
     "tabBrowse": "Finn scenarioer",
     "tabTerrain": "Velg terreng",
-    "relocalizeNote": "Dette scenarioet er laget på {{from}}. Starter du på {{to}}, får bydeler, anlegg, beboere, stasjoner og annet nye navn på {{to}}.",
-    "developmentNotice": {
-      "heading": "Dette spillet er en testversjon under utvikling",
-      "subheading": "Les dette før du spiller",
-      "text": "Økonomiparameterne og -logikken justeres fortsatt, så byen vokser ikke alltid som den skal. Arbeidsledigheten kan stige, og byen kan til og med gå over ende – men det er aldri din skyld. Følg med på kommende oppdateringer! Legg spillet på ønskelisten din og glede deg til den offisielle lanseringen."
-    }
+    "relocalizeNote": "Dette scenarioet er laget på {{from}}. Starter du på {{to}}, får bydeler, anlegg, beboere, stasjoner og annet nye navn på {{to}}."
   }
 }

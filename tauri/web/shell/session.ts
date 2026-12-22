@@ -163,11 +163,10 @@ export function beginInitialLoading(needsSetup: boolean): number {
   state.needsParameterSetup = needsSetup;
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
-  state.introDialog = null;
+  state.scenarioIntro = null;
   state.pendingLoadReveal = false;
   state.gameControlsShown = false;
   state.pendingMayorOffice = false;
-  state.pendingNoticeWindow = false;
   state.tutorialPendingShow = false;
   // Notify windows immediately so HUD, hint bar, and BGM react before the next 5-second poll.
   emitSessionState(null, state.sessionState, null, state.backendHealth.connected);
@@ -193,10 +192,10 @@ function abortInitialLoading(): void {
   state.loadingStarted = false;
   state.graphicLoadReady = false;
   state.needsParameterSetup = false;
+  state.scenarioIntro = null;
   state.pendingLoadReveal = false;
   state.gameControlsShown = false;
   state.pendingMayorOffice = false;
-  state.pendingNoticeWindow = false;
   state.tutorialPendingShow = false;
   // If a session still exists, rebuild the display on the next poll to recover.
   state.lastSessionId = null;
@@ -256,23 +255,14 @@ function showGameControls(): void {
   setHudVisible(true);
   showHintbarIfEnabled();
   reapplyUiCloak();
-  const loadingId = state.loadingId;
   const tutorialId = state.tutorialId;
-  const introDialog = state.introDialog;
-  state.introDialog = null;
+  const scenarioIntro = state.scenarioIntro;
+  state.scenarioIntro = null;
   state.gameControlsShown = true;
   state.tutorialPendingShow = tutorialId !== null;
   armHudGuide();
-  if (introDialog !== null) {
-    const nextScenario = (introDialog as Record<string, unknown>)?.nextScenario;
-    if (nextScenario) openMayorOfficeIfNeeded({ kind: "scenario", scenario: nextScenario });
-    state.pendingNoticeWindow = true;
-    openWindow({ window_type: "development_notice", entity: null, params: { preferred_position: null, extra: introDialog } })
-      .catch((error) => console.error("[showGameControls] Failed to open notice window:", error))
-      .finally(() => {
-        if (state.loadingId === loadingId) state.pendingNoticeWindow = false;
-        startPostIntroGuidesIfDue();
-      });
+  if (scenarioIntro !== null) {
+    openMayorOfficeIfNeeded({ kind: "scenario", scenario: scenarioIntro });
   } else if (tutorialId !== null) {
     openMayorOfficeIfNeeded({ kind: "tutorial", tutorialId });
   }
@@ -293,11 +283,10 @@ function returnToTopmenu(): number {
   state.needsParameterSetup = false;
   state.awaitingParameterSetup = false;
   state.tutorialId = null;
-  state.introDialog = null;
+  state.scenarioIntro = null;
   state.pendingLoadReveal = false;
   state.gameControlsShown = false;
   state.pendingMayorOffice = false;
-  state.pendingNoticeWindow = false;
   state.tutorialPendingShow = false;
   state.notificationQueue = [];
   const connected = state.backendHealth.connected;
@@ -480,8 +469,8 @@ interface CreateSessionArgs {
   skipConstruction?: string | null;
   freeSupply?: string | null;
   assetPack?: string | null;
-  /** 都市が表示されたあとに開く案内ウィンドウの内容。 */
-  introDialog?: unknown;
+  /** Scenario introduction passed to the mayor's office after loading finishes. */
+  scenarioIntro?: unknown;
 }
 
 /** 新規ゲームのセッションを作る(`create_session`)。追加の指定はクエリパラメータでコアへ渡す。 */
@@ -498,7 +487,7 @@ export async function createSession(args: CreateSessionArgs): Promise<void> {
   beginInitialLoading(scenarioId === null && playMode === PLAY_MODE_NORMAL);
   state.isLoading = true;
   state.tutorialId = playMode === PLAY_MODE_TUTORIAL ? (args.tutorialId ?? "controls") : null;
-  state.introDialog = args.introDialog ?? null;
+  state.scenarioIntro = args.scenarioIntro ?? null;
 
   const query = new URLSearchParams();
   const optional: [string, unknown][] = [

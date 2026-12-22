@@ -5,13 +5,9 @@
  * right; the last page's button (`buttonKey`) closes the window. The title bar's close button closes it on any page;
  * openers that wait for dismissal watch its hidden notification.
  *
- * For scenarios, the 3D mayor's office (`mayor_office_letter`) is opened in the background as soon as initial
- * loading finishes so the player is already inside the room when the development notice appears and simply
- * dismisses this dialog with OK.
- *
  * Page kinds:
  * - text: optional image above; heading, subheading, and explanation below. Text is passed as translation keys so it
- *   follows the display language (development notice, tutorial introduction).
+ *   follows the display language (such as tutorial introduction).
  * - scenario_start: two columns for the landscape scenario start window. The author's introduction (thumbnail, title,
  *   description, completion conditions) on the start side, matching the scenario details on the New Game screen, and
  *   the settings chosen after the city appears (StartSettingsPage) on the end side. Multilingual text resolves in the
@@ -49,7 +45,6 @@ export type InfoDialogContent = {
   pages: InfoDialogPage[];
   /** Label of the last page's button */
   buttonKey: string;
-  nextScenario?: ScenarioIntro;
 };
 
 type InfoDialogWindowProps = {

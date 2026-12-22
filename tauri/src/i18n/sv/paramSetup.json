@@ -244,11 +244,6 @@
     "tabSelect": "Välj scenario",
     "tabBrowse": "Hitta scenarier",
     "tabTerrain": "Välj terräng",
-    "relocalizeNote": "Scenariot är skapat på {{from}}. Om du startar på {{to}} får stadsdelar, anläggningar, invånare, stationer och annat nya namn på {{to}}.",
-    "developmentNotice": {
-      "heading": "Spelet är en testversion under utveckling",
-      "subheading": "Läs detta innan du spelar",
-      "text": "Ekonomins parametrar och logik finjusteras fortfarande, så din stad kanske inte växer som den ska. Arbetslösheten kan stiga och staden kan till och med gå under, men det är aldrig ditt fel. Håll utkik efter kommande uppdateringar! Lägg till spelet på din önskelista och se fram emot den officiella lanseringen."
-    }
+    "relocalizeNote": "Scenariot är skapat på {{from}}. Om du startar på {{to}} får stadsdelar, anläggningar, invånare, stationer och annat nya namn på {{to}}."
   }
 }

@@ -6,7 +6,6 @@ import { createRoot } from "react-dom/client";
 import { ScenarioManagerWindow } from "../../src/components/scenario/ScenarioManagerWindow";
 import { ScenarioMetadataWindow } from "../../src/components/scenario/ScenarioMetadataWindow";
 import { NewGameWindow } from "../../src/components/taskbar/NewGameWindow";
-import { InfoDialogWindow } from "../../src/components/common/InfoDialogWindow";
 import { MayorOfficeLetterWindow } from "../../src/components/interior/MayorOfficeLetterWindow";
 import { MayorOfficeNameWindow } from "../../src/components/interior/MayorOfficeNameWindow";
 import { SaveLoadWindow } from "../../src/components/taskbar/SaveLoadWindow";
@@ -711,12 +710,8 @@ await settle();
 const session = lastCall("create_session");
 assert.equal(session.scenarioId, "local~mine");
 assert.equal(session.playMode, PLAY_MODE_NORMAL, "new games start in normal mode");
-assert.equal(session.introDialog?.titleKey, "windowType.info_dialog");
-assert.deepEqual(session.introDialog?.pages?.map((page: { kind: string }) => page.kind), ["text"],
-  "the initial window only shows the development notice");
-assert.equal(session.introDialog?.pages?.[0]?.image, undefined, "the development notice has no image");
-assert.equal(session.introDialog?.pages?.[0]?.textKey, "newGame.developmentNotice.text");
-assert.deepEqual(session.introDialog?.nextScenario?.scenario_description, entry.scenario_description,
+assert.equal(session.scenarioIntro?.id, "local~mine");
+assert.deepEqual(session.scenarioIntro?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");
 assert.deepEqual([session.language, session.groundCover, session.assetPack], ["es-ES", 2, "standard"]);
 assert.deepEqual([session.skipConstruction, session.freeSupply], ["path", "electricity,vehicle_lease"], "assists are sent in the core's order");
@@ -748,21 +743,8 @@ await settle();
 const tutorialSession = lastCall("create_session");
 assert.deepEqual([tutorialSession.playMode, tutorialSession.tutorialId, tutorialSession.scenarioId], [PLAY_MODE_TUTORIAL, firstTutorial, null]);
 assert.equal(tutorialSession.language, "ja", "a fixed language follows the display language");
-assert.equal(tutorialSession.introDialog, null, "tutorials open their own introduction without the start settings page");
+assert.equal(tutorialSession.scenarioIntro, null, "tutorials open their own mayor's office briefing without scenarioIntro");
 assert.ok(!("terrainMapId" in tutorialSession), "no terrain is sent for tutorials");
-await act(async () => { root.unmount(); });
-
-// 試験版の案内は市長室の手前に重ねて表示され、OK でそのまま閉じる(市長室自体はロード完了時に裏で入場済み)。
-let noticeClosed = 0;
-root = createRoot(container);
-await act(async () => { root.render(<InfoDialogWindow apiBaseUrl="http://test" content={session.introDialog} onClose={() => { noticeClosed++; }} />); });
-await settle();
-assert.equal(container.querySelector(".info-dialog-heading")?.textContent, "newGame.developmentNotice.heading");
-assert.equal(container.querySelector(".info-dialog-image"), null, "the development notice renders without an image area");
-assert.equal(container.querySelector(".info-dialog-columns"), null);
-await act(async () => { button("common.ok").click(); });
-await settle();
-assert.equal(noticeClosed, 1, "clicking OK dismisses the development notice over the already-loaded mayor's office");
 await act(async () => { root.unmount(); });
 
 let scenarioClosed = 0;
@@ -771,7 +753,7 @@ await act(async () => {
   root.render(
     <MayorOfficeLetterWindow
       apiBaseUrl="http://test"
-      scenario={session.introDialog.nextScenario}
+      scenario={session.scenarioIntro}
       onClose={() => { scenarioClosed++; }}
     />,
   );
@@ -783,8 +765,8 @@ assert.equal(enterCall.action, "interior:enter");
 assert.equal(enterCall.params.kind, "mayor_office");
 assert.equal(enterCall.params.variant, "windowed", "even without a city hall, the mayor's office uses the windowed room");
 assert.equal(enterCall.params.payload.curtain_closed, true, "curtains start closed until game:reveal");
-assert.deepEqual(enterCall.params.keep_window_types, ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog"],
-  "tips, notice, confirm, and edit popups stay visible over the 3D room");
+assert.deepEqual(enterCall.params.keep_window_types, ["tips", "mayor_office_name", "city_insignia", "confirm_dialog", "mayor_office_map", "aerial_capture", "city_map"],
+  "tips, confirm, and mayor's office popups stay visible over the 3D room");
 assert.ok("mayor_nameplate_png_base64" in enterCall.params.payload, "interior:enter includes the desk mayor nameplate payload");
 assert.ok("nameplate_png_base64" in enterCall.params.payload, "new game includes the city plaque");
 assert.ok(!("mayor_caption_png_base64" in enterCall.params.payload), "the portrait belongs to the menu");

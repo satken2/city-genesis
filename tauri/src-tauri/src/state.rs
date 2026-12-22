@@ -71,16 +71,14 @@ pub struct AppState {
     pub loading_started: bool,
     /// Started tutorial ID (None for normal play).
     pub tutorial_id: Option<String>,
-    /// 新しい都市の表示後に開く試験版の案内の内容。development_notice の `params.extra` に渡す。
-    pub intro_dialog: Option<Value>,
+    /// Scenario introduction data passed to the mayor's office after initial loading finishes.
+    pub scenario_intro: Option<Value>,
     /// True while loading a saved game so Unity prepares the mayor's office curtain-open reveal behind Tips.
     pub pending_load_reveal: bool,
     /// True once show_game_controls has revealed the city UI for the current session.
     pub game_controls_shown: bool,
     /// True while an async open_window task for `mayor_office_letter` is still in flight.
     pub pending_mayor_office: bool,
-    /// True while an async open_window task for `development_notice` is still in flight.
-    pub pending_notice_window: bool,
     /// True while a tutorial waits for startup windows and the mayor's office exit to finish before showing.
     pub tutorial_pending_show: bool,
     pub hud_guide: crate::hud_guide::Phase,
@@ -177,11 +175,10 @@ impl SharedState {
             awaiting_parameter_setup: false,
             loading_started: false,
             tutorial_id: None,
-            intro_dialog: None,
+            scenario_intro: None,
             pending_load_reveal: false,
             game_controls_shown: false,
             pending_mayor_office: false,
-            pending_notice_window: false,
             tutorial_pending_show: false,
             hud_guide: Default::default(),
             window_help: None,

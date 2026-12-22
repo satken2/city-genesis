@@ -205,9 +205,8 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
         const firstReady = !state.graphicLoadReady;
         state.graphicLoadReady = true;
         if (firstReady) {
-          const nextScenario = (state.introDialog as Record<string, unknown> | null)?.nextScenario;
-          if (nextScenario) {
-            openMayorOfficeIfNeeded({ kind: "scenario", scenario: nextScenario });
+          if (state.scenarioIntro !== null) {
+            openMayorOfficeIfNeeded({ kind: "scenario", scenario: state.scenarioIntro });
           } else if (state.tutorialId !== null) {
             openMayorOfficeIfNeeded({ kind: "tutorial", tutorialId: state.tutorialId });
           } else if (state.pendingLoadReveal) {

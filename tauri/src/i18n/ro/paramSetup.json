@@ -244,11 +244,6 @@
     "tabSelect": "Alege un scenariu",
     "tabBrowse": "Caută scenarii",
     "tabTerrain": "Alege un teren",
-    "relocalizeNote": "Acest scenariu a fost creat în limba: {{from}}. Dacă începi în limba: {{to}}, cartierele, facilitățile, locuitorii, stațiile și alte elemente vor primi nume noi în această limbă.",
-    "developmentNotice": {
-      "heading": "Acest joc este o versiune experimentală în dezvoltare",
-      "subheading": "Citește înainte să joci",
-      "text": "Parametrii și logica economiei sunt încă în curs de reglare, așa că orașul tău s-ar putea să nu crească așa cum ar trebui. Șomajul poate crește și orașul poate chiar să dea faliment, dar asta nu e niciodată din vina felului în care joci. Urmărește actualizările viitoare! Adaugă jocul în lista de dorințe și așteaptă lansarea oficială."
-    }
+    "relocalizeNote": "Acest scenariu a fost creat în limba: {{from}}. Dacă începi în limba: {{to}}, cartierele, facilitățile, locuitorii, stațiile și alte elemente vor primi nume noi în această limbă."
   }
 }

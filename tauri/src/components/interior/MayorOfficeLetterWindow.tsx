@@ -45,7 +45,7 @@ import {
   renderWhiteboardPngBase64,
 } from "./nameplateDrawing";
 
-const KEEP_WINDOW_TYPES = ["tips", "development_notice", "mayor_office_name", "city_insignia", "confirm_dialog", "mayor_office_map", "aerial_capture", "city_map"];
+const KEEP_WINDOW_TYPES = ["tips", "mayor_office_name", "city_insignia", "confirm_dialog", "mayor_office_map", "aerial_capture", "city_map"];
 const LOAD_REVEAL_KEEP_WINDOW_TYPES = ["tips"];
 export const EVENT_MAYOR_OFFICE_CLOSING = "mayor-office:closing";
 

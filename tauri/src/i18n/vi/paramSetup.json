@@ -244,11 +244,6 @@
     "tabSelect": "Chọn kịch bản",
     "tabBrowse": "Tìm kịch bản",
     "tabTerrain": "Chọn địa hình",
-    "relocalizeNote": "Kịch bản này được tạo bằng {{from}}. Nếu bắt đầu bằng {{to}}, tên khu vực, công trình, cư dân, nhà ga và các tên khác sẽ được đặt lại bằng {{to}}.",
-    "developmentNotice": {
-      "heading": "Đây là bản thử nghiệm đang phát triển",
-      "subheading": "Vui lòng đọc trước khi chơi",
-      "text": "Các tham số và cơ chế kinh tế vẫn đang được tinh chỉnh, nên thành phố có thể không phát triển như mong đợi. Tỷ lệ thất nghiệp có thể tăng và thành phố thậm chí có thể sụp đổ, nhưng đó hoàn toàn không phải lỗi của bạn. Hãy đón chờ các bản cập nhật sắp tới, và thêm trò chơi vào danh sách mong muốn để chờ ngày phát hành chính thức!"
-    }
+    "relocalizeNote": "Kịch bản này được tạo bằng {{from}}. Nếu bắt đầu bằng {{to}}, tên khu vực, công trình, cư dân, nhà ga và các tên khác sẽ được đặt lại bằng {{to}}."
   }
 }
