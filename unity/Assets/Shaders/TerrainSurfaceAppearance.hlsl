@@ -205,9 +205,9 @@ void ApplyGroundRipples(float3 positionWS, float3 geoNormalWS, inout float3 norm
 /// 単調さを崩す。texAlbedo(TerrainLayer由来のサンプル色)とは _ProceduralGroundBlend で混合し、
 /// 1で完全に手続き色へ置き換わる(=拾い物テクスチャの反復が完全に消える)。
 /// テクスチャ側の寄与は _GroundTextureColorWeight に従い、色そのものか濃淡だけかを選ぶ。
-/// 距離や傾斜で立体の草がまばらになる場所に、葉の色と下草の陰りを残す。
+/// 真上から葉の隙間に見える地面も遠景と同じ色になるよう、草の被覆率は地表種別だけで決める。
 /// </summary>
-half3 ComputeProceduralGroundAlbedo(float3 positionWS, half3 texAlbedo, float cover, float2 trees)
+half3 ComputeProceduralGroundAlbedo(float3 positionWS, half3 texAlbedo, float2 trees)
 {
     float blend = saturate(_ProceduralGroundBlend);
     if (blend <= 0.0001)
@@ -235,6 +235,7 @@ half3 ComputeProceduralGroundAlbedo(float3 positionWS, half3 texAlbedo, float co
     }
 
     half3 soil = lerp(texTerm, ground, (half)blend);
+    float cover = _DistantGrassTint.a;
     float2 uv = positionWS.xz * .25;
     float2 dx = ddx(uv), dy = ddy(uv);
     if (cover > .001)
@@ -344,18 +345,15 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
 #endif
     // 地面のベースアルベドを手続き生成で置き換える(テクスチャ反復を消す)。
     // 崖ブレンドはこの手続きベース色の上に岩を lerp するので、崖の非退行が保たれる。
-    float groundDistance = distance(inputData.positionWS, _WorldSpaceCameraPos);
-    // 草丈が低くなる斜面は近くから葉の模様を使う。岩や砂への移行は地表の処理に任せる。
-    float standingGrass = smoothstep(.62, .95, cliffGeoNormalWS.y) * (1 - smoothstep(5, 21, groundDistance));
-    float grassFade = _DistantGrassTint.a * (1 - standingGrass);
     float2 coverage = ForestCoverageAt(inputData.positionWS);
-    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, albedo, grassFade, coverage);
+    albedo = ComputeProceduralGroundAlbedo(inputData.positionWS, albedo, coverage);
     // 平地の手続きディテール法線と風紋を先に乗せてから崖ブレンドする。
     // (崖マスクが高い箇所は ApplyCliffRock の lerp でこれらの法線から岩法線へ移る)
     ApplyGroundDetailNormal(inputData.positionWS, cliffGeoNormalWS, inputData.normalWS);
     // 草の根元の粒と葉のかたまりを地表にも残す。立体の草を省く距離でも同じ模様が続く。
     float2 groundXZ = inputData.positionWS.xz;
     float grainStrength = _GroundGrainStrength;
+    float groundDistance = distance(inputData.positionWS, _WorldSpaceCameraPos);
     float grainFade = 1 - smoothstep(50, 145, groundDistance);
     // 細かな凹凸を省いても、葉の重なりによる平均的な暗さは残す。
     const half meanShade = .82;

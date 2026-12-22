@@ -38,7 +38,7 @@ Grass grows across the entire parcel when it is vacant or has a finished buildin
 
 Each patch stores terrain elevation and grass coverage. Patches share blade meshes and omit undergrowth and blade detail with distance. Grass has no saved prop records or selection targets. Hiding it preserves the surface and shoulder textures.
 
-As 3D grass thins out, the ground takes on the color and pattern of the blades. A texture records the light and dark areas of the close-up grass viewed from above for each ground cover type. The terrain shader uses it at two scales, for individual blades and for clumps. The grass looks darker under denser tree canopies.
+The ground visible between 3D grass blades up close uses the same blade colors and patterns as the ground in the distance. The ground cover type determines how much of the blade color blends into the ground. A texture records the light and dark areas of the close-up grass viewed from above for each ground cover type. The terrain shader uses it at two scales, for individual blades and for clumps. The grass looks darker under denser tree canopies.
 
 [Farm crops](F1_building-mesh-methods.md) follow the visibility of the building. Hiding grass leaves crops visible. Overall graphics quality controls the range and detail of 3D plants. Even within one field, camera distance and projected size determine how much detail the ears and leaves retain. At a distance or with detailed models disabled, the terrain-following surface keeps the crop texture.
 
