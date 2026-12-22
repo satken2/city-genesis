@@ -42,6 +42,8 @@ public sealed class GroundGrassQA : MonoBehaviour
 
     IEnumerator Start()
     {
+        // 起動時の再コンパイルが遅れて完了すると、検証中にコルーチンが破棄されて結果を返せなくなる。
+        EditorApplication.LockReloadAssemblies();
         var steps = Test();
         while (true)
         {
@@ -52,12 +54,14 @@ public sealed class GroundGrassQA : MonoBehaviour
             catch (Exception e)
             {
                 File.WriteAllText("result.txt", "FAIL " + e + "\n" + string.Join("\n", log));
+                EditorApplication.UnlockReloadAssemblies();
                 EditorApplication.Exit(1);
                 yield break;
             }
             yield return steps.Current;
         }
         File.WriteAllText("result.txt", "PASS\n" + string.Join("\n", log));
+        EditorApplication.UnlockReloadAssemblies();
         EditorApplication.Exit(0);
     }
 
@@ -283,6 +287,132 @@ public sealed class GroundGrassQA : MonoBehaviour
         log.Add("Parcel grass, road and tree masks passed through construction, floor changes and demolition");
     }
 
+    IEnumerator RoadEdgeTest()
+    {
+        var masters = Read<Dictionary<int, PathMasterItem>>(MasterDataStore.Instance, "pathMasterById");
+        var models = Read<Dictionary<string, GameObject>>(ModelManager.Instance, "_modelCache");
+        foreach (string part in new[] { "body", "sidewalk" })
+        {
+            string key = "Models/Paths/p1/" + part;
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/" + key + ".fbx");
+            var template = new GameObject(part);
+            template.SetActive(false);
+            var mesh = model.GetComponentInChildren<MeshFilter>().sharedMesh;
+            template.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var slots = new Material[mesh.subMeshCount];
+            Array.Fill(slots, Resources.Load<Material>(part == "body" ? "PATH_ASPHALT" : "PATH_PAVING_STONE"));
+            template.AddComponent<MeshRenderer>().sharedMaterials = slots;
+            models[key] = template;
+        }
+        var field = Read<Dictionary<Vector2Int, GroundGrassField>>(grass, "fields")[new Vector2Int(15, 15)];
+        float Amount() => field.texture.GetPixelBilinear((252.75f - field.area.xMin) / field.area.width, (246 - field.area.yMin) / field.area.height).g;
+        int version = 0;
+        void Lot(int id, float gap, bool occupied = true)
+        {
+            float a = 250 + id * (1.5f + gap), b = 250 + id * 10;
+            float x = Min(a,b), y = Max(a,b);
+            city.Register(new ParcelSummary { parcel_id = 20 + id, version = ++version, status = Constants.STATUS_ACTIVE,
+                usage_id = occupied ? 12 : Constants.VALUE_NONE, parcel_type = Constants.PARCEL_LAND,
+                polygon = new List<object> { new List<object>{x,241}, new List<object>{y,241}, new List<object>{y,251},
+                    new List<object>{x,251}, new List<object>{x,241} } });
+        }
+        GameObject RoadAt(DrawLod lod, int variant, float walk = 0, float lift = 0, bool curved = false, int extra = 0)
+        {
+            masters[variant] = new PathMasterItem { width = 3, sidewalk_width = walk, side_width = 0, lanes = 1,
+                body_material = variant == 201 ? "PATH_SAND" : "PATH_ASPHALT" };
+            var path = new PathSummary { path_id = 11, path_type = Constants.PATH_STREET, path_variant = variant,
+                width = 3, status = Constants.STATUS_ACTIVE, curved = curved,
+                start_point = new List<object>{250,0,236-extra}, end_point = new List<object>{250,0,256+extra} };
+            var points = new List<Vector3>();
+            for (int i = -extra; i <= 20+extra; i++)
+            {
+                var p = new Vector3(250 + (curved ? .5f * Sin(i * PI / 20) : 0), 0, 236+i);
+                p.y = Utils.GetGroundHeight(p) + RoadPartHeights.ROAD_SPLINE_OFFSET + lift;
+                points.Add(p);
+            }
+            PathDrawContext.Begin(lod);
+            PathDrawContext.SetPath(path);
+            try { return new RoadPath().Generate(path, points).GeneratedObject; }
+            finally { PathDrawContext.End(); }
+        }
+        MeshFilter Edge(GameObject road) => road.GetComponentInChildren<RoadEdgeSurface>().GetComponent<MeshFilter>();
+        city.Register(new BuildingSummary { agent_id = 12, version = 100, variant = 1, status = Constants.STATUS_ACTIVE,
+            center_point = new List<object>{258,246} });
+        Lot(1, 2); Lot(-1, 2.01f);
+        for (int i = 0; i < 240 && field.revision != city.Revision; i++) yield return null;
+        float original = Amount();
+        Check(original > 0, "missing grass in gap");
+        var normal = RoadAt(DrawLod.Normal, 201);
+        Check(normal.GetComponentInChildren<RoadEdgeSurface>() == null, "normal LOD has gap filler");
+        Destroy(normal);
+        var road = RoadAt(DrawLod.Close, 201);
+        var edge = Edge(road);
+        var dirt = edge.sharedMesh;
+        Check(dirt != null && dirt.bounds.min.x > 251 && Abs(dirt.bounds.max.x - 253.5f) < .001f, "2m inclusive, 2.01m excluded");
+        Check(edge.GetComponent<MeshRenderer>().sharedMaterial.name == "PATH_SAND" && edge.GetComponent<Collider>() == null, "dirt and no picking");
+        Check(Array.TrueForAll(dirt.normals, n => n.y > 0), "dirt winding");
+        for (int i = 0; i < 240 && field.revision != city.Revision; i++) yield return null;
+        Check(Amount() == 0, "grass through filler");
+        road.SetActive(false);
+        for (int i = 0; i < 240 && field.revision != city.Revision; i++) yield return null;
+        Check(Amount() == original, "parking did not restore grass");
+        Lot(1, 2, false);
+        road.SetActive(true);
+        Check(edge.sharedMesh == null, "cached edge connects to vacant parcel");
+        Lot(-1, 1);
+        var refresh = RoadEdgeSurface.RefreshActive(city);
+        while (refresh.MoveNext()) yield return null;
+        Check(edge.sharedMesh != null && edge.sharedMesh.bounds.max.x < 249 &&
+            Array.TrueForAll(edge.sharedMesh.normals, n => n.y > 0), "active refresh / left winding");
+        road.SetActive(false);
+        Destroy(road);
+        Lot(1, 1.5f);
+        foreach (var (walk, lift, material) in new[] { (0f,0f,"PATH_CONCRETE"), (.75f,0f,"PATH_PAVING_STONE"), (.75f,5f,""), (0f,-5f,"") })
+        {
+            var other = RoadAt(DrawLod.Close, 221, walk, lift, true);
+            var part = Edge(other);
+            if (lift != 0) Check(part.sharedMesh == null, "non-ground filler");
+            else Check(part.sharedMesh != null && part.GetComponent<MeshRenderer>().sharedMaterial.name == material, material);
+            if (walk > 0 && lift == 0)
+                Check(part.GetComponent<MeshRenderer>().sharedMaterial.GetTexture("_BaseMap") != null, "missing sidewalk texture");
+            other.SetActive(false);
+            Destroy(other);
+        }
+        // 長い街路は親のLODが通常のまま。敷地の途中で表示区間を区切り、境界から先だけに面が出るか確かめる。
+        var longRoad = RoadAt(DrawLod.Normal, 201, extra: 140);
+        var section = Array.Find(longRoad.GetComponentsInChildren<SplinePartLod>(), s => s.IsBody);
+        var build = Read<Func<DrawLod, double, double, GameObject>>(section, "build");
+        Check(build(DrawLod.Normal, .5, .75).GetComponentInChildren<RoadEdgeSurface>() == null, "normal section");
+        var detail = build(DrawLod.Close, .5, .75);
+        var bounds = Edge(detail).GetComponent<MeshRenderer>().bounds;
+        float start = detail.GetComponent<MeshRenderer>().bounds.min.z;
+        Check(Abs(bounds.min.z - start) < .03f && Abs(bounds.max.z - 251) < .01f, "close section bounds " + bounds + " start " + start);
+        longRoad.SetActive(false);
+        Destroy(longRoad);
+        Lot(-1, 2, false);
+        city.Register(new ParcelSummary { parcel_id = 21, version = ++version, status = Constants.STATUS_ACTIVE,
+            usage_id = 12, parcel_type = Constants.PARCEL_LAND, polygon = new List<object>
+            {
+                new List<object>{253,241}, new List<object>{260,241}, new List<object>{260,251},
+                new List<object>{252,251}, new List<object>{253,247}, new List<object>{256,247},
+                new List<object>{256,245}, new List<object>{253,245}, new List<object>{253,241}
+            } });
+        var concave = RoadAt(DrawLod.Close, 201);
+        var frontage = Edge(concave).sharedMesh;
+        var vertices = frontage.vertices;
+        var triangles = frontage.triangles;
+        Check(frontage.bounds.min.z < 242 && frontage.bounds.max.z > 250, "missing frontage");
+        for (int i = 0; i < triangles.Length; i += 3)
+        {
+            float a = vertices[triangles[i]].z, b = vertices[triangles[i + 1]].z, c = vertices[triangles[i + 2]].z;
+            Check(Max(a, b, c) <= 245.01f || Min(a, b, c) >= 246.99f, "filled the recess of a concave parcel");
+        }
+        concave.SetActive(false);
+        Destroy(concave);
+        Lot(1, 2, false);
+        log.Add("Close road edges: materials, curves, 2m cutoff, grade, grass, cache, occupation, section LOD and concave parcel passed");
+    }
+
     void CheckRunwayGrass()
     {
         var shader = Resources.Load<Shader>("Shaders/GroundGrass");
@@ -402,6 +532,8 @@ public sealed class GroundGrassQA : MonoBehaviour
         }
         var parcels = ParcelTest();
         while (parcels.MoveNext()) yield return parcels.Current;
+        var edges = RoadEdgeTest();
+        while (edges.MoveNext()) yield return edges.Current;
         GraphicsConfig.Grass = false;
         yield return null; yield return null;
         Check(Read<int>(grass, "used") == 0 && Read<GroundGrassMesh>(grass, "blades") == null, "toggle off");

@@ -59,6 +59,12 @@
       "23": "Trenes de alta velocidad",
       "24": "Monorriel"
     },
+    "runwayTraffic": "Tráfico aéreo",
+    "runwayFlights": "Vuelos (por día)",
+    "runwayCapacity": "{{used}} / {{capacity}} vuelos",
+    "aircraft": {
+      "airliner": "Aviones comerciales"
+    },
     "action": {
       "delete": "Eliminar",
       "editShape": "Editar la forma",

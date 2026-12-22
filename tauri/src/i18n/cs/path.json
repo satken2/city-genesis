@@ -59,6 +59,12 @@
       "23": "Vysokorychlostní vlaky",
       "24": "Monorail"
     },
+    "runwayTraffic": "Letecký provoz",
+    "runwayFlights": "Lety (za den)",
+    "runwayCapacity": "{{used}} / {{capacity}} letů",
+    "aircraft": {
+      "airliner": "Dopravní letadla"
+    },
     "action": {
       "delete": "Smazat",
       "editShape": "Upravit tvar",

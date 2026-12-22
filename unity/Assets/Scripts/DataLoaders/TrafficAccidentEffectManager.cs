@@ -12,7 +12,8 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
     public static TrafficAccidentEffectManager Instance { get; private set; }
     private const float MaxDistance = 1000f;
     private static readonly int[] VehicleTypes = { Constants.VEHICLE_STANDARD, Constants.VEHICLE_COMMERCIAL, Constants.VEHICLE_TRUCK };
-    private static readonly float[] Rolls = { 30f, 90f, 180f };
+    // 四輪・側面・屋根のどれかで支えられる姿勢だけを選ぶ。左右の横転は等確率。
+    private static readonly float[] Rolls = { 0f, 0f, 0f, 90f, 180f };
     private readonly System.Random random = new();
     private readonly Dictionary<int, Accident> accidents = new();
     private readonly HashSet<int> pending = new();
@@ -28,7 +29,7 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
         public int Type, ModelSeed;
         public float Progress, Lane, Yaw, Roll;
         public bool Forward, Underground, Ready;
-        public GameObject Root, Car, Smoke;
+        public GameObject Root, Car, Fire;
         public Bounds Bounds;
         public PathSummary Data;
         public long Revision = -1;
@@ -77,7 +78,7 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
                     {
                         Type = VehicleTypes[random.Next(VehicleTypes.Length)], ModelSeed = random.Next(),
                         Progress = (float)random.NextDouble(), Lane = (float)random.NextDouble(),
-                        Forward = random.Next(2) == 0, Yaw = (float)random.NextDouble() * 40f - 20f,
+                        Forward = random.Next(2) == 0, Yaw = (18f + (float)random.NextDouble() * 47f) * (random.Next(2) == 0 ? -1 : 1),
                         Roll = Rolls[random.Next(Rolls.Length)] * (random.Next(2) == 0 ? -1 : 1),
                     });
                 }
@@ -175,55 +176,68 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
         accident.Root.transform.position = position;
         accident.Car.transform.localRotation = rotation;
         accident.Data = data; accident.Revision = revision;
-        accident.Underground = TunnelSectionUtil.IsTunnelPoint(surface, TunnelSectionUtil.GetClearanceHeight(data.path_variant));
-        UpdateSmoke(accident, SmokeAllowed(data, surface), rotation);
+        bool allowed = FireAllowed(data, surface, out accident.Underground);
+        UpdateFire(accident, allowed, rotation);
     }
 
-    private static bool SmokeAllowed(PathSummary data, Vector3 surface)
-        => !TunnelSectionUtil.IsUndergroundPath(data)
-            && !TunnelSectionUtil.IsTunnelPoint(surface, TunnelSectionUtil.GetClearanceHeight(data.path_variant));
-
-    private static void UpdateSmoke(Accident accident, bool smokeAllowed, Quaternion rotation)
+    private static bool FireAllowed(PathSummary data, Vector3 surface, out bool underground)
     {
-        if (smokeAllowed && accident.Smoke == null)
-            accident.Smoke = FireEffectFactory.CreateVehicleSmoke(accident.Root.transform);
-        if (accident.Smoke != null)
+        underground = TunnelSectionUtil.IsTunnelPoint(surface, TunnelSectionUtil.GetClearanceHeight(data.path_variant));
+        return !underground && !TunnelSectionUtil.IsUndergroundPath(data);
+    }
+
+    private static void UpdateFire(Accident accident, bool allowed, Quaternion rotation)
+    {
+        if (!allowed)
         {
-            // 車体だけを傾け、煙の座標軸はワールドの鉛直方向に保つ。
-            var source = accident.Bounds.center + Vector3.forward * accident.Bounds.size.z * .3f;
-            accident.Smoke.transform.localPosition = rotation * source;
-            accident.Smoke.SetActive(smokeAllowed);
+            if (accident.Fire != null) accident.Fire.SetActive(false);
+            return;
         }
+        var bounds = accident.Bounds;
+        if (accident.Fire == null)
+        {
+            accident.Fire = FireEffectFactory.CreateVehicleFire(accident.Root.transform, bounds.size.x);
+        }
+        // 発生位置だけを車体に追従させる。横転・転覆時には上を向いた側面・底面から鉛直に立ち上げる。
+        Vector3 front = bounds.center + Vector3.forward * (bounds.extents.z * .76f);
+        float top = Mathf.Abs(accident.Roll) == 90f ? bounds.extents.x : bounds.extents.y;
+        Vector3 up = rotation * (Quaternion.AngleAxis(-accident.Roll, Vector3.forward) * Vector3.up);
+        accident.Fire.transform.localPosition = rotation * front + up * top * (accident.Roll == 0 ? .35f : .95f);
+        accident.Fire.SetActive(true);
+        FireEffectFactory.PlayPlume(accident.Fire);
     }
 
     private static bool TryPlacement(VehiclePolyline line, RoadLaneLayout lanes, int direction, int trafficHand,
         Accident accident, out Vector3 surface, out Vector3 position, out Quaternion rotation)
     {
         surface = position = default; rotation = Quaternion.identity;
-        float margin = accident.Bounds.size.z * .5f + 1f;
-        if (line.Length < margin * 2f) return false;
+        var half = accident.Bounds.extents;
+        bool onSide = Mathf.Abs(accident.Roll) == 90f;
+        float halfWidth = onSide ? half.y : half.x;
+        float halfHeight = onSide ? half.x : half.y;
+        // 長い車体でも狭い車道に収まるまで進行方向に戻す。路面に対する傾きは変えない。
+        float yaw = accident.Yaw;
+        float space, margin;
+        while (true)
+        {
+            float angle = Mathf.Abs(yaw) * Mathf.Deg2Rad;
+            float sin = Mathf.Sin(angle), cos = Mathf.Cos(angle);
+            space = lanes.Outer - (halfWidth * cos + half.z * sin);
+            margin = half.z * cos + halfWidth * sin + 1f;
+            if (space >= 0 || yaw == 0) break;
+            yaw = Mathf.MoveTowards(yaw, 0, 5f);
+        }
+        if (space < 0 || line.Length < margin * 2f) return false;
         float distance = Mathf.Lerp(margin, line.Length - margin, accident.Progress);
         bool forward = direction == Constants.DIR_FORWARD || (direction == Constants.DIR_BOTH && accident.Forward);
         line.SampleOffsetPose(distance, forward, 0, accident.Bounds.size.z, out surface, out var tangent);
         Vector3 right = Vector3.Cross(Vector3.up, tangent).normalized;
         Vector3 normal = Vector3.Cross(tangent, right).normalized;
-        rotation = Quaternion.LookRotation(tangent, normal) * Quaternion.Euler(0, accident.Yaw, accident.Roll);
-        float minSide = float.PositiveInfinity, maxSide = float.NegativeInfinity, minHeight = float.PositiveInfinity;
-        // 接地原点をそのまま回すと転覆車が埋まるため、回転した車体の下端を路面に合わせる。
-        for (int x = -1; x <= 1; x += 2)
-        for (int y = -1; y <= 1; y += 2)
-        for (int z = -1; z <= 1; z += 2)
-        {
-            Vector3 corner = rotation * (accident.Bounds.center + Vector3.Scale(accident.Bounds.extents, new Vector3(x, y, z)));
-            float lateral = Vector3.Dot(corner, right);
-            minSide = Mathf.Min(minSide, lateral); maxSide = Mathf.Max(maxSide, lateral);
-            minHeight = Mathf.Min(minHeight, Vector3.Dot(corner, normal));
-        }
-        float lo = -lanes.Outer - minSide, hi = lanes.Outer - maxSide;
-        if (lo > hi) return false;
+        rotation = Quaternion.LookRotation(tangent, normal) * Quaternion.Euler(0, yaw, accident.Roll);
         int lane = Mathf.Min(lanes.Count - 1, Mathf.FloorToInt(accident.Lane * lanes.Count));
-        float offset = Mathf.Clamp(lanes.Center(lane, trafficHand), lo, hi);
-        position = surface + right * offset - normal * minHeight + Vector3.up * RoadPartHeights.BODY_ABOVE_SPLINE;
+        float offset = Mathf.Clamp(lanes.Center(lane, trafficHand), -space, space);
+        position = surface + right * offset + normal * halfHeight - rotation * accident.Bounds.center
+            + Vector3.up * RoadPartHeights.BODY_ABOVE_SPLINE;
         return true;
     }
 
@@ -242,7 +256,9 @@ public sealed class TrafficAccidentEffectManager : MonoBehaviour
                 && road != null && road.activeInHierarchy
                 && !ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, pair.Key)
                 && (accident.Root.transform.position - camera.transform.position).sqrMagnitude <= MaxDistance * MaxDistance;
-            if (accident.Root.activeSelf != visible) accident.Root.SetActive(visible);
+            if (accident.Root.activeSelf == visible) continue;
+            accident.Root.SetActive(visible);
+            if (visible && accident.Fire != null) FireEffectFactory.PlayPlume(accident.Fire);
         }
     }
 }

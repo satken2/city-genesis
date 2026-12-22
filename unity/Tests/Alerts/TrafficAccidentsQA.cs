@@ -47,15 +47,22 @@ public static class TrafficAccidentsQA
         var bounds = new Bounds(new Vector3(0, .75f, 0), new Vector3(1.8f, 1.5f, 4.5f));
         set("Bounds", bounds); set("Progress", .5f); set("Lane", .5f); set("Forward", true); set("Yaw", 0f);
         var placement = managerType.GetMethod("TryPlacement", StaticFlags);
-        foreach (float roll in new[] { 30f, 90f, -90f, 180f })
+        var rolls = (float[])managerType.GetField("Rolls", StaticFlags).GetValue(null);
+        check(Array.FindAll(rolls, r => r == 0f).Length == 3 && Array.IndexOf(rolls, 90f) >= 0
+            && Array.IndexOf(rolls, 180f) >= 0 && rolls.Length == 5, "斜め停止・横転・転覆の抽選比率が3:1:1");
+        set("Yaw", 45f);
+        foreach (float roll in new[] { 0f, 90f, -90f, 180f })
         {
             set("Roll", roll);
             object[] args = { line, layout, bit("DIR_BOTH"), bit("TRAFFIC_HAND_LEFT"), accident, null, null, null };
-            check((bool)placement.Invoke(null, args), "傾斜・横転・転覆の配置が成立");
+            check((bool)placement.Invoke(null, args), "斜め停止・横転・転覆の配置が成立");
             var surface = (Vector3)args[5]; var position = (Vector3)args[6]; var rotation = (Quaternion)args[7];
             Vector3 tangent = new Vector3(0, 5, 100).normalized;
             Vector3 right = Vector3.Cross(Vector3.up, tangent).normalized;
             Vector3 normal = Vector3.Cross(tangent, right).normalized;
+            check(Mathf.Abs(Vector3.Dot(rotation * Vector3.up, normal) - Mathf.Cos(roll * Mathf.Deg2Rad)) < .001f,
+                "車体の上下は道路に対して水平・垂直のいずれか");
+            check(Mathf.Abs(Vector3.Angle(rotation * Vector3.forward, tangent) - 45f) < .01f, "広い道路では斜めの向きを保つ");
             float minimum = float.PositiveInfinity;
             for (int x = -1; x <= 1; x += 2)
             for (int y = -1; y <= 1; y += 2)
@@ -67,6 +74,11 @@ public static class TrafficAccidentsQA
             }
             check(minimum >= -.001f && minimum < .2f, "高架・坂道で回転後の最下部が路面に接地");
         }
+        object narrow = Activator.CreateInstance(layoutType, new object[] { 3f, 0f, 0f, 0f, 1, bit("DIR_BOTH") });
+        object[] limited = { line, narrow, bit("DIR_BOTH"), bit("TRAFFIC_HAND_LEFT"), accident, null, null, null };
+        check((bool)placement.Invoke(null, limited) && Vector3.Angle((Quaternion)limited[7] * Vector3.forward, new Vector3(0,5,100)) < 20,
+            "狭路では車道幅の範囲で向きを戻す");
+        set("Yaw", 0f);
         object[] backward = { line, layout, bit("DIR_BACKWARD"), bit("TRAFFIC_HAND_RIGHT"), accident, null, null, null };
         placement.Invoke(null, backward);
         check(Vector3.Dot((Quaternion)backward[7] * Vector3.forward, new Vector3(0, 5, 100).normalized) < -.99f, "逆方向の一方通行に向きを合わせる");
@@ -78,31 +90,49 @@ public static class TrafficAccidentsQA
         object path = Activator.CreateInstance(pathType);
         pathType.GetField("start_point").SetValue(path, new List<object> { 0f, 0f, 0f });
         pathType.GetField("end_point").SetValue(path, new List<object> { 0f, 0f, 100f });
-        var smokeAllowed = managerType.GetMethod("SmokeAllowed", StaticFlags);
-        check((bool)smokeAllowed.Invoke(null, new[] { path, (object)new Vector3(0, 20, 50) }), "高架道路では煙を許可");
-        check(!(bool)smokeAllowed.Invoke(null, new[] { path, (object)new Vector3(0, -20, 50) }), "相対高さ0でも地形下のトンネルでは煙なし");
+        bool FireAllowed(float y) => (bool)managerType.GetMethod("FireAllowed", StaticFlags)
+            .Invoke(null, new object[] { path, new Vector3(0, y, 50), null });
+        check(FireAllowed(20), "高架道路では炎と煙を許可");
+        check(!FireAllowed(-20), "相対高さ0でも地形下のトンネルでは炎と煙なし");
         pathType.GetField("start_point").SetValue(path, new List<object> { 0f, -10f, 0f });
-        check(!(bool)smokeAllowed.Invoke(null, new[] { path, (object)new Vector3(0, 1, 50) }), "地下道路の坑口側も煙なし");
+        check(!FireAllowed(1), "地下道路の坑口側も炎と煙なし");
 
         var root = new GameObject("AccidentRootQA"); root.transform.SetParent(go.transform);
         set("Root", root);
-        var updateSmoke = managerType.GetMethod("UpdateSmoke", StaticFlags);
+        root.SetActive(false);
+        var updateFire = managerType.GetMethod("UpdateFire", StaticFlags);
         var flipped = Quaternion.Euler(0, 0, 180);
-        updateSmoke.Invoke(null, new object[] { accident, false, flipped });
+        updateFire.Invoke(null, new object[] { accident, false, flipped });
         check(root.GetComponentsInChildren<ParticleSystem>(true).Length == 0, "地下の事故車には煙を生成しない");
-        updateSmoke.Invoke(null, new object[] { accident, true, flipped });
-        var smoke = (GameObject)accidentType.GetField("Smoke").GetValue(accident);
-        check(Vector3.Dot(smoke.transform.up, Vector3.up) > .999f, "転覆した車からも煙は上向き");
-        var particles = smoke.GetComponent<ParticleSystem>();
-        particles.Simulate(3f, true, true, false);
-        var buffer = new ParticleSystem.Particle[45];
-        int count = particles.GetParticles(buffer);
-        check(count > 0, "車サイズの煙パーティクルが発生");
-        for (int i = 0; i < count; i++) check(buffer[i].position.y >= -.2f, "煙は上方へ昇る");
-        updateSmoke.Invoke(null, new object[] { accident, true, flipped });
-        check(ReferenceEquals(smoke, accidentType.GetField("Smoke").GetValue(accident)), "再配置で煙を再生成しない");
-        updateSmoke.Invoke(null, new object[] { accident, false, flipped });
-        check(!smoke.activeSelf, "地下へ移った道路の煙を止める");
+        updateFire.Invoke(null, new object[] { accident, true, flipped });
+        var fire = (GameObject)accidentType.GetField("Fire").GetValue(accident);
+        check(Vector3.Dot(fire.transform.up, Vector3.up) > .999f && fire.transform.localPosition.z > 1
+            && fire.transform.localPosition.y > -.1f, "転覆時も車体前方の上面から火と煙が昇る");
+        var play = source.GetType("FireEffectFactory").GetMethod("PlayPlume");
+        for (int i = 0; i < 2; i++)
+        {
+            root.SetActive(true);
+            play.Invoke(null, new object[] { fire });
+            var systems = fire.GetComponentsInChildren<ParticleSystem>();
+            check(systems.Length == 2, "事故車には炎と煙が一組");
+            foreach (var particles in systems)
+            {
+                check(particles.isPlaying, "表示と再表示で再生 " + particles.name);
+                particles.Simulate(3f, true, true, false);
+                var buffer = new ParticleSystem.Particle[particles.main.maxParticles];
+                int count = particles.GetParticles(buffer);
+                check(count > 0, "車サイズの粒子が発生 " + particles.name);
+                float y = 0;
+                for (int j = 0; j < count; j++) y += buffer[j].position.y;
+                check(y > count * .2f, "上向きに昇る " + particles.name);
+            }
+            root.SetActive(false);
+        }
+        root.SetActive(true);
+        updateFire.Invoke(null, new object[] { accident, true, flipped });
+        check(ReferenceEquals(fire, accidentType.GetField("Fire").GetValue(accident)), "再配置で火と煙を再生成しない");
+        updateFire.Invoke(null, new object[] { accident, false, flipped });
+        check(!fire.activeSelf, "地下へ移った道路の火と煙を止める");
 
         itemType.GetField("alert").SetValue(item, 0);
         apply(2);

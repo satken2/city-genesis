@@ -25,4 +25,11 @@ public static class BuildingAnimations
         if (result == null || record == null) return;
         foreach (AttachKind attach in Kinds) attach(building, result, record);
     }
+
+    // 駅舎はパスの両端に別々に置く。人の位置と向きが両端で同期しないようにする。
+    public static void AttachStation(GameObject house, BuildingMotionParts parts, int pathId, bool atEnd)
+    {
+        if (parts.Crowds.Count == 0) return;
+        SiteCrowd.AttachStation(house, parts, unchecked(pathId * 2 + (atEnd ? 1 : 0)), atEnd);
+    }
 }

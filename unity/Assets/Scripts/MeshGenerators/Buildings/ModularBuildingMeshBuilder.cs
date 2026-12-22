@@ -204,7 +204,16 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         BuildingMeshUtils.ResolveParcelContext(buildingData, out _, out Vector3 centerPointWorld);
         return GenerateInternal(BuildingMeshUtils.GetFootprint(buildingData), floors, BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix,
             BuildingMeshUtils.GetFloorHeight(buildingData), buildingData.visual_variant, buildingData.visual_variant2, modelType, buildingShape,
-            null, centerPointWorld, builtFloors: builtFloors, siteDecorations: false);
+            null, centerPointWorld, builtFloors: builtFloors, siteDecorations: false, siteOwner: buildingData);
+    }
+
+    // 工事中と遠景でも、平場には車道が、元の区画には植栽帯までが収まる同じ位置に本体を置く。
+    internal static Vector2[] TerminalOutline(BuildingSummary data, Vector2[] footprint, Vector2[] flat = null)
+    {
+        if (data == null) return OpenSpaceLayout.AirportFootprint(footprint, flat, null);
+        var parcel = BuildingMeshUtils.ResolveParcelContext(data, out var summary, out var center);
+        flat ??= SiteGrading.Flat(data, summary, parcel, center) ?? parcel;
+        return OpenSpaceLayout.AirportFootprint(footprint, flat, parcel);
     }
 
     /// <summary>
@@ -217,6 +226,14 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         int modelType = GetModelType(buildingData);
         if (footprint == null || !BuildingMeshBuilder.IsApplicableModelType(modelType)) return footprint;
         var prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        if (prefix == OpenSpaceLayout.AirportPrefix)
+            footprint = TerminalOutline(buildingData, footprint);
+        return ResolveWalls(buildingData, footprint, prefix, modelType);
+    }
+
+    // 搭乗橋の採否も含め、建物が未描画のときも描画時と同じ外付け部品で壁の位置を求める。
+    internal static Vector2[] ResolveWalls(BuildingSummary buildingData, Vector2[] footprint, string prefix, int modelType)
+    {
         var layout = CreateLayout(footprint, Mathf.Max(1, buildingData.floors ?? 1), prefix,
             BuildingMeshUtils.GetFloorHeight(buildingData), buildingData.visual_variant, modelType, GetBuildingShape(buildingData));
         Vector2[] body = layout?.Body ?? footprint;
@@ -239,14 +256,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         if ((buildingShape != Constants.SHAPE_FULL || floors == 1)
             && BuildingMeshBuilder.TryGetEntranceBounds(prefix, partSuffix, out Bounds entranceBounds))
             entrance = entranceBounds;
-        bool airport = prefix == OpenSpaceLayout.AirportPrefix;
-        var bounds = airport ? OpenSpaceLayout.AirportFootprint(footprint) : footprint;
-        var layout = ExteriorStairBuilder.Create(bounds, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
-        // 玄関も搭乗橋も入らない変形地でも、建物の両脇は作業通路として空ける。
-        if (layout == null && bounds != footprint) return new ExteriorStairBuilder.Layout { Body = bounds };
-        if (airport && layout?.Entrance != null)
-            OpenSpaceLayout.ReserveAirportDrive(bounds, layout);
-        return layout;
+        return ExteriorStairBuilder.Create(footprint, prefix, partSuffix, floorHeight, buildingShape != Constants.SHAPE_FULL, entrance);
     }
 
     /// <summary>
@@ -291,6 +301,8 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         bool isGroundModel = modelType == Constants.MODEL_MODULAR_GROUND;
 
         // Fit exterior stairs/entrance inside the original footprint; use the setback body outline for walls, roof, floors, foundation, and rooftop props.
+        if (prefix == OpenSpaceLayout.AirportPrefix)
+            footprint = TerminalOutline(siteOwner, footprint, fenceFootprint);
         Vector2[] occupiedFootprint = footprint;
         var layout = CreateLayout(footprint, floors, prefix, floorHeight, visual_variant, modelType, buildingShape);
         if (layout != null) footprint = layout.Body;
@@ -299,7 +311,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
         if (hotel != null) footprint = hotel.Outline;
 
         // 台形では玄関のために壁を後退させると辺の中点も動く。玄関の採否と位置を確定してから通路を引く。
-        if (siteOwner != null && !isGroundModel && fenceFootprint != null)
+        if (siteDecorations && siteOwner != null && !isGroundModel && fenceFootprint != null)
         {
             lot = OpenSpaceBuildingMeshBuilder.BuildLot(siteOwner, prefix, centerPointWorld, floorMaterial, layout);
             if (lot != null)

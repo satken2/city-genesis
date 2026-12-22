@@ -17,6 +17,7 @@ Shader "Custom/FireParticle"
         _Erosion ("Erosion", Range(0, 1)) = 0
         _Intensity ("Intensity", Float) = 1
         _Lit ("Lit", Float) = 0
+        [HideInInspector] _FlameGrid ("Flame sheet", Vector) = (1,1,0,0)
     }
 
     SubShader
@@ -41,6 +42,7 @@ Shader "Custom/FireParticle"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local_vertex _ WINDOW_FLAMES
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -51,6 +53,7 @@ Shader "Custom/FireParticle"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
+                float4 _FlameGrid;
                 half _SoftFadeDistance;
                 half _NearFadeStart;
                 half _NearFadeEnd;
@@ -58,12 +61,18 @@ Shader "Custom/FireParticle"
                 half _Intensity;
                 half _Lit;
             CBUFFER_END
+            float _WorldAnimTime;
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
+            #if defined(WINDOW_FLAMES)
+                float4 uv : TEXCOORD0;
+                float3 outward : NORMAL;
+            #else
                 float2 uv         : TEXCOORD0;
                 half4  color      : COLOR;
+            #endif
             };
 
             struct Varyings
@@ -79,13 +88,40 @@ Shader "Custom/FireParticle"
             Varyings vert(Attributes input)
             {
                 Varyings output;
+            #if defined(WINDOW_FLAMES)
+                // 各窓の二枚を半周期ずつ交替させる。根元は窓に固定し、先端ほど壁の外へせり出して上昇する。
+                float3 source = TransformObjectToWorld(input.positionOS.xyz);
+                float3 outward = TransformObjectToWorldNormal(input.outward);
+                float3 p = frac(input.positionOS.xyz * float3(.1031, .1030, .0973));
+                p += dot(p, p.zxy + 33.33);
+                float seed = frac((p.x + p.y) * p.z);
+                float layer = input.uv.w < 0 ? 1 : 0;
+                float phase = _WorldAnimTime * (.95 + .55 * seed) + seed + .5 * layer;
+                float t = frac(phase);
+                float variant = frac(seed + .618 * floor(phase) + layer * .37);
+                float2 cell = floor(float2(t, variant) * _FlameGrid.xy);
+                float2 uv = input.uv.xy;
+                float width = input.uv.z * (.7 + .45 * variant);
+                float h = abs(input.uv.w) * (.78 + .74 * variant);
+                float3 pos = source + outward * (.09 + h * (.42 * uv.y + .15 * t * t));
+                pos += UNITY_MATRIX_V[0].xyz * width * (uv.x - .5 + (.15 + .38 * uv.y) * (variant - .5));
+                pos += lerp(float3(0,1,0), UNITY_MATRIX_V[1].xyz, .55) * (h * (uv.y - .1 + .23 * t * t));
+                output.positionWS = pos;
+                output.positionHCS = TransformWorldToHClip(pos);
+                output.eyeDepth = -TransformWorldToView(pos).z;
+                if (variant < .5) uv.x = 1 - uv.x;
+                output.uv = (cell + uv) / _FlameGrid.xy;
+                half fade = smoothstep(0, .13, t) * (1 - smoothstep(.55, 1, t));
+                output.color = half4(lerp(half3(1,.75,.2), half3(1,.11,.01), saturate(t + .42 * uv.y)), fade);
+            #else
                 VertexPositionInputs positions = GetVertexPositionInputs(input.positionOS.xyz);
                 output.positionHCS = positions.positionCS;
-                output.screenPos = ComputeScreenPos(positions.positionCS);
                 output.eyeDepth = -TransformWorldToView(positions.positionWS).z;
                 output.positionWS = positions.positionWS;
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
                 output.color = input.color;
+            #endif
+                output.screenPos = ComputeScreenPos(output.positionHCS);
                 return output;
             }
 

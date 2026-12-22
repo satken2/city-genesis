@@ -59,6 +59,12 @@
       "23": "รถไฟความเร็วสูง",
       "24": "โมโนเรล"
     },
+    "runwayTraffic": "การจราจรทางอากาศ",
+    "runwayFlights": "เที่ยวบิน (ต่อวัน)",
+    "runwayCapacity": "{{used}} / {{capacity}} เที่ยว",
+    "aircraft": {
+      "airliner": "เครื่องบินโดยสาร"
+    },
     "action": {
       "delete": "ลบ",
       "editShape": "แก้ไขรูปร่าง",

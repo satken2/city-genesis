@@ -8,10 +8,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MAT_RAIL_SLEEPER
-  m_Shader: {fileID: 4800000, guid: 67998a6042ec4f04918146ce96f06c13, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6a7bcf1d5be4415f8d1ae9af527c1eca, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _TRACK_SLEEPER
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -24,10 +25,23 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 7b4f9c2e8a134560b9d1e4f2c7a83013, type: 3}
+        m_Scale: {x: 0.5, y: 0.5}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 2800000, guid: 7b4f9c2e8a134560b9d1e4f2c7a83014, type: 3}
+        m_Scale: {x: 0.5, y: 0.5}
+        m_Offset: {x: 0, y: 0}
+    - _DirtDetailMap:
+        m_Texture: {fileID: 2800000, guid: 4cab7aa30cd44b8487cd49407ba6fe8c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 1
+    - _BumpScale: 0.72
+    - _Track: 2
     - _Cull: 2
     - _Cutoff: 0.5
     - _EnvironmentReflections: 1
@@ -42,8 +56,8 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.49, g: 0.42, b: 0.35, a: 1}
-    - _Color: {r: 0.49, g: 0.42, b: 0.35, a: 1}
+    - _BaseColor: {r: 0.65, g: 0.625, b: 0.59, a: 1}
+    - _Color: {r: 0.65, g: 0.625, b: 0.59, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -59,6 +59,12 @@
       "23": "Snabbtåg",
       "24": "Monorail"
     },
+    "runwayTraffic": "Flygtrafik",
+    "runwayFlights": "Flygningar (per dag)",
+    "runwayCapacity": "{{used}} / {{capacity}} flygningar",
+    "aircraft": {
+      "airliner": "Passagerarplan"
+    },
     "action": {
       "delete": "Ta bort",
       "editShape": "Redigera form",

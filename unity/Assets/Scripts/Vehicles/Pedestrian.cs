@@ -64,20 +64,20 @@ public sealed class Pedestrian
         return Mathf.Max(0, seconds - used);
     }
 
-    /// <summary>Move straight from the current position into a site point, then shrink and disappear on arrival.</summary>
-    public void BeginEntering(Vector3 destination)
+    /// <summary>敷地の入口を経由して目的地で消える。経由点を持たない建物には直進する。</summary>
+    public void BeginEntering(Vector3 destination, Vector3? via = null)
     {
         Sample(out Vector3 start, out _);
-        connector = new VehiclePolyline(new[] { start, destination });
+        connector = new VehiclePolyline(via.HasValue ? new[] { start, via.Value, destination } : new[] { start, destination });
         connectorS = 0; Entering = true; arrivalDistance = -1;
     }
 
-    /// <summary>Move straight from a site point to the current sidewalk position, then resume normal walking.</summary>
-    public void BeginLeaving(Vector3 origin)
+    /// <summary>入るときと逆順に歩道へ戻り、道路に沿った歩行に移る。</summary>
+    public void BeginLeaving(Vector3 origin, Vector3? via = null)
     {
         Sample(out Vector3 target, out _);
         if (Vector3.Distance(origin, target) < .01f) return;
-        connector = new VehiclePolyline(new[] { origin, target });
+        connector = new VehiclePolyline(via.HasValue ? new[] { origin, via.Value, target } : new[] { origin, target });
         connectorS = 0;
     }
 

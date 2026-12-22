@@ -16,7 +16,13 @@ These are also visual pedestrians. Counts use daily `ridership` in line `stop_po
 
 Platform waiting counts equal boardings per second multiplied by time since the previous departure. They use the vehicle line clock. When a train stops, alighting passengers emerge from doors and waiting passengers enter them.
 
-Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians; normal count adjustment preserves total traffic density. Station entrances lie at perpendicular projections from the ends that have an exit to the nearest pedestrian road. Underground stops have no pedestrian rendering.
+Underground platforms do not show passengers. Bus stops and station entrances connect to road pedestrians. Passersby enter or queue with probability equal to boardings divided by road pedestrian traffic. Alighting and exiting people join road pedestrians. Normal count adjustment preserves total traffic density.
+
+### Station plazas
+
+Boardings at all stops served by a station building are summed and split equally between the ends that have an exit. This includes surface entrances to underground stations. The total number of walkers and people waiting in the plaza is the combined boarding and alighting rate per second at that exit times an estimated 20 seconds in the plaza, rounded to the nearest person. Any positive ridership shows at least one person. Zero ridership shows none. People fill walking and standing lines on the [station model](Q_station-building-meshes.md) alternately up to each line's capacity. Both building animations and pedestrians must be enabled.
+
+Project the passage end onto the nearest pedestrian road and select the walking line whose plaza end is closest to that projection. Arriving pedestrians leave the sidewalk opposite that plaza end and follow the line to the entrance. Departing pedestrians follow the reverse route. A building without walking lines connects the center of its exclusive area to the sidewalk. Standalone stairs use the passage end.
 
 ## Looks and people on sites
 

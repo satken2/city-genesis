@@ -26,11 +26,14 @@ public static class SiteGrading
     }
 
     /// <summary>
-    /// 建物の敷地の平らな地盤(建物の中心を原点とするXZ)。lot は同じ座標の区画の形で、戻り値は lot の頂点0→1の辺に沿う辺から始まる。
+    /// 外構を置ける平らな地盤(建物の中心を原点とするXZ)。lot は同じ座標の区画の形で、戻り値は lot の頂点0→1の辺に沿う辺から始まる。
     /// 帯の内側に、そこへ収まっていない底面を足した形。敷地いっぱいの形(SHAPE_FULL)の建物は底面を足さず、帯の内側だけ。
-    /// 帯を取ると内側が残らない区画は区画全体。整地しない敷地は null。
+    /// 縁まで高低差のない辺では外構を区画端まで延ばす。帯を取ると内側が残らない区画は区画全体。整地しない敷地は null。
     /// </summary>
     public static Vector2[] Flat(BuildingSummary data, ParcelSummary parcel, Vector2[] lot, Vector3 center)
+        => FlatGround(data, parcel, lot, center, includeLevelEdges: true);
+
+    static Vector2[] FlatGround(BuildingSummary data, ParcelSummary parcel, Vector2[] lot, Vector3 center, bool includeLevelEdges)
     {
         if (lot == null || lot.Length < 3 || !Grades(data, parcel)) return null;
         float width = StripWidth(parcel);
@@ -39,7 +42,7 @@ public static class SiteGrading
         {
             var factory = GeometryFactory.Default;
             float[][] outline = parcel.GetPolygonArray();
-            HashSet<int> flush = FlushEdges(parcel, outline, out int count);
+            HashSet<int> flush = FlushEdges(parcel, outline, includeLevelEdges ? center.y : null, out int count);
             var bank = new List<LineString>();
             for (int i = 0; i < count; i++)
             {
@@ -85,7 +88,7 @@ public static class SiteGrading
     public static bool[] Banked(ParcelSummary parcel, Vector2[] lot, Vector3 center)
     {
         float[][] outline = parcel.GetPolygonArray();
-        HashSet<int> flush = FlushEdges(parcel, outline, out int count);
+        HashSet<int> flush = FlushEdges(parcel, outline, center.y, out int count);
         var banked = new bool[lot.Length];
         for (int i = 0; i < lot.Length; i++)
         {
@@ -103,14 +106,38 @@ public static class SiteGrading
     }
 
     /// <summary>区画の形 outline(閉じる点を除いた頂点の数が count)の辺のうち、帯を取らない辺の番号。</summary>
-    static HashSet<int> FlushEdges(ParcelSummary parcel, float[][] outline, out int count)
+    static HashSet<int> FlushEdges(ParcelSummary parcel, float[][] outline, float? groundHeight, out int count)
     {
         count = outline.Length;
         if (count > 1 && outline[0][0] == outline[count - 1][0] && outline[0][1] == outline[count - 1][1]) count--;
         var flush = new HashSet<int>();
         if (parcel.flush_edge_index != null)
             foreach (float index in GeneratedModelUtils.ToFloatList(parcel.flush_edge_index)) flush.Add(Mathf.RoundToInt(index) % count);
+        if (!groundHeight.HasValue) return flush;
+        // 整地帯は高低差を吸収するための予約幅。着工後も地盤と同じ高さの辺は、
+        // 接道の有無や建設順によらず、外構と擁壁の両方で平場に含める。
+        for (int i = 0; i < count; i++)
+        {
+            if (flush.Contains(i)) continue;
+            var a = outline[i];
+            var b = outline[(i + 1) % count];
+            if (LevelEdge(new Vector2(a[0], a[1]), new Vector2(b[0], b[1]), groundHeight.Value))
+                flush.Add(i);
+        }
         return flush;
+    }
+
+    static bool LevelEdge(Vector2 a, Vector2 b, float height)
+    {
+        // 整地の格子間隔で辺の途中も調べ、両端だけが同じ高さの斜面を除く。
+        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b)));
+        for (int i = 0; i <= steps; i++)
+        {
+            Vector2 p = Vector2.Lerp(a, b, (float)i / steps);
+            if (Mathf.Abs(Utils.GetGroundHeight(new Vector3(p.x, 1000f, p.y)) - height)
+                > ModularBodyBuilder.GROUND_PANEL_TOLERANCE) return false;
+        }
+        return true;
     }
 
     /// <summary>ring を、線分 from→to と同じ向きでその線にいちばん近い辺から始まるように回す。</summary>
@@ -142,7 +169,8 @@ public static class SiteGrading
             || master.building_shape != Constants.SHAPE_FULL) return Vector3.one;
         Vector2[] lot = BuildingMeshUtils.ResolveParcelContext(data, out ParcelSummary parcel, out Vector3 center);
         if (StripWidth(parcel) <= 0f) return Vector3.one;
-        Vector2[] flat = Flat(data, parcel, lot, center);
+        // 既成建物の本体と出入口の寸法は、描画時の地形の細かさに関係なく、保存された整地範囲から決める。
+        Vector2[] flat = FlatGround(data, parcel, lot, center, includeLevelEdges: false);
         if (flat == null) return Vector3.one;
 
         Vector2 along = footprint[1] - footprint[0], across = footprint[2] - footprint[1];

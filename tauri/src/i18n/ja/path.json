@@ -59,6 +59,12 @@
       "23": "高速鉄道",
       "24": "モノレール"
     },
+    "runwayTraffic": "航空交通",
+    "runwayFlights": "発着便数(1日あたり)",
+    "runwayCapacity": "{{used}} / {{capacity}}便",
+    "aircraft": {
+      "airliner": "旅客機"
+    },
     "action": {
       "delete": "削除",
       "editShape": "形状の編集",

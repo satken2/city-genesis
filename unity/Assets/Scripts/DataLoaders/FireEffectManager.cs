@@ -24,7 +24,7 @@ using UnityEngine;
 ///
 /// `ApplyAlerts` also runs when the camera crosses cells, so retain existing effects
 /// **without recreating them** (recreation visibly restarts smoke columns from the base). Recreate only
-/// when the effect type changes or a later-loaded building mesh substantially changes dimensions.
+/// when the effect type, window geometry, or building dimensions change.
 ///
 /// Performance
 /// --------------
@@ -70,6 +70,9 @@ public class FireEffectManager : MonoBehaviour
     /// <summary>Fire effects for one building.</summary>
     private class FireEffect
     {
+        public AlertItem Item;
+        public GameObject Building;
+        public Mesh Windows;
         public GameObject Root;
         public FireEffectFactory.PlumeKind Kind;
         public float Radius;
@@ -85,6 +88,9 @@ public class FireEffectManager : MonoBehaviour
 
     private Transform _root;
     private float _lastCullTime = -1f;
+
+    internal static bool IsBlazing(int id) => Instance != null && Instance._effects.TryGetValue(id, out var effect)
+        && effect.Kind == FireEffectFactory.PlumeKind.Blaze;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -179,35 +185,46 @@ public class FireEffectManager : MonoBehaviour
     /// </summary>
     private void SyncEffect(AlertItem item, FireEffectFactory.PlumeKind kind)
     {
-        if (!TryResolvePlacement(item, out Vector3 worldPos, out float radius, out float height)) return;
+        if (!_effects.TryGetValue(item.id, out var effect))
+            _effects.Add(item.id, effect = new FireEffect());
+        bool started = kind == FireEffectFactory.PlumeKind.Blaze && (effect.Root == null || effect.Kind != kind);
+        effect.Item = item;
+        SyncPlacement(effect, kind, BuildingManager.Instance?.GetBuildingObject(item.id));
+        if (started) BuildingManager.Instance?.RequestFireWindows(item.id);
+    }
 
-        if (_effects.TryGetValue(item.id, out FireEffect existing) && existing.Root != null)
+    private void SyncPlacement(FireEffect effect, FireEffectFactory.PlumeKind kind, GameObject building)
+    {
+        var item = effect.Item;
+        if (!TryResolvePlacement(item, building, out Vector3 worldPos, out float radius, out float height)) return;
+        effect.Building = building;
+        Mesh windows = building != null && kind == FireEffectFactory.PlumeKind.Blaze
+            ? building.GetComponent<RenderCacheIdentity>()?.windowFlames : null;
+        if (effect.Root != null)
         {
-            bool sizeChanged = Ratio(existing.Radius, radius) > REBUILD_SIZE_RATIO
-                               || Ratio(existing.Height, height) > REBUILD_SIZE_RATIO;
-            if (existing.Kind == kind && !sizeChanged)
+            bool sizeChanged = Ratio(effect.Radius, radius) > REBUILD_SIZE_RATIO
+                               || Ratio(effect.Height, height) > REBUILD_SIZE_RATIO;
+            if (effect.Kind == kind && ReferenceEquals(effect.Windows, windows) && !sizeChanged)
             {
-                existing.Root.transform.position = worldPos;
+                effect.Root.transform.position = worldPos;
                 return;
             }
-            DestroyEffect(item.id);
+            effect.Root.SetActive(false);
+            Destroy(effect.Root);
         }
 
         var spec = new FireEffectFactory.PlumeSpec(radius, height, ResolveDrift(item.id));
-        GameObject root = FireEffectFactory.Create(kind, spec, _root, $"Fire_{item.id}");
+        GameObject root = FireEffectFactory.Create(kind, spec, _root, $"Fire_{item.id}", windows);
         root.transform.position = worldPos;
 
-        Light fireLight = root.GetComponentInChildren<Light>(includeInactive: true);
-        _effects[item.id] = new FireEffect
-        {
-            Root = root,
-            Kind = kind,
-            Radius = radius,
-            Height = height,
-            Light = fireLight,
-            LightBaseIntensity = fireLight != null ? fireLight.intensity : 0f,
-            FlickerPhase = (item.id % 97) * 0.37f,
-        };
+        effect.Root = root;
+        effect.Windows = windows;
+        effect.Kind = kind;
+        effect.Radius = radius;
+        effect.Height = height;
+        effect.Light = root.GetComponentInChildren<Light>(includeInactive: true);
+        effect.LightBaseIntensity = effect.Light != null ? effect.Light.intensity : 0f;
+        effect.FlickerPhase = (item.id % 97) * 0.37f;
     }
 
     private void DestroyEffect(int id)
@@ -224,7 +241,7 @@ public class FireEffectManager : MonoBehaviour
     /// Prefer the AABB of the rendered mesh for height; if unloaded (LOD eviction or Far),
     /// fall back to floor count × floor height, then the default if unavailable.
     /// </summary>
-    internal static bool TryResolvePlacement(AlertItem item, out Vector3 worldPos, out float radius, out float height)
+    internal static bool TryResolvePlacement(AlertItem item, GameObject buildingGO, out Vector3 worldPos, out float radius, out float height)
     {
         worldPos = Vector3.zero;
         radius = FALLBACK_RADIUS;
@@ -234,8 +251,8 @@ public class FireEffectManager : MonoBehaviour
 
         float x = item.center_point[0];
         float z = item.center_point[1];
-        float groundHeight = Utils.GetGroundHeight(new Vector3(x, 1000f, z));
-        worldPos = new Vector3(x, groundHeight, z);
+        worldPos = buildingGO != null ? buildingGO.transform.position
+            : new Vector3(x, Utils.GetGroundHeight(new Vector3(x, 1000f, z)), z);
 
         BuildingSummary summary = BuildingManager.Instance != null
             ? BuildingManager.Instance.GetBuildingSummary(item.id)
@@ -246,11 +263,7 @@ public class FireEffectManager : MonoBehaviour
             radius = ResolveFootprintRadius(summary);
         }
 
-        GameObject buildingGO = BuildingManager.Instance != null
-            ? BuildingManager.Instance.GetBuildingObject(item.id)
-            : null;
-
-        if (buildingGO != null && TryResolveMeshHeight(buildingGO, groundHeight, out float meshHeight))
+        if (buildingGO != null && TryResolveMeshHeight(buildingGO, worldPos.y, out float meshHeight))
         {
             height = meshHeight;
         }
@@ -355,11 +368,19 @@ public class FireEffectManager : MonoBehaviour
         foreach (var kvp in _effects)
         {
             FireEffect effect = kvp.Value;
+            // 接写への切り替えや退避はアラートの再取得を伴わない。火災のある棟だけを照合する。
+            var building = BuildingManager.Instance?.GetBuildingObject(kvp.Key);
+            if (!ReferenceEquals(effect.Building, building)) SyncPlacement(effect, effect.Kind, building);
             if (effect.Root == null) continue;
+            if (building != null) effect.Root.transform.position = building.transform.position;
 
             float sqrDist = (effect.Root.transform.position - camPos).sqrMagnitude;
             bool visible = sqrDist <= maxSqr;
-            if (effect.Root.activeSelf != visible) effect.Root.SetActive(visible);
+            if (effect.Root.activeSelf != visible)
+            {
+                effect.Root.SetActive(visible);
+                if (visible) FireEffectFactory.PlayPlume(effect.Root);
+            }
 
             if (effect.Light == null) continue;
 

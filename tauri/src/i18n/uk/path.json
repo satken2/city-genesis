@@ -59,6 +59,12 @@
       "23": "Швидкісні поїзди",
       "24": "Монорейка"
     },
+    "runwayTraffic": "Повітряний рух",
+    "runwayFlights": "Рейси (на день)",
+    "runwayCapacity": "{{used}} / {{capacity}} рейсів",
+    "aircraft": {
+      "airliner": "Пасажирські літаки"
+    },
     "action": {
       "delete": "Видалити",
       "editShape": "Змінити форму",

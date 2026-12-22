@@ -1076,6 +1076,16 @@ export async function sendBuildingRenamed(agentId: number): Promise<void> {
   });
 }
 
+/** 駅名はホームではなく、両端の入口を持つ駅舎パスに属する。 */
+export async function sendStationRenamed(pathId: number): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "path_detail",
+    entity: null,
+    action: "station:renamed",
+    params: { path_id: pathId },
+  });
+}
+
 /** After the demolition-by-explosion API succeeds, ask Unity to refetch the building, switch to rubble, and play a one-shot effect. */
 export async function sendBuildingExploded(agentId: number): Promise<void> {
   await invoke("send_window_action", {

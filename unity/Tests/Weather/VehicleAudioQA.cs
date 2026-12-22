@@ -15,6 +15,11 @@ public sealed class GameStateManager : MonoBehaviour
     public static GameStateManager Instance { get; private set; }
     private void Awake() => Instance = this;
     public bool IsGameStarted() => true;
+    public bool IsWorldVisible => true;
+}
+public static class InteriorMode
+{
+    public static bool SuppressesWorldAudio => false;
 }
 
 [InitializeOnLoad]
@@ -80,7 +85,55 @@ public sealed class VehicleAudioQaHost : MonoBehaviour
             float hz = cutoff.Evaluate(100f / source.maxDistance);
             Check(hz >= 4000f && hz <= 8000f, "100m train loses sharp highs but retains body");
         }
+        else if (source.maxDistance == VehicleAmbience.JetWhineDistance)
+            Check(gain.Evaluate(500f / source.maxDistance) < 0.15f, "jet whine fades quickly");
+        else if (source.maxDistance == VehicleAmbience.JetRumbleDistance)
+            Check(gain.Evaluate(1000f / source.maxDistance) > 0.2f, "jet rumble carries beyond the whine");
         else Check(gain.Evaluate(100f / source.maxDistance) < 0.15f, "cars retain strong distance attenuation");
+    }
+
+    private IEnumerator CheckJet(VehicleAmbience ambience)
+    {
+        IEnumerator Fly(float z, float speed, float thrust, float seconds)
+        {
+            float until = Time.unscaledTime + seconds;
+            while (Time.unscaledTime < until)
+            {
+                VehicleAmbience.ReportJet(1, Vector3.forward * z, Vector3.forward * speed, thrust);
+                yield return null;
+            }
+        }
+        yield return Fly(30, 8, 0, 0.8f);
+        AudioSource whine = null, rumble = null;
+        foreach (var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (!source.isPlaying) continue;
+            if (source.clip.name == "vehicle-jet-whine") whine = source;
+            if (source.clip.name == "vehicle-jet-rumble") rumble = source;
+            Check(source.loop && source.spatialBlend == 1f && source.dopplerLevel == 0f, "jet uses 3D loops with manual Doppler");
+        }
+        Check(ambience.PlayingCount == 1 && whine && rumble, "one jet plays both layers");
+        float taxiWhine = whine.volume, taxiRumble = rumble.volume, taxiPitch = whine.pitch;
+        Check(taxiWhine > 0 && taxiRumble > 0, "taxiing remains audible");
+        yield return Fly(30, 8, 1, 0.6f);
+        float spooling = whine.volume;
+        Check(whine.pitch > taxiPitch && spooling > taxiWhine, "thrust builds before acceleration");
+        yield return Fly(30, -75, 1, 2.6f);
+        Check(whine.volume > spooling && whine.volume > 5 * taxiWhine && rumble.volume > 10 * taxiRumble, "takeoff is louder than taxiing");
+        float inbound = whine.pitch;
+        yield return Fly(1000, 75, 1, 0.5f);
+        Check(whine.pitch < inbound && whine.transform.position == Vector3.forward * 1000 && rumble.transform.position == whine.transform.position,
+            "both layers follow the departing plane and pitch falls after passing");
+        Check(rumble.isPlaying && ambience.PlayingCount == 1, "jet stays active outside whine range");
+        ambience.SetVolume(0);
+        Check(whine.volume == 0 && rumble.volume == 0, "both jet layers mute immediately");
+        ambience.SetVolume(0.5f);
+        VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, 1);
+        yield return new WaitForSecondsRealtime(0.5f);
+        Check(!whine.isPlaying && !rumble.isPlaying, "parking stops both loops");
+        yield return Fly(VehicleAmbience.JetRumbleDistance + 100, 75, 1, 0.6f);
+        Check(ambience.PlayingCount == 0, "out-of-range jet does not take a voice");
+        VehicleAmbience.Clear(VehicleAmbience.Kind.Jet);
     }
 
     private IEnumerator Start()
@@ -92,12 +145,16 @@ public sealed class VehicleAudioQaHost : MonoBehaviour
         var ambience = new GameObject("Ambience").AddComponent<VehicleAmbience>();
         ambience.SetVolume(0.5f);
         foreach (var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None)) CheckDistanceResponse(source);
-        foreach (string name in new[] { "vehicle-train", "vehicle-train-slow", "vehicle-train-fast", "vehicle-train-motor" })
+        foreach (string name in new[] { "vehicle-train", "vehicle-train-slow", "vehicle-train-fast", "vehicle-train-motor", "vehicle-jet-whine", "vehicle-jet-rumble" })
         {
             var clip = Resources.Load<AudioClip>("Audio/Vehicles/" + name);
             Check(clip != null && clip.length > 2f && clip.channels == 1, "mono clip import: " + name);
             Check(clip.loadType == AudioClipLoadType.CompressedInMemory, "compressed clip: " + name);
+            // 原音からクロスフェードの2秒を引いた長さを超えると、Unityは余った区間を無音で再生する。
+            if (name == "vehicle-jet-whine") Check(Mathf.Abs(clip.length - 17.530f) < 0.005f, "whine loop has no padding");
+            if (name == "vehicle-jet-rumble") Check(Mathf.Abs(clip.length - 7.856f) < 0.005f, "rumble loop has no padding");
         }
+        yield return CheckJet(ambience);
         var train = new VehicleAmbience.TrainSound { wheel = "vehicle-train", motor = "vehicle-train-motor" };
         var motorOnly = new VehicleAmbience.TrainSound { wheel = "", motor = "vehicle-train-motor" };
         AudioSource rolling = null, motor = null;

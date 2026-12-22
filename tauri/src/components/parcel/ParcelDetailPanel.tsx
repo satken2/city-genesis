@@ -9,15 +9,16 @@ import { describeError } from "../../utils/errors";
  * Displays parcel header (icon, status, name) and attributes.
  *
  * Editable fields:
- * - allow_private_construction: whether private developers may build here (saved as soon as it is toggled).
+ * - allow_private_construction: whether private developers may build here.
  * - restriction_override: whether to override district building regulations individually.
  * - allowed_bd_mask: bitmask of buildable building types.
  * - limit_coverage_ratio: coverage limit (0-1 in API, % in inputs).
  * - limit_volume_ratio: volume ratio limit (0-1 in API, % in inputs).
  * - limit_height: height regulation.
  *
- * Regulation fields are enabled only when restriction_override=true.
- * The Save button sends changes in a PATCH request.
+ * Building regulation controls are hidden while allow_private_construction=false, and individual
+ * regulation fields are enabled only when restriction_override=true.
+ * The Save button sends allow_private_construction and regulation changes together in one PATCH request.
  */
 import { PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
@@ -115,6 +116,9 @@ export function ParcelDetailPanel({
   /** Edited polygon reported by Unity. */
   const [editingPolygon, setEditingPolygon] = useState<number[][] | null>(null);
 
+  /** allow_private_construction flag being edited. */
+  const [allowPrivateConstruction, setAllowPrivateConstruction] = useState(true);
+
   /** restriction_override flag being edited. */
   const [restrictionOverride, setRestrictionOverride] = useState(false);
 
@@ -126,14 +130,18 @@ export function ParcelDetailPanel({
     limit_height: null,
   });
 
-  // Regulation values are not sent while individual settings are disabled, so compare only values that would be saved.
+  // Regulation values are not sent while private construction or individual overrides are disabled,
+  // so compare only values that would actually be saved.
   const restrictionsChanged = parcelData !== null && (
-    restrictionOverride !== parcelData.restriction_override ||
-    (restrictionOverride && (
-      restrictionValues.allowed_bd_mask !== (parcelData.allowed_bd_mask ?? 0) ||
-      restrictionValues.limit_coverage_ratio !== (parcelData.limit_coverage_ratio ?? null) ||
-      restrictionValues.limit_volume_ratio !== (parcelData.limit_volume_ratio ?? null) ||
-      restrictionValues.limit_height !== (parcelData.limit_height ?? null)
+    allowPrivateConstruction !== Boolean(parcelData.allow_private_construction) ||
+    (allowPrivateConstruction && (
+      restrictionOverride !== parcelData.restriction_override ||
+      (restrictionOverride && (
+        restrictionValues.allowed_bd_mask !== (parcelData.allowed_bd_mask ?? 0) ||
+        restrictionValues.limit_coverage_ratio !== (parcelData.limit_coverage_ratio ?? null) ||
+        restrictionValues.limit_volume_ratio !== (parcelData.limit_volume_ratio ?? null) ||
+        restrictionValues.limit_height !== (parcelData.limit_height ?? null)
+      ))
     ))
   );
 
@@ -171,10 +179,6 @@ export function ParcelDetailPanel({
   const [frontPathSaving, setFrontPathSaving] = useState(false);
   /** Facing-path save error. */
   const [frontPathSaveError, setFrontPathSaveError] = useState<string | null>(null);
-  /** Whether a private-construction permission change is being saved. */
-  const [privateSaving, setPrivateSaving] = useState(false);
-  /** Private-construction permission save error. */
-  const [privateSaveError, setPrivateSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -258,6 +262,7 @@ export function ParcelDetailPanel({
       .then((data) => {
         if (!controller.signal.aborted) {
           setParcelData(data);
+          setAllowPrivateConstruction(Boolean(data.allow_private_construction));
           setRestrictionOverride(data.restriction_override);
           setRestrictionValues({
             allowed_bd_mask: data.allowed_bd_mask ?? 0,
@@ -317,35 +322,39 @@ export function ParcelDetailPanel({
   }, [parcelData?.parcel_id]);
 
   /**
- * Save edits with a PATCH request.
- */
+   * Save private-construction permission and regulation edits together in a PATCH request.
+   */
   async function handleSave() {
     if (!parcelData || saving || !restrictionsChanged || !canEdit) return;
     setSaving(true);
     setSaveError(null);
 
-    const patchUrl = `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/parcels/${parcelData.parcel_id}`;
+    const patchUrl = buildApiUrl(apiBaseUrl, `/api/v1/parcels/${parcelData.parcel_id}`);
     const body = {
-      restriction_override: restrictionOverride,
-      ...(restrictionOverride
+      allow_private_construction: allowPrivateConstruction,
+      ...(allowPrivateConstruction
         ? {
-            allowed_bd_mask: restrictionValues.allowed_bd_mask,
-            limit_coverage_ratio: restrictionValues.limit_coverage_ratio,
-            limit_volume_ratio: restrictionValues.limit_volume_ratio,
-            limit_height: restrictionValues.limit_height,
+            restriction_override: restrictionOverride,
+            ...(restrictionOverride
+              ? {
+                  allowed_bd_mask: restrictionValues.allowed_bd_mask,
+                  limit_coverage_ratio: restrictionValues.limit_coverage_ratio,
+                  limit_volume_ratio: restrictionValues.limit_volume_ratio,
+                  limit_height: restrictionValues.limit_height,
+                }
+              : {}),
           }
         : {}),
     };
 
     try {
-      const res = await fetch(patchUrl, {
+      const updated = await fetchApi<ParcelData>(patchUrl, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      await requireApiSuccess(res);
-      const updated = await res.json() as ParcelData;
       setParcelData(updated);
+      setAllowPrivateConstruction(Boolean(updated.allow_private_construction));
       setRestrictionOverride(updated.restriction_override);
       setRestrictionValues({
         allowed_bd_mask: updated.allowed_bd_mask ?? 0,
@@ -354,7 +363,7 @@ export function ParcelDetailPanel({
         limit_height: updated.limit_height ?? null,
       });
     } catch (err) {
-      setSaveError(describeError(err));
+      setSaveError(describeError(err, t));
     } finally {
       setSaving(false);
     }
@@ -386,31 +395,6 @@ export function ParcelDetailPanel({
       setFrontPathSaveError(describeError(err));
     } finally {
       setFrontPathSaving(false);
-    }
-  }
-
-  /**
- * Save the private-construction permission as soon as the checkbox changes,
- * independently of regulation and facing-path saving.
- */
-  async function handleTogglePrivateConstruction(allowed: boolean) {
-    if (!parcelData || !canEdit) return;
-    setPrivateSaving(true);
-    setPrivateSaveError(null);
-    try {
-      const updated = await fetchApi<ParcelData>(
-        buildApiUrl(apiBaseUrl, `/api/v1/parcels/${parcelData.parcel_id}`),
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ allow_private_construction: allowed }),
-        }
-      );
-      setParcelData(updated);
-    } catch (err) {
-      setPrivateSaveError(describeError(err, t));
-    } finally {
-      setPrivateSaving(false);
     }
   }
 
@@ -650,17 +634,6 @@ export function ParcelDetailPanel({
               </span>
             </>
           )}
-
-          <span className="agent-detail-label">{t("parcel.allowPrivateConstruction")}</span>
-          <span className="agent-detail-value">
-            <input
-              type="checkbox"
-              checked={Boolean(parcelData.allow_private_construction)}
-              disabled={privateSaving || !canEdit}
-              onChange={(e) => void handleTogglePrivateConstruction(e.target.checked)}
-            />
-            {privateSaveError && <span className="parcel-save-error">{privateSaveError}</span>}
-          </span>
         </div>
       </section>
 
@@ -708,6 +681,7 @@ export function ParcelDetailPanel({
         values={restrictionValues}
         onChange={setRestrictionValues}
         disabled={!restrictionOverride || saving || !canEdit}
+        hideFields={!allowPrivateConstruction}
         onSave={() => void handleSave()}
         saving={saving}
         saveDisabled={!restrictionsChanged || !canEdit}
@@ -718,12 +692,24 @@ export function ParcelDetailPanel({
             <input
               type="checkbox"
               className="parcel-restriction-override-check"
-              checked={restrictionOverride}
+              checked={allowPrivateConstruction}
               disabled={saving || !canEdit}
-              onChange={(e) => setRestrictionOverride(e.target.checked)}
+              onChange={(e) => setAllowPrivateConstruction(e.target.checked)}
             />
-            <span className="agent-detail-label">{t("parcel.restrictionOverride")}</span>
+            <span className="agent-detail-label">{t("parcel.allowPrivateConstruction")}</span>
           </label>
+          {allowPrivateConstruction && (
+            <label className="parcel-restriction-override-label">
+              <input
+                type="checkbox"
+                className="parcel-restriction-override-check"
+                checked={restrictionOverride}
+                disabled={saving || !canEdit}
+                onChange={(e) => setRestrictionOverride(e.target.checked)}
+              />
+              <span className="agent-detail-label">{t("parcel.restrictionOverride")}</span>
+            </label>
+          )}
         </div>
       </RestrictionFields>
 

@@ -59,6 +59,12 @@
       "23": "Nagysebességű vonatok",
       "24": "Monorail"
     },
+    "runwayTraffic": "Légi forgalom",
+    "runwayFlights": "Járatok (naponta)",
+    "runwayCapacity": "{{used}} / {{capacity}} járat",
+    "aircraft": {
+      "airliner": "Utasszállító gépek"
+    },
     "action": {
       "delete": "Törlés",
       "editShape": "Alak szerkesztése",

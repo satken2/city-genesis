@@ -127,10 +127,10 @@ internal static class BuildingWindowLights
         return RoadLightBatch.ObstructionFlash(center + rotation * new Vector3(1.9f, 49.82f + lift, 0f));
     }
 
-    public static void Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
+    public static Mesh Prepare(BuildingMeshResult result, BuildingSummary building, bool far)
     {
         Mesh mesh = result?.Mesh;
-        if (mesh == null || mesh.vertexCount == 0) return;
+        if (mesh == null || mesh.vertexCount == 0) return null;
         if (PreBuiltBuildingMeshBuilder.IsStandingTurbine(building.variant, building.status) && building.polygonArray is { Length: >= 3 })
         {
             Quaternion rotation = BuildingRoadAccess.PrebuiltRotation(BuildingMeshUtils.GetFootprint(building));
@@ -138,7 +138,7 @@ internal static class BuildingWindowLights
             result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
         }
         bool active = building.status == Constants.STATUS_ACTIVE, closed = ClosedBuildingLook.IsClosed(building);
-        if (!active && !closed && building.status != Constants.STATUS_SCHEDULED_DEMOLITION) return;
+        if (!active && !closed && building.status != Constants.STATUS_SCHEDULED_DEMOLITION) return null;
         int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
@@ -161,6 +161,7 @@ internal static class BuildingWindowLights
         // 地形に沿う敷地では、高い所の地面を屋根と見分けられない。
         bool roofs = MasterDataStore.Instance == null
             || !MasterDataStore.Instance.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) || master.keep_terrain != true;
+        var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
         windows.Clear();
         for (int i = 0; i < vertices.Count; i++) windows.Add(default);
         for (int pass = 0; pass < 2; pass++)
@@ -178,7 +179,7 @@ internal static class BuildingWindowLights
                 if (!window) continue;
                 mesh.GetTriangles(indices, sub);
                 for (int i = 0; i < indices.Count; i += 3)
-                    SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips);
+                    SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips, fire: fire);
                 continue;
             }
             // 窓と照明の値を持つ頂点を残し、残りの面に傷みと落書きの位置を書く。
@@ -189,6 +190,7 @@ internal static class BuildingWindowLights
                 SetSurface(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, roofs, pane ? shutterTop : 0f, pane);
         }
         mesh.SetUVs(4, windows);
+        return fire?.Build();
     }
 
     /// <summary>
@@ -362,7 +364,7 @@ internal static class BuildingWindowLights
     }
 
     private static void SetFace(List<Vector3> points, List<Vector4> data, int a, int b, int c,
-        int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default)
+        int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default, WindowFireMesh fire = null)
     {
         Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
         Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
@@ -390,5 +392,7 @@ internal static class BuildingWindowLights
         data[a] = Window(u, p.y);
         data[b] = Window(v, q.y);
         data[c] = Window(w, r.y);
+        fire?.AddFace(p, q, r, normal, along, left, right, bottom, top, grid ? floorHeight : 0,
+            drawFrames ? (pattern == 2 ? 2f : 3.2f) : 0, side);
     }
 }

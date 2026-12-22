@@ -59,6 +59,12 @@
       "23": "Високоскоростни влакове",
       "24": "Монорелса"
     },
+    "runwayTraffic": "Въздушен трафик",
+    "runwayFlights": "Полети (на ден)",
+    "runwayCapacity": "{{used}} / {{capacity}} полета",
+    "aircraft": {
+      "airliner": "Пътнически самолети"
+    },
     "action": {
       "delete": "Изтрий",
       "editShape": "Редактиране на формата",

@@ -123,7 +123,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
         if (pathManager == null) { pathManager = FindAnyObjectByType<PathManager>(); if (pathManager == null) return; }
         if (!Wanted || (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()))
         {
-            if (active.Count > 0 || walks.Count > 0 || walkWorker != null || accessWorker != null) ClearPedestrians();
+            if (active.Count > 0 || walks.Count > 0 || stationCrowds.Count > 0 || walkWorker != null || accessWorker != null) ClearPedestrians();
             return;
         }
         float dt = Time.deltaTime;
@@ -750,10 +750,10 @@ public sealed partial class PedestrianManager : MonoBehaviour
     }
 
     /// <summary>Place on sidewalk side relative to path geometry, walking out from origin: site, station building, or vehicle door.</summary>
-    private void Leave(Pedestrian p, Walk walk, int side, Vector3 origin)
+    private void Leave(Pedestrian p, Walk walk, int side, Vector3 origin, Vector3? via = null)
     {
         if (!walk.centered) { p.side = side; p.lateral = side * Random.Range(walk.inner, walk.outer); }
-        p.BeginLeaving(origin);
+        p.BeginLeaving(origin, via);
     }
 
     /// <summary>Choose lateral position within the walking band. choose=false repositions after road updates, retaining side and offset.</summary>
@@ -919,7 +919,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private void LateUpdate()
     {
         bool crowds = GraphicsConfig.Pedestrians && PedestrianFigures.HasSources;
-        if (active.Count == 0 && transitStops.Count == 0 && !crowds) return;
+        if (active.Count == 0 && transitStops.Count == 0 && stationCrowds.Count == 0 && !crowds) return;
         if (!EnsureFigures()) return;
         figures.Begin();
         float fadeTime = Mathf.Max(.01f, fadeDuration);

@@ -19,10 +19,13 @@ public sealed partial class AmbientVehicleManager
         public float[] speeds;          // Speed at each point [m/s], interpolated by distance between points.
         public float[] along;           // Cumulative 3D distances.
         public int parkIndex;           // Point of the stand.
+        public int pushbackEnd;
         public float stay;              // Time at the stand [s].
         public float s;                 // Distance travelled [m].
         public float parkedUntil = -1f; // TrafficClock.Time to leave the stand; negative until parked.
         public float lift;              // Model origin to its lowest point, so wheels touch the ground.
+        public Vector3 velocity;
+        public float thrust;
     }
 
     private static readonly Spec Airliner = new Spec { model = "ambient_airliner" };
@@ -31,7 +34,6 @@ public sealed partial class AmbientVehicleManager
     private const float StartParkedChance = .5f;         // Probability that a visit starts parked at the stand.
     private const float MinStayHours = 1f, MaxStayHours = 3f;
     private const float MinRunwayLength = 800f;
-    private const float StandFromEdge = 45f;             // Runway edge to the stand [m], clear of the runway for a 60 m airliner.
     private const float TouchdownFrom = 300f;            // Runway end to the touchdown point [m].
     private const float RolloutLength = 1200f;           // Touchdown to taxi speed [m].
     private const float LiftOffFrom = 1500f;             // Runway end to lift-off [m].
@@ -131,8 +133,10 @@ public sealed partial class AmbientVehicleManager
             {
                 if (!connections.TryGetValue(terminal.agent_id, out var connection)) continue;
                 if (!rolledTerminals.Add(terminal.agent_id) || Random.value >= AirportCallChance) continue;
-                Flight flight = PlanFlight(connection.path, connection.gate, Random.value < .5f);
-                if (flight != null) LaunchFlight(flight);
+                var model = GetModel(Airliner.model);
+                if (model == null || !CityDataCache.Instance.TryGetParcel(terminal.parcel_id, out var parcel)) continue;
+                Flight flight = PlanFlight(connection.path, connection.gate, Random.value < .5f, terminal, parcel, model.bounds);
+                if (flight != null) LaunchFlight(flight, model);
             }
         }
         finally
@@ -141,14 +145,34 @@ public sealed partial class AmbientVehicleManager
         }
     }
 
-    private static Flight PlanFlight(PathSummary path, RunwayLayout.Gate gate, bool reverse)
+    private static Flight PlanFlight(PathSummary path, RunwayLayout.Gate gate, bool reverse,
+        BuildingSummary terminal, ParcelSummary parcel, Bounds aircraft)
     {
-        if (!RunwayLayout.TryFrame(path, out Vector2 a, out Vector2 b)) return null;
+        if (!RunwayLayout.TryFrame(path, out Vector2 a, out Vector2 b) || terminal.centerPointArray is not { Length: >= 2 } c
+            || terminal.polygonArray is not { Length: >= 3 }) return null;
         float length = Vector2.Distance(a, b);
         if (length < MinRunwayLength) return null;
         var site = new RunwayLayout(path.path_variant, path.width, length);
         Vector2 u = (b - a).normalized, right = new Vector2(u.y, -u.x);
         Vector2 Local(Vector2 p) => reverse ? site.Mirror(p) : p;
+        Vector2 centre = new(c[0], c[1]);
+        var worldCenter = new Vector3(centre.x, 1000f, centre.y);
+        worldCenter.y = Utils.GetGroundHeight(worldCenter);
+        var lot = BuildingMeshUtils.LocalParcel(parcel, worldCenter);
+        if (lot == null) return null;
+        var apron = SiteGrading.Flat(terminal, parcel, lot, worldCenter) ?? lot;
+        Vector2 edge = site.Boundary(gate);
+        var footprint = OpenSpaceLayout.AirportFootprint(BuildingMeshUtils.GetFootprint(terminal), apron, lot);
+        var walls = ModularBuildingMeshBuilder.ResolveWalls(terminal, footprint,
+            BuildingMeshUtils.ResolveModelNaming(terminal).Prefix, BuildingMeshBuilder.GetModelType(terminal));
+        var route = OpenSpaceLayout.ParkingRoute(footprint, walls, apron,
+            a - centre + u * edge.x + right * edge.y, aircraft);
+        if (route == null) return null;
+        Vector2 OnApron(int index)
+        {
+            Vector2 d = centre - a + route[index];
+            return Local(new Vector2(Vector2.Dot(d, u), Vector2.Dot(d, right)));
+        }
         Vector2 OnRunway(float s) => new(s, site.Runway);
         Vector3 At(Vector2 local)
         {
@@ -172,8 +196,6 @@ public sealed partial class AmbientVehicleManager
         speeds.Add(ApproachSpeed);
         Add(touchdown, TouchdownSpeed);
         Vector2 junction = Local(site.Junction(gate));
-        Vector2 boundary = Local(site.Boundary(gate));
-        Vector2 stand = boundary + Vector2.up * (gate.Side * StandFromEdge);
         if (site.Parallel)
         {
             // 斜めの出口を抜けてそのまま前進できる便だけが使う。それ以外は終端で曲がって戻る。
@@ -199,11 +221,12 @@ public sealed partial class AmbientVehicleManager
             Add(OnRunway(Mathf.Min(length - 100f, TouchdownFrom + RolloutLength)), TaxiSpeed * 1.5f);
         }
         Add(junction, TaxiSpeed);
-        Add(boundary, TaxiSpeed);
-        Add(stand, MinFlightSpeed);
+        for (int i = route.Length - 1; i >= 0; i--)
+            Add(OnApron(i), i == 0 ? MinFlightSpeed : TaxiSpeed);
         int parked = points.Count - 1;
-        Add(boundary, TaxiSpeed);
+        for (int i = 1; i < route.Length; i++) Add(OnApron(i), TaxiSpeed);
         Add(junction, TaxiSpeed);
+        int pushbackEnd = points.Count - 1;
         for (int i = site.Spine.Count - 1; i >= 0; i--)
             if (site.Spine[i].x < junction.x) Add(site.Spine[i], TaxiSpeed);
         Add(OnRunway(site.Turn), MinFlightSpeed);
@@ -214,15 +237,13 @@ public sealed partial class AmbientVehicleManager
         for (int i = 1; i < points.Count; i++) along[i] = along[i - 1] + Vector3.Distance(points[i - 1], points[i]);
         return new Flight
         {
-            agentId = gate.Agent, points = points.ToArray(), speeds = speeds.ToArray(), along = along, parkIndex = parked,
+            agentId = gate.Agent, points = points.ToArray(), speeds = speeds.ToArray(), along = along, parkIndex = parked, pushbackEnd = pushbackEnd,
             stay = Random.Range(MinStayHours, MaxStayHours) * 3600f,
         };
     }
 
-    private void LaunchFlight(Flight flight)
+    private void LaunchFlight(Flight flight, PropRenderModel model)
     {
-        PropRenderModel model = GetModel(Airliner.model);
-        if (model == null) return;
         flight.lift = Mathf.Max(0f, -model.bounds.min.y);
         if (Random.value < StartParkedChance)
         {
@@ -245,7 +266,11 @@ public sealed partial class AmbientVehicleManager
     {
         Flight flight = v.flight;
         float park = flight.along[flight.parkIndex];
-        if (flight.s >= park && flight.parkedUntil < 0f) flight.parkedUntil = TrafficClock.Time + flight.stay;
+        if (flight.s >= park && flight.parkedUntil < 0f)
+        {
+            flight.parkedUntil = TrafficClock.Time + flight.stay;
+            VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, flight.agentId);
+        }
         if (flight.s >= park && TrafficClock.Time < flight.parkedUntil) return;
         float limit = flight.parkedUntil < 0f ? park : flight.along[flight.along.Length - 1];
         v.speed = FlightSpeed(flight, flight.s);
@@ -279,11 +304,16 @@ public sealed partial class AmbientVehicleManager
         float t = span > 1e-4f ? Mathf.Clamp01((flight.s - flight.along[i]) / span) : 1f;
         v.position = Vector3.Lerp(from, to, t) + Vector3.up * flight.lift;
         Vector3 d = to - from;
+        // 離陸滑走では加速に先立って推力を上げ、着陸後は実際の減速に合わせて絞る。
+        flight.thrust = Mathf.InverseLerp(TaxiSpeed, LiftOffSpeed, Mathf.Max(v.speed, flight.speeds[i + 1]));
+        flight.velocity = d.normalized * v.speed;
+        // 停止点は二分探索で復路の先頭になる。駐機中とプッシュバック中は進行方向と機首が逆。
+        if (i >= flight.parkIndex && i < flight.pushbackEnd) d = -d;
         float horizontal = new Vector2(d.x, d.z).magnitude;
         if (horizontal < 1e-3f) return;
         float target = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
         bool airborne = i == 0 || i >= flight.points.Length - 2;
-        v.heading = snap || airborne ? target : Mathf.MoveTowardsAngle(v.heading, target, GroundTurnRate * dt);
+        v.heading = snap || airborne || i == flight.parkIndex ? target : Mathf.MoveTowardsAngle(v.heading, target, GroundTurnRate * dt);
         v.climb = d.y / horizontal;
     }
 }

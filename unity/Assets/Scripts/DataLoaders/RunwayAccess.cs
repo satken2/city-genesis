@@ -41,17 +41,23 @@ internal static class RunwayAccess
         Vector2 centre = new(c[0], c[1]), min = site[0], max = min;
         foreach (var p in site) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
         var bounds = Rect.MinMaxRect(centre.x + min.x - 5, centre.y + min.y - 5, centre.x + max.x + 5, centre.y + max.y + 5);
+        (Vector2, Vector2)? frontage = null;
+        float longest = 0;
         foreach (var path in cache.PathsIn(bounds))
         {
             if (path.path_type != Constants.PATH_RUNWAY || !RunwayLayout.TryFrame(path, out var a, out var b)) continue;
+            float length = Vector2.Distance(a, b);
+            if (length <= longest) continue;
             foreach (var gate in Gates(path))
             {
                 if (gate.Agent != terminal.agent_id) continue;
                 Vector2 u = (b - a).normalized;
                 Vector2 edge = a - centre + new Vector2(u.y, -u.x) * (gate.Side * path.width * .5f);
-                return (edge + u * gate.From, edge + u * gate.To);
+                longest = length;
+                frontage = (edge + u * gate.From, edge + u * gate.To);
+                break;
             }
         }
-        return null;
+        return frontage;
     }
 }

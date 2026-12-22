@@ -8,6 +8,7 @@
 
 import type { ReactNode } from "react";
 import {
+  RUNWAY_TRAFFIC_AIRLINER,
   VEHICLE_BUS,
   VEHICLE_COMMERCIAL,
   VEHICLE_CONSTRUCTION,
@@ -119,6 +120,12 @@ const VEHICLE_SHAPES: Record<number, ReactNode> = {
   ),
 };
 
+const AIRCRAFT_SHAPES: Record<string, ReactNode> = {
+  [RUNWAY_TRAFFIC_AIRLINER]: (
+    <path d="M21 12C21 10.9 19.5 10.5 17.5 10.5H14.5L9.5 3.5H7.2L9.8 10.5H5.5L3.8 8H2.2L3.2 12L2.2 16H3.8L5.5 13.5H9.8L7.2 20.5H9.5L14.5 13.5H17.5C19.5 13.5 21 13.1 21 12Z" />
+  ),
+};
+
 const FALLBACK_SHAPE = <circle cx="12" cy="12" r="7" />;
 
 type VehicleIconProps = {
@@ -145,6 +152,34 @@ export function VehicleIcon({ vehicleType, label, size = 22 }: VehicleIconProps)
     >
       <title>{label}</title>
       {VEHICLE_SHAPES[vehicleType] ?? FALLBACK_SHAPE}
+    </svg>
+  );
+}
+
+type AircraftIconProps = {
+  aircraftType: string;
+  /** Aircraft type name for accessibility and tooltips. */
+  label: string;
+  /** Side length (px). */
+  size?: number;
+};
+
+export function AircraftIcon({ aircraftType, label, size = 22 }: AircraftIconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="img"
+      aria-label={label}
+    >
+      <title>{label}</title>
+      {AIRCRAFT_SHAPES[aircraftType] ?? FALLBACK_SHAPE}
     </svg>
   );
 }

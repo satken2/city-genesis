@@ -32,6 +32,83 @@ public static class AlertsQA
         return list;
     }
 
+    private static void CheckWindowFire(Assembly source, Func<string, int> bit)
+    {
+        var host = new GameObject("WindowFireQA");
+        var manager = host.AddComponent(source.GetType("FireEffectManager"));
+        var alerts = manager.GetType().GetMethod("ApplyAlerts");
+        var alertType = source.GetType("AlertItem");
+        var item = Item(alertType, "id", 42, "center_point", new List<float> { 0, 0 },
+            "alert", bit("ALERT_AGENT_ON_FIRE"), "status", bit("STATUS_ACTIVE"));
+        var building = Item(source.GetType("GeneratedModels.BuildingSummary"), "agent_id", 42,
+            "bd_type", bit("BUILDING_OFFICE"), "status", bit("STATUS_ACTIVE"));
+        var glass = new Material(Shader.Find("Custom/FireParticle")) { name = "BD_WINDOW" };
+        var mesh = new Mesh();
+        mesh.vertices = new Vector3[] {
+            new(0,1,2), new(2,1,2), new(2,3,2), new(0,3,2),
+            new(3,1,2), new(5,1,2), new(5,3,2), new(3,3,2),
+            new(0,0,6), new(8,0,6), new(8,8,6), new(0,8,6),
+            new(0,9,0), new(2,9,0), new(1,9,1),
+            new(0,1,1.985f), new(2,1,1.985f), new(2,3,1.985f), new(0,3,1.985f)
+        };
+        mesh.triangles = new[] { 15,17,16, 15,18,17, 0,1,2, 0,2,3, 4,5,6, 4,6,7, 8,9,10, 8,10,11, 12,13,14 };
+        var result = Activator.CreateInstance(source.GetType("BuildingMeshResult"), new object[] { mesh, new[] { glass }, null });
+        var prepare = source.GetType("BuildingWindowLights").GetMethod("Prepare");
+        Mesh Prepare(bool far) => (Mesh)prepare.Invoke(null, new object[] { result, building, far });
+        Check(Prepare(false) == null, "通常時は窓の炎のメッシュを持たない");
+        alerts.Invoke(manager, new object[] { List(alertType, item) });
+        Check(Prepare(true) == null, "遠景では窓の炎を省略");
+        Mesh fire = Prepare(false);
+        Check(fire != null && fire.vertexCount == 10 * 8, "単窓2枚と4列2階の全窓に炎。ガラスの裏面・対角線の重複と天窓を除外");
+        var expected = new HashSet<Vector3Int> { new(1,2,2), new(4,2,2) };
+        for (int x = 1; x < 8; x += 2)
+        for (int y = 2; y < 8; y += 4) expected.Add(new Vector3Int(x, y, 6));
+        var vertices = fire.vertices;
+        for (int i = 0; i < vertices.Length; i += 8)
+        {
+            var p = vertices[i];
+            Check(fire.normals[i].z > .99f && p.z > Mathf.Round(p.z), "窓の外向きに発生");
+            Check(expected.Remove(new Vector3Int(Mathf.RoundToInt(p.x), Mathf.CeilToInt(p.y), Mathf.RoundToInt(p.z))), "各窓に一組だけ配置");
+        }
+        var owner = new GameObject("FireBuilding");
+        var identity = owner.AddComponent(source.GetType("RenderCacheIdentity"));
+        identity.GetType().GetField("windowFlames", Flags).SetValue(identity, fire);
+        var effects = (IDictionary)manager.GetType().GetField("_effects", Flags).GetValue(manager);
+        object effect = effects[42];
+        var kind = effect.GetType().GetField("Kind").GetValue(effect);
+        void Sync(GameObject model) => manager.GetType().GetMethod("SyncPlacement", Flags).Invoke(manager, new[] { effect, kind, model });
+        GameObject Root() => (GameObject)effect.GetType().GetField("Root").GetValue(effect);
+        Sync(owner);
+        var root = Root();
+        Check(root.GetComponentInChildren<MeshFilter>().sharedMesh == fire, "詳細化後は全窓を一棟のメッシュで描く");
+        Check(root.GetComponentInChildren<MeshRenderer>().sharedMaterial.IsKeywordEnabled("WINDOW_FLAMES"), "窓用の炎を選択");
+        foreach (string name in new[] { "Embers", "LocalSmoke" })
+        {
+            var ps = root.transform.Find(name).GetComponent<ParticleSystem>();
+            Check(ps.shape.mesh == fire, "窓の頂点から放出 " + name);
+            ps.Simulate(2, true, true, false);
+            Check(ps.particleCount > 0, "窓から発生 " + name);
+            var buffer = new ParticleSystem.Particle[ps.main.maxParticles];
+            int count = ps.GetParticles(buffer);
+            int outside = 0;
+            for (int i = 0; i < count; i++) if (buffer[i].position.z > 1.5f) outside++;
+            Check(outside > count / 2, "窓の外へ進む " + name);
+        }
+        Sync(owner);
+        Check(Root() == root, "同じ形状では煙柱を維持");
+        Sync(null);
+        Check(Root().transform.Find("Flames") != null && !root.activeSelf, "退避では屋根の炎だけに切り替える");
+        alertType.GetField("status").SetValue(item, bit("STATUS_COLLAPSED"));
+        alerts.Invoke(manager, new object[] { List(alertType, item) });
+        Check(Prepare(false) == null && Root().GetComponentsInChildren<ParticleSystem>().Length == 1, "倒壊後は白煙だけ");
+        alerts.Invoke(manager, new object[] { List(alertType) });
+        Check(effects.Count == 0, "消火時に炎を除去");
+        UnityEngine.Object.DestroyImmediate(owner);
+        UnityEngine.Object.DestroyImmediate(host);
+        UnityEngine.Object.DestroyImmediate(mesh);
+        UnityEngine.Object.DestroyImmediate(glass);
+    }
+
     public static void Run()
     {
         if (!Application.isPlaying)
@@ -209,9 +286,10 @@ public static class AlertsQA
             applyResponse(Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", List(warningType)));
             Check(entries.Count == 0, "警告の解消でバブルを削除");
             TrafficAccidentsQA.Run(source, Check);
+            CheckWindowFire(source, bit);
             UnityEngine.Object.DestroyImmediate(managerGO);
             UnityEngine.Object.DestroyImmediate(factoryGO);
-            File.WriteAllText("result.txt", "PASS: alerts, traffic accidents, placement, smoke, filters, lifecycle (" + checks + " checks)");
+            File.WriteAllText("result.txt", "PASS: alerts, traffic accidents, placement, window fire, smoke, filters, lifecycle (" + checks + " checks)");
             EditorApplication.Exit(0);
         }
         catch (Exception error)

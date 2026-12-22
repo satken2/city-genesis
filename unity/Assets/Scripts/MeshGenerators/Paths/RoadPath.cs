@@ -496,6 +496,19 @@ public class RoadPath : IPathMeshGenerator
                     cachedMaterials[i] = GetOrCreatePartMaterial(originalMaterials[i], PathDrawContext.PaintColor);
                 }
                 targetMr.sharedMaterials = cachedMaterials;
+                if (prefabName.EndsWith("/track", StringComparison.Ordinal)
+                    && Array.Exists(cachedMaterials, m => m != null && m.IsKeywordEnabled("_TRACK_BALLAST")))
+                {
+                    // 曲げる前の1タイルで軌道中心からの横位置と枕木の位相を記録する。
+                    // B=0.5 で軌道を識別し、同じ砕石を使う道床や分岐面の既定色と区別する。
+                    var tile = channel.GetMesh(0);
+                    for (int i = 0; i < tile.vertices.Length; i++)
+                    {
+                        Vector3 p = tile.vertices[i];
+                        float along = Mathf.InverseLerp(fittingBounds.min.z, fittingBounds.max.z, p.z);
+                        tile.colors[i] = new Color(.5f + p.x / 8f, along, .5f, 1f);
+                    }
+                }
                 if (isBody && meshToUse.subMeshCount == 1 && cachedMaterials.Length > 0 &&
                     cachedMaterials[0] != null && cachedMaterials[0].IsKeywordEnabled("_DIRT_WHEEL_TRACKS"))
                 {
@@ -1288,12 +1301,44 @@ public class RoadPath : IPathMeshGenerator
         bool ropeway = IsRopewayVariant(pathData.path_variant);
         Material bodyMaterial = ResolveBodyMaterial(pathData.path_variant, pathData.appearance, pathData.path_type);
         bool isRoadSurface = baseHeight <= 0f && pathData.path_type != Constants.PATH_WATER;
+        bool hasSidewalk = sidewalkWidth > 0f;
+        // 終点の左右はノードから外を向いた基準なので、進行方向と逆になる。歩道と補完面は同じ切り口を使う。
+        List<Vector2> leftWalk = null, rightWalk = null;
+        if (hasSidewalk)
+        {
+            float length = spline.CalculateLength();
+            GetSidewalkClipRange(length, startSidewalkSetback.LeftOutwardSetback, endSidewalkSetback.RightOutwardSetback, out double lf, out double lt);
+            GetSidewalkClipRange(length, startSidewalkSetback.RightOutwardSetback, endSidewalkSetback.LeftOutwardSetback, out double rf, out double rt);
+            leftWalk = access.Remaining(-1, lf, lt);
+            rightWalk = access.Remaining(1, rf, rt);
+        }
+        // 長い街路は親が通常表示のまま、路面の部品だけが区間単位で接写に切り替わる。
+        GameObject GroundBody(double from, double to)
+        {
+            var previous = PathDrawContext.PartCreated;
+            if (pathData.path_type == Constants.PATH_STREET && pathData.status == Constants.STATUS_ACTIVE &&
+                PathDrawContext.BatchedDrawing && (PathDrawContext.CurrentDrawLod == DrawLod.Close || spline.CalculateLength() >= SECTION_LOD_MIN_LENGTH))
+            {
+                PathDrawContext.PartCreated += (part, source, _, a, b) =>
+                {
+                    if (PathDrawContext.CurrentDrawLod == DrawLod.Close)
+                        RoadEdgeSurface.Attach(part, source, pathData, width, hasSidewalk, bodyMaterial,
+                            leftWalk ?? access.Remaining(-1), rightWalk ?? access.Remaining(1), a, b);
+                };
+            }
+            try
+            {
+                return CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false,
+                    $"{typeBase}/body", clipFrom: from, clipTo: to, singleSpan: singleSpan, roadSurface: isRoadSurface);
+            }
+            finally { PathDrawContext.PartCreated = previous; }
+        }
         GameObject roadBody = null;
         if (hasElevatedBody)
         {
             foreach (var range in groundRanges)
             {
-                GameObject part = CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", clipFrom: range.From, clipTo: range.To, singleSpan: singleSpan, roadSurface: isRoadSurface);
+                GameObject part = GroundBody(range.From, range.To);
                 if (roadBody == null) roadBody = part;
             }
             foreach (var range in elevatedRanges)
@@ -1304,7 +1349,7 @@ public class RoadPath : IPathMeshGenerator
         }
         else
         {
-            roadBody = CreateSplineMesh(container, spline, $"{variantBase}/body", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE, false, $"{typeBase}/body", singleSpan: singleSpan, roadSurface: isRoadSurface);
+            roadBody = GroundBody(0, 1);
         }
         if (ropeway)
             CreateSplineMesh(container, spline, $"{variantBase}/station_shell", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
@@ -1328,8 +1373,6 @@ public class RoadPath : IPathMeshGenerator
 
         // Offset calculation (all CreateSplineMesh inputs are part-center positions;
         // CreateSplineMesh corrects prefab pivot differences relative to bounds center).
-        bool hasSidewalk = sidewalkWidth > 0f;
-
         // Sidewalks occupy the road-edge strip [width/2 - sidewalkWidth, width/2].
         // Place trees about one quarter sidewalk width outward from curb (strip inner edge).
 
@@ -1444,17 +1487,9 @@ public class RoadPath : IPathMeshGenerator
             // (left-side part convention); retain source on left, X-mirror on right.
             float sidewalkCenterOffset = (width * 0.5f) - (sidewalkWidth * 0.5f);
 
-            // Map sidewalk setbacks (end trimming for endcaps) to clip values.
-            // setback sides use node frame (looking outward from node):
-            //   Start node: outward=spline forward → node-left=spline left.
-            //   End node: outward=spline backward → node-left=spline right.
-            float splineLenForClip = spline.CalculateLength();
-            GetSidewalkClipRange(splineLenForClip, startSidewalkSetback.LeftOutwardSetback, endSidewalkSetback.RightOutwardSetback, out double leftClipFrom, out double leftClipTo);
-            GetSidewalkClipRange(splineLenForClip, startSidewalkSetback.RightOutwardSetback, endSidewalkSetback.LeftOutwardSetback, out double rightClipFrom, out double rightClipTo);
-
             var sidewalks = new List<PartPlacement>();
-            foreach (var range in access.Remaining(-1, leftClipFrom, leftClipTo)) sidewalks.Add(new PartPlacement(-sidewalkCenterOffset, false, range.x, range.y));
-            foreach (var range in access.Remaining(1, rightClipFrom, rightClipTo)) sidewalks.Add(new PartPlacement(sidewalkCenterOffset, true, range.x, range.y));
+            foreach (var range in leftWalk) sidewalks.Add(new PartPlacement(-sidewalkCenterOffset, false, range.x, range.y));
+            foreach (var range in rightWalk) sidewalks.Add(new PartPlacement(sidewalkCenterOffset, true, range.x, range.y));
             CreateSplineMeshes(container, spline, $"{variantBase}/sidewalk", sidewalkWidth, RoadPartHeights.SIDEWALK_ABOVE_SPLINE, $"{typeBase}/sidewalk", sidewalks);
         }
         else

@@ -31,6 +31,8 @@ type RestrictionFieldsProps = {
   onChange: (values: RestrictionValues) => void;
   /** True disables and grays out all fields. */
   disabled: boolean;
+  /** Hide the regulation input fields while keeping the section header, children, and save row. */
+  hideFields?: boolean;
   onSave?: () => void;
   saving?: boolean;
   /** Disable only saving (e.g. when unchanged) while keeping inputs editable. */
@@ -80,6 +82,7 @@ export function RestrictionFields({
   values,
   onChange,
   disabled,
+  hideFields = false,
   onSave,
   saving,
   saveDisabled = false,
@@ -114,73 +117,75 @@ export function RestrictionFields({
     <section className="agent-detail-section">
       {title && <h3 className="agent-detail-section-title">{title}</h3>}
       {children}
-      <div className="restriction-fields">
-        <div className="agent-detail-grid">
-          <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
-            {t("parcel.allowedBdMask")}
-          </span>
-          <div className="agent-detail-value">
-            <AllowedBdMaskInput
-              value={values.allowed_bd_mask}
-              onChange={handleBdMaskChange}
-              disabled={disabled}
-              getLabel={(key) => t(key)}
-            />
-          </div>
+      {!hideFields && (
+        <div className="restriction-fields">
+          <div className="agent-detail-grid">
+            <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
+              {t("parcel.allowedBdMask")}
+            </span>
+            <div className="agent-detail-value">
+              <AllowedBdMaskInput
+                value={values.allowed_bd_mask}
+                onChange={handleBdMaskChange}
+                disabled={disabled}
+                getLabel={(key) => t(key)}
+              />
+            </div>
 
-          <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
-            {t("parcel.limitCoverageRatio")}
-          </span>
-          <div className="restriction-input-with-suffix">
-            <input
-              className="restriction-input restriction-input--narrow"
-              type="number"
-              min={0}
-              max={100}
-              step={0.1}
-              value={ratioToPercentInputString(values.limit_coverage_ratio)}
-              onChange={(e) => handleCoveragePercentChange(e.target.value)}
-              disabled={disabled}
-              placeholder="—"
-            />
-            <span className="restriction-input-unit">{t("parcel.unitPercent")}</span>
-          </div>
+            <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
+              {t("parcel.limitCoverageRatio")}
+            </span>
+            <div className="restriction-input-with-suffix">
+              <input
+                className="restriction-input restriction-input--narrow"
+                type="number"
+                min={0}
+                max={100}
+                step={0.1}
+                value={ratioToPercentInputString(values.limit_coverage_ratio)}
+                onChange={(e) => handleCoveragePercentChange(e.target.value)}
+                disabled={disabled}
+                placeholder="—"
+              />
+              <span className="restriction-input-unit">{t("parcel.unitPercent")}</span>
+            </div>
 
-          <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
-            {t("parcel.limitVolumeRatio")}
-          </span>
-          <div className="restriction-input-with-suffix">
-            <input
-              className="restriction-input restriction-input--narrow"
-              type="number"
-              min={0}
-              step={10}
-              value={ratioToPercentInputString(values.limit_volume_ratio)}
-              onChange={(e) => handleVolumePercentChange(e.target.value)}
-              disabled={disabled}
-              placeholder="—"
-            />
-            <span className="restriction-input-unit">{t("parcel.unitPercent")}</span>
-          </div>
+            <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
+              {t("parcel.limitVolumeRatio")}
+            </span>
+            <div className="restriction-input-with-suffix">
+              <input
+                className="restriction-input restriction-input--narrow"
+                type="number"
+                min={0}
+                step={10}
+                value={ratioToPercentInputString(values.limit_volume_ratio)}
+                onChange={(e) => handleVolumePercentChange(e.target.value)}
+                disabled={disabled}
+                placeholder="—"
+              />
+              <span className="restriction-input-unit">{t("parcel.unitPercent")}</span>
+            </div>
 
-          <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
-            {t("parcel.limitHeight")}
-          </span>
-          <div className="restriction-input-with-suffix">
-            <input
-              className="restriction-input restriction-input--narrow"
-              type="number"
-              min={0}
-              step={0.5}
-              value={toMeterInputString(values.limit_height)}
-              onChange={(e) => handleHeightChange(e.target.value)}
-              disabled={disabled}
-              placeholder="—"
-            />
-            <span className="restriction-input-unit">{t("parcel.unitMeter")}</span>
+            <span className={`agent-detail-label${disabled ? " restriction-label--disabled" : ""}`}>
+              {t("parcel.limitHeight")}
+            </span>
+            <div className="restriction-input-with-suffix">
+              <input
+                className="restriction-input restriction-input--narrow"
+                type="number"
+                min={0}
+                step={0.5}
+                value={toMeterInputString(values.limit_height)}
+                onChange={(e) => handleHeightChange(e.target.value)}
+                disabled={disabled}
+                placeholder="—"
+              />
+              <span className="restriction-input-unit">{t("parcel.unitMeter")}</span>
+            </div>
           </div>
         </div>
-      </div>
+      )}
       {onSave && (
         <div className="restriction-save-row">
           {saveError && (

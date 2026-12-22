@@ -59,6 +59,12 @@
       "23": "Kereta api laju",
       "24": "Monorel"
     },
+    "runwayTraffic": "Trafik udara",
+    "runwayFlights": "Penerbangan (sehari)",
+    "runwayCapacity": "{{used}} / {{capacity}} penerbangan",
+    "aircraft": {
+      "airliner": "Pesawat penumpang"
+    },
     "action": {
       "delete": "Padam",
       "editShape": "Edit bentuk",

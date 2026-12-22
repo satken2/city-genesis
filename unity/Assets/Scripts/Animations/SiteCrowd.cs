@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GeneratedModels;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
     private const float QUEUE_SPACING = .8f;     // Gap between people in a queue (m).
     private const float WALK_SPREAD = .6f;       // Half-width across the line that walkers keep within (m).
     private const float STAND_SPREAD = 1.2f;
+    private const float PLAZA_SECONDS = 20f;    // 乗車・降車の各流れが駅前に見える時間の目安。
     private const float QUEUE_SPREAD = .1f;
     private const float WALK_SPEED_JITTER = .25f;
     private const float QUEUE_TURN = 9f;         // Seconds between people leaving the head of a queue.
@@ -43,14 +45,16 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
     private Line[] lines;
     private Renderer body;
     private bool drawing;
+    private int[] stationSlots;
+    private int passengers;
+    public bool? StationEnd { get; private set; }
 
     protected override float MovingSize => PERSON;
 
-    public static void Attach(GameObject building, BuildingMotionParts parts, BuildingSummary record)
+    private static SiteCrowd Create(GameObject building, BuildingMotionParts parts)
     {
-        if (parts == null || record == null || (parts.Crowds.Count == 0 && parts.Visitors.Count == 0)) return;
         var crowd = building.AddComponent<SiteCrowd>();
-        crowd.body = building.GetComponent<Renderer>();
+        crowd.body = building.GetComponentInChildren<Renderer>();
         crowd.lines = new Line[parts.Crowds.Count];
         for (int i = 0; i < parts.Crowds.Count; i++)
         {
@@ -60,6 +64,13 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
             crowd.lines[i] = new Line { kind = marker.Kind, set = marker.Set, a = a, b = b, length = Vector3.Distance(a, b),
                 side = along.sqrMagnitude > 1e-6f ? Vector3.Cross(Vector3.up, along).normalized : Vector3.right };
         }
+        return crowd;
+    }
+
+    public static void Attach(GameObject building, BuildingMotionParts parts, BuildingSummary record)
+    {
+        if (parts == null || record == null || (parts.Crowds.Count == 0 && parts.Visitors.Count == 0)) return;
+        var crowd = Create(building, parts);
         if (parts.Visitors.Count > 0)
         {
             // Shares beyond the whole visitors are scaled down together, keeping their proportions.
@@ -73,8 +84,65 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
         crowd.Begin(record.agent_id);
     }
 
+    public static void AttachStation(GameObject house, BuildingMotionParts parts, int seed, bool atEnd)
+    {
+        var crowd = Create(house, parts);
+        crowd.StationEnd = atEnd;
+        // 短い玄関にも一人は通れる。空いている間は各線に一人ずつ、歩行と待ち合わせを交互に埋める。
+        var walk = new List<int>();
+        var wait = new List<int>();
+        for (int rank = 0; ; rank++)
+        {
+            int before = walk.Count + wait.Count;
+            for (int i = 0; i < crowd.lines.Length; i++)
+            {
+                Line line = crowd.lines[i];
+                if (rank >= Mathf.Max(1, Mathf.RoundToInt(Capacity(line)))) continue;
+                (line.kind == BuildingMotionParts.CrowdKind.Walk ? walk : wait).Add(i);
+            }
+            if (before == walk.Count + wait.Count) break;
+        }
+        crowd.stationSlots = new int[walk.Count + wait.Count];
+        int next = 0;
+        for (int i = 0; i < Mathf.Max(walk.Count, wait.Count); i++)
+        {
+            if (i < walk.Count) crowd.stationSlots[next++] = walk[i];
+            if (i < wait.Count) crowd.stationSlots[next++] = wait[i];
+        }
+        crowd.Begin(seed);
+    }
+
+    /// <summary>歩道に最も近い歩行線の広場側 b を経由し、改札側 a まで歩く。</summary>
+    public bool TryEntrance(Vector3 sidewalk, out Vector3 via, out Vector3 door)
+    {
+        via = door = default;
+        float best = float.PositiveInfinity;
+        foreach (var line in lines)
+        {
+            if (line.kind != BuildingMotionParts.CrowdKind.Walk) continue;
+            float d = Utils.XZDistanceSquared(line.b, sidewalk);
+            if (d >= best) continue;
+            best = d;
+            via = line.b;
+            door = line.a;
+        }
+        return best < float.PositiveInfinity;
+    }
+
+    // 駅はパスなので建物台帳への照会や常駐登録をせず、表示範囲内の乗降客と一緒に描く。
+    public void AddPassengers(PedestrianFigures figures, float boardingsPerSecond)
+    {
+        if (boardingsPerSecond <= 0) return;
+        // 乗車実績の少ない駅でも、利用のない駅と見分けられるようにする。
+        int count = Mathf.Clamp(Mathf.RoundToInt(2 * boardingsPerSecond * PLAZA_SECONDS), 1, stationSlots.Length);
+        while (passengers < count) lines[stationSlots[passengers++]].count++;
+        while (passengers > count) lines[stationSlots[--passengers]].count--;
+        AddFigures(figures);
+    }
+
     protected override void Refresh()
     {
+        if (StationEnd.HasValue) return;
         float rate = 0f;
         if (Playing && CityDataCache.Instance != null && CityDataCache.Instance.TryGetBuilding(Seed, out BuildingSummary record))
             rate = BuildingMotion.OperationRate(record);
@@ -95,6 +163,7 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
 
     private void OnDestroy()
     {
+        if (StationEnd.HasValue) return;
         PedestrianFigures.Unregister(this);
         PedestrianFigures.ClearVisitors(Seed, this);
     }
@@ -135,14 +204,20 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
         for (int k = 0; k < line.count; k++)
         {
             int key = Key(index, k);
-            float speed = PedestrianManager.WalkSpeed * (1 + WALK_SPEED_JITTER * (2 * Sample(key, 0, SALT_SPEED) - 1));
-            double t = clock * speed / line.length + Sample(key, 0, SALT_PHASE);
+            // 狭い出入口では同じ線の人が追い越し合わないよう、歩く速さと向きをそろえて間隔を空ける。
+            int flow = StationEnd.HasValue ? Key(index, 0) : key;
+            float speed = PedestrianManager.WalkSpeed * (1 + WALK_SPEED_JITTER * (2 * Sample(flow, 0, SALT_SPEED) - 1));
+            double t = clock * speed / line.length + Sample(flow, 0, SALT_PHASE);
+            if (StationEnd.HasValue) t += (double)k / line.count;
             long cycle = (long)Math.Floor(t);
             float f = (float)(t - cycle);
-            bool outward = Sample(key, cycle, SALT_WAY) < .5f;
+            bool outward = StationEnd.HasValue && line.count > 1 ? ((Seed + index) & 1) == 0 : Sample(key, cycle, SALT_WAY) < .5f;
             Vector3 from = outward ? line.a : line.b, to = outward ? line.b : line.a;
-            Vector3 position = Vector3.Lerp(from, to, f) + line.side * (WALK_SPREAD * (2 * Sample(key, cycle, SALT_SIDE) - 1));
-            float fade = Mathf.Clamp01(Mathf.Min(f, 1 - f) * line.length / (speed * FADE));
+            float spread = StationEnd.HasValue ? .26f : WALK_SPREAD;
+            Vector3 position = Vector3.Lerp(from, to, f) + line.side * (spread * (2 * Sample(key, cycle, SALT_SIDE) - 1));
+            float fadeDistance = speed * FADE;
+            if (StationEnd.HasValue) fadeDistance = Mathf.Min(fadeDistance, Mathf.Min(.1f * line.length, .25f));
+            float fade = Mathf.Clamp01(Mathf.Min(f, 1 - f) * line.length / fadeDistance);
             figures.Add(set, Variant(key, cycle), position, to - from, f * line.length + 2 * Sample(key, 0, SALT_GAIT), true, fade);
         }
     }
@@ -184,8 +259,12 @@ public sealed class SiteCrowd : BuildingAnimation, PedestrianFigures.ISource
             double t = clock / stay + Sample(key, 0, SALT_PHASE);
             long cycle = (long)Math.Floor(t);
             float f = (float)(t - cycle);
-            Vector3 position = Vector3.Lerp(line.a, line.b, Sample(key, cycle, SALT_ALONG))
-                + line.side * (STAND_SPREAD * (2 * Sample(key, cycle, SALT_SIDE) - 1));
+            float along = Sample(key, cycle, SALT_ALONG);
+            // 柱やベンチが近い駅前では、各人の区間を分け、立ち位置を舗装の狭い帯に収める。
+            if (StationEnd.HasValue) along = (k + Mathf.Lerp(.18f, .82f, along)) / line.count;
+            float spread = StationEnd.HasValue ? Mathf.Clamp(.08f * line.length, .16f, .4f) : STAND_SPREAD;
+            Vector3 position = Vector3.Lerp(line.a, line.b, along)
+                + line.side * (spread * (2 * Sample(key, cycle, SALT_SIDE) - 1));
             float angle = Sample(key, cycle, SALT_FACING) * Mathf.PI * 2;
             float fade = Mathf.Clamp01(Mathf.Min(f, 1 - f) * stay / FADE);
             figures.Add(set, Variant(key, cycle), position, new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)), 0, false, fade);

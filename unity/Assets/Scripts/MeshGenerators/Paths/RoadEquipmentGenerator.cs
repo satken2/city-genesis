@@ -356,6 +356,13 @@ public static class RoadEquipmentGenerator
         }
         var mesh = prefab != null ? prefab.GetComponent<MeshFilter>()?.sharedMesh : null;
         if (mesh == null) return RoadPartHeights.BODY_ABOVE_SPLINE;
+        return SurfaceHeightAt(mesh, widthFraction, out _);
+    }
+
+    // 歩道には縁石と舗装が別の材質で入る。敷地へつなぐ位置の上面と材質を同じ三角形から取る。
+    internal static float SurfaceHeightAt(Mesh mesh, float widthFraction, out int materialIndex)
+    {
+        int topIndex = 0;
         // Curb/walking-surface heights differ. Use top height at placement lateral position, not full bounds maximum.
         Vector3 point = mesh.bounds.center;
         point.x += widthFraction * mesh.bounds.size.x;
@@ -369,8 +376,17 @@ public static class RoadEquipmentGenerator
             if (Mathf.Abs(det) < 1e-8f) continue;
             float u = ((b.z-c.z)*(point.x-c.x)+(c.x-b.x)*(point.z-c.z))/det;
             float v = ((c.z-a.z)*(point.x-c.x)+(a.x-c.x)*(point.z-c.z))/det;
-            if (u >= -0.0001f && v >= -0.0001f && u+v <= 1.0001f)
-                top = Mathf.Max(top, u*a.y+v*b.y+(1f-u-v)*c.y);
+            if (u < -0.0001f || v < -0.0001f || u+v > 1.0001f) continue;
+            float y = u*a.y+v*b.y+(1f-u-v)*c.y;
+            if (y <= top) continue;
+            top = y;
+            topIndex = i;
+        }
+        materialIndex = 0;
+        while (materialIndex + 1 < mesh.subMeshCount && topIndex >= mesh.GetIndexCount(materialIndex))
+        {
+            topIndex -= (int)mesh.GetIndexCount(materialIndex);
+            materialIndex++;
         }
         return RoadPartHeights.SIDEWALK_ABOVE_SPLINE + (float.IsNegativeInfinity(top) ? 0f : top);
     }

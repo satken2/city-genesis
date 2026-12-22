@@ -34,7 +34,7 @@ Tiles, overview land, and external background terrain share surface rendering: p
 
 Grass near the camera follows the ground cover type. It uses the same road and water exclusions as [props](M_terrain-props.md). The entire [runway](A_path-geometry.md) site excludes trees. Once construction is complete, grass grows on the unpaved ground, clear of the runway, shoulders and taxiways.
 
-Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Farm exteriors with a crop, including stubble, exclude wild grass from the parcel. Construction sites and parcels with ground panels also have no grass. Rendering LOD does not affect grass coverage.
+Grass grows across the entire parcel when it is vacant or has a finished building with no ground panel. Farm exteriors with a crop, including stubble, exclude wild grass from the parcel. Construction sites and parcels with ground panels also have no grass. Building LOD does not affect grass coverage within the parcel. The [surface connecting the street to the site](G_road-meshes.md) excludes grass only while the road section is at close-up LOD.
 
 Each patch stores terrain elevation and grass coverage. Patches share blade meshes and omit undergrowth and blade detail with distance. Grass has no saved prop records or selection targets. Hiding it preserves the surface and shoulder textures.
 

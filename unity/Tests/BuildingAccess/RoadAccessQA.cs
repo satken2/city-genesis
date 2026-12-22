@@ -18,7 +18,12 @@ public static class RoadAccessQA
     static object New(string name) => Activator.CreateInstance(T(name));
     static object Get(object target, string name) => target.GetType().GetField(name)?.GetValue(target) ?? target.GetType().GetProperty(name).GetValue(target);
     static void Set(object target, string name, object value) => target.GetType().GetField(name).SetValue(target, value);
-    static object Call(string type, string method, params object[] args) => T(type).GetMethod(method).Invoke(null, args);
+    static object Call(string type, string method, params object[] args)
+    {
+        var target = T(type).GetMethod(method);
+        var parameters = target.GetParameters();
+        return target.Invoke(null, args.Concat(parameters.Skip(args.Length).Select(p => p.DefaultValue)).ToArray());
+    }
     static void Check(bool value, string message) { checks++; if (!value) throw new Exception(message); }
     static object Manager(string name)
     {
@@ -164,7 +169,7 @@ public static class RoadAccessQA
             int oppositeTrees=0, sidewalks=0;
             foreach(var transform in road.GetComponentsInChildren<Transform>())
             {
-                if(transform.name.StartsWith("tree(Clone)"))
+                if(transform.name is "tree(Clone)" or "tree_far(Clone)")
                 {
                     int side=transform.position.z>-8?-1:1;
                     Check(!(bool)plan.GetType().GetMethod("Blocks").Invoke(plan,new object[]{side,transform.position.x+100f,1.5f}),"Actual tree occupies opening");
@@ -212,7 +217,7 @@ public static class RoadAccessQA
         Dictionary(manager,"pathDataCache")[8]=distant;
         T("PathManager").GetMethod("RegisterPathCells",flags).Invoke(manager,new[]{distant});
         var normal=Enum.Parse(T("DrawLod"),"Normal");
-        object Key()=>T("PathManager").GetMethod("PathRenderKey",flags).Invoke(manager,new[]{path,normal,(object)false});
+        object Key()=>T("PathManager").GetMethod("PathRenderKey",flags).Invoke(manager,new[]{path,normal,(object)false,false});
         var before=Key();Call("BuildingRoadAccessIndex","Register",Building(3002));
         var after=Key();Check(!before.Equals(after),"Unloaded road LOD cache must invalidate on building arrival");
         Check(Dictionary(manager,"pendingBuildingAccessRebuilds").Contains(7),"Existing road must be queued");

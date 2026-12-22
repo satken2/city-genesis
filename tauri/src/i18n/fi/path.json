@@ -59,6 +59,12 @@
       "23": "Suurnopeusjunat",
       "24": "Monorail"
     },
+    "runwayTraffic": "Lentoliikenne",
+    "runwayFlights": "Lennot (päivässä)",
+    "runwayCapacity": "{{used}} / {{capacity}} lentoa",
+    "aircraft": {
+      "airliner": "Matkustajakoneet"
+    },
     "action": {
       "delete": "Poista",
       "editShape": "Muokkaa muotoa",

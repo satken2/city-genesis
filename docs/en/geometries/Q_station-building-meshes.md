@@ -22,8 +22,16 @@ Buildings stand at ends whose exit is a building and occupy exclusive rectangles
 - Parts use `Models/Stations/{path_variant}/{part}`, then shared `Models/Stations/{part}`. `body` supplies the building; `floor` supplies ground material.
 - `body` retains actual size. Its origin is the midpoint of the rectangle's inner edge nearest the line, coinciding with the path endpoint unless displaced to avoid tracks. Local +Z faces outward. Depth and lateral `house_offset` are built into the model; code neither recenters it nor adds the offset again. Buildings ground beneath their origins, requiring foundations extending underground and geometry fitting master occupancy.
 - Missing `body` uses a placeholder box matching the exclusive rectangle.
-- An available `floor` draws a terrain-following surface over that rectangle. Without any `floor`, no surface is created.
+- An available `floor` draws a terrain-following surface over that rectangle. Without any `floor`, no surface is created. The shared paving uses the building's origin and orientation and the same tile size as the level entrance floor. It reaches the edges of the exclusive area even when the station has no rotary.
 - Clicking a building or stairs opens path details because the station is the station building path itself.
+
+Each entrance can have walking lines (`crowd_walk`) and standing lines (`crowd_stand`) in the building's `body`. The children `a` and `b` mark the two ends. Place `a` of a walking line just outside the doors or stairs and `b` at the outer edge of the plaza. Place standing lines on the paving clear of walking routes and benches. The lines move and rotate with the building, so the same model works at either end of the passage even for side entrances. See [Pedestrian rendering](W_pedestrian-rendering.md) for counts and routes from the sidewalk.
+
+## Station names and lighting
+
+At normal and close detail, each visible building displays the station path's `name` over its entrance. This keeps signs legible even when the entrance is far enough from the passage that the passage itself remains at normal detail. Buildings at opposite ends share the same name. Renaming updates just the sign when the [city copy](H_data-loading.md) changes. If the name is blank, sign text is disabled, or the text cannot yet be drawn, the sign shows a train icon and “STATION”.
+
+Windows, station signs, and lights under the eaves and in the plaza light up as the sky darkens. Station buildings are paths, so lighting is independent of the power supply to buildings. Child objects of `body` whose names begin with `lamp_` mark the lights under the eaves. A narrow strip of `MAT_COVE_LIGHT` along the front edge of each plaza bench seat emits light.
 
 ## Exclusive-area placement
 

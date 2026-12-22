@@ -11,6 +11,7 @@ Unity renders city data from the core's HTTP API within resident cells. It keeps
 | Confirmed building, parcels, or paths (`world:objects_committed`, `edit_path:finish`) | Fetch the confirmed objects by ID and draw them first, then synchronize as above |
 | District detail save (`zone:updated`) | Reload that district only |
 | Public facility rename (`building:renamed`) | Fetch that building only and update its name in the city copy and on its close-up nameplate |
+| Station rename (`station:renamed`) | Fetch details for that station path and update the name in the city copy and on each entrance sign |
 | Forced reload | Remove all rendering objects and reload |
 | Session switch or game exit | Clear pending work and all data |
 

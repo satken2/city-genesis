@@ -261,7 +261,7 @@ public sealed class IncidentSceneManager : MonoBehaviour
             line.Sample(from, true, out var foot, out var tangent);
             side = Vector3.Dot(Vector3.Cross(Vector3.up, tangent), scene.center - foot) < 0f ? -1f : 1f;
         }
-        FireEffectManager.TryResolvePlacement(scene.item, out var ground, out float radius, out float height);
+        FireEffectManager.TryResolvePlacement(scene.item, BuildingManager.Instance?.GetBuildingObject(scene.item.id), out var ground, out float radius, out float height);
 
         scene.path = road.path_id;
         scene.side = (int)side;

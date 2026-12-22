@@ -59,6 +59,12 @@
       "23": "Trens de alta velocidade",
       "24": "Monotrilho"
     },
+    "runwayTraffic": "Tráfego aéreo",
+    "runwayFlights": "Voos (por dia)",
+    "runwayCapacity": "{{used}} / {{capacity}} voos",
+    "aircraft": {
+      "airliner": "Aviões comerciais"
+    },
     "action": {
       "delete": "Excluir",
       "editShape": "Editar forma",

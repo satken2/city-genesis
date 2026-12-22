@@ -59,6 +59,12 @@
       "23": "Højhastighedstog",
       "24": "Monorail"
     },
+    "runwayTraffic": "Lufttrafik",
+    "runwayFlights": "Flyvninger (pr. dag)",
+    "runwayCapacity": "{{used}} / {{capacity}} flyvninger",
+    "aircraft": {
+      "airliner": "Passagerfly"
+    },
     "action": {
       "delete": "Slet",
       "editShape": "Rediger form",

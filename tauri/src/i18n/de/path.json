@@ -59,6 +59,12 @@
       "23": "Hochgeschwindigkeitszüge",
       "24": "Einschienenbahn"
     },
+    "runwayTraffic": "Flugverkehr",
+    "runwayFlights": "Flüge (pro Tag)",
+    "runwayCapacity": "{{used}} / {{capacity}} Flüge",
+    "aircraft": {
+      "airliner": "Verkehrsflugzeuge"
+    },
     "action": {
       "delete": "Löschen",
       "editShape": "Form bearbeiten",

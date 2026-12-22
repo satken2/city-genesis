@@ -59,6 +59,12 @@
       "23": "Hızlı trenler",
       "24": "Monoray"
     },
+    "runwayTraffic": "Hava trafiği",
+    "runwayFlights": "Uçuşlar (günlük)",
+    "runwayCapacity": "{{used}} / {{capacity}} uçuş",
+    "aircraft": {
+      "airliner": "Yolcu uçakları"
+    },
     "action": {
       "delete": "Sil",
       "editShape": "Şekli düzenle",

@@ -32,6 +32,12 @@ internal sealed class GroundGrassField
         area = new Rect(center.x - width * .5f, center.z - width * .5f, width, width);
     }
 
+    internal void Invalidate()
+    {
+        revision = -1;
+        ready = false;
+    }
+
     internal void Refresh(TerrainManager terrain, CityDataCache cache, int cover, Shader shader)
     {
         if (!terrain.HasCurrentSurface(area)) return;
@@ -74,6 +80,7 @@ internal sealed class GroundGrassField
             foreach (var obstacle in obstacles)
                 if (obstacle.polygon != null && obstacle.polygon.Count >= 3)
                     ForestOverview.FillObstacle(raster, obstacle, default, i => land[i] = false);
+            RoadEdgeSurface.ExcludeGrass(raster, i => land[i] = false);
         }
 
         float baseHeight = Utils.GetGroundHeight(reference);

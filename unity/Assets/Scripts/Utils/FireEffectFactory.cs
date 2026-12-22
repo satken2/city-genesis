@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 ///
 /// Types
 /// ----
-/// - Blaze (burning building): flames + glare + sparks + black smoke + flickering point light.
+/// - Blaze (burning building): flames + sparks + black smoke + flickering point light.
 /// - Smolder (burned rubble): thin white smoke only, without flames or lights.
 /// - Chimney (outlet of an operating building): a light plume bent by the prevailing wind; the caller sets its emission.
 /// - Explosion (blasting a building): a one-shot flash, fireball, smoke, ground dust, and flying fragments.
@@ -17,7 +17,7 @@ using UnityEngine.Rendering;
 /// --------------
 /// Generate the particle textures once at startup (FireEffectTextures) and share them statically with materials.
 /// Designed to work without additional art assets. Even as particle counts increase,
-/// only four materials exist, allowing draw-call batching.
+/// the same materials are reused.
 /// Rendered with Custom/FireParticle (premultiplied alpha and soft particles).
 ///
 /// Smoke is lit
@@ -59,15 +59,12 @@ public static class FireEffectFactory
     }
 
     /// <summary>
-    /// Ratio of the radius sizing sparks and all smoke to the footprint radius. Even a small fire puts out far more smoke
-    /// than its flames suggest, so their size and speed are those of a footprint this many times wider.
-    /// They still leave from the building itself and widen downwind, so the plume reads as coming from that building.
+    /// 焼け跡から出る白煙の大きさを決める倍率。
     /// </summary>
     private const float PLUME_RADIUS_RATIO = 13.5f;
 
     /// <summary>
-    /// Upward tilt (degrees) of sparks and smoke. They stream out along the box's +Z like a plume leaning in the wind,
-    /// rising slightly instead of spreading flat over neighboring buildings.
+    /// 焼け跡の白煙が水平面から立ち上がる角度。
     /// </summary>
     private const float PLUME_TILT_DEGREES = 15f;
 
@@ -105,6 +102,7 @@ public static class FireEffectFactory
 
     private static MaterialPropertyBlock _propertyBlock;
     private static Material _flameMaterial;
+    private static Material _windowMaterial;
     private static Material _fireballMaterial;
     private static Material _smokeMaterial;
     private static Material _sparkMaterial;
@@ -113,7 +111,7 @@ public static class FireEffectFactory
     /// Create the complete effect of the specified type and return its root GameObject.
     /// The root belongs at the building's base in world space; all internal heights are relative.
     /// </summary>
-    public static GameObject Create(PlumeKind kind, in PlumeSpec spec, Transform parent, string name)
+    public static GameObject Create(PlumeKind kind, in PlumeSpec spec, Transform parent, string name, Mesh windows = null)
     {
         EnsureMaterials();
 
@@ -122,9 +120,19 @@ public static class FireEffectFactory
 
         if (kind == PlumeKind.Blaze)
         {
-            BuildFlames(root.transform, spec);
-            BuildFireGlow(root.transform, spec);
-            BuildEmbers(root.transform, spec);
+            if (windows != null)
+            {
+                var flames = new GameObject("WindowFlames");
+                flames.transform.SetParent(root.transform, false);
+                flames.AddComponent<MeshFilter>().sharedMesh = windows;
+                var renderer = flames.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = _windowMaterial;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = false;
+                BuildLocalSmoke(root.transform, windows);
+            }
+            else BuildFlames(root.transform, Mathf.Clamp(spec.Radius * .32f, 1.3f, 5f), spec.Height);
+            BuildEmbers(root.transform, spec, windows);
             BuildBlazeSmoke(root.transform, spec);
             BuildFireLight(root.transform, spec);
         }
@@ -133,11 +141,7 @@ public static class FireEffectFactory
             BuildSmolderSmoke(root.transform, spec);
         }
 
-        foreach (var ps in root.GetComponentsInChildren<ParticleSystem>(true))
-        {
-            ps.Play();
-            PauseableParticles.Register(ps);
-        }
+        PlayPlume(root);
         return root;
     }
 
@@ -223,36 +227,55 @@ public static class FireEffectFactory
         return ps;
     }
 
-    /// <summary>建物用の寸法下限を使わず、事故車の周囲から細く立ち上る煙を作る。</summary>
-    public static GameObject CreateVehicleSmoke(Transform parent)
+    public static GameObject CreateVehicleFire(Transform parent, float width)
     {
         EnsureMaterials();
-        ParticleSystem smoke = AddSystem(parent, "AccidentSmoke", _smokeMaterial, 45);
+        var fire = new GameObject("AccidentFire");
+        fire.transform.SetParent(parent, false);
+        BuildFlames(fire.transform, Mathf.Clamp(width * .55f, .7f, 1.45f), 0);
+        BuildLocalSmoke(fire.transform, null);
+        return fire;
+    }
+
+    // 距離で非表示になった粒子は再表示時に予熱し、一時停止中にも煙の途中の姿を出す。
+    public static void PlayPlume(GameObject root)
+    {
+        if (!root.activeInHierarchy) return;
+        foreach (var ps in root.GetComponentsInChildren<ParticleSystem>())
+            if (!ps.isPlaying) PauseableParticles.Play(ps);
+    }
+
+    private static void BuildLocalSmoke(Transform parent, Mesh windows)
+    {
+        ParticleSystem smoke = AddSystem(parent, "LocalSmoke", _smokeMaterial, windows == null ? 64 : 360);
         var main = smoke.main;
         main.duration = 5f;
         main.startLifetime = new ParticleSystem.MinMaxCurve(2.5f, 4f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(.6f, 1.1f);
-        main.startSize = new ParticleSystem.MinMaxCurve(.22f, .45f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(.85f, 1.55f);
+        main.startSize = new ParticleSystem.MinMaxCurve(.55f, .95f);
         main.startRotation = new ParticleSystem.MinMaxCurve(-Mathf.PI, Mathf.PI);
         main.gravityModifier = -.025f;
         var emission = smoke.emission;
-        emission.rateOverTime = 7f;
-        var shape = smoke.shape;
-        shape.shapeType = ParticleSystemShapeType.Cone;
-        shape.angle = 12f;
-        shape.rotation = new Vector3(-90f, 0, 0);
-        shape.radius = .15f;
+        emission.rateOverTime = windows == null ? 11f : Mathf.Clamp(windows.vertexCount * .25f, 6f, 85f);
+        if (windows == null) SetUpwardCone(smoke, 12f, .24f);
+        else SetWindows(smoke, windows, 1.6f);
         SetColorOverLifetime(smoke,
-            new[] { new GradientColorKey(new Color(.16f, .16f, .16f), 0f), new GradientColorKey(new Color(.42f, .42f, .42f), 1f) },
-            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(.5f, .15f), new GradientAlphaKey(0f, 1f) });
+            new[] { new GradientColorKey(new Color(.035f, .03f, .025f), 0f), new GradientColorKey(new Color(.22f, .22f, .22f), 1f) },
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(.82f, .15f), new GradientAlphaKey(0f, 1f) });
         SetSizeOverLifetime(smoke, AnimationCurve.Linear(0f, .6f, 1f, 2.5f));
         SetPuffVariants(smoke);
         SetSwayNoise(smoke, .25f, .25f, .2f);
         SetRotationOverLifetime(smoke, 8f);
         SetRendererFloat(smoke, SoftFadeDistanceId, .6f);
-        smoke.Play();
-        PauseableParticles.Register(smoke);
-        return smoke.gameObject;
+    }
+
+    private static void SetWindows(ParticleSystem ps, Mesh windows, float rise)
+    {
+        var shape = ps.shape;
+        shape.shapeType = ParticleSystemShapeType.Mesh;
+        shape.mesh = windows;
+        shape.meshShapeType = ParticleSystemMeshShapeType.Vertex;
+        SetRise(ps, rise);
     }
 
     /// <summary>
@@ -670,34 +693,25 @@ public static class FireEffectFactory
     // Particle-system construction.
     // ------------------------------------------------------------------
 
-    /// <summary>Main flames, rising from a box-shaped region near the building top.</summary>
-    private static void BuildFlames(Transform root, in PlumeSpec spec)
+    // 車体と窓のない屋根は、火元の幅を基準に同じ小さな炎を使う。
+    private static void BuildFlames(Transform root, float r, float height)
     {
-        float r = spec.Radius;
-        float h = spec.Height;
-
-        ParticleSystem ps = AddSystem(root, "Flames", _flameMaterial, 220);
+        ParticleSystem ps = AddSystem(root, "Flames", _flameMaterial, 80);
 
         var main = ps.main;
         main.duration = 6f;
         main.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.7f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(Mathf.Max(1f, r * 0.26f), Mathf.Max(1.9f, r * 0.55f));
-        main.startSize = new ParticleSystem.MinMaxCurve(Mathf.Max(1.3f, r * 0.5f), Mathf.Max(2.4f, r * 0.95f));
+        main.startSpeed = new ParticleSystem.MinMaxCurve(r * .55f, r * 1.25f);
+        main.startSize = new ParticleSystem.MinMaxCurve(r * .9f, r * 1.65f);
         main.startRotation = new ParticleSystem.MinMaxCurve(-0.22f, 0.22f);
         main.gravityModifier = -0.04f;
 
         var emission = ps.emission;
-        emission.rateOverTime = Mathf.Clamp(r * r * 0.85f, 24f, 150f);
-
-        // Use a box with depth around the upper building so flames appear to emerge
-        // from upper-floor openings as well as the roof. Keep its XZ extent inside the footprint;
-        // covering the full footprint would make flames appear larger than the building.
-        // A Box shape launches along its local +Z, so turn that axis upward; the Z scale then becomes the height.
+        emission.rateOverTime = 16f;
+        SetUpwardCone(ps, 12f, r * .4f);
         var shape = ps.shape;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.rotation = new Vector3(-90f, 0f, 0f);
-        shape.scale = new Vector3(r * 0.85f, r * 0.85f, h * 0.3f);
-        shape.position = new Vector3(0f, h * 0.8f, 0f);
+        shape.position = Vector3.up * height;
+        SetRendererFloat(ps, SoftFadeDistanceId, r * .22f);
 
         // The flipbook already tears each tongue apart at the end of its life, so keep it bright until late.
         SetColorOverLifetime(ps,
@@ -739,55 +753,10 @@ public static class FireEffectFactory
         ps.GetComponent<ParticleSystemRenderer>().flip = new Vector3(0.5f, 0f, 0f);
     }
 
-    /// <summary>
-    /// Glare around the flames: a few large, faint lights breathing in and out.
-    /// It also keeps a fire readable from far away, where the flames themselves are a few pixels.
-    /// </summary>
-    private static void BuildFireGlow(Transform root, in PlumeSpec spec)
-    {
-        float r = spec.Radius;
-        float h = spec.Height;
-
-        ParticleSystem ps = AddSystem(root, "Glow", _sparkMaterial, 10);
-
-        var main = ps.main;
-        main.duration = 4f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(1.6f, 2.6f);
-        main.startSpeed = 0f;
-        main.startSize = new ParticleSystem.MinMaxCurve(r * 3.2f, r * 4.4f);
-
-        var emission = ps.emission;
-        emission.rateOverTime = 2.5f;
-
-        var shape = ps.shape;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.scale = new Vector3(r * 0.5f, h * 0.2f, r * 0.5f);
-        shape.position = new Vector3(0f, h * 0.9f, 0f);
-
-        SetColorOverLifetime(ps,
-            new[]
-            {
-                new GradientColorKey(new Color(1.00f, 0.50f, 0.14f), 0.00f),
-                new GradientColorKey(new Color(1.00f, 0.40f, 0.10f), 1.00f),
-            },
-            new[]
-            {
-                new GradientAlphaKey(0.00f, 0.00f),
-                new GradientAlphaKey(0.28f, 0.30f),
-                new GradientAlphaKey(0.22f, 0.70f),
-                new GradientAlphaKey(0.00f, 1.00f),
-            });
-
-        // The glare is wider than the building, so fade it over a long depth instead of cutting it at walls and ground.
-        SetRendererFloat(ps, SoftFadeDistanceId, r * 1.5f);
-    }
-
     /// <summary>Sparks: small points of light rising from the flames.</summary>
-    private static void BuildEmbers(Transform root, in PlumeSpec spec)
+    private static void BuildEmbers(Transform root, in PlumeSpec spec, Mesh windows)
     {
-        float r = spec.Radius * PLUME_RADIUS_RATIO;
-        float h = spec.Height;
-
+        float r = Mathf.Clamp(spec.Radius, 3, 10);
         ParticleSystem ps = AddSystem(root, "Embers", _sparkMaterial, 140);
 
         var main = ps.main;
@@ -800,11 +769,13 @@ public static class FireEffectFactory
         var emission = ps.emission;
         emission.rateOverTime = Mathf.Clamp(r * 1.2f, 4f, 20f);
 
-        var shape = ps.shape;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.rotation = new Vector3(-PLUME_TILT_DEGREES, 0f, 0f);
-        shape.scale = new Vector3(spec.Radius * 1.2f, h * 0.24f, spec.Radius * 1.2f);
-        shape.position = new Vector3(0f, h * 0.84f, 0f);
+        if (windows != null) SetWindows(ps, windows, 4f);
+        else
+        {
+            SetUpwardCone(ps, 20f, r * .35f);
+            var shape = ps.shape;
+            shape.position = Vector3.up * spec.Height;
+        }
 
         SetColorOverLifetime(ps,
             new[]
@@ -831,16 +802,13 @@ public static class FireEffectFactory
     }
 
     /// <summary>
-    /// Black fire smoke: leaves the roof as dense, small puffs, then widens and thins to gray downwind.
-    /// Its first stretch above the flames carries their red glow.
+    /// 煙柱は屋根から上へ伸ばし、見下ろしたときにも窓の火元が煙に隠れないようにする。
     /// </summary>
     private static void BuildBlazeSmoke(Transform root, in PlumeSpec spec)
     {
-        float r = spec.Radius * PLUME_RADIUS_RATIO;
-        float h = spec.Height;
-        var minSpeed = Mathf.Max(1.1f, r * 0.24f);
-        var maxSpeed = Mathf.Max(2f, r * 0.45f);
-        var outlet = new Vector3(spec.Radius * 1.2f, h * 0.06f, spec.Radius * 1.2f);
+        float r = Mathf.Clamp(spec.Radius, 3f, 18f);
+        var minSpeed = Mathf.Max(2f, r * .45f);
+        var maxSpeed = Mathf.Max(4f, r * .8f);
 
         ParticleSystem ps = AddSystem(root, "Smoke", _smokeMaterial, 180);
 
@@ -855,13 +823,13 @@ public static class FireEffectFactory
         main.gravityModifier = -0.03f;
 
         var emission = ps.emission;
-        emission.rateOverTime = Mathf.Clamp(r * 0.9f, 5f, 26f);
+        emission.rateOverTime = Mathf.Clamp(r * 1.5f, 12f, 24f);
 
         var shape = ps.shape;
         shape.shapeType = ParticleSystemShapeType.Box;
-        shape.rotation = new Vector3(-PLUME_TILT_DEGREES, 0f, 0f);
-        shape.scale = outlet;
-        shape.position = new Vector3(0f, h * 1.0f, 0f);
+        shape.rotation = new Vector3(-90f, 0f, 0f);
+        shape.scale = new Vector3(r * .85f, r * .85f, .4f);
+        shape.position = Vector3.up * spec.Height;
 
         SetColorOverLifetime(ps,
             new[]
@@ -887,47 +855,9 @@ public static class FireEffectFactory
 
         SetPuffVariants(ps);
         SetRotationOverLifetime(ps, degreesPerSecond: 8f);
-        SetSwayNoise(ps, strength: Mathf.Max(0.6f, r * 0.35f), frequency: 0.12f, scrollSpeed: 0.16f);
-        SetDrift(ps, spec.Drift, speed: 0.6f);
-        // The puffs grow far larger than the building, so fade them over a depth in proportion.
-        SetRendererFloat(ps, SoftFadeDistanceId, Mathf.Max(6f, r * 0.12f));
-
-        // Glowing puffs riding the same stream for its first second or two.
-        ParticleSystem glow = AddSystem(root, "SmokeGlow", _fireballMaterial, 16);
-
-        main = glow.main;
-        main.duration = 4f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.8f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(minSpeed, maxSpeed);
-        main.startSize = new ParticleSystem.MinMaxCurve(Mathf.Max(0.8f, r * 0.16f), Mathf.Max(1.4f, r * 0.26f));
-        main.startRotation = new ParticleSystem.MinMaxCurve(-Mathf.PI, Mathf.PI);
-
-        emission = glow.emission;
-        emission.rateOverTime = 8f;
-
-        shape = glow.shape;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.rotation = new Vector3(-PLUME_TILT_DEGREES, 0f, 0f);
-        shape.scale = outlet;
-        shape.position = new Vector3(0f, h * 1.0f, 0f);
-
-        SetColorOverLifetime(glow,
-            new[]
-            {
-                new GradientColorKey(new Color(0.80f, 0.25f, 0.05f), 0.00f),
-                new GradientColorKey(new Color(0.40f, 0.07f, 0.02f), 1.00f),
-            },
-            new[]
-            {
-                new GradientAlphaKey(0.00f, 0.00f),
-                new GradientAlphaKey(0.30f, 0.20f),
-                new GradientAlphaKey(0.00f, 1.00f),
-            });
-
-        SetSizeOverLifetime(glow, AnimationCurve.Linear(0f, 0.5f, 1f, 1.2f));
-        SetPuffVariants(glow);
-        SetRotationOverLifetime(glow, degreesPerSecond: 8f);
-        SetRendererFloat(glow, SoftFadeDistanceId, Mathf.Max(3f, r * 0.04f));
+        SetSwayNoise(ps, strength: r * .18f, frequency: .12f, scrollSpeed: .16f);
+        SetDrift(ps, spec.Drift, speed: 1.4f);
+        SetRendererFloat(ps, SoftFadeDistanceId, r * .26f);
     }
 
     /// <summary>White smoke after the fire goes out, rising in a thin column without flames.</summary>
@@ -1226,6 +1156,9 @@ public static class FireEffectFactory
         // Glowing materials are brighter than white so that they bloom; erosion is how far a fading particle is eaten
         // away from its thin parts instead of only turning transparent.
         _flameMaterial = CreateMaterial(shader, flameTexture, FLAME_RENDER_QUEUE, softFade: 2.5f, erosion: 0.5f, intensity: 1.7f);
+        _windowMaterial = CreateMaterial(shader, flameTexture, FLAME_RENDER_QUEUE, softFade: .18f, erosion: .25f, intensity: 1.8f);
+        _windowMaterial.EnableKeyword("WINDOW_FLAMES");
+        _windowMaterial.SetVector("_FlameGrid", new Vector4(FireEffectTextures.FLAME_FRAMES, FireEffectTextures.FLAME_VARIANTS, 0, 0));
         _fireballMaterial = CreateMaterial(shader, fireballTexture, FLAME_RENDER_QUEUE, softFade: 4f, erosion: 0.8f, intensity: 2.2f);
         _sparkMaterial = CreateMaterial(shader, sparkTexture, SPARK_RENDER_QUEUE, softFade: 1.5f, erosion: 0f, intensity: 2f);
         _smokeMaterial = CreateMaterial(shader, smokeTexture, SMOKE_RENDER_QUEUE, softFade: 6f, erosion: 0.35f, intensity: 0f);

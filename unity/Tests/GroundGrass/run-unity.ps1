@@ -7,19 +7,21 @@ if (!$UnityExe) {
     $UnityExe = Join-Path ($core.HintPath -replace '[\\/]Data[\\/].*$', '') 'Unity.exe'
 }
 $qa = Join-Path $root 'Temp/GroundGrassQA'
-foreach ($folder in @('Assets/Resources/Shaders','Assets/Models/Paths/p201','Packages','ProjectSettings')) {
+foreach ($folder in @('Assets/Resources/Shaders','Assets/Models/Paths/p201','Assets/Models/Paths/p1','Assets/Models/Paths/Textures','Packages','ProjectSettings')) {
     New-Item -ItemType Directory -Path "$qa/$folder" -Force | Out-Null
 }
 foreach ($folder in @('Scripts','Plugins','Shaders','Settings','Resources/Textures','Resources/Terrain','Resources/Config')) {
     Copy-Item -LiteralPath "$root/Assets/$folder" -Destination "$qa/Assets/$(Split-Path $folder -Parent)" -Recurse -Force
 }
-foreach ($name in @('GroundGrass','PathDirt','DepthOffsetTerrainLit','DepthOffsetSimpleLitFar','OverlayLine')) {
+foreach ($name in @('GroundGrass','PathDirt','PathPaving','PathTriplanarLit','RoadSurface','DepthOffsetTerrainLit','DepthOffsetSimpleLitFar','OverlayLine')) {
     Copy-Item "$root/Assets/Resources/Shaders/$name.shader*" "$qa/Assets/Resources/Shaders" -Force
 }
-foreach ($name in @('PATH_SAND.mat','grass-2500-mm-architextures.jpg')) {
+foreach ($name in @('PATH_SAND.mat','PATH_ASPHALT.mat','PATH_CONCRETE.mat','PATH_PAVING_STONE.mat','grass-2500-mm-architextures.jpg')) {
     Copy-Item "$root/Assets/Resources/$name*" "$qa/Assets/Resources" -Force
 }
 Copy-Item "$root/Assets/Models/Paths/p201/body.fbx*" "$qa/Assets/Models/Paths/p201" -Force
+Copy-Item "$root/Assets/Models/Paths/p1/body.fbx*", "$root/Assets/Models/Paths/p1/sidewalk.fbx*" "$qa/Assets/Models/Paths/p1" -Force
+Copy-Item "$root/Assets/Models/Paths/Textures/PATH_PAVING_STONE_*.png*" "$qa/Assets/Models/Paths/Textures" -Force
 Copy-Item "$root/ProjectSettings/ProjectVersion.txt" "$qa/ProjectSettings" -Force
 $manifest = Get-Content "$root/Packages/manifest.json" -Raw | ConvertFrom-Json -AsHashtable
 foreach ($key in @('com.rlabrecque.steamworks.net','com.siccity.gltfutility')) {

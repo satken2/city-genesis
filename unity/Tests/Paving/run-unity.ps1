@@ -6,7 +6,13 @@ foreach ($folder in @('Assets/Editor', 'Assets/Resources/Shaders', 'Assets/Model
 }
 Copy-Item "$PSScriptRoot/PavingQA.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/PathPaving.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
-Copy-Item "$unityRoot/Assets/Resources/PATH_PAVING_STONE.mat*" "$qaRoot/Assets/Resources" -Force
+foreach ($name in @('PATH_PAVING_STONE', 'PATH_ROADBED', 'MAT_RAIL_SLEEPER')) {
+    Copy-Item "$unityRoot/Assets/Resources/$name.mat*" "$qaRoot/Assets/Resources" -Force
+}
+New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
+foreach ($name in @('path-ballast-*', 'path-concrete-*', 'path-dirt-detail.png*')) {
+    Copy-Item "$unityRoot/Assets/Resources/Textures/$name" "$qaRoot/Assets/Resources/Textures" -Force
+}
 Copy-Item "$unityRoot/Assets/Models/Paths/Textures/PATH_PAVING_STONE_*.png*" "$qaRoot/Assets/Models/Paths/Textures" -Force
 Copy-Item "$unityRoot/Assets/Models/Paths/p301/body*.fbx*" "$qaRoot/Assets/Models/Paths/p301" -Force
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
