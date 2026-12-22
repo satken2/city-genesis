@@ -310,9 +310,9 @@ public static class RoadMarkingsQA
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
         ground.transform.localScale = Vector3.one * 6;
         var grass = new Color(.31f,.42f,.16f);
-        var mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        var mat = new Material(Shader.Find("Custom/PathTriplanarLit"));
         mat.SetTexture("_BaseMap",Resources.Load<Texture2D>("Textures/site-grass-albedo"));
-        mat.SetTextureScale("_BaseMap",Vector2.one * 15); mat.SetFloat("_Smoothness",.06f);
+        mat.SetTextureScale("_BaseMap",Vector2.one * .25f); mat.SetFloat("_Smoothness",.06f);
         ground.GetComponent<Renderer>().sharedMaterial = mat;
         Shader.SetGlobalVector("_DirtVergeColor",grass.linear);
         camera.transform.position = new Vector3(0,12,0); camera.orthographicSize = 4;
@@ -322,10 +322,21 @@ public static class RoadMarkingsQA
         var renderer = body.GetComponent<Renderer>(); renderer.GetPropertyBlock(props);
         var centers = props.GetVector("_RoadWheelCenters");
         double track = Brightness(top, centers.x-.74f), gap = Brightness(top, centers.x);
+        Shader.SetGlobalFloat("_CitySnowCover", 1f/3);
+        var lightSnow = Capture("pavement-light-snow.png");
+        Shader.SetGlobalFloat("_CitySnowCover", 2f/3);
+        var regularSnow = Capture("pavement-regular-snow.png");
         Shader.SetGlobalFloat("_CitySnowCover", 1);
         var snow = Capture("pavement-snow.png");
         Shader.SetGlobalFloat("_CitySnowCover", 0);
         double snowTrack = Brightness(snow, centers.x-.74f), snowGap = Brightness(snow, centers.x);
+        double grassBase = Brightness(top, 3.7f);
+        double lightRoad = Brightness(lightSnow, centers.x) - gap, lightGrass = Brightness(lightSnow, 3.7f) - grassBase;
+        double regularRoad = Brightness(regularSnow, centers.x) - gap, regularGrass = Brightness(regularSnow, 3.7f) - grassBase;
+        report.Add($"Snow brightness changes (road/grass): light={lightRoad:F1}/{lightGrass:F1}, regular={regularRoad:F1}/{regularGrass:F1}, full={snowGap-gap:F1}/{Brightness(snow,3.7f)-grassBase:F1}");
+        Require(lightGrass > 10 && lightRoad < 3, "小雪で草地が白くなっても車道はほぼ地肌のまま");
+        Require(regularRoad > lightRoad + 5 && regularRoad < regularGrass * .55 && snowGap > gap + regularRoad + 5,
+            "車道は草地より遅く白くなり、吹雪でも積雪量の差が残る");
         Require(snowGap > gap + 10 && snowTrack < snowGap - 10, $"雪道の轍と車輪の間の明るさ {snowTrack:F1}, {snowGap:F1}");
         props.SetVector("_RoadWheelCenters",Vector4.one*1000); renderer.SetPropertyBlock(props);
         var unworn = Capture("pavement-unworn.png");
@@ -376,6 +387,7 @@ public static class RoadMarkingsQA
         {
             bool dirt = variant == 201;
             var master = Activator.CreateInstance(Type("PathMasterItem"));
+            Set(master, "type", type);
             Set(master, "width", width); Set(master, "side_width", dirt ? 0f : .5f);
             Set(master, "sidewalk_width", 0f); Set(master, "lanes", lanes); Set(master, "follow_terrain", true);
             Set(master, "body_material", dirt ? "PATH_SAND" : "PATH_ASPHALT");
@@ -575,6 +587,22 @@ public static class RoadMarkingsQA
         foreach(var renderer in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)) renderer.enabled=renderer.gameObject==far;
         camera.transform.position=new Vector3(0,90,50);camera.transform.rotation=Quaternion.Euler(90,0,0);camera.orthographicSize=60;
         Capture("four-lane-far-asphalt.png");
+        var dirt = (GameObject)Call("PathFarModel","Create",new GameObject("Dirt"),"DirtFar",201,0,3f,
+            new List<Vector3>{new(25,0,0),new(25,0,100)}, null);
+        camera.transform.position = new Vector3(0,650,50);
+        var dry = Capture("far-dry.png");
+        Shader.SetGlobalFloat("_CitySnowCover", .25f);
+        var light = Capture("far-light-snow.png");
+        Shader.SetGlobalFloat("_CitySnowCover", 1);
+        var full = Capture("far-blizzard.png");
+        Shader.SetGlobalFloat("_CitySnowCover", 0);
+        report.Add($"Far road shaders: {far.GetComponent<Renderer>().sharedMaterial.shader.name}, {dirt.GetComponent<Renderer>().sharedMaterial.shader.name}");
+        foreach (int x in new[] { 384, 544 })
+        {
+            int i = 384 * 768 + x;
+            Require(dry[i].g > 0 && Math.Abs(light[i].g - dry[i].g) < 3 && full[i].g > dry[i].g + 10,
+                $"遠景でも小雪は積もらず、吹雪で白くなる x={x}, G={dry[i].g}/{light[i].g}/{full[i].g}");
+        }
         report.Add("PASS: four-lane Far asphalt, configurable concrete, missing-material fallback and unchanged detail materials");
         report.Add("PASS: 400m graded road, Close/Normal coordinate continuity, fixed LOD boundary, Far omission");
     }

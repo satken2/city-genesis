@@ -7,7 +7,9 @@
 void InitializeSnowSurface(float2 uv, float3 positionWS, half3 normalWS, out SurfaceData surface)
 {
     InitializeStandardLitSurfaceData(uv, surface);
-    ApplySurfaceSnow(SnowCoverage(positionWS, normalize(normalWS).y, 1), surface);
+    half retention = CITY_ROAD_SNOW ? .75h : 1;
+    half threshold = CITY_ROAD_SNOW ? RoadSnowThreshold : 0;
+    ApplySurfaceSnow(SnowCoverage(positionWS, normalize(normalWS).y, retention, threshold), surface);
 }
 
 // URP の LitPassFragment 内で法線マップを照明に渡す前に、元の面の傾きで積雪を決める。

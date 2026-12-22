@@ -51,6 +51,7 @@ Shader "Custom/PathPaving"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fog
             #define _NORMALMAP 1
+            #define CITY_ROAD_SNOW true
             #include "Assets/Shaders/SnowLitForwardPass.hlsl"
             Varyings PavingVertex(Attributes input, float4 tile : COLOR)
             {

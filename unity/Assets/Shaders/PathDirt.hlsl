@@ -214,7 +214,7 @@ half4 PathDirtFragment(Varyings IN) : SV_Target
 #if defined(_DIRT_WHEEL_TRACKS)
     // 工事中の土は轍を持たない。未舗装路の外端は地形へなじむよう反射を消す。
     half exposure = IN.road.y + IN.road.z > 0 ? 1 - smoothstep(.32, .5, abs(IN.road.x - .5)) : 1;
-    half snow = SnowCoverage(positionWS, geomNormalWS.y, retention);
+    half snow = SnowCoverage(positionWS, geomNormalWS.y, retention, RoadSnowThreshold);
     ApplyRoadRain(TEXTURE2D_ARGS(_DirtDetailMap, sampler_DirtDetailMap), positionWS.xz, distance(positionWS, GetCameraPositionWS()),
         geomNormalWS, exposure * smoothstep(.55, 1, IN.edgeMask) * (1 - snow), surfaceData, normalWS);
     ApplyWorldSnow(snow, geomNormalWS, surfaceData, normalWS);

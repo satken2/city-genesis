@@ -208,7 +208,9 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     surface.albedo = lerp(surface.albedo, half3(.78,.78,.72), paint);
     surface.smoothness = lerp(surface.smoothness, .28, paint);
     normalWS = normalize(lerp(normalWS, geomNormalWS, paint * 0.4h));
-    half snow = SnowCoverage(input.positionWS, geomNormalWS.y, retention);
+    // 舗装の外側の土は隣接する草地と一緒に白くなる。
+    half threshold = input.paint.w > 0 && _RoadDistances.z > 0 ? 0 : RoadSnowThreshold;
+    half snow = SnowCoverage(input.positionWS, geomNormalWS.y, retention, threshold);
     if (_RoadAsphalt > .5 && _RoadDistances.w > .5 && input.paint.z > .99)
         ApplyRoadRain(TEXTURE2D_ARGS(_RoadGrain, sampler_RoadGrain), input.positionWS.xz, distanceToCamera,
             geomNormalWS, (1 - paint * .65h) * (1 - snow), surface, normalWS);

@@ -148,6 +148,25 @@ public static class TerrainAppearanceQA
             report += $"ground cover {type}: mean RGB={meanA.x:F0},{meanA.y:F0},{meanA.z:F0}; Terrain/UltraFar max channel difference={difference:F1}/255\n";
             if (difference > 6) throw new Exception(report);
             means.Add(meanA);
+            if (type == Constants.GROUND_COVER_GRASSLAND)
+            {
+                // 草地が半分ほど白くなる時点で、数画素おきに白と緑が交互に現れないかを測る。
+                float sizeBefore = camera.orthographicSize;
+                camera.orthographicSize = 38.4f;
+                var grass = Capture(camera, root + "/grass-overview.png");
+                Shader.SetGlobalFloat("_CitySnowCover", .5f);
+                var snow = Capture(camera, root + "/snow-overview.png");
+                camera.orthographicSize = 12.8f;
+                Capture(camera, root + "/snow-medium.png");
+                Shader.SetGlobalFloat("_CitySnowCover", 0);
+                camera.orthographicSize = sizeBefore;
+                double Contrast(Color32[] pixels) => Enumerable.Range(0, pixels.Length - 256 * 6)
+                    .Average(i => Math.Abs(pixels[i].b - pixels[i + 256 * 6].b));
+                double dryContrast = Contrast(grass), snowyContrast = Contrast(snow);
+                report += $"snow overview: grass={dryContrast:F2}, snow={snowyContrast:F2}/255\n";
+                if (Mean(snow).z < Mean(grass).z + 20 || snowyContrast > dryContrast + 3)
+                    throw new Exception(report);
+            }
 
             farGO.SetActive(false); terrain.gameObject.SetActive(true);
             sheet.SetPixels32(256 * i, 0, 256, 256, CaptureRelief(camera, terrain, root + $"/ground-{type}-relief.png"));

@@ -241,6 +241,9 @@ Shader "Custom/DepthOffsetLit"
             #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
+            // 遠景の未舗装路は轍を省くが、元の材質の区分を使って雪の残り方を引き継ぐ。
+            #pragma dynamic_branch_local _DIRT_WHEEL_TRACKS
+            #define CITY_ROAD_SNOW _DIRT_WHEEL_TRACKS
             #include "Assets/Shaders/SnowLitForwardPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
 
