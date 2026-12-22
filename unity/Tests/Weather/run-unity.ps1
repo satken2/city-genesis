@@ -3,11 +3,12 @@ $ErrorActionPreference = 'Stop'
 $unityRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 & (Join-Path $PSScriptRoot '../BuildRuntime.ps1')
 $qaRoot = Join-Path $unityRoot 'Temp/WeatherUnityQA'
-foreach ($folder in @('Assets/Resources/Audio/Ambience', 'Assets/Resources/Audio/Construction', 'Assets/Resources/Audio/Vehicles', 'Assets/Runtime', 'Assets/Editor', 'Assets/Resources/Weather', 'Assets/Settings', 'Packages', 'ProjectSettings', 'Captures')) {
+foreach ($folder in @('Assets/Resources/Audio/Ambience', 'Assets/Resources/Audio/Construction', 'Assets/Resources/Audio/Incidents', 'Assets/Resources/Audio/Vehicles', 'Assets/Runtime', 'Assets/Editor', 'Assets/Resources/Weather', 'Assets/Settings', 'Packages', 'ProjectSettings', 'Captures')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$unityRoot/Assets/Resources/Audio/Ambience/*.ogg*" "$qaRoot/Assets/Resources/Audio/Ambience" -Force
 Copy-Item "$unityRoot/Assets/Resources/Audio/Construction/*.ogg*" "$qaRoot/Assets/Resources/Audio/Construction" -Force
+Copy-Item "$unityRoot/Assets/Resources/Audio/Incidents/*.ogg*" "$qaRoot/Assets/Resources/Audio/Incidents" -Force
 Copy-Item "$unityRoot/Assets/Resources/Audio/Vehicles/*.ogg*" "$qaRoot/Assets/Resources/Audio/Vehicles" -Force
 Remove-Item "$qaRoot/Assets/Runtime/*.cs" -Force -ErrorAction SilentlyContinue
 Copy-Item "$unityRoot/Assets/Scripts/Weather/*.cs" "$qaRoot/Assets/Runtime" -Force

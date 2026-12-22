@@ -8,6 +8,7 @@ using UnityEngine.Rendering;
 /// Render the on-street parking stock as instanced stationary vehicles on nearby roads.
 /// A road under repair (under_maintenance) shows roadworks in the parking slots instead: the parked vehicles are only left
 /// undrawn, and the core's parking counts are untouched.
+/// Streets where emergency vehicles gather (IncidentSceneManager) are cleared around them.
 /// In unsafe areas (CityDataCache.StreetBlight) rusted wrecks take some of the slots, on top of the parked count.
 /// </summary>
 public sealed class ParkedVehicleManager : MonoBehaviour
@@ -41,6 +42,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
     private Vector3 trackedCenter;
     private bool hasTrackedCenter;
     private bool forceRebatch;
+    private int incidents;               // IncidentSceneManager.Revision of the current batches.
     private bool modelsReady;
 
     private sealed class Road
@@ -180,7 +182,8 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                 }
                 modelsReady = true;
             }
-            bool changed = forceRebatch || !hasCenter || Utils.XZDistanceSquared(center, lastCenter) > 1f;
+            int currentIncidents = IncidentSceneManager.Revision;
+            bool changed = forceRebatch || !hasCenter || currentIncidents != incidents || Utils.XZDistanceSquared(center, lastCenter) > 1f;
             var seen = new HashSet<int>();
             foreach (var candidate in candidates)
             {
@@ -246,7 +249,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                     int standing = Standing(road, i);
                     if (standing < 0) continue;
                     bool wreck = models[standing].type == ParkedVehicleLayout.Wreck;
-                    if (Utils.XZDistanceSquared(p.position, center) > Radius * Radius) continue;
+                    if (Utils.XZDistanceSquared(p.position, center) > Radius * Radius || IncidentSceneManager.Clears(p.position)) continue;
                     var rotation = wreck ? p.rotation * Quaternion.Euler(0f, (ParkedVehicleLayout.Unit(p.priority, 3) - .5f) * 2f * WreckSkew, 0f) : p.rotation;
                     var matrix = Matrix4x4.TRS(p.position, rotation, Vector3.one);
                     var lod = road.repair ? DrawLod.Normal : view.Select(renderModels[standing].bounds, matrix);
@@ -286,7 +289,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
             }
             batches = next;
             lastView = view;
-            lastCenter = center; hasCenter = true; forceRebatch = false;
+            lastCenter = center; hasCenter = true; forceRebatch = false; incidents = currentIncidents;
         }
         finally { worker = null; }
     }

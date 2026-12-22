@@ -66,6 +66,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
   小枝の十字の板は広葉樹と針葉樹で4列2行、ヤシの曲面は4列1行の画像を使う。板の裏面を複製せず、各FBXの取り込み設定で `PROP_BROADLEAF_TWIGS`・`PROP_PINE_GREEN`・`PROP_PALM_FRONDS` へ割り当てる。これらの材質は色・深度・影のすべてで両面を描く。道路の木も同じ割り当てを使い、植え込みの材質とは分ける。
   板は通常・接写モデルに使える。板を持つモデルには板の無い専用の `_far` を必ず著作する(自動生成の遠景は頂点を寄せ集めるので板が崩れる)。街路樹461〜466は順にp221・222・231・303・304・305の通常・接写・遠景を複製し、通常と接写の樹皮は道路と同じ共有材質を割り当てる。
 - **荒れた通りの物** `derelict_car_*`(廃車)・`litter_*`(散らばったゴミ)・`garbage_pile_*`(ゴミ袋の山)と、廃業した敷地の `weed_*`(雑草)も固定名で、`prop_master` に登録しない。寸法・再生成は非公開制作ツールの `pipeline/jobs/street_decay.md`。
+- **火災と犯罪の現場の物** `fire_engine_*`(消防車)・`fire_ladder`(はしご)・`police_car`(パトカー)・`cordon_tape`(規制線)も固定名で、`prop_master` に登録しない。警光灯・放水口・はしごの軸は、通常モデルの子の Empty(`beacon_{red|blue}_{n}`・`nozzle`・`ladder`)で示し、Unityの `IncidentSceneManager.cs` が読む。寸法・再生成は非公開制作ツールの `pipeline/jobs/incident_scenes.md`。
 - **固定名モデル**: `construction_*`(工事中のパスに置く工事車両)と `ambient_*`(空と海の環境演出の航空機・船舶。V文書)は
   同じ `props.blend` / `Props/` に置く。固定名のFBXは描画コードが直接読み、手動配置用には数値ID別名を `prop_master` に登録する。
   `ambient_*` は船が喫水線原点(船体は原点より下)なので、バリデータは接地検査をせず水平中心と専用予算だけを見る。

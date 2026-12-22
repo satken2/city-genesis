@@ -25,7 +25,6 @@ public sealed class StreetLitterManager : MonoBehaviour
     private const float PilePitch = 5f;
     private const float CleanLoad = .15f;         // Unsanitary load below which no garbage piles up.
     private const float LitterLift = .04f;        // Keeps the flat pictures off the ground they lie on (m).
-    private const float FrontReach = 6f;          // Farthest a parcel corner stands from the road's edge to count as fronting it (m).
     private const float BandMargin = .3f, Shoulder = 1.2f;   // As for pedestrians: the walking band's margin, and its width without a sidewalk (m).
 
     private readonly List<PropRenderModel> models = new();   // LitterModels, then PileModels.
@@ -239,21 +238,8 @@ public sealed class StreetLitterManager : MonoBehaviour
         if (road == null || road.status != Constants.STATUS_ACTIVE || road.path_type is not (Constants.PATH_STREET or Constants.PATH_WALKWAY)) return;
         if (!TryGetLine(road.path_id, out var line)) return;
         RoadPath.GetPathMasterParams(road, out float width, out float sidewalk, out _, out _, out _, out _, out _, out _, out _, out _, out _);
-        float halfWidth = width * .5f, from = float.MaxValue, to = float.MinValue, sideSum = 0f;
-        foreach (var corner in parcel.GetPolygonArray() ?? System.Array.Empty<float[]>())
-        {
-            var at = new Vector3(corner[0], parcel.altitude, corner[1]);
-            float s = line.Project(at);
-            line.Sample(s, true, out var center, out var tangent);
-            Vector3 offset = at - center;
-            offset.y = 0f;
-            if (offset.magnitude > halfWidth + FrontReach) continue;
-            from = Mathf.Min(from, s);
-            to = Mathf.Max(to, s);
-            sideSum += Vector3.Dot(Vector3.Cross(Vector3.up, tangent), offset);
-        }
-        if (to - from < 2f) return;
-        float side = sideSum < 0f ? -1f : 1f;
+        float halfWidth = width * .5f;
+        if (!RoadsideAccess.TryGetFrontage(line, halfWidth, parcel, out float from, out float to, out float side)) return;
         PedestrianManager.ResolveBand(road.path_type, road.path_variant, width, sidewalk, BandMargin, Shoulder,
             out float inner, out float outer, out float surface, out _);
         uint seed = (uint)road.path_id * 2u + (side > 0f ? 1u : 0u);

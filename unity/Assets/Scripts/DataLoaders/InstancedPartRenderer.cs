@@ -179,6 +179,15 @@ public sealed class InstancedPartRenderer : MonoBehaviour
             if (instance.groups.TryGetValue(key, out var group)) group.dirty = true;
     }
 
+    /// <summary>Rebuild the groups around center before the next draw (a gathering of emergency vehicles cleared its parked cars, or left).</summary>
+    internal static void MarkDirty(Vector3 center, float radius)
+    {
+        if (instance == null) return;
+        for (int x = Mathf.FloorToInt((center.x - radius) / GroupSize); x <= Mathf.FloorToInt((center.x + radius) / GroupSize); x++)
+            for (int z = Mathf.FloorToInt((center.z - radius) / GroupSize); z <= Mathf.FloorToInt((center.z + radius) / GroupSize); z++)
+                if (instance.groups.TryGetValue(new Vector2Int(x, z), out var group)) group.dirty = true;
+    }
+
     /// <summary>Remove a member. Its groups are rebuilt before the next draw, so removed parts do not remain.</summary>
     internal static void Remove(InstancedPartMember member)
     {
@@ -485,8 +494,9 @@ public sealed class InstancedPartMember : MonoBehaviour
         member.Reregister();
     }
 
-    /// <summary>Whether part i shows at the owner's current operation rate.</summary>
-    internal bool Shows(int i) => instances[i].use <= 0f || rate > instances[i].use;
+    /// <summary>Whether part i shows at the owner's current operation rate. Cars parked around emergency vehicles do not.</summary>
+    internal bool Shows(int i) => (instances[i].use <= 0f || rate > instances[i].use)
+        && !(instances[i].parkedCar && IncidentSceneManager.Clears(world[i].GetColumn(3)));
 
     /// <summary>
     /// 稼働率と受電状態は形状の版に関係なく変わるため、都市データの同期後に該当する建物だけを再確認する。

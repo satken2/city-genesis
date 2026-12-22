@@ -57,6 +57,33 @@ public static class RoadsideAccess
         }
     }
 
+    /// <summary>Farthest a parcel corner stands from the road's edge to count as fronting it (m).</summary>
+    private const float FrontReach = 6f;
+
+    /// <summary>
+    /// Stretch of the road a parcel fronts: distances from-to along line, and the side (+1=right, -1=left of the path geometry).
+    /// False if the parcel does not reach the road's edge.
+    /// </summary>
+    public static bool TryGetFrontage(VehiclePolyline line, float halfWidth, ParcelSummary parcel, out float from, out float to, out float side)
+    {
+        from = float.MaxValue; to = float.MinValue;
+        float sideSum = 0f;
+        foreach (var corner in parcel.GetPolygonArray() ?? System.Array.Empty<float[]>())
+        {
+            var at = new Vector3(corner[0], parcel.altitude, corner[1]);
+            float s = line.Project(at);
+            line.Sample(s, true, out var center, out var tangent);
+            Vector3 offset = at - center;
+            offset.y = 0f;
+            if (offset.magnitude > halfWidth + FrontReach) continue;
+            from = Mathf.Min(from, s);
+            to = Mathf.Max(to, s);
+            sideSum += Vector3.Dot(Vector3.Cross(Vector3.up, tangent), offset);
+        }
+        side = sideSum < 0f ? -1f : 1f;
+        return to - from >= 2f;
+    }
+
     /// <summary>
     /// Immediately before exit/spawn, verify that the parcel/building is still valid and the entrance lies inside the site.
     /// Prevents movement toward entrances invalidated by unloading or removal. Callers add road-side conditions.

@@ -1106,8 +1106,9 @@ public partial class VehicleManager : MonoBehaviour
         => direction == Constants.DIR_BOTH || direction == (forward ? Constants.DIR_FORWARD : Constants.DIR_BACKWARD);
     private static bool Drivable(PathSummary p) => p != null && p.status == Constants.STATUS_ACTIVE &&
         (p.path_type == Constants.PATH_MOTORWAY || p.path_type == Constants.PATH_STREET);
+    /// <summary>Traffic to draw. Streets where emergency vehicles stand are closed to ordinary cars, which would otherwise drive through them.</summary>
     private static float Traffic(PathSummary p, int type)
-        => p.path_traffic != null && p.path_traffic.TryGetValue(type.ToString(), out float value) && !float.IsNaN(value) && !float.IsInfinity(value) ? Mathf.Max(0, value) : 0;
+        => !IncidentSceneManager.Closes(p.path_id) && p.path_traffic != null && p.path_traffic.TryGetValue(type.ToString(), out float value) && !float.IsNaN(value) && !float.IsInfinity(value) ? Mathf.Max(0, value) : 0;
     private static float SpeedFactor(int type) => type == Constants.VEHICLE_TRUCK || type == Constants.VEHICLE_BUS || type == Constants.VEHICLE_CONSTRUCTION ? .8f : type == Constants.VEHICLE_COMMERCIAL ? .9f : 1;
     private static long Key(int path, int type) => ((long)path << 8) | (uint)type;
     private void OnGUI()
