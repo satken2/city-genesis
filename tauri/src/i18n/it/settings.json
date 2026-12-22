@@ -74,6 +74,13 @@
       "on": "Attiva",
       "off": "Disattiva"
     },
+    "turnSky": {
+      "label": "Cielo durante il turno",
+      "description": "Come cambia il cielo mentre scorre il tempo. Durante il calcolo del turno è sempre notte",
+      "noon": "Sempre giorno",
+      "evening": "Fino a sera",
+      "night": "Fino a notte"
+    },
     "language": {
       "label": "Lingua",
       "description": "La lingua di menu e schermate. I nomi di strutture e residenti in città non cambiano.",

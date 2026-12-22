@@ -74,6 +74,13 @@
       "on": "Açık",
       "off": "Kapalı"
     },
+    "turnSky": {
+      "label": "Tur sırasında gökyüzü",
+      "description": "Süre işlerken gökyüzünün nasıl değiştiğidir. Tur hesaplanırken her zaman gecedir",
+      "noon": "Hep gündüz",
+      "evening": "Akşama kadar",
+      "night": "Geceye kadar"
+    },
     "language": {
       "label": "Dil",
       "description": "Menülerin ve ekranların görüntüleme dilidir. Şehirdeki tesislerin ve sakinlerin adları değişmez",

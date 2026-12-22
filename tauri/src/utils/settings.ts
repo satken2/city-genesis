@@ -33,6 +33,8 @@ export type AppSettings = {
   window_help_seen: string[];
   /** ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。 */
   autosave: boolean;
+  /** ターンの残り時間が進む間の空(TURN_SKIES)。 */
+  turn_sky: TurnSky;
 };
 
 /** UI テーマ。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiTheme.<名前>。 */
@@ -40,6 +42,10 @@ export const UI_THEMES = ["signage", "capsule", "console"] as const;
 
 /** UI の明暗。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiColorMode.<名前>。 */
 export const UI_COLOR_MODES = ["dark", "light"] as const;
+
+/** ターンの残り時間が進む間の空。Unity の WeatherClock.TurnSky と同じ名前で送る。名前は i18n の settings.turnSky.<名前>。 */
+export const TURN_SKIES = ["noon", "evening", "night"] as const;
+export type TurnSky = (typeof TURN_SKIES)[number];
 
 /**
  * Load application settings from file. Call Rust load_app_settings to restore persisted JSON settings.

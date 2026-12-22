@@ -74,6 +74,13 @@
       "on": "Activé",
       "off": "Désactivé"
     },
+    "turnSky": {
+      "label": "Ciel pendant un tour",
+      "description": "Évolution du ciel pendant le compte à rebours. Il fait toujours nuit pendant le calcul d'un tour",
+      "noon": "Toujours le jour",
+      "evening": "Jusqu'au soir",
+      "night": "Jusqu'à la nuit"
+    },
     "language": {
       "label": "Langue",
       "description": "Langue d'affichage des menus et des écrans. Les noms des installations et des habitants de la ville ne changent pas.",

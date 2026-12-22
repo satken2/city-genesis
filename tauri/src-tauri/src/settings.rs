@@ -49,6 +49,8 @@ pub struct AppSettings {
     pub window_help_seen: Vec<String>,
     /// ターンが終わるたびに都市の自動保存へ上書きするか。コアの終了時の自動保存はこの設定によらない。
     pub autosave: bool,
+    /// ターンの残り時間が進む間の空(UI の utils/settings.ts の TURN_SKIES)。
+    pub turn_sky: String,
 }
 
 impl Default for AppSettings {
@@ -73,6 +75,7 @@ impl Default for AppSettings {
             hud_guide_presented: false,
             window_help_seen: Vec::new(),
             autosave: true,
+            turn_sky: "evening".to_string(),
         }
     }
 }
@@ -195,6 +198,7 @@ mod tests {
         assert_eq!(settings.currency_unit, None);
         assert_eq!(settings.ui_theme, "signage");
         assert_eq!(settings.opening_presented_edition, 0);
+        assert_eq!(settings.turn_sky, "evening");
     }
 
     #[test]

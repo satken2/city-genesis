@@ -126,17 +126,17 @@ public class IpcClient : MonoBehaviour
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
     public event Action<bool, int?> OnNightViewSet;
-    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, whether the day rests at noon). Sent on
+    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, the sky during the countdown). Sent on
     // changes and Unity restarts only, so deliver the latest value on subscription like the ambience volume.
-    private Action<float, bool, bool> _onClockSet;
-    private (float cycleSeconds, bool stopped, bool holdNoon)? _clockSettings;
-    public event Action<float, bool, bool> OnClockSet
+    private Action<float, bool, WeatherClock.TurnSky> _onClockSet;
+    private (float cycleSeconds, bool stopped, WeatherClock.TurnSky sky)? _clockSettings;
+    public event Action<float, bool, WeatherClock.TurnSky> OnClockSet
     {
         add
         {
             _onClockSet += value;
             if (_clockSettings.HasValue)
-                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.holdNoon);
+                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
         }
         remove { _onClockSet -= value; }
     }
@@ -1022,8 +1022,8 @@ public class IpcClient : MonoBehaviour
                 case "clock:set":
                     _clockSettings = (GetParamFloat(payload, "cycle_seconds"),
                         bool.TryParse(GetParamString(payload, "stopped"), out bool stopped) && stopped,
-                        bool.TryParse(GetParamString(payload, "hold_noon"), out bool holdNoon) && holdNoon);
-                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.holdNoon);
+                        Enum.TryParse(GetParamString(payload, "sky"), true, out WeatherClock.TurnSky sky) ? sky : WeatherClock.TurnSky.Evening);
+                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
                     break;
 
                 case "clock:extend":

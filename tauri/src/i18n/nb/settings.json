@@ -74,6 +74,13 @@
       "on": "På",
       "off": "Av"
     },
+    "turnSky": {
+      "label": "Himmelen under en runde",
+      "description": "Hvordan himmelen endrer seg mens tiden går. Det er alltid natt mens en runde beregnes",
+      "noon": "Alltid dag",
+      "evening": "Til kvelden",
+      "night": "Til natten"
+    },
     "language": {
       "label": "Språk",
       "description": "Visningsspråket for menyer og skjermer. Navn på anlegg og beboere i byen endres ikke.",

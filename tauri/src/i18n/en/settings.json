@@ -74,6 +74,13 @@
       "on": "On",
       "off": "Off"
     },
+    "turnSky": {
+      "label": "Sky During a Turn",
+      "description": "How the sky changes while the timer runs. It is always night while a turn is being calculated",
+      "noon": "Always Day",
+      "evening": "Until Evening",
+      "night": "Until Night"
+    },
     "language": {
       "label": "Language",
       "description": "The display language for menus and screens. Names of facilities and residents in a city do not change.",

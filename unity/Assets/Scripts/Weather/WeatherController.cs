@@ -335,11 +335,11 @@ public sealed class WeatherController : MonoBehaviour
         if (changed && !published) PublishWeather();
     }
 
-    private void SetClock(float cycleSeconds, bool stopped, bool holdNoon)
+    private void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky turnSky)
     {
         Clock.CycleSeconds = cycleSeconds > 0f ? cycleSeconds : WeatherClock.DefaultCycleSeconds;
         Clock.Stopped = stopped;
-        Clock.HoldNoon = holdNoon;
+        Clock.Sky = turnSky;
         PublishClock(true);
     }
 
@@ -495,8 +495,8 @@ public sealed class WeatherController : MonoBehaviour
         float daylight = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-3f, 5f, elevation)) * (1f - darkness);
         float lowSun = Mathf.Lerp(0.6f, 1f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 30f, elevation)));
         // Snap directional light rotation to discrete intervals during normal daytime to prevent continuous shadow-map texel swimming;
-        // keep epoch sunset/sunrise transitions and aerial captures exact.
-        float lightPhase = Clock.IsPresenting || aerialLook ? phase : SnapSunPhase(phase);
+        // keep epoch sunset/sunrise transitions, the sun's quick return, and aerial captures exact.
+        float lightPhase = Clock.IsPresenting || Clock.Gliding || aerialLook ? phase : SnapSunPhase(phase);
         // Bearing points toward the sun, whereas Light.forward follows the light, so reverse it. Do not illuminate from below the horizon.
         // 夕暮れの最後に同じ平行光を月明かりへ移す。空の太陽と影は日光とともに消す。
         var sunRotation = Quaternion.Euler(Mathf.Max(WeatherClock.ElevationAt(lightPhase), 2f), WeatherClock.AzimuthAt(lightPhase) + 180f, 0f);
@@ -711,6 +711,7 @@ public sealed class WeatherController : MonoBehaviour
     private float SnapSunPhase(float phase)
     {
         float step = SunRotationIntervalSeconds * Clock.PhasePerSecond;
+        if (step <= 0f) return phase;
         return WeatherClock.MorningPhase + Mathf.Floor((phase - WeatherClock.MorningPhase) / step + 1e-4f) * step;
     }
 

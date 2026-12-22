@@ -74,6 +74,13 @@
       "on": "Aan",
       "off": "Uit"
     },
+    "turnSky": {
+      "label": "Lucht tijdens een beurt",
+      "description": "Hoe de lucht verandert terwijl de tijd loopt. Tijdens de berekening van een beurt is het altijd nacht",
+      "noon": "Altijd dag",
+      "evening": "Tot de avond",
+      "night": "Tot de nacht"
+    },
     "language": {
       "label": "Taal",
       "description": "De weergavetaal van menu's en schermen. Namen van voorzieningen en inwoners in de stad veranderen niet",
