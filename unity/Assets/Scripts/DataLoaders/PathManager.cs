@@ -1387,8 +1387,15 @@ public partial class PathManager : BaseApiDataManager
     private IEnumerator TerrainFollowRebuildWorker()
     {
         var budgetWatch = new System.Diagnostics.Stopwatch();
+        int edgeRevision = -1;
         while (true)
         {
+            var city = CityDataCache.Instance;
+            if (city != null && city.Revision != edgeRevision && city.IsSettled)
+            {
+                edgeRevision = city.Revision;
+                yield return RoadEdgeSurface.RefreshActive(city);
+            }
             if (queuedTerrainFollowPathIds.Count == 0)
             {
                 if (terrainFollowOrder.Count > 0)
