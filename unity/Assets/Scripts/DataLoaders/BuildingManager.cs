@@ -2558,6 +2558,7 @@ public class BuildingManager : BaseApiDataManager
     }
 
     private static Material siteAsphalt, siteGrass;
+    private static Shader triplanarShader;
     private static readonly Dictionary<(Material, string),Material> gardenMaterials = new();
 
     // 下地を先に描き、芝、砂、舗装の順に縁だけをなじませる。屋根や柱と同じ材質でも地面だけに適用する。
@@ -2598,7 +2599,9 @@ public class BuildingManager : BaseApiDataManager
     internal static Material GetSiteMaterial(Material source)
     {
         if (source == null || source == siteAsphalt || source == siteGrass) return source;
-        if (source.HasProperty("_GardenPattern") && source.GetFloat("_GardenPattern") > 0) return source;
+        // 三方向投影の材質は自身で深度を補正する。汎用のシェーダーに替えると岩肌や土の法線が失われる。
+        if (triplanarShader == null) triplanarShader = Shader.Find("Custom/PathTriplanarLit");
+        if (source.shader == triplanarShader) return source;
         switch (source.name)
         {
             case "PATH_ASPHALT":
@@ -2634,7 +2637,7 @@ public class BuildingManager : BaseApiDataManager
     /// VisualModeObject changes individual building colors through sharedMaterials replacement and property blocks, so
     /// sharing is safe (never modify each building renderer's .material). Retain across sessions.
     /// The city flag and emblem slot materials resolve to the city's insignia materials instead (<see cref="CityInsignia"/>).
-    /// 敷地の芝とアスファルトは専用の深度補正を使う。
+    /// 三方向投影の材質と敷地のアスファルトは専用の深度補正を使う。
     /// </summary>
     internal static Material[] GetSharedDepthOffsetMaterials(Material[] source)
     {

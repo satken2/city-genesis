@@ -8,6 +8,10 @@ Shader "Custom/PathTriplanarLit"
         [MainColor] _BaseColor("Color", Color) = (1,1,1,1)
         [Normal] _BumpMap("Normal", 2D) = "bump" {}
         _BumpScale("Normal Strength", Float) = 0.75
+        [Toggle(_ORE_GROUND)] _OreGround("Ore yard and exposed rock", Float) = 0
+        _MacroMap("Ground color (tiling per metre)", 2D) = "white" {}
+        [NoScaleOffset] _RockMap("Rock albedo", 2D) = "white" {}
+        [NoScaleOffset][Normal] _RockNormal("Rock normal", 2D) = "bump" {}
         _Smoothness("Smoothness", Range(0,1)) = 0.16
         _Metallic("Metallic", Range(0,1)) = 0
         [HDR] _EmissionColor("Emission", Color) = (0,0,0,0)
@@ -43,12 +47,17 @@ Shader "Custom/PathTriplanarLit"
         SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap);
         SAMPLER(sampler_BumpMap);
+        TEXTURE2D(_MacroMap);
+        SAMPLER(sampler_MacroMap);
+        TEXTURE2D(_RockMap);
+        TEXTURE2D(_RockNormal);
 
         #include "Assets/Shaders/BuildingWear.hlsl"
 
         float _NightLightLevel;
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
+            float4 _MacroMap_ST;
             half4 _BaseColor;
             half4 _EmissionColor;
             half _BumpScale;
@@ -70,9 +79,16 @@ Shader "Custom/PathTriplanarLit"
             float2 uvX = posWS.zy * _BaseMap_ST.xy + _BaseMap_ST.zw;
             float2 uvY = posWS.xz * _BaseMap_ST.xy + _BaseMap_ST.zw;
             float2 uvZ = posWS.xy * _BaseMap_ST.xy + _BaseMap_ST.zw;
-            half3 cX = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvX).rgb;
             half3 cY = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvY).rgb;
-            half3 cZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ).rgb;
+            #if defined(_ORE_GROUND)
+                // 鉱山では水平な段に土が残り、切り立った面に母岩が露出する。上面の砂利は線形の 0.5 が等倍。
+                cY *= 2 * SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, TRANSFORM_TEX(posWS.xz, _MacroMap)).rgb;
+                half3 cX = SAMPLE_TEXTURE2D(_RockMap, sampler_BaseMap, uvX).rgb;
+                half3 cZ = SAMPLE_TEXTURE2D(_RockMap, sampler_BaseMap, uvZ).rgb;
+            #else
+                half3 cX = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvX).rgb;
+                half3 cZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ).rgb;
+            #endif
             return cX * weights.x + cY * weights.y + cZ * weights.z;
         }
 
@@ -83,9 +99,14 @@ Shader "Custom/PathTriplanarLit"
             float2 uvY = posWS.xz * _BaseMap_ST.xy + _BaseMap_ST.zw;
             float2 uvZ = posWS.xy * _BaseMap_ST.xy + _BaseMap_ST.zw;
 
-            half3 nX = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvX), _BumpScale);
             half3 nY = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvY), _BumpScale);
-            half3 nZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvZ), _BumpScale);
+            #if defined(_ORE_GROUND)
+                half3 nX = UnpackNormalScale(SAMPLE_TEXTURE2D(_RockNormal, sampler_BumpMap, uvX), _BumpScale);
+                half3 nZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_RockNormal, sampler_BumpMap, uvZ), _BumpScale);
+            #else
+                half3 nX = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvX), _BumpScale);
+                half3 nZ = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvZ), _BumpScale);
+            #endif
 
             half3 wX = half3(nX.z * normalWS.x, nX.y + normalWS.y, nX.x + normalWS.z);
             half3 wY = half3(nY.x + normalWS.x, nY.z * normalWS.y, nY.y + normalWS.z);
@@ -109,6 +130,7 @@ Shader "Custom/PathTriplanarLit"
             #pragma fragment TriplanarFrag
             #pragma multi_compile_instancing
             #pragma multi_compile_local_fragment _ _EMISSION
+            #pragma shader_feature_local_fragment _ORE_GROUND
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -293,6 +315,7 @@ Shader "Custom/PathTriplanarLit"
             #pragma target 3.0
             #pragma vertex TriplanarDepthNormalsVert
             #pragma fragment TriplanarDepthNormalsFrag
+            #pragma shader_feature_local_fragment _ORE_GROUND
             #pragma multi_compile_instancing
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
 

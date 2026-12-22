@@ -3,7 +3,37 @@ guid: d793e400274049cabe64516ae3aa5de2
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_GRANITE_PAVER
+    second: {fileID: 2100000, guid: 10d3560257638f8e757dca61aad7881d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CLIFF_ROCK
+    second: {fileID: 2100000, guid: c289af9b39f24b2f8cda8c1c09f8d6a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_STONE_BOND
+    second: {fileID: 2100000, guid: 2f240e912b5a18f8c6a4900b9e216495, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_BLUE
+    second: {fileID: 2100000, guid: a3fc21b78a08a0584e5e87555aa8ddf0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_BRICK_RUSSET
+    second: {fileID: 2100000, guid: f3bb9cf5be7f9bf5745c1fbb3d91bb70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_LIMESTONE_CREAM
+    second: {fileID: 2100000, guid: 2890d208949a9e72590cfd6dac35b54c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

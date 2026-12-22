@@ -3,7 +3,12 @@ guid: 9354743f8916c5e48bcb20a1262f7442
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_IRON_ORE
+    second: {fileID: 2100000, guid: 8b594819d9cd40748ebf6cb12f857330, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

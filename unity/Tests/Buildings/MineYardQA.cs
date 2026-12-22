@@ -98,7 +98,7 @@ public static class MineYardQA
             s.surfaces.Add(surface);
         }
         foreach (var item in (IEnumerable)Field(plan, "Props"))
-            s.props.Add(new Prop { part = (string)Field(item, "Part"), position = (Vector2)Field(item, "Position"), forward = (Vector2)Field(item, "Forward"), scale = (float)Field(item, "Scale") });
+            s.props.Add(new Prop { part = (string)Field(item, "Part"), position = (Vector2)Field(item, "Position"), forward = (Vector2)Field(item, "Forward"), scale = ((Vector3)Field(item, "Scale")).x });
         return JsonUtility.ToJson(s);
     }
 
@@ -177,13 +177,7 @@ public static class MineYardQA
         var lit = Shader.Find("Custom/DepthOffsetLit");
         var terrainShader = Shader.Find("Tests/DepthOffsetTerrainQA");
         Require(lit != null && terrainShader != null, "Missing depth-offset shaders");
-        var converted = new Dictionary<Material, Material>();
-        Material Offset(Material source)
-        {
-            if (source == null || source.shader == lit) return source;
-            if (!converted.TryGetValue(source, out Material material)) converted[source] = material = new Material(source) { shader = lit };
-            return material;
-        }
+        var resolve = assembly.GetType("BuildingManager").GetMethod("GetSharedDepthOffsetMaterials", BindingFlags.Static | BindingFlags.NonPublic);
         var layout = assembly.GetType("OpenSpaceLayout");
         var builder = assembly.GetType("OpenSpaceBuildingMeshBuilder");
         var ground = assembly.GetType("Utils").GetMethod("GetGroundHeight");
@@ -258,6 +252,13 @@ public static class MineYardQA
             Require(roadSource != null && roadSource.GetTexture("_BaseMap") != null, folder + ": the road material has no texture: " + roadSource?.name);
             if (!quarry)
             {
+                foreach (string part in new[] { "site_crusher", "site_conveyor", "site_office", "site_workshop" })
+                    Require(sizes.TryGetValue(part + "_close", out var size) && (sizes[part] - size).magnitude < .001f,
+                        folder + ": missing or mismatched close footprint for " + part);
+                foreach (var mat in new[] { floorSource, roadSource })
+                    Require(mat.shader.name == "Custom/PathTriplanarLit" && mat.IsKeywordEnabled("_ORE_GROUND")
+                        && mat.GetTexture("_MacroMap") && mat.GetTexture("_BumpMap") && mat.GetTexture("_RockMap")
+                        && mat.GetTexture("_RockNormal"), folder + ": missing ground detail on " + mat.name);
                 // The layout assumes the screen tower (the crusher's highest part) is on Unity local +X and the hopper on the back (-Z).
                 var crusherMesh = parts["site_crusher"].GetComponentsInChildren<MeshFilter>();
                 float top = crusherMesh.Max(f => f.sharedMesh.vertices.Max(v => f.transform.TransformPoint(v).y));
@@ -278,7 +279,7 @@ public static class MineYardQA
                 };
                 Shape(Heights(natural, null, 0, 0));
                 var watch = Stopwatch.StartNew();
-                object plan = layout.GetMethod("Create").Invoke(null, new object[] { item.polygon, site.model, item.seed, .5f, sizes });
+                object plan = layout.GetMethod("Create").Invoke(null, new object[] { item.polygon, site.model, item.seed, .5f, sizes, null, null });
                 double planMs = watch.Elapsed.TotalMilliseconds;
                 string name = folder + "-" + item.name;
                 if (item.name == (quarry ? "default" : "rectangle")) File.WriteAllText($"{output}/{folder}.json", Export(plan, builder));
@@ -331,7 +332,7 @@ public static class MineYardQA
                     if (workshop != null) Require(Vector2.Dot((Vector2)Field(workshop, "Forward"), v) > .99f, name + ": the workshop's doors do not face the yard road");
                 }
 
-                object Rebuild(Dictionary<string, GameObject> with) => builder.GetMethod("Build").Invoke(null, new object[] { plan, with, center, true, floorSource, null, null });
+                object Rebuild(Dictionary<string, GameObject> with) => builder.GetMethod("Build").Invoke(null, new object[] { plan, with, center, true, floorSource, null, null, null, null });
                 object result = Rebuild(parts);
                 var mesh = (Mesh)Field(result, "Mesh");
                 var materials = (Material[])Field(result, "Materials");
@@ -341,7 +342,7 @@ public static class MineYardQA
                 var go = new GameObject("Mine");
                 go.transform.position = center;
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterials = materials.Select(Offset).ToArray();
+                go.AddComponent<MeshRenderer>().sharedMaterials = (Material[])resolve.Invoke(null, new object[] { materials });
                 Capture("warmup", center, radius * .78f, 40f, 20f);
                 Capture(name, center, radius * .78f, 40f, 20f);
                 Capture(name + "-yard", center + new Vector3(front.x, 0, front.y) + new Vector3(v.x, 0, v.y) * yardDepth * .5f, Mathf.Min(radius * .45f, 70f), 24f, -25f);
@@ -405,7 +406,8 @@ public static class MineYardQA
                     laterMs = Math.Min(laterMs, watch.Elapsed.TotalMilliseconds);
                     Require(laterMeshes.Count >= 2 && laterMeshes.Sum(m => m.mesh.vertexCount) + shownMesh.vertexCount == mesh.vertexCount,
                         name + ": the deferred ground and the shown mesh do not add up to the whole");
-                    Require(laterMaterials.All(m => m != null && m.shader == lit), name + ": a deferred ground material lacks the depth offset");
+                    Require(laterMaterials.All(m => m != null && (quarry ? m.shader == lit : m == floorSource || m == roadSource)),
+                        name + ": unexpected deferred ground material");
                     foreach (Mesh m in temporary) UnityEngine.Object.DestroyImmediate(m);
                     UnityEngine.Object.DestroyImmediate(shownMesh);
                     UnityEngine.Object.DestroyImmediate((Mesh)Field(shown, "ColliderMesh"));

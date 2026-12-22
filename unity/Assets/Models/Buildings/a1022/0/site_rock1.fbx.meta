@@ -3,7 +3,12 @@ guid: 3326db32f6fc4232b45defbc8c8dbc6d
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_STONE
+    second: {fileID: 2100000, guid: c289af9b39f24b2f8cda8c1c09f8d6a4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
