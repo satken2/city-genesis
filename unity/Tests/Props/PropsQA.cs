@@ -247,7 +247,7 @@ public static partial class PropsQA
             UnityEngine.Object.DestroyImmediate(terrain);UnityEngine.Object.DestroyImmediate(terrainData);
             Drain((IEnumerator)managerType.GetMethod("AdjustPropHeightsForCellsCoroutine").Invoke(manager,new object[]{cells}));
             // Spread rendering across Editor frames so draw registrations do not accumulate within a single frame.
-            CheckTemporaryParcelObstacles();
+            CheckForestObstacles();
             CheckGpuForest();
             if (args.Contains("-propsPlacementOnly"))
             {
@@ -340,7 +340,7 @@ public static partial class PropsQA
         camera.transform.position = originalCamera;
         results.Add("grass: near streaming/reentry, resident budget, road exclusion, 100m/90m hysteresis, orthographic projection and no shadows passed");
     }
-    static void CheckTemporaryParcelObstacles()
+    static void CheckForestObstacles()
     {
         var cacheType = asm.GetType("CityDataCache");
         var constants = asm.GetType("Constants");
@@ -387,6 +387,42 @@ public static partial class PropsQA
             far = Keys((IList)developed.Invoke(cache, null));
             Check(!near.Contains("parcel:2") && !far.Contains("parcel:2"), "temporary parcel did not restore forest after demolition");
             results.Add("temporary parcel forest exclusion: vacant kept, occupied excluded (near + overview)");
+
+            int Constant(string name) => (int)constants.GetField(name).GetValue(null);
+            var buildingType = asm.GetType("GeneratedModels.BuildingSummary");
+            var pathType = asm.GetType("ConstructionPathSummary");
+            var boundary = MakeParcel(4, 1, land, 600, 60f);
+            Set(boundary, "status", Constant("STATUS_ACTIVE"));
+            register.Invoke(cache, new[] { boundary });
+            int version = 0;
+            foreach (bool annexed in new[] { false, true, false })
+            {
+                int status = Constant(annexed ? "STATUS_ACTIVE" : "STATUS_SCHEDULED_CONSTRUCTION");
+                var block = Activator.CreateInstance(buildingType);
+                Set(block, "agent_id", 600);
+                Set(block, "variant", Constant("VARIANT_SUBURB_BLOCK"));
+                Set(block, "status", Constant(annexed ? "STATUS_ACTIVE" : "STATUS_PAUSED"));
+                Set(block, "version", ++version);
+                cacheType.GetMethod("Register", new[] { buildingType }).Invoke(cache, new[] { block });
+                var lot = MakeParcel(5, version, land, 601, 60f);
+                Set(lot, "suburb_block_id", 600);
+                Set(lot, "status", status);
+                register.Invoke(cache, new[] { lot });
+                var street = Activator.CreateInstance(pathType);
+                Set(street, "path_id", 7);
+                Set(street, "path_type", Constant("PATH_STREET"));
+                Set(street, "suburb_block_id", 600);
+                Set(street, "polygon", Field(lot, "polygon"));
+                Set(street, "status", status);
+                Set(street, "version", version);
+                cacheType.GetMethod("Register", new[] { pathType }).Invoke(cache, new[] { street });
+                near = Keys((IList)Field(propsIn.Invoke(cache, new object[] { rect, 0f }), "obstacles"));
+                far = Keys((IList)developed.Invoke(cache, null));
+                var expected = new HashSet<string> { "parcel:1", "parcel:3" };
+                if (annexed) expected.UnionWith(new[] { "parcel:5", "path:7" });
+                Check(near.SetEquals(expected) && far.SetEquals(expected), $"suburb forest exclusion mismatch, annexed={annexed}");
+            }
+            results.Add("suburb forest exclusion: locked, annexed, locked again (near + overview)");
         }
         finally
         {

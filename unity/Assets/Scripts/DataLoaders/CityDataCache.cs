@@ -209,7 +209,7 @@ public sealed class CityDataCache : MonoBehaviour
     {
         var result = new List<PropObstacleItem>();
         foreach (ParcelSummary parcel in parcels.Query(area))
-            if (forGrass ? !KeepsGroundGrass(parcel) : parcel.parcel_id > 0) AddDeveloped(result, parcel);
+            if (forGrass ? !KeepsGroundGrass(parcel) : parcel.parcel_id > 0) AddDeveloped(result, parcel, forGrass);
         foreach (ConstructionPathSummary path in paths.Query(area)) AddDeveloped(result, path, forGrass);
         foreach (var (item, bounds) in water)
             if (SpatialTable<PropObstacleItem>.Overlaps(bounds, area)) result.Add(item);
@@ -244,8 +244,13 @@ public sealed class CityDataCache : MonoBehaviour
         return result;
     }
 
-    private void AddDeveloped(List<PropObstacleItem> result, ParcelSummary parcel)
+    // 編入で各戸の区画と街路が一緒に稼働する。通常の建設計画は計画時から森を除く。
+    private static bool IsLockedSuburbMember(int blockId, int status)
+        => blockId > 0 && status != Constants.STATUS_ACTIVE;
+
+    private void AddDeveloped(List<PropObstacleItem> result, ParcelSummary parcel, bool forGrass = false)
     {
+        if (!forGrass && IsLockedSuburbMember(parcel.suburb_block_id, parcel.status)) return;
         if (TryGetBuilding(parcel.usage_id, out var owner) && owner.variant == Constants.VARIANT_SUBURB_BLOCK) return;
         // 暫定利用区画は建物が建つまでの空き地のあいだ未開発として扱い、森を残す。
         if (parcel.parcel_type == Constants.PARCEL_TEMPORARY && parcel.usage_id == Constants.VALUE_NONE) return;
@@ -256,6 +261,7 @@ public sealed class CityDataCache : MonoBehaviour
 
     private void AddDeveloped(List<PropObstacleItem> result, ConstructionPathSummary path, bool forGrass = false)
     {
+        if (!forGrass && IsLockedSuburbMember(path.suburb_block_id, path.status)) return;
         if (path.is_underground != 0 || path.path_type == Constants.PATH_TRANSPORT) return;
         if (forGrass && path.path_type == Constants.PATH_RUNWAY && path.status != Constants.STATUS_CONSTRUCTING)
         {

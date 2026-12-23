@@ -10,7 +10,11 @@ Scattering stores no individual coordinates. Unity generates candidates from a w
 
 ## Overlap
 
-Unity hides scattered candidates overlapping parcels, surface or elevated paths, and water when `allow_water` is false. Vacant temporary use parcels (`PARCEL_TEMPORARY` with `usage_id` equal to `VALUE_NONE`) are treated as undeveloped and keep the forest until a building stands on them. When scattering on water is disabled, density also decreases on land as the water boundary approaches. This is separate from deleting a saved region; removing obstacles restores the same individuals. Intentional individual placements remain visible despite overlap. Build the parcel and path obstacles from the whole-city copy (skipping fully buried paths by `is_underground` in the path list), and fetch water areas by adding `include_water` to the prop request. Every obstacle carries a `signature` made from its shape alone; rebuild exclusions only when it changes, which economic updates never cause.
+Unity hides scattered candidates that overlap parcels or surface or elevated paths. When scattering on water is disabled (`allow_water` is false), Unity also excludes water areas and reduces density on land near the water's edge. The saved region stays intact, so removing an obstacle restores the same individuals. Intentional individual placements remain visible despite overlap.
+
+Temporary use parcels (`PARCEL_TEMPORARY`) keep their forest while vacant (`usage_id` equals `VALUE_NONE`). Suburban residential blocks keep their forest until annexation, when the individual lots and streets become exclusion areas. The block's administrative perimeter parcel stays out of the exclusion areas even after annexation. The same rules apply to nearby trees and distant forests.
+
+Unity builds parcel and path obstacles from the [whole-city copy](H_data-loading.md), skipping fully underground paths using `is_underground`. It requests water areas with `include_water` on the prop request. Exclusion areas update when obstacles are added or removed or their shape-based `signature` changes.
 
 Reflect added, changed, and removed placements using reloaded prop data. Distinguish updates to saved data from temporary hiding caused by obstacles. Adding, editing, and removing area scattering is limited to scenario editing mode; normal play allows placing and removing individual placements only.
 
