@@ -45,8 +45,10 @@
         "constructing": "Gdy prace ruszą, teren za ogrodzeniem jest najpierw wyrównywany, jak po lewej, a potem w rusztowaniach wznosi się budynek, jak po prawej. Ikona po prawej oznacza, że prace opóźniają się z powodu braku środków.",
         "demolishing": "Budynek, który piętro po piętrze staje się coraz niższy, jest w trakcie rozbiórki.",
         "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków.",
-        "signs": "Niebieskie i zielone tablice przy głównej ulicy to znaki drogowe, które można ustawić w dowolnym miejscu. Same pokazują najbliższe skrzyżowanie i nazwy dzielnic za nim.",
-        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy."
+        "signs": "Niebieska tablica przy głównej ulicy to znak drogowy, który można ustawić w dowolnym miejscu. Sama pokazuje najbliższe skrzyżowanie i nazwy dzielnic za nim.",
+        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy.",
+        "street_parking": "Samochody ustawione wzdłuż drogi parkują na ulicy. Gdy przy budynkach brakuje miejsc, samochody zajmują jezdnię, ruch zwalnia i łatwiej o wypadki.",
+        "garage": "To dwupoziomowy garaż wielopiętrowy. Przyjmuje samochody, które nie mieszczą się przy budynkach w tej samej dzielnicy, i zmniejsza parkowanie na ulicy. Dzięki większej liczbie pięter na małej działce zmieści się wiele samochodów."
       },
       "step8": {
         "title": "Problemy z lokalizacją",
@@ -66,28 +68,31 @@
         "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
         "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",
         "stations": "Przed peronem stoi budynek dworca. Dzięki niemu można połączyć kilka peronów w jedną stację.",
-        "platform": "Przy tym peronie tuż przed zajezdnią nie ma budynku dworca. Sam peron też może służyć jako stacja.",
-        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe."
+        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe.",
+        "checkpoint": "Patrzysz na granicę od strony miasta. Droga i tory biegną dalej za granicę. Widoczne w oddali przejście graniczne to specjalny budynek, w którym pojawiają się turyści i towary spoza miasta."
       },
       "step11": {
         "title": "Pociągi towarowe i lotnisko",
-        "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
-        "depot": "Na zachód od stacji towarowej znajduje się zajezdnia. Linie kolejowego transportu towarowego, metra, kolei jednoszynowej i autobusów potrzebują zajezdni, która dostarcza im pojazdy.",
+        "border_freight": "To graniczna stacja towarowa poza miastem. Stąd pociągi towarowe jadą do międzynarodowej stacji towarowej w mieście.",
         "overpass": "Na pobliskim przejeździe droga przecina tory na tym samym poziomie. Spójrz wzdłuż torów na wiadukt w oddali.",
         "airport": "Lotnisko działa, gdy zbudujesz terminal na działce przylegającej do pasa startowego. Pas w tym mieście jest krótki; zwykle potrzeba znacznie dłuższego.",
+        "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
+        "depot": "Na zachód od stacji towarowej znajduje się zajezdnia. Linie kolejowego transportu towarowego, metra, kolei jednoszynowej i autobusów potrzebują zajezdni, która dostarcza im pojazdy.",
         "lrt": "Środkiem drogi jeździ LRT. Na drodze z torami dzieli jezdnię z samochodami."
       },
       "step12": {
         "title": "Nabrzeże i atrakcja turystyczna",
+        "landmark": "Atrakcje turystyczne przyciągają gości spoza miasta. Nie da się ich zbudować samodzielnie, więc gdy na jakąś trafisz, zadbaj o hotele i transport, aby ożywić miasto.",
         "port": "Niektóre budynki można stawiać tylko nad wodą. Jednym z nich jest ten terminal kontenerowy: stoi na działce od strony morza i za pomocą statków wymienia towary ze światem zewnętrznym.",
+        "cruise": "Terminal statków wycieczkowych przyjmuje turystów przypływających statkami. Tak jak terminal kontenerowy, buduje się go na działce od strony morza.",
         "island": "Zasypując morze, możesz stworzyć nawet sztuczną wyspę, taką jak ta. Gdy połączysz ją mostem, da się na niej budować tak samo jak na lądzie.",
-        "landfill": "Wysypisko śmieci to miejsce, w którym gromadzi się odpady. Jego budowa jest tania, ale zajmuje dużo ziemi i zanieczyszcza okoliczne powietrze, więc najlepiej umieścić je z dala od domów.",
-        "offshore": "Niektóre obiekty buduje się na morzu. Ta morska farma wiatrowa wytwarza prąd, nie zajmując miejsca na lądzie, i przesyła go na brzeg liniami energetycznymi.",
-        "landmark": "Atrakcje turystyczne przyciągają gości spoza miasta. Nie da się ich zbudować samodzielnie, więc gdy na jakąś trafisz, zadbaj o hotele i transport, aby ożywić miasto."
+        "landfill": "Wysypisko śmieci to miejsce, w którym gromadzi się odpady. Jego budowa jest tania, ale zajmuje dużo ziemi i zanieczyszcza okoliczne powietrze, więc najlepiej umieścić je z dala od domów."
       },
       "step13": {
         "title": "Obiekty nad morzem i w górach",
-        "oil": "Platforma naftowa wydobywa ropę spod dna morza. Podmorski rurociąg dostarcza ją do terminalu na brzegu.",
+        "oil": "Niektóre obiekty buduje się na morzu. Platforma naftowa wydobywa ropę spod dna morza.",
+        "oil_base": "Podmorski rurociąg dostarcza ropę do tego terminalu na brzegu.",
+        "offshore": "Ta morska farma wiatrowa wytwarza prąd, nie zajmując miejsca na lądzie, i przesyła go na brzeg liniami energetycznymi.",
         "ferry": "Prom kursuje szlakiem między dwoma molami i przewozi ludzi oraz samochody. Dok konserwacyjny obok zapewnia statki.",
         "ore": "Rudę z kopalni metalu ładuje się na pociągi na sąsiedniej stacji załadunku i przewozi do stacji rozładunku przy porcie.",
         "suburb": "Zaznaczone na niebiesko osiedle podmiejskie jeszcze nie należy do miasta. Później doprowadzisz tu drogę i powitasz jego mieszkańców w mieście.",
@@ -158,24 +163,20 @@
         "description": "Przesuń czas przyciskiem „Start”, kliknij przepompownię wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
       "step28": {
-        "title": "Granica miasta i przejście graniczne",
-        "description": "Patrzysz na granicę od strony miasta. Droga i tory biegną dalej za granicę. Widoczne w oddali przejście graniczne to specjalny budynek, w którym pojawiają się turyści i towary spoza miasta."
-      },
-      "step29": {
         "title": "Przyłącz podmiejskie osiedle",
         "description": "Droga jest już gotowa, więc możesz przyłączyć przedmieście na końcu ulicy. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
         "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
-      "step30": {
+      "step29": {
         "title": "Otwórz linię metra",
         "description": "Na koniec otwórz linię transportu publicznego. W panelu ikon w „Transport publiczny” naciśnij „+ Nowa linia” i wybierz „Linia metra”. Kliknij po kolei perony dwóch stacji z czerwonymi znacznikami, kliknij ponownie pierwszy przystanek, aby zamknąć pętlę, i naciśnij „Zatwierdź”."
       },
-      "step31": {
+      "step30": {
         "title": "Uruchom metro",
         "run": "Naciśnij „Start”, aby uruchomić czas. Pojazdy dotrą na miejsce i linia zacznie działać.",
         "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
-      "step32": {
+      "step31": {
         "title": "Podstawy budowy miasta opanowane",
         "description": "Łączenie dróg, doprowadzanie prądu i wody, przyłączanie przedmieść i uruchamianie transportu publicznego to podstawowy rytm rozwoju miasta. Możesz dalej grać w tym mieście. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }

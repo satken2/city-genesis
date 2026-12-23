@@ -45,8 +45,10 @@
         "constructing": "Po zahájení stavby se za ohrazením nejprve srovná terén, jako vlevo, a potom v lešení roste budova, jako vpravo. Ikona vpravo znamená, že se stavba zpožďuje kvůli nedostatku peněz.",
         "demolishing": "Budova, která se patro po patře snižuje, se právě bourá.",
         "road": "I silnice vypadají až do dokončení jako staveniště. Tato ikona znamená, že se stavba silnice zpožďuje kvůli nedostatku peněz.",
-        "signs": "Modré a zelené cedule u hlavní ulice jsou dopravní značky, které můžete postavit kdekoli. Samy ukazují nejbližší křižovatku a názvy čtvrtí za ní.",
-        "billboard": "Toto je reklamní tabule. Umístěte ji kamkoli a automaticky se na ní zobrazí název firmy působící v okolí."
+        "signs": "Modrá cedule u hlavní ulice je dopravní značka, kterou můžete postavit kdekoli. Sama ukazuje nejbližší křižovatku a názvy čtvrtí za ní.",
+        "billboard": "Toto je reklamní tabule. Umístěte ji kamkoli a automaticky se na ní zobrazí název firmy působící v okolí.",
+        "street_parking": "Auta podél silnice parkují na ulici. Když u budov dojdou místa, auta zaberou silnici, provoz se zpomalí a snáze dojde k nehodám.",
+        "garage": "Toto je dvoupodlažní parkovací dům. Pojme auta, která se nevejdou k budovám ve stejné čtvrti, a omezí parkování na ulici. S více podlažími se i na malý pozemek vejde hodně aut."
       },
       "step8": {
         "title": "Problémy s umístěním",
@@ -66,28 +68,31 @@
         "monorail": "Nad silnicí jezdí monorail. Jeho trať lze postavit přímo nad silnicí, takže překoná hlavní ulici i nákladní trať až k letišti.",
         "ropeway": "Na horu vede lanovka. Postavte dvě stanice a spojte je – přepraví lidi i do prudkého svahu.",
         "stations": "Před nástupištěm stojí nádražní budova. Umožňuje spojit více nástupišť do jedné stanice.",
-        "platform": "Toto nástupiště před depem nemá nádražní budovu. I samotné nástupiště může sloužit jako stanice.",
-        "power": "Elektrické vedení z mořské větrné farmy je napojené na koleje. Koleje vedou i elektřinu, takže jediné napojení stačí pro celou trať i depo."
+        "power": "Elektrické vedení z mořské větrné farmy je napojené na koleje. Koleje vedou i elektřinu, takže jediné napojení stačí pro celou trať i depo.",
+        "checkpoint": "Díváte se na hranici zevnitř města. Silnice i koleje pokračují za ni. Hraniční přechod v dálce je zvláštní budova, kde se objevují turisté a náklad zvenčí."
       },
       "step11": {
         "title": "Nákladní vlaky a letiště",
-        "freight": "Nákladní vlaky spojují mezinárodní nákladní nádraží s nádražím za městem a vozí zboží do zahraničí a zpět. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
-        "depot": "Západně od nákladního nádraží je depo. Nákladní železnice, metro, jednokolejka i autobusové linky potřebují depo, které jim dodává vozidla.",
+        "border_freight": "Toto je hraniční nákladové nádraží za městem. Odtud jezdí nákladní vlaky na mezinárodní nákladové nádraží ve městě.",
         "overpass": "Na přejezdu v popředí kříží silnice koleje ve stejné výšce. Podívejte se podél kolejí na nadjezd v dálce.",
         "airport": "Letiště funguje, když postavíte terminál na parcele, která se dotýká dráhy. Zdejší dráha je krátká; běžně je potřeba mnohem delší.",
+        "freight": "Nákladní vlaky spojují mezinárodní nákladní nádraží s nádražím za městem a vozí zboží do zahraničí a zpět. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
+        "depot": "Západně od nákladního nádraží je depo. Nákladní železnice, metro, jednokolejka i autobusové linky potřebují depo, které jim dodává vozidla.",
         "lrt": "Středem silnice jezdí LRT. Na silnici s kolejemi sdílí vozovku s auty."
       },
       "step12": {
         "title": "Pobřeží a turistická památka",
+        "landmark": "Turistické památky lákají návštěvníky z okolí města. Sami je postavit nemůžete, a tak u každé, kterou najdete, zajistěte hotely a dopravu, ať město ožije.",
         "port": "Některé budovy lze stavět jen u vody. Patří k nim i tento kontejnerový terminál: stojí na parcele u moře a loděmi si vyměňuje zboží s okolním světem.",
+        "cruise": "Terminál výletních lodí přijímá turisty, kteří připlouvají po moři. Stejně jako kontejnerový terminál se staví na parcele u moře.",
         "island": "Zasypáním moře můžete vytvořit i umělý ostrov, jako je tento. Jakmile k němu vede most, dá se na něm stavět stejně jako na pevnině.",
-        "landfill": "Skládka odpadu je místo, kde se hromadí odpadky. Její stavba je levná, zabere však hodně půdy a znečišťuje okolní ovzduší, takže patří spíš dál od obydlí.",
-        "offshore": "Některá zařízení se stavějí na moři. Tato větrná farma vyrábí elektřinu, aniž by zabírala půdu na pevnině, a na břeh ji posílá elektrickým vedením.",
-        "landmark": "Turistické památky lákají návštěvníky z okolí města. Sami je postavit nemůžete, a tak u každé, kterou najdete, zajistěte hotely a dopravu, ať město ožije."
+        "landfill": "Skládka odpadu je místo, kde se hromadí odpadky. Její stavba je levná, zabere však hodně půdy a znečišťuje okolní ovzduší, takže patří spíš dál od obydlí."
       },
       "step13": {
         "title": "Zařízení u moře a v horách",
-        "oil": "Ropná plošina čerpá ropu z mořského dna. Podmořský ropovod ji dopraví do terminálu na pobřeží.",
+        "oil": "Některá zařízení se stavějí na moři. Ropná plošina čerpá ropu z mořského dna.",
+        "oil_base": "Podmořský ropovod dopraví ropu do tohoto terminálu na pobřeží.",
+        "offshore": "Tato větrná farma vyrábí elektřinu, aniž by zabírala půdu na pevnině, a na břeh ji posílá elektrickým vedením.",
         "ferry": "Trajekt jezdí po plavební dráze mezi dvěma moly a vozí lidi i auta. Servisní dok vedle něj zajišťuje lodě.",
         "ore": "Ruda z rudného dolu se ve vedlejší nakládací stanici nakládá na vlaky a odváží do vykládací stanice u přístavu.",
         "suburb": "Modře vyznačené předměstí zatím není součástí města. Později sem prodloužíte silnici a přivítáte jeho obyvatele ve městě.",
@@ -158,24 +163,20 @@
         "description": "Posuňte čas tlačítkem „Spustit“, klikněte na vodárenskou čerpací stanici, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u vodního jímacího objektu sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
       "step28": {
-        "title": "Hranice města a hraniční přechod",
-        "description": "Díváte se na hranici zevnitř města. Silnice i koleje pokračují za ni. Hraniční přechod v dálce je zvláštní budova, kde se objevují turisté a náklad zvenčí."
-      },
-      "step29": {
         "title": "Připojte příměstskou obytnou oblast",
         "description": "Silnice je zprovozněná a předměstí na konci ulice už lze připojit. Příměstské obytné oblasti se po napojení na silnici začleňují do města pomocí bodů připojení. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
         "annex": "V panelu podrobností si můžete prohlédnout zaměření dovedností obyvatel, očekávaný počet obyvatel, odhadovanou spotřebu elektřiny a vody i potřebné body. Všechny podmínky jsou splněny, proto stiskněte „Annex Suburb“ a po dokončení připojení stiskněte „Další“."
       },
-      "step30": {
+      "step29": {
         "title": "Otevřete linku metra",
         "description": "Nakonec otevřeme linku veřejné dopravy. Na panelu ikon v části „Veřejná doprava“ stiskněte „+ Nová linka“ a vyberte „Linka metra“. Postupně klikněte na nástupiště obou stanic s červenou značkou, dalším kliknutím na první zastávku uzavřete okruh a stiskněte „Potvrdit“."
       },
-      "step31": {
+      "step30": {
         "title": "Rozjeďte metro",
         "run": "Stisknutím „Spustit“ posuňte čas. Vozidla dorazí a linka se rozjede.",
         "watch": "Metro jezdí. Monorail, LRT, autobusy, trajekty i nákladní vlaky se rozjedou stejně, jakmile otevřete linku."
       },
-      "step32": {
+      "step31": {
         "title": "Základy budování města jsou hotové",
         "description": "Propojit silnice, zajistit elektřinu s vodou, připojovat předměstí a rozjet veřejnou dopravu – to je základní postup budování města. V tomto městě můžete hrát dál. Stiskněte „Další“ a dokončete výuku základního ovládání."
       }

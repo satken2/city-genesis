@@ -45,8 +45,10 @@
         "constructing": "Ha megkezdődik a munka, először a kerítés mögött elegyengetik a talajt, mint a bal oldalon, később pedig állványzat között emelkedik az épület, mint a jobb oldalon. A jobb oldali ikon azt jelzi, hogy pénzhiány miatt késik az építkezés.",
         "demolishing": "Az az épület, amely a felső szintektől kezdve lassan egyre alacsonyabb lesz, bontás alatt áll.",
         "road": "Az utak is építési területnek látszanak, amíg el nem készülnek. Ez az ikon azt jelzi, hogy pénzhiány miatt késik az útépítés.",
-        "signs": "A főút menti kék és zöld táblák olyan útjelzők, amelyeket bárhová kitehetsz. Automatikusan mutatják a következő kereszteződést és az azon túli kerületek nevét.",
-        "billboard": "Ez egy reklámtábla. Helyezd el bárhol, és automatikusan megjelenik rajta egy közelben működő cég neve."
+        "signs": "A főút menti kék tábla olyan útjelző, amelyet bárhová kitehetsz. Automatikusan mutatja a következő kereszteződést és az azon túli kerületek nevét.",
+        "billboard": "Ez egy reklámtábla. Helyezd el bárhol, és automatikusan megjelenik rajta egy közelben működő cég neve.",
+        "street_parking": "Az út mentén sorakozó autók az utcán parkolnak. Ha az épületeknél elfogy a parkolóhely, az autók az útra szorulnak, lassul a forgalom, és könnyebben történik baleset.",
+        "garage": "Ez egy kétszintes parkolóház. Befogadja azokat az autókat, amelyek nem férnek el a kerület épületeinél, és csökkenti az utcai parkolást. Több szinttel kis telken is sok autó elfér."
       },
       "step8": {
         "title": "Gondok a helyszínnel",
@@ -66,28 +68,31 @@
         "monorail": "Az út fölött monorail jár. A pályája közvetlenül az út fölé építhető, így a főutat és a tehervonalat átszelve a repülőtérig vezethet.",
         "ropeway": "A hegyre kötélpálya visz fel. Tegyél le két állomást, és kösd össze őket: meredek lejtőn is szállít embereket.",
         "stations": "A peron előtt az állomásépület látható. Ezzel több peront is egy állomássá kapcsolhatsz össze.",
-        "platform": "A kocsiszín előtti peronnál nincs állomásépület. Egy peron önmagában is működhet állomásként.",
-        "power": "A tengeri szélerőmű távvezetéke a vasúti sínhez csatlakozik. A sín áramot is vezet, így egyetlen csatlakozás ellátja az egész vonalat és a járműtelepet."
+        "power": "A tengeri szélerőmű távvezetéke a vasúti sínhez csatlakozik. A sín áramot is vezet, így egyetlen csatlakozás ellátja az egész vonalat és a járműtelepet.",
+        "checkpoint": "A városból nézel kifelé a határ felé. Az út és a vasút is folytatódik a határon túl. A távoli határátkelő különleges épület, ahol a városon kívülről érkező turisták és áruk megjelennek."
       },
       "step11": {
         "title": "Tehervonatok és repülőtér",
-        "freight": "A tehervonatok a nemzetközi teherpályaudvart kötik össze egy városon kívüli teherállomással, és külfölddel cserélnek árut. Tegyél teherperont az állomás mellé, és kösd össze sínnel.",
-        "depot": "A teherpályaudvartól nyugatra található a járműtelep. A tehervasúti, metró-, egysínűvasút- és buszjáratok mindegyikéhez szükség van egy járműtelepre, ahonnan a járművek érkeznek.",
+        "border_freight": "Ez a városon kívüli, határ menti teherpályaudvar. Innen indulnak a tehervonatok a városban lévő nemzetközi teherpályaudvarra.",
         "overpass": "A közeli átjáróban az út szintben keresztezi a síneket. Nézz végig a síneken a távoli felüljáró felé.",
         "airport": "A repülőtér akkor működik, ha a kifutópályával érintkező telekre terminált építesz. Ennek a városnak rövid a pályája; általában jóval hosszabb kell.",
+        "freight": "A tehervonatok a nemzetközi teherpályaudvart kötik össze egy városon kívüli teherállomással, és külfölddel cserélnek árut. Tegyél teherperont az állomás mellé, és kösd össze sínnel.",
+        "depot": "A teherpályaudvartól nyugatra található a járműtelep. A tehervasúti, metró-, egysínűvasút- és buszjáratok mindegyikéhez szükség van egy járműtelepre, ahonnan a járművek érkeznek.",
         "lrt": "Az út közepén LRT jár. Sínes úton az autókkal osztozik az úttesten."
       },
       "step12": {
         "title": "A vízpart és egy látványosság",
+        "landmark": "A látványosságok a városon kívülről is vonzzák a turistákat. Te nem építhetsz ilyet, ezért ha találsz egyet, gondoskodj szállodákról és közlekedésről, hogy élettel töltse meg a várost.",
         "port": "Egyes épületek csak vízparton építhetők fel. Ilyen ez a konténerterminál is: tengerre néző telken áll, és hajókkal bonyolítja az áruforgalmat a külvilággal.",
+        "cruise": "A tengerjáró-terminál a hajóval érkező turistákat fogadja. A konténerterminálhoz hasonlóan tengerre néző telken építhető fel.",
         "island": "A tenger feltöltésével akár ilyen mesterséges szigetet is létrehozhatsz. Ha híd köti össze a parttal, ugyanúgy építkezhetsz rajta, mint a szárazföldön.",
-        "landfill": "A szeméttelepen halomba hordják a szemetet. Olcsón felépíthető, de sok földet foglal és szennyezi a környék levegőjét, ezért a lakóházaktól távol van jó helyen.",
-        "offshore": "Egyes létesítmények a tengeren állnak. Ez a tengeri szélerőmű anélkül termel áramot, hogy szárazföldi telket foglalna, és távvezetéken küldi a partra.",
-        "landmark": "A látványosságok a városon kívülről is vonzzák a turistákat. Te nem építhetsz ilyet, ezért ha találsz egyet, gondoskodj szállodákról és közlekedésről, hogy élettel töltse meg a várost."
+        "landfill": "A szeméttelepen halomba hordják a szemetet. Olcsón felépíthető, de sok földet foglal és szennyezi a környék levegőjét, ezért a lakóházaktól távol van jó helyen."
       },
       "step13": {
         "title": "Tengeri és hegyi létesítmények",
-        "oil": "Az olajfúró platform nyersolajat szivattyúz a tengerfenékről. Tenger alatti vezeték viszi a parti terminálba.",
+        "oil": "Egyes létesítmények a tengeren állnak. Az olajfúró platform nyersolajat szivattyúz a tengerfenékről.",
+        "oil_base": "Tenger alatti vezeték viszi a nyersolajat ebbe a parti olajterminálba.",
+        "offshore": "Ez a tengeri szélerőmű anélkül termel áramot, hogy szárazföldi telket foglalna, és távvezetéken küldi a partra.",
         "ferry": "A komp két kikötő között jár a hajóúton, embereket és autókat szállít. A mellette lévő javítódokk adja a hajókat.",
         "ore": "A fémbánya ércét a szomszédos berakodó állomáson vonatra rakják, és a kikötő melletti kirakodó állomásra viszik.",
         "suburb": "A kékkel jelölt külvárosi lakónegyed még nem része a városnak. Később idáig hosszabbítasz egy utat, és a városhoz csatolod a negyedet a lakóival együtt.",
@@ -158,24 +163,20 @@
         "description": "Az „Indítás” gombbal léptesd az időt, kattints a vízellátó szivattyútelepre az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a nagynyomású víz fogadott mennyisége nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
       },
       "step28": {
-        "title": "Városhatár és határátkelő",
-        "description": "A városból nézel kifelé a határ felé. Az út és a vasút is folytatódik a határon túl. A távoli határátkelő különleges épület, ahol a városon kívülről érkező turisták és áruk megjelennek."
-      },
-      "step29": {
         "title": "Csatold be az elővárosi lakóövezetet",
         "description": "Az út elkészült, így most már becsatolhatod az utca végén lévő elővárost. Az elővárosi lakóövezetek az út bekötése után csatolási pontok felhasználásával vehetők fel a városba. Kattints a piros jelölő feletti lakat ikonra a részletek panel megnyitásához.",
         "annex": "A részletek panelen láthatod a lakók képességprofilját, a várható lakosságszámot, a becsült áram- és vízigényt, valamint a szükséges pontokat. Minden feltétel adott, ezért nyomd meg az „Annex Suburb” gombot a becsatoláshoz, majd utána a „Tovább” gombot."
       },
-      "step30": {
+      "step29": {
         "title": "Nyiss metróvonalat",
         "description": "Végül nyissunk egy tömegközlekedési vonalat. Az ikonpanel „Tömegközlekedés” pontjában nyomd meg a „+ Új vonal” gombot, és válaszd a „Metróvonal” típust. Kattints sorban a két piros jelölős állomás peronjára, majd újra az első megállóra a kör bezárásához, és nyomd meg a „Jóváhagyás” gombot."
       },
-      "step31": {
+      "step30": {
         "title": "Indítsd el a metrót",
         "run": "Az „Indítás” gombbal indítsd el az időt. Megérkeznek a járművek, és elindul a vonal.",
         "watch": "Jár a metró. A monorail, az LRT, a buszok, a kompok és a tehervonatok is ugyanígy indulnak el, ha vonalat nyitsz."
       },
-      "step32": {
+      "step31": {
         "title": "Megvannak az alapok",
         "description": "Utak összekötése, áram és víz biztosítása, elővárosok becsatolása és tömegközlekedés indítása – ez a városépítés alapmenete. Ebben a városban tovább játszhatsz. Nyomd meg a „Tovább” gombot az alapkezelési oktatóanyag befejezéséhez."
       }

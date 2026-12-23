@@ -219,7 +219,7 @@ menuOnly();
   check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "a valued tray target highlights and unlocks only its own button");
   trayDistrict();
   const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [32, undefined, [480, 4.5, -145]], "the summary shows no marker and closes on the logo");
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [31, undefined, [133, 4.5, 182]], "the summary shows no marker and closes on the logo");
   // 郊外住宅地の編入ステップ: 対象ブロックの詳細を開いたら、編入ボタンだけを許可・強調する。
   const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
   const suburbEnv = fake();
@@ -372,13 +372,16 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(tour.flatMap(s => [...s.beforeCheck ?? [], ...s.afterCheck ?? []]), [{ type: "scenarioAction", scenario: "controls", action: "expansion_proposals_on" }], "enable proposals without removing exhibits");
   const stops = tour.flatMap(s => s.phases);
   const road = stops.findIndex(p => p.id === "road");
-  check(stops.slice(road, road + 3).map(p => p.id), ["road", "signs", "billboard"], "show both signs right after the road works");
+  check(stops.slice(road, road + 5).map(p => p.id), ["road", "signs", "billboard", "street_parking", "garage"], "show the signs and the parking by the billboard right after the road works");
   const sanitation = stops.find(p => p.id === "sanitation")!.world.camera!;
   const eye = sanitation.target[1] - sanitation.distance * Math.sin(sanitation.pitch * Math.PI / 180);
   check(sanitation.lookUp && Math.abs(eye - 2) < 0.1, true, "see the rubbish from street level");
-  for (const [before, after] of [["aged", "cracks"], ["cracks", "shop"], ["shop", "closed"], ["crime", "accident"], ["stations", "platform"], ["freight", "depot"], ["ore", "suburb"]]) {
+  for (const [before, after] of [["aged", "cracks"], ["cracks", "shop"], ["shop", "closed"], ["crime", "accident"], ["freight", "depot"]]) {
     check(stops[stops.findIndex(p => p.id === before) + 1].id, after, "show " + after + " after " + before);
   }
+  check(stops.slice(stops.findIndex(p => p.id === "slum")).map(p => p.id), ["slum", "monorail", "ropeway", "stations", "power", "checkpoint",
+    "border_freight", "overpass", "airport", "freight", "depot", "lrt", "landmark", "port", "cruise", "island", "landfill",
+    "oil", "oil_base", "offshore", "ferry", "ore", "suburb", "farewell"], "the second half of the tour goes around the town without turning back");
   const tourCamera = (id: string) => stops.find(p => p.id === id)!.world.camera!;
   check(stops.some(p => p.id === "resource"), false, "omit the depleted deposit");
   const signs = tourCamera("signs");
@@ -387,8 +390,8 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(tourCamera("cracks").target[0], -241.5, "show cracks on the western road");
   check(tourCamera("depot").target[0] < tourCamera("freight").target[0], true, "move west from the freight station");
   const logo = DEFINITIONS.controls.steps.at(-1)!.phases[0].world.camera!;
-  const logoEyeX = logo.target[0] - logo.distance * Math.cos(logo.pitch * Math.PI / 180) * Math.sin(logo.yaw * Math.PI / 180);
-  check(logoEyeX < 500 && logo.distance < 28, true, "approach the logo from inside the eastern boundary");
+  check(tourCamera("farewell"), logo, "the tour and the lesson both close on the logo");
+  check(Math.hypot(logo.target[0] - tourCamera("suburb").target[0], logo.target[2] - tourCamera("suburb").target[2]) < 120, true, "the logo stands by the suburb");
   const airport = tourCamera("airport");
   const pitch = airport.pitch * Math.PI / 180;
   const z = airport.target[2] - airport.distance * Math.cos(pitch) * Math.cos(airport.yaw * Math.PI / 180);
@@ -396,7 +399,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
     && z < -253 && z > -273 && airport.yaw > 180 && airport.yaw < 270, true, "look down at the entrance from 15 m, clear of the monorail");
   const metro = DEFINITIONS.controls.steps.find(s => s.id === "controls.metro_line")!;
   for (const phase of metro.phases) {
-    check(phase.world.markers, [[355, 0, 15.5], [590, 0, 15.5]], "link the westernmost platform to the platform beyond the border");
+    check(phase.world.markers, [[355, 0, 27.6], [590, 0, 27.6]], "link the westernmost platform to the platform beyond the border");
   }
   const ore = tourCamera("ore");
   check(ore.target[0] < 124 && ore.yaw > 90 && ore.yaw < 180, true, "look east from north of the western ore platform");

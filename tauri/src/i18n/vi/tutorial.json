@@ -45,8 +45,10 @@
         "constructing": "Khi bắt đầu thi công, khu đất được san nền bên trong hàng rào như bên trái, rồi tòa nhà dần cao lên giữa giàn giáo như bên phải. Biểu tượng bên phải cho biết công trình đang chậm tiến độ vì thiếu tiền.",
         "demolishing": "Tòa nhà thấp dần từ tầng trên xuống là tòa nhà đang bị phá dỡ.",
         "road": "Đường cũng hiện ở dạng đang thi công cho đến khi hoàn công. Biểu tượng này cho biết việc làm đường đang chậm tiến độ vì thiếu tiền.",
-        "signs": "Các biển xanh dương và xanh lá trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Chúng tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
-        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên."
+        "signs": "Biển xanh dương trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Biển tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
+        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên.",
+        "street_parking": "Những chiếc xe xếp hàng bên đường là xe đỗ trên phố. Khi chỗ đỗ của các tòa nhà không đủ, xe tràn ra đường khiến giao thông chậm lại và dễ xảy ra tai nạn hơn.",
+        "garage": "Đây là bãi đỗ xe hai tầng. Nó đón những xe không còn chỗ đỗ ở các tòa nhà trong cùng quận và giảm bớt xe đỗ bên đường. Thêm tầng thì khu đất nhỏ cũng đỗ được nhiều xe."
       },
       "step8": {
         "title": "Vấn đề về vị trí",
@@ -66,28 +68,31 @@
         "monorail": "Chạy phía trên con đường là tàu một ray. Đường ray có thể xây ngay trên mặt đường nên tàu vượt qua đại lộ và tuyến chở hàng tới tận sân bay.",
         "ropeway": "Cáp treo đi lên núi. Đặt hai nhà ga rồi nối lại, cáp treo sẽ chở người ngay cả trên sườn dốc.",
         "stations": "Trước sân ga là tòa nhà ga. Bạn có thể dùng tòa nhà ga để gộp nhiều sân ga thành một ga.",
-        "platform": "Sân ga ngay trước khu bảo dưỡng tàu này không có nhà ga. Chỉ cần sân ga là đã có thể đón và trả khách.",
-        "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện."
+        "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện.",
+        "checkpoint": "Đây là ranh giới nhìn từ trong thành phố. Đường bộ và đường sắt tiếp tục chạy qua ranh giới. Trạm kiểm soát biên giới phía xa là công trình đặc biệt nơi du khách và hàng hóa từ bên ngoài thành phố xuất hiện."
       },
       "step11": {
         "title": "Tàu hàng và sân bay",
-        "freight": "Tàu hàng nối ga hàng hóa quốc tế với một ga hàng ở ngoài thành phố để trao đổi hàng hóa với nước ngoài. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
-        "depot": "Đây là khu bảo dưỡng phương tiện ở phía tây ga hàng hóa. Các tuyến tàu hàng, metro, tàu một ray và xe buýt đều cần nơi cung cấp phương tiện cho tuyến.",
+        "border_freight": "Đây là ga hàng hóa biên giới nằm ngoài thành phố. Từ đây, tàu hàng chạy về ga hàng hóa quốc tế trong thành phố.",
         "overpass": "Ở đây đường bộ cắt ngang đường sắt cùng mức. Nhìn dọc theo đường ray, bạn sẽ thấy cầu vượt ở phía xa.",
         "airport": "Sân bay hoạt động khi bạn xây nhà ga trên lô đất giáp với đường băng. Đường băng của thành phố này ngắn; thông thường cần đường băng dài hơn nhiều.",
+        "freight": "Tàu hàng nối ga hàng hóa quốc tế với một ga hàng ở ngoài thành phố để trao đổi hàng hóa với nước ngoài. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
+        "depot": "Đây là khu bảo dưỡng phương tiện ở phía tây ga hàng hóa. Các tuyến tàu hàng, metro, tàu một ray và xe buýt đều cần nơi cung cấp phương tiện cho tuyến.",
         "lrt": "Chạy giữa lòng đường là LRT. Trên đường có ray, LRT đi chung đường với ô tô."
       },
       "step12": {
         "title": "Ven biển và danh thắng du lịch",
+        "landmark": "Danh thắng du lịch thu hút du khách từ bên ngoài thành phố. Bạn không thể tự xây, nên khi tìm thấy một nơi như vậy, hãy bố trí khách sạn và giao thông để thành phố thêm nhộn nhịp.",
         "port": "Một số công trình chỉ có thể xây ở ven nước. Cảng container này là một trong số đó: cảng nằm trên lô đất giáp biển và trao đổi hàng hóa với bên ngoài thành phố bằng tàu.",
+        "cruise": "Bến tàu du lịch đón du khách đến bằng tàu biển. Giống như cảng container, bến được xây trên lô đất giáp biển.",
         "island": "Khi lấn biển, bạn còn có thể tạo ra đảo nhân tạo như thế này. Chỉ cần bắc cầu nối vào, bạn có thể xây nhà trên đó như trên đất liền.",
-        "landfill": "Bãi rác là nơi chất đống rác. Xây bãi rác khá rẻ, nhưng tốn nhiều đất và làm ô nhiễm không khí xung quanh, nên tốt nhất là đặt xa khu nhà ở.",
-        "offshore": "Cũng có những cơ sở được xây ngoài biển. Trang trại điện gió ngoài khơi này phát điện mà không tốn đất trên bờ, rồi đưa điện vào bờ qua đường dây điện.",
-        "landmark": "Danh thắng du lịch thu hút du khách từ bên ngoài thành phố. Bạn không thể tự xây, nên khi tìm thấy một nơi như vậy, hãy bố trí khách sạn và giao thông để thành phố thêm nhộn nhịp."
+        "landfill": "Bãi rác là nơi chất đống rác. Xây bãi rác khá rẻ, nhưng tốn nhiều đất và làm ô nhiễm không khí xung quanh, nên tốt nhất là đặt xa khu nhà ở."
       },
       "step13": {
         "title": "Cơ sở ở biển và núi",
-        "oil": "Giàn khoan bơm dầu thô từ đáy biển. Đường ống dưới biển đưa dầu tới trạm tiếp nhận trên bờ.",
+        "oil": "Cũng có những cơ sở được xây ngoài biển. Giàn khoan bơm dầu thô từ đáy biển.",
+        "oil_base": "Đường ống dưới biển đưa dầu thô tới trạm tiếp nhận này trên bờ.",
+        "offshore": "Trang trại điện gió ngoài khơi này phát điện mà không tốn đất trên bờ, rồi đưa điện vào bờ qua đường dây điện.",
         "ferry": "Phà chạy giữa hai bến theo luồng phà, chở người và ô tô. Ụ bảo dưỡng bên cạnh cung cấp tàu.",
         "ore": "Quặng từ mỏ kim loại được xếp lên tàu tại ga xếp quặng bên cạnh rồi chở tới ga dỡ quặng gần cảng.",
         "suburb": "Khu vực màu xanh lam là khu dân cư ngoại ô chưa được sáp nhập vào thành phố. Lát nữa, bạn sẽ kéo dài đường đến đây và đón cư dân của khu này vào thành phố.",
@@ -158,24 +163,20 @@
         "description": "Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm bơm cấp nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng nước cao áp nhận vào khác 0. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
       },
       "step28": {
-        "title": "Ranh giới thành phố và trạm kiểm soát biên giới",
-        "description": "Đây là ranh giới nhìn từ trong thành phố. Đường bộ và đường sắt tiếp tục chạy qua ranh giới. Trạm kiểm soát biên giới phía xa là công trình đặc biệt nơi du khách và hàng hóa từ bên ngoài thành phố xuất hiện."
-      },
-      "step29": {
         "title": "Sáp nhập khu dân cư ngoại ô",
         "description": "Con đường đã thông xe nên bạn có thể sáp nhập khu ngoại ô ở cuối con phố. Khu dân cư ngoại ô được đưa vào thành phố bằng điểm sáp nhập sau khi đã kết nối đường bộ. Nhấp vào biểu tượng ổ khóa phía trên dấu đỏ để mở bảng chi tiết.",
         "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng cư dân, dân số dự kiến, nhu cầu điện nước ước tính và số điểm cần thiết. Mọi điều kiện đã đủ, hãy nhấn “Annex Suburb” để đưa khu này vào thành phố, sau đó nhấn “Tiếp”."
       },
-      "step30": {
+      "step29": {
         "title": "Mở tuyến metro",
         "description": "Cuối cùng, hãy mở một tuyến giao thông công cộng. Trong “Giao thông công cộng” trên bảng biểu tượng, nhấn “+ Mở tuyến mới” và chọn “Tuyến metro”. Lần lượt nhấp vào sân ga của hai nhà ga có điểm đánh dấu màu đỏ, nhấp lại vào điểm dừng đầu tiên để khép vòng, rồi nhấn “Xác nhận”."
       },
-      "step31": {
+      "step30": {
         "title": "Cho metro chạy",
         "run": "Nhấn “Bắt đầu” để thời gian trôi. Tàu sẽ đến và tuyến bắt đầu hoạt động.",
         "watch": "Metro đã chạy. Tàu một ray, LRT, xe buýt, phà và tàu hàng cũng chạy theo cách tương tự khi bạn mở tuyến."
       },
-      "step32": {
+      "step31": {
         "title": "Đã nắm được những điều cơ bản",
         "description": "Nối đường, cấp điện nước, sáp nhập ngoại ô và vận hành giao thông công cộng—đó là quy trình cơ bản để xây dựng thành phố. Bạn có thể tiếp tục chơi trong thành phố này. Nhấn “Tiếp” để hoàn tất hướng dẫn điều khiển cơ bản."
       }

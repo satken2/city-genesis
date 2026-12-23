@@ -45,8 +45,10 @@
         "constructing": "Când încep lucrările, terenul este nivelat în interiorul unui gard, ca în stânga, iar apoi clădirea se ridică între schele, ca în dreapta. Pictograma din dreapta arată că lucrările întârzie din lipsă de fonduri.",
         "demolishing": "O clădire care devine treptat tot mai joasă, începând cu etajele de sus, este în curs de demolare.",
         "road": "Și drumurile arată ca niște șantiere până când sunt finalizate. Această pictogramă arată că lucrările la drum întârzie din lipsă de fonduri.",
-        "signs": "Panourile albastre și verzi de pe bulevard sunt indicatoare rutiere pe care le poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
-        "billboard": "Acesta este un panou publicitar. Plasează-l unde dorești și va afișa automat numele unei firme care activează în apropiere."
+        "signs": "Panoul albastru de pe bulevard este un indicator rutier pe care îl poți pune oriunde. Arată automat următoarea intersecție și numele cartierelor de dincolo de ea.",
+        "billboard": "Acesta este un panou publicitar. Plasează-l unde dorești și va afișa automat numele unei firme care activează în apropiere.",
+        "street_parking": "Mașinile aliniate la marginea drumului sunt parcate pe stradă. Când nu mai sunt locuri la clădiri, mașinile ocupă drumul, traficul încetinește, iar accidentele devin mai probabile.",
+        "garage": "Aceasta este o parcare supraetajată cu două niveluri. Primește mașinile care nu încap la clădirile din același cartier și reduce parcarea pe stradă. Cu mai multe niveluri, încap multe mașini și pe un teren mic."
       },
       "step8": {
         "title": "Probleme de amplasare",
@@ -66,28 +68,31 @@
         "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
         "ropeway": "Pe munte urcă o telecabină. Pune două stații și leagă-le: transportă oameni chiar și pe pante abrupte.",
         "stations": "În fața peronului se află clădirea gării. Cu ajutorul ei poți grupa mai multe peroane într-o singură stație.",
-        "platform": "Acest peron dinaintea depoului nu are clădire de gară. Chiar și un singur peron poate servi drept stație.",
-        "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul."
+        "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul.",
+        "checkpoint": "Privești limita din interiorul orașului. Drumul și șinele continuă dincolo de ea. Punctul de frontieră din depărtare este o clădire specială unde apar turiști și mărfuri din afara orașului."
       },
       "step11": {
         "title": "Trenuri de marfă și aeroport",
-        "freight": "Trenurile de marfă leagă gara internațională de marfă de o gară din afara orașului și schimbă mărfuri cu străinătatea. Adaugă un peron de marfă lângă gară și leagă-l prin șine.",
-        "depot": "Acesta este depoul de la vest de gara de marfă. Liniile de trenuri de marfă, metrou, monorai și autobuz au nevoie de un depou care să le furnizeze vehicule.",
+        "border_freight": "Aceasta este gara de marfă de frontieră, din afara orașului. De aici, trenurile de marfă merg la gara internațională de marfă din oraș.",
         "overpass": "La trecerea din apropiere, drumul traversează șinele la același nivel. Privește de-a lungul șinelor spre pasajul din depărtare.",
         "airport": "Un aeroport funcționează când construiești un terminal pe o parcelă lipită de pistă. Pista din acest oraș e scurtă; de obicei e nevoie de una mult mai lungă.",
+        "freight": "Trenurile de marfă leagă gara internațională de marfă de o gară din afara orașului și schimbă mărfuri cu străinătatea. Adaugă un peron de marfă lângă gară și leagă-l prin șine.",
+        "depot": "Acesta este depoul de la vest de gara de marfă. Liniile de trenuri de marfă, metrou, monorai și autobuz au nevoie de un depou care să le furnizeze vehicule.",
         "lrt": "Pe mijlocul drumului circulă LRT-ul. Pe un drum cu șine împarte carosabilul cu mașinile."
       },
       "step12": {
         "title": "Malul mării și un obiectiv turistic",
+        "landmark": "Obiectivele turistice aduc vizitatori din afara orașului. Nu le poți construi, așa că, atunci când găsești unul, asigură hoteluri și transport ca să însuflețești orașul.",
         "port": "Unele clădiri se pot construi doar lângă apă. Acest terminal de containere este una dintre ele: ocupă o parcelă cu ieșire la mare și face schimb de mărfuri, cu ajutorul navelor, cu exteriorul orașului.",
+        "cruise": "Terminalul de croazieră primește turiștii care vin cu vaporul. La fel ca terminalul de containere, se construiește pe o parcelă cu ieșire la mare.",
         "island": "Umplând marea, poți crea chiar și o insulă artificială ca aceasta. Odată legată printr-un pod, poți construi pe ea la fel ca pe uscat.",
-        "landfill": "O groapă de gunoi este un loc unde se îngrămădesc deșeurile. Se construiește ieftin, dar ocupă mult teren și poluează aerul din jur, așa că e bine să fie departe de locuințe.",
-        "offshore": "Unele instalații se construiesc în larg. Acest parc eolian offshore produce curent fără să ocupe teren pe uscat și îl trimite la țărm prin linii electrice.",
-        "landmark": "Obiectivele turistice aduc vizitatori din afara orașului. Nu le poți construi, așa că, atunci când găsești unul, asigură hoteluri și transport ca să însuflețești orașul."
+        "landfill": "O groapă de gunoi este un loc unde se îngrămădesc deșeurile. Se construiește ieftin, dar ocupă mult teren și poluează aerul din jur, așa că e bine să fie departe de locuințe."
       },
       "step13": {
         "title": "Instalații la mare și la munte",
-        "oil": "Platforma petrolieră extrage țiței de pe fundul mării. O conductă submarină îl duce la terminalul de pe coastă.",
+        "oil": "Unele instalații se construiesc în larg. Platforma petrolieră extrage țiței de pe fundul mării.",
+        "oil_base": "O conductă submarină duce țițeiul la acest terminal de pe coastă.",
+        "offshore": "Acest parc eolian offshore produce curent fără să ocupe teren pe uscat și îl trimite la țărm prin linii electrice.",
         "ferry": "Feribotul circulă pe rută între două debarcadere și transportă oameni și mașini. Docul de întreținere de alături asigură navele.",
         "ore": "Minereul din mina de metale este încărcat în trenuri la gara de încărcare vecină și dus la gara de descărcare de lângă port.",
         "suburb": "Zona albastră este o suburbie care încă nu face parte din oraș. Mai târziu vei prelungi un drum până aici și îi vei primi pe locuitori în oraș.",
@@ -158,24 +163,20 @@
         "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la stația de captare și ajunge apa."
       },
       "step28": {
-        "title": "Limita orașului și punctul de frontieră",
-        "description": "Privești limita din interiorul orașului. Drumul și șinele continuă dincolo de ea. Punctul de frontieră din depărtare este o clădire specială unde apar turiști și mărfuri din afara orașului."
-      },
-      "step29": {
         "title": "Anexează zona rezidențială suburbană",
         "description": "Drumul este acum deschis și poți anexa suburbia din capătul străzii tale. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
         "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
       },
-      "step30": {
+      "step29": {
         "title": "Deschide o linie de metrou",
         "description": "La final, deschide o linie de transport public. Pe panoul cu pictograme, la „Transport public”, apasă „＋ Linie nouă” și alege „Linie de metrou”. Fă clic pe rând pe peroanele celor două stații cu marcaj roșu, fă clic din nou pe prima stație ca să închizi circuitul și apasă „Confirmă”."
       },
-      "step31": {
+      "step30": {
         "title": "Pornește metroul",
         "run": "Apasă „Start” ca să treacă timpul. Sosesc vehiculele și linia începe să circule.",
         "watch": "Metroul circulă. Monoraiul, LRT-ul, autobuzele, feriboturile și trenurile de marfă pornesc la fel când deschizi o linie."
       },
-      "step32": {
+      "step31": {
         "title": "Ai învățat bazele construirii orașului",
         "description": "Legarea drumurilor, asigurarea curentului și apei, anexarea suburbiilor și pornirea transportului public: acesta este fluxul de bază al dezvoltării urbane. Poți continua să joci în acest oraș. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }

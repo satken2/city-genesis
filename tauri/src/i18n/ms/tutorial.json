@@ -45,8 +45,10 @@
         "constructing": "Apabila kerja bermula, tanah diratakan di dalam kawasan berpagar seperti di sebelah kiri, kemudian bangunan meninggi di dalam perancah seperti di sebelah kanan. Ikon di sebelah kanan menandakan kerja pembinaan lewat kerana kekurangan dana.",
         "demolishing": "Bangunan yang semakin rendah sedikit demi sedikit dari tingkat atas sedang dirobohkan.",
         "road": "Jalan juga kelihatan seperti tapak pembinaan sehingga siap. Ikon ini menandakan kerja jalan lewat kerana kekurangan dana.",
-        "signs": "Papan biru dan hijau di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
-        "billboard": "Ini papan iklan. Letakkannya di mana-mana untuk memaparkan nama syarikat yang beroperasi berdekatan secara automatik."
+        "signs": "Papan biru di jalan utama ialah papan tanda jalan yang boleh anda letakkan di mana-mana. Papan itu memaparkan sendiri persimpangan seterusnya dan nama daerah di sebaliknya.",
+        "billboard": "Ini papan iklan. Letakkannya di mana-mana untuk memaparkan nama syarikat yang beroperasi berdekatan secara automatik.",
+        "street_parking": "Kereta yang berderet di tepi jalan ini diletakkan di jalan. Apabila tempat letak kereta bangunan penuh, kereta melimpah ke jalan, trafik menjadi perlahan dan kemalangan lebih mudah berlaku.",
+        "garage": "Inilah tempat letak kereta dua tingkat. Ia menampung kereta yang tidak muat di bangunan lain dalam daerah yang sama dan mengurangkan letak kereta di tepi jalan. Dengan lebih banyak tingkat, tanah yang kecil pun dapat memuatkan banyak kereta."
       },
       "step8": {
         "title": "Masalah lokasi",
@@ -66,28 +68,31 @@
         "monorail": "Yang bergerak di atas jalan ialah monorel. Landasannya boleh dibina betul-betul di atas jalan, jadi monorel boleh merentasi jalan utama dan laluan kargo hingga ke lapangan terbang.",
         "ropeway": "Kereta kabel naik ke gunung. Letakkan dua stesen dan sambungkannya, lalu orang boleh dibawa walaupun di cerun curam.",
         "stations": "Di hadapan platform ialah bangunan stesen. Bangunan ini membolehkan anda menggabungkan beberapa platform menjadi satu stesen.",
-        "platform": "Platform sebelum depoh ini tiada bangunan stesen. Platform sahaja boleh berfungsi sebagai stesen.",
-        "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya."
+        "power": "Talian elektrik dari ladang angin luar pesisir disambungkan ke landasan kereta api. Landasan turut membawa elektrik, jadi satu titik sambungan cukup untuk seluruh laluan dan depohnya.",
+        "checkpoint": "Inilah sempadan bandar dilihat dari dalam. Jalan dan landasan berterusan merentasi sempadan. Pos kawalan di sana ialah bangunan khas tempat pelancong dan kargo dari luar bandar muncul."
       },
       "step11": {
         "title": "Kereta Api Kargo dan Lapangan Terbang",
-        "freight": "Kereta api kargo menghubungkan stesen kargo antarabangsa dengan stesen kargo di luar bandar dan berdagang dengan luar negara. Tambah platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
-        "depot": "Inilah depoh di sebelah barat stesen kargo. Laluan kereta api kargo, metro, monorel dan bas semuanya memerlukan depoh untuk membekalkan kenderaan.",
+        "border_freight": "Inilah stesen kargo sempadan di luar bandar. Dari sini, kereta api kargo menuju ke stesen kargo antarabangsa di dalam bandar.",
         "overpass": "Di sini jalan dan landasan bersilang pada aras yang sama. Pandang sepanjang landasan untuk melihat jejambat di kejauhan.",
         "airport": "Lapangan terbang berfungsi apabila anda membina terminal di lot yang bersentuhan dengan landasan kapal terbang. Landasan di bandar ini pendek; biasanya yang jauh lebih panjang diperlukan.",
+        "freight": "Kereta api kargo menghubungkan stesen kargo antarabangsa dengan stesen kargo di luar bandar dan berdagang dengan luar negara. Tambah platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
+        "depot": "Inilah depoh di sebelah barat stesen kargo. Laluan kereta api kargo, metro, monorel dan bas semuanya memerlukan depoh untuk membekalkan kenderaan.",
         "lrt": "Yang bergerak di tengah jalan ialah LRT. Di jalan yang mempunyai landasan, LRT berkongsi jalan dengan kereta."
       },
       "step12": {
         "title": "Tepi laut dan tarikan pelancongan",
+        "landmark": "Tarikan pelancongan membawa pelancong dari luar bandar. Anda tidak boleh membinanya sendiri, jadi apabila menemuinya, sediakan hotel dan pengangkutan supaya bandar lebih meriah.",
         "port": "Sesetengah bangunan hanya boleh dibina di tepi air. Terminal kontena ini salah satu daripadanya: ia terletak di lot yang menghadap laut dan bertukar barangan dengan dunia luar melalui kapal.",
+        "cruise": "Terminal kapal persiaran menyambut pelancong yang tiba dengan kapal. Seperti terminal kontena, ia dibina di lot yang menghadap laut.",
         "island": "Dengan menambak laut, anda malah boleh membina pulau buatan seperti ini. Sebaik sahaja dihubungkan dengan jambatan, bangunan boleh didirikan di situ sama seperti di tanah besar.",
-        "landfill": "Tapak pelupusan sampah ialah tempat sampah dilonggokkan. Kos pembinaannya murah, tetapi ia memerlukan tanah yang luas dan mencemarkan udara sekeliling, jadi elok dijauhkan dari perumahan.",
-        "offshore": "Ada juga kemudahan yang dibina di laut. Ladang angin luar pesisir ini menjana elektrik tanpa menggunakan tanah di darat dan menghantarnya ke pantai melalui talian elektrik.",
-        "landmark": "Tarikan pelancongan membawa pelancong dari luar bandar. Anda tidak boleh membinanya sendiri, jadi apabila menemuinya, sediakan hotel dan pengangkutan supaya bandar lebih meriah."
+        "landfill": "Tapak pelupusan sampah ialah tempat sampah dilonggokkan. Kos pembinaannya murah, tetapi ia memerlukan tanah yang luas dan mencemarkan udara sekeliling, jadi elok dijauhkan dari perumahan."
       },
       "step13": {
         "title": "Kemudahan Laut dan Gunung",
-        "oil": "Pelantar minyak mengepam minyak mentah dari dasar laut. Saluran paip dasar laut membawanya ke terminal di pantai.",
+        "oil": "Ada juga kemudahan yang dibina di laut. Pelantar minyak mengepam minyak mentah dari dasar laut.",
+        "oil_base": "Saluran paip dasar laut membawa minyak mentah ke terminal minyak di pantai ini.",
+        "offshore": "Ladang angin luar pesisir ini menjana elektrik tanpa menggunakan tanah di darat dan menghantarnya ke pantai melalui talian elektrik.",
         "ferry": "Feri bergerak antara dua jeti melalui lorong feri dan membawa orang serta kereta. Limbungan penyelenggaraan di sebelahnya menyediakan kapal.",
         "ore": "Bijih dari lombong logam dimuatkan ke kereta api di stesen pemuatan bersebelahan lalu dibawa ke stesen pemunggahan berhampiran pelabuhan.",
         "suburb": "Kawasan biru ini ialah kawasan perumahan pinggir bandar yang belum menjadi sebahagian daripada bandar. Nanti anda akan memanjangkan jalan ke sini dan menyambut penduduknya sebagai warga bandar.",
@@ -158,24 +163,20 @@
         "description": "Tekan “Mula” untuk memajukan masa, klik stesen pam air untuk membuka butirannya, dan dalam tab “Permintaan, penawaran dan dagangan”, pastikan jumlah air tekanan tinggi yang diterima bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
       },
       "step28": {
-        "title": "Sempadan Bandar dan Pos Kawalan",
-        "description": "Inilah sempadan bandar dilihat dari dalam. Jalan dan landasan berterusan merentasi sempadan. Pos kawalan di sana ialah bangunan khas tempat pelancong dan kargo dari luar bandar muncul."
-      },
-      "step29": {
         "title": "Gabungkan Kawasan Pinggir Bandar",
         "description": "Jalan telah dibuka dan kini anda boleh menggabungkan pinggir bandar di hujung jalan itu. Kawasan kediaman pinggir bandar digabungkan ke dalam bandar menggunakan mata penggabungan selepas disambungkan dengan jalan. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
         "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran penduduk, anggaran populasi, jangkaan permintaan elektrik dan air serta mata yang diperlukan. Semua syarat telah dipenuhi, jadi tekan “Annex Suburb” untuk membawanya ke dalam bandar, kemudian tekan “Seterusnya”."
       },
-      "step30": {
+      "step29": {
         "title": "Buka Laluan Metro",
         "description": "Akhir sekali, mari buka laluan pengangkutan awam. Tekan “+ Laluan baharu” dalam “Pengangkutan awam” pada panel ikon dan pilih “Laluan metro”. Klik platform di dua stesen bertanda merah secara bergilir, klik hentian pertama sekali lagi untuk menutup pusingan, kemudian tekan “Sahkan”."
       },
-      "step31": {
+      "step30": {
         "title": "Jalankan Metro",
         "run": "Tekan “Mula” untuk memajukan masa. Tren akan tiba dan laluan mula beroperasi.",
         "watch": "Metro sudah bergerak. Monorel, LRT, bas, feri dan kereta api kargo juga bergerak dengan cara yang sama apabila anda membuka laluan."
       },
-      "step32": {
+      "step31": {
         "title": "Asas pembinaan bandar sudah sedia",
         "description": "Sambungkan jalan, bekalkan elektrik dan air, gabungkan pinggir bandar serta jalankan pengangkutan awam—itulah aliran asas pembinaan bandar. Anda boleh terus bermain di bandar ini. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
       }

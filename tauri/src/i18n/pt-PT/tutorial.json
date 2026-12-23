@@ -45,8 +45,10 @@
         "constructing": "Quando a obra começa, o terreno é nivelado dentro de uma vedação, como à esquerda, e depois o edifício vai-se erguendo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de fundos.",
         "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição.",
         "road": "As estradas também aparecem em obras até estarem concluídas. Este ícone indica que a obra da estrada está atrasada por falta de fundos.",
-        "signs": "As placas azuis e verdes da avenida são sinais de trânsito que pode colocar onde quiser. Mostram automaticamente o próximo cruzamento e os nomes dos distritos mais à frente.",
-        "billboard": "Este é um painel publicitário. Coloca-o onde quiseres e mostrará automaticamente o nome de uma empresa em atividade nas proximidades."
+        "signs": "A placa azul da avenida é um sinal de trânsito que pode colocar onde quiser. Mostra automaticamente o próximo cruzamento e os nomes dos distritos mais à frente.",
+        "billboard": "Este é um painel publicitário. Coloca-o onde quiseres e mostrará automaticamente o nome de uma empresa em atividade nas proximidades.",
+        "street_parking": "Os carros alinhados na berma estão estacionados na via. Quando já não cabem nos edifícios, os carros ocupam a estrada, o trânsito fica mais lento e os acidentes tornam-se mais prováveis.",
+        "garage": "Este é um silo automóvel de dois pisos. Recebe os carros que não cabem nos edifícios do mesmo distrito e reduz o estacionamento na via. Com mais pisos, cabem muitos carros em pouco terreno."
       },
       "step8": {
         "title": "Problemas de localização",
@@ -66,28 +68,31 @@
         "monorail": "O comboio que passa por cima da estrada é um monocarril. A via pode ser construída mesmo por cima da estrada, por isso atravessa a avenida e a linha de mercadorias até ao aeroporto.",
         "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e ligue-as: transporta pessoas mesmo em encostas íngremes.",
         "stations": "Em frente à plataforma fica o edifício da estação. Com ele podes reunir várias plataformas numa só estação.",
-        "platform": "Esta plataforma mesmo antes do depósito não tem edifício. Uma plataforma por si só pode servir de estação.",
-        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito."
+        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito.",
+        "checkpoint": "Está a ver o limite da cidade a partir do interior. A estrada e os carris continuam para lá do limite. O posto fronteiriço ao fundo é um edifício especial onde surgem turistas e mercadorias vindos de fora da cidade."
       },
       "step11": {
         "title": "Comboios de mercadorias e aeroporto",
-        "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
-        "depot": "Este é o depósito a oeste da estação de mercadorias. As linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito que forneça os veículos.",
+        "border_freight": "Esta é a estação fronteiriça de mercadorias, fora da cidade. Daqui, os comboios de mercadorias seguem para a estação internacional de mercadorias da cidade.",
         "overpass": "Em primeiro plano, a estrada atravessa os carris ao mesmo nível. Siga os carris com o olhar até ao viaduto ao fundo.",
         "airport": "Um aeroporto funciona quando constrói um terminal num lote encostado à pista. A pista desta cidade é curta; normalmente é precisa uma muito mais longa.",
+        "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
+        "depot": "Este é o depósito a oeste da estação de mercadorias. As linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito que forneça os veículos.",
         "lrt": "No meio da estrada circula o LRT. Com uma estrada com carris, partilha a via com os automóveis."
       },
       "step12": {
         "title": "A costa e uma atração turística",
+        "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Não pode construí-las, por isso, quando encontrar uma, disponibilize hotéis e transportes para dar vida à cidade.",
         "port": "Alguns edifícios só podem ser construídos junto à água. Este terminal de contentores é um deles: ocupa um lote virado para o mar e troca mercadorias por navio com o exterior da cidade.",
+        "cruise": "O terminal de cruzeiros recebe os turistas que chegam de navio. Tal como o terminal de contentores, constrói-se num lote virado para o mar.",
         "island": "Aterrando o mar, pode criar até uma ilha artificial como esta. Depois de a ligar com uma ponte, pode construir nela tal como em terra firme.",
-        "landfill": "Uma lixeira é um local onde se amontoa o lixo. É barata de construir, mas ocupa muito terreno e polui o ar em redor, por isso convém mantê-la longe das casas.",
-        "offshore": "Algumas instalações ficam no mar. Este parque eólico marítimo produz eletricidade sem ocupar terreno e envia-a para a costa através de linhas elétricas.",
-        "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Não pode construí-las, por isso, quando encontrar uma, disponibilize hotéis e transportes para dar vida à cidade."
+        "landfill": "Uma lixeira é um local onde se amontoa o lixo. É barata de construir, mas ocupa muito terreno e polui o ar em redor, por isso convém mantê-la longe das casas."
       },
       "step13": {
         "title": "Instalações do mar e da montanha",
-        "oil": "A plataforma petrolífera extrai crude do fundo do mar. Um oleoduto submarino leva-o até ao terminal na costa.",
+        "oil": "Algumas instalações ficam no mar. A plataforma petrolífera extrai crude do fundo do mar.",
+        "oil_base": "Um oleoduto submarino leva o crude até este terminal na costa.",
+        "offshore": "Este parque eólico marítimo produz eletricidade sem ocupar terreno e envia-a para a costa através de linhas elétricas.",
         "ferry": "O ferry liga dois cais por uma rota e transporta pessoas e automóveis. A doca de manutenção ao lado fornece os navios.",
         "ore": "O minério da mina de metais é carregado em comboios na estação de carga ao lado e levado até à estação de descarga junto ao porto.",
         "suburb": "A zona a azul é um bairro dos arredores que ainda não faz parte da cidade. Mais tarde, vais prolongar uma estrada até aqui e acolher os seus habitantes na cidade.",
@@ -158,24 +163,20 @@
         "description": "Avance no tempo com «Iniciar», clique na estação elevatória para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
       "step28": {
-        "title": "Limite da cidade e posto fronteiriço",
-        "description": "Está a ver o limite da cidade a partir do interior. A estrada e os carris continuam para lá do limite. O posto fronteiriço ao fundo é um edifício especial onde surgem turistas e mercadorias vindos de fora da cidade."
-      },
-      "step29": {
         "title": "Anexe a área residencial suburbana",
         "description": "A estrada já está concluída e pode agora anexar o subúrbio ao fundo da sua rua. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
         "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
       },
-      "step30": {
+      "step29": {
         "title": "Abra uma linha de metro",
         "description": "Por fim, abra uma linha de transportes públicos. Clique em «+ Criar linha» em «Transportes públicos» no painel de ícones e escolha «Linha de metro». Clique à vez nas plataformas das duas estações com marcador vermelho, clique de novo na primeira paragem para fechar o circuito e clique em «Confirmar»."
       },
-      "step31": {
+      "step30": {
         "title": "Ponha o metro a circular",
         "run": "Clique em «Iniciar» para avançar o tempo. Os veículos chegam e a linha entra em funcionamento.",
         "watch": "O metro já circula. Monocarril, LRT, autocarros, ferry e comboios de mercadorias também se movem quando cria uma linha."
       },
-      "step32": {
+      "step31": {
         "title": "As bases da cidade estão lançadas",
         "description": "Ligar estradas, levar eletricidade e água, acolher subúrbios e pôr os transportes públicos a circular: este é o ciclo básico da construção urbana. Pode continuar a jogar nesta cidade. Clique em «Seguinte» para concluir o tutorial de controlos básicos."
       }

@@ -45,8 +45,10 @@
         "constructing": "När bygget startar jämnas marken till bakom ett stängsel, som till vänster. Sedan reser sig byggnaden innanför byggnadsställningar, som till höger. Ikonen till höger betyder att bygget är försenat på grund av brist på pengar.",
         "demolishing": "En byggnad som blir lägre våning för våning uppifrån håller på att rivas.",
         "road": "Även vägar ser ut som byggarbetsplatser tills de är färdiga. Den här ikonen betyder att vägbygget är försenat på grund av brist på pengar.",
-        "signs": "De blå och gröna skyltarna längs huvudgatan är vägskyltar som du kan ställa var du vill. De visar automatiskt nästa korsning och namnen på distrikten bortom den.",
-        "billboard": "Det här är en reklamskylt. Placera den var du vill så visas automatiskt namnet på ett företag som är verksamt i närheten."
+        "signs": "Den blå skylten längs huvudgatan är en vägskylt som du kan ställa var du vill. Den visar automatiskt nästa korsning och namnen på distrikten bortom den.",
+        "billboard": "Det här är en reklamskylt. Placera den var du vill så visas automatiskt namnet på ett företag som är verksamt i närheten.",
+        "street_parking": "Bilarna längs vägen är gatuparkerade. När byggnadernas parkeringsplatser inte räcker hamnar bilarna på vägen. Då går trafiken långsammare och olyckor blir vanligare.",
+        "garage": "Det här är ett parkeringshus i två våningar. Det tar emot bilar som inte får plats vid byggnaderna i samma distrikt och minskar gatuparkeringen. Med fler våningar får många bilar plats på en liten tomt."
       },
       "step8": {
         "title": "Problem med platsen",
@@ -66,28 +68,31 @@
         "monorail": "Tåget ovanför vägen är en monorail. Spåret kan byggas rakt över en väg, så det kan korsa huvudgatan och godsspåret ända till flygplatsen.",
         "ropeway": "En linbana går upp på berget. Placera två stationer och koppla ihop dem, så transporterar den människor även uppför branta sluttningar.",
         "stations": "Framför plattformen ligger stationsbyggnaden. Med den kan du samla flera plattformar i en enda station.",
-        "platform": "Den här plattformen strax före depån saknar stationsbyggnad. En plattform kan fungera som station på egen hand.",
-        "power": "Kraftledningen från den havsbaserade vindkraftparken är ansluten till järnvägsspåret. Spår leder också el, så en enda anslutning räcker för hela linjen och depån."
+        "power": "Kraftledningen från den havsbaserade vindkraftparken är ansluten till järnvägsspåret. Spår leder också el, så en enda anslutning räcker för hela linjen och depån.",
+        "checkpoint": "Här ser du stadsgränsen inifrån staden. Vägen och järnvägen fortsätter över gränsen. Gränsposten där borta är en särskild byggnad där turister och gods utifrån dyker upp."
       },
       "step11": {
         "title": "Godståg och flygplats",
-        "freight": "Godståg går mellan den internationella godsstationen och en godsstation utanför staden och byter varor med utlandet. Lägg en godsplattform bredvid stationen och anslut den med spår.",
-        "depot": "Här ligger depån väster om godsstationen. Godståg, tunnelbana, monorail och bussar behöver alla en depå som förser linjerna med fordon.",
+        "border_freight": "Det här är gränsgodsstationen utanför staden. Härifrån går godstågen till den internationella godsstationen i staden.",
         "overpass": "Här korsar vägen spåren i samma plan. Titta längs spåren så ser du vägbron längre bort.",
         "airport": "En flygplats fungerar när du bygger en terminal på en tomt som ligger mot en landningsbana. Banan i den här staden är kort; normalt behövs en mycket längre.",
+        "freight": "Godståg går mellan den internationella godsstationen och en godsstation utanför staden och byter varor med utlandet. Lägg en godsplattform bredvid stationen och anslut den med spår.",
+        "depot": "Här ligger depån väster om godsstationen. Godståg, tunnelbana, monorail och bussar behöver alla en depå som förser linjerna med fordon.",
         "lrt": "Mitt på vägen går LRT. På en väg med spår delar den körbana med bilarna."
       },
       "step12": {
         "title": "Kusten och en turistattraktion",
+        "landmark": "Turistattraktioner lockar besökare från platser utanför staden. Du kan inte bygga dem själv, så när du hittar en bör du ordna hotell och transporter som ger staden liv.",
         "port": "Vissa byggnader kan bara uppföras vid vattnet. Den här containerterminalen är en av dem: den står på en tomt vid havet och utbyter varor med omvärlden via fartyg.",
+        "cruise": "Kryssningsterminalen tar emot turister som kommer med fartyg. Precis som containerterminalen byggs den på en tomt vid havet.",
         "island": "Genom att fylla ut havet kan du till och med skapa en konstgjord ö som den här. När en bro förbinder den med land kan du bygga där precis som på fastlandet.",
-        "landfill": "En soptipp är en plats där sopor läggs på hög. Den är billig att bygga men kräver mycket mark och förorenar luften runt omkring, så den bör ligga långt från bostäder.",
-        "offshore": "Vissa anläggningar står ute till havs. Den här havsbaserade vindkraftparken producerar el utan att ta mark i anspråk och skickar den i land via kraftledningar.",
-        "landmark": "Turistattraktioner lockar besökare från platser utanför staden. Du kan inte bygga dem själv, så när du hittar en bör du ordna hotell och transporter som ger staden liv."
+        "landfill": "En soptipp är en plats där sopor läggs på hög. Den är billig att bygga men kräver mycket mark och förorenar luften runt omkring, så den bör ligga långt från bostäder."
       },
       "step13": {
         "title": "Anläggningar vid hav och berg",
-        "oil": "Oljeplattformen pumpar upp råolja från havsbotten. En ledning på havsbotten för den till oljeterminalen vid kusten.",
+        "oil": "Vissa anläggningar står ute till havs. Oljeplattformen pumpar upp råolja från havsbotten.",
+        "oil_base": "En ledning på havsbotten för råoljan till den här oljeterminalen vid kusten.",
+        "offshore": "Den här havsbaserade vindkraftparken producerar el utan att ta mark i anspråk och skickar den i land via kraftledningar.",
         "ferry": "Färjan går mellan två bryggor längs en färjeled och tar med människor och bilar. Underhållsdockan bredvid tillhandahåller fartygen.",
         "ore": "Malmen från metallgruvan lastas på tåg vid lastningsstationen intill och körs till lossningsstationen vid hamnen.",
         "suburb": "Det blå området är en förort som ännu inte hör till staden. Senare förlänger du en väg hit och välkomnar invånarna till staden.",
@@ -158,24 +163,20 @@
         "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattenpumpstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
       },
       "step28": {
-        "title": "Stadsgräns och gränspost",
-        "description": "Här ser du stadsgränsen inifrån staden. Vägen och järnvägen fortsätter över gränsen. Gränsposten där borta är en särskild byggnad där turister och gods utifrån dyker upp."
-      },
-      "step29": {
         "title": "Införliva förortsbostadsområdet",
         "description": "Vägen är nu öppen och du kan införliva förorten i slutet av din gata. Förortsbostadsområden tas in i staden med införlivningspoäng när de är anslutna med väg. Klicka på hänglåsikonen ovanför den röda markören för att öppna detaljpanelen.",
         "annex": "I detaljpanelen kan du se invånarnas kompetensprofil, uppskattad befolkning, förväntat el- och vattenbehov samt poängkostnaden. Alla villkor är uppfyllda, så tryck på ”Annex Suburb” för att ta in området i staden och tryck sedan på ”Nästa”."
       },
-      "step30": {
+      "step29": {
         "title": "Öppna en tunnelbanelinje",
         "description": "Till sist öppnar vi en kollektivtrafiklinje. Tryck på ”+ Ny linje” under ”Kollektivtrafik” i ikonpanelen och välj ”Tunnelbanelinje”. Klicka i tur och ordning på plattformarna vid de två stationerna med röd markör, klicka på den första hållplatsen igen för att sluta slingan och tryck på ”Bekräfta”."
       },
-      "step31": {
+      "step30": {
         "title": "Få tunnelbanan att rulla",
         "run": "Tryck på ”Start” för att låta tiden gå. Fordonen anländer och linjen börjar gå.",
         "watch": "Tunnelbanan rullar. Monorail, LRT, bussar, färjor och godståg kommer i gång på samma sätt när du öppnar en linje."
       },
-      "step32": {
+      "step31": {
         "title": "Grunderna är på plats",
         "description": "Anslut vägar, ordna el och vatten, införliva förorter och kör kollektivtrafik – det är grundflödet i stadsbyggande. Du kan fortsätta spela i den här staden. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
       }

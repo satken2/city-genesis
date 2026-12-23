@@ -45,8 +45,10 @@
         "constructing": "Quando iniziano i lavori, il terreno viene livellato dentro una recinzione, come a sinistra; poi l'edificio cresce tra le impalcature, come a destra. L'icona a destra indica che i lavori sono in ritardo per mancanza di fondi.",
         "demolishing": "Un edificio che si abbassa a poco a poco, a partire dai piani alti, è in fase di demolizione.",
         "road": "Anche le strade appaiono come cantieri finché non sono completate. Questa icona indica che i lavori stradali sono in ritardo per mancanza di fondi.",
-        "signs": "I cartelli blu e verdi lungo il viale sono segnali stradali che puoi mettere dove vuoi. Mostrano in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
-        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze."
+        "signs": "Il cartello blu lungo il viale è un segnale stradale che puoi mettere dove vuoi. Mostra in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
+        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze.",
+        "street_parking": "Le auto in fila lungo la strada sono parcheggiate in sosta su strada. Quando i posti negli edifici non bastano, le auto invadono la carreggiata: il traffico rallenta e gli incidenti diventano più probabili.",
+        "garage": "Questo è un garage a due piani. Accoglie le auto che non trovano posto negli edifici dello stesso distretto e riduce la sosta su strada. Con più piani, anche un piccolo terreno può ospitare molte auto."
       },
       "step8": {
         "title": "Problemi di posizione",
@@ -66,28 +68,31 @@
         "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
         "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",
         "stations": "Davanti alla banchina c’è l’edificio della stazione. Ti permette di riunire più banchine in un’unica stazione.",
-        "platform": "Questa banchina poco prima del deposito non ha un edificio. Anche una sola banchina può fungere da stazione.",
-        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito."
+        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito.",
+        "checkpoint": "Stai guardando il confine dall’interno della città. La strada e i binari proseguono oltre il confine. Il posto di frontiera è un edificio speciale in cui compaiono turisti e merci provenienti da fuori città."
       },
       "step11": {
         "title": "Treni merci e aeroporto",
-        "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
-        "depot": "Questo è il deposito a ovest della stazione merci. Le linee merci, della metropolitana, della monorotaia e degli autobus hanno tutte bisogno di un deposito che fornisca i mezzi.",
+        "border_freight": "Questa è la stazione merci di confine, fuori città. Da qui i treni merci raggiungono lo scalo merci internazionale in città.",
         "overpass": "In primo piano la strada attraversa i binari a livello. Segui i binari con lo sguardo fino al cavalcavia sullo sfondo.",
         "airport": "Un aeroporto funziona quando costruisci un terminal su un lotto che tocca la pista. La pista di questa città è corta: di norma ne serve una molto più lunga.",
+        "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
+        "depot": "Questo è il deposito a ovest della stazione merci. Le linee merci, della metropolitana, della monorotaia e degli autobus hanno tutte bisogno di un deposito che fornisca i mezzi.",
         "lrt": "Al centro della strada corre l’LRT. Con una strada dotata di binari condivide la carreggiata con le auto."
       },
       "step12": {
         "title": "La costa e un'attrazione turistica",
+        "landmark": "Le attrazioni turistiche richiamano visitatori da fuori città. Non puoi costruirle tu, quindi quando ne trovi una, offri hotel e trasporti per rendere la città più vivace.",
         "port": "Alcuni edifici si possono costruire solo vicino all'acqua. Questo terminal container è uno di questi: sorge su un lotto affacciato sul mare e scambia merci via nave con l'esterno della città.",
+        "cruise": "Il terminal crociere accoglie i turisti che arrivano via nave. Come il terminal container, si costruisce su un lotto affacciato sul mare.",
         "island": "Riempiendo il mare puoi creare persino un'isola artificiale come questa. Una volta collegata con un ponte, puoi costruirci come sulla terraferma.",
-        "landfill": "Una discarica è un luogo in cui si ammassano i rifiuti. Costa poco costruirla, ma occupa molto terreno e inquina l'aria intorno, quindi è meglio tenerla lontana dalle case.",
-        "offshore": "Alcune strutture si costruiscono in mare. Questo parco eolico offshore produce elettricità senza occupare terreno e la invia a riva tramite linee elettriche ad alta tensione.",
-        "landmark": "Le attrazioni turistiche richiamano visitatori da fuori città. Non puoi costruirle tu, quindi quando ne trovi una, offri hotel e trasporti per rendere la città più vivace."
+        "landfill": "Una discarica è un luogo in cui si ammassano i rifiuti. Costa poco costruirla, ma occupa molto terreno e inquina l'aria intorno, quindi è meglio tenerla lontana dalle case."
       },
       "step13": {
         "title": "Impianti di mare e di montagna",
-        "oil": "La piattaforma petrolifera estrae greggio dal fondo del mare. Un oleodotto sottomarino lo porta al terminale sulla costa.",
+        "oil": "Alcune strutture si costruiscono in mare. La piattaforma petrolifera estrae greggio dal fondo del mare.",
+        "oil_base": "Un oleodotto sottomarino porta il greggio a questo terminale sulla costa.",
+        "offshore": "Questo parco eolico offshore produce elettricità senza occupare terreno e la invia a riva tramite linee elettriche ad alta tensione.",
         "ferry": "Il traghetto unisce due moli lungo una rotta e trasporta persone e auto. Il bacino di manutenzione accanto fornisce le navi.",
         "ore": "Il minerale della miniera di metallo viene caricato sui treni nella vicina stazione di carico e portato alla stazione di scarico accanto al porto.",
         "suburb": "L’area in blu è un quartiere periferico che ancora non fa parte della città. Più avanti prolungherai una strada fino a qui e accoglierai i suoi abitanti in città.",
@@ -158,24 +163,20 @@
         "description": "Fai avanzare il tempo con “Avvia”, clicca sulla stazione di pompaggio per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'opera di presa e l'acqua giunga a destinazione."
       },
       "step28": {
-        "title": "Confine della città e posto di frontiera",
-        "description": "Stai guardando il confine dall’interno della città. La strada e i binari proseguono oltre il confine. Il posto di frontiera è un edificio speciale in cui compaiono turisti e merci provenienti da fuori città."
-      },
-      "step29": {
         "title": "Annetti la zona residenziale suburbana",
         "description": "La strada è aperta e ora puoi annettere il sobborgo in fondo alla tua via. Le zone residenziali suburbane entrano a far parte della città spendendo punti di annessione una volta collegate via strada. Fai clic sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
         "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze dei residenti, la popolazione prevista, il fabbisogno stimato di elettricità e acqua e i punti richiesti. Tutti i requisiti sono soddisfatti: premi “Annex Suburb” per integrarlo nella città, poi premi “Avanti”."
       },
-      "step30": {
+      "step29": {
         "title": "Apri una linea della metropolitana",
         "description": "Infine, apri una linea di trasporto pubblico. Premi “+ Nuova linea” in “Trasporto pubblico” nel pannello delle icone e scegli “Linea della metropolitana”. Clicca a turno sulle banchine delle due stazioni con il segnalino rosso, clicca di nuovo sulla prima fermata per chiudere il giro e premi “Conferma”."
       },
-      "step31": {
+      "step30": {
         "title": "Fai partire la metropolitana",
         "run": "Premi “Avvia” per far avanzare il tempo. Arriveranno i veicoli e la linea entrerà in servizio.",
         "watch": "La metropolitana è in servizio. Anche monorotaia, LRT, autobus, traghetti e treni merci partono allo stesso modo quando apri una linea."
       },
-      "step32": {
+      "step31": {
         "title": "Le basi sono pronte",
         "description": "Collegare strade, portare elettricità e acqua, accogliere sobborghi e far viaggiare i mezzi pubblici: è questo il flusso di base della costruzione urbana. Puoi continuare a giocare in questa città. Premi “Avanti” per completare il tutorial dei comandi di base."
       }

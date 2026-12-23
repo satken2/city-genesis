@@ -193,13 +193,10 @@ assert.equal(snapshot()?.world.night, true);
 assert.deepEqual(snapshot()?.world.camera?.target, [-14, 8, 29]);
 assert.equal(snapshot()?.world.markers, undefined);
 await settle(async () => { assert.equal(await guide!.check(), true); });
-// 検問所を見た後、編入ステップは対象ブロックの詳細開閉と完了判定に追従する。
+// 編入ステップは対象ブロックの詳細開閉と完了判定に追従する。
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: false } });
 localStorage.setItem("tutorial_runtime_v1:controls:suburb", JSON.stringify({ bindings: { "lesson.suburb": { kind: "agents", id: 14 } }, setupDone: true }));
 await settle(() => root.render(<Harness scenario="controls" step={28} save="suburb" />));
-assert.equal(snapshot()?.phaseId, "checkpoint");
-await settle(async () => { assert.equal(await guide!.check(), true); });
-await settle(() => root.render(<Harness scenario="controls" step={29} save="suburb" />));
 assert.equal(snapshot()?.phaseId, "open");
 await observation({ label: "suburb", window: "suburb_detail", entity: 15, visible: true });
 assert.equal(snapshot()?.phaseId, "open");
@@ -222,7 +219,7 @@ await observation({ label: "construction", window: "building_construction", visi
 assert.equal(snapshot()?.phaseId, "confirmed");
 assert.deepEqual(displayChanges, [["resource", "hidden"]]);
 await settle(async () => { assert.equal(await guide!.check(), true); });
-await settle(() => root.render(<Harness scenario="controls" step={32} save="logo" />));
+await settle(() => root.render(<Harness scenario="controls" step={31} save="logo" />));
 assert.deepEqual(displayChanges.at(-1), ["alert", "hidden"]);
 await settle(() => emit("graphic-reconnected", {}));
 assert.deepEqual(displayChanges.slice(1), [["alert", "hidden"], ["alert", "hidden"]]);

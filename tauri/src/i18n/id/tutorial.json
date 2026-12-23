@@ -45,8 +45,10 @@
         "constructing": "Setelah pembangunan dimulai, lahan diratakan di balik pagar seperti di kiri, lalu bangunan berdiri sedikit demi sedikit di dalam perancah seperti di kanan. Ikon di kanan menandakan pembangunan terlambat karena kekurangan dana.",
         "demolishing": "Bangunan yang makin rendah sedikit demi sedikit dari lantai atas sedang dibongkar.",
         "road": "Jalan pun terlihat seperti lokasi konstruksi sampai selesai. Ikon ini menandakan pembangunan jalan terlambat karena kekurangan dana.",
-        "signs": "Papan biru dan hijau di jalan utama adalah rambu jalan yang bisa Anda pasang di mana saja. Papan itu otomatis menampilkan persimpangan berikutnya dan nama distrik di baliknya.",
-        "billboard": "Ini papan iklan. Letakkan di mana saja dan nama perusahaan yang beroperasi di dekatnya akan muncul secara otomatis."
+        "signs": "Papan biru di jalan utama adalah rambu jalan yang bisa Anda pasang di mana saja. Papan itu otomatis menampilkan persimpangan berikutnya dan nama distrik di baliknya.",
+        "billboard": "Ini papan iklan. Letakkan di mana saja dan nama perusahaan yang beroperasi di dekatnya akan muncul secara otomatis.",
+        "street_parking": "Mobil yang berjajar di tepi jalan ini parkir di jalan. Jika tempat parkir gedung penuh, mobil meluber ke jalan, lalu lintas melambat, dan kecelakaan lebih mudah terjadi.",
+        "garage": "Ini gedung parkir dua lantai. Gedung ini menampung mobil yang tidak muat di bangunan lain di distrik yang sama dan mengurangi parkir di jalan. Dengan lebih banyak lantai, lahan kecil pun bisa menampung banyak mobil."
       },
       "step8": {
         "title": "Masalah lokasi",
@@ -66,28 +68,31 @@
         "monorail": "Yang melaju di atas jalan adalah monorel. Jalurnya bisa dibangun tepat di atas jalan, jadi monorel bisa melintasi jalan utama dan jalur barang sampai ke bandara.",
         "ropeway": "Kereta gantung naik ke gunung. Letakkan dua stasiun dan hubungkan, maka orang bisa diangkut bahkan di lereng curam.",
         "stations": "Di depan peron ada gedung stasiun. Gedung ini memungkinkanmu menggabungkan beberapa peron menjadi satu stasiun.",
-        "platform": "Peron tepat sebelum depo ini tidak memiliki gedung stasiun. Peron saja sudah bisa berfungsi sebagai stasiun.",
-        "power": "Saluran listrik dari ladang angin lepas pantai tersambung ke rel kereta. Rel juga mengalirkan listrik, jadi satu titik sambungan cukup untuk seluruh jalur dan deponya."
+        "power": "Saluran listrik dari ladang angin lepas pantai tersambung ke rel kereta. Rel juga mengalirkan listrik, jadi satu titik sambungan cukup untuk seluruh jalur dan deponya.",
+        "checkpoint": "Ini batas kota dilihat dari dalam. Jalan dan rel berlanjut melewati batas. Pos perbatasan di sana adalah bangunan khusus tempat munculnya wisatawan dan barang dari luar kota."
       },
       "step11": {
         "title": "Kereta Barang dan Bandara",
-        "freight": "Kereta barang menghubungkan depo barang internasional dengan stasiun barang di luar kota dan bertukar barang dengan luar negeri. Tambahkan peron barang di samping depo dan hubungkan dengan rel.",
-        "depot": "Ini depo di sebelah barat stasiun barang. Jalur kereta barang, metro, monorel, dan bus semuanya membutuhkan depo untuk menyediakan kendaraan.",
+        "border_freight": "Ini stasiun barang perbatasan di luar kota. Dari sini, kereta barang menuju depo barang internasional di dalam kota.",
         "overpass": "Di sini jalan dan rel berpotongan sebidang. Pandanglah sepanjang rel untuk melihat jalan layang di kejauhan.",
         "airport": "Bandara berfungsi jika Anda membangun terminal di kavling yang menempel pada landasan. Landasan di kota ini pendek; biasanya dibutuhkan yang jauh lebih panjang.",
+        "freight": "Kereta barang menghubungkan depo barang internasional dengan stasiun barang di luar kota dan bertukar barang dengan luar negeri. Tambahkan peron barang di samping depo dan hubungkan dengan rel.",
+        "depot": "Ini depo di sebelah barat stasiun barang. Jalur kereta barang, metro, monorel, dan bus semuanya membutuhkan depo untuk menyediakan kendaraan.",
         "lrt": "Yang melaju di tengah jalan adalah LRT. Di jalan dengan rel, LRT berbagi jalan dengan mobil."
       },
       "step12": {
         "title": "Tepi laut dan objek wisata",
+        "landmark": "Objek wisata mendatangkan wisatawan dari luar kota. Anda tidak bisa membangunnya sendiri, jadi saat menemukannya, sediakan hotel dan transportasi agar kota makin ramai.",
         "port": "Sebagian bangunan hanya dapat dibangun di tepi air. Terminal peti kemas ini salah satunya: berdiri di kavling yang menghadap laut dan bertukar barang dengan luar kota menggunakan kapal.",
+        "cruise": "Terminal kapal pesiar menyambut wisatawan yang datang dengan kapal. Seperti terminal peti kemas, terminal ini dibangun di kavling yang menghadap laut.",
         "island": "Dengan mengurug laut, Anda bahkan bisa membuat pulau buatan seperti ini. Setelah terhubung dengan jembatan, bangunan bisa didirikan di sana seperti di daratan.",
-        "landfill": "Tempat pembuangan sampah adalah tempat sampah ditimbun. Biaya pembangunannya murah, tetapi butuh lahan luas dan mencemari udara di sekitarnya, jadi sebaiknya jauh dari perumahan.",
-        "offshore": "Ada juga fasilitas yang dibangun di tengah laut. Pembangkit listrik tenaga angin lepas pantai ini menghasilkan listrik tanpa memakai lahan di darat dan mengirimkannya ke daratan lewat saluran listrik tegangan tinggi.",
-        "landmark": "Objek wisata mendatangkan wisatawan dari luar kota. Anda tidak bisa membangunnya sendiri, jadi saat menemukannya, sediakan hotel dan transportasi agar kota makin ramai."
+        "landfill": "Tempat pembuangan sampah adalah tempat sampah ditimbun. Biaya pembangunannya murah, tetapi butuh lahan luas dan mencemari udara di sekitarnya, jadi sebaiknya jauh dari perumahan."
       },
       "step13": {
         "title": "Fasilitas Laut dan Gunung",
-        "oil": "Anjungan minyak memompa minyak mentah dari dasar laut. Pipa bawah laut membawanya ke terminal di pantai.",
+        "oil": "Ada juga fasilitas yang dibangun di tengah laut. Anjungan minyak memompa minyak mentah dari dasar laut.",
+        "oil_base": "Pipa bawah laut membawa minyak mentah ke terminal minyak di pantai ini.",
+        "offshore": "Pembangkit listrik tenaga angin lepas pantai ini menghasilkan listrik tanpa memakai lahan di darat dan mengirimkannya ke daratan lewat saluran listrik tegangan tinggi.",
         "ferry": "Feri melayani dua dermaga lewat lintasan feri dan mengangkut orang serta mobil. Dok pemeliharaan di sebelahnya menyediakan kapal.",
         "ore": "Bijih dari tambang logam dimuat ke kereta di stasiun muat di sebelahnya, lalu dibawa ke stasiun bongkar dekat pelabuhan.",
         "suburb": "Area biru ini adalah permukiman pinggiran yang belum menjadi bagian kota. Nanti kamu akan memperpanjang jalan ke sini dan menyambut penduduknya sebagai warga kota.",
@@ -158,24 +163,20 @@
         "description": "Majukan waktu dengan “Mulai”, klik stasiun pompa air untuk membuka detailnya, lalu di tab “Pasar & transaksi” pastikan jumlah air bertekanan tinggi yang diterima bukan 0. Mungkin butuh beberapa bulan hingga pekerja berkumpul di fasilitas pengambilan air dan air sampai."
       },
       "step28": {
-        "title": "Batas Kota dan Pos Perbatasan",
-        "description": "Ini batas kota dilihat dari dalam. Jalan dan rel berlanjut melewati batas. Pos perbatasan di sana adalah bangunan khusus tempat munculnya wisatawan dan barang dari luar kota."
-      },
-      "step29": {
         "title": "Gabungkan Kawasan Pinggiran Kota",
         "description": "Jalan sudah terbuka sehingga Anda dapat menggabungkan pinggiran kota di ujung jalan itu. Kawasan perumahan pinggiran kota dimasukkan ke kota menggunakan poin penggabungan setelah terhubung jalan. Klik ikon gembok di atas penanda merah untuk membuka panel detailnya.",
         "annex": "Di panel detail, Anda dapat melihat profil keahlian penduduk, perkiraan populasi, perkiraan kebutuhan listrik dan air, serta poin yang dibutuhkan. Semua syarat sudah terpenuhi, jadi tekan “Annex Suburb” untuk memasukkannya ke kota, lalu tekan “Berikutnya” setelah selesai."
       },
-      "step30": {
+      "step29": {
         "title": "Buka Rute Metro",
         "description": "Terakhir, mari buka rute transportasi umum. Tekan “Buat rute baru” di “Transportasi umum” pada panel ikon dan pilih “Rute metro”. Klik peron di dua stasiun dengan penanda merah secara bergantian, klik lagi halte pertama untuk menutup putaran, lalu tekan “Konfirmasi”."
       },
-      "step31": {
+      "step30": {
         "title": "Jalankan Metro",
         "run": "Tekan “Mulai” untuk memajukan waktu. Kereta akan tiba dan rute mulai beroperasi.",
         "watch": "Metro sudah berjalan. Monorel, LRT, bus, feri, dan kereta barang juga bergerak dengan cara yang sama saat Anda membuka rute."
       },
-      "step32": {
+      "step31": {
         "title": "Dasar pembangunan kota sudah siap",
         "description": "Menghubungkan jalan, menghadirkan listrik dan air, menggabungkan pinggiran kota, serta menjalankan transportasi umum—itulah alur dasar membangun kota. Anda bisa terus bermain di kota ini. Tekan “Berikutnya” untuk menyelesaikan tutorial Kontrol Dasar."
       }

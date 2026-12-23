@@ -45,8 +45,10 @@
         "constructing": "Når byggeriet går i gang, jævnes jorden bag et hegn, som til venstre. Siden rejser bygningen sig inden for stilladser, som til højre. Ikonet til højre betyder, at byggeriet er forsinket, fordi der mangler penge.",
         "demolishing": "En bygning, der bliver lavere etage for etage oppefra, er ved at blive revet ned.",
         "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge.",
-        "signs": "De blå og grønne skilte langs hovedgaden er vejskilte, som du kan sætte, hvor du vil. De viser automatisk det næste kryds og navnene på bydelene bagved.",
-        "billboard": "Dette er en reklametavle. Placér den, hvor du vil, så viser den automatisk navnet på en aktiv virksomhed i nærheden."
+        "signs": "Det blå skilt langs hovedgaden er et vejskilt, som du kan sætte, hvor du vil. Det viser automatisk det næste kryds og navnene på bydelene bagved.",
+        "billboard": "Dette er en reklametavle. Placér den, hvor du vil, så viser den automatisk navnet på en aktiv virksomhed i nærheden.",
+        "street_parking": "Bilerne langs vejen er parkeret på gaden. Når der ikke er plads nok ved bygningerne, ender bilerne på vejen. Så glider trafikken langsommere, og ulykker sker lettere.",
+        "garage": "Dette er et p-hus i to etager. Det tager imod biler, der ikke er plads til ved bygningerne i samme bydel, og mindsker gadeparkeringen. Med flere etager kan mange biler holde på en lille grund."
       },
       "step8": {
         "title": "Problemer med placeringen",
@@ -66,28 +68,31 @@
         "monorail": "Toget over vejen er en monorail. Banen kan bygges lige over en vej, så den kan krydse hovedgaden og godssporet helt ud til lufthavnen.",
         "ropeway": "En svævebane går op ad bjerget. Placer to stationer, og forbind dem, så transporterer den folk selv op ad stejle skråninger.",
         "stations": "Foran perronen ligger stationsbygningen. Med den kan du samle flere perroner i én station.",
-        "platform": "Denne perron lige før depotet har ingen stationsbygning. En perron kan fungere som station i sig selv.",
-        "power": "Elledningen fra havvindmølleparken er forbundet med jernbanesporet. Spor leder også strøm, så én tilslutning er nok til hele linjen og depotet."
+        "power": "Elledningen fra havvindmølleparken er forbundet med jernbanesporet. Spor leder også strøm, så én tilslutning er nok til hele linjen og depotet.",
+        "checkpoint": "Her ser du bygrænsen indefra. Vejen og jernbanen fortsætter over grænsen. Grænseposten på den anden side er en særlig bygning, hvor turister og gods udefra dukker op."
       },
       "step11": {
         "title": "Godstog og lufthavn",
-        "freight": "Godstog kører mellem den internationale godsterminal og en godsstation uden for byen og udveksler varer med udlandet. Læg en godsperron ved siden af terminalen, og forbind den med spor.",
-        "depot": "Her er depotet vest for godsstationen. Godstog, metro, monorail og busser har alle brug for et depot, der leverer køretøjer til ruterne.",
+        "border_freight": "Dette er grænsegodsstationen uden for byen. Herfra kører godstogene til den internationale godsterminal i byen.",
         "overpass": "Her krydser vejen sporene i samme niveau. Følg sporene med øjnene, og se vejbroen i det fjerne.",
         "airport": "En lufthavn virker, når du bygger en terminal på en parcel, der støder op til en landingsbane. Banen i denne by er kort; normalt skal der en meget længere til.",
+        "freight": "Godstog kører mellem den internationale godsterminal og en godsstation uden for byen og udveksler varer med udlandet. Læg en godsperron ved siden af terminalen, og forbind den med spor.",
+        "depot": "Her er depotet vest for godsstationen. Godstog, metro, monorail og busser har alle brug for et depot, der leverer køretøjer til ruterne.",
         "lrt": "Midt på vejen kører LRT. På en vej med spor deler den kørebanen med bilerne."
       },
       "step12": {
         "title": "Havnefronten og en turistattraktion",
+        "landmark": "Turistattraktioner trækker gæster til uden for byen. Du kan ikke selv bygge dem, så når du finder en, bør du sørge for hoteller og transport, der kan skabe liv i byen.",
         "port": "Nogle bygninger kan kun opføres ved vandet. Denne containerhavn er en af dem: Den ligger på en parcel ud til havet og udveksler varer med omverdenen med skib.",
+        "cruise": "Krydstogtterminalen tager imod turister, der ankommer med skib. Ligesom containerhavnen bygges den på en parcel ud til havet.",
         "island": "Ved at fylde havet op kan du endda lave en kunstig ø som denne. Når en bro forbinder den med land, kan du opføre bygninger på den ligesom på fastlandet.",
-        "landfill": "En losseplads er et sted, hvor affald hobes op. Den er billig at bygge, men kræver meget jord og forurener luften omkring sig, så den hører til langt fra boliger.",
-        "offshore": "Nogle anlæg står ude i havet. Denne havvindmøllepark producerer strøm uden at optage plads på land og sender den i land gennem elledninger.",
-        "landmark": "Turistattraktioner trækker gæster til uden for byen. Du kan ikke selv bygge dem, så når du finder en, bør du sørge for hoteller og transport, der kan skabe liv i byen."
+        "landfill": "En losseplads er et sted, hvor affald hobes op. Den er billig at bygge, men kræver meget jord og forurener luften omkring sig, så den hører til langt fra boliger."
       },
       "step13": {
         "title": "Anlæg ved hav og bjerg",
-        "oil": "Olieplatformen pumper råolie op fra havbunden. En rørledning på havbunden fører den til olieterminalen ved kysten.",
+        "oil": "Nogle anlæg står ude i havet. Olieplatformen pumper råolie op fra havbunden.",
+        "oil_base": "En rørledning på havbunden fører råolien til denne olieterminal ved kysten.",
+        "offshore": "Denne havvindmøllepark producerer strøm uden at optage plads på land og sender den i land gennem elledninger.",
         "ferry": "Færgen sejler mellem to færgelejer ad en færgerute og tager folk og biler med. Serviceværftet ved siden af leverer skibene.",
         "ore": "Malmen fra metalminen læsses på tog på læssestationen ved siden af og køres til lossestationen ved havnen.",
         "suburb": "Det blå område er en forstad, der endnu ikke er en del af byen. Senere fører du en vej hertil og byder beboerne velkommen i byen.",
@@ -158,24 +163,20 @@
         "description": "Tryk på »Start« for at lade tiden gå, klik på vandværket for at åbne dets detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
       "step28": {
-        "title": "Bygrænse og grænsekontrol",
-        "description": "Her ser du bygrænsen indefra. Vejen og jernbanen fortsætter over grænsen. Grænseposten på den anden side er en særlig bygning, hvor turister og gods udefra dukker op."
-      },
-      "step29": {
         "title": "Indlem forstadsboligområdet",
         "description": "Vejen er åben, så du nu kan indlemme forstaden for enden af din gade. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
         "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
       },
-      "step30": {
+      "step29": {
         "title": "Åbn en metrolinje",
         "description": "Til sidst åbner vi en linje i den kollektive trafik. Tryk på »+ Ny linje« under »Kollektiv trafik« i ikonpanelet, og vælg »Metrolinje«. Klik efter tur på perronerne ved de to stationer med rød markør, klik på det første stoppested igen for at lukke sløjfen, og tryk på »Bekræft«."
       },
-      "step31": {
+      "step30": {
         "title": "Få metroen til at køre",
         "run": "Tryk på »Start« for at lade tiden gå. Togene ankommer, og linjen begynder at køre.",
         "watch": "Metroen kører. Monorail, LRT, busser, færger og godstog kommer i gang på samme måde, når du åbner en linje."
       },
-      "step32": {
+      "step31": {
         "title": "Grundstenene er lagt",
         "description": "Forbind veje, skaf el og vand, indlem forstæder, og kør kollektiv trafik. Det er grundrytmen i byplanlægning. Du kan spille videre i denne by. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
       }

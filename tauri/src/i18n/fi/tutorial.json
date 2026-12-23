@@ -45,8 +45,10 @@
         "constructing": "Kun työt alkavat, maa tasataan ensin aidan sisällä, kuten vasemmalla. Myöhemmin rakennus kohoaa telineiden sisällä, kuten oikealla. Oikeanpuoleinen kuvake kertoo, että työt ovat myöhässä rahan puutteen vuoksi.",
         "demolishing": "Rakennusta, joka madaltuu ylhäältä kerros kerrokselta, ollaan purkamassa.",
         "road": "Tietkin näyttävät työmailta, kunnes ne valmistuvat. Tämä kuvake kertoo, että tietyöt ovat myöhässä rahan puutteen vuoksi.",
-        "signs": "Pääkadun siniset ja vihreät kyltit ovat tieopasteita, joita voit sijoittaa minne haluat. Niihin tulee automaattisesti seuraava risteys ja sen takana olevien kaupunginosien nimet.",
-        "billboard": "Tämä on mainostaulu. Sijoita se minne haluat, niin siinä näkyy automaattisesti lähistöllä toimivan yrityksen nimi."
+        "signs": "Pääkadun sininen kyltti on tieopaste, jonka voit sijoittaa minne haluat. Siihen tulee automaattisesti seuraava risteys ja sen takana olevien kaupunginosien nimet.",
+        "billboard": "Tämä on mainostaulu. Sijoita se minne haluat, niin siinä näkyy automaattisesti lähistöllä toimivan yrityksen nimi.",
+        "street_parking": "Tien reunassa on kadulle pysäköityjä autoja. Kun rakennusten pysäköintipaikat eivät riitä, autoja jää tielle. Silloin liikenne hidastuu ja onnettomuuksia sattuu helpommin.",
+        "garage": "Tämä on kaksikerroksinen pysäköintitalo. Se ottaa vastaan autot, jotka eivät mahdu saman kaupunginosan rakennusten pysäköintipaikoille, ja vähentää kadunvarsipysäköintiä. Kun kerroksia lisätään, pienellekin tontille mahtuu paljon autoja."
       },
       "step8": {
         "title": "Sijainnin ongelmat",
@@ -66,28 +68,31 @@
         "monorail": "Tien yläpuolella kulkee monorail. Radan voi rakentaa suoraan tien päälle, joten se pääsee pääkadun ja tavararadan yli lentoasemalle asti.",
         "ropeway": "Köysirata nousee vuorelle. Sijoita kaksi asemaa ja yhdistä ne, niin se kuljettaa ihmisiä jyrkissäkin rinteissä.",
         "stations": "Laiturin edessä on asemarakennus. Sen avulla voit yhdistää useita laitureita yhdeksi asemaksi.",
-        "platform": "Tällä varikon edustalla olevalla laiturilla ei ole asemarakennusta. Pelkkä laituri voi toimia asemana.",
-        "power": "Merituulivoimalan voimalinja on kytketty junarataan. Radat kuljettavat myös sähköä, joten yksi kytkentäkohta riittää koko linjalle ja varikolle."
+        "power": "Merituulivoimalan voimalinja on kytketty junarataan. Radat kuljettavat myös sähköä, joten yksi kytkentäkohta riittää koko linjalle ja varikolle.",
+        "checkpoint": "Tässä näkyy kaupungin raja sisältäpäin. Tie ja rata jatkuvat rajan yli. Kauempana näkyvä rajatarkastusasema on erityinen rakennus, johon kaupungin ulkopuolelta tulevat matkailijat ja rahti ilmestyvät."
       },
       "step11": {
         "title": "Tavarajunat ja lentoasema",
-        "freight": "Tavarajunat kulkevat kansainvälisen rahtiaseman ja kaupungin ulkopuolisen rahtiaseman välillä ja käyvät kauppaa ulkomaiden kanssa. Lisää aseman viereen rahtilaituri ja yhdistä se raiteilla.",
-        "depot": "Tässä on tavara-aseman länsipuolella oleva varikko. Tavarajunat, metro, yksiraiteinen juna ja bussit tarvitsevat kaikki varikon, josta linjoille saadaan kalustoa.",
+        "border_freight": "Tämä on rajan rahtiasema kaupungin ulkopuolella. Tavarajunat kulkevat täältä kaupungin kansainväliselle rahtiasemalle.",
         "overpass": "Tässä tie ja rata risteävät samassa tasossa. Katso radan suuntaan, niin näet kauempana radan ylittävän sillan.",
         "airport": "Lentoasema toimii, kun rakennat terminaalin kiitotiehen rajoittuvalle tontille. Tämän kaupungin kiitotie on lyhyt; tavallisesti tarvitaan paljon pidempi.",
+        "freight": "Tavarajunat kulkevat kansainvälisen rahtiaseman ja kaupungin ulkopuolisen rahtiaseman välillä ja käyvät kauppaa ulkomaiden kanssa. Lisää aseman viereen rahtilaituri ja yhdistä se raiteilla.",
+        "depot": "Tässä on tavara-aseman länsipuolella oleva varikko. Tavarajunat, metro, yksiraiteinen juna ja bussit tarvitsevat kaikki varikon, josta linjoille saadaan kalustoa.",
         "lrt": "Keskellä tietä kulkee LRT. Raiteellisella tiellä se jakaa ajoradan autojen kanssa."
       },
       "step12": {
         "title": "Rannikko ja nähtävyys",
+        "landmark": "Nähtävyydet tuovat vierailijoita kaupungin ulkopuolelta. Et voi rakentaa niitä itse, joten kun löydät sellaisen, järjestä hotelleja ja liikenneyhteyksiä, niin kaupunki vilkastuu.",
         "port": "Joitakin rakennuksia voi rakentaa vain veden äärelle. Tämä konttiterminaali on yksi niistä: se sijaitsee merenrantatontilla ja kuljettaa laivoilla tavaraa kaupungin ja ulkomaailman välillä.",
+        "cruise": "Risteilyterminaali ottaa vastaan laivalla saapuvat matkailijat. Konttiterminaalin tavoin se rakennetaan merenrantatontille.",
         "island": "Merta täyttämällä voit luoda jopa tällaisen tekosaaren. Kun silta yhdistää sen mantereeseen, voit rakentaa sinne samalla tavalla kuin maalle.",
-        "landfill": "Kaatopaikka on paikka, jonne jätteet kasataan. Se on halpa rakentaa, mutta se vie paljon maata ja saastuttaa ympäröivää ilmaa, joten se kannattaa sijoittaa kauas asunnoista.",
-        "offshore": "Jotkin laitokset rakennetaan merelle. Tämä merituulivoimala tuottaa sähköä viemättä tilaa maalta ja lähettää sen rantaan voimalinjoja pitkin.",
-        "landmark": "Nähtävyydet tuovat vierailijoita kaupungin ulkopuolelta. Et voi rakentaa niitä itse, joten kun löydät sellaisen, järjestä hotelleja ja liikenneyhteyksiä, niin kaupunki vilkastuu."
+        "landfill": "Kaatopaikka on paikka, jonne jätteet kasataan. Se on halpa rakentaa, mutta se vie paljon maata ja saastuttaa ympäröivää ilmaa, joten se kannattaa sijoittaa kauas asunnoista."
       },
       "step13": {
         "title": "Meren ja vuoren laitokset",
-        "oil": "Öljylautta pumppaa raakaöljyä merenpohjasta. Merenalainen putki tuo sen rannikon öljyterminaaliin.",
+        "oil": "Jotkin laitokset rakennetaan merelle. Öljylautta pumppaa raakaöljyä merenpohjasta.",
+        "oil_base": "Merenalainen putki tuo raakaöljyn tähän rannikon öljyterminaaliin.",
+        "offshore": "Tämä merituulivoimala tuottaa sähköä viemättä tilaa maalta ja lähettää sen rantaan voimalinjoja pitkin.",
         "ferry": "Lautta kulkee kahden laiturin väliä väylää pitkin ja kuljettaa ihmisiä ja autoja. Viereinen huoltotelakka toimittaa alukset.",
         "ore": "Metallikaivoksen malmi lastataan juniin viereisellä lastausasemalla ja viedään sataman purkuasemalle.",
         "suburb": "Sinisellä merkitty esikaupunkialue ei vielä kuulu kaupunkiin. Myöhemmin jatkat tietä tänne ja liität alueen asukkaineen kaupunkiin.",
@@ -158,24 +163,20 @@
         "description": "Anna ajan edetä ”Aloita”-painikkeella, napsauta vesipumppaamoa ja avaa sen tiedot. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että vastaanotettu runkovesi ei ole 0. Ennen kuin vedenottamo saa työntekijät ja vesi tulee perille, voi kulua useita kuukausia."
       },
       "step28": {
-        "title": "Kaupungin raja ja rajatarkastusasema",
-        "description": "Tässä näkyy kaupungin raja sisältäpäin. Tie ja rata jatkuvat rajan yli. Kauempana näkyvä rajatarkastusasema on erityinen rakennus, johon kaupungin ulkopuolelta tulevat matkailijat ja rahti ilmestyvät."
-      },
-      "step29": {
         "title": "Liitä esikaupunkiasuinalue",
         "description": "Tie on nyt valmis ja voit liittää katusi päässä olevan esikaupunkialueen. Esikaupunkiasuinalueet liitetään kaupunkiin liittämispisteillä, kun tieyhteys on valmis. Avaa tietopaneeli napsauttamalla punaisen merkin yläpuolella olevaa lukkokuvaketta.",
         "annex": "Tietopaneelissa näet asukkaiden taitoprofiilin, arvioidun väkiluvun, arvioidun sähkön ja veden tarpeen sekä tarvittavat pisteet. Kaikki ehdot täyttyvät, joten paina ”Annex Suburb” liittääksesi alueen kaupunkiin ja paina sitten ”Seuraava”."
       },
-      "step30": {
+      "step29": {
         "title": "Avaa metrolinja",
         "description": "Avataan lopuksi joukkoliikennelinja. Paina kuvakepaneelin ”Joukkoliikenne”-kohdassa ”+ Uusi linja” ja valitse ”Metrolinja”. Napsauta vuorotellen kahden punaisella merkityn aseman laitureita, sulje kierros napsauttamalla ensimmäistä pysäkkiä uudelleen ja paina ”Vahvista”."
       },
-      "step31": {
+      "step30": {
         "title": "Laita metro liikkeelle",
         "run": "Anna ajan edetä painamalla ”Aloita”. Junat saapuvat, ja linja alkaa liikennöidä.",
         "watch": "Metro kulkee. Monorail, LRT, bussit, lautat ja tavarajunat lähtevät liikkeelle samalla tavalla, kun avaat linjan."
       },
-      "step32": {
+      "step31": {
         "title": "Kaupunkirakentamisen perusteet hallussa",
         "description": "Yhdistä tiet, tuo sähkö ja vesi, liitä esikaupungit ja laita joukkoliikenne kulkemaan. Tämä on kaupunkirakentamisen peruskulku. Voit jatkaa pelaamista tässä kaupungissa. Viimeistele perusohjauksen opetusohjelma painamalla ”Seuraava”."
       }

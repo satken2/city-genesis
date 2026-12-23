@@ -45,8 +45,10 @@
         "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
         "demolishing": "Ein Gebäude, das von oben her Stockwerk für Stockwerk niedriger wird, wird gerade abgerissen.",
         "road": "Auch Straßen sehen bis zu ihrer Fertigstellung wie Baustellen aus. Dieses Symbol zeigt an, dass sich die Straßenbauarbeiten aus Geldmangel verzögern.",
-        "signs": "Die blauen und grünen Schilder an der Hauptstraße sind Wegweiser, die Sie überall aufstellen können. Sie zeigen automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
-        "billboard": "Das ist eine Werbetafel. Stellen Sie sie an einem beliebigen Ort auf. Sie zeigt automatisch den Namen eines aktiven Unternehmens in der Nähe an."
+        "signs": "Das blaue Schild an der Hauptstraße ist ein Wegweiser, den Sie überall aufstellen können. Es zeigt automatisch die nächste Kreuzung und die Namen der Bezirke dahinter.",
+        "billboard": "Das ist eine Werbetafel. Stellen Sie sie an einem beliebigen Ort auf. Sie zeigt automatisch den Namen eines aktiven Unternehmens in der Nähe an.",
+        "street_parking": "Die Autos am Straßenrand parken auf der Straße. Wenn die Stellplätze der Gebäude nicht reichen, weichen die Autos auf die Straße aus: Der Verkehr wird langsamer, und Unfälle werden wahrscheinlicher.",
+        "garage": "Das ist ein zweistöckiges Parkhaus. Es nimmt Autos auf, für die in den Gebäuden desselben Bezirks kein Platz ist, und verringert so das Parken am Straßenrand. Mit mehr Stockwerken passen viele Autos auf ein kleines Grundstück."
       },
       "step8": {
         "title": "Probleme mit dem Standort",
@@ -66,28 +68,31 @@
         "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
         "ropeway": "Eine Pendelbahn führt auf den Berg. Setzen Sie zwei Stationen und verbinden Sie sie: So kommen Menschen auch steile Hänge hinauf.",
         "stations": "Vor dem Bahnsteig steht das Bahnhofsgebäude. Damit kannst du mehrere Bahnsteige zu einem Bahnhof zusammenfassen.",
-        "platform": "Dieser Bahnsteig kurz vor dem Depot hat kein Bahnhofsgebäude. Ein Bahnsteig allein kann schon als Bahnhof dienen.",
-        "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk."
+        "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk.",
+        "checkpoint": "Sie blicken von innen auf die Stadtgrenze. Straße und Schienen führen darüber hinaus. An der Grenzkontrollstelle dahinter erscheinen Touristen und Waren von außerhalb der Stadt."
       },
       "step11": {
         "title": "Güterzüge und Flughafen",
-        "freight": "Güterzüge verbinden den Internationalen Güterbahnhof mit einem Güterbahnhof außerhalb der Stadt und bringen Waren über die Grenze. Setzen Sie neben den Bahnhof einen Güterbahnsteig und verbinden Sie ihn mit Gleisen.",
-        "depot": "Westlich des Güterbahnhofs liegt das Depot. Güterzüge, U-Bahnen, Einschienenbahnen und Busse brauchen alle ein Depot, das Fahrzeuge für die Linien bereitstellt.",
+        "border_freight": "Das ist der Grenzgüterbahnhof außerhalb der Stadt. Von hier fahren die Güterzüge zum Internationalen Güterbahnhof in der Stadt.",
         "overpass": "Vorne kreuzt die Straße die Schienen auf gleicher Höhe. Folgen Sie den Gleisen mit dem Blick bis zur Straßenbrücke im Hintergrund.",
         "airport": "Ein Flughafen funktioniert, sobald ein Terminal auf einem Grundstück an einer Start- und Landebahn steht. Die Bahn in dieser Stadt ist kurz; normalerweise brauchen Sie eine viel längere.",
+        "freight": "Güterzüge verbinden den Internationalen Güterbahnhof mit einem Güterbahnhof außerhalb der Stadt und bringen Waren über die Grenze. Setzen Sie neben den Bahnhof einen Güterbahnsteig und verbinden Sie ihn mit Gleisen.",
+        "depot": "Westlich des Güterbahnhofs liegt das Depot. Güterzüge, U-Bahnen, Einschienenbahnen und Busse brauchen alle ein Depot, das Fahrzeuge für die Linien bereitstellt.",
         "lrt": "Mitten auf der Straße fährt die Stadtbahn. Auf einer Straße mit Gleisen teilt sie sich die Fahrbahn mit den Autos."
       },
       "step12": {
         "title": "Am Wasser und eine Touristenattraktion",
+        "landmark": "Touristenattraktionen locken Besucher von außerhalb der Stadt an. Selbst bauen können Sie sie nicht. Wenn Sie eine finden, sorgen Sie für Hotels und Verkehrsanbindungen, damit sie Leben in die Stadt bringt.",
         "port": "Einige Gebäude können nur am Wasser gebaut werden. Dazu gehört auch dieses Containerterminal: Es steht auf einem Grundstück am Meer und tauscht per Schiff Waren mit der Außenwelt aus.",
+        "cruise": "Das Kreuzfahrtterminal empfängt Touristen, die mit dem Schiff anreisen. Wie das Containerterminal wird es auf einem Grundstück am Meer gebaut.",
         "island": "Wenn Sie Land im Meer aufschütten, entsteht sogar eine künstliche Insel wie diese. Sobald eine Brücke hinüberführt, können Sie dort genauso bauen wie auf dem Festland.",
-        "landfill": "Auf einer Mülldeponie wird Müll aufgeschüttet. Sie ist günstig zu bauen, braucht aber viel Land und verschmutzt die Luft in der Umgebung. Am besten liegt sie weit weg von Wohnhäusern.",
-        "offshore": "Manche Anlagen stehen im Meer. Dieser Offshore-Windpark erzeugt Strom, ohne Land zu beanspruchen, und schickt ihn über Hochspannungsleitungen an die Küste.",
-        "landmark": "Touristenattraktionen locken Besucher von außerhalb der Stadt an. Selbst bauen können Sie sie nicht. Wenn Sie eine finden, sorgen Sie für Hotels und Verkehrsanbindungen, damit sie Leben in die Stadt bringt."
+        "landfill": "Auf einer Mülldeponie wird Müll aufgeschüttet. Sie ist günstig zu bauen, braucht aber viel Land und verschmutzt die Luft in der Umgebung. Am besten liegt sie weit weg von Wohnhäusern."
       },
       "step13": {
         "title": "Anlagen an Meer und Berg",
-        "oil": "Die Ölplattform fördert Rohöl aus dem Meeresgrund. Eine Unterwasser-Pipeline bringt es zum Terminal an der Küste.",
+        "oil": "Manche Anlagen stehen im Meer. Die Ölplattform fördert Rohöl aus dem Meeresgrund.",
+        "oil_base": "Eine Unterwasser-Pipeline bringt das Rohöl zu diesem Ölterminal an der Küste.",
+        "offshore": "Dieser Offshore-Windpark erzeugt Strom, ohne Land zu beanspruchen, und schickt ihn über Hochspannungsleitungen an die Küste.",
         "ferry": "Die Fähre verbindet zwei Anleger über eine Fährroute und befördert Menschen und Autos. Das Wartungsdock daneben stellt die Schiffe bereit.",
         "ore": "Das Erz aus der Metallmine wird in der Verladestation nebenan auf Güterzüge geladen und zur Entladestation am Hafen gebracht.",
         "suburb": "Das blau markierte Wohngebiet am Stadtrand gehört noch nicht zur Stadt. Später legst du eine Straße hierher und nimmst die Bewohner in die Stadt auf.",
@@ -158,24 +163,20 @@
         "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
       "step28": {
-        "title": "Stadtgrenze und Grenzkontrollstelle",
-        "description": "Sie blicken von innen auf die Stadtgrenze. Straße und Schienen führen darüber hinaus. An der Grenzkontrollstelle dahinter erscheinen Touristen und Waren von außerhalb der Stadt."
-      },
-      "step29": {
         "title": "Vorort-Wohngebiet eingemeinden",
         "description": "Die Straße ist fertiggestellt, sodass der Vorort am Ende Ihrer Straße nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
       },
-      "step30": {
+      "step29": {
         "title": "Eine U-Bahn-Linie eröffnen",
         "description": "Zum Schluss eröffnen wir eine Linie im öffentlichen Verkehr. Klicken Sie in der Symbolleiste unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie „U-Bahn-Linie“. Klicken Sie nacheinander auf die Bahnsteige der beiden Stationen mit roter Markierung, dann erneut auf die erste Haltestelle, um den Rundkurs zu schließen, und klicken Sie auf „Bestätigen“."
       },
-      "step31": {
+      "step30": {
         "title": "Die U-Bahn fahren lassen",
         "run": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen. Die Fahrzeuge treffen ein und die Linie nimmt den Betrieb auf.",
         "watch": "Die U-Bahn fährt. Einschienenbahn, Stadtbahn, Busse, Fähren und Güterzüge fahren genauso, sobald Sie eine Linie eröffnen."
       },
-      "step32": {
+      "step31": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Straßen verbinden, Strom und Wasser liefern, Vororte aufnehmen und öffentlichen Verkehr anbieten – das ist der Grundablauf des Städtebaus. Sie können in dieser Stadt weiterspielen. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }

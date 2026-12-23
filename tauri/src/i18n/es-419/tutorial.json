@@ -45,8 +45,10 @@
         "constructing": "Cuando empieza la obra, se nivela el terreno dentro de un cerco, como a la izquierda, y luego el edificio se va levantando entre andamios, como a la derecha. El icono de la derecha indica que la obra está atrasada por falta de fondos.",
         "demolishing": "Un edificio que va perdiendo altura poco a poco, empezando por los pisos de arriba, está en demolición.",
         "road": "Las calles también se ven en obra hasta que se terminan. Este icono indica que la obra de la calle está atrasada por falta de fondos.",
-        "signs": "Los carteles azules y verdes de la avenida son señales viales que puedes colocar donde quieras. Muestran automáticamente el próximo cruce y los nombres de los distritos que hay más allá.",
-        "billboard": "Este es un cartel publicitario. Colócalo donde quieras y mostrará automáticamente el nombre de una empresa que esté operando cerca."
+        "signs": "El cartel azul de la avenida es una señal vial que puedes colocar donde quieras. Muestra automáticamente el próximo cruce y los nombres de los distritos que hay más allá.",
+        "billboard": "Este es un cartel publicitario. Colócalo donde quieras y mostrará automáticamente el nombre de una empresa que esté operando cerca.",
+        "street_parking": "Los autos alineados junto a la vía están estacionados en la calle. Cuando ya no caben en los edificios, los autos ocupan la vía, el tráfico se vuelve más lento y hay más accidentes.",
+        "garage": "Este es un estacionamiento de dos pisos. Recibe los autos que no caben en los edificios del mismo distrito y reduce el estacionamiento en la calle. Con más pisos, caben muchos autos en poco terreno."
       },
       "step8": {
         "title": "Problemas de ubicación",
@@ -66,28 +68,31 @@
         "monorail": "El tren que corre sobre la calle es un monorriel. Su vía se construye justo encima de la calle, así que puede cruzar la avenida y la línea de carga hasta llegar al aeropuerto.",
         "ropeway": "Un teleférico sube a la montaña. Coloca dos estaciones y conéctalas: transporta personas incluso por pendientes pronunciadas.",
         "stations": "Frente al andén está el edificio de la estación. Con él puedes agrupar varios andenes en una sola estación.",
-        "platform": "Este andén justo antes del depósito no tiene edificio. Un andén por sí solo puede funcionar como estación.",
-        "power": "La línea eléctrica que viene del parque eólico marino está conectada a la vía del tren. Las vías también llevan electricidad: basta conectar una línea en un solo punto para abastecer toda la ruta y su depósito."
+        "power": "La línea eléctrica que viene del parque eólico marino está conectada a la vía del tren. Las vías también llevan electricidad: basta conectar una línea en un solo punto para abastecer toda la ruta y su depósito.",
+        "checkpoint": "Estás mirando el límite desde dentro de la ciudad. La calle y las vías siguen más allá. El puesto fronterizo que ves al fondo es un edificio especial donde aparecen turistas y mercancías del exterior."
       },
       "step11": {
         "title": "Trenes de carga y aeropuerto",
-        "freight": "Los trenes de carga unen la estación internacional de carga con otra fuera de la ciudad para comerciar con el extranjero. Agrega una plataforma de carga junto a la estación y conéctala con vías.",
-        "depot": "Este es el depósito al oeste de la estación de carga. Las líneas de trenes de carga, metro, monorriel y autobús necesitan un depósito que les proporcione vehículos.",
+        "border_freight": "Esta es la estación fronteriza de carga, fuera de la ciudad. Desde aquí, los trenes de carga van a la estación internacional de carga de la ciudad.",
         "overpass": "En el cruce cercano, la calle y las vías están al mismo nivel. Sigue las vías con la mirada hasta el paso elevado del fondo.",
         "airport": "Un aeropuerto funciona cuando construyes una terminal en una parcela que toca la pista. La pista de esta ciudad es corta; normalmente se necesita una mucho más larga.",
+        "freight": "Los trenes de carga unen la estación internacional de carga con otra fuera de la ciudad para comerciar con el extranjero. Agrega una plataforma de carga junto a la estación y conéctala con vías.",
+        "depot": "Este es el depósito al oeste de la estación de carga. Las líneas de trenes de carga, metro, monorriel y autobús necesitan un depósito que les proporcione vehículos.",
         "lrt": "Lo que circula por el centro de la calle es un tren ligero. Con una calle con vías, comparte la calle con los autos."
       },
       "step12": {
         "title": "La costa y una atracción turística",
+        "landmark": "Las atracciones turísticas traen visitantes de fuera de la ciudad. No puedes construirlas, así que cuando encuentres una, ofrece hoteles y transporte para darle vida a la ciudad.",
         "port": "Algunos edificios solo se pueden construir junto al agua. Esta terminal de contenedores es uno de ellos: ocupa una parcela frente al mar e intercambia mercancías por barco con el exterior de la ciudad.",
+        "cruise": "La terminal de cruceros recibe a los turistas que llegan en barco. Igual que la terminal de contenedores, se construye en una parcela frente al mar.",
         "island": "Si rellenas el mar, puedes crear incluso una isla artificial como esta. Cuando la conectes con un puente, podrás construir en ella igual que en tierra firme.",
-        "landfill": "Un basurero es un lugar donde se amontona la basura. Es barato de construir, pero ocupa mucho terreno y contamina el aire de los alrededores, así que conviene ubicarlo lejos de las viviendas.",
-        "offshore": "Algunas instalaciones se construyen en el mar. Este parque eólico marino genera electricidad sin ocupar terreno en tierra y la envía a la costa por líneas de transmisión eléctrica.",
-        "landmark": "Las atracciones turísticas traen visitantes de fuera de la ciudad. No puedes construirlas, así que cuando encuentres una, ofrece hoteles y transporte para darle vida a la ciudad."
+        "landfill": "Un basurero es un lugar donde se amontona la basura. Es barato de construir, pero ocupa mucho terreno y contamina el aire de los alrededores, así que conviene ubicarlo lejos de las viviendas."
       },
       "step13": {
         "title": "Instalaciones de mar y montaña",
-        "oil": "La plataforma petrolera extrae crudo del fondo del mar. Un oleoducto submarino lo lleva hasta la terminal de la costa.",
+        "oil": "Algunas instalaciones se construyen en el mar. La plataforma petrolera extrae crudo del fondo del mar.",
+        "oil_base": "Un oleoducto submarino lleva el crudo hasta esta terminal de la costa.",
+        "offshore": "Este parque eólico marino genera electricidad sin ocupar terreno en tierra y la envía a la costa por líneas de transmisión eléctrica.",
         "ferry": "El ferri une dos muelles por un canal y transporta personas y autos. El dique de mantenimiento de al lado proporciona los barcos.",
         "ore": "El mineral de la mina de metales se carga en trenes en la estación de carga contigua y se lleva hasta la estación de descarga junto al puerto.",
         "suburb": "La zona azul es un suburbio que aún no forma parte de la ciudad. Más adelante extenderás una vía hasta aquí y darás la bienvenida a sus habitantes.",
@@ -158,24 +163,20 @@
         "description": "Presiona «Iniciar» para avanzar el tiempo, haz clic en la estación de bombeo para abrir su detalle y, en la pestaña «Oferta, demanda y comercio», confirma que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la instalación de captación reúna trabajadores y llegue el agua."
       },
       "step28": {
-        "title": "Límite de la ciudad y puesto fronterizo",
-        "description": "Estás mirando el límite desde dentro de la ciudad. La calle y las vías siguen más allá. El puesto fronterizo que ves al fondo es un edificio especial donde aparecen turistas y mercancías del exterior."
-      },
-      "step29": {
         "title": "Anexa la zona residencial suburbana",
         "description": "La calle ya está habilitada y puedes anexar el suburbio que está al final. Las zonas residenciales suburbanas se incorporan a la ciudad con puntos de anexión una vez conectadas por calle. Haz clic en el icono de candado sobre el marcador rojo para abrir su panel de detalles.",
         "annex": "En el panel de detalles puedes revisar las habilidades de los residentes, la población estimada, la demanda esperada de electricidad y agua y los puntos necesarios. Todo está listo: presiona «Anexar suburbio» para sumarlo a la ciudad y luego presiona «Siguiente»."
       },
-      "step30": {
+      "step29": {
         "title": "Abre una línea de metro",
         "description": "Por último, abre una línea de transporte público. Presiona «Nueva línea» en «Transporte público» del panel de iconos y elige «Línea de metro». Haz clic por turno en las plataformas de las dos estaciones con marcador rojo, vuelve a hacer clic en la primera parada para cerrar el recorrido y presiona «Confirmar»."
       },
-      "step31": {
+      "step30": {
         "title": "Pon en marcha el metro",
         "run": "Presiona «Iniciar» para avanzar el tiempo. Llegarán los vehículos y la línea empezará a funcionar.",
         "watch": "El metro ya está en marcha. El monorriel, el tren ligero, los autobuses, el ferri y los trenes de carga también se mueven cuando abres una línea."
       },
-      "step32": {
+      "step31": {
         "title": "Las bases están listas",
         "description": "Conectar calles, llevar luz y agua, recibir suburbios y poner en marcha el transporte público: ese es el flujo básico para construir una ciudad. Puedes seguir jugando en esta ciudad. Presiona «Siguiente» para completar el tutorial de controles básicos."
       }

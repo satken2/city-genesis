@@ -45,8 +45,10 @@
         "constructing": "İnşaat başlayınca önce soldaki gibi çitlerin içinde arazi düzlenir, ardından sağdaki gibi iskeleyle çevrili bina yükselmeye başlar. Sağdaki simge, para yetmediği için inşaatın geciktiğini gösterir.",
         "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir.",
         "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir.",
-        "signs": "Caddedeki mavi ve yeşil levhalar, istediğiniz yere koyabileceğiniz yol levhalarıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterirler.",
-        "billboard": "Bu bir reklam panosu. İstediğin yere yerleştirdiğinde yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür."
+        "signs": "Caddedeki mavi levha, istediğiniz yere koyabileceğiniz bir yol levhasıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterir.",
+        "billboard": "Bu bir reklam panosu. İstediğin yere yerleştirdiğinde yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür.",
+        "street_parking": "Yol kenarında dizili araçlar caddeye park etmiş. Binalarda park yeri kalmayınca araçlar yola taşar; trafik yavaşlar ve kaza olasılığı artar.",
+        "garage": "Bu, iki katlı bir otopark. Aynı semtteki binalara sığmayan araçları alır ve yol kenarı parkını azaltır. Kat sayısı artırılırsa küçük bir araziye de çok sayıda araç sığar."
       },
       "step8": {
         "title": "Konumla ilgili sorunlar",
@@ -66,28 +68,31 @@
         "monorail": "Yolun üzerinde giden araç monoraydır. Rayı doğrudan yolun üzerine kurulabildiği için caddeyi ve yük hattını aşıp havalimanına kadar uzanır.",
         "ropeway": "Dağa bir teleferik çıkıyor. İki istasyon koyup bağladığınızda dik yamaçlarda bile insan taşır.",
         "stations": "Peronun önünde istasyon binası var. Bu binayla birden fazla peronu tek bir istasyonda birleştirebilirsin.",
-        "platform": "Deponun hemen önündeki bu peronda istasyon binası yok. Tek başına bir peron da istasyon işlevi görebilir.",
-        "power": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı tren rayına bağlı. Raylar elektrik de taşır; tek bir noktadan bağlamak bütün hattı ve depoyu besler."
+        "power": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı tren rayına bağlı. Raylar elektrik de taşır; tek bir noktadan bağlamak bütün hattı ve depoyu besler.",
+        "checkpoint": "Şehrin içinden sınıra bakıyorsunuz. Yol ve raylar sınırın ötesine uzanır. İlerideki sınır kapısı, şehir dışından gelen turistlerin ve yüklerin ortaya çıktığı özel bir binadır."
       },
       "step11": {
         "title": "Yük Trenleri ve Havalimanı",
-        "freight": "Yük trenleri uluslararası yük istasyonunu şehir dışındaki bir yük istasyonuna bağlar ve yurt dışıyla mal alışverişi yapar. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
-        "depot": "Yük istasyonunun batısında gördüğün yer araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine araç sağlayacak bir depo gerekir.",
+        "border_freight": "Burası şehir dışındaki sınır yük istasyonu. Yük trenleri buradan şehirdeki uluslararası yük istasyonuna gider.",
         "overpass": "Yakındaki hemzemin geçitte yol ve raylar aynı seviyede kesişir. Raylar boyunca uzaktaki üst geçide bakın.",
         "airport": "Havalimanı, piste bitişik bir parsele terminal yapınca çalışır. Bu şehrin pisti kısa; normalde çok daha uzunu gerekir.",
+        "freight": "Yük trenleri uluslararası yük istasyonunu şehir dışındaki bir yük istasyonuna bağlar ve yurt dışıyla mal alışverişi yapar. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
+        "depot": "Yük istasyonunun batısında gördüğün yer araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine araç sağlayacak bir depo gerekir.",
         "lrt": "Yolun ortasında giden araç LRT'dir. Raylı bir yolda otomobillerle aynı yolu paylaşır."
       },
       "step12": {
         "title": "Kıyı ve turistik bir yer",
+        "landmark": "Turistik yerler şehir dışından ziyaretçi çeker. Bunları kendiniz inşa edemezsiniz; bu yüzden bir tane bulduğunuzda oteller ve ulaşım sağlayarak şehri canlandırın.",
         "port": "Bazı binalar yalnızca su kıyısına inşa edilebilir. Bu konteyner terminali de onlardan biri: denize bakan bir parselde yer alır ve gemilerle şehir dışıyla mal alışverişi yapar.",
+        "cruise": "Yolcu gemisi terminali, gemiyle gelen turistleri karşılar. Konteyner terminali gibi o da denize bakan bir parsele inşa edilir.",
         "island": "Denizi doldurarak bunun gibi yapay bir ada bile oluşturabilirsiniz. Bir köprüyle bağlandığında, orada da karadaki gibi bina yapabilirsiniz.",
-        "landfill": "Çöplük, çöplerin yığıldığı yerdir. Yapımı ucuzdur ama çok arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzakta olması daha iyidir.",
-        "offshore": "Bazı tesisler denizin üzerine kurulur. Bu açık deniz rüzgar çiftliği, karada yer kaplamadan elektrik üretir ve onu elektrik hatlarıyla kıyıya gönderir.",
-        "landmark": "Turistik yerler şehir dışından ziyaretçi çeker. Bunları kendiniz inşa edemezsiniz; bu yüzden bir tane bulduğunuzda oteller ve ulaşım sağlayarak şehri canlandırın."
+        "landfill": "Çöplük, çöplerin yığıldığı yerdir. Yapımı ucuzdur ama çok arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzakta olması daha iyidir."
       },
       "step13": {
         "title": "Deniz ve Dağ Tesisleri",
-        "oil": "Açıktaki petrol platformu deniz tabanından ham petrol çıkarır. Denizaltı boru hattı onu kıyıdaki terminale taşır.",
+        "oil": "Bazı tesisler denizin üzerine kurulur. Açıktaki petrol platformu deniz tabanından ham petrol çıkarır.",
+        "oil_base": "Denizaltı boru hattı, ham petrolü kıyıdaki bu terminale taşır.",
+        "offshore": "Bu açık deniz rüzgar çiftliği, karada yer kaplamadan elektrik üretir ve onu elektrik hatlarıyla kıyıya gönderir.",
         "ferry": "Feribot iki iskele arasında feribot yolundan gider, insan ve araç taşır. Yanındaki bakım havuzu gemileri sağlar.",
         "ore": "Metal madeninden çıkan cevher, yandaki yükleme istasyonunda trenlere yüklenip limanın yanındaki boşaltma istasyonuna taşınır.",
         "suburb": "Maviyle gösterilen banliyö henüz şehre katılmadı. Daha sonra buraya kadar bir yol uzatıp sakinlerini şehre katacaksın.",
@@ -158,24 +163,20 @@
         "description": "“Başlat” ile zamanı ilerletin, su pompa istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
       "step28": {
-        "title": "Şehir sınırı ve sınır kapısı",
-        "description": "Şehrin içinden sınıra bakıyorsunuz. Yol ve raylar sınırın ötesine uzanır. İlerideki sınır kapısı, şehir dışından gelen turistlerin ve yüklerin ortaya çıktığı özel bir binadır."
-      },
-      "step29": {
         "title": "Banliyö Konut Bölgesini Şehre Katın",
         "description": "Yol açıldı, artık caddenin ucundaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
         "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
       },
-      "step30": {
+      "step29": {
         "title": "Bir Metro Hattı Açın",
         "description": "Son olarak bir toplu taşıma hattı açalım. Simge panelindeki “Toplu taşıma” altında “Yeni hat”a basın ve “Metro hattı”nı seçin. Kırmızı işaretli iki istasyonun peronlarına sırayla tıklayın, döngüyü kapatmak için ilk durağa yeniden tıklayın ve “Onayla”ya basın."
       },
-      "step31": {
+      "step30": {
         "title": "Metroyu Çalıştırın",
         "run": "“Başlat”a basıp zamanı ilerletin. Araçlar gelir ve hat çalışmaya başlar.",
         "watch": "Metro çalışıyor. Monoray, LRT, otobüs, feribot ve yük trenleri de bir hat açtığınızda aynı şekilde hareket eder."
       },
-      "step32": {
+      "step31": {
         "title": "Şehir kurmanın temelleri tamam",
         "description": "Yolları bağlamak, elektrik ile su getirmek, banliyöleri katmak ve toplu taşımayı çalıştırmak şehir kurmanın temel akışıdır. Bu şehirde oynamaya devam edebilirsiniz. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
       }

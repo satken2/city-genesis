@@ -45,8 +45,10 @@
         "constructing": "Once work begins, the ground is leveled behind a fence, as on the left. Later the building rises inside scaffolding, as on the right. The icon on the right means that work is running late because of a lack of funds.",
         "demolishing": "A building that gets lower floor by floor is being demolished.",
         "road": "Roads also look like construction sites until they are completed. This icon means that roadwork is running late because of a lack of funds.",
-        "signs": "The blue and green signs along the avenue are road signs you can place anywhere. They automatically show the next junction and the names of the districts beyond it.",
-        "billboard": "This is a roadside billboard. Place one wherever you like and it will automatically show the name of a nearby company in business."
+        "signs": "The blue sign on the avenue is a road sign you can place anywhere. It automatically shows the next junction and the names of the districts beyond it.",
+        "billboard": "This is a roadside billboard. Place one wherever you like and it will automatically show the name of a nearby company in business.",
+        "street_parking": "The cars lined up along this road are parked on the street. When buildings run out of parking, cars spill onto the road, slowing traffic and making accidents more likely.",
+        "garage": "This is a two-story parking garage. It takes in cars that don't fit at other buildings in the same district and reduces street parking. Add more floors to fit more cars on a small plot."
       },
       "step8": {
         "title": "Problems with the Location",
@@ -65,29 +67,32 @@
         "slum": "A cluster of small shacks is a slum. It spreads when more people can't find a home, and shrinks once there is enough housing.",
         "monorail": "The train running above the road is a monorail. Its track can be built right over a road, so it can cross the avenue and the freight line all the way to the airport.",
         "ropeway": "An aerial tramway climbs the mountain. Place two stations and connect them, and it carries people even up steep slopes.",
-        "stations": "The small building in front of the platform is a station building. It lets you group several platforms into one station.",
-        "platform": "This platform just before the depot has no station building. A platform alone can serve as a station.",
-        "power": "The power line from the offshore wind farm is connected to the railway track. Tracks carry electricity too, so connecting a power line at any one point supplies the whole line and its depot."
+        "stations": "In front of the platform is the station building. It lets you group several platforms into one station.",
+        "power": "The power line from the offshore wind farm is connected to the railway track. Tracks carry electricity too, so connecting a power line at any one point supplies the whole line and its depot.",
+        "checkpoint": "This is the city boundary. You’re looking out from inside the city. The road and railway continue across the boundary. The border checkpoint beyond it is a special building where tourists and freight from outside the city appear."
       },
       "step11": {
         "title": "Freight Trains and the Airport",
-        "freight": "Freight trains link the International Freight Depot with a freight station outside the city to trade goods with other countries. Add a freight platform beside the station and connect it by track.",
-        "depot": "This is the depot west of the freight station. Freight rail, metro, monorail and bus routes all need a depot to supply vehicles.",
+        "border_freight": "This is the border freight station outside the city. Freight trains run from here to the International Freight Depot in the city.",
         "overpass": "The road crosses the tracks at ground level here. Look along the tracks to see the overpass in the distance.",
         "airport": "An airport works once you build a terminal on a parcel that touches a runway. The runway in this city is short; normally you need a much longer one.",
+        "freight": "Freight trains link the International Freight Depot with a freight station outside the city to trade goods with other countries. Add a freight platform beside the station and connect it by track.",
+        "depot": "This is the depot west of the freight station. Freight rail, metro, monorail and bus routes all need a depot to supply vehicles.",
         "lrt": "The tram in the middle of the road is an LRT. Lay a road with tracks, and it runs on the same road as cars."
       },
       "step12": {
         "title": "The Waterfront and a Tourist Attraction",
+        "landmark": "Tourist attractions bring in visitors from outside the city. You can't build them yourself, so when you find one, provide hotels and transportation to help it liven up your city.",
         "port": "Some buildings can only be built by the water. This container terminal is one of them: it stands on a parcel facing the sea and trades goods with the outside world by ship.",
+        "cruise": "The cruise ship terminal welcomes tourists who arrive by ship. Like the container terminal, it is built on a parcel facing the sea.",
         "island": "By filling in the sea, you can even make an artificial island like this one. Once a bridge connects it, you can put up buildings there just as you would on the mainland.",
-        "landfill": "A landfill is a place where garbage is piled up. It is cheap to build, but it takes a lot of land and pollutes the air around it, so it is best kept away from homes.",
-        "offshore": "Some facilities stand out at sea. This offshore wind farm generates electricity without using any land and sends it ashore through power lines.",
-        "landmark": "Tourist attractions bring in visitors from outside the city. You can't build them yourself, so when you find one, provide hotels and transportation to help it liven up your city."
+        "landfill": "A landfill is a place where garbage is piled up. It is cheap to build, but it takes a lot of land and pollutes the air around it, so it is best kept away from homes."
       },
       "step13": {
         "title": "Facilities of the Sea and Mountains",
-        "oil": "The oil platform offshore pumps crude oil from under the sea. A subsea pipeline carries it to the oil terminal on the coast.",
+        "oil": "Some facilities stand out at sea. The oil platform offshore pumps crude oil from under the sea.",
+        "oil_base": "A subsea pipeline carries the crude oil to this oil terminal on the coast.",
+        "offshore": "This offshore wind farm generates electricity without using any land and sends it ashore through power lines.",
         "ferry": "A ferry runs between two piers joined by a ferry lane and carries people and cars. The maintenance dock next to it provides the ships.",
         "ore": "Ore dug at the metal mine is loaded onto freight trains at the loading railhead next door and carried to the unloading railhead by the port.",
         "suburb": "The area in blue is a suburb that hasn’t joined the city yet. Later, you’ll extend a road here and welcome its residents into the city.",
@@ -158,24 +163,20 @@
         "description": "Press “Start” to advance time, click the water pumping station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
       },
       "step28": {
-        "title": "City Limits and Border Checkpoint",
-        "description": "This is the city boundary. You’re looking out from inside the city. The road and railway continue across the boundary. The border checkpoint beyond it is a special building where tourists and freight from outside the city appear."
-      },
-      "step29": {
         "title": "Annex the Suburban Residential Area",
         "description": "The road is now open, so you can annex the suburb at the end of your street. Suburban residential areas are brought into the city using annexation points once connected by road. Click the padlock icon above the red marker to open its details panel.",
         "annex": "In the details panel, you can check the residents' skill profile, estimated population, expected electricity and water demand, and the required points. Everything is ready, so press “Annex Suburb” to bring the neighborhood into the city, then press “Next” once it is annexed."
       },
-      "step30": {
+      "step29": {
         "title": "Open a Metro Line",
         "description": "Finally, let's open a public transport line. Press “+ New line” in “Public Transport” on the icon panel and choose “Metro Line”. Click the platforms of the two stations with red markers in turn, click the first stop again to close the loop, and press “Confirm”."
       },
-      "step31": {
+      "step30": {
         "title": "Get the Metro Running",
         "run": "Press “Start” to advance time. Vehicles will arrive and the line will start running.",
         "watch": "The metro is running. Monorails, LRTs, buses, ferries, and freight trains start moving in the same way once you open a line."
       },
-      "step32": {
+      "step31": {
         "title": "The Basics Are in Place",
         "description": "Connect roads, bring in electricity and water, welcome suburbs, and run public transport. That is the basic flow of city building. You can keep playing in this city. Press “Next” to finish the Basic Controls tutorial."
       }

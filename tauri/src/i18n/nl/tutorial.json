@@ -45,8 +45,10 @@
         "constructing": "Als de bouw begint, wordt eerst achter een hek de grond geëgaliseerd, zoals links. Daarna verrijst het gebouw tussen de steigers, zoals rechts. Het pictogram rechts betekent dat het werk vertraging heeft door geldgebrek.",
         "demolishing": "Een gebouw dat van bovenaf verdieping voor verdieping lager wordt, wordt gesloopt.",
         "road": "Ook wegen zien er tot de oplevering uit als bouwplaatsen. Dit pictogram betekent dat de aanleg van de weg vertraging heeft door geldgebrek.",
-        "signs": "De blauwe en groene borden langs de hoofdstraat zijn verkeersborden die je overal kunt neerzetten. Ze tonen vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
-        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is."
+        "signs": "Het blauwe bord langs de hoofdstraat is een verkeersbord dat je overal kunt neerzetten. Het toont vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
+        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is.",
+        "street_parking": "De auto's langs deze weg staan op straat geparkeerd. Als er bij de gebouwen geen plek meer is, wijken auto's uit naar de weg. Het verkeer wordt dan trager en er gebeuren sneller ongelukken.",
+        "garage": "Dit is een parkeergarage met twee verdiepingen. Hij vangt auto's op die bij de gebouwen in dezelfde wijk niet passen en vermindert zo het parkeren op straat. Met meer verdiepingen passen er veel auto's op een klein perceel."
       },
       "step8": {
         "title": "Problemen met de locatie",
@@ -66,28 +68,31 @@
         "monorail": "Boven de weg rijdt een monorail. De baan bouw je recht boven een weg, zodat hij over de hoofdstraat en de vrachtlijn heen tot aan het vliegveld komt.",
         "ropeway": "Een kabelbaan gaat de berg op. Zet twee stations neer en verbind ze: zo vervoer je mensen zelfs over steile hellingen.",
         "stations": "Voor het perron staat het stationsgebouw. Daarmee kun je meerdere perrons samenvoegen tot één station.",
-        "platform": "Dit perron vlak voor het depot heeft geen stationsgebouw. Een perron kan ook op zichzelf als station dienen.",
-        "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom."
+        "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom.",
+        "checkpoint": "Je kijkt van binnen de stad naar de grens. De weg en het spoor lopen door over de grens. De grenspost daarachter is een bijzonder gebouw waar toeristen en vracht van buiten de stad verschijnen."
       },
       "step11": {
         "title": "Vrachttreinen en vliegveld",
-        "freight": "Vrachttreinen verbinden het internationale vrachtstation met een vrachtstation buiten de stad en wisselen goederen uit met het buitenland. Zet een vrachtperron naast het station en verbind het met spoor.",
-        "depot": "Dit is het depot ten westen van het goederenstation. Goederentreinen, metro’s, monorails en bussen hebben allemaal een depot nodig dat voertuigen levert voor hun lijnen.",
+        "border_freight": "Dit is het grensvrachtstation buiten de stad. Vanaf hier rijden de vrachttreinen naar het internationale vrachtstation in de stad.",
         "overpass": "Hier kruist de weg het spoor op gelijke hoogte. Kijk langs het spoor naar het viaduct in de verte.",
         "airport": "Een vliegveld werkt zodra je een terminal bouwt op een perceel dat aan een landingsbaan grenst. De baan in deze stad is kort; normaal heb je een veel langere nodig.",
+        "freight": "Vrachttreinen verbinden het internationale vrachtstation met een vrachtstation buiten de stad en wisselen goederen uit met het buitenland. Zet een vrachtperron naast het station en verbind het met spoor.",
+        "depot": "Dit is het depot ten westen van het goederenstation. Goederentreinen, metro’s, monorails en bussen hebben allemaal een depot nodig dat voertuigen levert voor hun lijnen.",
         "lrt": "Midden op de weg rijdt de LRT. Op een weg met rails deelt hij de rijbaan met auto’s."
       },
       "step12": {
         "title": "De kust en een toeristische trekpleister",
+        "landmark": "Toeristische trekpleisters lokken bezoekers van buiten de stad. Je kunt ze niet zelf bouwen, dus als je er een vindt, zorg dan voor hotels en vervoer om de stad te laten opleven.",
         "port": "Sommige gebouwen kun je alleen aan het water bouwen. Deze containerterminal is er een van: hij staat op een perceel aan zee en wisselt per schip goederen uit met de buitenwereld.",
+        "cruise": "De cruiseterminal ontvangt toeristen die per schip aankomen. Net als de containerterminal wordt hij gebouwd op een perceel aan zee.",
         "island": "Door de zee te dempen kun je zelfs een kunstmatig eiland zoals dit aanleggen. Zodra er een brug naartoe loopt, kun je er net zo bouwen als op het vasteland.",
-        "landfill": "Een vuilstortplaats is een plek waar afval wordt opgehoopt. Zo'n plaats is goedkoop aan te leggen, maar neemt veel land in en vervuilt de lucht eromheen, dus houd haar uit de buurt van woningen.",
-        "offshore": "Sommige voorzieningen staan op zee. Dit offshore windpark wekt stroom op zonder land in te nemen en stuurt die via hoogspanningsleidingen naar de kust.",
-        "landmark": "Toeristische trekpleisters lokken bezoekers van buiten de stad. Je kunt ze niet zelf bouwen, dus als je er een vindt, zorg dan voor hotels en vervoer om de stad te laten opleven."
+        "landfill": "Een vuilstortplaats is een plek waar afval wordt opgehoopt. Zo'n plaats is goedkoop aan te leggen, maar neemt veel land in en vervuilt de lucht eromheen, dus houd haar uit de buurt van woningen."
       },
       "step13": {
         "title": "Voorzieningen op zee en in de bergen",
-        "oil": "Het olieplatform pompt ruwe olie op uit de zeebodem. Een onderzeese pijpleiding brengt die naar de olieterminal aan de kust.",
+        "oil": "Sommige voorzieningen staan op zee. Het olieplatform pompt ruwe olie op uit de zeebodem.",
+        "oil_base": "Een onderzeese pijpleiding brengt de ruwe olie naar deze olieterminal aan de kust.",
+        "offshore": "Dit offshore windpark wekt stroom op zonder land in te nemen en stuurt die via hoogspanningsleidingen naar de kust.",
         "ferry": "De veerboot vaart via een veerroute tussen twee steigers en vervoert mensen en auto’s. Het onderhoudsdok ernaast levert de schepen.",
         "ore": "Erts uit de metaalmijn wordt in het laadstation ernaast op treinen geladen en naar het losstation bij de haven gebracht.",
         "suburb": "De blauwe woonwijk aan de rand van de stad hoort nog niet bij de stad. Later trek je een weg door tot hier en verwelkom je de bewoners in de stad.",
@@ -158,24 +163,20 @@
         "description": "Laat de tijd lopen met “Starten”, klik op het waterpompstation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
       "step28": {
-        "title": "Stadsgrens en grenspost",
-        "description": "Je kijkt van binnen de stad naar de grens. De weg en het spoor lopen door over de grens. De grenspost daarachter is een bijzonder gebouw waar toeristen en vracht van buiten de stad verschijnen."
-      },
-      "step29": {
         "title": "Lijf de buitenwijk in",
         "description": "De weg is nu open, zodat je de buitenwijk aan het eind van je straat kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
         "annex": "In het detailpaneel bekijk je het vaardigheidsprofiel van de bewoners, het verwachte aantal inwoners, de geschatte vraag naar stroom en water en de benodigde punten. Aan alle voorwaarden is voldaan, dus druk op “Annex Suburb” om de wijk in te lijven en klik daarna op “Volgende”."
       },
-      "step30": {
+      "step29": {
         "title": "Open een metrolijn",
         "description": "Tot slot openen we een lijn voor het openbaar vervoer. Klik in het pictogrammenpaneel bij “Openbaar vervoer” op “+ Nieuwe lijn” en kies “Metrolijn”. Klik om de beurt op de perrons van de twee stations met een rode markering, klik nog eens op de eerste halte om de rondrit te sluiten en klik op “Bevestigen”."
       },
-      "step31": {
+      "step30": {
         "title": "Laat de metro rijden",
         "run": "Klik op “Starten” om de tijd te laten lopen. De voertuigen komen aan en de lijn begint te rijden.",
         "watch": "De metro rijdt. Monorail, LRT, bussen, veerboten en vrachttreinen gaan net zo rijden zodra je een lijn opent."
       },
-      "step32": {
+      "step31": {
         "title": "De basis staat",
         "description": "Wegen aansluiten, stroom en water regelen, buitenwijken inlijven en openbaar vervoer laten rijden: dat is de basis van stedenbouw. Je kunt in deze stad verder spelen. Druk op “Volgende” om de tutorial Basisbediening af te ronden."
       }
