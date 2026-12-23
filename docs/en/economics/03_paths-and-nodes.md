@@ -15,7 +15,7 @@ Paths have a broad `type` (`PATH_*`) and a more specific `variant`.
 | Walkway | `PATH_WALKWAY` | Pedestrian-only paths |
 | Track | `PATH_TRACK` | Railway tracks, station platforms, and dedicated LRT tracks. Variants with `infra_products` also carry electricity ([supply and transport](17_supply-and-transport.md)) |
 | Monorail | `PATH_MONORAIL` | Monorail tracks and stations |
-| People mover | `PATH_CONVEYOR` | Facilities such as ropeways without an operating agent. Pedestrians board and leave only at `boardable` endpoints |
+| People mover | `PATH_CONVEYOR` | Facilities such as ropeways without an operating agent. Boarding and leaving occur only at `boardable` endpoints |
 | Waterway | `PATH_FERRY` | Lanes on the water, and ferry piers reaching from land out over the water. Ferry lines run on them ([public transport](18_public-transport.md)) |
 | Public transport | `PATH_TRANSPORT` | Logical sections between stops, without construction ([public transport](18_public-transport.md)) |
 | Power line | `PATH_ELECTRICITY` | Infrastructure delivery only ([supply and transport](17_supply-and-transport.md)) |
@@ -132,5 +132,5 @@ See [public transport](18_public-transport.md).
 
 Residents walk to a boarding point and cannot board or leave midway. Equipment connects in series and cannot form a branching road-like network.
 
-Ropeways provide access across valleys and height differences. Concentrated demand causes congestion and increases the burden of travel.
+Ropeways provide access across valleys and height differences. They are also included in automobile routing, but with much slower travel times and a very small capacity, so they support upkeep and small-scale deliveries to elevated sites without accommodating heavy freight. Concentrated demand causes congestion and increases the burden of travel.
 
