@@ -34,7 +34,7 @@ public static class PathFarQA
         (471, 4, 10f, "far", 28, 16.2f), (471, 4, 10f, "far_elevated", 28, 16.2f),
         (472, 4, 16f, "far", 28, 16f), (472, 4, 16f, "far_elevated", 28, 16f),
         (501, 5, 6f, "far", 24, 3.86f), (502, 5, 6f, "far", 40, 12f), (503, 5, 6f, "far_elevated", 12, 6f),
-        (601, 6, 8f, "far", 24, 4.28f), (602, 6, 8f, "far", 12, 8.488f),
+        (601, 6, 8f, "far", 24, 4.28f), (602, 6, 8f, "far", 32, 8.4f),
         (1201, 12, 1.8f, "far", 24, 2.768f), (1202, 12, 1.8f, "far", 24, 2.768f), (1301, 13, 2.5f, "far", 12, 2.5f),
     };
     static readonly string[] Support =

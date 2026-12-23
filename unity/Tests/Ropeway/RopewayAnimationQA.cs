@@ -27,6 +27,9 @@ public static class RopewayAnimationQA
         foreach (var pair in new Dictionary<string,int> { {"path_id",id}, {"start_node_id",start}, {"end_node_id",end},
             {"path_type",6}, {"path_variant",station?602:601}, {"status",1} })
             result.GetType().GetField(pair.Key).SetValue(result, pair.Value);
+        if (p.Length > 1)
+            foreach (var pair in new Dictionary<string,Vector3> { {"start_point",p[0]}, {"end_point",p[p.Length-1]} })
+                result.GetType().GetField(pair.Key).SetValue(result, new List<object> { pair.Value.x, pair.Value.y, pair.Value.z });
         points[id] = p.ToList(); return result;
     }
     static IList Routes(params object[] paths)
@@ -83,7 +86,7 @@ public static class RopewayAnimationQA
     }
     static void Motion()
     {
-        foreach(float size in new[]{12f,2f}) foreach(float rise in new[]{0f,35f})
+        foreach(float size in new[]{30f,12f,2f}) foreach(float rise in new[]{0f,35f})
         {
             var geometry=Straight(size,rise);
             Check(geometry!=null,"Valid geometry");
@@ -97,7 +100,8 @@ public static class RopewayAnimationQA
             var terminals=(IList)Get(geometry,"Terminals");
             Check(terminals.Count==2,"Two bullwheels");
             var center=(Vector3)Get(terminals[1],"Center");
-            Near(center.z,Mathf.Min(4,size/2),.001f,"Short station inset");
+            // Long stations keep 6 m behind the bullwheel for the entrance building.
+            Near(center.z,size<20?Mathf.Min(4,size/2):10,.001f,"Bullwheel inset");
             if(size<4.2f) Check(center.z-2.1f<0,"Short station return protrudes");
             Near(Sample(geometry,0).x,2.1f,.001f,"Cable offset");
             float length=Value(geometry,"Length");

@@ -495,6 +495,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
           <StationExitsSelect
             startExit={pathConstruction.startExit}
             endExit={pathConstruction.endExit}
+            houseAllowed={pathConstruction.selectedVariantData?.house_exit !== false}
             onChangeStart={pathConstruction.setStartExit}
             onChangeEnd={pathConstruction.setEndExit}
           />

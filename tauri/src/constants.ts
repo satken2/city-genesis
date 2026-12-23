@@ -343,6 +343,7 @@ export const STATION_EXIT_HOUSE: string = "house";
 export const PASSAGE_ELEVATED: string = "elevated";
 export const PASSAGE_GROUND: string = "ground";
 export const PASSAGE_UNDER: string = "under";
+export const PASSAGE_PLATFORM: string = "platform";
 export const PASSAGE_BLOCK_MAX_HEIGHT: number = 4.0;
 export const PASSAGE_BLOCK_MAX_DEPTH: number = 1.0;
 export const CONVEYOR_MAX_NODE_DEGREE: number = 2;
@@ -627,7 +628,7 @@ export const SHIP_VEHICLE_KEYS: number[] = [30];
 
 export const STATION_EXITS: string[] = ["none", "stairs", "house"];
 
-export const PASSAGE_MODES: string[] = ["elevated", "ground", "under"];
+export const PASSAGE_MODES: string[] = ["elevated", "ground", "under", "platform"];
 
 export const GROUND_COVER_TYPES: number[] = [1, 2, 3, 4, 5, 6];
 

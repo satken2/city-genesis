@@ -1321,6 +1321,9 @@ public class RoadPath : IPathMeshGenerator
             leftWalk = access.Remaining(-1, lf, lt);
             rightWalk = access.Remaining(1, rf, rt);
         }
+        // 索の出ない端の入口棟。索・乗り場の本体・橋脚はその手前まで。
+        var halls = ropeway ? RopewayStation.Generate(container, spline, pathData, startApproach, endApproach)
+            : new RopewayStation.Halls { From = 0, To = 1 };
         // 長い街路は親が通常表示のまま、路面の部品だけが区間単位で接写に切り替わる。
         GameObject GroundBody(double from, double to)
         {
@@ -1358,11 +1361,11 @@ public class RoadPath : IPathMeshGenerator
         }
         else
         {
-            roadBody = GroundBody(0, 1);
+            roadBody = GroundBody(halls.From, halls.To);
         }
         if (ropeway)
             CreateSplineMesh(container, spline, $"{variantBase}/station_shell", width, 0f, RoadPartHeights.BODY_ABOVE_SPLINE,
-                stretchToWidth: false, maxTileLength: 0, roadSurface: false, sectionLod: false);
+                stretchToWidth: false, clipFrom: halls.From, clipTo: halls.To, maxTileLength: 0, roadSurface: false, sectionLod: false);
         UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] body: {(roadBody != null ? "生成成功" : "生成失敗（プレハブなし？）")}");
 
         if (roadBody == null)
@@ -1564,7 +1567,7 @@ public class RoadPath : IPathMeshGenerator
             UnityLog.If(LocalConstants.UNITY_LOG_ROAD, () => $"[RoadPath] 柱: spacing={pillarSpacing.Value}m, base_height={baseHeight}m で配置開始");
             // At direct main-line continuations, only one connected path places join piers.
             GeneratePillars(container, spline, pillarSpacing.Value, baseHeight, pathData, variantBase, typeBase,
-                startJoin.Continuous && !startJoin.OwnsSupport, endJoin.Continuous && !endJoin.OwnsSupport);
+                halls.Start || startJoin.Continuous && !startJoin.OwnsSupport, halls.End || endJoin.Continuous && !endJoin.OwnsSupport);
             BridgeSpanGenerator.Generate(container, spline, pathData, pillarSpacing.Value, baseHeight);
         }
         else

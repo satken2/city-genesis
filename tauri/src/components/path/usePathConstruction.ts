@@ -76,6 +76,7 @@ import {
   PATH_VARIANT_ROPEWAY,
   PLATFORM_SIDE_OUTSIDE,
   STATION_EXIT_HOUSE,
+  STATION_EXIT_STAIRS,
   STATUS_PENDING,
   TRAFFIC_HAND_LEFT,
 } from "../../constants";
@@ -106,6 +107,11 @@ import {
 
 /** Sentinel for an unset terrain-following override (use the variant default). Matches backend VALUE_NONE. */
 export const FOLLOW_TERRAIN_UNSET = -1;
+
+/** The chosen station exit, or stairs where the variant cannot have a building. */
+function availableStationExit(variant: PathMasterEntry | null, chosen: string): string {
+  return chosen === STATION_EXIT_HOUSE && variant?.house_exit === false ? STATION_EXIT_STAIRS : chosen;
+}
 
 function clampInt(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, Math.round(value)));
@@ -258,8 +264,8 @@ export function usePathConstruction(
   // Set only during construction; cannot change afterward (backend restriction).
   const [platformSide, setPlatformSide] = useState<number>(PLATFORM_SIDE_OUTSIDE);
   // Exits at each end of a station building path (STATION_EXIT_*). Chosen here only for new paths.
-  const [startExit, setStartExit] = useState(STATION_EXIT_HOUSE);
-  const [endExit, setEndExit] = useState(STATION_EXIT_HOUSE);
+  const [chosenStartExit, setStartExit] = useState(STATION_EXIT_HOUSE);
+  const [chosenEndExit, setEndExit] = useState(STATION_EXIT_HOUSE);
   // Saved passage mode of the existing path being edited. New paths have none: the core chooses it on creation.
   const [passageMode, setPassageMode] = useState(PASSAGE_ELEVATED);
   useEffect(() => {
@@ -352,6 +358,8 @@ export function usePathConstruction(
     if (selectedVariant === null || !masterData?.paths) return null;
     return masterData.paths[selectedVariant] ?? null;
   }, [selectedVariant, masterData]);
+  const startExit = availableStationExit(selectedVariantData, chosenStartExit);
+  const endExit = availableStationExit(selectedVariantData, chosenEndExit);
 
   /**
  * Representative variant passed to Unity (graphics program).
@@ -520,8 +528,8 @@ export function usePathConstruction(
       // The effect below subsequently applies changes through edit_path:change_platform_side.
       // For variants without side selection, pass the same outside default used when platform_side is omitted.
       platform_side: hasPlatformSideChoice(variantData) ? platformSide : PLATFORM_SIDE_OUTSIDE,
-      start_exit: startExit,
-      end_exit: endExit,
+      start_exit: availableStationExit(variantData ?? null, chosenStartExit),
+      end_exit: availableStationExit(variantData ?? null, chosenEndExit),
       ...savedPassageMode,
       // Initial offsets/directions for parallel tracks, making the 3D preview show N parallel tracks.
       // The effect below applies later count/direction changes through edit_path:change_lateral_offsets.
@@ -533,7 +541,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState failed:", err);
     });
-  }, [masterData, pathId, startExit, endExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions]);
+  }, [masterData, pathId, chosenStartExit, chosenEndExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions]);
 
   /** Clear variant selection and placement state, restoring Unity's normal state (panel back button). */
   const deselectVariant = useCallback(() => {

@@ -348,6 +348,7 @@ public static class Constants
     public const string PASSAGE_ELEVATED = "elevated";
     public const string PASSAGE_GROUND = "ground";
     public const string PASSAGE_UNDER = "under";
+    public const string PASSAGE_PLATFORM = "platform";
     public const float PASSAGE_BLOCK_MAX_HEIGHT = 4.0f;
     public const float PASSAGE_BLOCK_MAX_DEPTH = 1.0f;
     public const int CONVEYOR_MAX_NODE_DEGREE = 2;
@@ -636,7 +637,7 @@ public static class Constants
 
     public static readonly string[] STATION_EXITS = new string[] { STATION_EXIT_NONE, STATION_EXIT_STAIRS, STATION_EXIT_HOUSE };
 
-    public static readonly string[] PASSAGE_MODES = new string[] { PASSAGE_ELEVATED, PASSAGE_GROUND, PASSAGE_UNDER };
+    public static readonly string[] PASSAGE_MODES = new string[] { PASSAGE_ELEVATED, PASSAGE_GROUND, PASSAGE_UNDER, PASSAGE_PLATFORM };
 
     public static readonly int[] GROUND_COVER_TYPES = new int[] { GROUND_COVER_GRASSLAND, GROUND_COVER_DESERT, GROUND_COVER_LUSH, GROUND_COVER_SNOW, GROUND_COVER_SEMI_ARID, GROUND_COVER_GRID };
 

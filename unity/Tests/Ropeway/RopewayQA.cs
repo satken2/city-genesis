@@ -56,12 +56,20 @@ public static class RopewayQA
                 else
                 {
                     var shell = Vertices(id, "station_shell");
-                    Check(shell.Max(v => v.y) > 2.3f, "Vaulted roof above cables");
+                    Check(shell.Max(v => v.y) > 2.3f, "Roof above cables");
                     Check(shell.Max(v => Mathf.Abs(v.x)) < 4.26f, "Roof overhang");
                     Near(shell.Max(v => v.z)-shell.Min(v => v.z), 8, "Station module length");
                     var slab = shell.Where(v => Mathf.Abs(v.x) > 3.999f && Mathf.Abs(v.x) < 4.001f && v.y < -3.39f).ToArray();
                     Near(slab.Min(v => v.y) + .1f, -3.6f, "Deck underside meets support");
                     Near(slab.Max(v => v.y) + .1f, -3.3f, "Boarding deck height");
+                    // Entrance building: +Z faces out of the station from its end, 6 m deep (RopewayStation).
+                    var hall = Vertices(id, "station_hall");
+                    Check(hall.Max(v => v.z) < .05f && hall.Min(v => v.z) > -6.2f && hall.Min(v => v.z) < -6f, "Hall within the station end");
+                    var foundation = Vertices(id, "station_hall_base");
+                    Near(foundation.Max(v => v.y), 0, "Hall base top pivot");
+                    Near(foundation.Min(v => v.y), -8, "Hall base bottom");
+                    var entrance = Vertices(id, "station_entrance");
+                    Check(entrance.Max(v => v.z) < 0 && entrance.Min(v => v.z) > -2 && entrance.Max(v => v.y) < 2.7f, "Entrance inside the station end");
                 }
             }
             ModelPrefabGenerator.SyncAll();
@@ -69,7 +77,7 @@ public static class RopewayQA
                 foreach (string part in new[] {"body", "pillar", "pillar_cap"})
                     Check(AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Resources/Models/Paths/p{id}/{part}.prefab") != null, "Generated prefab");
             Check(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Models/Paths/p602/station_shell.prefab") != null, "Station shell prefab");
-            File.WriteAllText(report, $"PASS ropeway: {checks} checks, 7 FBX; dimensions, cable contacts and generated prefabs");
+            File.WriteAllText(report, $"PASS ropeway: {checks} checks, 10 FBX; dimensions, cable contacts and generated prefabs");
             EditorApplication.Exit(0);
         }
         catch (Exception e)

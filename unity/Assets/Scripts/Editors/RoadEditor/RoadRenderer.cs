@@ -300,7 +300,7 @@ public partial class RoadRenderer : MonoBehaviour
             start_exit = exits.Start,
             end_exit = exits.End,
             // A new station-house path gets the mode the core will judge from the same line.
-            passage_mode = passageMode ?? (pathType == Constants.PATH_STATION_HOUSE ? StationHousePath.JudgePassageMode(anchorLine) : Constants.PASSAGE_ELEVATED),
+            passage_mode = passageMode ?? (pathType == Constants.PATH_STATION_HOUSE ? StationHousePath.JudgePassageMode(pathSubtype, anchorLine) : Constants.PASSAGE_ELEVATED),
             travel_direction = travelDirection,
             follow_terrain = resolvedFollowTerrain,
             start_point = new List<object> { (object)startPos.x, (object)startRelY, (object)startPos.z },

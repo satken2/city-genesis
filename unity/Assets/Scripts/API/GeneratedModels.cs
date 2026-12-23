@@ -384,7 +384,7 @@ namespace GeneratedModels
         public string start_exit;
         /// <summary>Exit at the end of a station building path: none, stairs, or house.</summary>
         public string end_exit;
-        /// <summary>Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation.</summary>
+        /// <summary>Station building passage mode: elevated (over the tracks), ground, under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground), or platform (out to both sides at platform height). Fixed by some variants; otherwise chosen from the crossed tracks and roads when omitted on creation.</summary>
         public string passage_mode;
         /// <summary>Bench type (0 = none, 1 = standard). Saved for each road.</summary>
         public int bench_type;
@@ -525,7 +525,7 @@ namespace GeneratedModels
         public string start_exit;
         /// <summary>Exit at the end of a station building path: none, stairs, or house.</summary>
         public string end_exit;
-        /// <summary>Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation.</summary>
+        /// <summary>Station building passage mode: elevated (over the tracks), ground, under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground), or platform (out to both sides at platform height). Fixed by some variants; otherwise chosen from the crossed tracks and roads when omitted on creation.</summary>
         public string passage_mode;
         /// <summary>Area (m²) of each land parcel to create along the left side, looking from start to end, when the road is completed. 0 means no parcels. Reset to 0 once the parcels are created.</summary>
         public float left_lot_area;

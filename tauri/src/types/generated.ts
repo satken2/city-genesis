@@ -369,7 +369,7 @@ export type PathSummary = {
   start_exit: string;
   /** Exit at the end of a station building path: none, stairs, or house. */
   end_exit: string;
-  /** Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation. */
+  /** Station building passage mode: elevated (over the tracks), ground, under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground), or platform (out to both sides at platform height). Fixed by some variants; otherwise chosen from the crossed tracks and roads when omitted on creation. */
   passage_mode: string;
   /** Bench type (0 = none, 1 = standard). Saved for each road. */
   bench_type: number;
@@ -508,7 +508,7 @@ export type PathData = {
   start_exit: string;
   /** Exit at the end of a station building path: none, stairs, or house. */
   end_exit: string;
-  /** Station building passage mode: elevated (over the tracks), ground, or under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground). Chosen from the crossed tracks and roads when omitted on creation. */
+  /** Station building passage mode: elevated (over the tracks), ground, under (just below the tracks; an above-ground concourse under elevated tracks, otherwise underground), or platform (out to both sides at platform height). Fixed by some variants; otherwise chosen from the crossed tracks and roads when omitted on creation. */
   passage_mode: string;
   /** Area (m²) of each land parcel to create along the left side, looking from start to end, when the road is completed. 0 means no parcels. Reset to 0 once the parcels are created. */
   left_lot_area: number;

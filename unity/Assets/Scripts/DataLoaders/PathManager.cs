@@ -5676,6 +5676,8 @@ public partial class PathManager : BaseApiDataManager
             {
                 EnqueuePowerNeighbors(oldPath);
                 EnqueueSuspensionNeighbors(oldPath);
+                EnqueueRopewayStations(oldPath);
+                EnqueueStationHouse(oldPath);
                 InvalidateTerrainFollowPath(oldPath);
                 EnqueuePillarNeighborRebuilds(oldPath, GetPathCoveredCellsCached(oldPath));
             }
@@ -5704,6 +5706,8 @@ public partial class PathManager : BaseApiDataManager
         {
             EnqueuePowerNeighbors(path);
             EnqueueSuspensionNeighbors(path);
+            EnqueueRopewayStations(path);
+            EnqueueStationHouse(path);
             EnqueuePillarNeighborRebuilds(path, GetPathCoveredCellsCached(path));
         }
     }
@@ -5714,6 +5718,8 @@ public partial class PathManager : BaseApiDataManager
         {
             EnqueuePowerNeighbors(path);
             EnqueueSuspensionNeighbors(path);
+            EnqueueRopewayStations(path);
+            EnqueueStationHouse(path);
             InvalidateTerrainFollowPath(path);
             EnqueuePillarNeighborRebuilds(path, GetPathCoveredCellsCached(path));
             RemovePathFromNodeIndex(pathId, path.start_node_id, path.end_node_id);
@@ -5751,6 +5757,21 @@ public partial class PathManager : BaseApiDataManager
                 pendingFarRebuildIds.Add(neighbor.path_id);
                 EnqueueNeighborRebuild(neighbor);
             }
+    }
+
+    /// <summary>Rebuild ropeway stations meeting this path, since only an end without a cable has an entrance building (RopewayStation).</summary>
+    private void EnqueueRopewayStations(PathSummary path)
+    {
+        if (!RoadPath.IsRopewayVariant(path.path_variant)) return;
+        foreach (int node in new[] { path.start_node_id, path.end_node_id })
+            foreach (var neighbor in GetPathsConnectedToNode(node))
+                if (neighbor.path_id != path.path_id && RopewayNetwork.Station(neighbor)) EnqueueNeighborRebuild(neighbor);
+    }
+
+    /// <summary>Rebuild the station building path a platform belongs to: its floor heights and halls follow the platform (StationHousePath).</summary>
+    private void EnqueueStationHouse(PathSummary path)
+    {
+        if (path.house_path_id is int house && pathDataCache.TryGetValue(house, out var stationHouse)) EnqueueNeighborRebuild(stationHouse);
     }
 
     private void EnqueueNeighborRebuild(PathSummary neighbor)
@@ -7117,6 +7138,9 @@ public class PathMasterItem
     /// </summary>
     public float? house_depth;
     public string house_placement;
+
+    /// <summary>Passage mode (PASSAGE_*) set by the station building variant itself; null when the crossed tracks and roads decide it.</summary>
+    public string passage_mode;
 
     /// <summary>
     /// Lateral offset (m) of station building path (PATH_STATION_HOUSE) exclusive areas (buildings).

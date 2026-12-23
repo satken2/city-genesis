@@ -4,18 +4,20 @@
 
 ## Passages
 
-Per-path `passage_mode` (`PASSAGE_ELEVATED`, `PASSAGE_GROUND`, or `PASSAGE_UNDER`) selects the mode; the core decides it for a new path and saves it on the path. Placement previews work it out on the spot by the same rule as the core.
+Per-path `passage_mode` (`PASSAGE_ELEVATED`, `PASSAGE_GROUND`, `PASSAGE_UNDER`, or `PASSAGE_PLATFORM`) selects the mode; the core decides it for a new path and saves it on the path. Placement previews work it out on the spot by the same rule as the core.
 
-- Parts `passage_elevated` (over the tracks), `passage_ground` (on the ground), or `passage_under` (just under the tracks) are searched in the same order as for roads ([road meshes](G_road-meshes.md)). The type folder (`Models/Paths/p{path_type}/`) is shared by all station buildings. Some variants use variant-specific `body` for supported modes.
+- Parts `passage_elevated` (over the tracks), `passage_ground` (on the ground), `passage_under` (just under the tracks), or `passage_platform` (at platform height) are searched in the same order as for roads ([road meshes](G_road-meshes.md)). The type folder (`Models/Paths/p{path_type}/`) is shared by all station buildings. Some variants use variant-specific `body` for supported modes.
 - Passages over the tracks and on the ground use models with ground-level origins and actual dimensions. Deck height, supports, and parapets belong to models; code changes neither width nor height. Each start, waypoint, and end anchor is placed at the ground directly beneath it. Straight spans connect anchors using actual-length model tiles, without following intermediate terrain.
 - A passage just under the tracks has a level floor a fixed height below the lowest elevated track it crosses. The model's origin is the top of the floor. When the floor does not rise above the ground (the tracks are on or under the ground), it is an underground passage with neither rendering nor a selection surface, and its station is selected through its exits.
+- If the station building variant has a `concourse` part, a passage just under the tracks gets a hall as wide as the station beneath each elevated platform it crosses. A `concourse` in the platform path's own folder, including its appearance folder, takes precedence, so the hall can match the look of the station.
+- A passage at platform height joins the platform's outer edge to the end of the line, separately for each end with an exit. It never crosses the tracks. A doorway (`platform_gate`) covers the platform's outer wall. A platform without an outer edge facing that end, such as an island platform, gets neither passage nor stairs; if no end faces a platform, the path draws as a ground passage.
 - Path `width` applies only to occupancy and selection width.
 
 ## Exits
 
 `start_exit` and `end_exit` (`STATION_EXIT_NONE`, `STATION_EXIT_STAIRS`, or `STATION_EXIT_HOUSE`) select the exit at each end.
 
-Stairs occupy no land. When the passage is above the ground, stairs stand beside the passage end and descend at a right angle to it, so they never come down onto the road or track the passage crosses. A shared flight unit (`Models/Stations/stairs`) is stacked along the slope and a landing (`stairs_top`) joins it to the passage end. An underground passage gets an opening leading underground (`exit_down`). Nothing is placed at the end of a ground passage.
+Stairs occupy no land. When the passage is above the ground, stairs stand beside the passage end and descend at a right angle to it, so they never come down onto the road or track the passage crosses. A flight unit (`stairs`) is stacked along the slope and a landing (`stairs_top`) joins it to the passage end. Like building parts, both fall back from the variant's folder to the shared ones. An underground passage gets an opening leading underground (`exit_down`). Nothing is placed at the end of a ground passage.
 
 Buildings stand at ends whose exit is a building and occupy exclusive rectangles of master `house_width × house_depth`, falling back to `STATION_HOUSE_DEFAULT_WIDTH` and `STATION_HOUSE_DEFAULT_DEPTH`.
 

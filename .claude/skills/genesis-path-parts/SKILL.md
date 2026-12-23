@@ -47,6 +47,7 @@ description: City Genesisの道路・線路パーツ3Dモデル(body/line/sidewa
 - ホームドアは独立パーツ `platform_door`(+`_close`)で、淵と同じ原点・8m周期で線路ごとに置かれる(プレイヤーが設備として選ぶ)。閉状態の外観モデル。
 
 - ロープウェイ602の`station_shell`も`CreateSplineMesh`を通り、`station_shell_close`へ切り替わる。ホーム461・462・502と602の接写設備は、非公開の制作ツール`genesis-gallery/pipeline/jobs/build_platform_close.py`が通常モデルから著作する。通常の各ジョブを再実行したら接写ジョブも後に実行する。8m周期・原点・bbox・材質を保持する。再生成・実Unity検証・ミラー同期は同ツールの`pipeline/jobs/platform_close.md`を参照。
+  602は標準が建物型、外観1が開放型。裏の端の入口棟(`station_hall`・`station_hall_base`・`station_entrance`)の原点・向き・伸縮は `RopewayStation.cs` のコメントに従い、接写は持たない。
 
 - スプラインに沿って敷く `body / line / sidewalk / wall / wall_underground / ceiling_underground / center`、線路の `track / wire / platform / platform_wall` が対象。高架用も `body_elevated_close` / `track_elevated_close` の命名で扱う。鉄道の架線柱・門型梁(`pole / beam`)も `TrackPath.GeneratePolesAndBeams` が `PathDrawContext.ResolvePrefab` 経由で Close へ切り替える。
 - 送電線1101/1102の`pillar_cap`も専用生成器がCloseへ切り替える。それ以外の`pillar / pillar_cap`などのInstantiate配置、ノード内のコネクタ・終端部品は無印を使う。対象外パーツの接写対応を求められた場合は `genesis-path-geometry` で読み込み経路を確認する。
@@ -140,7 +141,7 @@ p472 17個 461の軌道・架線(共有) + 幅16mの道床・高架桁・橋脚 
 | `pole` | 設置面(柱は上方向) | 「右側用」。腕金は -X(軌道中心)向き。左側はY軸180°回転 |
 | `beam` | スプライン中心の設置面 | X幅が柱間に引き伸ばされる |
 | `platform` / `platform_wall` / `platform_door` | **原点=線路中心線・線路面** | 「右側用」。縁は X=+1.5m 固定、上面造形は原点から1.5m高さ。`platform` は淵と支持構造だけ、`platform_wall` は柵・外壁だけを持ち、上屋や小物を焼き込まない |
-| `shelter{n}_roof` | **原点=ホームの面の中心線・線路面** | 面の幅4m用に X=±2m で著作し、X だけ面の幅へ伸縮される。伸びても不自然でない部材(屋根板・母屋・鼻隠し・樋)だけで作る |
+| `shelter{n}_roof` | **原点=ホームの面の中心線・線路面** | 面の幅4m用に X=±2m で著作し、X だけ面の幅へ伸縮される。伸びても不自然でない部材(屋根板・母屋・鼻隠し・樋)だけで作る。相対式の左右を合わせて線路ごと覆う屋根(502の外観1)だけは、線路側をパスの中心線まで伸ばす |
 | `shelter{n}_post` | 同上 | 実寸。柱は面の中心線、+X が外縁側(左の面はXミラー)。柱頭は屋根の X=0 の下面に合わせる |
 | `platform_bench` / `platform_bin` / `platform_advert` | 接地点の水平中心 | 点で置く実寸の小物(インスタンシング)。ベンチは -X が正面 |
 | `lrt_platform` | **原点=軌道中心線・レール踏面**(上面は踏面+0.30m) | 「右側用」。乗降縁は X=+1.35m 固定。左側はXミラー |

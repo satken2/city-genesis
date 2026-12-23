@@ -11,7 +11,9 @@ using GeneratedModels;
 ///      each anchor sits at terrain elevation directly below its XZ and the body prefab supplies deck clearance and piers
 ///      (origin=ground; actual-size placement without width stretching). Under the tracks, the floor is level, a fixed drop
 ///      below the lowest elevated track the passage crosses; where that floor would lie in the ground the passage is an
-///      underground one and has no rendering or strip collider.
+///      underground one and has no rendering or strip collider. Variants with a `concourse` part get a hall as wide as the
+///      station under each platform crossed. At platform height, each end has its own passage from the platform's outer edge,
+///      and nothing crosses the tracks; without a platform to leave from, it draws as a ground passage.
 ///   2. Buildings: ends whose exit is a station building get the station model (Models/Stations/{variant}/body) in the exclusive
 ///      rectangle, covered by a ground panel (floor-part material). outside rectangles extend outward from terminals;
 ///      inside shifts their outer edges to track outer edges. house_offset is shared. Model origin sits at
@@ -67,6 +69,12 @@ public class StationHousePath : IPathMeshGenerator
     private const float STAIR_LANDING_DEPTH = 2.4f;
     private const float STAIR_LANDING_LENGTH = 4f;
 
+    // Length of the hall under one platform, half to each side of the passage (m).
+    private const float CONCOURSE_HALF_LENGTH = 12f;
+
+    // A passage at platform height starts this far inside the platform edge, closing the gap at oblique crossings (m).
+    private const float PLATFORM_PASSAGE_OVERLAP = 0.3f;
+
     // Deduplicate missing-building-prefab warnings to once per variant.
     private static readonly HashSet<int> missingHousePrefabWarnedVariants = new HashSet<int>();
 
@@ -108,6 +116,12 @@ public class StationHousePath : IPathMeshGenerator
         List<Vector3> anchors = BuildBridgeAnchorPoints(pathData, points, footprints);
 
         string mode = pathData.passage_mode;
+        if (mode == Constants.PASSAGE_PLATFORM)
+        {
+            if (TryCreatePlatformExits(container, pathData, anchors, width, out Mesh platformCollider))
+                return new PathMeshResult(platformCollider, true, container);
+            mode = Constants.PASSAGE_GROUND;
+        }
         bool under = mode == Constants.PASSAGE_UNDER;
         float? underFloor = under ? UnderFloorHeight(anchors, pathData.path_id) : null;
         if (underFloor.HasValue)
@@ -142,6 +156,8 @@ public class StationHousePath : IPathMeshGenerator
                 bridgeColliderMesh.name = $"StationHouseBridgeCollider_{pathData.path_id}";
             }
         }
+
+        if (underFloor.HasValue) CreateConcourses(container, pathData, anchors);
 
         // ---- Buildings at ends whose exit is a station building ----
         foreach (var footprint in footprints)
@@ -489,16 +505,18 @@ public class StationHousePath : IPathMeshGenerator
 
     /// <summary>
     /// Passage mode the core gives a new station-house path along anchors (same rule as backend
-    /// geo_station_house.judge_passage_mode): the passage stays on the ground when it can, goes over the tracks when it
+    /// geo_station_house.judge_passage_mode): the variant's own mode if the master sets one. Otherwise the passage stays on the ground when it can, goes over the tracks when it
     /// crosses a track on the ground, and goes just under the tracks when it crosses no such track but a road on the ground.
     /// </summary>
-    public static string JudgePassageMode(List<Vector3> anchors)
+    public static string JudgePassageMode(int pathVariant, List<Vector3> anchors)
     {
+        string fixedMode = MasterDataStore.Instance?.GetPathMaster(pathVariant)?.passage_mode;
+        if (!string.IsNullOrEmpty(fixedMode)) return fixedMode;
         bool crossesRoad = false;
         foreach (var hit in CrossedSegments(anchors, 0))
         {
             int type = hit.path.path_type;
-            bool rail = type == Constants.PATH_TRACK || type == Constants.PATH_MONORAIL;
+            bool rail = IsRail(hit.path);
             if (!rail && type != Constants.PATH_STREET && type != Constants.PATH_MOTORWAY) continue;
             float height = hit.y - Utils.GetPathSurfaceHeight(new Vector3(hit.x, 1000f, hit.z));
             if (height < -Constants.PASSAGE_BLOCK_MAX_DEPTH || height >= Constants.PASSAGE_BLOCK_MAX_HEIGHT) continue;
@@ -517,8 +535,7 @@ public class StationHousePath : IPathMeshGenerator
         float lowest = float.PositiveInfinity;
         foreach (var hit in CrossedSegments(anchors, ownPathId))
         {
-            int type = hit.path.path_type;
-            if (type != Constants.PATH_TRACK && type != Constants.PATH_MONORAIL) continue;
+            if (!IsRail(hit.path)) continue;
             if (hit.y - Utils.GetPathSurfaceHeight(new Vector3(hit.x, 1000f, hit.z)) < Constants.PASSAGE_BLOCK_MAX_HEIGHT) continue;
             lowest = Mathf.Min(lowest, hit.y);
         }
@@ -529,16 +546,31 @@ public class StationHousePath : IPathMeshGenerator
         return floor;
     }
 
-    /// <summary>Points where the anchor polyline crosses other paths' centerlines in XZ, with the crossed path's elevation there.</summary>
-    private static List<(PathSummary path, float x, float y, float z)> CrossedSegments(List<Vector3> anchors, int ownPathId)
+    private static bool IsRail(PathSummary path) => path.path_type == Constants.PATH_TRACK || path.path_type == Constants.PATH_MONORAIL;
+
+    /// <summary>A point where the anchor polyline crosses another path's centerline in XZ.</summary>
+    private struct Crossing
     {
-        var hits = new List<(PathSummary, float, float, float)>();
+        public PathSummary path;
+        /// <summary>Position on the crossed centerline.</summary>
+        public float x, y, z;
+        /// <summary>Distance along the polyline, and the unit directions of both lines there.</summary>
+        public float along;
+        public Vector2 line, track;
+    }
+
+    private static List<Crossing> CrossedSegments(List<Vector3> anchors, int ownPathId)
+    {
+        var hits = new List<Crossing>();
         var pathManager = Object.FindAnyObjectByType<PathManager>();
         if (pathManager == null) return hits;
+        float walked = 0f;
         for (int i = 0; i + 1 < anchors.Count; i++)
         {
             Vector2 a = new Vector2(anchors[i].x, anchors[i].z), b = new Vector2(anchors[i + 1].x, anchors[i + 1].z);
             Vector2 ab = b - a;
+            float start = walked;
+            walked += ab.magnitude;
             foreach (var seg in pathManager.QueryNearbySegments(new Vector3((a.x + b.x) * .5f, 0f, (a.y + b.y) * .5f), ab.magnitude * .5f + 1f))
             {
                 if (seg.path == null || (ownPathId != 0 && seg.path.path_id == ownPathId)) continue;
@@ -549,10 +581,191 @@ public class StationHousePath : IPathMeshGenerator
                 float t = (ac.x * cd.y - ac.y * cd.x) / det, u = (ac.x * ab.y - ac.y * ab.x) / det;
                 if (t < 0f || t > 1f || u < 0f || u > 1f) continue;
                 Vector2 point = a + ab * t;
-                hits.Add((seg.path, point.x, Mathf.Lerp(seg.a.y, seg.b.y, u), point.y));
+                hits.Add(new Crossing
+                {
+                    path = seg.path, x = point.x, y = Mathf.Lerp(seg.a.y, seg.b.y, u), z = point.y,
+                    along = start + ab.magnitude * t, line = ab.normalized, track = cd.normalized,
+                });
             }
         }
         return hits;
+    }
+
+    // =====================================================================
+    // Passages at platform height, and halls under the platforms.
+    // =====================================================================
+
+    /// <summary>
+    /// Draw each end with an exit as a passage from the platform's outer edge to stairs beside the end of the line, with a doorway
+    /// over the platform's outer wall. False when no end has a platform facing it.
+    /// </summary>
+    private static bool TryCreatePlatformExits(GameObject container, PathSummary pathData, List<Vector3> anchors, float width, out Mesh collider)
+    {
+        collider = null;
+        bool faced = false;
+        string body = $"{PathParts.Folder(pathData)}/passage_platform", shared = $"Models/Paths/p{Constants.PATH_STATION_HOUSE}/passage_platform";
+        float passageWidth = GetBodyBounds(body, shared)?.size.x ?? 0f;
+        GameObject gate = ModelManager.Instance != null
+            ? ModelManager.Instance.GetModel($"Models/Paths/p{Constants.PATH_STATION_HOUSE}/platform_gate", true) : null;
+        var strips = new List<CombineInstance>();
+        for (int endIndex = 0; endIndex < 2; endIndex++)
+        {
+            bool atEnd = endIndex == 1;
+            var line = new List<Vector3>(anchors);
+            if (atEnd) line.Reverse();
+            if (!TryPlatformEdge(line, pathData.path_id, out float edgeAt, out float floor, out Vector2 outward)) continue;
+            faced = true;
+            if (Exit(pathData, atEnd) == Constants.STATION_EXIT_NONE) continue;
+
+            Vector2 tip = new Vector2(line[0].x, line[0].z);
+            if (!TryGetEndpointOutwardDir(line.ConvertAll(p => new Vector2(p.x, p.z)), false, out Vector2 dir)) continue;
+            // A line ending on the platform gets its stairs right outside the edge.
+            if (edgeAt < 0f) tip -= dir * edgeAt;
+            Vector2 edge = PointAlong(line, edgeAt);
+            if (gate != null)
+                PlaceStairPart(container.transform, pathData, gate, "PlatformGate", new Vector3(edge.x, floor, edge.y),
+                    Quaternion.LookRotation(new Vector3(outward.x, 0f, outward.y), Vector3.up), Vector3.one);
+            if (edgeAt > 0f)
+            {
+                var run = new List<Vector3> { new Vector3(tip.x, floor, tip.y) };
+                float walked = 0f, end = edgeAt + PLATFORM_PASSAGE_OVERLAP;
+                for (int i = 1; i < line.Count; i++)
+                {
+                    walked += Vector2.Distance(new Vector2(line[i - 1].x, line[i - 1].z), new Vector2(line[i].x, line[i].z));
+                    if (walked >= end) break;
+                    run.Add(new Vector3(line[i].x, floor, line[i].z));
+                }
+                Vector2 inner = PointAlong(line, end);
+                run.Add(new Vector3(inner.x, floor, inner.y));
+                var passage = new GameObject("PlatformPassage");
+                passage.transform.SetParent(container.transform, false);
+                SplineComputer spline = RoadPath.BuildSpline(passage, run, false);
+                RoadPath.CreateSplineMesh(passage, spline, body, width, 0f, RoadPartHeights.STATION_BRIDGE_BASE_ABOVE_SPLINE, false, shared,
+                    stretchToWidth: false, maxTileLength: 0f, roadSurface: false, sectionLod: false);
+                Mesh strip = RoadPath.BuildColliderMeshFromSpline(spline, width);
+                if (strip != null) strips.Add(new CombineInstance { mesh = strip, transform = Matrix4x4.identity });
+            }
+            CreateStairs(container.transform, pathData, tip, dir, floor, passageWidth);
+        }
+        if (strips.Count > 0)
+        {
+            collider = new Mesh { name = $"StationHousePlatformCollider_{pathData.path_id}" };
+            collider.CombineMeshes(strips.ToArray(), true, false);
+            foreach (var strip in strips) Object.Destroy(strip.mesh);
+        }
+        return faced;
+    }
+
+    /// <summary>
+    /// Outer edge of the outermost platform the line crosses, seen from the line's first point: its distance along the line (negative
+    /// when the line starts on the platform), the platform surface elevation, and the direction out of the platform.
+    /// An island platform, or a track whose platform is on the far side, has no outer edge facing that point.
+    /// </summary>
+    private static bool TryPlatformEdge(List<Vector3> line, int ownPathId, out float at, out float floor, out Vector2 outward)
+    {
+        at = float.PositiveInfinity;
+        floor = 0f;
+        outward = Vector2.zero;
+        foreach (var hit in CrossedSegments(line, ownPathId))
+        {
+            if (!TryPlatformExtents(hit.path, out float left, out float right)) continue;
+            Vector2 trackRight = RightAxis(hit.track);
+            float facing = Vector2.Dot(-hit.line, trackRight);
+            float platform = facing > 0f ? right : left;
+            if (platform <= 0f || Mathf.Abs(facing) < .2f) continue;
+            float edge = hit.along - (hit.path.width * .5f + platform) / Mathf.Abs(facing);
+            if (edge >= at) continue;
+            at = edge;
+            floor = hit.y + RoadPartHeights.PLATFORM_SURFACE_ABOVE_SPLINE;
+            outward = trackRight * Mathf.Sign(facing);
+        }
+        return !float.IsPositiveInfinity(at);
+    }
+
+    /// <summary>Platform widths beyond the left and right track-corridor edges. False for paths without passenger or freight platforms.</summary>
+    private static bool TryPlatformExtents(PathSummary path, out float left, out float right)
+    {
+        left = right = 0f;
+        if (!IsRail(path)) return false;
+        float platformWidth = MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.platform_width ?? 0f;
+        if (platformWidth <= 0f) return false;
+        TrackPath.ResolvePlatformExtents(path, platformWidth, out left, out right);
+        return true;
+    }
+
+    /// <summary>Point at a distance along the polyline in XZ, extending its first segment for negative distances.</summary>
+    private static Vector2 PointAlong(List<Vector3> line, float distance)
+    {
+        for (int i = 1; i < line.Count; i++)
+        {
+            Vector2 a = new Vector2(line[i - 1].x, line[i - 1].z), b = new Vector2(line[i].x, line[i].z);
+            float length = Vector2.Distance(a, b);
+            if (length < 1e-4f) continue;
+            if (distance <= length || i == line.Count - 1) return Vector2.LerpUnclamped(a, b, distance / length);
+            distance -= length;
+        }
+        return new Vector2(line[0].x, line[0].z);
+    }
+
+    /// <summary>
+    /// Draw a hall under every elevated platform the passage crosses, following the platform's centerline and stretched to the full
+    /// width of the station. Its floor lies UNDER_FLOOR_BELOW_TRACK below the track, level with the passage. The platform's own folder
+    /// may supply the hall, matching the look the player chose for the station.
+    /// </summary>
+    private static void CreateConcourses(GameObject container, PathSummary pathData, List<Vector3> anchors)
+    {
+        string own = $"{PathParts.Folder(pathData)}/concourse";
+        var pathManager = Object.FindAnyObjectByType<PathManager>();
+        if (pathManager == null || ModelManager.Instance == null || !ModelManager.Instance.HasModel(own)) return;
+        var drawn = new HashSet<int>();
+        foreach (var hit in CrossedSegments(anchors, pathData.path_id))
+        {
+            if (!TryPlatformExtents(hit.path, out float left, out float right)) continue;
+            if (hit.y - Utils.GetPathSurfaceHeight(new Vector3(hit.x, 1000f, hit.z)) < Constants.PASSAGE_BLOCK_MAX_HEIGHT) continue;
+            if (!drawn.Add(hit.path.path_id)) continue;
+
+            List<Vector3> points = pathManager.CalculatePathPoints(hit.path, false);
+            if (points == null || points.Count < 2) continue;
+            float length = 0f, at = 0f, nearest = float.PositiveInfinity;
+            var here = new Vector3(hit.x, hit.y, hit.z);
+            for (int i = 1; i < points.Count; i++)
+            {
+                Vector3 step = points[i] - points[i - 1];
+                float t = step.sqrMagnitude > 1e-8f ? Mathf.Clamp01(Vector3.Dot(here - points[i - 1], step) / step.sqrMagnitude) : 0f;
+                float distance = (points[i - 1] + step * t - here).sqrMagnitude;
+                if (distance < nearest)
+                {
+                    nearest = distance;
+                    at = length + step.magnitude * t;
+                }
+                length += step.magnitude;
+            }
+            float from = Mathf.Max(0f, at - CONCOURSE_HALF_LENGTH), to = Mathf.Min(length, at + CONCOURSE_HALF_LENGTH);
+            if (to - from < CONCOURSE_HALF_LENGTH) continue;
+            List<Vector3> run = PathDrawContext.SlicePolylineByFraction(points, from / length, to / length);
+
+            string look = $"{PathParts.Folder(hit.path)}/concourse";
+            if (!ModelManager.Instance.HasModel(look)) look = own;
+            Bounds? tile = GetBodyBounds(look, own);
+            if (!tile.HasValue) continue;
+            float stationWidth = hit.path.width + left + right, shift = (right - left) * .5f;
+            var hall = new GameObject("Concourse");
+            hall.transform.SetParent(container.transform, false);
+            SplineComputer spline = RoadPath.BuildSpline(hall, run, false);
+            RoadPath.CreateSplineMesh(hall, spline, look, stationWidth, shift, -UNDER_FLOOR_BELOW_TRACK, false, own,
+                maxTileLength: 0f, roadSurface: false, sectionLod: false);
+
+            GameObject wall = ModelManager.Instance.GetModel(look + "_end", true);
+            if (wall == null) continue;
+            for (int end = 0; end < 2; end++)
+            {
+                Vector3 point = end == 0 ? run[0] : run[run.Count - 1];
+                Vector3 inward = Vector3.ProjectOnPlane(end == 0 ? run[1] - run[0] : run[run.Count - 2] - run[run.Count - 1], Vector3.up).normalized;
+                Vector3 trackRight = Vector3.Cross(Vector3.up, end == 0 ? inward : -inward);
+                PlaceStairPart(hall.transform, pathData, wall, "ConcourseEnd", point + trackRight * shift + Vector3.down * UNDER_FLOOR_BELOW_TRACK,
+                    Quaternion.LookRotation(-inward, Vector3.up), new Vector3(stationWidth / tile.Value.size.x, 1f, 1f));
+            }
+        }
     }
 
     /// <summary>

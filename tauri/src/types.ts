@@ -730,6 +730,8 @@ export type PathMasterEntry = {
   house_depth?: number | null;
   house_placement?: "outside" | "inside";
   house_offset?: number | null;
+  /** Whether a station building variant can have a building as an exit. False for the stairs-only variants. */
+  house_exit?: boolean;
 };
 
 /**

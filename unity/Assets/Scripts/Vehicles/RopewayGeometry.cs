@@ -14,7 +14,7 @@ public sealed class RopewayGeometry
     public const float Speed = 4f;
 
     // 乗り場の床下面は索の基準線より3.6m下。搬器も同じ索から下がる。
-    const float DeckDepth = 3.6f;
+    public const float DeckDepth = 3.6f;
 
     internal static void SetDrawHeights(List<Vector3> points, bool station, float startHeight, float endHeight,
         Func<Vector3, float> surface)
@@ -95,9 +95,14 @@ public sealed class RopewayGeometry
         {
             float head = StationLength(route, result.SourcePoints, false);
             float tail = StationLength(route, result.SourcePoints, true);
+            // The bullwheel stands clear of the entrance building behind it.
+            var first = route.Links[0];
+            var last = route.Links[route.Links.Count - 1];
+            float headInset = TerminalInset + RopewayStation.HallDepth(first.Path, first.Forward);
+            float tailInset = TerminalInset + RopewayStation.HallDepth(last.Path, !last.Forward);
             // Do not shrink pulley diameter for short stations. Keep its center inside and allow the turn to extend beyond the roof edge.
-            Trim(points, owners, Mathf.Min(TerminalInset, head * .5f));
-            points.Reverse(); owners.Reverse(); Trim(points, owners, Mathf.Min(TerminalInset, tail * .5f));
+            Trim(points, owners, Mathf.Min(headInset, head * .5f));
+            points.Reverse(); owners.Reverse(); Trim(points, owners, Mathf.Min(tailInset, tail * .5f));
             points.Reverse(); owners.Reverse();
         }
         else
