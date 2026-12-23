@@ -13,8 +13,10 @@ using GeneratedModels;
 /// - Unity caches (ParcelSummary.usage_id / BuildingSummary.status /
 ///   PathSummary.status) provide preliminary eligibility; backend DELETE guards are authoritative.
 /// - In scenario authoring mode, the UI sets instant_remove at start (Unity does not know the scenario mode).
-///   Buildings/roads are then deleted immediately without status checks or confirmation (except protected types; see IsRemovable),
-///   and scattered prop areas (PropScatter) become selectable for confirmed deletion.
+///   Buildings/roads outside planned statuses (except protected types; see IsRemovable) and scattered prop areas
+///   (PropScatter) become removable; because deleting them is irreversible, Unity asks the cockpit UI through
+///   remove_object:request_confirm and waits for remove_object:confirm_result before DELETE.
+///   Empty parcels, planned buildings/roads, and individual props still delete on click without confirmation.
 ///   Backend DELETE branches remove associated tenants/citizens and clean isolated nodes.
 /// - Unity calls backend DELETE endpoints directly
 ///   (same direct REST approach as NodeInputHandler).
@@ -43,8 +45,10 @@ public class RemovalManager : MonoBehaviour
 {
     public static RemovalManager Instance { get; private set; }
 
-    /// <summary>Confirmed deletion target type (object_type in remove_object:request_confirm / confirm_result).</summary>
+    /// <summary>Confirmed deletion target types (object_type in remove_object:request_confirm / confirm_result).</summary>
     public const string OBJECT_TYPE_PROP_SCATTER = "prop_scatter";
+    public const string OBJECT_TYPE_BUILDING = "building";
+    public const string OBJECT_TYPE_PATH = "path";
 
     // Hover outline drawing parameters. Use warning red for deletion.
     private const float HIGHLIGHT_LINE_THICKNESS = 2.5f;
@@ -79,8 +83,9 @@ public class RemovalManager : MonoBehaviour
     /// <summary>Whether to send world:roads_changed at the next debounce end (a road member section was successfully deleted).</summary>
     private bool _roadsChangedPending = false;
 
-    // Scatter placement ID awaiting UI confirmation (0=none). Reject other scatter clicks while waiting.
-    private int _pendingScatterId = 0;
+    // Target awaiting UI confirmation (null=none). Reject other removal clicks while waiting so dialogs do not stack.
+    private string _pendingConfirmType = null;
+    private int _pendingConfirmId = 0;
 
     // Hovered prop (for outline drawing)
     private bool _hasHover = false;
@@ -143,7 +148,7 @@ public class RemovalManager : MonoBehaviour
 
     /// <summary>
     /// Starts deletion mode, clearing handled sets and refreshing manager references.
-    /// instantRemove=true enables scenario authoring's immediate deletion (buildings/roads regardless of status).
+    /// instantRemove=true enables scenario authoring's deletion of started/completed buildings/roads and scattered props.
     /// </summary>
     public void BeginRemovalMode(bool instantRemove = false)
     {
@@ -151,7 +156,8 @@ public class RemovalManager : MonoBehaviour
         _instantRemove = instantRemove;
         _processed.Clear();
         _processedScatters.Clear();
-        _pendingScatterId = 0;
+        _pendingConfirmType = null;
+        _pendingConfirmId = 0;
         _hasHover = false;
         _parcelManager = FindAnyObjectByType<ParcelManager>();
         _pathManager = FindAnyObjectByType<PathManager>();
@@ -164,16 +170,25 @@ public class RemovalManager : MonoBehaviour
         _instantRemove = false;
         _processed.Clear();
         _processedScatters.Clear();
-        _pendingScatterId = 0;
+        _pendingConfirmType = null;
+        _pendingConfirmId = 0;
         _hasHover = false;
         _overlayRenderer?.ClearMesh();
     }
 
     /// <summary>
+    /// Returns whether a building/path status is still pre-construction (removable on click without confirmation).
+    /// Matches backend is_deletable_work for pre-construction works.
+    /// </summary>
+    private static bool IsPlannedStatus(int status)
+        => status == Constants.STATUS_TEMPORARY
+        || status == Constants.STATUS_SCHEDULED_CONSTRUCTION
+        || status == Constants.STATUS_PENDING;
+
+    /// <summary>
     /// Tests preliminary removal eligibility using Unity caches.
     /// Empty parcel: usage_id == VALUE_NONE(-1)
-    /// Planned building: status ∈ {PENDING, SCHEDULED_CONSTRUCTION}
-    /// Planned road: status ∈ {TEMPORARY, SCHEDULED_CONSTRUCTION, PENDING}
+    /// Planned building/road: status ∈ {TEMPORARY, SCHEDULED_CONSTRUCTION, PENDING}
     /// Instant deletion does not filter buildings/roads by status, but excludes city government/central bank (TYPE_CITY),
     /// proxy agents/border checkpoints (TYPE_DEFAULT), and public transport section paths (PATH_TRANSPORT, owned by lines).
     /// </summary>
@@ -192,7 +207,7 @@ public class RemovalManager : MonoBehaviour
                 BuildingSummary b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuildingSummary(id) : null;
                 if (b == null) return false;
                 if (_instantRemove) return b.type != Constants.TYPE_CITY && b.type != Constants.TYPE_DEFAULT;
-                return b.status == Constants.STATUS_PENDING || b.status == Constants.STATUS_SCHEDULED_CONSTRUCTION;
+                return IsPlannedStatus(b.status);
             }
             case InputObjectType.PATH:
             {
@@ -200,9 +215,7 @@ public class RemovalManager : MonoBehaviour
                 PathSummary p = _pathManager != null ? _pathManager.GetPathData(id) : null;
                 if (p == null) return false;
                 if (_instantRemove) return p.path_type != Constants.PATH_TRANSPORT;
-                return p.status == Constants.STATUS_TEMPORARY
-                    || p.status == Constants.STATUS_SCHEDULED_CONSTRUCTION
-                    || p.status == Constants.STATUS_PENDING;
+                return IsPlannedStatus(p.status);
             }
             default:
                 return false;
@@ -211,13 +224,51 @@ public class RemovalManager : MonoBehaviour
 
     /// <summary>
     /// Attempts single-object deletion (left-click entry point).
-    /// Issues DELETE and plays trash only for eligible, unhandled targets.
+    /// Empty parcels and planned buildings/roads issue DELETE immediately.
+    /// Started/completed buildings and roads in scenario authoring mode request UI confirmation first.
     /// </summary>
     public void TryRemove(int objectType, int id)
     {
-        if (!_active) return;
+        if (!_active || _pendingConfirmType != null) return;
         if (id < 0) return;
 
+        var key = (objectType, id);
+        if (_processed.Contains(key)) return;
+        if (!IsRemovable(objectType, id)) return;
+
+        if (_instantRemove)
+        {
+            if (objectType == InputObjectType.BUILDING)
+            {
+                BuildingSummary b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuildingSummary(id) : null;
+                if (b == null) return;
+                if (!IsPlannedStatus(b.status))
+                {
+                    RequestConfirm(OBJECT_TYPE_BUILDING, id, variant: b.variant, name: b.name);
+                    return;
+                }
+            }
+            else if (objectType == InputObjectType.PATH)
+            {
+                if (_pathManager == null) _pathManager = FindAnyObjectByType<PathManager>();
+                PathSummary p = _pathManager != null ? _pathManager.GetPathData(id) : null;
+                if (p == null) return;
+                if (!IsPlannedStatus(p.status))
+                {
+                    RequestConfirm(OBJECT_TYPE_PATH, id, variant: p.path_variant, name: p.name);
+                    return;
+                }
+            }
+        }
+
+        ExecuteRemove(objectType, id);
+    }
+
+    /// <summary>
+    /// Issues DELETE and plays trash for an eligible, unhandled parcel/building/path.
+    /// </summary>
+    private void ExecuteRemove(int objectType, int id)
+    {
         var key = (objectType, id);
         if (_processed.Contains(key)) return;
         if (!IsRemovable(objectType, id)) return;
@@ -250,6 +301,14 @@ public class RemovalManager : MonoBehaviour
         }));
     }
 
+    private void RequestConfirm(string objectType, int id, int? propType = null, int? variant = null, string name = null)
+    {
+        if (_pendingConfirmType != null) return;
+        _pendingConfirmType = objectType;
+        _pendingConfirmId = id;
+        IpcClient.Instance?.EmitRemoveObjectRequestConfirm(objectType, id, propType: propType, variant: variant, name: name);
+    }
+
     private bool IsRoadMemberPath(int pathId)
     {
         if (RoadManager.Instance != null && RoadManager.Instance.GetRoadIdOfPath(pathId) > 0) return true;
@@ -275,6 +334,8 @@ public class RemovalManager : MonoBehaviour
         if (!_active || PropManager.Instance == null) return false;
         if (!PropManager.Instance.TryPick(ray, maxDistance, out var hit, includeScatters: _instantRemove)) return false;
 
+        if (_pendingConfirmType != null) return true;
+
         if (!hit.scatter)
         {
             var key = (InputObjectType.PROP, hit.id);
@@ -287,10 +348,9 @@ public class RemovalManager : MonoBehaviour
 
         if (!_instantRemove) return false;
 
-        // Scatters: do nothing while awaiting confirmation or if already handled (avoid stacked dialogs on repeated clicks).
-        if (_pendingScatterId != 0 || _processedScatters.Contains(hit.id)) return true;
-        _pendingScatterId = hit.id;
-        IpcClient.Instance?.EmitRemoveObjectRequestConfirm(OBJECT_TYPE_PROP_SCATTER, hit.id, hit.type);
+        // Scatters: do nothing if already handled so repeated clicks do not stack dialogs.
+        if (_processedScatters.Contains(hit.id)) return true;
+        RequestConfirm(OBJECT_TYPE_PROP_SCATTER, hit.id, propType: hit.type);
         return true;
     }
 
@@ -300,12 +360,25 @@ public class RemovalManager : MonoBehaviour
     /// </summary>
     public void OnConfirmResult(string objectType, int id, bool accepted)
     {
-        if (objectType != OBJECT_TYPE_PROP_SCATTER || id != _pendingScatterId) return;
-        _pendingScatterId = 0;
+        if (objectType != _pendingConfirmType || id != _pendingConfirmId) return;
+        _pendingConfirmType = null;
+        _pendingConfirmId = 0;
         if (!_active || !accepted || !_instantRemove) return;
-        if (!_processedScatters.Add(id)) return;
-        PlayClickSound();
-        StartCoroutine(DeleteRequest("props/scatters", id, () => PropManager.Instance?.HideSource(true, id)));
+
+        switch (objectType)
+        {
+            case OBJECT_TYPE_PROP_SCATTER:
+                if (!_processedScatters.Add(id)) return;
+                PlayClickSound();
+                StartCoroutine(DeleteRequest("props/scatters", id, () => PropManager.Instance?.HideSource(true, id)));
+                break;
+            case OBJECT_TYPE_BUILDING:
+                ExecuteRemove(InputObjectType.BUILDING, id);
+                break;
+            case OBJECT_TYPE_PATH:
+                ExecuteRemove(InputObjectType.PATH, id);
+                break;
+        }
     }
 
     /// <summary>

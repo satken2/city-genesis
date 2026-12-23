@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Siirry seuraavaan vuoroon painamalla ”Aloita”",
     "bulldozerOn": "Puskutraktori: PÄÄLLÄ (poista napsauttamalla)",
     "bulldozerConfirmScatter": "Tämä poistaa kaikki koriste-esineet ”{{name}}” koko levitysalueelta. Haluatko varmasti poistaa ne?",
+    "bulldozerConfirmBuilding": "”{{name}}” poistetaan heti vuokralaisineen ja asukkaineen, eikä sitä voi perua. Haluatko varmasti poistaa sen?",
+    "bulldozerConfirmPath": "”{{name}}” poistetaan heti, eikä sitä voi perua. Haluatko varmasti poistaa sen?",
     "bulldozerOff": "Puskutraktori (poista tyhjiä tontteja, suunniteltuja rakennuksia/teitä ja maaston koriste-esineitä)",
     "bulldozerInstantOn": "Puskutraktori: PÄÄLLÄ (napsautus poistaa heti, ei voi perua)",
     "bulldozerInstantOff": "Puskutraktori (poista heti rakennuksia, teitä, tyhjiä tontteja ja maaston koriste-esineitä)",

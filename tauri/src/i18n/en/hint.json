@@ -45,7 +45,7 @@
     "cityDevelopmentAutoGrowth": "Set the expansion size, check the plan with Preview, then confirm. Optionally Ctrl+drag over existing roads to limit where the city expands. Drag to pan; scroll to zoom.",
     "cityMap": "A map of the whole city. Drag to pan; scroll to zoom. Switch layers and heatmaps, and use the side panel to search places, get directions and drop pins.",
     "bulldozer": "Click to delete empty lots, planned buildings, roads and railways, and individually placed props. Press the button again to stop.",
-    "bulldozerInstant": "Click to delete buildings, roads, empty lots and terrain props at once, without confirmation or undo. Buildings go with their tenants and residents. City hall, border checkpoints and transit segments are protected.",
+    "bulldozerInstant": "Click to delete buildings, roads, empty lots and terrain props immediately (started or completed buildings and roads, and scattered props, ask for confirmation). Buildings go with their tenants and residents, and deletion cannot be undone. City hall, border checkpoints and transit segments are protected.",
     "transitCreation": "Left-click to place stops in order, then click the first stop to close the loop. For a round trip, place the return stops too. Once closed, drag points to move them, drag a segment for a waypoint, right-click to delete.",
     "transitRouteEdit": "Drag points to move them, click a segment to add a stop, drag a segment to add a waypoint, right-click to delete. Drop a stop onto another stop to stop there again.",
     "transitManagement": "All transit lines. Click a row to open the line, where you change its fare and frequency, edit its route or close it.",

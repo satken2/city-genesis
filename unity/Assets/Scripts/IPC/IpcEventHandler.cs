@@ -360,7 +360,7 @@ public class IpcEventHandler : MonoBehaviour
 
     /// <summary>
     /// remove_object.confirm_result → RemovalManager.OnConfirmResult()
-    /// Receives UI confirmation replies for bulldoze targets (scatter props).
+    /// Receives UI confirmation replies for bulldoze targets (started/completed buildings or paths, and scatter props).
     /// If accepted, RemovalManager issues DELETE and an incremental reload.
     /// </summary>
     private void HandleRemoveObjectConfirmResult(string objectType, int id, bool accepted)

@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Presiona «Iniciar» para avanzar al siguiente turno",
     "bulldozerOn": "Bulldozer: ACTIVADO (clic para eliminar)",
     "bulldozerConfirmScatter": "Se eliminarán todos los props “{{name}}” del área dispersa. ¿Eliminar toda el área?",
+    "bulldozerConfirmBuilding": "Se eliminará “{{name}}” al instante junto con sus ocupantes y ciudadanos, y no se puede deshacer. ¿Eliminar?",
+    "bulldozerConfirmPath": "Se eliminará “{{name}}” al instante y no se puede deshacer. ¿Eliminar?",
     "bulldozerOff": "Bulldozer (elimina parcelas vacías, obras planeadas y props del terreno)",
     "bulldozerInstantOn": "Bulldozer: ACTIVADO (clic para eliminar al instante; no se puede deshacer)",
     "bulldozerInstantOff": "Bulldozer (elimina al instante edificios, calles, parcelas vacías y props del terreno)",

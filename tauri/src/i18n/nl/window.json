@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Druk op “Starten” om naar de volgende beurt te gaan",
     "bulldozerOn": "Bulldozer: AAN (klik om te verwijderen)",
     "bulldozerConfirmScatter": "Hiermee verwijder je alle verspreide decorobjecten “{{name}}” in het hele gebied. Het hele gebied verwijderen?",
+    "bulldozerConfirmBuilding": "Hiermee verwijder je “{{name}}” direct met huurders en burgers; dit kan niet ongedaan worden gemaakt. Toch verwijderen?",
+    "bulldozerConfirmPath": "Hiermee verwijder je “{{name}}” direct; dit kan niet ongedaan worden gemaakt. Toch verwijderen?",
     "bulldozerOff": "Bulldozer (lege percelen, geplande gebouwen/wegen en decorobjecten verwijderen)",
     "bulldozerInstantOn": "Bulldozer: AAN (klik om direct te verwijderen; niet ongedaan te maken)",
     "bulldozerInstantOff": "Bulldozer (gebouwen, wegen, lege percelen en decorobjecten direct verwijderen)",

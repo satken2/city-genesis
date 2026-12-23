@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Pressione “Iniciar” para avançar para o próximo turno",
     "bulldozerOn": "Demolir: ATIVADO (clique para remover)",
     "bulldozerConfirmScatter": "Todos os objetos decorativos “{{name}}” distribuídos nesta área serão excluídos junto com a área. Deseja mesmo excluir?",
+    "bulldozerConfirmBuilding": "“{{name}}” será excluído na hora junto com os ocupantes e cidadãos, sem como desfazer. Deseja mesmo excluir?",
+    "bulldozerConfirmPath": "“{{name}}” será excluído na hora, sem como desfazer. Deseja mesmo excluir?",
     "bulldozerOff": "Demolir (remove lotes vazios, edifícios/vias planejados e objetos decorativos do terreno)",
     "bulldozerInstantOn": "Demolir: ATIVADO (clique para excluir na hora; não pode ser desfeito)",
     "bulldozerInstantOff": "Demolir (exclui na hora edifícios, vias, lotes vazios e objetos decorativos do terreno)",

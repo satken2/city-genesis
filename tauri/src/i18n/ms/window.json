@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Tekan “Mula” untuk meneruskan ke giliran seterusnya",
     "bulldozerOn": "Jentolak: HIDUP (klik untuk membuang)",
     "bulldozerConfirmScatter": "Semua objek hiasan “{{name}}” yang ditabur akan dipadam bersama kawasan taburannya. Betul-betul padam?",
+    "bulldozerConfirmBuilding": "“{{name}}” akan dipadam serta-merta bersama penyewa dan penghuninya, dan tidak boleh dibatalkan. Betul-betul padam?",
+    "bulldozerConfirmPath": "“{{name}}” akan dipadam serta-merta dan tidak boleh dibatalkan. Betul-betul padam?",
     "bulldozerOff": "Jentolak (buang lot kosong, bangunan/jalan yang dirancang & objek hiasan rupa bumi)",
     "bulldozerInstantOn": "Jentolak: HIDUP (klik untuk padam serta-merta; tidak boleh dibatalkan)",
     "bulldozerInstantOff": "Jentolak (padam serta-merta bangunan, jalan, lot kosong & objek hiasan rupa bumi)",

@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "「開始」を押してターンを進めましょう",
     "bulldozerOn": "ブルドーザ: ON（クリックで削除）",
     "bulldozerConfirmScatter": "範囲配置されたプロップ「{{name}}」を、散布範囲ごとすべて削除します。本当に削除しますか？",
+    "bulldozerConfirmBuilding": "「{{name}}」を即時に削除します。入居者や市民も一緒に消え、元に戻せません。本当に削除しますか？",
+    "bulldozerConfirmPath": "「{{name}}」を即時に削除します。元に戻せません。本当に削除しますか？",
     "bulldozerOff": "ブルドーザ（空き地・計画中の建物/道路・地形プロップを削除）",
     "bulldozerInstantOn": "ブルドーザ: ON（クリックで即時削除。元に戻せません）",
     "bulldozerInstantOff": "ブルドーザ（建物・道路・空き地・地形プロップを即時削除）",

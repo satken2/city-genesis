@@ -1733,18 +1733,21 @@ public class IpcClient : MonoBehaviour
 
     /// <summary>
     /// Sends remove_object:request_confirm.
-    /// When bulldozing irreversible, broad-impact targets (scatter props, e.g. entire forests),
-    /// Unity requests UI confirmation instead of deleting immediately. The persistent cockpit displays a dialog
-    /// and returns remove_object:confirm_result. object_type is "prop_scatter".
+    /// When bulldozing irreversible targets in scenario authoring mode (started/completed buildings or paths, or
+    /// scatter props such as entire forests), Unity requests UI confirmation instead of deleting immediately.
+    /// The persistent cockpit displays a dialog and returns remove_object:confirm_result.
+    /// object_type is "prop_scatter", "building", or "path".
     /// </summary>
-    public void EmitRemoveObjectRequestConfirm(string objectType, int id, int propType)
+    public void EmitRemoveObjectRequestConfirm(string objectType, int id, int? propType = null, int? variant = null, string name = null)
     {
         var payload = new Dictionary<string, object>
         {
             ["object_type"] = objectType,
             ["id"] = id,
-            ["prop_type"] = propType
         };
+        if (propType.HasValue) payload["prop_type"] = propType.Value;
+        if (variant.HasValue) payload["variant"] = variant.Value;
+        if (!string.IsNullOrEmpty(name)) payload["name"] = name;
 
         SendEnvelope("remove_object:request_confirm", payload);
     }

@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Tryck på ”Start” för att gå vidare till nästa omgång",
     "bulldozerOn": "Bulldozer: PÅ (klicka för att ta bort)",
     "bulldozerConfirmScatter": "Alla dekorobjekt av typen ”{{name}}” i det utspridda området tas bort. Vill du ta bort hela området?",
+    "bulldozerConfirmBuilding": "”{{name}}” tas bort direkt tillsammans med hyresgäster och medborgare, och det går inte att ångra. Vill du ta bort den?",
+    "bulldozerConfirmPath": "”{{name}}” tas bort direkt, och det går inte att ångra. Vill du ta bort den?",
     "bulldozerOff": "Bulldozer (ta bort tomma tomter, planerade byggnader/vägar och dekorobjekt i terrängen)",
     "bulldozerInstantOn": "Bulldozer: PÅ (klicka för att ta bort direkt – går inte att ångra)",
     "bulldozerInstantOff": "Bulldozer (ta bort byggnader, vägar, tomma tomter och dekorobjekt i terrängen direkt)",

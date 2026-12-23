@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Tryk på »Start« for at gå videre til næste runde",
     "bulldozerOn": "Bulldozer: TIL (klik for at fjerne)",
     "bulldozerConfirmScatter": "Alle dekorationsobjekter af typen »{{name}}« i det spredte område slettes. Vil du slette hele området?",
+    "bulldozerConfirmBuilding": "»{{name}}« slettes straks sammen med lejere og borgere, og det kan ikke fortrydes. Vil du slette den?",
+    "bulldozerConfirmPath": "»{{name}}« slettes straks, og det kan ikke fortrydes. Vil du slette den?",
     "bulldozerOff": "Bulldozer (fjern tomme parceller, planlagte bygninger/veje og dekorationsobjekter i terrænet)",
     "bulldozerInstantOn": "Bulldozer: TIL (klik for at slette med det samme – kan ikke fortrydes)",
     "bulldozerInstantOff": "Bulldozer (slet straks bygninger, veje, tomme parceller og dekorationsobjekter i terrænet)",

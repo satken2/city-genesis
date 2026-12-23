@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Stiskněte „Spustit“ a přejděte do dalšího kola",
     "bulldozerOn": "Buldozer: ZAP (kliknutím odstraníte)",
     "bulldozerConfirmScatter": "Budou smazány všechny dekorativní objekty „{{name}}“ v celé oblasti rozmístění. Opravdu chcete smazat celou oblast?",
+    "bulldozerConfirmBuilding": "„{{name}}“ se okamžitě smaže i s nájemci a občany a nelze to vrátit zpět. Opravdu chcete pokračovat?",
+    "bulldozerConfirmPath": "„{{name}}“ se okamžitě smaže a nelze to vrátit zpět. Opravdu chcete pokračovat?",
     "bulldozerOff": "Buldozer (odstraní prázdné parcely, plánované budovy a silnice a dekorativní objekty v terénu)",
     "bulldozerInstantOn": "Buldozer: ZAP (kliknutím okamžitě smažete; nelze vrátit zpět)",
     "bulldozerInstantOff": "Buldozer (okamžitě smaže budovy, silnice, prázdné parcely a dekorativní objekty v terénu)",

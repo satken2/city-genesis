@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Naciśnij „Start”, aby przejść do następnej tury",
     "bulldozerOn": "Spychacz: WŁ. (kliknij, aby usunąć)",
     "bulldozerConfirmScatter": "Wszystkie obiekty dekoracyjne „{{name}}” zostaną usunięte wraz z całym obszarem rozmieszczenia. Czy na pewno usunąć?",
+    "bulldozerConfirmBuilding": "„{{name}}” zostanie natychmiast usunięty wraz z najemcami i obywatelami, bez możliwości cofnięcia. Czy na pewno usunąć?",
+    "bulldozerConfirmPath": "„{{name}}” zostanie natychmiast usunięty, bez możliwości cofnięcia. Czy na pewno usunąć?",
     "bulldozerOff": "Spychacz (usuwa puste działki, planowane budynki i drogi oraz obiekty dekoracyjne terenu)",
     "bulldozerInstantOn": "Spychacz: WŁ. (kliknij, aby natychmiast usunąć; nie można cofnąć)",
     "bulldozerInstantOff": "Spychacz (natychmiast usuwa budynki, drogi, puste działki i obiekty dekoracyjne terenu)",

@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Prima «Iniciar» para avançar para o turno seguinte",
     "bulldozerOn": "Bulldozer: ligado (clique para remover)",
     "bulldozerConfirmScatter": "Vão ser eliminados todos os elementos decorativos «{{name}}» desta área de dispersão. Pretende mesmo eliminar a área inteira?",
+    "bulldozerConfirmBuilding": "«{{name}}» será eliminado de imediato juntamente com ocupantes e cidadãos, sem volta atrás. Pretende mesmo eliminar?",
+    "bulldozerConfirmPath": "«{{name}}» será eliminado de imediato, sem volta atrás. Pretende mesmo eliminar?",
     "bulldozerOff": "Bulldozer (remover lotes vazios, edifícios/estradas planeados e elementos decorativos do terreno)",
     "bulldozerInstantOn": "Bulldozer: ligado (clique para eliminar de imediato; não é possível anular)",
     "bulldozerInstantOff": "Bulldozer (eliminar de imediato edifícios, estradas, lotes vazios e elementos decorativos do terreno)",

@@ -13,8 +13,10 @@
  *   the icon panel (`hudMode`, shared across windows).
  *   While enabled, use construction-site yellow/black stripes (`cockpit--bulldozer`) across the panel to prevent
  *   accidental deletion after forgetting to exit.
- *   In scenario authoring mode (scenarioMode), clicking buildings/roads deletes them immediately without
- *   confirmation or undo. Normally, only vacant land, planned buildings/roads, and terrain props are eligible.
+ *   In scenario authoring mode (scenarioMode), started/completed buildings and roads and scattered prop areas
+ *   become removable with a confirmation dialog, while vacant land, planned buildings/roads, and individual
+ *   terrain props delete immediately. Normally, only vacant land, planned buildings/roads, and individual props
+ *   are eligible.
  * - Public service adequacy: vertical bars show electricity/water demand against the smaller of service and
  *   high-voltage goods capacity, and import/export handling against trade hub capacity. A bar shows a cross
  *   instead when its capacity is zero, i.e. the facility is not built yet. Click to open public facilities.
@@ -83,6 +85,7 @@ import {
 } from "../../utils/cityNotifications";
 import { executeEpochs, showPopulationLimitNotice } from "../../utils/epochExecution";
 import { BudgetMiniMeter } from "./BudgetMiniMeter";
+import { resolveRemoveObjectConfirmMessage, type RemoveObjectConfirmPayload } from "./bulldozerConfirm";
 import { EpochCountdown } from "./EpochCountdown";
 import { EpochProgressOverlay } from "./EpochProgressOverlay";
 import { PublicServiceGauges } from "./PublicServiceGauges";
@@ -176,11 +179,9 @@ export function Cockpit() {
   }, []);
 
   /**
-   * Confirmed bulldozer deletion. Unity asks this persistent window before removing area-placed props (such as
-   * forests).
-   * Removing an entire scatter area is irreversible, so show confirmation and always return an answer, including
-   * cancellation.
-   * Otherwise Unity remains pending and rejects the next click on area-placed props.
+   * Confirmed bulldozer deletion. Unity asks this persistent window before removing irreversible targets in
+   * scenario authoring mode (started/completed buildings or roads, and area-placed props such as forests).
+   * Always return an answer, including cancellation; otherwise Unity remains pending and ignores further clicks.
    */
   useEffect(() => {
     const appWindow = getCurrentWindow();
@@ -188,22 +189,25 @@ export function Cockpit() {
     let disposed = false;
 
     appWindow
-      .listen<{ object_type: string; id: number; prop_type?: number }>(
+      .listen<RemoveObjectConfirmPayload>(
         IPC_EVENT_REMOVE_OBJECT_REQUEST_CONFIRM,
         async (event) => {
           const payload = event.payload;
           if (!payload?.object_type || payload.id == null) return;
-          const name =
-            payload.prop_type != null
-              ? masterData?.prop_types?.[payload.prop_type]?.display_name ?? String(payload.prop_type)
-              : "";
-          // Cancel and closing with × also return false, ensuring Unity's pending confirmation is cleared.
-          const accepted = await requestConfirm({
-            message: t("taskbar.bulldozerConfirmScatter", { name }),
-            confirmLabel: t("common.delete"),
-            tone: "danger",
-          });
-          void sendRemoveObjectConfirmResult(payload.object_type, payload.id, accepted).catch(console.error);
+          const message = resolveRemoveObjectConfirmMessage(payload, masterData, t);
+          let accepted = false;
+          try {
+            if (message !== null) {
+              // Cancel and closing with × also return false, ensuring Unity's pending confirmation is cleared.
+              accepted = await requestConfirm({
+                message,
+                confirmLabel: t("common.delete"),
+                tone: "danger",
+              });
+            }
+          } finally {
+            void sendRemoveObjectConfirmResult(payload.object_type, payload.id, accepted).catch(console.error);
+          }
         },
       )
       .then((fn) => (disposed ? fn() : (unlisten = fn)))
@@ -337,8 +341,8 @@ export function Cockpit() {
   /**
    * Toggle bulldozer (object removal) mode.
    * Enable sends STATE_REMOVE_OBJECTS; disable restores STATE_NORMAL in Unity.
-   * In scenario authoring mode (scenarioMode), include instant_remove to delete buildings/roads immediately,
-   * regardless of status and without confirmation, and to allow picking/removing scattered prop areas.
+   * In scenario authoring mode (scenarioMode), include instant_remove so started/completed buildings and roads
+   * and scattered prop areas become removable with confirmation.
    * The UI supplies this because Unity does not know the play mode.
    * windowType "bulldozer" is only a sender label; no window opens.
    */

@@ -137,6 +137,117 @@ public static class BuildingPlacementQA
         UnityEngine.Object.DestroyImmediate(parcels.gameObject);
     }
 
+    static void CheckScenarioRemovalConfirmation()
+    {
+        var constants = source.GetType("Constants");
+        var inputObjType = source.GetType("InputObjectType");
+        int buildingObjType = (int)inputObjType.GetField("BUILDING").GetValue(null);
+        int pathObjType = (int)inputObjType.GetField("PATH").GetValue(null);
+        int statusPending = (int)constants.GetField("STATUS_PENDING").GetValue(null);
+        int statusScheduled = (int)constants.GetField("STATUS_SCHEDULED_CONSTRUCTION").GetValue(null);
+        int statusConstructing = (int)constants.GetField("STATUS_CONSTRUCTING").GetValue(null);
+        int statusActive = (int)constants.GetField("STATUS_ACTIVE").GetValue(null);
+        int typeBuilding = (int)constants.GetField("TYPE_BUILDING").GetValue(null);
+        int typeCity = (int)constants.GetField("TYPE_CITY").GetValue(null);
+        int pathStreet = (int)constants.GetField("PATH_STREET").GetValue(null);
+        int pathTransport = (int)constants.GetField("PATH_TRANSPORT").GetValue(null);
+
+        var buildings = Add("BuildingManager");
+        var paths = Add("PathManager");
+        var removal = Add("RemovalManager");
+        var bmInstance = buildings.GetType().GetProperty("Instance").GetSetMethod(true);
+        bmInstance.Invoke(null, new object[] { buildings });
+        Set(removal, "_pathManager", paths);
+        try
+        {
+            var bCache = (IDictionary)Get(buildings, "buildingDataCache");
+            object MakeBuilding(int id, int type, int status, string name)
+            {
+                var b = Activator.CreateInstance(source.GetType("GeneratedModels.BuildingSummary"));
+                Set(b, "agent_id", id);
+                Set(b, "type", type);
+                Set(b, "variant", 101);
+                Set(b, "status", status);
+                Set(b, "name", name);
+                return b;
+            }
+            bCache[601] = MakeBuilding(601, typeBuilding, statusActive, "Active Tower");
+            bCache[602] = MakeBuilding(602, typeBuilding, statusConstructing, "Building Site");
+            bCache[603] = MakeBuilding(603, typeBuilding, statusPending, "Planned House");
+            bCache[604] = MakeBuilding(604, typeCity, statusActive, "City Hall");
+
+            var pCache = (IDictionary)Get(paths, "pathDataCache");
+            object MakePath(int id, int pathType, int status, string name)
+            {
+                var p = Activator.CreateInstance(source.GetType("GeneratedModels.PathSummary"));
+                Set(p, "path_id", id);
+                Set(p, "path_type", pathType);
+                Set(p, "path_variant", 201);
+                Set(p, "status", status);
+                Set(p, "name", name);
+                return p;
+            }
+            pCache[701] = MakePath(701, pathStreet, statusActive, "");
+            pCache[702] = MakePath(702, pathStreet, statusScheduled, "");
+            pCache[703] = MakePath(703, pathTransport, statusActive, "");
+
+            // Normal mode: only planned buildings/paths are removable.
+            Call(removal, "BeginRemovalMode", false);
+            Check(!(bool)Call(removal, "IsRemovable", buildingObjType, 601), "normal bulldozer rejects active building");
+            Check(!(bool)Call(removal, "IsRemovable", buildingObjType, 602), "normal bulldozer rejects constructing building");
+            Check((bool)Call(removal, "IsRemovable", buildingObjType, 603), "normal bulldozer allows planned building");
+            Check(!(bool)Call(removal, "IsRemovable", pathObjType, 701), "normal bulldozer rejects active road");
+            Check((bool)Call(removal, "IsRemovable", pathObjType, 702), "normal bulldozer allows planned road");
+
+            // Scenario mode: started/completed buildings and paths become removable, but require confirmation first.
+            Call(removal, "BeginRemovalMode", true);
+            Check((bool)Call(removal, "IsRemovable", buildingObjType, 601), "scenario bulldozer allows active building");
+            Check((bool)Call(removal, "IsRemovable", buildingObjType, 602), "scenario bulldozer allows constructing building");
+            Check(!(bool)Call(removal, "IsRemovable", buildingObjType, 604), "scenario bulldozer protects city hall");
+            Check((bool)Call(removal, "IsRemovable", pathObjType, 701), "scenario bulldozer allows active road");
+            Check(!(bool)Call(removal, "IsRemovable", pathObjType, 703), "scenario bulldozer protects transit segment");
+
+            Call(removal, "TryRemove", buildingObjType, 601);
+            Check((string)Get(removal, "_pendingConfirmType") == "building" && (int)Get(removal, "_pendingConfirmId") == 601,
+                "active building requests confirmation instead of immediate delete");
+            Check((int)Get(removal, "_processed").GetType().GetProperty("Count").GetValue(Get(removal, "_processed")) == 0,
+                "pending confirmation does not mark building as processed");
+
+            // Clicking another target while awaiting confirmation must not overwrite pending state.
+            Call(removal, "TryRemove", pathObjType, 701);
+            Check((string)Get(removal, "_pendingConfirmType") == "building" && (int)Get(removal, "_pendingConfirmId") == 601,
+                "clicks while awaiting confirmation do not overwrite pending target");
+
+            // Mismatched confirmation reply is ignored; cancellation clears pending state without deleting.
+            Call(removal, "OnConfirmResult", "path", 701, false);
+            Check((int)Get(removal, "_pendingConfirmId") == 601, "mismatched confirm reply is ignored");
+            Call(removal, "OnConfirmResult", "building", 601, false);
+            Check(Get(removal, "_pendingConfirmType") == null && (int)Get(removal, "_pendingConfirmId") == 0,
+                "cancelling confirmation clears pending target");
+
+            // Under-construction building also requests confirmation.
+            Call(removal, "TryRemove", buildingObjType, 602);
+            Check((string)Get(removal, "_pendingConfirmType") == "building" && (int)Get(removal, "_pendingConfirmId") == 602,
+                "constructing building also requests confirmation");
+            Call(removal, "OnConfirmResult", "building", 602, false);
+
+            // Active road requests confirmation and clears on cancel.
+            Call(removal, "TryRemove", pathObjType, 701);
+            Check((string)Get(removal, "_pendingConfirmType") == "path" && (int)Get(removal, "_pendingConfirmId") == 701,
+                "active road requests confirmation instead of immediate delete");
+            Call(removal, "EndRemovalMode");
+            Check(Get(removal, "_pendingConfirmType") == null && (int)Get(removal, "_pendingConfirmId") == 0,
+                "exiting removal mode clears pending confirmation");
+        }
+        finally
+        {
+            bmInstance.Invoke(null, new object[] { null });
+            UnityEngine.Object.DestroyImmediate(removal.gameObject);
+            UnityEngine.Object.DestroyImmediate(paths.gameObject);
+            UnityEngine.Object.DestroyImmediate(buildings.gameObject);
+        }
+    }
+
     // Of the cursor's terrain-hover handling (OnTerrainHoverDirect), resolve only the position and snapping, excluding preview-mesh generation.
     static void Hover(object manager, Vector3 cursor)
     {
@@ -314,6 +425,7 @@ public static class BuildingPlacementQA
             Check(Property(manager, "PlacementMode").ToString() == "Parcel", "copy placement cannot leave parcel mode");
             CheckCityHallOwnership(manager, (IDictionary)Get(master, "agentMasterById"));
             CheckTemporaryParcelHidden(manager, (IDictionary)Get(master, "agentMasterById"));
+            CheckScenarioRemovalConfirmation();
             Call(manager, "SetBuildingMode", false);
             Check(!(bool)Property(manager, "PlacementActive"), "ending construction disables placement controls");
             File.WriteAllText(report, $"PASS: {checks} Unity building placement state checks");

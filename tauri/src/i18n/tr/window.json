@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Sonraki tura geçmek için “Başlat”a basın",
     "bulldozerOn": "Buldozer: AÇIK (silmek için tıklayın)",
     "bulldozerConfirmScatter": "Alana yayılmış “{{name}}” dekor nesnelerinin tümü, yayılma alanıyla birlikte silinecek. Silmek istediğinizden emin misiniz?",
+    "bulldozerConfirmBuilding": "“{{name}}” kiracıları ve vatandaşlarıyla birlikte anında silinecek ve geri alınamaz. Silmek istediğinizden emin misiniz?",
+    "bulldozerConfirmPath": "“{{name}}” anında silinecek ve geri alınamaz. Silmek istediğinizden emin misiniz?",
     "bulldozerOff": "Buldozer (boş parselleri, planlanan bina/yolları ve arazi dekor nesnelerini siler)",
     "bulldozerInstantOn": "Buldozer: AÇIK (anında silmek için tıklayın; geri alınamaz)",
     "bulldozerInstantOff": "Buldozer (binaları, yolları, boş parselleri ve arazi dekor nesnelerini anında siler)",

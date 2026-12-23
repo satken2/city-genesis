@@ -651,7 +651,8 @@ public static partial class PropsQA
             Check((bool)Field(removal, "_hasHover") && (bool)Field(Field(removal, "_hover"), "scatter"),
                 "scenario bulldozer must hover scatter");
             Check((bool)removalType.GetMethod("TryRemovePropAt").Invoke(removal, new object[] { scatterRay, 100f })
-                && (int)Field(removal, "_pendingScatterId") == 12,
+                && (string)Field(removal, "_pendingConfirmType") == "prop_scatter"
+                && (int)Field(removal, "_pendingConfirmId") == 12,
                 "scenario bulldozer must request confirmation for scatter");
             removalType.GetMethod("EndRemovalMode").Invoke(removal, null);
         }

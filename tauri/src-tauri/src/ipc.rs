@@ -780,8 +780,9 @@ pub fn handle_incoming_message(
             let _ = app.emit("edit_prop:placement_settings", envelope.payload);
         }
         "remove_object:request_confirm" => {
-            // Deletion confirmation request when the bulldozer clicks an area-placed prop (such as a forest). Only the
-            // persistent cockpit shows a confirmation dialog and returns the result via remove_object:confirm_result.
+            // Deletion confirmation request when the bulldozer clicks an irreversible target in scenario authoring mode
+            // (a started/completed building or road, or an area-placed prop such as a forest). Only the persistent
+            // cockpit shows a confirmation dialog and returns the result via remove_object:confirm_result.
             let _ = app.emit_to(window::LABEL_COCKPIT, "remove_object:request_confirm", envelope.payload);
         }
         "view:current_state" => {

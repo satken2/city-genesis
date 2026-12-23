@@ -977,10 +977,10 @@ export async function sendEditPropChangeSettings(params: {
 
 /**
  * `remove_object:confirm_result`
- * Return a dialog answer for Unity's bulldozer confirmation request (`remove_object:request_confirm`,
- * area-placed props). accepted=true makes Unity DELETE and reload differences. Unity never deletes before
- * receiving an answer. Cancellation only closes the dialog, but always return false to release Unity's pending
- * confirmation.
+ * Return a dialog answer for Unity's bulldozer confirmation request (`remove_object:request_confirm`, for
+ * started/completed buildings or paths and area-placed props in scenario authoring mode). accepted=true makes
+ * Unity DELETE and reload differences. Unity never deletes before receiving an answer. Cancellation only closes
+ * the dialog, but always return false to release Unity's pending confirmation.
  */
 export async function sendRemoveObjectConfirmResult(
   objectType: string,

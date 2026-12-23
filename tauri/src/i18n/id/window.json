@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "Tekan “Mulai” untuk melanjutkan ke giliran berikutnya",
     "bulldozerOn": "Buldoser: AKTIF (klik untuk menghapus)",
     "bulldozerConfirmScatter": "Semua objek dekoratif “{{name}}” yang disebar di area ini akan dihapus bersama seluruh area sebarannya. Yakin ingin menghapus?",
+    "bulldozerConfirmBuilding": "“{{name}}” akan langsung dihapus bersama penyewa dan warganya, dan tidak dapat dikembalikan. Yakin ingin menghapus?",
+    "bulldozerConfirmPath": "“{{name}}” akan langsung dihapus dan tidak dapat dikembalikan. Yakin ingin menghapus?",
     "bulldozerOff": "Buldoser (hapus lahan kosong, bangunan/jalan yang direncanakan, dan objek dekoratif medan)",
     "bulldozerInstantOn": "Buldoser: AKTIF (klik untuk langsung menghapus; tidak dapat dibatalkan)",
     "bulldozerInstantOff": "Buldoser (langsung hapus bangunan, jalan, lahan kosong, dan objek dekoratif medan)",

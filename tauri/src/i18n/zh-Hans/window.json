@@ -183,6 +183,8 @@
     "cockpitFirstTurn": "点击“开始”推进回合",
     "bulldozerOn": "推土机：开（点击拆除）",
     "bulldozerConfirmScatter": "将删除散布区域内的全部“{{name}}”装饰物。确定要整片删除吗？",
+    "bulldozerConfirmBuilding": "将立即删除“{{name}}”及其入驻者和市民，且无法恢复。确定要删除吗？",
+    "bulldozerConfirmPath": "将立即删除“{{name}}”，且无法恢复。确定要删除吗？",
     "bulldozerOff": "推土机（拆除空地、规划中的建筑/道路及地形装饰物）",
     "bulldozerInstantOn": "推土机：开（点击立即删除，无法撤销）",
     "bulldozerInstantOff": "推土机（立即删除建筑、道路、空地及地形装饰物）",
