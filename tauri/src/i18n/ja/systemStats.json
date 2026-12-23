@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "シミュレーションの近似",
-      "intro": "大規模な都市向けに、計算を簡略化する設定を追加予定です。現在は変更できません。",
-      "warning": "ゲームバランスに影響がある可能性があります。元に戻せません",
-      "irreversible": "近似によって生じた変化は、その後のターンにも残ります。有効化した近似を解除したり、近似度を下げたりすることはできません。",
-      "undecided": "未定",
-      "candidates": "候補まで",
-      "epochs": "ターンごと",
+      "description": "見比べる数や見積もりに使う数を増やすほど、まとめる範囲を狭くするほど、計算は正確になり、ターンの処理に時間がかかります。",
+      "warning": "ゲームバランスに影響がある可能性があります。",
+      "reset": "既定に戻す",
       "off": "オフ",
       "on": "オン",
-      "goods": {
-        "label": "商品の購入候補数",
-        "description": "価格や距離を比べる購入先の数を制限します。"
-      },
-      "jobs": {
-        "label": "就職・転職の候補数",
-        "description": "賃金や通勤条件を比べる勤務先の数を制限します。"
-      },
-      "housing": {
-        "label": "転居先の候補数",
-        "description": "家賃や立地を比べる住まいの数を制限します。"
-      },
-      "interval": {
-        "label": "定期的な判断の間隔",
-        "description": "買い物先や転職・転居先を見直す頻度を下げます。"
-      },
-      "aggregation": {
-        "label": "似た市民・世帯をまとめて計算",
-        "description": "条件が似た市民や世帯の一部の判断を、集団として扱います。"
+      "item": {
+        "group_household_shopping": "近所の世帯の買い物をまとめて計算",
+        "shopping_group_percent": "買い物をまとめる世帯の予算の差",
+        "home_search_group": "まとめて住まいを探す世帯の数",
+        "stores_compared": "毎日の買い物で見比べる店の数",
+        "suppliers_compared": "仕入れで見比べる売り手の数",
+        "jobs_compared": "仕事探しで見比べる求人の数",
+        "homes_compared": "引っ越しで見比べる住宅の数",
+        "tenant_sites_compared": "店や会社の移転で見比べる物件の数",
+        "entry_sites_compared": "出店で地区ごとに見比べる区画の数",
+        "sales_households": "店の売上の見積もりに使う世帯の数",
+        "applicants_sampled": "応募数の見積もりに使う求職者の数",
+        "trade_partners_sampled": "通勤と納品の費用を見積もる相手の数"
       }
     },
     "status": {

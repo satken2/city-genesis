@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Simulation approximation",
-      "intro": "Options to simplify calculations for large cities are planned. These settings cannot be changed yet.",
-      "warning": "These changes may affect game balance. They cannot be undone.",
-      "irreversible": "Changes caused by approximation persist in later turns. Once enabled, approximation cannot be disabled or reduced.",
-      "undecided": "TBD",
-      "candidates": "candidates max.",
-      "epochs": "turns between reviews",
+      "description": "Comparing more options, using more samples for estimates and grouping less make the results more accurate, but turns take longer to process.",
+      "warning": "These changes may affect game balance.",
+      "reset": "Reset to default",
       "off": "Off",
       "on": "On",
-      "goods": {
-        "label": "Purchase candidates",
-        "description": "Limit the suppliers compared by price and distance."
-      },
-      "jobs": {
-        "label": "Job candidates",
-        "description": "Limit the employers compared by wages and commuting conditions."
-      },
-      "housing": {
-        "label": "Housing candidates",
-        "description": "Limit the homes compared by rent and location."
-      },
-      "interval": {
-        "label": "Routine decision interval",
-        "description": "Review shopping, job and housing choices less often."
-      },
-      "aggregation": {
-        "label": "Group similar citizens and households",
-        "description": "Make some decisions collectively for citizens or households with similar circumstances."
+      "item": {
+        "group_household_shopping": "Group neighboring households when they shop",
+        "shopping_group_percent": "Budget difference allowed when grouping shopping",
+        "home_search_group": "Households searching for homes as a group",
+        "stores_compared": "Stores compared for everyday shopping",
+        "suppliers_compared": "Sellers compared when buying supplies",
+        "jobs_compared": "Job openings compared when looking for work",
+        "homes_compared": "Homes compared when moving",
+        "tenant_sites_compared": "Properties compared when a shop or company relocates",
+        "entry_sites_compared": "Parcels compared per district when opening a store",
+        "sales_households": "Households used to estimate store sales",
+        "applicants_sampled": "Job seekers used to estimate applications",
+        "trade_partners_sampled": "Partners used to estimate commuting and delivery costs"
       }
     },
     "status": {

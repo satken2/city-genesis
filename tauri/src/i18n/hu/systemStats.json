@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Szimulációs közelítés",
-      "intro": "Nagy városokhoz a számítást egyszerűsítő beállítások érkeznek majd. Ezek egyelőre nem módosíthatók.",
-      "warning": "Hatással lehet a játékegyensúlyra. Nem vonható vissza",
-      "irreversible": "A közelítés okozta változások a későbbi körökben is megmaradnak. A bekapcsolt közelítés nem kapcsolható ki, és mértéke sem csökkenthető.",
-      "undecided": "Nincs eldöntve",
-      "candidates": "jelöltig",
-      "epochs": "körönként",
+      "description": "Minél több lehetőséget hasonlít össze, minél több mintát használ a becslésekhez, és minél kevesebbet von össze a játék, annál pontosabb a számítás, és annál tovább tart egy kör feldolgozása.",
+      "warning": "Hatással lehet a játékegyensúlyra.",
+      "reset": "Alapértelmezés visszaállítása",
       "off": "Ki",
       "on": "Be",
-      "goods": {
-        "label": "Vásárlási jelöltek száma",
-        "description": "Korlátozza az ár és távolság alapján összehasonlított beszállítók számát."
-      },
-      "jobs": {
-        "label": "Álláskeresési jelöltek száma",
-        "description": "Korlátozza a bér és ingázási feltételek alapján összehasonlított munkahelyek számát."
-      },
-      "housing": {
-        "label": "Költözési jelöltek száma",
-        "description": "Korlátozza a lakbér és elhelyezkedés alapján összehasonlított lakások számát."
-      },
-      "interval": {
-        "label": "Rendszeres döntések gyakorisága",
-        "description": "Ritkábban vizsgálják felül a vásárlás helyét, a munkahelyet és a lakóhelyet."
-      },
-      "aggregation": {
-        "label": "Hasonló polgárok és háztartások együttes számítása",
-        "description": "A hasonló helyzetű polgárok és háztartások egyes döntéseit csoportként kezeli."
+      "item": {
+        "group_household_shopping": "Szomszédos háztartások vásárlásainak együttes számítása",
+        "shopping_group_percent": "Megengedett költségvetési eltérés a vásárlások összevonásánál",
+        "home_search_group": "Együtt lakást kereső háztartások száma",
+        "stores_compared": "Napi bevásárláskor összehasonlított üzletek száma",
+        "suppliers_compared": "Beszerzéskor összehasonlított eladók száma",
+        "jobs_compared": "Álláskereséskor összehasonlított állások száma",
+        "homes_compared": "Költözéskor összehasonlított lakások száma",
+        "tenant_sites_compared": "Üzlet vagy cég költözésekor összehasonlított ingatlanok száma",
+        "entry_sites_compared": "Üzletnyitáskor kerületenként összehasonlított telkek száma",
+        "sales_households": "Az üzletek forgalmának becsléséhez használt háztartások száma",
+        "applicants_sampled": "A jelentkezések becsléséhez használt álláskeresők száma",
+        "trade_partners_sampled": "Az ingázási és szállítási költségek becsléséhez használt partnerek száma"
       }
     },
     "status": {

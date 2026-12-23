@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Simulatiebenadering",
-      "intro": "Er komen instellingen om de berekeningen voor grote steden te vereenvoudigen. Ze zijn nog niet te wijzigen.",
-      "warning": "Dit kan de spelbalans beïnvloeden. Je kunt het niet ongedaan maken.",
-      "irreversible": "Veranderingen door benadering blijven in latere beurten bestaan. Een ingeschakelde benadering kun je niet uitschakelen of afzwakken.",
-      "undecided": "Nog niet bepaald",
-      "candidates": "kandidaten max.",
-      "epochs": "beurten tussen herzieningen",
+      "description": "Hoe meer opties worden vergeleken, hoe meer steekproeven voor schattingen worden gebruikt en hoe minder er wordt gegroepeerd, hoe nauwkeuriger de berekening en hoe langer een beurt duurt.",
+      "warning": "Dit kan de spelbalans beïnvloeden.",
+      "reset": "Standaard herstellen",
       "off": "Uit",
       "on": "Aan",
-      "goods": {
-        "label": "Aankoopkandidaten",
-        "description": "Beperk het aantal leveranciers dat op prijs en afstand wordt vergeleken."
-      },
-      "jobs": {
-        "label": "Kandidaat-werkgevers",
-        "description": "Beperk het aantal werkgevers dat op loon en reisomstandigheden wordt vergeleken."
-      },
-      "housing": {
-        "label": "Kandidaat-woningen",
-        "description": "Beperk het aantal woningen dat op huur en ligging wordt vergeleken."
-      },
-      "interval": {
-        "label": "Interval routinebeslissingen",
-        "description": "Herzie winkel-, baan- en woonkeuzes minder vaak."
-      },
-      "aggregation": {
-        "label": "Vergelijkbare burgers en huishoudens samen berekenen",
-        "description": "Behandel sommige beslissingen van burgers of huishoudens in vergelijkbare omstandigheden als groep."
+      "item": {
+        "group_household_shopping": "Aankopen van naburige huishoudens samen berekenen",
+        "shopping_group_percent": "Toegestaan budgetverschil bij het samenvoegen van aankopen",
+        "home_search_group": "Huishoudens die samen een woning zoeken",
+        "stores_compared": "Winkels die worden vergeleken bij dagelijkse boodschappen",
+        "suppliers_compared": "Verkopers die worden vergeleken bij inkoop",
+        "jobs_compared": "Vacatures die worden vergeleken bij het zoeken naar werk",
+        "homes_compared": "Woningen die worden vergeleken bij een verhuizing",
+        "tenant_sites_compared": "Panden die worden vergeleken als een winkel of bedrijf verhuist",
+        "entry_sites_compared": "Percelen die per wijk worden vergeleken bij het openen van een winkel",
+        "sales_households": "Huishoudens voor het schatten van winkelverkopen",
+        "applicants_sampled": "Werkzoekenden voor het schatten van sollicitaties",
+        "trade_partners_sampled": "Partijen voor het schatten van reis- en leveringskosten"
       }
     },
     "status": {

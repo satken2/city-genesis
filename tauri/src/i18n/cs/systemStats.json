@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Zjednodušení simulace",
-      "intro": "Pro velká města se chystají nastavení, která zjednoduší výpočty. Zatím je nelze měnit.",
-      "warning": "Může to ovlivnit herní vyváženost. Změnu nelze vrátit zpět",
-      "irreversible": "Změny způsobené zjednodušením přetrvají i v dalších kolech. Zapnuté zjednodušení nelze vypnout ani zmírnit.",
-      "undecided": "Neurčeno",
-      "candidates": "kandidátů max.",
-      "epochs": "kol mezi revizemi",
+      "description": "Čím více možností se porovnává, čím více vzorků se použije k odhadům a čím méně se seskupuje, tím přesnější je výpočet a tím déle trvá zpracování kola.",
+      "warning": "Může to ovlivnit herní vyváženost.",
+      "reset": "Obnovit výchozí",
       "off": "Vypnuto",
       "on": "Zapnuto",
-      "goods": {
-        "label": "Kandidáti nákupu",
-        "description": "Omezí počet dodavatelů, u kterých se porovnává cena a vzdálenost."
-      },
-      "jobs": {
-        "label": "Kandidáti zaměstnání",
-        "description": "Omezí počet zaměstnavatelů, u kterých se porovnává mzda a dojíždění."
-      },
-      "housing": {
-        "label": "Kandidáti bydlení",
-        "description": "Omezí počet bytů, u kterých se porovnává nájemné a poloha."
-      },
-      "interval": {
-        "label": "Interval pravidelných rozhodnutí",
-        "description": "Sníží četnost, s jakou se přehodnocují nákupy, zaměstnání a bydlení."
-      },
-      "aggregation": {
-        "label": "Počítat podobné občany a domácnosti společně",
-        "description": "Některá rozhodnutí občanů a domácností v podobné situaci se počítají hromadně."
+      "item": {
+        "group_household_shopping": "Počítat nákupy sousedních domácností společně",
+        "shopping_group_percent": "Povolený rozdíl rozpočtu při seskupení nákupů",
+        "home_search_group": "Počet domácností hledajících bydlení společně",
+        "stores_compared": "Počet obchodů porovnávaných při běžném nákupu",
+        "suppliers_compared": "Počet prodejců porovnávaných při nákupu zásob",
+        "jobs_compared": "Počet pracovních nabídek porovnávaných při hledání práce",
+        "homes_compared": "Počet bytů a domů porovnávaných při stěhování",
+        "tenant_sites_compared": "Počet prostor porovnávaných při stěhování obchodu nebo firmy",
+        "entry_sites_compared": "Počet parcel porovnávaných v každé čtvrti při otevření obchodu",
+        "sales_households": "Počet domácností pro odhad tržeb obchodů",
+        "applicants_sampled": "Počet uchazečů pro odhad zájmu o pracovní místa",
+        "trade_partners_sampled": "Počet partnerů pro odhad nákladů na dojíždění a dodávky"
       }
     },
     "status": {

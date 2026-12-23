@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Approximation de la simulation",
-      "intro": "Des options pour simplifier les calculs des grandes villes sont prévues. Ces paramètres ne sont pas encore modifiables.",
-      "warning": "Ces changements peuvent affecter l’équilibre du jeu. Ils sont irréversibles.",
-      "irreversible": "Les effets de l’approximation persistent au fil des tours. Une fois activée, elle ne pourra être ni désactivée ni réduite.",
-      "undecided": "À définir",
-      "candidates": "candidats maximum",
-      "epochs": "tours entre réexamens",
+      "description": "Plus on compare d’options, plus on utilise d’échantillons pour les estimations et moins on regroupe, plus le calcul est précis et plus le tour est long à traiter.",
+      "warning": "Ces changements peuvent affecter l’équilibre du jeu.",
+      "reset": "Rétablir par défaut",
       "off": "Non",
       "on": "Oui",
-      "goods": {
-        "label": "Options d’achat",
-        "description": "Limiter les fournisseurs comparés selon le prix et la distance."
-      },
-      "jobs": {
-        "label": "Options d’emploi",
-        "description": "Limiter les employeurs comparés selon le salaire et le trajet domicile-travail."
-      },
-      "housing": {
-        "label": "Options de logement",
-        "description": "Limiter les logements comparés selon le loyer et l’emplacement."
-      },
-      "interval": {
-        "label": "Intervalle des décisions courantes",
-        "description": "Réexaminer moins souvent les choix d’achat, d’emploi et de logement."
-      },
-      "aggregation": {
-        "label": "Regrouper les citoyens et ménages similaires",
-        "description": "Prendre certaines décisions collectivement pour les citoyens ou ménages dans des situations similaires."
+      "item": {
+        "group_household_shopping": "Regrouper les achats des ménages voisins",
+        "shopping_group_percent": "Écart de budget admis pour regrouper les achats",
+        "home_search_group": "Ménages cherchant un logement ensemble",
+        "stores_compared": "Magasins comparés pour les achats quotidiens",
+        "suppliers_compared": "Vendeurs comparés pour l’approvisionnement",
+        "jobs_compared": "Offres comparées lors d’une recherche d’emploi",
+        "homes_compared": "Logements comparés lors d’un déménagement",
+        "tenant_sites_compared": "Locaux comparés lors du transfert d’un commerce ou d’une entreprise",
+        "entry_sites_compared": "Parcelles comparées par quartier pour ouvrir un magasin",
+        "sales_households": "Ménages servant à estimer les ventes des magasins",
+        "applicants_sampled": "Demandeurs d’emploi servant à estimer les candidatures",
+        "trade_partners_sampled": "Partenaires servant à estimer les coûts de trajet et de livraison"
       }
     },
     "status": {

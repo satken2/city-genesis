@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Aproximação da simulação",
-      "intro": "Estão previstas opções para simplificar os cálculos em cidades grandes. Por enquanto, não é possível alterá-las.",
-      "warning": "Pode afetar o balanceamento do jogo. Não é possível desfazer",
-      "irreversible": "As mudanças causadas pela aproximação permanecem nos turnos seguintes. Depois de ativada, a aproximação não pode ser desativada nem reduzida.",
-      "undecided": "A definir",
-      "candidates": "candidatos no máximo",
-      "epochs": "turnos entre revisões",
+      "description": "Quanto mais opções comparadas, mais amostras usadas nas estimativas e menos agrupamento, mais preciso é o cálculo e mais demorado é o turno.",
+      "warning": "Pode afetar o balanceamento do jogo.",
+      "reset": "Restaurar padrão",
       "off": "Desligado",
       "on": "Ligado",
-      "goods": {
-        "label": "Candidatos de compra",
-        "description": "Limita o número de fornecedores comparados por preço e distância."
-      },
-      "jobs": {
-        "label": "Candidatos de emprego",
-        "description": "Limita o número de empregadores comparados por salário e condições de deslocamento."
-      },
-      "housing": {
-        "label": "Candidatos de moradia",
-        "description": "Limita o número de moradias comparadas por aluguel e localização."
-      },
-      "interval": {
-        "label": "Intervalo das decisões periódicas",
-        "description": "Reduz a frequência com que os locais de compra, emprego e moradia são revistos."
-      },
-      "aggregation": {
-        "label": "Calcular em grupo cidadãos e domicílios semelhantes",
-        "description": "Trata como grupo algumas decisões de cidadãos ou domicílios em condições semelhantes."
+      "item": {
+        "group_household_shopping": "Calcular em grupo as compras de domicílios vizinhos",
+        "shopping_group_percent": "Diferença de orçamento permitida ao agrupar compras",
+        "home_search_group": "Domicílios que procuram moradia em grupo",
+        "stores_compared": "Lojas comparadas nas compras do dia a dia",
+        "suppliers_compared": "Vendedores comparados no abastecimento",
+        "jobs_compared": "Vagas comparadas na busca por emprego",
+        "homes_compared": "Moradias comparadas em uma mudança",
+        "tenant_sites_compared": "Imóveis comparados na mudança de uma loja ou empresa",
+        "entry_sites_compared": "Lotes comparados por bairro ao abrir uma loja",
+        "sales_households": "Domicílios usados para estimar as vendas das lojas",
+        "applicants_sampled": "Pessoas usadas para estimar as candidaturas a vagas",
+        "trade_partners_sampled": "Parceiros usados para estimar custos de deslocamento e entrega"
       }
     },
     "status": {

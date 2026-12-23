@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Aproximación de la simulación",
-      "intro": "Se planean opciones para simplificar los cálculos en ciudades grandes. Aún no se pueden cambiar estos ajustes.",
-      "warning": "Estos cambios pueden afectar el equilibrio del juego. No se pueden deshacer.",
-      "irreversible": "Los efectos de la aproximación permanecen en turnos posteriores. Una vez activada, no se podrá desactivar ni reducir.",
-      "undecided": "Por definir",
-      "candidates": "opciones como máximo",
-      "epochs": "turnos entre revisiones",
+      "description": "Cuantas más opciones se comparen, más muestras se usen en las estimaciones y menos se agrupe, más preciso será el cálculo y más tardará cada turno.",
+      "warning": "Estos cambios pueden afectar el equilibrio del juego.",
+      "reset": "Restablecer predeterminado",
       "off": "No",
       "on": "Sí",
-      "goods": {
-        "label": "Opciones de compra",
-        "description": "Limita los proveedores comparados por precio y distancia."
-      },
-      "jobs": {
-        "label": "Opciones de empleo",
-        "description": "Limita los empleadores comparados por salario y condiciones de desplazamiento."
-      },
-      "housing": {
-        "label": "Opciones de vivienda",
-        "description": "Limita las viviendas comparadas por alquiler y ubicación."
-      },
-      "interval": {
-        "label": "Intervalo de decisiones habituales",
-        "description": "Revisa con menor frecuencia las opciones de compras, empleo y vivienda."
-      },
-      "aggregation": {
-        "label": "Agrupar ciudadanos y hogares similares",
-        "description": "Toma algunas decisiones en conjunto para ciudadanos u hogares con condiciones similares."
+      "item": {
+        "group_household_shopping": "Agrupar las compras de hogares vecinos",
+        "shopping_group_percent": "Diferencia de presupuesto permitida al agrupar compras",
+        "home_search_group": "Hogares que buscan vivienda en grupo",
+        "stores_compared": "Tiendas comparadas en las compras diarias",
+        "suppliers_compared": "Vendedores comparados al abastecerse",
+        "jobs_compared": "Vacantes comparadas al buscar empleo",
+        "homes_compared": "Viviendas comparadas al mudarse",
+        "tenant_sites_compared": "Locales comparados al trasladar una tienda o empresa",
+        "entry_sites_compared": "Parcelas comparadas por distrito al abrir una tienda",
+        "sales_households": "Hogares usados para estimar las ventas de las tiendas",
+        "applicants_sampled": "Personas usadas para estimar las candidaturas a empleos",
+        "trade_partners_sampled": "Contrapartes usadas para estimar costes de desplazamiento y entrega"
       }
     },
     "status": {

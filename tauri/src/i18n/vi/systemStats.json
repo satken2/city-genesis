@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Tính gần đúng trong mô phỏng",
-      "intro": "Các tùy chọn đơn giản hóa tính toán cho thành phố lớn sẽ được bổ sung sau. Hiện chưa thể thay đổi.",
-      "warning": "Có thể ảnh hưởng đến cân bằng trò chơi. Không thể hoàn tác",
-      "irreversible": "Những thay đổi do tính gần đúng gây ra vẫn còn ở các lượt sau. Không thể tắt tính gần đúng đã bật hay giảm mức gần đúng.",
-      "undecided": "Chưa quyết định",
-      "candidates": "ứng viên tối đa",
-      "epochs": "lượt một lần",
+      "description": "Càng so sánh nhiều lựa chọn, càng dùng nhiều mẫu để ước tính và càng gộp ít thì phép tính càng chính xác, nhưng mỗi lượt mất nhiều thời gian xử lý hơn.",
+      "warning": "Có thể ảnh hưởng đến cân bằng trò chơi.",
+      "reset": "Khôi phục mặc định",
       "off": "Tắt",
       "on": "Bật",
-      "goods": {
-        "label": "Số nơi mua ứng viên",
-        "description": "Giới hạn số nơi bán được so sánh về giá và khoảng cách."
-      },
-      "jobs": {
-        "label": "Số nơi làm ứng viên",
-        "description": "Giới hạn số nơi làm việc được so sánh về lương và điều kiện đi lại."
-      },
-      "housing": {
-        "label": "Số nơi ở ứng viên",
-        "description": "Giới hạn số chỗ ở được so sánh về tiền thuê và vị trí."
-      },
-      "interval": {
-        "label": "Chu kỳ ra quyết định định kỳ",
-        "description": "Giảm tần suất xem xét lại nơi mua sắm, nơi làm việc và nơi ở."
-      },
-      "aggregation": {
-        "label": "Gộp công dân và hộ gia đình tương tự để tính",
-        "description": "Một số quyết định của công dân hoặc hộ gia đình có hoàn cảnh tương tự được xử lý theo nhóm."
+      "item": {
+        "group_household_shopping": "Gộp việc mua sắm của các hộ gia đình lân cận để tính",
+        "shopping_group_percent": "Chênh lệch ngân sách giữa các hộ được gộp mua sắm",
+        "home_search_group": "Số hộ gia đình cùng tìm nhà",
+        "stores_compared": "Số cửa hàng được so sánh khi mua sắm hằng ngày",
+        "suppliers_compared": "Số người bán được so sánh khi nhập hàng",
+        "jobs_compared": "Số việc làm được so sánh khi tìm việc",
+        "homes_compared": "Số nhà ở được so sánh khi chuyển nhà",
+        "tenant_sites_compared": "Số mặt bằng được so sánh khi cửa hàng hoặc công ty chuyển chỗ",
+        "entry_sites_compared": "Số lô đất được so sánh ở mỗi khu vực khi mở cửa hàng",
+        "sales_households": "Số hộ gia đình dùng để ước tính doanh số cửa hàng",
+        "applicants_sampled": "Số người tìm việc dùng để ước tính lượng ứng tuyển",
+        "trade_partners_sampled": "Số đối tác dùng để ước tính chi phí đi làm và giao hàng"
       }
     },
     "status": {

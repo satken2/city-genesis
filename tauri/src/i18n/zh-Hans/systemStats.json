@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "模拟近似",
-      "intro": "计划为大型城市提供简化计算的选项。目前无法更改这些设置。",
-      "warning": "可能影响游戏平衡。更改后无法恢复。",
-      "irreversible": "近似计算产生的变化会持续影响后续回合。启用后，无法关闭近似计算或降低近似程度。",
-      "undecided": "待定",
-      "candidates": "个候选上限",
-      "epochs": "个回合一次",
+      "description": "比较和估算所用的数量越多、合并的范围越小，计算就越准确，但回合处理所需的时间也越长。",
+      "warning": "可能影响游戏平衡。",
+      "reset": "恢复默认",
       "off": "关",
       "on": "开",
-      "goods": {
-        "label": "商品购买候选数",
-        "description": "限制按价格和距离比较的供应商数量。"
-      },
-      "jobs": {
-        "label": "求职与换工作候选数",
-        "description": "限制按工资和通勤条件比较的雇主数量。"
-      },
-      "housing": {
-        "label": "搬家候选数",
-        "description": "限制按租金和位置比较的住房数量。"
-      },
-      "interval": {
-        "label": "定期决策间隔",
-        "description": "降低重新评估购物、就业和住房选择的频率。"
-      },
-      "aggregation": {
-        "label": "合并计算相似市民与家庭",
-        "description": "将情况相似的市民或家庭的部分决策作为群体处理。"
+      "item": {
+        "group_household_shopping": "合并计算附近家庭的购物",
+        "shopping_group_percent": "合并购物的家庭之间的预算差距",
+        "home_search_group": "一起找住处的家庭数",
+        "stores_compared": "日常购物时比较的商店数",
+        "suppliers_compared": "进货时比较的卖家数",
+        "jobs_compared": "找工作时比较的招聘数",
+        "homes_compared": "搬家时比较的住宅数",
+        "tenant_sites_compared": "商店或公司搬迁时比较的房产数",
+        "entry_sites_compared": "开店时每个地区比较的地块数",
+        "sales_households": "估算商店销售额所用的家庭数",
+        "applicants_sampled": "估算应聘人数所用的求职者数",
+        "trade_partners_sampled": "估算通勤和送货费用所用的对象数"
       }
     },
     "status": {

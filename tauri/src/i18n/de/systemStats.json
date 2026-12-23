@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Näherungen in der Simulation",
-      "intro": "Für große Städte sind Einstellungen geplant, die die Berechnung vereinfachen. Derzeit können sie nicht geändert werden.",
-      "warning": "Dies kann die Spielbalance beeinflussen. Es kann nicht rückgängig gemacht werden",
-      "irreversible": "Durch Näherungen entstandene Veränderungen bleiben auch in späteren Runden bestehen. Aktivierte Näherungen können weder aufgehoben noch abgeschwächt werden.",
-      "undecided": "Noch offen",
-      "candidates": "Kandidaten max.",
-      "epochs": "Runden pro Überprüfung",
+      "description": "Je mehr Möglichkeiten verglichen, je mehr Stichproben für Schätzungen verwendet und je weniger zusammengefasst wird, desto genauer ist die Berechnung und desto länger dauert eine Runde.",
+      "warning": "Dies kann die Spielbalance beeinflussen.",
+      "reset": "Auf Standard zurücksetzen",
       "off": "Aus",
       "on": "Ein",
-      "goods": {
-        "label": "Kaufkandidaten für Waren",
-        "description": "Begrenzt die Anzahl der Anbieter, deren Preis und Entfernung verglichen werden."
-      },
-      "jobs": {
-        "label": "Kandidaten bei Stellensuche und -wechsel",
-        "description": "Begrenzt die Anzahl der Arbeitgeber, deren Löhne und Pendelbedingungen verglichen werden."
-      },
-      "housing": {
-        "label": "Kandidaten für Umzüge",
-        "description": "Begrenzt die Anzahl der Wohnungen, deren Miete und Lage verglichen werden."
-      },
-      "interval": {
-        "label": "Intervall regelmäßiger Entscheidungen",
-        "description": "Verringert, wie oft Einkaufsorte, Arbeitsplätze und Wohnorte überprüft werden."
-      },
-      "aggregation": {
-        "label": "Ähnliche Bürger und Haushalte gemeinsam berechnen",
-        "description": "Behandelt einen Teil der Entscheidungen von Bürgern oder Haushalten mit ähnlichen Bedingungen als Gruppe."
+      "item": {
+        "group_household_shopping": "Einkäufe benachbarter Haushalte gemeinsam berechnen",
+        "shopping_group_percent": "Zulässiger Budgetunterschied beim Zusammenfassen von Einkäufen",
+        "home_search_group": "Haushalte, die gemeinsam eine Wohnung suchen",
+        "stores_compared": "Verglichene Geschäfte beim täglichen Einkauf",
+        "suppliers_compared": "Verglichene Verkäufer beim Einkauf von Vorräten",
+        "jobs_compared": "Verglichene Stellen bei der Arbeitssuche",
+        "homes_compared": "Verglichene Wohnungen beim Umzug",
+        "tenant_sites_compared": "Verglichene Objekte beim Umzug von Geschäften und Firmen",
+        "entry_sites_compared": "Verglichene Grundstücke je Stadtbezirk bei einer Geschäftseröffnung",
+        "sales_households": "Haushalte zur Schätzung der Geschäftsumsätze",
+        "applicants_sampled": "Arbeitsuchende zur Schätzung der Bewerbungen",
+        "trade_partners_sampled": "Partner zur Schätzung der Pendel- und Lieferkosten"
       }
     },
     "status": {

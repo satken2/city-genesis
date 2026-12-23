@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Przybliżenia symulacji",
-      "intro": "Planowane jest dodanie ustawień upraszczających obliczenia dla dużych miast. Obecnie nie można ich zmieniać.",
-      "warning": "Może to wpłynąć na balans gry. Nie można tego cofnąć",
-      "irreversible": "Zmiany wynikające z przybliżeń pozostają także w kolejnych turach. Włączonego przybliżenia nie można wyłączyć ani zmniejszyć jego stopnia.",
-      "undecided": "Do ustalenia",
-      "candidates": "kandydatów maks.",
-      "epochs": "tur między przeglądami",
+      "description": "Im więcej opcji jest porównywanych, im więcej próbek służy do szacunków i im mniej się grupuje, tym dokładniejsze są obliczenia i tym dłużej trwa przetwarzanie tury.",
+      "warning": "Może to wpłynąć na balans gry.",
+      "reset": "Przywróć domyślny",
       "off": "Wył.",
       "on": "Wł.",
-      "goods": {
-        "label": "Kandydaci przy zakupach",
-        "description": "Ogranicza liczbę dostawców porównywanych pod względem ceny i odległości."
-      },
-      "jobs": {
-        "label": "Kandydaci przy szukaniu pracy",
-        "description": "Ogranicza liczbę pracodawców porównywanych pod względem płac i warunków dojazdu."
-      },
-      "housing": {
-        "label": "Kandydaci przy przeprowadzce",
-        "description": "Ogranicza liczbę mieszkań porównywanych pod względem czynszu i lokalizacji."
-      },
-      "interval": {
-        "label": "Odstęp między rutynowymi decyzjami",
-        "description": "Wybór miejsc zakupów, pracy i zamieszkania jest weryfikowany rzadziej."
-      },
-      "aggregation": {
-        "label": "Grupuj podobnych obywateli i gospodarstwa domowe",
-        "description": "Część decyzji obywateli i gospodarstw domowych w podobnej sytuacji jest podejmowana zbiorowo."
+      "item": {
+        "group_household_shopping": "Grupuj zakupy sąsiednich gospodarstw domowych",
+        "shopping_group_percent": "Dopuszczalna różnica budżetu przy grupowaniu zakupów",
+        "home_search_group": "Liczba gospodarstw domowych szukających razem mieszkania",
+        "stores_compared": "Liczba sklepów porównywanych przy codziennych zakupach",
+        "suppliers_compared": "Liczba sprzedawców porównywanych przy zaopatrzeniu",
+        "jobs_compared": "Liczba ofert porównywanych przy szukaniu pracy",
+        "homes_compared": "Liczba mieszkań porównywanych przy przeprowadzce",
+        "tenant_sites_compared": "Liczba lokali porównywanych przy przenosinach sklepu lub firmy",
+        "entry_sites_compared": "Liczba działek porównywanych w każdej dzielnicy przy otwieraniu sklepu",
+        "sales_households": "Liczba gospodarstw domowych do szacowania sprzedaży sklepów",
+        "applicants_sampled": "Liczba poszukujących pracy do szacowania zgłoszeń",
+        "trade_partners_sampled": "Liczba partnerów do szacowania kosztów dojazdów i dostaw"
       }
     },
     "status": {

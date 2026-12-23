@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Penghampiran simulasi",
-      "intro": "Tetapan untuk meringkaskan pengiraan bagi bandar besar akan ditambah kelak. Tetapan ini belum boleh diubah buat masa ini.",
-      "warning": "Perubahan ini mungkin menjejaskan keseimbangan permainan. Ia tidak boleh dibatalkan",
-      "irreversible": "Perubahan akibat penghampiran kekal dalam giliran-giliran seterusnya. Penghampiran yang telah diaktifkan tidak boleh dimatikan atau dikurangkan tahapnya.",
-      "undecided": "Belum ditetapkan",
-      "candidates": "calon maks.",
-      "epochs": "giliran sekali",
+      "description": "Semakin banyak pilihan dibandingkan, semakin banyak sampel untuk anggaran dan semakin sedikit pengumpulan, semakin tepat pengiraan dan semakin lama giliran diproses.",
+      "warning": "Perubahan ini mungkin menjejaskan keseimbangan permainan.",
+      "reset": "Tetapkan semula ke lalai",
       "off": "Mati",
       "on": "Hidup",
-      "goods": {
-        "label": "Bilangan calon pembelian",
-        "description": "Hadkan bilangan pembekal yang dibandingkan dari segi harga dan jarak."
-      },
-      "jobs": {
-        "label": "Bilangan calon pekerjaan",
-        "description": "Hadkan bilangan majikan yang dibandingkan dari segi gaji dan keadaan perjalanan ke tempat kerja."
-      },
-      "housing": {
-        "label": "Bilangan calon kediaman",
-        "description": "Hadkan bilangan kediaman yang dibandingkan dari segi sewa dan lokasi."
-      },
-      "interval": {
-        "label": "Sela keputusan berkala",
-        "description": "Kurangkan kekerapan menilai semula tempat membeli-belah, pekerjaan dan kediaman."
-      },
-      "aggregation": {
-        "label": "Kira warga kota dan isi rumah serupa secara berkumpulan",
-        "description": "Sebahagian keputusan warga kota atau isi rumah yang keadaannya serupa dikendalikan secara berkumpulan."
+      "item": {
+        "group_household_shopping": "Kira beli-belah isi rumah berjiran secara berkumpulan",
+        "shopping_group_percent": "Beza belanjawan yang dibenarkan semasa mengumpulkan beli-belah",
+        "home_search_group": "Bilangan isi rumah yang mencari kediaman bersama",
+        "stores_compared": "Bilangan kedai yang dibandingkan untuk beli-belah harian",
+        "suppliers_compared": "Bilangan penjual yang dibandingkan semasa membeli bekalan",
+        "jobs_compared": "Bilangan jawatan yang dibandingkan semasa mencari kerja",
+        "homes_compared": "Bilangan kediaman yang dibandingkan semasa berpindah",
+        "tenant_sites_compared": "Bilangan hartanah yang dibandingkan semasa kedai atau syarikat berpindah",
+        "entry_sites_compared": "Bilangan lot yang dibandingkan bagi setiap daerah semasa membuka kedai",
+        "sales_households": "Bilangan isi rumah untuk menganggar jualan kedai",
+        "applicants_sampled": "Bilangan pencari kerja untuk menganggar permohonan",
+        "trade_partners_sampled": "Bilangan rakan urusan untuk menganggar kos ulang-alik dan penghantaran"
       }
     },
     "status": {

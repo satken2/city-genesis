@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Approssimazione della simulazione",
-      "intro": "È prevista l'aggiunta di impostazioni che semplificano i calcoli per le città molto grandi. Al momento non sono modificabili.",
-      "warning": "Potrebbe influire sul bilanciamento di gioco. Non è possibile tornare indietro",
-      "irreversible": "I cambiamenti causati dall'approssimazione restano anche nei turni successivi. Un'approssimazione attivata non può essere disattivata né ridotta.",
-      "undecided": "Da definire",
-      "candidates": "candidati max.",
-      "epochs": "turni di intervallo",
+      "description": "Più opzioni si confrontano, più campioni si usano per le stime e meno si raggruppa, più il calcolo è preciso e più il turno richiede tempo.",
+      "warning": "Potrebbe influire sul bilanciamento di gioco.",
+      "reset": "Ripristina predefinito",
       "off": "Off",
       "on": "On",
-      "goods": {
-        "label": "Candidati per gli acquisti",
-        "description": "Limita il numero di fornitori confrontati per prezzo e distanza."
-      },
-      "jobs": {
-        "label": "Candidati per assunzioni e cambi di lavoro",
-        "description": "Limita il numero di datori di lavoro confrontati per retribuzione e condizioni di pendolarismo."
-      },
-      "housing": {
-        "label": "Candidati per il trasloco",
-        "description": "Limita il numero di abitazioni confrontate per affitto e posizione."
-      },
-      "interval": {
-        "label": "Intervallo delle decisioni periodiche",
-        "description": "Riduce la frequenza con cui vengono rivisti negozi, lavori e abitazioni."
-      },
-      "aggregation": {
-        "label": "Calcola insieme cittadini e nuclei familiari simili",
-        "description": "Tratta come gruppo alcune decisioni di cittadini o nuclei familiari in condizioni simili."
+      "item": {
+        "group_household_shopping": "Calcola insieme gli acquisti dei nuclei familiari vicini",
+        "shopping_group_percent": "Differenza di budget ammessa nel raggruppare gli acquisti",
+        "home_search_group": "Nuclei familiari che cercano casa insieme",
+        "stores_compared": "Negozi confrontati per la spesa quotidiana",
+        "suppliers_compared": "Venditori confrontati per gli approvvigionamenti",
+        "jobs_compared": "Offerte confrontate nella ricerca di lavoro",
+        "homes_compared": "Abitazioni confrontate per un trasloco",
+        "tenant_sites_compared": "Immobili confrontati per il trasferimento di un negozio o un’azienda",
+        "entry_sites_compared": "Lotti confrontati per quartiere per aprire un negozio",
+        "sales_households": "Nuclei familiari usati per stimare le vendite dei negozi",
+        "applicants_sampled": "Persone in cerca di lavoro usate per stimare le candidature",
+        "trade_partners_sampled": "Controparti usate per stimare i costi di pendolarismo e consegna"
       }
     },
     "status": {

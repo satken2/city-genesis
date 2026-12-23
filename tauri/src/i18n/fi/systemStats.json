@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Simulaation yksinkertaistaminen",
-      "intro": "Suuria kaupunkeja varten on tulossa asetuksia, jotka yksinkertaistavat laskentaa. Niitä ei voi vielä muuttaa.",
-      "warning": "Voi vaikuttaa pelitasapainoon. Muutosta ei voi perua",
-      "irreversible": "Yksinkertaistamisen aiheuttamat muutokset säilyvät myöhemmillä vuoroilla. Käyttöön otettua yksinkertaistusta ei voi poistaa eikä sen tasoa laskea.",
-      "undecided": "Ei päätetty",
-      "candidates": "ehdokasta enintään",
-      "epochs": "vuoron välein",
+      "description": "Mitä enemmän vaihtoehtoja verrataan, mitä enemmän otoksia arvioihin käytetään ja mitä vähemmän ryhmitellään, sitä tarkempi laskenta on ja sitä kauemmin vuoron käsittely kestää.",
+      "warning": "Voi vaikuttaa pelitasapainoon.",
+      "reset": "Palauta oletus",
       "off": "Pois",
       "on": "Päällä",
-      "goods": {
-        "label": "Ostoehdokkaiden määrä",
-        "description": "Rajoittaa ostopaikkoja, joiden hintaa ja etäisyyttä verrataan."
-      },
-      "jobs": {
-        "label": "Työpaikkaehdokkaiden määrä",
-        "description": "Rajoittaa työpaikkoja, joiden palkkaa ja työmatkaa verrataan."
-      },
-      "housing": {
-        "label": "Asuntoehdokkaiden määrä",
-        "description": "Rajoittaa asuntoja, joiden vuokraa ja sijaintia verrataan."
-      },
-      "interval": {
-        "label": "Säännöllisten päätösten väli",
-        "description": "Ostopaikat, työpaikat ja asunnot arvioidaan uudelleen harvemmin."
-      },
-      "aggregation": {
-        "label": "Samankaltaisten kaupunkilaisten ja kotitalouksien yhteislaskenta",
-        "description": "Osa samankaltaisessa tilanteessa olevien kaupunkilaisten ja kotitalouksien päätöksistä käsitellään ryhmänä."
+      "item": {
+        "group_household_shopping": "Naapurikotitalouksien ostosten yhteislaskenta",
+        "shopping_group_percent": "Sallittu budjettiero ostosten ryhmittelyssä",
+        "home_search_group": "Yhdessä asuntoa etsivien kotitalouksien määrä",
+        "stores_compared": "Päivittäisostoksissa verrattavien kauppojen määrä",
+        "suppliers_compared": "Hankinnoissa verrattavien myyjien määrä",
+        "jobs_compared": "Työnhaussa verrattavien työpaikkojen määrä",
+        "homes_compared": "Muutossa verrattavien asuntojen määrä",
+        "tenant_sites_compared": "Kaupan tai yrityksen muutossa verrattavien tilojen määrä",
+        "entry_sites_compared": "Kaupan avaamisessa verrattavien tonttien määrä kaupunginosaa kohden",
+        "sales_households": "Kauppojen myynnin arviointiin käytettävien kotitalouksien määrä",
+        "applicants_sampled": "Hakemusten arviointiin käytettävien työnhakijoiden määrä",
+        "trade_partners_sampled": "Työmatka- ja toimituskulujen arviointiin käytettävien osapuolten määrä"
       }
     },
     "status": {

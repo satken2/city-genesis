@@ -10,8 +10,8 @@
  *   - Entity counts: counts of entities that increase during play, with a button to redraw 3D.
  *   - System status: hardware information, core and 3D memory usage, and horizontal bars for
  *     PC-wide and game RAM/VRAM usage.
- *   - Simulation approximations: a preview of an upcoming feature (values are neither stored nor
- *     sent). A Coming Soon overlay covers the entire settings area.
+ *   - Simulation approximations: how many candidates are compared and how many samples are used for
+ *     estimates. These are city settings, saved as soon as each one is changed.
  *
  * Processing times come directly from the core's recorded per-phase timings; the total is their sum.
  * Measurements are not saved, so display "No data" immediately after loading or before running an Epoch.
@@ -23,7 +23,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
-import { buildApiUrl, fetchApi } from "../../utils/api";
+import { buildApiUrl, describeError, fetchApi } from "../../utils/api";
 import { sendSessionForceReload } from "../../utils/ipc";
 import { resolveIntlLocale } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
@@ -56,6 +56,19 @@ type CoreSystemStats = {
   memory: { current_bytes: number | null; peak_bytes: number | null };
   environment: { cpu_count: number | null; os: string; device: string };
 };
+
+type ApproximationSetting = {
+  value: number | boolean;
+  default: number | boolean;
+  minimum: number | boolean;
+  maximum: number | boolean;
+};
+
+/** Keyed by setting, in display order. */
+type Approximation = Record<string, ApproximationSetting>;
+
+/** The core's `/api/v1/city/`. Only the approximation settings are used here. */
+type CityResponse = { city: { approximation: Approximation } };
 
 /** Tauri's `get_client_system_stats`. Each value is null on platforms other than Windows. */
 type ClientSystemStats = {
@@ -93,8 +106,6 @@ const GROUP_COLORS: Record<GroupKey, string> = {
   other: "#4b5b6e",
 };
 
-const APPROXIMATION_CANDIDATES = ["goods", "jobs", "housing"] as const;
-
 type SystemStatsWindowProps = {
   apiBaseUrl: string;
 };
@@ -103,16 +114,19 @@ export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.systemStats"));
   const [stats, setStats] = useState<SystemStats | null>(null);
+  const [approximation, setApproximation] = useState<Approximation>({});
   const [error, setError] = useState(false);
   const [epochExecuting, setEpochExecuting] = useState(false);
 
   const reload = useCallback(async (signal?: AbortSignal) => {
     try {
-      const [core, client] = await Promise.all([
+      const [core, { city }, client] = await Promise.all([
         fetchApi<CoreSystemStats>(buildApiUrl(apiBaseUrl, "/api/v1/stats/system"), { signal }),
+        fetchApi<CityResponse>(buildApiUrl(apiBaseUrl, "/api/v1/city/"), { signal }),
         invoke<ClientSystemStats>("get_client_system_stats"),
       ]);
       if (signal?.aborted) return;
+      setApproximation(city.approximation);
       setStats({
         epoch: core.epoch,
         entities: core.entities,
@@ -169,15 +183,14 @@ export function SystemStatsWindow({ apiBaseUrl }: SystemStatsWindowProps) {
           </div>
           <EpochLoadSection stats={stats} formatters={formatters} />
         </div>
-        <div className="system-stats-sidebar-frame">
-          <aside className="system-stats-sidebar" aria-label={t("systemStats.approximation.title")}>
-            <ApproximationSection />
-          </aside>
-          <div className="system-stats-coming-soon">
-            <span className="system-stats-coming-soon-title">{t("systemStats.approximation.title")}</span>
-            <span className="system-stats-coming-soon-label">{t("settings.compute.comingSoon")}</span>
-          </div>
-        </div>
+        <aside className="system-stats-sidebar" aria-label={t("systemStats.approximation.title")}>
+          <ApproximationSection
+            apiBaseUrl={apiBaseUrl}
+            approximation={approximation}
+            onChange={setApproximation}
+            epochExecuting={epochExecuting}
+          />
+        </aside>
       </div>
     </div>
   );
@@ -309,7 +322,7 @@ function EntitySection({ stats, formatters, epochExecuting }: SectionProps & { e
       </table>
       <button
         type="button"
-        className="system-stats-redraw-btn"
+        className="system-stats-btn"
         disabled={epochExecuting}
         onClick={() => void sendSessionForceReload().catch(console.error)}
       >
@@ -408,59 +421,132 @@ function SystemStatusSection({ stats, formatters }: SectionProps) {
   );
 }
 
+type ApproximationSectionProps = {
+  apiBaseUrl: string;
+  approximation: Approximation;
+  onChange: (approximation: Approximation) => void;
+  epochExecuting: boolean;
+};
+
 /**
- * Simulation approximations (preview of an upcoming feature). Numbers are unspecified placeholders;
- * values are neither stored nor sent. Rows use shared settings form components, so only this section
- * has text dimensions fixed in px (SettingsForm.css).
+ * Simulation approximations. Rows follow the core's list of settings: on/off settings use a segmented
+ * control and the rest use a number field. Changes apply from the next Epoch; the core rejects city
+ * changes while an Epoch is running. Rows use shared settings form components, so only this section has
+ * text dimensions fixed in px (SettingsForm.css).
  */
-function ApproximationSection() {
+function ApproximationSection({ apiBaseUrl, approximation, onChange, epochExecuting }: ApproximationSectionProps) {
   const { t } = useTranslation();
+  const [error, setError] = useState<string | null>(null);
+  const settings = Object.entries(approximation);
+
+  /** null returns a setting to its default. */
+  async function save(changes: Record<string, number | boolean | null>) {
+    setError(null);
+    try {
+      const { city } = await fetchApi<CityResponse>(buildApiUrl(apiBaseUrl, "/api/v1/city/"), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approximation: changes }),
+      });
+      onChange(city.approximation);
+    } catch (err) {
+      setError(describeError(err));
+    }
+  }
+
   return (
     <section className="system-stats-section system-stats-approximation">
       <h3 className="system-stats-section-title">{t("systemStats.approximation.title")}</h3>
+      <p className="system-stats-approximation-text">{t("systemStats.approximation.description")}</p>
       <div className="system-stats-warning" role="note">
         <strong>{t("systemStats.approximation.warning")}</strong>
       </div>
       <div className="settings-card">
-        {APPROXIMATION_CANDIDATES.map((key) => (
-          <SettingsRow
-            key={key}
-            label={t(`systemStats.approximation.${key}.label`)}
-            disabled
-          >
-            <input
-              className="settings-number"
-              type="number"
-              aria-label={t(`systemStats.approximation.${key}.label`)}
-              placeholder={t("systemStats.approximation.undecided")}
-              disabled
-            />
-            <span className="settings-unit">{t("systemStats.approximation.candidates")}</span>
-          </SettingsRow>
-        ))}
-        <SettingsRow
-          label={t("systemStats.approximation.interval.label")}
-          disabled
-        >
-          <input
-            className="settings-number"
-            type="number"
-            aria-label={t("systemStats.approximation.interval.label")}
-            placeholder={t("systemStats.approximation.undecided")}
-            disabled
-          />
-          <span className="settings-unit">{t("systemStats.approximation.epochs")}</span>
-        </SettingsRow>
-        <SettingsRow
-          label={t("systemStats.approximation.aggregation.label")}
-          disabled
-        >
-          <div className="settings-seg" role="group" aria-label={t("systemStats.approximation.aggregation.label")}>
-            <button className="settings-seg-btn active" type="button" aria-pressed disabled>{t("systemStats.approximation.off")}</button>
-            <button className="settings-seg-btn" type="button" aria-pressed={false} disabled>{t("systemStats.approximation.on")}</button>
-          </div>
-        </SettingsRow>
+        {settings.map(([key, setting]) => {
+          const label = t(`systemStats.approximation.item.${key}`);
+          return (
+            <SettingsRow key={key} label={label}>
+              {typeof setting.value === "boolean" ? (
+                <div className="settings-seg" role="group" aria-label={label}>
+                  {[false, true].map((enabled) => (
+                    <button
+                      key={String(enabled)}
+                      className={`settings-seg-btn ${setting.value === enabled ? "active" : ""}`}
+                      type="button"
+                      aria-pressed={setting.value === enabled}
+                      disabled={epochExecuting}
+                      onClick={() => setting.value !== enabled && void save({ [key]: enabled })}
+                    >
+                      {t(`systemStats.approximation.${enabled ? "on" : "off"}`)}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <ApproximationNumber
+                  label={label}
+                  value={setting.value}
+                  minimum={Number(setting.minimum)}
+                  maximum={Number(setting.maximum)}
+                  disabled={epochExecuting}
+                  onCommit={(value) => save({ [key]: value })}
+                />
+              )}
+              {key.endsWith("_percent") && <span className="settings-unit">%</span>}
+            </SettingsRow>
+          );
+        })}
       </div>
+      {error && <p className="system-stats-error" role="alert">{error}</p>}
+      <button
+        className="system-stats-btn"
+        type="button"
+        disabled={epochExecuting || settings.every(([, setting]) => setting.value === setting.default)}
+        onClick={() => void save(Object.fromEntries(settings.map(([key]) => [key, null])))}
+      >
+        {t("systemStats.approximation.reset")}
+      </button>
     </section>
+  );
+}
+
+type ApproximationNumberProps = {
+  label: string;
+  value: number;
+  minimum: number;
+  maximum: number;
+  disabled: boolean;
+  onCommit: (value: number) => Promise<void>;
+};
+
+/** Number field saved on blur or Enter, limited to the allowed range. It shows the saved value except while editing. */
+function ApproximationNumber({ label, value, minimum, maximum, disabled, onCommit }: ApproximationNumberProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+
+  async function commit() {
+    if (draft === null) return;
+    const next = draft === "" ? value : Math.min(maximum, Math.max(minimum, Math.round(Number(draft))));
+    if (next !== value) {
+      setDraft(String(next));
+      await onCommit(next);
+    }
+    setDraft(null);
+  }
+
+  return (
+    <input
+      className="settings-number"
+      type="number"
+      min={minimum}
+      max={maximum}
+      step={1}
+      aria-label={label}
+      value={draft ?? value}
+      disabled={disabled}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={() => void commit()}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") event.currentTarget.blur();
+      }}
+    />
   );
 }

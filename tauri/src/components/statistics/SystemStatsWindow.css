@@ -2,9 +2,7 @@
  * System statistics analysis view. Measurements and city size on the left and approximation settings
  * on the right scroll independently. Uses App.css --flat-* colors, numerical alignment, and fine dividers
  * to convey the information hierarchy. In narrow windows or at large font sizes, stack vertically
- * and scroll the entire body. Place the scrolling settings body (.system-stats-sidebar) inside a
- * non-scrolling frame (-frame), and put the overlay over that frame so it keeps covering the entire
- * settings area while scrolling.
+ * and scroll the entire body.
  */
 .system-stats-frame {
   height: 100%;
@@ -43,43 +41,9 @@
   gap: 1.5rem;
 }
 
-.system-stats-sidebar-frame {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  border-inline-start: 1px solid var(--ui-line);
-}
-
 .system-stats-sidebar {
-  flex: 1 1 0;
+  border-inline-start: 1px solid var(--ui-line);
   background: var(--ui-well-bg);
-}
-
-/* Approximation settings are not yet available, so cover the entire settings area (the non-scrolling frame) with a dark translucent overlay, leaving items barely visible. */
-.system-stats-coming-soon {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: color-mix(in srgb, var(--ui-window-bg) 94%, transparent);
-  text-align: center;
-}
-.system-stats-coming-soon-title {
-  color: var(--ui-text-label);
-  font-size: 1.17rem;
-  letter-spacing: 0.04em;
-}
-.system-stats-coming-soon-label {
-  color: var(--ui-accent);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .system-stats-section {
@@ -198,7 +162,7 @@
   font-weight: 600;
   color: var(--ui-text);
 }
-.system-stats-redraw-btn {
+.system-stats-btn {
   align-self: flex-start;
   margin-top: 0.25rem;
   padding: 0.25rem 0.67rem;
@@ -211,10 +175,10 @@
   cursor: pointer;
   white-space: nowrap;
 }
-.system-stats-redraw-btn:hover:not(:disabled) {
+.system-stats-btn:hover:not(:disabled) {
   background: var(--ui-key-hover);
 }
-.system-stats-redraw-btn:disabled {
+.system-stats-btn:disabled {
   background: var(--ui-key-bg);
   opacity: 0.5;
   cursor: not-allowed;
@@ -282,8 +246,17 @@
 }
 
 .system-stats-approximation { gap: 1rem; }
+.system-stats-approximation-text {
+  margin: 0;
+  color: var(--ui-text-body);
+  line-height: 1.65;
+}
+.system-stats-error {
+  margin: 0;
+  color: var(--ui-danger);
+}
 .system-stats-warning {
-  padding-block: 1rem;
+  padding-block: 0.33rem;
   padding-inline: 1rem 0;
   border-inline-start: 2px solid var(--ui-warn);
   color: var(--ui-warn);
@@ -291,28 +264,24 @@
   line-height: 1.65;
 }
 .system-stats-warning strong { font-weight: 500; }
-.system-stats-warning p { margin: 0.5rem 0 0; color: var(--ui-text-label); }
 
 /* Reuse the SettingsRow input contract, arranging settings vertically without nested boxes in the analysis view. */
 .system-stats-approximation .settings-card { gap: 0; background: transparent; box-shadow: none; }
 .system-stats-approximation .settings-row {
-  align-items: center;
-  gap: 10px 12px;
-  padding: 14px 0;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 7px 0;
   background: transparent;
   border-top: 1px solid var(--ui-line);
 }
 .system-stats-approximation .settings-row-name { color: var(--ui-text-body); }
-.system-stats-approximation .settings-row-desc { color: var(--ui-text-label); }
-.system-stats-approximation .settings-row-control { margin-inline-start: auto; opacity: 0.65; flex-wrap: wrap; }
 .system-stats-approximation .settings-number[type="number"] { width: 90px; background: var(--ui-key-bg); }
 
 @container (max-width: 70rem) {
   .system-stats { display: flex; flex-direction: column; overflow-y: auto; }
   .system-stats-analysis,
   .system-stats-sidebar { overflow: visible; flex-shrink: 0; }
-  .system-stats-sidebar-frame { flex-shrink: 0; border-inline-start: none; border-top: 1px solid var(--ui-line); }
-  .system-stats-sidebar { flex: none; }
+  .system-stats-sidebar { border-inline-start: none; border-top: 1px solid var(--ui-line); }
 }
 @container (max-width: 42rem) {
   .system-stats-analysis,

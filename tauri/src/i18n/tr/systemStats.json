@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Simülasyon yaklaştırması",
-      "intro": "Büyük şehirler için hesaplamaları basitleştiren ayarlar eklenecek. Şu anda değiştirilemez.",
-      "warning": "Oyun dengesini etkileyebilir. Geri alınamaz",
-      "irreversible": "Yaklaştırmanın yol açtığı değişiklikler sonraki turlarda da kalır. Etkinleştirilen yaklaştırma kapatılamaz veya düzeyi düşürülemez.",
-      "undecided": "Belirlenmedi",
-      "candidates": "adaya kadar",
-      "epochs": "turda bir",
+      "description": "Karşılaştırılan seçenekler ve tahminlerde kullanılan örnekler arttıkça, gruplama daraldıkça hesap daha doğru olur ve turun işlenmesi daha uzun sürer.",
+      "warning": "Oyun dengesini etkileyebilir.",
+      "reset": "Varsayılana döndür",
       "off": "Kapalı",
       "on": "Açık",
-      "goods": {
-        "label": "Ürün satın alma aday sayısı",
-        "description": "Fiyat ve mesafe açısından karşılaştırılan satıcı sayısını sınırlar."
-      },
-      "jobs": {
-        "label": "İşe girme ve iş değiştirme aday sayısı",
-        "description": "Ücret ve işe gidiş koşulları açısından karşılaştırılan işyeri sayısını sınırlar."
-      },
-      "housing": {
-        "label": "Taşınılacak yer aday sayısı",
-        "description": "Kira ve konum açısından karşılaştırılan konut sayısını sınırlar."
-      },
-      "interval": {
-        "label": "Düzenli karar aralığı",
-        "description": "Alışveriş yeri, iş ve konut seçimlerinin gözden geçirilme sıklığını azaltır."
-      },
-      "aggregation": {
-        "label": "Benzer vatandaş ve haneleri birlikte hesapla",
-        "description": "Koşulları benzer vatandaş ve hanelerin bazı kararlarını grup olarak ele alır."
+      "item": {
+        "group_household_shopping": "Komşu hanelerin alışverişini birlikte hesapla",
+        "shopping_group_percent": "Alışverişi birleştirilen haneler arasındaki bütçe farkı",
+        "home_search_group": "Birlikte konut arayan hane sayısı",
+        "stores_compared": "Günlük alışverişte karşılaştırılan mağaza sayısı",
+        "suppliers_compared": "Tedarikte karşılaştırılan satıcı sayısı",
+        "jobs_compared": "İş ararken karşılaştırılan açık pozisyon sayısı",
+        "homes_compared": "Taşınırken karşılaştırılan konut sayısı",
+        "tenant_sites_compared": "Mağaza veya şirket taşınırken karşılaştırılan mülk sayısı",
+        "entry_sites_compared": "Mağaza açarken her mahallede karşılaştırılan parsel sayısı",
+        "sales_households": "Mağaza satışlarının tahmininde kullanılan hane sayısı",
+        "applicants_sampled": "Başvuru tahmininde kullanılan iş arayan sayısı",
+        "trade_partners_sampled": "İşe gidiş ve teslimat maliyetinin tahmininde kullanılan taraf sayısı"
       }
     },
     "status": {

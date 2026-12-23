@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "시뮬레이션 근사",
-      "intro": "대도시의 계산을 간소화하는 옵션을 추가할 예정입니다. 현재는 설정을 변경할 수 없습니다.",
-      "warning": "게임 밸런스에 영향을 줄 수 있습니다. 되돌릴 수 없습니다.",
-      "irreversible": "근사 계산으로 발생한 변화는 이후 턴에도 남습니다. 활성화한 근사 계산을 해제하거나 근사 수준을 낮출 수 없습니다.",
-      "undecided": "미정",
-      "candidates": "개 후보까지",
-      "epochs": "턴마다",
+      "description": "비교하는 수나 추정에 쓰는 수를 늘릴수록, 묶는 범위를 좁힐수록 계산이 정확해지고 턴 처리에 시간이 더 걸립니다.",
+      "warning": "게임 밸런스에 영향을 줄 수 있습니다.",
+      "reset": "기본으로 되돌리기",
       "off": "끄기",
       "on": "켜기",
-      "goods": {
-        "label": "상품 구매 후보 수",
-        "description": "가격과 거리를 비교할 공급자의 수를 제한합니다."
-      },
-      "jobs": {
-        "label": "취업·이직 후보 수",
-        "description": "임금과 통근 조건을 비교할 고용주의 수를 제한합니다."
-      },
-      "housing": {
-        "label": "이사 후보 수",
-        "description": "임대료와 입지를 비교할 주거지의 수를 제한합니다."
-      },
-      "interval": {
-        "label": "정기 판단 간격",
-        "description": "구매처, 직장, 주거지를 재검토하는 빈도를 낮춥니다."
-      },
-      "aggregation": {
-        "label": "비슷한 시민·가구를 묶어 계산",
-        "description": "조건이 비슷한 시민이나 가구의 일부 판단을 집단 단위로 처리합니다."
+      "item": {
+        "group_household_shopping": "이웃 가구의 쇼핑을 묶어 계산",
+        "shopping_group_percent": "쇼핑을 묶을 가구의 예산 차이",
+        "home_search_group": "함께 집을 찾는 가구 수",
+        "stores_compared": "일상 쇼핑에서 비교하는 상점 수",
+        "suppliers_compared": "매입할 때 비교하는 판매자 수",
+        "jobs_compared": "일자리를 찾을 때 비교하는 채용 공고 수",
+        "homes_compared": "이사할 때 비교하는 주택 수",
+        "tenant_sites_compared": "상점이나 회사가 이전할 때 비교하는 매물 수",
+        "entry_sites_compared": "출점할 때 지구마다 비교하는 구획 수",
+        "sales_households": "상점 매출 추정에 쓰는 가구 수",
+        "applicants_sampled": "지원자 수 추정에 쓰는 구직자 수",
+        "trade_partners_sampled": "통근·납품 비용 추정에 쓰는 상대 수"
       }
     },
     "status": {

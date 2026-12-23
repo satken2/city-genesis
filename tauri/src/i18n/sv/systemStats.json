@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Förenklad simulering",
-      "intro": "Inställningar som förenklar beräkningarna för stora städer är planerade. De kan inte ändras ännu.",
-      "warning": "Kan påverka spelbalansen. Går inte att ångra",
-      "irreversible": "Förändringar som förenklingen orsakar finns kvar i senare omgångar. En förenkling som har aktiverats kan inte stängas av eller minskas.",
-      "undecided": "Ej bestämt",
-      "candidates": "kandidater (max)",
-      "epochs": "omgångar mellan omprövningar",
+      "description": "Ju fler alternativ som jämförs, ju fler stickprov som används för uppskattningar och ju mindre som grupperas, desto noggrannare blir beräkningen och desto längre tid tar omgången.",
+      "warning": "Kan påverka spelbalansen.",
+      "reset": "Återställ standard",
       "off": "Av",
       "on": "På",
-      "goods": {
-        "label": "Antal köpkandidater",
-        "description": "Begränsar hur många leverantörer som jämförs efter pris och avstånd."
-      },
-      "jobs": {
-        "label": "Antal jobbkandidater",
-        "description": "Begränsar hur många arbetsgivare som jämförs efter lön och pendling."
-      },
-      "housing": {
-        "label": "Antal bostadskandidater",
-        "description": "Begränsar hur många bostäder som jämförs efter hyra och läge."
-      },
-      "interval": {
-        "label": "Intervall för återkommande beslut",
-        "description": "Gör att val av butiker, jobb och bostad omprövas mer sällan."
-      },
-      "aggregation": {
-        "label": "Beräkna liknande medborgare och hushåll tillsammans",
-        "description": "Vissa beslut fattas gemensamt för medborgare och hushåll i liknande situation."
+      "item": {
+        "group_household_shopping": "Beräkna grannhushålls inköp tillsammans",
+        "shopping_group_percent": "Tillåten budgetskillnad när inköp slås ihop",
+        "home_search_group": "Hushåll som söker bostad tillsammans",
+        "stores_compared": "Butiker som jämförs vid vardagsinköp",
+        "suppliers_compared": "Säljare som jämförs vid varuinköp",
+        "jobs_compared": "Lediga jobb som jämförs vid jobbsökning",
+        "homes_compared": "Bostäder som jämförs vid flytt",
+        "tenant_sites_compared": "Lokaler som jämförs när en butik eller ett företag flyttar",
+        "entry_sites_compared": "Tomter som jämförs per stadsdel när en butik öppnas",
+        "sales_households": "Hushåll som används för att uppskatta butikernas försäljning",
+        "applicants_sampled": "Arbetssökande som används för att uppskatta ansökningar",
+        "trade_partners_sampled": "Parter som används för att uppskatta pendlings- och leveranskostnader"
       }
     },
     "status": {

@@ -55,33 +55,24 @@
     },
     "approximation": {
       "title": "Aproksimasi simulasi",
-      "intro": "Pengaturan untuk menyederhanakan perhitungan bagi kota berskala besar akan ditambahkan. Saat ini belum dapat diubah.",
-      "warning": "Dapat memengaruhi keseimbangan permainan. Tidak dapat dikembalikan",
-      "irreversible": "Perubahan akibat aproksimasi akan tetap ada di giliran-giliran berikutnya. Aproksimasi yang telah diaktifkan tidak dapat dinonaktifkan atau diturunkan tingkatnya.",
-      "undecided": "Belum ditentukan",
-      "candidates": "kandidat maks.",
-      "epochs": "giliran sekali",
+      "description": "Makin banyak pilihan yang dibandingkan, makin banyak sampel untuk perkiraan, dan makin sedikit pengelompokan, makin akurat perhitungannya dan makin lama giliran diproses.",
+      "warning": "Dapat memengaruhi keseimbangan permainan.",
+      "reset": "Kembalikan ke bawaan",
       "off": "Mati",
       "on": "Nyala",
-      "goods": {
-        "label": "Jumlah kandidat pembelian barang",
-        "description": "Membatasi jumlah tempat pembelian yang dibandingkan berdasarkan harga dan jarak."
-      },
-      "jobs": {
-        "label": "Jumlah kandidat pekerjaan",
-        "description": "Membatasi jumlah tempat kerja yang dibandingkan berdasarkan upah dan kondisi perjalanan kerja."
-      },
-      "housing": {
-        "label": "Jumlah kandidat tempat tinggal baru",
-        "description": "Membatasi jumlah tempat tinggal yang dibandingkan berdasarkan sewa dan lokasi."
-      },
-      "interval": {
-        "label": "Interval keputusan berkala",
-        "description": "Menurunkan frekuensi peninjauan tempat belanja, pekerjaan, dan tempat tinggal."
-      },
-      "aggregation": {
-        "label": "Hitung warga dan rumah tangga serupa secara berkelompok",
-        "description": "Sebagian keputusan warga atau rumah tangga dengan kondisi serupa diperlakukan sebagai satu kelompok."
+      "item": {
+        "group_household_shopping": "Hitung belanja rumah tangga yang bertetangga secara berkelompok",
+        "shopping_group_percent": "Selisih anggaran yang diizinkan saat mengelompokkan belanja",
+        "home_search_group": "Jumlah rumah tangga yang mencari hunian bersama",
+        "stores_compared": "Jumlah toko yang dibandingkan untuk belanja harian",
+        "suppliers_compared": "Jumlah penjual yang dibandingkan saat membeli pasokan",
+        "jobs_compared": "Jumlah lowongan yang dibandingkan saat mencari kerja",
+        "homes_compared": "Jumlah hunian yang dibandingkan saat pindah",
+        "tenant_sites_compared": "Jumlah properti yang dibandingkan saat toko atau perusahaan pindah",
+        "entry_sites_compared": "Jumlah kavling yang dibandingkan per distrik saat membuka toko",
+        "sales_households": "Jumlah rumah tangga untuk memperkirakan penjualan toko",
+        "applicants_sampled": "Jumlah pencari kerja untuk memperkirakan lamaran",
+        "trade_partners_sampled": "Jumlah mitra untuk memperkirakan biaya perjalanan kerja dan pengiriman"
       }
     },
     "status": {
