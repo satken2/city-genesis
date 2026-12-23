@@ -71,8 +71,8 @@
     "mayor_office_letter": "Pormestarin toimisto",
     "mayor_office_name": "Kaupungin nimi",
     "city_facility_proposal": "Julkisten laitosten ehdotus",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Esikaupunkialueen tiedot",
+    "suburb_edit": "Esikaupunkialueen luonti"
   },
   "cityMap": {
     "layers": {

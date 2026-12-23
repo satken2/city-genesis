@@ -71,7 +71,7 @@
     "scenarioTools": "Senaryo şehrini toplu düzenleyin: yolları ve binaları tek seferde tamamlayın, kaynak ve ekonomik aktör oluşturun, vatandaş becerilerini ayarlayın.",
     "questEdit": "Başarının koşullarını, süresini, ödüllerini ve adını düzenleyin.",
     "propertyEdit": "Varlığın değerlerini doğrudan düzenleyip kaydedin.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Bölgenin sakin profilini, yol bağlantısını ve tahmini altyapı ihtiyacını inceleyin; henüz katılmadıysa şehre katın.",
+    "suburbCreation": "Bölgenin sınırını 3D görünümde sol tıklayarak çizin, sağ tıklayarak kapatın. Ardından sınır üzerinde Shift+sol tıkla (veya giriş aracıyla) girişleri yerleştirip bölgeyi oluşturun."
   }
 }

@@ -85,7 +85,7 @@
       "reloadParameters": "Ricarica i parametri",
       "parametersReloaded": "Parametri ricaricati e città riaperta",
       "masterTab": "Master",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Crea zona suburbana"
     },
     "masterOverride": {
       "help": "Modifica la sovrascrittura dei dati master contenuta nello scenario aperto. I valori si scrivono in YAML. La sovrascrittura salvata ha effetto quando salvi e riapri lo scenario (edifici, strade e simili copiano i valori master al momento della creazione, quindi definisci la sovrascrittura prima di crearli).",

@@ -85,7 +85,7 @@
       "reloadParameters": "Muat ulang parameter",
       "parametersReloaded": "Parameter telah dimuat ulang dan kota dibuka kembali",
       "masterTab": "Master",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Buat kawasan pinggiran kota"
     },
     "masterOverride": {
       "help": "Edit penimpaan data master yang dimiliki skenario yang sedang dibuka. Nilai ditulis dalam YAML. Penimpaan yang disimpan akan berlaku setelah skenario disimpan dan dibuka kembali (bangunan, jalan, dan sejenisnya menyalin nilai master saat dibuat, jadi tentukan penimpaan sebelum membuatnya).",

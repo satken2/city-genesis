@@ -6,155 +6,155 @@
       "description": "Zjistěte, o co na radnici usilovat a jak nejdřív plánovat a pak pouštět čas. Projděte si město a podívejte se, jak fungují budovy, ikony, železnice, přístavy a letiště. Potom připojte silnici k předměstí, zajistěte domácnosti elektřinu a vodu a rozjeďte metro.",
       "step1": {
         "title": "Začněte budovat město jako starosta",
-        "role": "V City Genesis vedete město jako jeho starosta. Plánujete stavbu silnic a zařízení, rozhodujete o využití pozemků, o daních a o rozpočtu na veřejné služby. Vaším úkolem je vytvářet podmínky, ve kterých se obyvatelům i firmám dobře žije a daří. Ve čtení pokračujte tlačítkem „Další“."
+        "role": "City Genesis je hra, ve které jako starosta rozvíjíte město. Plánujete stavbu silnic a zařízení a rozhodujete o využití pozemků, o daních a o rozpočtu na veřejné služby. Úkolem starosty je vybudovat město, kde obyvatelé žijí v blahobytu a v klidu."
       },
       "step2": {
         "title": "Prohlédněte si město",
-        "hall": "Než začnete stavět silnice, projděme si město zleva doprava. První je radnice: tady jako starosta pracujete a právě radnicí začíná každé město.",
-        "homes": "Malý dům vlevo je rodinný dům, velká budova vpravo je bytový dům. Kde jsou parcely, tam si obyvatelé a firmy sami stavějí domy, obchody i kanceláře."
+        "hall": "Podívejme se, z čeho se město skládá. Toto je radnice. Je symbolem města a právě jejím umístěním začíná každé město.",
+        "homes": "Domy, ve kterých obyvatelé žijí, stavějí podle poptávky sami občané. Malý dům vlevo je rodinný dům, velká budova vpravo je bytový dům. Také starosta je může stavět, a to jako obecní bydlení."
       },
       "step3": {
         "title": "Chátrající budovy a silnice",
-        "aged": "Je to stejný bytový dům jako ten předchozí, ale má špinavé stěny. Špinavé stěny znamenají, že budova stárne a chátrá.",
-        "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
-        "shop": "Tento obchod je otevřený a obyvatelé sem chodí nakupovat. Porovnejte jeho výlohu s výlohou vedlejšího obchodu.",
+        "aged": "Špinavé stěny znamenají, že budova chátrá. Zchátralé budovy se opravují automaticky, ale pokud se zhroutí ekonomika města nebo dojde rozpočet na opravy, uvidíte i takovéto budovy.",
+        "cracks": "Silnice chátrají stejně jako budovy. I ony se opravují automaticky, dokud na to stačí rozpočet.",
+        "shop": "Toto je jeden z typů obchodních budov. Sídlí v nich nejrůznější obchody a občané sem chodí nakupovat.",
         "closed": "Budova se staženými roletami a pozemkem zarostlým plevelem ukončila provoz.",
-        "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona. Soukromé budovy se při dostatečné poptávce postaví znovu, ostatní zůstanou na místě, dokud je starosta neodklidí."
+        "collapsed": "Tato budova se zřítila. Budovy se zřítí, když se je nedaří včas opravovat nebo když je zasáhne velký požár. Pokud je o dané místo zájem, trosky se automaticky odklidí a vyroste tu nová budova."
       },
       "step4": {
         "title": "Incidenty a nehody",
-        "fire": "Plameny a kouř znamenají, že v budově hoří. Hasičská stanice poblíž pomáhá omezit škody.",
-        "sanitation": "Kde se u silnice hromadí pytle s odpadky a objeví se tato ikona, jsou špatné hygienické podmínky, které škodí zdraví obyvatel. Postavte další spalovny odpadu a čistírny odpadních vod.",
-        "crime": "V budově s touto ikonou došlo k trestnému činu. Graffiti na stěnách a rozházené odpadky jsou známkou nebezpečného místa. Bezpečnost udržíte stavbou policejních stanic.",
-        "accident": "Rozbité auto na silnici znamená, že došlo k dopravní nehodě. Nehody jsou častější na přetížených silnicích a tam, kde je povolená rychlost příliš vysoká."
+        "fire": "V této budově hoří. Když hasičské auto dorazí rychle, skončí to jen malým ohněm, ale když to nestihne, rozhoří se velký požár, jako je tento. Hasičské stanice rozmisťujte s rozvahou a dbejte na to, aby se v jejich okolí netvořily dopravní zácpy.",
+        "sanitation": "Kde se u silnice hromadí pytle s odpadky, jsou špatné hygienické podmínky, které škodí zdraví obyvatel. Zhoršují se, když chybějí spalovny odpadu a čistírny odpadních vod nebo když je poblíž slum.",
+        "crime": "Toto je místo činu. Drobné potyčky propukají ve městě každý den, ale když policisté dorazí rychle, k trestnému činu nedojde. Když chybějí policejní stanice nebo jsou v okolí velké zácpy, skončí to takhle. Graffiti na stěnách a rozházené odpadky jsou známkou míst se špatnou bezpečností. Potyčky tam propukají snáz.",
+        "accident": "Na silnicích občas dojde k dopravní nehodě. Nehody jsou častější na rušných a silně opotřebovaných silnicích a tam, kde je povolená rychlost příliš vysoká. Vyšší riziko je i v okolí ostrých zatáček."
       },
       "step5": {
         "title": "Rozestavěné budovy a silnice",
-        "planned": "Průsvitné modré budovy mají stanovené datum zahájení stavby. U červených, jako je ta vpravo, stavba nezačne, dokud toto datum nenastavíte.",
-        "constructing": "Po zahájení stavby se za ohrazením nejprve srovná terén, jako vlevo, a potom v lešení roste budova, jako vpravo. Ikona vpravo znamená, že se stavba zpožďuje kvůli nedostatku peněz.",
-        "demolishing": "Budova, která se patro po patře snižuje, se právě bourá.",
-        "road": "I silnice vypadají až do dokončení jako staveniště. Tato ikona znamená, že se stavba silnice zpožďuje kvůli nedostatku peněz.",
-        "signs": "Modrá cedule u hlavní ulice je dopravní značka, kterou můžete postavit kdekoli. Sama ukazuje nejbližší křižovatku a názvy čtvrtí za ní.",
-        "billboard": "Toto je reklamní tabule. Umístěte ji kamkoli a automaticky se na ní zobrazí název firmy působící v okolí.",
+        "planned": "Průsvitné budovy jsou ty, jejichž stavba ještě nezačala. U modrých už byl vydán pokyn k zahájení stavby, která začne automaticky, jakmile skončí bourání předchozí budovy. Červená průsvitná budova, jako je ta vpravo, znamená, že starosta zahájení stavby pozdržel. Stavba nezačne, dokud k ní nedáte pokyn.",
+        "constructing": "Po zahájení prací budova roste podle toho, jak stavba postupuje. Dokud stavba probíhá, platíte každý měsíc stavební náklady. Když ji pozastavíte, přestanou nabíhat i náklady.",
+        "demolishing": "Budova, která se od horních pater postupně snižuje, se právě bourá. I za demolici se platí každý měsíc, ale stojí mnohem méně než stavba.",
+        "road": "Silnice se stejně jako budovy stavějí postupně, měsíc po měsíci.",
+        "signs": "Toto je „dekorativní objekt“, který můžete umístit kamkoli. Na rozdíl od budov a silnic se dekorativní objekty umisťují zdarma a nikdy nepřekážejí jiným objektům. Když umístíte dopravní značku poblíž silnice, automaticky se na ní zobrazí nejbližší křižovatka a názvy čtvrtí za ní.",
+        "billboard": "I toto je dekorativní objekt. Když umístíte reklamní tabuli, automaticky se na ní zobrazí název firmy působící v okolí.",
         "street_parking": "Auta podél silnice parkují na ulici. Když u budov dojdou místa, auta zaberou silnici, provoz se zpomalí a snáze dojde k nehodám.",
-        "garage": "Toto je dvoupodlažní parkovací dům. Pojme auta, která se nevejdou k budovám ve stejné čtvrti, a omezí parkování na ulici. S více podlažími se i na malý pozemek vejde hodně aut."
+        "garage": "Když postavíte parkoviště, auta z okolí budou parkovat tady a ubude parkování na ulici."
       },
       "step6": {
         "title": "Problémy s umístěním",
-        "nonconforming": "Tato ikona označuje budovu, která nesplňuje stavební regulace své parcely. Neopravuje se, takže až zchátrá, bude zbourána.",
-        "far": "Tato ikona označuje budovu, která stojí daleko od silnice. Lidé a zboží se k ní těžko dostávají, proto přiveďte silnici blíž."
+        "nonconforming": "Stavební regulace můžete nastavit pro každou čtvrť a parcelu. Pokud je starosta změní, až když budova stojí, objeví se taková ikona porušení stavebních regulací. Budova, která regulace porušuje, se neopravuje, a až zchátrá, bude zbourána.",
+        "far": "K budově, která stojí takhle daleko od silnice, je špatný přístup a její provoz je neefektivní. Pokud jde o bydlení, cesta do práce a na nákupy trvá dlouho, takže si ho lidé vybírají méně často. Budovy obvykle vznikají jen poblíž silnic, ale může se to stát, když silnici odstraníte až po postavení budovy nebo když postavíte veřejné zařízení na nevhodném místě."
       },
       "step7": {
         "title": "Varování ze zařízení",
-        "capacity": "Vysílače zajišťují ve městě komunikační služby. Tato ikona označuje zařízení, které pracuje téměř na hranici své kapacity. Další poptávku už téměř nepokryje, proto zvažte stavbu dalšího.",
-        "disconnected": "Čerpadla podzemní vody čerpají vodu ze zvodní. Tady žádná zvodeň není, takže čerpadlo nemůže fungovat. Ikona značí chybějící elektrické vedení nebo potrubí. Toto čerpadlo podzemní vody potřebuje potrubí k dopravě vody.",
-        "stopped": "Po instalaci vyrábějí solární panely ze slunečního světla elektřinu bez paliva. Ikona značí nefunkční nebo zřícené zařízení infrastruktury. Tato solární elektrárna je mimo provoz.",
-        "understaffed": "Obyvatelé navštěvují nemocnici, když jim není dobře. Tato ikona označuje veřejné zařízení, které neplní svůj úkol. Této nemocnici chybějí pracovníci. Kliknutím na zařízení zjistíte, co mu chybí."
+        "capacity": "Telekomunikační věž poskytuje internet celému okolí. Tato ikona znamená, že zařízení pracuje téměř na hranici své kapacity. Pokud poptávka vzroste, zvažte stavbu dalších zařízení.",
+        "disconnected": "Tato ikona znamená, že k budově nevede elektrické vedení nebo vodovodní přivaděč, který potřebuje. Čerpadlo podzemní vody, které čerpá vodu ze země, je třeba připojit k vodovodnímu potrubí.",
+        "stopped": "Tato ikona znamená, že se zastavilo zařízení infrastruktury, například pro elektřinu nebo vodu. Zjistěte příčinu a zajistěte, aby znovu fungovalo.",
+        "understaffed": "Tato ikona znamená, že veřejné zařízení neplní svůj úkol. Této nemocnici zřejmě chybějí pracovníci a její provoz vázne. Některá zařízení nemohou fungovat bez lidí s vysokoškolským vzděláním. Na začátku hry ve městě nejsou vysoce kvalifikovaní zdravotníci, takže nemocnice nebude fungovat, ani když ji postavíte. Nejdřív postavte univerzitu."
       },
       "step8": {
         "title": "Východní strana",
-        "slum": "Shluk malých chatrčí je slum. Rozrůstá se, když čím dál víc lidí nemůže najít bydlení, a zmenšuje se, jakmile je bydlení dost.",
-        "monorail": "Nad silnicí jezdí monorail. Jeho trať lze postavit přímo nad silnicí, takže překoná hlavní ulici i nákladní trať až k letišti.",
-        "ropeway": "Na horu vede lanovka. Postavte dvě stanice a spojte je – přepraví lidi i do prudkého svahu.",
-        "stations": "Před nástupištěm stojí nádražní budova. Umožňuje spojit více nástupišť do jedné stanice.",
-        "power": "Elektrické vedení z mořské větrné farmy je napojené na koleje. Koleje vedou i elektřinu, takže jediné napojení stačí pro celou trať i depo.",
-        "checkpoint": "Díváte se na hranici zevnitř města. Silnice i koleje pokračují za ni. Hraniční přechod v dálce je zvláštní budova, kde se objevují turisté a náklad zvenčí."
+        "slum": "Místo, kde se tísní malé chatrče, je slum. Končí tu chudí lidé, kteří nenajdou bydlení nebo nemají na nájem. Když je bydlení dost, slumy se postupně samy zmenšují. Samy také vznikají, a to na prázdných pozemcích poblíž zástavby. Jakmile slum vznikne, starosta ho nemůže vykoupit ani zbourat, proto nenechávejte na dobrých místech prázdné pozemky.",
+        "monorail": "Nad silnicí jezdí monorail. Dobře zvládá ostré zatáčky i prudká stoupání, takže se snadno vede hustou zástavbou.",
+        "ropeway": "V hornatém terénu může jako dopravní prostředek posloužit i kabinová lanovka. Zvládne téměř jakékoli stoupání, ale cestou nemůže zatáčet.",
+        "stations": "Toto je železniční stanice. Postavte železniční nástupiště a vedle něj nádražní budovu a můžete je používat jako stanici. K nastupování a vystupování stačí i samotné nástupiště, ale díky nádražní budově můžete stanici pojmenovat a spojit více nástupišť do jedné stanice.",
+        "power": "Koleje železnice i monorailu musí být připojené k elektrické síti. Po kolejích, které k ní připojené nejsou, vlaky jezdit nemohou. Stačí přivést elektrické vedení na jediné místo a elektřinu dostanou všechny propojené koleje i depo.",
+        "checkpoint": "Toto je hranice města. Hraniční přechod, který je za ní vidět, je zvláštní budova, kde se objevují turisté a náklad zvenčí. V běžné hře nelze za hranicí města nic měnit, jde to jen v režimu tvorby scénáře."
       },
       "step9": {
         "title": "Nákladní vlaky a letiště",
-        "border_freight": "Toto je hraniční nákladové nádraží za městem. Odtud jezdí nákladní vlaky na mezinárodní nákladové nádraží ve městě.",
-        "overpass": "Na přejezdu v popředí kříží silnice koleje ve stejné výšce. Podívejte se podél kolejí na nadjezd v dálce.",
-        "airport": "Letiště funguje, když postavíte terminál na parcele, která se dotýká dráhy. Zdejší dráha je krátká; běžně je potřeba mnohem delší.",
-        "freight": "Nákladní vlaky spojují mezinárodní nákladní nádraží s nádražím za městem a vozí zboží do zahraničí a zpět. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
-        "depot": "Západně od nákladního nádraží je depo. Nákladní železnice, metro, jednokolejka i autobusové linky potřebují depo, které jim dodává vozidla.",
-        "lrt": "Středem silnice jezdí LRT. Na silnici s kolejemi sdílí vozovku s auty."
+        "border_freight": "Hraniční nákladové nádraží je také zvláštní budova, kde se objevuje náklad zvenčí. Spojte ho kolejemi s mezinárodním nákladovým nádražím, které lze postavit uvnitř země, a můžete do města dovážet náklad zvenčí. Náklad samozřejmě můžete i vyvážet.",
+        "overpass": "Koleje mohou silnici křížit ve stejné výšce jako tady, čímž vznikne železniční přejezd. Silnici nebo koleje můžete také vést po estakádě, aby se křížily v různých výškách.",
+        "airport": "Postavte přistávací dráhu a na sousedním pozemku letištní terminál a máte letiště, kam přilétají turisté odjinud. Letiště působí velký hluk v širokém okolí a kolem něj se nedají stavět vysoké budovy, proto ho stavte alespoň několik kilometrů od zástavby.",
+        "freight": "Propojte hraniční a mezinárodní nákladové nádraží nákladní linkou a vyměňujte si zboží s okolním světem. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
+        "depot": "Toto je depo. Každá linka nákladní železnice, metra, monorailu i autobusů potřebuje depo, které na ni vypravuje vozidla. Když depo narazí na hranici kapacity nebo nesežene zaměstnance, může jezdit méně vozidel.",
+        "lrt": "Toto je LRT. Dá se levně postavit i dodatečně v už zastavěné části města, ale jeho rychlost a přepravní kapacita jsou skromné."
       },
       "step10": {
         "title": "Pobřeží a turistická památka",
-        "landmark": "Turistické památky lákají návštěvníky z okolí města. Sami je postavit nemůžete, a tak u každé, kterou najdete, zajistěte hotely a dopravu, ať město ožije.",
-        "port": "Některé budovy lze stavět jen u vody. Patří k nim i tento kontejnerový terminál: stojí na parcele u moře a loděmi si vyměňuje zboží s okolním světem.",
-        "cruise": "Terminál výletních lodí přijímá turisty, kteří připlouvají po moři. Stejně jako kontejnerový terminál se staví na parcele u moře.",
-        "island": "Zasypáním moře můžete vytvořit i umělý ostrov, jako je tento. Jakmile k němu vede most, dá se na něm stavět stejně jako na pevnině.",
-        "landfill": "Skládka odpadu je místo, kde se hromadí odpadky. Její stavba je levná, zabere však hodně půdy a znečišťuje okolní ovzduší, takže patří spíš dál od obydlí."
+        "landmark": "Toto je turistická památka. Turisté zvenčí přijíždějí právě za památkami, takže do města bez nich žádní nepřijedou. Za turistické památky se považují i galerie umění, vyhlídkové plošiny, stadiony a plážové resorty.",
+        "port": "Některé budovy lze stavět jen u vody. Patří k nim i tento kontejnerový terminál, který si loděmi vyměňuje zboží s okolním světem.",
+        "cruise": "Terminál výletních lodí je mořská brána, která vítá turisty připlouvající lodí.",
+        "island": "Zasypáním moře můžete vytvořit i umělý ostrov, jako je tento. Jakmile k němu postavíte most, dají se na něm stavět budovy stejně jako na pevnině. Jednou zasypané místo už nelze změnit zpátky na moře.",
+        "landfill": "Skládka odpadu je místo, kde se likviduje odpad z města. Její stavba je levnější než stavba spalovny odpadu, zabere však hodně půdy a znečišťuje okolní ovzduší, proto ji stavte dál od obydlí. Čím víc odpadu se sem vyváží, tím výš terén roste, a tento kopec zůstane, i když skládku odstraníte."
       },
       "step11": {
         "title": "Zařízení u moře a v horách",
-        "oil": "Některá zařízení se stavějí na moři. Ropná plošina čerpá ropu z mořského dna.",
-        "oil_base": "Podmořský ropovod dopraví ropu do tohoto terminálu na pobřeží.",
-        "offshore": "Tato větrná farma vyrábí elektřinu, aniž by zabírala půdu na pevnině, a na břeh ji posílá elektrickým vedením.",
-        "ferry": "Trajekt jezdí po plavební dráze mezi dvěma moly a vozí lidi i auta. Servisní dok vedle něj zajišťuje lodě.",
-        "ore": "Ruda z rudného dolu se ve vedlejší nakládací stanici nakládá na vlaky a odváží do vykládací stanice u přístavu.",
-        "suburb": "Modře vyznačené předměstí zatím není součástí města. Později sem prodloužíte silnici a přivítáte jeho obyvatele ve městě.",
-        "farewell": "Tím prohlídka města končí. Zařízení, která jste viděli, tu zůstanou – vraťte se, kdykoli budete chtít vidět, jak se něco staví. Význam ikon si můžete kdykoli ověřit na kartě „Upozornění“ v panelu zobrazení."
+        "oil": "Některá zařízení se stavějí přímo na moři. Ropná plošina na moři čerpá ropu zpod mořského dna. Pokud je pod mořem ropa, těžte ji pomocí této budovy.",
+        "oil_base": "Ropa vytěžená plošinou se podmořským ropovodem posílá do ropného terminálu na pevnině. Odtud ji můžete prodávat okolním továrnám nebo mimo město.",
+        "offshore": "Také větrná farma je zařízení, které lze postavit na moři. Vyrábí elektřinu, aniž by zabírala půdu na pevnině.",
+        "ferry": "Toto je trajektové molo. Trajekt je prostředek veřejné dopravy, který lze zavést na moři. Propojte dvě mola plavební dráhou a vytvořte linku. Stejně jako doprava na pevnině potřebuje depo, musí být plavební dráha trajektu připojená k servisnímu doku.",
+        "ore": "Vzadu je rudný důl, ze kterého vede důlní dráha až k přístavu. V dole se z podzemí těží kovové rudy. Na rozdíl od skládky tu terén neroste, ale prohlubuje se, a to tím víc, čím déle se těží. Vykopaná jáma zůstane, i když důl zavřete.",
+        "suburb": "Na mapě už může být předběžně umístěná „příměstská obytná oblast“, jako je tato. Když ji odemknete, městu okamžitě přibude určitý počet obyvatel. Pokud ale není dost pracovních míst nebo není připravená dopravní síť, podmínky ve městě se mohou zhoršit, proto odemykejte s rozvahou. Starosta nemůže odstranit silnice a budovy uvnitř této oblasti ani v ní stavět nové budovy.",
+        "farewell": "Tím prohlídka města končí. Kdykoli si ve hře nebudete vědět rady, jak postavit nějakou budovu nebo zařízení, přijďte se na toto město znovu podívat."
       },
       "step12": {
         "title": "Nechte město růst samo",
-        "run": "Nejprve posuňte čas. Stiskněte v kokpitu jednou „Spustit“.",
-        "proposal": "Když docházejí volné parcely, navrhne město na konci kola rozšíření silniční sítě. Na mapě jsou čáry nové silnice a čtverce parcely, které vzniknou po dokončení silnic. Zkontrolujte odhadované náklady a stisknutím „OK“ návrh schvalte.",
-        "explain": "Schválené silnice získají stav „Plánovaná výstavba“. Po dokončení podél nich vzniknou parcely a obyvatelé a firmy začnou stavět budovy. Na návrh čekat nemusíte: můžete také vybarvit oblast pomocí „Automatický rozvoj města“ na panelu ikon a město rozšířit. Teď postavíte silnici sami. Stiskněte „Další“."
+        "run": "Odteď si budete stavbu města zkoušet vlastníma rukama. Začneme tím nejzákladnějším: jak odehrát kolo. Hra se hraje na kola, a dokud kolo neodehrajete, čas ve městě stojí. V kokpitu stiskněte a podržte tlačítko „Spustit“ a posuňte čas o 1 měsíc.",
+        "proposal": "Vést ručně každou malou silnici je pracné, proto umí hra při nedostatku volných parcel ve městě vytvářet silnice automaticky. Navržené silnice mohou být trochu nepřirozené, takže je pečlivě zkontrolujte, než stisknete tlačítko „OK“.",
+        "explain": "Schválené silnice přibyly do plánů výstavby. Stavba zatím nezačala, takže pokud některou silnici nepotřebujete, můžete její plán smazat."
       },
       "step13": {
         "title": "Připojte silnici k předměstí",
-        "description": "„Předměstská obytná čtvrť“ za městem se dá připojit, jakmile k jejímu vjezdu vede silnice. Protáhněte silnici od hlavní ulice k předměstí vzadu. Stiskněte na panelu ikon „Silnice, železnice a infrastruktura“ a otevřete stavební panel.",
-        "confirmed": "Plán silnice je potvrzen. Stiskněte „Další“."
+        "description": "Teď si vyzkoušejte vést silnici vlastníma rukama. K příměstské obytné oblasti za městem zatím žádná silnice nevede. Protáhněte ji od hlavní ulice dozadu až k této oblasti. Na panelu vlevo stiskněte tlačítko „Silnice, železnice a infrastruktura“ a otevřete stavební panel.",
+        "confirmed": "Plán stavby silnice je vytvořený. Dokud stavba nezačne, můžete kdykoli změnit tvar silnice nebo ji smazat."
       },
       "step14": {
         "title": "Dokončete silnici",
-        "description": "Silnice je zatím v plánu. V kokpitu stiskněte „Spustit“ a nechte uplynout 2–3 měsíce do dokončení stavby."
+        "description": "Stavba silnice chvíli trvá. Posuňte čas asi o 2–3 měsíce a počkejte, až bude silnice hotová."
       },
       "step15": {
         "title": "Parcely jsou vytvořeny",
-        "description": "Silnice je hotová a podél ní vznikly parcely. Obyvatelé a firmy staví na parcelách sami. Když stavíte vy, je to jako se silnicí: vyberte typ ve stavebním panelu, klikněte na místo a potvrďte."
+        "description": "Silnice je hotová a podél ní vznikly parcely. Budovy se stavějí v zásadě stejně: umístěte budovu, kam chcete, posouvejte čas a počkejte, až stavba pokročí."
       },
       "step16": {
         "title": "Ověřte, zda dorazila elektřina",
         "description": "Podívejme se na jednu domácnost a ověřme, zda mají obyvatelé města elektřinu.\nKlikněte na bytový dům s červenou značkou. Na kartě „Budova“ vyberte domácnost v části „Nájemci“.",
         "visit": "Tlačítkem „Navštívit domov“ v horní části panelu můžete nahlédnout do bytu této domácnosti. Podívejme se dovnitř.",
-        "night": "V noci je nedostatek elektřiny dobře vidět. V budovách bez obyvatel nebo bez elektřiny se nesvítí."
+        "night": "V noci je nedostatek elektřiny dobře vidět. V budovách bez obyvatel nebo bez elektřiny se nesvítí. Toto městečko je zatím úplně tmavé."
       },
       "step17": {
         "title": "Postavte rozvodnu",
-        "description": "Vysokonapěťovou elektřinu z elektrárny nemohou domácnosti použít přímo. Rozvodna ji převádí na elektřinu pro domácnosti a rozvádí ji do okolních budov napojených silnicí. Postavte budovu „Rozvodna“ na parcele s červenou značkou poblíž bytového domu."
+        "description": "Vysokonapěťovou elektřinu z elektrárny nemohou domácnosti použít přímo. Rozvodna ji převádí na elektřinu pro domácnosti a rozvádí ji do budov v celém okolí. Postavte budovu „Rozvodna“ na parcele s červenou značkou poblíž bytového domu. Začněte kliknutím na ikonu budovy mezi ikonami vlevo."
       },
       "step18": {
         "title": "Propojte je elektrickým vedením",
-        "description": "Vedení z mořské větrné farmy už do města sahá. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Elektřina“ zvolte „Elektrické vedení“ a veďte ho od přípojného bodu rozvodny ke stožáru s červenou značkou."
+        "description": "Stavba běžně nějakou dobu trvá, ale protože jde o tutoriál, přeskočili jsme ji. Elektrické vedení z větrné farmy na moři už do města sahá. Na panelu ikon stiskněte tlačítko „Silnice, železnice a infrastruktura“, v části „Elektřina“ zvolte položku „Elektrické vedení“ a veďte ho od přípojného bodu rozvodny ke stožáru s červenou značkou."
       },
       "step19": {
         "title": "Ověřte dodávku elektřiny",
-        "description": "Stisknutím „Spustit“ posuňte čas a počkejte, až elektřina z mořské větrné farmy dorazí do rozvodny."
+        "description": "Posouvejte čas tlačítkem „Spustit“ a počkejte, až elektřina z větrné farmy na moři dorazí do rozvodny. Uvedení rozvodny do provozu trvá asi 2 měsíce."
       },
       "step20": {
         "title": "Znovu zkontrolujte světla",
         "description": "Navštivte stejnou domácnost u červené značky. Pokud je stále tma, odejděte klávesou Esc, posuňte čas a vraťte se.",
-        "night": "Podívejte se znovu na noční město. Ověřte, že v oknech dříve tmavého bytového domu se nyní svítí."
+        "night": "Podívejme se na noční město ještě jednou. Tam, kde byla předtím tma, se teď svítí."
       },
       "step21": {
         "title": "Najděte vodní zdroj",
-        "description": "Teď přijde na řadu voda. Voda z vodovodu se odebírá z vodního zdroje u břehu a posílá do města. Nejprve zjistěte, kde se dá voda odebírat. Stiskněte v kokpitu „Zobrazení“ a otevřete panel zobrazení.",
+        "description": "Teď přijde na řadu voda. Voda z vodovodu se odebírá z vodních zdrojů u břehu nebo z podzemních zvodní a posílá do města. Nejprve zjistěte, kde se dá voda odebírat. V kokpitu stiskněte tlačítko „Zobrazení“ a otevřete panel zobrazení.",
         "show": "Na svislých kartách vyberte „Přírodní zdroje“ a přepněte na „Zobrazit“. Vodní zdroje jsou na mapě vyznačeny světle modře. Kliknutím na nápis „Vodní zdroj“ na mapě otevřete podrobnosti."
       },
       "step22": {
         "title": "Postavte vodní jímací objekt",
-        "description": "Vodní jímací objekt odebírá vodu z vodního zdroje, a proto musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem. Protože jde o tutoriál, doba výstavby se přeskočí.",
+        "description": "Vodní jímací objekt musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte zařízení „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem.",
         "confirmed": "Umístění zařízení pro odběr vody je potvrzeno. Klikněte na „Další“."
       },
       "step23": {
         "title": "Postavte rozvodnu vody",
-        "description": "Odebranou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, rozvodna vody rozvádí vodu do okolních budov napojených silnicí. Postavte budovu „Rozvodna vody“ na parcele s červenou značkou."
+        "description": "Odebranou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, rozvodna vody rozvádí vodu do budov v celém okolí. Postavte budovu „Rozvodna vody“ na parcele s červenou značkou."
       },
       "step24": {
         "title": "Propojte je přivaděčem",
-        "description": "K dopravě vody z vodního jímacího objektu do rozvodny vody potřebujete potrubí. Otevřete na panelu ikon „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte „Vodovodní přivaděč“ a veďte ho od přípojného bodu vodního jímacího objektu k přípojnému bodu rozvodny vody. Spojte oba body rovnou čarou, aby přivaděč nekřížil hlavní ulici."
+        "description": "K dopravě vody z vodního jímacího objektu do rozvodny vody potřebujete potrubí. Na panelu ikon stiskněte tlačítko „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte položku „Vodovodní přivaděč“ a veďte potrubí od přípojného bodu vodního jímacího objektu k přípojnému bodu rozvodny vody. Spojte oba body rovnou čarou, aby potrubí nekřížilo hlavní ulici."
       },
       "step25": {
         "title": "Ověřte dodávku vody",
-        "description": "Posuňte čas tlačítkem „Spustit“, klikněte na rozvodnu vody, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že „Přijaté množství“ tlakové vody není 0. Než se u vodního jímacího objektu sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
+        "description": "Posuňte čas tlačítkem „Spustit“, klikněte na rozvodnu vody, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že hodnota „Přijaté množství“ u položky „Vysokotlaká voda“ není 0. Než se u vodního jímacího objektu sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
       "step26": {
         "title": "Připojte příměstskou obytnou oblast",
-        "description": "Silnice je zprovozněná a předměstí na konci ulice už lze připojit. Příměstské obytné oblasti se po napojení na silnici začleňují do města pomocí bodů připojení. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
-        "annex": "V panelu podrobností si můžete prohlédnout zaměření dovedností obyvatel, očekávaný počet obyvatel, odhadovanou spotřebu elektřiny a vody i potřebné body. Všechny podmínky jsou splněny, proto stiskněte „Annex Suburb“ a po dokončení připojení stiskněte „Další“."
+        "description": "Odemkněme příměstskou obytnou oblast. Odemknout ji můžete kdykoli, pokud k ní vede silnice. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
+        "annex": "V panelu podrobností zjistíte, jakou kvalifikaci mají obyvatelé, kteří po odemknutí přibudou, kolik se jich očekává a kolik elektřiny a vody bude přibližně potřeba. Všechny podmínky jsou splněny, proto tlačítkem „Připojit předměstí“ připojte příměstskou obytnou oblast k městu a po dokončení stiskněte tlačítko „Další“."
       },
       "step27": {
         "title": "Otevřete linku metra",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Rozjeďte metro",
-        "run": "Stisknutím „Spustit“ posuňte čas. Vozidla dorazí a linka se rozjede.",
+        "run": "Než vozidla na linku dorazí a začnou jezdit, chvíli to trvá. Posuňte čas o 1–2 měsíce.",
         "watch": "Metro jezdí. Monorail, LRT, autobusy, trajekty i nákladní vlaky se rozjedou stejně, jakmile otevřete linku."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "V pokoji je šero. Ze stropu visí jen přetržený drát. Elektřina sem ještě nedorazila.\nNa panelu domácnosti také najdete přesné množství jednotlivých druhů zboží, které domácnost získala.",
       "homeLit": "Stropní světlo svítí! Elektřina z elektrárny se sem dostala přes vedení a rozvodnu.",
       "openRoad": "Ikonou silnice otevřete panel výstavby.",
-      "selectRoad": "V kategorii „Ulice“ vyberte pozemní dvoupruhovou silnici. Vybrat lze jen povolené typy.",
+      "selectRoad": "V části „Ulice“ vyberte pozemní dvoupruhovou silnici.",
       "placeStart": "Kliknutím levým tlačítkem do modrého kruhu umístěte začátek silnice.",
       "placeEnd": "Kliknutím levým tlačítkem do červeného kruhu umístěte konec silnice.",
-      "finalizeRoad": "Kliknutím pravým tlačítkem ve 3D zobrazení dokončete tvar silnice.",
-      "confirmRoad": "Na panelu výstavby stiskněte „Potvrdit“.",
+      "finalizeRoad": "Kliknutím pravým tlačítkem myši kdekoli na obrazovce dokončete tvar silnice.",
+      "confirmRoad": "Pokud chcete tvar silnice upravit, můžete to udělat teď. Tady je terén rovný, ale ve svahu, na estakádě nebo v tunelu se stavební náklady mění podle tvaru. Vyzkoušejte různé tvary a hledejte trasu, která vyjde co nejlevněji. Pokud je vše v pořádku, stiskněte na stavebním panelu tlačítko „Potvrdit“.",
       "failed": "Příprava nebo komunikace selhala. Pokud opakování nepomůže, ukončete tutoriál a spusťte ho v novém městě.",
       "retry": "Zkusit znovu",
       "placementRequired": "Použijte typ a umístění podle průvodce.",

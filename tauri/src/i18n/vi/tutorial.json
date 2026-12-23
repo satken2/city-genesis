@@ -6,155 +6,155 @@
       "description": "Tìm hiểu mục tiêu của thị trưởng và cách lập kế hoạch trước rồi mới cho thời gian trôi. Dạo quanh thành phố để xem các tòa nhà, biểu tượng, đường sắt, bến cảng và sân bay hoạt động ra sao, sau đó nối đường tới khu ngoại ô, đưa điện và nước vào nhà và cho metro chạy.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
-        "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lập kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là tạo môi trường giúp cư dân và doanh nghiệp sinh sống, hoạt động. Nhấn “$t(tutorial.nextButton)” để đọc tiếp."
+        "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lên kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là xây dựng một thành phố nơi cư dân được sống sung túc và yên tâm."
       },
       "step2": {
         "title": "Dạo quanh thành phố",
-        "hall": "Trước khi bắt đầu làm đường, hãy dạo quanh thành phố này từ trái sang phải. Đầu tiên là tòa thị chính. Đây là nơi bạn làm việc với vai trò thị trưởng, và thành phố nào cũng bắt đầu từ việc đặt tòa thị chính.",
-        "homes": "Căn nhà nhỏ bên trái là nhà riêng, còn tòa nhà lớn bên phải là chung cư. Chỉ cần có lô đất, cư dân và doanh nghiệp sẽ tự xây nhà ở, cửa hàng, văn phòng và các tòa nhà khác."
+        "hall": "Hãy cùng xem những thành phần tạo nên một thành phố. Đây là tòa thị chính. Tòa thị chính là biểu tượng của thành phố, và thành phố nào cũng bắt đầu từ việc đặt tòa thị chính.",
+        "homes": "Nhà ở của cư dân do chính người dân tự xây theo nhu cầu. Căn nhà nhỏ bên trái là nhà riêng, còn tòa nhà lớn bên phải là chung cư. Thị trưởng cũng có thể xây những nhà này dưới dạng “nhà ở công”."
       },
       "step3": {
         "title": "Nhà cửa và đường sá xuống cấp",
-        "aged": "Đây cũng là chung cư giống tòa nhà vừa rồi, nhưng tường đã bám bẩn. Tường bám bẩn cho thấy tòa nhà đã xuống cấp nhiều.",
-        "cracks": "Bạn có thấy những vết nứt trên mặt đường không? Chúng là dấu hiệu cho thấy con đường đang xuống cấp.",
-        "shop": "Cửa hàng này đang mở cửa. Người dân đến đây mua sắm. Hãy so sánh mặt tiền của cửa hàng này với cửa hàng bên cạnh.",
+        "aged": "Tường bám bẩn là dấu hiệu tòa nhà đang xuống cấp. Tòa nhà xuống cấp sẽ được tự động sửa chữa, nhưng nếu kinh tế thành phố sụp đổ hoặc ngân sách sửa chữa cạn kiệt, bạn sẽ thấy những tòa nhà như thế này.",
+        "cracks": "Đường cũng xuống cấp giống như tòa nhà. Chừng nào còn ngân sách, đường cũng được tự động sửa chữa.",
+        "shop": "Đây là một loại tòa nhà bán lẻ. Nhiều cửa hàng khác nhau mở bên trong, và người dân đến đây mua sắm.",
         "closed": "Tòa nhà đóng kín cửa cuốn và có cỏ dại mọc trong khuôn viên là nơi đã ngừng kinh doanh.",
-        "collapsed": "Đống đổ nát là tòa nhà đã sập do xuống cấp hoặc hỏa hoạn. Bạn có thể nhận ra nhờ biểu tượng này. Các tòa nhà tư nhân sẽ được xây lại nếu có nhu cầu, còn những tòa nhà khác sẽ còn đó cho đến khi thị trưởng cho dọn đi."
+        "collapsed": "Đây là tòa nhà đã bị sập. Tòa nhà sẽ sập khi không được sửa chữa kịp thời hoặc gặp hỏa hoạn lớn. Nếu vị trí đó có nhu cầu, đống đổ nát sẽ tự động được dọn đi và một tòa nhà mới sẽ mọc lên."
       },
       "step4": {
         "title": "Sự cố và tai nạn",
-        "fire": "Tòa nhà bốc lửa và khói là nơi đang xảy ra hỏa hoạn. Nếu có trạm cứu hỏa ở gần, thiệt hại sẽ được hạn chế.",
-        "sanitation": "Nơi có túi rác chất đống bên đường và hiện biểu tượng này có điều kiện vệ sinh kém, gây hại cho sức khỏe cư dân. Hãy xây thêm nhà máy xử lý rác và nhà máy xử lý nước thải.",
-        "crime": "Tòa nhà có biểu tượng này đã xảy ra tội phạm. Hình vẽ bậy trên tường và rác vương vãi là dấu hiệu của nơi an ninh kém. Hãy xây đồn cảnh sát để giữ gìn an ninh.",
-        "accident": "Khi có xe hư hỏng trên đường, nghĩa là đã xảy ra tai nạn giao thông. Tai nạn dễ xảy ra trên những con đường đông xe hoặc có giới hạn tốc độ quá cao."
+        "fire": "Tòa nhà này đang xảy ra hỏa hoạn. Nếu xe cứu hỏa đến nhanh, đó chỉ là một đám cháy nhỏ; nếu không đến kịp, lửa sẽ bùng lên thành đám cháy lớn như thế này. Hãy bố trí trạm cứu hỏa hợp lý và chú ý để đường quanh trạm không bị tắc nghẽn.",
+        "sanitation": "Nơi có túi rác chất đống bên đường có điều kiện vệ sinh kém, gây hại cho sức khỏe cư dân. Vệ sinh sẽ xấu đi khi thiếu nhà máy xử lý rác hay nhà máy xử lý nước thải, hoặc khi có khu ổ chuột ở gần.",
+        "crime": "Đây là hiện trường một vụ phạm tội. Những vụ xô xát nhỏ xảy ra hằng ngày khắp thành phố, nhưng nếu cảnh sát đến nhanh thì sẽ không thành vụ án. Khi thiếu đồn cảnh sát hoặc xung quanh tắc đường nghiêm trọng, nơi đó sẽ trở thành hiện trường như thế này. Ngoài ra, hình vẽ bậy trên tường và rác vương vãi là dấu hiệu của nơi an ninh kém. Ở những nơi như vậy, xô xát dễ xảy ra hơn.",
+        "accident": "Thỉnh thoảng trên đường lại xảy ra tai nạn giao thông. Tai nạn dễ xảy ra trên những con đường đông xe, những đoạn đường xuống cấp nhiều và những con đường có giới hạn tốc độ quá cao. Quanh các khúc cua gấp cũng dễ xảy ra tai nạn."
       },
       "step5": {
         "title": "Tòa nhà và đường đang thi công",
-        "planned": "Các tòa nhà màu xanh lam bán trong suốt đã có ngày khởi công. Với các tòa nhà màu đỏ như tòa nhà bên phải, công trình chỉ bắt đầu khi bạn đặt ngày khởi công.",
-        "constructing": "Khi bắt đầu thi công, khu đất được san nền bên trong hàng rào như bên trái, rồi tòa nhà dần cao lên giữa giàn giáo như bên phải. Biểu tượng bên phải cho biết công trình đang chậm tiến độ vì thiếu tiền.",
-        "demolishing": "Tòa nhà thấp dần từ tầng trên xuống là tòa nhà đang bị phá dỡ.",
-        "road": "Đường cũng hiện ở dạng đang thi công cho đến khi hoàn công. Biểu tượng này cho biết việc làm đường đang chậm tiến độ vì thiếu tiền.",
-        "signs": "Biển xanh dương trên đại lộ là biển chỉ đường mà bạn có thể đặt ở bất cứ đâu. Biển tự hiển thị giao lộ kế tiếp và tên các quận phía sau đó.",
-        "billboard": "Đây là biển quảng cáo. Hãy đặt biển ở nơi bạn thích và tên một công ty đang hoạt động gần đó sẽ tự động hiện lên.",
+        "planned": "Tòa nhà bán trong suốt là tòa nhà chưa khởi công. Tòa nhà màu xanh lam đã có lệnh khởi công và sẽ tự động khởi công khi tòa nhà cũ được phá dỡ xong. Tòa nhà bán trong suốt màu đỏ như bên phải là tòa nhà mà thị trưởng đang giữ lại, chưa cho khởi công. Việc xây dựng sẽ không bắt đầu cho đến khi bạn ra lệnh khởi công.",
+        "constructing": "Khi bắt đầu thi công, tòa nhà sẽ dần cao lên theo tiến độ. Trong thời gian thi công, bạn phải trả chi phí xây dựng mỗi tháng. Nếu tạm dừng thi công, bạn cũng không tốn tiền nữa.",
+        "demolishing": "Tòa nhà thấp dần từ tầng trên xuống là tòa nhà đang bị phá dỡ. Việc phá dỡ cũng tốn tiền mỗi tháng, nhưng rẻ hơn nhiều so với xây dựng.",
+        "road": "Cũng như tòa nhà, đường được xây dần qua từng tháng.",
+        "signs": "Đây là “vật trang trí” mà bạn có thể đặt ở bất cứ đâu. Khác với tòa nhà và đường, vật trang trí được đặt miễn phí và không vướng vào các đối tượng khác, nên bạn muốn đặt ở đâu cũng được. Khi đặt vật trang trí biển báo giao thông gần một con đường, tên giao lộ gần đó và tên các khu vực phía sau giao lộ sẽ tự động được ghi lên biển.",
+        "billboard": "Đây cũng là vật trang trí. Khi bạn đặt biển quảng cáo, tên một công ty đang hoạt động gần đó sẽ tự động hiện lên.",
         "street_parking": "Những chiếc xe xếp hàng bên đường là xe đỗ trên phố. Khi chỗ đỗ của các tòa nhà không đủ, xe tràn ra đường khiến giao thông chậm lại và dễ xảy ra tai nạn hơn.",
-        "garage": "Đây là bãi đỗ xe hai tầng. Nó đón những xe không còn chỗ đỗ ở các tòa nhà trong cùng quận và giảm bớt xe đỗ bên đường. Thêm tầng thì khu đất nhỏ cũng đỗ được nhiều xe."
+        "garage": "Khi bạn xây bãi đỗ xe, xe cộ quanh đó sẽ đến đây đỗ, nhờ vậy giảm bớt xe đỗ bên đường."
       },
       "step6": {
         "title": "Vấn đề về vị trí",
-        "nonconforming": "Biểu tượng này đánh dấu tòa nhà không phù hợp với quy định xây dựng của lô đất. Tòa nhà sẽ không được sửa chữa, nên khi xuống cấp sẽ bị phá dỡ.",
-        "far": "Biểu tượng này đánh dấu tòa nhà nằm xa đường. Người và hàng hóa khó ra vào, nên hãy kéo dài đường đến gần đó."
+        "nonconforming": "Bạn có thể đặt quy định xây dựng cho từng khu vực và từng lô đất. Nếu thị trưởng thay đổi quy định sau khi tòa nhà đã xây xong, biểu tượng vi phạm quy định xây dựng sẽ hiện lên như thế này. Tòa nhà vi phạm quy định sẽ không được sửa chữa, và khi xuống cấp sẽ bị phá dỡ.",
+        "far": "Tòa nhà nằm xa đường như thế này khó tiếp cận nên hoạt động kém hiệu quả. Nếu là nhà ở, việc đi làm và mua sắm mất nhiều thời gian nên ít người chọn sống ở đó. Thông thường, tòa nhà chỉ mọc lên gần đường, nhưng tình trạng này có thể xảy ra khi thị trưởng dỡ bỏ đường sau khi tòa nhà đã xây xong, hoặc xây công trình công cộng ở chỗ không hợp lý."
       },
       "step7": {
         "title": "Cảnh báo từ các công trình",
-        "capacity": "Tháp phát sóng cung cấp dịch vụ liên lạc cho thành phố. Biểu tượng này đánh dấu công trình đang hoạt động gần hết công suất. Công trình gần như không thể đáp ứng thêm nhu cầu, nên hãy cân nhắc xây thêm.",
-        "disconnected": "Máy bơm nước ngầm hút nước từ các tầng chứa nước. Ở đây không có tầng chứa nước nên máy bơm không thể hoạt động. Biểu tượng này cho biết công trình chưa nối đường điện hoặc ống nước. Máy bơm nước ngầm này cần có ống để dẫn nước đi.",
-        "stopped": "Sau khi lắp đặt, các tấm pin mặt trời chuyển ánh sáng thành điện mà không cần nhiên liệu. Biểu tượng này đánh dấu công trình tiện ích đã ngừng hoạt động hoặc bị sập. Nhà máy điện mặt trời này đang ngừng hoạt động.",
-        "understaffed": "Người dân đến bệnh viện khám khi cảm thấy không khỏe. Biểu tượng này đánh dấu công trình công cộng không thực hiện được chức năng của mình. Bệnh viện này đang thiếu người làm. Hãy nhấp vào công trình để xem còn thiếu gì."
+        "capacity": "Tháp viễn thông cung cấp kết nối internet cho cả vùng xung quanh. Biểu tượng này cho biết công trình đang gần chạm giới hạn công suất. Nếu nhu cầu tăng, hãy cân nhắc xây thêm.",
+        "disconnected": "Biểu tượng này cho biết tòa nhà chưa được nối với đường dây điện hoặc ống dẫn nước cần thiết. Trạm bơm nước ngầm hút nước từ dưới lòng đất lên, nên cần được nối với ống nước.",
+        "stopped": "Biểu tượng này cho biết một công trình hạ tầng như điện hoặc nước đang ngừng hoạt động. Hãy tìm nguyên nhân để công trình có thể hoạt động trở lại.",
+        "understaffed": "Biểu tượng này cho biết công trình công cộng không thực hiện được chức năng của mình. Bệnh viện này có vẻ đang thiếu người làm nên hoạt động bị đình trệ. Một số công trình không thể vận hành nếu không có nhân lực được đào tạo trình độ cao. Vào đầu trò chơi, thành phố chưa có nhân lực trình độ cao trong ngành y, nên dù xây bệnh viện thì cũng không hoạt động được. Hãy xây trường đại học trước."
       },
       "step8": {
         "title": "Phía đông",
-        "slum": "Những căn lều nhỏ chen chúc nhau là khu ổ chuột. Khu này lan rộng khi có thêm người không tìm được chỗ ở, và thu hẹp dần khi đã đủ nhà ở.",
-        "monorail": "Chạy phía trên con đường là tàu một ray. Đường ray có thể xây ngay trên mặt đường nên tàu vượt qua đại lộ và tuyến chở hàng tới tận sân bay.",
-        "ropeway": "Cáp treo đi lên núi. Đặt hai nhà ga rồi nối lại, cáp treo sẽ chở người ngay cả trên sườn dốc.",
-        "stations": "Trước sân ga là tòa nhà ga. Bạn có thể dùng tòa nhà ga để gộp nhiều sân ga thành một ga.",
-        "power": "Đường dây điện từ trang trại điện gió ngoài khơi được nối vào đường ray. Đường ray cũng dẫn điện, nên chỉ cần nối ở một điểm là cả tuyến và depot đều có điện.",
-        "checkpoint": "Đây là ranh giới nhìn từ trong thành phố. Đường bộ và đường sắt tiếp tục chạy qua ranh giới. Trạm kiểm soát biên giới phía xa là công trình đặc biệt nơi du khách và hàng hóa từ bên ngoài thành phố xuất hiện."
+        "slum": "Nơi những căn lều nhỏ chen chúc nhau là khu ổ chuột. Người nghèo không tìm được chỗ ở hoặc không trả nổi tiền thuê nhà sẽ đến sống trong khu ổ chuột như thế này. Khi có đủ nhà ở, khu ổ chuột sẽ tự thu hẹp dần. Khu ổ chuột tự hình thành trên đất trống gần khu đô thị. Khi khu ổ chuột đã hình thành, thị trưởng không thể thu mua hay giải tỏa, nên hãy chú ý đừng bỏ trống những khu đất đắc địa.",
+        "monorail": "Chạy phía trên con đường là tàu một ray. Tàu một ray chạy tốt cả ở khúc cua gấp lẫn dốc cao, nên là phương tiện dễ bố trí trong khu đô thị đông đúc.",
+        "ropeway": "Ở địa hình nhiều đồi núi, cáp treo cũng có thể dùng làm phương tiện giao thông. Cáp treo leo được gần như mọi độ dốc, nhưng không thể đổi hướng giữa chừng.",
+        "stations": "Đây là ga đường sắt. Đặt sân ga đường sắt rồi đặt nhà ga bên cạnh, bạn sẽ có một ga để sử dụng. Chỉ riêng sân ga cũng đủ để hành khách lên xuống, nhưng khi có nhà ga, bạn có thể đặt tên cho ga hoặc gộp nhiều sân ga thành một ga.",
+        "power": "Đường ray của tàu hỏa và tàu một ray phải được nối với lưới điện. Tàu không thể chạy trên đường ray chưa nối với lưới điện. Chỉ cần nối đường dây điện ở một điểm bất kỳ, toàn bộ đường ray đã nối với nhau và depot đều có điện.",
+        "checkpoint": "Đây là ranh giới của thành phố. Trạm kiểm soát biên giới ở phía bên kia ranh giới là công trình đặc biệt, nơi khách du lịch và hàng hóa từ bên ngoài thành phố xuất hiện. Khi chơi thông thường, bạn không thể thao tác với những gì nằm ngoài ranh giới thành phố; chỉ ở chế độ tạo kịch bản mới làm được."
       },
       "step9": {
         "title": "Tàu hàng và sân bay",
-        "border_freight": "Đây là ga hàng hóa biên giới nằm ngoài thành phố. Từ đây, tàu hàng chạy về ga hàng hóa quốc tế trong thành phố.",
-        "overpass": "Ở đây đường bộ cắt ngang đường sắt cùng mức. Nhìn dọc theo đường ray, bạn sẽ thấy cầu vượt ở phía xa.",
-        "airport": "Sân bay hoạt động khi bạn xây nhà ga trên lô đất giáp với đường băng. Đường băng của thành phố này ngắn; thông thường cần đường băng dài hơn nhiều.",
-        "freight": "Tàu hàng nối ga hàng hóa quốc tế với một ga hàng ở ngoài thành phố để trao đổi hàng hóa với nước ngoài. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
-        "depot": "Đây là khu bảo dưỡng phương tiện ở phía tây ga hàng hóa. Các tuyến tàu hàng, metro, tàu một ray và xe buýt đều cần nơi cung cấp phương tiện cho tuyến.",
-        "lrt": "Chạy giữa lòng đường là LRT. Trên đường có ray, LRT đi chung đường với ô tô."
+        "border_freight": "Ga hàng hóa biên giới cũng là công trình đặc biệt, nơi hàng hóa từ bên ngoài thành phố xuất hiện. Dùng đường ray nối ga này với ga hàng hóa quốc tế mà bạn có thể xây ở trong nước, bạn sẽ chở được hàng từ bên ngoài vào thành phố. Tất nhiên, bạn cũng có thể chở hàng ra ngoài.",
+        "overpass": "Đường ray có thể cắt đường bộ cùng mức như thế này để tạo thành đường ngang. Bạn cũng có thể nâng một trong hai lên cao để chúng giao nhau khác mức.",
+        "airport": "Làm đường băng rồi xây nhà ga sân bay trên khu đất liền kề, bạn sẽ có một sân bay đón khách du lịch từ bên ngoài thành phố. Sân bay gây tiếng ồn lớn trên phạm vi rộng, và xung quanh sân bay không thể xây nhà cao tầng nữa, nên hãy xây cách khu đô thị ít nhất vài kilômét.",
+        "freight": "Nối ga hàng hóa biên giới với ga hàng hóa quốc tế bằng tuyến tàu hàng để trao đổi hàng hóa với bên ngoài thành phố. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
+        "depot": "Đây là depot. Tuyến nào cũng vậy, dù là tàu hàng, metro, tàu một ray hay xe buýt, đều cần depot để đưa phương tiện ra chạy. Khi depot đã hết sức chứa hoặc không tuyển được người, số phương tiện có thể chạy sẽ giảm.",
+        "lrt": "Đây là LRT. Bạn có thể xây thêm LRT với chi phí thấp trong khu đô thị đã phát triển, nhưng tốc độ và sức chở khá khiêm tốn."
       },
       "step10": {
         "title": "Ven biển và danh thắng du lịch",
-        "landmark": "Danh thắng du lịch thu hút du khách từ bên ngoài thành phố. Bạn không thể tự xây, nên khi tìm thấy một nơi như vậy, hãy bố trí khách sạn và giao thông để thành phố thêm nhộn nhịp.",
-        "port": "Một số công trình chỉ có thể xây ở ven nước. Cảng container này là một trong số đó: cảng nằm trên lô đất giáp biển và trao đổi hàng hóa với bên ngoài thành phố bằng tàu.",
-        "cruise": "Bến tàu du lịch đón du khách đến bằng tàu biển. Giống như cảng container, bến được xây trên lô đất giáp biển.",
-        "island": "Khi lấn biển, bạn còn có thể tạo ra đảo nhân tạo như thế này. Chỉ cần bắc cầu nối vào, bạn có thể xây nhà trên đó như trên đất liền.",
-        "landfill": "Bãi rác là nơi chất đống rác. Xây bãi rác khá rẻ, nhưng tốn nhiều đất và làm ô nhiễm không khí xung quanh, nên tốt nhất là đặt xa khu nhà ở."
+        "landmark": "Đây là một danh thắng du lịch. Khách du lịch từ bên ngoài thành phố đến là để thăm các điểm du lịch, nên thành phố không có điểm du lịch sẽ không có khách ghé thăm. Bảo tàng mỹ thuật, đài quan sát, sân vận động và khu nghỉ dưỡng biển cũng được tính là điểm du lịch.",
+        "port": "Có những công trình chỉ xây được ở ven nước. Cảng container này là một trong số đó, trao đổi hàng hóa với bên ngoài thành phố bằng tàu.",
+        "cruise": "Bến tàu du lịch là cửa ngõ đường biển đón khách du lịch đến bằng tàu.",
+        "island": "Khi lấn biển, bạn còn có thể tạo ra đảo nhân tạo như thế này. Chỉ cần bắc cầu nối vào, bạn có thể xây nhà trên đó như trên đất liền. Phần biển đã lấp thì không thể trở lại thành biển nữa.",
+        "landfill": "Bãi rác là nơi xử lý rác của thành phố. Xây bãi rác rẻ hơn nhà máy xử lý rác bằng lò đốt, nhưng cần nhiều đất và làm ô nhiễm không khí xung quanh, nên hãy xây xa nhà ở. Càng đổ nhiều rác, mặt đất càng nhô cao, và phần đất nhô lên đó vẫn còn ngay cả khi bạn dỡ bỏ bãi rác."
       },
       "step11": {
         "title": "Cơ sở ở biển và núi",
-        "oil": "Cũng có những cơ sở được xây ngoài biển. Giàn khoan bơm dầu thô từ đáy biển.",
-        "oil_base": "Đường ống dưới biển đưa dầu thô tới trạm tiếp nhận này trên bờ.",
-        "offshore": "Trang trại điện gió ngoài khơi này phát điện mà không tốn đất trên bờ, rồi đưa điện vào bờ qua đường dây điện.",
-        "ferry": "Phà chạy giữa hai bến theo luồng phà, chở người và ô tô. Ụ bảo dưỡng bên cạnh cung cấp tàu.",
-        "ore": "Quặng từ mỏ kim loại được xếp lên tàu tại ga xếp quặng bên cạnh rồi chở tới ga dỡ quặng gần cảng.",
-        "suburb": "Khu vực màu xanh lam là khu dân cư ngoại ô chưa được sáp nhập vào thành phố. Lát nữa, bạn sẽ kéo dài đường đến đây và đón cư dân của khu này vào thành phố.",
-        "farewell": "Chuyến dạo quanh thành phố kết thúc tại đây. Các cơ sở bạn đã xem vẫn ở nguyên đó, hãy quay lại xem khi muốn biết cách xây một thứ gì đó. Bạn có thể xem ý nghĩa của các biểu tượng bất cứ lúc nào trong thẻ “Cảnh báo” của bảng hiển thị."
+        "oil": "Cũng có những công trình được xây ngoài biển. Giàn khoan dầu ngoài khơi bơm dầu thô từ đáy biển lên. Nếu dưới biển có dầu mỏ, hãy dùng công trình này để khai thác.",
+        "oil_base": "Dầu thô do giàn khoan bơm lên được đưa qua đường ống dưới biển tới trạm tiếp nhận dầu trên đất liền. Từ trạm này, dầu có thể được bán cho các nhà máy xung quanh hoặc ra bên ngoài thành phố.",
+        "offshore": "Trang trại điện gió ngoài khơi cũng là công trình có thể xây trên biển. Nó phát điện mà không tốn đất trên bờ.",
+        "ferry": "Đây là bến phà. Phà là loại hình giao thông công cộng có thể hoạt động trên biển. Hãy nối hai bến phà bằng luồng phà rồi lập tuyến. Giống như giao thông trên bộ cần có depot, luồng phà cần được nối với ụ bảo dưỡng tàu.",
+        "ore": "Phía trong là mỏ kim loại, có đường sắt mỏ chạy từ đó đến cảng. Mỏ khai thác tài nguyên kim loại nằm dưới lòng đất. Ngược với bãi rác, càng khai thác nhiều, mỏ càng khoét sâu xuống lòng đất. Hố đã khoét sẽ không trở lại như cũ dù bạn đóng cửa mỏ.",
+        "suburb": "Trên bản đồ đôi khi có sẵn những “khu dân cư ngoại ô” được đặt tạm như thế này. Khi bạn mở khóa, một lượng dân số nhất định sẽ lập tức được thêm vào thành phố. Tuy nhiên, nếu không đủ việc làm hoặc mạng lưới giao thông chưa hoàn thiện, môi trường thành phố có thể xấu đi, nên hãy cân nhắc kỹ trước khi mở khóa. Thị trưởng không thể dỡ bỏ đường và tòa nhà bên trong khu dân cư ngoại ô, cũng không thể xây tòa nhà mới trong đó.",
+        "farewell": "Chuyến dạo quanh thành phố kết thúc tại đây. Khi không biết cách xây một tòa nhà hay công trình nào đó trong trò chơi, hãy quay lại xem thành phố này bất cứ lúc nào."
       },
       "step12": {
         "title": "Để thành phố tự mở rộng",
-        "run": "Trước tiên, hãy cho thời gian trôi. Nhấn “Bắt đầu” trên buồng lái đúng một lần.",
-        "proposal": "Khi lô đất trống còn ít, thành phố sẽ đề xuất mở rộng mạng lưới đường vào cuối lượt. Trên bản đồ, các đường kẻ là đường mới, còn các ô vuông là lô đất sẽ hình thành khi đường hoàn công. Kiểm tra chi phí ước tính rồi nhấn “OK” để phê duyệt đề xuất.",
-        "explain": "Các tuyến đường được phê duyệt sẽ chuyển sang “Đã lên kế hoạch xây dựng”. Khi hoàn công, lô đất sẽ hình thành dọc theo đường, rồi cư dân và doanh nghiệp bắt đầu xây nhà. Không cần chờ đề xuất, bạn cũng có thể tô một khu vực bằng “Tự động phát triển đô thị” trên bảng biểu tượng để mở rộng thành phố. Tiếp theo, hãy tự tay làm một con đường nhé. Nhấn “Tiếp”."
+        "run": "Từ đây, bạn sẽ tự tay tập xây dựng thành phố. Trước hết là điều cơ bản nhất: cách chuyển lượt. Đây là trò chơi theo lượt, nên thời gian trong thành phố không trôi cho đến khi bạn chuyển lượt. Hãy nhấn giữ “Bắt đầu” trên buồng lái để thời gian trôi 1 tháng.",
+        "proposal": "Tự tay kẻ từng con đường nhỏ rất vất vả, nên trò chơi có chức năng tự động làm đường khi thành phố còn ít đất trống. Đường được đề xuất tự động đôi khi hơi thiếu tự nhiên, nên hãy xem kỹ nội dung rồi mới nhấn nút “OK”.",
+        "explain": "Những con đường bạn phê duyệt đã được thêm vào kế hoạch xây dựng. Lúc này việc thi công chưa bắt đầu, nên nếu có con đường nào không cần thiết, bạn có thể xóa kế hoạch xây dựng của nó."
       },
       "step13": {
         "title": "Nối đường tới khu ngoại ô",
-        "description": "“Khu dân cư ngoại ô” bên ngoài thành phố có thể được sáp nhập khi có đường tới lối vào của khu. Hãy kéo một con đường từ đại lộ tới khu ngoại ô ở phía trong. Nhấn “Đường, đường sắt và hạ tầng” trên bảng biểu tượng để mở bảng xây dựng.",
-        "confirmed": "Đã xác nhận kế hoạch làm đường. Nhấn “Tiếp”."
+        "description": "Tiếp theo, hãy tự tay làm một con đường. Khu dân cư ngoại ô bên ngoài thành phố vẫn chưa có đường nối tới. Hãy kéo một con đường từ đại lộ tới khu dân cư ngoại ô ở phía trong. Nhấn “Đường, đường sắt và hạ tầng” trên bảng bên trái để mở bảng xây dựng.",
+        "confirmed": "Kế hoạch làm đường đã được tạo. Cho đến khi khởi công, bạn có thể tự do sửa hình dạng hoặc xóa kế hoạch bất cứ lúc nào."
       },
       "step14": {
         "title": "Hoàn thành con đường",
-        "description": "Con đường vẫn đang trong giai đoạn lên kế hoạch. Nhấn “Bắt đầu” trên bảng điều khiển và để 2–3 tháng trôi qua cho đến khi đường hoàn thành."
+        "description": "Làm đường cần một khoảng thời gian. Hãy chuyển lượt cho khoảng 2–3 tháng trôi qua và chờ con đường hoàn thành."
       },
       "step15": {
         "title": "Đã có lô đất",
-        "description": "Con đường đã hoàn công và các lô đất đã hình thành dọc theo đường. Người dân và doanh nghiệp tự xây nhà trên các lô đất. Khi bạn xây cũng giống như làm đường: chọn loại trong bảng xây dựng, nhấp vào vị trí rồi xác nhận."
+        "description": "Con đường đã hoàn thành và các lô đất đã hình thành dọc theo đường. Khi xây tòa nhà, trình tự cơ bản cũng giống như vậy. Hãy đặt tòa nhà ở nơi bạn muốn, rồi để thời gian trôi và chờ việc thi công tiến triển."
       },
       "step16": {
         "title": "Kiểm tra xem điện đã đến chưa",
         "description": "Hãy xem tình hình của một hộ gia đình để biết người dân thành phố đã có điện chưa.\nNhấp vào chung cư có dấu màu đỏ. Trong thẻ “Thông tin tòa nhà”, chọn hộ gia đình ở mục “Đơn vị thuê”.",
         "visit": "Nút “Đến thăm nhà” ở đầu bảng cho phép bạn xem bên trong nhà của hộ gia đình này. Hãy cùng xem tình hình trong nhà.",
-        "night": "Vào ban đêm, tình trạng thiếu điện rất dễ thấy. Những tòa nhà không có người sử dụng hoặc không có điện sẽ không sáng đèn."
+        "night": "Vào ban đêm, tình trạng thiếu điện rất dễ thấy. Những tòa nhà không có người sử dụng hoặc không có điện sẽ không sáng đèn. Thị trấn này vẫn còn tối om."
       },
       "step17": {
         "title": "Xây trạm biến áp",
-        "description": "Điện cao thế do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu đỏ gần chung cư."
+        "description": "Điện cao áp do nhà máy điện tạo ra chưa thể dùng ngay trong gia đình. Trạm biến áp sẽ chuyển nó thành điện dùng cho gia đình và phân phối đến các tòa nhà trong vùng xung quanh. Hãy xây “Trạm biến áp” trên lô đất có điểm đánh dấu màu đỏ gần chung cư. Nhấp vào biểu tượng tòa nhà trong các biểu tượng bên trái để xây trạm biến áp."
       },
       "step18": {
         "title": "Nối bằng đường dây điện",
-        "description": "Đường dây điện từ trang trại điện gió ngoài khơi đã tới thành phố. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Đường dây điện” trong mục “Điện”, rồi kéo dây từ điểm đấu nối của trạm biến áp đến cột điện có điểm đánh dấu màu đỏ."
+        "description": "Thông thường việc thi công cần có thời gian, nhưng vì đây là phần hướng dẫn nên thời gian đó đã được bỏ qua. Đường dây điện từ trang trại điện gió ngoài khơi đã tới thành phố. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Đường dây điện” trong mục “Điện”, rồi kéo dây từ điểm đấu nối của trạm biến áp đến cột điện có điểm đánh dấu màu đỏ."
       },
       "step19": {
         "title": "Kiểm tra việc cấp điện",
-        "description": "Nhấn “Bắt đầu” để thời gian trôi và chờ điện từ trang trại điện gió ngoài khơi tới trạm biến áp."
+        "description": "Nhấn “Bắt đầu” để thời gian trôi và chờ điện từ trang trại điện gió ngoài khơi tới trạm biến áp. Trạm biến áp cần khoảng 2 tháng để bắt đầu hoạt động."
       },
       "step20": {
         "title": "Kiểm tra lại đèn",
         "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại.",
-        "night": "Hãy nhìn lại thành phố về đêm. Kiểm tra xem các cửa sổ của tòa chung cư lúc trước còn tối nay đã sáng đèn chưa."
+        "night": "Hãy nhìn lại thành phố về đêm. Thành phố lúc trước còn tối nay đã sáng đèn."
       },
       "step21": {
         "title": "Tìm nguồn nước",
-        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể lấy nước. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
+        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước hoặc mạch nước ngầm rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể lấy nước. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
         "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Nhấp vào chữ “Nguồn nước” trên bản đồ để mở thông tin chi tiết."
       },
       "step22": {
         "title": "Xây công trình thu nước",
-        "description": "Công trình thu nước là cơ sở lấy nước từ nguồn nước, nên phải xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Vì đây là phần hướng dẫn nên thời gian thi công sẽ được bỏ qua.",
+        "description": "Công trình thu nước phải được xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước.",
         "confirmed": "Đã xác nhận vị trí đặt công trình lấy nước. Nhấn “Tiếp theo”."
       },
       "step23": {
         "title": "Xây trạm phân phối nước",
-        "description": "Nước lấy về chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm phân phối nước sẽ phân phối nước đến các tòa nhà xung quanh được nối bằng đường. Hãy xây “Trạm phân phối nước” trên lô đất có điểm đánh dấu màu đỏ."
+        "description": "Nước lấy về chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm phân phối nước sẽ phân phối nước đến các tòa nhà trong vùng xung quanh. Hãy xây “Trạm phân phối nước” trên lô đất có điểm đánh dấu màu đỏ."
       },
       "step24": {
         "title": "Nối bằng ống dẫn nước",
-        "description": "Cần có đường ống để đưa nước từ công trình thu nước đến trạm phân phối nước. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Ống dẫn nước” trong mục “Cấp nước”, rồi kéo ống từ điểm đấu nối của công trình thu nước đến điểm đấu nối của trạm phân phối nước. Để ống không cắt ngang đường lớn, hãy nối thẳng hai điểm đấu nối."
+        "description": "Cần có đường ống để đưa nước từ công trình thu nước đến trạm phân phối nước. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Ống dẫn nước” trong mục “Nước”, rồi kéo ống từ điểm đấu nối của công trình thu nước đến điểm đấu nối của trạm phân phối nước. Để ống không cắt ngang đại lộ, hãy nối thẳng hai điểm đấu nối."
       },
       "step25": {
         "title": "Kiểm tra việc cấp nước",
-        "description": "Nhấn “Bắt đầu” để cho thời gian trôi, nhấp vào trạm phân phối nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” rằng lượng nước cao áp nhận vào khác 0. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
+        "description": "Nhấn “Bắt đầu” để thời gian trôi, nhấp vào trạm phân phối nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” xem lượng tiếp nhận nước cao áp đã khác 0 chưa. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
       },
       "step26": {
         "title": "Sáp nhập khu dân cư ngoại ô",
-        "description": "Con đường đã thông xe nên bạn có thể sáp nhập khu ngoại ô ở cuối con phố. Khu dân cư ngoại ô được đưa vào thành phố bằng điểm sáp nhập sau khi đã kết nối đường bộ. Nhấp vào biểu tượng ổ khóa phía trên dấu đỏ để mở bảng chi tiết.",
-        "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng cư dân, dân số dự kiến, nhu cầu điện nước ước tính và số điểm cần thiết. Mọi điều kiện đã đủ, hãy nhấn “Annex Suburb” để đưa khu này vào thành phố, sau đó nhấn “Tiếp”."
+        "description": "Hãy mở khóa khu dân cư ngoại ô. Bạn có thể mở khóa khu dân cư ngoại ô bất cứ lúc nào, miễn là đã có đường nối tới. Nhấp vào biểu tượng ổ khóa phía trên điểm đánh dấu màu đỏ để mở bảng chi tiết.",
+        "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng của những cư dân sẽ gia nhập khi mở khóa, dân số dự kiến, cùng lượng điện và nước cần thiết ước chừng. Mọi điều kiện đã đủ, hãy nhấn “Sáp nhập khu ngoại ô này” để đưa khu này vào thành phố, sau khi hoàn tất thì nhấn “Tiếp”."
       },
       "step27": {
         "title": "Mở tuyến metro",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Cho metro chạy",
-        "run": "Nhấn “Bắt đầu” để thời gian trôi. Tàu sẽ đến và tuyến bắt đầu hoạt động.",
+        "run": "Cần có thời gian để phương tiện đến tuyến và bắt đầu chạy. Hãy để thời gian trôi 1–2 tháng.",
         "watch": "Metro đã chạy. Tàu một ray, LRT, xe buýt, phà và tàu hàng cũng chạy theo cách tương tự khi bạn mở tuyến."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "Căn phòng tối mờ. Trên trần chỉ có một đoạn dây điện đứt thõng xuống. Nhà này vẫn chưa có điện.\nBảng thông tin hộ gia đình cũng cho biết chính xác số lượng từng mặt hàng mà hộ đã nhận được.",
       "homeLit": "Đèn trần sáng rồi! Điện từ nhà máy đã qua đường dây và trạm biến áp để đến căn nhà này.",
       "openRoad": "Nhấn biểu tượng đường để mở bảng xây dựng.",
-      "selectRoad": "Chọn đường 2 làn mặt đất trong mục “Đường phố”. Chỉ có thể chọn những loại được cho phép.",
+      "selectRoad": "Hãy chọn đường 2 làn mặt đất trong mục “Đường phố”.",
       "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh dương để đặt điểm đầu của con đường.",
       "placeEnd": "Nhấp chuột trái bên trong vòng tròn màu đỏ để đặt điểm cuối của con đường.",
-      "finalizeRoad": "Nhấp chuột phải trong màn hình 3D để chốt hình dạng con đường.",
-      "confirmRoad": "Nhấn “Xác nhận” trên bảng xây dựng.",
+      "finalizeRoad": "Nhấp chuột phải vào chỗ bất kỳ trên màn hình để chốt hình dạng con đường.",
+      "confirmRoad": "Nếu muốn sửa hình dạng, bạn có thể sửa ngay lúc này. Chỗ này bằng phẳng, nhưng khi làm đường trên đất dốc, đường trên cao hoặc đường hầm, chi phí xây dựng sẽ thay đổi theo hình dạng. Hãy thử nhiều hình dạng khác nhau để tìm lộ trình có chi phí thấp hơn. Nếu đã ổn, hãy nhấn “Xác nhận” trên bảng xây dựng.",
       "failed": "Chuẩn bị hoặc kết nối thất bại. Nếu thử lại vẫn không được, hãy thoát ra và bắt đầu phần hướng dẫn trong một thành phố mới.",
       "retry": "Thử lại",
       "placementRequired": "Hãy đặt đúng loại và vị trí được chỉ dẫn.",

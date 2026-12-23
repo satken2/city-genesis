@@ -71,8 +71,8 @@
     "mayor_office_letter": "Ufficio del Sindaco",
     "mayor_office_name": "Nome della città",
     "city_facility_proposal": "Proposta di strutture pubbliche",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Dettagli della zona suburbana",
+    "suburb_edit": "Crea zona suburbana"
   },
   "cityMap": {
     "layers": {

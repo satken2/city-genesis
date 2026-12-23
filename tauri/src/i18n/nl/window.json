@@ -71,8 +71,8 @@
     "mayor_office_letter": "Kantoor van de burgemeester",
     "mayor_office_name": "Stadsnaam",
     "city_facility_proposal": "Voorstel voor openbare voorzieningen",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Gegevens van de buitenwijk",
+    "suburb_edit": "Buitenwijk maken"
   },
   "cityMap": {
     "layers": {

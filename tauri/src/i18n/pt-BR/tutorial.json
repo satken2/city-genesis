@@ -6,146 +6,146 @@
       "description": "Aprenda o que buscar na prefeitura e como planejar antes de avançar o tempo. Passeie pela cidade para ver como funcionam edifícios, ícones, ferrovias, portos e aeroporto; depois conecte uma via a um subúrbio, leve luz e água a uma casa e coloque um metrô em operação.",
       "step1": {
         "title": "Comece a construir sua cidade como prefeito",
-        "role": "City Genesis é um jogo em que você desenvolve uma cidade como prefeito. Você planeja a construção de vias e instalações e decide o uso do solo, os impostos e o orçamento dos serviços públicos. O trabalho do prefeito é criar as condições que sustentam a vida dos moradores e as atividades das empresas. Clique em “Próximo” para continuar lendo."
+        "role": "City Genesis é um jogo em que você faz uma cidade crescer como prefeito. Você planeja a construção de vias e instalações e decide o uso do solo, os impostos e o orçamento dos serviços públicos. O trabalho do prefeito é criar uma cidade onde os moradores vivam com prosperidade e tranquilidade."
       },
       "step2": {
         "title": "Dê uma volta pela cidade",
-        "hall": "Antes de começar a construir vias, vamos conhecer esta cidade da esquerda para a direita. Primeiro, a prefeitura: é aqui que você trabalha como prefeito, e toda cidade começa por ela.",
-        "homes": "A casinha à esquerda é uma casa unifamiliar, e o edifício grande à direita é um condomínio residencial. Onde há lotes, os moradores e as empresas constroem por conta própria moradias, lojas e escritórios."
+        "hall": "Vamos conhecer os elementos que formam uma cidade. Esta é a prefeitura. Ela é o símbolo da cidade, e toda cidade começa com a colocação de uma prefeitura.",
+        "homes": "Os próprios cidadãos constroem suas moradias conforme a demanda. A casinha à esquerda é uma casa unifamiliar, e o edifício grande à direita é um condomínio residencial. Como prefeito, você também pode construí-los como “habitação pública”."
       },
       "step3": {
         "title": "Edifícios e vias desgastados",
-        "aged": "É o mesmo condomínio residencial de antes, mas as paredes estão sujas. Paredes sujas indicam que um edifício está ficando velho e desgastado.",
-        "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
-        "shop": "Esta loja está aberta e os moradores fazem compras aqui. Compare a fachada com a da loja ao lado.",
+        "aged": "Paredes sujas indicam que um edifício está desgastado. Edifícios desgastados são reparados automaticamente, mas você verá edifícios assim se a economia da cidade entrar em colapso ou se o orçamento de reparos acabar.",
+        "cracks": "As vias se desgastam como os edifícios. Elas também são reparadas automaticamente enquanto houver orçamento.",
+        "shop": "Este é um tipo de edifício comercial. Várias lojas se instalam nele, e os cidadãos vêm fazer compras aqui.",
         "closed": "Um edifício com as portas de aço abaixadas e mato crescendo no terreno encerrou as atividades.",
-        "collapsed": "Um monte de escombros é um edifício que desabou por desgaste ou incêndio. Ele é marcado com este ícone. Edifícios privados são reconstruídos quando há demanda, enquanto os demais ficam ali até que você, o prefeito, mande removê-los."
+        "collapsed": "Este edifício desabou. Os edifícios desabam quando os reparos não chegam a tempo ou quando são atingidos por um grande incêndio. Se houver demanda no local, os escombros são removidos automaticamente e um novo edifício é erguido."
       },
       "step4": {
         "title": "Incidentes e acidentes",
-        "fire": "Chamas e fumaça indicam que um edifício está pegando fogo. Um quartel do Corpo de Bombeiros por perto reduz os danos.",
-        "sanitation": "Onde sacos de lixo se acumulam na beira da via e este ícone aparece, o saneamento é precário e a saúde dos moradores é prejudicada. Construa mais plantas de incineração de resíduos e estações de tratamento de águas residuais.",
-        "crime": "Houve um crime no edifício com este ícone. Pichações nas paredes e lixo espalhado são sinais de um lugar inseguro. Construa delegacias de polícia para manter a segurança pública.",
-        "accident": "Um carro destruído na via indica que houve um acidente de trânsito. Acidentes são mais comuns em vias congestionadas e naquelas com limite de velocidade alto demais."
+        "fire": "Este edifício está pegando fogo. Se o caminhão dos bombeiros chega rápido, tudo não passa de um princípio de incêndio; se não chega a tempo, vira um grande incêndio como este. Distribua bem os quartéis do Corpo de Bombeiros e cuide para que não haja congestionamento ao redor deles.",
+        "sanitation": "Onde sacos de lixo se acumulam na beira da via, o saneamento é precário e a saúde dos moradores é prejudicada. O saneamento piora quando faltam plantas de incineração de resíduos ou estações de tratamento de águas residuais, ou quando há uma favela por perto.",
+        "crime": "Esta é uma cena de crime. Pequenas brigas acontecem todos os dias por toda a cidade, mas não viram crimes se a polícia chega rápido. Quando faltam delegacias de polícia ou o congestionamento nos arredores é intenso, o resultado é uma cena de crime como esta. Além disso, pichações nas paredes e lixo espalhado são sinais de um lugar com pouca segurança pública. Nesses lugares, as brigas acontecem com mais facilidade.",
+        "accident": "De vez em quando, acontecem acidentes de trânsito nas vias. Eles são mais prováveis em vias movimentadas, em trechos muito desgastados e em vias com limite de velocidade alto demais. Também são mais comuns perto de curvas fechadas."
       },
       "step5": {
         "title": "Edifícios e vias em obras",
-        "planned": "Os edifícios azuis translúcidos já têm data de início das obras. Nos vermelhos, como o da direita, as obras só começam quando você definir uma data.",
-        "constructing": "Quando a obra começa, o terreno é nivelado atrás de um tapume, como à esquerda, e depois o edifício vai subindo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de recursos.",
-        "demolishing": "Um edifício que vai ficando mais baixo aos poucos, a partir dos andares de cima, está em demolição.",
-        "road": "As vias também aparecem em obras até serem concluídas. Este ícone indica que a obra da via está atrasada por falta de recursos.",
-        "signs": "A placa azul da avenida é uma placa de trânsito que você pode colocar onde quiser. Ela mostra automaticamente o próximo cruzamento e os nomes dos distritos adiante.",
-        "billboard": "Este é um outdoor. Coloque-o onde quiser e ele exibirá automaticamente o nome de uma empresa em atividade nas proximidades.",
+        "planned": "Os edifícios translúcidos são aqueles cuja obra ainda não começou. Os azuis já receberam a ordem de iniciar a obra, que começa automaticamente assim que a demolição do edifício anterior terminar. Os vermelhos translúcidos, como o da direita, são edifícios cuja obra você, como prefeito, mantém em espera. A construção só começa quando você der a ordem de início.",
+        "constructing": "Quando a obra começa, o edifício vai subindo conforme o andamento dos trabalhos. Enquanto a obra está em andamento, você paga o custo de construção todo mês. Se pausar a construção, você também para de gastar.",
+        "demolishing": "Um edifício que vai ficando mais baixo aos poucos, a partir dos andares de cima, está em demolição. Demolir também custa dinheiro todo mês, mas muito menos do que construir.",
+        "road": "Assim como os edifícios, as vias vão sendo construídas mês a mês.",
+        "signs": "Este é um “objeto decorativo” que você pode colocar onde quiser. Ao contrário dos edifícios e das vias, os objetos decorativos são gratuitos e não interferem em outros objetos, então podem ficar em qualquer lugar. Se você colocar uma placa de trânsito desse tipo perto de uma via, os nomes do cruzamento próximo e dos bairros adiante são preenchidos automaticamente.",
+        "billboard": "Este também é um objeto decorativo. Quando você coloca um outdoor, ele exibe automaticamente o nome de uma empresa em atividade nas proximidades.",
         "street_parking": "Os carros enfileirados na beira da via estão estacionados na rua. Quando não há mais vagas nos edifícios, os carros ocupam a via, o trânsito fica mais lento e os acidentes ficam mais prováveis.",
-        "garage": "Este é um estacionamento de dois andares. Ele recebe os carros que não cabem nos edifícios do mesmo distrito e reduz o estacionamento na rua. Com mais andares, cabem muitos carros em pouco terreno."
+        "garage": "Se você construir um estacionamento, os carros dos arredores passam a parar nele, e o estacionamento na rua diminui."
       },
       "step6": {
         "title": "Problemas de localização",
-        "nonconforming": "Este ícone marca um edifício que não atende aos regulamentos de construção do seu lote. Ele não recebe reparos, por isso será demolido quando se desgastar.",
-        "far": "Este ícone marca um edifício que está longe da via. Pessoas e mercadorias têm dificuldade para entrar e sair, então prolongue uma via até perto dele."
+        "nonconforming": "Você pode definir as normas de construção de cada bairro e de cada lote. Se você mudar as normas depois que um edifício já foi construído, aparece este ícone de violação das normas de construção. Edifícios que não seguem as normas não recebem reparos e são demolidos quando se desgastam.",
+        "far": "Um edifício tão longe da via tem acesso ruim e funciona com pouca eficiência. Se for uma moradia, leva muito tempo para ir ao trabalho ou às compras, e por isso é mais difícil alguém escolhê-la para morar. Normalmente, os edifícios só surgem perto das vias, mas isso pode acontecer se você remover uma via depois que o edifício foi construído ou se colocar uma instalação pública em um lugar estranho."
       },
       "step7": {
         "title": "Alertas das instalações",
-        "capacity": "As torres de comunicação oferecem serviços de telecomunicações à cidade. Este ícone marca uma instalação que está operando perto do limite. Ela quase não consegue atender a mais demanda, então pense em construir outra.",
-        "disconnected": "As bombas de água subterrânea extraem água dos aquíferos. Não há aquífero aqui, então esta bomba não pode funcionar. Este ícone indica que falta uma linha elétrica ou tubulação. Esta bomba de água subterrânea precisa de uma tubulação para enviar a água.",
-        "stopped": "Depois de instalados, os painéis solares transformam a luz do sol em eletricidade sem usar combustível. Este ícone indica uma instalação de serviços que parou ou desabou. Esta usina solar está parada.",
-        "understaffed": "Os moradores vão ao hospital quando se sentem mal. Este ícone marca uma instalação pública que não consegue cumprir sua função. Faltam trabalhadores neste hospital. Clique em uma instalação para ver o que está faltando."
+        "capacity": "As torres de telecomunicações oferecem internet a toda a área ao redor. Este ícone indica que uma instalação está perto do limite da sua capacidade. Se a demanda aumentar, pense em construir mais instalações.",
+        "disconnected": "Este ícone indica que um edifício não está conectado à linha de transmissão ou à tubulação de água de que precisa. As estações de bombeamento de água subterrânea, que puxam água do subsolo, precisam ser conectadas a uma tubulação de água.",
+        "stopped": "Este ícone indica que uma instalação de infraestrutura, como as de eletricidade ou de água, está parada. Descubra a causa para que ela possa voltar a funcionar.",
+        "understaffed": "Este ícone indica que uma instalação pública não consegue cumprir sua função. Parece que faltam trabalhadores neste hospital e o funcionamento está comprometido. Algumas instalações não conseguem operar sem pessoas com ensino superior. No começo do jogo, a cidade não tem profissionais altamente qualificados na área médica, então um hospital não funciona mesmo que você o construa. Construa primeiro uma universidade."
       },
       "step8": {
         "title": "O lado leste",
-        "slum": "Estes barracos amontoados são uma favela. Ela cresce quando aumenta o número de pessoas que não encontram moradia e diminui quando há moradias suficientes.",
-        "monorail": "O trem que passa acima da via é um monotrilho. A via dele pode ser construída bem em cima da rua, então ele cruza a avenida e a linha de carga até chegar ao aeroporto.",
-        "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e conecte-as: ele leva pessoas até por encostas íngremes.",
-        "stations": "Em frente à plataforma fica o prédio da estação. Com ele, você pode reunir várias plataformas em uma só estação.",
-        "power": "A linha de transmissão que vem do parque eólico offshore está ligada ao trilho do trem. Os trilhos também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o pátio.",
-        "checkpoint": "Você vê o limite da cidade pelo lado de dentro. A via e os trilhos continuam além dele. O posto de fronteira ao fundo é um edifício especial onde surgem turistas e cargas de fora da cidade."
+        "slum": "Um lugar com barracos amontoados é uma favela. Pessoas pobres que não encontram moradia ou não conseguem pagar o aluguel acabam vivendo em favelas como esta. Quando há moradias suficientes, as favelas encolhem naturalmente. Elas surgem sozinhas em lotes vazios perto das áreas urbanizadas. Depois que uma favela se forma, você não pode comprá-la nem demoli-la, então cuidado para não deixar lotes vazios em locais valorizados.",
+        "monorail": "O que passa acima da via é um monotrilho. Ele lida bem com curvas fechadas e inclinações fortes, por isso é um meio de transporte fácil de instalar em áreas urbanas densas.",
+        "ropeway": "Em terrenos montanhosos, o teleférico também serve como meio de transporte. Ele vence praticamente qualquer inclinação, mas não pode fazer curvas no meio do trajeto.",
+        "stations": "Esta é uma estação de trem. Coloque uma plataforma ferroviária e, ao lado dela, o edifício da estação para usá-los como estação. A plataforma sozinha já serve para embarque e desembarque, mas, com o edifício da estação, você pode dar um nome à estação e tratar várias plataformas como uma só.",
+        "power": "As vias de trem e de monotrilho precisam estar ligadas à rede elétrica. Os trens não podem circular em vias que não estejam ligadas a ela. Basta conectar uma linha de transmissão em um ponto qualquer para que a eletricidade chegue a todas as vias conectadas e ao depósito.",
+        "checkpoint": "Este é o limite da cidade. O ponto de verificação de fronteira que você vê além dele é um edifício especial onde surgem os turistas e as cargas que vêm de fora da cidade. No jogo normal, não é possível mexer em nada fora do limite da cidade; isso só pode ser feito no modo de criação de cenários."
       },
       "step9": {
         "title": "Trens de carga e aeroporto",
-        "border_freight": "Esta é a estação de cargas de fronteira, fora da cidade. Daqui, os trens de carga seguem para a estação internacional de cargas da cidade.",
-        "overpass": "Aqui na frente, a via cruza os trilhos no mesmo nível. Siga os trilhos com o olhar até o viaduto ao fundo.",
-        "airport": "Um aeroporto funciona quando você constrói um terminal em um lote encostado na pista. A pista desta cidade é curta; normalmente é preciso uma bem mais longa.",
-        "freight": "Os trens de carga ligam a estação internacional de cargas a outra fora da cidade e trocam mercadorias com o exterior. Coloque uma plataforma de carga ao lado da estação e conecte-a com trilhos.",
-        "depot": "Este é o pátio a oeste da estação de carga. As linhas de trem de carga, metrô, monotrilho e ônibus precisam de um pátio ou garagem para fornecer veículos.",
-        "lrt": "No meio da via passa o VLT. Com uma via com trilhos, ele divide a rua com os carros."
+        "border_freight": "A estação de cargas de fronteira também é um edifício especial, onde surgem cargas vindas de fora da cidade. Se você ligá-la por via férrea a uma estação internacional de cargas, que pode ser construída dentro do país, poderá trazer cargas de fora da cidade. É claro que também dá para enviar cargas para fora.",
+        "overpass": "As vias férreas podem cruzar uma rua no mesmo nível, como aqui, formando uma passagem de nível. Você também pode elevar uma das duas para que se cruzem em níveis diferentes.",
+        "airport": "Construa uma pista de pouso e, no terreno ao lado, um terminal aeroportuário para ter um aeroporto que recebe turistas de fora da cidade. O aeroporto faz muito barulho em uma área ampla e, além disso, impede a construção de edifícios altos nos arredores, então construa-o a pelo menos alguns quilômetros das áreas urbanizadas.",
+        "freight": "Ligue a estação de cargas de fronteira e a estação internacional de cargas com uma linha de carga para trocar mercadorias com o mundo fora da cidade. Coloque uma plataforma de carga ao lado da estação e conecte-a com via férrea.",
+        "depot": "Este é um depósito. Todas as linhas de trem de carga, metrô, monotrilho e ônibus precisam de um depósito de onde saiam os veículos. Se o depósito chegar ao limite da capacidade ou não conseguir contratar pessoal, menos veículos poderão circular.",
+        "lrt": "Este é um VLT. Ele pode ser construído depois, a baixo custo, em áreas já urbanizadas, mas a velocidade e a capacidade de transporte são modestas."
       },
       "step10": {
         "title": "A orla e uma atração turística",
-        "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Você não pode construí-las, então, quando encontrar uma, ofereça hotéis e transporte para movimentar a cidade.",
-        "port": "Alguns edifícios só podem ser construídos à beira da água. Este terminal de contêineres é um deles: fica em um lote de frente para o mar e troca mercadorias por navio com o mundo fora da cidade.",
-        "cruise": "O terminal de navios de cruzeiro recebe os turistas que chegam de navio. Assim como o terminal de contêineres, ele é construído em um lote de frente para o mar.",
-        "island": "Aterrando o mar, você pode criar até uma ilha artificial como esta. Depois de ligá-la com uma ponte, dá para construir nela como em terra firme.",
-        "landfill": "Um lixão é um lugar onde o lixo é amontoado. É barato de construir, mas ocupa muito terreno e polui o ar ao redor, então é melhor deixá-lo longe das residências."
+        "landmark": "Esta é uma atração turística. Os turistas de fora da cidade vêm visitar lugares como este, então uma cidade sem atrações turísticas não recebe turistas. Museus de arte, decks de observação, estádios e resorts de praia também contam como atrações turísticas.",
+        "port": "Também há edifícios que só podem ser construídos à beira da água. Este terminal de contêineres é um deles: ele troca mercadorias por navio com o mundo fora da cidade.",
+        "cruise": "O terminal de navios de cruzeiro é a porta de entrada pelo mar para os turistas que chegam de navio.",
+        "island": "Aterrando o mar, você pode criar até uma ilha artificial como esta. Depois de construir uma ponte, dá para erguer edifícios nela como em terra firme. Uma área aterrada não pode voltar a ser mar.",
+        "landfill": "O lixão é o lugar onde o lixo da cidade é descartado. Sai mais barato do que uma planta de incineração de resíduos, mas exige muito terreno e polui o ar ao redor, então construa-o longe das moradias. Quanto mais lixo é despejado, mais o terreno se eleva, e essa elevação continua lá mesmo que você remova o lixão."
       },
       "step11": {
         "title": "Instalações do mar e da montanha",
-        "oil": "Algumas instalações ficam em alto-mar. A plataforma de petróleo extrai óleo do fundo do mar.",
-        "oil_base": "Um oleoduto submarino leva o petróleo até este terminal na costa.",
-        "offshore": "Este parque eólico offshore gera eletricidade sem ocupar terreno e a envia para a costa por linhas de transmissão.",
-        "ferry": "A balsa liga dois cais por uma rota e leva pessoas e carros. A doca de manutenção ao lado fornece os barcos.",
-        "ore": "O minério da mina de metal é carregado em trens no terminal de carregamento ao lado e levado até o terminal de descarga junto ao porto.",
-        "suburb": "A área em azul é um bairro suburbano que ainda não faz parte da cidade. Mais adiante, você vai estender uma via até aqui e receber os moradores na cidade.",
-        "farewell": "O passeio pela cidade termina aqui. As instalações que você viu continuam aqui: volte quando quiser conferir como algo é construído. Você pode conferir o significado dos ícones a qualquer momento na aba “Alerta” do painel de exibição."
+        "oil": "Também há instalações construídas no mar. A plataforma de petróleo offshore extrai petróleo bruto do fundo do mar. Se houver petróleo sob o mar, use esta instalação para extraí-lo.",
+        "oil_base": "O petróleo bruto extraído pela plataforma segue por um oleoduto submarino até o terminal de oleodutos em terra. De lá, ele pode ser vendido às fábricas da região ou para fora da cidade.",
+        "offshore": "O parque eólico offshore também é uma instalação que você pode construir no mar. Ele gera eletricidade sem ocupar terreno em terra firme.",
+        "ferry": "Este é um cais de balsa. A balsa é um transporte público que você pode criar no mar. Ligue dois cais com uma rota de balsa e crie uma linha. Assim como os transportes terrestres precisam de um depósito, a rota de balsa precisa estar conectada a uma doca de manutenção.",
+        "ore": "Ao fundo há uma mina de metal, com uma ferrovia de mineração que vai até o porto. A mina extrai os recursos metálicos do subsolo. Ao contrário do lixão, quanto mais se usa a mina, mais fundo o terreno é escavado. O buraco aberto continua lá mesmo que você feche a mina.",
+        "suburb": "Em alguns mapas, pode haver uma “Área residencial suburbana” como esta, posicionada provisoriamente. Quando você a desbloqueia, um certo número de moradores passa a fazer parte da cidade de imediato. Porém, se não houver empregos suficientes ou se a rede de transporte não estiver pronta, as condições da cidade podem piorar, então pense bem antes de desbloqueá-la. Você não pode remover as vias e os edifícios que ficam dentro dela, nem construir novos edifícios ali.",
+        "farewell": "O passeio pela cidade termina aqui. Quando não souber como construir um edifício ou uma instalação neste jogo, volte para ver esta cidade quando quiser."
       },
       "step12": {
         "title": "Deixe a cidade crescer sozinha",
-        "run": "Primeiro, vamos avançar o tempo. Clique em “Iniciar” no cockpit para avançar o tempo só uma vez.",
-        "proposal": "Quando restam poucos lotes vagos, a cidade propõe ampliar a malha viária ao fim de um turno. No mapa, as linhas são as vias novas e os quadrados são os lotes criados quando as vias forem concluídas. Confira o custo estimado e clique em “OK” para aprovar a proposta.",
-        "explain": "As vias aprovadas passam para “Construção planejada”. Quando forem concluídas, surgem lotes ao longo delas, e moradores e empresas começam a erguer construções. Não é preciso esperar uma proposta: você também pode pintar uma área com “Desenvolvimento automático da cidade” no painel de ícones para expandir a cidade. Agora, trace você mesmo uma via. Clique em “Próximo”."
+        "run": "Daqui em diante, você vai praticar a construção de uma cidade com as próprias mãos. Vamos começar pelo mais básico: como avançar o turno. Este jogo é por turnos, e o tempo da cidade não passa até você avançar o turno. Mantenha “Iniciar” pressionado no cockpit para avançar 1 mês.",
+        "proposal": "Traçar à mão todas as vias pequenas dá muito trabalho, então o jogo pode criar vias automaticamente quando a cidade tem poucos lotes vazios. As vias propostas às vezes ficam um pouco estranhas, então confira bem antes de clicar no botão “OK”.",
+        "explain": "As vias que você aprovou foram incluídas nos planos de construção. A obra ainda não começou, então, se houver alguma via desnecessária, você pode excluir o plano dela."
       },
       "step13": {
         "title": "Conecte uma via ao subúrbio",
-        "description": "Um “Bloco residencial suburbano” fora da cidade pode ser recebido quando uma via chega à entrada dele. Trace uma via da avenida até o subúrbio ao fundo. Clique em “Vias, ferrovias e infraestrutura” no painel de ícones para abrir o painel de construção.",
-        "confirmed": "O projeto da via foi confirmado. Clique em “Próximo”."
+        "description": "Agora, trace uma via à mão. A área residencial suburbana fora da cidade ainda não está ligada a nenhuma via. Trace uma via da avenida até essa área ao fundo. Clique em “Vias, ferrovias e infraestrutura” no painel à esquerda para abrir o painel de construção.",
+        "confirmed": "O plano de construção da via foi criado. Até a obra começar, você pode alterar a forma da via ou excluir o plano quando quiser."
       },
       "step14": {
         "title": "Conclua a via",
-        "description": "A via ainda está em fase de planejamento. Clique em “Iniciar” no cockpit e deixe passar 2 ou 3 meses para a obra terminar."
+        "description": "Construir uma via leva algum tempo. Avance o tempo uns 2 ou 3 meses e espere a via ficar pronta."
       },
       "step15": {
         "title": "Os lotes foram criados",
-        "description": "A via ficou pronta e foram criados lotes ao longo dela. Moradores e empresas constroem por conta própria nos lotes. Quando você constrói, é igual a uma via: escolha um tipo no painel de construção, clique em um lugar e confirme."
+        "description": "A via ficou pronta, e foram criados lotes ao longo dela. Construir um edifício funciona basicamente do mesmo jeito: coloque-o onde quiser, avance o tempo e espere a obra progredir."
       },
       "step16": {
         "title": "Verifique se a eletricidade está chegando",
         "description": "Vamos observar uma família para ver se os moradores da cidade têm energia elétrica.\nClique no prédio residencial com o marcador vermelho. Na aba “Edifício”, selecione a família em “Inquilinos”.",
         "visit": "O botão “Visitar residência” na parte superior do painel permite ver a casa dessa família por dentro. Vamos dar uma olhada.",
-        "night": "À noite, a falta de energia fica fácil de ver. As luzes não acendem em edifícios sem ocupantes ou sem energia elétrica."
+        "night": "À noite, a falta de energia fica fácil de ver. As luzes não acendem em edifícios sem ocupantes ou sem energia elétrica. Esta cidadezinha ainda está totalmente às escuras."
       },
       "step17": {
         "title": "Construa uma subestação",
-        "description": "A eletricidade de alta tensão produzida pela usina não pode ser usada diretamente nas casas. A subestação a converte em eletricidade de uso doméstico e a distribui aos edifícios ao redor conectados por vias. Construa uma “Subestação elétrica” no lote com o marcador vermelho, perto do condomínio residencial."
+        "description": "A eletricidade de alta tensão produzida pelas usinas não pode ser usada diretamente nas casas. A subestação a converte em eletricidade de uso doméstico e a distribui aos edifícios ao redor. Construa uma “Subestação elétrica” no lote com o marcador vermelho, perto do condomínio residencial. Para começar, clique no ícone de edifício entre os ícones à esquerda."
       },
       "step18": {
         "title": "Conecte com uma linha de transmissão",
-        "description": "Uma linha de transmissão do parque eólico offshore já chega à cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Linha de transmissão” em “Eletricidade” e trace uma linha do ponto de conexão da subestação até a torre com o marcador vermelho."
+        "description": "Normalmente a obra leva tempo, mas pulamos essa parte porque este é um tutorial. Uma linha de transmissão do parque eólico offshore já chega à cidade. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Linha de transmissão” em “Eletricidade” e trace uma linha do ponto de conexão da subestação até a torre com o marcador vermelho."
       },
       "step19": {
         "title": "Confira o fornecimento de energia",
-        "description": "Clique em “Iniciar” para avançar o tempo e espere a energia do parque eólico offshore chegar à subestação."
+        "description": "Clique em “Iniciar” para avançar o tempo e espere a energia do parque eólico offshore chegar à subestação. A subestação leva cerca de 2 meses para entrar em operação."
       },
       "step20": {
         "title": "Veja se já tem luz",
         "description": "Visite a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte.",
-        "night": "Veja a cidade à noite outra vez. Confira se as janelas do prédio que estava escuro agora estão iluminadas."
+        "night": "Veja a cidade à noite outra vez. Ela estava às escuras, mas agora as luzes estão acesas."
       },
       "step21": {
         "title": "Encontre uma fonte de água",
-        "description": "Agora é a vez da água. A água encanada é captada em uma fonte de água na margem e enviada à cidade. Primeiro, descubra onde é possível captar água. Clique em “Exibição” no cockpit para abrir o painel de exibição.",
+        "description": "Agora é a vez da água. A água encanada é captada em fontes de água na margem ou em aquíferos e enviada à cidade. Primeiro, descubra onde é possível captar água. Clique em “Exibição” no cockpit para abrir o painel de exibição.",
         "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. As fontes de água aparecem em azul-claro no mapa. Clique no texto “Fonte de água” no mapa para abrir os detalhes."
       },
       "step22": {
         "title": "Construa uma captação de água",
-        "description": "A captação de água retira a água de uma fonte, por isso precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho sobre a fonte de água. Como este é um tutorial, o prazo de construção será pulado.",
+        "description": "A captação de água precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho, sobre a fonte de água.",
         "confirmed": "A localização da instalação de captação de água foi confirmada. Clique em “Avançar”."
       },
       "step23": {
         "title": "Construa uma estação de distribuição de água",
-        "description": "A água captada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de distribuição de água distribui a água aos edifícios ao redor conectados por vias. Construa uma “Estação de distribuição de água” no lote com o marcador vermelho."
+        "description": "A água captada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de distribuição de água distribui a água aos edifícios ao redor. Construa uma “Estação de distribuição de água” no lote com o marcador vermelho."
       },
       "step24": {
         "title": "Conecte com uma adutora",
-        "description": "É preciso uma tubulação para levar a água da captação até a estação de distribuição de água. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Adutora de água” em “Água” e instale a tubulação do ponto de conexão da captação de água até o ponto de conexão da estação de distribuição de água. Ligue os dois pontos em linha reta para que a tubulação não cruze a avenida principal."
+        "description": "É preciso uma tubulação para levar a água da captação de água até a estação de distribuição de água. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Adutora de água” em “Água” e instale a tubulação do ponto de conexão da captação até o ponto de conexão da estação de distribuição. Ligue os dois pontos em linha reta para que a tubulação não cruze a avenida."
       },
       "step25": {
         "title": "Confira o fornecimento de água",
@@ -153,8 +153,8 @@
       },
       "step26": {
         "title": "Anexe a área residencial suburbana",
-        "description": "A via já está liberada e você pode anexar o subúrbio no fim da sua rua. As áreas residenciais suburbanas são incorporadas à cidade com pontos de anexação depois de conectadas por via. Clique no ícone de cadeado acima do marcador vermelho para abrir o painel de detalhes.",
-        "annex": "No painel de detalhes, você pode conferir o perfil de habilidades dos moradores, a população prevista, a demanda estimada de eletricidade e água e os pontos necessários. Tudo está pronto: clique em “Anexar subúrbio” para trazê-lo à cidade e depois clique em “Próximo”."
+        "description": "Vamos desbloquear a área residencial suburbana. Essas áreas podem ser desbloqueadas a qualquer momento, desde que estejam ligadas por uma via. Clique no ícone de cadeado acima do marcador vermelho para abrir o painel de detalhes.",
+        "annex": "No painel de detalhes, você pode conferir o perfil de qualificações e a população prevista dos moradores que chegam com o desbloqueio, além de uma estimativa da eletricidade e da água necessárias. Todas as condições foram atendidas: clique em “Anexar subúrbio” para receber a área na cidade e, quando terminar, clique em “Próximo”."
       },
       "step27": {
         "title": "Abra uma linha de metrô",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Coloque o metrô em operação",
-        "run": "Clique em “Iniciar” para avançar o tempo. Os veículos chegarão e a linha começará a operar.",
+        "run": "Leva tempo para os veículos chegarem à linha e começarem a circular. Avance o tempo 1 ou 2 meses.",
         "watch": "O metrô está em operação. Monotrilho, VLT, ônibus, balsa e trens de carga também passam a circular quando você cria uma linha."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "O cômodo está escuro. Só há um fio cortado pendurado no teto. A energia ainda não chegou a esta casa.\nNo painel da família, você também pode consultar a quantidade exata de cada produto recebido.",
       "homeLit": "A luz do teto está acesa! A energia da usina chegou à casa pela linha de transmissão e pela subestação.",
       "openRoad": "Clique no ícone de vias para abrir o painel de construção.",
-      "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo. Só é possível selecionar os tipos permitidos.",
+      "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo.",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul para colocar o início da via.",
       "placeEnd": "Clique com o botão esquerdo dentro do círculo vermelho para colocar o fim da via.",
-      "finalizeRoad": "Clique com o botão direito na visualização 3D para confirmar a forma da via.",
-      "confirmRoad": "Clique em “Confirmar” no painel de construção.",
+      "finalizeRoad": "Clique com o botão direito em qualquer ponto da tela para confirmar a forma da via.",
+      "confirmRoad": "Se quiser corrigir a forma, este é o momento. O terreno aqui é plano, mas, ao construir uma via em uma encosta, elevada ou em túnel, o custo de construção muda conforme a forma. Experimente várias formas e procure a rota que deixe a construção o mais barata possível. Se estiver tudo certo, clique em “Confirmar” no painel de construção.",
       "failed": "Falha na preparação ou na comunicação. Se tentar novamente não resolver, saia e inicie o tutorial em uma nova cidade.",
       "retry": "Tentar novamente",
       "placementRequired": "Posicione usando o tipo e as posições indicados pelo guia.",

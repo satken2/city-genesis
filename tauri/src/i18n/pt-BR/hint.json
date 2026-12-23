@@ -71,7 +71,7 @@
     "scenarioTools": "Edite a cidade do cenário em bloco: conclua vias e edifícios na hora, crie recursos e agentes econômicos e ajuste as qualificações dos cidadãos.",
     "questEdit": "Edite condições, prazo, recompensas e nome de uma conquista.",
     "propertyEdit": "Edite diretamente os valores de uma entidade e salve.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Confira o perfil dos moradores, a ligação viária e a demanda prevista de infraestrutura da área e anexe-a se ainda não estiver anexada.",
+    "suburbCreation": "Desenhe o perímetro da área com o botão esquerdo na visualização 3D e feche-o com o direito. Depois, posicione os acessos no perímetro com Shift+clique esquerdo (ou com a ferramenta de acessos) e crie a área."
   }
 }

@@ -6,155 +6,155 @@
       "description": "Learn what you are aiming for as mayor and how to plan first, then advance time. Tour the city to see how buildings, icons, railways, ports, and the airport work, then connect a road to a suburb, bring electricity and water to a home, and get a metro running.",
       "step1": {
         "title": "Start Building Your City as Mayor",
-        "role": "In City Genesis, you grow a city as its mayor. You plan roads and facilities, decide how land is used, set taxes and allocate money to public services. Your job is to create the conditions that support residents and businesses. Press “Next” to continue."
+        "role": "City Genesis is a game where you grow a city as its mayor. You plan roads and facilities, and decide how land is used, what taxes to charge and how much to budget for public services. Your job as mayor is to build a city where residents can live prosperous lives with peace of mind."
       },
       "step2": {
         "title": "Take a Look Around Town",
-        "hall": "Before you start building roads, let's look around this town from left to right. First is the City Hall. This is where you work as mayor, and every city begins by placing one.",
-        "homes": "The small house on the left is a detached house, and the large building on the right is an apartment building. Wherever there are parcels, residents and companies put up homes, shops and offices on their own."
+        "hall": "Let's look at what makes up a city. This is the City Hall. It is the symbol of the city, and every city begins by placing one.",
+        "homes": "Citizens build the homes they live in as demand arises. The small house on the left is a detached house, and the large building on the right is an apartment building. As mayor, you can also build them as public housing."
       },
       "step3": {
         "title": "Aging buildings and roads",
-        "aged": "This is the same apartment building as before, but its walls are dirty. Dirty walls mean that a building is getting old and worn.",
-        "cracks": "See the cracks in the road? They show that the road is wearing out.",
-        "shop": "This shop is open for business. Residents come here to shop. Compare its storefront with the one next door.",
+        "aged": "Dirty walls show that a building is aging. Aging buildings are repaired automatically, but you will see buildings like this if the city's economy collapses or its repair budget runs out.",
+        "cracks": "Roads age just like buildings. They are also repaired automatically as long as there is money in the budget.",
+        "shop": "This is a type of retail building. Various shops move into it, and citizens do their shopping here.",
         "closed": "A building with its shutters down and weeds growing on its grounds has gone out of business.",
-        "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon. Private buildings are rebuilt when there is demand, while others stay until you, the mayor, have them removed."
+        "collapsed": "This building has collapsed. Buildings collapse when repairs can't keep up or when they are hit by a major fire. If there is demand for the location, the rubble is cleared automatically and a new building goes up."
       },
       "step4": {
         "title": "Incidents and Accidents",
-        "fire": "Flames and smoke mean that a building is on fire. A fire station nearby keeps the damage down.",
-        "sanitation": "Where garbage bags pile up along the street and this icon appears, sanitation is poor and residents' health suffers. Build more waste incineration plants and wastewater treatment plants.",
-        "crime": "A crime has taken place in a building with this icon. Graffiti on the walls and scattered litter are signs of an unsafe area. Build police stations to keep it safe.",
-        "accident": "A wrecked car on the road means there has been a traffic accident. Accidents are more likely on crowded roads and on roads where the speed limit is too high."
+        "fire": "This building is on fire. If a fire engine arrives quickly, it ends as a small fire, but if it doesn't get there in time, it grows into a major fire like this one. Place fire stations well, and take care that the roads around them don't get congested.",
+        "sanitation": "Where garbage bags pile up along the street, sanitation is poor and residents' health suffers. Sanitation gets worse when there aren't enough waste incineration plants or wastewater treatment plants, or when there is a slum nearby.",
+        "crime": "This is a crime scene. Small disputes break out around town every day, but they don't turn into crimes if a police officer arrives quickly. When there aren't enough police stations or the surrounding roads are badly congested, the result is a crime scene like this. Graffiti on the walls and scattered litter are signs of poor public safety. Disputes break out more easily in such places.",
+        "accident": "Traffic accidents happen on the roads from time to time. They are more likely on busy roads, on roads that are badly worn, and on roads where the speed limit is too high. They are also more likely around sharp curves."
       },
       "step5": {
         "title": "Construction Sites",
-        "planned": "Translucent blue buildings have a construction start date. For red ones like the one on the right, work won’t begin until you set a start date.",
-        "constructing": "Once work begins, the ground is leveled behind a fence, as on the left. Later the building rises inside scaffolding, as on the right. The icon on the right means that work is running late because of a lack of funds.",
-        "demolishing": "A building that gets lower floor by floor is being demolished.",
-        "road": "Roads also look like construction sites until they are completed. This icon means that roadwork is running late because of a lack of funds.",
-        "signs": "The blue sign on the avenue is a road sign you can place anywhere. It automatically shows the next junction and the names of the districts beyond it.",
-        "billboard": "This is a roadside billboard. Place one wherever you like and it will automatically show the name of a nearby company in business.",
+        "planned": "Translucent buildings are ones where construction hasn't started yet. A blue building has been told to start, and work begins automatically once the previous building has been demolished. A translucent red building, like the one on the right, is one whose start you, the mayor, are holding back. Construction won't begin until you give the instruction to start.",
+        "constructing": "Once work begins, the building rises as construction progresses. While work is under way, you pay construction costs every month. If you pause construction, the costs stop too.",
+        "demolishing": "A building that gets lower little by little from the top floor down is being demolished. Demolition also costs money every month, but far less than construction.",
+        "road": "Like buildings, roads are built little by little every month.",
+        "signs": "This is a “prop” that you can place wherever you like. Unlike buildings and roads, props are free to place, and they never get in the way of other objects. When you put a road sign prop near a road, the names of the nearby junction and the districts beyond it are filled in automatically.",
+        "billboard": "This is a prop too. When you place a billboard, it automatically shows the name of a company doing business nearby.",
         "street_parking": "The cars lined up along this road are parked on the street. When buildings run out of parking, cars spill onto the road, slowing traffic and making accidents more likely.",
-        "garage": "This is a two-story parking garage. It takes in cars that don't fit at other buildings in the same district and reduces street parking. Add more floors to fit more cars on a small plot."
+        "garage": "When you build a parking facility, cars in the area park there, which reduces street parking."
       },
       "step6": {
         "title": "Problems with the Location",
-        "nonconforming": "This icon marks a building that doesn't meet the building regulations of its parcel. It won't be repaired, so it will be demolished once it wears out.",
-        "far": "This icon marks a building that is far from any road. People and goods have trouble getting in and out, so extend a road closer to it."
+        "nonconforming": "You can set building regulations for each district and parcel. If you change the regulations after a building has gone up, the icon for a building regulation violation appears, as it does here. A building that breaks the regulations is not repaired, and it is demolished once it wears out.",
+        "far": "A building this far from a road has poor access and runs inefficiently. If it is a home, commuting and shopping take a long time, so people are less likely to choose to live there. Buildings normally go up only near roads, but this can happen if you remove a road after a building has gone up, or if you build a public facility in an odd place."
       },
       "step7": {
         "title": "Warnings from Facilities",
-        "capacity": "Radio towers provide communication services to the city. This icon means a facility is near capacity. Consider building another one if demand grows.",
-        "disconnected": "Groundwater pumps draw water from aquifers. There is no aquifer here, so this pump cannot run. The icon indicates a missing power line or water pipe. This pump also needs a water pipe.",
-        "stopped": "Once installed, solar panels turn sunlight into electricity without fuel. This plant is offline. The icon marks a utility facility that has stopped or collapsed.",
-        "understaffed": "Residents visit the hospital when they feel unwell. This icon means a public facility cannot do its job. Click the hospital to see that it needs more staff."
+        "capacity": "A telecom tower provides internet service to the whole area around it. This icon means that a facility is close to the limit of its capacity. If demand grows, consider adding more facilities.",
+        "disconnected": "This icon means that a building is not connected to a power line or water pipe that it needs. A groundwater well pump, which draws up groundwater, must be connected to a water pipe.",
+        "stopped": "This icon means that an infrastructure facility, such as one for electricity or water, has stopped. Find out why, and get it running again.",
+        "understaffed": "This icon means that a public facility can't do its job. This hospital seems to be struggling because it is short of workers. Some facilities can't operate without highly educated staff. Early in the game, the city has no highly skilled medical workers, so a hospital can't operate even if you build one. Build a university first."
       },
       "step8": {
         "title": "The East Side",
-        "slum": "A cluster of small shacks is a slum. It spreads when more people can't find a home, and shrinks once there is enough housing.",
-        "monorail": "The train running above the road is a monorail. Its track can be built right over a road, so it can cross the avenue and the freight line all the way to the airport.",
-        "ropeway": "An aerial tramway climbs the mountain. Place two stations and connect them, and it carries people even up steep slopes.",
-        "stations": "In front of the platform is the station building. It lets you group several platforms into one station.",
-        "power": "The power line from the offshore wind farm is connected to the railway track. Tracks carry electricity too, so connecting a power line at any one point supplies the whole line and its depot.",
-        "checkpoint": "This is the city boundary. You’re looking out from inside the city. The road and railway continue across the boundary. The border checkpoint beyond it is a special building where tourists and freight from outside the city appear."
+        "slum": "A place where small shacks are packed together is a slum. Poor people who can't find a home or can't afford the rent end up living in slums like this. Once there is enough housing, slums shrink naturally. They form by themselves on vacant land near built-up areas. You can't buy out or demolish a slum once it has formed, so take care not to leave prime land vacant.",
+        "monorail": "The train running above the road is a monorail. Monorails cope well with sharp curves and steep slopes, so they are easy to run through dense built-up areas.",
+        "ropeway": "In mountainous terrain, you can also use an aerial tramway as transport. It can climb almost any slope, but it can't turn along the way.",
+        "stations": "This is a railway station. Place a railway platform and put a station building beside it, and you can use it as a station. A platform alone works as a place to get on and off, but with a station building you can name the station and treat several platforms as one station.",
+        "power": "Railway and monorail tracks must be connected to the power grid. Trains can't run on tracks that aren't connected to it. Connect a power line at any one point, and electricity is supplied to all the connected tracks and the depot.",
+        "checkpoint": "This is the city boundary. The border checkpoint you can see beyond it is a special building where tourists and freight from outside the city appear. In normal play, you can't touch anything outside the city boundary. You can do so only in scenario editing mode."
       },
       "step9": {
         "title": "Freight Trains and the Airport",
-        "border_freight": "This is the border freight station outside the city. Freight trains run from here to the International Freight Depot in the city.",
-        "overpass": "The road crosses the tracks at ground level here. Look along the tracks to see the overpass in the distance.",
-        "airport": "An airport works once you build a terminal on a parcel that touches a runway. The runway in this city is short; normally you need a much longer one.",
-        "freight": "Freight trains link the International Freight Depot with a freight station outside the city to trade goods with other countries. Add a freight platform beside the station and connect it by track.",
-        "depot": "This is the depot west of the freight station. Freight rail, metro, monorail and bus routes all need a depot to supply vehicles.",
-        "lrt": "The tram in the middle of the road is an LRT. Lay a road with tracks, and it runs on the same road as cars."
+        "border_freight": "The border freight station is also a special building, where freight from outside the city appears. Connect it by track to an International Freight Depot, which you can build in your own country, and you can bring in freight from outside the city. Of course, you can also send freight out.",
+        "overpass": "Tracks can cross a road at ground level like this, forming a level crossing. You can also elevate one of them so that they cross at different heights.",
+        "airport": "Build a runway and put up an airport terminal on the land next to it, and you have an airport that brings in tourists from outside the city. An airport makes a lot of noise over a wide area, and tall buildings can no longer be built around it, so build it at least several kilometers away from built-up areas.",
+        "freight": "Link the border freight station and the International Freight Depot with a freight line to trade goods with the outside world. Add a freight platform beside the station and connect it by track.",
+        "depot": "This is a depot. Every freight rail, metro, monorail and bus line needs a depot to send out its vehicles. If a depot reaches the limit of its capacity or can't hire enough people, fewer vehicles can run.",
+        "lrt": "This is an LRT. You can add one cheaply to an area that is already built up, but its speed and carrying capacity are modest."
       },
       "step10": {
         "title": "The Waterfront and a Tourist Attraction",
-        "landmark": "Tourist attractions bring in visitors from outside the city. You can't build them yourself, so when you find one, provide hotels and transportation to help it liven up your city.",
-        "port": "Some buildings can only be built by the water. This container terminal is one of them: it stands on a parcel facing the sea and trades goods with the outside world by ship.",
-        "cruise": "The cruise ship terminal welcomes tourists who arrive by ship. Like the container terminal, it is built on a parcel facing the sea.",
-        "island": "By filling in the sea, you can even make an artificial island like this one. Once a bridge connects it, you can put up buildings there just as you would on the mainland.",
-        "landfill": "A landfill is a place where garbage is piled up. It is cheap to build, but it takes a lot of land and pollutes the air around it, so it is best kept away from homes."
+        "landmark": "This is a tourist attraction. Tourists from outside the city come to see the sights, so a city with no tourist attractions gets no tourists. Art museums, observation decks, stadiums and beach resorts also count as tourist attractions.",
+        "port": "Some buildings can only be built by the water. This container terminal is one of them, and it trades goods with the outside world by ship.",
+        "cruise": "The cruise ship terminal is a gateway by sea that welcomes tourists arriving by ship.",
+        "island": "By filling in the sea, you can even make an artificial island like this one. Once you build a bridge to it, you can put up buildings there just as you would on land. Once you have filled in an area, you can't turn it back into sea.",
+        "landfill": "A landfill is where the city's garbage is disposed of. It is cheaper to build than an incinerator, but it needs a lot of land and pollutes the air around it, so build it away from homes. The more garbage you dump, the higher the ground rises, and the mound stays even if you remove the landfill."
       },
       "step11": {
         "title": "Facilities of the Sea and Mountains",
-        "oil": "Some facilities stand out at sea. The oil platform offshore pumps crude oil from under the sea.",
-        "oil_base": "A subsea pipeline carries the crude oil to this oil terminal on the coast.",
-        "offshore": "This offshore wind farm generates electricity without using any land and sends it ashore through power lines.",
-        "ferry": "A ferry runs between two piers joined by a ferry lane and carries people and cars. The maintenance dock next to it provides the ships.",
-        "ore": "Ore dug at the metal mine is loaded onto freight trains at the loading railhead next door and carried to the unloading railhead by the port.",
-        "suburb": "The area in blue is a suburb that hasn’t joined the city yet. Later, you’ll extend a road here and welcome its residents into the city.",
-        "farewell": "That's the end of the tour. The facilities you have seen will stay, so come back whenever you want to check how something is built. You can check what the icons mean at any time in the “Alert” tab of the View panel."
+        "oil": "Some facilities are built out at sea. The offshore oil platform pumps up crude oil from under the seabed. If there is oil under the sea, use this building to pump it up.",
+        "oil_base": "Crude oil pumped up by the platform is sent through a subsea pipeline to an oil terminal on land. From the terminal, you can sell it to factories in the area or outside the city.",
+        "offshore": "An offshore wind farm is another facility you can build at sea. It generates electricity without using any land.",
+        "ferry": "This is a ferry pier. Ferries are a form of public transport that you can run on the sea. Connect two piers with a ferry lane and create a line. Just as transport on land needs a depot, a ferry lane needs to be connected to a maintenance dock.",
+        "ore": "In the back is a metal mine, with a mining railway running from it to the port. A mine digs up metal resources from underground. In contrast to a landfill, the more you use a mine, the deeper it cuts into the ground. Once a pit has been dug, it stays even if you close the mine.",
+        "suburb": "Some maps already have a “Suburban Residential Area” like this one provisionally placed on them. When you unlock it, a certain number of people are added to the city at once. However, if there aren't enough jobs or the transport network isn't ready, conditions in the city may get worse, so think carefully before you unlock one. You can't remove the roads and buildings inside a suburban residential area, and you can't put up new buildings there.",
+        "farewell": "That's the end of the tour. Whenever you aren't sure how to make a building or facility in this game, come back and look at this city."
       },
       "step12": {
         "title": "Try automatic city expansion",
-        "run": "There are hardly any vacant lots left for residents or businesses to build on. Press “Start” in the cockpit to advance time.",
-        "proposal": "When vacant lots run low, the city proposes new roads at the end of an epoch. Lines on the map show the new roads. Rectangles show the lots that will appear when the roads are complete. Check the location and estimated cost, then press “OK” to approve.",
-        "explain": "The roads are now planned. When they open, residents and businesses can build on the new roadside lots. You can also use “Automatic City Development” without waiting for a proposal. Next, try drawing a road yourself."
+        "run": "From here, you will practice building a city with your own hands. First is the most basic thing: how to advance a turn. This game is turn-based, and time in the city doesn't move until you advance the turn. Press and hold “Start” in the cockpit to advance one month.",
+        "proposal": "Drawing every small road by hand is a lot of work, so the game can create roads automatically when the city is short of vacant lots. The proposed roads can be a little unnatural, so check them carefully before you press “OK”.",
+        "explain": "The roads you approved have been added to the construction plans. Construction hasn't started yet at this point, so if there are roads you don't need, you can delete their plans."
       },
       "step13": {
         "title": "Connect a Road to the Suburb",
-        "description": "A “Suburban Residential Block” outside the city can be welcomed into it once a road reaches its entrance. Let's draw a road from the avenue to the suburb at the back. Press “Roads, Rail & Infrastructure” on the icon panel to open the construction panel.",
-        "confirmed": "The road plan is confirmed. Press “Next”."
+        "description": "Next, let's draw a road by hand. The suburban residential area outside the city isn't connected by road yet. Draw a road from the avenue to the suburban residential area at the back. Press “Roads, Rail & Infrastructure” in the panel on the left to open the construction panel.",
+        "confirmed": "The road's construction plan has been created. You can freely change its shape or delete it at any time until construction starts."
       },
       "step14": {
         "title": "Complete the Road",
-        "description": "The road is still in the planning stage. Press “Start” in the cockpit and let 2–3 months pass for construction to finish."
+        "description": "It takes a while to build a road. Advance time by about 2–3 months and wait for the road to be completed."
       },
       "step15": {
         "title": "Parcels Created",
-        "description": "The road is complete, and parcels have been created along it. Residents and companies put up buildings on the parcels by themselves. When you build one as mayor, it works just like a road: choose a type in the construction panel, click a place, and confirm."
+        "description": "The road is complete, and parcels have been created along it. Putting up a building works in basically the same way: place the building where you like, then advance time and wait for construction to progress."
       },
       "step16": {
         "title": "Check for Electricity",
         "description": "Let's check whether the city's residents have electricity by looking at one household.\nClick the apartment building at the red marker. On the “Building Info” tab, select the household under “Tenants”.",
         "visit": "The “Visit Home” button at the top of the panel lets you look inside this household’s home. Let’s see what it’s like.",
-        "night": "At night, power shortages are easy to spot. Lights stay off in buildings that have no occupants or no electricity."
+        "night": "At night, power shortages are easy to spot. Lights stay off in buildings that have no occupants or no electricity. This town is still completely dark."
       },
       "step17": {
         "title": "Build a Substation",
-        "description": "The high-voltage electricity from a power plant can't be used by households as it is. A substation converts it into power homes can use and distributes it to the surrounding buildings connected by road. Build an “Electrical Substation” on the parcel with the red marker near the apartment building."
+        "description": "Homes can't use the high-voltage electricity from a power plant as it is. A substation converts it into electricity that homes can use and distributes it to the buildings in the area around it. Build an “Electrical Substation” on the parcel with the red marker near the apartment building. Click the building icon among the icons on the left to get started."
       },
       "step18": {
         "title": "Connect with a Power Line",
-        "description": "A power line from the offshore wind farm already reaches the city. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Power Transmission Line” under “Electricity”, and draw a line from the substation's connection terminal to the pylon with the red marker."
+        "description": "Construction normally takes time, but we skipped it because this is a tutorial. A power line from the offshore wind farm already reaches the city. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Power Transmission Line” under “Electricity”, and draw a line from the substation's connection terminal to the pylon with the red marker."
       },
       "step19": {
         "title": "Confirm the Power Supply",
-        "description": "Press “Start” to advance time and wait for power from the offshore wind farm to reach the substation."
+        "description": "Press “Start” to advance time, and wait for electricity from the offshore wind farm to reach the substation. It takes about two months for the substation to get up and running."
       },
       "step20": {
         "title": "Check the lights again",
         "description": "Visit the same household again at the red marker. If the room is still dark, press Esc to leave, advance time and visit again.",
-        "night": "Look at the city at night again. Check that the windows of the apartment building that was dark earlier are now lit."
+        "night": "Let's look at the city at night once more. The lights are on in the city that was dark before."
       },
       "step21": {
         "title": "Find a Water Source",
-        "description": "Next is water. Tap water is drawn from a water source at the water's edge and sent to the town. First, find out where water can be drawn. Press “View” in the cockpit to open the View panel.",
+        "description": "Next is water. Tap water is drawn from water sources at the water's edge or from aquifers and sent to the town. First, find out where water can be drawn. Press “View” in the cockpit to open the View panel.",
         "show": "Choose “Natural Resources” from the vertical tabs and switch it to “Visible”. Water sources appear in light blue on the map. Click the “Water source” label on the map to open its details."
       },
       "step22": {
         "title": "Build a Water Intake Facility",
-        "description": "A water intake facility draws water from a water source, so it must be built on land by the water where there is one. It also needs electricity and workers to run, which is why we brought in power first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source. Since this is a tutorial, the construction period is skipped.",
+        "description": "A water intake facility must be built on land by the water where there is a water source. It also needs electricity and workers to run, which is why we connected the electricity first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source.",
         "confirmed": "The water intake facility is in place. Select “Next” to continue."
       },
       "step23": {
         "title": "Build a Water Distribution Station",
-        "description": "The water you draw can't be handed to households as it is. Just as a substation distributes electricity, a water distribution station delivers water to the surrounding buildings connected by road. Build a “Water Distribution Station” on the parcel with the red marker."
+        "description": "The water you have drawn can't be supplied to homes as it is. Just as a substation distributes electricity, a water distribution station distributes water to the buildings in the area around it. Build a “Water Distribution Station” on the parcel with the red marker."
       },
       "step24": {
         "title": "Connect with a Pipe",
-        "description": "You need a pipe to carry the water from the water intake facility to the water distribution station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay it from the intake facility's connection terminal to the distribution station's terminal. Connect the two terminals in a straight line so that the pipe doesn't cross the main street."
+        "description": "You need a water pipe to carry the water drawn by the water intake facility to the water distribution station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay a pipe from the intake facility's connection terminal to the distribution station's connection terminal. Connect the two terminals in a straight line so that the pipe doesn't cross the avenue."
       },
       "step25": {
         "title": "Confirm the Water Supply",
-        "description": "Press “Start” to advance time, click the water distribution station to open its details, and in the “Supply, Demand & Trade” tab check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
+        "description": "Press “Start” to advance time, then click the water distribution station to open its details. In the “Supply, Demand & Trade” tab, check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
       },
       "step26": {
         "title": "Annex the Suburban Residential Area",
-        "description": "The road is now open, so you can annex the suburb at the end of your street. Suburban residential areas are brought into the city using annexation points once connected by road. Click the padlock icon above the red marker to open its details panel.",
-        "annex": "In the details panel, you can check the residents' skill profile, estimated population, expected electricity and water demand, and the required points. Everything is ready, so press “Annex Suburb” to bring the neighborhood into the city, then press “Next” once it is annexed."
+        "description": "Let's unlock the suburban residential area. You can unlock a suburban residential area at any time as long as it is connected by road. Click the padlock icon above the red marker to open its details panel.",
+        "annex": "In the details panel, you can check the skill profile and expected number of the residents who will join when you unlock the area, and roughly how much electricity and water they will need. Everything is ready, so press “Annex Suburb” to bring the area into the city, then press “Next” when it is done."
       },
       "step27": {
         "title": "Open a Metro Line",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Get the Metro Running",
-        "run": "Press “Start” to advance time. Vehicles will arrive and the line will start running.",
+        "run": "It takes time for vehicles to reach the line and start running. Advance time by 1–2 months.",
         "watch": "The metro is running. Monorails, LRTs, buses, ferries, and freight trains start moving in the same way once you open a line."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "The room is dim. Only a broken wire hangs from the ceiling. This home still has no power.\nYou can also check the household panel to see exactly how much of each item the household received.",
       "homeLit": "The ceiling light is on! Electricity from the power plant has reached this home through the power line and substation.",
       "openRoad": "Open the construction panel using the road icon.",
-      "selectRoad": "Select the ground-level two-lane street. Only the required variant is available.",
+      "selectRoad": "Select the ground-level two-lane road under “Streets”.",
       "placeStart": "Left-click inside the blue circle to place the start of the road.",
       "placeEnd": "Left-click inside the red circle to place the end of the road.",
-      "finalizeRoad": "Right-click in the 3D view to finish the road shape.",
-      "confirmRoad": "Press “Confirm” in the construction panel.",
+      "finalizeRoad": "Right-click anywhere on the screen to finalize the shape of the road.",
+      "confirmRoad": "If you want to adjust the shape, you can do it now. The ground here is flat, but when you build a road on a slope, or an elevated road or a tunnel, the construction cost changes with the shape. Try different shapes and look for the route that costs the least. When you are happy with it, press “Confirm” in the construction panel.",
       "failed": "Setup or communication failed. Retry; if the problem persists, exit and start the tutorial in a new city.",
       "retry": "Retry",
       "placementRequired": "Use the variant and positions shown by the guide.",

@@ -85,7 +85,7 @@
       "reloadParameters": "Przeładuj parametry",
       "parametersReloaded": "Ponownie wczytano parametry i otwarto miasto od nowa",
       "masterTab": "Dane główne",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Utwórz podmiejskie osiedle"
     },
     "masterOverride": {
       "help": "Edytuj nadpisania danych głównych zapisane w otwartym scenariuszu. Wartości wpisuje się w formacie YAML. Zapisane nadpisanie zacznie działać po zapisaniu i ponownym otwarciu scenariusza (budynki, drogi itp. kopiują wartości z danych głównych w chwili utworzenia, więc ustal nadpisanie, zanim je utworzysz).",

@@ -6,155 +6,155 @@
       "description": "Découvrez votre objectif de maire et comment planifier avant de faire avancer le temps. Visitez la ville pour voir à quoi servent les bâtiments, les icônes, les trains, les ports et l’aéroport, puis reliez une route à une banlieue, apportez l’électricité et l’eau à un logement et mettez un métro en service.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
-        "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez routes et équipements, décidez de l’usage des terrains, fixez les impôts et attribuez les budgets des services publics. Votre rôle est de créer un environnement favorable aux habitants et aux entreprises. Appuyez sur « Suivant »."
+        "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez la construction des routes et des équipements, et vous décidez de l’usage des terrains, des impôts et des budgets consacrés aux services publics. Votre mission de maire : bâtir une ville où les habitants vivent dans l’aisance et en toute tranquillité."
       },
       "step2": {
         "title": "Faisons le tour de la ville",
-        "hall": "Avant de construire des routes, faisons le tour de cette ville, de gauche à droite. Voici d’abord l’hôtel de ville. C’est là que vous travaillez en tant que maire, et c’est par lui que commence toute ville.",
-        "homes": "La petite maison à gauche est une maison individuelle, et le grand bâtiment à droite un immeuble résidentiel. Dès qu’il y a des parcelles, les habitants et les entreprises construisent d’eux-mêmes logements, commerces et bureaux."
+        "hall": "Voyons ce qui compose une ville. Voici l’hôtel de ville. C’est le symbole de la ville, et c’est par lui que commence toute ville.",
+        "homes": "Les logements sont construits par les citoyens eux-mêmes, en fonction de la demande. La petite maison à gauche est une maison individuelle, et le grand bâtiment à droite un immeuble résidentiel. En tant que maire, vous pouvez aussi en construire comme « logements publics »."
       },
       "step3": {
         "title": "Bâtiments et routes vétustes",
-        "aged": "C’est le même immeuble résidentiel que tout à l’heure, mais ses murs sont sales. Des murs sales signalent un bâtiment qui vieillit et se dégrade.",
-        "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
-        "shop": "Ce magasin est ouvert. Les habitants viennent y faire leurs achats. Comparez sa devanture à celle du magasin voisin.",
+        "aged": "Des murs sales signalent un bâtiment qui devient vétuste. Les bâtiments vétustes sont réparés automatiquement, mais vous en verrez dans cet état si l’économie de la ville s’effondre ou si son budget de réparation est épuisé.",
+        "cracks": "Les routes s’usent elles aussi, comme les bâtiments. Elles sont également réparées automatiquement tant que le budget le permet.",
+        "shop": "Voici un type de bâtiment commercial. Divers magasins s’y installent, et les citoyens viennent y faire leurs achats.",
         "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
-        "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale. Les bâtiments privés sont reconstruits s’il y a de la demande, tandis que les autres restent en place jusqu’à ce que vous, le maire, les fassiez déblayer."
+        "collapsed": "Ce bâtiment s’est effondré. Cela arrive quand les réparations ne suivent pas ou qu’un grand incendie se déclare. S’il y a de la demande à cet endroit, les décombres sont déblayés automatiquement et un nouveau bâtiment est construit."
       },
       "step4": {
         "title": "Incidents et accidents",
-        "fire": "Des flammes et de la fumée signalent un incendie dans un bâtiment. Une caserne de pompiers à proximité limite les dégâts.",
-        "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route et où cette icône apparaît, l’état sanitaire est mauvais et la santé des habitants en souffre. Construisez davantage d’usines d’incinération des déchets et de stations d’épuration.",
-        "crime": "Un délit a été commis dans le bâtiment qui porte cette icône. Les graffitis sur les murs et les détritus éparpillés sont le signe d’un lieu peu sûr. Construisez des commissariats de police pour préserver la sécurité.",
-        "accident": "Une voiture accidentée sur la route signale un accident de la circulation. Les accidents sont plus fréquents sur les routes très chargées et sur celles où la limitation de vitesse est trop élevée."
+        "fire": "Un incendie s’est déclaré dans ce bâtiment. Si un camion de pompiers arrive vite, cela reste un petit départ de feu ; s’il n’arrive pas à temps, cela devient un grand incendie comme celui-ci. Placez judicieusement vos casernes de pompiers et veillez à éviter les embouteillages autour d’elles.",
+        "sanitation": "Là où les sacs-poubelle s’entassent au bord de la route, l’état sanitaire est mauvais et la santé des habitants en souffre. Il se dégrade quand la ville manque d’usines d’incinération des déchets ou de stations d’épuration, ou quand un bidonville se trouve à proximité.",
+        "crime": "Voici une scène de crime. De petites altercations éclatent chaque jour un peu partout en ville, mais elles ne dégénèrent pas si la police arrive vite. Quand les commissariats de police sont trop peu nombreux ou que les embouteillages alentour sont importants, cela finit en scène de crime, comme ici. Les graffitis sur les murs et les détritus éparpillés sont aussi le signe d’un lieu peu sûr. Les altercations y éclatent plus facilement.",
+        "accident": "Des accidents de la circulation se produisent de temps en temps sur les routes. Ils sont plus fréquents sur les routes très chargées, sur celles qui sont très usées et sur celles où la limitation de vitesse est trop élevée. Ils sont aussi plus fréquents aux abords des virages serrés."
       },
       "step5": {
         "title": "Bâtiments et routes en chantier",
-        "planned": "Les bâtiments bleus translucides ont une date de début de chantier. Pour les rouges, comme celui de droite, les travaux ne commenceront qu’une fois cette date fixée.",
-        "constructing": "Quand les travaux commencent, le terrain est nivelé derrière une clôture, comme à gauche, puis le bâtiment s’élève au milieu des échafaudages, comme à droite. L’icône de droite signale un chantier en retard faute de fonds.",
-        "demolishing": "Un bâtiment qui perd peu à peu ses étages, en commençant par le haut, est en cours de démolition.",
-        "road": "Les routes aussi apparaissent en chantier jusqu’à leur achèvement. Cette icône signale des travaux routiers en retard faute de fonds.",
-        "signs": "Le panneau bleu de l’avenue est un panneau routier à placer où vous voulez. Il indique automatiquement le prochain carrefour et le nom des quartiers au-delà.",
-        "billboard": "Voici un panneau publicitaire. Placez-le où vous voulez et le nom d’une entreprise en activité à proximité s’y affichera automatiquement.",
+        "planned": "Les bâtiments translucides sont ceux dont le chantier n’a pas encore commencé. Pour les bleus, l’ordre de lancer le chantier est déjà donné : les travaux commenceront automatiquement dès que l’ancien bâtiment aura été démoli. Pour les rouges, comme celui de droite, c’est vous, en tant que maire, qui retenez le chantier. La construction ne commencera pas tant que vous n’aurez pas donné l’ordre de le lancer.",
+        "constructing": "Une fois les travaux commencés, le bâtiment s’élève au fil de leur avancement. Tant que le chantier est en cours, vous payez des coûts de construction chaque mois. Si vous suspendez la construction, vous ne payez plus rien.",
+        "demolishing": "Un bâtiment qui perd peu à peu de la hauteur, en commençant par les étages du haut, est en cours de démolition. Démolir coûte aussi de l’argent chaque mois, mais bien moins que construire.",
+        "road": "Comme les bâtiments, les routes se construisent peu à peu, mois après mois.",
+        "signs": "Voici un « décor », à placer où vous voulez. Contrairement aux bâtiments et aux routes, les décors sont gratuits, et vous pouvez les placer n’importe où sans gêner les autres objets. Si vous placez un panneau routier près d’une route, le nom du carrefour voisin et celui des quartiers au-delà s’y inscrivent automatiquement.",
+        "billboard": "Voici un autre décor. Placez un panneau publicitaire, et le nom d’une entreprise en activité à proximité s’y affichera automatiquement.",
         "street_parking": "Les voitures alignées au bord de la route sont garées dans la rue. Quand les bâtiments manquent de places, les voitures débordent sur la chaussée : la circulation ralentit et les accidents deviennent plus fréquents.",
-        "garage": "Voici un parking à étages de deux niveaux. Il accueille les voitures qui ne trouvent pas de place dans les bâtiments du même quartier et réduit le stationnement dans la rue. Avec plus d’étages, un petit terrain suffit pour beaucoup de voitures."
+        "garage": "Si vous construisez un parking, les voitures des environs viennent s’y garer, ce qui réduit le stationnement sur voirie."
       },
       "step6": {
         "title": "Problèmes d’emplacement",
-        "nonconforming": "Cette icône signale un bâtiment non conforme à la réglementation de construction de sa parcelle. Il n’est pas réparé et sera donc démoli une fois délabré.",
-        "far": "Cette icône signale un bâtiment éloigné de la route. Les personnes et les marchandises y accèdent difficilement : prolongez une route jusqu’à proximité."
+        "nonconforming": "Vous pouvez définir la réglementation de construction de chaque quartier et de chaque parcelle. Si vous la modifiez une fois un bâtiment construit, l’icône de non-conformité à la réglementation de construction apparaît, comme ici. Un bâtiment non conforme n’est pas réparé, et il est démoli une fois vétuste.",
+        "far": "Un bâtiment aussi éloigné de la route est difficile d’accès et fonctionne de façon peu efficace. S’il s’agit d’un logement, les trajets vers le travail et les commerces sont longs, et les gens sont moins enclins à y habiter. Normalement, les bâtiments ne se construisent que près des routes, mais cette situation peut se produire si vous supprimez une route après coup ou si vous construisez un équipement public à un endroit inadapté."
       },
       "step7": {
         "title": "Alertes des installations",
-        "capacity": "Les antennes-relais assurent les communications dans la ville. Cette icône signale une installation qui fonctionne presque au maximum de sa capacité. Elle ne peut guère répondre à une demande plus forte : envisagez d’en construire une autre.",
-        "disconnected": "Les pompes puisent l’eau dans les nappes souterraines. Il n’y a pas de nappe ici, cette pompe ne peut donc pas fonctionner. Cette icône signale une ligne électrique ou une conduite manquante. Cette pompe à eau souterraine a besoin d’une conduite pour acheminer l’eau.",
-        "stopped": "Une fois installés, les panneaux solaires transforment la lumière du soleil en électricité sans combustible. Cette icône indique qu’une installation de service public est à l’arrêt ou s’est effondrée. Cette centrale solaire est à l’arrêt.",
-        "understaffed": "Les habitants se rendent à l’hôpital quand ils se sentent mal. Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital manque de personnel. Cliquez sur un équipement pour voir ce qui lui manque."
+        "capacity": "Une tour de transmission fournit l’accès à Internet à tous les environs. Cette icône signale une installation proche de la limite de sa capacité. Si la demande augmente, envisagez d’en construire d’autres.",
+        "disconnected": "Cette icône signale qu’il manque au bâtiment une ligne électrique ou une conduite d’eau dont il a besoin. Une pompe à eau souterraine, qui puise l’eau dans le sous-sol, doit être raccordée à une conduite d’eau.",
+        "stopped": "Cette icône signale qu’une infrastructure, d’électricité ou d’eau par exemple, est à l’arrêt. Cherchez-en la cause et faites en sorte qu’elle puisse redémarrer.",
+        "understaffed": "Cette icône signale un équipement public qui ne remplit pas son rôle. Cet hôpital semble tourner au ralenti, faute de personnel. Certains équipements ne peuvent pas fonctionner sans personnes ayant fait des études supérieures. En début de partie, la ville n’a pas de travailleurs hautement qualifiés dans le domaine médical : même si vous construisez un hôpital, il ne pourra pas fonctionner. Construisez d’abord une université."
       },
       "step8": {
         "title": "Le côté est",
-        "slum": "Ces petites cabanes serrées les unes contre les autres forment un bidonville. Il s’étend quand davantage de personnes ne trouvent pas de logement, et se réduit quand les logements deviennent suffisants.",
-        "monorail": "Le train qui circule au-dessus de la route est un monorail. Sa voie se construit juste au-dessus d’une route : il peut franchir l’avenue et la ligne de fret jusqu’à l’aéroport.",
-        "ropeway": "Un téléphérique grimpe vers la montagne. Placez deux stations et reliez-les : il transporte des passagers même sur les pentes raides.",
-        "stations": "Devant le quai se trouve le bâtiment de la gare. Il permet de réunir plusieurs quais en une seule gare.",
-        "power": "La ligne électrique venue du parc éolien en mer est reliée à la voie ferrée. Les voies transportent aussi l’électricité : un seul point de raccordement alimente toute la ligne et son dépôt.",
-        "checkpoint": "Vous regardez la limite de la ville depuis l’intérieur. La route et la voie ferrée se prolongent au-delà. Le poste-frontière que vous voyez est un bâtiment spécial où apparaissent les touristes et les marchandises venant de l’extérieur."
+        "slum": "Un endroit où de petites cabanes se serrent les unes contre les autres est un bidonville. Les personnes pauvres qui ne trouvent pas de logement ou ne peuvent pas payer de loyer finissent par y vivre. Quand les logements deviennent suffisants, les bidonvilles se réduisent d’eux-mêmes. Ils se forment spontanément sur les terrains vacants proches des zones urbanisées. Une fois qu’un bidonville s’est formé, vous ne pouvez ni le racheter ni le démolir : évitez donc de laisser vacants les terrains les mieux situés.",
+        "monorail": "Le train qui circule au-dessus de la route est un monorail. Il supporte bien les virages serrés et les fortes pentes, ce qui permet de le faire passer facilement dans les zones urbaines denses.",
+        "ropeway": "En terrain montagneux, le téléphérique peut aussi servir de moyen de transport. Il gravit presque toutes les pentes, mais il ne peut pas tourner en chemin.",
+        "stations": "Voici une gare ferroviaire. Placez un quai ferroviaire, puis un bâtiment de gare à côté, et vous obtenez une gare. Un quai seul suffit pour monter et descendre, mais le bâtiment de gare permet de donner un nom à la gare et de réunir plusieurs quais en une seule gare.",
+        "power": "Les voies ferrées et les voies de monorail doivent être raccordées au réseau électrique. Aucun train ne peut circuler sur une voie qui n’y est pas raccordée. Il suffit de raccorder une ligne électrique en un point pour alimenter toutes les voies reliées entre elles, ainsi que le dépôt.",
+        "checkpoint": "Voici la limite de la ville. Le poste-frontière que vous voyez au-delà est un bâtiment spécial où apparaissent les touristes et les marchandises venant de l’extérieur. En partie normale, vous ne pouvez rien modifier au-delà de cette limite : seul le mode de création de scénario le permet."
       },
       "step9": {
         "title": "Trains de fret et aéroport",
-        "border_freight": "Voici la gare frontière de fret, à l’extérieur de la ville. Les trains de fret partent d’ici vers la gare internationale de fret de la ville.",
-        "overpass": "Au premier plan, la route coupe la voie ferrée à niveau. Suivez les rails du regard pour voir le pont routier au loin.",
-        "airport": "Un aéroport fonctionne dès qu’une aérogare est construite sur une parcelle qui touche une piste. La piste de cette ville est courte ; il en faut normalement une bien plus longue.",
-        "freight": "Les trains de fret relient la gare internationale de fret à une gare hors de la ville pour échanger des marchandises avec l’étranger. Ajoutez un quai de fret à côté de la gare et reliez-le par des voies.",
-        "depot": "Voici le dépôt situé à l’ouest de la gare de fret. Les lignes de fret ferroviaire, de métro, de monorail et de bus ont toutes besoin d’un dépôt qui leur fournit des véhicules.",
-        "lrt": "Le tramway circule au milieu de la route. Posez une route avec voies, et il partage la chaussée avec les voitures."
+        "border_freight": "La gare frontière de fret est elle aussi un bâtiment spécial, où apparaissent des marchandises venant de l’extérieur de la ville. Reliez-la par une voie ferrée à une gare internationale de fret, que vous pouvez construire dans votre pays, et vous pourrez faire venir des marchandises de l’extérieur. Bien sûr, vous pouvez aussi en expédier.",
+        "overpass": "Une voie ferrée peut croiser une route au même niveau, comme ici, et former un passage à niveau. Vous pouvez aussi surélever l’une des deux pour qu’elles se croisent à des hauteurs différentes.",
+        "airport": "Construisez une piste d’atterrissage, puis une aérogare sur un terrain attenant, et vous obtenez un aéroport où arrivent des touristes de l’extérieur de la ville. Un aéroport fait beaucoup de bruit sur une vaste zone et empêche de construire des bâtiments élevés aux alentours : placez-le à plusieurs kilomètres au moins des zones urbanisées.",
+        "freight": "Une ligne de fret entre la gare frontière de fret et la gare internationale de fret permet d’échanger des marchandises avec l’extérieur. Ajoutez un quai de fret à côté de la gare et reliez-le par des voies ferrées.",
+        "depot": "Voici un dépôt. Toutes les lignes de fret ferroviaire, de métro, de monorail et de bus ont besoin d’un dépôt d’où partent leurs véhicules. Si un dépôt atteint la limite de sa capacité ou ne parvient pas à recruter, moins de véhicules peuvent circuler.",
+        "lrt": "Voici un tramway. Vous pouvez en ajouter un à moindre coût dans une zone déjà urbanisée, mais sa vitesse et sa capacité de transport restent modestes."
       },
       "step10": {
         "title": "Le bord de mer et un site touristique",
-        "landmark": "Les sites touristiques attirent des visiteurs venus d’ailleurs. Vous ne pouvez pas en construire vous-même : quand vous en trouvez un, prévoyez des hôtels et des transports pour animer la ville.",
-        "port": "Certains bâtiments ne peuvent être construits qu’au bord de l’eau. C’est le cas de ce terminal à conteneurs : il occupe une parcelle en bord de mer et échange des marchandises par bateau avec l’extérieur de la ville.",
-        "cruise": "Le terminal de croisière accueille les touristes qui arrivent par bateau. Comme le terminal à conteneurs, il se construit sur une parcelle en bord de mer.",
-        "island": "En remblayant la mer, vous pouvez même créer une île artificielle comme celle-ci. Une fois reliée par un pont, on y construit comme sur la terre ferme.",
-        "landfill": "Une décharge est un endroit où l’on entasse les déchets. Elle coûte peu à construire, mais elle demande beaucoup de terrain et pollue l’air alentour : mieux vaut l’éloigner des logements."
+        "landmark": "Voici un site touristique. Les touristes de l’extérieur viennent en ville pour ce genre de sites : une ville qui n’en a pas n’attire donc aucun touriste. Les musées d’art, les plateformes d’observation, les stades et les complexes balnéaires comptent aussi comme sites touristiques.",
+        "port": "Certains bâtiments ne peuvent être construits qu’au bord de l’eau. C’est le cas de ce terminal à conteneurs, qui échange des marchandises par bateau avec l’extérieur de la ville.",
+        "cruise": "Le terminal de passagers de croisière est la porte d’entrée maritime des touristes qui arrivent par bateau.",
+        "island": "En remblayant la mer, vous pouvez même créer une île artificielle comme celle-ci. Une fois un pont construit, vous pouvez y bâtir comme sur la terre ferme. Une zone remblayée ne peut plus redevenir la mer.",
+        "landfill": "Une décharge sert à éliminer les déchets de la ville. Elle coûte moins cher à construire qu’un incinérateur, mais elle demande beaucoup de terrain et pollue l’air alentour : construisez-la loin des logements. Plus on y jette de déchets, plus le terrain s’élève, et ce relief reste même si vous supprimez la décharge."
       },
       "step11": {
         "title": "Installations en mer et en montagne",
-        "oil": "Certaines installations se construisent en pleine mer. La plateforme pétrolière extrait du brut sous la mer.",
-        "oil_base": "Un oléoduc sous-marin amène le brut à ce terminal sur la côte.",
-        "offshore": "Ce parc éolien en mer produit de l’électricité sans occuper de terrain et l’achemine vers la côte par des lignes électriques haute tension.",
-        "ferry": "Le ferry relie deux embarcadères par un couloir et transporte passagers et voitures. La cale de maintenance voisine fournit les bateaux.",
-        "ore": "Le minerai extrait de la mine de métaux est chargé sur des trains à la gare de chargement voisine, puis transporté jusqu’à la gare de déchargement près du port.",
-        "suburb": "La zone en bleu est un quartier de banlieue qui ne fait pas encore partie de la ville. Plus tard, vous y prolongerez une route pour accueillir ses habitants dans la ville.",
-        "farewell": "La visite de la ville s’arrête ici. Les installations que vous avez vues restent en place : revenez les voir quand vous hésitez sur une construction. Vous pouvez vérifier le sens des icônes à tout moment dans l’onglet « Alertes » du panneau d’affichage."
+        "oil": "Certaines installations se construisent en mer. La plateforme pétrolière offshore pompe le pétrole brut sous le fond marin. S’il y a du pétrole sous la mer, utilisez ce bâtiment pour l’extraire.",
+        "oil_base": "Le pétrole brut extrait par la plateforme est acheminé par un oléoduc sous-marin jusqu’à un terminal pétrolier à terre. De là, il peut être vendu aux usines des environs ou à l’extérieur de la ville.",
+        "offshore": "Le parc éolien en mer est une autre installation que vous pouvez construire en mer. Il produit de l’électricité sans occuper de terrain à terre.",
+        "ferry": "Voici un embarcadère de ferry. Le ferry est un transport public que vous pouvez créer sur la mer. Reliez deux embarcadères par un couloir de ferry, puis créez une ligne. Tout comme les transports terrestres ont besoin d’un dépôt, un couloir de ferry doit être raccordé à une cale de maintenance.",
+        "ore": "Au fond se trouve une mine de métaux, reliée au port par un chemin de fer minier. Une mine extrait les ressources métalliques du sous-sol. À l’inverse d’une décharge, plus vous l’exploitez, plus elle creuse le terrain. Une fois le trou creusé, il reste même si vous fermez la mine.",
+        "suburb": "Une carte peut contenir une « Zone résidentielle de banlieue » placée à titre provisoire, comme celle-ci. Quand vous la débloquez, un certain nombre d’habitants rejoint aussitôt la ville. Mais si les emplois manquent ou si le réseau de transport n’est pas prêt, l’environnement urbain risque de se dégrader : réfléchissez bien avant de la débloquer. Vous ne pouvez ni supprimer les routes et les bâtiments qui s’y trouvent, ni y construire de nouveaux bâtiments.",
+        "farewell": "La visite de la ville s’arrête ici. Si vous ne savez plus comment construire un bâtiment ou une installation dans ce jeu, revenez voir cette ville à tout moment."
       },
       "step12": {
         "title": "Laisser la ville s’étendre toute seule",
-        "run": "Commençons par faire avancer le temps. Appuyez une seule fois sur « Démarrer » dans le cockpit.",
-        "proposal": "Quand les parcelles libres se font rares, la ville propose d’étendre le réseau routier à la fin d’un tour. Sur la carte, les lignes sont les nouvelles routes et les carrés sont les parcelles créées à l’achèvement des routes. Vérifiez le coût estimé, puis appuyez sur « OK » pour approuver la proposition.",
-        "explain": "Les routes approuvées passent au statut « Construction planifiée ». Une fois achevées, des parcelles apparaissent le long de leur tracé, et les habitants et les entreprises commencent à y construire. Inutile d’attendre une proposition : vous pouvez aussi peindre une zone avec « Développement urbain automatique » dans le panneau d’icônes pour étendre la ville. Essayons maintenant de tracer une route vous-même. Appuyez sur « Suivant »."
+        "run": "À partir d’ici, vous allez vous exercer à bâtir une ville par vous-même. Commençons par le plus élémentaire : faire avancer les tours. Le jeu se déroule au tour par tour, et le temps ne s’écoule pas dans la ville tant que vous ne faites pas avancer le tour. Maintenez « Démarrer » enfoncé dans le cockpit pour avancer d’un mois.",
+        "proposal": "Tracer chaque petite route à la main serait fastidieux : quand la ville manque de terrains vacants, le jeu peut donc créer des routes automatiquement. Les routes proposées sont parfois un peu étranges : vérifiez-les bien avant d’appuyer sur « OK ».",
+        "explain": "Les routes approuvées ont été ajoutées aux projets de construction. À ce stade, les travaux n’ont pas encore commencé : si certaines routes sont inutiles, vous pouvez supprimer leur projet."
       },
       "step13": {
         "title": "Relier une route à la banlieue",
-        "description": "Un « Quartier résidentiel périphérique » hors de la ville peut la rejoindre dès qu’une route atteint son entrée. Tracez une route de l’avenue jusqu’à la banlieue, au fond. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau d’icônes pour ouvrir le panneau de construction.",
-        "confirmed": "Le projet de route est validé. Appuyez sur « Suivant »."
+        "description": "Traçons maintenant une route à la main. La zone résidentielle de banlieue, hors de la ville, n’est pas encore reliée par la route. Tracez une route de l’avenue jusqu’à cette zone, au fond. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau de gauche pour ouvrir le panneau de construction.",
+        "confirmed": "Le projet de construction de la route est créé. Jusqu’au lancement du chantier, vous pouvez à tout moment modifier librement son tracé ou le supprimer."
       },
       "step14": {
         "title": "Terminons la route",
-        "description": "La route est encore en projet. Appuyez sur « Démarrer » dans le cockpit et laissez passer 2 à 3 mois pour que les travaux se terminent."
+        "description": "La construction d’une route prend un certain temps. Faites avancer le temps de 2 à 3 mois environ et attendez que la route soit achevée."
       },
       "step15": {
         "title": "Les parcelles sont prêtes",
-        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Les habitants et les entreprises construisent d’eux-mêmes sur les parcelles. Quand vous construisez, c’est comme pour une route : choisissez un type dans le panneau de construction, cliquez sur un emplacement et confirmez."
+        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Pour un bâtiment, le principe est le même : placez-le où vous voulez, puis faites avancer le temps et attendez que les travaux progressent."
       },
       "step16": {
         "title": "Vérifions l’électricité",
         "description": "Examinons un ménage pour vérifier si les habitants de la ville ont l’électricité.\nCliquez sur l’immeuble indiqué en rouge. Dans l’onglet « Bâtiment », sélectionnez le ménage sous « Occupants ».",
         "visit": "Le bouton « Visiter le logement » en haut du panneau permet de voir l’intérieur du logement de ce ménage. Jetons un coup d’œil.",
-        "night": "La nuit, le manque d’électricité se voit facilement. Les lumières restent éteintes dans les bâtiments sans occupants ou sans électricité."
+        "night": "La nuit, le manque d’électricité se voit facilement. Les lumières restent éteintes dans les bâtiments sans occupants ou sans électricité. Cette ville est encore plongée dans le noir."
       },
       "step17": {
         "title": "Construisons une sous-station",
-        "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments voisins reliés par la route. Construisez une « Sous-station électrique » sur la parcelle au repère rouge, près du logement collectif."
+        "description": "L’électricité haute tension d’une centrale ne peut pas être utilisée telle quelle dans les foyers. La sous-station la convertit en électricité domestique et la distribue aux bâtiments des environs. Construisez une « Sous-station électrique » sur la parcelle au repère rouge, près de l’immeuble résidentiel. Pour cela, cliquez sur l’icône de bâtiment parmi les icônes de gauche."
       },
       "step18": {
         "title": "Raccordons par une ligne électrique",
-        "description": "Une ligne électrique du parc éolien en mer arrive déjà en ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la sous-station jusqu’au pylône au repère rouge."
+        "description": "Normalement, les travaux prennent du temps, mais comme il s’agit d’un tutoriel, nous avons sauté cette attente. Une ligne électrique du parc éolien en mer arrive déjà en ville. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Ligne électrique haute tension » sous « Électricité », et tracez une ligne de la borne de raccordement de la sous-station jusqu’au pylône au repère rouge."
       },
       "step19": {
         "title": "Vérifions l’alimentation électrique",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps et attendez que l’électricité du parc éolien en mer arrive à la sous-station."
+        "description": "Appuyez sur « Démarrer » pour faire avancer le temps et attendez que l’électricité du parc éolien en mer arrive à la sous-station. Il faut environ deux mois pour que celle-ci entre en service."
       },
       "step20": {
         "title": "Vérifiez à nouveau l’éclairage",
         "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez.",
-        "night": "Revenez à la vue de nuit. Vérifiez que les fenêtres de l’immeuble qui était dans le noir sont éclairées."
+        "night": "Regardons à nouveau la ville de nuit. Elle était dans le noir tout à l’heure ; maintenant, les lumières y sont allumées."
       },
       "step21": {
         "title": "Cherchons une source d’eau",
-        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage, puis envoyée en ville. Cherchez d’abord où l’on peut capter de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau.",
+        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage ou dans une nappe souterraine, puis envoyée en ville. Cherchez d’abord où l’on peut capter de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau d’affichage.",
         "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur le libellé « Source d'eau » sur la carte pour ouvrir les détails."
       },
       "step22": {
         "title": "Construisons une station de captage d’eau",
-        "description": "Une station de captage d’eau puise l’eau d’une source d’eau : elle doit donc être construite sur le rivage, là où il y en a une. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Comme il s’agit d’un tutoriel, la durée du chantier est ignorée.",
+        "description": "Une station de captage d’eau doit être construite sur un terrain au bord de l’eau, là où il y a une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau.",
         "confirmed": "L’emplacement de la prise d’eau est confirmé. Appuyez sur « Suivant »."
       },
       "step23": {
         "title": "Construisons une station de distribution d’eau",
-        "description": "L’eau captée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de distribution d’eau distribue l’eau aux bâtiments voisins reliés par la route. Construisez une « Station de distribution d'eau » sur la parcelle au repère rouge."
+        "description": "L’eau captée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de distribution d’eau distribue l’eau aux bâtiments des environs. Construisez une « Station de distribution d'eau » sur la parcelle au repère rouge."
       },
       "step24": {
         "title": "Raccordons par une conduite",
-        "description": "Il faut une conduite pour amener l’eau de la station de captage à la station de distribution d’eau. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la station de captage à celle de la station de distribution d’eau. Reliez les deux bornes en ligne droite pour ne pas croiser la rue principale."
+        "description": "Il faut une conduite pour amener l’eau de la station de captage à la station de distribution d’eau. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la station de captage à celle de la station de distribution d’eau. Reliez les deux bornes en ligne droite pour ne pas croiser l’avenue."
       },
       "step25": {
         "title": "Vérifions l’alimentation en eau",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, cliquez sur la station de distribution d’eau pour ouvrir son détail et, dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas nulle. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
+        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, puis cliquez sur la station de distribution d’eau pour ouvrir son détail. Dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas à 0. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
       },
       "step26": {
         "title": "Annexer la zone résidentielle de banlieue",
-        "description": "La route est ouverte et vous pouvez maintenant annexer la banlieue au bout de votre rue. Les zones résidentielles de banlieue s'intègrent à la ville avec des points d'annexion une fois reliées par route. Cliquez sur l'icône de cadenas au-dessus du marqueur rouge pour ouvrir son panneau de détails.",
-        "annex": "Dans le panneau de détails, vous pouvez consulter les compétences des habitants, la population prévue, les besoins estimés en électricité et en eau ainsi que les points requis. Toutes les conditions sont réunies : cliquez sur « Annexer la banlieue » pour l'intégrer à la ville, puis appuyez sur « Suivant »."
+        "description": "Débloquons la zone résidentielle de banlieue. Une telle zone peut être débloquée à tout moment, pourvu qu’elle soit reliée par la route. Cliquez sur l’icône de cadenas au-dessus du repère rouge pour ouvrir le panneau de détails.",
+        "annex": "Dans le panneau de détails, vous pouvez consulter le profil de compétences et le nombre prévu des habitants qui rejoindront la ville au déblocage, ainsi que les besoins approximatifs en électricité et en eau. Toutes les conditions sont réunies : appuyez sur « Annexer la banlieue » pour intégrer la zone à la ville, puis, une fois l’opération terminée, sur « Suivant »."
       },
       "step27": {
         "title": "Ouvrir une ligne de métro",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Faire rouler le métro",
-        "run": "Appuyez sur « Démarrer » pour faire avancer le temps. Les véhicules arrivent et la ligne se met en service.",
+        "run": "Il faut du temps pour que les véhicules arrivent sur la ligne et commencent à circuler. Faites avancer le temps de 1 à 2 mois.",
         "watch": "Le métro roule. Monorail, tramway, bus, ferry et trains de fret démarrent de la même façon dès que vous ouvrez une ligne."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "La pièce est sombre. Seul un fil coupé pend du plafond. Ce logement n’a pas encore d’électricité.\nLe panneau du ménage indique aussi la quantité exacte de chaque produit reçu.",
       "homeLit": "Le plafonnier est allumé ! L’électricité de la centrale est arrivée ici par la ligne et le poste de transformation.",
       "openRoad": "Ouvrez le panneau de construction avec l’icône de route.",
-      "selectRoad": "Sélectionnez la rue à deux voies au niveau du sol. Seule la variante demandée est disponible.",
+      "selectRoad": "Sélectionnez la route à deux voies au niveau du sol sous « Rues ».",
       "placeStart": "Faites un clic gauche dans le cercle bleu pour placer le début de la route.",
       "placeEnd": "Faites un clic gauche dans le cercle rouge pour placer la fin de la route.",
-      "finalizeRoad": "Faites un clic droit dans la vue 3D pour terminer le tracé de la route.",
-      "confirmRoad": "Appuyez sur « Valider » dans le panneau de construction.",
+      "finalizeRoad": "Faites un clic droit n’importe où sur l’écran pour fixer le tracé de la route.",
+      "confirmRoad": "Si vous voulez modifier le tracé, c’est le moment. Ici, le terrain est plat, mais sur un terrain en pente, en hauteur ou en tunnel, le coût de construction d’une route varie selon sa forme. Essayez différents tracés pour trouver l’itinéraire le moins cher possible. Si tout vous convient, appuyez sur « Valider » dans le panneau de construction.",
       "failed": "Échec de la préparation ou de la communication. Réessayez ; si le problème persiste, quittez et lancez le tutoriel dans une nouvelle ville.",
       "retry": "Réessayer",
       "placementRequired": "Utilisez la variante et les positions indiquées.",

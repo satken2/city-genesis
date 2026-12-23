@@ -6,155 +6,155 @@
       "description": "Poznaj cele burmistrza i dowiedz się, jak najpierw planować, a potem uruchamiać czas. Rozejrzyj się po mieście i zobacz, jak działają budynki, ikony, kolej, porty i lotnisko, a następnie podłącz drogę do przedmieścia, doprowadź prąd i wodę do domu i uruchom metro.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
-        "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest tworzenie warunków, które sprzyjają życiu mieszkańców i działalności firm. Naciśnij „Dalej”, aby kontynuować."
+        "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest stworzenie miasta, w którym mieszkańcy żyją dostatnio i spokojnie."
       },
       "step2": {
         "title": "Rozejrzyj się po mieście",
-        "hall": "Zanim zaczniesz budować drogi, obejrzyjmy miasto od lewej do prawej. Najpierw ratusz: to twoje miejsce pracy jako burmistrza i od niego zaczyna się każde miasto.",
-        "homes": "Mały dom po lewej to dom jednorodzinny, a duży budynek po prawej to kompleks mieszkaniowy. Tam, gdzie są działki, mieszkańcy i firmy sami stawiają domy, sklepy i biura."
+        "hall": "Zobaczmy, z czego składa się miasto. To jest ratusz. Jest symbolem miasta i to od jego postawienia zaczyna się każde miasto.",
+        "homes": "Domy, w których żyją mieszkańcy, budują sami obywatele, odpowiednio do popytu. Mały dom po lewej to dom jednorodzinny, a duży budynek po prawej to kompleks mieszkaniowy. Burmistrz też może je budować jako mieszkania komunalne."
       },
       "step3": {
         "title": "Zużyte budynki i drogi",
-        "aged": "To taki sam kompleks mieszkaniowy jak poprzedni, ale ma brudne ściany. Brudne ściany oznaczają, że budynek się starzeje i niszczeje.",
-        "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
-        "shop": "Ten sklep jest otwarty. Mieszkańcy robią tu zakupy. Porównaj jego witrynę z witryną sąsiedniego sklepu.",
+        "aged": "Brudne ściany oznaczają, że budynek się starzeje. Zużyte budynki są naprawiane automatycznie, ale jeśli gospodarka miasta się załamie albo skończy się budżet na remonty, zobaczysz i takie budynki.",
+        "cracks": "Drogi zużywają się tak samo jak budynki. One też są naprawiane automatycznie, dopóki starcza na to budżetu.",
+        "shop": "To jeden z rodzajów budynków handlowych. Mieszczą się w nich najróżniejsze sklepy, a mieszkańcy robią tu zakupy.",
         "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
-        "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną. Prywatne budynki są odbudowywane, jeśli jest na nie popyt, a pozostałe nie znikną, dopóki burmistrz ich nie usunie."
+        "collapsed": "Ten budynek się zawalił. Budynki zawalają się, gdy naprawy nie nadążają za zużyciem albo gdy ogarnie je duży pożar. Jeśli na to miejsce jest popyt, gruz zostanie automatycznie usunięty i stanie tu nowy budynek."
       },
       "step4": {
         "title": "Zdarzenia i wypadki",
-        "fire": "Płomienie i dym oznaczają, że w budynku wybuchł pożar. Remiza strażacka w pobliżu ogranicza straty.",
-        "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami i widać tę ikonę, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Zbuduj więcej spalarni odpadów i oczyszczalni ścieków.",
-        "crime": "W budynku z tą ikoną popełniono przestępstwo. Graffiti na ścianach i porozrzucane śmieci to oznaki niebezpiecznej okolicy. Aby zadbać o bezpieczeństwo, buduj posterunki policji.",
-        "accident": "Rozbity samochód na drodze oznacza, że doszło do wypadku. Wypadki zdarzają się częściej na zatłoczonych drogach i tam, gdzie dozwolona prędkość jest zbyt wysoka."
+        "fire": "W tym budynku wybuchł pożar. Jeśli wóz strażacki dotrze szybko, skończy się na małym ogniu, ale jeśli nie zdąży, rozwinie się duży pożar, taki jak ten. Rozmieszczaj remizy strażackie z rozwagą i pilnuj, by w ich okolicy nie było korków.",
+        "sanitation": "Tam, gdzie przy ulicy piętrzą się worki ze śmieciami, warunki sanitarne są złe i szkodzą zdrowiu mieszkańców. Pogarszają się, gdy brakuje spalarni odpadów i oczyszczalni ścieków albo gdy w pobliżu jest osiedle nieformalne.",
+        "crime": "To miejsce przestępstwa. Drobne sprzeczki wybuchają w mieście codziennie, ale jeśli policjanci dotrą szybko, nie dochodzi do przestępstwa. Gdy brakuje posterunków policji albo w okolicy są duże korki, kończy się to właśnie tak. Graffiti na ścianach i porozrzucane śmieci to oznaki miejsc o niskim poziomie bezpieczeństwa publicznego. O sprzeczki tam łatwiej.",
+        "accident": "Na drogach czasem dochodzi do wypadków. Częściej zdarzają się na ruchliwych i mocno zużytych drogach oraz tam, gdzie dozwolona prędkość jest zbyt wysoka. Większe ryzyko jest też w pobliżu ostrych zakrętów."
       },
       "step5": {
         "title": "Budynki i drogi w budowie",
-        "planned": "Półprzezroczyste niebieskie budynki mają wyznaczoną datę rozpoczęcia budowy. W przypadku czerwonych, takich jak ten po prawej, prace ruszą dopiero po wyznaczeniu tej daty.",
-        "constructing": "Gdy prace ruszą, teren za ogrodzeniem jest najpierw wyrównywany, jak po lewej, a potem w rusztowaniach wznosi się budynek, jak po prawej. Ikona po prawej oznacza, że prace opóźniają się z powodu braku środków.",
-        "demolishing": "Budynek, który piętro po piętrze staje się coraz niższy, jest w trakcie rozbiórki.",
-        "road": "Drogi też wyglądają jak plac budowy, dopóki nie zostaną ukończone. Ta ikona oznacza, że budowa drogi opóźnia się z powodu braku środków.",
-        "signs": "Niebieska tablica przy głównej ulicy to znak drogowy, który można ustawić w dowolnym miejscu. Sama pokazuje najbliższe skrzyżowanie i nazwy dzielnic za nim.",
-        "billboard": "To jest billboard. Ustaw go w dowolnym miejscu, a automatycznie pojawi się na nim nazwa działającej w pobliżu firmy.",
+        "planned": "Półprzezroczyste budynki to te, których budowa jeszcze się nie zaczęła. Dla niebieskich wydano już polecenie rozpoczęcia budowy – ruszy ona automatycznie, gdy zakończy się rozbiórka poprzedniego budynku. Czerwony półprzezroczysty budynek, taki jak ten po prawej, oznacza, że burmistrz wstrzymuje rozpoczęcie budowy. Prace nie zaczną się, dopóki nie wydasz polecenia.",
+        "constructing": "Gdy prace ruszą, budynek rośnie wraz z postępem budowy. Dopóki budowa trwa, co miesiąc ponosisz jej koszty. Jeśli ją wstrzymasz, koszty też ustaną.",
+        "demolishing": "Budynek, który od najwyższych pięter staje się stopniowo coraz niższy, jest w trakcie rozbiórki. Rozbiórka też kosztuje co miesiąc, ale znacznie mniej niż budowa.",
+        "road": "Drogi, tak jak budynki, powstają stopniowo, miesiąc po miesiącu.",
+        "signs": "To „obiekt dekoracyjny”, który możesz ustawić w dowolnym miejscu. W przeciwieństwie do budynków i dróg obiekty dekoracyjne stawia się za darmo i nigdy nie kolidują one z innymi obiektami. Gdy ustawisz znak drogowy w pobliżu drogi, automatycznie pojawią się na nim najbliższe skrzyżowanie i nazwy dzielnic za nim.",
+        "billboard": "To też obiekt dekoracyjny. Gdy ustawisz billboard, automatycznie pojawi się na nim nazwa działającej w pobliżu firmy.",
         "street_parking": "Samochody ustawione wzdłuż drogi parkują na ulicy. Gdy przy budynkach brakuje miejsc, samochody zajmują jezdnię, ruch zwalnia i łatwiej o wypadki.",
-        "garage": "To dwupoziomowy garaż wielopiętrowy. Przyjmuje samochody, które nie mieszczą się przy budynkach w tej samej dzielnicy, i zmniejsza parkowanie na ulicy. Dzięki większej liczbie pięter na małej działce zmieści się wiele samochodów."
+        "garage": "Gdy zbudujesz parking, samochody z okolicy będą stawać właśnie tutaj, co ograniczy parkowanie przy ulicy."
       },
       "step6": {
         "title": "Problemy z lokalizacją",
-        "nonconforming": "Ta ikona oznacza budynek, który nie spełnia przepisów budowlanych swojej działki. Nie jest naprawiany, więc gdy się zużyje, zostanie rozebrany.",
-        "far": "Ta ikona oznacza budynek położony daleko od drogi. Ludziom i towarom trudno do niego dotrzeć, więc doprowadź drogę bliżej."
+        "nonconforming": "Przepisy budowlane możesz ustalić dla każdej dzielnicy i działki. Jeśli burmistrz zmieni je, gdy budynek już stoi, pojawi się taka ikona naruszenia przepisów budowlanych. Budynek niezgodny z przepisami nie jest naprawiany, a gdy się zużyje, zostaje rozebrany.",
+        "far": "Do budynku położonego tak daleko od drogi trudno dotrzeć, więc działa on nieefektywnie. Jeśli to dom, dojazdy do pracy i na zakupy zajmują dużo czasu, więc ludzie rzadziej chcą w nim mieszkać. Zwykle budynki powstają tylko przy drogach, ale może dojść do takiej sytuacji, gdy usuniesz drogę po zbudowaniu budynku albo postawisz obiekt publiczny w nieodpowiednim miejscu."
       },
       "step7": {
         "title": "Ostrzeżenia z obiektów",
-        "capacity": "Wieże radiowe zapewniają łączność w mieście. Ta ikona oznacza obiekt działający niemal na granicy swoich możliwości. Większego popytu praktycznie już nie zaspokoi, więc rozważ budowę kolejnego.",
-        "disconnected": "Pompy wód gruntowych pobierają wodę z warstw wodonośnych. Tutaj nie ma takiej warstwy, więc pompa nie może działać. Ta ikona oznacza brak linii energetycznej lub rurociągu. Ta pompa głębinowa potrzebuje rurociągu do przesyłu wody.",
-        "stopped": "Po zamontowaniu panele słoneczne wytwarzają prąd ze światła słonecznego bez użycia paliwa. Ta ikona oznacza, że obiekt infrastruktury nie działa lub się zawalił. Ta elektrownia słoneczna nie pracuje.",
-        "understaffed": "Mieszkańcy zgłaszają się do szpitala, gdy źle się czują. Ta ikona oznacza obiekt publiczny, który nie spełnia swojego zadania. W tym szpitalu brakuje pracowników. Kliknij obiekt, aby sprawdzić, czego mu brakuje."
+        "capacity": "Wieża telekomunikacyjna zapewnia internet całej okolicy. Ta ikona oznacza, że obiekt działa niemal na granicy swoich możliwości. Jeśli popyt wzrośnie, rozważ budowę kolejnych obiektów.",
+        "disconnected": "Ta ikona oznacza, że budynek nie jest podłączony do potrzebnej mu linii energetycznej lub magistrali wodociągowej. Pompę wód podziemnych, która czerpie wodę spod ziemi, trzeba podłączyć do rury wodociągowej.",
+        "stopped": "Ta ikona oznacza, że obiekt infrastruktury, na przykład dostarczający prąd lub wodę, przestał działać. Sprawdź przyczynę i spraw, by znów ruszył.",
+        "understaffed": "Ta ikona oznacza, że obiekt publiczny nie spełnia swojego zadania. Wygląda na to, że w tym szpitalu brakuje pracowników, przez co nie działa on sprawnie. Niektóre obiekty nie mogą działać bez osób z wyższym wykształceniem. Na początku gry w mieście nie ma wysoko wykwalifikowanych pracowników medycznych, więc szpital nie ruszy, nawet jeśli go zbudujesz. Najpierw zbuduj uniwersytet."
       },
       "step8": {
         "title": "Wschodnia strona",
-        "slum": "Ciasno stłoczone małe chatki to osiedle nieformalne. Rozrasta się, gdy coraz więcej osób nie może znaleźć mieszkania, a kurczy się, gdy mieszkań jest już dość.",
-        "monorail": "Nad drogą jeździ kolej jednoszynowa. Jej tor można zbudować tuż nad ulicą, więc przecina główną ulicę i linię towarową aż do lotniska.",
-        "ropeway": "Na górę prowadzi kolej linowa. Ustaw dwie stacje i połącz je, a przewiezie ludzi nawet po stromym zboczu.",
-        "stations": "Przed peronem stoi budynek dworca. Dzięki niemu można połączyć kilka peronów w jedną stację.",
-        "power": "Linia energetyczna z morskiej farmy wiatrowej jest podłączona do toru. Tory też przewodzą prąd, więc jedno podłączenie zasila całą linię i zaplecze kolejowe.",
-        "checkpoint": "Patrzysz na granicę od strony miasta. Droga i tory biegną dalej za granicę. Widoczne w oddali przejście graniczne to specjalny budynek, w którym pojawiają się turyści i towary spoza miasta."
+        "slum": "Miejsce, w którym tłoczą się małe chatki, to osiedle nieformalne. Trafiają tu ubodzy ludzie, którzy nie mogą znaleźć mieszkania albo których nie stać na czynsz. Gdy mieszkań jest dość, takie osiedla stopniowo same się kurczą. Same też powstają – na pustych terenach w pobliżu zabudowy miejskiej. Gdy osiedle nieformalne już powstanie, burmistrz nie może go wykupić ani wyburzyć, więc uważaj, by nie zostawiać pustych terenów w dobrych lokalizacjach.",
+        "monorail": "Nad drogą jeździ kolej jednoszynowa. Dobrze radzi sobie z ostrymi zakrętami i stromiznami, więc łatwo poprowadzić ją przez gęstą zabudowę.",
+        "ropeway": "W górzystym terenie środkiem transportu może być także kolej linowa. Pokona niemal każde nachylenie, ale nie może po drodze skręcać.",
+        "stations": "To stacja kolejowa. Ustaw peron kolejowy, a obok niego budynek stacji, i stacja jest gotowa do użytku. Do wsiadania i wysiadania wystarczy sam peron, ale dzięki budynkowi stacji możesz nadać stacji nazwę i połączyć kilka peronów w jedną stację.",
+        "power": "Tory kolejowe i tory kolei jednoszynowej muszą być podłączone do sieci energetycznej. Po torach, które nie są do niej podłączone, pociągi nie mogą jeździć. Wystarczy doprowadzić linię energetyczną w jednym miejscu, a prąd popłynie do wszystkich połączonych torów i zajezdni.",
+        "checkpoint": "To granica miasta. Widoczne za nią przejście graniczne to specjalny budynek, w którym pojawiają się turyści i towary spoza miasta. W zwykłej grze za granicą miasta niczego nie można zmieniać – jest to możliwe tylko w trybie tworzenia scenariusza."
       },
       "step9": {
         "title": "Pociągi towarowe i lotnisko",
-        "border_freight": "To graniczna stacja towarowa poza miastem. Stąd pociągi towarowe jadą do międzynarodowej stacji towarowej w mieście.",
-        "overpass": "Na pobliskim przejeździe droga przecina tory na tym samym poziomie. Spójrz wzdłuż torów na wiadukt w oddali.",
-        "airport": "Lotnisko działa, gdy zbudujesz terminal na działce przylegającej do pasa startowego. Pas w tym mieście jest krótki; zwykle potrzeba znacznie dłuższego.",
-        "freight": "Pociągi towarowe łączą międzynarodową stację towarową ze stacją poza miastem i wymieniają towary z zagranicą. Dodaj peron towarowy obok stacji i połącz go torami.",
-        "depot": "Na zachód od stacji towarowej znajduje się zajezdnia. Linie kolejowego transportu towarowego, metra, kolei jednoszynowej i autobusów potrzebują zajezdni, która dostarcza im pojazdy.",
-        "lrt": "Środkiem drogi jeździ LRT. Na drodze z torami dzieli jezdnię z samochodami."
+        "border_freight": "Graniczna stacja towarowa to też specjalny budynek, w którym pojawiają się towary spoza miasta. Połącz ją torami z międzynarodową stacją towarową, którą można zbudować w kraju, a możliwe będzie sprowadzanie towarów spoza miasta. Oczywiście możesz też je wywozić.",
+        "overpass": "Tory mogą przecinać drogę na tym samym poziomie, jak tutaj – powstaje wtedy przejazd kolejowy. Możesz też poprowadzić drogę albo tory estakadą, aby krzyżowały się na różnych poziomach.",
+        "airport": "Zbuduj pas startowy, a na przylegającym terenie terminal lotniczy, i powstanie lotnisko, na które przylatują turyści spoza miasta. Lotnisko powoduje duży hałas na rozległym obszarze, a w jego okolicy nie można stawiać wysokich budynków, więc buduj je co najmniej kilka kilometrów od zabudowy miejskiej.",
+        "freight": "Połącz graniczną stację towarową i międzynarodową stację towarową linią towarową, aby wymieniać towary ze światem zewnętrznym. Dodaj peron towarowy obok stacji i połącz go torami.",
+        "depot": "To zajezdnia. Każda linia – kolei towarowej, metra, kolei jednoszynowej czy autobusów – potrzebuje zajezdni, która wysyła na nią pojazdy. Gdy zajezdnia osiągnie granicę pojemności albo nie może zatrudnić ludzi, na linie wyjeżdża mniej pojazdów.",
+        "lrt": "To LRT. Taką linię można tanio dobudować w zagospodarowanej już części miasta, ale jej prędkość i zdolność przewozowa są skromne."
       },
       "step10": {
         "title": "Nabrzeże i atrakcja turystyczna",
-        "landmark": "Atrakcje turystyczne przyciągają gości spoza miasta. Nie da się ich zbudować samodzielnie, więc gdy na jakąś trafisz, zadbaj o hotele i transport, aby ożywić miasto.",
-        "port": "Niektóre budynki można stawiać tylko nad wodą. Jednym z nich jest ten terminal kontenerowy: stoi na działce od strony morza i za pomocą statków wymienia towary ze światem zewnętrznym.",
-        "cruise": "Terminal statków wycieczkowych przyjmuje turystów przypływających statkami. Tak jak terminal kontenerowy, buduje się go na działce od strony morza.",
-        "island": "Zasypując morze, możesz stworzyć nawet sztuczną wyspę, taką jak ta. Gdy połączysz ją mostem, da się na niej budować tak samo jak na lądzie.",
-        "landfill": "Wysypisko śmieci to miejsce, w którym gromadzi się odpady. Jego budowa jest tania, ale zajmuje dużo ziemi i zanieczyszcza okoliczne powietrze, więc najlepiej umieścić je z dala od domów."
+        "landmark": "To atrakcja turystyczna. Turyści spoza miasta przyjeżdżają właśnie dla atrakcji, więc do miasta, które ich nie ma, turyści nie przyjadą. Za atrakcje turystyczne uznaje się też muzea sztuki, tarasy widokowe, stadiony i ośrodki plażowe.",
+        "port": "Niektóre budynki można stawiać tylko nad wodą. Jednym z nich jest ten terminal kontenerowy, który za pomocą statków wymienia towary ze światem zewnętrznym.",
+        "cruise": "Terminal statków wycieczkowych to morska brama, która wita turystów przypływających statkami.",
+        "island": "Zasypując morze, możesz stworzyć nawet sztuczną wyspę, taką jak ta. Gdy połączysz ją mostem, da się na niej stawiać budynki tak samo jak na lądzie. Raz zasypanego miejsca nie można z powrotem zamienić w morze.",
+        "landfill": "Wysypisko śmieci to miejsce, w którym unieszkodliwia się odpady z miasta. Jego budowa jest tańsza niż budowa spalarni odpadów, ale zajmuje ono dużo ziemi i zanieczyszcza okoliczne powietrze, więc buduj je z dala od domów. Im więcej śmieci się tu wyrzuca, tym wyżej wznosi się teren, a to wzniesienie zostaje nawet po usunięciu wysypiska."
       },
       "step11": {
         "title": "Obiekty nad morzem i w górach",
-        "oil": "Niektóre obiekty buduje się na morzu. Platforma naftowa wydobywa ropę spod dna morza.",
-        "oil_base": "Podmorski rurociąg dostarcza ropę do tego terminalu na brzegu.",
-        "offshore": "Ta morska farma wiatrowa wytwarza prąd, nie zajmując miejsca na lądzie, i przesyła go na brzeg liniami energetycznymi.",
-        "ferry": "Prom kursuje szlakiem między dwoma molami i przewozi ludzi oraz samochody. Dok konserwacyjny obok zapewnia statki.",
-        "ore": "Rudę z kopalni metalu ładuje się na pociągi na sąsiedniej stacji załadunku i przewozi do stacji rozładunku przy porcie.",
-        "suburb": "Zaznaczone na niebiesko osiedle podmiejskie jeszcze nie należy do miasta. Później doprowadzisz tu drogę i powitasz jego mieszkańców w mieście.",
-        "farewell": "To już koniec zwiedzania miasta. Obejrzane obiekty zostają na miejscu, więc wracaj, gdy zechcesz sprawdzić, jak coś zbudować. Znaczenie ikon możesz w każdej chwili sprawdzić na karcie „Alerty” w panelu widoku."
+        "oil": "Są też obiekty, które stawia się na wodzie. Platforma naftowa na morzu wydobywa ropę naftową spod jego dna. Jeśli pod morzem są złoża ropy, wydobywaj ją za pomocą tego budynku.",
+        "oil_base": "Ropa wydobyta przez platformę płynie podmorskim rurociągiem do terminalu na lądzie. Stamtąd możesz ją sprzedawać okolicznym fabrykom albo poza miasto.",
+        "offshore": "Morska farma wiatrowa to kolejny obiekt, który można zbudować na morzu. Wytwarza prąd, nie zajmując miejsca na lądzie.",
+        "ferry": "To molo promowe. Prom to środek transportu publicznego, który można uruchomić na morzu. Połącz dwa mola szlakiem promowym i utwórz linię. Tak jak transport lądowy potrzebuje zajezdni, tak do szlaku promowego trzeba podłączyć dok konserwacyjny.",
+        "ore": "W głębi widać kopalnię metalu, od której do portu biegnie kolej kopalniana. W kopalni wydobywa się spod ziemi rudy metali. Odwrotnie niż w przypadku wysypiska, im dłużej kopalnia działa, tym głębiej wcina się w teren. Wykopany dół pozostaje nawet po zamknięciu kopalni.",
+        "suburb": "Na mapie czasem znajduje się już wstępnie rozmieszczone „podmiejskie osiedle”, takie jak to. Gdy je odblokujesz, miastu od razu przybędzie określona liczba mieszkańców. Jeśli jednak brakuje miejsc pracy albo sieć transportowa nie jest gotowa, warunki w mieście mogą się pogorszyć, więc odblokowuj je z rozwagą. Burmistrz nie może usuwać dróg i budynków na terenie takiego osiedla ani stawiać tam nowych budynków.",
+        "farewell": "To już koniec zwiedzania miasta. Gdy w grze nie będziesz wiedzieć, jak zrobić jakiś budynek lub obiekt, w każdej chwili możesz wrócić i obejrzeć to miasto."
       },
       "step12": {
         "title": "Niech miasto rozrasta się samo",
-        "run": "Najpierw przesuńmy czas. Naciśnij raz „Start” w kokpicie.",
-        "proposal": "Gdy zaczyna brakować wolnych działek, miasto pod koniec tury proponuje rozbudowę sieci dróg. Na mapie linie to nowe drogi, a kwadraty to działki, które powstaną po ukończeniu dróg. Sprawdź szacowany koszt i naciśnij „OK”, aby zatwierdzić propozycję.",
-        "explain": "Zatwierdzone drogi otrzymują status „Budowa w planach”. Po ich ukończeniu wzdłuż nich powstają działki, a mieszkańcy i firmy zaczynają stawiać budynki. Nie musisz czekać na propozycję: możesz też zamalować obszar w „Automatyczna rozbudowa miasta” na panelu ikon, aby rozbudować miasto. Teraz samodzielnie poprowadź drogę. Naciśnij „Dalej”."
+        "run": "Teraz poćwiczysz budowanie miasta własnymi rękami. Zacznijmy od podstaw, czyli od tego, jak rozegrać turę. Gra jest turowa: dopóki nie rozegrasz tury, czas w mieście stoi w miejscu. Naciśnij i przytrzymaj przycisk „Start” w kokpicie, aby przesunąć czas o 1 miesiąc.",
+        "proposal": "Ręczne prowadzenie każdej małej drogi jest żmudne, dlatego gdy w mieście jest mało wolnych działek, gra może tworzyć drogi automatycznie. Proponowane drogi bywają trochę nienaturalne, więc sprawdź je uważnie, zanim naciśniesz przycisk „OK”.",
+        "explain": "Zatwierdzone drogi trafiły do planów budowy. Budowa jeszcze się nie zaczęła, więc jeśli któraś droga jest zbędna, możesz usunąć jej plan."
       },
       "step13": {
         "title": "Podłącz drogę do przedmieścia",
-        "description": "„Osiedle podmiejskie” za miastem można przyłączyć, gdy droga dotrze do jego wjazdu. Poprowadź drogę od głównej ulicy do przedmieścia w głębi. Naciśnij „Drogi, kolej i infrastruktura” w panelu ikon, aby otworzyć panel budowy.",
-        "confirmed": "Plan drogi zatwierdzony. Kliknij „Dalej”."
+        "description": "Teraz samodzielnie poprowadź drogę. Do podmiejskiego osiedla za miastem nie dochodzi jeszcze żadna droga. Poprowadź ją od głównej ulicy do osiedla w głębi. Naciśnij przycisk „Drogi, kolej i infrastruktura” w panelu po lewej, aby otworzyć panel budowy.",
+        "confirmed": "Plan budowy drogi jest gotowy. Do rozpoczęcia budowy możesz w każdej chwili zmienić kształt drogi albo ją usunąć."
       },
       "step14": {
         "title": "Ukończ drogę",
-        "description": "Droga jest jeszcze w planach. Kliknij „Start” w kokpicie i poczekaj 2–3 miesiące w grze na zakończenie budowy."
+        "description": "Budowa drogi trochę potrwa. Przesuń czas o około 2–3 miesiące i poczekaj, aż droga będzie gotowa."
       },
       "step15": {
         "title": "Powstały działki",
-        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Mieszkańcy i firmy sami stawiają budynki na działkach. Gdy budujesz Ty, robisz to jak z drogą: wybierz rodzaj w panelu budowy, kliknij miejsce i zatwierdź."
+        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki stawia się w zasadzie tak samo: umieść budynek w wybranym miejscu, przesuwaj czas i czekaj na postępy budowy."
       },
       "step16": {
         "title": "Sprawdź, czy dociera prąd",
         "description": "Przyjrzyjmy się jednemu gospodarstwu domowemu, aby sprawdzić, czy mieszkańcy miasta mają prąd.\nKliknij blok z czerwonym znacznikiem. Na karcie „Informacje o budynku” wybierz gospodarstwo domowe w sekcji „Najemcy”.",
         "visit": "Przycisk „Odwiedź dom” u góry panelu pozwala zajrzeć do mieszkania tej rodziny. Zobaczmy, jak jest w środku.",
-        "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają."
+        "night": "Nocą niedobór prądu dobrze widać. W budynkach bez użytkowników lub bez prądu światła się nie zapalają. To miasteczko wciąż tonie w ciemnościach."
       },
       "step17": {
         "title": "Zbuduj podstację",
-        "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do okolicznych budynków połączonych drogami. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu budynku wielorodzinnego."
+        "description": "Prądu wysokiego napięcia z elektrowni nie można bezpośrednio używać w domach. Podstacja przetwarza go na prąd do użytku domowego i rozprowadza do budynków w całej okolicy. Zbuduj obiekt „Podstacja elektroenergetyczna” na działce z czerwonym znacznikiem w pobliżu kompleksu mieszkaniowego. W tym celu kliknij ikonę budynku wśród ikon po lewej."
       },
       "step18": {
         "title": "Połącz linią energetyczną",
-        "description": "Linia energetyczna z morskiej farmy wiatrowej dociera już do miasta. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz „Linia energetyczna” i poprowadź linię od przyłącza podstacji do słupa z czerwonym znacznikiem."
+        "description": "Normalnie budowa zajmuje czas, ale to samouczek, więc go pominęliśmy. Linia energetyczna z morskiej farmy wiatrowej dociera już do miasta. Naciśnij przycisk „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Energia elektryczna” wybierz pozycję „Linia energetyczna” i poprowadź linię od przyłącza podstacji do słupa z czerwonym znacznikiem."
       },
       "step19": {
         "title": "Sprawdź dostawy prądu",
-        "description": "Naciśnij „Start”, aby uruchomić czas, i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji."
+        "description": "Przesuwaj czas przyciskiem „Start” i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji. Uruchomienie podstacji trwa około 2 miesięcy."
       },
       "step20": {
         "title": "Sprawdź ponownie, czy jest światło",
         "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć.",
-        "night": "Znów spójrz na miasto nocą. Sprawdź, czy w oknach ciemnego wcześniej bloku zapaliły się światła."
+        "night": "Spójrzmy jeszcze raz na miasto nocą. Tam, gdzie wcześniej było ciemno, teraz świecą się światła."
       },
       "step21": {
         "title": "Znajdź źródło wody",
-        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródła wody przy brzegu i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij „Widok” w kokpicie, aby otworzyć panel widoku.",
+        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródeł wody przy brzegu lub z podziemnych warstw wodonośnych i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij przycisk „Widok” w kokpicie, aby otworzyć panel widoku.",
         "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij napis „Źródło wody” na mapie, aby otworzyć szczegóły."
       },
       "step22": {
         "title": "Zbuduj ujęcie wody",
-        "description": "Ujęcie wody pobiera wodę ze źródła, dlatego trzeba je zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Ponieważ to samouczek, czas budowy zostanie pominięty.",
+        "description": "Ujęcie wody trzeba zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody.",
         "confirmed": "Potwierdzono lokalizację ujęcia wody. Kliknij „Dalej”."
       },
       "step23": {
         "title": "Zbuduj stację dystrybucji wody",
-        "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, stacja dystrybucji wody rozprowadza wodę do okolicznych budynków połączonych drogami. Zbuduj obiekt „Stacja dystrybucji wody” na działce z czerwonym znacznikiem."
+        "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, stacja dystrybucji wody rozprowadza wodę do budynków w całej okolicy. Zbuduj obiekt „Stacja dystrybucji wody” na działce z czerwonym znacznikiem."
       },
       "step24": {
         "title": "Połącz rurociągiem",
-        "description": "Potrzebny jest rurociąg, który doprowadzi wodę z ujęcia wody do stacji dystrybucji wody. Otwórz „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurociąg od przyłącza ujęcia wody do przyłącza stacji dystrybucji wody. Połącz przyłącza w linii prostej, aby rurociąg nie przecinał głównej ulicy."
+        "description": "Potrzebna jest rura, która doprowadzi wodę z ujęcia wody do stacji dystrybucji wody. Naciśnij przycisk „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurę od przyłącza ujęcia wody do przyłącza stacji dystrybucji wody. Połącz przyłącza w linii prostej, aby rura nie przecinała głównej ulicy."
       },
       "step25": {
         "title": "Sprawdź dostawy wody",
-        "description": "Przesuń czas przyciskiem „Start”, kliknij stację dystrybucji wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy ilość odebranej wody pod wysokim ciśnieniem jest większa od 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
+        "description": "Przesuń czas przyciskiem „Start”, kliknij stację dystrybucji wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy wartość „Ilość odebrana” w pozycji „Woda pod wysokim ciśnieniem” jest inna niż 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
       "step26": {
         "title": "Przyłącz podmiejskie osiedle",
-        "description": "Droga jest już gotowa, więc możesz przyłączyć przedmieście na końcu ulicy. Podmiejskie osiedla włącza się do miasta za punkty przyłączenia po doprowadzeniu drogi. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
-        "annex": "W panelu szczegółów sprawdzisz profil umiejętności mieszkańców, szacowaną liczbę ludności, przewidywane zapotrzebowanie na prąd i wodę oraz wymagane punkty. Warunki są spełnione — naciśnij „Annex Suburb”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
+        "description": "Odblokujmy podmiejskie osiedle. Możesz to zrobić w każdej chwili, o ile prowadzi do niego droga. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
+        "annex": "W panelu szczegółów sprawdzisz profil umiejętności i przewidywaną liczbę mieszkańców, którzy dołączą po odblokowaniu, oraz przybliżone zapotrzebowanie na prąd i wodę. Warunki są spełnione, więc naciśnij przycisk „Przyłącz osiedle”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
       "step27": {
         "title": "Otwórz linię metra",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Uruchom metro",
-        "run": "Naciśnij „Start”, aby uruchomić czas. Pojazdy dotrą na miejsce i linia zacznie działać.",
+        "run": "Zanim pojazdy dotrą na linię i zaczną kursować, minie trochę czasu. Przesuń czas o 1–2 miesiące.",
         "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "W pokoju jest ciemno. Z sufitu zwisa tylko urwany przewód. Tu jeszcze nie ma prądu.\nW panelu gospodarstwa domowego można też sprawdzić, ile dokładnie otrzymało ono każdego towaru.",
       "homeLit": "Lampa na suficie świeci! Prąd z elektrowni dotarł do domu przez linię i stację transformatorową.",
       "openRoad": "Kliknij ikonę dróg, aby otworzyć panel budowy.",
-      "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową. Można wybrać tylko dozwolony rodzaj.",
+      "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową.",
       "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu, aby umieścić początek drogi.",
       "placeEnd": "Kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu, aby umieścić koniec drogi.",
-      "finalizeRoad": "Kliknij prawym przyciskiem myszy w widoku 3D, aby zatwierdzić kształt drogi.",
-      "confirmRoad": "Kliknij „Zatwierdź” w panelu budowy.",
+      "finalizeRoad": "Kliknij prawym przyciskiem myszy w dowolnym miejscu ekranu, aby ustalić kształt drogi.",
+      "confirmRoad": "Jeśli chcesz poprawić kształt drogi, możesz to zrobić teraz. Teren jest tu płaski, ale na zboczu, na estakadzie lub w tunelu koszt budowy zależy od kształtu drogi. Wypróbuj różne kształty i poszukaj trasy, której budowa będzie jak najtańsza. Jeśli wszystko się zgadza, naciśnij przycisk „Zatwierdź” w panelu budowy.",
       "failed": "Przygotowanie lub komunikacja nie powiodły się. Jeśli ponowna próba nie pomoże, zakończ samouczek i rozpocznij go w nowym mieście.",
       "retry": "Ponów",
       "placementRequired": "Użyj rodzaju i położenia wskazanych przez przewodnik.",

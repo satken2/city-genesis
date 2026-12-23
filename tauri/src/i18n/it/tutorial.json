@@ -6,146 +6,146 @@
       "description": "Scopri il tuo obiettivo da sindaco e come pianificare prima di far avanzare il tempo. Fai un giro in città per vedere come funzionano edifici, icone, ferrovie, porti e aeroporto, poi collega una strada a un sobborgo, porta elettricità e acqua in una casa e fai partire una metropolitana.",
       "step1": {
         "title": "Costruisci la tua città da sindaco",
-        "role": "City Genesis è un gioco in cui fai crescere una città nei panni del sindaco. Pianifichi la costruzione di strade e strutture e decidi l'uso del territorio, le tasse e il budget dei servizi pubblici. Il compito del sindaco è creare un ambiente che sostenga la vita e le attività di residenti e imprese. Premi “Avanti” per continuare a leggere."
+        "role": "City Genesis è un gioco in cui fai crescere una città nei panni del sindaco. Pianifichi la costruzione di strade e strutture e decidi l'uso del territorio, le tasse e il budget dei servizi pubblici. Il compito del sindaco è creare una città in cui i residenti possano vivere nel benessere e in tranquillità."
       },
       "step2": {
         "title": "Fai un giro della cittadina",
-        "hall": "Prima di costruire strade, facciamo un giro di questa cittadina, da sinistra a destra. Cominciamo dal municipio: è qui che lavori come sindaco, ed è da qui che nasce ogni città.",
-        "homes": "La casetta a sinistra è una casa unifamiliare, il grande edificio a destra è un complesso residenziale. Dove ci sono lotti, residenti e imprese costruiscono da soli case, negozi e uffici."
+        "hall": "Vediamo gli elementi che compongono una città. Questo è il municipio. È il simbolo della città, e ogni città comincia proprio dal posizionamento del municipio.",
+        "homes": "Sono i cittadini stessi a costruire le case in cui vivono, in base alla domanda. La casetta a sinistra è una casa unifamiliare, il grande edificio a destra è un complesso residenziale. Come sindaco puoi costruirli anche tu, come “case popolari”."
       },
       "step3": {
         "title": "Edifici e strade deteriorati",
-        "aged": "È lo stesso complesso residenziale di prima, ma le pareti sono sporche. Le pareti sporche indicano che un edificio sta invecchiando e si sta deteriorando.",
-        "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
-        "shop": "Questo negozio è aperto. Gli abitanti vengono qui a fare acquisti. Confronta la sua vetrina con quella del negozio accanto.",
+        "aged": "Le pareti sporche indicano che un edificio si sta deteriorando. Gli edifici deteriorati vengono riparati automaticamente, ma ne vedrai di simili a questo se l'economia della città crolla o se il budget per le riparazioni si esaurisce.",
+        "cracks": "Le strade si deteriorano proprio come gli edifici. Anche loro vengono riparate automaticamente finché c'è budget.",
+        "shop": "Questo è un tipo di edificio commerciale. Ospita negozi di vario genere, e i cittadini vengono qui a fare acquisti.",
         "closed": "Un edificio con le serrande abbassate e le erbacce intorno ha cessato l'attività.",
-        "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona. Gli edifici privati vengono ricostruiti se c'è domanda, mentre gli altri restano lì finché tu, il sindaco, non li fai rimuovere."
+        "collapsed": "Questo edificio è crollato. Gli edifici crollano quando le riparazioni non arrivano in tempo o quando vengono colpiti da un grande incendio. Se in quel punto c'è domanda, le macerie vengono rimosse automaticamente e sorge un nuovo edificio."
       },
       "step4": {
         "title": "Reati e incidenti",
-        "fire": "Fiamme e fumo indicano che in un edificio è scoppiato un incendio. Una caserma dei vigili del fuoco nelle vicinanze limita i danni.",
-        "sanitation": "Dove i sacchi dell'immondizia si accumulano lungo la strada e compare questa icona, le condizioni igieniche sono pessime e la salute dei residenti ne risente. Costruisci altri impianti di incenerimento dei rifiuti e di trattamento delle acque reflue.",
-        "crime": "Nell'edificio con questa icona è stato commesso un reato. I graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. Costruisci commissariati di polizia per garantire la sicurezza pubblica.",
-        "accident": "Un'auto distrutta sulla strada indica che c'è stato un incidente stradale. Gli incidenti sono più frequenti sulle strade trafficate e su quelle con un limite di velocità troppo alto."
+        "fire": "In questo edificio è scoppiato un incendio. Se l'autopompa arriva subito, tutto si limita a un piccolo focolaio; se non arriva in tempo, diventa un grande incendio come questo. Distribuisci bene le caserme dei vigili del fuoco e fai in modo che intorno non si creino ingorghi.",
+        "sanitation": "Dove i sacchi dell'immondizia si accumulano lungo la strada, le condizioni igieniche sono pessime e la salute dei residenti ne risente. L'igiene peggiora quando mancano impianti di incenerimento dei rifiuti o di trattamento delle acque reflue, oppure quando nelle vicinanze c'è un insediamento informale.",
+        "crime": "Questa è la scena di un reato. In città scoppiano ogni giorno piccoli litigi, ma non degenerano in reati se la polizia arriva subito. Quando i commissariati di polizia non bastano o il traffico nei dintorni è molto congestionato, il risultato è una scena del crimine come questa. Inoltre, i graffiti sui muri e i rifiuti sparsi sono il segno di un luogo poco sicuro. In questi luoghi i litigi scoppiano più facilmente.",
+        "accident": "Ogni tanto sulle strade avvengono incidenti. Sono più probabili sulle strade molto trafficate, su quelle molto deteriorate e su quelle con un limite di velocità troppo alto. Sono più frequenti anche in prossimità delle curve strette."
       },
       "step5": {
         "title": "Edifici e strade in costruzione",
-        "planned": "Gli edifici blu semitrasparenti hanno una data di inizio lavori. Per quelli rossi, come quello a destra, i lavori non inizieranno finché non imposterai una data.",
-        "constructing": "Quando iniziano i lavori, il terreno viene livellato dentro una recinzione, come a sinistra; poi l'edificio cresce tra le impalcature, come a destra. L'icona a destra indica che i lavori sono in ritardo per mancanza di fondi.",
-        "demolishing": "Un edificio che si abbassa a poco a poco, a partire dai piani alti, è in fase di demolizione.",
-        "road": "Anche le strade appaiono come cantieri finché non sono completate. Questa icona indica che i lavori stradali sono in ritardo per mancanza di fondi.",
-        "signs": "Il cartello blu lungo il viale è un segnale stradale che puoi mettere dove vuoi. Mostra in automatico il prossimo incrocio e i nomi dei distretti che si trovano oltre.",
-        "billboard": "Questo è un cartellone pubblicitario. Posizionalo dove vuoi e mostrerà automaticamente il nome di un’azienda attiva nelle vicinanze.",
+        "planned": "Gli edifici semitrasparenti sono quelli i cui lavori non sono ancora iniziati. Quelli blu hanno già ricevuto l'ordine di inizio lavori: la costruzione partirà automaticamente appena sarà completata la demolizione dell'edificio precedente. Quelli rossi semitrasparenti, come quello a destra, sono edifici di cui tu, come sindaco, tieni in sospeso i lavori. La costruzione non inizierà finché non darai l'ordine di avviarla.",
+        "constructing": "Quando iniziano i lavori, l'edificio cresce man mano che la costruzione avanza. Finché i lavori sono in corso, paghi ogni mese i costi di costruzione. Se li metti in pausa, smetti anche di spendere.",
+        "demolishing": "Un edificio che si abbassa a poco a poco, a partire dai piani alti, è in fase di demolizione. Anche demolire costa denaro ogni mese, ma molto meno che costruire.",
+        "road": "Come gli edifici, anche le strade vengono costruite un po' alla volta, mese dopo mese.",
+        "signs": "Questo è un “elemento decorativo” che puoi mettere dove vuoi. A differenza di edifici e strade, gli elementi decorativi sono gratuiti e non interferiscono con gli altri oggetti, quindi puoi metterli in qualsiasi punto. Se posizioni un segnale stradale di questo tipo vicino a una strada, i nomi dell'incrocio vicino e dei quartieri che si trovano oltre vengono inseriti automaticamente.",
+        "billboard": "Anche questo è un elemento decorativo. Se posizioni un cartellone pubblicitario, mostra automaticamente il nome di un'azienda attiva nelle vicinanze.",
         "street_parking": "Le auto in fila lungo la strada sono parcheggiate in sosta su strada. Quando i posti negli edifici non bastano, le auto invadono la carreggiata: il traffico rallenta e gli incidenti diventano più probabili.",
-        "garage": "Questo è un garage a due piani. Accoglie le auto che non trovano posto negli edifici dello stesso distretto e riduce la sosta su strada. Con più piani, anche un piccolo terreno può ospitare molte auto."
+        "garage": "Se costruisci un parcheggio, le auto dei dintorni sosteranno lì e la sosta su strada diminuirà."
       },
       "step6": {
         "title": "Problemi di posizione",
-        "nonconforming": "Questa icona segnala un edificio che non rispetta le norme edilizie del suo lotto. Non viene riparato, quindi una volta deteriorato sarà demolito.",
-        "far": "Questa icona segnala un edificio lontano dalla strada. Persone e merci fanno fatica a entrare e uscire, quindi prolunga una strada fin lì vicino."
+        "nonconforming": "Puoi impostare le norme edilizie per ogni quartiere e per ogni lotto. Se le modifichi dopo che un edificio è stato costruito, compare questa icona di violazione delle norme edilizie. Gli edifici che non rispettano le norme non vengono riparati e, una volta deteriorati, vengono demoliti.",
+        "far": "Un edificio così lontano dalla strada è difficile da raggiungere e funziona in modo poco efficiente. Se è un'abitazione, andare al lavoro o a fare la spesa richiede molto tempo, quindi è più difficile che qualcuno la scelga per viverci. Di norma gli edifici sorgono solo vicino alle strade, ma questo può succedere se rimuovi una strada dopo che un edificio è stato costruito o se collochi una struttura pubblica in un posto strano."
       },
       "step7": {
         "title": "Avvisi dalle strutture",
-        "capacity": "Le torri radio forniscono servizi di comunicazione alla città. Questa icona segnala una struttura che lavora quasi al limite delle sue capacità. Non può soddisfare molta altra domanda, quindi valuta di costruirne un'altra.",
-        "disconnected": "Le pompe per le acque sotterranee estraggono acqua dalle falde. Qui non ci sono falde, quindi la pompa non può funzionare. Questa icona indica che manca una linea elettrica o una condotta. Questa pompa per l’acqua di falda ha bisogno di una condotta per inviare l’acqua.",
-        "stopped": "Una volta installati, i pannelli solari trasformano la luce del sole in elettricità senza usare combustibile. Questa icona indica un impianto di servizio fermo o crollato. Questa centrale solare è ferma.",
-        "understaffed": "Gli abitanti si recano in ospedale quando non si sentono bene. Questa icona segnala una struttura pubblica che non riesce a svolgere la sua funzione. In questo ospedale mancano lavoratori. Clicca su una struttura per scoprire che cosa le manca."
+        "capacity": "Le torri delle telecomunicazioni forniscono la connessione a Internet a tutta l'area circostante. Questa icona indica che una struttura è vicina al limite della sua capacità. Se la domanda aumenta, valuta di costruire altre strutture.",
+        "disconnected": "Questa icona indica che un edificio non è collegato alla linea elettrica o alla condotta idrica di cui ha bisogno. Gli impianti di pompaggio delle acque sotterranee, che estraggono acqua dal sottosuolo, devono essere collegati a una condotta idrica.",
+        "stopped": "Questa icona indica che un'infrastruttura, come quelle per l'elettricità o l'acqua, è ferma. Scopri la causa, in modo che possa tornare in funzione.",
+        "understaffed": "Questa icona indica che una struttura pubblica non riesce a svolgere la sua funzione. A quanto pare, in questo ospedale mancano lavoratori e l'attività procede a rilento. Alcune strutture non possono funzionare senza personale con un alto livello di istruzione. All'inizio del gioco in città non c'è personale medico altamente qualificato, quindi un ospedale non può entrare in funzione nemmeno se lo costruisci. Costruisci prima un'università."
       },
       "step8": {
         "title": "Il lato est",
-        "slum": "Queste piccole baracche addossate l'una all'altra sono un insediamento informale. Si espande quando aumentano le persone che non trovano casa e si riduce quando gli alloggi diventano sufficienti.",
-        "monorail": "Il treno che corre sopra la strada è una monorotaia. Il binario si costruisce proprio sopra la strada, così può scavalcare il viale e la linea merci fino all’aeroporto.",
-        "ropeway": "Una funivia sale sulla montagna. Posiziona due stazioni e collegale: trasporta le persone anche su pendii ripidi.",
-        "stations": "Davanti alla banchina c’è l’edificio della stazione. Ti permette di riunire più banchine in un’unica stazione.",
-        "power": "La linea elettrica in arrivo dal parco eolico offshore è collegata al binario. I binari trasportano anche elettricità: basta un solo punto di allaccio per alimentare tutta la linea e il deposito.",
-        "checkpoint": "Stai guardando il confine dall’interno della città. La strada e i binari proseguono oltre il confine. Il posto di frontiera è un edificio speciale in cui compaiono turisti e merci provenienti da fuori città."
+        "slum": "I luoghi in cui si ammassano piccole baracche sono insediamenti informali. Le persone povere che non trovano casa o non riescono a pagare l'affitto finiscono per vivere in posti come questo. Quando gli alloggi bastano, gli insediamenti si riducono spontaneamente. Nascono da soli sui lotti liberi vicini alle aree urbane. Una volta che se ne è formato uno, non puoi né acquistarlo né demolirlo, quindi fai attenzione a non lasciare lotti liberi nelle posizioni migliori.",
+        "monorail": "Quella che corre sopra la strada è una monorotaia. Affronta bene anche curve strette e forti pendenze, quindi è un mezzo di trasporto facile da far passare nelle aree urbane dense.",
+        "ropeway": "Nelle zone montuose puoi usare come mezzo di trasporto anche la funivia. Supera quasi qualsiasi pendenza, ma non può curvare lungo il tragitto.",
+        "stations": "Questa è una stazione ferroviaria. Posiziona una banchina ferroviaria e, accanto, un fabbricato di stazione per usarli come stazione. La banchina da sola basta per salire e scendere, ma con il fabbricato di stazione puoi dare un nome alla stazione e gestire più banchine come un'unica stazione.",
+        "power": "I binari della ferrovia e della monorotaia devono essere collegati alla rete elettrica. I treni non possono circolare sui binari che non lo sono. Basta collegare una linea elettrica in un punto qualsiasi perché l'elettricità arrivi a tutti i binari collegati e al deposito.",
+        "checkpoint": "Questo è il confine della città. Il punto di controllo del confine che vedi al di là è un edificio speciale in cui compaiono i turisti e le merci provenienti da fuori città. In una partita normale non puoi intervenire su nulla che si trovi oltre il confine della città: è possibile solo in modalità creazione scenari."
       },
       "step9": {
         "title": "Treni merci e aeroporto",
-        "border_freight": "Questa è la stazione merci di confine, fuori città. Da qui i treni merci raggiungono lo scalo merci internazionale in città.",
-        "overpass": "In primo piano la strada attraversa i binari a livello. Segui i binari con lo sguardo fino al cavalcavia sullo sfondo.",
-        "airport": "Un aeroporto funziona quando costruisci un terminal su un lotto che tocca la pista. La pista di questa città è corta: di norma ne serve una molto più lunga.",
-        "freight": "I treni merci collegano lo scalo merci internazionale a uno scalo fuori città e scambiano merci con l’estero. Aggiungi una banchina merci accanto allo scalo e collegala con i binari.",
-        "depot": "Questo è il deposito a ovest della stazione merci. Le linee merci, della metropolitana, della monorotaia e degli autobus hanno tutte bisogno di un deposito che fornisca i mezzi.",
-        "lrt": "Al centro della strada corre l’LRT. Con una strada dotata di binari condivide la carreggiata con le auto."
+        "border_freight": "Anche la stazione merci di confine è un edificio speciale, in cui compaiono merci provenienti da fuori città. Se la colleghi con i binari a uno scalo merci internazionale, che puoi costruire all'interno del Paese, potrai far arrivare merci da fuori città. Naturalmente puoi anche spedirle all'esterno.",
+        "overpass": "I binari possono incrociare una strada allo stesso livello, come qui, formando un passaggio a livello. Puoi anche far passare uno dei due in sopraelevata, così che si incrocino su livelli diversi.",
+        "airport": "Costruisci una pista di volo e, sul terreno adiacente, un terminal aeroportuale: avrai un aeroporto che porta turisti da fuori città. Un aeroporto produce molto rumore su un'area estesa e, inoltre, impedisce di costruire edifici alti nei dintorni, quindi costruiscilo ad almeno qualche chilometro dalle aree urbane.",
+        "freight": "Collega la stazione merci di confine e lo scalo merci internazionale con una linea merci per scambiare merci con l'esterno. Aggiungi una banchina merci accanto alla stazione e collegala con i binari.",
+        "depot": "Questo è un deposito. Tutte le linee di treni merci, metropolitana, monorotaia e autobus hanno bisogno di un deposito da cui far partire i mezzi. Se il deposito raggiunge il limite della sua capacità o non riesce ad assumere personale, possono circolare meno mezzi.",
+        "lrt": "Questo è un LRT. Puoi aggiungerlo a basso costo in aree già urbanizzate, ma la sua velocità e la sua capacità di trasporto sono modeste."
       },
       "step10": {
         "title": "La costa e un'attrazione turistica",
-        "landmark": "Le attrazioni turistiche richiamano visitatori da fuori città. Non puoi costruirle tu, quindi quando ne trovi una, offri hotel e trasporti per rendere la città più vivace.",
-        "port": "Alcuni edifici si possono costruire solo vicino all'acqua. Questo terminal container è uno di questi: sorge su un lotto affacciato sul mare e scambia merci via nave con l'esterno della città.",
-        "cruise": "Il terminal crociere accoglie i turisti che arrivano via nave. Come il terminal container, si costruisce su un lotto affacciato sul mare.",
-        "island": "Riempiendo il mare puoi creare persino un'isola artificiale come questa. Una volta collegata con un ponte, puoi costruirci come sulla terraferma.",
-        "landfill": "Una discarica è un luogo in cui si ammassano i rifiuti. Costa poco costruirla, ma occupa molto terreno e inquina l'aria intorno, quindi è meglio tenerla lontana dalle case."
+        "landmark": "Questa è un'attrazione turistica. I turisti da fuori città vengono per visitare luoghi come questo, quindi una città senza attrazioni turistiche non riceve turisti. Anche musei d'arte, terrazze panoramiche, stadi e resort balneari contano come attrazioni turistiche.",
+        "port": "Ci sono anche edifici che si possono costruire solo vicino all'acqua. Questo terminal container è uno di questi: scambia merci via nave con l'esterno della città.",
+        "cruise": "Il terminal crociere è la porta d'ingresso dal mare per i turisti che arrivano in nave.",
+        "island": "Riempiendo il mare puoi creare persino un'isola artificiale come questa. Una volta collegata con un ponte, puoi costruirci edifici come sulla terraferma. Un'area riempita non può tornare a essere mare.",
+        "landfill": "Una discarica è il luogo in cui si smaltiscono i rifiuti della città. Costa meno di un impianto di incenerimento dei rifiuti, ma richiede molto terreno e inquina l'aria intorno, quindi costruiscila lontano dalle case. Più rifiuti vi si scaricano, più il terreno si innalza, e il rilievo rimane anche se rimuovi la discarica."
       },
       "step11": {
         "title": "Impianti di mare e di montagna",
-        "oil": "Alcune strutture si costruiscono in mare. La piattaforma petrolifera estrae greggio dal fondo del mare.",
-        "oil_base": "Un oleodotto sottomarino porta il greggio a questo terminale sulla costa.",
-        "offshore": "Questo parco eolico offshore produce elettricità senza occupare terreno e la invia a riva tramite linee elettriche ad alta tensione.",
-        "ferry": "Il traghetto unisce due moli lungo una rotta e trasporta persone e auto. Il bacino di manutenzione accanto fornisce le navi.",
-        "ore": "Il minerale della miniera di metallo viene caricato sui treni nella vicina stazione di carico e portato alla stazione di scarico accanto al porto.",
-        "suburb": "L’area in blu è un quartiere periferico che ancora non fa parte della città. Più avanti prolungherai una strada fino a qui e accoglierai i suoi abitanti in città.",
-        "farewell": "Il giro della cittadina finisce qui. Gli impianti che hai visto restano qui: torna a guardarli quando vuoi capire come si costruisce qualcosa. Puoi controllare il significato delle icone in qualsiasi momento nella scheda “Avvisi” del pannello di visualizzazione."
+        "oil": "Ci sono anche strutture che si costruiscono in mare. La piattaforma petrolifera offshore estrae greggio dal fondale marino. Se sotto il mare c'è petrolio, estrailo con questa struttura.",
+        "oil_base": "Il greggio estratto dalla piattaforma petrolifera viene inviato tramite un oleodotto sottomarino al terminal dell'oleodotto sulla terraferma. Da lì puoi venderlo alle fabbriche dei dintorni o fuori città.",
+        "offshore": "Anche il parco eolico offshore è una struttura che puoi costruire in mare. Produce elettricità senza occupare terreno sulla terraferma.",
+        "ferry": "Questo è un molo dei traghetti. Il traghetto è un trasporto pubblico che puoi realizzare in mare. Collega due moli con una rotta del traghetto e crea una linea. Come i trasporti terrestri hanno bisogno di un deposito, la rotta del traghetto deve essere collegata a un bacino di manutenzione.",
+        "ore": "Sullo sfondo c'è una miniera di metallo, da cui una ferrovia mineraria arriva fino al porto. La miniera estrae le risorse metalliche del sottosuolo. Al contrario della discarica, più si usa una miniera, più il terreno viene scavato in profondità. La fossa scavata rimane anche se chiudi la miniera.",
+        "suburb": "In alcune mappe può essere già presente, in via provvisoria, una “Zona residenziale suburbana” come questa. Quando la sblocchi, un certo numero di abitanti si aggiunge subito alla città. Se però non ci sono abbastanza posti di lavoro o la rete di trasporti non è pronta, le condizioni della città potrebbero peggiorare, quindi pensaci bene prima di sbloccarla. Non puoi rimuovere le strade e gli edifici che si trovano al suo interno, né costruirvi nuovi edifici.",
+        "farewell": "Il giro della città finisce qui. Se non sai più come si costruisce un edificio o una struttura in questo gioco, torna a vedere questa città quando vuoi."
       },
       "step12": {
         "title": "Lascia che la città cresca da sola",
-        "run": "Per prima cosa facciamo avanzare il tempo. Premi una sola volta “Avvia” nel cockpit.",
-        "proposal": "Quando i lotti liberi scarseggiano, alla fine di un turno la città propone di ampliare la rete stradale. Sulla mappa le linee sono le nuove strade e i quadrati sono i lotti che nasceranno al completamento delle strade. Controlla il costo stimato, poi premi “OK” per approvare la proposta.",
-        "explain": "Le strade approvate passano a “Costruzione pianificata”. Una volta completate, lungo di esse nascono lotti e residenti e aziende iniziano a costruire edifici. Non serve aspettare una proposta: puoi anche dipingere un’area con “Sviluppo automatico della città” nel pannello delle icone per espandere la città. Ora prova a tracciare tu una strada. Premi “Avanti”."
+        "run": "Da qui in poi farai pratica costruendo una città con le tue mani. Cominciamo dalla cosa più basilare: come far avanzare il turno. Questo è un gioco a turni, e il tempo della città non scorre finché non fai avanzare il turno. Tieni premuto “Avvia” nel cockpit per avanzare di un mese.",
+        "proposal": "Tracciare a mano tutte le strade minori è faticoso, quindi il gioco può creare strade automaticamente quando in città scarseggiano i lotti liberi. Le strade proposte a volte sono un po' innaturali, quindi controllale bene prima di premere il pulsante “OK”.",
+        "explain": "Le strade che hai approvato sono state aggiunte ai progetti di costruzione. I lavori non sono ancora iniziati, quindi, se ci sono strade che non ti servono, puoi eliminarne il progetto."
       },
       "step13": {
         "title": "Collega una strada al sobborgo",
-        "description": "Un “Quartiere residenziale suburbano” fuori città può essere accolto quando una strada raggiunge il suo ingresso. Traccia una strada dal viale fino al sobborgo in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello delle icone per aprire il pannello di costruzione.",
-        "confirmed": "Il progetto della strada è confermato. Premi “Avanti”."
+        "description": "Ora prova a tracciare una strada a mano. La zona residenziale suburbana fuori città non è ancora collegata da nessuna strada. Traccia una strada dal viale fino a quella zona in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello a sinistra per aprire il pannello di costruzione.",
+        "confirmed": "Il progetto di costruzione della strada è stato creato. Fino all'inizio dei lavori puoi modificarne liberamente la forma o eliminarlo in qualsiasi momento."
       },
       "step14": {
         "title": "Completa la strada",
-        "description": "La strada è ancora in fase di progetto. Premi “Avvia” nel cockpit e lascia passare 2 o 3 mesi per completare i lavori."
+        "description": "Per costruire una strada ci vuole un po' di tempo. Fai avanzare il tempo di circa 2-3 mesi e attendi che la strada sia completata."
       },
       "step15": {
         "title": "I lotti sono pronti",
-        "description": "La strada è completata e lungo di essa sono stati creati i lotti. Abitanti e aziende costruiscono da soli sui lotti. Quando costruisci tu, funziona come per una strada: scegli un tipo nel pannello di costruzione, clicca su un punto e conferma."
+        "description": "La strada è completata e lungo di essa sono stati creati i lotti. Per costruire un edificio si procede più o meno allo stesso modo: posizionalo dove vuoi, fai avanzare il tempo e attendi che i lavori procedano."
       },
       "step16": {
         "title": "Verifica che arrivi l'elettricità",
         "description": "Vediamo come vive una famiglia per capire se gli abitanti della città ricevono elettricità.\nFai clic sul condominio con l’indicatore rosso. Nella scheda «Edificio», seleziona la famiglia in «Inquilini».",
         "visit": "Il pulsante «Visita l’abitazione» in alto nel pannello permette di vedere l’interno della casa di questa famiglia. Diamo un’occhiata.",
-        "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente."
+        "night": "Di notte la mancanza di elettricità si nota facilmente. Le luci restano spente negli edifici senza occupanti o senza corrente. Questa cittadina è ancora completamente al buio."
       },
       "step17": {
         "title": "Costruisci una sottostazione",
-        "description": "L'elettricità ad alta tensione prodotta dalla centrale non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti collegati dalla strada. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino rosso vicino al complesso residenziale."
+        "description": "L'elettricità ad alta tensione prodotta dalle centrali non può essere usata così com'è nelle abitazioni. La sottostazione la trasforma in elettricità per uso domestico e la distribuisce agli edifici circostanti. Costruisci una “Sottostazione elettrica” sul lotto con il segnalino rosso vicino al complesso residenziale. Per iniziare, clicca sull'icona dell'edificio tra le icone a sinistra."
       },
       "step18": {
         "title": "Collega con una linea elettrica",
-        "description": "Una linea elettrica dal parco eolico offshore arriva già in città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della sottostazione fino al traliccio con il segnalino rosso."
+        "description": "Di norma i lavori richiedono tempo, ma qui li abbiamo saltati perché è un tutorial. Una linea elettrica dal parco eolico offshore arriva già in città. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Linea elettrica ad alta tensione” in “Elettricità” e traccia una linea dal punto di allaccio della sottostazione fino al traliccio con il segnalino rosso."
       },
       "step19": {
         "title": "Verifica la fornitura di elettricità",
-        "description": "Premi “Avvia” per far avanzare il tempo e attendi che l’elettricità del parco eolico offshore raggiunga la sottostazione."
+        "description": "Premi “Avvia” per far avanzare il tempo e attendi che l'elettricità del parco eolico offshore raggiunga la sottostazione. La sottostazione impiega circa 2 mesi per entrare in funzione."
       },
       "step20": {
         "title": "Controlla di nuovo le luci",
         "description": "Torna a trovare la stessa famiglia al segnale rosso. Se la stanza è ancora buia, esci con Esc, fai avanzare il tempo e torna.",
-        "night": "Guarda di nuovo la città di notte. Verifica che le finestre del condominio prima al buio siano illuminate."
+        "night": "Guarda di nuovo la città di notte. Prima era al buio, ora le luci sono accese."
       },
       "step21": {
         "title": "Trova una fonte d'acqua",
-        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata da una fonte d'acqua sulla riva e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
+        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata dalle fonti d'acqua sulla riva o dalle falde sotterranee e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
         "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Fai clic sulla scritta “Fonte d'acqua” sulla mappa per aprire i dettagli."
       },
       "step22": {
         "title": "Costruisci un'opera di presa",
-        "description": "L'opera di presa preleva l'acqua da una fonte d'acqua, quindi va costruita sulla riva, dove ce n'è una. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Dato che è un tutorial, il tempo di costruzione viene saltato.",
+        "description": "L'opera di presa va costruita sulla riva, dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua.",
         "confirmed": "La posizione dell’impianto di presa dell’acqua è confermata. Premi «Avanti»."
       },
       "step23": {
         "title": "Costruisci una stazione di distribuzione idrica",
-        "description": "L'acqua prelevata non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di distribuzione idrica distribuisce l'acqua agli edifici circostanti collegati dalla strada. Costruisci una “Stazione di distribuzione idrica” sul lotto con il segnalino rosso."
+        "description": "L'acqua prelevata non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di distribuzione idrica distribuisce l'acqua agli edifici circostanti. Costruisci una “Stazione di distribuzione idrica” sul lotto con il segnalino rosso."
       },
       "step24": {
         "title": "Collega con una condotta",
-        "description": "Serve una condotta che porti l'acqua dall'opera di presa fino alla stazione di distribuzione idrica. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'opera di presa a quello della stazione di distribuzione idrica. Collega i due punti in linea retta, così la condotta non incrocia la via principale."
+        "description": "Serve una condotta che porti l'acqua dall'opera di presa fino alla stazione di distribuzione idrica. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'opera di presa a quello della stazione di distribuzione idrica. Collega i due punti in linea retta, in modo che la condotta non incroci il viale."
       },
       "step25": {
         "title": "Verifica la fornitura d'acqua",
@@ -153,8 +153,8 @@
       },
       "step26": {
         "title": "Annetti la zona residenziale suburbana",
-        "description": "La strada è aperta e ora puoi annettere il sobborgo in fondo alla tua via. Le zone residenziali suburbane entrano a far parte della città spendendo punti di annessione una volta collegate via strada. Fai clic sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
-        "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze dei residenti, la popolazione prevista, il fabbisogno stimato di elettricità e acqua e i punti richiesti. Tutti i requisiti sono soddisfatti: premi “Annex Suburb” per integrarlo nella città, poi premi “Avanti”."
+        "description": "Sblocchiamo la zona residenziale suburbana. Queste zone si possono sbloccare in qualsiasi momento, purché siano collegate da una strada. Clicca sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
+        "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze e il numero previsto dei residenti che si aggiungeranno con lo sblocco, oltre a una stima dell'elettricità e dell'acqua necessarie. Tutte le condizioni sono soddisfatte: premi “Annetti il sobborgo” per accogliere la zona nella città e, al termine, premi “Avanti”."
       },
       "step27": {
         "title": "Apri una linea della metropolitana",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Fai partire la metropolitana",
-        "run": "Premi “Avvia” per far avanzare il tempo. Arriveranno i veicoli e la linea entrerà in servizio.",
+        "run": "Ci vuole tempo perché i mezzi raggiungano la linea e inizino a circolare. Fai avanzare il tempo di 1-2 mesi.",
         "watch": "La metropolitana è in servizio. Anche monorotaia, LRT, autobus, traghetti e treni merci partono allo stesso modo quando apri una linea."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "La stanza è buia. Dal soffitto pende solo un filo spezzato. In questa casa non arriva ancora la corrente.\nNel pannello della famiglia puoi anche verificare la quantità esatta di ciascun prodotto ricevuto.",
       "homeLit": "La luce sul soffitto è accesa! La corrente della centrale arriva in casa attraverso la linea elettrica e la sottostazione.",
       "openRoad": "Premi l'icona della strada per aprire il pannello di costruzione.",
-      "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”. Puoi selezionare solo i tipi consentiti.",
+      "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”.",
       "placeStart": "Fai clic sinistro dentro il cerchio blu per posizionare l'inizio della strada.",
       "placeEnd": "Fai clic sinistro dentro il cerchio rosso per posizionare la fine della strada.",
-      "finalizeRoad": "Fai clic destro nella vista 3D per confermare la forma della strada.",
-      "confirmRoad": "Premi “Conferma” nel pannello di costruzione.",
+      "finalizeRoad": "Fai clic destro in un punto qualsiasi dello schermo per confermare la forma della strada.",
+      "confirmRoad": "Se vuoi correggere la forma, puoi farlo adesso. Qui il terreno è pianeggiante, ma quando costruisci una strada in pendenza, sopraelevata o in galleria, il costo di costruzione cambia in base alla forma. Prova varie forme e cerca il percorso che riduca il più possibile il costo di costruzione. Se va tutto bene, premi “Conferma” nel pannello di costruzione.",
       "failed": "Preparazione o comunicazione non riuscita. Se riprovando il problema persiste, esci e avvia il tutorial in una nuova città.",
       "retry": "Riprova",
       "placementRequired": "Usa il tipo e le posizioni indicati dalla guida.",

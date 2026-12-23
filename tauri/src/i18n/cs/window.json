@@ -71,8 +71,8 @@
     "mayor_office_letter": "Kancelář starosty",
     "mayor_office_name": "Název města",
     "city_facility_proposal": "Návrh veřejných zařízení",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Detail příměstské oblasti",
+    "suburb_edit": "Vytvoření příměstské oblasti"
   },
   "cityMap": {
     "layers": {

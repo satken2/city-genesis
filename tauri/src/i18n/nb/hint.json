@@ -71,7 +71,7 @@
     "scenarioTools": "Rediger scenarioets by samlet: fullfør veier og bygninger med en gang, opprett ressurser og økonomiske aktører, og juster innbyggernes kompetanse.",
     "questEdit": "Rediger vilkår, frist, belønninger og navn for en prestasjon.",
     "propertyEdit": "Endre verdiene til en entitet direkte og lagre dem.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Se områdets beboerprofil, veiforbindelse og forventede infrastrukturbehov, og innlem det hvis det ikke allerede er innlemmet.",
+    "suburbCreation": "Venstreklikk i 3D-visningen for å tegne områdets grense, og høyreklikk for å lukke den. Plasser deretter innkjørsler på grensen med Shift+venstreklikk (eller innkjørselsverktøyet), og opprett området."
   }
 }

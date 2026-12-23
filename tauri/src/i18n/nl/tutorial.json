@@ -6,142 +6,142 @@
       "description": "Leer waar je als burgemeester naar streeft en hoe je eerst plant en dan de tijd laat lopen. Bekijk in de stad hoe gebouwen, pictogrammen, spoor, havens en het vliegveld werken, sluit daarna een weg aan op een buitenwijk, breng stroom en water naar een huis en laat een metro rijden.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
-        "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant wegen en voorzieningen, bepaalt hoe de grond wordt gebruikt en stelt de belastingen en het budget voor openbare diensten vast. Jouw taak is een omgeving te scheppen waarin inwoners en bedrijven kunnen leven en werken. Klik op “Volgende” om verder te lezen."
+        "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant de aanleg van wegen en de bouw van voorzieningen, en je beslist over het grondgebruik, de belastingen en het budget voor openbare diensten. Jouw taak als burgemeester is een stad te maken waar de inwoners welvarend en zonder zorgen kunnen leven."
       },
       "step2": {
         "title": "Bekijk de stad",
-        "hall": "Voordat je wegen gaat aanleggen, bekijken we deze stad van links naar rechts. We beginnen bij het stadhuis. Dat is jouw werkplek als burgemeester, en elke stad begint met het plaatsen van een stadhuis.",
-        "homes": "Het kleine huis links is een vrijstaand huis, het grote gebouw rechts een appartementencomplex. Woningen, winkels en kantoren bouwen inwoners en bedrijven zelf, zolang er percelen zijn."
+        "hall": "Laten we kijken waaruit een stad bestaat. Dit is het stadhuis. Het is het symbool van de stad, en elke stad begint met het plaatsen van een stadhuis.",
+        "homes": "De burgers bouwen hun woningen zelf als er vraag naar is. Het kleine huis links is een vrijstaand huis, het grote gebouw rechts een appartementencomplex. Als burgemeester kun je ook woningen bouwen, als “gemeentelijke woningen”."
       },
       "step3": {
         "title": "Verouderde gebouwen en wegen",
-        "aged": "Dit is hetzelfde soort gebouw als het appartementencomplex van daarnet, maar de muren zijn vuil. Vuile muren betekenen dat een gebouw oud en versleten raakt.",
-        "cracks": "Zie je de scheuren in het wegdek? Die geven aan dat de weg versleten raakt.",
-        "shop": "Deze winkel is open. Inwoners doen hier hun inkopen. Vergelijk de winkelpui met die van de buren.",
+        "aged": "Vuile muren betekenen dat een gebouw oud en versleten raakt. Versleten gebouwen worden automatisch gerepareerd, maar je krijgt gebouwen zoals dit te zien als de economie van de stad instort of het herstelbudget op is.",
+        "cracks": "Wegen slijten net als gebouwen. Ook wegen worden automatisch gerepareerd, zolang er budget is.",
+        "shop": "Dit is een type winkelgebouw. Er vestigen zich allerlei winkels in, en de burgers doen hier hun inkopen.",
         "closed": "Een gebouw met gesloten rolluiken en onkruid op het terrein is niet meer in bedrijf.",
-        "collapsed": "Een berg puin is een gebouw dat door ouderdom of brand is ingestort. Je herkent het aan dit pictogram. Particuliere gebouwen worden herbouwd als er vraag is, terwijl andere blijven liggen tot jij ze als burgemeester laat opruimen."
+        "collapsed": "Dit gebouw is ingestort. Dat gebeurt als de reparaties het verval niet kunnen bijhouden of als er een grote brand uitbreekt. Is er vraag naar de plek, dan wordt het puin automatisch opgeruimd en komt er een nieuw gebouw."
       },
       "step4": {
         "title": "Incidenten en ongelukken",
-        "fire": "Vlammen en rook betekenen dat er brand is in een gebouw. Met een brandweerkazerne in de buurt blijft de schade beperkt.",
-        "sanitation": "Waar vuilniszakken zich langs de weg opstapelen en dit pictogram verschijnt, is de hygiëne slecht en lijdt de gezondheid van de inwoners. Bouw meer afvalverbrandingsinstallaties en rioolwaterzuiveringen.",
-        "crime": "In een gebouw met dit pictogram is een misdrijf gepleegd. Graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Bouw politiebureaus om de veiligheid te bewaren.",
-        "accident": "Staat er een kapotte auto op de weg, dan is er een verkeersongeluk gebeurd. Dat gebeurt vaker op drukke wegen en op wegen waar de maximumsnelheid te hoog is."
+        "fire": "In dit gebouw is brand uitgebroken. Als de brandweer er snel bij is, blijft het bij een klein brandje, maar komt ze niet op tijd, dan wordt het een grote brand zoals deze. Zet brandweerkazernes op geschikte plekken en zorg dat er in de omgeving ervan geen files ontstaan.",
+        "sanitation": "Waar vuilniszakken zich langs de weg opstapelen, is de hygiëne slecht en lijdt de gezondheid van de inwoners. De hygiëne verslechtert als er te weinig afvalverbrandingsinstallaties of rioolwaterzuiveringen zijn, of als er een sloppenwijk in de buurt is.",
+        "crime": "Dit is een plaats delict. Kleine ruzies zijn er elke dag wel ergens in de stad, maar als de politie er snel bij is, lopen ze niet uit op een misdrijf. Zijn er te weinig politiebureaus of staat het verkeer in de omgeving flink vast, dan krijg je een plaats delict zoals deze. Ook graffiti op de muren en rondslingerend afval wijzen op een onveilige plek. Op zulke plekken ontstaan sneller ruzies.",
+        "accident": "Op de wegen gebeuren af en toe verkeersongelukken. De kans daarop is groter op drukke wegen, op wegen die erg versleten zijn en op wegen waar de maximumsnelheid te hoog is. Ook in de buurt van scherpe bochten gebeuren sneller ongelukken."
       },
       "step5": {
         "title": "Gebouwen en wegen in aanbouw",
-        "planned": "Voor doorschijnende blauwe gebouwen is de startdatum van de bouw al bekend. Bij rode gebouwen, zoals dat rechts, begint de bouw pas als je een startdatum instelt.",
-        "constructing": "Als de bouw begint, wordt eerst achter een hek de grond geëgaliseerd, zoals links. Daarna verrijst het gebouw tussen de steigers, zoals rechts. Het pictogram rechts betekent dat het werk vertraging heeft door geldgebrek.",
-        "demolishing": "Een gebouw dat van bovenaf verdieping voor verdieping lager wordt, wordt gesloopt.",
-        "road": "Ook wegen zien er tot de oplevering uit als bouwplaatsen. Dit pictogram betekent dat de aanleg van de weg vertraging heeft door geldgebrek.",
-        "signs": "Het blauwe bord langs de hoofdstraat is een verkeersbord dat je overal kunt neerzetten. Het toont vanzelf het volgende kruispunt en de namen van de wijken daarachter.",
-        "billboard": "Dit is een reclamebord. Zet het waar je wilt en het toont automatisch de naam van een bedrijf dat in de buurt actief is.",
+        "planned": "Bij doorschijnende gebouwen is de bouw nog niet begonnen. Voor blauwe gebouwen is de opdracht om te starten al gegeven: de bouw begint automatisch zodra het vorige gebouw helemaal is gesloopt. Bij doorschijnende rode gebouwen, zoals dat rechts, houd jij als burgemeester de start van de bouw tegen. De bouw begint pas als je er opdracht voor geeft.",
+        "constructing": "Als het werk begint, verrijst het gebouw naarmate de bouw vordert. Zolang er wordt gebouwd, betaal je elke maand bouwkosten. Pauzeer je de bouw, dan betaal je ook niets meer.",
+        "demolishing": "Een gebouw dat van bovenaf beetje bij beetje lager wordt, wordt gesloopt. Ook slopen kost elke maand geld, maar veel minder dan bouwen.",
+        "road": "Net als bij gebouwen vordert de aanleg van wegen maand na maand.",
+        "signs": "Dit is een “decorobject” dat je overal kunt neerzetten. Anders dan gebouwen en wegen zijn decorobjecten gratis, en je kunt ze plaatsen waar je wilt zonder dat ze andere objecten in de weg zitten. Zet je een verkeersbord bij een weg, dan komen de namen van het kruispunt in de buurt en van de wijken daarachter er automatisch op te staan.",
+        "billboard": "Dit is ook een decorobject. Als je een reclamebord neerzet, toont het automatisch de naam van een bedrijf dat in de buurt actief is.",
         "street_parking": "De auto's langs deze weg staan op straat geparkeerd. Als er bij de gebouwen geen plek meer is, wijken auto's uit naar de weg. Het verkeer wordt dan trager en er gebeuren sneller ongelukken.",
-        "garage": "Dit is een parkeergarage met twee verdiepingen. Hij vangt auto's op die bij de gebouwen in dezelfde wijk niet passen en vermindert zo het parkeren op straat. Met meer verdiepingen passen er veel auto's op een klein perceel."
+        "garage": "Als je een parkeergarage bouwt, gaan auto’s uit de omgeving daar parkeren en wordt er minder op straat geparkeerd."
       },
       "step6": {
         "title": "Problemen met de locatie",
-        "nonconforming": "Dit pictogram staat bij een gebouw dat niet voldoet aan de bouwvoorschriften van het perceel. Het wordt niet gerepareerd en dus gesloopt zodra het vervallen is.",
-        "far": "Dit pictogram staat bij een gebouw dat ver van een weg ligt. Mensen en goederen kunnen er moeilijk komen en gaan, dus trek een weg door tot in de buurt."
+        "nonconforming": "Je kunt per wijk en per perceel bouwvoorschriften instellen. Verander je de voorschriften nadat er een gebouw is neergezet, dan verschijnt zoals hier het pictogram voor een overtreding van de bouwvoorschriften. Een gebouw dat niet aan de voorschriften voldoet, wordt niet gerepareerd en wordt gesloopt zodra het vervallen is.",
+        "far": "Een gebouw dat zo ver van de weg ligt, is slecht bereikbaar en werkt inefficiënt. Bij een woning kosten het woon-werkverkeer en de boodschappen veel tijd, waardoor minder mensen er willen wonen. Normaal verrijzen gebouwen alleen in de buurt van wegen, maar dit kan gebeuren als je een weg weghaalt nadat er een gebouw is neergezet, of als je een openbare voorziening op een vreemde plek bouwt."
       },
       "step7": {
         "title": "Waarschuwingen van voorzieningen",
-        "capacity": "Zendmasten zorgen voor communicatie in de stad. Dit pictogram staat bij een voorziening die bijna op volle capaciteit draait. Meer vraag kan ze nauwelijks aan, dus overweeg er een bij te bouwen.",
-        "disconnected": "Grondwaterpompen halen water uit watervoerende lagen. Hier is geen watervoerende laag, dus deze pomp kan niet werken. Dit pictogram geeft aan dat er een stroomkabel of waterleiding ontbreekt. Deze grondwaterpomp heeft een leiding nodig om water af te voeren.",
-        "stopped": "Na installatie zetten zonnepanelen zonlicht om in elektriciteit zonder brandstof. Dit pictogram markeert een nutsvoorziening die is stilgevallen of ingestort. Deze zonnecentrale ligt stil.",
-        "understaffed": "Inwoners gaan naar het ziekenhuis als ze zich ziek voelen. Dit pictogram staat bij een openbare voorziening die haar werk niet kan doen. Dit ziekenhuis heeft te weinig personeel. Klik op een voorziening om te zien wat er ontbreekt."
+        "capacity": "Een zendmast levert internet aan de hele omgeving. Dit pictogram betekent dat een voorziening bijna aan haar maximale capaciteit zit. Als de vraag stijgt, overweeg dan om er een bij te bouwen.",
+        "disconnected": "Dit pictogram betekent dat een gebouw een hoogspanningsleiding of waterleiding mist die het nodig heeft. Een grondwaterpomp, die grondwater oppompt, moet op een waterleiding worden aangesloten.",
+        "stopped": "Dit pictogram betekent dat een infrastructuurvoorziening, bijvoorbeeld voor stroom of water, stilligt. Zoek uit wat de oorzaak is en zorg dat ze weer kan draaien.",
+        "understaffed": "Dit pictogram betekent dat een openbare voorziening haar werk niet kan doen. Dit ziekenhuis heeft zo te zien te weinig personeel en draait moeizaam. Sommige voorzieningen kunnen niet werken zonder hoogopgeleid personeel. Aan het begin van het spel heeft de stad geen hooggekwalificeerde medische werknemers, dus een ziekenhuis kan niet draaien, ook al bouw je er een. Bouw eerst een universiteit."
       },
       "step8": {
         "title": "De oostkant",
-        "slum": "Kleine hutjes die dicht op elkaar staan, vormen een sloppenwijk. Die breidt zich uit als meer mensen geen woning kunnen vinden, en krimpt zodra er genoeg woningen zijn.",
-        "monorail": "Boven de weg rijdt een monorail. De baan bouw je recht boven een weg, zodat hij over de hoofdstraat en de vrachtlijn heen tot aan het vliegveld komt.",
-        "ropeway": "Een kabelbaan gaat de berg op. Zet twee stations neer en verbind ze: zo vervoer je mensen zelfs over steile hellingen.",
-        "stations": "Voor het perron staat het stationsgebouw. Daarmee kun je meerdere perrons samenvoegen tot één station.",
-        "power": "De leiding vanaf het offshore windpark is aangesloten op het spoor. Rails geleiden ook stroom: met één aansluiting krijgen de hele lijn en het depot stroom.",
-        "checkpoint": "Je kijkt van binnen de stad naar de grens. De weg en het spoor lopen door over de grens. De grenspost daarachter is een bijzonder gebouw waar toeristen en vracht van buiten de stad verschijnen."
+        "slum": "Een plek waar kleine hutjes dicht op elkaar staan, is een sloppenwijk. Arme mensen die geen woning kunnen vinden of de huur niet kunnen betalen, komen in zo’n wijk terecht. Als er genoeg woningen zijn, krimpen sloppenwijken vanzelf. Ze ontstaan spontaan op lege grond in de buurt van bebouwd gebied. Is er eenmaal een sloppenwijk, dan kun je die niet opkopen of slopen. Laat op goede locaties dus geen grond leegliggen.",
+        "monorail": "Boven de weg rijdt een monorail. Een monorail kan goed tegen scherpe bochten en steile hellingen en is daardoor makkelijk door dichtbebouwd gebied te leiden.",
+        "ropeway": "In bergachtig terrein kun je ook een kabelbaan als vervoermiddel gebruiken. Die kan vrijwel elke helling aan, maar kan onderweg geen bochten maken.",
+        "stations": "Dit is een treinstation. Plaats een spoorperron met daarnaast een stationsgebouw, en je kunt het geheel als station gebruiken. Ook met alleen een perron kunnen mensen in- en uitstappen, maar met een stationsgebouw kun je het station een naam geven en meerdere perrons samenvoegen tot één station.",
+        "power": "Het spoor van treinen en monorails moet op het stroomnet zijn aangesloten. Op spoor zonder aansluiting kunnen geen treinen rijden. Sluit je ergens een hoogspanningsleiding aan, dan krijgen het hele aaneengesloten spoor en het depot stroom.",
+        "checkpoint": "Dit is de stadsgrens. De grenspost die je daarachter ziet, is een bijzonder gebouw waar toeristen en vracht van buiten de stad verschijnen. In het gewone spel kun je buiten de stadsgrens niets bewerken; dat kan alleen in de scenario-editormodus."
       },
       "step9": {
         "title": "Vrachttreinen en vliegveld",
-        "border_freight": "Dit is het grensvrachtstation buiten de stad. Vanaf hier rijden de vrachttreinen naar het internationale vrachtstation in de stad.",
-        "overpass": "Hier kruist de weg het spoor op gelijke hoogte. Kijk langs het spoor naar het viaduct in de verte.",
-        "airport": "Een vliegveld werkt zodra je een terminal bouwt op een perceel dat aan een landingsbaan grenst. De baan in deze stad is kort; normaal heb je een veel langere nodig.",
-        "freight": "Vrachttreinen verbinden het internationale vrachtstation met een vrachtstation buiten de stad en wisselen goederen uit met het buitenland. Zet een vrachtperron naast het station en verbind het met spoor.",
-        "depot": "Dit is het depot ten westen van het goederenstation. Goederentreinen, metro’s, monorails en bussen hebben allemaal een depot nodig dat voertuigen levert voor hun lijnen.",
-        "lrt": "Midden op de weg rijdt de LRT. Op een weg met rails deelt hij de rijbaan met auto’s."
+        "border_freight": "Ook het grensvrachtstation is een bijzonder gebouw, waar vracht van buiten de stad verschijnt. Verbind het via spoor met een internationaal vrachtstation, dat je in eigen land kunt bouwen, en je kunt vracht van buiten de stad aanvoeren. Natuurlijk kun je ook vracht afvoeren.",
+        "overpass": "Spoor kan een weg zoals hier gelijkvloers kruisen, zodat er een overweg ontstaat. Je kunt een van de twee ook hoger leggen, zodat ze elkaar ongelijkvloers kruisen.",
+        "airport": "Leg een start- en landingsbaan aan en bouw op het aangrenzende terrein een luchthaventerminal, en je hebt een vliegveld waar toeristen van buiten de stad aankomen. Een vliegveld maakt in een wijde omtrek veel lawaai, en in de omgeving kun je geen hoge gebouwen meer bouwen. Leg het dus minstens enkele kilometers van bebouwd gebied aan.",
+        "freight": "Met een vrachtlijn tussen het grensvrachtstation en het internationale vrachtstation wissel je goederen uit met de buitenwereld. Zet een vrachtperron naast het station en verbind het met spoor.",
+        "depot": "Dit is een depot. Elke lijn, of het nu gaat om vrachttreinen, metro’s, monorails of bussen, heeft een depot nodig van waaruit de voertuigen vertrekken. Zit een depot aan zijn maximale capaciteit of kan het geen personeel vinden, dan kunnen er minder voertuigen rijden.",
+        "lrt": "Dit is een LRT. Je kunt die ook achteraf goedkoop aanleggen in gebied dat al bebouwd is, maar de snelheid en de vervoerscapaciteit zijn bescheiden."
       },
       "step10": {
         "title": "De kust en een toeristische trekpleister",
-        "landmark": "Toeristische trekpleisters lokken bezoekers van buiten de stad. Je kunt ze niet zelf bouwen, dus als je er een vindt, zorg dan voor hotels en vervoer om de stad te laten opleven.",
-        "port": "Sommige gebouwen kun je alleen aan het water bouwen. Deze containerterminal is er een van: hij staat op een perceel aan zee en wisselt per schip goederen uit met de buitenwereld.",
-        "cruise": "De cruiseterminal ontvangt toeristen die per schip aankomen. Net als de containerterminal wordt hij gebouwd op een perceel aan zee.",
-        "island": "Door de zee te dempen kun je zelfs een kunstmatig eiland zoals dit aanleggen. Zodra er een brug naartoe loopt, kun je er net zo bouwen als op het vasteland.",
-        "landfill": "Een vuilstortplaats is een plek waar afval wordt opgehoopt. Zo'n plaats is goedkoop aan te leggen, maar neemt veel land in en vervuilt de lucht eromheen, dus houd haar uit de buurt van woningen."
+        "landmark": "Dit is een toeristische trekpleister. Toeristen van buiten de stad komen voor dit soort plekken, dus een stad zonder trekpleisters krijgt geen toeristen. Ook kunstmusea, uitkijktorens, stadions en strandresorts gelden als toeristische trekpleisters.",
+        "port": "Sommige gebouwen kun je alleen aan het water bouwen. Deze containerterminal is er een van en wisselt per schip goederen uit met de wereld buiten de stad.",
+        "cruise": "De cruiseterminal is de toegangspoort aan zee waar toeristen die per schip komen, worden ontvangen.",
+        "island": "Door de zee te dempen kun je zelfs een kunstmatig eiland zoals dit aanleggen. Zodra er een brug naartoe loopt, kun je er net zo gebouwen neerzetten als op het vasteland. Een gedempt stuk zee kun je niet meer in zee terugveranderen.",
+        "landfill": "Op een vuilstortplaats wordt het afval van de stad verwerkt. Zo’n plaats is goedkoper te bouwen dan een afvalverbrandingsinstallatie, maar neemt veel land in en vervuilt de lucht eromheen, dus houd haar uit de buurt van woningen. Hoe meer afval er wordt gestort, hoe hoger het terrein wordt, en die heuvel blijft, ook als je de vuilstortplaats weghaalt."
       },
       "step11": {
         "title": "Voorzieningen op zee en in de bergen",
-        "oil": "Sommige voorzieningen staan op zee. Het olieplatform pompt ruwe olie op uit de zeebodem.",
-        "oil_base": "Een onderzeese pijpleiding brengt de ruwe olie naar deze olieterminal aan de kust.",
-        "offshore": "Dit offshore windpark wekt stroom op zonder land in te nemen en stuurt die via hoogspanningsleidingen naar de kust.",
-        "ferry": "De veerboot vaart via een veerroute tussen twee steigers en vervoert mensen en auto’s. Het onderhoudsdok ernaast levert de schepen.",
-        "ore": "Erts uit de metaalmijn wordt in het laadstation ernaast op treinen geladen en naar het losstation bij de haven gebracht.",
-        "suburb": "De blauwe woonwijk aan de rand van de stad hoort nog niet bij de stad. Later trek je een weg door tot hier en verwelkom je de bewoners in de stad.",
-        "farewell": "Dit was de rondleiding. De voorzieningen blijven staan, dus kom gerust terug als je wilt zien hoe je iets bouwt. Wat de pictogrammen betekenen, kun je altijd nakijken op het tabblad “Waarschuwingen” van het weergavepaneel."
+        "oil": "Sommige voorzieningen bouw je op zee. Het olieplatform voor de kust pompt ruwe olie op uit de zeebodem. Zit er olie onder de zee, pomp die dan op met dit gebouw.",
+        "oil_base": "De ruwe olie die het olieplatform oppompt, gaat via een onderzeese oliepijpleiding naar een olieterminal aan land. Vanaf daar kan de olie worden verkocht aan fabrieken in de omgeving of buiten de stad.",
+        "offshore": "Ook een offshore windpark kun je op zee bouwen. Het wekt stroom op zonder land in te nemen.",
+        "ferry": "Dit is een veersteiger. De veerboot is een vorm van openbaar vervoer die je op zee kunt aanleggen. Verbind twee steigers met een veerroute en maak een lijn. Zoals vervoer over land een depot nodig heeft, moet een veerroute op een onderhoudsdok worden aangesloten.",
+        "ore": "Achteraan ligt een metaalmijn, met een mijnspoorlijn die tot aan de haven loopt. Een mijn haalt metalen uit de ondergrond. In tegenstelling tot een vuilstortplaats graaft een mijn het terrein steeds dieper uit naarmate je er meer gebruik van maakt. Een eenmaal gegraven gat blijft, ook als je de mijn sluit.",
+        "suburb": "Op de kaart kan een “buitenwijk” zoals deze voorlopig zijn geplaatst. Als je die ontgrendelt, krijgt de stad er meteen een bepaald aantal inwoners bij. Maar zijn er niet genoeg banen of is het vervoersnet nog niet op orde, dan kunnen de omstandigheden in de stad verslechteren, dus denk goed na voordat je zo’n wijk ontgrendelt. De wegen en gebouwen in een buitenwijk kun je niet weghalen, en je kunt er ook geen nieuwe gebouwen neerzetten.",
+        "farewell": "Dit was de rondleiding. Weet je in dit spel even niet hoe je een gebouw of voorziening maakt, dan kun je altijd weer in deze stad komen kijken."
       },
       "step12": {
         "title": "Laat de stad zelf groeien",
-        "run": "Laat eerst de tijd lopen. Klik één keer op “Starten” in de cockpit.",
-        "proposal": "Als er weinig vrije percelen over zijn, stelt de stad aan het eind van een beurt voor om het wegennet uit te breiden. Op de kaart zijn de lijnen nieuwe wegen en de vierkanten de percelen die ontstaan wanneer de wegen zijn opgeleverd. Controleer de geschatte kosten en klik op “OK” om het voorstel goed te keuren.",
-        "explain": "Goedgekeurde wegen krijgen de status “Bouw gepland”. Zodra ze klaar zijn, ontstaan er percelen langs de weg en beginnen inwoners en bedrijven te bouwen. Je hoeft niet op een voorstel te wachten: je kunt ook een gebied inkleuren met “Automatische stadsontwikkeling” in het pictogrammenpaneel om de stad uit te breiden. Laten we nu zelf een weg aanleggen. Klik op “Volgende”."
+        "run": "Vanaf hier ga je zelf oefenen met het bouwen van een stad. Eerst de basis: hoe je een beurt verdergaat. Dit spel verloopt in beurten, en de tijd in de stad staat stil tot je een beurt verdergaat. Houd “Starten” in de cockpit ingedrukt om een maand verder te gaan.",
+        "proposal": "Elk klein weggetje zelf tekenen is veel werk. Daarom kan het spel automatisch wegen aanleggen als er in de stad weinig vrije percelen zijn. De voorgestelde wegen zijn soms wat onnatuurlijk, dus bekijk ze goed voordat je op “OK” klikt.",
+        "explain": "De goedgekeurde wegen zijn toegevoegd aan de bouwplannen. Op dit moment is de bouw nog niet begonnen, dus als er wegen bij zitten die je niet nodig hebt, kun je hun bouwplan verwijderen."
       },
       "step13": {
         "title": "Sluit een weg aan op de buitenwijk",
-        "description": "Een “Voorstadswijk” kan bij de stad komen zodra een weg de toegang bereikt. Trek een weg van de hoofdstraat naar de buitenwijk achteraan. Klik in het pictogrammenpaneel op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
-        "confirmed": "Het wegenplan is bevestigd. Druk op ‘Volgende’."
+        "description": "Nu ga je zelf een weg aanleggen. De buitenwijk ligt buiten de stad en is nog niet met een weg verbonden. Trek een weg van de hoofdstraat naar de buitenwijk achteraan. Klik in het paneel links op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
+        "confirmed": "Het bouwplan voor de weg is gemaakt. Tot de bouw begint, kun je de vorm op elk moment vrij aanpassen of het plan verwijderen."
       },
       "step14": {
         "title": "Maak de weg af",
-        "description": "De weg zit nog in de planningsfase. Druk op ‘Starten’ in de cockpit en laat 2 à 3 maanden verstrijken tot de weg klaar is."
+        "description": "De aanleg van een weg duurt een tijdje. Laat ongeveer 2 à 3 maanden verstrijken en wacht tot de weg klaar is."
       },
       "step15": {
         "title": "De percelen zijn klaar",
-        "description": "De weg is opgeleverd en langs de weg zijn percelen ontstaan. Bewoners en bedrijven bouwen zelf op de percelen. Bouw jij iets, dan gaat dat net als bij een weg: kies een type in het bouwpaneel, klik op een plek en bevestig."
+        "description": "De weg is klaar en langs de weg zijn percelen ontstaan. Een gebouw neerzetten gaat in grote lijnen net zo: plaats het gebouw waar je wilt, laat de tijd lopen en wacht terwijl de bouw vordert."
       },
       "step16": {
         "title": "Controleer of er stroom is",
         "description": "Laten we aan de hand van één huishouden kijken of de inwoners van deze stad stroom hebben.\nKlik op het flatgebouw met de rode markering. Selecteer het huishouden onder ‘Huurders’ op het tabblad ‘Gebouwgegevens’.",
         "visit": "Met de knop ‘Woning bezoeken’ bovenaan het paneel kun je de woning van dit huishouden van binnen bekijken. Laten we eens binnenkijken.",
-        "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan."
+        "night": "’s Nachts is stroomtekort goed te zien. In gebouwen zonder gebruikers of zonder stroom gaat het licht niet aan. Deze plaats is nog helemaal donker."
       },
       "step17": {
         "title": "Bouw een onderstation",
-        "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet die om in stroom voor huishoudens en verdeelt hem over de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Onderstation” op het perceel met de rode markering vlak bij het appartementengebouw."
+        "description": "De hoogspanningsstroom uit een centrale kunnen huishoudens niet direct gebruiken. Een onderstation zet hem om in stroom voor huishoudens en verdeelt hem over de gebouwen in de omgeving. Bouw een “Onderstation” op het perceel met de rode markering vlak bij het appartementencomplex. Klik daarvoor bij de pictogrammen links op het gebouwpictogram."
       },
       "step18": {
         "title": "Verbind met een hoogspanningsleiding",
-        "description": "Er loopt al een leiding van het offshore windpark naar de stad. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Elektriciteit” de “Hoogspanningsleiding” en trek een lijn van het aansluitpunt van het onderstation naar de mast met de rode markering."
+        "description": "Normaal kost de bouw tijd, maar omdat dit een tutorial is, hebben we die overgeslagen. Er loopt al een leiding van het offshore windpark naar de stad. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Elektriciteit” de “Hoogspanningsleiding” en trek een lijn van het aansluitpunt van het onderstation naar de mast met de rode markering."
       },
       "step19": {
         "title": "Controleer de stroomvoorziening",
-        "description": "Klik op “Starten” om de tijd te laten lopen en wacht tot de stroom van het offshore windpark het onderstation bereikt."
+        "description": "Klik op “Starten” om de tijd te laten lopen en wacht tot de stroom van het offshore windpark het onderstation bereikt. Het duurt ongeveer twee maanden voordat het onderstation op gang is."
       },
       "step20": {
         "title": "Kijk opnieuw of het licht brandt",
         "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug.",
-        "night": "Bekijk de stad weer bij nacht. Kijk of er nu licht brandt achter de ramen van de flat die eerder donker was."
+        "night": "Bekijk de stad nog eens bij nacht. Daarnet was het er nog donker, nu brandt er licht."
       },
       "step21": {
         "title": "Zoek een waterbron",
-        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant gehaald en naar het dorp gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
+        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant of uit een watervoerende laag gehaald en naar de stad gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
         "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de tekst ‘Waterbron’ op de kaart om de details te openen."
       },
       "step22": {
         "title": "Bouw een waterinlaat",
-        "description": "Een waterinlaat haalt water uit een waterbron en moet dus aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Omdat dit een tutorial is, wordt de bouwtijd overgeslagen.",
+        "description": "Een waterinlaat moet aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron.",
         "confirmed": "De plaatsing van de waterinlaat is bevestigd. Klik op ‘Volgende’."
       },
       "step23": {
         "title": "Bouw een waterdistributiestation",
-        "description": "Het gewonnen water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, levert een waterdistributiestation water aan de gebouwen in de buurt die via de weg verbonden zijn. Bouw een “Waterdistributiestation” op het perceel met de rode markering."
+        "description": "Het gewonnen water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, verdeelt een waterdistributiestation water over de gebouwen in de omgeving. Bouw een “Waterdistributiestation” op het perceel met de rode markering."
       },
       "step24": {
         "title": "Verbind met een waterleiding",
@@ -149,12 +149,12 @@
       },
       "step25": {
         "title": "Controleer de watervoorziening",
-        "description": "Laat de tijd lopen met “Starten”, klik op het waterdistributiestation om de gegevens te openen en kijk op het tabblad “Vraag, aanbod en handel” of de ontvangen hoeveelheid hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
+        "description": "Laat de tijd lopen met “Starten” en klik dan op het waterdistributiestation om de gegevens te openen. Kijk op het tabblad “Vraag, aanbod en handel” of de waarde “Ontvangen” bij hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
       "step26": {
         "title": "Lijf de buitenwijk in",
-        "description": "De weg is nu open, zodat je de buitenwijk aan het eind van je straat kunt inlijven. Buitenwijken worden met inlijvingspunten aan de stad toegevoegd zodra ze op het wegennet zijn aangesloten. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
-        "annex": "In het detailpaneel bekijk je het vaardigheidsprofiel van de bewoners, het verwachte aantal inwoners, de geschatte vraag naar stroom en water en de benodigde punten. Aan alle voorwaarden is voldaan, dus druk op “Annex Suburb” om de wijk in te lijven en klik daarna op “Volgende”."
+        "description": "Ontgrendel nu de buitenwijk. Een buitenwijk kun je op elk moment ontgrendelen, als er maar een weg naartoe loopt. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
+        "annex": "In het detailpaneel zie je het vaardigheidsprofiel en het verwachte aantal van de inwoners die er bij het ontgrendelen bij komen, en hoeveel stroom en water er ongeveer nodig is. Aan alle voorwaarden is voldaan, dus klik op “Buitenwijk inlijven” om de buitenwijk in de stad op te nemen, en klik op “Volgende” als dat klaar is."
       },
       "step27": {
         "title": "Open een metrolijn",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Laat de metro rijden",
-        "run": "Klik op “Starten” om de tijd te laten lopen. De voertuigen komen aan en de lijn begint te rijden.",
+        "run": "Het duurt even voordat de voertuigen op de lijn aankomen en gaan rijden. Laat 1 à 2 maanden verstrijken.",
         "watch": "De metro rijdt. Monorail, LRT, bussen, veerboten en vrachttreinen gaan net zo rijden zodra je een lijn opent."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "Het is schemerig in de kamer. Aan het plafond hangt alleen een afgebroken draad. Dit huis heeft nog geen stroom.\nIn het paneel van het huishouden zie je ook precies hoeveel het van elk product heeft ontvangen.",
       "homeLit": "De plafondlamp brandt! De stroom van de centrale bereikt het huis via de leiding en het onderstation.",
       "openRoad": "Klik op het wegpictogram om het bouwpaneel te openen.",
-      "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg. Alleen de toegestane types zijn te kiezen.",
+      "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg.",
       "placeStart": "Klik met links in de blauwe cirkel om het beginpunt van de weg te plaatsen.",
       "placeEnd": "Klik met links in de rode cirkel om het eindpunt van de weg te plaatsen.",
-      "finalizeRoad": "Klik met rechts in de 3D-weergave om de vorm van de weg vast te leggen.",
-      "confirmRoad": "Druk op ‘Bevestigen’ in het bouwpaneel.",
+      "finalizeRoad": "Klik met de rechtermuisknop ergens op het scherm om de vorm van de weg vast te leggen.",
+      "confirmRoad": "Wil je de vorm nog aanpassen, dan kan dat nu. Hier is het terrein vlak, maar bij wegen op een helling, verhoogde wegen en tunnels hangen de bouwkosten af van de vorm. Probeer verschillende vormen uit en zoek de route die zo min mogelijk kost. Als alles goed is, klik je in het bouwpaneel op “Bevestigen”.",
       "failed": "Voorbereiden of verbinden is mislukt. Helpt opnieuw proberen niet, sluit dan af en start de tutorial in een nieuwe stad.",
       "retry": "Opnieuw proberen",
       "placementRequired": "Plaats het aangegeven type op de aangegeven plek.",

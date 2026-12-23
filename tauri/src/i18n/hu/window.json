@@ -71,8 +71,8 @@
     "mayor_office_letter": "Polgármesteri iroda",
     "mayor_office_name": "Város neve",
     "city_facility_proposal": "Közlétesítmény-javaslat",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Elővárosi övezet adatai",
+    "suburb_edit": "Elővárosi övezet létrehozása"
   },
   "cityMap": {
     "layers": {

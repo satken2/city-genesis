@@ -85,7 +85,7 @@
       "reloadParameters": "Last inn parametere på nytt",
       "parametersReloaded": "Parameterne er lastet inn på nytt, og byen er åpnet igjen",
       "masterTab": "Masterdata",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Opprett forstadsboligområde"
     },
     "masterOverride": {
       "help": "Rediger overstyringen av masterdata i det åpne scenarioet. Verdiene skrives i YAML. En lagret overstyring trer i kraft når du lagrer og åpner scenarioet på nytt (bygninger, veier og lignende kopierer masterverdiene når de opprettes, så bestem overstyringen før du lager dem).",

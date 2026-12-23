@@ -71,7 +71,7 @@
     "scenarioTools": "Redigera scenariots stad samlat: färdigställ vägar och byggnader direkt, skapa resurser och ekonomiska aktörer och justera medborgarnas kompetens.",
     "questEdit": "Redigera ett måls villkor, tidsgräns, belöningar och namn.",
     "propertyEdit": "Ändra en entitets värden direkt och spara.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Se områdets invånarprofil, vägförbindelse och beräknade infrastrukturbehov, och införliva det om det inte redan är införlivat.",
+    "suburbCreation": "Vänsterklicka i 3D-vyn för att rita områdets gräns och högerklicka för att stänga den. Placera sedan infarter på gränsen med Shift+vänsterklick (eller infartsverktyget) och skapa området."
   }
 }

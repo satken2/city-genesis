@@ -85,7 +85,7 @@
       "reloadParameters": "Parametreleri yeniden yükle",
       "parametersReloaded": "Parametreler yeniden okundu ve şehir yeniden açıldı",
       "masterTab": "Ana veri",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Banliyö bölgesi oluştur"
     },
     "masterOverride": {
       "help": "Açık senaryonun ana veri geçersiz kılmalarını düzenler. Değerler YAML ile yazılır. Kaydedilen geçersiz kılmalar, senaryoyu kaydedip yeniden açtığınızda yürürlüğe girer (binalar, yollar vb. oluşturulurken ana verideki değerleri kopyaladığından, geçersiz kılmaları önce belirleyip sonra oluşturun).",

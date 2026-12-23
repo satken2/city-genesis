@@ -71,7 +71,7 @@
     "scenarioTools": "Edit kota skenario secara massal: selesaikan jalan dan bangunan sekaligus, buat sumber daya dan pelaku ekonomi, serta sesuaikan keahlian warga.",
     "questEdit": "Edit syarat, batas waktu, hadiah, dan nama pencapaian.",
     "propertyEdit": "Edit nilai entitas secara langsung dan simpan.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Periksa profil penduduk, koneksi jalan, dan perkiraan kebutuhan infrastruktur kawasan ini, lalu gabungkan jika belum.",
+    "suburbCreation": "Klik kiri di tampilan 3D untuk menggambar batas kawasan, lalu klik kanan untuk menutupnya. Setelah itu, pasang pintu masuk di batasnya dengan Shift+klik kiri (atau alat pintu masuk) dan buat kawasannya."
   }
 }

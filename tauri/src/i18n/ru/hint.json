@@ -71,7 +71,7 @@
     "scenarioTools": "Массовая правка города сценария: завершить все дороги и здания, создать ресурсы и экономические субъекты, настроить квалификацию граждан.",
     "questEdit": "Правка условий, срока, наград и названия достижения.",
     "propertyEdit": "Прямая правка значений сущности с сохранением.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Посмотрите профиль жителей, дорожное сообщение и ожидаемую потребность в инфраструктуре и присоедините район, если он ещё не присоединён.",
+    "suburbCreation": "Левой кнопкой начертите границу района в 3D-виде, а правой замкните её. Затем расставьте на границе въезды левой кнопкой с Shift (или инструментом въездов) и создайте район."
   }
 }

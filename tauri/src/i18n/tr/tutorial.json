@@ -6,155 +6,155 @@
       "description": "Belediye başkanı olarak neyi hedeflediğinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Şehri gezip binaların, simgelerin, demiryollarının, limanların ve havalimanının nasıl çalıştığını görün; ardından bir banliyöye yol bağlayın, bir eve elektrik ve su götürün ve bir metroyu çalıştırın.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
-        "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Sakinlerin ve şirketlerin yaşamını ve faaliyetlerini destekleyecek ortamı hazırlamak belediye başkanının görevidir. Açıklamaları okumaya devam etmek için “İleri” düğmesine basın."
+        "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Belediye başkanının görevi, sakinlerin refah ve huzur içinde yaşayabileceği bir şehir kurmaktır."
       },
       "step2": {
         "title": "Kasabayı gezin",
-        "hall": "Yol yapmaya başlamadan önce bu kasabayı soldan sağa sırayla gezelim. İlk durağımız belediye binası. Belediye başkanı olarak çalışma yeriniz burasıdır ve her şehir bir belediye binası yerleştirilerek kurulmaya başlar.",
-        "homes": "Soldaki küçük yapı müstakil ev, sağdaki büyük bina ise konut sitesi. Parsel olduğu sürece konut, dükkân ve ofis gibi binaları sakinler ve şirketler kendileri inşa eder."
+        "hall": "Bir şehri oluşturan unsurları tanıyalım. Bu, belediye binası. Belediye binası şehrin simgesidir ve her şehir bir belediye binası yerleştirilerek kurulmaya başlar.",
+        "homes": "Sakinlerin oturduğu evleri, talep oldukça vatandaşlar kendileri inşa eder. Soldaki küçük yapı müstakil ev, sağdaki büyük bina ise konut sitesidir. Belediye başkanı olarak bunları “kamu konutu” şeklinde siz de inşa edebilirsiniz."
       },
       "step3": {
         "title": "Yıpranmış binalar ve yollar",
-        "aged": "Bu, az önceki konut sitesiyle aynı bina, ancak duvarları kirli. Duvarların kirli olması, binanın eskiyip yıprandığını gösterir.",
-        "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
-        "shop": "Bu dükkân açık. Şehir sakinleri burada alışveriş yapar. Vitrinini yan dükkânın vitriniyle karşılaştırın.",
+        "aged": "Kirli duvarlar, binanın eskiyip yıprandığını gösterir. Eskiyen binalar otomatik olarak onarılır; ancak şehrin ekonomisi çökerse veya onarım bütçesi tükenirse böyle binalar görürsünüz.",
+        "cracks": "Yollar da binalar gibi yıpranır. Bütçe olduğu sürece yollar da otomatik olarak onarılır.",
+        "shop": "Bu, bir tür perakende mağaza binası. Bu binalara çeşitli dükkânlar yerleşir ve vatandaşlar alışverişini burada yapar.",
         "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
-        "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler. Özel binalar talep olduğunda yeniden inşa edilir, diğerleri ise siz belediye başkanı olarak kaldırtana kadar yerlerinde kalır."
+        "collapsed": "Bu, çökmüş bir bina. Binalar, onarımlar yetişmediğinde veya büyük bir yangın çıktığında çöker. O yere talep varsa enkaz otomatik olarak kaldırılır ve yerine yeni bir bina yapılır."
       },
       "step4": {
         "title": "Olaylar ve kazalar",
-        "fire": "Alev ve duman yükselen bir binada yangın çıkmış demektir. Yakında bir itfaiye istasyonu varsa hasar sınırlı kalır.",
-        "sanitation": "Yol kenarında çöp torbalarının yığıldığı ve bu simgenin göründüğü yerlerde hijyen koşulları kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesislerinin ve atıksu arıtma tesislerinin sayısını artırın.",
-        "crime": "Bu simgenin göründüğü binada bir suç işlenmiştir. Duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Polis karakolu inşa ederek güvenliği koruyabilirsiniz.",
-        "accident": "Yolda hasarlı bir araç görüyorsanız trafik kazası olmuş demektir. Kazalar, araçların yoğunlaştığı yollarda ve hız sınırının fazla yüksek olduğu yollarda daha sık görülür."
+        "fire": "Bu binada yangın çıktı. İtfaiye aracı çabuk ulaşırsa olay küçük bir yangınla atlatılır; ancak zamanında yetişemezse böyle büyük bir yangına dönüşür. İtfaiye istasyonlarını uygun yerlere kurun ve çevrelerinde trafik sıkışıklığı oluşmamasına dikkat edin.",
+        "sanitation": "Yol kenarında çöp torbalarının yığıldığı yerlerde hijyen kötüdür ve sakinlerin sağlığı bozulur. Atık yakma tesisleri veya atıksu arıtma tesisleri yetersizse ya da yakında bir gecekondu bölgesi varsa hijyen kötüleşir.",
+        "crime": "Burası bir suç mahalli. Şehrin dört bir yanında her gün küçük anlaşmazlıklar çıkar, ancak polis çabuk ulaşırsa bunlar suça dönüşmez. Polis karakolları yetersizse veya çevredeki trafik çok sıkışıksa sonuç böyle bir suç mahalli olur. Ayrıca duvar yazıları ve etrafa saçılmış çöpler, güvenliğin kötü olduğu yerlerin işaretidir. Böyle yerlerde anlaşmazlıklar daha kolay çıkar.",
+        "accident": "Yollarda zaman zaman trafik kazası olur. Araç trafiğinin yoğun olduğu, yıpranmış veya hız sınırı fazla yüksek olan yollarda kazalar daha sık görülür. Keskin virajların çevresinde de kaza olasılığı artar."
       },
       "step5": {
         "title": "İnşaat hâlindeki binalar ve yollar",
-        "planned": "Yarı saydam mavi binaların inşaata başlama tarihi bellidir. Sağdaki gibi kırmızı binalarda tarih belirleyene kadar inşaat başlamaz.",
-        "constructing": "İnşaat başlayınca önce soldaki gibi çitlerin içinde arazi düzlenir, ardından sağdaki gibi iskeleyle çevrili bina yükselmeye başlar. Sağdaki simge, para yetmediği için inşaatın geciktiğini gösterir.",
-        "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir.",
-        "road": "Yollar da tamamlanana kadar şantiye hâlinde görünür. Bu simge, para yetmediği için yol inşaatının geciktiğini gösterir.",
-        "signs": "Caddedeki mavi levha, istediğiniz yere koyabileceğiniz bir yol levhasıdır. Sıradaki kavşağı ve ötesindeki semtlerin adlarını kendiliğinden gösterir.",
-        "billboard": "Bu bir reklam panosu. İstediğin yere yerleştirdiğinde yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür.",
+        "planned": "Yarı saydam binalar, inşaatı henüz başlamamış binalardır. Mavi binalar için inşaata başlama talimatı verilmiştir; önceki binanın yıkımı tamamlanınca inşaat otomatik olarak başlar. Sağdaki gibi kırmızı yarı saydam binalar ise belediye başkanı olarak inşaatını beklettiğiniz binalardır. Siz başlama talimatı verene kadar inşaat başlamaz.",
+        "constructing": "İnşaat başlayınca bina, ilerleme oranına göre yükselir. İnşaat sürdüğü müddetçe her ay inşaat maliyeti ödenir. İnşaatı duraklatırsanız para harcanması da durur.",
+        "demolishing": "Üst katlarından başlayarak yavaş yavaş alçalan bina, yıkım hâlindedir. Yıkım için de her ay para harcanır, ancak bu inşaattan çok daha ucuzdur.",
+        "road": "Yolların inşaatı da binalarda olduğu gibi her ay biraz daha ilerler.",
+        "signs": "Bu, istediğiniz yere koyabileceğiniz bir “Dekor nesnesi”. Bina ve yolların aksine dekor nesneleri ücretsizdir ve diğer nesnelerle çakışmadan istediğiniz yere yerleştirilebilir. Dekor nesnelerinden yol tabelasını bir yolun yakınına koyduğunuzda, yakındaki kavşağın ve ötesindeki mahallelerin adları otomatik olarak yazılır.",
+        "billboard": "Bu da bir dekor nesnesi. Bir reklam panosu koyduğunuzda, yakında faaliyet gösteren bir şirketin adı otomatik olarak görünür.",
         "street_parking": "Yol kenarında dizili araçlar caddeye park etmiş. Binalarda park yeri kalmayınca araçlar yola taşar; trafik yavaşlar ve kaza olasılığı artar.",
-        "garage": "Bu, iki katlı bir otopark. Aynı semtteki binalara sığmayan araçları alır ve yol kenarı parkını azaltır. Kat sayısı artırılırsa küçük bir araziye de çok sayıda araç sığar."
+        "garage": "Otopark inşa ettiğinizde çevredeki araçlar buraya park eder ve yol kenarı parkı azalır."
       },
       "step6": {
         "title": "Konumla ilgili sorunlar",
-        "nonconforming": "Bu simge, parselinin yapı yönetmeliklerine uymayan binaları gösterir. Bu binalar onarılmaz, bu yüzden yıprandıklarında yıkılırlar.",
-        "far": "Bu simge, yoldan uzakta kalan binaları gösterir. İnsanların ve malların giriş çıkışı zor olduğundan yakınına kadar yol uzatın."
+        "nonconforming": "Her mahalle ve parsel için yapı yönetmelikleri belirleyebilirsiniz. Bina yapıldıktan sonra belediye başkanı olarak bu yönetmelikleri değiştirirseniz burada olduğu gibi yapı yönetmeliği ihlali simgesi belirir. Yönetmeliklere aykırı binalar onarılmaz ve yıprandıklarında yıkılır.",
+        "far": "Bunun gibi yoldan uzak binalara ulaşım zordur ve işletilmeleri verimsiz olur. Konutlarda ise işe ve alışverişe gitmek uzun sürdüğünden insanlar buraları oturmak için pek seçmez. Binalar normalde yalnızca yol yakınına yapılır; ancak bina yapıldıktan sonra yolu kaldırırsanız veya belediye başkanı olarak tuhaf bir yere kamu tesisi kurarsanız bu durum ortaya çıkabilir."
       },
       "step7": {
         "title": "Tesislerden gelen uyarılar",
-        "capacity": "İletişim kuleleri şehre haberleşme hizmeti sağlar. Bu simge, kapasitesinin sınırına yakın çalışan tesisleri gösterir. Daha fazla talebi neredeyse karşılayamayacakları için yeni tesis yapmayı düşünün.",
-        "disconnected": "Yer altı suyu pompaları akiferlerden su çeker. Burada akifer olmadığı için bu pompa çalışamaz. Bu simge elektrik hattı veya su borusu eksikliğini gösterir. Bu yer altı suyu pompasına suyu iletmek için boru gerekir.",
-        "stopped": "Güneş panelleri kurulduktan sonra yakıt kullanmadan güneş ışığını elektriğe dönüştürür. Bu simge durmuş veya çökmüş bir altyapı tesisini gösterir. Bu güneş enerjisi santrali çalışmıyor.",
-        "understaffed": "Şehir sakinleri kendilerini iyi hissetmediklerinde hastaneye gider. Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanenin yeterli çalışanı yok. Neyin eksik olduğunu görmek için tesise tıklayabilirsiniz."
+        "capacity": "Telekomünikasyon kulesi, çevresindeki tüm alana internet hizmeti sağlar. Bu simge, tesisin kapasite sınırına yaklaştığını gösterir. Talep artarsa yeni tesisler eklemeyi düşünün.",
+        "disconnected": "Bu simge, binanın ihtiyaç duyduğu elektrik hattının veya ana su iletim hattının bağlı olmadığını gösterir. Yer altından su çeken yeraltı suyu pompa istasyonuna su borusu bağlamanız gerekir.",
+        "stopped": "Bu simge, elektrik veya su gibi bir altyapı tesisinin durduğunu gösterir. Nedenini bulup yeniden çalışmasını sağlayın.",
+        "understaffed": "Bu simge, görevini yerine getiremeyen kamu tesislerini gösterir. Bu genel hastanede çalışan yetersiz olduğu için işler aksıyor gibi görünüyor. Bazı tesisler, yükseköğrenim görmüş personel olmadan işletilemez. Oyunun başında şehirde sağlık alanında yüksek nitelikli çalışan bulunmadığından, hastane inşa etseniz de çalışmaz. Önce bir üniversite kurun."
       },
       "step8": {
         "title": "Doğu Yakası",
-        "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yer, gecekondu bölgesidir. Ev bulamayan insanlar arttıkça büyür, konut yeterli hâle geldikçe küçülür.",
-        "monorail": "Yolun üzerinde giden araç monoraydır. Rayı doğrudan yolun üzerine kurulabildiği için caddeyi ve yük hattını aşıp havalimanına kadar uzanır.",
-        "ropeway": "Dağa bir teleferik çıkıyor. İki istasyon koyup bağladığınızda dik yamaçlarda bile insan taşır.",
-        "stations": "Peronun önünde istasyon binası var. Bu binayla birden fazla peronu tek bir istasyonda birleştirebilirsin.",
-        "power": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı tren rayına bağlı. Raylar elektrik de taşır; tek bir noktadan bağlamak bütün hattı ve depoyu besler.",
-        "checkpoint": "Şehrin içinden sınıra bakıyorsunuz. Yol ve raylar sınırın ötesine uzanır. İlerideki sınır kapısı, şehir dışından gelen turistlerin ve yüklerin ortaya çıktığı özel bir binadır."
+        "slum": "Küçük kulübelerin sıkış tıkış bir arada durduğu yerler gecekondu bölgesidir. Ev bulamayan veya kirayı ödeyemeyen yoksullar, böyle gecekondu bölgelerinde yaşamaya başlar. Konut yeterli olunca gecekondu bölgeleri kendiliğinden küçülür. Gecekondu bölgeleri, yerleşim alanlarına yakın boş arazilerde kendiliğinden oluşur. Bir kez oluşan gecekondu bölgesini satın alamaz veya yıkamazsınız; bu yüzden değerli konumlarda boş arazi bırakmamaya dikkat edin.",
+        "monorail": "Yolun üzerinde giden araç monoraydır. Monoray keskin virajlara ve dik eğimlere de uygundur; bu yüzden yoğun yapılaşmış alanlardan kolayca geçirilebilen bir ulaşım aracıdır.",
+        "ropeway": "Dağlık arazide ulaşım için teleferik de kullanılabilir. Teleferik neredeyse her eğimi çıkabilir, ancak güzergâh üzerinde dönüş yapamaz.",
+        "stations": "Bu bir tren istasyonu. Bir demiryolu peronu yerleştirip yanına istasyon binası koyduğunuzda burayı istasyon olarak kullanabilirsiniz. Peron tek başına da iniş biniş yeri olarak iş görür; ancak istasyon binası sayesinde istasyona ad verebilir ve birden fazla peronu tek bir istasyon olarak kullanabilirsiniz.",
+        "power": "Demiryolu ve monoray raylarının elektrik şebekesine bağlanması gerekir. Şebekeye bağlı olmayan raylarda tren çalıştırılamaz. Herhangi bir noktaya elektrik hattı bağlarsanız birbirine bağlı tüm raylara ve depoya elektrik gider.",
+        "checkpoint": "Burası şehir sınırı. Sınırın ötesinde görünen sınır kontrol noktası, şehir dışından gelen turistlerin ve yüklerin ortaya çıktığı özel bir binadır. Normal oyunda şehir sınırının dışına müdahale edemezsiniz; bunu yalnızca senaryo düzenleme modunda yapabilirsiniz."
       },
       "step9": {
         "title": "Yük Trenleri ve Havalimanı",
-        "border_freight": "Burası şehir dışındaki sınır yük istasyonu. Yük trenleri buradan şehirdeki uluslararası yük istasyonuna gider.",
-        "overpass": "Yakındaki hemzemin geçitte yol ve raylar aynı seviyede kesişir. Raylar boyunca uzaktaki üst geçide bakın.",
-        "airport": "Havalimanı, piste bitişik bir parsele terminal yapınca çalışır. Bu şehrin pisti kısa; normalde çok daha uzunu gerekir.",
-        "freight": "Yük trenleri uluslararası yük istasyonunu şehir dışındaki bir yük istasyonuna bağlar ve yurt dışıyla mal alışverişi yapar. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
-        "depot": "Yük istasyonunun batısında gördüğün yer araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine araç sağlayacak bir depo gerekir.",
-        "lrt": "Yolun ortasında giden araç LRT'dir. Raylı bir yolda otomobillerle aynı yolu paylaşır."
+        "border_freight": "Sınır yük istasyonu da şehir dışından gelen yüklerin ortaya çıktığı özel bir binadır. Bunu, ülke içinde inşa edilebilen uluslararası yük istasyonuna raylarla bağlarsanız şehir dışından yük getirebilirsiniz. Elbette dışarıya yük de gönderebilirsiniz.",
+        "overpass": "Raylar, burada olduğu gibi yolla aynı seviyede kesişerek hemzemin geçit oluşturabilir. İkisinden birini yükselterek farklı seviyelerde kesişmelerini de sağlayabilirsiniz.",
+        "airport": "Bir uçak pisti yapıp bitişiğindeki araziye havalimanı terminali inşa ederek şehir dışından turist getiren bir havalimanı kurabilirsiniz. Havalimanları geniş bir alanda yüksek gürültü çıkarır ve çevrelerinde artık yüksek bina yapılamaz; bu yüzden onları yerleşim alanlarından en az birkaç kilometre uzağa kurun.",
+        "freight": "Sınır yük istasyonu ile uluslararası yük istasyonunu bir yük treni hattıyla bağlayarak dış dünyayla mal alışverişi yaparsınız. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
+        "depot": "Bu bir araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine, araçları sefere çıkaracak bir depo gerekir. Depo kapasite sınırına ulaşırsa veya çalışan bulamazsa sefere çıkabilecek araç sayısı azalır.",
+        "lrt": "Bu bir LRT. Yapılaşmış alanlara sonradan ucuza eklenebilir, ancak hızı ve taşıma kapasitesi sınırlıdır."
       },
       "step10": {
         "title": "Kıyı ve turistik bir yer",
-        "landmark": "Turistik yerler şehir dışından ziyaretçi çeker. Bunları kendiniz inşa edemezsiniz; bu yüzden bir tane bulduğunuzda oteller ve ulaşım sağlayarak şehri canlandırın.",
-        "port": "Bazı binalar yalnızca su kıyısına inşa edilebilir. Bu konteyner terminali de onlardan biri: denize bakan bir parselde yer alır ve gemilerle şehir dışıyla mal alışverişi yapar.",
-        "cruise": "Yolcu gemisi terminali, gemiyle gelen turistleri karşılar. Konteyner terminali gibi o da denize bakan bir parsele inşa edilir.",
-        "island": "Denizi doldurarak bunun gibi yapay bir ada bile oluşturabilirsiniz. Bir köprüyle bağlandığında, orada da karadaki gibi bina yapabilirsiniz.",
-        "landfill": "Çöplük, çöplerin yığıldığı yerdir. Yapımı ucuzdur ama çok arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzakta olması daha iyidir."
+        "landmark": "Bu, turistik bir yer. Şehir dışından gelen turistler turistik yerleri görmeye gelir; bu yüzden turistik yeri olmayan bir şehre turist gelmez. Sanat müzesi, seyir terası, stadyum ve plaj tesisi gibi yerler de turistik yer sayılır.",
+        "port": "Yalnızca su kıyısına inşa edilebilen binalar da vardır. Bu konteyner terminali de onlardan biridir ve gemilerle şehir dışıyla mal alışverişi yapar.",
+        "cruise": "Yolcu gemisi terminali, gemiyle gelen turistleri karşılayan bir deniz kapısıdır.",
+        "island": "Denizi doldurarak bunun gibi yapay adalar da oluşturabilirsiniz. Köprüyle bağladığınızda, orada da karadaki gibi bina yapabilirsiniz. Doldurduğunuz bir yeri tekrar denize çeviremezsiniz.",
+        "landfill": "Çöplük, şehrin çöplerinin bertaraf edildiği yerdir. Yapımı atık yakma tesisinden ucuzdur, ancak geniş arazi ister ve çevresindeki havayı kirletir; bu yüzden konutlardan uzağa kurun. Çöp döküldükçe arazi yükselir ve oluşan tepe, çöplüğü kaldırsanız bile kaybolmaz."
       },
       "step11": {
         "title": "Deniz ve Dağ Tesisleri",
-        "oil": "Bazı tesisler denizin üzerine kurulur. Açıktaki petrol platformu deniz tabanından ham petrol çıkarır.",
-        "oil_base": "Denizaltı boru hattı, ham petrolü kıyıdaki bu terminale taşır.",
-        "offshore": "Bu açık deniz rüzgar çiftliği, karada yer kaplamadan elektrik üretir ve onu elektrik hatlarıyla kıyıya gönderir.",
-        "ferry": "Feribot iki iskele arasında feribot yolundan gider, insan ve araç taşır. Yanındaki bakım havuzu gemileri sağlar.",
-        "ore": "Metal madeninden çıkan cevher, yandaki yükleme istasyonunda trenlere yüklenip limanın yanındaki boşaltma istasyonuna taşınır.",
-        "suburb": "Maviyle gösterilen banliyö henüz şehre katılmadı. Daha sonra buraya kadar bir yol uzatıp sakinlerini şehre katacaksın.",
-        "farewell": "Kasaba gezimiz burada bitiyor. Gördüğünüz tesisler yerinde kalacak; bir şeyin nasıl yapıldığını merak ettiğinizde tekrar bakın. Simgelerin anlamına istediğiniz zaman görünüm panelindeki “Uyarılar” sekmesinden bakabilirsiniz."
+        "oil": "Denizin üzerine kurulan tesisler de vardır. Açık deniz petrol platformu, deniz tabanından ham petrol çıkarır. Denizde petrol kaynağı varsa petrolü bu binayla çıkarın.",
+        "oil_base": "Petrol platformunda çıkarılan ham petrol, denizaltı boru hattıyla karadaki petrol terminaline gönderilir. Petrolü bu terminalden çevredeki fabrikalara veya şehir dışına satabilirsiniz.",
+        "offshore": "Açık deniz rüzgar çiftliği de denizin üzerine kurulabilen bir tesistir. Karada yer kaplamadan elektrik üretir.",
+        "ferry": "Bu bir feribot iskelesi. Feribot, denizde kurabileceğiniz bir toplu taşıma aracıdır. İki iskeleyi birbirine bir feribot yolu ile bağlayıp bir hat oluşturun. Karadaki ulaşım araçlarına depo gerektiği gibi, feribot yoluna da bir bakım havuzu bağlamanız gerekir.",
+        "ore": "Arkada bir metal madeni var ve oradan limana kadar bir maden demiryolu uzanıyor. Madende yer altındaki metal kaynaklarını çıkarabilirsiniz. Çöplüğün tersine, maden kullanıldıkça araziyi derinleştirir. Bir kez açılan çukur, maden kapatılsa bile eski hâline dönmez.",
+        "suburb": "Haritada bunun gibi bir “Banliyö Konut Bölgesi” geçici olarak yerleştirilmiş olabilir. Bunun kilidini açtığınızda şehre hemen belirli bir nüfus eklenir. Ancak yeterli iş yoksa veya ulaşım ağı hazır değilse şehrin koşulları kötüleşebilir; bu yüzden kilidi açmadan önce iyi düşünün. Banliyö konut bölgesinin içindeki yolları ve binaları kaldıramazsınız, içine yeni bina da yapamazsınız.",
+        "farewell": "Kasaba gezimiz burada bitiyor. Bu oyunda bir binanın veya tesisin nasıl yapıldığını çıkaramazsanız istediğiniz zaman bu kasabaya bakmaya gelin."
       },
       "step12": {
         "title": "Şehir kendi kendine büyüsün",
-        "run": "Önce zamanı ilerletelim. Kokpitteki “Başlat” düğmesine basarak zamanı yalnızca bir kez ilerletin.",
-        "proposal": "Boş parseller azalınca şehir, bir turun sonunda yol ağını genişletmeyi önerir. Haritadaki çizgiler yeni yollar, kareler ise yollar tamamlandığında oluşacak parsellerdir. Tahmini maliyeti kontrol edin ve öneriyi onaylamak için “Tamam” düğmesine basın.",
-        "explain": "Onaylanan yollar “İnşaat planlandı” durumuna geçer. Tamamlandıklarında boylarınca parseller oluşur ve sakinler ile şirketler bina yapmaya başlar. Öneriyi beklemeniz gerekmez: Simge panelindeki “Otomatik şehir geliştirme” ile bir alanı boyayarak da şehri genişletebilirsiniz. Şimdi kendi elinizle bir yol yapalım. “İleri” düğmesine basın."
+        "run": "Şimdi kendi ellerinizle şehir kurma alıştırması yapacaksınız. En temel konuyla, turu ilerletmekle başlayalım. Bu oyun tur tabanlıdır; siz turu ilerletene kadar şehirde zaman akmaz. Kokpitteki “Başlat” düğmesini basılı tutarak zamanı 1 ay ilerletin.",
+        "proposal": "Küçük yolların hepsini elle çizmek zahmetlidir; bu yüzden oyun, şehirde boş arazi azaldığında yolları otomatik olarak oluşturabilir. Otomatik önerilen yollar bazen biraz tuhaf olabilir; içeriği iyice kontrol ettikten sonra “Tamam” düğmesine basın.",
+        "explain": "Onayladığınız yollar inşaat planlarına eklendi. İnşaat bu aşamada henüz başlamadı; gereksiz yollar varsa planlarını silebilirsiniz."
       },
       "step13": {
         "title": "Banliyöye Yol Bağlayın",
-        "description": "Şehir dışındaki “Banliyö Yerleşim Bloğu”, girişine yol ulaşınca şehre katılabilir. Caddeden arkadaki banliyöye bir yol çekin. İnşaat panelini açmak için simge panelindeki “Yol, demiryolu ve altyapı” düğmesine basın.",
-        "confirmed": "Yol planı onaylandı. “İleri” düğmesine basın."
+        "description": "Şimdi de kendi elinizle bir yol çekin. Kasabanın dışındaki banliyö konut bölgesine henüz yol bağlı değil. Ana caddeden arkadaki banliyö konut bölgesine kadar bir yol çekin. İnşaat panelini açmak için sol taraftaki panelden “Yol, demiryolu ve altyapı” düğmesine basın.",
+        "confirmed": "Yolun inşaat planı oluşturuldu. İnşaat başlayana kadar şeklini istediğiniz zaman değiştirebilir veya planı silebilirsiniz."
       },
       "step14": {
         "title": "Yolu tamamlayın",
-        "description": "Yol hâlâ plan aşamasında. Kokpitte “Başlat” düğmesine basın ve inşaat tamamlanana kadar 2–3 ay geçmesini bekleyin."
+        "description": "Yol inşaatı biraz zaman alır. Turu 2–3 ay kadar ilerletip yolun tamamlanmasını bekleyin."
       },
       "step15": {
         "title": "Parseller oluşturuldu",
-        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Sakinler ve şirketler parsellere kendileri bina yapar. Siz yaparken de yoldaki gibidir: inşaat panelinden türü seçin, bir yere tıklayın ve onaylayın."
+        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Bina yaparken de temel adımlar aynıdır. Binayı istediğiniz yere yerleştirin, zamanı ilerletin ve inşaatın ilerlemesini bekleyin."
       },
       "step16": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
         "description": "Şehir sakinlerinin elektrik alıp almadığını görmek için bir hanenin durumuna bakalım.\nKırmızı işaretli apartmana tıklayın. “Bina bilgileri” sekmesinde “Kiracılar” bölümünden haneyi seçin.",
         "visit": "Panelin üst kısmındaki “Evi ziyaret et” düğmesiyle bu hanenin evini görebilirsiniz. İçeriye bir göz atalım.",
-        "night": "Gece olunca elektrik eksikliği kolayca görülür. Kullanıcısı olmayan ya da elektriğin ulaşmadığı binalarda ışıklar yanmaz."
+        "night": "Gece olunca elektrik eksikliği kolayca görülür. Kullanıcısı olmayan ya da elektriğin ulaşmadığı binalarda ışıklar yanmaz. Bu kasaba hâlâ kapkaranlık."
       },
       "step17": {
         "title": "Trafo merkezi inşa edin",
-        "description": "Santralin ürettiği yüksek gerilimli elektrik evlerde olduğu gibi kullanılamaz. Bunu evlerde kullanılabilecek elektriğe dönüştürüp yolla bağlı çevredeki binalara dağıtan tesis trafo merkezidir. Apartmanın yakınındaki kırmızı işaretli parsele bir “Trafo merkezi” inşa edin."
+        "description": "Santralin ürettiği yüksek voltajlı elektrik, olduğu gibi evlerde kullanılamaz. Bunu evlerde kullanılabilecek elektriğe dönüştürüp çevredeki tüm binalara dağıtan tesis trafo merkezidir. Konut sitesinin yakınındaki kırmızı işaretli parsele bir “Trafo merkezi” inşa edin. Bunun için soldaki simgeler arasından bina simgesine tıklayın."
       },
       "step18": {
         "title": "Elektrik hattıyla bağlayın",
-        "description": "Açık deniz rüzgar çiftliğinden gelen elektrik hattı şehre kadar ulaşıyor. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve trafo merkezinin bağlantı noktasından kırmızı işaretli direğe bir hat çekin."
+        "description": "İnşaat normalde zaman alır, ancak bu bir eğitim olduğu için bu süreyi atladık. Açık deniz rüzgar çiftliğinden gelen elektrik hattı kasabaya kadar ulaşıyor. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Elektrik” altından “Elektrik hattı” seçeneğini seçin ve trafo merkezinin bağlantı noktasından kırmızı işaretli direğe bir hat çekin."
       },
       "step19": {
         "title": "Elektrik arzını kontrol edin",
-        "description": "“Başlat”a basıp zamanı ilerletin ve açık deniz rüzgar çiftliğinin elektriğinin trafo merkezine ulaşmasını bekleyin."
+        "description": "“Başlat” düğmesiyle zamanı ilerletin ve açık deniz rüzgar çiftliğinin elektriğinin trafo merkezine ulaşmasını bekleyin. Trafo merkezinin devreye girmesi yaklaşık 2 ay sürer."
       },
       "step20": {
         "title": "Işığı tekrar kontrol edin",
         "description": "Kırmızı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, zamanı ilerletin ve tekrar gelin.",
-        "night": "Şehre tekrar gece bakın. Daha önce karanlık olan apartmanın pencerelerinde ışık yandığını kontrol edin."
+        "night": "Kasabaya bir kez daha gece bakalım. Az önce karanlık olan kasabada artık ışıklar yanıyor."
       },
       "step21": {
         "title": "Su kaynağı bulun",
-        "description": "Sırada su var. Şebeke suyu, su kıyısındaki bir su kaynağından alınıp kasabaya gönderilir. Önce suyun alınabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
+        "description": "Sırada su var. Şebeke suyu, su kıyısındaki su kaynaklarından veya akiferlerden alınıp kasabaya gönderilir. Önce suyun alınabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
         "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Haritada açık maviyle gösterilen yerler su kaynaklarıdır. Ayrıntılar için haritadaki “Su kaynağı” yazısına tıklayın."
       },
       "step22": {
         "title": "Su alma tesisi inşa edin",
-        "description": "Su alma tesisi, su kaynağından su alan bir tesis olduğundan su kıyısında, su kaynağı olan bir yere inşa edilmelidir. Çalışması için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Bu bir eğitim olduğu için inşaat süresi atlanacak.",
+        "description": "Su alma tesisi, su kıyısında, su kaynağı olan bir yere inşa edilmelidir. İşlemesi için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin.",
         "confirmed": "Su alma tesisinin yeri onaylandı. “İleri”ye bas."
       },
       "step23": {
         "title": "Su dağıtım istasyonu inşa edin",
-        "description": "Alınan su evlere olduğu gibi dağıtılamaz. Trafo merkezinin elektriği dağıtması gibi, su dağıtım istasyonu da yolla bağlı çevredeki binalara su dağıtır. Kırmızı işaretli parsele bir “Su dağıtım istasyonu” inşa edin."
+        "description": "Alınan su evlere olduğu gibi dağıtılamaz. Trafo merkezi elektriği nasıl dağıtıyorsa, su dağıtım istasyonu da çevredeki tüm binalara suyu öyle dağıtır. Kırmızı işaretli parsele bir “Su dağıtım istasyonu” inşa edin."
       },
       "step24": {
         "title": "Su iletim hattıyla bağlayın",
-        "description": "Su alma tesisinin aldığı suyu su dağıtım istasyonuna taşıyacak bir boru hattı gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve su alma tesisinin bağlantı noktasından su dağıtım istasyonunun bağlantı noktasına boru hattını çekin. Hattın ana caddeyle kesişmemesi için bağlantı noktalarını düz bir çizgiyle birleştirin."
+        "description": "Su alma tesisinin aldığı suyu su dağıtım istasyonuna taşıyacak bir su borusu gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve su alma tesisinin bağlantı noktasından su dağıtım istasyonunun bağlantı noktasına boruyu çekin. Borunun ana caddeyle kesişmemesi için iki bağlantı noktasını düz bir çizgiyle birleştirin."
       },
       "step25": {
         "title": "Su arzını kontrol edin",
-        "description": "“Başlat” ile zamanı ilerletin, su dağıtım istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde alınan yüksek basınçlı su miktarının 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
+        "description": "“Başlat” düğmesiyle zamanı ilerletin, su dağıtım istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde yüksek basınçlı su için alınan miktarın 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
       "step26": {
         "title": "Banliyö Konut Bölgesini Şehre Katın",
-        "description": "Yol açıldı, artık caddenin ucundaki banliyöyü şehre katabilirsiniz. Banliyö konut bölgeleri yol bağlantısı kurulduktan sonra katılım puanları kullanılarak şehre eklenir. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
-        "annex": "Ayrıntılar panelinde sakinlerin beceri profilini, tahmini nüfusu, beklenen elektrik ve su talebini ve gereken puanı görebilirsiniz. Tüm koşullar hazır; mahalleyi şehre katmak için “Annex Suburb” düğmesine basın, tamamlandığında “İleri”ye tıklayın."
+        "description": "Banliyö konut bölgesinin kilidini açalım. Yol bağlantısı olduğu sürece banliyö konut bölgesinin kilidini istediğiniz zaman açabilirsiniz. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
+        "annex": "Ayrıntılar panelinde, kilit açıldığında katılacak sakinlerin beceri profilini ve tahmini sayısını, ayrıca gereken elektrik ve suyun yaklaşık miktarını görebilirsiniz. Tüm koşullar hazır; bölgeyi şehre katmak için “Banliyöyü şehre kat” düğmesine basın, tamamlandığında “İleri” düğmesine basın."
       },
       "step27": {
         "title": "Bir Metro Hattı Açın",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Metroyu Çalıştırın",
-        "run": "“Başlat”a basıp zamanı ilerletin. Araçlar gelir ve hat çalışmaya başlar.",
+        "run": "Araçların hatta ulaşıp sefere başlaması zaman alır. Zamanı 1–2 ay ilerletin.",
         "watch": "Metro çalışıyor. Monoray, LRT, otobüs, feribot ve yük trenleri de bir hat açtığınızda aynı şekilde hareket eder."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "Oda loş. Tavandan yalnızca kopmuş bir kablo sarkıyor. Bu eve henüz elektrik gelmemiş.\nHane panelinde her üründen tam olarak ne kadar temin edildiğini de görebilirsiniz.",
       "homeLit": "Tavandaki ışık yanıyor! Santralde üretilen elektrik, iletim hattı ve trafo merkezi üzerinden eve ulaştı.",
       "openRoad": "Yol simgesine basarak inşaat panelini açın.",
-      "selectRoad": "“Caddeler” altındaki zemin seviyesindeki 2 şeritli yolu seçin. Yalnızca izin verilen türler seçilebilir.",
+      "selectRoad": "“Caddeler” altından zemin seviyesindeki 2 şeritli yolu seçin.",
       "placeStart": "Mavi dairenin içine sol tıklayarak yolun başlangıç noktasını yerleştirin.",
       "placeEnd": "Kırmızı dairenin içine sol tıklayarak yolun bitiş noktasını yerleştirin.",
-      "finalizeRoad": "3D ekranda sağ tıklayarak yolun şeklini onaylayın.",
-      "confirmRoad": "İnşaat panelinde “Onayla” düğmesine basın.",
+      "finalizeRoad": "Ekranın herhangi bir yerine sağ tıklayarak yolun şeklini kesinleştirin.",
+      "confirmRoad": "Şekli düzeltmek isterseniz bunu şimdi yapabilirsiniz. Burası düz, ancak eğimli arazide yol yaptığınızda veya yükseltilmiş yol ya da tünel inşa ettiğinizde inşaat maliyeti şekle göre değişir. Farklı şekiller deneyin ve inşaat maliyetini olabildiğince düşüren güzergâhı arayın. Sorun yoksa inşaat panelindeki “Onayla” düğmesine basın.",
       "failed": "Hazırlık veya iletişim başarısız oldu. Yeniden denemek sorunu çözmezse eğitimden çıkın ve eğitimi yeni bir şehirde baştan başlatın.",
       "retry": "Yeniden dene",
       "placementRequired": "Rehberde gösterilen tür ve konumlarla yerleştirin.",

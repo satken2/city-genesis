@@ -71,7 +71,7 @@
     "scenarioTools": "Szenariostadt gesammelt bearbeiten: Straßen und Gebäude sofort fertigstellen, Ressourcen und Wirtschaftsakteure anlegen, Qualifikationen der Bürger anpassen.",
     "questEdit": "Bedingungen, Frist, Belohnungen und Namen eines Erfolgs bearbeiten.",
     "propertyEdit": "Werte einer Entität direkt ändern und speichern.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Prüfen Sie Einwohnerprofil, Straßenanschluss und voraussichtlichen Infrastrukturbedarf und gemeinden Sie den Vorort ein, falls das noch nicht geschehen ist.",
+    "suburbCreation": "Zeichnen Sie per Linksklick in der 3D-Ansicht den Umriss des Vororts und schließen Sie ihn per Rechtsklick. Setzen Sie dann per Umschalt+Linksklick (oder mit dem Zufahrtswerkzeug) Zufahrten auf den Umriss und erstellen Sie das Gebiet."
   }
 }

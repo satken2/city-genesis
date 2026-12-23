@@ -71,7 +71,7 @@
     "scenarioTools": "批量编辑场景中的城市：可一键完工道路和建筑、创建资源和经济主体、调整市民技能。",
     "questEdit": "编辑达成目标的条件、期限、奖励和名称。",
     "propertyEdit": "直接改写实体的值并保存。",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "查看郊区住宅区的居民属性、道路连接和预计基础设施需求，若尚未并入则将其并入。",
+    "suburbCreation": "在3D视图中左键点击绘制郊区住宅区的外围，右键点击闭合。闭合后，按Shift+左键点击（或用出入口工具）在外围上放置出入口，然后生成。"
   }
 }

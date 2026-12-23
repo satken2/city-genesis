@@ -71,7 +71,7 @@
     "scenarioTools": "Sửa hàng loạt thành phố của kịch bản: hoàn thành ngay đường và tòa nhà, tạo tài nguyên và chủ thể kinh tế, chỉnh kỹ năng công dân.",
     "questEdit": "Sửa điều kiện, thời hạn, phần thưởng và tên của mục tiêu.",
     "propertyEdit": "Sửa trực tiếp giá trị của thực thể rồi lưu.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Xem đặc điểm cư dân, kết nối đường và nhu cầu hạ tầng dự kiến của khu ngoại ô, rồi sáp nhập nếu chưa sáp nhập.",
+    "suburbCreation": "Nhấp chuột trái trong chế độ xem 3D để vẽ ranh giới khu ngoại ô, nhấp chuột phải để khép lại. Sau đó Shift+nhấp chuột trái (hoặc dùng công cụ lối ra vào) để đặt lối ra vào trên ranh giới rồi tạo khu."
   }
 }

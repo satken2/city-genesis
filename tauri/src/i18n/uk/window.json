@@ -71,8 +71,8 @@
     "mayor_office_letter": "Кабінет мера",
     "mayor_office_name": "Назва міста",
     "city_facility_proposal": "Пропозиція щодо муніципальних об'єктів",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Відомості про приміський район",
+    "suburb_edit": "Створення приміського району"
   },
   "cityMap": {
     "layers": {

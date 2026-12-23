@@ -71,8 +71,8 @@
     "mayor_office_letter": "Biroul primarului",
     "mayor_office_name": "Numele orașului",
     "city_facility_proposal": "Propunere de facilități publice",
-    "suburb_detail": "Suburban Area Details",
-    "suburb_edit": "Create Suburban Area"
+    "suburb_detail": "Detaliile zonei suburbane",
+    "suburb_edit": "Crearea unei zone suburbane"
   },
   "cityMap": {
     "layers": {

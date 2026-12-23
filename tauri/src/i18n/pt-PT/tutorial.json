@@ -6,155 +6,155 @@
       "description": "Aprenda o que procurar na presidência da câmara e como planear antes de avançar o tempo. Passeie pela cidade para ver como funcionam edifícios, ícones, ferrovias, portos e aeroporto; depois ligue uma estrada a um subúrbio, leve eletricidade e água a uma casa e ponha um metro a circular.",
       "step1": {
         "title": "Comece a construir a cidade como presidente da câmara",
-        "role": "Em City Genesis, faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos, decide como se usa o solo e define os impostos e o orçamento dos serviços públicos. A sua missão é criar as condições para a vida dos moradores e a atividade das empresas. Clique em «Seguinte» para continuar."
+        "role": "City Genesis é um jogo em que faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos e decide o uso do solo, os impostos e o orçamento dos serviços públicos. A missão de quem preside à câmara é criar uma cidade onde os moradores vivam com prosperidade e tranquilidade."
       },
       "step2": {
         "title": "Dê uma volta pela vila",
-        "hall": "Antes de começar a construir estradas, vamos conhecer esta vila da esquerda para a direita. Primeiro, a Câmara Municipal: é aqui que trabalha como presidente da câmara, e todas as cidades começam por ela.",
-        "homes": "A casa pequena à esquerda é uma moradia e o edifício grande à direita é um prédio de habitação. Onde há lotes, os moradores e as empresas constroem por iniciativa própria casas, lojas e escritórios."
+        "hall": "Vamos conhecer os elementos que compõem uma cidade. Esta é a Câmara Municipal. É o símbolo da cidade, e todas as cidades começam pela colocação da sua.",
+        "homes": "São os próprios cidadãos que constroem as suas casas, consoante a procura. A casa pequena à esquerda é uma moradia e o edifício grande à direita é um prédio de habitação. Como presidente da câmara, também os pode construir como «habitação pública»."
       },
       "step3": {
         "title": "Edifícios e estradas degradados",
-        "aged": "É o mesmo prédio de habitação de há pouco, mas tem as paredes sujas. As paredes sujas indicam que um edifício está a envelhecer e a degradar-se.",
-        "cracks": "Vês as fissuras no pavimento? Indicam que a estrada se está a degradar.",
-        "shop": "Esta loja está aberta e os habitantes vêm cá fazer compras. Compara a fachada com a da loja ao lado.",
+        "aged": "As paredes sujas indicam que um edifício se está a degradar. Os edifícios degradados são reparados automaticamente, mas verá edifícios assim se a economia da cidade entrar em colapso ou se o orçamento de reparações se esgotar.",
+        "cracks": "As estradas degradam-se tal como os edifícios. Também são reparadas automaticamente enquanto houver orçamento.",
+        "shop": "Este é um tipo de edifício comercial. Instalam-se nele lojas de vários géneros, e os cidadãos vêm cá fazer as suas compras.",
         "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
-        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone. Os edifícios privados são reconstruídos quando há procura, enquanto os restantes ficam no local até que, como presidente da câmara, os mande remover."
+        "collapsed": "Este edifício desabou. Os edifícios desabam quando as reparações não chegam a tempo ou quando são atingidos por um grande incêndio. Se houver procura nesse local, os escombros são removidos automaticamente e ergue-se um novo edifício."
       },
       "step4": {
         "title": "Incidentes e acidentes",
-        "fire": "Chamas e fumo indicam que há um incêndio num edifício. Um quartel de bombeiros nas proximidades limita os estragos.",
-        "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada e aparece este ícone, as condições sanitárias são más e a saúde dos moradores ressente-se. Construa mais incineradoras e ETAR.",
-        "crime": "Ocorreu um crime no edifício com este ícone. Os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Construa esquadras de polícia para manter a segurança pública.",
-        "accident": "Um carro destruído na estrada indica que houve um acidente de viação. Os acidentes são mais frequentes nas estradas com muito trânsito e nas que têm um limite de velocidade demasiado alto."
+        "fire": "Há um incêndio neste edifício. Se o carro de bombeiros chegar depressa, tudo não passa de um pequeno foco de incêndio; se não chegar a tempo, torna-se um grande incêndio como este. Distribua bem os quartéis de bombeiros e evite que se formem engarrafamentos à sua volta.",
+        "sanitation": "Onde os sacos de lixo se amontoam à beira da estrada, as condições sanitárias são más e a saúde dos moradores ressente-se. A salubridade piora quando faltam incineradoras ou ETAR, ou quando há um bairro de lata por perto.",
+        "crime": "Este é o local de um crime. Todos os dias há pequenas desavenças por toda a cidade, mas não chegam a ser crimes se a polícia aparecer depressa. Quando faltam esquadras de polícia ou o trânsito em redor está muito congestionado, o resultado é um crime como este. Além disso, os grafítis nas paredes e o lixo espalhado são sinais de um local pouco seguro. Nesses locais, as desavenças surgem com mais facilidade.",
+        "accident": "De vez em quando, há acidentes de viação nas estradas. São mais prováveis nas estradas com muito trânsito, nas que estão muito degradadas e nas que têm um limite de velocidade demasiado alto. Também são mais frequentes perto das curvas apertadas."
       },
       "step5": {
         "title": "Edifícios e estradas em obras",
-        "planned": "Os edifícios azuis translúcidos já têm uma data para o início das obras. Nos vermelhos, como o da direita, as obras só começam quando definires uma data.",
-        "constructing": "Quando a obra começa, o terreno é nivelado dentro de uma vedação, como à esquerda, e depois o edifício vai-se erguendo entre andaimes, como à direita. O ícone da direita indica que a obra está atrasada por falta de fundos.",
-        "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição.",
-        "road": "As estradas também aparecem em obras até estarem concluídas. Este ícone indica que a obra da estrada está atrasada por falta de fundos.",
-        "signs": "A placa azul da avenida é um sinal de trânsito que pode colocar onde quiser. Mostra automaticamente o próximo cruzamento e os nomes dos distritos mais à frente.",
-        "billboard": "Este é um painel publicitário. Coloca-o onde quiseres e mostrará automaticamente o nome de uma empresa em atividade nas proximidades.",
+        "planned": "Os edifícios translúcidos são aqueles cuja obra ainda não começou. Os azuis já têm ordem para iniciar a obra, que começa automaticamente assim que terminar a demolição do edifício anterior. Os vermelhos translúcidos, como o da direita, são edifícios cuja obra mantém em espera, como presidente da câmara. A construção só começa quando der ordem para a iniciar.",
+        "constructing": "Quando a obra começa, o edifício vai-se erguendo à medida que os trabalhos avançam. Enquanto a obra decorre, paga o custo de construção todos os meses. Se a suspender, também deixa de gastar dinheiro.",
+        "demolishing": "Um edifício que vai perdendo altura a pouco e pouco, a começar pelos andares de cima, está em demolição. Demolir também custa dinheiro todos os meses, mas muito menos do que construir.",
+        "road": "Tal como os edifícios, as estradas vão sendo construídas mês após mês.",
+        "signs": "Este é um «elemento decorativo» que pode colocar onde quiser. Ao contrário dos edifícios e das estradas, os elementos decorativos são gratuitos e não interferem com outros objetos, por isso podem ficar em qualquer sítio. Se colocar um sinal rodoviário deste tipo perto de uma estrada, os nomes do cruzamento próximo e dos bairros mais à frente são preenchidos automaticamente.",
+        "billboard": "Este também é um elemento decorativo. Quando coloca um painel publicitário, este mostra automaticamente o nome de uma empresa em atividade nas proximidades.",
         "street_parking": "Os carros alinhados na berma estão estacionados na via. Quando já não cabem nos edifícios, os carros ocupam a estrada, o trânsito fica mais lento e os acidentes tornam-se mais prováveis.",
-        "garage": "Este é um silo automóvel de dois pisos. Recebe os carros que não cabem nos edifícios do mesmo distrito e reduz o estacionamento na via. Com mais pisos, cabem muitos carros em pouco terreno."
+        "garage": "Se construir um parque de estacionamento, os carros em redor passam a estacionar lá e o estacionamento na via diminui."
       },
       "step6": {
         "title": "Problemas de localização",
-        "nonconforming": "Este ícone assinala um edifício que não cumpre os regulamentos de construção do seu lote. Não é reparado, por isso será demolido quando se degradar.",
-        "far": "Este ícone assinala um edifício longe da estrada. As pessoas e as mercadorias têm dificuldade em entrar e sair, por isso prolongue uma estrada até perto dele."
+        "nonconforming": "Pode definir os regulamentos de construção de cada bairro e de cada lote. Se os alterar depois de um edifício ter sido construído, aparece este ícone de infração aos regulamentos de construção. Os edifícios que não cumprem os regulamentos não são reparados e são demolidos quando se degradam.",
+        "far": "Um edifício tão afastado da estrada tem maus acessos e funciona de forma pouco eficiente. Se for uma habitação, as deslocações para o trabalho e para as compras demoram muito, pelo que é mais difícil alguém a escolher para morar. Normalmente, os edifícios só surgem perto das estradas, mas isto pode acontecer se remover uma estrada depois de o edifício estar construído ou se colocar um equipamento público num sítio estranho."
       },
       "step7": {
         "title": "Alertas das instalações",
-        "capacity": "As torres de comunicações fornecem serviços de telecomunicações à cidade. Este ícone assinala uma instalação a funcionar perto do limite da sua capacidade. Quase não consegue responder a mais procura, por isso pondere construir outra.",
-        "disconnected": "As bombas de água subterrânea extraem água dos aquíferos. Não há nenhum aquífero aqui, pelo que esta bomba não pode funcionar. Este ícone indica que falta uma linha elétrica ou uma conduta. Esta bomba de água subterrânea precisa de uma conduta para transportar a água.",
-        "stopped": "Depois de instalados, os painéis solares transformam a luz do sol em eletricidade sem usar combustível. Este ícone indica que uma instalação de serviços parou ou desabou. Esta central solar está parada.",
-        "understaffed": "Os habitantes vão ao hospital quando se sentem mal. Este ícone assinala um equipamento público que não consegue cumprir a sua função. Faltam trabalhadores neste hospital. Clique num equipamento para ver o que lhe falta."
+        "capacity": "As torres de telecomunicações fornecem Internet a toda a zona em redor. Este ícone indica que uma instalação está perto do limite da sua capacidade. Se a procura aumentar, pondere construir mais instalações.",
+        "disconnected": "Este ícone indica que um edifício não está ligado à linha elétrica ou à conduta de água de que precisa. As bombas de água subterrânea, que extraem água do subsolo, têm de ser ligadas a uma conduta de água.",
+        "stopped": "Este ícone indica que uma infraestrutura, como as de eletricidade ou de água, está parada. Descubra a causa para que possa voltar a funcionar.",
+        "understaffed": "Este ícone indica que um equipamento público não consegue cumprir a sua função. Parece que faltam trabalhadores neste hospital e que o seu funcionamento está comprometido. Alguns equipamentos não conseguem funcionar sem pessoal com formação superior. No início do jogo, a cidade não tem profissionais de saúde altamente qualificados, por isso um hospital não pode funcionar mesmo que o construa. Construa primeiro uma universidade."
       },
       "step8": {
         "title": "O lado leste",
-        "slum": "Estas barracas amontoadas são um bairro de lata. Cresce quando aumenta o número de pessoas que não encontram casa e diminui quando passa a haver habitação suficiente.",
-        "monorail": "O comboio que passa por cima da estrada é um monocarril. A via pode ser construída mesmo por cima da estrada, por isso atravessa a avenida e a linha de mercadorias até ao aeroporto.",
-        "ropeway": "Um teleférico sobe a montanha. Coloque duas estações e ligue-as: transporta pessoas mesmo em encostas íngremes.",
-        "stations": "Em frente à plataforma fica o edifício da estação. Com ele podes reunir várias plataformas numa só estação.",
-        "power": "A linha elétrica que vem do parque eólico marítimo está ligada à via-férrea. As vias também levam eletricidade: basta um único ponto de ligação para abastecer toda a linha e o depósito.",
-        "checkpoint": "Está a ver o limite da cidade a partir do interior. A estrada e os carris continuam para lá do limite. O posto fronteiriço ao fundo é um edifício especial onde surgem turistas e mercadorias vindos de fora da cidade."
+        "slum": "Os sítios onde se amontoam barracas são bairros de lata. As pessoas pobres que não encontram casa ou não conseguem pagar a renda acabam por viver em bairros como este. Quando há habitação suficiente, estes bairros diminuem naturalmente. Surgem por si em lotes vazios perto das zonas urbanizadas. Depois de um se formar, não o pode comprar nem demolir, por isso evite deixar lotes vazios nas melhores localizações.",
+        "monorail": "O que circula por cima da estrada é um monocarril. Aguenta bem curvas apertadas e inclinações fortes, por isso é um meio de transporte fácil de fazer passar por zonas urbanas densas.",
+        "ropeway": "Em terrenos montanhosos, o teleférico também serve de meio de transporte. Vence praticamente qualquer inclinação, mas não pode fazer curvas a meio do trajeto.",
+        "stations": "Esta é uma estação ferroviária. Coloque uma plataforma ferroviária e, ao lado, o edifício da estação para os usar como estação. A plataforma, por si só, já serve para entrar e sair dos comboios, mas, com o edifício da estação, pode dar um nome à estação e tratar várias plataformas como uma só.",
+        "power": "As vias férreas e as vias do monocarril têm de estar ligadas à rede elétrica. Os comboios não podem circular em vias que não estejam ligadas a ela. Basta ligar uma linha elétrica num ponto qualquer para que a eletricidade chegue a todas as vias ligadas e ao depósito.",
+        "checkpoint": "Este é o limite da cidade. O posto fronteiriço que se vê para lá dele é um edifício especial onde surgem os turistas e as mercadorias vindos de fora da cidade. No jogo normal, não se pode mexer em nada fora do limite da cidade; isso só é possível no modo de criação de cenários."
       },
       "step9": {
         "title": "Comboios de mercadorias e aeroporto",
-        "border_freight": "Esta é a estação fronteiriça de mercadorias, fora da cidade. Daqui, os comboios de mercadorias seguem para a estação internacional de mercadorias da cidade.",
-        "overpass": "Em primeiro plano, a estrada atravessa os carris ao mesmo nível. Siga os carris com o olhar até ao viaduto ao fundo.",
-        "airport": "Um aeroporto funciona quando constrói um terminal num lote encostado à pista. A pista desta cidade é curta; normalmente é precisa uma muito mais longa.",
-        "freight": "Os comboios de mercadorias ligam a estação internacional de mercadorias a outra fora da cidade e trocam bens com o estrangeiro. Junte uma plataforma de mercadorias à estação e ligue-a com vias.",
-        "depot": "Este é o depósito a oeste da estação de mercadorias. As linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito que forneça os veículos.",
-        "lrt": "No meio da estrada circula o LRT. Com uma estrada com carris, partilha a via com os automóveis."
+        "border_freight": "A estação fronteiriça de mercadorias também é um edifício especial, onde surgem mercadorias vindas de fora da cidade. Se a ligar por via férrea a uma estação internacional de mercadorias, que pode ser construída dentro do país, poderá trazer mercadorias de fora da cidade. Claro que também pode enviá-las para o exterior.",
+        "overpass": "As vias férreas podem cruzar uma estrada ao mesmo nível, como aqui, formando uma passagem de nível. Também pode elevar uma das duas para que se cruzem em desnível.",
+        "airport": "Construa uma pista de aterragem e, no terreno contíguo, um terminal aeroportuário para ter um aeroporto que recebe turistas de fora da cidade. Um aeroporto faz muito barulho numa área extensa e, além disso, impede a construção de edifícios altos nas imediações, por isso construa-o, no mínimo, a vários quilómetros das zonas urbanizadas.",
+        "freight": "Ligue a estação fronteiriça de mercadorias e a estação internacional de mercadorias com uma linha de mercadorias para fazer trocas com o exterior. Junte uma plataforma de mercadorias à estação e ligue-a com vias férreas.",
+        "depot": "Este é um depósito. Todas as linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito de onde saiam os veículos. Se o depósito atingir o limite da sua capacidade ou não conseguir contratar pessoal, poderão circular menos veículos.",
+        "lrt": "Este é um LRT. Pode ser acrescentado a baixo custo em zonas já urbanizadas, mas a sua velocidade e a sua capacidade de transporte são modestas."
       },
       "step10": {
         "title": "A costa e uma atração turística",
-        "landmark": "As atrações turísticas trazem visitantes de fora da cidade. Não pode construí-las, por isso, quando encontrar uma, disponibilize hotéis e transportes para dar vida à cidade.",
-        "port": "Alguns edifícios só podem ser construídos junto à água. Este terminal de contentores é um deles: ocupa um lote virado para o mar e troca mercadorias por navio com o exterior da cidade.",
-        "cruise": "O terminal de cruzeiros recebe os turistas que chegam de navio. Tal como o terminal de contentores, constrói-se num lote virado para o mar.",
-        "island": "Aterrando o mar, pode criar até uma ilha artificial como esta. Depois de a ligar com uma ponte, pode construir nela tal como em terra firme.",
-        "landfill": "Uma lixeira é um local onde se amontoa o lixo. É barata de construir, mas ocupa muito terreno e polui o ar em redor, por isso convém mantê-la longe das casas."
+        "landmark": "Esta é uma atração turística. Os turistas de fora da cidade vêm visitar locais como este, por isso uma cidade sem atrações turísticas não recebe turistas. Os museus de arte, os miradouros, os estádios e os resorts de praia também contam como atrações turísticas.",
+        "port": "Também há edifícios que só podem ser construídos junto à água. Este terminal de contentores é um deles: troca mercadorias por navio com o exterior da cidade.",
+        "cruise": "O terminal de cruzeiros é a porta de entrada marítima para os turistas que chegam de navio.",
+        "island": "Aterrando o mar, pode criar até uma ilha artificial como esta. Depois de construir uma ponte, pode erguer edifícios nela tal como em terra firme. Uma zona aterrada não pode voltar a ser mar.",
+        "landfill": "Uma lixeira é o local onde se elimina o lixo da cidade. Sai mais barata do que uma incineradora, mas exige muito terreno e polui o ar em redor, por isso construa-a longe das casas. Quanto mais lixo é depositado, mais o terreno se eleva, e essa elevação mantém-se mesmo que remova a lixeira."
       },
       "step11": {
         "title": "Instalações do mar e da montanha",
-        "oil": "Algumas instalações ficam no mar. A plataforma petrolífera extrai crude do fundo do mar.",
-        "oil_base": "Um oleoduto submarino leva o crude até este terminal na costa.",
-        "offshore": "Este parque eólico marítimo produz eletricidade sem ocupar terreno e envia-a para a costa através de linhas elétricas.",
-        "ferry": "O ferry liga dois cais por uma rota e transporta pessoas e automóveis. A doca de manutenção ao lado fornece os navios.",
-        "ore": "O minério da mina de metais é carregado em comboios na estação de carga ao lado e levado até à estação de descarga junto ao porto.",
-        "suburb": "A zona a azul é um bairro dos arredores que ainda não faz parte da cidade. Mais tarde, vais prolongar uma estrada até aqui e acolher os seus habitantes na cidade.",
-        "farewell": "A visita à vila termina aqui. As instalações que viu ficam aqui: volte sempre que quiser ver como algo é construído. Pode consultar o significado dos ícones a qualquer momento no separador «Alertas» do painel de vista."
+        "oil": "Também há instalações construídas no mar. A plataforma petrolífera marítima extrai crude do subsolo marinho. Se houver petróleo debaixo do mar, use esta instalação para o extrair.",
+        "oil_base": "O crude extraído pela plataforma petrolífera segue por um oleoduto submarino até ao terminal de oleoduto em terra. A partir daí, pode ser vendido às fábricas em redor ou para fora da cidade.",
+        "offshore": "O parque eólico marítimo é outra instalação que pode construir no mar. Produz eletricidade sem ocupar terreno em terra.",
+        "ferry": "Este é um cais de ferry. O ferry é um transporte público que pode criar no mar. Ligue dois cais com uma rota de ferry e crie uma linha. Tal como os transportes terrestres precisam de um depósito, a rota de ferry tem de estar ligada a uma doca de manutenção.",
+        "ore": "Ao fundo há uma mina de metais, com um caminho de ferro mineiro que vai até ao porto. A mina extrai os recursos metálicos do subsolo. Ao contrário do que acontece com uma lixeira, quanto mais se explora uma mina, mais fundo fica o terreno. O buraco aberto mantém-se mesmo que encerre a mina.",
+        "suburb": "Nalguns mapas, pode haver uma «Área residencial suburbana» como esta, colocada a título provisório. Quando a desbloqueia, um determinado número de moradores junta-se de imediato à cidade. No entanto, se não houver empregos suficientes ou se a rede de transportes não estiver preparada, as condições da cidade podem piorar, por isso pense bem antes de a desbloquear. Não pode remover as estradas nem os edifícios que ficam no seu interior, nem construir lá novos edifícios.",
+        "farewell": "A visita à cidade termina aqui. Se não souber como construir um edifício ou uma instalação neste jogo, volte a ver esta cidade sempre que quiser."
       },
       "step12": {
         "title": "Deixe a cidade crescer sozinha",
-        "run": "Primeiro, vamos avançar no tempo. Clique uma vez em «Iniciar» no painel de comando.",
-        "proposal": "Quando restam poucos lotes livres, a cidade propõe alargar a rede viária no fim de um turno. No mapa, as linhas são as estradas novas e os quadrados são os lotes criados quando as estradas estiverem concluídas. Verifique o custo estimado e clique em «OK» para aprovar a proposta.",
-        "explain": "As estradas aprovadas passam a «Construção planeada». Quando estiverem concluídas, surgem lotes ao longo delas, e os moradores e as empresas começam a erguer edifícios. Não é preciso esperar por uma proposta: também pode pintar uma área com «Desenvolvimento urbano automático» no painel de ícones para expandir a cidade. Agora, vai traçar uma estrada por si. Clique em «Seguinte»."
+        "run": "A partir daqui, vai praticar a construção de uma cidade com as suas próprias mãos. Comecemos pelo mais básico: como avançar o turno. Este jogo é por turnos, e o tempo da cidade não passa enquanto não avançar o turno. Mantenha premido «Iniciar» no painel de comando para avançar 1 mês.",
+        "proposal": "Traçar à mão todas as estradas pequenas dá muito trabalho, por isso o jogo pode criar estradas automaticamente quando a cidade tem poucos lotes vazios. As estradas propostas ficam, por vezes, um pouco estranhas, por isso verifique-as bem antes de clicar no botão «OK».",
+        "explain": "As estradas que aprovou foram acrescentadas aos planos de construção. A obra ainda não começou, por isso, se houver alguma estrada desnecessária, pode eliminar o respetivo plano."
       },
       "step13": {
         "title": "Ligue uma estrada ao subúrbio",
-        "description": "Um «Bloco residencial suburbano» fora da cidade pode ser acolhido quando uma estrada chega à sua entrada. Trace uma estrada da avenida até ao subúrbio ao fundo. Clique em «Estradas, ferrovia e infraestruturas» no painel de ícones para abrir o painel de construção.",
-        "confirmed": "O projeto da estrada foi confirmado. Prima «Seguinte»."
+        "description": "Agora, trace uma estrada à mão. A área residencial suburbana fora da cidade ainda não está ligada por estrada. Trace uma estrada da avenida até essa área ao fundo. Clique em «Estradas, ferrovia e infraestruturas» no painel à esquerda para abrir o painel de construção.",
+        "confirmed": "O plano de construção da estrada foi criado. Até a obra começar, pode alterar a forma da estrada ou eliminar o plano sempre que quiser."
       },
       "step14": {
         "title": "Conclua a estrada",
-        "description": "A estrada ainda está em fase de planeamento. Prima «Iniciar» no painel de comando e deixe passar 2 ou 3 meses até a obra terminar."
+        "description": "Construir uma estrada demora algum tempo. Avance o tempo cerca de 2 a 3 meses e espere que a estrada fique concluída."
       },
       "step15": {
         "title": "Os lotes estão criados",
-        "description": "A estrada está concluída e foram criados lotes ao longo dela. Os habitantes e as empresas constroem por si nos lotes. Quando é você a construir, é como numa estrada: escolha um tipo no painel de construção, clique num local e confirme."
+        "description": "A estrada está concluída e foram criados lotes ao longo dela. Construir um edifício funciona basicamente da mesma forma: coloque-o onde quiser, avance o tempo e espere que a obra progrida."
       },
       "step16": {
         "title": "Verifique se a eletricidade chega",
         "description": "Vamos observar uma família para ver se os habitantes da cidade têm eletricidade.\nClique no prédio com o marcador vermelho. No separador «Edifício», selecione a família em «Inquilinos».",
         "visit": "O botão «Visitar a habitação» na parte superior do painel permite ver a casa desta família por dentro. Vamos espreitar.",
-        "night": "À noite, a falta de eletricidade vê-se facilmente. As luzes não se acendem em edifícios sem ocupantes ou sem eletricidade."
+        "night": "À noite, a falta de eletricidade vê-se facilmente. As luzes não se acendem em edifícios sem ocupantes ou sem eletricidade. Esta vila ainda está completamente às escuras."
       },
       "step17": {
         "title": "Construa uma subestação",
-        "description": "A eletricidade de alta tensão produzida pela central não pode ser usada diretamente pelas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor ligados por estrada. Construa uma «Subestação» no lote com o marcador vermelho, perto do prédio de habitação."
+        "description": "A eletricidade de alta tensão produzida pelas centrais não pode ser usada diretamente nas casas. A subestação converte-a em eletricidade de uso doméstico e distribui-a pelos edifícios em redor. Construa uma «Subestação» no lote com o marcador vermelho, perto do prédio de habitação. Para começar, clique no ícone de edifício entre os ícones à esquerda."
       },
       "step18": {
         "title": "Ligue com uma linha elétrica",
-        "description": "Uma linha elétrica do parque eólico marítimo já chega à cidade. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da subestação até à torre com o marcador vermelho."
+        "description": "Normalmente a obra demora tempo, mas saltámos essa parte porque isto é um tutorial. Uma linha elétrica do parque eólico marítimo já chega à cidade. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Linha elétrica» em «Eletricidade» e trace uma linha desde o ponto de ligação da subestação até à torre com o marcador vermelho."
       },
       "step19": {
         "title": "Verifique o abastecimento de eletricidade",
-        "description": "Clique em «Iniciar» para avançar o tempo e espere que a eletricidade do parque eólico marítimo chegue à subestação."
+        "description": "Clique em «Iniciar» para avançar o tempo e espere que a eletricidade do parque eólico marítimo chegue à subestação. A subestação demora cerca de 2 meses a entrar em funcionamento."
       },
       "step20": {
         "title": "Veja se já há luz",
         "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte.",
-        "night": "Observe novamente a cidade à noite. Verifique se as janelas do prédio que estava às escuras estão iluminadas."
+        "night": "Observe novamente a cidade à noite. Há pouco estava às escuras, mas agora tem as luzes acesas."
       },
       "step21": {
         "title": "Procure uma fonte de água",
-        "description": "Agora, a água. A água da rede é captada numa fonte de água na margem e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
+        "description": "Agora, a água. A água da rede é captada em fontes de água na margem ou em aquíferos e enviada para a vila. Comece por descobrir onde é possível captar água. Clique em «Vista» no painel de comando para abrir o painel de vista.",
         "show": "Nos separadores verticais, escolha «Recursos naturais» e mude para «Visível». As fontes de água aparecem no mapa a azul-claro. Clique no texto «Fonte de água» no mapa para abrir os detalhes."
       },
       "step22": {
         "title": "Construa uma captação de água",
-        "description": "A captação de água retira a água de uma fonte, por isso tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água. Como isto é um tutorial, a duração da obra é ignorada.",
+        "description": "A captação de água tem de ser construída na margem, onde houver uma fonte de água. Para funcionar, também precisa de eletricidade e de trabalhadores, e foi por isso que tratámos primeiro da eletricidade. Construa uma «Captação de água» no lote com o marcador vermelho, sobre a fonte de água.",
         "confirmed": "A localização da instalação de captação de água foi confirmada. Prime «Seguinte»."
       },
       "step23": {
         "title": "Construa uma estação de distribuição de água",
-        "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação de distribuição de água distribui a água pelos edifícios em redor ligados por estrada. Construa uma «Estação de distribuição de água» no lote com o marcador vermelho."
+        "description": "A água captada não pode ser distribuída diretamente às casas. Tal como a subestação distribui a eletricidade, a estação de distribuição de água distribui a água pelos edifícios em redor. Construa uma «Estação de distribuição de água» no lote com o marcador vermelho."
       },
       "step24": {
         "title": "Ligue com uma conduta",
-        "description": "É preciso uma conduta para levar a água da captação até à estação de distribuição de água. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da captação de água até ao ponto de ligação da estação de distribuição de água. Ligue os dois pontos em linha reta para que a conduta não cruze a rua principal."
+        "description": "É precisa uma conduta para levar a água da captação de água até à estação de distribuição de água. Abra «Estradas, ferrovia e infraestruturas» no painel de ícones, escolha «Conduta adutora» em «Água» e trace-a desde o ponto de ligação da captação até ao ponto de ligação da estação de distribuição. Ligue os dois pontos em linha reta para que a conduta não cruze a avenida."
       },
       "step25": {
         "title": "Verifique o abastecimento de água",
-        "description": "Avance no tempo com «Iniciar», clique na estação de distribuição de água para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a «Quantidade recebida» de «Água de alta pressão» não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
+        "description": "Avance o tempo com «Iniciar», clique na estação de distribuição de água para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a quantidade recebida de água de alta pressão não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
       "step26": {
         "title": "Anexe a área residencial suburbana",
-        "description": "A estrada já está concluída e pode agora anexar o subúrbio ao fundo da sua rua. As áreas residenciais suburbanas integram-se na cidade com pontos de anexação assim que ficam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
-        "annex": "No painel de detalhes, pode consultar o perfil de competências dos residentes, a população prevista, a procura estimada de eletricidade e água e os pontos necessários. Estão reunidas todas as condições, pelo que pode clicar em «Anexar subúrbio» para o integrar na cidade e depois clicar em «Seguinte»."
+        "description": "Vamos desbloquear a área residencial suburbana. Estas áreas podem ser desbloqueadas a qualquer momento, desde que estejam ligadas por estrada. Clique no ícone do cadeado por cima do marcador vermelho para abrir o painel de detalhes.",
+        "annex": "No painel de detalhes, pode consultar o perfil de qualificações e a população prevista dos moradores que se juntam à cidade com o desbloqueio, bem como uma estimativa da eletricidade e da água necessárias. Estão reunidas todas as condições, por isso clique em «Anexar subúrbio» para acolher a área na cidade e, quando terminar, clique em «Seguinte»."
       },
       "step27": {
         "title": "Abra uma linha de metro",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Ponha o metro a circular",
-        "run": "Clique em «Iniciar» para avançar o tempo. Os veículos chegam e a linha entra em funcionamento.",
+        "run": "Os veículos demoram algum tempo a chegar à linha e a começar a circular. Avance o tempo 1 a 2 meses.",
         "watch": "O metro já circula. Monocarril, LRT, autocarros, ferry e comboios de mercadorias também se movem quando cria uma linha."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "A divisão está escura. Do teto pende apenas um fio cortado. A eletricidade ainda não chegou a esta casa.\nNo painel da família, também pode consultar a quantidade exata de cada produto recebido.",
       "homeLit": "A luz do teto está acesa! A eletricidade da central chegou a esta casa pela linha de transporte e pela subestação.",
       "openRoad": "Prima o ícone de estrada para abrir o painel de construção.",
-      "selectRoad": "Selecione a estrada de 2 faixas ao nível do solo em «Ruas». Só é possível selecionar os tipos permitidos.",
+      "selectRoad": "Selecione a estrada de 2 faixas ao nível do solo em «Ruas».",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul para colocar o início da estrada.",
       "placeEnd": "Clique com o botão esquerdo dentro do círculo vermelho para colocar o fim da estrada.",
-      "finalizeRoad": "Clique com o botão direito na vista 3D para definir a forma da estrada.",
-      "confirmRoad": "Prima «Confirmar» no painel de construção.",
+      "finalizeRoad": "Clique com o botão direito em qualquer ponto do ecrã para definir a forma da estrada.",
+      "confirmRoad": "Se quiser corrigir a forma, pode fazê-lo agora. Este local é plano, mas, quando constrói uma estrada numa encosta, em viaduto ou em túnel, o custo de construção varia consoante a forma. Experimente várias formas e procure o percurso que torne a construção o mais barata possível. Se estiver tudo bem, clique em «Confirmar» no painel de construção.",
       "failed": "Falha na preparação ou na comunicação. Se o problema persistir depois de tentar novamente, saia e inicie o tutorial numa cidade nova.",
       "retry": "Tentar novamente",
       "placementRequired": "Use o tipo e as posições indicados pelo guia.",

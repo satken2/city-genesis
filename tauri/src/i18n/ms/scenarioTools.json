@@ -85,7 +85,7 @@
       "reloadParameters": "Muat semula parameter",
       "parametersReloaded": "Parameter telah dimuat semula dan bandar dibuka semula",
       "masterTab": "Data induk",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Cipta kawasan pinggir bandar"
     },
     "masterOverride": {
       "help": "Edit tindihan data induk yang dimiliki oleh senario yang sedang dibuka. Nilai ditulis dalam YAML. Tindihan yang disimpan berkuat kuasa selepas senario disimpan dan dibuka semula (bangunan, jalan dan sebagainya menyalin nilai data induk semasa dicipta, jadi tetapkan tindihan sebelum menciptanya).",

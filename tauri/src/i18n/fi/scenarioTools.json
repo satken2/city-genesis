@@ -85,7 +85,7 @@
       "reloadParameters": "Lataa parametrit uudelleen",
       "parametersReloaded": "Parametrit ladattiin uudelleen ja kaupunki avattiin uudelleen",
       "masterTab": "Perustiedot",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Luo esikaupunkialue"
     },
     "masterOverride": {
       "help": "Muokkaa avoimen skenaarion perustietojen ohituksia. Arvot kirjoitetaan YAML-muodossa. Tallennettu ohitus tulee voimaan, kun tallennat skenaarion ja avaat sen uudelleen (rakennukset, tiet ja muut kohteet kopioivat perustietojen arvot luontihetkellä, joten aseta ohitus ennen niiden luomista).",

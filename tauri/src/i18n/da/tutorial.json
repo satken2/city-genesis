@@ -6,142 +6,142 @@
       "description": "Lær, hvad du sigter efter som borgmester, og hvordan du planlægger, før du lader tiden gå. Se dig omkring i byen for at forstå, hvordan bygninger, ikoner, jernbaner, havne og lufthavn fungerer. Forbind derefter en vej til en forstad, skaf el og vand til et hjem, og få en metro til at køre.",
       "step1": {
         "title": "Byg en by som borgmester",
-        "role": "I City Genesis får du en by til at vokse som dens borgmester. Du planlægger veje og anlæg, bestemmer, hvordan jorden bruges, og fastsætter skatter og budgetter til offentlig service. Din opgave er at skabe gode rammer for indbyggernes liv og virksomhedernes aktiviteter. Tryk på »Næste« for at læse videre."
+        "role": "City Genesis er et spil, hvor du som borgmester får en by til at vokse. Du planlægger veje og anlæg og bestemmer, hvordan jorden bruges, hvilke skatter der gælder, og hvor mange penge den offentlige service får. Din opgave som borgmester er at skabe en by, hvor indbyggerne kan leve i velstand og tryghed."
       },
       "step2": {
         "title": "Se dig omkring i byen",
-        "hall": "Før du begynder at anlægge veje, ser vi os omkring i byen fra venstre mod højre. Først kommer rådhuset. Her arbejder du som borgmester, og alle byer begynder med, at rådhuset placeres.",
-        "homes": "Det lille hus til venstre er et enfamiliehus, og den store bygning til højre er en etageboligblok. Boliger, butikker og kontorer opfører indbyggere og virksomheder selv, så længe der er parceller."
+        "hall": "Nu skal vi se på, hvad en by består af. Dette er rådhuset. Det er byens symbol, og alle byer begynder med, at rådhuset placeres.",
+        "homes": "De boliger, indbyggerne bor i, opfører borgerne selv, når der er efterspørgsel. Det lille hus til venstre er et enfamiliehus, og den store bygning til højre er en etageboligblok. Som borgmester kan du også bygge dem som »offentlige boliger«."
       },
       "step3": {
         "title": "Slidte bygninger og veje",
-        "aged": "Det er den samme slags bygning som etageboligblokken før, men væggene er snavsede. Snavsede vægge betyder, at en bygning er blevet gammel og slidt.",
-        "cracks": "Kan du se revnerne i vejbanen? De viser, at vejen er ved at blive slidt.",
-        "shop": "Denne butik er åben, og borgerne køber ind her. Sammenlign facaden med butikken ved siden af.",
+        "aged": "Snavsede vægge viser, at en bygning er blevet slidt. Slidte bygninger repareres automatisk, men hvis byens økonomi bryder sammen, eller reparationsbudgettet slipper op, kommer du til at se bygninger som denne.",
+        "cracks": "Veje slides ligesom bygninger. De bliver også repareret automatisk, så længe der er penge i budgettet.",
+        "shop": "Dette er en type butiksbygning. Forskellige butikker flytter ind i den slags bygninger, og borgerne køber ind her.",
         "closed": "En bygning med nedrullede skodder og ukrudt på grunden har indstillet driften.",
-        "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon. Private bygninger genopføres, når der er efterspørgsel, mens andre bliver liggende, indtil du som borgmester får dem ryddet væk."
+        "collapsed": "Denne bygning er styrtet sammen. Bygninger styrter sammen, når reparationerne ikke kan følge med, eller når de rammes af en stor brand. Hvis der er efterspørgsel efter stedet, bliver murbrokkerne automatisk ryddet væk, og en ny bygning opføres."
       },
       "step4": {
         "title": "Hændelser og ulykker",
-        "fire": "Flammer og røg betyder, at der er brand i bygningen. En brandstation i nærheden begrænser skaderne.",
-        "sanitation": "Hvor affaldssække hober sig op langs vejen, og dette ikon vises, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Byg flere affaldsanlæg og rensningsanlæg.",
-        "crime": "I en bygning med dette ikon er der begået en forbrydelse. Graffiti på væggene og spredt affald er tegn på et utrygt sted. Byg politistationer for at sikre trygheden.",
-        "accident": "Holder der en ødelagt bil på vejen, er der sket en trafikulykke. Ulykker sker oftere på stærkt trafikerede veje og på veje, hvor fartgrænsen er for høj."
+        "fire": "Der er brand i denne bygning. Hvis en brandbil når hurtigt frem, bliver det ved en lille brand, men hvis den ikke når frem i tide, bliver det en storbrand som denne. Placer brandstationerne fornuftigt, og sørg for, at der ikke opstår kø på vejene omkring dem.",
+        "sanitation": "Hvor affaldssække hober sig op langs vejen, er de sanitære forhold dårlige, og det går ud over indbyggernes sundhed. Forholdene bliver værre, når der er for få affaldsanlæg eller rensningsanlæg, eller når der ligger et slumkvarter i nærheden.",
+        "crime": "Dette er et gerningssted. Små skænderier opstår hver dag rundt om i byen, men de fører ikke til forbrydelser, hvis politiet når hurtigt frem. Når der er for få politistationer, eller når der er meget kø i området, bliver det til et gerningssted som dette. Graffiti på væggene og spredt affald er tegn på et utrygt sted. På utrygge steder opstår skænderier lettere.",
+        "accident": "En gang imellem sker der trafikulykker på vejene. Ulykker sker oftere på stærkt trafikerede veje, på slidte veje og på veje, hvor fartgrænsen er for høj. De sker også oftere omkring skarpe sving."
       },
       "step5": {
         "title": "Bygninger og veje under opførelse",
-        "planned": "De gennemsigtige blå bygninger har en fastsat byggestart. For de røde som den til højre går byggeriet først i gang, når du vælger en startdato.",
-        "constructing": "Når byggeriet går i gang, jævnes jorden bag et hegn, som til venstre. Siden rejser bygningen sig inden for stilladser, som til højre. Ikonet til højre betyder, at byggeriet er forsinket, fordi der mangler penge.",
-        "demolishing": "En bygning, der bliver lavere etage for etage oppefra, er ved at blive revet ned.",
-        "road": "Også veje ligner byggepladser, indtil de er færdige. Dette ikon betyder, at vejarbejdet er forsinket, fordi der mangler penge.",
-        "signs": "Det blå skilt langs hovedgaden er et vejskilt, som du kan sætte, hvor du vil. Det viser automatisk det næste kryds og navnene på bydelene bagved.",
-        "billboard": "Dette er en reklametavle. Placér den, hvor du vil, så viser den automatisk navnet på en aktiv virksomhed i nærheden.",
+        "planned": "Halvgennemsigtige bygninger er bygninger, hvor byggeriet endnu ikke er gået i gang. De blå har fået grønt lys til byggestart, og byggeriet begynder automatisk, når den tidligere bygning er revet ned. En rød halvgennemsigtig bygning som den til højre er en, hvor du som borgmester holder byggestarten tilbage. Byggeriet begynder først, når du giver grønt lys.",
+        "constructing": "Når arbejdet er gået i gang, rejser bygningen sig i takt med byggeriets fremdrift. Så længe byggeriet står på, betaler du byggeomkostninger hver måned. Hvis du sætter byggeriet på pause, stopper omkostningerne også.",
+        "demolishing": "En bygning, der bliver lavere lidt efter lidt oppefra, er ved at blive revet ned. Nedrivning koster også penge hver måned, men langt mindre end at bygge.",
+        "road": "Veje bygges lidt efter lidt hver måned, ligesom bygninger.",
+        "signs": "Dette er et »dekorationsobjekt«, som du kan sætte, hvor du vil. I modsætning til bygninger og veje er dekorationsobjekter gratis, og de kan placeres frit uden at komme i vejen for andre objekter. Når du sætter dekorationsobjektet vejskilt i nærheden af en vej, udfyldes navnene på det nærliggende kryds og på bydelene bagved automatisk.",
+        "billboard": "Dette er også et dekorationsobjekt. Når du sætter en reklametavle op, viser den automatisk navnet på en aktiv virksomhed i nærheden.",
         "street_parking": "Bilerne langs vejen er parkeret på gaden. Når der ikke er plads nok ved bygningerne, ender bilerne på vejen. Så glider trafikken langsommere, og ulykker sker lettere.",
-        "garage": "Dette er et p-hus i to etager. Det tager imod biler, der ikke er plads til ved bygningerne i samme bydel, og mindsker gadeparkeringen. Med flere etager kan mange biler holde på en lille grund."
+        "garage": "Når du bygger et parkeringsanlæg, begynder bilerne i området at parkere der, og der bliver mindre gadeparkering."
       },
       "step6": {
         "title": "Problemer med placeringen",
-        "nonconforming": "Dette ikon viser en bygning, der ikke overholder byggebestemmelserne for sin parcel. Den bliver ikke repareret og rives derfor ned, når den er blevet for slidt.",
-        "far": "Dette ikon viser en bygning, der ligger langt fra nærmeste vej. Folk og varer har svært ved at komme til og fra, så forlæng en vej tættere på bygningen."
+        "nonconforming": "Du kan indstille byggebestemmelser for hver bydel og parcel. Hvis du ændrer byggebestemmelserne, efter at en bygning er opført, vises ikonet for overtrædelse af byggebestemmelserne, ligesom her. En bygning, der er i strid med bestemmelserne, bliver ikke repareret, og den rives ned, når den er blevet for slidt.",
+        "far": "En bygning, der ligger så langt fra en vej, er svær at komme til og drives ineffektivt. Er det en bolig, tager det lang tid at pendle og købe ind, så færre vælger at bo der. Normalt opføres bygninger kun tæt på veje, men dette kan ske, hvis du fjerner en vej, efter at en bygning er opført, eller bygger et offentligt anlæg et mærkeligt sted."
       },
       "step7": {
         "title": "Advarsler fra anlæg",
-        "capacity": "Radiomaster sørger for kommunikation i byen. Dette ikon viser et anlæg, der kører tæt på sin kapacitetsgrænse. Det kan næsten ikke dække mere efterspørgsel, så overvej at bygge et til.",
-        "disconnected": "Grundvandspumper henter vand fra grundvandsmagasiner. Her er der intet grundvandsmagasin, så pumpen kan ikke køre. Ikonet viser, at der mangler en elledning eller et vandrør. Denne grundvandspumpe mangler et rør til at føre vandet væk.",
-        "stopped": "Når solpanelerne er sat op, omdanner de sollys til strøm uden brændstof. Ikonet viser et forsyningsanlæg, der er standset eller styrtet sammen. Dette solkraftværk står stille.",
-        "understaffed": "Borgerne tager på hospitalet, når de er syge. Dette ikon viser et offentligt anlæg, der ikke kan udføre sin opgave. Dette hospital har ikke nok arbejdskraft. Klik på et anlæg for at se, hvad det mangler."
+        "capacity": "En sendemast leverer internet til hele området omkring den. Dette ikon betyder, at et anlæg er tæt på sin kapacitetsgrænse. Hvis efterspørgslen stiger, bør du overveje at bygge flere anlæg.",
+        "disconnected": "Dette ikon betyder, at en bygning mangler en elledning eller vandledning, som den har brug for. En grundvandspumpe, der pumper grundvand op, skal forbindes med en vandledning.",
+        "stopped": "Dette ikon betyder, at et infrastrukturanlæg til f.eks. el eller vand er standset. Find årsagen, og få det i gang igen.",
+        "understaffed": "Dette ikon betyder, at et offentligt anlæg ikke kan udføre sin opgave. Dette hospital ser ud til at have problemer, fordi det mangler arbejdskraft. Nogle anlæg kan ikke drives uden højtuddannet personale. Tidligt i spillet er der ingen højtkvalificerede sundhedsmedarbejdere i byen, så et hospital kan ikke komme i drift, selvom du bygger det. Byg et universitet først."
       },
       "step8": {
         "title": "Østsiden",
-        "slum": "Små skure, der ligger tæt sammen, er et slumkvarter. Det breder sig, når flere ikke kan finde en bolig, og skrumper, når der er boliger nok.",
-        "monorail": "Toget over vejen er en monorail. Banen kan bygges lige over en vej, så den kan krydse hovedgaden og godssporet helt ud til lufthavnen.",
-        "ropeway": "En svævebane går op ad bjerget. Placer to stationer, og forbind dem, så transporterer den folk selv op ad stejle skråninger.",
-        "stations": "Foran perronen ligger stationsbygningen. Med den kan du samle flere perroner i én station.",
-        "power": "Elledningen fra havvindmølleparken er forbundet med jernbanesporet. Spor leder også strøm, så én tilslutning er nok til hele linjen og depotet.",
-        "checkpoint": "Her ser du bygrænsen indefra. Vejen og jernbanen fortsætter over grænsen. Grænseposten på den anden side er en særlig bygning, hvor turister og gods udefra dukker op."
+        "slum": "Et sted, hvor små skure ligger tæt sammen, er et slumkvarter. Fattige, der ikke kan finde en bolig eller ikke har råd til huslejen, ender i et slumkvarter som dette. Når der er boliger nok, skrumper slumkvartererne af sig selv. De opstår af sig selv på ledig jord tæt på bebyggelsen. Når et slumkvarter først er opstået, kan du hverken opkøbe det eller rive det ned, så pas på ikke at lade attraktiv jord ligge ubebygget hen.",
+        "monorail": "Toget over vejen er en monorail. Den klarer skarpe sving og stejle stigninger godt og er derfor nem at føre gennem tæt bebyggelse.",
+        "ropeway": "I bjergrigt terræn kan du også bruge svævebaner som transportmiddel. De klarer næsten enhver stigning, men de kan ikke dreje undervejs.",
+        "stations": "Dette er en jernbanestation. Læg en jernbaneperron, og sæt en stationsbygning ved siden af den, så fungerer det som en station. Man kan også stige på og af, når der kun er en perron, men med en stationsbygning kan du give stationen et navn og samle flere perroner i én station.",
+        "power": "Jernbane- og monorailspor skal forbindes med elnettet. På spor, der ikke er tilsluttet, kan der ikke køre tog. Forbind en elledning et eller andet sted, så får alle sammenhængende spor og depotet strøm.",
+        "checkpoint": "Her går bygrænsen. Grænseovergangen, som du kan se på den anden side, er en særlig bygning, hvor turister og gods udefra dukker op. I et almindeligt spil kan du ikke røre noget uden for bygrænsen; det kan du kun i scenarieredigering."
       },
       "step9": {
         "title": "Godstog og lufthavn",
-        "border_freight": "Dette er grænsegodsstationen uden for byen. Herfra kører godstogene til den internationale godsterminal i byen.",
-        "overpass": "Her krydser vejen sporene i samme niveau. Følg sporene med øjnene, og se vejbroen i det fjerne.",
-        "airport": "En lufthavn virker, når du bygger en terminal på en parcel, der støder op til en landingsbane. Banen i denne by er kort; normalt skal der en meget længere til.",
-        "freight": "Godstog kører mellem den internationale godsterminal og en godsstation uden for byen og udveksler varer med udlandet. Læg en godsperron ved siden af terminalen, og forbind den med spor.",
-        "depot": "Her er depotet vest for godsstationen. Godstog, metro, monorail og busser har alle brug for et depot, der leverer køretøjer til ruterne.",
-        "lrt": "Midt på vejen kører LRT. På en vej med spor deler den kørebanen med bilerne."
+        "border_freight": "Grænsegodsstationen er også en særlig bygning, hvor gods udefra dukker op. Læg spor mellem den og en international godsterminal, som du kan bygge inden for landets grænser, så kan du fragte gods ind udefra. Du kan selvfølgelig også sende gods ud.",
+        "overpass": "Spor kan krydse en vej i samme niveau som her og danne en jernbaneoverkørsel. Du kan også hæve en af dem, så de krydser hinanden i forskellig højde.",
+        "airport": "Byg en landingsbane og en lufthavnsterminal på jorden ved siden af, så får du en lufthavn, hvor turister udefra ankommer. En lufthavn larmer kraftigt over et stort område, og i omegnen kan der ikke længere bygges højt. Byg den derfor mindst nogle kilometer fra bebyggelsen.",
+        "freight": "Forbind grænsegodsstationen og den internationale godsterminal med en godslinje for at udveksle varer med omverdenen. Læg en godsperron ved siden af stationen, og forbind den med spor.",
+        "depot": "Dette er et depot. Alle linjer – godstog, metro, monorail og bus – har brug for et depot, der sender køretøjerne ud. Hvis et depot når sin kapacitetsgrænse eller ikke kan ansætte folk, kan færre køretøjer køre.",
+        "lrt": "Dette er LRT. Den kan anlægges billigt bagefter i områder, der allerede er bebygget, men hastigheden og transportkapaciteten er beskeden."
       },
       "step10": {
         "title": "Havnefronten og en turistattraktion",
-        "landmark": "Turistattraktioner trækker gæster til uden for byen. Du kan ikke selv bygge dem, så når du finder en, bør du sørge for hoteller og transport, der kan skabe liv i byen.",
-        "port": "Nogle bygninger kan kun opføres ved vandet. Denne containerhavn er en af dem: Den ligger på en parcel ud til havet og udveksler varer med omverdenen med skib.",
-        "cruise": "Krydstogtterminalen tager imod turister, der ankommer med skib. Ligesom containerhavnen bygges den på en parcel ud til havet.",
-        "island": "Ved at fylde havet op kan du endda lave en kunstig ø som denne. Når en bro forbinder den med land, kan du opføre bygninger på den ligesom på fastlandet.",
-        "landfill": "En losseplads er et sted, hvor affald hobes op. Den er billig at bygge, men kræver meget jord og forurener luften omkring sig, så den hører til langt fra boliger."
+        "landmark": "Dette er en turistattraktion. Turister udefra kommer for at se turistattraktioner, så en by uden dem får ingen turister. Også kunstmuseer, udsigtstårne, stadioner og strandresorter regnes som turistattraktioner.",
+        "port": "Nogle bygninger kan kun opføres ved vandet. Denne containerhavn er en af dem, og den udveksler varer med omverdenen med skib.",
+        "cruise": "Krydstogtterminalen er byens port mod havet og tager imod turister, der ankommer med skib.",
+        "island": "Ved at fylde havet op kan du også lave en kunstig ø som denne. Når du har bygget en bro dertil, kan du opføre bygninger ligesom på land. Et område, der først er fyldt op, kan ikke blive til hav igen.",
+        "landfill": "På en losseplads håndteres byens affald. Den er billigere at bygge end et affaldsanlæg, der brænder affaldet, men den kræver meget jord og forurener luften omkring sig, så byg den langt fra boliger. Jo mere affald der dumpes, desto højere bliver terrænet, og forhøjningen bliver liggende, selvom du fjerner lossepladsen."
       },
       "step11": {
         "title": "Anlæg ved hav og bjerg",
-        "oil": "Nogle anlæg står ude i havet. Olieplatformen pumper råolie op fra havbunden.",
-        "oil_base": "En rørledning på havbunden fører råolien til denne olieterminal ved kysten.",
-        "offshore": "Denne havvindmøllepark producerer strøm uden at optage plads på land og sender den i land gennem elledninger.",
-        "ferry": "Færgen sejler mellem to færgelejer ad en færgerute og tager folk og biler med. Serviceværftet ved siden af leverer skibene.",
-        "ore": "Malmen fra metalminen læsses på tog på læssestationen ved siden af og køres til lossestationen ved havnen.",
-        "suburb": "Det blå område er en forstad, der endnu ikke er en del af byen. Senere fører du en vej hertil og byder beboerne velkommen i byen.",
-        "farewell": "Her slutter rundturen. Anlæggene bliver stående, så kom gerne tilbage, når du vil se, hvordan noget bygges. Du kan altid se, hvad ikonerne betyder, under fanen »Advarsler« i visningspanelet."
+        "oil": "Nogle anlæg bygges ude på havet. Offshore-olieplatformen pumper råolie op fra havbunden. Hvis der er olie under havet, kan du pumpe den op med denne bygning.",
+        "oil_base": "Den råolie, som olieplatformen pumper op, sendes gennem en rørledning på havbunden til en olieterminal på land. Derfra kan den sælges til fabrikker i nærheden eller ud af byen.",
+        "offshore": "En havvindmøllepark er også et anlæg, der kan bygges på havet. Den producerer strøm uden at optage plads på land.",
+        "ferry": "Dette er et færgeleje. Færger er kollektiv trafik, som du kan anlægge på havet. Forbind to færgelejer med en færgerute, og opret en linje. Ligesom transport på land har brug for et depot, skal en færgerute forbindes med et serviceværft.",
+        "ore": "Bagest ligger en metalmine, og en minebane går derfra til havnen. I en mine graves metaller op af undergrunden. Modsat en losseplads graver en mine sig dybere ned i terrænet, jo mere den bruges. Et hul, der først er åbnet, bliver der, selvom du lukker minen.",
+        "suburb": "På kortet kan der ligge et »Forstadsboligområde« som dette, der er placeret midlertidigt. Når du låser det op, får byen straks et vist antal nye indbyggere. Men hvis der ikke er job nok, eller hvis transportnettet ikke er udbygget, kan forholdene i byen blive dårligere, så tænk dig godt om, før du låser det op. Veje og bygninger inde i forstadsboligområdet kan du ikke fjerne, og du kan heller ikke opføre nye bygninger der.",
+        "farewell": "Her slutter rundturen i byen. Når du er i tvivl om, hvordan en bygning eller et anlæg bygges i spillet, kan du altid komme tilbage og se på denne by."
       },
       "step12": {
         "title": "Lad byen vokse af sig selv",
-        "run": "Lad først tiden gå. Tryk på »Start« i cockpittet én gang.",
-        "proposal": "Når der bliver få ledige parceller, foreslår byen ved slutningen af en runde at udbygge vejnettet. På kortet er stregerne nye veje, og firkanterne er de parceller, der laves, når vejene er færdige. Tjek de anslåede omkostninger, og tryk derefter på »OK« for at godkende forslaget.",
-        "explain": "Godkendte veje får status »Byggeri planlagt«. Når de er færdige, opstår der parceller langs dem, og indbyggere og virksomheder begynder at opføre bygninger. Du behøver ikke vente på et forslag: Du kan også male et område med »Automatisk byudvikling« i ikonpanelet for at udvide byen. Nu skal du selv anlægge en vej. Tryk på »Næste«."
+        "run": "Nu skal du selv øve dig i at bygge en by. Vi begynder med det mest grundlæggende: hvordan du spiller en runde. Spillet er turbaseret, og tiden i byen står stille, indtil du går videre til næste runde. Hold »Start« i cockpittet nede for at lade der gå en måned.",
+        "proposal": "Det er et stort arbejde at trække hver eneste lille vej i hånden, så spillet kan lave veje automatisk, når byen har få ledige arealer. De foreslåede veje kan nogle gange være lidt unaturlige, så se dem godt igennem, før du trykker på »OK«.",
+        "explain": "De veje, du godkendte, er føjet til byggeplanerne. Byggeriet er ikke begyndt endnu, så hvis der er veje, du ikke har brug for, kan du slette byggeplanerne for dem."
       },
       "step13": {
         "title": "Forbind en vej til forstaden",
-        "description": "Et »Forstadsboligkvarter« uden for byen kan optages, når en vej når dets indgang. Træk en vej fra hovedgaden hen til forstaden. Tryk på »Veje, jernbane og infrastruktur« i ikonpanelet for at åbne byggepanelet.",
-        "confirmed": "Vejplanen er bekræftet. Tryk på “Næste”."
+        "description": "Nu skal du selv trække en vej. Forstadsboligområdet uden for byen har endnu ingen vejforbindelse. Træk en vej fra hovedgaden til forstadsboligområdet længere væk. Tryk på »Veje, jernbane og infrastruktur« i panelet til venstre for at åbne byggepanelet.",
+        "confirmed": "Vejens byggeplan er oprettet. Indtil byggestart kan du når som helst ændre vejens form eller slette den."
       },
       "step14": {
         "title": "Gør vejen færdig",
-        "description": "Vejen er stadig på tegnebrættet. Tryk på “Start” i cockpittet, og lad der gå 2–3 måneder, til vejen er færdig."
+        "description": "Det tager et stykke tid at bygge en vej. Lad der gå omkring 2–3 måneder, og vent, til vejen er færdig."
       },
       "step15": {
         "title": "Parcellerne er klar",
-        "description": "Vejen er færdig, og der er opstået parceller langs den. Beboere og virksomheder bygger selv på parcellerne. Når du bygger, er det ligesom med en vej: vælg en type i byggepanelet, klik på et sted, og bekræft."
+        "description": "Vejen er færdig, og der er opstået parceller langs den. Når du opfører en bygning, foregår det stort set på samme måde: Placer den, hvor du vil, lad tiden gå, og vent, mens byggeriet skrider frem."
       },
       "step16": {
         "title": "Tjek, om der er el",
         "description": "Lad os se på en husstand for at finde ud af, om byens borgere har strøm.\nKlik på boligblokken med den røde markør. Besøg hjemmetælg husstanden under »Lejere« på fanen »Bygning«.",
         "visit": "Med knappen »Besøg hjemmet« øverst i panelet kan du se husstandens bolig indefra. Lad os tage et kig.",
-        "night": "Om natten er strømmangel let at se. Lyset tændes ikke i bygninger uden beboere eller uden strøm."
+        "night": "Om natten er strømmangel let at se. Lyset tændes ikke i bygninger uden beboere eller uden strøm. Denne by ligger stadig helt i mørke."
       },
       "step17": {
         "title": "Byg en transformerstation",
-        "description": "Højspændingsstrømmen fra et kraftværk kan ikke bruges direkte i husstandene. En transformerstation omdanner den til strøm, som boligerne kan bruge, og fordeler den til de omkringliggende bygninger, der er forbundet med vej. Byg en »Transformerstation« på parcellen med den røde markør ved etageboligblokken."
+        "description": "Højspændingsstrømmen fra et kraftværk kan ikke bruges direkte i husstandene. En transformerstation omdanner den til strøm, som boligerne kan bruge, og fordeler den til bygningerne i området omkring den. Byg en »Transformerstation« på parcellen med den røde markør ved etageboligblokken. Begynd med at klikke på bygningsikonet blandt ikonerne til venstre."
       },
       "step18": {
         "title": "Forbind med en elledning",
-        "description": "En elledning fra havvindmølleparken når allerede byen. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra transformerstationens tilslutningspunkt til masten med den røde markør."
+        "description": "Egentlig tager det tid at bygge, men da dette er en tutorial, sprang vi byggetiden over. Fra havvindmølleparken går der allerede en elledning helt ind til byen. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Elledning« under »El«, og træk en ledning fra transformerstationens tilslutningspunkt til masten med den røde markør."
       },
       "step19": {
         "title": "Bekræft elforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, og vent på, at strømmen fra havvindmølleparken når transformerstationen."
+        "description": "Tryk på »Start« for at lade tiden gå, og vent på, at strømmen fra havvindmølleparken når transformerstationen. Der går omkring to måneder, før transformerstationen er i gang."
       },
       "step20": {
         "title": "Tjek lyset igen",
         "description": "Besøg den samme husstand ved den røde markør igen. Er der stadig mørkt, så gå ud med Esc, lad tiden gå, og kom tilbage.",
-        "night": "Se byen om natten igen. Tjek, at der nu er lys i vinduerne i den før så mørke boligblok."
+        "night": "Lad os se på byen om natten en gang til. Nu er der lys i byen, som var mørk før."
       },
       "step21": {
         "title": "Find en vandkilde",
-        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra en vandkilde ved vandkanten og sendes ud til byen. Find først ud af, hvor der kan hentes vand ind. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
+        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra vandkilder ved vandkanten eller fra grundvandsmagasiner og sendes ud til byen. Find først ud af, hvor der kan hentes vand ind. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
         "show": "Vælg »Naturressourcer« blandt de lodrette faner, og skift til »Vis«. Vandkilder vises med lyseblåt på kortet. Klik på teksten “Vandkilde” på kortet for at åbne detaljerne."
       },
       "step22": {
         "title": "Byg et vandindtag",
-        "description": "Et vandindtag henter vand fra en vandkilde og skal derfor bygges ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Da det er en tutorial, springes byggetiden over.",
+        "description": "Et vandindtag skal bygges på jord ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden.",
         "confirmed": "Placeringen af vandindtaget er bekræftet. Tryk på “Næste”."
       },
       "step23": {
         "title": "Byg en vanddistributionsstation",
-        "description": "Det vand, der hentes ind, kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler en vanddistributionsstation vand til de omkringliggende bygninger, der er forbundet med vej. Byg en »Vanddistributionsstation« på parcellen med den røde markør."
+        "description": "Det vand, der hentes ind, kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler en vanddistributionsstation vand til bygningerne i området omkring den. Byg en »Vanddistributionsstation« på parcellen med den røde markør."
       },
       "step24": {
         "title": "Forbind med en vandledning",
@@ -149,12 +149,12 @@
       },
       "step25": {
         "title": "Bekræft vandforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, klik på vanddistributionsstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at den modtagne mængde »Råvand under tryk« ikke er 0. Det kan tage et par måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
+        "description": "Tryk på »Start« for at lade tiden gå, klik på vanddistributionsstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at »Modtaget mængde« for »Råvand under tryk« ikke er 0. Det kan tage nogle måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
       "step26": {
         "title": "Indlem forstadsboligområdet",
-        "description": "Vejen er åben, så du nu kan indlemme forstaden for enden af din gade. Forstadsboligområder indlemmes i byen med indlemmelsespoint, når de er forbundet med vej. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
-        "annex": "I detaljepanelet kan du se beboernes færdighedsprofil, forventet befolkningstal, forventet el- og vandforbrug samt de krævede point. Betingelserne er opfyldt, så tryk på »Annex Suburb« for at indlemme området i byen, og tryk derefter på »Næste«."
+        "description": "Nu skal du låse forstadsboligområdet op. Så længe et forstadsboligområde har vejforbindelse, kan du låse det op når som helst. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
+        "annex": "I detaljepanelet kan du se kvalifikationsprofilen for de indbyggere, der kommer til, når området låses op, hvor mange de forventes at blive, og cirka hvor meget el og vand der skal bruges. Betingelserne er opfyldt, så tryk på »Indlem forstaden« for at byde området velkommen i byen, og tryk på »Næste«, når det er gjort."
       },
       "step27": {
         "title": "Åbn en metrolinje",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Få metroen til at køre",
-        "run": "Tryk på »Start« for at lade tiden gå. Togene ankommer, og linjen begynder at køre.",
+        "run": "Det tager tid, før køretøjerne når frem til linjen og begynder at køre. Lad der gå 1–2 måneder.",
         "watch": "Metroen kører. Monorail, LRT, busser, færger og godstog kommer i gang på samme måde, når du åbner en linje."
       },
       "step29": {
@@ -212,11 +212,11 @@
       "homeDark": "Der er dunkelt i stuen. Kun en knækket ledning hænger fra loftet. Der er endnu ingen strøm i hjemmet.\nI husstandens panel kan du også se, hvor meget den har modtaget af hver vare.",
       "homeLit": "Loftslampen lyser! Strømmen fra kraftværket er nået frem via ledningen og transformerstationen.",
       "openRoad": "Tryk på vejikonet for at åbne byggepanelet.",
-      "selectRoad": "Vælg den 2-sporede vej i terrænniveau under »Gade«. Kun de tilladte typer kan vælges.",
+      "selectRoad": "Vælg den tosporede vej i terrænniveau under »Gade«.",
       "placeStart": "Venstreklik inde i den blå cirkel for at placere vejens startpunkt.",
       "placeEnd": "Venstreklik inde i den røde cirkel for at placere vejens slutpunkt.",
-      "finalizeRoad": "Højreklik i 3D-visningen for at fastlægge vejens form.",
-      "confirmRoad": "Tryk på “Bekræft” i byggepanelet.",
+      "finalizeRoad": "Højreklik hvor som helst på skærmen for at fastlægge vejens form.",
+      "confirmRoad": "Vil du ændre formen, kan du gøre det nu. Her er terrænet fladt, men hvis du bygger en vej på en skråning, på en viadukt eller i en tunnel, afhænger byggeomkostningerne af formen. Prøv forskellige former, og find den linjeføring, der bliver billigst at bygge. Når du er tilfreds, trykker du på »Bekræft« i byggepanelet.",
       "failed": "Forberedelsen eller kommunikationen mislykkedes. Hvis det ikke hjælper at prøve igen, så afslut og start tutorialen i en ny by.",
       "retry": "Prøv igen",
       "placementRequired": "Brug den type og de positioner, som vejledningen viser.",

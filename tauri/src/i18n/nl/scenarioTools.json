@@ -85,7 +85,7 @@
       "reloadParameters": "Parameters opnieuw laden",
       "parametersReloaded": "Parameters opnieuw geladen en de stad opnieuw geopend",
       "masterTab": "Stamgegevens",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Buitenwijk maken"
     },
     "masterOverride": {
       "help": "Bewerk de overschrijving van de stamgegevens in het geopende scenario. Waarden schrijf je in YAML. Een opgeslagen overschrijving werkt pas nadat je het scenario opslaat en opnieuw opent (gebouwen, wegen en dergelijke nemen de stamwaarden over op het moment dat ze worden gemaakt, dus stel de overschrijving in voordat je ze maakt).",

@@ -85,7 +85,7 @@
       "reloadParameters": "Znovu načíst parametry",
       "parametersReloaded": "Parametry byly znovu načteny a město znovu otevřeno",
       "masterTab": "Kmenová data",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Vytvořit příměstskou oblast"
     },
     "masterOverride": {
       "help": "Upravte přepsání kmenových dat uložené v otevřeném scénáři. Hodnoty se zapisují v YAML. Uložené přepsání se projeví, když scénář uložíte a znovu otevřete (budovy, silnice apod. si při vytvoření kopírují hodnoty z kmenových dat, proto přepsání nastavte dřív, než je vytvoříte).",

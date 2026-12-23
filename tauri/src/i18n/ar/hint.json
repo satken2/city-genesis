@@ -71,7 +71,7 @@
     "scenarioTools": "حرّر مدينة السيناريو بالجملة: أكمل الطرق والمباني دفعة واحدة، وأنشئ الموارد والجهات الاقتصادية، واضبط مهارات المواطنين.",
     "questEdit": "حرّر شروط الإنجاز ومهلته ومكافآته واسمه.",
     "propertyEdit": "عدّل قيم الكيان مباشرة واحفظها.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "راجع سمات سكان الضاحية واتصالها بالطرق والطلب المتوقع على المرافق، وضمّها إن لم تكن مضمومة بعد.",
+    "suburbCreation": "انقر بالزر الأيسر في العرض ثلاثي الأبعاد لرسم حدود الضاحية، وبالأيمن لإغلاقها. ثم ضع المداخل على الحدود بضغط Shift مع النقر الأيسر (أو بأداة المداخل) وأنشئ الضاحية."
   }
 }

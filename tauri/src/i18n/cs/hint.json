@@ -71,7 +71,7 @@
     "scenarioTools": "Hromadné úpravy města ve scénáři: dokončení silnic a budov, vytváření zdrojů a ekonomických subjektů, úprava kvalifikace občanů.",
     "questEdit": "Úprava podmínek, termínu, odměn a názvu úspěchu.",
     "propertyEdit": "Přímá úprava hodnot entity s uložením.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
-    "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
+    "suburbDetail": "Zkontrolujte profil obyvatel, silniční spojení a očekávanou poptávku po infrastruktuře a oblast připojte k městu, pokud ještě připojená není.",
+    "suburbCreation": "Levým kliknutím ve 3D zobrazení nakreslete obvod oblasti a pravým ho uzavřete. Pak na obvod umístěte vstupy pomocí Shift+levé kliknutí (nebo nástrojem pro vstupy) a oblast vytvořte."
   }
 }

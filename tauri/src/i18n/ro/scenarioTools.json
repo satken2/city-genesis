@@ -85,7 +85,7 @@
       "reloadParameters": "Reîncarcă parametrii",
       "parametersReloaded": "Parametrii au fost reîncărcați și orașul a fost redeschis",
       "masterTab": "Date de bază",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Creează o zonă suburbană"
     },
     "masterOverride": {
       "help": "Editează suprascrierile datelor de bază din scenariul deschis. Valorile se scriu în YAML. O suprascriere salvată intră în vigoare după ce salvezi și redeschizi scenariul (clădirile, drumurile și altele copiază valorile din datele de bază la creare, așa că stabilește suprascrierea înainte să le creezi).",
