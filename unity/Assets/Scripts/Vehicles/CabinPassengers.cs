@@ -18,7 +18,8 @@ internal sealed class CabinPassengers
     {
         public readonly Kind Kind;
         public readonly Vector3 Position;
-        public Place(Kind kind, Vector3 position) { Kind = kind; Position = position; }
+        public readonly bool Forward;
+        public Place(Kind kind, Vector3 position, bool forward) { Kind = kind; Position = position; Forward = forward; }
     }
 
     /// <summary>Joint angles of one limb from base to tip (rad), positive swinging the part below forward, as in the shader.</summary>
@@ -47,7 +48,7 @@ internal sealed class CabinPassengers
         {
             Kind? kind = node.name.StartsWith("cabin_sit") ? Kind.Sit : node.name.StartsWith("cabin_hold") ? Kind.Hold
                 : node.name.StartsWith("cabin_stand") ? Kind.Stand : null;
-            if (kind.HasValue) places.Add(new Place(kind.Value, cabin.InverseTransformPoint(node.position)));
+            if (kind.HasValue) places.Add(new Place(kind.Value, cabin.InverseTransformPoint(node.position), node.name.StartsWith("cabin_sit_forward")));
         }
         foreach (var place in places) if (place.Kind != Kind.Hold) { floor = place.Position.y; break; }
         root = new GameObject("Passengers", typeof(MeshFilter), typeof(MeshRenderer));
@@ -96,9 +97,14 @@ internal sealed class CabinPassengers
     private void AddPerson(Figure figure, Place place, float turn, List<Vector3> positions, List<Vector3> normals,
         Dictionary<string, (Material material, List<int> triangles)> parts)
     {
-        // People sit with their backs to the wall and hold straps facing the windows.
         float side = Mathf.Sign(place.Position.x);
-        var rotation = place.Kind == Kind.Stand ? Quaternion.Euler(0, turn, 0) : Quaternion.LookRotation(place.Kind == Kind.Sit ? Vector3.left * side : Vector3.right * side);
+        var rotation = place.Kind switch
+        {
+            Kind.Stand => Quaternion.Euler(0, turn, 0),
+            Kind.Hold => Quaternion.LookRotation(Vector3.right * side),
+            Kind.Sit when place.Forward => Quaternion.identity,
+            _ => Quaternion.LookRotation(Vector3.left * side)
+        };
         Limb leg = default, arm = new() { Base = .06f, Middle = .2f }, holding = arm;
         Vector3 feet = place.Position;
         if (place.Kind == Kind.Sit)

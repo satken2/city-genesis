@@ -45,6 +45,8 @@ Models live in `Assets/Models/Vehicles/{vehicle_type}/`, with originals in `blen
 | `wagon`, `wagon_{n}` | Freight wagons |
 | `{model}_close`, `{model}_far` | Optional Close and Far models |
 
+On passenger lines, all appearances of a vehicle type share one cabin model at `Assets/Models/Interiors/vehicle/{vehicle_type}.fbx`. The original is in `blender/interiors.blend`. Unity replaces the leading vehicle’s body with this model only while the camera is inside. The cabin shares the body’s origin and length scale. Markers in the cabin model position the camera and passengers. Optional light markers allow separate rooms on different levels, such as the decks of a ferry, to have their own lighting.
+
 Moving vehicles use a `LODGroup` to switch models by projected size. The thresholds are Close at 12% or more of screen height, Far below 3.5%, and Normal in between. Keep the origin and placement dimensions consistent across levels. Smooth curved body panels and split normals at window frames and creases. Cut the body along the windshield boundary so glass and body panels do not cover the same surface.
 
 For street parking, `ParkedVehicleManager` applies the same thresholds to the longest dimension of the Normal model and batches vehicles by type, appearance, detail level, and paint. Placement updates also account for changes in camera height and field of view.

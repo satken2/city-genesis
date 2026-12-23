@@ -291,8 +291,36 @@ public static partial class VehicleQA
             accessTimings.Add(kind + " coverage: initial, paused, stationary, pan, small pans, jump, streaming, cap");
         }
     }
+    static void TransitCabins()
+    {
+        foreach (int type in new[] {12,14,20,21,24,30})
+        {
+            var prefab = Resources.Load<GameObject>($"Models/Interiors/vehicle/{type}");
+            Check(prefab != null, $"Missing ride cabin {type}");
+            var cabin = UnityEngine.Object.Instantiate(prefab);
+            var mesh = cabin.GetComponentInChildren<MeshFilter>();
+            var collider = mesh.gameObject.AddComponent<MeshCollider>();
+            collider.sharedMesh = mesh.sharedMesh;
+            var nodes = cabin.GetComponentsInChildren<Transform>();
+            Vector3 Eye(string marker)
+            {
+                var eye = Array.Find(nodes, node => node.name.StartsWith(marker));
+                Check(eye != null, $"Missing {marker} in cabin {type}");
+                return cabin.transform.InverseTransformPoint(eye.position);
+            }
+            Vector3 driver = Eye("cabin_eye_driver"), right = Eye("cabin_eye_right");
+            Check(driver.z > 0 && Mathf.Abs(right.x) > 0, $"Invalid eye positions in cabin {type}");
+            Check(Array.Exists(nodes, node => node.name.StartsWith("cabin_sit")), $"Missing passenger seats in cabin {type}");
+            Physics.SyncTransforms();
+            foreach (var (eye, direction) in new[] {(driver, Vector3.forward), (right, Vector3.right), (Vector3.Reflect(right, Vector3.right), Vector3.left)})
+                Check(!collider.Raycast(new Ray(eye, direction), out _, 50), $"Blocked cabin {type} view towards {direction}");
+            UnityEngine.Object.DestroyImmediate(cabin);
+        }
+    }
+
     static void TransitPlacement()
     {
+        TransitCabins();
         EnsureCityValues();
         var models=new GameObject("PlacementModels").AddComponent(game.GetType("ModelManager"));
         game.GetType("ModelManager").GetProperty("Instance").SetValue(null,models);
@@ -404,17 +432,26 @@ public static partial class VehicleQA
         var bounds=pickedCar.GetComponentInChildren<Renderer>().bounds;
         var ray=new Ray(bounds.center+Vector3.up*100,Vector3.down);
         Physics.SyncTransforms();
-        object[] pickArgs={ray,0};
-        Check((bool)Call(manager,"TryPick",pickArgs) && (int)pickArgs[1]==123,"Vehicle selection loses line identity when overlay is absent");
+        var cameraObject = new GameObject("RideSelectionCamera");
+        var camera = cameraObject.AddComponent<Camera>();
+        camera.transform.SetPositionAndRotation(ray.origin, Quaternion.LookRotation(ray.direction,Vector3.forward));
+        manager.GetType().GetProperty("Instance").SetValue(null,manager);
+        var pick = game.GetType("MovingObjectSelection").GetMethod("Pick",Flags);
+        object PickRide() => pick.Invoke(null,new object[]{camera,ray,false});
+        var ride = PickRide();
+        Check(ride != null && (int)Get(ride,"lineId")==123,"Vehicle selection loses line identity when overlay is absent");
+        Check((string)ride.GetType().GetProperty("Cabin").GetValue(ride)=="20","Ride cabin must use the vehicle type, independent of appearance");
         object[] trainArgs={ray,0,0,0f};
         Check((bool)Call(manager,"TryPickTrain",trainArgs) && (int)trainArgs[1]==123 && (int)trainArgs[2]==0,"Vehicle selection loses the train within its line");
         var blocker=GameObject.CreatePrimitive(PrimitiveType.Cube);
         blocker.transform.position=bounds.center+Vector3.up*20; blocker.transform.localScale=Vector3.one*10;
         Physics.SyncTransforms();
-        Check(!(bool)Call(manager,"TryPick",pickArgs),"Vehicle behind a building is selected");
+        Check(PickRide()==null,"Vehicle behind a building is selected");
         UnityEngine.Object.DestroyImmediate(blocker);
         Call(manager,"HideUnused",true);
-        Check(!(bool)Call(manager,"TryPick",pickArgs),"Pooled vehicle is selectable");
+        Check(PickRide()==null,"Pooled vehicle is selectable");
+        UnityEngine.Object.DestroyImmediate(cameraObject);
+        manager.GetType().GetProperty("Instance").SetValue(null,null);
         // Even without path management, do not access road geometry in an update with no consist to render.
         Set(data,"vehicle_count",0);
         Call(manager,"RebuildLines",sourceList);

@@ -26,6 +26,11 @@ foreach ($vehicleType in @('10','11','12','13','14','15','20','21','22','23','24
         if (Test-Path -LiteralPath $modelSource) { Copy-Item -LiteralPath $modelSource -Destination $destination -Recurse -Force }
     }
 }
+foreach ($relativeRoot in @('Assets/Models/Interiors','Assets/Resources/Models/Interiors')) {
+    $destination = Join-Path $qaRoot $relativeRoot
+    New-Item -ItemType Directory -Path $destination -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $unityRoot "$relativeRoot/vehicle") -Destination $destination -Recurse -Force
+}
 foreach ($relativeRoot in @('Assets/Models/Props','Assets/Resources/Models/Props')) {
     $destination = Join-Path $qaRoot $relativeRoot
     New-Item -ItemType Directory -Path $destination -Force | Out-Null

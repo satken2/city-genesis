@@ -26,19 +26,32 @@ internal sealed class RideCabin
         root = Object.Instantiate(prefab);
         root.name = "RideCabin";
         root.SetActive(false);
-        var bounds = VehicleModelResolver.ModelBounds(root.transform);
+        bool hasLamps = false;
         foreach (var node in root.GetComponentsInChildren<Transform>(true))
         {
             if (node.name.StartsWith("cabin_eye_driver")) driverEye = root.transform.InverseTransformPoint(node.position);
             else if (node.name.StartsWith("cabin_eye_right")) rightEye = root.transform.InverseTransformPoint(node.position);
+            else if (node.name.StartsWith("cabin_lamp"))
+            {
+                AddLamp(root.transform.InverseTransformPoint(node.position));
+                hasLamps = true;
+            }
         }
         // Lit only by its own lamps and the ambient light; the sun would shine through the roof wherever its shadows are off or coarse.
         foreach (var renderer in root.GetComponentsInChildren<Renderer>(true)) renderer.renderingLayerMask = InteriorMode.InteriorLightLayer;
-        for (float z = bounds.min.z + LampSpacing * .5f; z < bounds.max.z - LampSpacing * .5f; z += LampSpacing)
-            InteriorMode.CreateRoomPointLight(root.transform, "Lamp", new Vector3(0, bounds.max.y - .5f, z), new Color(1f, .97f, .92f), LampIntensity, LampRange)
-                .GetUniversalAdditionalLightData().renderingLayers = InteriorMode.InteriorLightLayer;
+        // 船橋と客室のように階や幅が異なる部屋では、天井の中央一列では照らせないため、モデル内の配置を優先する。
+        if (!hasLamps)
+        {
+            var bounds = VehicleModelResolver.ModelBounds(root.transform);
+            for (float z = bounds.min.z + LampSpacing * .5f; z < bounds.max.z - LampSpacing * .5f; z += LampSpacing)
+                AddLamp(new Vector3(0, bounds.max.y - .5f, z));
+        }
         passengers = new CabinPassengers(root.transform);
     }
+
+    private void AddLamp(Vector3 position) =>
+        InteriorMode.CreateRoomPointLight(root.transform, "Lamp", position, new Color(1f, .97f, .92f), LampIntensity, LampRange)
+            .GetUniversalAdditionalLightData().renderingLayers = InteriorMode.InteriorLightLayer;
 
     public bool Visible
     {
@@ -52,7 +65,12 @@ internal sealed class RideCabin
         }
     }
 
-    public Vector3 Eye(RideView view) => view == RideView.Driver ? driverEye : view == RideView.Right ? rightEye : new Vector3(-rightEye.x, rightEye.y, rightEye.z);
+    public Vector3 Eye(RideView view)
+    {
+        var eye = view == RideView.Driver ? driverEye : rightEye;
+        if (view == RideView.Left) eye.x = -eye.x;
+        return Vector3.Scale(eye, root.transform.localScale);
+    }
 
     /// <summary>Follow the body. length is its scale along the car, which fits models to the nominal car length.</summary>
     public void Place(Vector3 position, Quaternion rotation, float length)
