@@ -30,7 +30,7 @@ FBX は `Assets/Models/Buildings/{prefix}/{番号}/{パーツ名}.fbx` に置き
 | `base-prebuilt` / `mid-prebuilt` / `top-prebuilt` | 既成建物の段。マッシュアップの棟は `mashup-{model_prefix}-base-prebuilt` などの名前にする |
 | `port_*` / `yard_*` / `site_*` | 港・車両基地・オープンスペース・供給処理施設・病院・消防署・警察署・露天掘り・採石場・ガソリンスタンド・小屋・農場・設備どうしがつながる工場・建物のまわりの駐車場の部品 |
 | `scaffold-*` / `frame-*` / `crane-*` / `city-crane-*` / `earth-scatter{n}` / `hoarding-wall` / `pile-driver` / `construction-prebuilt` / `demo-*` / `excavator` | 工事中・解体中の現場 |
-| `far` / `mashup-{model_prefix}-far` / `site_{名前}_far` | 遠景モデル（建物全体・棟ごと・供給処理施設と露天掘り・採石場・ガソリンスタンド・設備どうしがつながる工場の設備ごと・病院・消防署・警察署・小屋・農場の棟ごと） |
+| `far` / `mashup-{model_prefix}-far` / `site_{名前}_far` / `port_{名前}_far` | 遠景モデル（建物全体・棟ごと・供給処理施設と露天掘り・採石場・ガソリンスタンド・設備どうしがつながる工場の設備ごと・病院・消防署・警察署・小屋・農場の棟ごと・港の施設と荷役設備と荷ごと） |
 | `{パーツ名}_close` | 接写用のモデル |
 | `road_access_{種類}_{識別子}` | モデルの中に置く、道路への間口の目印（空のオブジェクト） |
 | `rotor` で始まる名前 | モデルの中の、稼働中の建物で稼働率に応じて回る子のメッシュ（風車の羽根） |

@@ -5,7 +5,7 @@ using UnityEngine;
 
 /// <summary>
 /// Landward port (MODEL_PORT) placement plan. Pure data determining facility modules (port_building),
-/// handling cranes (port_crane), yard cargo (stacked port_container or individual ground port_cargo),
+/// handling cranes (port_crane), yard cargo (stacked port_container, individual ground port_cargo, or merging heaps port_heap),
 /// and in-site roads from water edge, yard, and parcel edge 0 (road side).
 ///
 /// All coordinates use local XZ relative to center_point. Placement depends only on standard-model dimensions and input geometry,
@@ -69,6 +69,7 @@ public static class PortLayout
     private const int MAX_STACKS = 800;                  // Maximum piles per port (limits vertices on huge parcels).
     private const float FOOTPRINT_TOLERANCE = 0.05f;     // Tolerance for checking facility-module fit within the parcel (m).
     private const float CARGO_GAP = 1f;                  // Gap between adjacent ground cargo items (m).
+    private const float HEAP_MERGE = .43f;               // Share of a heap's length that runs into its neighbor's in the row.
     private const float MIN_CARGO_SIZE = 0.5f;           // Minimum ground-cargo slot side length (m), preventing a collapsed grid for dimensionless parts.
 
     /// <summary>
@@ -86,9 +87,13 @@ public static class PortLayout
         public float Length;
         public float Width;
         public float Gap;
+        public float Merge;    // Length by which neighbors along the row overlap instead of keeping the gap.
         public int Bays;
         public int Rows;
         public int MaxTiers;
+
+        /// <summary>Spacing of slots along the water edge (m).</summary>
+        public float Pitch => Length + Gap - Merge;
     }
 
     /// <summary>Stacked 20ft container layout (port_container).</summary>
@@ -98,7 +103,7 @@ public static class PortLayout
     };
 
     /// <summary>
-    /// Ground cargo layout (port_cargo: bulk piles/tanks/fish boxes, etc.). bounds is the union of part bounds (local +Z along water edge).
+    /// Ground cargo layout (port_cargo: pallets/fish boxes/boats, etc.). bounds is the union of part bounds (local +Z along water edge).
     /// Slots symmetrically expand this rectangle around origin (prevent neighboring overlaps even with off-center origins); no stacking.
     /// </summary>
     public static CargoSpec GroundCargoSpec(Bounds bounds)
@@ -114,6 +119,18 @@ public static class PortLayout
             Rows = Mathf.Max(1, Mathf.RoundToInt(CARGO_BLOCK_DEPTH / width)),
             MaxTiers = 1,
         };
+    }
+
+    /// <summary>
+    /// Heap layout (port_heap: ore, stone, sand). A ground cargo whose neighbors along the row run into each other, so a row reads as
+    /// the long ridge a stacker leaves. Empty slots break the ridge into separate heaps.
+    /// </summary>
+    public static CargoSpec HeapSpec(Bounds bounds)
+    {
+        CargoSpec spec = GroundCargoSpec(bounds);
+        spec.Merge = CARGO_GAP + spec.Length * HEAP_MERGE;
+        spec.Bays = Mathf.Max(1, Mathf.RoundToInt(CARGO_BLOCK_LENGTH / spec.Pitch));
+        return spec;
     }
 
     /// <summary>
@@ -384,7 +401,7 @@ public static class PortLayout
                 vMin = Mathf.Min(vMin, pv); vMax = Mathf.Max(vMax, pv);
             }
 
-            float slotU = spec.Length + spec.Gap;
+            float slotU = spec.Pitch;
             float slotV = spec.Width + spec.Gap;
             float pitchU = spec.Bays * slotU + BLOCK_AISLE;
             float pitchV = spec.Rows * slotV + BLOCK_AISLE;
@@ -407,7 +424,7 @@ public static class PortLayout
                             {
                                 return;
                             }
-                            float cu = bu * pitchU + bay * slotU + slotU * 0.5f;
+                            float cu = bu * pitchU + bay * slotU + (spec.Length + spec.Gap) * 0.5f;
                             uint hash = Hash(Hash(Hash(Hash(seed, bu), bay), bv), row);
                             if (Unit(hash) >= FILL_RATIO)
                             {
@@ -572,7 +589,7 @@ public static class PortLayout
 
     /// <summary>
     /// Ground-cargo kind index (0–count−1), constant within a block row.
-    /// Bulk piles/tanks normally group by commodity; changing kind per slot would produce a patchwork.
+    /// Bulk piles normally group by commodity; changing kind per slot would produce a patchwork.
     /// </summary>
     public static int CargoKind(Stack stack, int count)
     {

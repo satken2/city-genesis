@@ -17,6 +17,8 @@ using UnityEngine;
 /// - 農地は地形に沿う作付けの面に畝の模様を残す。株のメッシュは遠景では使わない。
 /// - A landfill's garbage, soil, and roads (<see cref="OpenSpaceLayout.Surface.FarLift"/>) cover the hill the backend has raised.
 /// - Depot: a strip of the track material along each track, the shed's `yard_shed*_far` where the detailed mesh stands them, and the units around the tracks as a plant's.
+/// - Port: the quay slab, yard, and in-site roads, and the `{part}_far` of its facility module, cranes, and yard cargo where the detailed mesh stands them.
+///   Parts without distant models are left out.
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
@@ -98,7 +100,11 @@ public static class FarBuildingMeshBuilder
                 if (modelType == Constants.MODEL_PARK) AddTrees(ground, center, Ground, parts);
             }
         }
-        if (modelType == Constants.MODEL_RAIL_YARD)
+        if (modelType == Constants.MODEL_PORT)
+        {
+            AddPort(buildingData, prefix, parts);
+        }
+        else if (modelType == Constants.MODEL_RAIL_YARD)
         {
             AddRailYard(buildingData, prefix, Ground, parts);
         }
@@ -203,6 +209,68 @@ public static class FarBuildingMeshBuilder
                     MashupBuildingMeshBuilder.WingHeight(placement, prefix, variantNumber, floorHeight), Quaternion.Euler(0f, -rotation + 180f, 0f),
                     new Vector3(offset.x, baseY, offset.y), parts);
             }
+        }
+    }
+
+    private const float ContainerUse = .25f; // Operation rate whose container piles stand for the yard from afar, since the mesh does not follow the rate as the detailed yard does.
+
+    private const float PortRoadLift = .3f;  // Keeps the in-site roads clear of the yard's depth from afar (m).
+
+    private static void AddPort(BuildingSummary buildingData, string prefix, BuildingMeshParts parts)
+    {
+        PortBuildingMeshBuilder.Site site = PortBuildingMeshBuilder.ResolveSite(buildingData);
+        Mesh slab = PortBuildingMeshBuilder.SlabMesh(buildingData, site, out Material[] slabMaterials);
+        if (slab != null)
+        {
+            AddMesh(slab, slabMaterials, parts);
+            Object.Destroy(slab);
+        }
+        Material floor = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
+        if (floor != null) AddGround(site.Yard, floor, site.Ground, parts, ModularBodyBuilder.GROUND_UV_SCALE);
+        Material asphalt = BuildingMeshUtils.GetPartBySuffixScan(prefix, PortLayout.ROAD_PART, site.VariantNumber) is GameObject road
+            ? BuildingMeshUtils.GetModuleMaterials(road)?[0] : null;
+        foreach (OpenSpaceLayout.Surface surface in site.Plan.Roads)
+        {
+            if (asphalt != null && surface.Material == PortLayout.ROAD_PART)
+                AddSurface(new OpenSpaceLayout.Surface { Polygon = surface.Polygon, Holes = surface.Holes, Lift = PortRoadLift }, asphalt, site.Ground, parts);
+        }
+
+        CachedModelGeometry Far(string from, string part) => GetModelGeometry(BuildingMeshUtils.GetPartBySuffixScan(from, part + "_far", site.VariantNumber));
+        void Stand(CachedModelGeometry model, Vector2 at, float y, Vector2 forward, float tall = 1f)
+        {
+            if (model != null)
+                AddTransformed(model, Matrix4x4.TRS(new Vector3(at.x, y, at.y), Quaternion.LookRotation(new Vector3(forward.x, 0f, forward.y)), new Vector3(1f, tall, 1f)), parts);
+        }
+        PortLayout.Module module = site.Plan.Module;
+        if (module != null && Far(prefix, "port_building") is CachedModelGeometry building)
+            AddTransformed(building, Matrix4x4.TRS(new Vector3(module.Position.x, site.ModuleY, module.Position.y), module.Rotation, Vector3.one), parts);
+        CachedModelGeometry craneModel = Far(prefix, "port_crane");
+        foreach (PortLayout.Crane crane in site.Plan.Cranes) Stand(craneModel, crane.Position, crane.Y, crane.Normal);
+
+        CachedModelGeometry[] cargo = site.CargoParts.ConvertAll(part => Far(part.prefix, part.name)).ToArray();
+        foreach (PortLayout.Stack stack in site.Plan.Stacks)
+        {
+            int kind = site.Stacked ? PortLayout.TierColor(stack, 0, cargo.Length) : PortLayout.CargoKind(stack, cargo.Length);
+            int tiers = 1;
+            if (site.Stacked)
+            {
+                for (tiers = 0; tiers < stack.Tiers && PortLayout.TierUse(stack, tiers) < ContainerUse; tiers++) { }
+                if (tiers == 0) continue;
+            }
+            Stand(cargo[kind], stack.Center, PortBuildingMeshBuilder.StackBase(stack, site.Plan.Cargo.Length, site.Plan.Cargo.Width, site.Ground), stack.Along, tiers);
+        }
+    }
+
+    /// <summary>Add a mesh already in the building's coordinates.</summary>
+    private static void AddMesh(Mesh mesh, Material[] materials, BuildingMeshParts parts)
+    {
+        int first = parts.vertices.Count;
+        parts.vertices.AddRange(mesh.vertices);
+        parts.uvs.AddRange(new Vector2[mesh.vertexCount]);
+        for (int s = 0; s < mesh.subMeshCount; s++)
+        {
+            List<int> triangles = parts.TrianglesFor(materials[s]);
+            foreach (int index in mesh.GetTriangles(s)) triangles.Add(first + index);
         }
     }
 

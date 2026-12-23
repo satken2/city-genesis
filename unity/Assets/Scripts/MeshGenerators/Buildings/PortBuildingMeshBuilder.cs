@@ -8,8 +8,8 @@ using NetTopologySuite.Geometries;
 ///
 /// For ports on coastal parcels (PARCEL_SHORE). Determine the water edge (ship docking line) and landward yard (cargo-handling ground);
 /// place handling cranes (port_crane) at the water edge, facility modules (port_building: gate/buildings) at parcel edge 0 (road side),
-/// and port-specific yard cargo between them (stacked port_container or individual ground-level port_cargo).
-/// Ports that have the quay-edge part (port_quay: curb, bollard, fenders) get it tiled along the water edge.
+/// and port-specific yard cargo between them (stacked port_container, individual ground-level port_cargo, or merging heaps port_heap).
+/// Ports that have the quay-edge part (port_quay: curb, bollard, fenders, crane rails) get it tiled along the water edge.
 /// Ports whose own folder has the road material part (site_asphalt) also get in-site roads from the gate to the water edge.
 /// <see cref="PortLayout"/> determines placement.
 ///
@@ -23,7 +23,8 @@ using NetTopologySuite.Geometries;
 ///   a thick board (quay slab); never derive the line here. Water edge = cut-line edges; yard = slab area.
 ///
 /// visual_variant(1) selects exterior models as for other buildings (F_建物メッシュの生成); visual_variant2 seeds
-/// yard cargo placement. Close-up uses `_close` parts at identical positions. Far uses distant models/boxes like other buildings, bypassing this generator.
+/// yard cargo placement. Close-up uses `_close` parts at identical positions. Far bypasses this generator, but stands the `_far` parts where the
+/// same plan (<see cref="ResolveSite"/>) places them (<see cref="FarBuildingMeshBuilder"/>).
 ///
 /// See city-genesis/docs/ja/geometries/F1_建物メッシュの生成方式.md for the overview.
 /// </summary>
@@ -38,8 +39,34 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     /// <summary>Minimum land-portion area (m²) for the yard of a port facing reclaimed quays; smaller pieces are slivers.</summary>
     private const double MIN_LAND_PART_AREA = 1.0;
 
-    /// <summary>Search limit for yard cargo variants (port_cargo1, 2, … / port_container1, 2, …).</summary>
+    /// <summary>Search limit for yard cargo variants (port_cargo1, 2, … / port_heap1, 2, … / port_container1, 2, …).</summary>
     private const int MAX_CARGO_PARTS = 16;
+
+    /// <summary>Part names of the yard cargo kinds, without their numbers.</summary>
+    private const string CARGO_STEM = "port_cargo", HEAP_STEM = "port_heap", CONTAINER_STEM = "port_container";
+
+    /// <summary>A port's ground and what stands on it. All positions use local XZ relative to center_point, heights its terrain height.</summary>
+    public sealed class Site
+    {
+        public string Prefix;
+        public int VariantNumber;
+        public Vector3 Center;                       // center_point world position on the terrain.
+        public Vector2[] Footprint, Yard;
+        public Vector2[] Slab;                       // Outline of the quay slab. Null for a port facing reclaimed quays, whose ground is the reclaimed land.
+        public float SlabTop = float.NegativeInfinity;
+        public float ColliderHeight;
+        public List<PortLayout.Waterline> Waterlines;
+        public List<(string prefix, string name)> CargoParts;
+        public bool Stacked;                         // The cargo is containers in tiers.
+        public PortLayout.Plan Plan;
+
+        /// <summary>Yard-ground local Y. Natural-coast slabs cover the yard, so use max(terrain, top).</summary>
+        public float Ground(Vector2 local) => Mathf.Max(
+            Utils.GetGroundHeight(new Vector3(local.x + Center.x, 1000f, local.y + Center.z)) - Center.y, SlabTop);
+
+        /// <summary>Local Y the facility module stands at: the ground at the gate, at least the quay top.</summary>
+        public float ModuleY => Mathf.Max(Ground(Plan.Module.Gate), QUAY_TOP_HEIGHT - Center.y);
+    }
 
     /// <summary>
     /// Seaward quay boundary (edges created by straight-line clipping), used to enumerate water edges.
@@ -64,22 +91,13 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             return BuildingMeshBuilder.GenerateSimpleBuilding(null, 1, LocalConstants.FLOOR_HEIGHT);
         }
 
-        // Footprint (CCW, edge 0 road-facing, local relative to center_point).
-        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
-        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
-        int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
-
-        // center_point world coordinates (backend coordinates) and terrain height.
-        // Use the same lookup (Utils.GetGroundHeight) as ModularBuildingMeshBuilder,
-        // matching the height reference used by BuildingManager to place GameObjects.
-        Vector3 centerPointWorld = Vector3.zero;
-        if (buildingData.centerPointArray != null && buildingData.centerPointArray.Length >= 2)
-        {
-            float cx = buildingData.centerPointArray[0];
-            float cz = buildingData.centerPointArray[1];
-            float cy = Utils.GetGroundHeight(new Vector3(cx, 1000f, cz));
-            centerPointWorld = new Vector3(cx, cy, cz);
-        }
+        // 1. Water edge, yard, and placement plan.
+        Site site = ResolveSite(buildingData);
+        Vector2[] footprint = site.Footprint, yard = site.Yard;
+        string prefix = site.Prefix;
+        int variantNumber = site.VariantNumber;
+        Vector3 centerPointWorld = site.Center;
+        PortLayout.Plan plan = site.Plan;
 
         List<CombineInstance> combineInstances = new List<CombineInstance>();
         List<Material> materials = new List<Material>();
@@ -87,81 +105,24 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         string[] prefixes = PartPrefixes(buildingData, prefix);
         Material floorMaterial = BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, prefix);
 
-        // 1. Water edge, yard, and ground height (yard ground positions cranes/facilities/cargo below).
-        Vector2[] yard;
-        List<PortLayout.Waterline> waterlines;
-        float yardFloorLocalY;
-        float colliderHeight;
-        List<ReclaimedQuay> facingQuays = CollectFacingReclaimedQuays(buildingData, centerPointWorld);
-        if (facingQuays.Count > 0)
+        // 2. Quay slab (natural coast only).
+        if (site.Slab != null)
         {
-            // 1'. Ports facing reclaimed quays: no slab; water edge = facing sections, yard = parcel land portion.
-            waterlines = FacingWaterlines(facingQuays, centerPointWorld, out float maxTopLocalY);
-            yard = ExtractLandPart(footprint, centerPointWorld) ?? footprint;
-            yardFloorLocalY = float.NegativeInfinity;
-            colliderHeight = Mathf.Max(0.1f, maxTopLocalY);
-            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
-                $"[PortBMB] agent={buildingData.agent_id} 埋立地の岸壁 {facingQuays.Count} 区間に面するためスラブを省略");
-        }
-        else
-        {
-            // Natural coast: clip the footprint along the backend's quay line (berth_line).
-            Vector2[] quayFootprint = BuildQuayFootprint(footprint, buildingData.berthLineArray, centerPointWorld, out QuaySeawardEdge seaward);
-
-            // Slab-top world Y = sea level (0m) + 2m, fixed. GameObject sits at center_point terrain height,
-            // so subtract centerPointWorld.y for local Y.
-            float topLocalY = QUAY_TOP_HEIGHT - centerPointWorld.y;
-
-            // Slab mesh (top=topLocalY, bottom=terrain/seabed height at each vertex). subMesh0=top, subMesh1=sides+bottom.
-            Mesh slabMesh = BuildSlabMesh(quayFootprint, topLocalY, centerPointWorld);
+            // Slab mesh (top=SlabTop, bottom=terrain/seabed height at each vertex). subMesh0=top, subMesh1=sides+bottom.
+            Mesh slabMesh = BuildSlabMesh(site.Slab, site.SlabTop, centerPointWorld);
             if (slabMesh == null)
             {
                 return BuildingMeshBuilder.GenerateSimpleBuilding(footprint, 1, LocalConstants.FLOOR_HEIGHT);
             }
-
-            // Top=floor (same as yard ground panels, making continuous pavement); sides/bottom=ceil (quay walls).
-            // If ground panels are disabled (draw_floor unset, etc.), read floor directly; default material if absent.
-            Material topMaterial = floorMaterial != null ? floorMaterial : ResolvePartMaterial(prefixes, "floor", variantNumber);
-            Material sideMaterial = ResolvePartMaterial(prefixes, "ceil", variantNumber);
-            AppendMesh(slabMesh, new[] { topMaterial, sideMaterial }, combineInstances, materials);
+            AppendMesh(slabMesh, SlabMaterials(prefixes, floorMaterial, variantNumber), combineInstances, materials);
             temporaryMeshes.Add(slabMesh);
-
-            waterlines = EnumerateSeawardWaterlines(quayFootprint, seaward, topLocalY);
-            yard = quayFootprint;
-            yardFloorLocalY = topLocalY;
-            // Crane booms project seaward but are excluded from picking (same simplification as construction cranes).
-            colliderHeight = Mathf.Max(0.1f, topLocalY);
         }
-
-        // Yard-ground local Y. Natural-coast slabs cover the yard, so use max(terrain, top).
-        float Ground(Vector2 local)
-        {
-            float terrain = Utils.GetGroundHeight(new Vector3(local.x + centerPointWorld.x, 1000f, local.y + centerPointWorld.z)) - centerPointWorld.y;
-            return Mathf.Max(terrain, yardFloorLocalY);
-        }
-
-        // 2. Placement plan. Measure standard models regardless of rendering LOD; close-up positions are identical.
-        GameObject moduleModel = LayoutPart(prefix, "port_building", variantNumber);
-        GameObject craneModel = LayoutPart(prefix, "port_crane", variantNumber);
-        List<(string prefix, string name)> cargoParts = YardCargoParts(prefixes, variantNumber, out bool stacked);
-        PortLayout.CargoSpec? cargoSpec = null;
-        if (cargoParts.Count > 0)
-        {
-            cargoSpec = stacked ? PortLayout.ContainerSpec : PortLayout.GroundCargoSpec(CargoBounds(cargoParts, variantNumber));
-        }
-
-        List<BuildingRoadOpening> roadOpenings = LayoutPart(prefix, PortLayout.ROAD_PART, variantNumber) != null
-            ? BuildingRoadAccess.ReadModel(moduleModel, Quaternion.identity) : null;
-        PortLayout.Plan plan = PortLayout.Create(footprint, yard, waterlines,
-            PortLayout.GetModelBounds(moduleModel), PortLayout.GetModelBounds(craneModel),
-            cargoSpec, buildingData.visual_variant2, roadOpenings);
 
         // 3. Facility modules (gates/buildings). Rest at parcel edge-0 midpoint ground (at least sea level+2m).
         if (plan.Module != null)
         {
-            float y = Mathf.Max(Ground(plan.Module.Gate), QUAY_TOP_HEIGHT - centerPointWorld.y);
             AppendModel(DrawPart(prefix, "port_building", variantNumber),
-                Matrix4x4.TRS(new Vector3(plan.Module.Position.x, y, plan.Module.Position.y), plan.Module.Rotation, Vector3.one),
+                Matrix4x4.TRS(new Vector3(plan.Module.Position.x, site.ModuleY, plan.Module.Position.y), plan.Module.Rotation, Vector3.one),
                 combineInstances, materials, temporaryMeshes);
         }
 
@@ -189,7 +150,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         {
             float tile = quayBounds.Value.size.x;
             Mesh quayMesh = CombinePart(DrawPart(prefix, "port_quay", variantNumber), out Material[] quayMaterials, temporaryMeshes);
-            foreach (PortLayout.Waterline waterline in waterlines)
+            foreach (PortLayout.Waterline waterline in site.Waterlines)
             {
                 float length = (waterline.Q - waterline.P).magnitude;
                 int count = Mathf.FloorToInt(length / tile);
@@ -206,25 +167,25 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        // 5. Yard cargo. Stack container parts; place one ground cargo part per slot using rendering LOD (prefer `_close` for close-up).
+        // 5. Yard cargo. Stack container parts; place one ground cargo part or heap per slot using rendering LOD (prefer `_close` for close-up).
         if (plan.Stacks.Count > 0)
         {
-            if (!stacked)
+            if (!site.Stacked)
             {
-                AppendGroundCargo(plan.Stacks, plan.Cargo, cargoParts, variantNumber, Ground, combineInstances, materials, temporaryMeshes);
+                AppendGroundCargo(plan.Stacks, plan.Cargo, site.CargoParts, variantNumber, site.Ground, combineInstances, materials, temporaryMeshes);
             }
             else
             {
-                AppendContainers(plan.Stacks, cargoParts, variantNumber, Ground, combineInstances, materials, temporaryMeshes);
+                AppendContainers(plan.Stacks, site.CargoParts, variantNumber, site.Ground, combineInstances, materials, temporaryMeshes);
             }
         }
 
         // 5'. In-site roads and their dashes, on the yard ground.
-        AppendRoads(plan.Roads, prefix, variantNumber, centerPointWorld, yardFloorLocalY, combineInstances, materials, temporaryMeshes);
+        AppendRoads(plan.Roads, prefix, variantNumber, centerPointWorld, site.SlabTop, combineInstances, materials, temporaryMeshes);
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
-            $"[PortBMB] agent={buildingData.agent_id} prefix={prefix} lod={BuildingMeshUtils.CurrentDrawLod} 水際{waterlines.Count} " +
-            $"施設{(plan.Module != null ? "あり" : "なし")} クレーン{plan.Cranes.Count}基 {(stacked ? "コンテナ" : "荷")}{plan.Stacks.Count}山");
+            $"[PortBMB] agent={buildingData.agent_id} prefix={prefix} lod={BuildingMeshUtils.CurrentDrawLod} 水際{site.Waterlines.Count} " +
+            $"施設{(plan.Module != null ? "あり" : "なし")} クレーン{plan.Cranes.Count}基 {(site.Stacked ? "コンテナ" : "荷")}{plan.Stacks.Count}山");
 
         // 6. Site decorations (fences/tiles/ground panels). Shared with modular/prebuilt;
         //    draw yard ground panels for draw_floor=yes, continuous with quay top via the same floor material.
@@ -261,11 +222,93 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         }
 
         // 8. Collider (yard extruded to top height).
-        Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(yard, colliderHeight);
+        Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(yard, site.ColliderHeight);
 
         var result = new BuildingMeshResult(finalMesh, materials.ToArray(), colliderMesh);
         return BuildingMeshBuilder.MergeSubMeshes(result);
     }
+
+    /// <summary>
+    /// Determine a port's water edge, yard, and placement plan. Measures standard models regardless of rendering LOD, so every LOD
+    /// stands its parts at the same positions.
+    /// </summary>
+    public static Site ResolveSite(BuildingSummary buildingData)
+    {
+        // Footprint (CCW, edge 0 road-facing, local relative to center_point).
+        Vector2[] footprint = BuildingMeshUtils.GetFootprint(buildingData);
+        string prefix = BuildingMeshUtils.ResolveModelNaming(buildingData).Prefix;
+        int variantNumber = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
+
+        // center_point world coordinates (backend coordinates) and terrain height.
+        // Use the same lookup (Utils.GetGroundHeight) as ModularBuildingMeshBuilder,
+        // matching the height reference used by BuildingManager to place GameObjects.
+        Vector3 centerPointWorld = Vector3.zero;
+        if (buildingData.centerPointArray != null && buildingData.centerPointArray.Length >= 2)
+        {
+            float cx = buildingData.centerPointArray[0];
+            float cz = buildingData.centerPointArray[1];
+            float cy = Utils.GetGroundHeight(new Vector3(cx, 1000f, cz));
+            centerPointWorld = new Vector3(cx, cy, cz);
+        }
+        var site = new Site { Prefix = prefix, VariantNumber = variantNumber, Center = centerPointWorld, Footprint = footprint };
+
+        List<ReclaimedQuay> facingQuays = CollectFacingReclaimedQuays(buildingData, centerPointWorld);
+        if (facingQuays.Count > 0)
+        {
+            // Ports facing reclaimed quays: no slab; water edge = facing sections, yard = parcel land portion.
+            site.Waterlines = FacingWaterlines(facingQuays, centerPointWorld, out float maxTopLocalY);
+            site.Yard = ExtractLandPart(footprint, centerPointWorld) ?? footprint;
+            site.ColliderHeight = Mathf.Max(0.1f, maxTopLocalY);
+            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
+                $"[PortBMB] agent={buildingData.agent_id} 埋立地の岸壁 {facingQuays.Count} 区間に面するためスラブを省略");
+        }
+        else
+        {
+            // Natural coast: clip the footprint along the backend's quay line (berth_line).
+            // Slab-top world Y = sea level (0m) + 2m, fixed. GameObject sits at center_point terrain height,
+            // so subtract centerPointWorld.y for local Y.
+            site.SlabTop = QUAY_TOP_HEIGHT - centerPointWorld.y;
+            site.Slab = site.Yard = BuildQuayFootprint(footprint, buildingData.berthLineArray, centerPointWorld, out QuaySeawardEdge seaward);
+            site.Waterlines = EnumerateSeawardWaterlines(site.Slab, seaward, site.SlabTop);
+            // Crane booms project seaward but are excluded from picking (same simplification as construction cranes).
+            site.ColliderHeight = Mathf.Max(0.1f, site.SlabTop);
+        }
+
+        GameObject moduleModel = LayoutPart(prefix, "port_building", variantNumber);
+        GameObject craneModel = LayoutPart(prefix, "port_crane", variantNumber);
+        site.CargoParts = YardCargoParts(PartPrefixes(buildingData, prefix), variantNumber, out string stem);
+        site.Stacked = stem == CONTAINER_STEM;
+        PortLayout.CargoSpec? cargoSpec = null;
+        if (site.CargoParts.Count > 0)
+        {
+            cargoSpec = site.Stacked ? PortLayout.ContainerSpec
+                : stem == HEAP_STEM ? PortLayout.HeapSpec(CargoBounds(site.CargoParts, variantNumber))
+                : PortLayout.GroundCargoSpec(CargoBounds(site.CargoParts, variantNumber));
+        }
+        List<BuildingRoadOpening> roadOpenings = LayoutPart(prefix, PortLayout.ROAD_PART, variantNumber) != null
+            ? BuildingRoadAccess.ReadModel(moduleModel, Quaternion.identity) : null;
+        site.Plan = PortLayout.Create(footprint, site.Yard, site.Waterlines,
+            PortLayout.GetModelBounds(moduleModel), PortLayout.GetModelBounds(craneModel),
+            cargoSpec, buildingData.visual_variant2, roadOpenings);
+        return site;
+    }
+
+    /// <summary>The quay slab with its materials, for the distant mesh. Null for a port without a slab.</summary>
+    public static Mesh SlabMesh(BuildingSummary buildingData, Site site, out Material[] slabMaterials)
+    {
+        slabMaterials = null;
+        if (site.Slab == null) return null;
+        slabMaterials = SlabMaterials(PartPrefixes(buildingData, site.Prefix),
+            BuildingMeshUtils.ResolveFloorMaterialFromMaster(buildingData, site.Prefix), site.VariantNumber);
+        return BuildSlabMesh(site.Slab, site.SlabTop, site.Center);
+    }
+
+    /// <summary>
+    /// Top=floor (same as yard ground panels, making continuous pavement); sides/bottom=ceil (quay walls).
+    /// If ground panels are disabled (draw_floor unset, etc.), read floor directly; default material if absent.
+    /// </summary>
+    private static Material[] SlabMaterials(string[] prefixes, Material floorMaterial, int variantNumber)
+        => new[] { floorMaterial != null ? floorMaterial : ResolvePartMaterial(prefixes, "floor", variantNumber), ResolvePartMaterial(prefixes, "ceil", variantNumber) };
 
     /// <summary>
     /// Standard facility module (port_building). Its dimensions/markers determine placement/openings regardless of rendering LOD
@@ -309,6 +352,22 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             result.Add(new PortLayout.Waterline { P = waterline.P + origin, Q = waterline.Q + origin, Normal = waterline.Normal, Y = waterline.Y });
         }
         return result;
+    }
+
+    /// <summary>
+    /// The line a ship berths along: the port's longest water edge, in world coordinates as <see cref="ResolveWorldWaterlines"/> returns them.
+    /// Tanker terminals stand their jetty along the same line. False if the port has no water edge.
+    /// </summary>
+    public static bool TryResolveBerth(BuildingSummary buildingData, out PortLayout.Waterline berth)
+    {
+        berth = default;
+        float longest = 0f;
+        foreach (PortLayout.Waterline waterline in ResolveWorldWaterlines(buildingData))
+        {
+            float length = (waterline.Q - waterline.P).magnitude;
+            if (length > longest) { longest = length; berth = waterline; }
+        }
+        return longest >= 1f;
     }
 
     /// <summary>Resolve standard (unsuffixed) models for placement dimensions by scanning model-number folders. Ignore rendering-LOD `_close`.</summary>
@@ -370,22 +429,22 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>
-    /// Yard cargo variant sequence. In folder order (a{variant} → b{bd_type}), search ground cargo port_cargo1, 2, … then
-    /// stacked containers port_container1, 2, … sequentially from 1; use only the first set found (stacked indicates containers).
-    /// Cargo differs by port type (bulk piles, tanker-terminal tanks), so place it in each port's a{variant}.
+    /// Yard cargo variant sequence. In folder order (a{variant} → b{bd_type}), search ground cargo port_cargo1, 2, …, heaps
+    /// port_heap1, 2, …, then stacked containers port_container1, 2, … sequentially from 1; use only the first set found (stem is its part name).
+    /// Cargo differs by port type (ore heaps, fish boxes), so place it in each port's a{variant}.
     /// Check standard models for existence (keeping close-up placement identical).
     /// </summary>
-    private static List<(string prefix, string name)> YardCargoParts(string[] prefixes, int variantNumber, out bool stacked)
+    private static List<(string prefix, string name)> YardCargoParts(string[] prefixes, int variantNumber, out string stem)
     {
         var parts = new List<(string prefix, string name)>();
-        stacked = false;
+        stem = null;
         foreach (string p in prefixes)
         {
-            foreach (string stem in new[] { "port_cargo", "port_container" })
+            foreach (string candidate in new[] { CARGO_STEM, HEAP_STEM, CONTAINER_STEM })
             {
                 for (int n = 1; n <= MAX_CARGO_PARTS; n++)
                 {
-                    string name = $"{stem}{n}";
+                    string name = $"{candidate}{n}";
                     if (LayoutPart(p, name, variantNumber) == null)
                     {
                         break;
@@ -394,7 +453,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 if (parts.Count > 0)
                 {
-                    stacked = stem == "port_container";
+                    stem = candidate;
                     return parts;
                 }
             }
@@ -560,7 +619,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
     }
 
     /// <summary>Pile-bottom local Y: lowest ground height at four corners of a length×width slot.</summary>
-    private static float StackBase(PortLayout.Stack stack, float length, float width, System.Func<Vector2, float> ground)
+    internal static float StackBase(PortLayout.Stack stack, float length, float width, System.Func<Vector2, float> ground)
     {
         Vector2 u = stack.Along * (length * 0.5f);
         Vector2 v = new Vector2(-stack.Along.y, stack.Along.x) * (width * 0.5f);

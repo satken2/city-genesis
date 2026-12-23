@@ -178,14 +178,8 @@ public sealed partial class AmbientVehicleManager
     {
         PropRenderModel model = GetModel(spec.ship.model);
         if (model == null) return null;
-        PortLayout.Waterline quay = default;
-        float quayLength = 0f;
-        foreach (PortLayout.Waterline waterline in PortBuildingMeshBuilder.ResolveWorldWaterlines(building))
-        {
-            float length = (waterline.Q - waterline.P).magnitude;
-            if (length > quayLength) { quayLength = length; quay = waterline; }
-        }
-        if (quayLength < 1f) return null;
+        if (!PortBuildingMeshBuilder.TryResolveBerth(building, out PortLayout.Waterline quay)) return null;
+        float quayLength = (quay.Q - quay.P).magnitude;
 
         // Treat the bounding box as the hull; ship models must not have parts protruding beyond the hull.
         float beam = model.bounds.size.x, shipLength = model.bounds.size.z;

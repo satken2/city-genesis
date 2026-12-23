@@ -344,6 +344,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if (waterside || beach)
         {
             Add(CoastlineStore.Version);
+            Add(ReclaimedLandStore.ContentVersion);
+            if (data.berthLineArray != null) foreach (float value in data.berthLineArray) Add(value);
             if (data.centerPointArray is { Length: >= 2 }) { Add(data.centerPointArray[0]); Add(data.centerPointArray[1]); }
         }
         foreach(var pair in paths)key.Append(pair.Value).Append(':');
@@ -360,11 +362,11 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         if (lot)
             entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind, frontage, parcel);
         else if (beach)
-            entry.Plan = OpenSpaceLayout.Beach(site, appearance, data.visual_variant2, data.visual_variant3, sizes, ResolveShore(site, data));
+            entry.Plan = OpenSpaceLayout.Beach(site, appearance, data.visual_variant2, data.visual_variant3, sizes, ResolveShore(site, data, modelType));
         else entry.Plan=emergency?OpenSpaceLayout.EmergencyServices(site,data.visual_variant2,sizes,data.variant,appearance!=0,data.floors??1,storey)
             :stadium?OpenSpaceLayout.CreateStadium(site,footprint,data.visual_variant2,data.visual_variant3,sizes)
             :campus?OpenSpaceLayout.CreateCampus(site,wings,data.variant==Constants.VARIANT_ELEMENRATY_SCHOOL,data.visual_variant2,data.visual_variant3,sizes)
-            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights,waterside?ResolveShore(site,data):null);
+            :OpenSpaceLayout.Create(site,modelType,data.visual_variant2,data.visual_variant3,sizes,heights,waterside?ResolveShore(site,data,modelType):null);
         if (cached != null) recentPlans.Remove(cached);
         sizedPlans[entry.Id] = recentPlans.AddFirst(entry);
         if (recentPlans.Count > SizedPlanCacheSize)
@@ -407,9 +409,10 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     const float ShoreReach=1f; // A coast within this of the site counts as its shore (m), so a coast that only touches the site's edge does too.
     /// <summary>
     /// The shore a waterside site lies on, from the coastline: the water's edge is the chord between the two farthest points of the
-    /// coast at the site, and the site's land decides which side of it is inland. Null where no coast passes the site.
+    /// coast at the site, and the site's land decides which side of it is inland. A tanker terminal takes the line ships berth along
+    /// (<see cref="PortBuildingMeshBuilder.TryResolveBerth"/>) instead. Null where no coast passes the site.
     /// </summary>
-    static OpenSpaceLayout.Shore ResolveShore(Vector2[] site,BuildingSummary data)
+    static OpenSpaceLayout.Shore ResolveShore(Vector2[] site,BuildingSummary data,int modelType)
     {
         if(!CoastlineStore.IsLoaded || !CoastlineStore.HasCoastline)return null;
         BuildingMeshUtils.ResolveParcelContext(data,out _,out Vector3 center);
@@ -453,6 +456,15 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 outlines.Add(outline);
             }
             shore.Land=outlines.ToArray();
+            if(modelType==Constants.MODEL_TANKER_TERMINAL && PortBuildingMeshBuilder.TryResolveBerth(data,out PortLayout.Waterline berth))
+            {
+                var origin=new Vector2(center.x,center.z);
+                Vector2 run=berth.Q-berth.P;
+                bool seaOnLeft=run.x*berth.Normal.y-run.y*berth.Normal.x>0;
+                shore.A=(seaOnLeft?berth.P:berth.Q)-origin;
+                shore.B=(seaOnLeft?berth.Q:berth.P)-origin;
+                return shore;
+            }
             // The water is on the left of A→B: the site's land (or, on a site wholly in the water, the side away from the site) is on the right.
             Vector2 inland=Local((ground.IsEmpty?parcel:ground).Centroid.Coordinate)-(shore.A+shore.B)*.5f,along=shore.B-shore.A;
             bool onLeft=along.x*inland.y-along.y*inland.x>0;

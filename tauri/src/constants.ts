@@ -114,6 +114,7 @@ export const MODEL_WELL_FIELD: number = 32;
 export const MODEL_DESALINATION: number = 33;
 export const MODEL_LANDFILL: number = 34;
 export const MODEL_OIL_TERMINAL: number = 35;
+export const MODEL_TANKER_TERMINAL: number = 36;
 export const MASHUP_CELL_SIZE: number = 12.0;
 export const MASHUP_GRID_PHASE_STEP: number = 0.5;
 export const OPEN_PIT_YARD_DEPTH: number = 40.0;

@@ -3,7 +3,27 @@ guid: b1c381035bcfa6a4bb48bdbe504d01ab
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_EQUIPMENT
+    second: {fileID: 2100000, guid: 33ef02155a2fdbfe5d028ca7c283ce6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_GRATING
+    second: {fileID: 2100000, guid: 20dedfab8700c5da1c18fcd393050d3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_ORANGE_STEEL
+    second: {fileID: 2100000, guid: 6c827eece5bd813c62369f9a259ca55a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_WHITE_STEEL
+    second: {fileID: 2100000, guid: 45e4a826885ca56ae90f544ec2da33b8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

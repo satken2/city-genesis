@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// Placement plans for the water sources (the waterside intake, the seawater desalination plant, and the well field) and the
-/// terminal that receives crude oil from the sea. All read as the liquid's way from its source to the main that leaves the
+/// terminals that receive crude oil from the sea, by pipeline or by ship. All read as the liquid's way from its source to the main that leaves the
 /// site, joined by ground pipes (site_pipe) laid the way a works' roads are: a trunk with a branch to each row of units, a
 /// valve (site_valve) where pipes meet. The waterside ones are laid out from the water's edge instead of the road.
 /// Where a unit's port is (an outlet's offset and height) is how the part is authored; those dimensions are the constants
@@ -18,12 +18,12 @@ public static partial class OpenSpaceLayout
 
     /// <summary>Whether a model type's plan is laid out from the shore its site lies on (<see cref="Shore"/>).</summary>
     public static bool IsWatersideModel(int modelType) => modelType == Constants.MODEL_WATER_INTAKE || modelType == Constants.MODEL_DESALINATION
-        || modelType == Constants.MODEL_OIL_TERMINAL;
+        || modelType == Constants.MODEL_OIL_TERMINAL || modelType == Constants.MODEL_TANKER_TERMINAL;
 
     /// <summary>The shore a waterside site lies on, in the plan's coordinates.</summary>
     public sealed class Shore
     {
-        public Vector2 A, B;      // Ends of the water's edge across the site. The water is on the left of A→B.
+        public Vector2 A, B;      // Ends of the water's edge across the site, or of the line ships berth along where the plan is laid out from a berth. The water is on the left of A→B.
         public Vector2[][] Land;  // Outlines of the site's land.
         public Vector2[][] Waterlines; // 湾の入り組みや離れた岸を保つため、波打ち際には区間ごとの折れ線を使う。
     }
@@ -36,6 +36,14 @@ public static partial class OpenSpaceLayout
     const double IntakeSearch = 14.0;        // How far inland of the water's edge a pump station is looked for a place (m).
     const float TowerDeckLift = 2.6f;        // site_tower: height of its deck above the water, where the bridge lands on the rear face (m).
     const float PumpDeckLift = .5f;          // site_pump of an intake: height of its slab, where the bridge lands on the front edge (m).
+    const double JettyDeckHalf = 5.0;        // site_jetty: half the depth of its deck, whose front edge is the berth. Its loading arms and fenders reach farther (m).
+    const float JettyDeckLift = 4.2f;        // Height of a jetty's decks above the water: site_jetty, site_dolphin, site_mooring (m).
+    const double JettyBridgeMost = 60.0;     // Longest pipe bridge from a jetty to its station on the bank (m).
+    const double DolphinHalf = 2.4;          // site_dolphin: half its width. Its front face is the berth (m).
+    const double BreastingReach = 28.0;      // From the middle of the berth to a breasting dolphin where the berth is long enough: a third of the length of the ships that call, to either side (m).
+    const double MooringReach = 70.0, MooringBack = 14.0;  // To a mooring dolphin off the ship's bow and stern: along the berth, and inland of it (m).
+    const double DolphinClear = 4.0;         // Least clear water between a jetty's platform and dolphins (m).
+    const double CatwalkIn = 3.4;            // How far inland of the berth the walkway from the platform to the dolphins runs (m).
     const double IntakeHeaderGap = 2.5;      // From the rear of the pump stations to the pipe that joins their outlets (m).
     const double IntakeMainEnd = 2.0;        // From the site's inland edge to where the main goes underground (m).
 
@@ -93,26 +101,59 @@ public static partial class OpenSpaceLayout
     /// An intake train across the water's edge at s: a tower in the water (site_tower), a bridge from its deck (site_bridge)
     /// to the pump station on the bank (site_pump), whose pumps face the water. The train finds the bank at its own place. The tower keeps inside the site: where the site holds little
     /// water it stands at the water's edge. outlet is the station's outlet (rear edge, center). False where the train finds no room.
+    /// With jetty the plan is laid out from the berth (t = 0), and the loading platform (site_jetty) stands along it in place of a tower.
     /// </summary>
-    static bool IntakeTrain(Waterfront w, double s, out (double s, double t) outlet)
+    static bool IntakeTrain(Waterfront w, double s, out (double s, double t) outlet, bool jetty = false)
     {
         outlet = default;
         FacilityYard y = w.Y;
-        if (!y.Sizes.TryGetValue("site_tower", out var tower) || !y.Sizes.TryGetValue("site_pump", out var pump)) return false;
+        if (!y.Sizes.TryGetValue(jetty ? "site_jetty" : "site_tower", out var tower) || !y.Sizes.TryGetValue("site_pump", out var pump)) return false;
         // The site and its land along this train's line: the water's edge is where the land begins.
         if (!Longest(w.Site, s, out double siteFrom, out _)) return false;
         double edge = Longest(w.Land, s, out double landFrom, out _) ? landFrom : siteFrom;
-        double rear = Math.Max(edge - IntakeReach, siteFrom + .5 + tower.y), towerT = rear - tower.y * .5;
-        if (!y.Fits("site_tower", s, towerT, 0, -1)) return false;
-        for (double t = Math.Max(edge + IntakeBank, rear + IntakeBridgeLeast); t <= edge + IntakeSearch && t - rear <= IntakeBridgeMost; t += .5)
+        double rear = jetty ? 2 * JettyDeckHalf : Math.Max(edge - IntakeReach, siteFrom + .5 + tower.y);
+        double towerT = jetty ? JettyDeckHalf : rear - tower.y * .5, longest = jetty ? JettyBridgeMost : IntakeBridgeMost;
+        if (!jetty && !y.Fits("site_tower", s, towerT, 0, -1)) return false;
+        double first = Math.Max(edge + IntakeBank, rear + IntakeBridgeLeast), last = (jetty ? first : edge) + IntakeSearch;
+        for (double t = first; t <= last && t - rear <= longest; t += .5)
         {
             if (!w.Bank.Covers(Rect(s - pump.x * .5, t, s + pump.x * .5, t + pump.y)) || !y.Put("site_pump", s, t + pump.y * .5, 0, -1)) continue;
-            y.Put("site_tower", s, towerT, 0, -1);
-            Link(y, "site_bridge", s, rear - .2, TowerDeckLift, s, t + .2, PumpDeckLift, (s, towerT), (s, t + pump.y * .5));
+            if (jetty) Jetty(w, s);
+            else y.Put("site_tower", s, towerT, 0, -1);
+            Link(y, "site_bridge", s, rear - .2, jetty ? JettyDeckLift : TowerDeckLift, s, t + .2, PumpDeckLift, (s, towerT), (s, t + pump.y * .5), unit: jetty);
             outlet = (s, t + pump.y);
             return true;
         }
         return false;
+    }
+
+    /// <summary>
+    /// What a ship lies against, around s on the berth (t = 0): the loading platform (site_jetty), breasting dolphins (site_dolphin)
+    /// that take the ship's side either side of it, and mooring dolphins (site_mooring) for the lines from its bow and stern,
+    /// joined by walkways (site_catwalk). The berth's length decides how far apart they stand; a berth too short for a pair goes
+    /// without it, and none stands on land.
+    /// </summary>
+    static void Jetty(Waterfront w, double s)
+    {
+        FacilityYard y = w.Y;
+        if (!y.Sizes.TryGetValue("site_jetty", out var deck)) return;
+        var platform = (s, t: JettyDeckHalf);
+        y.Take(Rect(s - deck.x * .5, 0, s + deck.x * .5, 2 * JettyDeckHalf));
+        y.Add("site_jetty", s, JettyDeckHalf, 0, -1, true);
+        bool Afloat(double a, double t) => w.Site.Covers(Nts.CreatePoint(new Coordinate(a, t))) && !w.Land.Covers(Nts.CreatePoint(new Coordinate(a, t)));
+        foreach (int side in new[] { -1, 1 })
+        {
+            double room = w.Half - DolphinHalf - side * s;
+            double breasting = Math.Min(BreastingReach, room), mooring = Math.Min(MooringReach, room);
+            var near = (s: s + side * breasting, t: DolphinHalf);
+            if (!y.Has("site_dolphin") || breasting < deck.x * .5 + DolphinClear + DolphinHalf || !Afloat(near.s, near.t)) continue;
+            y.Add("site_dolphin", near.s, near.t, 0, -1, true);
+            Link(y, "site_catwalk", s + side * deck.x * .5, CatwalkIn, JettyDeckLift, near.s - side * DolphinHalf, CatwalkIn, JettyDeckLift, platform, near, unit: true);
+            var far = (s: s + side * mooring, t: MooringBack);
+            if (!y.Has("site_mooring") || mooring < breasting + 2 * DolphinHalf + DolphinClear || !Afloat(far.s, far.t)) continue;
+            y.Add("site_mooring", far.s, far.t, 0, -1, true);
+            Link(y, "site_catwalk", near.s + side * DolphinHalf, CatwalkIn, JettyDeckLift, far.s, far.t - 1.8, JettyDeckLift, near, far, unit: true);
+        }
     }
 
     /// <summary>
@@ -182,6 +223,8 @@ public static partial class OpenSpaceLayout
         public int TrainsMost;                         // Most trains of one plant.
         public double TrainArea;                       // Land per train (m²).
         public string Essential;                       // Unit the plant would rather keep than its intake train. Null keeps the intake train.
+        public bool FillsGaps;                         // A supporting unit with no room left goes to a gap that trains on the shore side left behind them.
+        public bool Jetty;                             // The plan is laid out from the line ships berth along, and its intake is a jetty (<see cref="OpenSpaceLayout.Jetty"/>).
         public bool ShoreTrains;                       // Trains with no room inland stand on the shore side of the first corridor, which runs far enough inland for them.
     }
 
@@ -201,6 +244,14 @@ public static partial class OpenSpaceLayout
         TrainsMost = 8, TrainArea = 1000, ShoreTrains = true,
     };
 
+    // Tanker berth: a train is a tank. Cargo pumps, vapor recovery, fire water, the office, and the power yard stand beside them.
+    static readonly ShoreRecipe TankerTerminalRecipe = new ShoreRecipe
+    {
+        Train = new[] { ("site_tank", 0.0) },
+        Support = new[] { ("site_shed", 0.0), ("site_filter", 0.0), ("site_silo", 0.0), ("site_office", double.NaN), ("site_transformer", double.NaN) },
+        TrainsMost = 8, TrainArea = 1300, ShoreTrains = true, FillsGaps = true, Jetty = true,
+    };
+
     /// <summary>
     /// A plant laid out from the water's edge. One intake train (<see cref="IntakeTrain"/>) brings its liquid ashore at the
     /// middle of the shore. A pipe corridor (site_pipe) runs along the shore behind the station on the bank, with units either
@@ -211,7 +262,7 @@ public static partial class OpenSpaceLayout
     /// plant has one; at the other the main collects the corridors and runs inland to where it goes underground (site_riser).
     /// The land is the paved yard; lawn covers what is left open. Units that find no room on the land are left out, and land
     /// too shallow for the essential unit behind the station goes without the intake train: the corridor then runs along the
-    /// water's edge.
+    /// water's edge. A jetty stands either way.
     /// </summary>
     static void ShorePlant(Plan p, ShoreRecipe recipe, uint seed, IReadOnlyDictionary<string, Vector2> sizes, IReadOnlyDictionary<string, float> heights, Shore shore)
     {
@@ -243,12 +294,13 @@ public static partial class OpenSpaceLayout
             bool placed = false;
             for (int k = 0; k * 4.0 <= w.Half && !placed; k++)
                 foreach (int side in new[] { 1, -1 })
-                    if (!placed && (k > 0 || side > 0)) placed = IntakeTrain(w, side * k * 4.0, out outlet);
+                    if (!placed && (k > 0 || side > 0)) placed = IntakeTrain(w, side * k * 4.0, out outlet, recipe.Jetty);
             if (!placed) return false;
             corridor = outlet.t + ShoreAisle;
             if (recipe.ShoreTrains)
             {
-                corridor = Math.Max(corridor, Math.Min(IntakeBank + depth + ShoreAisle, land.MaxY - ShoreAisle));
+                double edge = recipe.Jetty && Longest(w.Land, outlet.s, out double from, out _) ? from : 0;
+                corridor = Math.Max(corridor, Math.Min(edge + IntakeBank + depth + ShoreAisle, land.MaxY - ShoreAisle));
                 // Units also stand on the ground behind the station, clear of its pipe to the corridor.
                 y.Take(Rect(outlet.s - ShoreAisle * .5, outlet.t, outlet.s + ShoreAisle * .5, corridor));
             }
@@ -259,6 +311,12 @@ public static partial class OpenSpaceLayout
             for (double s = lo; s <= hi; s += 4.0)
                 if (Longest(w.Land, s, out double from, out _)) corridor = Math.Max(corridor, from + ShoreAisle);
             if (corridor == double.MinValue) return false;
+            if (recipe.Jetty)
+            {
+                // Ships berth here even where the land has no room for the station: the bridge then lands on the corridor.
+                Jetty(w, 0);
+                if (corridor > 2 * JettyDeckHalf) Link(y, "site_bridge", 0, 2 * JettyDeckHalf - .2, JettyDeckLift, 0, corridor, PumpDeckLift, (0, JettyDeckHalf), unit: true);
+            }
         }
         bool piped = y.Has("site_pipe");
         // Keep the lines of the main and of the pipe to the outfall clear of units.
@@ -314,7 +372,11 @@ public static partial class OpenSpaceLayout
             }
         // The supporting units stand by the pump station on the shore side, or after the trains where the plant has no intake.
         foreach (var (part, portX) in recipe.Support)
-            if (!intake || !Stand(part, 0, -1, ref shoreCursor, portX)) Stand(part, corridors.Count - 1, 1, ref inlandCursor, portX);
+        {
+            double gap = lo;
+            if ((!intake || !Stand(part, 0, -1, ref shoreCursor, portX)) && !Stand(part, corridors.Count - 1, 1, ref inlandCursor, portX) && recipe.FillsGaps)
+                Stand(part, 0, -1, ref gap, portX);
+        }
         if (piped)
         {
             // The first corridor reaches the outfall's end; the others reach their last unit. The main collects them at the other end.

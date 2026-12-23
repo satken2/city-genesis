@@ -40,6 +40,7 @@ public static partial class OpenSpaceLayout
         "site_switchbay", "site_watertank", "site_treatment", "site_crane", "site_reclaimer", "site_belt", "site_coke", "site_sinter",
         "site_loco", "site_portal", "site_utility", "site_loading", "site_guard", "site_logs", "site_lumber", "site_cracker", "site_flare",
         "site_tower", "site_bridge", "site_well", "site_panel", "site_valve", "site_filter", "site_outfall",
+        "site_jetty", "site_dolphin", "site_mooring", "site_catwalk",
         "site_crop", "site_ears", "site_yard", "site_garbage", "site_compactor" };
     /// <summary>Numbered parts the plant plans place: as many as are numbered consecutively from 1.</summary>
     public static readonly string[] FacilitySeries = { "site_stockpile", "site_rock", "site_heap", "site_clutter", "site_car", "site_shrub", "site_tree", "site_hut", "site_storage",

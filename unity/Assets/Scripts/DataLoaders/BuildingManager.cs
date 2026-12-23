@@ -1856,7 +1856,7 @@ public class BuildingManager : BaseApiDataManager
         int modelType = BuildingMeshBuilder.GetModelType(data);
         string surface = !FollowsTerrain(lod, modelType, data) ? "-" : terrain != null ? terrain.GetContentStamp(GetBuildingTerrainBounds(data, parcel)) : "none";
         buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
-        string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
+        string reclaimed = modelType == Constants.MODEL_PORT || OpenSpaceLayout.IsWatersideModel(modelType)
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
         string yardLead = modelType == Constants.MODEL_RAIL_YARD
             ? RailYardBuildingMeshBuilder.ResolveLeadKey(data) : "-";
@@ -1876,7 +1876,7 @@ public class BuildingManager : BaseApiDataManager
     /// 建設中は完成時の形式にかかわらず遠景でも敷地に土を敷くので、中心以外の地形が変わっても作り直す。
     /// </summary>
     private static bool FollowsTerrain(DrawLod lod, int modelType, BuildingSummary data) => lod != DrawLod.Far
-        || data.status == Constants.STATUS_CONSTRUCTING || data.variant == OpenSpaceLayout.BeachResort || BuildingMeshBuilder.HasGroundSite(modelType);
+        || data.status == Constants.STATUS_CONSTRUCTING || modelType == Constants.MODEL_PORT || BuildingMeshBuilder.HasGroundSite(modelType);
 
     /// <summary>Keep objects generated using overview grounding separate from geometry built with complete terrain.</summary>
     private string BuildingGenerationKey(BuildingSummary data, DrawLod lod, string key)
@@ -2215,7 +2215,8 @@ public class BuildingManager : BaseApiDataManager
         buildingDimensions.Remove(buildingData.agent_id);
         SyncConstructionSound(buildingData);
 
-        if (BuildingMeshBuilder.GetModelType(buildingData) == Constants.MODEL_PORT || buildingData.variant == OpenSpaceLayout.ResortHotel)
+        int modelType = BuildingMeshBuilder.GetModelType(buildingData);
+        if (modelType == Constants.MODEL_PORT || OpenSpaceLayout.IsWatersideModel(modelType) || buildingData.variant == OpenSpaceLayout.ResortHotel)
             coastalBuildingIds.Add(buildingData.agent_id);
         else coastalBuildingIds.Remove(buildingData.agent_id);
 
@@ -2340,7 +2341,7 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// 埋立だけでは建物の版が変わらないため、表示中の沿岸施設を再生成する。
-    /// 遠景にも海岸線が反映されるのは砂浜だけ。退避中の建物は再利用キーで変更を検出する。
+    /// ホテルだけは遠景に海岸線が表れない。退避中の建物は再利用キーで変更を検出する。
     /// </summary>
     public void OnReclaimedLandsChanged()
     {
@@ -2354,7 +2355,11 @@ public class BuildingManager : BaseApiDataManager
             // 1棟の生成失敗で残りの沿岸施設の更新を止めない。
             try
             {
-                if (lod == DrawLod.Far && building.variant != OpenSpaceLayout.BeachResort) continue;
+                if (lod == DrawLod.Far)
+                {
+                    if (building.variant != OpenSpaceLayout.ResortHotel) CreateFarBuildingObject(building);
+                    continue;
+                }
                 bool isDynamic = IsBuildingInDynamicCell(building);
                 if (!LodCamera.Fast && InGenerationView(id, obj.transform.position))
                     CreateOrUpdateBuildingObject(building, isDynamic, forceRebuild: true, drawLod: lod);

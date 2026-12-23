@@ -3,7 +3,17 @@ guid: be49959d3b5650546aeda2daceef4797
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_ORANGE_STEEL
+    second: {fileID: 2100000, guid: 6c827eece5bd813c62369f9a259ca55a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_WHITE_STEEL
+    second: {fileID: 2100000, guid: 45e4a826885ca56ae90f544ec2da33b8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
