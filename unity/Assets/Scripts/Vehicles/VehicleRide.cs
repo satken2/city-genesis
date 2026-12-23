@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 /// <summary>Ride camera placement. Left/Right are passenger seats looking out of that side; Outside follows the vehicle from behind.</summary>
@@ -96,6 +97,9 @@ public sealed class VehicleRide : MonoBehaviour
 {
     private static readonly string[] PanelWindow = { "vehicle_detail" };
     private const float StateInterval = .25f;   // Interval for checking whether vehicle:state has changed.
+    // Match InteriorMode's look-around feel (MayorOfficeBuilder).
+    private const float LookSensitivity = .14f;
+    private const float BasePitch = 5f, MinPitch = -60f, MaxPitch = 65f;
 
     public static VehicleRide Instance { get; private set; }
     public static bool IsRiding => Instance != null && Instance.riding;
@@ -110,8 +114,11 @@ public sealed class VehicleRide : MonoBehaviour
     private RideView view;
     private Camera cam;
     private Vector3 position, savedPosition;
-    private Quaternion rotation = Quaternion.identity, savedRotation;
+    private Quaternion rotation = Quaternion.identity, smoothedRotation = Quaternion.identity, savedRotation;
     private float savedFov, savedNear;
+    private float yawOffset, pitchOffset;
+    private bool rotating;
+    private Vector2 prevMouse;
     private readonly ChaseCamera chase = new();
     private RideCabin cabin;
     private GameObject hiddenBody;
@@ -135,12 +142,15 @@ public sealed class VehicleRide : MonoBehaviour
         return IsRiding;
     }
 
-    /// <summary>Viewpoint and view direction inside a cabin, for keeping rain and snow outside its windows.</summary>
+    /// <summary>Viewpoint and horizontal view direction inside a cabin, for keeping rain and snow outside its windows even when looking up or down.</summary>
     public static bool TryGetWindowOutward(out Vector3 origin, out Vector3 outward)
     {
-        origin = IsInCabin ? Instance.cam.transform.position : default;
-        outward = IsInCabin ? Instance.cam.transform.forward : default;
-        return IsInCabin;
+        if (!IsInCabin || Instance.cam == null) { origin = default; outward = default; return false; }
+        origin = Instance.cam.transform.position;
+        Vector3 flat = Instance.cam.transform.forward;
+        flat.y = 0f;
+        outward = flat.sqrMagnitude > 1e-6f ? flat.normalized : Vector3.forward;
+        return true;
     }
 
     // ------------------------------------------------------------------
@@ -203,6 +213,7 @@ public sealed class VehicleRide : MonoBehaviour
         if (!riding && !Board()) return;
         view = next;
         placed = false;
+        ResetLook();
         chase.Reset();
         ApplyCamera();
         EmitState(false);
@@ -236,6 +247,7 @@ public sealed class VehicleRide : MonoBehaviour
     {
         if (!riding) return;
         riding = false;
+        ResetLook();
         RemoveCabin();
         target?.Leave();
         if (cam != null)
@@ -261,7 +273,37 @@ public sealed class VehicleRide : MonoBehaviour
             Clear();
             return;
         }
+        if (riding && view != RideView.Outside) HandleLookAround();
         if (Time.unscaledTime >= nextState) { EmitState(false); UpdatePassengers(); }
+    }
+
+    private void ResetLook()
+    {
+        yawOffset = 0f;
+        pitchOffset = 0f;
+        rotating = false;
+    }
+
+    /// <summary>Right-drag look-around from the current seat, matching InteriorMode's sensitivity and pitch limits.</summary>
+    private void HandleLookAround()
+    {
+        if (!Application.isFocused) { rotating = false; return; }
+        if (InputUtil.RightMouseWasPressedThisFrame)
+        {
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) { rotating = false; return; }
+            rotating = true;
+            prevMouse = InputUtil.MousePosition;
+        }
+        if (InputUtil.RightMouseWasReleasedThisFrame || !InputUtil.RightMouseIsPressed) { rotating = false; return; }
+        if (!rotating) return;
+
+        Vector2 current = InputUtil.MousePosition;
+        Vector2 delta = current - prevMouse;
+        prevMouse = current;
+        if (delta.sqrMagnitude < 1e-4f) return;
+
+        yawOffset += delta.x * LookSensitivity;
+        pitchOffset = Mathf.Clamp(BasePitch + pitchOffset - delta.y * LookSensitivity, MinPitch, MaxPitch) - BasePitch;
     }
 
     private void LateUpdate()
@@ -278,11 +320,16 @@ public sealed class VehicleRide : MonoBehaviour
         Vector3 eye;
         if (cabin != null) { if (!cabin.Visible) return; eye = cabin.Eye(view); }
         else if (!target.TryGetEye(view, out eye)) return;
-        Vector3 facing = view == RideView.Driver ? Vector3.forward : view == RideView.Left ? Vector3.left : Vector3.right;
-        Quaternion look = Quaternion.LookRotation(rotation * facing, Vector3.up) * Quaternion.Euler(5, 0, 0);
-        // Smooth only rotation; a lagging position would sink into the body at speed.
-        cam.transform.SetPositionAndRotation(position + rotation * eye, !placed ? look
-            : Quaternion.Slerp(cam.transform.rotation, look, 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime)));
+        // Smooth only the vehicle's base orientation so look-around stays immediate while turns stay smooth,
+        // and position never lags behind the body at speed.
+        smoothedRotation = !placed ? rotation
+            : Quaternion.Slerp(smoothedRotation, rotation, 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime));
+        Vector3 forward = smoothedRotation * Vector3.forward;
+        float headingYaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;
+        float slopePitch = -Mathf.Asin(Mathf.Clamp(forward.y, -1f, 1f)) * Mathf.Rad2Deg;
+        float localYaw = (view == RideView.Driver ? 0f : view == RideView.Left ? -90f : 90f) + yawOffset;
+        float pitch = Mathf.Clamp(BasePitch + pitchOffset + slopePitch * Mathf.Cos(localYaw * Mathf.Deg2Rad), -85f, 85f);
+        cam.transform.SetPositionAndRotation(position + rotation * eye, Quaternion.Euler(pitch, headingYaw + localYaw, 0f));
         placed = true;
     }
 
