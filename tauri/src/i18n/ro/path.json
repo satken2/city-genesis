@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} autovehicule",
     "trafficByVehicle": "Trafic (pe zi)",
     "trafficUnitPerDay": "/zi",
-    "trafficAtLeast": "{{count}} sau mai mult",
     "vehicles": {
       "0": "Pietoni",
       "10": "Autoturisme",

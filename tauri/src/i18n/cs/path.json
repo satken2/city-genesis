@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} aut",
     "trafficByVehicle": "Intenzita dopravy (za den)",
     "trafficUnitPerDay": "/den",
-    "trafficAtLeast": "{{count}} a více",
     "vehicles": {
       "0": "Chodci",
       "10": "Osobní auta",

@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} araç",
     "trafficByVehicle": "Trafik hacmi (günlük)",
     "trafficUnitPerDay": "/gün",
-    "trafficAtLeast": "{{count}} veya daha fazla",
     "vehicles": {
       "0": "Yayalar",
       "10": "Otomobiller",

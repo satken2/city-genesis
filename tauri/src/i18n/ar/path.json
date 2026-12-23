@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} سيارة",
     "trafficByVehicle": "حركة المرور (يوميًا)",
     "trafficUnitPerDay": "/يوم",
-    "trafficAtLeast": "{{count}} فأكثر",
     "vehicles": {
       "0": "المشاة",
       "10": "السيارات",

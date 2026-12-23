@@ -50,9 +50,6 @@ import { PathSpeedLimitEditor } from "./PathSpeedLimitEditor";
 import { AircraftIcon, VehicleIcon } from "./VehicleIcon";
 import "./PathTrafficPanel.css";
 
-// The API caps overflowing traffic at the float16 maximum; show capped values as lower bounds.
-const TRAFFIC_DISPLAY_LIMIT = 65504;
-
 /**
  * Vehicle types always included in traffic lists (keep zero rows to compare roads).
  * Other types appear only with traffic. LRT operates on only some variants (streets with LRT tracks, pedestrian-only
@@ -235,9 +232,7 @@ export function PathTrafficPanel({ path, apiBaseUrl, onSaved, disabled = false }
                   </span>
                   {/* Daily traffic values include fractions, so round to one decimal and append units. */}
                   <span className="path-traffic-row__count">
-                    {count >= TRAFFIC_DISPLAY_LIMIT
-                      ? t("path.trafficAtLeast", { count: TRAFFIC_DISPLAY_LIMIT.toLocaleString(locale) })
-                      : count.toLocaleString(locale, { maximumFractionDigits: 1 })}
+                    {count.toLocaleString(locale, { maximumFractionDigits: 1 })}
                     {t("path.trafficUnitPerDay")}
                   </span>
                 </li>

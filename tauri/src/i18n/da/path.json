@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} biler",
     "trafficByVehicle": "Trafik (pr. dag)",
     "trafficUnitPerDay": "/dag",
-    "trafficAtLeast": "{{count}} eller flere",
     "vehicles": {
       "0": "Fodgængere",
       "10": "Biler",

@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} авто",
     "trafficByVehicle": "Обсяг руху (за день)",
     "trafficUnitPerDay": "/день",
-    "trafficAtLeast": "{{count}} і більше",
     "vehicles": {
       "0": "Пішоходи",
       "10": "Легкові авто",

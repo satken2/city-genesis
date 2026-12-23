@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} คัน",
     "trafficByVehicle": "ปริมาณการจราจร (ต่อวัน)",
     "trafficUnitPerDay": "/วัน",
-    "trafficAtLeast": "{{count}} ขึ้นไป",
     "vehicles": {
       "0": "คนเดินเท้า",
       "10": "รถยนต์",

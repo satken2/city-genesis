@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} autoa",
     "trafficByVehicle": "Liikenne (päivässä)",
     "trafficUnitPerDay": "/vrk",
-    "trafficAtLeast": "{{count}} tai enemmän",
     "vehicles": {
       "0": "Jalankulkijat",
       "10": "Henkilöautot",

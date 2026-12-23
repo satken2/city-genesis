@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} xe",
     "trafficByVehicle": "Lưu lượng (mỗi ngày)",
     "trafficUnitPerDay": "/ngày",
-    "trafficAtLeast": "Từ {{count}} trở lên",
     "vehicles": {
       "0": "Đi bộ",
       "10": "Ô tô",

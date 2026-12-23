@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} autó",
     "trafficByVehicle": "Forgalom (naponta)",
     "trafficUnitPerDay": "/nap",
-    "trafficAtLeast": "legalább {{count}}",
     "vehicles": {
       "0": "Gyalogosok",
       "10": "Személyautók",

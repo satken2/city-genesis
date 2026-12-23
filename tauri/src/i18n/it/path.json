@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} posti auto",
     "trafficByVehicle": "Traffico (al giorno)",
     "trafficUnitPerDay": "/giorno",
-    "trafficAtLeast": "{{count}} o più",
     "vehicles": {
       "0": "Pedoni",
       "10": "Automobili",

@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} маш.",
     "trafficByVehicle": "Интенсивность движения (в сутки)",
     "trafficUnitPerDay": "/сут.",
-    "trafficAtLeast": "{{count}} и более",
     "vehicles": {
       "0": "Пешеходы",
       "10": "Автомобили",

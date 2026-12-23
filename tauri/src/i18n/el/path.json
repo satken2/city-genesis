@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} οχήματα",
     "trafficByVehicle": "Κυκλοφορία (ανά ημέρα)",
     "trafficUnitPerDay": "/ημέρα",
-    "trafficAtLeast": "{{count}} ή περισσότερα",
     "vehicles": {
       "0": "Πεζοί",
       "10": "Αυτοκίνητα",

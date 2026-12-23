@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} bilar",
     "trafficByVehicle": "Trafik (per dag)",
     "trafficUnitPerDay": "/dag",
-    "trafficAtLeast": "{{count}} eller fler",
     "vehicles": {
       "0": "Fotgängare",
       "10": "Bilar",

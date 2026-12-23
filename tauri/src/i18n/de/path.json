@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} Stellplätze",
     "trafficByVehicle": "Verkehrsaufkommen (pro Tag)",
     "trafficUnitPerDay": "/Tag",
-    "trafficAtLeast": "{{count}} oder mehr",
     "vehicles": {
       "0": "Fußgänger",
       "10": "Autos",

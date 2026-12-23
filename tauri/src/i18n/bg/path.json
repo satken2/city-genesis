@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} автомобила",
     "trafficByVehicle": "Трафик (на ден)",
     "trafficUnitPerDay": "/ден",
-    "trafficAtLeast": "{{count}} или повече",
     "vehicles": {
       "0": "Пешеходци",
       "10": "Автомобили",

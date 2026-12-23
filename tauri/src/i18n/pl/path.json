@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} poj.",
     "trafficByVehicle": "Natężenie ruchu (na dzień)",
     "trafficUnitPerDay": "/dzień",
-    "trafficAtLeast": "{{count}} lub więcej",
     "vehicles": {
       "0": "Piesi",
       "10": "Samochody",

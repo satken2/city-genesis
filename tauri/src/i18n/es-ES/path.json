@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} coches",
     "trafficByVehicle": "Tráfico (por día)",
     "trafficUnitPerDay": "/día",
-    "trafficAtLeast": "{{count}} o más",
     "vehicles": {
       "0": "Peatones",
       "10": "Automóviles",

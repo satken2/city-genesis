@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} kereta",
     "trafficByVehicle": "Lalu lintas (sehari)",
     "trafficUnitPerDay": "/hari",
-    "trafficAtLeast": "{{count}} atau lebih",
     "vehicles": {
       "0": "Pejalan kaki",
       "10": "Kereta",

@@ -44,7 +44,6 @@
     "streetParkingUsage": "{{parked}} / {{capacity}} auto's",
     "trafficByVehicle": "Verkeer (per dag)",
     "trafficUnitPerDay": "/dag",
-    "trafficAtLeast": "{{count}} of meer",
     "vehicles": {
       "0": "Voetgangers",
       "10": "Auto's",
