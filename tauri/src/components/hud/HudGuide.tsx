@@ -2,7 +2,8 @@
  * Overlay for the first-time guide to the cockpit, icon panel, and display tray, and for window help
  *
  * Fills the HUD monitor with a dark overlay. Pages without a target appear as a centered card without a cutout;
- * targeted pages open a circular hole around the buttons and place a bubble on the side facing the screen center.
+ * targeted pages open a circular hole around the buttons (or a large left-edge arc for the icon panel) and place a
+ * bubble on the side facing the screen center.
  * The window takes every click, so nothing underneath can be operated during the guide. Pages whose buttons the
  * HUD does not show are skipped. A window's help appears as a centered card when the guide is not running, with the
  * explained window showing through the hole.
@@ -11,6 +12,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
+import { MENU_ICONS } from "./hudCommon";
 import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
 import { WindowHelp, closeWindowHelp, useWindowHelp, type WindowHelpState } from "../help/WindowHelp";
 import { IPC_EVENT_WORLD_CONFIRM_KEY } from "../../utils/ipc";
@@ -19,7 +21,9 @@ import "./HudGuide.css";
 
 type Page =
   | { text: string }
-  | { window: "cockpit" | "icon-panel" | "display-tray"; targets: string[]; text: string };
+  | { window: "cockpit" | "icon-panel" | "display-tray"; targets: string[]; text: string; leftEdge?: boolean };
+
+const ICON_PANEL_TARGETS = MENU_ICONS.map((icon) => `hud.${icon.id}`);
 
 const PAGES: Page[] = [
   { text: "welcome" },
@@ -44,19 +48,7 @@ const PAGES: Page[] = [
   { window: "cockpit", targets: ["hud.budget"], text: "budgetSurplus" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notifications" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notificationActions" },
-  { window: "icon-panel", targets: ["hud.grading"], text: "grading" },
-  { window: "icon-panel", targets: ["hud.road"], text: "road" },
-  { window: "icon-panel", targets: ["hud.land"], text: "land" },
-  { window: "icon-panel", targets: ["hud.district"], text: "district" },
-  { window: "icon-panel", targets: ["hud.construction"], text: "construction" },
-  { window: "icon-panel", targets: ["hud.construction"], text: "constructionPublic" },
-  { window: "icon-panel", targets: ["hud.transport"], text: "transport" },
-  { window: "icon-panel", targets: ["hud.prop_placement"], text: "propPlacement" },
-  { window: "icon-panel", targets: ["hud.city_development"], text: "cityDevelopment" },
-  { window: "icon-panel", targets: ["hud.city_development"], text: "cityDevelopmentAuto" },
-  { window: "icon-panel", targets: ["hud.construction_projects"], text: "constructionProjects" },
-  { window: "icon-panel", targets: ["hud.regulation"], text: "regulation" },
-  { window: "icon-panel", targets: ["hud.stat"], text: "stat" },
+  { window: "icon-panel", targets: ICON_PANEL_TARGETS, text: "iconPanel", leftEdge: true },
   { window: "display-tray", targets: ["hud.displayTray"], text: "displayTray" },
 ];
 
@@ -64,8 +56,8 @@ const PAGES: Page[] = [
 const HOLE_MARGIN = 24;
 const BUBBLE_GAP = 16;
 const SCREEN_MARGIN = 8;
-/** Radius of the window help hole for left-docked windows, as a multiple of the screen height. */
-const LEFT_DOCKED_HOLE_RADIUS = 1.25;
+/** Radius of the large arc hole for tall left-edge areas (the icon panel and left-docked windows), as a multiple of screen height. */
+const LEFT_EDGE_HOLE_RADIUS = 1.25;
 
 type Hole = { x: number; y: number; r: number };
 type Side = "left" | "right" | "above" | "below";
@@ -75,16 +67,19 @@ function holeAround({ x, y, width, height }: HudGuideRect): Hole {
 }
 
 /**
- * Window help shows the explained window through the hole. A left-docked window gets a hole 2.5 times the screen height
- * across, centered far off the left edge with its rim just clearing the window's right corners; other windows get a
- * hole around the window.
+ * A hole 2.5 times the screen height across, centered far off the left edge with its rim just clearing the
+ * target's right corners. Used for tall left-edge targets (the icon panel and left-docked windows).
  */
-function windowHelpHole({ rect, left_docked }: WindowHelpState): Hole | null {
-  if (!rect) return null;
-  if (!left_docked) return holeAround(rect);
-  const r = window.innerHeight * LEFT_DOCKED_HOLE_RADIUS, y = window.innerHeight / 2;
+function leftEdgeHole(rect: HudGuideRect): Hole {
+  const r = window.innerHeight * LEFT_EDGE_HOLE_RADIUS, y = window.innerHeight / 2;
   const dy = Math.min(r, Math.max(Math.abs(rect.y - y), Math.abs(rect.y + rect.height - y)));
   return { x: rect.x + rect.width + HOLE_MARGIN - Math.sqrt(r * r - dy * dy), y, r };
+}
+
+/** Window help shows left-docked windows through a left-edge arc and centered windows through a hole around them. */
+function windowHelpHole({ rect, left_docked }: WindowHelpState): Hole | null {
+  if (!rect) return null;
+  return left_docked ? leftEdgeHole(rect) : holeAround(rect);
 }
 
 function holeStyle(hole: Hole | null): CSSProperties | undefined {
@@ -155,7 +150,7 @@ export function HudGuide() {
     void listen<{ page: number; rect: HudGuideRect | null }>(HUD_GUIDE_TARGET, ({ payload }) => {
       if (payload.page !== index) return;
       if (!payload.rect) { move(index, stepRef.current, setIndex); return; }
-      setHole(holeAround(payload.rect));
+      setHole(current.leftEdge ? leftEdgeHole(payload.rect) : holeAround(payload.rect));
     }).then((fn) => {
       if (disposed) { fn(); return; }
       stop = fn;
