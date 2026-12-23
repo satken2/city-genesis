@@ -29,7 +29,6 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
 import { TUTORIAL_SCENARIOS } from "./tutorialSteps";
 import { useTutorialGuide } from "../../tutorial/useTutorialGuide";
-import { useEpochPeriodUnit } from "../../hooks/useEpochPeriodUnit";
 import { useHudGuideActive } from "../hud/useHudGuide";
 import { fetchApi } from "../../utils/api";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -249,7 +248,6 @@ export function Tutorial() {
   const totalSteps = steps.length;
   const hudGuideDone = useHudGuideActive() === false;
   const guide = useTutorialGuide(visible && hudGuideDone && !completed && !showComplete, tutorialId, currentStep + 1, saveId, apiBaseUrl);
-  const periodUnit = useEpochPeriodUnit(apiBaseUrl);
 
   /**
    * Ref holding the previous save ID.
@@ -485,9 +483,9 @@ export function Tutorial() {
     : guide.failed
       ? t("tutorial.guide.failed")
       : guide.textKey
-        ? t(guide.textKey, { context: periodUnit })
+        ? t(guide.textKey)
         : step
-          ? t(step.descriptionKey, { context: periodUnit })
+          ? t(step.descriptionKey)
           : "";
 
   return (

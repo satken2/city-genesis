@@ -17,7 +17,7 @@ const settle = async (fn: () => void | Promise<void>) => {
   await act(async () => { await new Promise(r => setTimeout(r, 10)); });
 };
 const observation = async (data: object) => { const current = snapshot()!; await settle(() => emit(GUIDE_OBSERVE, { runId: current.runId, revision: current.revision, ...data })); };
-await settle(() => root.render(<Harness scenario="controls" step={15} />));
+await settle(() => root.render(<Harness scenario="controls" step={13} />));
 assert.equal(guide!.ready, true, JSON.stringify({ guide, snapshot: snapshot() })); assert.equal(snapshot()?.phaseId, "open");
 await observation({ label: "road", window: "path_build", visible: true, pathVariant: 201 });
 assert.equal(snapshot()?.phaseId, "variant");
@@ -36,7 +36,7 @@ assert.equal(snapshot()?.phaseId, "confirmed");
 assert.equal(snapshot()?.world.path, undefined);
 await settle(async () => { assert.equal(await guide!.check(), true); });
 const former = snapshot()!;
-await settle(() => root.render(<Harness scenario="controls" step={15} save="B" />));
+await settle(() => root.render(<Harness scenario="controls" step={13} save="B" />));
 assert.equal(snapshot()?.phaseId, "open");
 await settle(() => emit(GUIDE_OBSERVE, { runId: former.runId, revision: former.revision, savedPaths: [999] }));
 assert.equal(JSON.parse(localStorage.getItem("tutorial_runtime_v1:controls:B")!).bindings["controls.road"], undefined);
@@ -44,21 +44,21 @@ fixture.actions = 0; fixture.failAction = true;
 // 失敗時のログをこのケースだけ抑え、例外を成功と取り違えないよう状態を確認する。
 const log = console.error; console.error = () => {};
 DEFINITIONS.controls.setup = [{ type: "scenarioAction", scenario: "controls", action: "baseline" }];
-try { await settle(() => root.render(<Harness scenario="controls" step={4} save="C" />)); } finally { console.error = log; }
+try { await settle(() => root.render(<Harness scenario="controls" step={2} save="C" />)); } finally { console.error = log; }
 assert.equal(guide!.failed, true); assert.equal(guide!.ready, false); assert.equal(fixture.actions, 1);
 await settle(() => guide!.retry());
 assert.equal(guide!.failed, false); assert.equal(guide!.ready, true); assert.equal(fixture.actions, 2);
-assert.deepEqual(snapshot()?.world.camera, DEFINITIONS.controls.steps[3].phases[0].world.camera, "phase camera reaches the snapshot");
+assert.deepEqual(snapshot()?.world.camera, DEFINITIONS.controls.steps[1].phases[0].world.camera, "phase camera reaches the snapshot");
 delete DEFINITIONS.controls.setup;
 localStorage.setItem("tutorial_runtime_v1:controls:incident", JSON.stringify({ bindings: { "support.road_accident": { kind: "paths", id: 17 } } }));
-await settle(() => root.render(<Harness scenario="controls" step={6} save="incident" />));
+await settle(() => root.render(<Harness scenario="controls" step={4} save="incident" />));
 for (const id of ["sanitation", "crime", "accident"]) {
   await settle(async () => { assert.equal(await guide!.advance(), true); });
   assert.equal(snapshot()?.phaseId, id);
 }
 assert.equal(snapshot()?.world.camera?.accidentPath, 17);
 fixture.records.set("tutorial:1", { id: 1, checks: { expansion: false } });
-await settle(() => root.render(<Harness scenario="controls" step={14} save="growth" />));
+await settle(() => root.render(<Harness scenario="controls" step={12} save="growth" />));
 assert.equal(snapshot()?.world.camera, undefined, "keep the current view until a road is proposed");
 await observation({ expansionBounds: [-220, -120, 20, 0] });
 await observation({ label: "growth", window: "city_expansion_proposal", visible: true });
@@ -70,7 +70,7 @@ assert.equal(snapshot()?.phaseId, "explain");
 assert.deepEqual(snapshot()?.world.camera?.target, [-100, 1, -60]);
 // 建て終えてパネルが閉じても、達成条件を満たしていれば「次へ」で進める(案内は最終段階のまま)。
 fixture.records.set("tutorial:1", { id: 1, checks: { substation: true } });
-await settle(() => root.render(<Harness scenario="controls" step={19} save="E" />));
+await settle(() => root.render(<Harness scenario="controls" step={17} save="E" />));
 await observation({ label: "construction", window: "building_construction", visible: false });
 assert.equal(snapshot()?.phaseId, "select");
 await settle(async () => { assert.equal(await guide!.check(), true); });
@@ -78,17 +78,15 @@ await settle(async () => { assert.equal(await guide!.check(), true); });
 fixture.records.set("tutorial:1", { id: 1, checks: { grid: false } });
 fixture.onAction = () => { fixture.records.set("tutorial:1", { id: 1, checks: { grid: true } }); };
 fixture.actions = 0;
-await settle(() => root.render(<Harness scenario="controls" step={20} save="F" />));
+await settle(() => root.render(<Harness scenario="controls" step={18} save="F" />));
 assert.equal(snapshot()?.phaseId, "open");
 await settle(async () => { assert.equal(await guide!.check(), true); });
 assert.ok(fixture.actions >= 1, "the commissioning action ran before the completion check");
 // ページ送り: 「次へ」(advance)でフェーズが進み、最終ページでは false を返して達成確認(check)へ回る。
-await settle(() => root.render(<Harness scenario="controls" step={1} save="G" />));
-assert.equal(snapshot()?.phaseId, "role");
+await settle(() => root.render(<Harness scenario="controls" step={2} save="G" />));
+assert.equal(snapshot()?.phaseId, "hall");
 await settle(async () => { assert.equal(await guide!.advance(), true); });
-assert.equal(snapshot()?.phaseId, "goal");
-await settle(async () => { assert.equal(await guide!.advance(), true); });
-assert.equal(snapshot()?.phaseId, "epoch");
+assert.equal(snapshot()?.phaseId, "homes");
 await settle(async () => { assert.equal(await guide!.advance(), false); assert.equal(await guide!.check(), true); });
 // complete の無いステップは、表示パネルを閉じても到達した段階から戻らず、閉じたまま「次へ」で進める。
 const panelTourStep = {
@@ -112,7 +110,7 @@ assert.equal(snapshot()?.phaseId, "modes", "closing the panel keeps the reached 
 await settle(async () => { assert.equal(await guide!.check(), true); });
 DEFINITIONS.controls.steps.pop();
 // 水源の段階: 資源を表示して表示パネルを閉じても戻らず、開いた資源の詳細を閉じてからでも「次へ」で進める。
-await settle(() => root.render(<Harness scenario="controls" step={23} save="I" />));
+await settle(() => root.render(<Harness scenario="controls" step={21} save="I" />));
 assert.equal(snapshot()?.phaseId, "open");
 await settle(() => emit("tutorial:window_visibility", { label: "display", window: "display_options", visible: true }));
 assert.equal(snapshot()?.phaseId, "show");
@@ -147,15 +145,15 @@ fixture.records.set("agents:50", { parcel_id: 15 });
 fixture.records.set("parcels:15", { center_point: [70, 20] });
 const visit = (id: number, powered: boolean) => emit("interior:state", { kind: "household", active: true, reason: "entered", household_id: id, powered });
 const leave = () => emit("interior:state", { kind: "household", active: false, reason: "exited" });
-await settle(() => root.render(<Harness scenario="controls" step={18} save="visit" />));
+await settle(() => root.render(<Harness scenario="controls" step={16} save="visit" />));
 assert.deepEqual(snapshot()?.world.markers, [[70, 0, 20]]);
 const showAgent = (entity: number, visible = true) => observation({ label: "building", window: "agent_detail", entity, visible });
 await showAgent(15);
-assert.equal(guide!.textKey, "tutorial.controls.step18.description");
+assert.equal(guide!.textKey, "tutorial.controls.step16.description");
 await showAgent(51);
 assert.equal(snapshot()?.phaseId, "select");
 await showAgent(50);
-assert.equal(guide!.textKey, "tutorial.controls.step18.visit");
+assert.equal(guide!.textKey, "tutorial.controls.step16.visit");
 assert.deepEqual(snapshot()?.ui, { policy: "strict", allow: ["visit-home"], highlight: ["visit-home"] });
 await settle(async () => { assert.equal(await guide!.check(), false); });
 await showAgent(50, false);
@@ -174,10 +172,10 @@ await settle(leave);
 assert.equal(guide!.textKey, "tutorial.guide.homeDark");
 assert.equal(snapshot()?.world.night, undefined);
 await settle(async () => { assert.equal(await guide!.advance(), true); });
-assert.equal(guide!.textKey, "tutorial.controls.step18.night");
+assert.equal(guide!.textKey, "tutorial.controls.step16.night");
 assert.equal(snapshot()?.world.night, true);
 await settle(async () => { assert.equal(await guide!.advance(), false); assert.equal(await guide!.check(), true); });
-await settle(() => root.render(<Harness scenario="controls" step={22} save="visit" />));
+await settle(() => root.render(<Harness scenario="controls" step={20} save="visit" />));
 await settle(() => visit(50, false));
 await settle(leave);
 await settle(async () => { assert.equal(await guide!.check(), false); });
@@ -196,7 +194,7 @@ await settle(async () => { assert.equal(await guide!.check(), true); });
 // 編入ステップは対象ブロックの詳細開閉と完了判定に追従する。
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: false } });
 localStorage.setItem("tutorial_runtime_v1:controls:suburb", JSON.stringify({ bindings: { "lesson.suburb": { kind: "agents", id: 14 } }, setupDone: true }));
-await settle(() => root.render(<Harness scenario="controls" step={28} save="suburb" />));
+await settle(() => root.render(<Harness scenario="controls" step={26} save="suburb" />));
 assert.equal(snapshot()?.phaseId, "open");
 await observation({ label: "suburb", window: "suburb_detail", entity: 15, visible: true });
 assert.equal(snapshot()?.phaseId, "open");
@@ -208,7 +206,7 @@ assert.equal(snapshot()?.phaseId, "open");
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: true } });
 await settle(async () => { assert.equal(await guide!.check(), true); });
 fixture.records.set("tutorial:1", { id: 1, checks: { intake: false } });
-await settle(() => root.render(<Harness scenario="controls" step={24} save="water" />));
+await settle(() => root.render(<Harness scenario="controls" step={22} save="water" />));
 await observation({ label: "construction", window: "building_construction", visible: true });
 assert.equal(snapshot()?.phaseId, "select");
 await observation({ label: "construction", window: "building_construction", visible: false });
@@ -219,7 +217,7 @@ await observation({ label: "construction", window: "building_construction", visi
 assert.equal(snapshot()?.phaseId, "confirmed");
 assert.deepEqual(displayChanges, [["resource", "hidden"]]);
 await settle(async () => { assert.equal(await guide!.check(), true); });
-await settle(() => root.render(<Harness scenario="controls" step={31} save="logo" />));
+await settle(() => root.render(<Harness scenario="controls" step={29} save="logo" />));
 assert.deepEqual(displayChanges.at(-1), ["alert", "hidden"]);
 await settle(() => emit("graphic-reconnected", {}));
 assert.deepEqual(displayChanges.slice(1), [["alert", "hidden"], ["alert", "hidden"]]);

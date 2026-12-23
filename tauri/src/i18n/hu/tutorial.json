@@ -6,25 +6,14 @@
       "description": "Ismerd meg, mi a polgármester célja, és hogyan tervezz, mielőtt elindítod az időt. Nézz körül a városban, hogyan működnek az épületek, ikonok, vasutak, kikötők és a repülőtér, majd köss utat egy elővároshoz, vezess áramot és vizet egy lakásba, és indíts metrót.",
       "step1": {
         "title": "Városépítés polgármesterként",
-        "role": "A City Genesisben polgármesterként fejleszted a városodat. Te tervezed meg az utak és létesítmények építését, és te döntesz a területhasználatról, az adókról és a közszolgáltatások költségvetéséről. A polgármester dolga, hogy megteremtse a lakók és a vállalkozások életéhez és működéséhez szükséges feltételeket. A „Tovább” gombbal olvashatsz tovább.",
-        "goal": "A cél egy olyan város, ahol a lakók jómódban és biztonságban élhetnek. Teremts lakóhelyeket és munkahelyeket, juttass el hozzájuk áramot, vizet, egészségügyi ellátást. A város bővítéséhez pénz is kell. Tartsd szem előtt a lakók életét és a város pénzügyeit is, amikor eldöntöd, mit fejlesztesz.",
-        "epoch": "Ebben a játékban az idő hónapról hónapra telik. Előbb állítsd be a költségvetést és az építési terveket, majd ha készen állsz, nyomd meg az „Indítás” gombot. Ekkor telik az idő: haladnak az építkezések, a lakók és a vállalkozások végzik a dolgukat, te pedig az eredmények alapján tervezed meg a következő lépést. Amíg nem nyomod meg az „Indítás” gombot, a dátum nem változik, így nyugodtan gondolkodhatsz.",
-        "epoch_week": "Ebben a játékban az idő hétről hétre telik. Előbb állítsd be a költségvetést és az építési terveket, majd ha készen állsz, nyomd meg az „Indítás” gombot. Ekkor telik az idő: haladnak az építkezések, a lakók és a vállalkozások végzik a dolgukat, te pedig az eredmények alapján tervezed meg a következő lépést. Amíg nem nyomod meg az „Indítás” gombot, a dátum nem változik, így nyugodtan gondolkodhatsz."
+        "role": "A City Genesisben polgármesterként fejleszted a városodat. Te tervezed meg az utak és létesítmények építését, és te döntesz a területhasználatról, az adókról és a közszolgáltatások költségvetéséről. A polgármester dolga, hogy megteremtse a lakók és a vállalkozások életéhez és működéséhez szükséges feltételeket. A „Tovább” gombbal olvashatsz tovább."
       },
       "step2": {
-        "title": "A kamera mozgatása",
-        "description": "A kamerát így mozgathatod: bal gombos húzással mozgatod a nézetet, jobb gombos húzással forgatod, W/A/S/D (vagy a nyílbillentyűk) – mozgatás, Q/E – forgatás, R/F – magasság, egérgörgő – nagyítás. Próbáld ki, aztán nyomd meg a „$t(tutorial.nextButton)” gombot."
-      },
-      "step3": {
-        "title": "Repülő mód és filmes mód",
-        "description": "A „repülő mód” a Shift+F billentyűkkel indul. W/A/S/D-vel a nézés irányában haladsz, az egérrel nézelődsz, R/F-fel emelkedsz és süllyedsz. Az Esc billentyűvel léphetsz ki. A „filmes mód” a képernyő bal felső sarkában lévő gombbal indul. A kamera körbejárja a várost, az egérrel pedig nézelődhetsz. A Shift vált a keringés és a haladás között, a Szóköz megállítja, a Backspace visszafelé játssza le a mozgást. Mindkét módban elrejtőznek a képernyő panelei. Ha kipróbáltad, az Esc billentyűvel térj vissza a normál nézetbe, és nyomd meg a „$t(tutorial.nextButton)” gombot."
-      },
-      "step4": {
         "title": "Nézz körül a városban",
         "hall": "Mielőtt nekilátnál az utaknak, járjuk végig ezt a települést balról jobbra haladva. Az első a városháza. Itt dolgozol polgármesterként, és minden város a városháza elhelyezésével kezdődik.",
         "homes": "A bal oldali kis ház családi ház, a jobb oldali nagy épület társasház. Ha vannak telkek, a lakók és a vállalatok maguktól építenek rájuk lakóházakat, üzleteket, irodákat és más épületeket."
       },
-      "step5": {
+      "step3": {
         "title": "Elöregedett épületek és utak",
         "aged": "Ez ugyanolyan társasház, mint az előbbi, de koszosak a falai. A koszos fal azt jelzi, hogy az épület öregszik, és romlik az állapota.",
         "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
@@ -32,14 +21,14 @@
         "closed": "Ha le van húzva a redőny, és gaz nő az épület telkén, az azt jelenti, hogy bezárt.",
         "collapsed": "A törmelékhalom olyan épület, amely az elöregedés vagy tűz miatt összeomlott. Ez az ikon jelöli. A magánépületek kereslet esetén újraépülnek, a többi azonban addig marad ott, amíg polgármesterként el nem takaríttatod őket."
       },
-      "step6": {
+      "step4": {
         "title": "Rendkívüli események és balesetek",
         "fire": "Ha egy épületből lángok és füst csapnak fel, ott tűz ütött ki. Ha van a közelben tűzoltóság, kisebb lesz a kár.",
         "sanitation": "Ahol az út mentén szemeteszsákok halmozódnak, és megjelenik ez az ikon, ott rosszak a higiéniai viszonyok, és ez árt a lakók egészségének. Építs több hulladékkezelő és szennyvíztisztító telepet.",
         "crime": "Az ezzel az ikonnal jelölt épületben bűncselekmény történt. A falfirkák és a szétszórt szemét a rossz közbiztonságú helyek jelei. Rendőrség építésével megőrizheted a közbiztonságot.",
         "accident": "Ha összetört autó áll az úton, közlekedési baleset történt. Ez gyakoribb a zsúfolt utakon, és ott, ahol túl magas a megengedett sebesség."
       },
-      "step7": {
+      "step5": {
         "title": "Építés alatt álló épületek és utak",
         "planned": "Az áttetsző kék épületeknél már megvan az építkezés kezdőnapja. A pirosaknál, mint amilyen a jobb oldali is, csak akkor indul meg az építkezés, ha megadod a kezdőnapot.",
         "constructing": "Ha megkezdődik a munka, először a kerítés mögött elegyengetik a talajt, mint a bal oldalon, később pedig állványzat között emelkedik az épület, mint a jobb oldalon. A jobb oldali ikon azt jelzi, hogy pénzhiány miatt késik az építkezés.",
@@ -50,19 +39,19 @@
         "street_parking": "Az út mentén sorakozó autók az utcán parkolnak. Ha az épületeknél elfogy a parkolóhely, az autók az útra szorulnak, lassul a forgalom, és könnyebben történik baleset.",
         "garage": "Ez egy kétszintes parkolóház. Befogadja azokat az autókat, amelyek nem férnek el a kerület épületeinél, és csökkenti az utcai parkolást. Több szinttel kis telken is sok autó elfér."
       },
-      "step8": {
+      "step6": {
         "title": "Gondok a helyszínnel",
         "nonconforming": "Ez az ikon olyan épületet jelöl, amely nem felel meg a telek építési szabályozásának. Nem javítják, ezért ha leromlik, lebontják.",
         "far": "Ez az ikon olyan épületet jelöl, amely messze van az utaktól. Az emberek és az áruk nehezen jutnak ki-be, ezért vezess közelebb egy utat."
       },
-      "step9": {
+      "step7": {
         "title": "Figyelmeztetések a létesítményektől",
         "capacity": "Az adótornyok távközlési szolgáltatásokat biztosítanak a városnak. Ez az ikon olyan létesítményt jelöl, amely a teljesítőképessége határának közelében működik. Ennél több igényt már alig tud kielégíteni, ezért érdemes újabbat építeni.",
         "disconnected": "A talajvízszivattyúk vízadó rétegekből nyernek vizet. Itt nincs ilyen réteg, így a szivattyú nem tud működni. Ez az ikon hiányzó villamos vezetéket vagy vízcsövet jelez. Ennek a kútszivattyúnak csőre van szüksége a víz továbbításához.",
         "stopped": "A telepítés után a napelemek üzemanyag nélkül alakítják árammá a napfényt. Az ikon leállt vagy összeomlott közművet jelöl. Ez a naperőmű nem üzemel.",
         "understaffed": "A lakók a kórházba mennek, ha rosszul érzik magukat. Ez az ikon olyan közlétesítményt jelöl, amely nem tudja ellátni a feladatát. Ebben a kórházban nincs elég dolgozó. Kattints a létesítményre, és megtudod, mi hiányzik."
       },
-      "step10": {
+      "step8": {
         "title": "A keleti oldal",
         "slum": "Ahol apró kunyhók zsúfolódnak össze, az nyomornegyed. Akkor terjed, ha egyre többen nem találnak lakást, és zsugorodik, ha már elég lakás van.",
         "monorail": "Az út fölött monorail jár. A pályája közvetlenül az út fölé építhető, így a főutat és a tehervonalat átszelve a repülőtérig vezethet.",
@@ -71,7 +60,7 @@
         "power": "A tengeri szélerőmű távvezetéke a vasúti sínhez csatlakozik. A sín áramot is vezet, így egyetlen csatlakozás ellátja az egész vonalat és a járműtelepet.",
         "checkpoint": "A városból nézel kifelé a határ felé. Az út és a vasút is folytatódik a határon túl. A távoli határátkelő különleges épület, ahol a városon kívülről érkező turisták és áruk megjelennek."
       },
-      "step11": {
+      "step9": {
         "title": "Tehervonatok és repülőtér",
         "border_freight": "Ez a városon kívüli, határ menti teherpályaudvar. Innen indulnak a tehervonatok a városban lévő nemzetközi teherpályaudvarra.",
         "overpass": "A közeli átjáróban az út szintben keresztezi a síneket. Nézz végig a síneken a távoli felüljáró felé.",
@@ -80,7 +69,7 @@
         "depot": "A teherpályaudvartól nyugatra található a járműtelep. A tehervasúti, metró-, egysínűvasút- és buszjáratok mindegyikéhez szükség van egy járműtelepre, ahonnan a járművek érkeznek.",
         "lrt": "Az út közepén LRT jár. Sínes úton az autókkal osztozik az úttesten."
       },
-      "step12": {
+      "step10": {
         "title": "A vízpart és egy látványosság",
         "landmark": "A látványosságok a városon kívülről is vonzzák a turistákat. Te nem építhetsz ilyet, ezért ha találsz egyet, gondoskodj szállodákról és közlekedésről, hogy élettel töltse meg a várost.",
         "port": "Egyes épületek csak vízparton építhetők fel. Ilyen ez a konténerterminál is: tengerre néző telken áll, és hajókkal bonyolítja az áruforgalmat a külvilággal.",
@@ -88,7 +77,7 @@
         "island": "A tenger feltöltésével akár ilyen mesterséges szigetet is létrehozhatsz. Ha híd köti össze a parttal, ugyanúgy építkezhetsz rajta, mint a szárazföldön.",
         "landfill": "A szeméttelepen halomba hordják a szemetet. Olcsón felépíthető, de sok földet foglal és szennyezi a környék levegőjét, ezért a lakóházaktól távol van jó helyen."
       },
-      "step13": {
+      "step11": {
         "title": "Tengeri és hegyi létesítmények",
         "oil": "Egyes létesítmények a tengeren állnak. Az olajfúró platform nyersolajat szivattyúz a tengerfenékről.",
         "oil_base": "Tenger alatti vezeték viszi a nyersolajat ebbe a parti olajterminálba.",
@@ -98,85 +87,85 @@
         "suburb": "A kékkel jelölt külvárosi lakónegyed még nem része a városnak. Később idáig hosszabbítasz egy utat, és a városhoz csatolod a negyedet a lakóival együtt.",
         "farewell": "Itt véget ér a városnézés. A látott létesítmények itt maradnak, nézd meg őket újra, ha nem tudod, mit hogyan építs. Az ikonok jelentését bármikor megnézheted a nézetpanel „Figyelmeztetések” lapján."
       },
-      "step14": {
+      "step12": {
         "title": "Hadd nőjön a város magától",
         "run": "Először léptessük az időt. Nyomd meg egyszer a műszerfalon az „Indítás” gombot.",
         "proposal": "Ha kevés a szabad telek, a város a kör végén javasolja az úthálózat bővítését. A térképen a vonalak az új utak, a négyzetek pedig az utak elkészültekor létrejövő telkek. Ellenőrizd a becsült költséget, majd az „OK” gombbal hagyd jóvá a javaslatot.",
         "explain": "A jóváhagyott utak „Építés tervezve” állapotba kerülnek. Amikor elkészülnek, mentük telkek jönnek létre, és a lakók meg a vállalatok elkezdenek építkezni. Nem kell javaslatra várnod: az ikonpanel „Automatikus városfejlesztés” funkciójával egy területet befestve is bővítheted a várost. Most saját kezűleg építünk utat. Nyomd meg a „Tovább” gombot."
       },
-      "step15": {
+      "step13": {
         "title": "Köss utat az elővároshoz",
         "description": "A városon kívüli „Külvárosi lakótömb” befogadható, ha út vezet a bejáratához. Húzz utat a főútról a hátul fekvő elővárosig. Nyomd meg az ikonpanelen az „Utak, vasút, infrastruktúra” gombot az építési panel megnyitásához.",
         "confirmed": "Az út terve jóváhagyva. Nyomd meg a „Tovább” gombot."
       },
-      "step16": {
+      "step14": {
         "title": "Az út befejezése",
         "description": "Az út még csak terv. Nyomd meg a műszerfal „Indítás” gombját, és hagyj eltelni 2–3 hónapot az építkezés végéig."
       },
-      "step17": {
+      "step15": {
         "title": "Elkészültek a telkek",
         "description": "Az út elkészült, és mentén telkek jöttek létre. A lakók és a cégek maguk építkeznek a telkeken. Ha te építesz, az olyan, mint az út: válassz típust az építési panelen, kattints egy helyre, és hagyd jóvá."
       },
-      "step18": {
+      "step16": {
         "title": "Van-e áram?",
         "description": "Nézzünk meg egy háztartást, hogy kiderüljön, kapnak-e áramot a város lakói.\nKattints a piros jelölővel megjelölt társasházra. A „Épület adatai” lapon a „Bérlők” közül válaszd ki a háztartást.",
         "visit": "A panel tetején lévő „Otthon meglátogatása” gombbal benézhetsz a háztartás otthonába. Nézzünk körül!",
         "night": "Éjszaka jól látszik az áramhiány. Azokban az épületekben, ahol nincs használó vagy nincs áram, nem gyulladnak fel a fények."
       },
-      "step19": {
+      "step17": {
         "title": "Alállomás építése",
         "description": "Az erőmű által termelt nagyfeszültségű áramot a háztartások nem tudják közvetlenül használni. Az alállomás alakítja át háztartási árammá, és osztja el az úttal összekötött környező épületek között. Építs „Alállomás” létesítményt a társasház közelében lévő, piros jelölővel ellátott telekre."
       },
-      "step20": {
+      "step18": {
         "title": "Bekötés távvezetékkel",
         "description": "A tengeri szélerőmű távvezetéke már elér a városig. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd az „Áram” csoportban a „Távvezeték” elemet, és húzz vezetéket az alállomás csatlakozási pontjától a piros jelölővel ellátott oszlopig."
       },
-      "step21": {
+      "step19": {
         "title": "Az áramellátás ellenőrzése",
         "description": "Az „Indítás” gombbal indítsd el az időt, és várd meg, míg a tengeri szélerőmű árama eléri az alállomást."
       },
-      "step22": {
+      "step20": {
         "title": "Nézd meg újra a világítást",
         "description": "Látogasd meg újra ugyanazt a családot a piros jelzésnél. Ha még sötét van, az Esc billentyűvel lépj ki, léptesd az időt, majd térj vissza.",
         "night": "Nézd meg újra éjjel a várost. Ellenőrizd, hogy világítanak-e a korábban sötét társasház ablakai."
       },
-      "step23": {
+      "step21": {
         "title": "Vízforrás keresése",
         "description": "Most jöjjön a vízellátás. A vezetékes vizet egy vízparti vízforrásból vesszük, és a településre juttatjuk. Először derítsük ki, hol lehet vizet kivenni. Nyomd meg a műszerfalon a „Nézet” gombot a nézetpanel megnyitásához.",
         "show": "A függőlegesen sorakozó lapok közül válaszd a „Természeti erőforrások” lapot, és állítsd „Látható” értékre. A térképen világoskékkel jelölt területek a vízforrások. A részletekért kattints a térképen a „Vízforrás” feliratra."
       },
-      "step24": {
+      "step22": {
         "title": "Vízkivételi mű építése",
         "description": "A vízkivételi mű egy vízforrásból veszi a vizet, ezért olyan vízparti területre kell építeni, ahol van vízforrás. Működéséhez áram és munkaerő is kell – ezért vezettük be előbb az áramot. Építs „Vízkivételi mű” létesítményt a vízforrás fölötti, piros jelölővel ellátott telekre. Mivel ez oktatóanyag, az építési időt átugorjuk.",
         "confirmed": "A vízkivételi létesítmény helye rögzítve. Kattints a „Tovább” gombra."
       },
+      "step23": {
+        "title": "Vízelosztó állomás építése",
+        "description": "A kivett vizet nem lehet közvetlenül eljuttatni a háztartásokhoz. Ahogy az alállomás az áramot, úgy osztja el a vízelosztó állomás a vizet az úttal összekötött környező épületek között. Építs „Vízelosztó állomás” létesítményt a piros jelölővel ellátott telekre."
+      },
+      "step24": {
+        "title": "Bekötés vízvezetékkel",
+        "description": "Kell egy vezeték, amely a vízkivételi műből a vízelosztó állomáshoz szállítja a vizet. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd a „Víz” csoportban a „Vízvezeték” elemet, és fektesd le a vízkivételi mű csatlakozási pontjától a vízelosztó állomás csatlakozási pontjáig. Egyenesen kösd össze a két csatlakozási pontot, hogy a vezeték ne keresztezze a főutcát."
+      },
       "step25": {
-        "title": "Vízellátó szivattyútelep építése",
-        "description": "A kivett vizet nem lehet közvetlenül eljuttatni a háztartásokhoz. Ahogy az alállomás az áramot, úgy osztja el a vízellátó szivattyútelep a vizet az úttal összekötött környező épületek között. Építs „Vízellátó szivattyútelep” létesítményt a piros jelölővel ellátott telekre."
+        "title": "A vízellátás ellenőrzése",
+        "description": "Az „Indítás” gombbal léptesd az időt, kattints a vízelosztó állomásra az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a nagynyomású víz fogadott mennyisége nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
       },
       "step26": {
-        "title": "Bekötés vízvezetékkel",
-        "description": "Kell egy vezeték, amely a vízkivételi műből a vízellátó szivattyútelephez szállítja a vizet. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd a „Víz” csoportban a „Vízvezeték” elemet, és fektesd le a vízkivételi mű csatlakozási pontjától a vízellátó szivattyútelep csatlakozási pontjáig. Egyenesen kösd össze a két csatlakozási pontot, hogy a vezeték ne keresztezze a főutcát."
-      },
-      "step27": {
-        "title": "A vízellátás ellenőrzése",
-        "description": "Az „Indítás” gombbal léptesd az időt, kattints a vízellátó szivattyútelepre az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a nagynyomású víz fogadott mennyisége nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
-      },
-      "step28": {
         "title": "Csatold be az elővárosi lakóövezetet",
         "description": "Az út elkészült, így most már becsatolhatod az utca végén lévő elővárost. Az elővárosi lakóövezetek az út bekötése után csatolási pontok felhasználásával vehetők fel a városba. Kattints a piros jelölő feletti lakat ikonra a részletek panel megnyitásához.",
         "annex": "A részletek panelen láthatod a lakók képességprofilját, a várható lakosságszámot, a becsült áram- és vízigényt, valamint a szükséges pontokat. Minden feltétel adott, ezért nyomd meg az „Annex Suburb” gombot a becsatoláshoz, majd utána a „Tovább” gombot."
       },
-      "step29": {
+      "step27": {
         "title": "Nyiss metróvonalat",
         "description": "Végül nyissunk egy tömegközlekedési vonalat. Az ikonpanel „Tömegközlekedés” pontjában nyomd meg a „+ Új vonal” gombot, és válaszd a „Metróvonal” típust. Kattints sorban a két piros jelölős állomás peronjára, majd újra az első megállóra a kör bezárásához, és nyomd meg a „Jóváhagyás” gombot."
       },
-      "step30": {
+      "step28": {
         "title": "Indítsd el a metrót",
         "run": "Az „Indítás” gombbal indítsd el az időt. Megérkeznek a járművek, és elindul a vonal.",
         "watch": "Jár a metró. A monorail, az LRT, a buszok, a kompok és a tehervonatok is ugyanígy indulnak el, ha vonalat nyitsz."
       },
-      "step31": {
+      "step29": {
         "title": "Megvannak az alapok",
         "description": "Utak összekötése, áram és víz biztosítása, elővárosok becsatolása és tömegközlekedés indítása – ez a városépítés alapmenete. Ebben a városban tovább játszhatsz. Nyomd meg a „Tovább” gombot az alapkezelési oktatóanyag befejezéséhez."
       }

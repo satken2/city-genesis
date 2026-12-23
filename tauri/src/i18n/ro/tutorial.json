@@ -6,25 +6,14 @@
       "description": "Află ce urmărești ca primar și cum să planifici înainte să lași timpul să treacă. Plimbă-te prin oraș ca să vezi cum funcționează clădirile, pictogramele, căile ferate, porturile și aeroportul, apoi leagă un drum de o suburbie, adu curent și apă într-o locuință și pornește un metrou.",
       "step1": {
         "title": "Începe să construiești orașul ca primar",
-        "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua.",
-        "goal": "Ținta ta este un oraș în care locuitorii trăiesc bine și în siguranță. Asigură locuințe și locuri de muncă, adu curent, apă, îngrijire medicală și altele. Ca să extinzi orașul ai nevoie și de bani. Gândește-te ce să îmbunătățești ținând cont atât de viața locuitorilor, cât și de finanțele orașului.",
-        "epoch": "În acest joc timpul avansează câte o lună. Mai întâi stabilești bugetele și planurile de construcție, iar când ești gata, apeși „Start”. Atunci timpul avansează, lucrările și activitatea locuitorilor și a firmelor merg înainte, iar tu analizezi rezultatele și faci planul următor. Data nu se schimbă până nu apeși „Start”, așa că poți să te gândești în liniște.",
-        "epoch_week": "În acest joc timpul avansează câte o săptămână. Mai întâi stabilești bugetele și planurile de construcție, iar când ești gata, apeși „Start”. Atunci timpul avansează, lucrările și activitatea locuitorilor și a firmelor merg înainte, iar tu analizezi rezultatele și faci planul următor. Data nu se schimbă până nu apeși „Start”, așa că poți să te gândești în liniște."
+        "role": "În City Genesis îți dezvolți orașul ca primar. Planifici construcția drumurilor și a facilităților, hotărăști cum se folosește terenul, stabilești impozitele și bugetele pentru serviciile publice. Treaba primarului este să creeze condițiile în care locuitorii și firmele pot trăi și lucra. Apasă „Următorul” pentru a continua."
       },
       "step2": {
-        "title": "Mișcă camera",
-        "description": "Camera se controlează așa: tragere cu stânga pentru a muta vederea, tragere cu dreapta pentru rotire, W, A, S, D (sau săgețile) pentru deplasare, Q și E pentru rotire, R și F pentru înălțime, rotița mouse-ului pentru zoom. Încearcă comenzile, apoi apasă „$t(tutorial.nextButton)”."
-      },
-      "step3": {
-        "title": "Modul zbor și modul foto",
-        "description": "În „modul zbor” intri cu Shift+F. W, A, S, D te deplasează în direcția în care privești, cu mouse-ul te uiți în jur, iar cu R și F urci și cobori. Ieși cu Esc. „Modul foto” pornește din butonul din stânga sus. Camera se rotește în jurul orașului și te poți uita în jur cu mouse-ul. Shift comută între rotire și deplasare, Space pune pauză, iar Backspace redă invers. În ambele moduri panourile de pe ecran se ascund. După ce le-ai încercat, revino la ecranul obișnuit cu Esc și apasă „$t(tutorial.nextButton)”."
-      },
-      "step4": {
         "title": "Fă un tur al orașului",
         "hall": "Înainte să construiești drumuri, hai să vedem orașul de la stânga la dreapta. Mai întâi, municipalitatea: aici lucrezi ca primar, iar orice oraș începe cu această clădire.",
         "homes": "Căsuța din stânga este o casă individuală, iar clădirea mare din dreapta este un bloc de locuințe. Acolo unde există parcele, locuitorii și firmele își construiesc singuri locuințe, magazine și birouri."
       },
-      "step5": {
+      "step3": {
         "title": "Clădiri și drumuri degradate",
         "aged": "Este același bloc de locuințe ca mai devreme, dar are pereții murdari. Pereții murdari arată că o clădire îmbătrânește și se degradează.",
         "cracks": "Vezi crăpăturile din asfalt? Ele arată că drumul se degradează.",
@@ -32,14 +21,14 @@
         "closed": "O clădire cu obloanele trase și cu buruieni în jur și-a încetat activitatea.",
         "collapsed": "Un morman de moloz este o clădire care s-a prăbușit din cauza vechimii sau a unui incendiu. Este marcat cu această pictogramă. Clădirile private sunt reconstruite atunci când există cerere, în timp ce celelalte rămân acolo până când tu, primarul, ceri să fie îndepărtate."
       },
-      "step6": {
+      "step4": {
         "title": "Incidente și accidente",
         "fire": "Flăcările și fumul arată că o clădire a luat foc. O stație de pompieri în apropiere limitează pagubele.",
         "sanitation": "Acolo unde sacii de gunoi se adună pe marginea drumului și apare această pictogramă, igiena este precară, iar sănătatea locuitorilor are de suferit. Construiește mai multe stații de tratare a deșeurilor și stații de epurare.",
         "crime": "În clădirea cu această pictogramă a avut loc o infracțiune. Desenele de pe pereți și gunoaiele împrăștiate sunt semnele unui loc nesigur. Construiește secții de poliție ca să menții siguranța publică.",
         "accident": "O mașină distrusă pe drum arată că a avut loc un accident rutier. Accidentele sunt mai frecvente pe drumurile aglomerate și pe cele cu o limită de viteză prea mare."
       },
-      "step7": {
+      "step5": {
         "title": "Clădiri și drumuri în construcție",
         "planned": "Clădirile albastre translucide au o dată stabilită pentru începerea construcției. La cele roșii, precum cea din dreapta, lucrările încep doar după ce stabilești o dată.",
         "constructing": "Când încep lucrările, terenul este nivelat în interiorul unui gard, ca în stânga, iar apoi clădirea se ridică între schele, ca în dreapta. Pictograma din dreapta arată că lucrările întârzie din lipsă de fonduri.",
@@ -50,19 +39,19 @@
         "street_parking": "Mașinile aliniate la marginea drumului sunt parcate pe stradă. Când nu mai sunt locuri la clădiri, mașinile ocupă drumul, traficul încetinește, iar accidentele devin mai probabile.",
         "garage": "Aceasta este o parcare supraetajată cu două niveluri. Primește mașinile care nu încap la clădirile din același cartier și reduce parcarea pe stradă. Cu mai multe niveluri, încap multe mașini și pe un teren mic."
       },
-      "step8": {
+      "step6": {
         "title": "Probleme de amplasare",
         "nonconforming": "Această pictogramă marchează o clădire care nu respectă reglementările de construcție ale parcelei. Nu este reparată, așa că va fi demolată când se degradează.",
         "far": "Această pictogramă marchează o clădire aflată departe de drum. Oamenii și mărfurile intră și ies cu greu, așa că prelungește un drum până în apropierea ei."
       },
-      "step9": {
+      "step7": {
         "title": "Alerte de la facilități",
         "capacity": "Turnurile radio asigură comunicațiile în oraș. Această pictogramă marchează o facilitate care funcționează aproape de limita capacității. Nu mai poate acoperi decât foarte puțină cerere în plus, așa că ia în calcul să mai construiești una.",
         "disconnected": "Pompele de apă subterană extrag apă din acvifere. Aici nu există niciun acvifer, deci pompa nu poate funcționa. Pictograma arată că lipsește o linie electrică sau o conductă. Această pompă de apă subterană are nevoie de o conductă pentru transportul apei.",
         "stopped": "Odată instalate, panourile solare transformă lumina soarelui în electricitate fără combustibil. Pictograma indică o instalație oprită sau prăbușită. Această centrală solară este oprită.",
         "understaffed": "Locuitorii merg la spital când nu se simt bine. Această pictogramă marchează o facilitate publică ce nu își poate îndeplini rolul. Acest spital nu are destui lucrători. Fă clic pe o facilitate ca să vezi ce îi lipsește."
       },
-      "step10": {
+      "step8": {
         "title": "Partea de est",
         "slum": "Aceste cocioabe înghesuite formează o mahala. Se extinde când tot mai mulți oameni nu găsesc locuință și se micșorează când sunt destule locuințe.",
         "monorail": "Trenul de deasupra drumului este un monorai. Calea lui se poate construi chiar deasupra unui drum, așa că trece peste bulevard și peste linia de marfă până la aeroport.",
@@ -71,7 +60,7 @@
         "power": "Linia electrică de la parcul eolian offshore este legată la șina de tren. Șinele transportă și curent, așa că un singur punct de legătură alimentează toată linia și depoul.",
         "checkpoint": "Privești limita din interiorul orașului. Drumul și șinele continuă dincolo de ea. Punctul de frontieră din depărtare este o clădire specială unde apar turiști și mărfuri din afara orașului."
       },
-      "step11": {
+      "step9": {
         "title": "Trenuri de marfă și aeroport",
         "border_freight": "Aceasta este gara de marfă de frontieră, din afara orașului. De aici, trenurile de marfă merg la gara internațională de marfă din oraș.",
         "overpass": "La trecerea din apropiere, drumul traversează șinele la același nivel. Privește de-a lungul șinelor spre pasajul din depărtare.",
@@ -80,7 +69,7 @@
         "depot": "Acesta este depoul de la vest de gara de marfă. Liniile de trenuri de marfă, metrou, monorai și autobuz au nevoie de un depou care să le furnizeze vehicule.",
         "lrt": "Pe mijlocul drumului circulă LRT-ul. Pe un drum cu șine împarte carosabilul cu mașinile."
       },
-      "step12": {
+      "step10": {
         "title": "Malul mării și un obiectiv turistic",
         "landmark": "Obiectivele turistice aduc vizitatori din afara orașului. Nu le poți construi, așa că, atunci când găsești unul, asigură hoteluri și transport ca să însuflețești orașul.",
         "port": "Unele clădiri se pot construi doar lângă apă. Acest terminal de containere este una dintre ele: ocupă o parcelă cu ieșire la mare și face schimb de mărfuri, cu ajutorul navelor, cu exteriorul orașului.",
@@ -88,7 +77,7 @@
         "island": "Umplând marea, poți crea chiar și o insulă artificială ca aceasta. Odată legată printr-un pod, poți construi pe ea la fel ca pe uscat.",
         "landfill": "O groapă de gunoi este un loc unde se îngrămădesc deșeurile. Se construiește ieftin, dar ocupă mult teren și poluează aerul din jur, așa că e bine să fie departe de locuințe."
       },
-      "step13": {
+      "step11": {
         "title": "Instalații la mare și la munte",
         "oil": "Unele instalații se construiesc în larg. Platforma petrolieră extrage țiței de pe fundul mării.",
         "oil_base": "O conductă submarină duce țițeiul la acest terminal de pe coastă.",
@@ -98,85 +87,85 @@
         "suburb": "Zona albastră este o suburbie care încă nu face parte din oraș. Mai târziu vei prelungi un drum până aici și îi vei primi pe locuitori în oraș.",
         "farewell": "Turul orașului se încheie aici. Instalațiile văzute rămân aici, așa că revino oricând vrei să vezi cum se construiește ceva. Poți verifica oricând ce înseamnă pictogramele în fila „Alerte” din panoul de afișare."
       },
-      "step14": {
+      "step12": {
         "title": "Lasă orașul să crească singur",
         "run": "Mai întâi, dă timpul înainte: apasă o singură dată „Start” în cockpit.",
         "proposal": "Când rămân puține parcele libere, orașul propune la sfârșitul unei ture extinderea rețelei de drumuri. Pe hartă, liniile sunt drumurile noi, iar pătratele sunt parcelele create când drumurile sunt finalizate. Verifică costul estimat, apoi apasă „OK” ca să aprobi propunerea.",
         "explain": "Drumurile aprobate trec în „Construcție planificată”. După finalizare, de-a lungul lor apar parcele, iar locuitorii și firmele încep să ridice clădiri. Nu trebuie să aștepți o propunere: poți și să colorezi o zonă cu „Dezvoltare automată a orașului” din panoul de pictograme ca să extinzi orașul. Acum construiește tu însuți un drum. Apasă „Următorul”."
       },
-      "step15": {
+      "step13": {
         "title": "Conectează un drum la suburbie",
         "description": "Un „Cartier rezidențial suburban” din afara orașului poate fi primit când un drum ajunge la intrarea lui. Trage un drum de la bulevard până la suburbia din spate. Apasă „Drumuri, căi ferate și infrastructură” pe panoul cu pictograme ca să deschizi panoul de construcție.",
         "confirmed": "Planul drumului a fost confirmat. Apasă „Următorul”."
       },
-      "step16": {
+      "step14": {
         "title": "Finalizează drumul",
         "description": "Drumul este încă în faza de proiect. Apasă „Start” în cockpit și lasă să treacă 2–3 luni pentru a termina lucrările."
       },
-      "step17": {
+      "step15": {
         "title": "Au apărut parcelele",
         "description": "Drumul e gata, iar de-a lungul lui au apărut parcele. Locuitorii și firmele construiesc singuri pe parcele. Când construiești tu, e ca la un drum: alege un tip în panoul de construcție, fă clic pe un loc și confirmă."
       },
-      "step18": {
+      "step16": {
         "title": "Verifică dacă ajunge curentul",
         "description": "Să vedem cum trăiește o familie pentru a afla dacă locuitorii orașului au curent electric.\nDă clic pe blocul cu marcajul roșu. În fila „Clădire”, selectează gospodăria din secțiunea „Chiriași”.",
         "visit": "Butonul „Vizitează locuința” din partea de sus a panoului îți permite să vezi locuința familiei pe dinăuntru. Să aruncăm o privire.",
         "night": "Noaptea, lipsa curentului se vede ușor. Luminile nu se aprind în clădirile fără ocupanți sau fără curent."
       },
-      "step19": {
+      "step17": {
         "title": "Construiește o stație de transformare",
         "description": "Curentul de înaltă tensiune produs de centrală nu poate fi folosit așa cum e în locuințe. Stația de transformare îl transformă în curent pentru consumatorii casnici și îl distribuie clădirilor din jur legate prin drumuri. Construiește o „Stație de transformare” pe parcela cu marcaj roșu de lângă blocul de locuințe."
       },
-      "step20": {
+      "step18": {
         "title": "Leagă-le cu o linie electrică",
         "description": "O linie electrică de la parcul eolian offshore ajunge deja în oraș. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Linie electrică” din „Electricitate” și trage o linie de la punctul de racord al stației de transformare până la stâlpul cu marcaj roșu."
       },
-      "step21": {
+      "step19": {
         "title": "Verifică alimentarea cu energie",
         "description": "Apasă „Start” ca să treacă timpul și așteaptă ca electricitatea de la parcul eolian offshore să ajungă la stația de transformare."
       },
-      "step22": {
+      "step20": {
         "title": "Verifică din nou lumina",
         "description": "Vizitează din nou aceeași familie la marcajul roșu. Dacă e încă întuneric, ieși cu Esc, avansează timpul și revino.",
         "night": "Privește iar orașul noaptea. Verifică dacă ferestrele blocului care era întunecat sunt acum luminate."
       },
-      "step23": {
+      "step21": {
         "title": "Caută o sursă de apă",
         "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal și trimisă în oraș. Mai întâi află unde se poate capta apa. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
         "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe textul „Sursă de apă” de pe hartă pentru detalii."
       },
-      "step24": {
+      "step22": {
         "title": "Construiește o stație de captare a apei",
         "description": "Stația de captare a apei ia apa dintr-o sursă, așa că trebuie construită pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent și de muncitori – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Fiindcă acesta e un tutorial, durata lucrărilor se omite.",
         "confirmed": "Amplasarea instalației de captare a apei a fost confirmată. Apasă „Înainte”."
       },
+      "step23": {
+        "title": "Construiește o stație de distribuție a apei",
+        "description": "Apa captată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de distribuție a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de distribuție a apei” pe parcela cu marcaj roșu."
+      },
+      "step24": {
+        "title": "Leagă-le cu o conductă de apă",
+        "description": "Ai nevoie de o conductă care să ducă apa de la stația de captare la stația de distribuție a apei. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al stației de captare până la punctul de racord al stației de distribuție a apei. Leagă cele două puncte în linie dreaptă, ca să nu traversezi strada principală."
+      },
       "step25": {
-        "title": "Construiește o stație de pompare a apei",
-        "description": "Apa captată nu poate fi trimisă direct în locuințe. Așa cum stația de transformare distribuie curentul, stația de pompare a apei duce apa la clădirile din jur legate prin drumuri. Construiește o „Stație de pompare a apei” pe parcela cu marcaj roșu."
+        "title": "Verifică alimentarea cu apă",
+        "description": "Dă timpul înainte cu „Start”, fă clic pe stația de distribuție a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la stația de captare și ajunge apa."
       },
       "step26": {
-        "title": "Leagă-le cu o conductă de apă",
-        "description": "Ai nevoie de o conductă care să ducă apa de la stația de captare la stația de pompare. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al stației de captare până la punctul de racord al stației de pompare. Leagă cele două puncte în linie dreaptă, ca să nu traversezi strada principală."
-      },
-      "step27": {
-        "title": "Verifică alimentarea cu apă",
-        "description": "Dă timpul înainte cu „Start”, fă clic pe stația de pompare a apei ca să-i deschizi detaliile și verifică în fila „Cerere, ofertă și tranzacții” că la „Apă de înaltă presiune” cantitatea primită nu este 0. Pot trece câteva luni până se strâng muncitori la stația de captare și ajunge apa."
-      },
-      "step28": {
         "title": "Anexează zona rezidențială suburbană",
         "description": "Drumul este acum deschis și poți anexa suburbia din capătul străzii tale. Zonele rezidențiale suburbane sunt integrate în oraș folosind puncte de anexare odată ce sunt conectate rutier. Fă clic pe pictograma lacătului de deasupra marcajului roșu pentru a deschide panoul cu detalii.",
         "annex": "În panoul cu detalii poți verifica profilul de competențe al locuitorilor, populația estimată, cererea preconizată de electricitate și apă și punctele necesare. Toate condițiile sunt îndeplinite, așa că apasă „Annex Suburb” pentru a o integra în oraș, apoi apasă „Următorul”."
       },
-      "step29": {
+      "step27": {
         "title": "Deschide o linie de metrou",
         "description": "La final, deschide o linie de transport public. Pe panoul cu pictograme, la „Transport public”, apasă „＋ Linie nouă” și alege „Linie de metrou”. Fă clic pe rând pe peroanele celor două stații cu marcaj roșu, fă clic din nou pe prima stație ca să închizi circuitul și apasă „Confirmă”."
       },
-      "step30": {
+      "step28": {
         "title": "Pornește metroul",
         "run": "Apasă „Start” ca să treacă timpul. Sosesc vehiculele și linia începe să circule.",
         "watch": "Metroul circulă. Monoraiul, LRT-ul, autobuzele, feriboturile și trenurile de marfă pornesc la fel când deschizi o linie."
       },
-      "step31": {
+      "step29": {
         "title": "Ai învățat bazele construirii orașului",
         "description": "Legarea drumurilor, asigurarea curentului și apei, anexarea suburbiilor și pornirea transportului public: acesta este fluxul de bază al dezvoltării urbane. Poți continua să joci în acest oraș. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }

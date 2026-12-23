@@ -6,25 +6,14 @@
       "description": "Lär dig vad du siktar mot som borgmästare och hur du planerar innan du låter tiden gå. Se dig omkring i staden för att förstå hur byggnader, ikoner, järnvägar, hamnar och flygplats fungerar. Anslut sedan en väg till en förort, ordna el och vatten till ett hem och få en tunnelbana att rulla.",
       "step1": {
         "title": "Bygg en stad som borgmästare",
-        "role": "I City Genesis låter du en stad växa som dess borgmästare. Du planerar vägar och anläggningar och bestämmer hur marken ska användas, vilka skatter som gäller och hur mycket pengar den offentliga servicen får. Ditt jobb är att skapa förutsättningar för invånarnas liv och företagens verksamhet. Tryck på ”Nästa” för att läsa vidare.",
-        "goal": "Målet är en stad där invånarna kan leva ett gott och tryggt liv. Skapa fler bostäder och jobb och se till att el, vatten och vård når fram. Det kostar också pengar att bygga ut staden. Väg invånarnas vardag mot stadens ekonomi när du bestämmer vad som ska byggas ut.",
-        "epoch": "I det här spelet går tiden fram en månad i taget. Först bestämmer du budget och byggplaner, och när du är redo trycker du på ”Start”. Då går tiden, byggena fortskrider och invånare och företag lever och verkar. Sedan tittar du på resultatet och planerar nästa steg. Datumet står still tills du trycker på ”Start”, så ta god tid på dig.",
-        "epoch_week": "I det här spelet går tiden fram en vecka i taget. Först bestämmer du budget och byggplaner, och när du är redo trycker du på ”Start”. Då går tiden, byggena fortskrider och invånare och företag lever och verkar. Sedan tittar du på resultatet och planerar nästa steg. Datumet står still tills du trycker på ”Start”, så ta god tid på dig."
+        "role": "I City Genesis låter du en stad växa som dess borgmästare. Du planerar vägar och anläggningar och bestämmer hur marken ska användas, vilka skatter som gäller och hur mycket pengar den offentliga servicen får. Ditt jobb är att skapa förutsättningar för invånarnas liv och företagens verksamhet. Tryck på ”Nästa” för att läsa vidare."
       },
       "step2": {
-        "title": "Flytta kameran",
-        "description": "Dra med vänster musknapp för att flytta vyn och med höger musknapp för att rotera. Med tangentbordet förflyttar du dig med W/A/S/D eller piltangenterna, roterar med Q/E och ändrar höjden med R/F. Zooma med mushjulet. När du har provat kontrollerna trycker du på ”$t(tutorial.nextButton)”."
-      },
-      "step3": {
-        "title": "Flygläge och filmläge",
-        "description": "”Flygläge” startar du med Shift+F. Du förflyttar dig i blickriktningen med W/A/S/D, ser dig omkring med musen och stiger eller sjunker med R/F. Avsluta med Esc. ”Filmläge” startar du med knappen uppe till vänster på skärmen. Kameran kretsar runt staden, och du kan se dig omkring med musen. Shift växlar mellan kretsande och förflyttning, Space pausar och Backspace spelar baklänges. I båda lägena döljs panelerna på skärmen. När du har provat, gå tillbaka till den vanliga vyn med Esc och tryck på ”$t(tutorial.nextButton)”."
-      },
-      "step4": {
         "title": "Se dig omkring i staden",
         "hall": "Innan du börjar bygga vägar tittar vi runt i staden från vänster till höger. Först ut är stadshuset. Där arbetar du som borgmästare, och varje stad börjar med att ett stadshus placeras ut.",
         "homes": "Det lilla huset till vänster är en villa och den stora byggnaden till höger är ett flerbostadshus. Bostäder, butiker och kontor bygger invånare och företag själva, så länge det finns tomter."
       },
-      "step5": {
+      "step3": {
         "title": "Slitna byggnader och vägar",
         "aged": "Det här är samma sorts byggnad som flerbostadshuset nyss, men väggarna är smutsiga. Smutsiga väggar betyder att en byggnad har blivit gammal och sliten.",
         "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
@@ -32,14 +21,14 @@
         "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
         "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen. Privata byggnader byggs upp igen när det finns efterfrågan, medan andra ligger kvar tills du som borgmästare låter röja bort dem."
       },
-      "step6": {
+      "step4": {
         "title": "Händelser och olyckor",
         "fire": "Lågor och rök betyder att det brinner i byggnaden. En brandstation i närheten begränsar skadorna.",
         "sanitation": "Där sopsäckar hopar sig längs gatan och den här ikonen visas är de sanitära förhållandena dåliga och invånarnas hälsa tar skada. Bygg fler avfallsanläggningar och reningsverk.",
         "crime": "I en byggnad med den här ikonen har ett brott begåtts. Klotter på väggarna och kringspritt skräp är tecken på en otrygg plats. Bygg polisstationer för att upprätthålla tryggheten.",
         "accident": "Står det en krockad bil på vägen har det skett en trafikolycka. Olyckor är vanligare på hårt trafikerade vägar och på vägar där hastighetsgränsen är för hög."
       },
-      "step7": {
+      "step5": {
         "title": "Pågående byggen",
         "planned": "De genomskinliga blå byggnaderna har ett fastställt startdatum för bygget. För de röda, som den till höger, börjar bygget först när du anger ett startdatum.",
         "constructing": "När bygget startar jämnas marken till bakom ett stängsel, som till vänster. Sedan reser sig byggnaden innanför byggnadsställningar, som till höger. Ikonen till höger betyder att bygget är försenat på grund av brist på pengar.",
@@ -50,19 +39,19 @@
         "street_parking": "Bilarna längs vägen är gatuparkerade. När byggnadernas parkeringsplatser inte räcker hamnar bilarna på vägen. Då går trafiken långsammare och olyckor blir vanligare.",
         "garage": "Det här är ett parkeringshus i två våningar. Det tar emot bilar som inte får plats vid byggnaderna i samma distrikt och minskar gatuparkeringen. Med fler våningar får många bilar plats på en liten tomt."
       },
-      "step8": {
+      "step6": {
         "title": "Problem med platsen",
         "nonconforming": "Den här ikonen visar en byggnad som inte följer byggreglerna för sin tomt. Den repareras inte och rivs därför när den har blivit för sliten.",
         "far": "Den här ikonen visar en byggnad som ligger långt från närmaste väg. Människor och varor har svårt att ta sig dit och därifrån, så förläng en väg närmare byggnaden."
       },
-      "step9": {
+      "step7": {
         "title": "Varningar från anläggningar",
         "capacity": "Radiomaster förser staden med kommunikationstjänster. Den här ikonen visar en anläggning som går nära sin kapacitetsgräns. Den klarar knappt någon större efterfrågan, så överväg att bygga en till.",
         "disconnected": "Grundvattenpumpar hämtar vatten ur grundvattenmagasin. Här finns inget sådant magasin, så pumpen kan inte användas. Ikonen visar att en kraftledning eller vattenledning saknas. Den här grundvattenpumpen behöver ett rör för att leda vattnet vidare.",
         "stopped": "När solpanelerna är installerade omvandlar de solljus till el utan bränsle. Ikonen visar en anläggning som har stannat eller rasat. Det här solkraftverket står stilla.",
         "understaffed": "Invånarna besöker sjukhuset när de mår dåligt. Den här ikonen visar en offentlig anläggning som inte kan fylla sin uppgift. Det här sjukhuset har för lite personal. Klicka på en anläggning för att se vad den saknar."
       },
-      "step10": {
+      "step8": {
         "title": "Östra sidan",
         "slum": "Små skjul som står tätt ihop är en slum. Den växer när fler inte hittar någon bostad och krymper när det finns tillräckligt med bostäder.",
         "monorail": "Tåget ovanför vägen är en monorail. Spåret kan byggas rakt över en väg, så det kan korsa huvudgatan och godsspåret ända till flygplatsen.",
@@ -71,7 +60,7 @@
         "power": "Kraftledningen från den havsbaserade vindkraftparken är ansluten till järnvägsspåret. Spår leder också el, så en enda anslutning räcker för hela linjen och depån.",
         "checkpoint": "Här ser du stadsgränsen inifrån staden. Vägen och järnvägen fortsätter över gränsen. Gränsposten där borta är en särskild byggnad där turister och gods utifrån dyker upp."
       },
-      "step11": {
+      "step9": {
         "title": "Godståg och flygplats",
         "border_freight": "Det här är gränsgodsstationen utanför staden. Härifrån går godstågen till den internationella godsstationen i staden.",
         "overpass": "Här korsar vägen spåren i samma plan. Titta längs spåren så ser du vägbron längre bort.",
@@ -80,7 +69,7 @@
         "depot": "Här ligger depån väster om godsstationen. Godståg, tunnelbana, monorail och bussar behöver alla en depå som förser linjerna med fordon.",
         "lrt": "Mitt på vägen går LRT. På en väg med spår delar den körbana med bilarna."
       },
-      "step12": {
+      "step10": {
         "title": "Kusten och en turistattraktion",
         "landmark": "Turistattraktioner lockar besökare från platser utanför staden. Du kan inte bygga dem själv, så när du hittar en bör du ordna hotell och transporter som ger staden liv.",
         "port": "Vissa byggnader kan bara uppföras vid vattnet. Den här containerterminalen är en av dem: den står på en tomt vid havet och utbyter varor med omvärlden via fartyg.",
@@ -88,7 +77,7 @@
         "island": "Genom att fylla ut havet kan du till och med skapa en konstgjord ö som den här. När en bro förbinder den med land kan du bygga där precis som på fastlandet.",
         "landfill": "En soptipp är en plats där sopor läggs på hög. Den är billig att bygga men kräver mycket mark och förorenar luften runt omkring, så den bör ligga långt från bostäder."
       },
-      "step13": {
+      "step11": {
         "title": "Anläggningar vid hav och berg",
         "oil": "Vissa anläggningar står ute till havs. Oljeplattformen pumpar upp råolja från havsbotten.",
         "oil_base": "En ledning på havsbotten för råoljan till den här oljeterminalen vid kusten.",
@@ -98,85 +87,85 @@
         "suburb": "Det blå området är en förort som ännu inte hör till staden. Senare förlänger du en väg hit och välkomnar invånarna till staden.",
         "farewell": "Här slutar rundturen. Anläggningarna du har sett står kvar, så kom gärna tillbaka när du undrar hur något byggs. Vad ikonerna betyder kan du när som helst se på fliken ”Varningar” i visningspanelen."
       },
-      "step14": {
+      "step12": {
         "title": "Låt staden växa av sig själv",
         "run": "Låt först tiden gå. Tryck på ”Start” i cockpiten en enda gång.",
         "proposal": "När de lediga tomterna börjar ta slut föreslår staden i slutet av en omgång att vägnätet byggs ut. På kartan är linjerna nya vägar och rutorna de tomter som skapas när vägarna är färdiga. Kontrollera den beräknade kostnaden och tryck sedan på ”OK” för att godkänna förslaget.",
         "explain": "Godkända vägar får statusen ”Bygge planerat”. När de är färdiga skapas tomter längs dem, och invånare och företag börjar uppföra byggnader. Du behöver inte vänta på ett förslag: du kan också måla ett område med ”Automatisk stadsutveckling” i ikonpanelen för att bygga ut staden. Nu ska du själv bygga en väg. Tryck på ”Nästa”."
       },
-      "step15": {
+      "step13": {
         "title": "Anslut en väg till förorten",
         "description": "Ett ”Förortsbostadsområde” utanför staden kan tas med när en väg når infarten. Dra en väg från huvudgatan bort till förorten. Tryck på ”Vägar, järnväg och infrastruktur” i ikonpanelen för att öppna byggpanelen.",
         "confirmed": "Vägplanen har bekräftats. Tryck på ”Nästa”."
       },
-      "step16": {
+      "step14": {
         "title": "Färdigställ vägen",
         "description": "Vägen är fortfarande på planeringsstadiet. Tryck på ”Start” i kontrollpanelen och låt 2–3 månader gå tills vägen är klar."
       },
-      "step17": {
+      "step15": {
         "title": "Tomterna är klara",
         "description": "Vägen är färdig och tomter har skapats längs den. Invånare och företag bygger själva på tomterna. När du bygger går det till som med en väg: välj en typ i byggpanelen, klicka på en plats och bekräfta."
       },
-      "step18": {
+      "step16": {
         "title": "Kontrollera att elen når fram",
         "description": "Vi tittar närmare på ett hushåll för att se om stadens invånare har el.\nKlicka på flerbostadshuset med den röda markören. Besök hemmetälj hushållet under ”Hyresgäster” på fliken ”Byggnad”.",
         "visit": "Med knappen ”Besök hemmet” högst upp i panelen kan du se hur det ser ut hemma hos det här hushållet. Vi tar en titt.",
         "night": "På natten syns elbrist tydligt. Ljuset tänds inte i byggnader utan hyresgäster eller utan el."
       },
-      "step19": {
+      "step17": {
         "title": "Bygg en transformatorstation",
         "description": "Högspänningselen från ett kraftverk kan inte användas av hushållen som den är. En transformatorstation omvandlar den till el som hushållen kan använda och fördelar den till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Transformatorstation” på tomten med den röda markören nära flerbostadshuset."
       },
-      "step20": {
+      "step18": {
         "title": "Anslut med en kraftledning",
         "description": "En kraftledning från den havsbaserade vindkraftparken når redan staden. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Kraftledning” under ”El” och dra en ledning från transformatorstationens anslutningspunkt till stolpen med den röda markören."
       },
-      "step21": {
+      "step19": {
         "title": "Kontrollera elförsörjningen",
         "description": "Tryck på ”Start” för att låta tiden gå och vänta tills elen från den havsbaserade vindkraftparken når transformatorstationen."
       },
-      "step22": {
+      "step20": {
         "title": "Kontrollera ljuset igen",
         "description": "Besök samma hushåll igen vid den röda markören. Om det ännu är mörkt, gå ut med Esc, låt tiden gå och kom tillbaka.",
         "night": "Se staden på natten igen. Kontrollera att det nu lyser i fönstren i hyreshuset som var mörkt tidigare."
       },
-      "step23": {
+      "step21": {
         "title": "Hitta en vattentäkt",
         "description": "Nu är det vattnets tur. Kranvattnet tas in från en vattentäkt vid strandkanten och skickas ut i staden. Ta först reda på var det går att ta in vatten. Tryck på ”Visning” i cockpiten för att öppna visningspanelen.",
         "show": "Välj ”Naturresurser” bland de lodräta flikarna och byt till ”Synlig”. Vattentäkterna visas i ljusblått på kartan. Klicka på texten ”Vattentäkt” på kartan för att öppna detaljerna."
       },
-      "step24": {
+      "step22": {
         "title": "Bygg ett vattenintag",
         "description": "Ett vattenintag tar in vatten från en vattentäkt och måste därför byggas vid strandkanten där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten. Eftersom det här är en handledning hoppar vi över byggtiden.",
         "confirmed": "Vattenintagets placering är bekräftad. Tryck på ”Nästa”."
       },
+      "step23": {
+        "title": "Bygg en vattendistributionsstation",
+        "description": "Vattnet som tas in kan inte fördelas till hushållen som det är. Precis som transformatorstationen fördelar el levererar en vattendistributionsstation vatten till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Vattendistributionsstation” på tomten med den röda markören."
+      },
+      "step24": {
+        "title": "Anslut med en vattenledning",
+        "description": "Det behövs en ledning som för vattnet från vattenintaget till vattendistributionsstationen. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Vattenledning” under ”Vatten” och dra ledningen från vattenintagets anslutningspunkt till vattendistributionsstationens anslutningspunkt. Dra en rak linje mellan punkterna så att ledningen inte korsar huvudgatan."
+      },
       "step25": {
-        "title": "Bygg en vattenpumpstation",
-        "description": "Vattnet som tas in kan inte fördelas till hushållen som det är. Precis som transformatorstationen fördelar el levererar en vattenpumpstation vatten till byggnaderna runt omkring som är anslutna via väg. Bygg en ”Vattenpumpstation” på tomten med den röda markören."
+        "title": "Kontrollera vattenförsörjningen",
+        "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattendistributionsstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
       },
       "step26": {
-        "title": "Anslut med en vattenledning",
-        "description": "Det behövs en ledning som för vattnet från vattenintaget till vattenpumpstationen. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Vattenledning” under ”Vatten” och dra ledningen från vattenintagets anslutningspunkt till vattenpumpstationens anslutningspunkt. Dra en rak linje mellan punkterna så att ledningen inte korsar huvudgatan."
-      },
-      "step27": {
-        "title": "Kontrollera vattenförsörjningen",
-        "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattenpumpstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att den mottagna mängden högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
-      },
-      "step28": {
         "title": "Införliva förortsbostadsområdet",
         "description": "Vägen är nu öppen och du kan införliva förorten i slutet av din gata. Förortsbostadsområden tas in i staden med införlivningspoäng när de är anslutna med väg. Klicka på hänglåsikonen ovanför den röda markören för att öppna detaljpanelen.",
         "annex": "I detaljpanelen kan du se invånarnas kompetensprofil, uppskattad befolkning, förväntat el- och vattenbehov samt poängkostnaden. Alla villkor är uppfyllda, så tryck på ”Annex Suburb” för att ta in området i staden och tryck sedan på ”Nästa”."
       },
-      "step29": {
+      "step27": {
         "title": "Öppna en tunnelbanelinje",
         "description": "Till sist öppnar vi en kollektivtrafiklinje. Tryck på ”+ Ny linje” under ”Kollektivtrafik” i ikonpanelen och välj ”Tunnelbanelinje”. Klicka i tur och ordning på plattformarna vid de två stationerna med röd markör, klicka på den första hållplatsen igen för att sluta slingan och tryck på ”Bekräfta”."
       },
-      "step30": {
+      "step28": {
         "title": "Få tunnelbanan att rulla",
         "run": "Tryck på ”Start” för att låta tiden gå. Fordonen anländer och linjen börjar gå.",
         "watch": "Tunnelbanan rullar. Monorail, LRT, bussar, färjor och godståg kommer i gång på samma sätt när du öppnar en linje."
       },
-      "step31": {
+      "step29": {
         "title": "Grunderna är på plats",
         "description": "Anslut vägar, ordna el och vatten, införliva förorter och kör kollektivtrafik – det är grundflödet i stadsbyggande. Du kan fortsätta spela i den här staden. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
       }

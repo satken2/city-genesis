@@ -6,25 +6,14 @@
       "description": "Lernen Sie, worauf es im Bürgermeisteramt ankommt und wie Sie erst planen und dann die Zeit laufen lassen. Sehen Sie sich in der Stadt an, wie Gebäude, Symbole, Bahnen, Häfen und Flughafen funktionieren. Verbinden Sie dann eine Straße mit einem Vorort, bringen Sie Strom und Wasser in ein Haus und lassen Sie eine U-Bahn fahren.",
       "step1": {
         "title": "Als Bürgermeister mit dem Städtebau beginnen",
-        "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung.",
-        "goal": "Ihr Ziel ist eine Stadt, in der die Einwohner im Wohlstand und in Sicherheit leben können. Schaffen Sie mehr Wohnraum und Arbeitsplätze und sorgen Sie für Strom, Wasser, medizinische Versorgung und mehr. Um die Stadt zu vergrößern, brauchen Sie auch Geld. Behalten Sie sowohl das Leben der Einwohner als auch die Finanzen der Stadt im Blick, wenn Sie überlegen, was Sie ausbauen.",
-        "epoch": "In diesem Spiel schreitet die Zeit jeweils um einen Monat voran. Legen Sie zuerst Budgets und Baupläne fest und klicken Sie auf „Start“, sobald Sie bereit sind. Dann vergeht die Zeit: Die Bauarbeiten gehen voran, Einwohner und Unternehmen gehen ihren Tätigkeiten nach, und anhand der Ergebnisse planen Sie den nächsten Schritt. Bis Sie auf „Start“ klicken, bleibt das Datum stehen. Sie können also in aller Ruhe überlegen.",
-        "epoch_week": "In diesem Spiel schreitet die Zeit jeweils um eine Woche voran. Legen Sie zuerst Budgets und Baupläne fest und klicken Sie auf „Start“, sobald Sie bereit sind. Dann vergeht die Zeit: Die Bauarbeiten gehen voran, Einwohner und Unternehmen gehen ihren Tätigkeiten nach, und anhand der Ergebnisse planen Sie den nächsten Schritt. Bis Sie auf „Start“ klicken, bleibt das Datum stehen. Sie können also in aller Ruhe überlegen."
+        "role": "City Genesis ist ein Spiel, in dem Sie als Bürgermeister eine Stadt wachsen lassen. Sie planen den Bau von Straßen und Einrichtungen und entscheiden über die Nutzung des Bodens, über Steuern und über das Budget für öffentliche Dienste. Ihre Aufgabe als Bürgermeister ist es, Bedingungen zu schaffen, die das Leben der Einwohner und die Tätigkeit der Unternehmen unterstützen. Mit „Weiter“ geht es zur nächsten Erklärung."
       },
       "step2": {
-        "title": "Die Kamera bewegen",
-        "description": "Ziehen Sie mit der linken Maustaste, um den Blickpunkt zu verschieben, und mit der rechten Maustaste, um die Ansicht zu drehen. Auf der Tastatur bewegen Sie die Kamera mit W/A/S/D oder den Pfeiltasten, drehen sie mit Q/E und ändern mit R/F die Höhe. Mit dem Mausrad zoomen Sie. Wenn Sie die Steuerung ausprobiert haben, klicken Sie auf „$t(tutorial.nextButton)“."
-      },
-      "step3": {
-        "title": "Flugmodus und Filmmodus",
-        "description": "Den „Flugmodus“ starten Sie mit Umschalt+F. Mit W/A/S/D bewegen Sie sich in Blickrichtung, mit der Maus sehen Sie sich um, und mit R/F steigen bzw. sinken Sie. Mit Esc beenden Sie ihn. Den „Filmmodus“ starten Sie über die Schaltfläche oben links am Bildschirm. Die Kamera umkreist dann die Stadt, und Sie können sich mit der Maus umsehen. Umschalt wechselt zwischen Umkreisen und Fahrt, die Leertaste pausiert, und die Rücktaste spielt rückwärts ab. In beiden Modi werden die Panels auf dem Bildschirm ausgeblendet. Wenn Sie alles ausprobiert haben, kehren Sie mit Esc zur normalen Ansicht zurück und klicken Sie auf „$t(tutorial.nextButton)“."
-      },
-      "step4": {
         "title": "Die Stadt erkunden",
         "hall": "Bevor Sie mit dem Straßenbau beginnen, sehen wir uns diese Stadt von links nach rechts an. Den Anfang macht das Rathaus. Hier arbeiten Sie als Bürgermeister, und jede Stadt beginnt damit, dass ein Rathaus platziert wird.",
         "homes": "Das kleine Haus links ist ein Einfamilienhaus, das große Gebäude rechts ein Mehrfamilienhaus. Wohnhäuser, Läden und Büros errichten Einwohner und Unternehmen von selbst, sofern es Grundstücke gibt."
       },
-      "step5": {
+      "step3": {
         "title": "Alternde Gebäude und Straßen",
         "aged": "Das ist das gleiche Mehrfamilienhaus wie eben, aber seine Wände sind verschmutzt. Verschmutzte Wände zeigen, dass ein Gebäude alt und abgenutzt ist.",
         "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
@@ -32,14 +21,14 @@
         "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
         "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Private Gebäude werden bei entsprechender Nachfrage neu errichtet, andere bleiben liegen, bis Sie sie als Bürgermeister räumen lassen."
       },
-      "step6": {
+      "step4": {
         "title": "Zwischenfälle und Unfälle",
         "fire": "Flammen und Rauch zeigen, dass ein Gebäude brennt. Eine Feuerwache in der Nähe hält den Schaden in Grenzen.",
         "sanitation": "Wo sich am Straßenrand Müllsäcke stapeln und dieses Symbol erscheint, sind die hygienischen Verhältnisse schlecht, und die Gesundheit der Einwohner leidet. Bauen Sie mehr Müllverbrennungsanlagen und Kläranlagen.",
         "crime": "In einem Gebäude mit diesem Symbol wurde ein Verbrechen verübt. Graffiti an den Wänden und herumliegender Müll sind Anzeichen für eine unsichere Gegend. Mit Polizeiwachen sorgen Sie für Sicherheit.",
         "accident": "Steht ein kaputtes Auto auf der Straße, hat es dort einen Verkehrsunfall gegeben. Auf stark befahrenen Straßen und bei zu hohem Tempolimit kommt es leichter zu Unfällen."
       },
-      "step7": {
+      "step5": {
         "title": "Gebäude und Straßen im Bau",
         "planned": "Bei durchscheinend blauen Gebäuden steht der Baubeginn fest. Bei roten wie dem rechts beginnt der Bau erst, wenn du ein Startdatum festlegst.",
         "constructing": "Nach dem Baubeginn wird zunächst hinter einem Bauzaun das Gelände eingeebnet, wie links zu sehen. Später wächst das Gebäude wie rechts in einem Gerüst empor. Das Symbol rechts zeigt an, dass sich die Arbeiten aus Geldmangel verzögern.",
@@ -50,19 +39,19 @@
         "street_parking": "Die Autos am Straßenrand parken auf der Straße. Wenn die Stellplätze der Gebäude nicht reichen, weichen die Autos auf die Straße aus: Der Verkehr wird langsamer, und Unfälle werden wahrscheinlicher.",
         "garage": "Das ist ein zweistöckiges Parkhaus. Es nimmt Autos auf, für die in den Gebäuden desselben Bezirks kein Platz ist, und verringert so das Parken am Straßenrand. Mit mehr Stockwerken passen viele Autos auf ein kleines Grundstück."
       },
-      "step8": {
+      "step6": {
         "title": "Probleme mit dem Standort",
         "nonconforming": "Dieses Symbol kennzeichnet ein Gebäude, das nicht den Bauvorschriften seines Grundstücks entspricht. Es wird nicht instand gesetzt und daher abgerissen, sobald es heruntergekommen ist.",
         "far": "Dieses Symbol kennzeichnet ein Gebäude, das weit von einer Straße entfernt ist. Menschen und Güter können es nur schwer erreichen und verlassen. Verlängern Sie also eine Straße bis in seine Nähe."
       },
-      "step9": {
+      "step7": {
         "title": "Warnungen von Einrichtungen",
         "capacity": "Funktürme versorgen die Stadt mit Kommunikationsdiensten. Dieses Symbol kennzeichnet eine Einrichtung, die nahe an ihrer Leistungsgrenze arbeitet. Mehr Nachfrage kann sie kaum noch decken. Denken Sie deshalb über eine weitere Einrichtung nach.",
         "disconnected": "Grundwasserpumpen fördern Wasser aus Grundwasserleitern. Hier gibt es keinen, daher kann die Pumpe nicht arbeiten. Dieses Symbol weist auf eine fehlende Strom- oder Wasserleitung hin. Diese Grundwasserpumpe braucht eine Leitung, um Wasser zu liefern.",
         "stopped": "Nach der Installation erzeugen Solarmodule aus Sonnenlicht Strom ganz ohne Brennstoff. Dieses Symbol kennzeichnet eine stillgelegte oder eingestürzte Versorgungsanlage. Dieses Solarkraftwerk ist außer Betrieb.",
         "understaffed": "Wer sich krank fühlt, geht zur Untersuchung ins Krankenhaus. Dieses Symbol kennzeichnet eine öffentliche Einrichtung, die ihre Aufgabe nicht erfüllen kann. Diesem Krankenhaus fehlen Arbeitskräfte. Klicken Sie auf eine Einrichtung, um zu sehen, woran es ihr fehlt."
       },
-      "step10": {
+      "step8": {
         "title": "Die Ostseite",
         "slum": "Dicht gedrängte kleine Hütten bilden ein Elendsviertel. Es breitet sich aus, wenn mehr Menschen keine Wohnung finden, und schrumpft, sobald es genug Wohnraum gibt.",
         "monorail": "Über der Straße fährt eine Einschienenbahn. Ihre Strecke lässt sich direkt über einer Straße bauen und führt so über Hauptstraße und Güterstrecke hinweg bis zum Flughafen.",
@@ -71,7 +60,7 @@
         "power": "Die Hochspannungsleitung vom Offshore-Windpark ist mit dem Gleis verbunden. Gleise leiten auch Strom: Ein einziger Anschluss versorgt die ganze Strecke und das Bahnbetriebswerk.",
         "checkpoint": "Sie blicken von innen auf die Stadtgrenze. Straße und Schienen führen darüber hinaus. An der Grenzkontrollstelle dahinter erscheinen Touristen und Waren von außerhalb der Stadt."
       },
-      "step11": {
+      "step9": {
         "title": "Güterzüge und Flughafen",
         "border_freight": "Das ist der Grenzgüterbahnhof außerhalb der Stadt. Von hier fahren die Güterzüge zum Internationalen Güterbahnhof in der Stadt.",
         "overpass": "Vorne kreuzt die Straße die Schienen auf gleicher Höhe. Folgen Sie den Gleisen mit dem Blick bis zur Straßenbrücke im Hintergrund.",
@@ -80,7 +69,7 @@
         "depot": "Westlich des Güterbahnhofs liegt das Depot. Güterzüge, U-Bahnen, Einschienenbahnen und Busse brauchen alle ein Depot, das Fahrzeuge für die Linien bereitstellt.",
         "lrt": "Mitten auf der Straße fährt die Stadtbahn. Auf einer Straße mit Gleisen teilt sie sich die Fahrbahn mit den Autos."
       },
-      "step12": {
+      "step10": {
         "title": "Am Wasser und eine Touristenattraktion",
         "landmark": "Touristenattraktionen locken Besucher von außerhalb der Stadt an. Selbst bauen können Sie sie nicht. Wenn Sie eine finden, sorgen Sie für Hotels und Verkehrsanbindungen, damit sie Leben in die Stadt bringt.",
         "port": "Einige Gebäude können nur am Wasser gebaut werden. Dazu gehört auch dieses Containerterminal: Es steht auf einem Grundstück am Meer und tauscht per Schiff Waren mit der Außenwelt aus.",
@@ -88,7 +77,7 @@
         "island": "Wenn Sie Land im Meer aufschütten, entsteht sogar eine künstliche Insel wie diese. Sobald eine Brücke hinüberführt, können Sie dort genauso bauen wie auf dem Festland.",
         "landfill": "Auf einer Mülldeponie wird Müll aufgeschüttet. Sie ist günstig zu bauen, braucht aber viel Land und verschmutzt die Luft in der Umgebung. Am besten liegt sie weit weg von Wohnhäusern."
       },
-      "step13": {
+      "step11": {
         "title": "Anlagen an Meer und Berg",
         "oil": "Manche Anlagen stehen im Meer. Die Ölplattform fördert Rohöl aus dem Meeresgrund.",
         "oil_base": "Eine Unterwasser-Pipeline bringt das Rohöl zu diesem Ölterminal an der Küste.",
@@ -98,85 +87,85 @@
         "suburb": "Das blau markierte Wohngebiet am Stadtrand gehört noch nicht zur Stadt. Später legst du eine Straße hierher und nimmst die Bewohner in die Stadt auf.",
         "farewell": "Damit endet der Rundgang. Die gezeigten Anlagen bleiben stehen. Schauen Sie ruhig wieder vorbei, wenn Sie wissen wollen, wie etwas gebaut wird. Was die Symbole bedeuten, können Sie jederzeit im Anzeigepanel im Reiter „Warnungen“ nachsehen."
       },
-      "step14": {
+      "step12": {
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Lassen Sie zuerst die Zeit voranschreiten. Klicken Sie im Cockpit einmal auf „Start“.",
         "proposal": "Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde vor, das Straßennetz zu erweitern. Auf der Karte sind die Linien neue Straßen und die Vierecke die Grundstücke, die bei Fertigstellung der Straßen entstehen. Prüfen Sie die geschätzten Kosten und klicken Sie dann auf „OK“, um den Vorschlag anzunehmen.",
         "explain": "Angenommene Straßen erhalten den Status „Bau geplant“. Sobald sie fertig sind, entstehen an ihnen Grundstücke, und Einwohner und Unternehmen beginnen zu bauen. Sie müssen nicht auf einen Vorschlag warten: Sie können auch mit „Automatische Stadtentwicklung“ in der Symbolleiste einen Bereich bemalen, um die Stadt zu erweitern. Als Nächstes bauen Sie selbst eine Straße. Klicken Sie auf „Weiter“."
       },
-      "step15": {
+      "step13": {
         "title": "Straße zum Vorort verbinden",
         "description": "Ein „Vorstadt-Wohngebiet“ außerhalb der Stadt kann aufgenommen werden, sobald eine Straße seinen Eingang erreicht. Ziehen Sie eine Straße von der Hauptstraße nach hinten bis zum Vorort. Klicken Sie in der Symbolleiste auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
         "confirmed": "Der Straßenbau ist eingeplant. Klicken Sie auf „Weiter“."
       },
-      "step16": {
+      "step14": {
         "title": "Die Straße fertigstellen",
         "description": "Die Straße ist noch in Planung. Klicken Sie im Cockpit auf „Start“ und lassen Sie bis zur Fertigstellung 2–3 Monate vergehen."
       },
-      "step17": {
+      "step15": {
         "title": "Grundstücke sind entstanden",
         "description": "Die Straße ist fertig, und entlang der Straße sind Grundstücke entstanden. Einwohner und Unternehmen bauen auf den Grundstücken von selbst. Wenn Sie selbst bauen, geht es wie bei einer Straße: Typ im Baupanel wählen, Stelle anklicken, bestätigen."
       },
-      "step18": {
+      "step16": {
         "title": "Prüfen, ob Strom ankommt",
         "description": "Sehen wir uns einen Haushalt an, um zu prüfen, ob die Menschen in dieser Stadt Strom haben.\nKlicke auf das Mehrfamilienhaus mit der roten Markierung. Wähle im Reiter „Gebäudeinfo“ unter „Mieter“ den Haushalt aus.",
         "visit": "Mit „Zuhause besuchen“ oben im Fenster kannst du dir die Wohnung dieses Haushalts ansehen. Werfen wir einen Blick hinein.",
         "night": "Nachts ist Strommangel gut zu erkennen. In Gebäuden ohne Bewohner oder ohne Strom bleibt das Licht aus."
       },
-      "step19": {
+      "step17": {
         "title": "Ein Umspannwerk bauen",
         "description": "Den Hochspannungsstrom eines Kraftwerks können Haushalte nicht direkt nutzen. Das Umspannwerk wandelt ihn in haushaltstauglichen Strom um und verteilt ihn an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung in der Nähe des Mehrfamilienhauses ein „Umspannwerk“."
       },
-      "step20": {
+      "step18": {
         "title": "Mit einer Stromleitung verbinden",
         "description": "Eine Leitung vom Offshore-Windpark reicht bereits bis in die Stadt. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Strom“ die „Hochspannungsleitung“ und ziehen Sie eine Leitung vom Anschluss des Umspannwerks zum Mast mit der roten Markierung."
       },
-      "step21": {
+      "step19": {
         "title": "Die Stromversorgung prüfen",
         "description": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen, und warten Sie, bis der Strom des Offshore-Windparks das Umspannwerk erreicht."
       },
-      "step22": {
+      "step20": {
         "title": "Sieh noch einmal nach dem Licht",
         "description": "Besuche denselben Haushalt an der roten Markierung erneut. Ist es noch dunkel, geh mit Esc hinaus, lass die Zeit weiterlaufen und komm wieder.",
         "night": "Betrachten Sie die Stadt erneut bei Nacht. Prüfen Sie, ob die Fenster des zuvor dunklen Wohnhauses jetzt beleuchtet sind."
       },
-      "step23": {
+      "step21": {
         "title": "Eine Wasserquelle suchen",
         "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
         "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf der Karte auf den Schriftzug „Wasserquelle“, um die Details zu öffnen."
       },
-      "step24": {
+      "step22": {
         "title": "Eine Wasserfassung bauen",
         "description": "Eine Wasserfassung entnimmt Wasser aus einer Wasserquelle und muss daher am Ufer gebaut werden, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Da dies ein Tutorial ist, wird die Bauzeit übersprungen.",
         "confirmed": "Der Standort der Wasserentnahmeanlage ist bestätigt. Klicke auf „Weiter“."
       },
+      "step23": {
+        "title": "Eine Wasserverteilanlage bauen",
+        "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt die Wasserverteilanlage das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung eine „Wasserverteilanlage“."
+      },
+      "step24": {
+        "title": "Mit einer Fernwasserleitung verbinden",
+        "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zur Wasserverteilanlage transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss der Wasserverteilanlage. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
+      },
       "step25": {
-        "title": "Ein Wasserpumpwerk bauen",
-        "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt das Wasserpumpwerk das Wasser an die umliegenden Gebäude, die über Straßen verbunden sind. Bauen Sie auf dem Grundstück mit der roten Markierung ein „Wasserpumpwerk“."
+        "title": "Die Wasserversorgung prüfen",
+        "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf die Wasserverteilanlage, um ihre Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
       "step26": {
-        "title": "Mit einer Fernwasserleitung verbinden",
-        "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zum Wasserpumpwerk transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss des Wasserpumpwerks. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
-      },
-      "step27": {
-        "title": "Die Wasserversorgung prüfen",
-        "description": "Lassen Sie die Zeit mit „Start“ voranschreiten, klicken Sie auf das Wasserpumpwerk, um seine Details zu öffnen, und prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass die aufgenommene Menge an Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
-      },
-      "step28": {
         "title": "Vorort-Wohngebiet eingemeinden",
         "description": "Die Straße ist fertiggestellt, sodass der Vorort am Ende Ihrer Straße nun eingemeindet werden kann. Vorort-Wohngebiete werden nach dem Straßenanschluss mithilfe von Eingemeindungspunkten in die Stadt aufgenommen. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Fähigkeitsprofil der Bewohner, die erwartete Einwohnerzahl, den geschätzten Strom- und Wasserbedarf sowie die benötigten Punkte. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet aufzunehmen, und anschließend auf „Weiter“."
       },
-      "step29": {
+      "step27": {
         "title": "Eine U-Bahn-Linie eröffnen",
         "description": "Zum Schluss eröffnen wir eine Linie im öffentlichen Verkehr. Klicken Sie in der Symbolleiste unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie „U-Bahn-Linie“. Klicken Sie nacheinander auf die Bahnsteige der beiden Stationen mit roter Markierung, dann erneut auf die erste Haltestelle, um den Rundkurs zu schließen, und klicken Sie auf „Bestätigen“."
       },
-      "step30": {
+      "step28": {
         "title": "Die U-Bahn fahren lassen",
         "run": "Klicken Sie auf „Start“, um die Zeit laufen zu lassen. Die Fahrzeuge treffen ein und die Linie nimmt den Betrieb auf.",
         "watch": "Die U-Bahn fährt. Einschienenbahn, Stadtbahn, Busse, Fähren und Güterzüge fahren genauso, sobald Sie eine Linie eröffnen."
       },
-      "step31": {
+      "step29": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Straßen verbinden, Strom und Wasser liefern, Vororte aufnehmen und öffentlichen Verkehr anbieten – das ist der Grundablauf des Städtebaus. Sie können in dieser Stadt weiterspielen. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }

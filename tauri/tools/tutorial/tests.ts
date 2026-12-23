@@ -219,7 +219,7 @@ menuOnly();
   check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "a valued tray target highlights and unlocks only its own button");
   trayDistrict();
   const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [31, undefined, [133, 4.5, 182]], "the summary shows no marker and closes on the logo");
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [29, undefined, [133, 4.5, 182]], "the summary shows no marker and closes on the logo");
   // 郊外住宅地の編入ステップ: 対象ブロックの詳細を開いたら、編入ボタンだけを許可・強調する。
   const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
   const suburbEnv = fake();
@@ -333,15 +333,15 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   page.facts.pages = { x: true };
   check(await evaluate({ type: "page", id: "x" }, page), true, "a sent page passes");
   check(await evaluate({ type: "page", id: "y" }, page), false, "other pages stay unsent");
-  const welcome = DEFINITIONS.controls.steps.find(s => s.id === "controls.welcome")!, view = fake(), panel = fake();
+  const town = DEFINITIONS.controls.steps.find(s => s.id === "controls.tour_town")!, view = fake(), panel = fake();
   view.facts.pages = {};
-  check(await findPhase(welcome, view), 0, "the welcome tour starts at the first page");
-  view.facts.pages["welcome.role"] = true;
-  check(await findPhase(welcome, view), 1, "a sent page moves to the next phase");
-  for (const phase of welcome.phases) if (phase.until.type === "page") view.facts.pages[phase.until.id] = true;
-  check(await findPhase(welcome, view), welcome.phases.length - 1, "all pages sent stops at the last phase");
-  delete view.facts.pages["welcome.role"];
-  check(await findPhase(welcome, view), 0, "an unsent page holds the tour back");
+  check(await findPhase(town, view), 0, "a paged step starts at the first page");
+  view.facts.pages["tour.hall"] = true;
+  check(await findPhase(town, view), 1, "a sent page moves to the next phase");
+  for (const phase of town.phases) if (phase.until.type === "page") view.facts.pages[phase.until.id] = true;
+  check(await findPhase(town, view), town.phases.length - 1, "all pages sent stops at the last phase");
+  delete view.facts.pages["tour.hall"];
+  check(await findPhase(town, view), 0, "an unsent page holds the tour back");
   const windowPaged = {
     id: "test.window_page", legacyStep: 999,
     phases: [
@@ -354,7 +354,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(await findPhase(windowPaged, panel), 0, "a window-gated tour waits for the panel to open");
   panel.facts.windows.display = { window: "display_options", visible: true };
   check(await findPhase(windowPaged, panel), 2, "an open panel with its page sent reaches the last phase");
-  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 13).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
+  check(DEFINITIONS.controls.steps.filter(s => s.legacyStep <= 11).every(s => s.phases.every(p => p.ui.policy === "highlight" && p.ui.allow.length === 0 && p.world.mode === "observe")), true, "the opening explanations only observe and do not allow cockpit/icon clicks");
   const expansion = DEFINITIONS.controls.steps.find(s => s.phases.some(p => p.ui.allow.includes("hud.execute")))!;
   check(expansion.id, "controls.expansion", "the first epoch teaches automatic expansion");
   const growth = fake();
@@ -367,7 +367,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(await findPhase(expansion, growth), 2, "show the planned streets after approval");
   // 街の紹介: 1か所ごとにカメラを動かす。アラートはターンの頭で消えるので、開始を許すより前に終える。
   const tour = DEFINITIONS.controls.steps.filter(s => s.id.startsWith("controls.tour_"));
-  check(tour.map(s => s.legacyStep), [4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "the tour comes before the first turn");
+  check(tour.map(s => s.legacyStep), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "the tour comes before the first turn");
   check(tour.every(s => s.phases.every(p => p.world.camera)), true, "every stop of the tour moves the camera");
   check(tour.flatMap(s => [...s.beforeCheck ?? [], ...s.afterCheck ?? []]), [{ type: "scenarioAction", scenario: "controls", action: "expansion_proposals_on" }], "enable proposals without removing exhibits");
   const stops = tour.flatMap(s => s.phases);
@@ -390,7 +390,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   check(tourCamera("cracks").target[0], -241.5, "show cracks on the western road");
   check(tourCamera("depot").target[0] < tourCamera("freight").target[0], true, "move west from the freight station");
   const logo = DEFINITIONS.controls.steps.at(-1)!.phases[0].world.camera!;
-  check(tourCamera("farewell"), logo, "the tour and the lesson both close on the logo");
+  check(tourCamera("farewell"), tourCamera("suburb"), "the tour closes on the suburb and leaves the logo to the summary");
   check(Math.hypot(logo.target[0] - tourCamera("suburb").target[0], logo.target[2] - tourCamera("suburb").target[2]) < 120, true, "the logo stands by the suburb");
   const airport = tourCamera("airport");
   const pitch = airport.pitch * Math.PI / 180;
@@ -410,7 +410,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
   }
   for (const mutate of [
     (d: any) => { d.steps[0].phases[d.steps[0].phases.length - 1].until = { type: "page", id: "last" }; },
-    (d: any) => { d.steps[0].phases[1].until = d.steps[0].phases[0].until; },
+    (d: any) => { d.steps[2].phases[1].until = d.steps[2].phases[0].until; },
     (d: any) => { d.steps[0].complete = { type: "page", id: "done" }; },
     (d: any) => { d.steps[0].phases[0].until = { type: "all", conditions: [{ type: "page", id: "a" }, { type: "ack" }] }; },
     (d: any) => { d.steps[0].phases[0].until = { type: "page" }; },

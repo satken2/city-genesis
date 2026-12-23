@@ -8,7 +8,7 @@ type CityDays = { city?: { simulation_days?: number } };
 /**
  * Calendar period one epoch represents in the current city. Pass it as the i18next context of text that names the
  * period: keys hold the 30-day wording, and *_week variants hold the 7-day wording.
- * Follows session-state so long-lived windows such as the tutorial pick up a city switch.
+ * Follows session-state so long-lived windows pick up a city switch.
  * undefined before fetching, which falls back to the 30-day wording.
  */
 export function useEpochPeriodUnit(apiBaseUrl: string): "month" | "week" | undefined {
