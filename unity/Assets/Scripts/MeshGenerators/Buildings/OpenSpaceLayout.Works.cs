@@ -84,6 +84,7 @@ public static partial class OpenSpaceLayout
                 : modelType == Constants.MODEL_SAWMILL ? Sawmill(y)
                 : modelType == Constants.MODEL_OIL_REFINERY ? OilRefinery(y, seed)
                 : ConcretePlant(y, seed);
+            if (!placed && !y.Roads && modelType == Constants.MODEL_THERMAL_PLANT) { SmallThermal(p, seed, sizes); return; }
             if (placed || !y.Roads) { y.Close(); return; }
             p.Props.Clear(); p.Surfaces.Clear(); p.Spans.Clear();
         }
@@ -326,7 +327,7 @@ public static partial class OpenSpaceLayout
     /// on land has no sea to cool its condensers with, so a bank of cooling tower cells, one to a unit, stands past the end of the turbine
     /// hall, joined to it by circulating-water pipes; its frontage is kept before units take the rest. The
     /// plant has at most ThermalUnitsMost units; wider and deeper sites leave lawn. A shallow site gives up the front band,
-    /// then the switchyard, then the transformers.
+    /// then the switchyard; one without the depth for a unit from transformer to stack is a diesel station (<see cref="SmallThermal"/>).
     /// </summary>
     static bool ThermalPlant(FacilityYard y, uint seed)
     {
@@ -346,8 +347,8 @@ public static partial class OpenSpaceLayout
         if (tower.y > 0) most = Math.Max(1, Math.Min(most, (int)Math.Floor((y.Env.MaxX - start - ThermalCoolingGap - tower.y + 1e-6) / hall.x)));
         double train = hall.y + block.y + (stack.y > 0 ? ThermalStackGap + stack.y : 0);
         double lead = transformer.y > 0 ? transformer.y + 1.5 : 0, yard = bay.y > 0 && lead > 0 ? bay.y + 1.5 : 0, depth = y.Env.Height;
-        if (depth < lead + train) lead = yard = 0;
-        else if (depth < yard + lead + train) yard = 0;
+        if (depth < lead + train) return false;
+        if (depth < yard + lead + train) yard = 0;
         double t = y.Env.MinY;
         var roads = new List<double>();
         if (y.Roads && yard > 0 && office.y > 0 && depth >= Math.Max(office.y, 2 * LotStallDepth + LotAisle) + 2 + FacilityRoad + 1.5 + yard + lead + train)
