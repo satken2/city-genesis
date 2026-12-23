@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Consommateurs électriques",
-      "402": "Pompes à eau",
+      "402": "Stations de distribution d'eau",
       "403": "Consommateurs de pétrole",
       "404": "Consommateurs de fret",
       "405": "Consommateurs de minerai",

@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Power consumers",
-      "402": "Water pumps",
+      "402": "Water distribution stations",
       "403": "Oil consumers",
       "404": "Freight consumers",
       "405": "Ore consumers",

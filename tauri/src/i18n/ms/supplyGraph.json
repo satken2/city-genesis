@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Pengguna elektrik",
-      "402": "Stesen pam air",
+      "402": "Stesen agihan air",
       "403": "Pengguna minyak mentah",
       "404": "Pengguna kargo",
       "405": "Pengguna bijih",

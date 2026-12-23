@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Construcción",
-      "body": "Los edificios privados, como viviendas, comercios, oficinas y fábricas, los construyen los propios residentes y empresas cuando existe demanda. Como alcalde, construyes las instalaciones municipales, como centrales eléctricas, bombas de agua, colegios, hospitales y viviendas públicas.\nLos edificios se levantan sobre parcelas y no pueden utilizarse hasta que concluye la obra. Construir requiere coste y tiempo, y cuanto mayor es el edificio, más tarda en terminarse."
+      "body": "Los edificios privados, como viviendas, comercios, oficinas y fábricas, los construyen los propios residentes y empresas cuando existe demanda. Como alcalde, construyes las instalaciones municipales, como centrales eléctricas, estaciones de distribución de agua, colegios, hospitales y viviendas públicas.\nLos edificios se levantan sobre parcelas y no pueden utilizarse hasta que concluye la obra. Construir requiere coste y tiempo, y cuanto mayor es el edificio, más tarda en terminarse."
     },
     "transit_management": {
       "title": "Transporte público",

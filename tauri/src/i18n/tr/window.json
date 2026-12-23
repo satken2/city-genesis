@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Su arzı yok",
-        "description": "Şehirde su sağlayan bir tesis yok. Su alma tesisi ve su pompası inşa edin."
+        "description": "Şehirde su sağlayan bir tesis yok. Su alma tesisi ve su dağıtım istasyonu inşa edin."
       },
       "trade": {
         "title": "Dış ticaret merkezi yok",

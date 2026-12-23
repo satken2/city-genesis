@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Bygg",
-      "body": "Privata byggnader som bostäder, butiker, kontor och fabriker bygger invånare och företag själva när det finns efterfrågan. Som borgmästare bygger du stadens egna anläggningar, som kraftverk, vattenpumpstationer, skolor, sjukhus och offentliga bostäder.\nByggnader uppförs på tomter och kan inte användas förrän bygget är klart. Att bygga kostar både pengar och tid, och större byggnader tar längre tid."
+      "body": "Privata byggnader som bostäder, butiker, kontor och fabriker bygger invånare och företag själva när det finns efterfrågan. Som borgmästare bygger du stadens egna anläggningar, som kraftverk, vattendistributionsstationer, skolor, sjukhus och offentliga bostäder.\nByggnader uppförs på tomter och kan inte användas förrän bygget är klart. Att bygga kostar både pengar och tid, och större byggnader tar längre tid."
     },
     "transit_management": {
       "title": "Kollektivtrafik",

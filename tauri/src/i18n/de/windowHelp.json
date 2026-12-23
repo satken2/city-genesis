@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Bau",
-      "body": "Private Gebäude wie Wohnhäuser, Geschäfte, Büros und Fabriken bauen Einwohner und Unternehmen bei entsprechender Nachfrage selbst. Als Bürgermeister errichten Sie städtische Einrichtungen wie Kraftwerke, Wasserpumpen, Schulen, Krankenhäuser und städtische Wohnungen.\nGebäude entstehen auf Grundstücken und können erst nach Abschluss der Bauarbeiten genutzt werden. Der Bau kostet Geld und Zeit; je größer ein Gebäude ist, desto länger dauert er."
+      "body": "Private Gebäude wie Wohnhäuser, Geschäfte, Büros und Fabriken bauen Einwohner und Unternehmen bei entsprechender Nachfrage selbst. Als Bürgermeister errichten Sie städtische Einrichtungen wie Kraftwerke, Wasserverteilanlagen, Schulen, Krankenhäuser und städtische Wohnungen.\nGebäude entstehen auf Grundstücken und können erst nach Abschluss der Bauarbeiten genutzt werden. Der Bau kostet Geld und Zeit; je größer ein Gebäude ist, desto länger dauert er."
     },
     "transit_management": {
       "title": "Öffentlicher Verkehr",

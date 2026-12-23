@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Strømbrukere",
-      "402": "Vannpumper",
+      "402": "Vanndistribusjonsstasjoner",
       "403": "Råoljebrukere",
       "404": "Godsbrukere",
       "405": "Malmbrukere",

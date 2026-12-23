@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Xây dựng",
-      "body": "Các tòa nhà tư nhân như nhà ở, cửa hàng, văn phòng hay nhà máy sẽ do cư dân và doanh nghiệp tự xây khi có nhu cầu. Những gì thị trưởng trực tiếp xây là công trình thuộc sở hữu của thành phố như nhà máy điện, trạm bơm nước, trường học, bệnh viện hay nhà ở công.\nTòa nhà được xây trên lô đất và chưa thể sử dụng trước khi hoàn công. Thi công đòi hỏi chi phí và thời gian, và tòa nhà càng lớn thì thời gian hoàn thành càng lâu."
+      "body": "Các tòa nhà tư nhân như nhà ở, cửa hàng, văn phòng hay nhà máy sẽ do cư dân và doanh nghiệp tự xây khi có nhu cầu. Những gì thị trưởng trực tiếp xây là công trình thuộc sở hữu của thành phố như nhà máy điện, trạm phân phối nước, trường học, bệnh viện hay nhà ở công.\nTòa nhà được xây trên lô đất và chưa thể sử dụng trước khi hoàn công. Thi công đòi hỏi chi phí và thời gian, và tòa nhà càng lớn thì thời gian hoàn thành càng lâu."
     },
     "transit_management": {
       "title": "Giao thông công cộng",

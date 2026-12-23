@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Nu există alimentare cu apă",
-        "description": "Orașul nu are nicio instalație care să furnizeze apă. Construiește o captare de apă și o stație de pompare a apei."
+        "description": "Orașul nu are nicio instalație care să furnizeze apă. Construiește o stație de captare a apei și o stație de distribuție a apei."
       },
       "trade": {
         "title": "Nu există un nod de import-export",

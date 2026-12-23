@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Ingen vattenförsörjning",
-        "description": "Staden saknar en anläggning som levererar vatten. Bygg ett vattenintag och en vattenpumpstation."
+        "description": "Staden saknar en anläggning som levererar vatten. Bygg ett vattenintag och en vattendistributionsstation."
       },
       "trade": {
         "title": "Inget handelsnav",

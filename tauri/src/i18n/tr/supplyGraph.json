@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Elektrik kullanan tesisler",
-      "402": "Su pompaları",
+      "402": "Su dağıtım istasyonları",
       "403": "Ham petrol kullanan tesisler",
       "404": "Yük taşımacılığı kullanan tesisler",
       "405": "Cevher kullanan tesisler",

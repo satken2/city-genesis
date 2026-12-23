@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Stroomafnemers",
-      "402": "Waterpompen",
+      "402": "Waterdistributiestations",
       "403": "Ruwe-olieafnemers",
       "404": "Vrachtafnemers",
       "405": "Ertsafnemers",

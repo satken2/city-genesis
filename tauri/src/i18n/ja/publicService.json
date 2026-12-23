@@ -114,7 +114,7 @@
     "years_other": "{{amount}}年",
     "substationCapacity": "変電所キャパシティ",
     "powerPlantCapacity": "発電所キャパシティ",
-    "waterDistributionCapacity": "配水所キャパシティ",
+    "waterDistributionCapacity": "配水場キャパシティ",
     "waterIntakeCapacity": "取水施設キャパシティ"
   },
   "powerGeneration": {

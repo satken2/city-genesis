@@ -85,7 +85,7 @@ At Close, parks, sports parks, and beach resorts use a narrow strip along the ou
 
 ## Utility plants
 
-Substations (`MODEL_SUBSTATION`), water pumping stations (`MODEL_WATER_STATION`), sewage treatment plants (`MODEL_SEWAGE_PLANT`), and waste treatment plants (`MODEL_WASTE_PLANT`) build a placement plan from the parcel shape, as open spaces do. The core does not send the placement of their equipment, and the player cannot edit it.
+Substations (`MODEL_SUBSTATION`), water distribution stations (`MODEL_WATER_STATION`), sewage treatment plants (`MODEL_SEWAGE_PLANT`), and waste treatment plants (`MODEL_WASTE_PLANT`) build a placement plan from the parcel shape, as open spaces do. The core does not send the placement of their equipment, and the player cannot edit it.
 
 Every plant opens a gate on the road-facing edge, runs a service road in from the gate along one side of the site, and lines up rows of equipment from the front to the rear. A row repeats its part at actual size as many times as fits, so the amount of equipment follows the parcel size, and an irregular parcel only loses the units that do not fit. Plants differ only in what their rows hold, listed from the front. A shallow parcel keeps the front rows, and a deep one repeats the same sequence behind a cross road. `visual_variant2` decides which side the gate is on.
 

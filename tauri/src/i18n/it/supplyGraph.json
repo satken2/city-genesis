@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Strutture che usano elettricità",
-      "402": "Pompe idriche",
+      "402": "Stazioni di distribuzione idrica",
       "403": "Strutture che usano petrolio greggio",
       "404": "Strutture che usano merci",
       "405": "Strutture che usano minerale",

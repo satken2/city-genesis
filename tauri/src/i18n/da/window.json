@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Ingen vandforsyning",
-        "description": "Byen har ingen facilitet til vandforsyning. Byg et vandindtag og et vandværk."
+        "description": "Byen har ingen facilitet til vandforsyning. Byg et vandindtag og en vanddistributionsstation."
       },
       "trade": {
         "title": "Intet handelsknudepunkt",

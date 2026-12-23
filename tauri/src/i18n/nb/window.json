@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Ingen vannforsyning",
-        "description": "Byen har ingen anlegg for vannforsyning. Bygg et vanninntak og en vannpumpe."
+        "description": "Byen har ingen anlegg for vannforsyning. Bygg et vanninntak og en vanndistribusjonsstasjon."
       },
       "trade": {
         "title": "Ingen handelsknutepunkt",

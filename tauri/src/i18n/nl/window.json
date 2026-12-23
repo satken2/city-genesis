@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Geen watervoorziening",
-        "description": "De stad heeft geen voorziening die water levert. Bouw een waterwinning en een waterpomp."
+        "description": "De stad heeft geen voorziening die water levert. Bouw een waterinlaat en een waterdistributiestation."
       },
       "trade": {
         "title": "Geen handelsknooppunt",

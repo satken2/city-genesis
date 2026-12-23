@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Bygging",
-      "body": "Private bygninger som boliger, butikker, kontorer og fabrikker bygger innbyggere og bedrifter selv når det er etterspørsel. Som ordfører bygger du byens egne anlegg, som kraftverk, vannpumper, skoler, sykehus og offentlige boliger.\nBygninger reises på parseller og kan ikke tas i bruk før arbeidet er ferdig. Bygging krever både penger og tid, og større bygninger tar lengre tid."
+      "body": "Private bygninger som boliger, butikker, kontorer og fabrikker bygger innbyggere og bedrifter selv når det er etterspørsel. Som ordfører bygger du byens egne anlegg, som kraftverk, vanndistribusjonsstasjoner, skoler, sykehus og offentlige boliger.\nBygninger reises på parseller og kan ikke tas i bruk før arbeidet er ferdig. Bygging krever både penger og tid, og større bygninger tar lengre tid."
     },
     "transit_management": {
       "title": "Kollektivtransport",

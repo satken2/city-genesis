@@ -28,7 +28,7 @@ powerPlant["Power plant"] -->|High-voltage electricity| substation["Substation"]
 substation -->|Electricity service| consumers["Households and facilities"]
 ```
 
-Water similarly moves from intake facilities through conduits to water pumps, then to consumers. Production, transport networks, and local delivery facilities all support the city. See [product market](09_product-market.md) for electricity service delivery to consumers.
+Water similarly moves from intake facilities through conduits to water distribution stations, then to consumers. Production, transport networks, and local delivery facilities all support the city. See [product market](09_product-market.md) for electricity service delivery to consumers.
 
 ### Paths and connections
 

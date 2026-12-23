@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Consumidores de eletricidade",
-      "402": "Estações elevatórias",
+      "402": "Estações de distribuição de água",
       "403": "Consumidores de petróleo bruto",
       "404": "Utilizadores de mercadorias",
       "405": "Consumidores de minério",

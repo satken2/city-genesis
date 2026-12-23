@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "İnşaat",
-      "body": "Konutlar, dükkânlar, ofisler ve fabrikalar gibi özel binalar, talep olduğunda vatandaşlar ve işletmeler tarafından kendiliğinden inşa edilir. Belediye başkanı olarak sizin inşa ettikleriniz ise elektrik santralleri, su pompaları, okullar, hastaneler ve kamu konutları gibi şehre ait tesislerdir.\nBinalar parsellerin üzerine yapılır ve inşaat tamamlanana kadar kullanılamaz. İnşaat hem maliyet hem de zaman gerektirir; bina büyüdükçe tamamlanma süresi de uzar."
+      "body": "Konutlar, dükkânlar, ofisler ve fabrikalar gibi özel binalar, talep olduğunda vatandaşlar ve işletmeler tarafından kendiliğinden inşa edilir. Belediye başkanı olarak sizin inşa ettikleriniz ise elektrik santralleri, su dağıtım istasyonları, okullar, hastaneler ve kamu konutları gibi şehre ait tesislerdir.\nBinalar parsellerin üzerine yapılır ve inşaat tamamlanana kadar kullanılamaz. İnşaat hem maliyet hem de zaman gerektirir; bina büyüdükçe tamamlanma süresi de uzar."
     },
     "transit_management": {
       "title": "Toplu taşıma",

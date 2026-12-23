@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Konstruksi",
-      "body": "Bangunan swasta seperti rumah, toko, kantor, dan pabrik akan dibangun sendiri oleh warga maupun perusahaan jika ada permintaan. Yang dibangun oleh wali kota adalah fasilitas milik kota, seperti pembangkit listrik, pompa air, sekolah, rumah sakit, dan perumahan milik kota.\nBangunan berdiri di atas kavling dan belum bisa digunakan hingga pembangunan selesai. Pembangunan membutuhkan biaya dan waktu, dan makin besar bangunannya makin lama pula pengerjaannya."
+      "body": "Bangunan swasta seperti rumah, toko, kantor, dan pabrik akan dibangun sendiri oleh warga maupun perusahaan jika ada permintaan. Yang dibangun oleh wali kota adalah fasilitas milik kota, seperti pembangkit listrik, stasiun distribusi air, sekolah, rumah sakit, dan perumahan milik kota.\nBangunan berdiri di atas kavling dan belum bisa digunakan hingga pembangunan selesai. Pembangunan membutuhkan biaya dan waktu, dan makin besar bangunannya makin lama pula pengerjaannya."
     },
     "transit_management": {
       "title": "Transportasi umum",

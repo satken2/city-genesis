@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "No hay suministro de agua",
-        "description": "La ciudad no tiene ninguna instalación que suministre agua. Construye una instalación de captación de agua y una bomba de agua."
+        "description": "La ciudad no tiene ninguna instalación que suministre agua. Construye una instalación de captación de agua y una estación de distribución de agua."
       },
       "trade": {
         "title": "No hay un centro de comercio exterior",

@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Construction",
-      "body": "Les bâtiments privés tels que les logements, commerces, bureaux et usines sont construits d'eux-mêmes par les habitants et les entreprises dès qu'il y a de la demande. En tant que maire, vous construisez les équipements appartenant à la ville, comme les centrales électriques, pompes à eau, écoles, hôpitaux et logements publics.\nLes bâtiments s'élèvent sur des parcelles et ne sont utilisables qu'une fois les travaux terminés. Construire demande de l'argent et du temps, et plus un bâtiment est grand, plus le chantier est long."
+      "body": "Les bâtiments privés tels que les logements, commerces, bureaux et usines sont construits d'eux-mêmes par les habitants et les entreprises dès qu'il y a de la demande. En tant que maire, vous construisez les équipements appartenant à la ville, comme les centrales électriques, stations de distribution d'eau, écoles, hôpitaux et logements publics.\nLes bâtiments s'élèvent sur des parcelles et ne sont utilisables qu'une fois les travaux terminés. Construire demande de l'argent et du temps, et plus un bâtiment est grand, plus le chantier est long."
     },
     "transit_management": {
       "title": "Transports publics",

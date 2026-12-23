@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Nessuna fornitura d'acqua",
-        "description": "La città non ha alcuna struttura che fornisca acqua. Costruisci un impianto di captazione e una pompa idrica."
+        "description": "La città non ha alcuna struttura che fornisca acqua. Costruisci un'opera di presa e una stazione di distribuzione idrica."
       },
       "trade": {
         "title": "Nessun polo di import-export",

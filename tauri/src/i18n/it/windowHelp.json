@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Costruzione",
-      "body": "Gli edifici privati, come abitazioni, negozi, uffici e fabbriche, vengono costruiti in autonomia da abitanti e imprese quando c'è domanda. Come sindaco, costruisci le strutture di proprietà comunale come centrali elettriche, pompe idriche, scuole, ospedali e case popolari.\nGli edifici sorgono sui lotti e non possono essere utilizzati finché i lavori non terminano. Costruire richiede denaro e tempo, e più grande è l'edificio, più tempo occorre."
+      "body": "Gli edifici privati, come abitazioni, negozi, uffici e fabbriche, vengono costruiti in autonomia da abitanti e imprese quando c'è domanda. Come sindaco, costruisci le strutture di proprietà comunale come centrali elettriche, stazioni di distribuzione idrica, scuole, ospedali e case popolari.\nGli edifici sorgono sui lotti e non possono essere utilizzati finché i lavori non terminano. Costruire richiede denaro e tempo, e più grande è l'edificio, più tempo occorre."
     },
     "transit_management": {
       "title": "Trasporto pubblico",

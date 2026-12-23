@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Žádná dodávka vody",
-        "description": "Město nemá zařízení pro dodávku vody. Postavte vodní zdroj a vodárenskou čerpací stanici."
+        "description": "Město nemá zařízení pro dodávku vody. Postavte vodní zdroj a rozvodnu vody."
       },
       "trade": {
         "title": "Žádný obchodní uzel",

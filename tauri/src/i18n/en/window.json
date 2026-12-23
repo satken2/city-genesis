@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "No water supply",
-        "description": "The city has no facility to supply water. Build a water intake facility and a water pump."
+        "description": "The city has no facility to supply water. Build a water intake facility and a water distribution station."
       },
       "trade": {
         "title": "No trade hub",

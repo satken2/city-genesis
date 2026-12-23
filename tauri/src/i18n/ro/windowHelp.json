@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Construcție",
-      "body": "Clădirile private, precum locuințele, magazinele, birourile și fabricile, sunt construite direct de locuitori și firme atunci când există cerere. Ca primar, construiești facilitățile deținute de oraș, cum ar fi centrale electrice, stații de pompare a apei, școli, spitale și locuințe publice.\nClădirile se ridică pe parcele și nu pot fi folosite până la finalizarea lucrărilor. Construcția necesită bani și timp, iar clădirile mai mari durează mai mult."
+      "body": "Clădirile private, precum locuințele, magazinele, birourile și fabricile, sunt construite direct de locuitori și firme atunci când există cerere. Ca primar, construiești facilitățile deținute de oraș, cum ar fi centrale electrice, stații de distribuție a apei, școli, spitale și locuințe publice.\nClădirile se ridică pe parcele și nu pot fi folosite până la finalizarea lucrărilor. Construcția necesită bani și timp, iar clădirile mai mari durează mai mult."
     },
     "transit_management": {
       "title": "Transport public",

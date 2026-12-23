@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Instalaciones que usan electricidad",
-      "402": "Bombas de agua",
+      "402": "Estaciones de distribución de agua",
       "403": "Instalaciones que usan petróleo",
       "404": "Instalaciones que usan carga",
       "405": "Instalaciones que usan mineral",

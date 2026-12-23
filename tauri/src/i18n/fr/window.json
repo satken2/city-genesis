@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Aucun approvisionnement en eau",
-        "description": "La ville n’a aucune installation pour fournir de l’eau. Construisez une installation de captage d’eau et une pompe à eau."
+        "description": "La ville n’a aucune installation pour fournir de l’eau. Construisez une installation de captage d’eau et une station de distribution d’eau."
       },
       "trade": {
         "title": "Aucune plateforme d’import-export",

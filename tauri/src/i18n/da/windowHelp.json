@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Byggeri",
-      "body": "Private bygninger som boliger, butikker, kontorer og fabrikker opfører indbyggere og virksomheder selv, når der er efterspørgsel. Som borgmester bygger du kommunens egne anlæg som kraftværker, vandværker, skoler, hospitaler og offentlige boliger.\nBygninger opføres på parceller og kan ikke tages i brug, før arbejdet er færdigt. Byggeri koster både penge og tid, og større bygninger tager længere tid."
+      "body": "Private bygninger som boliger, butikker, kontorer og fabrikker opfører indbyggere og virksomheder selv, når der er efterspørgsel. Som borgmester bygger du kommunens egne anlæg som kraftværker, vanddistributionsstationer, skoler, hospitaler og offentlige boliger.\nBygninger opføres på parceller og kan ikke tages i brug, før arbejdet er færdigt. Byggeri koster både penge og tid, og større bygninger tager længere tid."
     },
     "transit_management": {
       "title": "Kollektiv trafik",

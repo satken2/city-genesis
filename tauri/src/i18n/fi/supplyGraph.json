@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Sähkön käyttäjät",
-      "402": "Vesipumppaamot",
+      "402": "Vedenjakeluasemat",
       "403": "Raakaöljyn käyttäjät",
       "404": "Rahdin käyttäjät",
       "405": "Malmin käyttäjät",

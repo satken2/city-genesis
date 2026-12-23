@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Elförbrukare",
-      "402": "Vattenpumpstationer",
+      "402": "Vattendistributionsstationer",
       "403": "Råoljeförbrukare",
       "404": "Godsanvändare",
       "405": "Malmförbrukare",

@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Keine Wasserversorgung",
-        "description": "Die Stadt hat keine Einrichtung zur Wasserversorgung. Bauen Sie eine Wassergewinnungsanlage und eine Wasserpumpe."
+        "description": "Die Stadt hat keine Einrichtung zur Wasserversorgung. Bauen Sie eine Wasserfassung und eine Wasserverteilanlage."
       },
       "trade": {
         "title": "Kein Handelsstützpunkt",

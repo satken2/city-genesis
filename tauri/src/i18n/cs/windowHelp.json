@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Stavba",
-      "body": "Soukromé budovy, jako jsou domy, obchody, kanceláře a továrny, staví obyvatelé a firmy sami, jakmile vznikne poptávka. Jako starosta stavíte městská zařízení, například elektrárny, vodárenské čerpací stanice, školy, nemocnice či obecní bydlení.\nBudovy vyrůstají na parcelách a do dokončení stavby je nelze používat. Výstavba vyžaduje peníze i čas a u větších budov trvá déle."
+      "body": "Soukromé budovy, jako jsou domy, obchody, kanceláře a továrny, staví obyvatelé a firmy sami, jakmile vznikne poptávka. Jako starosta stavíte městská zařízení, například elektrárny, rozvodny vody, školy, nemocnice či obecní bydlení.\nBudovy vyrůstají na parcelách a do dokončení stavby je nelze používat. Výstavba vyžaduje peníze i čas a u větších budov trvá déle."
     },
     "transit_management": {
       "title": "Veřejná doprava",

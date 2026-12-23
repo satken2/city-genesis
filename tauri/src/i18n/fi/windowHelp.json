@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Rakentaminen",
-      "body": "Yksityiset rakennukset, kuten asunnot, kaupat, toimistot ja tehtaat, syntyvät asukkaiden ja yritysten rakentamina aina, kun kysyntää on. Pormestarina rakennat kaupungin omistamia laitoksia, kuten voimalaitoksia, vesipumppaamoja, kouluja, sairaaloita ja kunnallisia asuntoja.\nRakennukset nousevat tonteille, eikä niitä voi käyttää ennen kuin rakentaminen valmistuu. Rakentaminen vaatii rahaa ja aikaa, ja mitä suurempi rakennus on, sitä kauemmin se kestää."
+      "body": "Yksityiset rakennukset, kuten asunnot, kaupat, toimistot ja tehtaat, syntyvät asukkaiden ja yritysten rakentamina aina, kun kysyntää on. Pormestarina rakennat kaupungin omistamia laitoksia, kuten voimalaitoksia, vedenjakeluasemia, kouluja, sairaaloita ja kunnallisia asuntoja.\nRakennukset nousevat tonteille, eikä niitä voi käyttää ennen kuin rakentaminen valmistuu. Rakentaminen vaatii rahaa ja aikaa, ja mitä suurempi rakennus on, sitä kauemmin se kestää."
     },
     "transit_management": {
       "title": "Joukkoliikenne",

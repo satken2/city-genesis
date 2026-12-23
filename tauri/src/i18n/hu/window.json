@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Nincs vízellátás",
-        "description": "A városnak nincs vízellátó létesítménye. Építs vízkivételi létesítményt és vízellátó szivattyútelepet."
+        "description": "A városnak nincs vízellátó létesítménye. Építs vízkivételi művet és vízelosztó állomást."
       },
       "trade": {
         "title": "Nincs kereskedelmi csomópont",

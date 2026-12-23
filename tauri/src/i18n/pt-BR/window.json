@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Sem abastecimento de água",
-        "description": "A cidade não tem nenhuma instalação que forneça água. Construa uma instalação de captação de água e uma bomba de água."
+        "description": "A cidade não tem nenhuma instalação que forneça água. Construa uma captação de água e uma estação de distribuição de água."
       },
       "trade": {
         "title": "Sem polo de comércio exterior",

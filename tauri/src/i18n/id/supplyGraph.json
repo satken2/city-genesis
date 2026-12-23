@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Fasilitas pengguna listrik",
-      "402": "Pompa air",
+      "402": "Stasiun distribusi air",
       "403": "Fasilitas pengguna minyak mentah",
       "404": "Fasilitas pengguna angkutan barang",
       "405": "Fasilitas pengguna bijih",

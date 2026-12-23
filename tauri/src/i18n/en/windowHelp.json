@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Construction",
-      "body": "Private buildings such as homes, shops, offices, and factories are built automatically by residents and businesses whenever there is demand. As mayor, you build city-owned facilities like power plants, water pumps, schools, hospitals, and public housing.\nBuildings go up on land parcels and cannot be used until construction finishes. Building takes both money and time, and larger buildings take longer to complete."
+      "body": "Private buildings such as homes, shops, offices, and factories are built automatically by residents and businesses whenever there is demand. As mayor, you build city-owned facilities like power plants, water distribution stations, schools, hospitals, and public housing.\nBuildings go up on land parcels and cannot be used until construction finishes. Building takes both money and time, and larger buildings take longer to complete."
     },
     "transit_management": {
       "title": "Public Transit",

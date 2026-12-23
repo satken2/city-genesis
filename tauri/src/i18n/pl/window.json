@@ -326,7 +326,7 @@
       },
       "302": {
         "title": "Brak dostaw wody",
-        "description": "Miasto nie ma obiektu dostarczającego wodę. Zbuduj ujęcie wody i pompę wodociągową."
+        "description": "Miasto nie ma obiektu dostarczającego wodę. Zbuduj ujęcie wody i stację dystrybucji wody."
       },
       "trade": {
         "title": "Brak węzła handlowego",

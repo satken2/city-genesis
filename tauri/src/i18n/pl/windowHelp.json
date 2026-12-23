@@ -18,7 +18,7 @@
     },
     "building_construction": {
       "title": "Budowa",
-      "body": "Budynki prywatne – takie jak domy, sklepy, biura czy fabryki – mieszkańcy i firmy stawiają sami, gdy pojawia się popyt. Jako burmistrz budujesz obiekty należące do miasta, m.in. elektrownie, pompy wodociągowe, szkoły, szpitale i mieszkania komunalne.\nBudynki powstają na działkach i nie można z nich korzystać do czasu zakończenia budowy. Budowa wymaga pieniędzy i czasu, a im większy budynek, tym dłużej trwa."
+      "body": "Budynki prywatne – takie jak domy, sklepy, biura czy fabryki – mieszkańcy i firmy stawiają sami, gdy pojawia się popyt. Jako burmistrz budujesz obiekty należące do miasta, m.in. elektrownie, stacje dystrybucji wody, szkoły, szpitale i mieszkania komunalne.\nBudynki powstają na działkach i nie można z nich korzystać do czasu zakończenia budowy. Budowa wymaga pieniędzy i czasu, a im większy budynek, tym dłużej trwa."
     },
     "transit_management": {
       "title": "Transport publiczny",

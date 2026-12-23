@@ -33,7 +33,7 @@
     },
     "consumers": {
       "401": "Stromverbraucher",
-      "402": "Wasserpumpen",
+      "402": "Wasserverteilanlagen",
       "403": "Rohölverbraucher",
       "404": "Güterverbraucher",
       "405": "Erzverbraucher",
