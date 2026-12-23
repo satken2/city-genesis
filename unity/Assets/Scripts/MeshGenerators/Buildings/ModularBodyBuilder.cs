@@ -420,7 +420,7 @@ public static class ModularBodyBuilder
     ///   Callers with their own access (rail-yard track leads) pass fenceOpeningCenter instead and no frontFootprint.
     /// - Fences: place unscaled ground-level fence-w / fence-c parts along the fence line.
     ///   Skip edges/corners with unresolved parts. Null omits fences.
-    ///   Omit walls/corners within the opening circle for access.
+    ///   Omit walls/corners within the opening circle for access, and within secondOpening on sites with another way in.
     /// - Gate: place the unscaled gate part with its origin at the opening center, oriented along the fence-line edge like fence walls.
     /// - Trail: tile the trail part like fence walls from the building front to the opening center.
     /// - Tiles: tile the interior of tilePolygon with tile parts (GenerateTiles).
@@ -446,20 +446,20 @@ public static class ModularBodyBuilder
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes,
         Vector2? fenceOpeningCenter = null, float fenceOpeningRadius = 0f,
         Vector2[] scatterFootprint = null, float scatterSeed = 0f, Vector2[] frontFootprint = null,
-        bool scatterOverFootprint = false, Vector2[] fillFringe = null)
+        bool scatterOverFootprint = false, Vector2[] fillFringe = null, (Vector2 center, float radius)? secondOpening = null)
     {
         if (BuildingExteriorRenderer.Capture != null && BuildingExteriorRenderer.DeferSiteDecorations)
         {
             BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) => BuildSiteDecorations(
                 prefix, suffix, fenceFootprint, tilePolygon, floorPolygon, centerPointWorld,
                 deformToTerrain, meshes, materials, temporary, fenceOpeningCenter, fenceOpeningRadius,
-                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe));
+                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening));
         }
         else
         {
             BuildSiteDecorations(prefix, suffix, fenceFootprint, tilePolygon, floorPolygon, centerPointWorld,
                 deformToTerrain, combineInstances, allMaterials, temporaryMeshes, fenceOpeningCenter, fenceOpeningRadius,
-                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe);
+                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening);
         }
         AppendGroundPanel(floorPolygon, floorMaterial, centerPointWorld, deformToTerrain, combineInstances, allMaterials, temporaryMeshes);
     }
@@ -515,7 +515,8 @@ public static class ModularBodyBuilder
         Vector3 centerPointWorld, bool deformToTerrain,
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes,
         Vector2? fenceOpeningCenter, float fenceOpeningRadius,
-        Vector2[] scatterFootprint, float scatterSeed, Vector2[] frontFootprint, bool scatterOverFootprint, Vector2[] fillFringe)
+        Vector2[] scatterFootprint, float scatterSeed, Vector2[] frontFootprint, bool scatterOverFootprint, Vector2[] fillFringe,
+        (Vector2 center, float radius)? secondOpening)
     {
         using var scope = siteDecorationsMarker.Auto();
         Vector2[] fenceLine = BuildingMeshUtils.OffsetPolygonOutward(fenceFootprint, -FENCE_INSET);
@@ -530,6 +531,9 @@ public static class ModularBodyBuilder
             fenceOpeningCenter = entry.Gate;
             fenceOpeningRadius = entry.Width * 0.5f;
         }
+        var openings = new List<(Vector2 center, float radius)>();
+        if (fenceOpeningCenter.HasValue && fenceOpeningRadius > 0f) openings.Add((fenceOpeningCenter.Value, fenceOpeningRadius));
+        if (secondOpening.HasValue) openings.Add(secondOpening.Value);
 
         // --- Fences (fence) ---
         // Skip missing parts.
@@ -557,24 +561,28 @@ public static class ModularBodyBuilder
                     float startOffset = MeasureCornerExtentAlongEdge(cornerModule, p0, p1, p2, 0f, true);
                     float endOffset = MeasureCornerExtentAlongEdge(nextCornerModule, p1, p2, p3, 0f, false);
 
-                    List<SegmentMeshData> wallSegments;
+                    // Leave each circle/edge intersection open. Near corners, the same opening affects both adjacent edges.
+                    var wallSegments = new List<SegmentMeshData>();
                     Vector2 edge = p2-p1;
                     float length = edge.magnitude;
                     Vector2 direction = length > .001f ? edge/length : Vector2.zero;
-                    Vector2 toOpening = fenceOpeningCenter.HasValue ? fenceOpeningCenter.Value-p1 : Vector2.zero;
-                    float along = Vector2.Dot(toOpening,direction);
-                    float perpendicularSquared = (toOpening-direction*along).sqrMagnitude;
-                    if (fenceOpeningCenter.HasValue && fenceOpeningRadius > 0f && length > .001f
-                        && perpendicularSquared < fenceOpeningRadius*fenceOpeningRadius)
+                    var gaps = new List<(float from, float to)>();
+                    foreach (var (center, radius) in openings)
                     {
-                        // Leave the circle/edge intersection open. Near corners, the same opening affects both adjacent edges.
-                        float half = Mathf.Sqrt(fenceOpeningRadius*fenceOpeningRadius-perpendicularSquared);
-                        wallSegments = GenerateFenceSegments(p1,p2,wallModule,wallMaterials,startOffset,
-                            Mathf.Max(endOffset,length-(along-half)));
-                        wallSegments.AddRange(GenerateFenceSegments(p1,p2,wallModule,wallMaterials,
-                            Mathf.Max(startOffset,along+half),endOffset));
+                        float along = Vector2.Dot(center-p1,direction);
+                        float perpendicularSquared = (center-p1-direction*along).sqrMagnitude;
+                        if (length <= .001f || perpendicularSquared >= radius*radius) continue;
+                        float half = Mathf.Sqrt(radius*radius-perpendicularSquared);
+                        gaps.Add((along-half,along+half));
                     }
-                    else wallSegments = GenerateFenceSegments(p1,p2,wallModule,wallMaterials,startOffset,endOffset);
+                    gaps.Sort((a,b) => a.from.CompareTo(b.from));
+                    float standing = startOffset;
+                    foreach (var (from, to) in gaps)
+                    {
+                        wallSegments.AddRange(GenerateFenceSegments(p1,p2,wallModule,wallMaterials,standing,Mathf.Max(endOffset,length-from)));
+                        standing = Mathf.Max(standing,to);
+                    }
+                    wallSegments.AddRange(GenerateFenceSegments(p1,p2,wallModule,wallMaterials,standing,endOffset));
                     foreach (var wallSegment in wallSegments)
                     {
                         if (wallSegment.IsValid)
@@ -588,8 +596,7 @@ public static class ModularBodyBuilder
                     }
                 }
 
-                if (cornerModule != null && (!fenceOpeningCenter.HasValue
-                    || Vector2.Distance(p1,fenceOpeningCenter.Value) >= fenceOpeningRadius))
+                if (cornerModule != null && !openings.Exists(opening => Vector2.Distance(p1,opening.center) < opening.radius))
                 {
                     SegmentMeshData cornerSegment = GenerateFenceCorner(p0, p1, p2, cornerModule, cornerMaterials);
                     if (cornerSegment.IsValid)

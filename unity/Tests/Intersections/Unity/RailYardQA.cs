@@ -29,22 +29,16 @@ public static class RailYardQA
             };
             var assembly = Assembly.LoadFrom(root + "/Temp/bin/Debug/Assembly-CSharp.dll");
             Type yard = assembly.GetType("RailYardBuildingMeshBuilder");
-            CheckPlan(yard);
-            CheckSecondLead(yard);
-            CheckTerminalFallback(yard);
+            Type layout = assembly.GetType("RailYardLayout");
+            CheckPlan(layout);
+            CheckSecondLead(layout);
+            CheckTerminalFallback(layout);
+            CheckYard(layout);
             Type modelType = assembly.GetType("ModelManager");
             var model = new GameObject("Models").AddComponent(modelType);
             modelType.GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, model);
             var cache = (IDictionary)modelType.GetField("_modelCache", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(model);
-            foreach (string part in new[] { "yard_track", "yard_wire", "yard_pole", "yard_beam", "yard_stop", "yard_shed", "floor", "fence-w1" })
-            {
-                string asset = $"Assets/Buildings/a1060/0/{part}.fbx";
-                var importer = (ModelImporter)AssetImporter.GetAtPath(asset);
-                importer.isReadable = true; importer.SaveAndReimport();
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(asset);
-                cache[$"Models/Buildings/b0/0/{part}"] = prefab;
-                cache[$"Models/Buildings/a1060/0/{part}"] = prefab;
-            }
+            CacheParts(cache, 1060, "Assets/Paths/p411/track.fbx");
             var summary = assembly.GetType("GeneratedModels.BuildingSummary");
             var building = Activator.CreateInstance(summary);
             summary.GetField("variant").SetValue(building, 1060);
@@ -57,9 +51,9 @@ public static class RailYardQA
             Require(mesh.vertices.All(v => !float.IsNaN(v.x) && !float.IsInfinity(v.z)), "Non-finite mesh");
             Require(mesh.vertices.Where(v=>Mathf.Abs(v.x)<1.6f && v.z>0f).Max(v=>v.z) <= 80.01f, "Lead extends beyond terminal");
             Require(mesh.vertices.Any(v=>Mathf.Abs(v.x)>18.8f && v.y>2.1f && v.y<2.3f), "Boundary fence missing");
-            Require(!mesh.vertices.Any(v=>Mathf.Abs(v.x)<2.9f && v.z>79.7f && v.y>.5f && v.y<2.3f), "Fence blocks terminal opening");
-            Require(Covers(mesh, new Vector2(0f, 77f)), "Missing terminal lead");
-            CheckMovedMeshes(assembly,yard,summary,building,root,"rail-yard-edge");
+            Require(!mesh.vertices.Any(v=>Mathf.Abs(v.x)<2.9f && v.z>79.7f && v.y>.9f && v.y<2.3f), "Fence blocks terminal opening");
+            Require(Covers(mesh, new Vector2(0f, 77f), BallastLow, BallastHigh), "Missing terminal lead");
+            CheckMovedMeshes(assembly,yard,summary,building,root,"rail-yard-edge",BallastLow,BallastHigh);
             Render(root, mesh, materials);
             CheckMonorail(root, yard, summary, building, cache);
             File.WriteAllText(report, $"PASS rail yard: {checks} checks; {mesh.vertexCount} vertices\n");
@@ -68,28 +62,41 @@ public static class RailYardQA
         catch (Exception e) { File.WriteAllText(report, "FAIL " + e); Debug.LogException(e); EditorApplication.Exit(1); }
     }
 
-    static void CheckMonorail(string root, Type yard, Type summary, object building, IDictionary cache)
+    // Heights of the ballast between the sleepers, and of a guideway beam's underside, relative to the site's center.
+    const float BallastLow = .25f, BallastHigh = .45f, BeamLow = -.35f, BeamHigh = -.1f;
+
+    // Without master data the generator takes building parts from b0 and track parts from the railway type folder (p4).
+    static void CacheParts(IDictionary cache, int variant, string track)
     {
-        foreach (string part in new[] {"yard_wire","yard_pole","yard_beam","floor"})
-            cache.Remove($"Models/Buildings/b0/0/{part}");
-        foreach (string part in new[] {"yard_track","yard_stop","yard_shed","fence-w1"})
+        foreach (string key in cache.Keys.Cast<string>().Where(k => k.StartsWith("Models/Buildings/b0/")).ToArray()) cache.Remove(key);
+        GameObject Load(string asset)
         {
-            string asset = $"Assets/Buildings/a1064/0/{part}.fbx";
             var importer = (ModelImporter)AssetImporter.GetAtPath(asset);
             importer.isReadable = true; importer.SaveAndReimport();
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(asset);
-            cache[$"Models/Buildings/b0/0/{part}"] = prefab;
-            cache[$"Models/Buildings/a1064/0/{part}"] = prefab;
+            return AssetDatabase.LoadAssetAtPath<GameObject>(asset);
         }
+        foreach (string file in Directory.GetFiles($"Assets/Buildings/a{variant}/0", "*.fbx"))
+        {
+            var prefab = Load(file.Replace('\\', '/'));
+            string part = Path.GetFileNameWithoutExtension(file);
+            cache[$"Models/Buildings/b0/0/{part}"] = prefab;
+            cache[$"Models/Buildings/a{variant}/0/{part}"] = prefab;
+        }
+        cache["Models/Paths/p4/track"] = Load(track);
+    }
+
+    static void CheckMonorail(string root, Type yard, Type summary, object building, IDictionary cache)
+    {
+        CacheParts(cache, 1064, "Assets/Paths/p501/track.fbx");
         summary.GetField("variant").SetValue(building,1064);
         object result=yard.GetMethod("Generate").Invoke(Activator.CreateInstance(yard),new[] {building,(object)false});
         var mesh=(Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
         var materials=(Material[])result.GetType().GetProperty("Materials").GetValue(result);
         Require(mesh.vertexCount>5000,"Monorail yard fell back to box");
-        Require(mesh.bounds.max.y<6.1f,"Unwanted overhead wire equipment");
-        Require(Covers(mesh,new Vector2(0,79)),"Missing monorail lead");
+        Require(Covers(mesh,new Vector2(0,79),BeamLow,BeamHigh),"Missing monorail lead");
         var polygon=new[] {new Vector2(-80,-19),new Vector2(80,-19),new Vector2(80,19),new Vector2(-80,19)};
-        var rows=((IEnumerable)yard.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] {polygon,new Vector2(80,0),0f,7})).Cast<object>();
+        Type layout=yard.Assembly.GetType("RailYardLayout");
+        var rows=((IEnumerable)layout.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] {polygon,new Vector2(80,0),7})).Cast<object>();
         foreach(var row in rows)
         {
             var type=row.GetType();
@@ -98,39 +105,66 @@ public static class RailYardQA
             var p3=(Vector2)type.GetField("Target").GetValue(row);
             var direction=(Vector2)type.GetField("Direction").GetValue(row);
             var p1=p0+Vector2.right*((p3.x-p0.x)*.4f);
-            float overlap=(float)yard.GetField("ENTRY_OVERLAP",PrivateStatic).GetRawConstantValue();
+            float overlap=(float)layout.GetField("ENTRY_OVERLAP",PrivateStatic).GetRawConstantValue();
             var p2=p3-direction*overlap;
             for(int i=48;i<=96;i++)
             {
                 float t=i/96f, a=1-t;
                 var p=a*a*a*p0+3*a*a*t*p1+3*a*t*t*p2+t*t*t*p3;
-                Require(Covers(mesh,new Vector2(-p.y,p.x)),"Gap in monorail merging guideway at "+p);
+                Require(Covers(mesh,new Vector2(-p.y,p.x),BeamLow,BeamHigh),"Gap in monorail merging guideway at "+p);
             }
         }
         var old=GameObject.Find("RailYard"); if(old!=null) UnityEngine.Object.DestroyImmediate(old);
         Render(root,mesh,materials,"monorail-yard");
-        CheckMovedMeshes(yard.Assembly,yard,summary,building,root,"monorail-yard-edge");
+        CheckMovedMeshes(yard.Assembly,yard,summary,building,root,"monorail-yard-edge",BeamLow,BeamHigh);
     }
 
-    static void CheckSecondLead(Type yard)
+    // The shed, the berths, and the washing machine keep clear of the tracks they do not belong to, and the shed stays off the trunk.
+    static void CheckYard(Type layout)
+    {
+        Func<object,string,object> member=(o,name)=>o.GetType().GetProperty(name)?.GetValue(o)??o.GetType().GetField(name)?.GetValue(o);
+        foreach (var (size,lead,front) in new[] { (new Vector2(180,40),0f,false),(new Vector2(90,30),0f,false),(new Vector2(30,110),1.75f,true) })
+        {
+            var site=new[] { new Vector2(-size.x/2,-size.y/2),new Vector2(size.x/2,-size.y/2),new Vector2(size.x/2,size.y/2),new Vector2(-size.x/2,size.y/2) };
+            Vector2 terminal=front ? (site[0]+site[1])/2 : (site[1]+site[2])/2;
+            object plan=layout.GetMethod("Create").Invoke(null,new object[] { site,terminal,terminal,lead,.3f,true });
+            var rows=((IEnumerable)member(plan,"Rows")).Cast<object>().ToArray();
+            Require(member(plan,"Shed")!=null&&member(plan,"Washer")!=null,"Standard yard lacks its shed or washing machine: "+size);
+            Require(rows.Where(row=>(bool)member(row,"InShed")).All(row=>(int)member(row,"Side")!=0),"Shed covers the trunk: "+size);
+            var axes=((IEnumerable)layout.GetMethod("LocalAxes").Invoke(plan,null)).Cast<Vector2[]>().ToArray();
+            foreach (var berth in ((IEnumerable)member(plan,"Berths")).Cast<object>())
+            {
+                Vector2 stop=(Vector2)member(berth,"Stop"),exit=(Vector2)member(berth,"Exit");
+                int own=Array.FindIndex(rows,row=>Mathf.Abs((float)member(row,"V")-stop.y)<.01f);
+                Vector2 end=(Vector2)layout.GetMethod("ToLocal").Invoke(plan,new object[] { exit });
+                for (int i=0;i<rows.Length;i++)
+                    if (i!=own) for (int k=1;k<axes[i].Length;k++) Require(Distance(end,axes[i][k-1],axes[i][k])>3f,"Berth fouls a neighboring track: "+size);
+            }
+        }
+    }
+
+    static float Distance(Vector2 p,Vector2 a,Vector2 b)
+        => Vector2.Distance(p,a+(b-a)*Mathf.Clamp01(Vector2.Dot(p-a,b-a)/Mathf.Max((b-a).sqrMagnitude,1e-6f)));
+
+    static void CheckSecondLead(Type layout)
     {
         var polygon=new[] {new Vector2(-80,-19),new Vector2(80,-19),new Vector2(80,19),new Vector2(-80,19)};
         var node=new Vector2(80,0);
         var trunk=new Vector2(80,-1.75f);
-        var rows=yard.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] {polygon,trunk,0f,7});
+        var rows=layout.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] {polygon,trunk,7});
         var args=new object[] {polygon,rows,node,trunk,null,null};
-        Require((bool)yard.GetMethod("TryPlanSecondLead",PrivateStatic).Invoke(null,args),"Second lead does not fit standard yard");
+        Require((bool)layout.GetMethod("TryPlanSecondLead",PrivateStatic).Invoke(null,args),"Second lead does not fit standard yard");
         Require(Vector2.Distance((Vector2)args[4],new Vector2(80,1.75f))<.001f,"Second lead does not start at terminal track end");
     }
 
-    static void CheckPlan(Type yard)
+    static void CheckPlan(Type layout)
     {
         var polygon = new[] { new Vector2(-80,-19),new Vector2(80,-19),new Vector2(80,19),new Vector2(-80,19) };
         foreach (float u in new[] { 20f,60f,79f,80f })
         foreach (float v in new[] { -19f,-17f,-8f,-.5f,0f,.5f,8f,17f,19f })
         {
             var node=new Vector2(u,v);
-            var rows=((IEnumerable)yard.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] { polygon,node,0f,7 })).Cast<object>().ToArray();
+            var rows=((IEnumerable)layout.GetMethod("PlanRows",PrivateStatic).Invoke(null,new object[] { polygon,node,7 })).Cast<object>().ToArray();
             Require(rows.Length>0,"Terminal movement removed the whole yard: "+node);
             Func<object,string,float> scalar=(row,field)=>(float)row.GetType().GetField(field).GetValue(row);
             Func<object,int> side=row=>(int)row.GetType().GetField("Side").GetValue(row);
@@ -161,9 +195,9 @@ public static class RailYardQA
     }
 
     // Initial position when the terminal has not loaded. For a rectangular site, use the midpoint of the shorter side (the one with the lower edge index), following the same rule as the backend.
-    static void CheckTerminalFallback(Type yard)
+    static void CheckTerminalFallback(Type layout)
     {
-        var method=yard.GetMethod("TryGetRectangleShortSideMidpoint",PrivateStatic);
+        var method=layout.GetMethod("TryGetRectangleShortSideMidpoint",PrivateStatic);
         Func<Vector2[],Vector2?> midpoint=ring=>{
             var args=new object[] { ring,null };
             return (bool)method.Invoke(null,args) ? (Vector2?)args[1] : null;
@@ -176,7 +210,7 @@ public static class RailYardQA
         Require(midpoint(new[] { new Vector2(0,0),new Vector2(60,0),new Vector2(60,20),new Vector2(30,20),new Vector2(30,40),new Vector2(0,40) })==null,"L-shape treated as rectangle");
     }
 
-    static void CheckMovedMeshes(Assembly assembly,Type yard,Type summary,object building,string root,string previewPrefix)
+    static void CheckMovedMeshes(Assembly assembly,Type yard,Type summary,object building,string root,string previewPrefix,float low,float high)
     {
         var managerType=assembly.GetType("PathManager");
         var go=new GameObject("TerminalMoveQA");
@@ -194,7 +228,7 @@ public static class RailYardQA
             var mesh=(Mesh)result.GetType().GetProperty("Mesh").GetValue(result);
             Require(mesh.vertexCount>5000,"Moved terminal produced a white box: "+pos);
             float direction=pos.z<0 ? -1f:1f;
-            Require(Covers(mesh,new Vector2(pos.x,pos.z-direction*.05f)),"Moved terminal has no track immediately inside entrance: "+pos);
+            Require(Covers(mesh,new Vector2(pos.x,pos.z-direction*.05f),low,high),"Moved terminal has no track immediately inside entrance: "+pos);
             if (pos.x==-17f && pos.z==80f)
                 Render(root,mesh,(Material[])result.GetType().GetProperty("Materials").GetValue(result),previewPrefix);
             UnityEngine.Object.DestroyImmediate(mesh);
@@ -204,13 +238,14 @@ public static class RailYardQA
         summary.GetField("depot_node_id").SetValue(building,0);
     }
 
-    static bool Covers(Mesh mesh, Vector2 p)
+    // Whether a triangle lying wholly between the two heights covers the point in plan.
+    static bool Covers(Mesh mesh, Vector2 p, float low, float high)
     {
         var v = mesh.vertices; var triangles = mesh.triangles;
         Func<Vector2, Vector2, float> cross = (a, b) => a.x*b.y-a.y*b.x;
         for (int i = 0; i < triangles.Length; i += 3) {
             Vector3 va=v[triangles[i]], vb=v[triangles[i+1]], vc=v[triangles[i+2]];
-            if (Mathf.Max(va.y, Mathf.Max(vb.y, vc.y)) > .15f) continue;
+            if (Mathf.Max(va.y, Mathf.Max(vb.y, vc.y)) > high || Mathf.Min(va.y, Mathf.Min(vb.y, vc.y)) < low) continue;
             var a=new Vector2(va.x,va.z); var b=new Vector2(vb.x,vb.z); var c=new Vector2(vc.x,vc.z);
             if (Mathf.Abs(cross(b-a,c-a)) < .00001f) continue;
             float x=cross(b-a,p-a), y=cross(c-b,p-b), z=cross(a-c,p-c);

@@ -87,7 +87,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             StopDrive();
             ClearCrossings();
             RenderWorkScheduler.Stop(this, warmWorker); warmWorker = null; warmedRevision = -1;
-            session = store.Session; clock = 0; revision = -1; lines.Clear(); lineById.Clear(); routePaths.Clear(); routeGeometry?.Clear();
+            session = store.Session; clock = 0; revision = -1; lines.Clear(); lineById.Clear(); routePaths.Clear(); routeGeometry?.Clear(); ClearYards();
             HideUnused(true);
             TransitLivery.Reset();
             soundTrack.Clear();
@@ -112,12 +112,13 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         Vector3 center = CameraCellChecker.Instance.CurrentWorldPosition;
         if (DriveMode.TryGetLoadCenter(out var rideCenter) || VehicleRide.TryGetLoadCenter(out rideCenter)) center = rideCenter;
         scanTimer -= Time.deltaTime;
-        if (scanTimer <= 0) { scanTimer = .5f; RefreshGeometry(center); }
+        if (scanTimer <= 0) { scanTimer = .5f; RefreshGeometry(center); RefreshYards(center); }
         UpdateCrossings();
         UpdateBuses();
         used.Clear();
         foreach (var line in lines) if (line.data.line_agent_id == DrivenLineId) DrawLine(line, center);
         foreach (var line in lines) if (line.data.line_agent_id != DrivenLineId) DrawLine(line, center);
+        DrawYards(center);
         HideUnused(false);
     }
 

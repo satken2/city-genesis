@@ -182,10 +182,11 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     public static bool UsesPlacementPlan(int modelType) => IsOpenSpaceModel(modelType) || OpenSpaceLayout.IsFacilityModel(modelType);
 
     /// <summary>
-    /// Whether the building draws its site's ground (sites drawn from a placement plan and ground assets). The distant shape lays that
+    /// Whether the building draws its site's ground (sites drawn from a placement plan, depots, and ground assets). The distant shape lays that
     /// ground on the terrain instead of standing a box (<see cref="FarBuildingMeshBuilder"/>), so it is rebuilt when the terrain arrives, as details are.
     /// </summary>
-    public static bool HasGroundSite(int modelType) => UsesPlacementPlan(modelType) || modelType == Constants.MODEL_MODULAR_GROUND;
+    public static bool HasGroundSite(int modelType) => UsesPlacementPlan(modelType) || modelType == Constants.MODEL_MODULAR_GROUND
+        || modelType == Constants.MODEL_RAIL_YARD;
 
     /// <summary>Whether the building is mostly ground from afar (ground assets, open spaces, farms): the citywide overview leaves it to the terrain instead of a box.</summary>
     public static bool IsGroundFromAfar(int modelType) => modelType == Constants.MODEL_MODULAR_GROUND || IsOpenSpaceModel(modelType) || modelType == Constants.MODEL_FARM;

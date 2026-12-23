@@ -232,6 +232,19 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     {
         return SizedPlan(data,modelType,CollectParts(BuildingMeshUtils.GetGlbPrefix1(data),data.visual_variant,true,null,OpenSpaceLayout.OwnFolderParts(modelType)));
     }
+    /// <summary>The ground of a railway depot around its tracks (OpenSpaceLayout.RailYard), with what stands on it and the fence.</summary>
+    internal static BuildingMeshResult BuildRailYard(BuildingSummary data,RailYardBuildingMeshBuilder.Site site,bool terrain)
+    {
+        var parts=new Dictionary<string,GameObject>();
+        var plan=RailYardPlan(data,site,parts,out var paths);
+        return Build(plan,parts,site.Center,terrain,BuildingMeshUtils.ResolveFloorMaterialFromMaster(data,site.Prefix,ownPartOnly:true),paths,site.Prefix,owner:data);
+    }
+    /// <summary>The same plan for the distant mesh. parts receives the prefabs of the plan's parts (may be null).</summary>
+    internal static OpenSpaceLayout.Plan RailYardPlan(BuildingSummary data,RailYardBuildingMeshBuilder.Site site,Dictionary<string,GameObject> parts,out Dictionary<string,string> paths)
+    {
+        paths=CollectFrom(site.Prefix,data.visual_variant,parts,false,OpenSpaceLayout.RailYardParts,OpenSpaceLayout.RailYardSeries);
+        return OpenSpaceLayout.RailYard(site.Ground,site.Layout,site.LeadOpening,data.visual_variant2,PartSizes(paths,null));
+    }
     /// <summary>
     /// A facility part-built or part-demolished unit by unit (<see cref="Standing"/>), from the completed plan the detailed mesh places.
     /// unitRects receives the ground each standing unit covers (may be null).
@@ -341,17 +354,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             recentPlans.AddFirst(cached);
             return cached.Value;
         }
-        var sizes=new Dictionary<string,Vector2>();
         var heights=new Dictionary<string,float>();
-        foreach(var pair in paths)
-        {
-            var model=InstancedPartRenderer.GetModel(pair.Value);
-            if(model?.render==null)continue;
-            // Parts are authored with the origin at their horizontal center; measure the farthest reach from the origin so an off-center model still fits.
-            Bounds b=model.layout;
-            sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
-            heights[pair.Key]=b.max.y;
-        }
+        var sizes=PartSizes(paths,heights);
         var entry = new PlanEntry { Id = data.agent_id, Signature = signature, Site = parcel ?? site };
         if (lot)
             entry.Calculate = LotCalculation(site, footprint, layout?.Body, layout?.Entrance?.size.x ?? 0, data.visual_variant2, sizes, kind, frontage, parcel);
@@ -369,6 +373,22 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             recentPlans.RemoveLast();
         }
         return entry;
+    }
+
+    /// <summary>Horizontal sizes of parts by name. heights receives their heights above the origin (may be null).</summary>
+    static Dictionary<string,Vector2> PartSizes(Dictionary<string,string> paths,Dictionary<string,float> heights)
+    {
+        var sizes=new Dictionary<string,Vector2>();
+        foreach(var pair in paths)
+        {
+            var model=InstancedPartRenderer.GetModel(pair.Value);
+            if(model?.render==null)continue;
+            // Parts are authored with the origin at their horizontal center; measure the farthest reach from the origin so an off-center model still fits.
+            Bounds b=model.layout;
+            sizes[pair.Key]=new Vector2(2*Mathf.Max(-b.min.x,b.max.x),2*Mathf.Max(-b.min.z,b.max.z));
+            if(heights!=null)heights[pair.Key]=b.max.y;
+        }
+        return sizes;
     }
 
     // ワーカーには座標と寸法だけを渡す。プレハブ・地形・都市キャッシュの参照はメインスレッドに閉じる。
@@ -468,7 +488,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             if(parts.TryGetValue(key,out var prefab))
             {
                 var mats=BuildingMeshUtils.GetModuleMaterials(prefab);
-                if(mats!=null && mats.Length>0)return mats[0];
+                // A depot's bed is the same ballast as the tracks laid on it, which have the shared path material.
+                if(mats!=null && mats.Length>0)return key=="site_ballast"?RoadPath.GetOrCreateRoadMaterial(mats[0]):mats[0];
             }
             return floorOverride;
         }
@@ -763,9 +784,9 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 else Lanes(instances,materials,owned);
             }
             // The fence follows the site edge and opens at the gate, as the shared site decorations place it for other buildings.
-            if(!propsOnly && fencePrefix!=null && plan.Gate.HasValue)
+            if(!propsOnly && fencePrefix!=null && (plan.Gate.HasValue || plan.TrackGate.HasValue))
                 ModularBodyBuilder.GenerateSiteDecorations(fencePrefix,0,plan.Polygon,null,null,null,center,terrain,instances,materials,owned,
-                    plan.Gate,OpenSpaceLayout.FacilityGateWidth*.5f);
+                    plan.Gate,OpenSpaceLayout.FacilityGateWidth*.5f,secondOpening:plan.TrackGate);
             Mesh collision=null;
             if(colliders.Count>0)
             {

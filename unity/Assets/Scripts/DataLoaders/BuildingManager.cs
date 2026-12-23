@@ -1843,11 +1843,11 @@ public class BuildingManager : BaseApiDataManager
 
     /// <summary>
     /// Render object reuse key. Distinguishes geometry, appearance, status, what a construction or demolition site stands (not its progress), sub-buildings, parcel, geometry revision, render LOD,
-    /// underlying terrain revision, reclaimed land revision (port detail only), and siding track spacing and nearby link (depot detail only); version-only changes leave it unchanged.
+    /// underlying terrain revision, reclaimed land revision (port detail only), and siding track spacing and nearby link (depots only); version-only changes leave it unchanged.
     /// Identical data always produces the same key (tests calculate and compare keys externally).
     /// Mix in <see cref="ReclaimedLandStore.ContentVersion"/> for port detail because quay geometry and placement depend on whether the parcel faces a reclaimed land quay.
     /// Far ports and non-port buildings do not depend on reclaimed land, so use "-" (avoiding rebuilds on each reclamation).
-    /// Depot sidings switch between single and double track according to the track count connecting to the terminal, and draw the link to a nearby path (distant boxes remain unchanged).
+    /// Depot sidings switch between single and double track according to the track count connecting to the terminal, and draw the link to a nearby path.
     /// </summary>
     private string BuildingRenderKey(BuildingSummary data, DrawLod lod)
     {
@@ -1858,7 +1858,7 @@ public class BuildingManager : BaseApiDataManager
         buildingGeometryRevisions.TryGetValue(data.agent_id, out int revision);
         string reclaimed = modelType == Constants.MODEL_PORT && lod != DrawLod.Far
             ? ReclaimedLandStore.ContentVersion.ToString(CultureInfo.InvariantCulture) : "-";
-        string yardLead = modelType == Constants.MODEL_RAIL_YARD && lod != DrawLod.Far
+        string yardLead = modelType == Constants.MODEL_RAIL_YARD
             ? RailYardBuildingMeshBuilder.ResolveLeadKey(data) : "-";
         return string.Concat(new[]
         {
@@ -2308,7 +2308,7 @@ public class BuildingManager : BaseApiDataManager
     /// Called by PathManager when paths within DEPOT_LINK_RADIUS of a depot terminal (depot_node_id) are added, changed, or removed.
     /// Depot (MODEL_RAIL_YARD) sidings are single or double track depending on the track count connecting to the terminal,
     /// and draw the link to the nearby path when no spur is welded.
-    /// The building version is unchanged, so rebuild visible detail objects only when their reuse key changes.
+    /// The building version is unchanged, so rebuild visible objects only when their reuse key changes.
     /// Parked or ungenerated depots include sidings in their reuse key and take the new shape on next generation.
     /// </summary>
     public void OnDepotTerminalPathsChanged(int nodeId)
@@ -2318,10 +2318,24 @@ public class BuildingManager : BaseApiDataManager
         if (BuildingMeshBuilder.GetModelType(building) != Constants.MODEL_RAIL_YARD) return;
         if (!buildingObjectsCache.TryGetValue(agentId, out GameObject obj) || obj == null || !obj.activeSelf) return;
         DrawLod lod = DrawLodInfo.GetDrawLod(obj, DrawLod.Normal);
-        if (lod == DrawLod.Far) return;
         var identity = obj.GetComponent<RenderCacheIdentity>();
         if (identity != null && identity.key == BuildingRenderKey(building, lod)) return;
-        CreateOrUpdateBuildingObject(building, IsBuildingInDynamicCell(building), drawLod: lod);
+        if (lod == DrawLod.Far) CreateFarBuildingObject(building);
+        else CreateOrUpdateBuildingObject(building, IsBuildingInDynamicCell(building), drawLod: lod);
+    }
+
+    /// <summary>
+    /// Shown depots (MODEL_RAIL_YARD) with the reuse key of the object shown, which changes with everything their tracks depend on.
+    /// </summary>
+    internal void GetShownRailYards(List<(BuildingSummary data, string key)> result)
+    {
+        result.Clear();
+        foreach (int agentId in buildingIdByDepotNodeId.Values)
+            if (buildingDataCache.TryGetValue(agentId, out BuildingSummary building) && building.status == Constants.STATUS_ACTIVE
+                && BuildingMeshBuilder.GetModelType(building) == Constants.MODEL_RAIL_YARD
+                && buildingObjectsCache.TryGetValue(agentId, out GameObject obj) && obj != null && obj.activeSelf
+                && obj.TryGetComponent(out RenderCacheIdentity identity))
+                result.Add((building, identity.key));
     }
 
     /// <summary>
@@ -2579,6 +2593,9 @@ public class BuildingManager : BaseApiDataManager
         // 三方向投影の材質は自身で深度を補正する。汎用のシェーダーに替えると岩肌や土の法線が失われる。
         if (triplanarShader == null) triplanarShader = Shader.Find("Custom/PathTriplanarLit");
         if (source.shader == triplanarShader) return source;
+        // 砕石と枕木の質感は専用のシェーダーが作る。車両基地の軌道は地面より高いので、深度の補正は要らない。
+        // 道床の裾は下の地面が透けるため、地面より後に描く線路と共通の材質を使う。
+        if (RoadPath.IsTrackSurface(source)) return RoadPath.GetOrCreateRoadMaterial(source);
         switch (source.name)
         {
             case "PATH_ASPHALT":

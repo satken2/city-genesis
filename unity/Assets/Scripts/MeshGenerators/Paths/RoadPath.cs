@@ -106,6 +106,17 @@ public class RoadPath : IPathMeshGenerator
         MaterialCache[key] = material;
     }
 
+    /// <summary>道床の砕石か枕木の材質か。専用のシェーダーで、模様をワールド座標に、鉄粉と陰りをタイルの頂点色に合わせて描く。</summary>
+    public static bool IsTrackSurface(Material material)
+        => material != null && (material.IsKeywordEnabled("_TRACK_BALLAST") || material.IsKeywordEnabled("_TRACK_SLEEPER"));
+
+    /// <summary>
+    /// 軌道のタイル1枚の頂点色。曲げる前の形で、軌道中心からの横位置と枕木の位相を記録する。
+    /// B=0.5 で軌道を識別し、同じ砕石を使う道床や分岐面の既定色と区別する。
+    /// </summary>
+    public static Color TrackTileColor(Vector3 vertex, Bounds tile)
+        => new Color(.5f + vertex.x / 8f, Mathf.InverseLerp(tile.min.z, tile.max.z, vertex.z), .5f, 1f);
+
     /// <summary>Paint material. Model parts using it are drawn in the path's color; the model decides which parts are painted.</summary>
     public const string PAINT_MATERIAL = "PATH_PAINT";
 
@@ -497,17 +508,10 @@ public class RoadPath : IPathMeshGenerator
                 }
                 targetMr.sharedMaterials = cachedMaterials;
                 if (prefabName.EndsWith("/track", StringComparison.Ordinal)
-                    && Array.Exists(cachedMaterials, m => m != null && m.IsKeywordEnabled("_TRACK_BALLAST")))
+                    && Array.Exists(cachedMaterials, IsTrackSurface))
                 {
-                    // 曲げる前の1タイルで軌道中心からの横位置と枕木の位相を記録する。
-                    // B=0.5 で軌道を識別し、同じ砕石を使う道床や分岐面の既定色と区別する。
                     var tile = channel.GetMesh(0);
-                    for (int i = 0; i < tile.vertices.Length; i++)
-                    {
-                        Vector3 p = tile.vertices[i];
-                        float along = Mathf.InverseLerp(fittingBounds.min.z, fittingBounds.max.z, p.z);
-                        tile.colors[i] = new Color(.5f + p.x / 8f, along, .5f, 1f);
-                    }
+                    for (int i = 0; i < tile.vertices.Length; i++) tile.colors[i] = TrackTileColor(tile.vertices[i], fittingBounds);
                 }
                 if (isBody && meshToUse.subMeshCount == 1 && cachedMaterials.Length > 0 &&
                     cachedMaterials[0] != null && cachedMaterials[0].IsKeywordEnabled("_DIRT_WHEEL_TRACKS"))

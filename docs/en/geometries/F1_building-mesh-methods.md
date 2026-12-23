@@ -191,7 +191,9 @@ On natural shores, the quay line returned as building `berth_line` clips the sea
 
 ### Depots
 
-Rail depots (`MODEL_RAIL_YARD`) converge internal tracks onto a terminal node. `yard_*` parts form sidings, gathering tracks, turnout curves, overhead wires and poles, buffers, and maintenance sheds. Lead tracks match the connected terminal track count. Equipment follows terrain; ground panels use only that variant's own `floor`. Selection extrudes the footprint to overhead-pole height so wires and sheds are selectable.
+Rail depots (`MODEL_RAIL_YARD`) converge internal tracks onto a terminal node. Tracks, overhead wires, poles, and portal beams are the parts of the line the depot's vehicles run on (`p{path_variant}`), so a change to how [tracks](N_track-meshes.md) look also appears in depots. Lead tracks match the connected terminal track count. `yard_*` parts stand along the tracks: buffers, the maintenance shed, the washing machine, and walkways. The shed joins modules one track wide to suit the site. On the land the tracks leave free, `site_*` parts for the office, parking lot, and stacked materials are placed by the same mechanism as utility plants. Equipment follows terrain; ground panels use only that variant's own `floor`. Selection extrudes the footprint to overhead-pole height so wires and sheds are selectable. The distant model also draws the strips of track, the shed, and the office in the same layout.
+
+Stabled trains are not part of the building mesh. They stand on the sidings by the [same mechanism as running trains](O_vehicle-rendering.md).
 
 The terminal is `depot_node_id`, falling back to `infra_node_id`. Electrified depots share it between transport and power networks ([supply and transport](../economics/17_supply-and-transport.md)). Terminal positions or connected tracks can change without advancing the building version; notify and redraw the building for those changes.
 

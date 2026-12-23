@@ -16,6 +16,7 @@ using UnityEngine;
 ///   Such a site with nothing to show from afar is the terrain itself, never a box.
 /// - 農地は地形に沿う作付けの面に畝の模様を残す。株のメッシュは遠景では使わない。
 /// - A landfill's garbage, soil, and roads (<see cref="OpenSpaceLayout.Surface.FarLift"/>) cover the hill the backend has raised.
+/// - Depot: a strip of the track material along each track, the shed's `yard_shed*_far` where the detailed mesh stands them, and the units around the tracks as a plant's.
 /// - Plant unit: draw `{part}_far` at its authored size, scaled as the plan scales the unit, where the plan places it. Units without distant models are left out.
 ///   A unit span (<see cref="OpenSpaceLayout.Span.Unit"/>) draws `{part}_far` and its legs' `{leg}_far` piece by piece as the detailed mesh lays them.
 /// Resolve models by scanning exterior model-number folders.
@@ -97,7 +98,11 @@ public static class FarBuildingMeshBuilder
                 if (modelType == Constants.MODEL_PARK) AddTrees(ground, center, Ground, parts);
             }
         }
-        if (OpenSpaceLayout.IsFacilityModel(modelType) || buildingData.sub_buildings is { Count: > 0 })
+        if (modelType == Constants.MODEL_RAIL_YARD)
+        {
+            AddRailYard(buildingData, prefix, Ground, parts);
+        }
+        else if (OpenSpaceLayout.IsFacilityModel(modelType) || buildingData.sub_buildings is { Count: > 0 })
         {
             AddPlacements(buildingData, modelType, prefix, Ground, parts);
         }
@@ -197,6 +202,67 @@ public static class FarBuildingMeshBuilder
                 AddStretched(model, model != null ? (Rect?)null : new Rect(-halfWidth, -halfDepth, halfWidth * 2f, halfDepth * 2f),
                     MashupBuildingMeshBuilder.WingHeight(placement, prefix, variantNumber, floorHeight), Quaternion.Euler(0f, -rotation + 180f, 0f),
                     new Vector3(offset.x, baseY, offset.y), parts);
+            }
+        }
+    }
+
+    private const float TrackStripHalf = 1.7f; // Leaves the ground visible between neighboring tracks, so they read as tracks from afar.
+    private const float TrackStripTop = .3f;
+    private const float TrackStripStep = 12f;
+
+    private static void AddRailYard(BuildingSummary buildingData, string prefix, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    {
+        RailYardBuildingMeshBuilder.Site site = RailYardBuildingMeshBuilder.ResolveSite(buildingData);
+        if (site == null || site.Layout.Rows.Count == 0) return;
+        // Beds lie on the ground; a guideway without a bed stands over it as a beam.
+        GameObject track = BuildingMeshUtils.GetPartBySuffixScan(prefix, "site_ballast", 0);
+        bool beam = track == null;
+        if (beam) track = RailYardBuildingMeshBuilder.TrackModel(site.Profile);
+        Material[] materials = track != null ? BuildingMeshUtils.GetModuleMaterials(track) : null;
+        if (materials is { Length: > 0 })
+        {
+            Bounds bounds = beam ? RailYardBuildingMeshBuilder.TrackBounds(site.Profile) ?? default : default;
+            foreach (Vector2[] axis in site.Layout.LocalAxes())
+                AddStrip(axis, beam ? bounds.extents.x : TrackStripHalf, beam ? RailYardBuildingMeshBuilder.TRACK_LIFT + bounds.max.y : TrackStripTop,
+                    beam, RoadPath.GetOrCreateRoadMaterial(materials[0]), ground, parts);
+        }
+        foreach (var (name, matrix) in RailYardBuildingMeshBuilder.ShedParts(site.Layout))
+        {
+            CachedModelGeometry model = GetModelGeometry(BuildingMeshUtils.GetPartBySuffixScan(prefix, name + "_far", 0));
+            if (model != null) AddTransformed(model, Matrix4x4.Translate(Vector3.up * ground(new Vector2(matrix.m03, matrix.m23))) * matrix, parts);
+        }
+        foreach (OpenSpaceLayout.Prop unit in OpenSpaceBuildingMeshBuilder.RailYardPlan(buildingData, site, null, out _).Props)
+        {
+            GameObject model = unit.Unit ? BuildingMeshUtils.GetPartBySuffixScan(prefix, unit.Part + "_far", 0) : null;
+            if (model != null)
+                AddStretched(model, null, 0f, Quaternion.LookRotation(new Vector3(unit.Forward.x, 0f, unit.Forward.y)),
+                    new Vector3(unit.Position.x, ground(unit.Position), unit.Position.y), parts);
+        }
+    }
+
+    /// <summary>A flat strip along a line, top over the ground (m). sides adds its two sides down to the ground.</summary>
+    private static void AddStrip(Vector2[] line, float half, float top, bool sides, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    {
+        List<int> triangles = parts.TrianglesFor(material);
+        void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+        {
+            int first = parts.vertices.Count;
+            foreach (Vector3 v in new[] { a, b, c, d }) { parts.vertices.Add(v); parts.uvs.Add(new Vector2(v.x, v.z)); }
+            triangles.AddRange(new[] { first, first + 1, first + 2, first, first + 2, first + 3 });
+        }
+        for (int i = 0; i + 1 < line.Length; i++)
+        {
+            Vector2 run = line[i + 1] - line[i], side = new Vector2(-run.y, run.x).normalized * half;
+            int pieces = Mathf.Max(1, Mathf.CeilToInt(run.magnitude / TrackStripStep));
+            for (int k = 0; k < pieces; k++)
+            {
+                Vector2 from = line[i] + run * (k / (float)pieces), to = line[i] + run * ((k + 1) / (float)pieces);
+                float low = ground(from), next = ground(to);
+                Vector3 Point(Vector2 at, float y) => new Vector3(at.x, y, at.y);
+                Quad(Point(from + side, low + top), Point(to + side, next + top), Point(to - side, next + top), Point(from - side, low + top));
+                if (!sides) continue;
+                Quad(Point(from + side, low), Point(to + side, next), Point(to + side, next + top), Point(from + side, low + top));
+                Quad(Point(to - side, next), Point(from - side, low), Point(from - side, low + top), Point(to - side, next + top));
             }
         }
     }

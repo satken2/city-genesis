@@ -30,6 +30,8 @@ On unsafe streets, rusted wrecks (`derelict_car_{n}`) take some of the slots. Th
 
 Player-selected `vehicle_model` affects appearance and running sound only. `line_color` colors body bands and similar parts. `Resources/Config/` files map line types, vehicle types, appearance choices, colored parts, and running sounds. Appearance IDs match `tauri/src/data/transitVehicleModels.json`.
 
+Depots hold stabled trains of the lines that use their vehicles, in the same vehicle type, appearance, and line color. The sidings fill up to the depot's operation rate, the share of its vehicles leased out. These trains are decoration apart from the running ones, and clicking them does not select a line.
+
 Public transport highlights use the same running geometry rather than straight lines between stops.
 
 ## Model names
