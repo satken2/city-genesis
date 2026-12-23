@@ -797,7 +797,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             }
             // The fence follows the site edge and opens at the gate, as the shared site decorations place it for other buildings.
             if(!propsOnly && fencePrefix!=null && (plan.Gate.HasValue || plan.TrackGate.HasValue))
-                ModularBodyBuilder.GenerateSiteDecorations(fencePrefix,0,plan.Polygon,null,null,null,center,terrain,instances,materials,owned,
+                ModularBodyBuilder.GenerateSiteDecorations(fencePrefix,0,plan.Fence??plan.Polygon,null,null,null,center,terrain,instances,materials,owned,
                     plan.Gate,OpenSpaceLayout.FacilityGateWidth*.5f,secondOpening:plan.TrackGate);
             Mesh collision=null;
             if(colliders.Count>0)

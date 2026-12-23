@@ -18,7 +18,7 @@ public static partial class OpenSpaceLayout
 
     /// <summary>Whether a model type's plan is laid out from the shore its site lies on (<see cref="Shore"/>).</summary>
     public static bool IsWatersideModel(int modelType) => modelType == Constants.MODEL_WATER_INTAKE || modelType == Constants.MODEL_DESALINATION
-        || modelType == Constants.MODEL_OIL_TERMINAL || modelType == Constants.MODEL_TANKER_TERMINAL;
+        || modelType == Constants.MODEL_OIL_TERMINAL || modelType == Constants.MODEL_TANKER_TERMINAL || modelType == Constants.MODEL_NUCLEAR_PLANT;
 
     /// <summary>The shore a waterside site lies on, in the plan's coordinates.</summary>
     public sealed class Shore

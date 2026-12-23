@@ -5,7 +5,7 @@ using NetTopologySuite.Operation.Buffer;
 using UnityEngine;
 
 /// <summary>
-/// Placement plans for works whose units depend on one another (thermal and nuclear power plants, steel works, chemical plants,
+/// Placement plans for works whose units depend on one another (thermal power plants, steel works, chemical plants,
 /// concrete plants, sawmills and refineries). They stand on the same yard as the utility plants (OpenSpaceLayout.Facility.cs: gate, spine road, cross
 /// roads), but a unit's place follows from the unit it works with, and the plan then joins the two: bays that meet edge to edge
 /// into one hall, ducts, conveyors, pipes, wires, and tracks laid between the units' ports (<see cref="Span"/>), columns stacked
@@ -20,7 +20,7 @@ using UnityEngine;
 /// </summary>
 public static partial class OpenSpaceLayout
 {
-    public static bool IsWorksModel(int modelType) => modelType == Constants.MODEL_THERMAL_PLANT || modelType == Constants.MODEL_NUCLEAR_PLANT
+    public static bool IsWorksModel(int modelType) => modelType == Constants.MODEL_THERMAL_PLANT
         || modelType == Constants.MODEL_STEEL_WORKS || modelType == Constants.MODEL_CHEMICAL_PLANT || modelType == Constants.MODEL_CONCRETE_PLANT
         || modelType == Constants.MODEL_SAWMILL || modelType == Constants.MODEL_OIL_REFINERY;
 
@@ -38,17 +38,11 @@ public static partial class OpenSpaceLayout
     const double ThermalOutletX = 7.5;      // site_boiler: its precipitator's flue outlet, on the rear face.
     const float ThermalDuctLift = 9f;       // Height of that outlet's underside, and of the breeching on site_stack (m).
     const double ThermalStackGap = 5.0;     // Clear run between the boiler blocks and the stacks, where the fuel rack passes under the ducts (m).
+    const double ThermalCoolingGap = 8.0;   // Between the turbine hall's end and the cooling towers beside it, which the circulating-water pipes cross (m).
+    const double CoolingHeader = .8;        // site_cooling: from its front face to the center of its hot-water header, where those pipes join it (m).
     const double SwitchBayX = 5.0, SwitchBayGantryY = 5.5;  // site_switchbay: its incoming line bay beside the center, on the rear gantry.
     const float SwitchBayWireLift = 12.5f;  // Height the wires meet that gantry at (m).
     const float TransformerWireLift = 3.3f; // site_transformer: height of its terminals, where the wires leave (m).
-
-    const int NuclearUnitsMost = 3;         // Most reactors of a nuclear power plant.
-    const int NuclearStallsPerUnit = 24;    // Parking stalls per reactor.
-    const double ReactorHallX = -15.0, ReactorHallRearY = 19.6;  // site_reactor: center line of its turbine hall, and the hall's rear face.
-    const double ReactorTransformerX = -25.5, ReactorTransformerY = -9.0;  // site_reactor: its main transformers.
-    const float ReactorWireLift = 3.3f;     // Height of those transformers' terminals (m).
-    const double CoolingBasin = 26.5;       // site_cooling: radius of its basin's rim (m).
-    const double NuclearTowerGap = 14.0;    // Between a reactor and its cooling tower, and between chained towers (m).
 
     const int SteelFurnacesMost = 3;        // Most blast furnaces of a steel works.
     const double SteelFurnacePitch = 105;   // Least run of the hot-metal line per blast furnace (m).
@@ -85,7 +79,6 @@ public static partial class OpenSpaceLayout
             y.Heights = heights;
             y.CarsFollowUse = true;
             bool placed = modelType == Constants.MODEL_THERMAL_PLANT ? ThermalPlant(y, seed)
-                : modelType == Constants.MODEL_NUCLEAR_PLANT ? NuclearPlant(y, seed)
                 : modelType == Constants.MODEL_STEEL_WORKS ? SteelWorks(y, seed)
                 : modelType == Constants.MODEL_CHEMICAL_PLANT ? ChemicalPlant(y, seed)
                 : modelType == Constants.MODEL_SAWMILL ? Sawmill(y)
@@ -256,18 +249,19 @@ public static partial class OpenSpaceLayout
 
     /// <summary>
     /// A switchyard bay (site_switchbay) centered at s in the band at depth t, or as near along the frontage as it fits, its
-    /// rear gantry toward the unit, wired from the unit's transformer terminals at (fromS, fromT).
+    /// rear gantry toward the unit, wired from the unit's transformer terminals at (fromS, fromT). face is the way its front
+    /// points along the depth: -1 to the street, 1 away from it for a unit that stands before the band.
     /// </summary>
-    static void SwitchBay(FacilityYard y, double s, double t, double fromS, double fromT, float fromLift, (double s, double t) unit)
+    static void SwitchBay(FacilityYard y, double s, double t, double fromS, double fromT, float fromLift, (double s, double t) unit, int face = -1)
     {
         if (!y.Sizes.TryGetValue("site_switchbay", out var bay)) return;
         double at = t + bay.y * .5, placed = double.NaN;
         for (int k = 0; k <= 12 && double.IsNaN(placed); k++)
             foreach (int side in new[] { 1, -1 })
-                if (double.IsNaN(placed) && y.Put("site_switchbay", s + side * k * 2.0, at, 0, -1)) placed = s + side * k * 2.0;
+                if (double.IsNaN(placed) && y.Put("site_switchbay", s + side * k * 2.0, at, 0, face)) placed = s + side * k * 2.0;
         if (double.IsNaN(placed)) return;
         double bayS = placed + (fromS < placed ? -1 : 1) * SwitchBayX;
-        Link(y, "site_wire", fromS, fromT, fromLift, bayS, at + SwitchBayGantryY, SwitchBayWireLift, unit, (placed, at));
+        Link(y, "site_wire", fromS, fromT, fromLift, bayS, at - face * SwitchBayGantryY, SwitchBayWireLift, unit, (placed, at));
     }
 
     /// <summary>
@@ -328,7 +322,9 @@ public static partial class OpenSpaceLayout
     /// bay's rear. Two neighboring units share a stack behind them, each block's flue ducted to it over the fuel rack.
     /// Behind another cross road stand the fuel tanks, a few to the plant, in one bund: a header along the bund feeds them and
     /// rises to the trunk rack beside the spine road, which bridges the cross road and runs along the rear of the boiler
-    /// blocks. Beside the tanks stand the water treatment house with its tanks and the workshop with its laydown yard. The
+    /// blocks. Beside the tanks stand the water treatment house with its tanks and the workshop with its laydown yard. A plant
+    /// on land has no sea to cool its condensers with, so a bank of cooling tower cells, one to a unit, stands past the end of the turbine
+    /// hall, joined to it by circulating-water pipes; its frontage is kept before units take the rest. The
     /// plant has at most ThermalUnitsMost units; wider and deeper sites leave lawn. A shallow site gives up the front band,
     /// then the switchyard, then the transformers.
     /// </summary>
@@ -343,8 +339,11 @@ public static partial class OpenSpaceLayout
         bool fueled = tank.x > 0 && y.Has("site_rack");
         int right = UnitRight(y);
         double start = TrunkStart(y, fueled, out double trunkS);
+        y.Sizes.TryGetValue("site_cooling", out var tower);
         int most = Math.Min(ThermalUnitsMost, (int)Math.Floor((y.Env.MaxX - start + 1e-6) / hall.x));
         if (most < 1) return false;
+        // A site one unit wide has no frontage to spare for the cooling towers.
+        if (tower.y > 0) most = Math.Max(1, Math.Min(most, (int)Math.Floor((y.Env.MaxX - start - ThermalCoolingGap - tower.y + 1e-6) / hall.x)));
         double train = hall.y + block.y + (stack.y > 0 ? ThermalStackGap + stack.y : 0);
         double lead = transformer.y > 0 ? transformer.y + 1.5 : 0, yard = bay.y > 0 && lead > 0 ? bay.y + 1.5 : 0, depth = y.Env.Height;
         if (depth < lead + train) lead = yard = 0;
@@ -372,6 +371,14 @@ public static partial class OpenSpaceLayout
                 SwitchBay(y, s, bayT, s, leadT, TransformerWireLift, (s, leadT));
         }
         if (units.Count == 0) return false;
+
+        // Cooling towers: cells end to end along the depth, their header toward the power block and as nearly centered on the hall as the block's depth allows.
+        double hallEnd = units[units.Count - 1] + hall.x * .5, bankS = hallEnd + ThermalCoolingGap + tower.y * .5, blockEnd = stack.y > 0 ? rear + ThermalStackGap + stack.y : rear;
+        int cells = tower.x > 0 ? Math.Min(units.Count, (int)Math.Floor((blockEnd - bayT + 1e-6) / tower.x)) : 0;
+        double bankT = Math.Max(bayT, Math.Min(blockEnd - cells * tower.x, hallT - cells * tower.x * .5));
+        bool cooled = false;
+        for (int i = 0; i < cells; i++) cooled |= y.Put("site_cooling", bankS, bankT + (i + .5) * tower.x, -1, 0);
+        if (cooled) Run(y, "site_cwpipe", hallEnd, hallT, bankS - tower.y * .5 + CoolingHeader, hallT);
 
         // Stacks: the flue outlets of two neighboring units meet at a stack midway between them.
         double stackT = rear + ThermalStackGap + stack.y * .5;
@@ -433,49 +440,6 @@ public static partial class OpenSpaceLayout
         if (road > 0 && y.Plan.Props.Count == before) { y.DropCrossRoad(); roads.RemoveAt(roads.Count - 1); }
         Lawn(y, seed, 3);
         return true;
-    }
-
-    /// <summary>
-    /// Nuclear power plant. Behind the gate, the office and the parking lot; beyond a cross road, a switchyard bay before each
-    /// reactor's main transformers, wired to them. Reactor units stand side by side, at most NuclearUnitsMost, each with a
-    /// cooling tower behind it at a set distance, joined by circulating-water pipes from the rear of the unit's turbine hall to
-    /// the tower's basin; where the site is deep enough a second tower stands behind the first, basin piped to basin. The
-    /// rest of the site is lawn. A shallow site gives up the front band, then the switchyard.
-    /// </summary>
-    static bool NuclearPlant(FacilityYard y, uint seed)
-    {
-        if (!y.Sizes.TryGetValue("site_reactor", out var reactor) || !y.Sizes.TryGetValue("site_cooling", out var tower)) return false;
-        y.Sizes.TryGetValue("site_switchbay", out var bay);
-        y.Sizes.TryGetValue("site_office", out var office);
-        int right = UnitRight(y);
-        double start = y.Roads ? y.GateS + FacilityRoad * .5 + 1.5 : y.Env.MinX, pitch = Math.Max(reactor.x, tower.x) + 8;
-        int most = Math.Min(NuclearUnitsMost, (int)Math.Floor((y.Env.MaxX - start + 8 + 1e-6) / pitch));
-        double block = reactor.y + NuclearTowerGap + tower.y, yard = bay.y > 0 ? bay.y + 1.5 : 0, depth = y.Env.Height, t = y.Env.MinY;
-        if (depth < yard + block) yard = 0;
-        if (y.Roads && yard > 0 && office.y > 0 && depth >= Math.Max(office.y, 2 * LotStallDepth + LotAisle) + 2 + FacilityRoad + 1.5 + yard + block)
-        {
-            t += FrontBand(y, seed, t, most * NuclearStallsPerUnit) + 2;
-            t += y.CrossRoad(t) + 1.5;
-        }
-        double bayT = t, reactorT = t + yard + reactor.y * .5, towerT = reactorT + reactor.y * .5 + NuclearTowerGap + tower.y * .5;
-        bool any = false;
-        for (int i = 0; i < most; i++)
-        {
-            double s = start + (i + .5) * pitch - 4;
-            if (!y.Fits("site_reactor", s, reactorT, 0, -1) || !y.Fits("site_cooling", s, towerT, 0, -1)) continue;
-            y.Put("site_reactor", s, reactorT, 0, -1);
-            y.Put("site_cooling", s, towerT, 0, -1);
-            any = true;
-            // The pipes run straight back from the turbine hall, so they meet the basin's rim off the tower's center line.
-            double pipeS = s + right * ReactorHallX, chord = Math.Sqrt(Math.Max(0, CoolingBasin * CoolingBasin - ReactorHallX * ReactorHallX));
-            Run(y, "site_cwpipe", pipeS, reactorT + ReactorHallRearY, pipeS, towerT - chord);
-            double second = towerT + tower.y + NuclearTowerGap;
-            if (y.Put("site_cooling", s, second, 0, -1)) Run(y, "site_cwpipe", s, towerT + CoolingBasin, s, second - CoolingBasin);
-            if (yard > 0)
-                SwitchBay(y, s + right * ReactorTransformerX, bayT, s + right * ReactorTransformerX, reactorT + ReactorTransformerY, ReactorWireLift, (s, reactorT));
-        }
-        if (any) Lawn(y, seed, 3);
-        return any;
     }
 
     /// <summary>

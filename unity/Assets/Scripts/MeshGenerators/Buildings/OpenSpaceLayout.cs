@@ -71,6 +71,7 @@ public static partial class OpenSpaceLayout
         public bool HasLoop;
         public bool IsPark; // 学校の校庭も競技場の部品を使うが、園内照明は公園だけに付ける。
         public Vector2? Gate;      // Center of the fence opening at a plant's gate. Null for sites without a fence.
+        public Vector2[] Fence;    // Line the fence follows where part of the site is water (counterclockwise). Null follows the site's edge.
         public (Vector2 center, float radius)? TrackGate;  // Fence opening without a gate, where a depot's lead track leaves the site.
         public Vector2[] Pit;      // Area the backend digs at an open pit or quarry. Null for other sites.
         public Vector2? PitFloor;  // Where a quarry's floor level is read (the backend cuts down to the ground here). Null where the backend digs as deep as it can.
@@ -125,6 +126,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_DESALINATION) { ShorePlant(plan, DesalinationRecipe, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_OIL_TERMINAL) { ShorePlant(plan, OilTerminalRecipe, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_TANKER_TERMINAL) { ShorePlant(plan, TankerTerminalRecipe, seed, partSizes, partHeights, shore); return plan; }
+        if (modelType == Constants.MODEL_NUCLEAR_PLANT) { NuclearPlant(plan, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;
