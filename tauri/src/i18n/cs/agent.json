@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: nakoupeno {{received}} {{unit}} / objednáno {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vrátit se do místnosti?",
     "publicFacility": "Veřejné zařízení",
+    "operatingHumanoids": "Humanoidi v provozu",
     "underAcquisition": "Probíhá vyjednávání o výkupu",
     "publicFacilityPanel": {
       "title": "Veřejné / obecní zařízení"

@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}} 購入{{received}}{{unit}}/注文{{demand}}{{unit}}",
     "enterMayorOfficeConfirm": "部屋に戻りますか？",
     "publicFacility": "公共施設",
+    "operatingHumanoids": "稼働中のヒューマノイド",
     "underAcquisition": "買収交渉中",
     "publicFacilityPanel": {
       "title": "公共/公営施設"

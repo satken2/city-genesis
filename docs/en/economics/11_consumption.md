@@ -14,7 +14,7 @@ Households choose how to meet needs such as meals and housework. For example, ea
 | --- | --- |
 | Meals | Cook from ingredients, use processed food, dine out, or choose fine dining |
 | Clothing | Buy ordinary or luxury clothing |
-| Housework | Do it at home, use appliances, or hire a housekeeping service |
+| Housework | Do it at home, use appliances or a household robot, or hire a housekeeping service |
 | Recovery | Allow time to recover, take medication, or see a doctor |
 
 Households weigh the extra cost against the time they can save and the enjoyment they can gain. Those with more money to spare and less free time are more likely to hire help or see a doctor to recover sooner. A long round trip to the hospital reduces the benefit of a visit.

@@ -47,6 +47,6 @@
       "createdDateHint": "Muestra la fecha de creación del edificio.",
       "railwayLengthHint": "Longitud total de vías férreas y de monorraíl. Las vías dobles cuentan dos veces; se excluyen las vías compartidas con carreteras."
     },
-    "suburbPoints": "Puntos de anexión suburbana"
+    "suburbPoints": "Puntos de desarrollo"
   }
 }

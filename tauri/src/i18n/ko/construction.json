@@ -45,6 +45,10 @@
       "rotateHint": "가운데 버튼 드래그 회전"
     },
     "back": "뒤로",
+    "unlock": "잠금 해제: {{points}} pt",
+    "unlockTitle": "건물 잠금 해제",
+    "unlockMessage": "\"{{name}}\"을(를) {{required}} pt로 잠금 해제할까요?\n보유 포인트: {{available}} pt. 잠금 해제하면 건설비를 내고 몇 채든 지을 수 있습니다.",
+    "unlockConfirm": "잠금 해제",
     "group": {
       "publicService": "공공 서비스",
       "infrastructure": "인프라 시설",

@@ -8,6 +8,8 @@ Residents are citizens belonging to household agents (`TYPE_HOUSEHOLD`). Income,
 
 Population counts established residents. It excludes immigrants who have not yet obtained housing and [tourists](20_tourism.md), but includes households awaiting housing after independence, marriage, or eviction.
 
+A humanoid factory is a household that is also a building (`TYPE_HOUSEHOLD` with `is_bd` set), constructed by the city as a public facility. Its member citizens are robots rather than people and are not residents. Each turn, their number follows the electricity and materials delivered to the factory and its floor area. In the labor market they work as uneducated workers, and their wages become city income. Screens that present households as families or residents exclude households that are buildings.
+
 ## 7.2. Population changes
 
 Births, deaths, immigration, and emigration change population. Residents awaiting housing after eviction, independence, or marriage leave the city if they cannot find a home. Death depends on age and health. Nutrition, sanitation, air pollution, working hours, exercise, and medical care affect health ([scores and achievements](16_scores-and-achievements.md)). Independence and marriage create new households, which begin awaiting housing.

@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: αγοράστηκαν {{received}} {{unit}} / παραγγέλθηκαν {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Επιστροφή στο δωμάτιο;",
     "publicFacility": "Δημόσια εγκατάσταση",
+    "operatingHumanoids": "Ανθρωποειδή σε λειτουργία",
     "underAcquisition": "Σε διαπραγμάτευση εξαγοράς",
     "publicFacilityPanel": {
       "title": "Δημόσια/δημοτική εγκατάσταση"

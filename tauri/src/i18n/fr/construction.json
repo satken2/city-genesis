@@ -45,6 +45,10 @@
       "rotateHint": "Glisser bouton central Pivoter"
     },
     "back": "Retour",
+    "unlock": "Débloquer : {{points}} pt",
+    "unlockTitle": "Débloquer un bâtiment",
+    "unlockMessage": "Débloquer « {{name}} » pour {{required}} pt ?\nPoints disponibles : {{available}} pt. Une fois débloqué, vous pourrez en construire autant que vous voulez au coût de construction habituel.",
+    "unlockConfirm": "Débloquer",
     "group": {
       "publicService": "Services publics",
       "infrastructure": "Infrastructures",

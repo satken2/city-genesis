@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: đã mua {{received}} {{unit}} / đã đặt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Quay lại phòng chứ?",
     "publicFacility": "Công trình công cộng",
+    "operatingHumanoids": "Robot hình người đang hoạt động",
     "underAcquisition": "Đang đàm phán thu mua",
     "publicFacilityPanel": {
       "title": "Công trình công cộng"

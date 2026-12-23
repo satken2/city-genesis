@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: купено {{received}} {{unit}} / поръчано {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Да се върнете ли в стаята?",
     "publicFacility": "Обществен обект",
+    "operatingHumanoids": "Работещи хуманоиди",
     "underAcquisition": "Преговори за изкупуване",
     "publicFacilityPanel": {
       "title": "Обществен/общински обект"

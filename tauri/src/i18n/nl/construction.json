@@ -45,6 +45,10 @@
       "rotateHint": "Slepen met middenknop Draaien"
     },
     "back": "Terug",
+    "unlock": "Ontgrendelen: {{points}} pt",
+    "unlockTitle": "Gebouw ontgrendelen",
+    "unlockMessage": "\"{{name}}\" ontgrendelen voor {{required}} pt?\nBeschikbare punten: {{available}} pt. Daarna kun je er zoveel bouwen als je wilt tegen de gewone bouwkosten.",
+    "unlockConfirm": "Ontgrendelen",
     "group": {
       "publicService": "Openbare diensten",
       "infrastructure": "Infrastructuur",

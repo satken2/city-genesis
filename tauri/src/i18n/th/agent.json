@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}} ซื้อ {{received}} {{unit}} / สั่ง {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "กลับเข้าไปในห้องหรือไม่?",
     "publicFacility": "อาคารสาธารณะ",
+    "operatingHumanoids": "ฮิวแมนนอยด์ที่ทำงานอยู่",
     "underAcquisition": "กำลังเจรจาซื้อ",
     "publicFacilityPanel": {
       "title": "อาคารสาธารณะ/อาคารของรัฐ"

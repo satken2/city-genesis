@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: vásárolt {{received}} {{unit}} / rendelt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Visszatérsz a szobába?",
     "publicFacility": "Közlétesítmény",
+    "operatingHumanoids": "Működő humanoidok",
     "underAcquisition": "Felvásárlási tárgyalás folyik",
     "publicFacilityPanel": {
       "title": "Köz- és önkormányzati létesítmény"

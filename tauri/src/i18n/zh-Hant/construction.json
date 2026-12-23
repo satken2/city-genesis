@@ -45,6 +45,10 @@
       "rotateHint": "中鍵拖曳 旋轉"
     },
     "back": "返回",
+    "unlock": "解鎖：{{points}} 點",
+    "unlockTitle": "解鎖建築",
+    "unlockMessage": "要用 {{required}} 點解鎖「{{name}}」嗎？\n持有點數：{{available}} 點。解鎖後，只需支付建設費用即可建造任意數量。",
+    "unlockConfirm": "解鎖",
     "group": {
       "publicService": "公共服務",
       "infrastructure": "基礎設施",

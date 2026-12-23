@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: куплено {{received}} {{unit}} / заказано {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Вернуться в комнату?",
     "publicFacility": "Муниципальный объект",
+    "operatingHumanoids": "Гуманоидов в работе",
     "underAcquisition": "Идут переговоры о выкупе",
     "publicFacilityPanel": {
       "title": "Муниципальный объект"

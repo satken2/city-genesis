@@ -45,6 +45,10 @@
       "rotateHint": "Arrastrar botón central Girar"
     },
     "back": "Volver",
+    "unlock": "Desbloquear: {{points}} pt",
+    "unlockTitle": "Desbloquear edificio",
+    "unlockMessage": "¿Desbloquear «{{name}}» por {{required}} pt?\nPuntos disponibles: {{available}} pt. Una vez desbloqueado, podrás construir todos los que quieras al coste de construcción habitual.",
+    "unlockConfirm": "Desbloquear",
     "group": {
       "publicService": "Servicios públicos",
       "infrastructure": "Infraestructura",

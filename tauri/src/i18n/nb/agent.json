@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: kjøpt {{received}} {{unit}} / bestilt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vil du gå tilbake til rommet?",
     "publicFacility": "Offentlig anlegg",
+    "operatingHumanoids": "Humanoider i drift",
     "underAcquisition": "Forhandler om kjøp",
     "publicFacilityPanel": {
       "title": "Offentlig/kommunalt anlegg"

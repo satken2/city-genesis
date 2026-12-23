@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}} : acheté {{received}} {{unit}} / commandé {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Retourner dans la pièce ?",
     "publicFacility": "Service public",
+    "operatingHumanoids": "Humanoïdes en service",
     "underAcquisition": "Négociation d'acquisition en cours",
     "publicFacilityPanel": {
       "title": "Équipement public"

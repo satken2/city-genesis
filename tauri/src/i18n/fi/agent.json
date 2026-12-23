@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: ostettu {{received}} {{unit}} / tilattu {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Palataanko huoneeseen?",
     "publicFacility": "Julkinen laitos",
+    "operatingHumanoids": "Käytössä olevat humanoidit",
     "underAcquisition": "Ostoneuvottelut käynnissä",
     "publicFacilityPanel": {
       "title": "Julkinen laitos"

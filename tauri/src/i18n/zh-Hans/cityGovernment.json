@@ -47,6 +47,6 @@
       "createdDateHint": "显示建筑的创建日期。",
       "railwayLengthHint": "铁路和单轨轨道的总长度。复线按两条轨道计算，不含与道路共用的轨道。"
     },
-    "suburbPoints": "郊区并入点数"
+    "suburbPoints": "发展点数"
   }
 }

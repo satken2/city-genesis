@@ -345,7 +345,9 @@ export function AgentDetailPanel({
     };
   }, [apiBaseUrl, pathTemplate, currentEntityId, refreshKey]);
 
-  const hasDemandTab = agentData?.type === TYPE_HOUSEHOLD && agentData.variant !== VARIANT_TOURIST;
+  // A household that is itself a building (humanoid factory) has no daily needs or family to describe.
+  const isLivingHousehold = agentData?.type === TYPE_HOUSEHOLD && !agentData.is_bd;
+  const hasDemandTab = isLivingHousehold && agentData.variant !== VARIANT_TOURIST;
 
   // Correct and initialize activeTab according to the current agent type.
   useEffect(() => {
@@ -489,7 +491,7 @@ export function AgentDetailPanel({
 
   // Display conditions for each detail section.
   const showBasicInfo = !isImportOrExport;
-  const showHouseholdInfo = agentData.type === TYPE_HOUSEHOLD;
+  const showHouseholdInfo = isLivingHousehold;
   const canVisitHome = showHouseholdInfo && homeId != null && homeId === agentData.building_agent_id;
   const enterRoomTitle = canVisitHome ? t("agent.visitHome") : t("agent.enterMayorOffice");
   const hasBasicInfoTab = showBasicInfo;

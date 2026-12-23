@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: gekocht {{received}} {{unit}} / besteld {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Terugkeren naar de kamer?",
     "publicFacility": "Openbare voorziening",
+    "operatingHumanoids": "Actieve humanoïden",
     "underAcquisition": "Aankoop in onderhandeling",
     "publicFacilityPanel": {
       "title": "Openbare/gemeentelijke voorziening"

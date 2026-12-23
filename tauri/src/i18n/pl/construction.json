@@ -45,6 +45,10 @@
       "rotateHint": "Środkowy przycisk + przeciągnij: obrót"
     },
     "back": "Wstecz",
+    "unlock": "Odblokuj: {{points}} pkt",
+    "unlockTitle": "Odblokowanie budynku",
+    "unlockMessage": "Odblokować „{{name}}” za {{required}} pkt?\nDostępne punkty: {{available}} pkt. Po odblokowaniu możesz zbudować dowolną liczbę po zwykłym koszcie budowy.",
+    "unlockConfirm": "Odblokuj",
     "group": {
       "publicService": "Usługi publiczne",
       "infrastructure": "Obiekty infrastruktury",

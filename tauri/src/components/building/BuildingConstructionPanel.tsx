@@ -86,6 +86,7 @@ import {
 import { type Appearance } from "./AppearanceSliders";
 import { randomBuildingColors, type BuildingColors } from "./BuildingColorPickers";
 import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
+import { requestConfirm } from "../../utils/confirmDialog";
 import { showNotification } from "../../utils/notification";
 import { playSound } from "../../utils/playSound";
 import confirmHitSound from "../../assets/sounds/hit-impact.opus";
@@ -346,6 +347,8 @@ export function BuildingConstructionPanel({
   const [copyInvalidReason, setCopyInvalidReason] = useState<string | null>(null);
 
   const [cityHallPlaced, setCityHallPlaced] = useState<boolean>(true);
+  // Development points and the variants unlocked with them. null while loading keeps locked variants unavailable.
+  const [unlockState, setUnlockState] = useState<{ points: number; variants: number[] } | null>(null);
   // 移転時のプレビューに使う既存市庁舎の外観。undefined=取得待ち、null=通常配置または取得失敗時のフォールバック。
   const [relocatedCityHallAppearance, setRelocatedCityHallAppearance] = useState<Appearance | null | undefined>(
     relocateCityHall ? undefined : null,
@@ -363,11 +366,17 @@ export function BuildingConstructionPanel({
       try {
         const baseUrl = apiBaseUrl.replace(/\/+$/, "");
 
-        const cityData = await fetchApi<{ city?: { city_hall_placed: boolean; city_agent_id?: number } }>(
+        const cityData = await fetchApi<{ city?: {
+          city_hall_placed: boolean; city_agent_id?: number; suburb_points?: number; unlocked_variants?: number[];
+        } }>(
           `${baseUrl}/api/v1/city/`, { signal: controller.signal },
         );
         if (controller.signal.aborted) return;
         setCityHallPlaced(cityData.city?.city_hall_placed ?? false);
+        setUnlockState({
+          points: cityData.city?.suburb_points ?? 0,
+          variants: cityData.city?.unlocked_variants ?? [],
+        });
 
         if (relocateCityHall) {
           const cityAgentId = cityData.city?.city_agent_id;
@@ -1618,6 +1627,35 @@ export function BuildingConstructionPanel({
     selectVariant(variantId, true);
   }
 
+  /** Whether the variant stays grayed out until development points are spent on it once. Scenario authoring ignores locks. */
+  function isVariantLocked(variantId: number, entry: AgentMasterEntry) {
+    return !scenarioMode && (entry.unlock_points ?? 0) > 0 && !unlockState?.variants.includes(variantId);
+  }
+
+  async function handleVariantUnlock(variantId: number, entry: AgentMasterEntry) {
+    if (!apiBaseUrl || unlockState == null) return;
+    const required = (entry.unlock_points ?? 0).toLocaleString(locale);
+    const available = unlockState.points.toLocaleString(locale);
+    if (unlockState.points < (entry.unlock_points ?? 0)) {
+      await showNotification({ message: t("errors.INSUFFICIENT_POINTS", { required, available }) });
+      return;
+    }
+    const confirmed = await requestConfirm({
+      titleKey: "building_construction.unlockTitle",
+      message: t("building_construction.unlockMessage", { name: entry.display_name, required, available }),
+      confirmLabel: t("building_construction.unlockConfirm"),
+    });
+    if (!confirmed) return;
+    try {
+      const result = await fetchApi<{ unlocked_variants: number[]; suburb_points: number }>(
+        `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/city/unlocked-variants/${variantId}`, { method: "POST" },
+      );
+      setUnlockState({ points: result.suburb_points, variants: result.unlocked_variants });
+    } catch (err: unknown) {
+      await showNotification({ message: describeError(err) });
+    }
+  }
+
   /**
  * Return from construction settings to the building card list in the selected building's category.
  * The same rule applies when a building was chosen without category tiles, as with editing or copying.
@@ -1961,6 +1999,21 @@ export function BuildingConstructionPanel({
             <div className="bc-variant-card-list">
               {variantsForCategory.map(([idStr, entry]) => {
                 const variantId = Number(idStr);
+                if (isVariantLocked(variantId, entry)) {
+                  return (
+                    <div key={idStr} className="bc-locked-variant">
+                      <BuildingVariantCard variantId={variantId} entry={entry} disabled onClick={() => {}} />
+                      <button
+                        className="bc-header-btn bc-unlock-btn"
+                        type="button"
+                        disabled={unlockState == null}
+                        onClick={() => void handleVariantUnlock(variantId, entry)}
+                      >
+                        {t("building_construction.unlock", { points: (entry.unlock_points ?? 0).toLocaleString(locale) })}
+                      </button>
+                    </div>
+                  );
+                }
                 const unaffordable = isVariantUnaffordable(variantId);
                 return (
                   <UnaffordableOverlay key={idStr} unaffordable={unaffordable}>

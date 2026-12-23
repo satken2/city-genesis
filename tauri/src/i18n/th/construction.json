@@ -45,6 +45,10 @@
       "rotateHint": "ลากปุ่มกลาง หมุน"
     },
     "back": "ย้อนกลับ",
+    "unlock": "ปลดล็อก: {{points}} แต้ม",
+    "unlockTitle": "ปลดล็อกอาคาร",
+    "unlockMessage": "ปลดล็อก \"{{name}}\" ด้วย {{required}} แต้มหรือไม่\nแต้มที่มี: {{available}} เมื่อปลดล็อกแล้วจะสร้างกี่หลังก็ได้โดยจ่ายค่าก่อสร้างตามปกติ",
+    "unlockConfirm": "ปลดล็อก",
     "group": {
       "publicService": "บริการสาธารณะ",
       "infrastructure": "สาธารณูปโภค",

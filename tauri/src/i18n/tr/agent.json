@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: satın alınan {{received}} {{unit}} / sipariş edilen {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Odaya dönülsün mü?",
     "publicFacility": "Kamu tesisi",
+    "operatingHumanoids": "Çalışan insansı robotlar",
     "underAcquisition": "Satın alma görüşülüyor",
     "publicFacilityPanel": {
       "title": "Kamu / belediye tesisi"

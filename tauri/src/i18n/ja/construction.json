@@ -45,6 +45,10 @@
       "rotateHint": "中ドラッグ 回転"
     },
     "back": "戻る",
+    "unlock": "アンロック: {{points}} pt",
+    "unlockTitle": "建物のアンロック",
+    "unlockMessage": "「{{name}}」を {{required}} pt でアンロックしますか？\n所持ポイント: {{available}} pt。アンロックすると、建設費を払って何棟でも建てられるようになります。",
+    "unlockConfirm": "アンロックする",
     "group": {
       "publicService": "公共サービス",
       "infrastructure": "インフラ施設",

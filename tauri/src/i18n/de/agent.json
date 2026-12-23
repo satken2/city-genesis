@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: gekauft {{received}} {{unit}} / bestellt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "In den Raum zurückkehren?",
     "publicFacility": "Öffentliche Einrichtung",
+    "operatingHumanoids": "Aktive Humanoide",
     "underAcquisition": "Erwerb in Verhandlung",
     "publicFacilityPanel": {
       "title": "Öffentliche/kommunale Einrichtung"

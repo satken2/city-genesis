@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: dibeli {{received}} {{unit}} / dipesan {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Kembali ke ruangan?",
     "publicFacility": "Fasilitas umum",
+    "operatingHumanoids": "Humanoid yang beroperasi",
     "underAcquisition": "Sedang negosiasi pembelian",
     "publicFacilityPanel": {
       "title": "Fasilitas umum/milik kota"

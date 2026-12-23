@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: købt {{received}} {{unit}} / bestilt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vil du vende tilbage til lokalet?",
     "publicFacility": "Offentligt anlæg",
+    "operatingHumanoids": "Humanoider i drift",
     "underAcquisition": "Forhandler om opkøb",
     "publicFacilityPanel": {
       "title": "Offentligt anlæg"

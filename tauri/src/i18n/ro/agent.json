@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: cumpărat {{received}} {{unit}} / comandat {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Te întorci în cameră?",
     "publicFacility": "Facilitate publică",
+    "operatingHumanoids": "Humanoizi în funcțiune",
     "underAcquisition": "Negocieri de achiziție în curs",
     "publicFacilityPanel": {
       "title": "Facilitate publică / municipală"

@@ -23,7 +23,7 @@
     "unlockCost": "所需点数",
     "availablePoints": "持有点数",
     "needRoadConnection": "Connect a road to at least one perimeter entrance node to annex.",
-    "insufficientPoints": "Not enough annexation points.",
+    "insufficientPoints": "发展点数不足。",
     "annexButton": "并入此郊区",
     "annexConfirmTitle": "Annex Suburban Area",
     "annexConfirmMessage": "Annex \"{{name}}\" for {{cost}} pt?\nAbout {{population}} residents will join the city. Annexed suburbs cannot be abandoned or demolished.",

@@ -23,7 +23,7 @@
     "unlockCost": "必要ポイント",
     "availablePoints": "所持ポイント",
     "needRoadConnection": "外周の出入口ノードに通常の道路を接続すると編入できます。",
-    "insufficientPoints": "編入ポイントが不足しています。",
+    "insufficientPoints": "開発ポイントが不足しています。",
     "annexButton": "この郊外を編入する",
     "annexConfirmTitle": "郊外住宅地の編入",
     "annexConfirmMessage": "「{{name}}」を {{cost}} pt で編入しますか？\n約 {{population}} 人の住民が都市に加わります。編入後は放棄・解体できません。",

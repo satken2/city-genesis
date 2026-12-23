@@ -70,7 +70,7 @@ type StatusSinceLabel =
 function resolveStatusSinceLabel(agent: AgentData): StatusSinceLabel {
   const { status, type } = agent;
 
-  if (type === TYPE_HOUSEHOLD) {
+  if (type === TYPE_HOUSEHOLD && !agent.is_bd) {
     if (status !== STATUS_ACTIVE) return "default";
     return agent.variant === VARIANT_TOURIST ? "arrived" : "householdFormed";
   }
@@ -177,6 +177,18 @@ export function AgentBasicInfoPanel({
             formatter={formatCurrency}
           />
         </span>
+
+        {/* The members of a household that is itself a building are the humanoids it keeps running. */}
+        {agent.type === TYPE_HOUSEHOLD && agent.is_bd && (
+          <>
+            <span className="agent-detail-label">
+              {t("agent.operatingHumanoids")}
+            </span>
+            <span className="agent-detail-value">
+              {(agent.members?.length ?? 0).toLocaleString(locale)}
+            </span>
+          </>
+        )}
 
         {agent.zone_name && (
           <>

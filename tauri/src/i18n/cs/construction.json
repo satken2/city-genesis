@@ -45,6 +45,10 @@
       "rotateHint": "Tažení prostředním tlačítkem otočit"
     },
     "back": "Zpět",
+    "unlock": "Odemknout: {{points}} b.",
+    "unlockTitle": "Odemknout budovu",
+    "unlockMessage": "Odemknout „{{name}}“ za {{required}} b.?\nDostupné body: {{available}}. Po odemčení můžete postavit libovolný počet za běžné stavební náklady.",
+    "unlockConfirm": "Odemknout",
     "group": {
       "publicService": "Veřejné služby",
       "infrastructure": "Infrastruktura",

@@ -45,6 +45,10 @@
       "rotateHint": "Middle drag Rotate"
     },
     "back": "Back",
+    "unlock": "Unlock: {{points}} pt",
+    "unlockTitle": "Unlock Building",
+    "unlockMessage": "Unlock \"{{name}}\" for {{required}} pt?\nAvailable points: {{available}} pt. Once unlocked, you can build as many as you like at the usual construction cost.",
+    "unlockConfirm": "Unlock",
     "group": {
       "publicService": "Public Services",
       "infrastructure": "Infrastructure",

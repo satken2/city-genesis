@@ -45,6 +45,10 @@
       "rotateHint": "Midtdra Roter"
     },
     "back": "Tilbake",
+    "unlock": "Lås opp: {{points}} p",
+    "unlockTitle": "Lås opp bygning",
+    "unlockMessage": "Låse opp «{{name}}» for {{required}} p?\nTilgjengelige poeng: {{available}} p. Når den er låst opp, kan du bygge så mange du vil til vanlig byggekostnad.",
+    "unlockConfirm": "Lås opp",
     "group": {
       "publicService": "Offentlige tjenester",
       "infrastructure": "Infrastruktur",

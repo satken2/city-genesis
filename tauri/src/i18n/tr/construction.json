@@ -45,6 +45,10 @@
       "rotateHint": "Orta tuşla sürükle: döndür"
     },
     "back": "Geri",
+    "unlock": "Kilidi aç: {{points}} puan",
+    "unlockTitle": "Bina kilidini aç",
+    "unlockMessage": "\"{{name}}\" kilidi {{required}} puan karşılığında açılsın mı?\nMevcut puan: {{available}}. Kilit açıldıktan sonra normal inşaat maliyetiyle istediğiniz kadar inşa edebilirsiniz.",
+    "unlockConfirm": "Kilidi aç",
     "group": {
       "publicService": "Kamu hizmetleri",
       "infrastructure": "Altyapı tesisleri",

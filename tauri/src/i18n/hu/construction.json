@@ -45,6 +45,10 @@
       "rotateHint": "Középső gombos húzás: forgatás"
     },
     "back": "Vissza",
+    "unlock": "Feloldás: {{points}} pont",
+    "unlockTitle": "Épület feloldása",
+    "unlockMessage": "Feloldod ezt: „{{name}}” {{required}} pontért?\nElérhető pontok: {{available}}. Feloldás után a szokásos építési költségért bármennyit építhetsz.",
+    "unlockConfirm": "Feloldás",
     "group": {
       "publicService": "Közszolgáltatások",
       "infrastructure": "Infrastruktúra",

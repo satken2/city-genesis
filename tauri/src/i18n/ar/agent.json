@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: تم شراء {{received}} {{unit}} / تم طلب {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "هل تريد العودة إلى الغرفة؟",
     "publicFacility": "منشأة عامة",
+    "operatingHumanoids": "الروبوتات البشرية العاملة",
     "underAcquisition": "قيد التفاوض على الاستملاك",
     "publicFacilityPanel": {
       "title": "منشأة عامة/بلدية"

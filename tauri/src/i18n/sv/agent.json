@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}}: köpt {{received}} {{unit}} / beställt {{demand}} {{unit}}",
     "enterMayorOfficeConfirm": "Vill du återvända till rummet?",
     "publicFacility": "Offentlig anläggning",
+    "operatingHumanoids": "Humanoider i drift",
     "underAcquisition": "Förhandlar om uppköp",
     "publicFacilityPanel": {
       "title": "Offentlig/kommunal anläggning"

@@ -47,6 +47,6 @@
       "createdDateHint": "Viser datoen, hvor bygningen blev oprettet.",
       "railwayLengthHint": "Samlet længde af jernbane- og monorailspor. Dobbeltspor tæller dobbelt, og spor i vejbanen er ikke medregnet."
     },
-    "suburbPoints": "Suburb Annexation Points"
+    "suburbPoints": "Udviklingspoint"
   }
 }

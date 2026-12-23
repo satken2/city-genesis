@@ -9,6 +9,7 @@
     "homeGoodsTooltip": "{{product}} 购买{{received}}{{unit}}/订购{{demand}}{{unit}}",
     "enterMayorOfficeConfirm": "要返回房间吗？",
     "publicFacility": "公共设施",
+    "operatingHumanoids": "运行中的人形机器人",
     "underAcquisition": "收购谈判中",
     "publicFacilityPanel": {
       "title": "公共/公营设施"

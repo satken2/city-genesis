@@ -47,6 +47,6 @@
       "createdDateHint": "Binanın oluşturulma tarihini gösterir.",
       "railwayLengthHint": "Demiryolu ve monoray hatlarının toplam uzunluğu. Çift hat iki kez sayılır; yolla paylaşılan hatlar dahil değildir."
     },
-    "suburbPoints": "Suburb Annexation Points"
+    "suburbPoints": "Gelişim puanı"
   }
 }
