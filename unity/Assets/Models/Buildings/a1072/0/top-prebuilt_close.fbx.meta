@@ -3,7 +3,37 @@ guid: da8899e746e205048ab9671ecd3271d9
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_EQUIPMENT
+    second: {fileID: 2100000, guid: 33ef02155a2fdbfe5d028ca7c283ce6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_GRATING
+    second: {fileID: 2100000, guid: 20dedfab8700c5da1c18fcd393050d3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_ROOF_HELIPAD
+    second: {fileID: 2100000, guid: 9a72acd1ba2c91b90ad682ac8e057ff3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_CRANE_WHITE_GRID
+    second: {fileID: 2100000, guid: 15d2b9ced8ee594cc358a9945b882b20, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_PANEL_PALE_BLUE_RIB
+    second: {fileID: 2100000, guid: d959fbe4641ce2454957c75bd93d4525, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: BD_WHITE_WALL_RIB
+    second: {fileID: 2100000, guid: 36434f9041b550bbfe7eb6dfbb15372f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

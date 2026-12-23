@@ -5,10 +5,10 @@ using NetTopologySuite.Geometries.Prepared;
 using UnityEngine;
 
 /// <summary>
-/// Placement plans for the water sources: the waterside intake, the seawater desalination plant, and the well field. All read
-/// as the water's way from its source to the main that leaves the site, joined by ground pipes (site_pipe) laid the way a
-/// works' roads are: a trunk with a branch to each row of units, a valve (site_valve) where pipes meet. The waterside ones
-/// are laid out from the water's edge instead of the road.
+/// Placement plans for the water sources (the waterside intake, the seawater desalination plant, and the well field) and the
+/// terminal that receives crude oil from the sea. All read as the liquid's way from its source to the main that leaves the
+/// site, joined by ground pipes (site_pipe) laid the way a works' roads are: a trunk with a branch to each row of units, a
+/// valve (site_valve) where pipes meet. The waterside ones are laid out from the water's edge instead of the road.
 /// Where a unit's port is (an outlet's offset and height) is how the part is authored; those dimensions are the constants
 /// below. Parts missing from the model folder are skipped.
 /// </summary>
@@ -17,7 +17,8 @@ public static partial class OpenSpaceLayout
     public static bool IsWaterSourceModel(int modelType) => IsWatersideModel(modelType) || modelType == Constants.MODEL_WELL_FIELD;
 
     /// <summary>Whether a model type's plan is laid out from the shore its site lies on (<see cref="Shore"/>).</summary>
-    public static bool IsWatersideModel(int modelType) => modelType == Constants.MODEL_WATER_INTAKE || modelType == Constants.MODEL_DESALINATION;
+    public static bool IsWatersideModel(int modelType) => modelType == Constants.MODEL_WATER_INTAKE || modelType == Constants.MODEL_DESALINATION
+        || modelType == Constants.MODEL_OIL_TERMINAL;
 
     /// <summary>The shore a waterside site lies on, in the plan's coordinates.</summary>
     public sealed class Shore
@@ -168,46 +169,73 @@ public static partial class OpenSpaceLayout
         if (w.Site.Covers(Nts.CreatePoint(new Coordinate(s, riserT)))) y.Add("site_riser", s, riserT, 0, 1, false);
     }
 
-    const int DesalTrainsMost = 3;           // Most process trains (filter, membrane hall, tank) of one desalination plant.
-    const double DesalTrainArea = 1500;      // Land per process train (m²).
-    const double DesalAisle = 2.0;           // From the pipe corridor's line to the units either side of it (m).
-    const double DesalUnitGap = 2.0;         // Between neighboring units along the corridor (m).
-    const double DesalTrunk = 3.0;           // Strip at the corridor's end kept for the main that leaves inland (m).
-    const double DesalOutfall = 3.0;         // Strip at the corridor's other end kept for the pipe to the outfall (m).
-    const double DesalHallPortX = -2.7;      // site_main: its pipes on the rear face, from the center along the model's +X.
+    const double ShoreAisle = 2.0;           // From a pipe corridor's line to the units either side of it (m).
+    const double ShoreUnitGap = 2.0;         // Between neighboring units along a corridor (m).
+    const double ShoreTrunk = 3.0;           // Strip at the corridor's end kept for the main that leaves inland (m).
+    const double ShoreOutfall = 3.0;         // Strip at the corridor's other end kept for the pipe to the outfall (m).
+
+    /// <summary>What a <see cref="ShorePlant"/> is made of. portX is where a unit's pipes are on its rear face, from the center along the model's +X (NaN: it has none).</summary>
+    sealed class ShoreRecipe
+    {
+        public (string part, double portX)[] Train;    // Units of one process train.
+        public (string part, double portX)[] Support;  // Units the plant has one each of.
+        public int TrainsMost;                         // Most trains of one plant.
+        public double TrainArea;                       // Land per train (m²).
+        public string Essential;                       // Unit the plant would rather keep than its intake train. Null keeps the intake train.
+        public bool ShoreTrains;                       // Trains with no room inland stand on the shore side of the first corridor, which runs far enough inland for them.
+    }
+
+    // Seawater desalination: membrane hall, filter, and tank to a train, with the power yard, the lime silos, and the office.
+    static readonly ShoreRecipe DesalinationRecipe = new ShoreRecipe
+    {
+        Train = new[] { ("site_main", -2.7), ("site_filter", 0.0), ("site_tank", 0.0) },
+        Support = new[] { ("site_transformer", double.NaN), ("site_silo", 0.0), ("site_office", double.NaN) },
+        TrainsMost = 3, TrainArea = 1500, Essential = "site_main",
+    };
+
+    // Terminal of an undersea oil pipeline: a train is a tank. Separators, export pumps, meters, the control building, the power yard, and the flare stand beside them.
+    static readonly ShoreRecipe OilTerminalRecipe = new ShoreRecipe
+    {
+        Train = new[] { ("site_tank", 0.0) },
+        Support = new[] { ("site_main", 0.0), ("site_shed", 0.0), ("site_filter", 0.0), ("site_office", double.NaN), ("site_transformer", double.NaN), ("site_flare", 0.0) },
+        TrainsMost = 8, TrainArea = 1000, ShoreTrains = true,
+    };
 
     /// <summary>
-    /// Seawater desalination plant, laid out from the water's edge. One intake train (<see cref="IntakeTrain"/>) brings
-    /// seawater ashore at the middle of the shore. A pipe corridor (site_pipe) runs along the shore behind the pump station,
-    /// with units either side of it turning their rears to it, each piped to it at its rear port (site_valve where pipes
-    /// meet): on the inland side the process trains, each a membrane hall, a filter, and a tank; on the shore side the
-    /// power yard, the lime silos, and the office (front to the corridor). How many trains follows the land's area, up to
-    /// DesalTrainsMost. Trains with no room beside the first corridor go to further corridors inland, with units on both
-    /// sides. At one end the corridor turns to the water and ends at the brine outfall (site_outfall); at the other the main
-    /// collects the corridors and runs inland to where it goes underground (site_riser). The land is the paved yard; lawn
-    /// covers what is left open. Units that find no room on the land are left out, and land too shallow for a membrane
-    /// hall behind the pump station goes without the intake train: the corridor then runs along the water's edge.
+    /// A plant laid out from the water's edge. One intake train (<see cref="IntakeTrain"/>) brings its liquid ashore at the
+    /// middle of the shore. A pipe corridor (site_pipe) runs along the shore behind the station on the bank, with units either
+    /// side of it turning their rears to it, each piped to it at its rear port (site_valve where pipes meet): the process
+    /// trains on the inland side, the supporting units on the shore side (one without a port turns its front to the corridor).
+    /// How many trains follows the land's area. Trains with no room beside the first corridor go to further corridors inland,
+    /// with units on both sides. At one end the corridor turns to the water and ends at the outfall (site_outfall) if the
+    /// plant has one; at the other the main collects the corridors and runs inland to where it goes underground (site_riser).
+    /// The land is the paved yard; lawn covers what is left open. Units that find no room on the land are left out, and land
+    /// too shallow for the essential unit behind the station goes without the intake train: the corridor then runs along the
+    /// water's edge.
     /// </summary>
-    static void Desalination(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes, IReadOnlyDictionary<string, float> heights, Shore shore)
+    static void ShorePlant(Plan p, ShoreRecipe recipe, uint seed, IReadOnlyDictionary<string, Vector2> sizes, IReadOnlyDictionary<string, float> heights, Shore shore)
     {
         p.Bare = true;
         foreach (bool intake in new[] { true, false })
         {
             Waterfront w = OpenWaterfront(p, sizes, heights, shore);
             if (w == null || w.Land.IsEmpty) return;
-            if (DesalinationPlant(w, seed, intake) || !intake) return;
+            if (LayShorePlant(w, recipe, seed, intake) || !intake) return;
             p.Props.Clear(); p.Surfaces.Clear(); p.Spans.Clear();
         }
     }
 
-    /// <summary>Lay out the plant with or without its intake train. False where the membrane hall found no room.</summary>
-    static bool DesalinationPlant(Waterfront w, uint seed, bool intake)
+    /// <summary>Lay out the plant with or without its intake train. False where the train or the essential unit found no room.</summary>
+    static bool LayShorePlant(Waterfront w, ShoreRecipe recipe, uint seed, bool intake)
     {
         FacilityYard y = w.Y;
         var sizes = y.Sizes;
         Emit(y.Plan, y.F, w.Land, "floor", .012f);
         var land = w.Land.EnvelopeInternal;
-        double lo = land.MinX + .3, hi = land.MaxX - .3, trunkS = lo + DesalTrunk * .5, outfallS = hi - DesalOutfall * .5, corridor = double.MinValue;
+        double lo = land.MinX + .3, hi = land.MaxX - .3, trunkS = lo + ShoreTrunk * .5, outfallS = hi - ShoreOutfall * .5, corridor = double.MinValue;
+        double depth = 0;
+        foreach (var (part, _) in recipe.Train)
+            if (sizes.TryGetValue(part, out var size)) depth = Math.Max(depth, size.y);
         (double s, double t) outlet = default;
         if (intake)
         {
@@ -217,22 +245,25 @@ public static partial class OpenSpaceLayout
                 foreach (int side in new[] { 1, -1 })
                     if (!placed && (k > 0 || side > 0)) placed = IntakeTrain(w, side * k * 4.0, out outlet);
             if (!placed) return false;
-            corridor = outlet.t + DesalAisle;
+            corridor = outlet.t + ShoreAisle;
+            if (recipe.ShoreTrains)
+            {
+                corridor = Math.Max(corridor, Math.Min(IntakeBank + depth + ShoreAisle, land.MaxY - ShoreAisle));
+                // Units also stand on the ground behind the station, clear of its pipe to the corridor.
+                y.Take(Rect(outlet.s - ShoreAisle * .5, outlet.t, outlet.s + ShoreAisle * .5, corridor));
+            }
         }
         else
         {
             // Along the water's edge, inland of its every bend.
             for (double s = lo; s <= hi; s += 4.0)
-                if (Longest(w.Land, s, out double from, out _)) corridor = Math.Max(corridor, from + DesalAisle);
+                if (Longest(w.Land, s, out double from, out _)) corridor = Math.Max(corridor, from + ShoreAisle);
             if (corridor == double.MinValue) return false;
         }
         bool piped = y.Has("site_pipe");
         // Keep the lines of the main and of the pipe to the outfall clear of units.
-        y.Take(Rect(lo, corridor - DesalAisle, lo + DesalTrunk, land.MaxY));
-        y.Take(Rect(hi - DesalOutfall, land.MinY - 1, hi, corridor + DesalAisle));
-        double depth = 0;
-        foreach (string part in new[] { "site_main", "site_filter", "site_tank" })
-            if (sizes.TryGetValue(part, out var size)) depth = Math.Max(depth, size.y);
+        y.Take(Rect(lo, corridor - ShoreAisle, lo + ShoreTrunk, land.MaxY));
+        if (y.Has("site_outfall")) y.Take(Rect(hi - ShoreOutfall, land.MinY - 1, hi, corridor + ShoreAisle));
         var corridors = new List<(double t, double reach)> { (corridor, intake ? outlet.s : trunkS) };
         if (intake && piped)
         {
@@ -245,13 +276,13 @@ public static partial class OpenSpaceLayout
         {
             if (!sizes.TryGetValue(part, out var size)) return false;
             bool ported = !double.IsNaN(portX);
-            double line = corridors[index].t, t = line + side * (DesalAisle + size.y * .5);
+            double line = corridors[index].t, t = line + side * (ShoreAisle + size.y * .5);
             int face = ported ? side : 1;
-            for (double from = Math.Max(cursor, lo + DesalTrunk); from + size.x <= hi + 1e-6; from += 1.0)
+            for (double from = Math.Max(cursor, lo + ShoreTrunk); from + size.x <= hi + 1e-6; from += 1.0)
             {
                 double s = from + size.x * .5;
                 if (!w.Bank.Covers(Rect(from, t - size.y * .5, from + size.x, t + size.y * .5)) || !y.Put(part, s, t, 0, face)) continue;
-                cursor = from + size.x + DesalUnitGap;
+                cursor = from + size.x + ShoreUnitGap;
                 if (!ported || !piped) return true;
                 var port = Port(y, s, t, 0, face, portX, size.y * .5);
                 Run(y, "site_pipe", port.s, port.t, port.s, line);
@@ -262,26 +293,27 @@ public static partial class OpenSpaceLayout
             return false;
         }
         double shoreCursor = lo, inlandCursor = lo, innerCursor = lo;
-        bool hall = false;
-        int trains = Math.Max(1, Math.Min(DesalTrainsMost, (int)Math.Floor(w.Land.Area / DesalTrainArea)));
+        bool essential = recipe.Essential == null;
+        int trains = Math.Max(1, Math.Min(recipe.TrainsMost, (int)Math.Floor(w.Land.Area / recipe.TrainArea)));
         for (int i = 0; i < trains; i++)
-            foreach (var (part, portX) in new[] { ("site_main", DesalHallPortX), ("site_filter", 0.0), ("site_tank", 0.0) })
+            foreach (var (part, portX) in recipe.Train)
             {
                 int last = corridors.Count - 1;
                 bool stood = Stand(part, last, 1, ref inlandCursor, portX) || (last > 0 && Stand(part, last, -1, ref innerCursor, portX));
                 // No room beside this corridor: open the next one inland, a band of units either side of it.
-                double next = corridors[last].t + 2 * (DesalAisle + depth) + DesalUnitGap;
-                if (!stood && depth > 0 && next + DesalAisle <= land.MaxY)
+                double next = corridors[last].t + 2 * (ShoreAisle + depth) + ShoreUnitGap;
+                if (!stood && depth > 0 && next + ShoreAisle <= land.MaxY)
                 {
                     corridors.Add((next, trunkS));
                     inlandCursor = innerCursor = lo;
                     stood = Stand(part, last + 1, 1, ref inlandCursor, portX) || Stand(part, last + 1, -1, ref innerCursor, portX);
                     if (!stood) corridors.RemoveAt(last + 1);
                 }
-                hall |= stood && part == "site_main";
+                if (!stood && intake && recipe.ShoreTrains) stood = Stand(part, 0, -1, ref shoreCursor, portX);
+                essential |= stood && part == recipe.Essential;
             }
         // The supporting units stand by the pump station on the shore side, or after the trains where the plant has no intake.
-        foreach (var (part, portX) in new[] { ("site_transformer", double.NaN), ("site_silo", 0.0), ("site_office", double.NaN) })
+        foreach (var (part, portX) in recipe.Support)
             if (!intake || !Stand(part, 0, -1, ref shoreCursor, portX)) Stand(part, corridors.Count - 1, 1, ref inlandCursor, portX);
         if (piped)
         {
@@ -306,7 +338,7 @@ public static partial class OpenSpaceLayout
         y.Field = And(y.Field, w.Land);
         y.Prepare();
         Lawn(y, seed, 3);
-        return hall;
+        return essential;
     }
 
     /// <summary>

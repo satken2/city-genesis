@@ -143,7 +143,6 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         // 2. Placement plan. Measure standard models regardless of rendering LOD; close-up positions are identical.
         GameObject moduleModel = LayoutPart(prefix, "port_building", variantNumber);
         GameObject craneModel = LayoutPart(prefix, "port_crane", variantNumber);
-        GameObject roofpropModel = LayoutPart(prefix, "roofprop", variantNumber);
         List<(string prefix, string name)> cargoParts = YardCargoParts(prefixes, variantNumber, out bool stacked);
         PortLayout.CargoSpec? cargoSpec = null;
         if (cargoParts.Count > 0)
@@ -151,18 +150,10 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             cargoSpec = stacked ? PortLayout.ContainerSpec : PortLayout.GroundCargoSpec(CargoBounds(cargoParts, variantNumber));
         }
 
-        Vector2 alongQuay = waterlines.Count > 0
-            ? new Vector2(waterlines[0].Normal.y, -waterlines[0].Normal.x)
-            : (footprint[1] - footprint[0]).normalized;
-        Vector2 roofpropAt = VertexCentroid(yard);
-        Quaternion roofpropRotation = Quaternion.Euler(0, -Mathf.Atan2(alongQuay.y, alongQuay.x) * Mathf.Rad2Deg + 90, 0);
-        Bounds? roofpropBounds = PortLayout.GetModelBounds(roofpropModel);
-        Vector2[] roofpropRect = roofpropBounds.HasValue ? PortLayout.RotatedRect(roofpropAt, roofpropRotation, roofpropBounds.Value) : null;
-
         List<BuildingRoadOpening> roadOpenings = LayoutPart(prefix, PortLayout.ROAD_PART, variantNumber) != null
             ? BuildingRoadAccess.ReadModel(moduleModel, Quaternion.identity) : null;
         PortLayout.Plan plan = PortLayout.Create(footprint, yard, waterlines,
-            PortLayout.GetModelBounds(moduleModel), PortLayout.GetModelBounds(craneModel), roofpropRect,
+            PortLayout.GetModelBounds(moduleModel), PortLayout.GetModelBounds(craneModel),
             cargoSpec, buildingData.visual_variant2, roadOpenings);
 
         // 3. Facility modules (gates/buildings). Rest at parcel edge-0 midpoint ground (at least sea level+2m).
@@ -215,15 +206,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        // 5. Rooftop prop (one at mean yard-vertex position, aligned to water edge).
-        if (roofpropRect != null)
-        {
-            AppendModel(DrawPart(prefix, "roofprop", variantNumber),
-                Matrix4x4.TRS(new Vector3(roofpropAt.x, Ground(roofpropAt), roofpropAt.y), roofpropRotation, Vector3.one),
-                combineInstances, materials, temporaryMeshes);
-        }
-
-        // 6. Yard cargo. Stack container parts; place one ground cargo part per slot using rendering LOD (prefer `_close` for close-up).
+        // 5. Yard cargo. Stack container parts; place one ground cargo part per slot using rendering LOD (prefer `_close` for close-up).
         if (plan.Stacks.Count > 0)
         {
             if (!stacked)
@@ -236,14 +219,14 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             }
         }
 
-        // 6'. In-site roads and their dashes, on the yard ground.
+        // 5'. In-site roads and their dashes, on the yard ground.
         AppendRoads(plan.Roads, prefix, variantNumber, centerPointWorld, yardFloorLocalY, combineInstances, materials, temporaryMeshes);
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
             $"[PortBMB] agent={buildingData.agent_id} prefix={prefix} lod={BuildingMeshUtils.CurrentDrawLod} 水際{waterlines.Count} " +
             $"施設{(plan.Module != null ? "あり" : "なし")} クレーン{plan.Cranes.Count}基 {(stacked ? "コンテナ" : "荷")}{plan.Stacks.Count}山");
 
-        // 7. Site decorations (fences/tiles/ground panels). Shared with modular/prebuilt;
+        // 6. Site decorations (fences/tiles/ground panels). Shared with modular/prebuilt;
         //    draw yard ground panels for draw_floor=yes, continuous with quay top via the same floor material.
         //    Omit the parcel's sea area (beyond quay). Yard height changes across coastline (reclaimed top and original land,
         //    beach beneath slab), so fences always follow terrain; the yard panel follows it at close-up like every ground panel.
@@ -265,7 +248,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             return BuildingMeshBuilder.GenerateSimpleBuilding(footprint, 1, LocalConstants.FLOOR_HEIGHT);
         }
 
-        // 8. Combine meshes.
+        // 7. Combine meshes.
         Mesh finalMesh = new Mesh();
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
@@ -277,7 +260,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             Object.Destroy(temp);
         }
 
-        // 9. Collider (yard extruded to top height).
+        // 8. Collider (yard extruded to top height).
         Mesh colliderMesh = BuildingMeshBuilder.GenerateColliderMesh(yard, colliderHeight);
 
         var result = new BuildingMeshResult(finalMesh, materials.ToArray(), colliderMesh);
@@ -822,17 +805,6 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
             Debug.LogWarning($"[PortBMB] 区画の陸の部分の抽出に失敗しました: {ex.Message}。底面全体を使います。");
             return null;
         }
-    }
-
-    /// <summary>Simple vertex mean. Rooftop-prop placement reference (not area centroid).</summary>
-    private static Vector2 VertexCentroid(Vector2[] polygon)
-    {
-        Vector2 centroid = Vector2.zero;
-        for (int i = 0; i < polygon.Length; i++)
-        {
-            centroid += polygon[i];
-        }
-        return centroid / polygon.Length;
     }
 
     /// <summary>Translate a local polygon by offset and return NTS coordinates closed by duplicating the first point.</summary>

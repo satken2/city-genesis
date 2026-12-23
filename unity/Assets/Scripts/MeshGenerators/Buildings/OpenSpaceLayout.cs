@@ -121,7 +121,8 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_EMERGENCY_SERVICES) return EmergencyServices(polygon, visualVariant2, partSizes);
         if (IsWorksModel(modelType)) { Works(plan, modelType, seed, partSizes, partHeights); return plan; }
         if (modelType == Constants.MODEL_WATER_INTAKE) { WaterIntake(plan, partSizes, partHeights, shore); return plan; }
-        if (modelType == Constants.MODEL_DESALINATION) { Desalination(plan, seed, partSizes, partHeights, shore); return plan; }
+        if (modelType == Constants.MODEL_DESALINATION) { ShorePlant(plan, DesalinationRecipe, seed, partSizes, partHeights, shore); return plan; }
+        if (modelType == Constants.MODEL_OIL_TERMINAL) { ShorePlant(plan, OilTerminalRecipe, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;

@@ -172,13 +172,12 @@ public static class PortLayout
     /// footprint is the parcel (SHAPE_FULL footprint, CCW, edge 0 road-facing); yard is cargo ground (quay footprint,
     /// or parcel land portion for ports on reclamation); waterlines are crane water edges.
     /// moduleBounds/craneBounds are standard-model local bounds (null if part absent).
-    /// obstacle is an additional cargo-exclusion polygon such as a rooftop prop (null if absent).
     /// Place cargo only when provided and the port has at least one crane (fills handling space between cranes/buildings).
     /// roadOpenings are the module's road openings in model coordinates (<see cref="BuildingRoadAccess.ReadModel"/> unrotated)
     /// for ports with in-site roads; null lays none.
     /// </summary>
     public static Plan Create(Vector2[] footprint, Vector2[] yard, IReadOnlyList<Waterline> waterlines,
-        Bounds? moduleBounds, Bounds? craneBounds, Vector2[] obstacle, CargoSpec? cargo, float visualVariant2,
+        Bounds? moduleBounds, Bounds? craneBounds, CargoSpec? cargo, float visualVariant2,
         IReadOnlyList<BuildingRoadOpening> roadOpenings = null)
     {
         var plan = new Plan();
@@ -205,7 +204,7 @@ public static class PortLayout
         {
             uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2) * 1000000f);
             plan.Cargo = cargo.Value;
-            PlaceCargo(plan, cargo.Value, yard, waterlines, craneDepth, obstacle, road, seed);
+            PlaceCargo(plan, cargo.Value, yard, waterlines, craneDepth, road, seed);
         }
         return plan;
     }
@@ -307,13 +306,13 @@ public static class PortLayout
     /// divide inward into spec.Rows × spec.Bays blocks with passages. Place only slots
     /// within the yard inset by <see cref="YARD_MARGIN"/> that avoid:
     /// - Crane strips at each water edge (water edge to crane landward end + <see cref="APRON_LANE"/>).
-    /// - <see cref="FACILITY_CLEARANCE"/> around facility modules/additional obstacles.
+    /// - <see cref="FACILITY_CLEARANCE"/> around facility modules.
     /// - Internal road extending inward from the gate with width <see cref="DRIVE_WIDTH"/>.
     /// - The in-site road area (null if the port lays none), whose rounded junctions reach beyond the strips above.
     /// Slot grid indices and seed determine occupancy/tiers, independent of other slots and enumeration order.
     /// </summary>
     private static void PlaceCargo(Plan plan, CargoSpec spec, Vector2[] yard, IReadOnlyList<Waterline> waterlines,
-        float craneDepth, Vector2[] obstacle, Geometry road, uint seed)
+        float craneDepth, Geometry road, uint seed)
     {
         try
         {
@@ -364,10 +363,6 @@ public static class PortLayout
                 Vector2 side = new Vector2(-plan.Module.Inward.y, plan.Module.Inward.x) * (DRIVE_WIDTH * 0.5f);
                 Vector2 end = plan.Module.Gate + plan.Module.Inward * reach;
                 blocked.Add(ToPolygon(gf, new[] { plan.Module.Gate - side, end - side, end + side, plan.Module.Gate + side }));
-            }
-            if (obstacle != null && obstacle.Length >= 3)
-            {
-                blocked.Add(ToPolygon(gf, obstacle).Buffer(FACILITY_CLEARANCE));
             }
             if (road != null)
             {
