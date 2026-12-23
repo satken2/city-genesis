@@ -11,7 +11,7 @@ Attracting tourists requires both attractions and gateways. Accommodation demand
 | Facility | Role |
 | --- | --- |
 | Attraction | Supplies tourism experiences; includes mayor-built facilities, some privately opened facilities, and scenario-provided landmarks |
-| Gateway | Supplies external passenger transport through passenger ship terminals, airport terminals, and other external passenger transport hubs. Airport terminals share the flight-slot capacity of the runway they face. |
+| Gateway | Supplies external passenger transport through passenger ship terminals, airport terminals, and other external passenger transport hubs. Airport terminals share the flight-slot capacity of the runway they face, and gateways of the same transport mode (such as sea or air) also share a city-wide visitor cap. |
 | Hotel | Supplies accommodation space that tourists can occupy |
 
 ## 20.3. Reputation and city income
