@@ -17,6 +17,7 @@ using GeneratedModels;
 ///   (PropScatter) become removable; because deleting them is irreversible, Unity asks the cockpit UI through
 ///   remove_object:request_confirm and waits for remove_object:confirm_result before DELETE.
 ///   Empty parcels, planned buildings/roads, and individual props still delete on click without confirmation.
+///   Border checkpoints always ask, even while planned.
 ///   Backend DELETE branches remove associated tenants/citizens and clean isolated nodes.
 /// - Unity calls backend DELETE endpoints directly
 ///   (same direct REST approach as NodeInputHandler).
@@ -189,8 +190,8 @@ public class RemovalManager : MonoBehaviour
     /// Tests preliminary removal eligibility using Unity caches.
     /// Empty parcel: usage_id == VALUE_NONE(-1)
     /// Planned building/road: status ∈ {TEMPORARY, SCHEDULED_CONSTRUCTION, PENDING}
-    /// Instant deletion does not filter buildings/roads by status, but excludes city government/central bank (TYPE_CITY),
-    /// proxy agents/border checkpoints (TYPE_DEFAULT), and public transport section paths (PATH_TRANSPORT, owned by lines).
+    /// Instant deletion does not filter buildings/roads by status, but excludes city government/central bank (TYPE_CITY)
+    /// and public transport section paths (PATH_TRANSPORT, owned by lines).
     /// </summary>
     public bool IsRemovable(int objectType, int id)
     {
@@ -206,7 +207,7 @@ public class RemovalManager : MonoBehaviour
             {
                 BuildingSummary b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuildingSummary(id) : null;
                 if (b == null) return false;
-                if (_instantRemove) return b.type != Constants.TYPE_CITY && b.type != Constants.TYPE_DEFAULT;
+                if (_instantRemove) return b.type != Constants.TYPE_CITY;
                 return IsPlannedStatus(b.status);
             }
             case InputObjectType.PATH:
@@ -242,7 +243,9 @@ public class RemovalManager : MonoBehaviour
             {
                 BuildingSummary b = BuildingManager.Instance != null ? BuildingManager.Instance.GetBuildingSummary(id) : null;
                 if (b == null) return;
-                if (!IsPlannedStatus(b.status))
+                // TYPE_DEFAULT buildings are border checkpoints. Tenants move in on completion, and the cached status can
+                // still read as planned until the next reload, so always confirm them regardless of status.
+                if (b.type == Constants.TYPE_DEFAULT || !IsPlannedStatus(b.status))
                 {
                     RequestConfirm(OBJECT_TYPE_BUILDING, id, variant: b.variant, name: b.name);
                     return;

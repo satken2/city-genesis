@@ -171,6 +171,7 @@ export const VARIANT_HOUSEHOLD: number = 300;
 export const VARIANT_TOURIST: number = 302;
 export const VARIANT_SUBURB_HOUSEHOLD: number = 303;
 export const VARIANT_IMPORT: number = 400;
+export const VARIANT_LAND_TRADE: number = 405;
 export const VARIANT_INDUSTRY_DIVISION: number = 1099;
 export const VARIANT_CONSTRUCTION_DIVISION: number = 1100;
 export const VARIANT_FIRE_STATION: number = 1052;
