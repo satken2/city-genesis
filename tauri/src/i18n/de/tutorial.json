@@ -30,7 +30,7 @@
         "cracks": "Siehst du die Risse im Straßenbelag? Sie zeigen, dass die Straße abgenutzt ist.",
         "shop": "Dieser Laden ist geöffnet. Hier kaufen die Einwohner ein. Vergleiche die Ladenfront mit der des Nachbarladens.",
         "closed": "Sind die Rollläden heruntergelassen und wächst Unkraut auf dem Gelände, wurde der Betrieb in diesem Gebäude eingestellt.",
-        "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Er bleibt liegen, bis Sie ihn als Bürgermeister räumen lassen."
+        "collapsed": "Ein Trümmerhaufen ist ein Gebäude, das durch Alterung oder einen Brand eingestürzt ist. Sie erkennen ihn an diesem Symbol. Private Gebäude werden bei entsprechender Nachfrage neu errichtet, andere bleiben liegen, bis Sie sie als Bürgermeister räumen lassen."
       },
       "step6": {
         "title": "Zwischenfälle und Unfälle",

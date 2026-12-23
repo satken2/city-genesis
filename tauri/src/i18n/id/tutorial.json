@@ -30,7 +30,7 @@
         "cracks": "Lihat retakan di permukaan jalan ini? Retakan menandakan bahwa jalan mulai aus.",
         "shop": "Toko ini buka dan warga berbelanja di sini. Bandingkan bagian depannya dengan toko di sebelahnya.",
         "closed": "Bangunan yang pintu gulungnya tertutup dan lahannya ditumbuhi rumput liar sudah berhenti beroperasi.",
-        "collapsed": "Tumpukan puing adalah bangunan yang runtuh karena usia atau kebakaran. Tandanya adalah ikon ini, dan puing itu tetap di sana sampai Anda sebagai wali kota membersihkannya."
+        "collapsed": "Tumpukan puing adalah bangunan yang runtuh karena usia atau kebakaran. Tandanya adalah ikon ini. Bangunan swasta akan dibangun ulang jika ada permintaan, sedangkan yang lain tetap di sana sampai Anda sebagai wali kota membersihkannya."
       },
       "step6": {
         "title": "Insiden dan kecelakaan",

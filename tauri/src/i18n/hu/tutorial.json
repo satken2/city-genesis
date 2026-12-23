@@ -30,7 +30,7 @@
         "cracks": "Látod a repedéseket az útburkolaton? Azt jelzik, hogy az út elhasználódott.",
         "shop": "Ez az üzlet nyitva van, a lakók ide járnak vásárolni. Hasonlítsd össze a kirakatát a szomszéd üzletével.",
         "closed": "Ha le van húzva a redőny, és gaz nő az épület telkén, az azt jelenti, hogy bezárt.",
-        "collapsed": "A törmelékhalom olyan épület, amely az elöregedés vagy tűz miatt összeomlott. Ez az ikon jelöli, és addig marad ott, amíg polgármesterként el nem takaríttatod."
+        "collapsed": "A törmelékhalom olyan épület, amely az elöregedés vagy tűz miatt összeomlott. Ez az ikon jelöli. A magánépületek kereslet esetén újraépülnek, a többi azonban addig marad ott, amíg polgármesterként el nem takaríttatod őket."
       },
       "step6": {
         "title": "Rendkívüli események és balesetek",

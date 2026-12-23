@@ -30,7 +30,7 @@
         "cracks": "Widzisz pęknięcia w nawierzchni? To oznaka zużycia drogi.",
         "shop": "Ten sklep jest otwarty. Mieszkańcy robią tu zakupy. Porównaj jego witrynę z witryną sąsiedniego sklepu.",
         "closed": "Budynek z opuszczonymi roletami i terenem zarośniętym chwastami zakończył działalność.",
-        "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną i nie zniknie, dopóki burmistrz jej nie usunie."
+        "collapsed": "Sterta gruzu to pozostałość po budynku, który zawalił się ze starości lub z powodu pożaru. Jest oznaczona tą ikoną. Prywatne budynki są odbudowywane, jeśli jest na nie popyt, a pozostałe nie znikną, dopóki burmistrz ich nie usunie."
       },
       "step6": {
         "title": "Zdarzenia i wypadki",

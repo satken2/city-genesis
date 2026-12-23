@@ -30,7 +30,7 @@
         "cracks": "Ser du sprekkene i veibanen? De viser at veien er slitt.",
         "shop": "Denne butikken er åpen, og innbyggerne handler her. Sammenlign fasaden med nabobutikken.",
         "closed": "En bygning med nedrullede sjalusier og ugress på tomten har lagt ned driften.",
-        "collapsed": "En haug med murbrokker er en bygning som har rast sammen på grunn av forfall eller brann. Den er merket med dette ikonet og blir liggende til du som ordfører får den ryddet bort."
+        "collapsed": "En haug med murbrokker er en bygning som har rast sammen på grunn av forfall eller brann. Den er merket med dette ikonet. Private bygninger bygges opp igjen når det er etterspørsel, mens andre blir liggende til du som ordfører får dem ryddet bort."
       },
       "step6": {
         "title": "Hendelser og ulykker",

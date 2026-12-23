@@ -30,7 +30,7 @@
         "cracks": "Viu as rachaduras no asfalto? Elas indicam que a via está se desgastando.",
         "shop": "Esta loja está aberta e os moradores fazem compras aqui. Compare a fachada com a da loja ao lado.",
         "closed": "Um edifício com as portas de aço abaixadas e mato crescendo no terreno encerrou as atividades.",
-        "collapsed": "Um monte de escombros é um edifício que desabou por desgaste ou incêndio. Ele é marcado com este ícone e fica ali até que você, o prefeito, mande removê-lo."
+        "collapsed": "Um monte de escombros é um edifício que desabou por desgaste ou incêndio. Ele é marcado com este ícone. Edifícios privados são reconstruídos quando há demanda, enquanto os demais ficam ali até que você, o prefeito, mande removê-los."
       },
       "step6": {
         "title": "Incidentes e acidentes",

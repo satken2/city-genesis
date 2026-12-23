@@ -30,7 +30,7 @@
         "cracks": "See the cracks in the road? They show that the road is wearing out.",
         "shop": "This shop is open for business. Residents come here to shop. Compare its storefront with the one next door.",
         "closed": "A building with its shutters down and weeds growing on its grounds has gone out of business.",
-        "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon and stays there until you, the mayor, have it removed."
+        "collapsed": "A pile of rubble is a building that has collapsed from age or fire. It is marked with this icon. Private buildings are rebuilt when there is demand, while others stay until you, the mayor, have them removed."
       },
       "step6": {
         "title": "Incidents and Accidents",

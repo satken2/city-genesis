@@ -30,7 +30,7 @@
         "cracks": "Kan du se revnerne i vejbanen? De viser, at vejen er ved at blive slidt.",
         "shop": "Denne butik er åben, og borgerne køber ind her. Sammenlign facaden med butikken ved siden af.",
         "closed": "En bygning med nedrullede skodder og ukrudt på grunden har indstillet driften.",
-        "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon og bliver liggende, indtil du som borgmester får den ryddet væk."
+        "collapsed": "En bunke murbrokker er en bygning, der er styrtet sammen på grund af ælde eller brand. Den er markeret med dette ikon. Private bygninger genopføres, når der er efterspørgsel, mens andre bliver liggende, indtil du som borgmester får dem ryddet væk."
       },
       "step6": {
         "title": "Hændelser og ulykker",

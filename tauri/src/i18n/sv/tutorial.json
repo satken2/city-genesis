@@ -30,7 +30,7 @@
         "cracks": "Ser du sprickorna i vägbanan? De visar att vägen är sliten.",
         "shop": "Den här butiken är öppen och invånarna handlar här. Jämför skyltfönstret med butikens intill.",
         "closed": "Om jalusierna är nerdragna och ogräs växer runt byggnaden har verksamheten lagts ner.",
-        "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen och ligger kvar tills du som borgmästare låter röja bort den."
+        "collapsed": "En hög med rasmassor är en byggnad som har rasat på grund av ålder eller brand. Den är märkt med den här ikonen. Privata byggnader byggs upp igen när det finns efterfrågan, medan andra ligger kvar tills du som borgmästare låter röja bort dem."
       },
       "step6": {
         "title": "Händelser och olyckor",

@@ -30,7 +30,7 @@
         "cracks": "Vidíte ty praskliny ve vozovce? Jsou známkou opotřebení silnice.",
         "shop": "Tento obchod je otevřený a obyvatelé sem chodí nakupovat. Porovnejte jeho výlohu s výlohou vedlejšího obchodu.",
         "closed": "Budova se staženými roletami a pozemkem zarostlým plevelem ukončila provoz.",
-        "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona a zůstane na místě, dokud ji starosta neodklidí."
+        "collapsed": "Hromada suti je budova, která se zřítila stářím nebo po požáru. Označuje ji tato ikona. Soukromé budovy se při dostatečné poptávce postaví znovu, ostatní zůstanou na místě, dokud je starosta neodklidí."
       },
       "step6": {
         "title": "Incidenty a nehody",

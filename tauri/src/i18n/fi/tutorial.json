@@ -30,7 +30,7 @@
         "cracks": "Näetkö halkeamat tien pinnassa? Ne kertovat tien kulumisesta.",
         "shop": "Tämä kauppa on auki, ja asukkaat käyvät täällä ostoksilla. Vertaa sen julkisivua viereiseen kauppaan.",
         "closed": "Jos rakennuksen rullaovet on laskettu alas ja pihalla kasvaa rikkaruohoja, sen toiminta on lopetettu.",
-        "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta, ja se jää paikalleen, kunnes raivautat sen pormestarina pois."
+        "collapsed": "Rauniokasa on rakennus, joka on sortunut vanhuuden tai tulipalon vuoksi. Sen tunnistaa tästä kuvakkeesta. Yksityiset rakennukset rakennetaan uudelleen kysynnän mukaan, kun taas muut jäävät paikalleen, kunnes raivautat ne pormestarina pois."
       },
       "step6": {
         "title": "Häiriöt ja onnettomuudet",

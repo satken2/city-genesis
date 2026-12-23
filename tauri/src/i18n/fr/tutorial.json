@@ -30,7 +30,7 @@
         "cracks": "Vous voyez les fissures dans la chaussée ? Elles indiquent que la route s’use.",
         "shop": "Ce magasin est ouvert. Les habitants viennent y faire leurs achats. Comparez sa devanture à celle du magasin voisin.",
         "closed": "Un bâtiment au rideau baissé et au terrain envahi par les mauvaises herbes a cessé son activité.",
-        "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale, et il reste en place jusqu’à ce que vous, le maire, le fassiez déblayer."
+        "collapsed": "Un tas de décombres est un bâtiment qui s’est effondré par vétusté ou à cause d’un incendie. Cette icône le signale. Les bâtiments privés sont reconstruits s’il y a de la demande, tandis que les autres restent en place jusqu’à ce que vous, le maire, les fassiez déblayer."
       },
       "step6": {
         "title": "Incidents et accidents",

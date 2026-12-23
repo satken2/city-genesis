@@ -30,7 +30,7 @@
         "cracks": "Yol yüzeyindeki çatlakları görüyor musun? Bunlar yolun yıprandığını gösterir.",
         "shop": "Bu dükkân açık. Şehir sakinleri burada alışveriş yapar. Vitrinini yan dükkânın vitriniyle karşılaştırın.",
         "closed": "Kepenkleri inmiş ve arazisini yabani otlar bürümüş bir bina, faaliyetine son vermiş demektir.",
-        "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler ve siz belediye başkanı olarak kaldırtana kadar yerlerinde kalırlar."
+        "collapsed": "Moloz yığınları, eskime veya yangın nedeniyle çökmüş binalardır. Bu simgeyle işaretlenirler. Özel binalar talep olduğunda yeniden inşa edilir, diğerleri ise siz belediye başkanı olarak kaldırtana kadar yerlerinde kalır."
       },
       "step6": {
         "title": "Olaylar ve kazalar",

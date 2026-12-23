@@ -30,7 +30,7 @@
         "cracks": "¿Ves las grietas en el asfalto? Indican que la carretera se está deteriorando.",
         "shop": "Esta tienda está abierta y los vecinos vienen aquí a comprar. Compara su fachada con la de la tienda de al lado.",
         "closed": "Un edificio con la persiana bajada y maleza en el solar ha cesado su actividad.",
-        "collapsed": "Un montón de escombros es un edificio que se ha derrumbado por deterioro o por un incendio. Se identifica con este icono y permanece ahí hasta que tú, el alcalde, ordenes retirarlo."
+        "collapsed": "Un montón de escombros es un edificio que se ha derrumbado por deterioro o por un incendio. Se identifica con este icono. Los edificios privados se reconstruyen si hay demanda, mientras que los demás permanecen ahí hasta que tú, el alcalde, ordenes retirarlos."
       },
       "step6": {
         "title": "Incidentes y accidentes",

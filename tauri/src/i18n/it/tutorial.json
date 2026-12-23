@@ -30,7 +30,7 @@
         "cracks": "Vedi le crepe nell’asfalto? Indicano che la strada si sta deteriorando.",
         "shop": "Questo negozio è aperto. Gli abitanti vengono qui a fare acquisti. Confronta la sua vetrina con quella del negozio accanto.",
         "closed": "Un edificio con le serrande abbassate e le erbacce intorno ha cessato l'attività.",
-        "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona e resta lì finché tu, il sindaco, non lo fai rimuovere."
+        "collapsed": "Un cumulo di macerie è un edificio crollato per vetustà o per un incendio. Lo riconosci da questa icona. Gli edifici privati vengono ricostruiti se c'è domanda, mentre gli altri restano lì finché tu, il sindaco, non li fai rimuovere."
       },
       "step6": {
         "title": "Reati e incidenti",

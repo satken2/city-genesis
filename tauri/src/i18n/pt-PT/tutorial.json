@@ -30,7 +30,7 @@
         "cracks": "Vês as fissuras no pavimento? Indicam que a estrada se está a degradar.",
         "shop": "Esta loja está aberta e os habitantes vêm cá fazer compras. Compara a fachada com a da loja ao lado.",
         "closed": "Um edifício com os estores corridos e ervas daninhas no terreno encerrou a atividade.",
-        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone e fica no local até que, como presidente da câmara, o mande remover."
+        "collapsed": "Um monte de escombros é um edifício que desabou por degradação ou devido a um incêndio. É assinalado por este ícone. Os edifícios privados são reconstruídos quando há procura, enquanto os restantes ficam no local até que, como presidente da câmara, os mande remover."
       },
       "step6": {
         "title": "Incidentes e acidentes",
