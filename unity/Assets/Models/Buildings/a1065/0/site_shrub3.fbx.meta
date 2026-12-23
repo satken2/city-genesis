@@ -3,7 +3,12 @@ guid: e96d81ea917d4ddfbbebe7d2d1250f71
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SHRUB_GREEN
+    second: {fileID: 2100000, guid: 083309c309fc4ae8bdee4d157406af62, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

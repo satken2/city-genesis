@@ -12,16 +12,19 @@ internal sealed class EmergencyBuildingMesh
     readonly BuildingMeshParts target;
     readonly float ground, level;
     readonly bool close, far, fire, police, alt;
-    readonly Material wall, glass, frame, stone, panel, window, brick, roof, label, copper, hedge, accent;
+    readonly Material wall, glass, frame, stone, panel, window, brick, roof, label, copper, accent;
+    readonly System.Action<Vector3, Vector2, Vector3> plant;
 
-    public static void Append(Body body, GameObject sample, DrawLod lod, float elevation, BuildingMeshParts target)
+    public static void Append(Body body, GameObject sample, DrawLod lod, float elevation, BuildingMeshParts target,
+        System.Action<Vector3, Vector2, Vector3> plant = null)
     {
         var materials = BuildingMeshUtils.GetModuleMaterials(sample);
         if (materials == null || materials.Length == 0) return;
-        new EmergencyBuildingMesh(body, materials, lod, elevation, target).Build();
+        new EmergencyBuildingMesh(body, materials, lod, elevation, target, plant).Build();
     }
 
-    EmergencyBuildingMesh(Body body, Material[] materials, DrawLod lod, float elevation, BuildingMeshParts target)
+    EmergencyBuildingMesh(Body body, Material[] materials, DrawLod lod, float elevation, BuildingMeshParts target,
+        System.Action<Vector3, Vector2, Vector3> plant)
     {
         this.body = body;
         this.target = target;
@@ -47,7 +50,8 @@ internal sealed class EmergencyBuildingMesh
         roof = Find("MAT_ZINC_ROOF", stone);
         copper = Find("MAT_COPPER_PATINA", roof);
         label = Find("BD_LABEL_ATLAS");
-        hedge = Find("MAT_HEDGE_GREEN");
+        // 本棟の外観と表示距離で植え込みの有無を決め、葉は敷地と同じ株を使う。
+        this.plant = Find("MAT_SHRUB_GREEN") != null ? plant : null;
         accent = Find("BD_FALU_RED", frame);
         wall = fire ? (alt ? Find("BD_CONCRETE", stone) : brick)
             : alt ? (police ? frame : Find("BD_CREAM_TILE", stone)) : Find("MAT_LIMESTONE_CREAM", stone);
@@ -133,7 +137,7 @@ internal sealed class EmergencyBuildingMesh
         {
             var c = p + axis * (side * (w*.5f - bed*.5f - .32f));
             Box(wall,c,axis,bed,d-.75f,level,level+.42f);
-            if (hedge != null) Box(hedge,c,axis,bed-.16f,d-.91f,level+.42f,level+.91f);
+            plant?.Invoke(At(c, level+.42f), axis, new Vector3(bed-.16f, .49f, d-.91f));
             if (close && w>8)
                 Box(panel,c-axis*(side*(bed*.5f+.19f)),axis,.37f,d*.53f,level+.3f,level+.42f,true);
         }
@@ -280,10 +284,10 @@ internal sealed class EmergencyBuildingMesh
         foreach (int s in new[]{-1,1})
         {
             if (depth>1.2f) Box(frame,p+dir*(s*w*.43f)+n*(depth-.36f),dir,.14f,.14f,0,y);
-            if (body.EntranceWidth < w+5 || hedge == null) continue;
+            if (body.EntranceWidth < w+5 || plant == null) continue;
             var bed = p + dir*(s*(w*.5f+1.29f)) + n*.91f;
             Box(stone,bed,dir,2.12f,.73f,0,.34f);
-            Box(hedge,bed,dir,1.94f,.61f,.34f,.79f);
+            plant(At(bed, .34f), dir, new Vector3(1.94f, .45f, .61f));
         }
     }
 

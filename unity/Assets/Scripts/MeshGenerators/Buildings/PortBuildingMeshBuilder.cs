@@ -213,7 +213,7 @@ public class PortBuildingMeshBuilder : IBuildingMeshGenerator
         Mesh finalMesh = new Mesh();
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
-        finalMesh.RecalculateNormals();
+        BuildingMeshUtils.UpdateNormals(finalMesh, materials);
         finalMesh.RecalculateBounds();
 
         foreach (Mesh temp in temporaryMeshes)

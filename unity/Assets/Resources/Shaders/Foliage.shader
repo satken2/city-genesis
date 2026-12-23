@@ -6,6 +6,7 @@ Shader "CityGenesis/Foliage"
         [MainTexture] _BaseMap("Color", 2D) = "white" {}
         [MainColor] _BaseColor("Tint", Color) = (1,1,1,1)
         [ToggleUI] _BroadleafTwigs("Detailed foliage", Float) = 0
+        [Toggle(_DENSE_LEAVES)] _DenseLeaves("Layer leaf clusters", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
         _LeafMap("Leaf cards (RGB brightness x0.5, A cutout)", 2D) = "white" {}
         _Tint("Per-tree colour variation", Range(0,1)) = 1
@@ -19,6 +20,7 @@ Shader "CityGenesis/Foliage"
         Cull [_Cull]
         HLSLINCLUDE
         #pragma target 3.5
+        #pragma shader_feature_local_fragment _DENSE_LEAVES
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         #include "Assets/Shaders/Foliage.hlsl"
@@ -49,10 +51,30 @@ Shader "CityGenesis/Foliage"
             o.card = float3(input.uv, 1 - input.color.a);
             return o;
         }
+        // 低木の帯はずらした枝を奥に重ねる。帯の端で葉が切れないように、奥の枝ほど縁から離す。
+        // 色、深度、法線、影で同じ隙間を抜く。
+        half3 LeafCluster(float3 card)
+        {
+            #if defined(_DENSE_LEAVES)
+                float2 uv = card.xy;
+                half4 front = SAMPLE_TEXTURE2D(_LeafMap, sampler_LeafMap, uv);
+                half4 middle = SAMPLE_TEXTURE2D(_LeafMap, sampler_LinearRepeat, uv + float2(.12, .26));
+                half4 back = SAMPLE_TEXTURE2D(_LeafMap, sampler_LinearRepeat, uv * float2(-1.17, 1.23) + float2(.18, .08));
+                // 面の四隅まで奥の層が届くと板の直線が見える。縁に近づくほど手前の小枝だけを残す。
+                half2 q = abs(uv*2-1);
+                half inner = saturate((1 - dot(q, q)) * 2.1h);
+                half coverage = max(front.a, max(middle.a, back.a) * inner);
+                clip(coverage - FoliageCardCutoff);
+                half3 under = lerp(.59h * back.rgb, .83h * middle.rgb, middle.a);
+                return 2 * lerp(under, front.rgb, front.a);
+            #else
+                return FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),card.xy,card.z);
+            #endif
+        }
         half4 FoliageFragment(Varyings input) : SV_Target
         {
             RendererFadeClip(input.positionCS);
-            half3 leaf = FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            half3 leaf = LeafCluster(input.card);
             leaf = TwigColor(leaf, _BroadleafTwigs);
             InputData lighting = FoliageInputData(input.positionWS,input.normalWS,input.positionCS);
             half3 albedo = FoliageAlbedo(TEXTURE2D_ARGS(_BaseMap,sampler_BaseMap),input.positionWS,lighting.normalWS,_BroadleafTwigs) * _BaseColor.rgb * leaf;
@@ -64,19 +86,19 @@ Shader "CityGenesis/Foliage"
         half4 DepthFragment(Varyings input) : SV_Target
         {
             RendererFadeClip(input.positionCS);
-            FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            LeafCluster(input.card);
             return 0;
         }
         half4 NormalFragment(Varyings input) : SV_Target
         {
             RendererFadeClip(input.positionCS);
-            FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            LeafCluster(input.card);
             return half4(normalize(input.normalWS),0);
         }
         half4 ShadowFragment(Varyings input) : SV_Target
         {
             RendererFadeClip(input.positionCS);
-            FoliageCard(TEXTURE2D_ARGS(_LeafMap,sampler_LeafMap),input.card.xy,input.card.z);
+            LeafCluster(input.card);
             return 0;
         }
         Varyings ShadowVertex(Attributes input)

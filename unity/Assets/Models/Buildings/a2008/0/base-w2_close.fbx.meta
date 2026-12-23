@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: BD_WHITE_WALL_LINE
     second: {fileID: 2100000, guid: da85da04f5e323ef725017f1455bdbd6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SHRUB_GREEN
+    second: {fileID: 2100000, guid: 083309c309fc4ae8bdee4d157406af62, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

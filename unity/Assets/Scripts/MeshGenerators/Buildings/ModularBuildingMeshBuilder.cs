@@ -470,7 +470,7 @@ public class ModularBuildingMeshBuilder : IBuildingMeshGenerator
             if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
         using (normalsMarker.Auto())
         {
-            finalMesh.RecalculateNormals();
+            BuildingMeshUtils.UpdateNormals(finalMesh, allMaterials);
             finalMesh.RecalculateBounds();
         }
 

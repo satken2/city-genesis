@@ -1658,7 +1658,7 @@ public static class ModularBodyBuilder
                 vertices[v] = matrix.MultiplyPoint3x4(vertices[v]);
             }
             meshInstance.vertices = vertices;
-            meshInstance.RecalculateNormals();
+            BuildingMeshUtils.UpdateNormals(meshInstance, sharedMaterials, matrix);
             meshInstance.RecalculateBounds();
 
             segments.Add(new SegmentMeshData
@@ -1794,7 +1794,7 @@ public static class ModularBodyBuilder
                 try
                 {
                     mesh = GenerateSkinnedCorner(Vector3.zero, Quaternion.identity, angle,
-                        instance.GetComponentInChildren<SkinnedMeshRenderer>(), Vector3.one);
+                        instance.GetComponentInChildren<SkinnedMeshRenderer>(), Vector3.one, materials);
                     if (mesh == null) return default;
                     sources.Add(key, mesh);
                     temporary.Add(mesh);
@@ -1864,7 +1864,7 @@ public static class ModularBodyBuilder
             {
                 SkinnedMeshRenderer smrInstance = cornerInstance.GetComponentInChildren<SkinnedMeshRenderer>();
                 Vector3 skinnedScale = DetermineCornerScale(prefabSmr.sharedMesh, targetHeight);
-                Mesh skinnedCorner = GenerateSkinnedCorner(corner, rotation, interiorAngle, smrInstance, skinnedScale);
+                Mesh skinnedCorner = GenerateSkinnedCorner(corner, rotation, interiorAngle, smrInstance, skinnedScale, sharedMaterials);
                 if (skinnedCorner != null)
                 {
                     return new SegmentMeshData
@@ -1915,7 +1915,7 @@ public static class ModularBodyBuilder
     /// Rotate bones to match footprint corner angles.
     /// scale is already determined by DetermineCornerScale (unscaled, or Y-only scaffolding scale).
     /// </summary>
-    private static Mesh GenerateSkinnedCorner(Vector3 position, Quaternion rotation, float angle, SkinnedMeshRenderer smr, Vector3 scale)
+    private static Mesh GenerateSkinnedCorner(Vector3 position, Quaternion rotation, float angle, SkinnedMeshRenderer smr, Vector3 scale, Material[] materials)
     {
         Mesh finalMesh;
 
@@ -1977,7 +1977,7 @@ public static class ModularBodyBuilder
             vertices[i] = matrix.MultiplyPoint3x4(vertices[i]);
         }
         finalMesh.vertices = vertices;
-        finalMesh.RecalculateNormals();
+        BuildingMeshUtils.UpdateNormals(finalMesh, materials, matrix);
         finalMesh.RecalculateBounds();
 
         return finalMesh;

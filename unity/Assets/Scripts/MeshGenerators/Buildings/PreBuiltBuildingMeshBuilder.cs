@@ -174,7 +174,7 @@ public class PreBuiltBuildingMeshBuilder : IBuildingMeshGenerator
         finalMesh.RecalculateBounds();
         // 葉の板や接写の風車は、面から法線を作り直すとUVの切れ目で曲面の陰影が途切れる。
         bool closeTurbine = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close && IsWindTurbine(buildingData.variant);
-        if (!closeTurbine && !materials.Exists(BuildingManager.UsesFoliageShader)) finalMesh.RecalculateNormals();
+        if (!closeTurbine) BuildingMeshUtils.UpdateNormals(finalMesh, materials);
 
         CleanupMeshes(temporaryMeshes);
 

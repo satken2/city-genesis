@@ -517,7 +517,7 @@ public static partial class OpenSpaceLayout
         var beds = garden.Buffer(-.45, LotRound());
         foreach (int side in new[] { -1, 1 })
             Put("site_light", 3.45 * side, roadside + 2, beds);
-        // 道路の生垣は長手がローカルZ。横断歩道から左右へ、街路樹の間だけ連続させる。
+        // 空港の生垣は長手がローカルX。横断歩道から左右へ、街路樹の間だけ連続させる。
         double row = roadside + 4;
         for (double x = 8; x < Math.Min(120, half); x += 10)
         {
@@ -525,7 +525,7 @@ public static partial class OpenSpaceLayout
             {
                 if (!Put("site_tree", x * sign, row, beds)) continue;
                 for (int j = -1; j <= 1; j++)
-                    Put("site_hedge", (x + 5 + j * 2.01) * sign, row, beds, sign, 0);
+                    Put("site_hedge", (x + 5 + j * 2.01) * sign, row, beds);
             }
         }
     }

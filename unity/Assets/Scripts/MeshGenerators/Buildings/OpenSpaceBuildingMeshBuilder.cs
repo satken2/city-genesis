@@ -21,7 +21,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
     static readonly string[] EntranceLotParts={"site_asphalt","site_paving","site_grass","site_curb","site_marking","site_stop"};
     static readonly string[] AirportParts={"floor","site_asphalt","site_paving","site_curb","site_marking","site_yellow","site_red",
         "site_tactile","site_shelter","site_bench","site_taxi","site_light","site_planter",
-        "site_fence","site_shed","site_clutter1","site_floodlight"};
+        "site_hedge","site_fence","site_shed","site_clutter1","site_floodlight"};
     static readonly string[] AirportSeries={"site_car"};
     static readonly string[] EntranceLotSeries={"site_car","site_shrub","site_tree"};
     // 同じ建物の通常表示と近景は、計算中の配置も共有する。参照順の更新はメインスレッドに限る。
@@ -157,17 +157,14 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 if (kind == OpenSpaceLayout.EntranceSite.Airport)
                 {
                     modules.paths = CollectFrom(prefix, data.visual_variant, modules.parts, false, AirportParts, AirportSeries);
-                    // 街路の植樹ます付きの木と生垣を、敷地の配置判定と描画の両方で実寸のまま使う。
-                    void StreetPart(string key, int variant, string name)
+                    // 植樹ます付きの木は街路と共有し、生垣は空港の敷地部品を使う。
+                    string path = PathParts.Folder(221, Constants.PATH_APPEARANCE_STANDARD) + "/tree";
+                    var tree = BuildingMeshUtils.GetPartAtPath(path);
+                    if (tree != null)
                     {
-                        string path = PathParts.Folder(variant, Constants.PATH_APPEARANCE_STANDARD) + "/" + name;
-                        var part = BuildingMeshUtils.GetPartAtPath(path);
-                        if (part == null) return;
-                        modules.parts[key] = part;
-                        modules.paths[key] = path;
+                        modules.parts["site_tree"] = tree;
+                        modules.paths["site_tree"] = path;
                     }
-                    StreetPart("site_tree", 221, "tree");
-                    StreetPart("site_hedge", Constants.PATH_STREET, "hedge");
                 }
                 else modules.paths = entranceLot
                     ? CollectFrom(prefix, data.visual_variant, modules.parts, false, EntranceLotParts, EntranceLotSeries)
@@ -505,6 +502,39 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             }
             return floorOverride;
         }
+        Mesh LoadPart(string key, GameObject prefab)
+        {
+            if (loaded.TryGetValue(key, out var mesh)) return mesh;
+            mesh = BuildingMeshUtils.CombineModuleMeshes(prefab, out var mats);
+            if (mesh == null) return null;
+            owned.Add(mesh);
+            loaded[key] = mesh;
+            loadedMaterials[key] = mats;
+            return mesh;
+        }
+        // 本棟の花壇は区画ごとに寸法が変わる。敷地部品の葉のUV・陰影を保ち、実寸に近い株数で埋める。
+        void PlantBed(Vector3 centerPoint, Vector2 axis, Vector3 size)
+        {
+            const string key = "site_shrub1";
+            if (!parts.TryGetValue(key, out var shrub) || size.x <= 0 || size.z <= 0) return;
+            var mesh = LoadPart(key, shrub);
+            if (mesh == null) return;
+            var bounds = mesh.bounds;
+            var unit = bounds.size;
+            if (unit.x <= 0 || unit.y <= 0 || unit.z <= 0) return;
+            int nx = Mathf.Max(1, Mathf.RoundToInt(size.x / unit.x));
+            int nz = Mathf.Max(1, Mathf.RoundToInt(size.z / unit.z));
+            var rotation = Quaternion.LookRotation(new Vector3(-axis.y, 0, axis.x));
+            var step = new Vector3(size.x/nx, size.y, size.z/nz);
+            var scale = new Vector3(step.x/unit.x, step.y/unit.y, step.z/unit.z);
+            for (int x = 0; x < nx; x++)
+            for (int z = 0; z < nz; z++)
+            {
+                var offset = new Vector3((x+.5f)*step.x-size.x*.5f, size.y*.5f, (z+.5f)*step.z-size.z*.5f);
+                var matrix = Matrix4x4.TRS(centerPoint + rotation * offset, rotation, scale);
+                Append(mesh, loadedMaterials[key], matrix * Matrix4x4.Translate(-bounds.center));
+            }
+        }
         void Append(Mesh mesh,Material[] mats,Matrix4x4 transform)
         {
             if(mesh==null || mats==null || mats.Length==0)return;
@@ -669,7 +699,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 {
                     float elevation = terrain ? Utils.GetGroundHeight(new Vector3(center.x + body.Position.x, 1000, center.z + body.Position.y)) - center.y : 0;
                     var geometry = new BuildingMeshParts();
-                    EmergencyBuildingMesh.Append(body, prefab, BuildingMeshUtils.CurrentDrawLod, elevation + .02f, geometry);
+                    EmergencyBuildingMesh.Append(body, prefab, BuildingMeshUtils.CurrentDrawLod, elevation + .02f, geometry, PlantBed);
                     Mesh shell = geometry.ToMesh();
                     owned.Add(shell);
                     Append(shell, geometry.materials.ToArray(), Matrix4x4.identity);
@@ -694,12 +724,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                 }
                 else
                 {
-                    if(!loaded.TryGetValue(prop.Part,out mesh))
-                    {
-                        mesh=BuildingMeshUtils.CombineModuleMeshes(prefab,out Material[] partMaterials);
-                        if(mesh==null)continue;
-                        owned.Add(mesh);loaded[prop.Part]=mesh;loadedMaterials[prop.Part]=partMaterials;
-                    }
+                    mesh = LoadPart(prop.Part, prefab);
+                    if (mesh == null) continue;
                     b=mesh.bounds;
                 }
                 // 生成順は実寸で固定する。途中でズームしても重複・欠落せず、表示の要否だけを画面寸法で選び直せる。
@@ -761,13 +787,8 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                     mesh=null;path=null;
                     if(part==null || !parts.TryGetValue(part,out var prefab))return null;
                     if(sink!=null && !span.Unit && paths.TryGetValue(part,out path))return InstancedPartRenderer.GetModel(path)?.render!=null?InstancedPartRenderer.GetModel(path).layout:(Bounds?)null;
-                    if(!loaded.TryGetValue(part,out mesh))
-                    {
-                        mesh=BuildingMeshUtils.CombineModuleMeshes(prefab,out Material[] partMaterials);
-                        if(mesh==null)return null;
-                        owned.Add(mesh);loaded[part]=mesh;loadedMaterials[part]=partMaterials;
-                    }
-                    return mesh.bounds;
+                    mesh = LoadPart(part, prefab);
+                    return mesh != null ? mesh.bounds : (Bounds?)null;
                 }
                 void Place(string part,Mesh mesh,string path,List<Matrix4x4> transforms)
                 {

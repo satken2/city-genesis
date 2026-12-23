@@ -824,7 +824,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             vertices[v] = matrix.MultiplyPoint3x4(vertices[v]);
         }
         meshInstance.vertices = vertices;
-        meshInstance.RecalculateNormals();
+        BuildingMeshUtils.UpdateNormals(meshInstance, moduleMaterials, matrix);
         meshInstance.RecalculateBounds();
         BuildingMotionParts.Collect(roofpropModule, mf.transform, matrix, rotation);
 
@@ -920,12 +920,12 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             vertices[v] = matrix.MultiplyPoint3x4(vertices[v]);
         }
         meshInstance.vertices = vertices;
-        meshInstance.RecalculateNormals();
+        Material[] moduleMaterials = BuildingMeshUtils.GetModuleMaterials(entranceModule);
+        BuildingMeshUtils.UpdateNormals(meshInstance, moduleMaterials, matrix);
         meshInstance.RecalculateBounds();
         BuildingMotionParts.Collect(entranceModule, sourceFilter.transform, matrix, rotation);
 
         int subMeshCount = meshInstance.subMeshCount;
-        Material[] moduleMaterials = BuildingMeshUtils.GetModuleMaterials(entranceModule);
         for (int si = 0; si < subMeshCount; si++)
         {
             combineInstances.Add(new CombineInstance

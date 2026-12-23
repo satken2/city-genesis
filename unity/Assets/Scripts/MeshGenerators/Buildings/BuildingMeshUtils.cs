@@ -6,6 +6,26 @@ using GeneratedModels;
 
 public static class BuildingMeshUtils
 {
+    // 葉の法線は枝葉のまとまりに沿って焼いてある。頂点を直接動かした部品だけ、法線にも同じ配置を反映する。
+    internal static void UpdateNormals(Mesh mesh, IReadOnlyList<Material> materials, Matrix4x4? placement = null)
+    {
+        if (materials != null && mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.Color))
+        {
+            for (int i = 0; i < materials.Count; i++)
+            {
+                if (!BuildingManager.UsesFoliageShader(materials[i])) continue;
+                if (!placement.HasValue) return;
+                var transform = placement.Value.inverse.transpose;
+                Vector3[] normals = mesh.normals;
+                for (int v = 0; v < normals.Length; v++)
+                    normals[v] = transform.MultiplyVector(normals[v]).normalized;
+                mesh.normals = normals;
+                return;
+            }
+        }
+        mesh.RecalculateNormals();
+    }
+
     private static readonly StageMarker combineModuleMarker = new StageMarker("Building.CombineModuleMeshes");
     private static readonly StageMarker parcelContextMarker = new StageMarker("Building.ParcelContext");
     private static readonly StageMarker findParcelManagerMarker = new StageMarker("Building.FindParcelManager");

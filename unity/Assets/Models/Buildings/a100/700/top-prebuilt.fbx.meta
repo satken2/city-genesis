@@ -44,6 +44,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: PROP_PINE_GREEN
     second: {fileID: 2100000, guid: 5d892ebf95dd4e3f8e53582c4d46d827, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SHRUB_GREEN
+    second: {fileID: 2100000, guid: 083309c309fc4ae8bdee4d157406af62, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -113,7 +113,7 @@ public class MashupBuildingMeshBuilder : IBuildingMeshGenerator
         finalMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
         if (combineInstances.Count > 0) finalMesh.CombineMeshes(combineInstances.ToArray(), false, true);
         finalMesh.RecalculateBounds();
-        finalMesh.RecalculateNormals();
+        BuildingMeshUtils.UpdateNormals(finalMesh, materials);
 
         CleanupMeshes(temporaryMeshes);
 
