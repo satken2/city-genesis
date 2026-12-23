@@ -71,7 +71,7 @@
     "scenarioTools": "Масове редагування міста сценарію: завершити дороги й будівлі, створити ресурси й економічні суб'єкти, налаштувати кваліфікацію містян.",
     "questEdit": "Редагування умов, терміну, нагород і назви досягнення.",
     "propertyEdit": "Пряме редагування значень об'єкта зі збереженням.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

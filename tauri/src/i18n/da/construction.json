@@ -45,10 +45,6 @@
       "rotateHint": "Træk med midterknappen Roter"
     },
     "back": "Tilbage",
-    "unlock": "Lås op: {{points}} p",
-    "unlockTitle": "Lås bygning op",
-    "unlockMessage": "Vil du låse \"{{name}}\" op for {{required}} p?\nPoint til rådighed: {{available}} p. Når den er låst op, kan du bygge så mange, du vil, til den normale byggepris.",
-    "unlockConfirm": "Lås op",
     "group": {
       "publicService": "Offentlig service",
       "infrastructure": "Infrastrukturanlæg",

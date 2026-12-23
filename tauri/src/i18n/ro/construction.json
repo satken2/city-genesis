@@ -45,10 +45,6 @@
       "rotateHint": "Tragere cu butonul din mijloc Rotire"
     },
     "back": "Înapoi",
-    "unlock": "Deblochează: {{points}} pct.",
-    "unlockTitle": "Deblocare clădire",
-    "unlockMessage": "Deblochezi „{{name}}” pentru {{required}} pct.?\nPuncte disponibile: {{available}}. După deblocare poți construi oricâte, la costul obișnuit de construcție.",
-    "unlockConfirm": "Deblochează",
     "group": {
       "publicService": "Servicii publice",
       "infrastructure": "Infrastructură",

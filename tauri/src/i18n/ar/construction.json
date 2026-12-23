@@ -45,10 +45,6 @@
       "rotateHint": "سحب بالزر الأوسط: تدوير"
     },
     "back": "رجوع",
-    "unlock": "فتح: {{points}} نقطة",
-    "unlockTitle": "فتح مبنى",
-    "unlockMessage": "هل تريد فتح \"{{name}}\" مقابل {{required}} نقطة؟\nالنقاط المتاحة: {{available}}. بعد الفتح يمكنك بناء أي عدد منه بتكلفة البناء المعتادة.",
-    "unlockConfirm": "فتح",
     "group": {
       "publicService": "الخدمات العامة",
       "infrastructure": "منشآت البنية التحتية",

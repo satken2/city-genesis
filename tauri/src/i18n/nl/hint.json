@@ -71,7 +71,7 @@
     "scenarioTools": "Bewerk de scenariostad in één keer: wegen en gebouwen direct voltooien, hulpbronnen en economische actoren maken, vaardigheden van burgers bijstellen.",
     "questEdit": "Bewerk voorwaarden, deadline, beloningen en naam van een prestatie.",
     "propertyEdit": "Wijzig waarden van een entiteit direct en sla ze op.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

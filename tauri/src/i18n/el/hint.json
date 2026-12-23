@@ -71,7 +71,7 @@
     "scenarioTools": "Μαζική επεξεργασία της πόλης του σεναρίου: ολοκλήρωση δρόμων και κτιρίων, δημιουργία πόρων και οικονομικών φορέων, ρύθμιση δεξιοτήτων πολιτών.",
     "questEdit": "Επεξεργαστείτε συνθήκες, προθεσμία, ανταμοιβές και όνομα επιτεύγματος.",
     "propertyEdit": "Άμεση επεξεργασία και αποθήκευση τιμών μιας οντότητας.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

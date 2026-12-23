@@ -46,7 +46,6 @@
       "cars": "{{value}} auto",
       "createdDateHint": "Mostra la data di creazione dell'edificio.",
       "railwayLengthHint": "Lunghezza totale dei binari ferroviari e delle monorotaie. Il doppio binario conta due volte; i binari in sede stradale non sono inclusi."
-    },
-    "suburbPoints": "Punti sviluppo"
+    }
   }
 }

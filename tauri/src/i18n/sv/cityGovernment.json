@@ -46,7 +46,6 @@
       "cars": "{{value}} st.",
       "createdDateHint": "Visar datumet då byggnaden skapades.",
       "railwayLengthHint": "Total längd på järnvägs- och monorailspår. Dubbelspår räknas två gånger, och spår som delas med väg räknas inte."
-    },
-    "suburbPoints": "Utvecklingspoäng"
+    }
   }
 }

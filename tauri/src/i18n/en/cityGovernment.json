@@ -46,7 +46,6 @@
       "cars": "{{value}}",
       "createdDateHint": "Shows the date the building was created.",
       "railwayLengthHint": "Total railway and monorail track length. Double track counts twice; tracks shared with roads are excluded."
-    },
-    "suburbPoints": "Development Points"
+    }
   }
 }

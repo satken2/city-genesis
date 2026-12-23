@@ -63,16 +63,12 @@ type SuburbDetail = {
   current_population: number;
   household_records: number;
   citizen_records: number;
-  unlock_cost: number;
   annexed_epoch: number | null;
   street_pattern: string;
   entrance_node_ids: number[];
   connected_entrance_node_ids: number[];
   road_connected: boolean;
   can_annex: boolean;
-  suburb_points: number;
-  suburb_points_earned: number;
-  suburb_points_spent: number;
   skill_averages: Record<SkillKey, number>;
   estimated_infra: {
     electricity: number;
@@ -169,7 +165,6 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
       titleKey: "suburb.annexConfirmTitle",
       message: t("suburb.annexConfirmMessage", {
         name: detail.name || t("suburb.defaultName"),
-        cost: detail.unlock_cost.toLocaleString(locale),
         population: detail.target_population.toLocaleString(locale),
       }),
       confirmLabel: t("suburb.annexButton"),
@@ -256,7 +251,6 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
     return <div className="suburb-detail__message suburb-detail__message--error">{error ?? t("common.fetchError")}</div>;
   }
 
-  const hasEnoughPoints = detail.suburb_points >= detail.unlock_cost;
   const scenarioDirty =
     editStatus !== detail.status ||
     editProfile !== detail.profile ||
@@ -339,25 +333,8 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
       {!detail.is_annexed && !scenarioMode && (
         <section className="suburb-detail__card suburb-detail__annex-card">
           <h3 className="suburb-detail__heading">{t("suburb.sectionAnnexation")}</h3>
-          <dl className="suburb-detail__grid">
-            <div className="suburb-detail__row">
-              <dt>{t("suburb.unlockCost")}</dt>
-              <dd className="suburb-detail__figure">
-                {formatNum(detail.unlock_cost)} {t("suburb.unitPoints")}
-              </dd>
-            </div>
-            <div className="suburb-detail__row">
-              <dt>{t("suburb.availablePoints")}</dt>
-              <dd className={hasEnoughPoints ? "suburb-detail__ok" : "suburb-detail__danger"}>
-                {formatNum(detail.suburb_points)} {t("suburb.unitPoints")}
-              </dd>
-            </div>
-          </dl>
           {!detail.road_connected && (
             <p className="suburb-detail__note suburb-detail__note--warn">{t("suburb.needRoadConnection")}</p>
-          )}
-          {!hasEnoughPoints && (
-            <p className="suburb-detail__note suburb-detail__note--danger">{t("suburb.insufficientPoints")}</p>
           )}
           <button
             type="button"

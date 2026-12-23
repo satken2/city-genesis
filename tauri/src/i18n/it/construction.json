@@ -45,10 +45,6 @@
       "rotateHint": "Trascinamento col tasto centrale Ruota"
     },
     "back": "Indietro",
-    "unlock": "Sblocca: {{points}} pt",
-    "unlockTitle": "Sblocca edificio",
-    "unlockMessage": "Sbloccare \"{{name}}\" per {{required}} pt?\nPunti disponibili: {{available}} pt. Una volta sbloccato, potrai costruirne quanti ne vuoi al normale costo di costruzione.",
-    "unlockConfirm": "Sblocca",
     "group": {
       "publicService": "Servizi pubblici",
       "infrastructure": "Infrastrutture",

@@ -45,10 +45,6 @@
       "rotateHint": "Seret butang tengah Putar"
     },
     "back": "Kembali",
-    "unlock": "Buka: {{points}} mata",
-    "unlockTitle": "Buka bangunan",
-    "unlockMessage": "Buka \"{{name}}\" dengan {{required}} mata?\nMata yang ada: {{available}}. Selepas dibuka, anda boleh membina seberapa banyak yang anda mahu dengan kos pembinaan biasa.",
-    "unlockConfirm": "Buka",
     "group": {
       "publicService": "Perkhidmatan awam",
       "infrastructure": "Infrastruktur",

@@ -46,7 +46,6 @@
       "cars": "{{value}}",
       "createdDateHint": "Affiche la date de création du bâtiment.",
       "railwayLengthHint": "Longueur totale des voies ferrées et de monorail. Les doubles voies comptent deux fois ; les voies partagées avec les routes sont exclues."
-    },
-    "suburbPoints": "Points de développement"
+    }
   }
 }

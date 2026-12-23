@@ -71,7 +71,7 @@
     "scenarioTools": "Rediger scenariets by samlet: færdiggør veje og bygninger med det samme, opret ressourcer og aktører, og justér borgernes kvalifikationer.",
     "questEdit": "Rediger betingelser, frist, belønninger og navn for et mål.",
     "propertyEdit": "Ændr en entitets værdier direkte, og gem dem.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

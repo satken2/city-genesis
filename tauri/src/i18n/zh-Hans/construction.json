@@ -45,10 +45,6 @@
       "rotateHint": "中键拖动 旋转"
     },
     "back": "返回",
-    "unlock": "解锁：{{points}} 点",
-    "unlockTitle": "解锁建筑",
-    "unlockMessage": "要用 {{required}} 点解锁“{{name}}”吗？\n持有点数：{{available}} 点。解锁后，只需支付建设费用即可建造任意数量。",
-    "unlockConfirm": "解锁",
     "group": {
       "publicService": "公共服务",
       "infrastructure": "基础设施",

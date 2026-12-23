@@ -530,8 +530,6 @@ export type AgentMasterEntry = {
   model_type?: number;
   // Variant placeable only in scenario authoring mode. Hide from normal-play construction panels.
   template_only?: boolean;
-  // Development points spent once to unlock this variant in the construction panel. Unset means available from the start.
-  unlock_points?: number;
   // Slum. Only the simulation places, grows, and shrinks it; the city cannot build it and can only explode it,
   // so it never appears in construction panels (including scenario mode).
   slum?: boolean;

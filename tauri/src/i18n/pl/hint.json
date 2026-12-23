@@ -71,7 +71,7 @@
     "scenarioTools": "Zbiorcza edycja miasta scenariusza: ukończ wszystkie drogi i budynki, twórz zasoby i podmioty gospodarcze, dostosuj umiejętności obywateli.",
     "questEdit": "Edytuj warunki, termin, nagrody i nazwę osiągnięcia.",
     "propertyEdit": "Edytuj wartości encji bezpośrednio i zapisz.",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

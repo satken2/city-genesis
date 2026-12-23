@@ -46,7 +46,6 @@
       "cars": "{{value}}",
       "createdDateHint": "Muestra la fecha de creación del edificio.",
       "railwayLengthHint": "Longitud total de vías férreas y de monorriel. Las vías dobles cuentan dos veces; se excluyen las vías compartidas con carreteras."
-    },
-    "suburbPoints": "Puntos de desarrollo"
+    }
   }
 }

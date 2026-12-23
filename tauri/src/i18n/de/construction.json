@@ -45,10 +45,6 @@
       "rotateHint": "Mittlere Maustaste ziehen: Drehen"
     },
     "back": "Zurück",
-    "unlock": "Freischalten: {{points}} P",
-    "unlockTitle": "Gebäude freischalten",
-    "unlockMessage": "„{{name}}“ für {{required}} P freischalten?\nVerfügbare Punkte: {{available}} P. Danach können Sie zu den üblichen Baukosten beliebig viele davon bauen.",
-    "unlockConfirm": "Freischalten",
     "group": {
       "publicService": "Öffentlicher Dienst",
       "infrastructure": "Infrastruktureinrichtungen",

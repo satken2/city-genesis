@@ -499,7 +499,6 @@ public static class Constants
     public const int SPACE_OFFICE = 16;
     public const int SPACE_LODGING = 64;
     public const int SPACE_SUBURB = 128;
-    public const int SUBURB_INITIAL_POINTS = 1000;
     public const string SUBURB_PROFILE_LOW_SKILL = "low_skill";
     public const string SUBURB_PROFILE_STANDARD = "standard";
     public const string SUBURB_PROFILE_HIGH_SKILL = "high_skill";

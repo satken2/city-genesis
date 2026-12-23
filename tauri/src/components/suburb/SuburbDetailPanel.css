@@ -98,20 +98,12 @@
   font-weight: 600;
 }
 
-.suburb-detail__figure {
-  color: var(--ui-accent);
-}
-
 .suburb-detail__ok {
   color: var(--ui-good);
 }
 
 .suburb-detail__warn {
   color: var(--ui-warn);
-}
-
-.suburb-detail__danger {
-  color: var(--ui-danger);
 }
 
 .suburb-detail__note {
@@ -127,14 +119,6 @@
   border: 1px solid var(--ui-warn-edge);
   border-radius: var(--ui-radius);
   color: var(--ui-warn-fg);
-}
-
-.suburb-detail__note--danger {
-  padding: 6px 8px;
-  background: var(--ui-danger-bg);
-  border: 1px solid var(--ui-danger-edge);
-  border-radius: var(--ui-radius);
-  color: var(--ui-danger-fg);
 }
 
 .suburb-detail__alert {

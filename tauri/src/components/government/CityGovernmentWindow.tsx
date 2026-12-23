@@ -43,7 +43,6 @@ type CityOverview = {
   average_wage: number;
   average_rent: number;
   city_score: number;
-  suburb_points?: number;
 };
 
 type MetricKey = Exclude<keyof GovernmentAgent, "agent_id" | "name" | "status">;
@@ -230,16 +229,6 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       label: t("cityGovernment.cityScore"),
       value: overview.city_score.toLocaleString(locale, { maximumFractionDigits: 1 }),
     },
-    ...(overview.suburb_points != null
-      ? [
-          {
-            key: "suburbPoints",
-            label: t("cityGovernment.suburbPoints"),
-            value: overview.suburb_points.toLocaleString(locale),
-            unit: t("suburb.unitPoints"),
-          },
-        ]
-      : []),
   ];
 
   return (

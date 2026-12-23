@@ -172,17 +172,6 @@
   cursor: default;
 }
 
-/* The unlock button sits on the grayed-out card itself, so the card and its price read as one entry. */
-.bc-locked-variant {
-  position: relative;
-}
-
-.bc-unlock-btn {
-  position: absolute;
-  inset-block-end: 4px;
-  inset-inline-end: 8px;
-}
-
 
 .bc-tile-grid {
   display: grid;

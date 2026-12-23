@@ -46,7 +46,6 @@
       "cars": "{{value}} unit",
       "createdDateHint": "Menampilkan tanggal bangunan dibuat.",
       "railwayLengthHint": "Total panjang rel kereta dan monorel. Rel ganda dihitung dua kali, dan rel yang berada di badan jalan tidak dihitung."
-    },
-    "suburbPoints": "Poin pembangunan"
+    }
   }
 }

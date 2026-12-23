@@ -71,7 +71,7 @@
     "scenarioTools": "批次編輯場景中的城市：可一鍵完工道路和建築、建立資源和經濟主體、調整市民技能。",
     "questEdit": "編輯達成目標的條件、期限、獎勵和名稱。",
     "propertyEdit": "直接改寫實體的值並儲存。",
-    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or spend points to annex it.",
+    "suburbDetail": "Inspect the suburban area's resident profile, road connections, and estimated utility demand, or annex it.",
     "suburbCreation": "Left-click in the 3D view to draw the boundary polygon and right-click to close it. Then Shift+Left-Click (or switch to Place Entrances) along the perimeter to add entrances."
   }
 }

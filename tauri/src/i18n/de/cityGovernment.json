@@ -46,7 +46,6 @@
       "cars": "{{value}}",
       "createdDateHint": "Zeigt das Erstellungsdatum des Gebäudes an.",
       "railwayLengthHint": "Gesamtlänge der Gleise von Eisenbahn und Einschienenbahn. Zweigleisige Strecken zählen doppelt; im Straßenraum verlegte Gleise sind nicht enthalten."
-    },
-    "suburbPoints": "Entwicklungspunkte"
+    }
   }
 }

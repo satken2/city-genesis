@@ -50,7 +50,6 @@ type SuburbPreview = {
   street_count: number;
   house_count: number;
   target_population: number;
-  unlock_cost: number;
   estimated_infra: {
     electricity: number;
     water: number;
@@ -425,12 +424,6 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
                 <dt>{t("suburb.estimatedPopulation")}</dt>
                 <dd>
                   {formatNum(preview.target_population)} {t("suburb.unitPeople")}
-                </dd>
-              </div>
-              <div className="suburb-create__stat-row">
-                <dt>{t("suburb.unlockCost")}</dt>
-                <dd>
-                  {formatNum(preview.unlock_cost)} {t("suburb.unitPoints")}
                 </dd>
               </div>
               <div className="suburb-create__stat-row">

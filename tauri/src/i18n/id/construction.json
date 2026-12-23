@@ -45,10 +45,6 @@
       "rotateHint": "Seret tengah Putar"
     },
     "back": "Kembali",
-    "unlock": "Buka: {{points}} poin",
-    "unlockTitle": "Buka bangunan",
-    "unlockMessage": "Buka \"{{name}}\" dengan {{required}} poin?\nPoin tersedia: {{available}}. Setelah dibuka, Anda dapat membangun sebanyak yang Anda mau dengan biaya konstruksi biasa.",
-    "unlockConfirm": "Buka",
     "group": {
       "publicService": "Layanan publik",
       "infrastructure": "Fasilitas infrastruktur",

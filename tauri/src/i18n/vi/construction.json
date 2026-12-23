@@ -45,10 +45,6 @@
       "rotateHint": "Kéo chuột giữa: xoay"
     },
     "back": "Quay lại",
-    "unlock": "Mở khóa: {{points}} điểm",
-    "unlockTitle": "Mở khóa công trình",
-    "unlockMessage": "Mở khóa \"{{name}}\" với {{required}} điểm?\nĐiểm hiện có: {{available}}. Sau khi mở khóa, bạn có thể xây bao nhiêu tùy thích với chi phí xây dựng thông thường.",
-    "unlockConfirm": "Mở khóa",
     "group": {
       "publicService": "Dịch vụ công",
       "infrastructure": "Hạ tầng",

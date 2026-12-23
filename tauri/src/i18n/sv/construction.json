@@ -45,10 +45,6 @@
       "rotateHint": "Dra med mittknappen Rotera"
     },
     "back": "Tillbaka",
-    "unlock": "Lås upp: {{points}} p",
-    "unlockTitle": "Lås upp byggnad",
-    "unlockMessage": "Låsa upp ”{{name}}” för {{required}} p?\nTillgängliga poäng: {{available}} p. När den är upplåst kan du bygga hur många du vill till vanlig byggkostnad.",
-    "unlockConfirm": "Lås upp",
     "group": {
       "publicService": "Offentlig service",
       "infrastructure": "Infrastruktur",

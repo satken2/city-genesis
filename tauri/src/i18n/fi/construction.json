@@ -45,10 +45,6 @@
       "rotateHint": "Keskipainikkeella vetäminen kiertää"
     },
     "back": "Takaisin",
-    "unlock": "Avaa: {{points}} p",
-    "unlockTitle": "Avaa rakennus",
-    "unlockMessage": "Avataanko ”{{name}}” hintaan {{required}} p?\nKäytettävissä: {{available}} p. Avaamisen jälkeen voit rakentaa niitä niin monta kuin haluat tavalliseen rakennushintaan.",
-    "unlockConfirm": "Avaa",
     "group": {
       "publicService": "Julkiset palvelut",
       "infrastructure": "Infrastruktuuri",

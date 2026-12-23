@@ -46,7 +46,6 @@
       "cars": "{{value}}輛",
       "createdDateHint": "顯示建築的建立日期。",
       "railwayLengthHint": "鐵路和單軌軌道的總長度。複線按兩條軌道計算，不含與道路共用的軌道。"
-    },
-    "suburbPoints": "發展點數"
+    }
   }
 }
