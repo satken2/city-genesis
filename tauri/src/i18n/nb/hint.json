@@ -43,6 +43,7 @@
     "zoneDetail": "Se bydelens befolkning og tilbudet av parseller, og endre navn, farge og byggeregler. Grensene endrer du i «Rediger bydeler».",
     "cityDevelopmentArea": "Mal området med Ctrl+dra, sjekk planlagte veier og parseller med «Forhåndsvis», og bekreft. Dra for å panorere, rull for å zoome.",
     "cityDevelopmentAutoGrowth": "Angi utvidelsesstørrelsen, kontroller planen med Forhåndsvisning og bekreft. Du kan valgfritt bruke Ctrl+dra over eksisterende veier for å avgrense området. Dra for å panorere; rull for å zoome.",
+    "dioramaBrush": "Mal de valgte bygningstypene og høyden på parsellene med Ctrl+dra. Dra for å panorere, rull for å zoome.",
     "cityMap": "Kart over hele byen. Dra for å panorere, rull for å zoome. Bytt lag og varmekart, og søk etter steder, få veibeskrivelse og sett nåler til venstre.",
     "bulldozer": "Klikk for å slette tomme parseller, planlagte bygninger, veier og spor samt enkeltvis plasserte dekorobjekter. Trykk på knappen igjen for å avslutte.",
     "bulldozerInstant": "Klikk for å slette bygninger, veier, tomme parseller og dekorobjekter umiddelbart (bygninger og veier under bygging eller ferdige, samt spredte dekorobjekter, ber om bekreftelse). Bygninger forsvinner med leietakere og innbyggere, uten angring. Rådhus og delstrekninger for kollektivtransport er beskyttet.",

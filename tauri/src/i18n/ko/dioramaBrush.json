@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "지우개",
+    "balance": "수요와 공급",
+    "goods": {
+      "sundries": "잡화·내구재",
+      "lodging": "숙박",
+      "clerical_service": "사무 대행",
+      "industrial_goods": "공업 제품"
+    }
+  }
+}

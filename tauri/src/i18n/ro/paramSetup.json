@@ -204,6 +204,11 @@
     "confirmStartTitle": "Începi jocul?",
     "unsavedChangesWarning": "Dacă începi, modificările nesalvate din jocul curent se vor pierde.",
     "startSettingsHeading": "Setările orașului",
+    "playMode": {
+      "label": "Mod de joc",
+      "0": "Mod simulare economică",
+      "4": "Mod dioramă"
+    },
     "cityNameLabel": "Numele orașului",
     "insigniaLabel": "Stemă și drapel",
     "languageLabel": "Limba numelor din oraș",

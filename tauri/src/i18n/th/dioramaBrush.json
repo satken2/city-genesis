@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "ยางลบ",
+    "balance": "อุปสงค์และอุปทาน",
+    "goods": {
+      "sundries": "ของใช้เบ็ดเตล็ดและสินค้าคงทน",
+      "lodging": "ที่พัก",
+      "clerical_service": "บริการงานธุรการ",
+      "industrial_goods": "ผลิตภัณฑ์อุตสาหกรรม"
+    }
+  }
+}

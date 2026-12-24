@@ -35,6 +35,7 @@
  * If it differs from the scenario, the core regenerates names within the city. Settings the author fixed
  * (scenario_fixed_options of the scenario or tutorial list item) are hidden and keep the scenario values, except a
  * fixed language, which starts in the app language. Others are selectable with scenario values as defaults.
+ * The play mode (economic simulation or diorama) is one of them; the core stores it in the city.
  */
 import { PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 
@@ -59,7 +60,7 @@ import newGameBgImage from "../../assets/images/quest_complete_bg.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
 import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
-import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
+import { ASSET_PACK_STANDARD, CITY_PLAY_MODES, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
 import type { ScenarioIntro } from "../common/InfoDialogWindow";
 
@@ -134,7 +135,7 @@ type ConfirmSelection = {
 type AssistOption = Extract<ScenarioStartOption, "skip_construction" | "free_supply">;
 
 /** Scenario starting options listed after the common fields (scenario starts only). */
-type ExtraStartOption = Exclude<ScenarioStartOption, "city_name" | "language" | "simulation_days" | AssistOption>;
+type ExtraStartOption = Exclude<ScenarioStartOption, "play_mode" | "city_name" | "language" | "simulation_days" | AssistOption>;
 
 /** Value lists and translation key prefixes for ExtraStartOption. */
 const EXTRA_START_OPTIONS: { key: ExtraStartOption; values: number[]; labelKey: string }[] = [
@@ -325,7 +326,7 @@ export function NewGameWindow({
         scenario,
         fixedOptions: scenario.scenario_fixed_options ?? [],
         defaultLanguage: defaultLang,
-        playMode: PLAY_MODE_NORMAL,
+        playMode: scenario.play_mode ?? PLAY_MODE_NORMAL,
         tutorialId: null,
       });
     },
@@ -678,6 +679,28 @@ export function NewGameWindow({
 
             {hasStartFields && (
               <div className="new-game-confirm-fields">
+                {/* Play mode (scenario starts only) */}
+                {confirmScenario && !fixedOptions.has("play_mode") && (
+                  <div className="new-game-confirm-field" data-option="play_mode">
+                    <span className="new-game-confirm-label">{t("newGame.playMode.label")}</span>
+                    <div className="new-game-confirm-days">
+                      {CITY_PLAY_MODES.map((mode) => (
+                        <button
+                          key={mode}
+                          className={`new-game-confirm-days-btn new-game-confirm-mode-btn ${confirmSelection.playMode === mode ? "active" : ""}`}
+                          onClick={() => setConfirmSelection({ ...confirmSelection, playMode: mode })}
+                          disabled={busy}
+                          type="button"
+                          aria-pressed={confirmSelection.playMode === mode}
+                        >
+                          {t(`newGame.playMode.${mode}`)}
+                        </button>
+                      ))}
+                    </div>
+                    <span className="new-game-confirm-note">{t("newGame.simulationDaysNote")}</span>
+                  </div>
+                )}
+
                 {/* City language */}
                 {!fixedOptions.has("language") && (
                   <div className="new-game-confirm-field" data-option="language">

@@ -31,6 +31,7 @@ import {
 const PLAY_MODE_NORMAL = 0;
 const PLAY_MODE_SCENARIO = 1;
 const PLAY_MODE_TUTORIAL = 2;
+const PLAY_MODE_DIORAMA = 4;
 const GAME_VERIFIED = 0;
 const POLL_INTERVAL_MS = 5000;
 
@@ -487,7 +488,7 @@ interface CreateSessionArgs {
 /** 新規ゲームのセッションを作る(`create_session`)。追加の指定はクエリパラメータでコアへ渡す。 */
 export async function createSession(args: CreateSessionArgs): Promise<void> {
   const playMode = args.playMode ?? PLAY_MODE_NORMAL;
-  if (![PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL].includes(playMode)) throw "PLAY_MODE_FORBIDDEN";
+  if (![PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_DIORAMA].includes(playMode)) throw "PLAY_MODE_FORBIDDEN";
   const scenarioId = args.scenarioId ?? null;
   await verifyCore();
   if (scenarioId !== null) await validateLoad(scenarioId, true, args.acceptBalanceChange ?? false);

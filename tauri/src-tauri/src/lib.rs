@@ -28,6 +28,7 @@ use tauri::{Emitter, LogicalPosition, LogicalSize, Manager, Monitor, WebviewUrl,
 const PLAY_MODE_NORMAL: i32 = 0;
 const PLAY_MODE_SCENARIO: i32 = 1;
 const PLAY_MODE_TUTORIAL: i32 = 2;
+const PLAY_MODE_DIORAMA: i32 = 4;
 // GET /sessions の verification_status。コアと共有する定数と値を揃える。
 const GAME_VERIFIED: i64 = 0;
 
@@ -480,7 +481,7 @@ async fn create_session(
     scenario_intro: Option<serde_json::Value>,
 ) -> Result<(), ApiFailure> {
     let play_mode = play_mode.unwrap_or(PLAY_MODE_NORMAL);
-    if !matches!(play_mode, PLAY_MODE_NORMAL | PLAY_MODE_SCENARIO | PLAY_MODE_TUTORIAL) {
+    if !matches!(play_mode, PLAY_MODE_NORMAL | PLAY_MODE_SCENARIO | PLAY_MODE_TUTORIAL | PLAY_MODE_DIORAMA) {
         return Err("PLAY_MODE_FORBIDDEN".into());
     }
     log::info!(

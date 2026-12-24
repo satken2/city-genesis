@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Radieră",
+    "balance": "Cerere și ofertă",
+    "goods": {
+      "sundries": "Articole diverse și bunuri durabile",
+      "lodging": "Cazare",
+      "clerical_service": "Servicii de birou",
+      "industrial_goods": "Produse industriale"
+    }
+  }
+}

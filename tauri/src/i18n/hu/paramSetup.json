@@ -204,6 +204,11 @@
     "confirmStartTitle": "Elindítod a játékot?",
     "unsavedChangesWarning": "Indításkor a jelenlegi játék nem mentett változásai elvesznek.",
     "startSettingsHeading": "A város beállításai",
+    "playMode": {
+      "label": "Játékmód",
+      "0": "Gazdasági szimuláció mód",
+      "4": "Dioráma mód"
+    },
     "cityNameLabel": "Város neve",
     "insigniaLabel": "Címer és városzászló",
     "languageLabel": "A városon belüli nevek nyelve",

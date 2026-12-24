@@ -43,6 +43,7 @@
     "zoneDetail": "Tarkista kaupunginosan väestö sekä tonttien kysyntä ja tarjonta, ja muuta nimeä, väriä ja rakentamismääräyksiä. Aluetta muutetaan Kaupunginosien muokkaus -ikkunassa.",
     "cityDevelopmentArea": "Maalaa kehitettävä alue Ctrl+vedolla, tarkista suunnitellut tiet ja tontit Esikatselulla ja vahvista. Veto siirtää karttaa, rulla zoomaa.",
     "cityDevelopmentAutoGrowth": "Aseta laajennuksen määrä, tarkista suunnitelma Esikatselulla ja vahvista. Halutessasi rajaa aluetta vetämällä Ctrl pohjassa olemassa olevien teiden päälle. Vedä liikuttaaksesi karttaa; vieritä zoomataksesi.",
+    "dioramaBrush": "Maalaa valitut rakennustyypit ja korkeus tonteille Ctrl+vedolla. Veto siirtää karttaa, rulla zoomaa.",
     "cityMap": "Koko kaupungin kartta. Veto siirtää karttaa, rulla zoomaa. Vaihda tasoja ja lämpökarttoja; sivupalkissa voit hakea paikkoja, saada reittiohjeet ja lisätä nastoja.",
     "bulldozer": "Napsautus poistaa tyhjiä tontteja, suunniteltuja rakennuksia, teitä ja raiteita sekä yksittäin sijoitettuja koriste-esineitä. Painikkeen uusi painallus lopettaa.",
     "bulldozerInstant": "Napsautus poistaa heti rakennuksia, teitä, tyhjiä tontteja ja maaston koriste-esineitä (rakenteilla olevat tai valmiit rakennukset ja tiet sekä levitetyt koriste-esineet pyytävät vahvistuksen). Rakennus katoaa vuokralaisineen ja asukkaineen, eikä poistoa voi perua. Kaupungintaloa ja joukkoliikenteen osuuksia ei voi poistaa.",

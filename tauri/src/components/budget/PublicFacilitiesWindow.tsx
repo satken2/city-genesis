@@ -1,4 +1,5 @@
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
+import { usePlayMode } from "../../hooks/usePlayMode";
 import { formatExactAmount } from "../../utils/money";
 import { resolveIntlLocale } from "../../utils/locale";
 import { describeError } from "../../utils/errors";
@@ -24,7 +25,7 @@ import { describeError } from "../../utils/errors";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PRODUCT_ELECTRICITY } from "../../constants";
+import { PLAY_MODE_DIORAMA, PRODUCT_ELECTRICITY } from "../../constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { StatusBadge } from "../common/StatusBadge";
@@ -281,6 +282,7 @@ export function PublicFacilitiesWindow({
   const masterData = useMasterData();
   const marketHistory = useEpochCachedStats<PublicServiceHistoryData>(apiBaseUrl, "/api/v1/stats/market_price");
   const infraProducts = useInfraProducts(apiBaseUrl);
+  const diorama = usePlayMode(apiBaseUrl) === PLAY_MODE_DIORAMA;
   const [simulationDays, setSimulationDays] = useState(30);
 
   const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -512,7 +514,8 @@ export function PublicFacilitiesWindow({
             {activeProduct && (
               <ServicePriceCard
                 product={activeProduct}
-                row={servicePrices[activeProduct.id]}
+                // A diorama has no prices, so the card shows only supply and demand.
+                row={diorama ? undefined : servicePrices[activeProduct.id]}
                 supply={serviceSupplies[activeProduct.id]}
                 infrastructureCapacity={infrastructureCapacity}
                 capacityLabel={infrastructure ? t(`publicServiceTrend.${infrastructure.capacityLabel}`) : undefined}

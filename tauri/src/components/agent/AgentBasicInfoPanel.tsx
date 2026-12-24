@@ -119,11 +119,14 @@ function resolveStatusSinceLabel(agent: AgentData): StatusSinceLabel {
 
 type AgentBasicInfoPanelProps = {
   agent: AgentData;
+  /** Whether to show reserves, income, and expenditure. */
+  showAccounts: boolean;
   onNavigate: (entityId: string) => void;
 };
 
 export function AgentBasicInfoPanel({
   agent,
+  showAccounts,
   onNavigate,
 }: AgentBasicInfoPanelProps) {
   const { t, i18n } = useTranslation();
@@ -151,32 +154,36 @@ export function AgentBasicInfoPanel({
           <EpochDate daysSinceEpoch={agent.status_from} />
         </span>
 
-        <span className="agent-detail-label">
-          {t("agent.reserves")}
-        </span>
-        <span className="agent-detail-value">
-          {formatCurrency(agent.reserves)}
-        </span>
+        {showAccounts && (
+          <>
+            <span className="agent-detail-label">
+              {t("agent.reserves")}
+            </span>
+            <span className="agent-detail-value">
+              {formatCurrency(agent.reserves)}
+            </span>
 
-        <span className="agent-detail-label">
-          {t("agent.revenues")}
-        </span>
-        <span className="agent-detail-value">
-          <DataList
-            values={agent.revenues}
-            formatter={formatCurrency}
-          />
-        </span>
+            <span className="agent-detail-label">
+              {t("agent.revenues")}
+            </span>
+            <span className="agent-detail-value">
+              <DataList
+                values={agent.revenues}
+                formatter={formatCurrency}
+              />
+            </span>
 
-        <span className="agent-detail-label">
-          {t("agent.expenses")}
-        </span>
-        <span className="agent-detail-value">
-          <DataList
-            values={agent.expenses}
-            formatter={formatCurrency}
-          />
-        </span>
+            <span className="agent-detail-label">
+              {t("agent.expenses")}
+            </span>
+            <span className="agent-detail-value">
+              <DataList
+                values={agent.expenses}
+                formatter={formatCurrency}
+              />
+            </span>
+          </>
+        )}
 
         {/* The members of a household that is itself a building are the humanoids it keeps running. */}
         {agent.type === TYPE_HOUSEHOLD && agent.is_bd && (

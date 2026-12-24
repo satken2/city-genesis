@@ -204,6 +204,11 @@
     "confirmStartTitle": "Mulai permainan?",
     "unsavedChangesWarning": "Jika dimulai, perubahan yang belum disimpan pada permainan saat ini akan hilang.",
     "startSettingsHeading": "Pengaturan kota",
+    "playMode": {
+      "label": "Mode permainan",
+      "0": "Mode simulasi ekonomi",
+      "4": "Mode diorama"
+    },
     "cityNameLabel": "Nama kota",
     "insigniaLabel": "Lambang & bendera kota",
     "languageLabel": "Bahasa nama di dalam kota",

@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Pyyhekumi",
+    "balance": "Kysyntä ja tarjonta",
+    "goods": {
+      "sundries": "Taloustavarat ja kestohyödykkeet",
+      "lodging": "Majoitus",
+      "clerical_service": "Toimistopalvelut",
+      "industrial_goods": "Teollisuustuotteet"
+    }
+  }
+}

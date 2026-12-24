@@ -62,6 +62,8 @@ export type ScenarioEntry = CommonSaveEntry & {
   content_revision?: number;
   /** Map dimensions in m. Unchanged even by the terrain editor. */
   map_width?: number; map_height?: number;
+  /** How the scenario starts by default (CITY_PLAY_MODES); absent in scenarios saved before the choice existed. */
+  play_mode?: number;
   /** City ground cover and monthly climate. Display the climate name text saved by the author. */
   ground_cover?: number; climate?: import("./climate").ClimateSettings;
   /** Default asset pack ID (standard is ASSET_PACK_STANDARD). Authors cannot lock it; players choose at startup. */
@@ -72,7 +74,7 @@ export type ScenarioEntry = CommonSaveEntry & {
  * Start settings the author may lock (core SCENARIO_START_OPTIONS). A locked language starts in the player's display
  * language without asking. Excludes asset packs, which players always choose.
  */
-export type ScenarioStartOption = "city_name" | "language" | "simulation_days" | "ground_cover" | "skip_construction" | "free_supply";
+export type ScenarioStartOption = "play_mode" | "city_name" | "language" | "simulation_days" | "ground_cover" | "skip_construction" | "free_supply";
 
 /** Available asset packs (owned and installed), excluding standard. */
 export type AssetPackEntry = { pack_id: string; display_name: LocalizedText };

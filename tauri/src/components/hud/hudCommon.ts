@@ -43,6 +43,10 @@ export type HudIconDef = {
   command?: string;
   /** Visible only in scenario authoring mode (author controls) */
   scenarioOnly?: boolean;
+  /** Visible only while making a diorama */
+  dioramaOnly?: boolean;
+  /** Hidden while making a diorama, which has no economy to read */
+  hiddenInDiorama?: boolean;
   /** Usable while locked because City Hall is missing (needed to found the city itself) */
   enabledWhenLocked?: boolean;
   /** Hidden in read-only mode (cities shown to the public on a public server) */
@@ -70,9 +74,10 @@ export const MENU_ICONS: HudIconDef[] = [
   { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management", disabledInInterior: true },
   { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "city_development", src: "menu_city_development.png", tooltipKey: "taskbar.menuCityDevelopment", windowType: "city_development", hiddenWhenReadOnly: true },
+  { id: "diorama_brush", src: "menu_diorama_brush.png", tooltipKey: "taskbar.menuDioramaBrush", windowType: "diorama_brush", dioramaOnly: true },
   { id: "construction_projects", src: "menu_construction.png", tooltipKey: "taskbar.menuConstructionProjects", windowType: "construction_projects" },
-  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation", enabledDuringEpoch: true },
-  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics", enabledDuringEpoch: true },
+  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation", enabledDuringEpoch: true, hiddenInDiorama: true },
+  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics", enabledDuringEpoch: true, hiddenInDiorama: true },
 ];
 
 /**

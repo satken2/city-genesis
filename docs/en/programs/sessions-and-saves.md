@@ -23,11 +23,12 @@ A scenario's management source, official status, and required DLC are separate a
 | Mode | Context |
 | --- | --- |
 | Normal | Manage a city |
+| Diorama | Build and view a cityscape without managing it |
 | Scenario | Create or edit cities and starting conditions |
 | Tutorial | Follow lesson guidance |
 | Read-only | Observe without changing the city |
 
-Play mode belongs to the session rather than being fixed in the save. The UI uses shared mode state to expose controls; final permission checks belong to the core. A city can continue in normal play after its tutorial ends.
+Play mode belongs to the session. Only the choice between normal and diorama is made in the start settings and stored in the city, so reopening it keeps the same mode. A diorama city has no prices, wages, or company accounts, so hide the screens and controls that present them; the other modes are not saved. The UI uses shared mode state to expose controls; final permission checks belong to the core. A city can continue in normal play after its tutorial ends.
 
 Creating construction plans in bulk is also a normal city operation. In normal play, it follows the same funding checks, construction start, and completion process as individual construction. Creating plans is separate from instant completion, which is exclusive to scenario editing.
 

@@ -204,6 +204,11 @@
     "confirmStartTitle": "Spel starten?",
     "unsavedChangesWarning": "Als je start, gaan niet-opgeslagen wijzigingen in je huidige spel verloren.",
     "startSettingsHeading": "Stadsinstellingen",
+    "playMode": {
+      "label": "Spelmodus",
+      "0": "Economische simulatie",
+      "4": "Dioramamodus"
+    },
     "cityNameLabel": "Naam van de stad",
     "insigniaLabel": "Wapen en stadsvlag",
     "languageLabel": "Taal van namen in de stad",

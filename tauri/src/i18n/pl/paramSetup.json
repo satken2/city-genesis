@@ -204,6 +204,11 @@
     "confirmStartTitle": "Rozpocząć grę?",
     "unsavedChangesWarning": "Rozpoczęcie spowoduje utratę niezapisanych zmian w bieżącej grze.",
     "startSettingsHeading": "Ustawienia miasta",
+    "playMode": {
+      "label": "Tryb gry",
+      "0": "Tryb symulacji ekonomicznej",
+      "4": "Tryb dioramy"
+    },
     "cityNameLabel": "Nazwa miasta",
     "insigniaLabel": "Herb i flaga miasta",
     "languageLabel": "Język nazw w mieście",

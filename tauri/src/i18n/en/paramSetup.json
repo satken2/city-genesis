@@ -204,6 +204,11 @@
     "confirmStartTitle": "Start the game?",
     "unsavedChangesWarning": "Starting will discard unsaved changes in your current game.",
     "startSettingsHeading": "City Settings",
+    "playMode": {
+      "label": "Play Mode",
+      "0": "Economic Simulation Mode",
+      "4": "Diorama Mode"
+    },
     "cityNameLabel": "City Name",
     "insigniaLabel": "Emblem & City Flag",
     "languageLabel": "Language of names in the city",

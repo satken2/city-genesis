@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Tẩy",
+    "balance": "Cung và cầu",
+    "goods": {
+      "sundries": "Tạp hóa và hàng lâu bền",
+      "lodging": "Lưu trú",
+      "clerical_service": "Dịch vụ văn phòng",
+      "industrial_goods": "Sản phẩm công nghiệp"
+    }
+  }
+}

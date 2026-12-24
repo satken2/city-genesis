@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Gum",
+    "balance": "Vraag en aanbod",
+    "goods": {
+      "sundries": "Huishoudelijke en duurzame goederen",
+      "lodging": "Overnachting",
+      "clerical_service": "Administratieve diensten",
+      "industrial_goods": "Industriële producten"
+    }
+  }
+}

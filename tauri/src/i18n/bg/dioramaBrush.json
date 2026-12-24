@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Гума",
+    "balance": "Търсене и предлагане",
+    "goods": {
+      "sundries": "Стоки за дома и дълготрайни стоки",
+      "lodging": "Настаняване",
+      "clerical_service": "Канцеларски услуги",
+      "industrial_goods": "Промишлени изделия"
+    }
+  }
+}

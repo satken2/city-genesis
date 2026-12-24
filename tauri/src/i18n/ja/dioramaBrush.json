@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "消しゴム",
+    "balance": "需要と供給",
+    "goods": {
+      "sundries": "雑貨・耐久財",
+      "lodging": "宿泊",
+      "clerical_service": "事務代行",
+      "industrial_goods": "工業製品"
+    }
+  }
+}

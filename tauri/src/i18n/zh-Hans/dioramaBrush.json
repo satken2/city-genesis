@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "橡皮擦",
+    "balance": "供需",
+    "goods": {
+      "sundries": "杂货与耐用品",
+      "lodging": "住宿",
+      "clerical_service": "事务代办",
+      "industrial_goods": "工业制品"
+    }
+  }
+}

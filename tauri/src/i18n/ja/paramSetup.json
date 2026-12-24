@@ -204,6 +204,11 @@
     "confirmStartTitle": "ゲームを開始しますか？",
     "unsavedChangesWarning": "開始すると、現在のゲームの未保存の変更は失われます。",
     "startSettingsHeading": "都市の設定",
+    "playMode": {
+      "label": "プレイモード",
+      "0": "経済シミュレーションモード",
+      "4": "ジオラマ制作モード"
+    },
     "cityNameLabel": "都市名",
     "insigniaLabel": "紋章・市旗",
     "languageLabel": "都市内の名前の言語",

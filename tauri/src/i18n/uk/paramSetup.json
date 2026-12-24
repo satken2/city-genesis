@@ -204,6 +204,11 @@
     "confirmStartTitle": "Почати гру?",
     "unsavedChangesWarning": "Якщо почати, незбережені зміни в поточній грі буде втрачено.",
     "startSettingsHeading": "Налаштування міста",
+    "playMode": {
+      "label": "Режим гри",
+      "0": "Режим економічної симуляції",
+      "4": "Режим діорами"
+    },
     "cityNameLabel": "Назва міста",
     "insigniaLabel": "Герб і прапор міста",
     "languageLabel": "Мова назв у місті",

@@ -6,6 +6,8 @@
  * 登録した道路・公共施設があれば、指標の下に1行ずつ並べる。ホバー中はカウントを止め、
  * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。
  *
+ * ジオラマには経済の指標が無いので、年月と人口だけを出し、全画面のウィンドウは開かない。
+ *
  * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
  * - セッション終了時はカードを破棄し、別の都市の結果を残さない。
  * - 実測した寸法は `resize_epoch_result_card` で Rust へ送る(カード無しは 0×0、`useCardWindowSize`)。
@@ -15,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 
+import { PLAY_MODE_DIORAMA } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
 import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
@@ -42,7 +45,8 @@ let nextCardKey = 1;
 export function EpochResultCard() {
   const { t, i18n } = useTranslation();
   useCurrencyUnit();
-  const { visible } = useHudSession();
+  const { visible, playMode } = useHudSession();
+  const diorama = playMode === PLAY_MODE_DIORAMA;
   const masterData = useMasterData();
   const [card, setCard] = useState<Card | null>(null);
   const [leaving, setLeaving] = useState(false);
@@ -91,7 +95,7 @@ export function EpochResultCard() {
   if (!card) return null;
 
   function open(result: EpochResultParams) {
-    void invoke("open_registered_window", { windowType: "epoch_result", params: { extra: result } }).catch(console.error);
+    if (!diorama) void invoke("open_registered_window", { windowType: "epoch_result", params: { extra: result } }).catch(console.error);
     setLeaving(true);
   }
 
@@ -132,14 +136,14 @@ export function EpochResultCard() {
             <span className="epoch-result-card-stat-value">{populationAfter}</span>
             <span className={`epoch-result-card-delta epoch-result-card-delta--${trend}`}>{deltaText}</span>
           </span>
-          <span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
+          {!diorama && <><span className="epoch-result-card-stat" title={`${t("epochResult.statGdp")}: ${gdpText}`}>
             <img className="epoch-result-card-stat-icon" src={gdpIcon} alt={t("epochResult.statGdp")} draggable={false} />
             <span className="epoch-result-card-stat-value">{gdpText}</span>
           </span>
           <span className="epoch-result-card-stat" title={`${t("epochResult.statUnemployment")}: ${unemploymentText}`}>
             <img className="epoch-result-card-stat-icon" src={unemploymentIcon} alt={t("epochResult.statUnemployment")} draggable={false} />
             <span className={`epoch-result-card-stat-value epoch-result-card-stat-value--${unemploymentTone}`}>{unemploymentText}</span>
-          </span>
+          </span></>}
         </span>
         {autoConstructions.length > 0 && (
           <span className="epoch-result-card-auto">

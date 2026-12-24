@@ -7,7 +7,7 @@
  *   the display language is missing.
  * - Credits are a single untranslated text, since data providers prescribe their attribution wording. They belong
  *   to the city, so creation mode starts from the current city's credits and derived scenarios keep them.
- * - Set starting options (simulation days, ground cover) and whether players may change them at game
+ * - Set starting options (play mode, simulation days, ground cover) and whether players may change them at game
  *   start. UI checkboxes mean Editable; invert them into fixed fields (scenario_fixed_options) for the core.
  *   Construction skipping and free supply have no value here (a scenario never chooses them); the author only
  *   decides whether players may choose them.
@@ -26,7 +26,7 @@ import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { AssetPackEntry, ScenarioEntry, ScenarioStartOption, captureSaveThumbnail, fetchAssetPacks, saveError, uploadScenarioThumbnail } from "../../utils/saves";
 import { compactLocalizedText, missingEnglish, resolveLocalizedText, type LocalizedText } from "../../utils/locale";
-import { ASSET_PACK_STANDARD, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES } from "../../constants";
+import { ASSET_PACK_STANDARD, CITY_PLAY_MODES, GROUND_COVER_TYPES, PLAY_MODE_NORMAL, SIMULATION_DAYS_CHOICES } from "../../constants";
 import { normalizeGroundCover } from "../terrain/terrainData";
 import { LocalizedTextFields } from "../common/LocalizedTextFields";
 import { ScenarioThumbnail } from "../common/ScenarioThumbnail";
@@ -35,19 +35,20 @@ import "./Scenarios.css";
 
 type Texts = Record<string, LocalizedText | undefined>;
 /** Start settings whose value is chosen from a list here. */
-type ValueOption = Extract<ScenarioStartOption, "simulation_days" | "ground_cover">;
+type ValueOption = Extract<ScenarioStartOption, "play_mode" | "simulation_days" | "ground_cover">;
 type Options = Record<ValueOption, number>;
 
 const TEXT_KEYS = ["scenario_title", "scenario_description", "scenario_objective", "scenario_city_name"] as const;
-const START_OPTIONS: ValueOption[] = ["simulation_days", "ground_cover"];
+const START_OPTIONS: ValueOption[] = ["play_mode", "simulation_days", "ground_cover"];
 const ASSIST_OPTIONS: ScenarioStartOption[] = ["skip_construction", "free_supply"];
 
 /** Initial form data: saved scenario when editing; current city (GET /api/v1/city/) and city language when creating. */
 type ScenarioSource = Pick<ScenarioEntry, (typeof TEXT_KEYS)[number] | "scenario_fixed_options" | "author" | "language"
-  | "scenario_credits" | "simulation_days" | "ground_cover" | "asset_pack">;
+  | "scenario_credits" | "play_mode" | "simulation_days" | "ground_cover" | "asset_pack">;
 
 function startOptionsOf(source: ScenarioSource): Options {
   return {
+    play_mode: source.play_mode ?? PLAY_MODE_NORMAL,
     simulation_days: source.simulation_days || 30,
     ground_cover: normalizeGroundCover(source.ground_cover),
   };
@@ -94,11 +95,12 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
   }, [apiBaseUrl, create, scenarioId, t]);
 
   const choices: Record<ValueOption, { values: number[]; label: (value: number) => string }> = {
+    play_mode: { values: CITY_PLAY_MODES, label: mode => t(`newGame.playMode.${mode}`) },
     simulation_days: { values: SIMULATION_DAYS_CHOICES, label: days => t("newGame.daysOption", { days }) },
     ground_cover: { values: GROUND_COVER_TYPES, label: value => t(`groundCover.${value}`) },
   };
   const optionLabels: Record<ValueOption, string> = {
-    simulation_days: t("newGame.simulationDaysLabel"), ground_cover: t("groundCover.label"),
+    play_mode: t("newGame.playMode.label"), simulation_days: t("newGame.simulationDaysLabel"), ground_cover: t("groundCover.label"),
   };
   const assistLabels: Record<string, string> = {
     skip_construction: t("newGame.skipConstruction.label"), free_supply: t("newGame.freeSupply.label"),

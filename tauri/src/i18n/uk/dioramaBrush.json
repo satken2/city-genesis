@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Гумка",
+    "balance": "Попит і пропозиція",
+    "goods": {
+      "sundries": "Госптовари й товари тривалого вжитку",
+      "lodging": "Проживання",
+      "clerical_service": "Канцелярські послуги",
+      "industrial_goods": "Промислові вироби"
+    }
+  }
+}

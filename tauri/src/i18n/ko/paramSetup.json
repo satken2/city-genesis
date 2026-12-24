@@ -204,6 +204,11 @@
     "confirmStartTitle": "게임을 시작하시겠습니까?",
     "unsavedChangesWarning": "시작하면 현재 게임에서 저장하지 않은 변경 사항이 사라집니다.",
     "startSettingsHeading": "도시 설정",
+    "playMode": {
+      "label": "플레이 모드",
+      "0": "경제 시뮬레이션 모드",
+      "4": "디오라마 제작 모드"
+    },
     "cityNameLabel": "도시 이름",
     "insigniaLabel": "문장·시기",
     "languageLabel": "도시 안 이름의 언어",

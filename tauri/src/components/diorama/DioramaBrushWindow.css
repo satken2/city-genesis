@@ -1,0 +1,59 @@
+/* Diorama brush. The two-column layout comes from CityDevelopmentWindow.css. */
+
+.diorama-brush__height {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.diorama-brush__tool {
+  padding: 0.55rem 0.7rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font: inherit;
+  cursor: pointer;
+}
+
+.diorama-brush__tool:hover {
+  background: var(--ui-key-hover);
+}
+
+.diorama-brush__tool.active,
+.diorama-brush__tool.active:hover {
+  background: var(--ui-key-on-bg);
+  color: var(--ui-key-on-fg);
+}
+
+.diorama-brush__tool:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.diorama-brush__goods ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The goods and the building that provides them share a line; the bar runs below both. */
+.diorama-brush__goods-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  column-gap: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.diorama-brush__goods-building {
+  color: var(--ui-text-label);
+  text-align: end;
+}
+
+.diorama-brush__goods-row .meter {
+  grid-column: 1 / -1;
+}

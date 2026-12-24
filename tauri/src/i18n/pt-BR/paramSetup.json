@@ -204,6 +204,11 @@
     "confirmStartTitle": "Iniciar o jogo?",
     "unsavedChangesWarning": "Ao iniciar, as alterações não salvas do jogo atual serão perdidas.",
     "startSettingsHeading": "Configurações da cidade",
+    "playMode": {
+      "label": "Modo de jogo",
+      "0": "Modo simulação econômica",
+      "4": "Modo diorama"
+    },
     "cityNameLabel": "Nome da cidade",
     "insigniaLabel": "Brasão e bandeira da cidade",
     "languageLabel": "Idioma dos nomes na cidade",

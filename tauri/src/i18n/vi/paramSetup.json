@@ -204,6 +204,11 @@
     "confirmStartTitle": "Bắt đầu trò chơi?",
     "unsavedChangesWarning": "Khi bắt đầu, các thay đổi chưa lưu của trò chơi hiện tại sẽ bị mất.",
     "startSettingsHeading": "Thiết lập thành phố",
+    "playMode": {
+      "label": "Chế độ chơi",
+      "0": "Chế độ mô phỏng kinh tế",
+      "4": "Chế độ sa bàn"
+    },
     "cityNameLabel": "Tên thành phố",
     "insigniaLabel": "Huy hiệu và cờ thành phố",
     "languageLabel": "Ngôn ngữ của tên trong thành phố",

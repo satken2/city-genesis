@@ -4,16 +4,16 @@
  * 塗った範囲(strokes)はタブ間で保持され、同じ場所で結果を比較できる。
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { listen } from "@tauri-apps/api/event";
 import { useTranslation } from "react-i18next";
 import { PATH_STREET, PLAY_MODE_SCENARIO } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildablePathMaster, buildCategoryVariants, type PathVariantOption } from "../path/pathBuildCategories";
 import { useHintbarText } from "../../utils/hintbar";
-import { IPC_EVENT_CAMERA_STATE, sendCameraQueryState, sendSessionReload } from "../../utils/ipc";
+import { sendSessionReload } from "../../utils/ipc";
 import { FlatTabs, type FlatTab } from "../common/FlatTabs";
 import { CityMapCanvas, type CityMapBounds, type CityMapCanvasHandle } from "../map/CityMapCanvas";
+import { useFitToCamera } from "../map/useFitToCamera";
 import { useBrushStrokes } from "./developmentMapOverlay";
 import { useAutoGrowthWorkflow } from "./useAutoGrowthWorkflow";
 import { DEVELOPMENT_PATTERNS, useDevelopmentBrush, type DevelopmentPattern } from "./useDevelopmentBrush";
@@ -21,7 +21,6 @@ import "./CityDevelopmentWindow.css";
 
 type DevelopmentTab = "auto_growth" | "area_fill";
 
-const CAMERA_HALF_EXTENT_M = 600;
 const NO_VARIANTS: number[] = [];
 const MAP_LAYERS = { elevation: true, parcels: true, buildings: false };
 
@@ -41,7 +40,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const mapRef = useRef<CityMapCanvasHandle>(null);
-  const fittedRef = useRef(false);
+  const fittedRef = useFitToCamera(mapRef);
   const [activeTab, setActiveTab] = useState<DevelopmentTab>("auto_growth");
   const [pattern, setPattern] = useState<DevelopmentPattern>("planned_city_1");
   const [overlayVersion, setOverlayVersion] = useState(0);
@@ -76,7 +75,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const fitBounds = useCallback((bounds: CityMapBounds) => {
     fittedRef.current = true;
     mapRef.current?.fitBounds(bounds);
-  }, []);
+  }, [fittedRef]);
 
   const clearMessagesRef = useRef<() => void>(() => {});
   const brush = useBrushStrokes(isBusy, () => clearMessagesRef.current());
@@ -126,28 +125,6 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   useHintbarText(activeWorkflow.hint);
 
   useEffect(() => setOverlayVersion((version) => version + 1), [activeWorkflow.overlayDraw, activeTab]);
-
-  useEffect(() => {
-    let disposed = false;
-    const subscription = listen<{ position?: number[] }>(IPC_EVENT_CAMERA_STATE, ({ payload }) => {
-      const pos = payload?.position;
-      if (disposed || fittedRef.current || !pos || pos.length < 3) return;
-      fittedRef.current = true;
-      mapRef.current?.fitBounds({
-        x1: pos[0] - CAMERA_HALF_EXTENT_M,
-        z1: pos[2] - CAMERA_HALF_EXTENT_M,
-        x2: pos[0] + CAMERA_HALF_EXTENT_M,
-        z2: pos[2] + CAMERA_HALF_EXTENT_M,
-      });
-    });
-    void subscription.then(() => {
-      if (!disposed) return sendCameraQueryState();
-    }).catch(console.error);
-    return () => {
-      disposed = true;
-      void subscription.then((unlisten) => unlisten()).catch(console.error);
-    };
-  }, []);
 
   return (
     <div className="city-development">

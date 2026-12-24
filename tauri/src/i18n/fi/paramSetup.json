@@ -204,6 +204,11 @@
     "confirmStartTitle": "Aloitetaanko peli?",
     "unsavedChangesWarning": "Jos aloitat, nykyisen pelin tallentamattomat muutokset menetetään.",
     "startSettingsHeading": "Kaupungin asetukset",
+    "playMode": {
+      "label": "Pelitila",
+      "0": "Taloussimulaatiotila",
+      "4": "Dioraamatila"
+    },
     "cityNameLabel": "Kaupungin nimi",
     "insigniaLabel": "Vaakuna ja kaupungin lippu",
     "languageLabel": "Kaupungin nimien kieli",

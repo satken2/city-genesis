@@ -5,13 +5,14 @@
  * `MENU_ICONS` in `hudCommon.ts` owns order and target windows. Prefer images under `assets/images/panel`,
  * falling back to MENU_ICONS images when undefined.
  *
- * Hide city-building operations (`hiddenWhenReadOnly`) in read-only mode.
+ * Hide city-building operations (`hiddenWhenReadOnly`) in read-only mode, and swap the icons that differ in a diorama
+ * (`dioramaOnly`, `hiddenInDiorama`).
  *
  * Rust positions the dedicated `icon-panel` window at the screen's left edge, vertically centered.
  * Icon count varies with play mode, so report measured height through `resize_icon_panel` to fit the window.
  * Otherwise transparent margins intercept clicks and block Unity controls.
  */
-import { PLAY_MODE_SCENARIO, PLAY_MODE_READ_ONLY } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_SCENARIO, PLAY_MODE_READ_ONLY } from "../../constants";
 
 
 import { Fragment, useCallback, useEffect, useRef } from "react";
@@ -50,6 +51,7 @@ export function IconPanel() {
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const readOnly = playMode === PLAY_MODE_READ_ONLY;
+  const diorama = playMode === PLAY_MODE_DIORAMA;
   const panelRef = useRef<HTMLElement | null>(null);
 
   /**
@@ -92,7 +94,8 @@ export function IconPanel() {
 
   if (!visible) return null;
 
-  const icons = MENU_ICONS.filter((icon) => (scenarioMode || !icon.scenarioOnly) && !(readOnly && icon.hiddenWhenReadOnly));
+  const icons = MENU_ICONS.filter((icon) => (scenarioMode || !icon.scenarioOnly) && !(readOnly && icon.hiddenWhenReadOnly)
+    && (diorama ? !icon.hiddenInDiorama : !icon.dioramaOnly));
 
   return (
     <nav ref={panelRef} className="icon-panel">

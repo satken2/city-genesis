@@ -204,6 +204,11 @@
     "confirmStartTitle": "Vil du starte spillet?",
     "unsavedChangesWarning": "Starter du, går ulagrede endringer i det nåværende spillet tapt.",
     "startSettingsHeading": "Byinnstillinger",
+    "playMode": {
+      "label": "Spillmodus",
+      "0": "Økonomisk simulering",
+      "4": "Dioramamodus"
+    },
     "cityNameLabel": "Bynavn",
     "insigniaLabel": "Byvåpen og byflagg",
     "languageLabel": "Språk for navn i byen",

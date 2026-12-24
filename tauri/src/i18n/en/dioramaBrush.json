@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Eraser",
+    "balance": "Supply and Demand",
+    "goods": {
+      "sundries": "Sundries and Durables",
+      "lodging": "Lodging",
+      "clerical_service": "Clerical Services",
+      "industrial_goods": "Industrial Goods"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Γόμα",
+    "balance": "Προσφορά και ζήτηση",
+    "goods": {
+      "sundries": "Είδη σπιτιού και διαρκή αγαθά",
+      "lodging": "Διαμονή",
+      "clerical_service": "Υπηρεσίες γραφείου",
+      "industrial_goods": "Βιομηχανικά προϊόντα"
+    }
+  }
+}

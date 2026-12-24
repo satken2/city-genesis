@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Viskelær",
+    "balance": "Tilbud og etterspørsel",
+    "goods": {
+      "sundries": "Småvarer og varige goder",
+      "lodging": "Overnatting",
+      "clerical_service": "Kontortjenester",
+      "industrial_goods": "Industrivarer"
+    }
+  }
+}

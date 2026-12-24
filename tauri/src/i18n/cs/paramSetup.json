@@ -204,6 +204,11 @@
     "confirmStartTitle": "Spustit hru?",
     "unsavedChangesWarning": "Po spuštění přijdete o neuložené změny v aktuální hře.",
     "startSettingsHeading": "Nastavení města",
+    "playMode": {
+      "label": "Herní režim",
+      "0": "Režim ekonomické simulace",
+      "4": "Režim tvorby diorámatu"
+    },
     "cityNameLabel": "Název města",
     "insigniaLabel": "Znak a vlajka města",
     "languageLabel": "Jazyk názvů ve městě",

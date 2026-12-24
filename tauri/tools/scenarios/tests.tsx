@@ -1,4 +1,4 @@
-import { PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL } from "../../src/constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL } from "../../src/constants";
 import assert from "node:assert/strict";
 import { Window } from "happy-dom";
 import { act } from "react";
@@ -530,7 +530,7 @@ assert.ok(container.querySelector(".localized-text__panel")?.contains(container.
 assert.ok(!container.querySelector(".localized-text__panel")?.textContent?.includes("scenarios.author"), "the author is outside the tab frame");
 assert.equal(container.querySelector(".scenario-group-title")?.textContent, "scenarios.startSettings", "the start settings title sits inside its frame");
 assert.deepEqual([...container.querySelectorAll<HTMLElement>(".scenario-start-row")].map(row => row.dataset.option),
-  ["language", "simulation_days", "ground_cover", "skip_construction", "free_supply", "asset_pack"], "the city language leads the start settings");
+  ["language", "play_mode", "simulation_days", "ground_cover", "skip_construction", "free_supply", "asset_pack"], "the city language leads the start settings");
 const changeableBox = (option: string) => container.querySelector<HTMLInputElement>(`.scenario-start-row[data-option=${option}] input[type=checkbox]`)!;
 assert.ok(changeableBox("language").checked && changeableBox("language").disabled, "players can always change the language");
 assert.ok(changeableBox("asset_pack").checked && changeableBox("asset_pack").disabled, "authors only choose the default asset pack");
@@ -540,6 +540,11 @@ assert.ok(changeableBox("skip_construction").checked && changeableBox("free_supp
 await act(async () => { changeableBox("ground_cover").click(); });
 await act(async () => { changeableBox("free_supply").click(); });
 await act(async () => { setText(container.querySelector<HTMLSelectElement>(".scenario-start-row[data-option=simulation_days] select")!, "7"); });
+const modeSelect = container.querySelector<HTMLSelectElement>(".scenario-start-row[data-option=play_mode] select")!;
+assert.equal(modeSelect.value, String(PLAY_MODE_NORMAL), "scenarios saved without a play mode start as economic simulations");
+assert.ok(changeableBox("play_mode").checked, "players may choose the play mode unless the author fixes it");
+await act(async () => { setText(modeSelect, String(PLAY_MODE_DIORAMA)); });
+await act(async () => { changeableBox("play_mode").click(); });
 // クレジットは言語のタブの外にある翻訳しない1つの文。
 const creditsBox = [...container.querySelectorAll<HTMLTextAreaElement>("textarea")]
   .find(box => !container.querySelector(".localized-text__panel")?.contains(box))!;
@@ -550,7 +555,8 @@ assert.equal(metadataWritten.scenario_credits, "Source — https://example.com/d
 assert.deepEqual(metadataWritten.scenario_title, { en: "My scenario" });
 assert.deepEqual(metadataWritten.scenario_description, { ja: "説明", en: "Description" });
 assert.deepEqual(metadataWritten.scenario_city_name, { ja: "見本市", en: "Sample Town" });
-assert.deepEqual(metadataWritten.scenario_fixed_options, ["simulation_days", "ground_cover", "free_supply"]);
+assert.deepEqual(metadataWritten.scenario_fixed_options, ["play_mode", "simulation_days", "ground_cover", "free_supply"]);
+assert.equal(metadataWritten.play_mode, PLAY_MODE_DIORAMA);
 assert.deepEqual([metadataWritten.simulation_days, metadataWritten.ground_cover, metadataWritten.asset_pack], [7, 4, "standard"]);
 assert.equal(metadataWritten.author, entry.author);
 assert.ok(!("language" in metadataWritten), "the city language is not editable here");
@@ -682,7 +688,12 @@ await act(async () => { setText(languageSelect, "es-ES"); });
 const optionRow = (option: string) => container.querySelector(`.new-game-confirm-field[data-option=${option}]`);
 assert.equal(container.querySelector(".new-game-confirm-title")?.textContent, "newGame.confirmTitle");
 assert.deepEqual([...container.querySelectorAll<HTMLElement>(".new-game-confirm-field")].map(field => field.dataset.option),
-  ["language", "ground_cover", "asset_pack", "skip_construction", "free_supply"], "city name and simulation days are chosen after the city appears");
+  ["play_mode", "language", "ground_cover", "asset_pack", "skip_construction", "free_supply"], "city name and simulation days are chosen after the city appears");
+const modeButtons = () => [...optionRow("play_mode")!.querySelectorAll<HTMLButtonElement>("button")];
+assert.deepEqual(modeButtons().map(item => [item.textContent, item.getAttribute("aria-pressed")]),
+  [[`newGame.playMode.${PLAY_MODE_NORMAL}`, "true"], [`newGame.playMode.${PLAY_MODE_DIORAMA}`, "false"]], "the scenario's play mode is preselected");
+await act(async () => { modeButtons()[1].click(); });
+assert.deepEqual(modeButtons().map(item => item.getAttribute("aria-pressed")), ["false", "true"]);
 await act(async () => { setText(optionRow("ground_cover")!.querySelector("select")!, "2"); });
 // チートモード枠に建設期間と費用の省略・商品の無限・無料供給をまとめ、1つでも選んだら実績無効の注意書きを強調する。
 const cheatGroup = container.querySelector<HTMLElement>(".new-game-confirm-cheat")!;
@@ -715,7 +726,7 @@ await act(async () => { button("newGame.startButton").click(); });
 await settle();
 const session = lastCall("create_session");
 assert.equal(session.scenarioId, "local~mine");
-assert.equal(session.playMode, PLAY_MODE_NORMAL, "new games start in normal mode");
+assert.equal(session.playMode, PLAY_MODE_DIORAMA, "the chosen play mode is sent to the core");
 assert.equal(session.scenarioIntro?.id, "local~mine");
 assert.deepEqual(session.scenarioIntro?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");

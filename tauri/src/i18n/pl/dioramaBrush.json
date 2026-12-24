@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Gumka",
+    "balance": "Popyt i podaż",
+    "goods": {
+      "sundries": "Artykuły różne i dobra trwałe",
+      "lodging": "Noclegi",
+      "clerical_service": "Usługi biurowe",
+      "industrial_goods": "Wyroby przemysłowe"
+    }
+  }
+}

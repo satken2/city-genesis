@@ -204,6 +204,11 @@
     "confirmStartTitle": "要開始遊戲嗎？",
     "unsavedChangesWarning": "開始後，目前遊戲中未儲存的變更將會遺失。",
     "startSettingsHeading": "城市設定",
+    "playMode": {
+      "label": "遊戲模式",
+      "0": "經濟模擬模式",
+      "4": "微縮景觀製作模式"
+    },
     "cityNameLabel": "城市名稱",
     "insigniaLabel": "紋章·市旗",
     "languageLabel": "城市內名稱的語言",

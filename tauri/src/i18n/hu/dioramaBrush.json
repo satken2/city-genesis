@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Radír",
+    "balance": "Kereslet és kínálat",
+    "goods": {
+      "sundries": "Vegyes és tartós cikkek",
+      "lodging": "Szállás",
+      "clerical_service": "Irodai szolgáltatás",
+      "industrial_goods": "Ipari termékek"
+    }
+  }
+}

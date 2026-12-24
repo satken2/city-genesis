@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Gomme",
+    "balance": "Offre et demande",
+    "goods": {
+      "sundries": "Articles divers et biens durables",
+      "lodging": "Hébergement",
+      "clerical_service": "Services administratifs",
+      "industrial_goods": "Produits industriels"
+    }
+  }
+}

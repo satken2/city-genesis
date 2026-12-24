@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Guma",
+    "balance": "Nabídka a poptávka",
+    "goods": {
+      "sundries": "Drobné a trvanlivé zboží",
+      "lodging": "Ubytování",
+      "clerical_service": "Kancelářské služby",
+      "industrial_goods": "Průmyslové výrobky"
+    }
+  }
+}

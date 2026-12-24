@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "ممحاة",
+    "balance": "العرض والطلب",
+    "goods": {
+      "sundries": "السلع المتنوعة والمعمرة",
+      "lodging": "الإقامة",
+      "clerical_service": "الخدمات المكتبية",
+      "industrial_goods": "المنتجات الصناعية"
+    }
+  }
+}

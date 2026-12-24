@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Pemadam",
+    "balance": "Permintaan dan penawaran",
+    "goods": {
+      "sundries": "Barangan rampaian dan tahan lama",
+      "lodging": "Penginapan",
+      "clerical_service": "Perkhidmatan pengkeranian",
+      "industrial_goods": "Barangan perindustrian"
+    }
+  }
+}

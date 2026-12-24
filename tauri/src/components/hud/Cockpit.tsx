@@ -51,7 +51,7 @@
  * object selections, preventing duplicate playback/opening.
  * It also handles the 3D view's `drive:request` so the selection screen receives text in the current language.
  */
-import { PLAY_MODE_SCENARIO } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
@@ -84,6 +84,7 @@ import {
   type L1Notification,
 } from "../../utils/cityNotifications";
 import { executeEpochs, showPopulationLimitNotice } from "../../utils/epochExecution";
+import { DioramaFundsMeter } from "../diorama/DioramaFundsMeter";
 import { BudgetMiniMeter } from "./BudgetMiniMeter";
 import { resolveRemoveObjectConfirmMessage, type RemoveObjectConfirmPayload } from "./bulldozerConfirm";
 import { EpochCountdown } from "./EpochCountdown";
@@ -113,6 +114,8 @@ export function Cockpit() {
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  // A diorama is not run as a business: no score, trade, or budget plan, only its own simple finances.
+  const diorama = playMode === PLAY_MODE_DIORAMA;
   const { weather, failed: weatherFailed, select: selectWeather, toggleNight, changeNightBrightness } = useWeather(visible);
   const mode = useHudMode();
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -522,6 +525,7 @@ export function Cockpit() {
         <PublicServiceGauges
           apiBaseUrl={apiBaseUrl}
           epochExecuting={epochExecuting}
+          trade={!diorama}
           onOpen={() => void openRegisteredWindow("public_facilities")}
         />
 
@@ -559,7 +563,7 @@ export function Cockpit() {
               <span>{formatClimateValue(key, epochClimate[key], locale)}</span>
             </span>)}
           </button>
-          <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow("achievements")} />
+          {!diorama && <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow("achievements")} />}
           <div className="cockpit-date-weather" data-guide="hud.date">
             <span className="cockpit-date">{formattedDate}</span>
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
@@ -572,10 +576,18 @@ export function Cockpit() {
               </button>
             )}
           </div>
-          <BudgetMiniMeter
-            apiBaseUrl={apiBaseUrl}
-            onOpen={() => void openRegisteredWindow("city_budget")}
-          />
+          {diorama ? (
+            <DioramaFundsMeter
+              apiBaseUrl={apiBaseUrl}
+              epochExecuting={epochExecuting}
+              onOpen={() => void openRegisteredWindow("diorama_finance")}
+            />
+          ) : (
+            <BudgetMiniMeter
+              apiBaseUrl={apiBaseUrl}
+              onOpen={() => void openRegisteredWindow("city_budget")}
+            />
+          )}
         </div>
 
         <button

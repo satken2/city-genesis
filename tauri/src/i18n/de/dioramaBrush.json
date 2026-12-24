@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Radierer",
+    "balance": "Angebot und Nachfrage",
+    "goods": {
+      "sundries": "Haushaltswaren und Gebrauchsgüter",
+      "lodging": "Beherbergung",
+      "clerical_service": "Bürodienste",
+      "industrial_goods": "Industrieerzeugnisse"
+    }
+  }
+}

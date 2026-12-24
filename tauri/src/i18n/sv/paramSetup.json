@@ -204,6 +204,11 @@
     "confirmStartTitle": "Vill du starta spelet?",
     "unsavedChangesWarning": "Om du startar förlorar du osparade ändringar i ditt nuvarande spel.",
     "startSettingsHeading": "Stadens inställningar",
+    "playMode": {
+      "label": "Spelläge",
+      "0": "Ekonomisk simulering",
+      "4": "Dioramaläge"
+    },
     "cityNameLabel": "Stadens namn",
     "insigniaLabel": "Vapen och stadsflagga",
     "languageLabel": "Språk för namnen i staden",

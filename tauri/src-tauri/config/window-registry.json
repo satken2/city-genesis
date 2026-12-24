@@ -227,6 +227,26 @@
     "empty_shell": false,
     "actions": []
   },
+  "diorama_brush": {
+    "title": "ブラシ",
+    "width": 1100,
+    "height": 760,
+    "width_ratio": 0.8,
+    "height_ratio": 0.8,
+    "resizable": true,
+    "policy": "single",
+    "empty_shell": false,
+    "actions": []
+  },
+  "diorama_finance": {
+    "title": "予算",
+    "width": 620,
+    "height": 620,
+    "resizable": true,
+    "policy": "single",
+    "empty_shell": false,
+    "actions": []
+  },
   "city_expansion_proposal": {
     "title": "都市の拡張提案",
     "width": 820,

@@ -7,6 +7,7 @@
  * Use equal heights since absolute quantities with different units cannot be compared.
  * A cross replaces the bar while the city has no active facility able to supply it (`isSupplyMissing`); the display
  * tray hides its missing-facility card once an active or constructing facility exists (`isFacilityMissing`).
+ * A diorama has no trade, so its cockpit leaves out the trade bar (`trade`).
  * The whole widget is a button opening public facilities, whose logistics tab lists the trade hubs.
  */
 
@@ -58,10 +59,12 @@ function GaugeColumn({ label, gauge, icon }: { label: string; gauge: SupplyGauge
 export function PublicServiceGauges({
   apiBaseUrl,
   epochExecuting,
+  trade = true,
   onOpen,
 }: {
   apiBaseUrl: string;
   epochExecuting: boolean;
+  trade?: boolean;
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
@@ -75,7 +78,7 @@ export function PublicServiceGauges({
       title={t("publicServiceGauge.tooltip")}
       onClick={onOpen}
     >
-      {gauges.map((gauge) => (
+      {gauges.filter((gauge) => trade || gauge.id !== TRADE_GAUGE).map((gauge) => (
         <GaugeColumn
           key={gauge.id}
           label={t(gauge.id === TRADE_GAUGE ? "publicServiceGauge.trade" : `publicServiceGauge.services.${gauge.id}`)}

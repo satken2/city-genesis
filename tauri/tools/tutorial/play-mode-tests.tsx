@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { Window } from "happy-dom";
-import { PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL } from "../../src/constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL } from "../../src/constants";
 import { IconPanel } from "../../src/components/hud/IconPanel";
 import { SystemTray } from "../../src/components/hud/SystemTray";
 import { SaveLoadWindow } from "../../src/components/taskbar/SaveLoadWindow";
@@ -13,7 +13,8 @@ const browser = new Window();
 for (const name of ["window", "document"]) Object.defineProperty(globalThis, name, { configurable: true,
   value: name === "window" ? browser : browser.document });
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true,
-  ResizeObserver: class { observe() {} disconnect() {} } });
+  ResizeObserver: class { observe() {} disconnect() {} },
+  Audio: class { play() { return Promise.resolve(); } pause() {} } });
 const container = document.createElement("div");
 document.body.append(container);
 const root = createRoot(container);
@@ -45,6 +46,13 @@ try {
   }
   await act(async () => { container.querySelector<HTMLButtonElement>("#scenario_tools")!.click(); });
   assert.ok(invocations.some(([command, args]: any[]) => command === "open_registered_window" && args.windowType === "scenario_tools"));
+  await update(PLAY_MODE_DIORAMA);
+  const dioramaIcons = [...container.querySelectorAll(".icon-panel button")].map(button => button.id);
+  assert.ok(!normalIcons.includes("diorama_brush"), "the brush belongs to dioramas only");
+  assert.deepEqual(dioramaIcons.filter(id => id !== "diorama_brush"), normalIcons.filter(id => id !== "stat" && id !== "regulation"), "a diorama swaps statistics and policies for the brush");
+  assert.equal(container.querySelector<HTMLButtonElement>("#road")!.disabled, false, "a diorama needs no City Hall to build");
+  await act(async () => { container.querySelector<HTMLButtonElement>("#diorama_brush")!.click(); });
+  assert.ok(invocations.some(([command, args]: any[]) => command === "open_registered_window" && args.windowType === "diorama_brush"));
   await update(PLAY_MODE_TUTORIAL);
   assert.equal(container.querySelector("#mode")!.textContent, String(PLAY_MODE_TUTORIAL), "shared hook follows mode changes");
   assert.deepEqual([...container.querySelectorAll(".icon-panel button")].map(button => button.id), normalIcons, "tutorial uses the normal icon set");

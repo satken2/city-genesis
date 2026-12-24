@@ -43,6 +43,7 @@
     "zoneDetail": "Obyvatelstvo čtvrti a nabídka parcel; změna názvu, barvy a stavebních regulací. Rozsah čtvrti měníte v okně „Úprava čtvrtí“.",
     "cityDevelopmentArea": "Ctrl+tažením natřete plochu k zástavbě, v náhledu zkontrolujte plán silnic a parcel a potvrďte. Tažením posunete mapu, kolečkem přiblížíte.",
     "cityDevelopmentAutoGrowth": "Nastavte rozsah rozšíření, zkontrolujte plán v Náhledu a potvrďte. Volitelně můžete Ctrl+tažením přes stávající silnice omezit oblast výběru. Tažením posunete mapu, kolečkem přiblížíte.",
+    "dioramaBrush": "Ctrl+tažením naneste na parcely vybrané typy budov a výšku. Tažením posunete mapu, kolečkem přiblížíte.",
     "cityMap": "Mapa celého města. Tažením posunete mapu, kolečkem přiblížíte. Přepínejte vrstvy a teplotní mapy, v levém panelu hledejte místa a cesty a zapichujte špendlíky.",
     "bulldozer": "Kliknutím smažete prázdné parcely, plánované budovy, silnice a koleje a jednotlivě umístěné dekorativní objekty. Opětovným stiskem tlačítka režim ukončíte.",
     "bulldozerInstant": "Kliknutím okamžitě smažete budovy, silnice, prázdné parcely a dekorativní objekty v terénu (u rozestavěných či hotových budov a silnic a u plošně rozmístěných objektů se zobrazí potvrzení). Budovy zmizí i s nájemci a občany a mazání je nevratné. Radnici a úseky veřejné dopravy smazat nelze.",

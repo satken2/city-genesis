@@ -204,6 +204,11 @@
     "confirmStartTitle": "Spiel starten?",
     "unsavedChangesWarning": "Beim Start gehen nicht gespeicherte Änderungen des aktuellen Spiels verloren.",
     "startSettingsHeading": "Stadteinstellungen",
+    "playMode": {
+      "label": "Spielmodus",
+      "0": "Wirtschaftssimulation",
+      "4": "Diorama-Modus"
+    },
     "cityNameLabel": "Name der Stadt",
     "insigniaLabel": "Wappen & Stadtflagge",
     "languageLabel": "Sprache der Namen in der Stadt",

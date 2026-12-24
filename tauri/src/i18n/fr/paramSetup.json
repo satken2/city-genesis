@@ -204,6 +204,11 @@
     "confirmStartTitle": "Démarrer la partie ?",
     "unsavedChangesWarning": "Le démarrage entraînera la perte des modifications non enregistrées de votre partie actuelle.",
     "startSettingsHeading": "Paramètres de la ville",
+    "playMode": {
+      "label": "Mode de jeu",
+      "0": "Mode simulation économique",
+      "4": "Mode diorama"
+    },
     "cityNameLabel": "Nom de la ville",
     "insigniaLabel": "Blason et drapeau",
     "languageLabel": "Langue des noms de la ville",

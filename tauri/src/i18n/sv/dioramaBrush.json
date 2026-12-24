@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Suddgummi",
+    "balance": "Utbud och efterfrågan",
+    "goods": {
+      "sundries": "Diverse- och sällanköpsvaror",
+      "lodging": "Logi",
+      "clerical_service": "Kontorstjänster",
+      "industrial_goods": "Industrivaror"
+    }
+  }
+}

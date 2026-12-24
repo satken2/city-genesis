@@ -82,6 +82,8 @@ const Terrain3DPreviewCanvas = lazy(() => import("./components/terrain/Terrain3D
 const CityMapWindow = lazy(() => import("./components/map/CityMapWindow").then(m => ({ default: m.CityMapWindow })));
 const PropertyEditPanel = lazy(() => import("./components/debug/PropertyEditPanel").then(m => ({ default: m.PropertyEditPanel })));
 const CityDevelopmentWindow = lazy(() => import("./components/development/CityDevelopmentWindow").then(m => ({ default: m.CityDevelopmentWindow })));
+const DioramaBrushWindow = lazy(() => import("./components/diorama/DioramaBrushWindow").then(m => ({ default: m.DioramaBrushWindow })));
+const DioramaFinanceWindow = lazy(() => import("./components/diorama/DioramaFinanceWindow").then(m => ({ default: m.DioramaFinanceWindow })));
 const CityExpansionProposalWindow = lazy(() => import("./components/development/CityExpansionProposalWindow").then(m => ({ default: m.CityExpansionProposalWindow })));
 const CityFacilityProposalWindow = lazy(() => import("./components/development/CityFacilityProposalWindow").then(m => ({ default: m.CityFacilityProposalWindow })));
 const ScenarioToolsWindow = lazy(() => import("./components/scenario/ScenarioToolsWindow").then(m => ({ default: m.ScenarioToolsWindow })));
@@ -127,7 +129,7 @@ import { MasterDataProvider } from "./contexts/MasterDataContext";
  * Window types with dedicated panels. Render these with dedicated components instead of the generic JSON
  * display.
  */
-const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "household_demand", "suburb_detail", "suburb_edit", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "vehicle_detail", "citizen_list", "citizen_relations", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "scenario_start", "mayor_office_letter", "mayor_office_name", "mayor_office_map", "aerial_capture", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "city_expansion_proposal", "city_facility_proposal", "agent_creation"]);
+const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "household_demand", "suburb_detail", "suburb_edit", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "vehicle_detail", "citizen_list", "citizen_relations", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "scenario_start", "mayor_office_letter", "mayor_office_name", "mayor_office_map", "aerial_capture", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "diorama_brush", "diorama_finance", "city_expansion_proposal", "city_facility_proposal", "agent_creation"]);
 
 
 /** Suspense の内側で遅延ロードしたパネルの DOM が確定した時だけ通知する。非表示中は描画フレームを待てない。 */
@@ -746,6 +748,10 @@ function App() {
               <ScenarioToolsWindow apiBaseUrl={context.api_base_url} />
             ) : context.window_type === "city_development" ? (
               <CityDevelopmentWindow apiBaseUrl={context.api_base_url} />
+            ) : context.window_type === "diorama_brush" ? (
+              <DioramaBrushWindow apiBaseUrl={context.api_base_url} />
+            ) : context.window_type === "diorama_finance" ? (
+              <DioramaFinanceWindow apiBaseUrl={context.api_base_url} />
             ) : context.window_type === "city_expansion_proposal" ? (
               <CityExpansionProposalWindow
                 apiBaseUrl={context.api_base_url}

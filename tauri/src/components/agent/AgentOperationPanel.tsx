@@ -66,6 +66,8 @@ type AgentOperationPanelProps = {
   apiBaseUrl: string;
   onActionPerformed: () => void;
   disabled?: boolean;
+  /** False where the city never buys private buildings. */
+  purchasable?: boolean;
 };
 
 const PRE_CONSTRUCTION = new Set([STATUS_TEMPORARY, STATUS_SCHEDULED_CONSTRUCTION, STATUS_PENDING]);
@@ -77,6 +79,7 @@ export function AgentOperationPanel({
   apiBaseUrl,
   onActionPerformed,
   disabled = false,
+  purchasable = true,
 }: AgentOperationPanelProps) {
   const { t } = useTranslation();
   const masterData = useMasterData();
@@ -263,6 +266,7 @@ export function AgentOperationPanel({
   const isSlum = masterData?.agents[agent.variant]?.slum === true;
 
   const canPurchase =
+    purchasable &&
     !isSlum &&
     !agent.public_facility &&
     !agent.under_acquisition &&

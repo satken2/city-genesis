@@ -111,9 +111,11 @@ export function drawDevelopmentOverlay(
   ctx.restore();
 }
 
-/** 塗った範囲(strokes)をタブ間で共有するブラシ入力フック。 */
-export function useBrushStrokes(busy: boolean, onStrokeStart?: () => void) {
+/** 塗った範囲(strokes)をタブ間で共有するブラシ入力フック。color は塗っている間の筆跡の色。 */
+export function useBrushStrokes(busy: boolean, onStrokeStart?: () => void, color = PAINT_COLOR) {
   const [strokes, setStrokes] = useState<Stroke[]>([]);
+  const colorRef = useRef(color);
+  colorRef.current = color;
   const busyRef = useRef(busy);
   busyRef.current = busy;
   const onStartRef = useRef(onStrokeStart);
@@ -159,7 +161,7 @@ export function useBrushStrokes(busy: boolean, onStrokeStart?: () => void) {
     const stroke = activeStrokeRef.current;
     if (stroke) {
       ctx.globalAlpha = PAINT_ALPHA;
-      ctx.strokeStyle = PAINT_COLOR;
+      ctx.strokeStyle = colorRef.current;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       strokePath(ctx, stroke);

@@ -13,7 +13,7 @@ import { describeError } from "../../utils/errors";
  * Future extensions:
  * Type-specific details are intended below the basic information, according to agent.type and agent.is_bd.
  */
-import { CONSTRUCTION_START_NEVER, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
+import { CONSTRUCTION_START_NEVER, PLAY_MODE_DIORAMA, PLAY_MODE_READ_ONLY, PLAY_MODE_SCENARIO } from "../../constants";
 
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -143,6 +143,8 @@ export function AgentDetailPanel({
   const masterData = useMasterData();
   const playMode = usePlayMode(apiBaseUrl);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
+  // Private buildings of a diorama keep no accounts, stock, or payroll, and the city cannot buy them.
+  const diorama = playMode === PLAY_MODE_DIORAMA;
   const [entityHistory, setEntityHistory] = useState<string[]>([
     initialEntityId,
   ]);
@@ -380,9 +382,9 @@ export function AgentDetailPanel({
 
     const showDemandInfo = !isImportOrExport && hasDemand;
     const showSupplyInfo = agentData.type === TYPE_STANDARD;
-    const hasTradeInfoTab = showDemandInfo || showSupplyInfo;
+    const hasTradeInfoTab = (showDemandInfo || showSupplyInfo) && (!diorama || Boolean(agentData.public_facility));
 
-    const showEmploymentInfo = agentData.type === TYPE_STANDARD;
+    const showEmploymentInfo = agentData.type === TYPE_STANDARD && !diorama;
     const hasEmploymentInfoTab = showEmploymentInfo;
 
     const showConstructionTab = [
@@ -417,7 +419,7 @@ export function AgentDetailPanel({
         setActiveTab(availableIds[0]);
       }
     }
-  }, [agentData, activeTab, hasDemandTab]);
+  }, [agentData, activeTab, hasDemandTab, diorama]);
 
   /**
  * Navigate to another agent.
@@ -520,9 +522,9 @@ export function AgentDetailPanel({
 
   const showDemandInfo = !isImportOrExport && hasDemand;
   const showSupplyInfo = agentData.type === TYPE_STANDARD;
-  const hasTradeInfoTab = showDemandInfo || showSupplyInfo;
+  const hasTradeInfoTab = (showDemandInfo || showSupplyInfo) && (!diorama || Boolean(agentData.public_facility));
 
-  const showEmploymentInfo = agentData.type === TYPE_STANDARD;
+  const showEmploymentInfo = agentData.type === TYPE_STANDARD && !diorama;
   const hasEmploymentInfoTab = showEmploymentInfo;
 
   const showConstructionTab = [
@@ -748,6 +750,7 @@ export function AgentDetailPanel({
           apiBaseUrl={apiBaseUrl}
           onActionPerformed={() => setRefreshKey((k) => k + 1)}
           disabled={!canEdit}
+          purchasable={!diorama}
         />
       )}
 
@@ -822,6 +825,7 @@ export function AgentDetailPanel({
             <>
               <AgentBasicInfoPanel
                 agent={agentData}
+                showAccounts={!diorama}
                 onNavigate={navigateToAgent}
               />
               {showHouseholdInfo && <HouseholdInfoPanel agent={agentData} />}

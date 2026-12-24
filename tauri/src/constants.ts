@@ -10,6 +10,7 @@ export const PLAY_MODE_NORMAL: number = 0;
 export const PLAY_MODE_SCENARIO: number = 1;
 export const PLAY_MODE_TUTORIAL: number = 2;
 export const PLAY_MODE_READ_ONLY: number = 3;
+export const PLAY_MODE_DIORAMA: number = 4;
 export const CITY_SCENARIO_DIR: string = "UrbanGenesis/scenarios";
 export const CITY_SAVE_DIR: string = "UrbanGenesis/saves";
 export const HISTORY_COUNT: number = 120;
@@ -608,6 +609,8 @@ export const ALERT_WARNING_FILTER_MAP: Record<string, number> = {
   "infra_facility_down": 1048576,
 };
 
+export const CITY_PLAY_MODES: number[] = [0, 4];
+
 export const BUILDING_COLOR1_PALETTE: string[] = ["#F4F2EC", "#ECE7DC", "#E9E0CC", "#E0D3B8", "#D4C3A3", "#C9B48F", "#D8D4CB", "#BDB4A6", "#B89A78", "#9A7A5E", "#7C5E48", "#93604A"];
 
 export const BUILDING_COLOR2_PALETTE: string[] = ["#2A2A2A", "#44474A", "#6C7075", "#A4A8AC", "#F2F2EE", "#4E3A2C", "#7A6347", "#2F3E5C", "#2F4A3A", "#6B2E2E", "#4C6A80", "#9C4A34"];
@@ -640,7 +643,7 @@ export const SIMULATION_DAYS_CHOICES: number[] = [7, 30];
 
 export const PROPOSAL_MODES: number[] = [0, 1, 2];
 
-export const SCENARIO_START_OPTIONS: string[] = ["city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply"];
+export const SCENARIO_START_OPTIONS: string[] = ["play_mode", "city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply"];
 
 export const SKIP_CONSTRUCTION_OPTIONS: string[] = ["building", "path"];
 

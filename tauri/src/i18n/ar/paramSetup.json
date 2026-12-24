@@ -204,6 +204,11 @@
     "confirmStartTitle": "هل تريد بدء اللعبة؟",
     "unsavedChangesWarning": "عند البدء ستضيع التغييرات غير المحفوظة في اللعبة الحالية.",
     "startSettingsHeading": "إعدادات المدينة",
+    "playMode": {
+      "label": "نمط اللعب",
+      "0": "نمط المحاكاة الاقتصادية",
+      "4": "نمط صنع المجسّمات"
+    },
     "cityNameLabel": "اسم المدينة",
     "insigniaLabel": "الشعار وعلم المدينة",
     "languageLabel": "لغة الأسماء داخل المدينة",

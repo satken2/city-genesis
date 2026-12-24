@@ -1,0 +1,12 @@
+{
+  "dioramaBrush": {
+    "eraser": "Silgi",
+    "balance": "Arz ve talep",
+    "goods": {
+      "sundries": "Çeşitli ve dayanıklı mallar",
+      "lodging": "Konaklama",
+      "clerical_service": "Büro hizmetleri",
+      "industrial_goods": "Sanayi ürünleri"
+    }
+  }
+}

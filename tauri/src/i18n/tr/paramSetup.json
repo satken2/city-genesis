@@ -204,6 +204,11 @@
     "confirmStartTitle": "Oyun başlatılsın mı?",
     "unsavedChangesWarning": "Başlatırsanız mevcut oyundaki kaydedilmemiş değişiklikler kaybolur.",
     "startSettingsHeading": "Şehir ayarları",
+    "playMode": {
+      "label": "Oyun modu",
+      "0": "Ekonomik simülasyon modu",
+      "4": "Diyorama modu"
+    },
     "cityNameLabel": "Şehir adı",
     "insigniaLabel": "Arma ve şehir bayrağı",
     "languageLabel": "Şehirdeki adların dili",

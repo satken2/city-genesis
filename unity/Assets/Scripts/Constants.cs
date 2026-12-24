@@ -15,6 +15,7 @@ public static class Constants
     public const int PLAY_MODE_SCENARIO = 1;
     public const int PLAY_MODE_TUTORIAL = 2;
     public const int PLAY_MODE_READ_ONLY = 3;
+    public const int PLAY_MODE_DIORAMA = 4;
     public const string CITY_SCENARIO_DIR = "UrbanGenesis/scenarios";
     public const string CITY_SAVE_DIR = "UrbanGenesis/saves";
     public const int HISTORY_COUNT = 120;
@@ -617,6 +618,8 @@ public static class Constants
         { "infra_facility_down", ALERT_DISPLAY_INFRA_WARNING }
     };
 
+    public static readonly int[] CITY_PLAY_MODES = new int[] { PLAY_MODE_NORMAL, PLAY_MODE_DIORAMA };
+
     public static readonly string[] BUILDING_COLOR1_PALETTE = new string[] { "#F4F2EC", "#ECE7DC", "#E9E0CC", "#E0D3B8", "#D4C3A3", "#C9B48F", "#D8D4CB", "#BDB4A6", "#B89A78", "#9A7A5E", "#7C5E48", "#93604A" };
 
     public static readonly string[] BUILDING_COLOR2_PALETTE = new string[] { "#2A2A2A", "#44474A", "#6C7075", "#A4A8AC", "#F2F2EE", "#4E3A2C", "#7A6347", "#2F3E5C", "#2F4A3A", "#6B2E2E", "#4C6A80", "#9C4A34" };
@@ -649,7 +652,7 @@ public static class Constants
 
     public static readonly int[] PROPOSAL_MODES = new int[] { PROPOSAL_MODE_ASK, PROPOSAL_MODE_AUTO, PROPOSAL_MODE_NEVER };
 
-    public static readonly string[] SCENARIO_START_OPTIONS = new string[] { "city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply" };
+    public static readonly string[] SCENARIO_START_OPTIONS = new string[] { "play_mode", "city_name", "language", "simulation_days", "ground_cover", "skip_construction", "free_supply" };
 
     public static readonly string[] SKIP_CONSTRUCTION_OPTIONS = new string[] { SKIP_CONSTRUCTION_BUILDING, SKIP_CONSTRUCTION_PATH };
 
