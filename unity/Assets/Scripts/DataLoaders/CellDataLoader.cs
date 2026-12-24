@@ -515,10 +515,21 @@ public class CellDataLoader : MonoBehaviour
             UnityLog.If(LocalConstants.UNITY_LOG_LOADER, "CellDataLoader: 建物のリロード開始");
             buildingManager.LoadLodCells(cellSets, tierChangedCells, isForce, batch);
         }
+        batch.ObjectsIssued = true;
     }
+
+    /// <summary>
+    /// Whether what placement depends on (terrain heights, parcels, and paths with their connections) shows the city as of the last
+    /// ReloadAllData. Building details may still be pending; placement reads building sites from the synchronized records.
+    /// </summary>
+    public bool IsReloadApplied => reloadAfterSync == null && committedReload == null && CityDataCache.Ensure().IsSettled
+        && pendingObjectLoad == null && !hasDeferredCameraCell
+        && activeLoadBatch is { IsCanceled: false, TerrainDone: true, ObjectsIssued: true }
+        && (pathManager == null || !pathManager.IsLoading);
 
     private void OnTerrainAllLoaded(IReadOnlyList<Vector2Int> updatedCells)
     {
+        if (activeLoadBatch != null) activeLoadBatch.TerrainDone = true;
         activeLoadBatch?.Trace($"TERRAIN_DONE updated={updatedCells?.Count ?? 0}");
         // Align icons that still used overview heights during building batch application to the completed terrain.
         AlertManager.Instance?.RefreshPositions();

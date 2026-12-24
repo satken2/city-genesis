@@ -9,6 +9,7 @@
     "executing": "Simularea rulează…",
     "errorSteamLimit": "Autentificarea Steam nu a putut fi confirmată, așa că nu mai poți rula ture. (Fără autentificare, poți juca până la o populație de {{limit}}.)",
     "errorAlreadyRunning": "Rulează deja o altă tură. Încearcă din nou după ce se termină.",
+    "errorEditing": "Termină editarea înainte de a începe tura.",
     "errorFailed": "Rularea turei a eșuat: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Se așteaptă terminarea editării",
     "steps": {
       "route": "Se analizează rețeaua de transport",
       "prepare": "Se pregătește perioada curentă",

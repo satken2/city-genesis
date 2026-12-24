@@ -50,6 +50,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditSuburbSetTool += HandleEditSuburbSetTool;
             IpcClient.Instance.OnEditSuburbPreview += HandleEditSuburbPreview;
             IpcClient.Instance.OnEpochPrepare += HandleEpochPrepare;
+            IpcClient.Instance.OnEpochRedraw += HandleEpochRedraw;
         }
     }
 
@@ -83,6 +84,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnEditSuburbSetTool -= HandleEditSuburbSetTool;
             IpcClient.Instance.OnEditSuburbPreview -= HandleEditSuburbPreview;
             IpcClient.Instance.OnEpochPrepare -= HandleEpochPrepare;
+            IpcClient.Instance.OnEpochRedraw -= HandleEpochRedraw;
         }
     }
 
@@ -253,7 +255,7 @@ public class IpcStateCoordinator : MonoBehaviour
                 // in front, so unlike other states do not call WindowUtil.BringToForeground()
                 // (bringing Unity forward would make the right panel unusable).
                 // During epoch execution, keep read-only markers without entering drag-edit mode.
-                if (IpcClient.Instance != null && IpcClient.Instance.EpochExecuting)
+                if (IpcClient.Instance != null && IpcClient.Instance.EditingLocked)
                 {
                     ReadConnectorParams(ipcParams, out int infraNodeId, out int depotNodeId, out _);
                     GetOrCreateConnectorEditManager().ShowConnectors(infraNodeId, depotNodeId);
@@ -1545,6 +1547,25 @@ public class IpcStateCoordinator : MonoBehaviour
         ServiceCoverageOverlay.Instance?.Refresh();
     }
 
+    /// <summary>
+    /// epoch:redraw: bring placement surfaces up to date with a turn and reply, so the UI can open road and building placement.
+    /// With reload, fetch what the start of the turn changed (coastlines and city settings cannot change there).
+    /// Without it, the UI has just sent session:reload; wait for that one.
+    /// </summary>
+    private void HandleEpochRedraw(string id, bool reload) => StartCoroutine(RedrawForEpoch(id, reload));
+
+    private System.Collections.IEnumerator RedrawForEpoch(string id, bool reload)
+    {
+        float startedAt = Time.realtimeSinceStartup;
+        if (reload) CellDataLoader.Instance?.ReloadAllData();
+        while (cityReloads > 0 || (CellDataLoader.Instance != null && !CellDataLoader.Instance.IsReloadApplied)) yield return null;
+        Debug.Log($"IpcStateCoordinator: epoch:redraw id={id} took {Time.realtimeSinceStartup - startedAt:F2}s");
+        IpcClient.Instance?.EmitEpochRedrawn(id);
+    }
+
+    // Running PrepareCityThenReload calls that have not requested their reload yet.
+    private int cityReloads;
+
     // City whose master data/asset packs/city settings were refreshed (GET /sessions session_id)
     private string preparedSessionId;
 
@@ -1552,6 +1573,13 @@ public class IpcStateCoordinator : MonoBehaviour
     private class SessionIdentity { public string session_id; }
 
     private System.Collections.IEnumerator PrepareCityThenReload(TerrainManager terrainManager)
+    {
+        cityReloads++;
+        try { yield return PrepareCityAndReload(terrainManager); }
+        finally { cityReloads--; }
+    }
+
+    private System.Collections.IEnumerator PrepareCityAndReload(TerrainManager terrainManager)
     {
         string sessionId = null;
         yield return ApiClient.Get<SessionIdentity>("/sessions", session => sessionId = session?.session_id);

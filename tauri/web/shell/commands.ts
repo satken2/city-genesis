@@ -14,6 +14,7 @@ import {
   finishParameterSetup,
   requireBackend,
   startLoadGame,
+  wakeSessionPoll,
 } from "./session";
 import { loadSettings, saveSettings } from "./settings";
 import { state, toContext } from "./state";
@@ -24,7 +25,6 @@ import {
   closeWindowByLabel,
   closeWindowsByType,
   dismissNotification,
-  emitEpochProgressVisible,
   enqueueNotification,
   finishEpochPresentation,
   getConnectionStatus,
@@ -41,6 +41,8 @@ import {
   resizeIconPanel,
   resizeNotificationWindow,
   resizeSystemTray,
+  setEpochEditing,
+  unlockEpoch,
 } from "./windows";
 
 type Args = Record<string, unknown>;
@@ -78,8 +80,9 @@ const commands: Record<string, Command> = {
   begin_epoch_presentation: (_caller, args) => {
     requireBackend();
     const id = stringArg(args, "id", "begin_epoch_presentation");
-    if (state.isLoading || state.epochPresentationId !== null) throw "Epoch presentation or initial loading is already in progress";
+    if (state.isLoading || state.epochPresentationId !== null) throw "EPOCH_ALREADY_RUNNING";
     state.epochPresentationId = id;
+    state.epochEditing = state.epochUnlocked = false;
     const connected = state.graphicConnected;
     if (connected) {
       try {
@@ -90,12 +93,18 @@ const commands: Record<string, Command> = {
       }
     }
     emit("epoch:executing", { executing: true });
-    emitEpochProgressVisible(true);
     return connected;
   },
-  hide_epoch_progress: (_caller, args) => {
-    if (state.epochPresentationId !== stringArg(args, "id", "hide_epoch_progress")) return;
-    emitEpochProgressVisible(false);
+  is_world_editing: () => state.graphicConnected && state.worldEditing,
+  set_epoch_editing: (_caller, args) => setEpochEditing(args.editing === true),
+  request_epoch_redraw: (_caller, args) => {
+    const connected = state.graphicConnected;
+    if (connected) sendUiAction("", null, "epoch:redraw", { id: stringArg(args, "id", "request_epoch_redraw"), reload: args.reload === true });
+    return connected;
+  },
+  unlock_epoch: (_caller, args) => {
+    unlockEpoch(stringArg(args, "id", "unlock_epoch"));
+    wakeSessionPoll();
   },
   notify_epoch_completed: (_caller, args) => sendEpochStage(stringArg(args, "id", "notify_epoch_completed"), "epoch:completed"),
   begin_epoch_fireworks: (_caller, args) => sendEpochStage(stringArg(args, "id", "begin_epoch_fireworks"), "epoch:fireworks"),

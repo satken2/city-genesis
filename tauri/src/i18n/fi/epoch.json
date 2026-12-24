@@ -9,6 +9,7 @@
     "executing": "Simulaatio käynnissä…",
     "errorSteamLimit": "Steam-tunnistautumista ei voitu vahvistaa, joten vuoroja ei voi ajaa enempää. (Ilman tunnistautumista voit pelata {{limit}} asukkaan väkilukuun asti.)",
     "errorAlreadyRunning": "Toinen vuoro on jo käynnissä. Yritä uudelleen, kun se on päättynyt.",
+    "errorEditing": "Lopeta muokkaus ennen vuoron aloittamista.",
     "errorFailed": "Vuoron ajo epäonnistui: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Odotetaan muokkauksen päättymistä",
     "steps": {
       "route": "Kartoitetaan liikenneverkkoa",
       "prepare": "Valmistellaan vuoroa",

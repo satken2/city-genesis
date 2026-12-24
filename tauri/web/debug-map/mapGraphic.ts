@@ -69,6 +69,10 @@ function receive(json: string): void {
     case "epoch:prepare":
       send("epoch:ready", { id: params?.id });
       break;
+    case "epoch:redraw":
+      emitTo(LABEL_DEBUG_MAP, "session:reload", {});
+      send("epoch:redrawn", { id: params?.id });
+      break;
     case "epoch:fireworks":
       send("epoch:fireworks_done", { id: params?.id });
       break;

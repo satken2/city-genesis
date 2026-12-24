@@ -9,6 +9,7 @@
     "executing": "Simulazione in corso...",
     "errorSteamLimit": "Impossibile verificare l'autenticazione Steam: non puoi eseguire altri turni. (Senza autenticazione puoi giocare fino a {{limit}} abitanti.)",
     "errorAlreadyRunning": "È già in esecuzione un altro turno. Riprova quando sarà terminato.",
+    "errorEditing": "Termina le modifiche prima di avviare il turno.",
     "errorFailed": "Esecuzione del turno non riuscita: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "In attesa della fine delle modifiche",
     "steps": {
       "route": "Analisi della rete dei trasporti",
       "prepare": "Preparazione del turno",

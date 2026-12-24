@@ -152,8 +152,15 @@ public class IpcClient : MonoBehaviour
     public event Action<string> OnEpochCompleted;
     // 計算で実績を解除したときの花火。打ち終えたら EmitEpochFireworksDone で返す。
     public event Action<string> OnEpochFireworks;
-    // From epoch:prepare until the presentation ends (epoch:executing false). Allows read-only normal selection clicks while blocking edits/drags; cleared on session switches and game end.
+    // Redraw request for a turn: request ID, and whether to fetch the city now (false waits for a session:reload already received).
+    // Reply with EmitEpochRedrawn.
+    public event Action<string, bool> OnEpochRedraw;
+    // From epoch:prepare until the presentation ends (epoch:executing false); cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
+    // The UI opens this while the shapes of roads and terrain stay fixed during the run, and again before the presentation ends.
+    private bool epochEditing;
+    // Blocks edits/drags while allowing read-only normal selection clicks.
+    public bool EditingLocked => EpochExecuting && !epochEditing;
     private string epochPresentationId;
     // Capture request just before saving a game/scenario (argument: request ID). Send the image directly to the core.
     public event Action<string> OnCameraCaptureThumbnail;
@@ -923,6 +930,15 @@ public class IpcClient : MonoBehaviour
                     OnWorldTurnPassed?.Invoke();
                     break;
 
+                case "epoch:editing":
+                    epochEditing = EpochExecuting && bool.TryParse(GetParamString(payload, "editing"), out bool editing) && editing;
+                    break;
+
+                case "epoch:redraw":
+                    OnEpochRedraw?.Invoke(GetParamString(payload, "id"),
+                        bool.TryParse(GetParamString(payload, "reload"), out bool reload) && reload);
+                    break;
+
                 case "session:force_reload":
                     Debug.Log("IpcClient: session:force_reload");
                     OnSessionForceReload?.Invoke();
@@ -1064,6 +1080,7 @@ public class IpcClient : MonoBehaviour
 
                 case "epoch:prepare":
                     EpochExecuting = true;
+                    epochEditing = false;
                     epochPresentationId = GetParamString(payload, "id");
                     OnEpochPrepare?.Invoke(epochPresentationId);
                     break;
@@ -1969,14 +1986,18 @@ public class IpcClient : MonoBehaviour
         });
     }
 
-    /// <summary>Countdown to the next epoch. Sent only when it departs from what the UI counts locally (see WeatherController).</summary>
-    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused)
+    /// <summary>
+    /// Countdown to the next epoch, and whether an edit is in progress (the UI does not start an epoch then).
+    /// Sent only when it departs from what the UI counts locally (see WeatherController).
+    /// </summary>
+    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused, bool editing)
     {
         SendEnvelope("clock:state", new Dictionary<string, object>
         {
             ["remaining_seconds"] = remainingSeconds,
             ["running"] = running,
             ["world_paused"] = worldPaused,
+            ["editing"] = editing,
         });
     }
 
@@ -1989,6 +2010,12 @@ public class IpcClient : MonoBehaviour
     public void EmitEpochReady(string id)
     {
         SendEnvelope("epoch:ready", new Dictionary<string, object> { ["id"] = id });
+    }
+
+    /// <summary>Reply to epoch:redraw: terrain, parcels, and paths on screen match the core.</summary>
+    public void EmitEpochRedrawn(string id)
+    {
+        SendEnvelope("epoch:redrawn", new Dictionary<string, object> { ["id"] = id });
     }
 
     public void EmitEpochFireworksDone(string id)

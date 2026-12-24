@@ -141,6 +141,7 @@ const BROADCAST_EVENTS = new Set([
   "aerial:progress",
   "aerial:finished",
   "interior:hotspot_clicked",
+  "epoch:redrawn",
 ]);
 
 /** 常駐するコックピットだけが扱うもの。 */
@@ -154,6 +155,7 @@ async function handleIncomingMessage(envelope: Envelope): Promise<void> {
     emit(event, payload);
     return;
   }
+  if (event === "clock:state" && typeof payload?.editing === "boolean") state.worldEditing = payload.editing;
   if (COCKPIT_EVENTS.has(event)) {
     emitTo(LABEL_COCKPIT, event, payload);
     return;

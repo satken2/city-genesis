@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Égbolt a kör alatt",
-      "description": "Így változik az égbolt, miközben telik az idő. A kör kiszámítása alatt mindig éjszaka van",
+      "description": "Így változik az égbolt, miközben telik az idő. A kör kiszámítása alatt éjszaka lesz, kivéve a „Mindig nappal” beállításnál",
       "noon": "Mindig nappal",
       "evening": "Estig",
       "night": "Éjszakáig"

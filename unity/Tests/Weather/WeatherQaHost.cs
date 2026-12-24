@@ -26,9 +26,9 @@ public class IpcClient : MonoBehaviour
     public event Action<float, bool, WeatherClock.TurnSky> OnClockSet;
     public int ClockStates, Dues;
     public float ClockRemaining;
-    public bool ClockRunning;
+    public bool ClockRunning, ClockEditing;
     public void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky sky = WeatherClock.TurnSky.Evening) => OnClockSet?.Invoke(cycleSeconds, stopped, sky);
-    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; }
+    public void EmitClockState(float remainingSeconds, bool running, bool worldPaused, bool editing) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; ClockEditing = editing; }
     public void EmitEpochDue() => Dues++;
     public void Complete(string id) => OnEpochCompleted?.Invoke(id);
     public void FinishEpoch() => OnEpochExecuting?.Invoke(false);
@@ -354,6 +354,26 @@ public sealed class WeatherQaHost : MonoBehaviour
         noon.Advance(WeatherClock.SunriseSeconds, false);
         Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon sky returns to noon after the presentation");
 
+        var daylight = new WeatherClock { Sky = WeatherClock.TurnSky.Daylight, Stopped = false };
+        daylight.Advance(daylight.CycleSeconds + 1f, false);
+        Check(daylight.CycleEnded && daylight.Phase == WeatherClock.NoonPhase, "a daylight sky ends the cycle at noon");
+        daylight.Advance(0f, true);
+        daylight.Advance(100f, true);
+        Check(daylight.Current == WeatherClock.Stage.Day && daylight.Phase == WeatherClock.NoonPhase && daylight.Darkness == 0f, "a daylight sky stays at noon while the epoch runs");
+        daylight.RequestDawn();
+        Check(!daylight.Advance(0f, true) && daylight.CycleEnded, "the next day does not begin before the epoch completes");
+        daylight.CompleteEpoch();
+        Check(!daylight.Advance(100f, true) && daylight.Darkness == 0f && daylight.CycleEnded, "a completed epoch waits in daylight");
+        daylight.RequestDawn();
+        Check(daylight.Advance(0f, false) && daylight.Phase == WeatherClock.NoonPhase && Mathf.Abs(daylight.RemainingSeconds - daylight.CycleSeconds) < 0.01f,
+            "the next day begins at noon with the full countdown and a weather boundary");
+        Check(!daylight.Advance(0f, false), "the daylight boundary is emitted only once");
+        daylight.CompleteEpoch();
+        daylight.Sky = WeatherClock.TurnSky.Evening;
+        daylight.Advance(WeatherClock.SunsetSeconds, true);
+        daylight.RequestDawn();
+        Check(daylight.Advance(0f, false) || daylight.Advance(0f, false), "a sky changed after completion still reaches the next day");
+
         // WeatherController and IPC
         var ipc = new GameObject("IPC").AddComponent<IpcClient>();
         new GameObject("State").AddComponent<GameStateManager>();
@@ -401,24 +421,33 @@ public sealed class WeatherQaHost : MonoBehaviour
         IpcStateCoordinator.Apply("STATE_NORMAL");
         yield return Frames(2);
         Check(ipc.Dues == 1, "ending the edit makes the epoch due");
+        IpcStateCoordinator.Apply("STATE_EDIT_PATH");
+        yield return Frames(2);
+        Check(ipc.ClockEditing, "an edit in progress is reported to the UI");
+        IpcStateCoordinator.Apply("STATE_EDIT_CONNECTOR");
+        yield return Frames(2);
+        Check(!ipc.ClockEditing, "showing a facility's terminals is not an edit that blocks the start");
+        IpcStateCoordinator.Apply("STATE_NORMAL");
+        yield return Frames(2);
+        Check(ipc.Dues == 2, "ending another edit makes the epoch due again");
         yield return Frames(4);
-        Check(ipc.Dues == 1, "a due epoch is reported once");
+        Check(ipc.Dues == 2, "a due epoch is reported once");
         ipc.SetClock(120f, true);
         yield return null;
         ipc.SetClock(120f, false);
         yield return Frames(2);
-        Check(ipc.Dues == 2, "resuming at the cycle's end reports the epoch again");
+        Check(ipc.Dues == 3, "resuming at the cycle's end reports the epoch again");
         controller.Clock.StartMorning();
         ipc.Prepare("early");
         yield return Frames(2);
-        Check(ipc.Dues == 2 && !ipc.ClockRunning && controller.Clock.Current == WeatherClock.Stage.Dusk, "an epoch started early sets the sun without becoming due");
+        Check(ipc.Dues == 3 && !ipc.ClockRunning && controller.Clock.Current == WeatherClock.Stage.Dusk, "an epoch started early sets the sun without becoming due");
         ipc.EpochExecuting = false;
         controller.Clock.StartMorning();
         yield return Frames(2);
         Check(ipc.ClockRunning && Mathf.Abs(ipc.ClockRemaining - 120f) < 0.5f, "a new cycle sends the full countdown");
         ipc.SetClock(120f, true, WeatherClock.TurnSky.Noon);
         yield return Until(() => controller.Clock.Phase == WeatherClock.NoonPhase, 5f, "a noon sky moves the sun to noon");
-        Check(ipc.Dues == 2 && !ipc.ClockRunning, "stopped time under a noon sky does not become due");
+        Check(ipc.Dues == 3 && !ipc.ClockRunning, "stopped time under a noon sky does not become due");
         ipc.SetClock(WeatherClock.DefaultCycleSeconds, true);
         controller.Clock.StartMorning();
         int reads = ApiClient.Reads;

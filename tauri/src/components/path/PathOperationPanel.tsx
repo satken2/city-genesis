@@ -3,6 +3,7 @@ import { showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useEpochEditing } from "../../hooks/useEpochExecuting";
 import { invoke } from "@tauri-apps/api/core";
 import type { PathData } from "../../types";
 import {
@@ -80,6 +81,7 @@ export function PathOperationPanel({
 
   const base = apiBaseUrl.replace(/\/+$/, "");
   const isPreConstruction = PRE_CONSTRUCTION.has(path.status);
+  const cancelableDuringEpoch = useEpochEditing() && isPreConstruction;
   // A stopped work can also be deleted (cancelled), as before construction.
   const isStopped = isConstructionStopped(path.status, path.construction_start_date);
   // Collapsed paths are reconstructed rather than repaired.
@@ -111,7 +113,7 @@ export function PathOperationPanel({
   }
 
   async function handleDelete() {
-    if (disabled) return;
+    if (disabled && !cancelableDuringEpoch) return;
     if (!(await confirmPathAction(t, "delete", displayName))) return;
     setLoading(true);
     try {
@@ -220,7 +222,7 @@ export function PathOperationPanel({
           className="operation-btn"
           type="button"
           title={t("path.action.delete")}
-          disabled={isDisabled}
+          disabled={loading || (disabled && !cancelableDuringEpoch)}
           onClick={() => void handleDelete()}
         >
           <img src={trashIcon} alt={t("path.action.delete")} />

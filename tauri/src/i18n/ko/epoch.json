@@ -9,6 +9,7 @@
     "executing": "시뮬레이션 실행 중...",
     "errorSteamLimit": "Steam 인증을 확인할 수 없어 더 이상 턴을 진행할 수 없습니다. (미인증 상태에서는 인구 {{limit}}명까지 플레이할 수 있습니다)",
     "errorAlreadyRunning": "다른 턴이 이미 진행 중입니다. 완료된 후 다시 실행하세요.",
+    "errorEditing": "편집을 마친 뒤 턴을 시작하세요.",
     "errorFailed": "턴 진행에 실패했습니다: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "편집이 끝나기를 기다리는 중",
     "steps": {
       "route": "경로 탐색 중",
       "prepare": "이번 기 준비 중",

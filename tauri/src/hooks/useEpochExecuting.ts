@@ -58,3 +58,39 @@ export function useEpochExecuting(onFinished?: () => void): boolean {
 
   return executing;
 }
+
+/**
+ * Whether the running epoch currently accepts road and building placement (opened by the cockpit, `hud/useEpochStage`).
+ * Works that have not started can then be canceled too. False outside an epoch, when everything is editable anyway.
+ */
+export function useEpochEditing(): boolean {
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    let disposed = false;
+    let receivedEvent = false;
+    const unlisten: (() => void)[] = [];
+    const follow = <T,>(event: string, apply: (payload: T) => void) => {
+      void listen<T>(event, ({ payload }) => {
+        if (disposed) return;
+        receivedEvent = true;
+        apply(payload);
+      })
+        .then((fn) => { if (disposed) fn(); else unlisten.push(fn); })
+        .catch(console.error);
+    };
+    follow<{ editing: boolean }>("epoch:editing", (payload) => setEditing(payload.editing));
+    follow("epoch:executing", () => setEditing(false));
+    void invoke<{ epoch_editing?: boolean }>("get_connection_status")
+      .then((status) => {
+        if (!disposed && !receivedEvent) setEditing(Boolean(status?.epoch_editing));
+      })
+      .catch(() => {});
+    return () => {
+      disposed = true;
+      unlisten.forEach((fn) => fn());
+    };
+  }, []);
+
+  return editing;
+}

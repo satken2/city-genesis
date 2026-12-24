@@ -510,6 +510,10 @@ export function normalizeOpenParams(raw: unknown): OpenWindowParams | null {
 export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   const definition = state.registry[payload.window_type];
   if (!definition) throw `unknown window_type: ${payload.window_type}`;
+  if (EPOCH_EDIT_WINDOW_TYPES.includes(payload.window_type)
+    && state.epochPresentationId !== null && !state.epochUnlocked && !state.epochEditing) {
+    throw `${payload.window_type} is closed during the epoch run`;
+  }
   const instanceKey = makeInstanceKey(payload.window_type, payload.entity);
 
   const existing = [...state.openWindows.values()].find((window) => window.instanceKey === instanceKey);
@@ -600,8 +604,11 @@ function placePopup(label: string, placement: Placement, maximized: boolean): vo
   if (maximized) host.maximize(label);
 }
 
+/** 計算の途中でも、配置を開けている間は使えるウィンドウ(`window.rs` の EPOCH_EDIT_WINDOW_TYPES)。 */
+const EPOCH_EDIT_WINDOW_TYPES = ["path_build", "building_construction"];
+
 /**
- * 都市を切り替えたら同期・花火の待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
+ * 都市を切り替えたら同期・花火・描き直しの待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
  */
 export function cancelEpochPresentation(): void {
   const id = state.epochPresentationId;
@@ -609,14 +616,36 @@ export function cancelEpochPresentation(): void {
     finishEpochPresentation(id);
     emit("epoch:ready", { id });
     emit("epoch:fireworks_done", { id });
+    emit("epoch:redrawn", { id: null });
   }
+}
+
+/** 計算の途中の配置を開け閉めする(`set_epoch_editing`)。反映できたかを返す。配置のウィンドウが開いている間は閉じない。 */
+export function setEpochEditing(editing: boolean): boolean {
+  if (state.epochPresentationId === null || state.epochUnlocked) return !editing;
+  if (!editing && [...state.openWindows.values()].some((window) => !window.hidden && EPOCH_EDIT_WINDOW_TYPES.includes(window.windowType))) return false;
+  if (state.epochEditing === editing) return true;
+  state.epochEditing = editing;
+  if (state.graphicConnected) sendQuietly("", "epoch:editing", { editing });
+  emit("epoch:editing", { editing });
+  return true;
+}
+
+/** エポックの結果を描き終えたら操作を返す(`unlock_epoch`)。演出(実績と日の出)は続く。 */
+export function unlockEpoch(id: string): void {
+  if (state.epochPresentationId !== id || state.epochUnlocked) return;
+  state.epochUnlocked = true;
+  state.epochEditing = false;
+  if (state.graphicConnected) sendQuietly("", "epoch:editing", { editing: true });
+  emit("epoch:executing", { executing: false });
 }
 
 export function finishEpochPresentation(id: string): void {
   if (state.epochPresentationId !== id) return;
   state.epochPresentationId = null;
+  const unlocked = state.epochUnlocked;
+  state.epochEditing = state.epochUnlocked = false;
   const connected = state.graphicConnected;
-  emitEpochProgressVisible(false);
   if (connected) {
     try {
       sendUiAction("", null, "epoch:executing", { executing: false });
@@ -624,12 +653,7 @@ export function finishEpochPresentation(id: string): void {
       console.error("epoch presentation finish:", error);
     }
   }
-  emit("epoch:executing", { executing: false });
-}
-
-/** エポックの開始からシミュレーションが返るまで、コックピットにコアの処理中の段を重ねて出す。 */
-export function emitEpochProgressVisible(visible: boolean): void {
-  emitTo(LABEL_COCKPIT, "epoch:progress_visible", { visible });
+  if (!unlocked) emit("epoch:executing", { executing: false });
 }
 
 function sendQuietly(windowType: string, action: string, params: unknown): void {
@@ -775,7 +799,8 @@ export function getConnectionStatus() {
     api_base_url: state.apiBaseUrl,
     backend_connected: state.backendHealth.connected,
     open_window_count: [...state.openWindows.values()].filter((window) => !window.hidden).length,
-    epoch_executing: state.epochPresentationId !== null,
+    epoch_executing: state.epochPresentationId !== null && !state.epochUnlocked,
+    epoch_editing: state.epochEditing,
   };
 }
 

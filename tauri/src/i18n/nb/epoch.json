@@ -9,6 +9,7 @@
     "executing": "Kjører simulering …",
     "errorSteamLimit": "Steam-autentiseringen kunne ikke bekreftes, så du kan ikke kjøre flere runder. (Uten autentisering kan du spille opp til en befolkning på {{limit}}.)",
     "errorAlreadyRunning": "En annen runde kjører allerede. Prøv igjen når den er ferdig.",
+    "errorEditing": "Fullfør redigeringen før du starter runden.",
     "errorFailed": "Kunne ikke kjøre runden: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Venter på at redigeringen avsluttes",
     "steps": {
       "route": "Kartlegger transportnettet",
       "prepare": "Forbereder perioden",

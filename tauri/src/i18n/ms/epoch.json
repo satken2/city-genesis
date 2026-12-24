@@ -9,6 +9,7 @@
     "executing": "Simulasi sedang berjalan...",
     "errorSteamLimit": "Pengesahan Steam tidak dapat dipastikan, jadi giliran tidak boleh dijalankan lagi. (Tanpa pengesahan, anda boleh bermain sehingga penduduk {{limit}} orang.)",
     "errorAlreadyRunning": "Giliran lain sedang berjalan. Cuba lagi selepas ia selesai.",
+    "errorEditing": "Selesaikan suntingan sebelum memulakan giliran.",
     "errorFailed": "Gagal menjalankan giliran: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Menunggu suntingan selesai",
     "steps": {
       "route": "Meneliti rangkaian pengangkutan",
       "prepare": "Membuat persediaan untuk tempoh ini",

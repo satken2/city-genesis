@@ -4,7 +4,7 @@ import vm from "node:vm";
 import ts from "typescript";
 
 // 提案の扱いの設定(AutomationTab)と、カテゴリー別提案ウィンドウ
-// (CityFacilityProposalWindow・ProposalFooter・executeEpochs)の契約を検査する。
+// (CityFacilityProposalWindow・ProposalFooter・followEpoch)の契約を検査する。
 
 function loadModule(path, sandbox) {
   const { outputText } = ts.transpileModule(readFileSync(new URL(path, import.meta.url), "utf8"), {
@@ -257,64 +257,54 @@ const categoryMod = loadModule("../src/utils/facilityProposalCategory.ts", { req
   assert.equal(closed, 4);
 }
 
-// 4. executeEpochs は複数の facility_proposals をカテゴリーごとの entityId 付きで別ウィンドウとして開く。
-{
-  const opened = [];
-  const { executeEpochs } = loadModule("../src/utils/epochExecution.ts", {
+// 4. followEpoch は拡張の提案と、複数の facility_proposals をカテゴリーごとの entityId 付きの別ウィンドウで開く。
+//    自動承認の工事は結果カードと3Dへ伝える。提案の後に自動保存し、設定で止めた・別の都市を開いた・次のターンが始まったときは
+//    しない。提案に失敗しても自動保存へ進む。
+for (const scenario of ["success", "failed", "replaced", "next-epoch", "autosave-off"]) {
+  const opened = [], emitted = [], requests = [];
+  let turnsPassed = 0, saves = 0, current = true;
+  const { followEpoch } = loadModule("../src/utils/epochProposals.ts", {
+    console: { error() {} },
     require: (name) => {
       if (name === "@tauri-apps/api/core") return { invoke: async (_cmd, args) => opened.push(args) };
-      if (name === "@tauri-apps/api/event") return { emit: async () => {} };
-      if (name === "./epochPresentation") {
-        return {
-          beginEpochPresentation: async () => ({
-            ready: Promise.resolve(),
-            isCurrent: async () => true,
-            hideProgress: async () => {},
-            complete: async () => {},
-            fireworks: async () => {},
-            finish: async () => {},
-          }),
-        };
-      }
+      if (name === "@tauri-apps/api/event") return { emit: async (event, payload) => { emitted.push([event, payload]); } };
+      if (name === "../tutorial/bus") return { observe: async () => {} };
       if (name === "./api") {
         return {
           buildApiUrl: (base, path) => base + path,
-          fetchApi: async () => ({
-            epoch: 5,
-            current_date: 200,
-            facility_proposals: [
-              { proposal_id: "p1", category: "303", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
-              { proposal_id: "p2", category: "education", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
-            ],
-          }),
+          fetchApi: async (url, init) => {
+            requests.push([init.method, url]);
+            if (scenario === "failed") throw new Error("core failed");
+            if (scenario === "replaced") current = false;
+            return {
+              expansion_proposal: { proposal_id: "e1", roads: [] },
+              facility_proposals: [{ proposal_id: "p1", category: "303" }, { proposal_id: "p2", category: "education" }],
+              auto_constructions: [{ kind: "road", variant: null, count: 2 }],
+            };
+          },
         };
       }
-      if (name === "./ipc") return { sendSessionReload: async () => {} };
-      if (name === "./achievements") return { takeUnlockedAchievements: async () => [], showUnlockedAchievements: async () => {} };
-      if (name === "./notification") return { showNotification: async () => {} };
-      if (name === "./playSound") return { playSound: () => {} };
-      if (name === "../assets/sounds/epoch-start.opus") return { default: "" };
-      if (name === "./errors") return { errorInfo: () => ({ code: "", params: {} }), describeError: () => "" };
-      if (name === "../constants") return { MAX_UNVERIFIED_POPULATION: 1000 };
-      if (name === "./externalLinks") return { STEAM_WISHLIST_LINK: {} };
-      if (name === "./confirmDialog") return { showNotice: async () => {} };
-      if (name === "./locale") return { resolveLocalizedText: (v) => v };
-      if (name === "./log") return { logInfoToFile: () => {} };
-      if (name === "./saves") return { requestSave: async () => {} };
-      if (name === "./settings") return { loadAppSettings: async () => ({ autosave: false }) };
+      if (name === "./ipc") return { sendTurnPassed: async () => { turnsPassed++; } };
+      if (name === "./saves") return { requestSave: async ({ kind }) => { assert.equal(kind, "autosave"); saves++; } };
+      if (name === "./settings") return { loadAppSettings: async () => ({ autosave: scenario !== "autosave-off" }) };
       throw new Error(`unexpected import: ${name}`);
     },
   });
-
-  const outcome = await executeEpochs({ apiBaseUrl: "http://core", count: 1, t: (k) => k, language: "ja" });
-  assert.equal(outcome, "completed");
+  await followEpoch("http://core", () => current, () => scenario !== "next-epoch");
+  assert.deepEqual(requests, [["POST", "http://core/api/v1/epochs/proposals"]]);
+  const shown = scenario !== "failed" && scenario !== "replaced";
   assert.deepEqual(
-    JSON.parse(JSON.stringify(opened.map((o) => ({ windowType: o.windowType, entityId: o.entityId, proposalId: o.params?.extra?.proposal?.proposal_id })))),
-    [
-      { windowType: "city_facility_proposal", entityId: "303", proposalId: "p1" },
-      { windowType: "city_facility_proposal", entityId: "education", proposalId: "p2" },
-    ],
+    opened.map((o) => [o.windowType, o.entityId, o.params?.extra?.proposal?.proposal_id]),
+    shown ? [
+      ["city_expansion_proposal", undefined, "e1"],
+      ["city_facility_proposal", "303", "p1"],
+      ["city_facility_proposal", "education", "p2"],
+    ] : [],
+    scenario,
   );
+  assert.deepEqual(emitted.map(([event]) => event), shown ? ["epoch:auto_constructions"] : []);
+  assert.equal(turnsPassed, shown ? 1 : 0);
+  assert.equal(saves, ["success", "failed"].includes(scenario) ? 1 : 0, scenario);
 }
 
 console.log("PASS: proposal modes and per-category facility proposal windows");

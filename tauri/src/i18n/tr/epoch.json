@@ -9,6 +9,7 @@
     "executing": "Simülasyon çalışıyor...",
     "errorSteamLimit": "Steam kimlik doğrulaması onaylanamadığından daha fazla tur çalıştırılamaz. (Doğrulama olmadan nüfus {{limit}} kişiye ulaşana kadar oynayabilirsiniz.)",
     "errorAlreadyRunning": "Başka bir tur çalışıyor. Bittikten sonra tekrar çalıştırın.",
+    "errorEditing": "Turu başlatmadan önce düzenlemeyi bitirin.",
     "errorFailed": "Tur çalıştırılamadı: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Düzenlemenin bitmesi bekleniyor",
     "steps": {
       "route": "Ulaşım ağı inceleniyor",
       "prepare": "Bu tur için hazırlık yapılıyor",

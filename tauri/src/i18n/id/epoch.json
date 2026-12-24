@@ -9,6 +9,7 @@
     "executing": "Menjalankan simulasi...",
     "errorSteamLimit": "Autentikasi Steam tidak dapat dikonfirmasi, sehingga giliran tidak dapat dijalankan lagi. (Tanpa autentikasi, Anda dapat bermain hingga populasi {{limit}} orang.)",
     "errorAlreadyRunning": "Giliran lain sedang berjalan. Jalankan lagi setelah selesai.",
+    "errorEditing": "Selesaikan pengeditan sebelum memulai giliran.",
     "errorFailed": "Gagal menjalankan giliran: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Menunggu pengeditan selesai",
     "steps": {
       "route": "Memetakan jaringan transportasi",
       "prepare": "Menyiapkan periode ini",

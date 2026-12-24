@@ -38,8 +38,8 @@ const POLL_INTERVAL_MS = 5000;
 let pollWakeupGeneration = 0;
 let pollWakeupResolve: (() => void) | null = null;
 
-/** Wake session polling immediately so completed session creation does not wait out the 5-second sleep. */
-function wakeSessionPoll(): void {
+/** Wake session polling immediately so a new session, or the date after an epoch, does not wait out the 5-second sleep. */
+export function wakeSessionPoll(): void {
   pollWakeupGeneration += 1;
   const resolve = pollWakeupResolve;
   pollWakeupResolve = null;

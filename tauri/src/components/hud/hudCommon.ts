@@ -53,8 +53,11 @@ export type HudIconDef = {
   hiddenWhenReadOnly?: boolean;
   /** Disabled while visiting an interior room (controls that require 3D world editing or transit overlays) */
   disabledInInterior?: boolean;
-  /** Usable during epoch execution. The core rejects edits made in the window until the epoch finishes. */
-  enabledDuringEpoch?: boolean;
+  /**
+   * Use during epoch execution; omit for icons that stay disabled until it ends. view: the window only shows the city, and
+   * disables its own inputs. placement: usable while road and building placement is open (HudSession.placementLocked).
+   */
+  duringEpoch?: "view" | "placement";
 };
 
 /**
@@ -67,26 +70,26 @@ export type HudIconDef = {
  */
 export const MENU_ICONS: HudIconDef[] = [
   { id: "grading", src: "menu_grading.png", tooltipKey: "taskbar.menuGrading", windowType: "grading", hiddenWhenReadOnly: true, disabledInInterior: true },
-  { id: "road", src: "menu_road.png", tooltipKey: "taskbar.menuRoad", windowType: "path_build", hiddenWhenReadOnly: true, disabledInInterior: true }, // Place road, railway, and infrastructure paths together.
+  { id: "road", src: "menu_road.png", tooltipKey: "taskbar.menuRoad", windowType: "path_build", hiddenWhenReadOnly: true, disabledInInterior: true, duringEpoch: "placement" }, // Place road, railway, and infrastructure paths together.
   { id: "land", src: "menu_land.png", tooltipKey: "taskbar.menuLand", windowType: "parcel_creation", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "district", src: "menu_district.png", tooltipKey: "taskbar.menuDistrict", windowType: "zone_edit", hiddenWhenReadOnly: true },
-  { id: "construction", src: "menu_construction.png", tooltipKey: "taskbar.menuConstruction", windowType: "building_construction", enabledWhenLocked: true, hiddenWhenReadOnly: true, disabledInInterior: true },
+  { id: "construction", src: "menu_construction.png", tooltipKey: "taskbar.menuConstruction", windowType: "building_construction", enabledWhenLocked: true, hiddenWhenReadOnly: true, disabledInInterior: true, duringEpoch: "placement" },
   { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management", disabledInInterior: true },
   { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "city_development", src: "menu_city_development.png", tooltipKey: "taskbar.menuCityDevelopment", windowType: "city_development", hiddenWhenReadOnly: true },
   { id: "diorama_brush", src: "menu_diorama_brush.png", tooltipKey: "taskbar.menuDioramaBrush", windowType: "diorama_brush", dioramaOnly: true },
-  { id: "construction_projects", src: "menu_construction.png", tooltipKey: "taskbar.menuConstructionProjects", windowType: "construction_projects" },
-  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation", enabledDuringEpoch: true, hiddenInDiorama: true },
-  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics", enabledDuringEpoch: true, hiddenInDiorama: true },
+  { id: "construction_projects", src: "menu_construction.png", tooltipKey: "taskbar.menuConstructionProjects", windowType: "construction_projects", duringEpoch: "view" },
+  { id: "regulation", src: "menu_regulation.png", tooltipKey: "taskbar.menuRegulation", windowType: "city_regulation", duringEpoch: "view", hiddenInDiorama: true },
+  { id: "stat", src: "menu_stat.png", tooltipKey: "taskbar.menuStat", windowType: "city_statistics", duringEpoch: "view", hiddenInDiorama: true },
 ];
 
 /**
  * 共通ツールはコックピット左側の2列2段に配列順で配置する。画像は解決済みのURLを指定する。
  */
 export const TOOL_ICONS: HudIconDef[] = [
-  { id: "visibility", src: iconUrl("visibility.png"), tooltipKey: "taskbar.menuView", padding: "4px", windowType: "display_options" },
-  { id: "map", src: iconUrl("map.png"), tooltipKey: "taskbar.menuMap", padding: "4px", windowType: "city_map" },
-  { id: "citizen_list", src: citizenListIcon, tooltipKey: "taskbar.menuCitizenList", padding: "3px", windowType: "citizen_list" },
+  { id: "visibility", src: iconUrl("visibility.png"), tooltipKey: "taskbar.menuView", padding: "4px", windowType: "display_options", duringEpoch: "view" },
+  { id: "map", src: iconUrl("map.png"), tooltipKey: "taskbar.menuMap", padding: "4px", windowType: "city_map", duringEpoch: "view" },
+  { id: "citizen_list", src: citizenListIcon, tooltipKey: "taskbar.menuCitizenList", padding: "3px", windowType: "citizen_list", duringEpoch: "view" },
   { id: "bulldozer", src: iconUrl("bulldozer.png"), tooltipKey: "taskbar.bulldozerOff", padding: "3px", disabledInInterior: true },
 ];
 
@@ -94,8 +97,8 @@ export const TOOL_ICONS: HudIconDef[] = [
  * Icons in the system tray (bottom right)
  */
 export const TRAY_ICONS: HudIconDef[] = [
-  { id: "system_stats", src: "tray_system_stats.png", tooltipKey: "taskbar.traySystemStats", padding: "4px", windowType: "system_stats", hiddenWhenReadOnly: true, hiddenInDiorama: true },
-  { id: "settings", src: "tray_settings.png", tooltipKey: "taskbar.traySettings", padding: "4px", windowType: "settings", hiddenWhenReadOnly: true },
+  { id: "system_stats", src: "tray_system_stats.png", tooltipKey: "taskbar.traySystemStats", padding: "4px", windowType: "system_stats", duringEpoch: "view", hiddenWhenReadOnly: true, hiddenInDiorama: true },
+  { id: "settings", src: "tray_settings.png", tooltipKey: "taskbar.traySettings", padding: "4px", windowType: "settings", duringEpoch: "view", hiddenWhenReadOnly: true },
   { id: "save", src: "tray_save.png", tooltipKey: "taskbar.traySave", padding: "4px", windowType: "save_load", hiddenWhenReadOnly: true },
 ];
 

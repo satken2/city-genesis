@@ -83,7 +83,7 @@ import {
   isCautionNotification,
   type L1Notification,
 } from "../../utils/cityNotifications";
-import { executeEpochs, showPopulationLimitNotice } from "../../utils/epochExecution";
+import { executeEpochs, notifyEditingBeforeEpoch, showPopulationLimitNotice } from "../../utils/epochExecution";
 import { DioramaFundsMeter } from "../diorama/DioramaFundsMeter";
 import { useSilentTurns } from "../diorama/useSilentTurns";
 import { BudgetMiniMeter } from "./BudgetMiniMeter";
@@ -96,6 +96,8 @@ import { TOOL_ICONS, iconUrl, openRegisteredWindow, type HudIconDef } from "./hu
 import { useHudGuideActive, useHudGuideTarget } from "./useHudGuide";
 import { setHudMode, useHudMode } from "./hudMode";
 import { useEpochClock } from "./useEpochClock";
+import { useEpochProposals } from "./useEpochProposals";
+import { useEpochStage } from "./useEpochStage";
 import { useHudSession } from "./useHudSession";
 import { useWeather } from "./useWeather";
 import { WeatherStatus } from "./WeatherStatus";
@@ -112,6 +114,8 @@ export function Cockpit() {
   const { t, i18n } = useTranslation();
   const { visible, sessionId, debugExecution, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks, inInterior } = useHudSession();
+  const epochProgress = useEpochStage(apiBaseUrl, epochExecuting);
+  useEpochProposals(apiBaseUrl, sessionId, epochExecuting);
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
@@ -126,7 +130,6 @@ export function Cockpit() {
 
   // Currently active L1 notifications (major events requiring immediate action), used for badges and blinking.
   const [l1Notifications, setL1Notifications] = useState<L1Notification[]>([]);
-  const [progressVisible, setProgressVisible] = useState(false);
 
   // Report the measured panel size (width follows language, date, and font size; height grows with the
   // unstarted-work band), keeping transparent margins from blocking the 3D view.
@@ -223,22 +226,6 @@ export function Cockpit() {
       unlisten?.();
     };
   }, [masterData, t]);
-
-  useEffect(() => {
-    const appWindow = getCurrentWindow();
-    let unlisten: (() => void) | undefined;
-    appWindow
-      .listen<{ visible: boolean }>("epoch:progress_visible", (event) => {
-        setProgressVisible(event.payload.visible);
-      })
-      .then((fn) => {
-        unlisten = fn;
-      })
-      .catch(console.error);
-    return () => {
-      unlisten?.();
-    };
-  }, []);
 
   // Clear the shared followed-citizen state at app startup (Unity also restarts with no citizen being followed),
   // then keep receiving updates even while the citizen panel and tracking list are closed.
@@ -388,14 +375,14 @@ export function Cockpit() {
   }, [populationLimitReached, t]);
 
   /** 確認せずに1ターンを始める。始められなかったら false。 */
-  const runEpochNow = useCallback(async () => {
+  const runEpochNow = useCallback(async (automatic = false) => {
     if (notifyPopulationLimit()) return false;
-    const outcome = await executeEpochs({ apiBaseUrl, count: 1, t, language: i18n.language });
+    const outcome = await executeEpochs({ apiBaseUrl, count: 1, t, language: i18n.language, automatic });
     return outcome !== "failed" && outcome !== "population-limit";
   }, [apiBaseUrl, i18n.language, notifyPopulationLimit, t]);
 
   const runDueEpoch = useCallback((stop: () => void) => {
-    void runEpochNow()
+    void runEpochNow(true)
       .then((started) => {
         if (!started) stop();
       })
@@ -448,8 +435,11 @@ export function Cockpit() {
       return;
     }
     if (notifyPopulationLimit()) return;
-    void openRegisteredWindow("epoch_confirm");
-  }, [notifyPopulationLimit]);
+    void (async () => {
+      if (await notifyEditingBeforeEpoch(t)) return;
+      await openRegisteredWindow("epoch_confirm");
+    })().catch(console.error);
+  }, [notifyPopulationLimit, t]);
 
   const handleCockpitClick = useCallback((event: MouseEvent<HTMLDivElement>) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
@@ -469,8 +459,6 @@ export function Cockpit() {
   // solvable or affecting growth only) use a nonblinking yellow badge to preserve the warning signal.
   const cautionCount = l1Notifications.filter(isCautionNotification).length;
   const warningCount = l1Notifications.length - cautionCount;
-  // The overlay blocks input itself; dimming the panel under it would dim the overlay too.
-  const dimmed = epochExecuting && !progressVisible;
   // 時間を固定している間は切り替えられないので、名前だけを出す。
   const epochClockTitle = [
     t("taskbar.epochRemaining"),
@@ -481,7 +469,7 @@ export function Cockpit() {
   return (
     <div
       ref={panelRef}
-      className={`hud-panel cockpit ${mode === "bulldozer" ? "cockpit--bulldozer" : ""} ${dimmed ? "hud-disabled" : ""}`}
+      className={`hud-panel cockpit ${mode === "bulldozer" ? "cockpit--bulldozer" : ""}`}
       onClick={handleCockpitClick}
     >
       {scheduledWorks + pendingWorks > 0 && (
@@ -494,7 +482,7 @@ export function Cockpit() {
           {t("taskbar.cockpitUnstarted", { scheduled: scheduledWorks, pending: pendingWorks })}
         </button>
       )}
-      {awaitingResidents && !isLocked && (
+      {awaitingResidents && !isLocked && !epochExecuting && (
         <div className="cockpit-first-turn">
           <span className="cockpit-first-turn-balloon">{t("taskbar.cockpitFirstTurn")}</span>
         </div>
@@ -503,7 +491,7 @@ export function Cockpit() {
         <div className="cockpit-tools">
           {TOOL_ICONS.map((icon) => {
             const active = icon.id === "bulldozer" && mode === "bulldozer";
-            const disabled = Boolean(inInterior && icon.disabledInInterior);
+            const disabled = Boolean(inInterior && icon.disabledInInterior) || (epochExecuting && icon.duringEpoch !== "view");
             const bulldozerTooltipKey = scenarioMode
               ? (active ? "taskbar.bulldozerInstantOn" : "taskbar.bulldozerInstantOff")
               : (active ? "taskbar.bulldozerOn" : "taskbar.bulldozerOff");
@@ -558,7 +546,7 @@ export function Cockpit() {
             </button>
           )}
           <button type="button" className="cockpit-climate"
-            disabled={isLocked || epochExecuting} data-guide="hud.climate"
+            disabled={isLocked || (scenarioMode && epochExecuting)} data-guide="hud.climate"
             aria-label={t(scenarioMode ? "climateSettings.title" : "windowType.climate_effects")}
             title={t(scenarioMode ? "climateSettings.title" : "windowType.climate_effects")}
             onClick={() => void openRegisteredWindow(scenarioMode ? "climate_settings" : "climate_effects")}>
@@ -569,7 +557,9 @@ export function Cockpit() {
           </button>
           {!diorama && <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow("achievements")} />}
           <div className="cockpit-date-weather" data-guide="hud.date">
-            <span className="cockpit-date">{formattedDate}</span>
+            <span className={`cockpit-date${epochExecuting ? " cockpit-date--loading" : ""}`} aria-busy={epochExecuting || undefined}>
+              {formattedDate}
+            </span>
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
             {debugExecution && (
               <button type="button" className="cockpit-weather cockpit-weather-select"
@@ -615,7 +605,7 @@ export function Cockpit() {
             data-guide="hud.epochExtend"
             title={t("taskbar.epochExtend")}
             aria-label={t("taskbar.epochExtend")}
-            disabled={isLocked || clockFixed || worldPaused}
+            disabled={isLocked || clockFixed || worldPaused || epochExecuting}
             onClick={extendClock}
           >
             +
@@ -636,7 +626,7 @@ export function Cockpit() {
             type="button"
             title={executeTitle}
             aria-label={t("taskbar.menuExecute")}
-            disabled={isLocked}
+            disabled={isLocked || epochExecuting}
             onClick={handleExecuteClick}
             onPointerDown={handleExecutePointerDown}
             onPointerUp={cancelExecuteHold}
@@ -654,10 +644,9 @@ export function Cockpit() {
               </svg>
             )}
           </button>
+          {epochExecuting && <EpochProgressOverlay progress={epochProgress} />}
         </div>}
       </div>
-
-      {progressVisible && <EpochProgressOverlay apiBaseUrl={apiBaseUrl} />}
     </div>
   );
 }

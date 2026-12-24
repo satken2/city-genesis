@@ -23,7 +23,7 @@ import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../c
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import {
-  IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockExtension, sendClockSettings, type ClockState,
+  IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockExtension, sendClockSettings, type ClockSky, type ClockState,
 } from "../../utils/ipc";
 import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
@@ -129,7 +129,8 @@ export function useEpochClock(options: {
 
   // ジオラマのターンは残り時間も空も使わずに裏で進む(diorama/useSilentTurns)。Unity の時計は正午で止めておく。
   const fixed = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA || awaitingResidents;
-  const sky: TurnSky = fixed ? "noon" : turnSky;
+  // 正午に置く空のうち、設定の「昼のまま」は計算中も昼のまま、時間を固定している間は計算中だけ夜にする。
+  const sky: ClockSky = !fixed && turnSky === "noon" ? "daylight" : fixed ? "noon" : turnSky;
   const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;
   const cycleSeconds = epochCycleSeconds(turns.seconds);

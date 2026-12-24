@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { useMasterData } from "../../../contexts/MasterDataContext";
 import { PATH_MOTORWAY, PATH_STREET } from "../../../constants";
 import type { PathVariantInfo, SpeedMap } from "../regulationTypes";
+import { EpochLockedFields } from "../../common/EpochLockedFields";
 import { RegulationSection } from "../RegulationForm";
 
 /**
@@ -134,7 +135,7 @@ export function TrafficTab({
                 <span className="regulation-speed-group__count">{variants.length}</span>
               </button>
               {isExpanded && (
-                <div className="regulation-speed-group__content">
+                <EpochLockedFields><div className="regulation-speed-group__content">
                   {variants.map((variant) => (
                     <div key={variant.id} className="regulation-speed-row">
                       <span
@@ -168,7 +169,7 @@ export function TrafficTab({
                       </div>
                     </div>
                   ))}
-                </div>
+                </div></EpochLockedFields>
               )}
             </div>
           );

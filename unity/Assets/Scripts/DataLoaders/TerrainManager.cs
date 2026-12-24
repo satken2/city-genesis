@@ -111,7 +111,7 @@ public partial class TerrainManager : BaseApiDataManager
     /// <summary>
     /// Latest /terrain/cell-versions response in Unity cell coordinates. Terrain revisions change only during epochs/edits,
     /// always followed by ReloadAllData → InvalidateCellVersions, so reuse for camera-triggered batches (never refetch on a timer:
-    /// while an epoch runs the core must not be asked).
+    /// a running epoch rewrites the terrain midway).
     /// If invalidated during fetching, do not clear dirty using that response (check cellVersionsGeneration).
     /// </summary>
     private Dictionary<Vector2Int, int> cachedCellVersions;

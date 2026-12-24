@@ -83,6 +83,11 @@ public sealed class CityDataCache : MonoBehaviour
     private IpcClient boundIpc;
     /// <summary>epoch:prepare awaiting the reply. The UI starts the epoch on epoch:ready, so reply only once the cache matches the core.</summary>
     private string pendingEpochId;
+    /// <summary>
+    /// From the reply until the UI reports the end of the computation. The core's per-epoch values (utilization, power, traffic) restart
+    /// from 0 meanwhile, so synchronizations in between follow only versions and keep the values shown until then.
+    /// </summary>
+    private bool epochComputing;
     private int requestedTicket, completedTicket;
     private int generation;
     private Coroutine syncCoroutine;
@@ -124,22 +129,43 @@ public sealed class CityDataCache : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (boundIpc != null) boundIpc.OnEpochPrepare -= OnEpochPrepare;
+        BindIpc(null);
         if (Instance == this) Instance = null;
     }
 
+    private void BindIpc(IpcClient ipc)
+    {
+        if (boundIpc != null)
+        {
+            boundIpc.OnEpochPrepare -= OnEpochPrepare;
+            boundIpc.OnEpochCompleted -= OnEpochCompleted;
+            boundIpc.OnEpochExecuting -= OnEpochExecuting;
+        }
+        boundIpc = ipc;
+        if (boundIpc != null)
+        {
+            boundIpc.OnEpochPrepare += OnEpochPrepare;
+            boundIpc.OnEpochCompleted += OnEpochCompleted;
+            boundIpc.OnEpochExecuting += OnEpochExecuting;
+        }
+    }
+
     private void OnEpochPrepare(string id) => pendingEpochId = id;
+    private void OnEpochCompleted(string id) => EndEpochComputing();
+    private void OnEpochExecuting(bool executing) { if (!executing) EndEpochComputing(); }
+
+    private void EndEpochComputing()
+    {
+        pendingEpochId = null; // The UI does not wait forever, so the epoch may have run without the reply.
+        epochComputing = false;
+    }
 
     private void Update()
     {
-        if (boundIpc != IpcClient.Instance)
-        {
-            if (boundIpc != null) boundIpc.OnEpochPrepare -= OnEpochPrepare;
-            boundIpc = IpcClient.Instance;
-            if (boundIpc != null) boundIpc.OnEpochPrepare += OnEpochPrepare;
-        }
+        if (boundIpc != IpcClient.Instance) BindIpc(IpcClient.Instance);
         if (pendingEpochId != null && IsSettled)
         {
+            epochComputing = true;
             boundIpc?.EmitEpochReady(pendingEpochId);
             pendingEpochId = null;
         }
@@ -496,12 +522,13 @@ public sealed class CityDataCache : MonoBehaviour
     private IEnumerator Sync(int ticket, int expected)
     {
         bool ok = false;
+        bool keepValues = epochComputing;
         try
         {
             Func<bool> canceled = () => expected != generation;
-            yield return SyncTable(buildings, "buildings", (BuildingsListResponse r) => r.buildings, null, canceled, v => ok = v);
-            if (ok) yield return SyncTable(paths, "paths", (PagedPathListResponse r) => r.paths, motionPending, canceled, v => ok = v);
-            if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, canceled, v => ok = v);
+            yield return SyncTable(buildings, "buildings", (BuildingsListResponse r) => r.buildings, null, keepValues, canceled, v => ok = v);
+            if (ok) yield return SyncTable(paths, "paths", (PagedPathListResponse r) => r.paths, motionPending, keepValues, canceled, v => ok = v);
+            if (ok) yield return SyncTable(parcels, "parcels", (ParcelListResponse r) => r.parcels, null, keepValues, canceled, v => ok = v);
             if (ok) yield return SyncSafety(canceled);
             if (ok) yield return SyncNodes(canceled, v => ok = v);
             if (ok) yield return SyncProps(canceled, v => ok = v);
@@ -523,10 +550,11 @@ public sealed class CityDataCache : MonoBehaviour
     /// <summary>
     /// Bring one table to the core's current rows. refreshed collects the IDs whose records were replaced or removed.
     /// A record keeps its fingerprint only while it is the one the fingerprint was listed for, so records registered
-    /// by single-object fetches are compared again here.
+    /// by single-object fetches are compared again here. With keepValues, fingerprints are neither followed nor kept, so the
+    /// next synchronization without it fetches the values.
     /// </summary>
     private IEnumerator SyncTable<T, TList>(SpatialTable<T> table, string resource, Func<TList, List<T>> items, HashSet<int> refreshed,
-        Func<bool> canceled, Action<bool> onDone) where T : class where TList : class
+        bool keepValues, Func<bool> canceled, Action<bool> onDone) where T : class where TList : class
     {
         SyncRows rows = null;
         yield return ApiClient.GetBulk<SyncRows>($"/{resource}/sync", r => rows = r, timeoutSeconds: 60, isCanceled: canceled);
@@ -546,7 +574,7 @@ public sealed class CityDataCache : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             if (!table.TryGetVersion(ids[i], out int version) || version != versions[i]) stale.Add(ids[i]);
-            else if (!table.TryGetState(ids[i], out long state) || state != states[i]) drifted.Add(ids[i]);
+            else if (!keepValues && (!table.TryGetState(ids[i], out long state) || state != states[i])) drifted.Add(ids[i]);
         }
         for (int i = 0; i < stale.Count; i += IdsPerRequest)
         {
@@ -597,7 +625,8 @@ public sealed class CityDataCache : MonoBehaviour
             foreach (T record in apply.Result) { table.Replace(record); refreshed?.Add(table.IdOf(record)); }
             Revision++;
         }
-        for (int i = 0; i < count; i++) table.SetState(ids[i], states[i]);
+        if (!keepValues)
+            for (int i = 0; i < count; i++) table.SetState(ids[i], states[i]);
         onDone(true);
     }
 

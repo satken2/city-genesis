@@ -9,6 +9,7 @@
     "executing": "Simulation läuft...",
     "errorSteamLimit": "Die Steam-Authentifizierung konnte nicht bestätigt werden, daher können keine weiteren Runden ausgeführt werden. (Ohne Authentifizierung können Sie bis zu einer Bevölkerung von {{limit}} spielen.)",
     "errorAlreadyRunning": "Es wird bereits eine andere Runde ausgeführt. Versuchen Sie es nach deren Abschluss erneut.",
+    "errorEditing": "Beenden Sie die Bearbeitung, bevor Sie die Runde starten.",
     "errorFailed": "Die Runde konnte nicht ausgeführt werden: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Wartet auf das Ende der Bearbeitung",
     "steps": {
       "route": "Verkehrsnetz wird untersucht",
       "prepare": "Diese Runde wird vorbereitet",

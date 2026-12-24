@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Cerul în timpul turei",
-      "description": "Cum se schimbă cerul pe măsură ce trece timpul. În timpul calculării turei este mereu noapte",
+      "description": "Cum se schimbă cerul pe măsură ce trece timpul. În timpul calculării turei se face noapte, cu excepția opțiunii „Mereu zi”",
       "noon": "Mereu zi",
       "evening": "Până seara",
       "night": "Până noaptea"

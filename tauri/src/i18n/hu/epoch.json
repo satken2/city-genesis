@@ -9,6 +9,7 @@
     "executing": "Szimuláció fut…",
     "errorSteamLimit": "A Steam-hitelesítés nem erősíthető meg, ezért több kör nem futtatható. (Hitelesítés nélkül legfeljebb {{limit}} fős népességig lehet játszani.)",
     "errorAlreadyRunning": "Már fut egy másik kör. Ha véget ért, próbáld újra.",
+    "errorEditing": "A kör indítása előtt fejezd be a szerkesztést.",
     "errorFailed": "Nem sikerült lefuttatni a kört: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Várakozás a szerkesztés befejezésére",
     "steps": {
       "route": "A közlekedési hálózat feltérképezése",
       "prepare": "Felkészülés az időszakra",

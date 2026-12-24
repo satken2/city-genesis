@@ -17,6 +17,8 @@ HTTP errors carry a language-independent reason `code` and interpolation values 
 
 The core also checks limits on bulk operations to bound computation. The UI displays the reason and limit so the player can select a smaller area and retry.
 
+An epoch computation has stages at its beginning and end in which the shapes of roads, parcels, and terrain change, and a stage in between in which they do not. Actions that change the city are refused during the computation, except that the middle stage accepts new road and building plans and the cancellation of plans whose construction has not started. After a stage that changed shapes, the UI enables placement only once Unity's display matches the core, so that plans are never made from coordinates snapped to old shapes. While placement is open, the core waits for editing to end instead of entering a stage that changes shapes, so whichever side opened it must close it. A turn, likewise, can start only when no editing is in progress.
+
 The locally distributed core listens on `127.0.0.1`; other programs on the same PC can use ordinary APIs. Use the production core for front-end development too. For individual paths, fields, and errors, use Swagger (`/docs`) or OpenAPI (`/openapi.json`) in the distribution.
 
 WebView CORS and CSP are browser restrictions, distinct from Rust and Unity HTTP behavior. The distributed UI does not permit runtime code generation. Development-server and distribution restrictions differ, so verify communication and dependency changes in distributed builds too.

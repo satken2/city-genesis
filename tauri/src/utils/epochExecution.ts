@@ -4,14 +4,11 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
 import { MAX_UNVERIFIED_POPULATION } from "../constants";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
-import type { ExpansionProposal } from "../components/development/CityExpansionProposalWindow";
-import { observe } from "../tutorial/bus";
-import type { FacilityProposal } from "../components/development/CityFacilityProposalWindow";
 import type { QuestNotification } from "../types";
 import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievements";
 import { buildApiUrl, fetchApi } from "./api";
 import { showNotice } from "./confirmDialog";
-import { beginEpochPresentation } from "./epochPresentation";
+import { beginEpochPresentation, redrawForEpoch } from "./epochPresentation";
 import { STEAM_WISHLIST_LINK } from "./externalLinks";
 import { sendSessionReload } from "./ipc";
 import epochStartSound from "../assets/sounds/epoch-start.opus";
@@ -19,8 +16,6 @@ import { resolveLocalizedText } from "./locale";
 import { logInfoToFile } from "./log";
 import { showNotification } from "./notification";
 import { playSound } from "./playSound";
-import { requestSave } from "./saves";
-import { loadAppSettings } from "./settings";
 
 /** Maximum epochs per execution in normal play. Does not apply in scenario mode. */
 export const MAX_EPOCH_COUNT = 10;
@@ -34,8 +29,6 @@ type EpochResponse = {
   epoch_report?: EpochReport;
   completed_quests?: QuestNotification[];
   failed_quests?: QuestNotification[];
-  expansion_proposal?: ExpansionProposal | null;
-  facility_proposals?: FacilityProposal[];
 };
 
 /**
@@ -64,15 +57,24 @@ export type EpochResultParams = {
   failedQuests: QuestNotification[];
 };
 export const EPOCH_RESULT_EVENT = "epoch:result";
+/** 演出を終えた合図。常駐のコックピットが提案づくりと自動保存へ進む(`hud/useEpochProposals`)。 */
+export const EPOCH_FINISHED_EVENT = "epoch:finished";
+
+/** 編集中なら理由を知らせて true。エポックは編集を終えてから始める(残り時間が 0 になったときも Unity が編集の終わりを待つ)。 */
+export async function notifyEditingBeforeEpoch(t: TFunction): Promise<boolean> {
+  if (!await invoke<boolean>("is_world_editing")) return false;
+  void showNotification({ message: t("epochConfirm.errorEditing"), durationMs: 5000 });
+  return true;
+}
 
 /**
- * 実行開始から演出の終わりまでHUDとワールドの操作を止め、計算中は街と進捗を表示する。
+ * 実行開始から、結果を描き終えるまで操作を制限する(制限の中身は `hud/useEpochStage` と各ウィンドウ)。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
- * 計算が終わったら、設定で止めていなければ都市の自動保存を裏で要求する(保存中の表示はシステムトレイ)。
- * 計算が終わったら夜のまま都市を再取得する。実績を解除していれば花火を打ち上げてから実績を出し、閉じるまで待つ。
- * その後に結果をカードへ渡し、クエスト達成の祝い・道路網拡張の提案を出して演出を終える。演出が終わるとUnityは
- * 日の出へ進む。結果と提案の確認は待たない。
+ * 計算が終わったら夜のまま都市を再取得し、描き終えたら操作を返す。実績を解除していれば花火を打ち上げてから実績を出し、閉じるまで
+ * 夜で待つ。その後に結果をカードへ渡し、クエスト達成の祝いを出して演出を終える。演出が終わるとUnityは日の出へ進む。
+ * 提案づくりと自動保存は、演出が終わった合図を受けたコックピットが裏で進める。
  *
+ * 編集中は始めない。残り時間が 0 になって始めるとき(automatic)は Unity が編集の終わりを待った後なので確かめない。
  * 拒否・通信失敗では演出を解除して理由を通知する。未認証の人口上限では、再試行用の確認画面を閉じて
  * Steam ストアへのボタンがあるお知らせを表示する。onStartedは実行の確定時に呼ぶ。
  */
@@ -81,9 +83,11 @@ export async function executeEpochs(options: {
   count: number;
   t: TFunction;
   language: string;
+  automatic?: boolean;
   onStarted?: () => void;
 }): Promise<EpochExecutionOutcome> {
   const { apiBaseUrl, count, t, language } = options;
+  if (!options.automatic && await notifyEditingBeforeEpoch(t)) return "failed";
   logInfoToFile(`epoch execution: start count=${count}`);
   let presentation: Awaited<ReturnType<typeof beginEpochPresentation>> | undefined;
   let simulationCompleted = false;
@@ -98,12 +102,13 @@ export async function executeEpochs(options: {
     const data = await fetchApi<EpochResponse>(url, { method: "POST" });
     simulationCompleted = true;
     if (!await presentation.isCurrent()) return "superseded";
-    if ((await loadAppSettings().catch(() => null))?.autosave !== false) void requestSave({ kind: "autosave" });
-    await presentation.hideProgress();
     // 計算済みの結果は、Unityへの演出要求が失敗した場合も表示する。
     await presentation.complete().catch(console.error);
     if (!await presentation.isCurrent()) return "superseded";
     await sendSessionReload().catch(console.error);
+    await redrawForEpoch(false).catch(console.error);
+    if (!await presentation.isCurrent()) return "superseded";
+    await presentation.unlock().catch(console.error);
     logInfoToFile(`epoch execution: done epoch=${data.epoch ?? "?"}`);
 
     const quests: QuestNotification[] = data.completed_quests ?? [];
@@ -149,32 +154,14 @@ export async function executeEpochs(options: {
         params: { extra: { quests, openedAt: Date.now() } },
       });
     }
-    if (data.expansion_proposal) {
-      // 提案を開く前に、新設道路の範囲を案内へ渡す。片側だけに区画ができても道路を中心に見る。
-      const points = data.expansion_proposal.roads.flatMap(road => road.points);
-      if (points.length) {
-        const xs = points.map(([x]) => x);
-        const zs = points.map(([, z]) => z);
-        await observe({ expansionBounds: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }).catch(console.error);
-      }
-      await invoke("open_registered_window", {
-        windowType: "city_expansion_proposal",
-        params: { extra: { proposal: data.expansion_proposal } },
-      });
-    }
-    for (const proposal of data.facility_proposals ?? []) {
-      await invoke("open_registered_window", {
-        windowType: "city_facility_proposal",
-        entityId: proposal.category,
-        params: { extra: { proposal } },
-      });
-    }
     await presentation.finish();
+    await emit(EPOCH_FINISHED_EVENT);
     return "completed";
   } catch (error) {
     console.error("failed to execute epoch", error);
     if (presentation && !await presentation.isCurrent().catch(() => true)) return "superseded";
     await presentation?.finish().catch(console.error);
+    if (simulationCompleted) await emit(EPOCH_FINISHED_EVENT).catch(console.error);
     const { code, params } = errorInfo(error);
     if (!simulationCompleted && code === POPULATION_LIMIT_ERROR) {
       await showPopulationLimitNotice(t, typeof params.limit === "number" ? params.limit : undefined);

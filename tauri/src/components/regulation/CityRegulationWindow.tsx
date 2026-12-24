@@ -24,6 +24,7 @@ import { sendRefreshCitySettings } from "../../utils/ipc";
 import { playSound } from "../../utils/playSound";
 import tabSound from "../../assets/sounds/object-5.opus";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { EpochLockedFields } from "../common/EpochLockedFields";
 import type { PathMasterEntry } from "../../types";
 import type {
   BuildingRegKey,
@@ -520,6 +521,16 @@ export function CityRegulationWindow({
       </nav>
 
       <div className="regulation-window__content">
+        {activeTab === "traffic" && (
+          <TrafficTab
+            pathVariants={pathVariants}
+            cityMaxSpeed={cityMaxSpeed}
+            pendingSpeeds={pendingSpeeds}
+            onChange={handleSpeedChange}
+          />
+        )}
+        {/* TrafficTab locks only its inputs, since its groups fold for viewing. */}
+        <EpochLockedFields>
         {activeTab === "labor" && (
           <LaborTab
             workHours={pendingWorkHours ?? cityRegulations.work_hours}
@@ -534,14 +545,6 @@ export function CityRegulationWindow({
             graduationAge={pendingGraduationAge ?? cityRegulations.school_graduation_age}
             seatsNeeded={cityRegulations.school_seats_needed}
             onGraduationAgeChange={setPendingGraduationAge}
-          />
-        )}
-        {activeTab === "traffic" && (
-          <TrafficTab
-            pathVariants={pathVariants}
-            cityMaxSpeed={cityMaxSpeed}
-            pendingSpeeds={pendingSpeeds}
-            onChange={handleSpeedChange}
           />
         )}
         {activeTab === "building" && (
@@ -575,11 +578,12 @@ export function CityRegulationWindow({
             onFacilityCategoryChange={handleFacilityProposalModeChange}
           />
         )}
+        </EpochLockedFields>
       </div>
 
       {error && <div className="regulation-window__error-inline">{error}</div>}
 
-      <div className="regulation-window__footer">
+      <EpochLockedFields><div className="regulation-window__footer">
         {hasUnsavedChanges && (
           <span className="regulation-window__unsaved">{t("regulation.unsavedChanges")}</span>
         )}
@@ -591,7 +595,7 @@ export function CityRegulationWindow({
         >
           {isSaving ? t("common.saving") : t("common.save")}
         </button>
-      </div>
+      </div></EpochLockedFields>
     </div>
   );
 }

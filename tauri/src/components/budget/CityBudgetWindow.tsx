@@ -18,6 +18,7 @@ import { hasRoad, roadDisplayName } from "../road/roadApi";
 import { pathTitleWithId } from "../../utils/pathTitle";
 import { FlatTabs } from "../common/FlatTabs";
 import { useAutoSave } from "../../hooks/useAutoSave";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { BudgetOverlay } from "./BudgetOverlay";
 import { TaxRatesPane } from "./TaxRatesPane";
 import {
@@ -423,7 +424,11 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
   const [error, setError] = useState<string | null>(null);
   // Slider visibility toggle shared by budget and tax tabs. Hidden by default for viewing numeric badges only;
   // all cards show sliders only while the "Edit" button is active.
-  const [isEditing, setIsEditing] = useState(initialEditing);
+  const [editRequested, setEditRequested] = useState(initialEditing);
+  // Budgets and taxes only show their values while an epoch runs; its results replace them at the end.
+  const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((key) => key + 1));
+  const isEditing = editRequested && !epochExecuting;
 
   useHintbarText(t("hint.cityBudget"));
 
@@ -535,7 +540,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
 
     loadData();
     return () => controller.abort();
-  }, [apiBaseUrl, masterData, resetRatios]);
+  }, [apiBaseUrl, masterData, resetRatios, refreshKey]);
 
   // Targets for breakdown stacked bars and category cards (all budget categories except savings and city administration).
   const visibleCategories = useMemo(
@@ -797,8 +802,9 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
                 .filter(Boolean)
                 .join(" ")}
               aria-pressed={isEditing}
+              disabled={epochExecuting}
               onClick={() => {
-                setIsEditing((prev) => !prev);
+                setEditRequested((prev) => !prev);
                 commitRatios(); // End the debounce wait and commit when editing ends (the tax tab handles its own commit).
               }}
             >

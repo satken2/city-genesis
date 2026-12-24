@@ -9,6 +9,7 @@
     "executing": "Simulatie loopt…",
     "errorSteamLimit": "De verificatie via Steam kon niet worden bevestigd, dus je kunt geen beurten meer uitvoeren. (Zonder verificatie kun je spelen tot een bevolking van {{limit}}.)",
     "errorAlreadyRunning": "Er wordt al een andere beurt uitgevoerd. Probeer het opnieuw als die klaar is.",
+    "errorEditing": "Rond het bewerken af voordat je de beurt start.",
     "errorFailed": "Beurt uitvoeren mislukt: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Wachten tot het bewerken klaar is",
     "steps": {
       "route": "Vervoersnetwerk in kaart brengen",
       "prepare": "Deze beurt voorbereiden",

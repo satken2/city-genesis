@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Cielo durante el turno",
-      "description": "Cómo cambia el cielo mientras corre el tiempo. Durante el cálculo del turno siempre es de noche",
+      "description": "Cómo cambia el cielo mientras corre el tiempo. Durante el cálculo del turno se hace de noche, salvo con «Siempre de día»",
       "noon": "Siempre de día",
       "evening": "Hasta el atardecer",
       "night": "Hasta la noche"

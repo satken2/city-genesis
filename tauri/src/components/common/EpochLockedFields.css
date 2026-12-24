@@ -1,0 +1,9 @@
+/* The fieldset only disables controls; its children lay out as if it were not there. */
+.epoch-locked-fields {
+  display: contents;
+}
+
+.epoch-locked-fields:disabled :is(input, select, button) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

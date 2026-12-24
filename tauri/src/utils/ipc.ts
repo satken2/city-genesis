@@ -22,6 +22,8 @@ export const IPC_EVENT_WEATHER_STATE = "weather:state";
  * system menu) holds all animations, weather, daytime, and Unity audio; the cockpit disables timer controls then.
  */
 export type ClockState = { remaining_seconds: number; running: boolean; world_paused?: boolean };
+/** The sky setting as Unity takes it. noon still turns to night for an epoch; daylight stays at noon through it. */
+export type ClockSky = TurnSky | "daylight";
 export const IPC_EVENT_CLOCK_STATE = "clock:state";
 /** 周期が終わり、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
@@ -29,7 +31,7 @@ export const IPC_EVENT_EPOCH_DUE = "epoch:due";
  * 周期の長さ・時間を止めているか・残り時間が進む間の空を Unity の時計へ渡す。
  * 変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。
  */
-export async function sendClockSettings(cycleSeconds: number, stopped: boolean, sky: TurnSky): Promise<void> {
+export async function sendClockSettings(cycleSeconds: number, stopped: boolean, sky: ClockSky): Promise<void> {
   await invoke("send_window_action", {
     windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, sky },
   });

@@ -196,10 +196,10 @@ public class InputHandler : MonoBehaviour
 
     private Ray lastRay;
     private bool lastUndergroundView;
-    private bool lastEpochExecuting;
+    private bool lastEditingLocked;
     private PathManager cachedPathManager;
 
-    private static bool IsEpochExecuting => IpcClient.Instance != null && IpcClient.Instance.EpochExecuting;
+    private static bool IsEditingLocked => IpcClient.Instance != null && IpcClient.Instance.EditingLocked;
 
     // Cached manager references
     private RoadPlanManager cachedRoadPlanManager;
@@ -276,19 +276,19 @@ public class InputHandler : MonoBehaviour
             return;
         }
 
-        // During epoch execution, allow read-only normal selection clicks to open detail panels while
+        // While an epoch run locks editing, allow read-only normal selection clicks to open detail panels while
         // aborting any in-flight drag without committing and suppressing edit/removal interactions.
-        bool epochExecuting = IsEpochExecuting;
-        if (epochExecuting != lastEpochExecuting)
+        bool editingLocked = IsEditingLocked;
+        if (editingLocked != lastEditingLocked)
         {
-            lastEpochExecuting = epochExecuting;
-            if (epochExecuting)
+            lastEditingLocked = editingLocked;
+            if (editingLocked)
             {
                 ClearHover();
                 TooltipManager.Instance?.Hide();
             }
         }
-        if (epochExecuting)
+        if (editingLocked)
         {
             if (isDragging)
             {
@@ -302,8 +302,8 @@ public class InputHandler : MonoBehaviour
         }
 
         // Keys typed into the UI panels can reach Unity as well, so forward Enter only while Unity has focus
-        // (otherwise one press would confirm twice). Suppress confirm keys during epoch execution.
-        if (!epochExecuting && Application.isFocused && InputUtil.WorldEnterWasPressed) IpcClient.Instance?.EmitConfirmKey();
+        // (otherwise one press would confirm twice). Suppress confirm keys while editing is locked.
+        if (!editingLocked && Application.isFocused && InputUtil.WorldEnterWasPressed) IpcClient.Instance?.EmitConfirmKey();
 
         // Stop processing clicks over UI.
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
@@ -352,7 +352,7 @@ public class InputHandler : MonoBehaviour
         {
             // Skip objects needing a sampled citizen during epoch execution because /citizens/pick always reports busy
             // and would otherwise steal clicks from underlying roads.
-            if (MovingObjectSelection.ProcessPointer(Camera.main, !epochExecuting) || TransitSelection.ProcessPointer(Camera.main))
+            if (MovingObjectSelection.ProcessPointer(Camera.main, !editingLocked) || TransitSelection.ProcessPointer(Camera.main))
             {
                 ClearHover(); TooltipManager.Instance?.Hide();
                 hasPendingClick = false; hasPendingTerrainClick = false;
@@ -422,7 +422,7 @@ public class InputHandler : MonoBehaviour
 
         // During epoch execution, terrain hits are only used above to resolve buried parcels;
         // discard bare terrain hits so terrain snapping and clicks do not run.
-        if (epochExecuting && validHitObjectType == InputObjectType.TERRAIN)
+        if (editingLocked && validHitObjectType == InputObjectType.TERRAIN)
         {
             validHitObject = null;
             validHitObjectType = -1;
@@ -430,7 +430,7 @@ public class InputHandler : MonoBehaviour
 
         // In bulldoze mode, let RemovalManager update hover outlines for collider-free terrain props
         // (only props nearer than the hit; search to maximum ray distance if nothing is hit).
-        if (!epochExecuting && GetModeForObjectType(InputObjectType.TERRAIN) == InputMode.MODE_REMOVE && RemovalManager.Instance != null)
+        if (!editingLocked && GetModeForObjectType(InputObjectType.TERRAIN) == InputMode.MODE_REMOVE && RemovalManager.Instance != null)
         {
             RemovalManager.Instance.UpdatePropHover(ray,
                 UndergroundView.IsActive ? 0f :
@@ -446,7 +446,7 @@ public class InputHandler : MonoBehaviour
             // that grabs the marker instead of the building or parcel behind it.
             if (InputUtil.LeftMouseWasPressedThisFrame)
             {
-                if (!epochExecuting
+                if (!editingLocked
                     && ConnectorEditManager.Instance != null
                     && ConnectorEditManager.Instance.IsMouseOverConnector(InputUtil.MousePosition, Camera.main))
                 {
@@ -465,7 +465,7 @@ public class InputHandler : MonoBehaviour
 
             // Record a pending right click without firing immediately.
             // Fire only on release with movement below threshold (not converted into camera rotation dragging).
-            if (!epochExecuting && InputUtil.RightMouseWasPressedThisFrame)
+            if (!editingLocked && InputUtil.RightMouseWasPressedThisFrame)
             {
                 hasPendingRightClick = true;
                 hasPendingTerrainRightClick = false;
@@ -481,14 +481,14 @@ public class InputHandler : MonoBehaviour
             ClearHover();
 
             // Left-button down: record a pending terrain click.
-            if (!epochExecuting && InputUtil.LeftMouseWasPressedThisFrame)
+            if (!editingLocked && InputUtil.LeftMouseWasPressedThisFrame)
             {
                 hasPendingTerrainClick = true;
                 pendingTerrainClickScreenPos = InputUtil.MousePosition;
             }
 
             // Record a pending right terrain click; fire on release only if movement stays below threshold.
-            if (!epochExecuting && InputUtil.RightMouseWasPressedThisFrame)
+            if (!editingLocked && InputUtil.RightMouseWasPressedThisFrame)
             {
                 hasPendingTerrainRightClick = true;
                 hasPendingRightClick = false;
@@ -506,7 +506,7 @@ public class InputHandler : MonoBehaviour
             else if ((InputUtil.MousePosition - pendingClickScreenPos).magnitude >= CLICK_DRAG_THRESHOLD)
             {
                 hasPendingClick = false;
-                if (!epochExecuting) StartDrag(pendingClickObject, pendingClickPoint, pendingClickObjectType);
+                if (!editingLocked) StartDrag(pendingClickObject, pendingClickPoint, pendingClickObjectType);
             }
         }
         if (hasPendingTerrainClick)
@@ -537,7 +537,7 @@ public class InputHandler : MonoBehaviour
             if (hasPendingClick)
             {
                 float hitDistance = Vector3.Distance(ray.origin, pendingClickPoint);
-                if (epochExecuting
+                if (editingLocked
                     || IsUndergroundSelection(pendingClickObject, pendingClickPoint)
                     || !TryRemovePropAtScreenPoint(pendingClickScreenPos, hitDistance))
                 {
@@ -662,7 +662,7 @@ public class InputHandler : MonoBehaviour
 
     private void HandleTerrainHover(RaycastHit hit)
     {
-        if (IsEpochExecuting) return;
+        if (IsEditingLocked) return;
         GameObject hitObject = hit.collider.gameObject;
 
         // Call continuous hover for terrain.
@@ -795,7 +795,7 @@ public class InputHandler : MonoBehaviour
     {
         int mode = GetModeForObjectType(objectType);
         if (obj == null || mode == InputMode.MODE_NONE) return false;
-        if (IsEpochExecuting && mode != InputMode.MODE_NORMAL) return false;
+        if (IsEditingLocked && mode != InputMode.MODE_NORMAL) return false;
         // 区画は枠線を表示しているときだけ選べる。見えない区画にクリックを取らせない。
         if (objectType == InputObjectType.PARCEL
             && VisualModeHandler.Instance != null
@@ -821,7 +821,7 @@ public class InputHandler : MonoBehaviour
         selected = default;
         int pathMode = GetModeForObjectType(InputObjectType.PATH);
         if (!UndergroundView.IsActive || pathMode == InputMode.MODE_NONE) return false;
-        if (IsEpochExecuting && pathMode != InputMode.MODE_NORMAL) return false;
+        if (IsEditingLocked && pathMode != InputMode.MODE_NORMAL) return false;
         // Surface objects remain translucent location guides. Modes disabling PATH (e.g. construction) use normal terrain rays.
         foreach (var hit in hits)
         {

@@ -9,6 +9,7 @@
     "executing": "Exécution de la simulation...",
     "errorSteamLimit": "L'authentification Steam n'a pas pu être vérifiée : aucun tour supplémentaire ne peut être exécuté. (Sans vérification, vous pouvez jouer jusqu'à une population de {{limit}} habitants.)",
     "errorAlreadyRunning": "Un autre tour est déjà en cours d’exécution. Réessayez lorsqu’il sera terminé.",
+    "errorEditing": "Terminez les modifications avant de lancer le tour.",
     "errorFailed": "Échec de l'exécution du tour : {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "En attente de la fin des modifications",
     "steps": {
       "route": "Calcul des itinéraires",
       "prepare": "Préparation du tour",

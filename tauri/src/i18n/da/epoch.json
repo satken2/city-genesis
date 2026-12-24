@@ -9,6 +9,7 @@
     "executing": "Simulerer…",
     "errorSteamLimit": "Steam-godkendelsen kunne ikke bekræftes, så der kan ikke køres flere runder. (Uden godkendelse kan du spille op til et indbyggertal på {{limit}}.)",
     "errorAlreadyRunning": "En anden runde kører allerede. Prøv igen, når den er færdig.",
+    "errorEditing": "Afslut redigeringen, før du starter runden.",
     "errorFailed": "Runden kunne ikke køres: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Venter på, at redigeringen afsluttes",
     "steps": {
       "route": "Kortlægger transportnettet",
       "prepare": "Forbereder perioden",

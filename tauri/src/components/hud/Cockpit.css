@@ -243,6 +243,25 @@
   white-space: nowrap;
 }
 
+/* The date stays the old one until the epoch's result is on screen. */
+.cockpit-date--loading {
+  opacity: 0.55;
+}
+
+.cockpit-date--loading::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-inline-end: 0.35rem;
+  vertical-align: -0.05rem;
+  box-sizing: border-box;
+  border: 2px solid var(--ui-line);
+  border-top-color: var(--ui-accent);
+  border-radius: 50%;
+  animation: cockpit-progress-spin 1s linear infinite;
+}
+
 .cockpit-date-weather { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
 .cockpit-weather { flex-shrink: 0; font-size: 1rem; color: var(--ui-text-body); white-space: nowrap; }
 /* 枠は失敗を示すときだけ色を付ける。普段は透明にして幅を変えない。 */
@@ -321,6 +340,7 @@
 
 /* 残り時間の延長ボタン、次のエポックまでの残り時間(クリックで時間を停止・再開、停止中は黄色い枠)、同じ高さの今すぐ開始ボタン。 */
 .cockpit-epoch {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -447,26 +467,33 @@
 
 /* ─── Epoch progress overlay ─── */
 
-/* Opaque panel surface so the city information beneath does not show through the progress text. */
+/* Covers the countdown and start button, keeping their width. Opaque so they do not show through the text. */
 .cockpit-progress {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 0 16px;
-  border-radius: inherit;
+  gap: 8px;
+  padding: 0 8px;
+  border: 2px solid var(--ui-line);
+  border-radius: 8px;
   background: var(--ui-window-fill);
-  font-size: 1.33rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
+.cockpit-progress--waiting {
+  border-color: var(--ui-warn);
+}
+
+/* Two lines: the area is only as wide as the countdown and button, and stage names are long in some languages. */
 .cockpit-progress-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.87rem;
   color: var(--ui-text-muted);
   background: linear-gradient(100deg, var(--ui-text-muted) 35%, var(--ui-text) 46%, var(--ui-accent) 50%, var(--ui-text) 54%, var(--ui-text-muted) 65%);
   background-size: 300% 100%;

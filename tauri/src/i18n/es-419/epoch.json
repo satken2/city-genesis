@@ -9,6 +9,7 @@
     "executing": "Ejecutando la simulación...",
     "errorSteamLimit": "No se pudo verificar la autenticación de Steam, por lo que no es posible ejecutar más turnos. (Sin verificar se puede jugar hasta una población de {{limit}} habitantes).",
     "errorAlreadyRunning": "Ya se está ejecutando otro turno. Vuelve a intentarlo cuando termine.",
+    "errorEditing": "Termina de editar antes de iniciar el turno.",
     "errorFailed": "No se pudo ejecutar el turno: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Esperando a que termines de editar",
     "steps": {
       "route": "Trazando rutas",
       "prepare": "Preparando el período",

@@ -9,6 +9,7 @@
     "executing": "Đang chạy mô phỏng…",
     "errorSteamLimit": "Không xác minh được xác thực Steam nên không thể chạy thêm lượt. (Khi chưa xác thực, bạn có thể chơi đến dân số {{limit}} người.)",
     "errorAlreadyRunning": "Đang chạy một lượt khác. Hãy thử lại khi lượt đó kết thúc.",
+    "errorEditing": "Hãy chỉnh sửa xong trước khi bắt đầu lượt.",
     "errorFailed": "Chạy lượt thất bại: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Đang chờ chỉnh sửa xong",
     "steps": {
       "route": "Đang khảo sát mạng lưới giao thông",
       "prepare": "Đang chuẩn bị cho lượt này",

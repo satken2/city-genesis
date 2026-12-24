@@ -107,7 +107,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
   if (!visible) return null;
 
   return (
-    <div ref={panelRef} className={`hud-panel system-tray ${epochExecuting ? "hud-disabled" : ""}`}>
+    <div ref={panelRef} className="hud-panel system-tray">
       {unverified && <div className="system-tray-unverified">{t("taskbar.trayUnverified")}</div>}
       <div className="system-tray-icons">
         {modeIndicator ? (
@@ -131,7 +131,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
               className="hud-icon-btn system-tray-icon"
               type="button"
               title={t(saving ? "common.saving" : icon.tooltipKey)}
-              disabled={!backendConnected && icon.id !== "settings"}
+              disabled={(!backendConnected && icon.id !== "settings") || (epochExecuting && icon.duringEpoch !== "view")}
               style={{ padding: icon.padding }}
               onClick={() => handleTrayClick(icon)}
             >

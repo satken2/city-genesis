@@ -9,6 +9,7 @@
     "executing": "模擬執行中...",
     "errorSteamLimit": "無法確認Steam認證，因此無法繼續進行回合。（未認證狀態下可遊玩至人口{{limit}}人）",
     "errorAlreadyRunning": "另一個回合正在進行中。請在其完成後再試。",
+    "errorEditing": "請先完成編輯，再開始回合。",
     "errorFailed": "回合執行失敗：{{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}}（{{index}}/{{count}}）",
+    "waitingForEditing": "正在等待編輯結束",
     "steps": {
       "route": "正在規劃路線",
       "prepare": "正在準備本期",

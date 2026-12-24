@@ -32,8 +32,8 @@ public sealed class WeatherController : MonoBehaviour
     private Coroutine query;
     private bool pending, suspended, sessionStart = true;
     private bool awaitingDawn;
-    private bool editing, dueSent;
-    private bool publishedRunning, publishedWorldPaused;
+    private bool editing, connectorsOnly, dueSent;
+    private bool publishedRunning, publishedWorldPaused, publishedEditing;
     private float publishedRemaining = -1f, publishedAt;
     private string presentationId, climateReadPresentationId;
     private float retryAt, dwellLeft, probeAt, cookieAt;
@@ -174,7 +174,7 @@ public sealed class WeatherController : MonoBehaviour
         float seconds = Time.unscaledDeltaTime;
         bool executing = ipc != null && ipc.EpochExecuting;
         Clock.WorldPaused = TrafficClock.Paused || InteriorMode.IsActive;
-        // 新しい朝は更新後の気候と日付で天気を選び直し、見えている夜の天気から通常の速さで移り変わる。
+        // 新しい日は更新後の気候と日付で天気を選び直し、見えている夜の天気から通常の速さで移り変わる。
         if (Clock.Advance(seconds, executing) && !Locked)
         {
             int next = WeatherChain.Sample(random, weights);
@@ -355,7 +355,12 @@ public sealed class WeatherController : MonoBehaviour
     }
 
     /// <summary>Unity's input states other than STATE_NORMAL are all editing; the next epoch waits at the cycle's end until editing ends.</summary>
-    private void StateApplied(string value) => editing = value != "STATE_NORMAL";
+    private void StateApplied(string value)
+    {
+        editing = value != "STATE_NORMAL";
+        // A facility's detail panel shows its terminals in this state, and an epoch's start ends it (IpcStateCoordinator).
+        connectorsOnly = value == "STATE_EDIT_CONNECTOR";
+    }
 
     /// <summary>Report the cycle's end once each time it becomes due, and the countdown whenever it departs from the UI's local count.</summary>
     private void UpdateEpochClock(bool executing)
@@ -371,15 +376,17 @@ public sealed class WeatherController : MonoBehaviour
         if (ipc == null) return;
         bool running = Clock.Running;
         bool worldPaused = Clock.WorldPaused;
+        bool blocksStart = editing && !connectorsOnly;
         float remaining = Clock.RemainingSeconds;
         float expected = publishedRunning ? publishedRemaining - (Time.unscaledTime - publishedAt) : publishedRemaining;
-        if (!force && running == publishedRunning && worldPaused == publishedWorldPaused
+        if (!force && running == publishedRunning && worldPaused == publishedWorldPaused && blocksStart == publishedEditing
             && Mathf.Abs(remaining - expected) < ClockToleranceSeconds) return;
         publishedRunning = running;
         publishedWorldPaused = worldPaused;
+        publishedEditing = blocksStart;
         publishedRemaining = remaining;
         publishedAt = Time.unscaledTime;
-        ipc.EmitClockState(remaining, running, worldPaused);
+        ipc.EmitClockState(remaining, running, worldPaused, blocksStart);
     }
 
     private void AdvanceWeather(float seconds)

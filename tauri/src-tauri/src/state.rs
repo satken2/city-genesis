@@ -118,6 +118,12 @@ pub struct AppState {
     pub graphic_version: Option<String>,
     /// Presentation from epoch start until the results screen closes. Distinguishes completion notifications from stale windows.
     pub epoch_presentation_id: Option<String>,
+    /// Road and building placement is open during the epoch run (the shapes of roads and terrain stay fixed meanwhile).
+    pub epoch_editing: bool,
+    /// Controls were returned to the player before the presentation ended (achievements are still being shown).
+    pub epoch_unlocked: bool,
+    /// Unity reports an edit in progress (clock:state). Epochs are not started by hand then.
+    pub world_editing: bool,
     /// Last `system:menu_state` visibility sent to Unity (whether a visible `save_load` popup exists).
     pub system_menu_open: bool,
     /// Whether Unity currently requests cloaking Tauri UI (fly, capture, drive, or interior mode).
@@ -195,6 +201,9 @@ impl SharedState {
             graphic_contract_error: None,
             graphic_version: None,
             epoch_presentation_id: None,
+            epoch_editing: false,
+            epoch_unlocked: false,
+            world_editing: false,
             system_menu_open: false,
             ui_cloaked: false,
             ui_cloak_keep_types: Vec::new(),
@@ -209,7 +218,7 @@ impl SharedState {
         self.lock().poll_wakeup.clone()
     }
 
-    /// Wake the session-polling thread immediately so load completion does not wait out the 5-second sleep.
+    /// Wake the session-polling thread immediately so a finished load, or the date after an epoch, does not wait out the 5-second sleep.
     pub fn wake_session_poll(&self) {
         let wakeup = self.poll_wakeup();
         let mut generation = wakeup.0.lock().expect("poll wakeup lock poisoned");

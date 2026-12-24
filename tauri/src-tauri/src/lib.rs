@@ -193,9 +193,11 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
     let connected = {
         let mut guard = state.lock();
         if guard.is_loading || guard.epoch_presentation_id.is_some() {
-            return Err("Epoch presentation or initial loading is already in progress".into());
+            return Err("EPOCH_ALREADY_RUNNING".into());
         }
         guard.epoch_presentation_id = Some(id.clone());
+        guard.epoch_editing = false;
+        guard.epoch_unlocked = false;
         guard.graphic_connected
     };
     if connected {
@@ -205,15 +207,36 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
         }
     }
     let _ = app.emit("epoch:executing", serde_json::json!({"executing": true}));
-    window::emit_epoch_progress_visible(&app, true);
     Ok(connected)
 }
 
-/// Hide the cockpit's progress once the simulation returns; the HUD stays disabled until the presentation finishes.
+/// Whether Unity is in an editing state. Epochs are not started by hand then, as the automatic start also waits.
 #[tauri::command]
-fn hide_epoch_progress(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String) {
-    if state.lock().epoch_presentation_id.as_deref() != Some(&id) { return; }
-    window::emit_epoch_progress_visible(&app, false);
+fn is_world_editing(state: tauri::State<'_, SharedState>) -> bool {
+    let guard = state.lock();
+    guard.graphic_connected && guard.world_editing
+}
+
+#[tauri::command]
+fn set_epoch_editing(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, editing: bool) -> bool {
+    window::set_epoch_editing(&app, state.inner(), editing)
+}
+
+/// Ask Unity to show what the epoch changed in roads, parcels, and terrain. The reply is `epoch:redrawn` with the same ID.
+/// Return false without sending if Unity is disconnected.
+#[tauri::command]
+fn request_epoch_redraw(state: tauri::State<'_, SharedState>, id: String, reload: bool) -> Result<bool, String> {
+    let connected = state.lock().graphic_connected;
+    if connected {
+        ipc::send_ui_action(state.inner(), "".into(), None, "epoch:redraw".into(), serde_json::json!({"id": id, "reload": reload}))?;
+    }
+    Ok(connected)
+}
+
+#[tauri::command]
+fn unlock_epoch(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, id: String) {
+    window::unlock_epoch(&app, state.inner(), &id);
+    state.wake_session_poll(); // The cockpit's date and population come from the session poll.
 }
 
 /// 実行中の演出の段階を Unity へ送る。古い実行IDや Unity の不在では送らずに false を返す。
@@ -2390,7 +2413,10 @@ pub fn run() {
             close_current_window,
             send_window_action,
             begin_epoch_presentation,
-            hide_epoch_progress,
+            is_world_editing,
+            set_epoch_editing,
+            request_epoch_redraw,
+            unlock_epoch,
             notify_epoch_completed,
             begin_epoch_fireworks,
             finish_epoch_presentation,

@@ -25,6 +25,10 @@ public class LoadBatch
     }
     /// <summary>Whether a newer batch canceled this one.</summary>
     public bool IsCanceled { get; private set; }
+    /// <summary>All resident terrain tiles show the revisions this batch requested.</summary>
+    public bool TerrainDone;
+    /// <summary>Parcels are applied and path and building loads have been issued.</summary>
+    public bool ObjectsIssued;
 
     public LoadBatch(LodCellSets cellSets, bool isForce)
     {

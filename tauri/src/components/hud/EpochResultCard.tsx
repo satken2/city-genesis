@@ -2,8 +2,8 @@
  * エポック結果カード(左上の常駐ウィンドウ)
  *
  * エポック実行後に、当月の季節イラストを背景にフェード表示しながら、年月と主要3指標(人口と増減・GDP・
- * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。自動承認でエポック終了時に
- * 登録した道路・公共施設があれば、指標の下に1行ずつ並べる。ホバー中はカウントを止め、
+ * 失業率)をアイコン付きで知らせ、SHOW_MS 後に自動で左へスライドアウトする。自動承認で登録した道路・公共施設は、
+ * 結果より後に届く(`utils/epochProposals`)。届いたら指標の下に1行ずつ並べ、隠れていればもう一度出す。ホバー中はカウントを止め、
  * 離れると残り時間から再開する。クリックで同じ結果の全画面ウィンドウ(`epoch_result`)を開く。
  *
  * - 結果は `utils/epochExecution` の EPOCH_RESULT_EVENT で届く。新しい結果が届くと表示中のカードを置き換える。
@@ -18,6 +18,8 @@ import { listen } from "@tauri-apps/api/event";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
 import { EPOCH_RESULT_EVENT, type EpochResultParams } from "../../utils/epochExecution";
+import { EPOCH_AUTO_CONSTRUCTIONS_EVENT } from "../../utils/epochProposals";
+import type { AutoConstruction } from "../taskbar/EpochResultWindow";
 import { formatEpochMonth } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatCompactAmount } from "../../utils/money";
@@ -47,26 +49,35 @@ export function EpochResultCard() {
   const [card, setCard] = useState<Card | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [hovered, setHovered] = useState(false);
+  /** 直近の結果。自動承認の工事が届いたときに、隠したカードを同じ内容で出し直す。 */
+  const latest = useRef<EpochResultParams | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let disposed = false;
-    let unlisten: (() => void) | undefined;
-    listen<EpochResultParams>(EPOCH_RESULT_EVENT, ({ payload }) => {
-      setCard({ key: nextCardKey++, result: payload });
+    const unlisten: (() => void)[] = [];
+    const keep = (fn: () => void) => { if (disposed) fn(); else unlisten.push(fn); };
+    const show = (result: EpochResultParams) => {
+      latest.current = result;
+      setCard({ key: nextCardKey++, result });
       setLeaving(false);
       setHovered(false);
-    })
-      .then((fn) => (disposed ? fn() : (unlisten = fn)))
-      .catch(console.error);
+    };
+    listen<EpochResultParams>(EPOCH_RESULT_EVENT, ({ payload }) => show(payload)).then(keep).catch(console.error);
+    listen<AutoConstruction[]>(EPOCH_AUTO_CONSTRUCTIONS_EVENT, ({ payload }) => {
+      const result = latest.current;
+      if (result) show({ ...result, report: { ...result.report, auto_constructions: payload } });
+    }).then(keep).catch(console.error);
     return () => {
       disposed = true;
-      unlisten?.();
+      unlisten.forEach((fn) => fn());
     };
   }, []);
 
   useEffect(() => {
-    if (!visible) setCard(null);
+    if (visible) return;
+    latest.current = null;
+    setCard(null);
   }, [visible]);
 
   const cardKey = card?.key;

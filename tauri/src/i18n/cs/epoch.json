@@ -9,6 +9,7 @@
     "executing": "Probíhá simulace…",
     "errorSteamLimit": "Ověření přes Steam se nepodařilo potvrdit, další kola proto nelze spustit. (Bez ověření lze hrát do počtu obyvatel {{limit}}.)",
     "errorAlreadyRunning": "Již probíhá jiné kolo. Zkuste to znovu, až skončí.",
+    "errorEditing": "Než spustíte kolo, dokončete úpravy.",
     "errorFailed": "Kolo se nepodařilo spustit: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Čeká se na dokončení úprav",
     "steps": {
       "route": "Mapování dopravní sítě",
       "prepare": "Příprava tohoto kola",

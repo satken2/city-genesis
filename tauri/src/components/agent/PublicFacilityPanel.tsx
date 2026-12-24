@@ -26,6 +26,7 @@ import { formatExactAmount } from "../../utils/money";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
+import { useEpochEditing } from "../../hooks/useEpochExecuting";
 import type { AgentData, AgentResponse } from "../../types";
 import {
   CONSTRUCTION_START_NEVER,
@@ -125,6 +126,7 @@ export function PublicFacilityPanel({
   const [loading, setLoading] = useState(false);
   // Expansion state of the target utilization slider. Closed by default; opens only when its value is clicked.
   const [sliderOpen, setSliderOpen] = useState(false);
+  const cancelableDuringEpoch = useEpochEditing() && PRE_CONSTRUCTION.has(agent.status);
 
   const base = apiBaseUrl.replace(/\/+$/, "");
 
@@ -167,7 +169,7 @@ export function PublicFacilityPanel({
   // Refetching a deleted agent would only produce a 404, so do not call onActionPerformed;
   // close the window instead.
   async function handleDelete() {
-    if (disabled) return;
+    if (disabled && !cancelableDuringEpoch) return;
     if (!(await confirmAgentAction(t, "delete", agent.name))) return;
     setLoading(true);
     try {
@@ -296,7 +298,7 @@ export function PublicFacilityPanel({
               className="operation-btn operation-btn--delete"
               type="button"
               title={t("agent.action.delete")}
-              disabled={isDisabled}
+              disabled={loading || (disabled && !cancelableDuringEpoch)}
               onClick={() => void handleDelete()}
             >
               <img src={trashIcon} alt={t("agent.action.delete")} />

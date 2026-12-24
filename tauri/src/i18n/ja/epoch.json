@@ -9,6 +9,7 @@
     "executing": "シミュレーション実行中...",
     "errorSteamLimit": "Steamの認証が確認できないため、これ以上ターンを実行できません。(未認証では人口{{limit}}人までプレイできます)",
     "errorAlreadyRunning": "別のターンを実行中です。終わってからもう一度実行してください。",
+    "errorEditing": "編集を終えてから、ターンを開始してください。",
     "errorFailed": "ターンの実行に失敗しました: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}}({{index}}/{{count}})",
+    "waitingForEditing": "編集の終了を待っています",
     "steps": {
       "route": "交通網を調べています",
       "prepare": "今期の準備をしています",

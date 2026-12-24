@@ -798,6 +798,9 @@ pub fn handle_incoming_message(
         }
         "clock:state" | "epoch:due" => {
             // 次のエポックまでの残り時間と周期の終わり。残り時間の表示とエポックの開始はコックピットが持つ。
+            if let Some(editing) = envelope.payload.get("editing").and_then(|v| v.as_bool()) {
+                state.lock().world_editing = editing;
+            }
             let _ = app.emit_to(window::LABEL_COCKPIT, &envelope.event, envelope.payload);
         }
         "epoch:ready" | "epoch:fireworks_done" => {
@@ -805,6 +808,10 @@ pub fn handle_incoming_message(
             if current.is_some() && envelope.payload.get("id").and_then(|id| id.as_str()) == current.as_deref() {
                 let _ = app.emit(&envelope.event, envelope.payload);
             }
+        }
+        // The waiting side matches the request ID.
+        "epoch:redrawn" => {
+            let _ = app.emit(&envelope.event, envelope.payload);
         }
         "view:grid_angle_changed" => {
             let _ = app.emit("view:grid_angle_changed", envelope.payload);

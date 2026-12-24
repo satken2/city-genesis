@@ -19,12 +19,14 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   vm.runInNewContext(code, {
     exports, console, setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
     localStorage: { getItem: () => null, setItem: () => {} },
+    window: { addEventListener: () => {}, removeEventListener: () => {} },
     require: (name) => {
       // TipsWindow の3番目の useState(ready)だけを true にして、準備完了の画面を描く。
       if (name === "react") return {
         useState: (initial) => [stateIndex++ === 2 ? true : typeof initial === "function" ? initial() : initial, () => {}],
         useEffect: (effect) => effects.push(effect),
         useCallback: (callback) => callback,
+        useRef: (current) => ({ current }),
       };
       if (name === "react/jsx-runtime") return require(name);
       if (name === "react-i18next") return { useTranslation: () => ({ t: (key) => key }) };
@@ -92,19 +94,19 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }
 }
 
-// 計算の成功後に完了を知らせて夜のまま再取得する。実績があれば花火の応答と実績の表示を閉じるのを待ってから、
-// 結果をカードへ渡し、祝い・拡張提案を出して、結果の確認を待たずに演出を終える。
-// 計算が終わったら、設定で止めていなければ自動保存を1回要求する。
+// 計算の成功後に完了を知らせて夜のまま再取得し、描き終えたら操作を返す。実績があれば花火の応答と実績の表示を閉じるのを
+// 待ってから、結果をカードへ渡し、祝いを出して演出を終え、提案づくりと自動保存へ進む合図を出す。
+// 編集中は、残り時間が 0 になって始めるとき以外は始めない。
 {
   const source = await readFile(new URL("../src/utils/epochExecution.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  for (const scenario of ["success", "failure", "population-limit", "no-report", "cancel-complete", "complete-error", "cancel-achievements", "result-error", "autosave-off", "achievements", "cancel-fireworks"]) {
+  for (const scenario of ["success", "failure", "population-limit", "no-report", "cancel-complete", "complete-error", "cancel-achievements", "result-error", "redraw-error", "editing", "automatic", "achievements", "cancel-fireworks"]) {
     const calls = [], playedSounds = [], notices = [], exports = {};
     const wishlistLink = { url: "steam-store-url", labelKey: "common.wishlistOnSteam" };
     const unlocks = scenario === "achievements" || scenario === "cancel-fireworks";
-    let resolveReady, resolveCore, resolveFireworks, resolveClosed, current = true, reloads = 0, finishes = 0, notifications = 0, autosaves = 0;
+    let resolveReady, resolveCore, resolveFireworks, resolveClosed, current = true, reloads = 0, finishes = 0, notifications = 0, signals = 0;
     const ready = new Promise(resolve => { resolveReady = resolve; });
     const core = new Promise(resolve => { resolveCore = resolve; });
     const fireworks = new Promise(resolve => { resolveFireworks = resolve; });
@@ -112,15 +114,24 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     vm.runInNewContext(code, {
       exports, console: { error: () => {} },
       require: (name) => {
-        if (name.endsWith("/core")) return { invoke: async (_command, args) => { calls.push(args.entityId ? `${args.windowType}:${args.entityId}` : args.windowType); } };
+        if (name.endsWith("/core")) return { invoke: async (command, args) => {
+          if (command === "is_world_editing") return scenario === "editing" || scenario === "automatic";
+          calls.push(args.windowType);
+        } };
         if (name.endsWith("/event")) return { emit: async (event) => {
+          if (event === "epoch:finished") { signals++; return; }
           calls.push(event);
           if (scenario === "result-error") throw new Error("cannot show results");
         } };
-        if (name === "./epochPresentation") return { beginEpochPresentation: async () => {
+        if (name === "./epochPresentation") return { redrawForEpoch: async (reload) => {
+          assert.equal(reload, false);
+          calls.push("redraw");
+          if (scenario === "redraw-error") throw new Error("IPC unavailable");
+          return true;
+        }, beginEpochPresentation: async () => {
           return {
             id: "epoch-id", ready, isCurrent: async () => current,
-            hideProgress: async () => { calls.push("hide-progress"); },
+            unlock: async () => { calls.push("unlock"); },
             complete: async () => {
               calls.push("complete");
               if (scenario === "cancel-complete") current = false;
@@ -161,13 +172,16 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         if (name === "./confirmDialog") return { showNotice: async (notice) => { notices.push(notice); calls.push("notice"); } };
         if (name === "./locale") return { resolveLocalizedText: value => value };
         if (name === "./log") return { logInfoToFile: () => {} };
-        if (name === "./saves") return { requestSave: async (request) => { assert.equal(request.kind, "autosave"); autosaves++; } };
-        if (name === "./settings") return { loadAppSettings: async () => ({ autosave: scenario !== "autosave-off" }) };
         throw new Error(`unexpected import: ${name}`);
       },
     });
-    const outcome = exports.executeEpochs({ apiBaseUrl: "http://core", count: 3, t: key => key, language: "ja" });
+    const outcome = exports.executeEpochs({ apiBaseUrl: "http://core", count: 3, t: key => key, language: "ja", automatic: scenario === "automatic" });
     await flush();
+    if (scenario === "editing") {
+      assert.equal(await outcome, "failed");
+      assert.deepEqual([calls, playedSounds, notifications], [[], [], 1]);
+      continue;
+    }
     assert.deepEqual(playedSounds, ["epoch-start.opus"]);
     assert.deepEqual(calls, []);
     resolveReady();
@@ -179,7 +193,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(notices[0].message, "UNVERIFIED_POPULATION_LIMIT: 1200");
       assert.equal(notices[0].link, wishlistLink);
       assert.equal(notifications, 0);
-      assert.equal(autosaves, 0);
+      assert.equal(signals, 0);
       continue;
     }
     assert.deepEqual(calls, scenario === "failure" ? ["compute", "finish"] : ["compute"]);
@@ -188,20 +202,16 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(finishes, 1);
       assert.equal(notifications, 1);
       assert.equal(notices.length, 0);
-      assert.equal(autosaves, 0);
+      assert.equal(signals, 0);
       continue;
     }
     resolveCore({
       epoch: 3, current_date: 123, epoch_report: scenario === "no-report" ? undefined : {},
-      completed_quests: [{ id: 1, name: "q", notify: "modal" }], expansion_proposal: { roads: [] },
-      facility_proposals: [
-        { proposal_id: "fp-1", category: "303", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
-        { proposal_id: "fp-2", category: "education", items: [], estimated_cost: 0, bounds: [0, 0, 1, 1], cooldown_epochs: 5 },
-      ],
+      completed_quests: [{ id: 1, name: "q", notify: "modal" }],
     });
     await flush();
     if (unlocks) {
-      assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", "fireworks"]);
+      assert.deepEqual(calls, ["compute", "complete", "reload", "redraw", "unlock", "fireworks"]);
       if (scenario === "cancel-fireworks") current = false;
       resolveFireworks();
       await flush();
@@ -213,27 +223,28 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     }
     const cancelled = scenario.startsWith("cancel-");
     assert.equal(await outcome, cancelled ? "superseded" : "completed");
-    assert.deepEqual(calls.slice(0, 3), ["compute", "hide-progress", "complete"]);
+    assert.deepEqual(calls.slice(0, 2), ["compute", "complete"]);
     assert.equal(reloads, scenario === "cancel-complete" ? 0 : 1);
     assert.equal(calls.includes("achievements"), scenario === "achievements");
     assert.equal(calls.includes("epoch:result"), !cancelled && scenario !== "no-report");
     assert.equal(finishes, cancelled ? 0 : 1);
-    assert.equal(autosaves, scenario === "autosave-off" ? 0 : 1);
-    const results = ["epoch:result", "quest_complete", "city_expansion_proposal", "city_facility_proposal:303", "city_facility_proposal:education", "finish"];
-    if (scenario === "success") assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", ...results]);
-    if (scenario === "achievements") assert.deepEqual(calls, ["compute", "hide-progress", "complete", "reload", "fireworks", "achievements", ...results]);
+    assert.equal(signals, cancelled ? 0 : 1);
+    const drawn = ["compute", "complete", "reload", "redraw", "unlock"];
+    const results = ["epoch:result", "quest_complete", "finish"];
+    if (["success", "redraw-error", "automatic"].includes(scenario)) assert.deepEqual(calls, [...drawn, ...results]);
+    if (scenario === "achievements") assert.deepEqual(calls, [...drawn, "fireworks", "achievements", ...results]);
   }
 }
 // ブラウザ版も同じ要求と応答を中継し、古い実行IDと未接続時の送信を除外する。
 {
-  const state = { epochPresentationId: null, graphicConnected: true, isLoading: false };
+  const state = { epochPresentationId: null, epochEditing: false, epochUnlocked: false, worldEditing: false, graphicConnected: true, isLoading: false };
   const actions = [], events = [];
   const modules = {
     "./state": { state },
     "./events": { emit: (event, payload) => events.push({ event, payload }) },
     "./ipc": { sendUiAction: (_window, _entity, action, params) => actions.push({ action, params }) },
     "./session": { requireBackend: () => {} },
-    "./windows": { emitEpochProgressVisible: () => {} },
+    "./windows": {},
   };
   const source = await readFile(new URL("../web/shell/commands.ts", import.meta.url), "utf8");
   const exports = {};
@@ -252,6 +263,10 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   state.graphicConnected = false;
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_fireworks", { id: "web-epoch" }), false);
   assert.equal(actions.length, 3);
+  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw", reload: true }), false);
+  state.graphicConnected = true;
+  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw", reload: true }), true);
+  assert.equal(JSON.stringify(actions[3]), JSON.stringify({ action: "epoch:redraw", params: { id: "redraw", reload: true } }));
 
   const ipcSource = await readFile(new URL("../web/shell/ipc.ts", import.meta.url), "utf8");
   const ipcSandbox = { exports: {}, console, queueMicrotask, require: name => modules[name] ?? {} };
@@ -267,6 +282,89 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }
   await flush();
   assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:fireworks_done"]);
+}
+
+// 計算の途中の道路・建物の配置は、形が変わらない段階に入って3Dを描き直してから、コア・ウィンドウの順に開ける。
+// コアが編集の終わりを待ち始めたら、配置のウィンドウが無くなったところで閉じてコアを進める。複数エポックの実行では開けない。
+{
+  const require = createRequire(import.meta.url);
+  const React = require("react");
+  const { createRoot } = require("react-dom/client");
+  const { Window } = require("happy-dom");
+  const source = await readFile(new URL("../src/components/hud/useEpochStage.ts", import.meta.url), "utf8");
+  const code = ts.transpileModule(source, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+  }).outputText;
+  const previous = { window: globalThis.window, document: globalThis.document, act: globalThis.IS_REACT_ACT_ENVIRONMENT };
+  const dom = new Window();
+  Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
+  try {
+    for (const scenario of ["open", "not-drawn", "core-refused", "ui-refused", "several"]) {
+      const calls = [], exports = {};
+      let progress = { index: 1, count: scenario === "several" ? 3 : 1, step: "route", stage: "start", waiting_for_editing: false };
+      let placing = true, poll;
+      vm.runInNewContext(code, {
+        exports, console, setTimeout: (fn) => { poll = fn; return 1; }, clearTimeout: () => { poll = undefined; },
+        require: (name) => {
+          if (name === "react") return React;
+          if (name.endsWith("/core")) return { invoke: async (command, { editing }) => {
+            assert.equal(command, "set_epoch_editing");
+            const done = editing ? scenario !== "ui-refused" : !placing;
+            calls.push(`ui:${editing}:${done}`);
+            return done;
+          } };
+          if (name.endsWith("/epochPresentation")) return { redrawForEpoch: async (reload) => {
+            calls.push(`redraw:${reload}`);
+            return scenario !== "not-drawn";
+          } };
+          if (name.endsWith("/api")) return {
+            buildApiUrl: (base, path) => base + path,
+            fetchApi: async (url, init) => {
+              if (url.endsWith("/progress")) return progress;
+              const { editing } = JSON.parse(init.body);
+              assert.deepEqual([init.method, url], ["PUT", "http://core/api/v1/epochs/editing"]);
+              calls.push(`core:${editing}`);
+              return { editing: editing && scenario !== "core-refused" };
+            },
+          };
+          throw new Error(`unexpected import: ${name}`);
+        },
+      });
+      let latest;
+      const Harness = ({ executing }) => { latest = exports.useEpochStage("http://core", executing); return null; };
+      const root = createRoot(dom.window.document.createElement("div"));
+      const render = (executing) => React.act(async () => { root.render(React.createElement(Harness, { executing })); await flush(); });
+      const next = (change) => React.act(async () => { progress = { ...progress, ...change }; poll(); await flush(); await flush(); });
+
+      await render(true);
+      assert.deepEqual(calls, [], "始めの着工が済むまでは描き直さない");
+      await next({ stage: "main" });
+      await next({});
+      const opened = {
+        open: ["redraw:true", "core:true", "ui:true:true"],
+        "not-drawn": ["redraw:true"],
+        "core-refused": ["redraw:true", "core:true"],
+        "ui-refused": ["redraw:true", "core:true", "ui:true:false", "core:false"],
+        several: [],
+      }[scenario];
+      assert.deepEqual(calls, opened, scenario);
+      if (scenario === "open") {
+        await next({ waiting_for_editing: true });
+        assert.equal(latest.waiting_for_editing, true);
+        assert.deepEqual(calls.slice(3), ["ui:false:false"], "配置中はコアを待たせたままにする");
+        placing = false;
+        await next({});
+        assert.deepEqual(calls.slice(4), ["ui:false:true", "core:false"]);
+      }
+      await render(false);
+      assert.equal(latest, null);
+      assert.equal(poll, undefined);
+      await React.act(async () => root.unmount());
+    }
+  } finally {
+    Object.assign(globalThis, { window: previous.window, document: previous.document, IS_REACT_ACT_ENVIRONMENT: previous.act });
+    dom.close();
+  }
 }
 
 // useEpochClock は受信リスナーの登録完了を待ってから clock:set を送り、都市開始時の 2 連送信(stopped: true→false)を起こさない。
@@ -600,7 +698,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       });
       assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "evening" }]);
 
-      // 13. 空の設定を変えるとすぐ送る。時間を固定している間は設定によらず正午のまま。
+      // 13. 空の設定を変えるとすぐ送る。「昼のまま」は計算中も昼でいる空として、時間を固定している間の正午と区別して送る。
+      //     固定している間は設定によらない。
       const changeTurnSky = (turn_sky) => React.act(async () => {
         for (const entry of activeListeners.get("settings-updated") ?? []) {
           entry.handler({ payload: { volumes: { master: 80, sfx: 70 }, turn_sky } });
@@ -610,6 +709,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       sent.length = 0;
       await changeTurnSky("night");
       assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "night" }]);
+      await changeTurnSky("noon");
+      assert.equal(sent.at(-1).sky, "daylight");
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 2, population: 500, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
         await flush();

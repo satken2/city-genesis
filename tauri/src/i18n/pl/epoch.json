@@ -9,6 +9,7 @@
     "executing": "Trwa symulacja...",
     "errorSteamLimit": "Nie udało się potwierdzić uwierzytelnienia Steam, więc nie można wykonywać kolejnych tur. (Bez uwierzytelnienia możesz grać, dopóki ludność nie przekroczy {{limit}}).",
     "errorAlreadyRunning": "Trwa wykonywanie innej tury. Spróbuj ponownie, gdy się zakończy.",
+    "errorEditing": "Zakończ edycję przed rozpoczęciem tury.",
     "errorFailed": "Nie udało się wykonać tury: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Oczekiwanie na zakończenie edycji",
     "steps": {
       "route": "Badanie sieci transportowej",
       "prepare": "Przygotowanie bieżącej tury",

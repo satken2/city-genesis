@@ -9,6 +9,7 @@
     "executing": "Kör simuleringen…",
     "errorSteamLimit": "Steam-verifieringen kunde inte bekräftas, så det går inte att köra fler omgångar. (Utan verifiering kan du spela upp till en befolkning på {{limit}}.)",
     "errorAlreadyRunning": "En annan omgång körs redan. Försök igen när den är klar.",
+    "errorEditing": "Avsluta redigeringen innan du startar omgången.",
     "errorFailed": "Det gick inte att köra omgången: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "Väntar på att redigeringen avslutas",
     "steps": {
       "route": "Kartlägger trafiknätet",
       "prepare": "Förbereder den här perioden",

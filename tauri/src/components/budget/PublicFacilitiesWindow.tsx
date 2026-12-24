@@ -28,6 +28,8 @@ import { useTranslation } from "react-i18next";
 import { PLAY_MODE_DIORAMA, PRODUCT_ELECTRICITY } from "../../constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
+import { EpochLockedFields } from "../common/EpochLockedFields";
 import { StatusBadge } from "../common/StatusBadge";
 import { SortableAgentTable, type SortableAgentColumn } from "../common/SortableAgentTable";
 import type {
@@ -300,6 +302,8 @@ export function PublicFacilitiesWindow({
   // Draft strings in price/ratio text boxes (product_id -> input value).
   // In fixed mode, keep the fixed-price draft; in cost_ratio mode, keep the cost-multiplier draft.
   const [valueDrafts, setValueDrafts] = useState<Record<number, string>>({});
+  const [refreshKey, setRefreshKey] = useState(0);
+  useEpochExecuting(() => setRefreshKey((key) => key + 1));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -343,7 +347,7 @@ export function PublicFacilitiesWindow({
 
     loadData();
     return () => controller.abort();
-  }, [apiBaseUrl]);
+  }, [apiBaseUrl, refreshKey]);
 
   // Send updated public service pricing policy (mode + value) to the backend and update all rows from its response.
   const patchServicePrice = useCallback(
@@ -512,7 +516,7 @@ export function PublicFacilitiesWindow({
         <div className="pf-window__content pf-window__content--service">
           <div className="pf-window__service">
             {activeProduct && (
-              <ServicePriceCard
+              <EpochLockedFields><ServicePriceCard
                 product={activeProduct}
                 // A diorama has no prices, so the card shows only supply and demand.
                 row={diorama ? undefined : servicePrices[activeProduct.id]}
@@ -529,7 +533,7 @@ export function PublicFacilitiesWindow({
                 }
                 onModeChange={(mode) => handleModeChange(activeProduct.id, mode)}
                 onCommit={() => handleValueCommit(activeProduct.id)}
-              />
+              /></EpochLockedFields>
             )}
           </div>
 

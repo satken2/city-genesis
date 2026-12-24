@@ -9,6 +9,7 @@
     "executing": "جارٍ تشغيل المحاكاة...",
     "errorSteamLimit": "تعذّر التحقق من مصادقة Steam، لذا لا يمكن تنفيذ المزيد من الجولات. (من دون مصادقة يمكنك اللعب حتى يبلغ عدد السكان {{limit}})",
     "errorAlreadyRunning": "هناك جولة أخرى قيد التنفيذ. أعد المحاولة بعد انتهائها.",
+    "errorEditing": "أنهِ التحرير قبل بدء الجولة.",
     "errorFailed": "فشل تنفيذ الجولة: {{reason}}"
   },
   "epochResult": {
@@ -56,6 +57,7 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
+    "waitingForEditing": "في انتظار انتهاء التحرير",
     "steps": {
       "route": "جارٍ مسح شبكة النقل",
       "prepare": "جارٍ التحضير لهذه الجولة",

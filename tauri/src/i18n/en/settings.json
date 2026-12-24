@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Sky During a Turn",
-      "description": "How the sky changes while the timer runs. It is always night while a turn is being calculated",
+      "description": "How the sky changes while the timer runs. Unless set to Always Day, it turns to night while a turn is being calculated",
       "noon": "Always Day",
       "evening": "Until Evening",
       "night": "Until Night"

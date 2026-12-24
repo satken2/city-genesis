@@ -351,6 +351,8 @@ public partial class PathManager : BaseApiDataManager
     private readonly Dictionary<int, Vector3> pathLabelPositions = new();
 
     private bool isLodPathBatchActive = false;
+    /// <summary>Whether a load is queued or running, from its start (before the batch begins) to its end.</summary>
+    public bool IsLoading { get; private set; }
     private HashSet<int> lodBatchRebuiltPathIds = new HashSet<int>();
     private HashSet<int> deferredIntersectionPathRebuildIds = new HashSet<int>();
     /// <summary>Build serial when enqueued in deferredIntersectionPathRebuildIds. Used to transfer to the rebuild queue if the batch ends without completion.</summary>
@@ -1652,6 +1654,7 @@ public partial class PathManager : BaseApiDataManager
                 }
             }
 
+            IsLoading = true;
             activeLodCoroutines.Add(RenderWorkScheduler.Start(this, LoadMergedPathsAndNodesAndApplyCells(cellsToLoad, nearSet, dynamicSet, toUnload, lodUpdates, changedCellsForLog, lodTierChangedCells), "PathManager"));
         }
         else
@@ -1716,6 +1719,7 @@ public partial class PathManager : BaseApiDataManager
         {
             // Do not leave later terrain-following work waiting indefinitely after cancellation or generation failure.
             if (isLodPathBatchActive) EndLodPathBatch();
+            IsLoading = false;
         }
     }
 
@@ -1765,6 +1769,7 @@ public partial class PathManager : BaseApiDataManager
             if (c != null) RenderWorkScheduler.Stop(this, c);
         }
         activeLodCoroutines.Clear();
+        IsLoading = false;
 
         if (isLodPathBatchActive)
         {

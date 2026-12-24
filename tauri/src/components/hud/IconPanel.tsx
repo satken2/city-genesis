@@ -47,7 +47,7 @@ function resolveIconSrc(icon: HudIconDef): string {
 
 export function IconPanel() {
   const { t } = useTranslation();
-  const { visible, playMode, isLocked, epochExecuting, inInterior } = useHudSession();
+  const { visible, playMode, isLocked, epochExecuting, placementLocked, inInterior } = useHudSession();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const readOnly = playMode === PLAY_MODE_READ_ONLY;
@@ -102,16 +102,19 @@ export function IconPanel() {
       {icons.map((icon, index) => {
         // Add a separator before author controls to distinguish them visually from normal gameplay menus.
         const startsScenarioGroup = icon.scenarioOnly && !icons[index - 1]?.scenarioOnly;
+        // Placement closes only briefly at the start and end of an epoch, so show it as loading rather than unavailable.
+        const loading = icon.duringEpoch === "placement" && placementLocked;
         return (
           <Fragment key={icon.id}>
             {startsScenarioGroup && <div className="icon-panel-divider" />}
             <button
               id={icon.id}
-              className="hud-icon-btn icon-panel-slot"
+              className={`hud-icon-btn icon-panel-slot${loading ? " hud-icon-btn--loading" : ""}`}
+              aria-busy={loading || undefined}
               type="button"
               title={t(icon.tooltipKey)}
               disabled={(isLocked && !icon.enabledWhenLocked) || Boolean(inInterior && icon.disabledInInterior)
-                || (epochExecuting && !icon.enabledDuringEpoch)}
+                || (icon.duringEpoch === "placement" ? placementLocked : epochExecuting && icon.duringEpoch !== "view")}
               onClick={() => void handleIconClick(icon)}
             >
               <img src={resolveIconSrc(icon)} alt={t(icon.tooltipKey)} className="hud-icon-img" draggable={false} />

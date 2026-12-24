@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
 
 import { PLAY_MODE_READ_ONLY } from "../../constants";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -139,7 +140,9 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   useHintbarText(t("hint.cityGovernment"));
   useCurrencyUnit();
   const locale = resolveIntlLocale(i18n.language);
-  const readOnly = usePlayMode(apiBaseUrl) === PLAY_MODE_READ_ONLY;
+  const [refreshKey, setRefreshKey] = useState(0);
+  const epochExecuting = useEpochExecuting(() => setRefreshKey((key) => key + 1));
+  const readOnly = usePlayMode(apiBaseUrl) === PLAY_MODE_READ_ONLY || epochExecuting;
 
   const [overview, setOverview] = useState<CityOverview | null>(null);
   const [records, setRecords] = useState<CityRecordsData | null>(null);
@@ -174,7 +177,7 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return () => {
       controller.abort();
     };
-  }, [apiBaseUrl, t]);
+  }, [apiBaseUrl, t, refreshKey]);
 
   const handleRename = useCallback(
     async (name: string) => {

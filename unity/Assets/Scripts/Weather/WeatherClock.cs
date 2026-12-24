@@ -4,7 +4,7 @@ using UnityEngine;
 /// Rendering time doubles as the epoch countdown: one cycle starts at the low morning sun, passes the sky the player chose
 /// (TurnSky), and the next epoch starts at its end (the UI sets the cycle length, whether time is stopped, and the sky).
 /// エポックの計算中は夜で止め、昼に始めた計算では先に日没させる。計算が終わっても夜のまま待ち、演出の終わりで翌朝へ昇る。
-/// 夜景の表示指定はこの時計に影響しない。
+/// 夜景の表示指定はこの時計に影響しない。TurnSky.Daylight だけは夜にせず、昼のまま計算を終えて次の周期へ進む。
 /// </summary>
 public sealed class WeatherClock
 {
@@ -28,9 +28,10 @@ public sealed class WeatherClock
 
     /// <summary>
     /// The sky during the countdown. Noon rests the sun there, Evening ends the cycle at the low evening sun before it darkens,
-    /// and Night sets the sun before the end and waits at night. Epoch presentations turn to night under any of them.
+    /// and Night sets the sun before the end and waits at night. Epoch presentations turn to night under these three.
+    /// Daylight rests the sun at noon like Noon and stays there through the presentation.
     /// </summary>
-    public enum TurnSky { Noon, Evening, Night }
+    public enum TurnSky { Noon, Daylight, Evening, Night }
 
     public Stage Current { get; private set; } = Stage.Day;
 
@@ -75,7 +76,7 @@ public sealed class WeatherClock
     private float glide = 1f; // Progress of the sun's move back to the countdown's position after an extension or a sky change; 1=there.
     private float progress, startPhase, startDarkness;
     private float sunsetLength; // The usual sunset takes SunsetSeconds; an already darker sky needs only the rest of it.
-    private bool completed; // The epoch of this Dusk has completed; a run ending without it returns to the countdown.
+    private bool completed; // The running epoch has completed; a run ending without it returns to the countdown.
     private float stretch = 1f; // Today's pace after extensions, kept apart from CycleSeconds so a resent clock:set does not undo it.
     private bool dawnRequested;
 
@@ -85,10 +86,11 @@ public sealed class WeatherClock
     private float EndPhase => sky == TurnSky.Night ? NightPhase : EveningPhase;
     private float EndFraction => sky == TurnSky.Night ? NightFraction : 1f;
     private float ElapsedAt(float phase) => (phase - MorningPhase) / (EndPhase - MorningPhase) * EndFraction;
-    private float DayPhase => sky == TurnSky.Noon ? NoonPhase : Mathf.Lerp(MorningPhase, EndPhase, elapsed / EndFraction);
+    private bool RestsAtNoon => sky == TurnSky.Noon || sky == TurnSky.Daylight;
+    private float DayPhase => RestsAtNoon ? NoonPhase : Mathf.Lerp(MorningPhase, EndPhase, elapsed / EndFraction);
 
     /// <summary>Sun speed while the day counts down; 0 while the sun rests at noon.</summary>
-    public float PhasePerSecond => sky == TurnSky.Noon ? 0f : (EndPhase - MorningPhase) / EndFraction / CountdownSeconds;
+    public float PhasePerSecond => RestsAtNoon ? 0f : (EndPhase - MorningPhase) / EndFraction / CountdownSeconds;
 
     /// <summary>The sun is moving to the countdown's position faster than the countdown itself.</summary>
     public bool Gliding => glide < 1f;
@@ -121,14 +123,21 @@ public sealed class WeatherClock
 
     /// <summary>
     /// epochExecuting is true from the epoch's start until its presentation ends; the day turns to night for it.
-    /// Returns true only as sunrise begins: the boundary for switching weather before the sky brightens.
+    /// Returns true only as the next day begins (at sunrise, before the sky brightens): the boundary for switching weather.
     /// </summary>
     public bool Advance(float seconds, bool epochExecuting)
     {
-        if (epochExecuting && Current == Stage.Day) BeginDusk();
+        if (epochExecuting && Current == Stage.Day && sky != TurnSky.Daylight) BeginDusk();
         switch (Current)
         {
             case Stage.Day:
+                if (dawnRequested)
+                {
+                    dawnRequested = completed = false;
+                    elapsed = 0f;
+                    ShowDay(seconds);
+                    return true;
+                }
                 if (Running) elapsed = Mathf.Min(1f, elapsed + seconds / CountdownSeconds);
                 ShowDay(seconds);
                 break;
@@ -143,7 +152,7 @@ public sealed class WeatherClock
                 break;
             case Stage.Night:
                 if (!dawnRequested) break;
-                dawnRequested = false;
+                dawnRequested = completed = false;
                 Current = Stage.Dawn;
                 progress = 0f;
                 elapsed = 0f;
@@ -177,18 +186,18 @@ public sealed class WeatherClock
         stretch = remaining / ((1f - elapsed) * Mathf.Max(1f, CycleSeconds));
     }
 
-    /// <summary>The epoch completed: once the sun has set, the night waits for RequestDawn.</summary>
+    /// <summary>The epoch completed: once the sun has set, the night (or the daylight) waits for RequestDawn.</summary>
     public void CompleteEpoch()
     {
         dawnRequested = false;
         stretch = 1f;
-        if (!IsDarkening) BeginDusk();
+        if (!IsDarkening && sky != TurnSky.Daylight) BeginDusk();
         completed = true;
     }
 
     public void RequestDawn()
     {
-        if (IsDarkening) dawnRequested = true;
+        if (completed) dawnRequested = true;
     }
 
     /// <summary>Set morning directly while the scene is hidden, at session start/end.</summary>
@@ -198,7 +207,7 @@ public sealed class WeatherClock
         elapsed = 0f;
         glide = 1f;
         ShowDay(0f);
-        dawnRequested = false;
+        dawnRequested = completed = false;
         stretch = 1f;
     }
 
@@ -218,7 +227,6 @@ public sealed class WeatherClock
         sunsetLength = SunsetSeconds * (1f - Darkness);
         progress = 0f;
         glide = 1f;
-        completed = false;
         Current = Stage.Dusk;
     }
 
