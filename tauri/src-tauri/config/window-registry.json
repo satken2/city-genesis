@@ -247,6 +247,15 @@
     "empty_shell": false,
     "actions": []
   },
+  "diorama_score": {
+    "title": "住民満足度スコア",
+    "width": 460,
+    "height": 270,
+    "resizable": true,
+    "policy": "single",
+    "empty_shell": false,
+    "actions": []
+  },
   "city_expansion_proposal": {
     "title": "都市の拡張提案",
     "width": 820,

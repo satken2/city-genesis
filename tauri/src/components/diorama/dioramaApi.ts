@@ -21,6 +21,11 @@ export type GoodsBalance = {
 
 export type DioramaPlan = { parcels: PaintedParcel[]; goods: GoodsBalance[] };
 
+/** Averages over resident households from 0 to 1. Null until a household has been evaluated. */
+export type DioramaScore = Record<"satisfaction" | ScoreAxis, number | null>;
+export const SCORE_AXES = ["wealth", "leisure", "health", "comfort"] as const;
+export type ScoreAxis = (typeof SCORE_AXES)[number];
+
 export type DioramaTurn = { epoch: number; current_date: number; population: number };
 
 export type DioramaFinance = {
@@ -50,6 +55,10 @@ export function paintDiorama(apiBaseUrl: string, body: {
 /** Advance one turn. Other requests wait for it instead of failing, so nothing on screen has to be locked. */
 export function runDioramaTurn(apiBaseUrl: string): Promise<DioramaTurn> {
   return fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/diorama/turn"), { method: "POST" });
+}
+
+export function fetchDioramaScore(apiBaseUrl: string, signal?: AbortSignal): Promise<DioramaScore> {
+  return fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/diorama/score"), { signal });
 }
 
 export function fetchDioramaFinance(apiBaseUrl: string, signal?: AbortSignal): Promise<DioramaFinance> {

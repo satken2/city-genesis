@@ -115,7 +115,7 @@ export function Cockpit() {
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  // A diorama is not run as a business: no score, trade, or budget plan, only its own simple finances. Its turns pass
+  // A diorama is not run as a business: no trade or budget plan, only its own simple finances. Its turns pass
   // in the background, so there is no countdown or start button either.
   const diorama = playMode === PLAY_MODE_DIORAMA;
   const { weather, failed: weatherFailed, select: selectWeather, toggleNight, changeNightBrightness } = useWeather(visible);
@@ -567,7 +567,7 @@ export function Cockpit() {
               <span>{formatClimateValue(key, epochClimate[key], locale)}</span>
             </span>)}
           </button>
-          {!diorama && <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow("achievements")} />}
+          <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow(diorama ? "diorama_score" : "achievements")} />
           <div className="cockpit-date-weather" data-guide="hud.date">
             <span className="cockpit-date">{formattedDate}</span>
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />

@@ -1,8 +1,8 @@
 /**
  * Governance score mini meter (persistent in the cockpit)
  *
- * Continuously shows an assessment of city governance. Click to open the achievements window with score
- * breakdown and history.
+ * Continuously shows an assessment of city governance. Click to open the score breakdown: the achievements window, or
+ * the four values of a diorama.
  *
  * Display the average per household (city_score_per_household), rather than the total city score.
  * The total grows with household count and can rise from population growth alone, so it does not measure
