@@ -75,6 +75,7 @@ function receive(json: string): void {
     case "session:reload":
     case "session:force_reload":
     case "world:objects_committed":
+    case "world:turn_passed":
     case "building:exploded":
     case "zone:updated":
     case "edit_path:finish":

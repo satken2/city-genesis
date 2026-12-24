@@ -85,6 +85,7 @@ import {
 } from "../../utils/cityNotifications";
 import { executeEpochs, showPopulationLimitNotice } from "../../utils/epochExecution";
 import { DioramaFundsMeter } from "../diorama/DioramaFundsMeter";
+import { useSilentTurns } from "../diorama/useSilentTurns";
 import { BudgetMiniMeter } from "./BudgetMiniMeter";
 import { resolveRemoveObjectConfirmMessage, type RemoveObjectConfirmPayload } from "./bulldozerConfirm";
 import { EpochCountdown } from "./EpochCountdown";
@@ -114,7 +115,8 @@ export function Cockpit() {
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
-  // A diorama is not run as a business: no score, trade, or budget plan, only its own simple finances.
+  // A diorama is not run as a business: no score, trade, or budget plan, only its own simple finances. Its turns pass
+  // in the background, so there is no countdown or start button either.
   const diorama = playMode === PLAY_MODE_DIORAMA;
   const { weather, failed: weatherFailed, select: selectWeather, toggleNight, changeNightBrightness } = useWeather(visible);
   const mode = useHudMode();
@@ -411,6 +413,8 @@ export function Cockpit() {
     onDue: runDueEpoch,
   });
 
+  useSilentTurns({ apiBaseUrl, sessionId, running: visible && diorama && !worldPaused && hudGuideActive !== true });
+
   const [executeHolding, setExecuteHolding] = useState(false);
   const executeHoldTimerRef = useRef<number | undefined>(undefined);
   // 長押しで始めたあとに届くクリックで確認を開かないための印。押し始めるたびに下ろす。
@@ -604,7 +608,7 @@ export function Cockpit() {
           )}
         </button>
 
-        <div className="cockpit-epoch">
+        {!diorama && <div className="cockpit-epoch">
           <button
             className="cockpit-epoch-time cockpit-epoch-extend"
             type="button"
@@ -650,7 +654,7 @@ export function Cockpit() {
               </svg>
             )}
           </button>
-        </div>
+        </div>}
       </div>
 
       {progressVisible && <EpochProgressOverlay apiBaseUrl={apiBaseUrl} />}

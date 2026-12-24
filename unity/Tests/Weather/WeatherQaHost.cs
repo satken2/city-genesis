@@ -9,7 +9,7 @@ using UnityEngine.Rendering.Universal;
 public class IpcClient : MonoBehaviour
 {
     public static IpcClient Instance { get; private set; }
-    public event Action OnSessionReload, OnSessionForceReload, OnSessionReset, OnGameEnd, OnGameStart;
+    public event Action OnSessionReload, OnSessionForceReload, OnWorldTurnPassed, OnSessionReset, OnGameEnd, OnGameStart;
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
     public event Action<bool, int?> OnNightViewSet;

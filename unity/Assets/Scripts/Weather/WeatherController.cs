@@ -203,6 +203,7 @@ public sealed class WeatherController : MonoBehaviour
             {
                 ipc.OnSessionReload += RequestCity;
                 ipc.OnSessionForceReload += RequestCity;
+                ipc.OnWorldTurnPassed += RequestCity;
                 ipc.OnSessionReset += Suspend;
                 ipc.OnGameEnd += Suspend;
                 ipc.OnGameStart += BeginSession;
@@ -719,6 +720,7 @@ public sealed class WeatherController : MonoBehaviour
         if (ipc == null) return;
         ipc.OnSessionReload -= RequestCity;
         ipc.OnSessionForceReload -= RequestCity;
+        ipc.OnWorldTurnPassed -= RequestCity;
         ipc.OnSessionReset -= Suspend;
         ipc.OnGameEnd -= Suspend;
         ipc.OnGameStart -= BeginSession;

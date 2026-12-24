@@ -13,6 +13,7 @@ Streets, internal nodes, individual lots and homes in a suburban residential blo
 | Camera movement or projection change | Draw resident-cell differences from the copy and retire departing cells |
 | Epoch completion, confirmed edits, `session:reload` | Synchronize the copy with the core, then mark resident ranges stale and redraw by diff |
 | Confirmed building, parcels, or paths (`world:objects_committed`, `edit_path:finish`) | Fetch the confirmed objects by ID and draw them first, then synchronize as above |
+| Diorama turn (`world:turn_passed`) | Synchronize as `session:reload` does, with no night or sunrise and without touching editing, driving, or display state |
 | District detail save (`zone:updated`) | Reload that district only |
 | Public facility rename (`building:renamed`) | Fetch that building only and update its name in the city copy and on its close-up nameplate |
 | Station rename (`station:renamed`) | Fetch details for that station path and update the name in the city copy and on each entrance sign |

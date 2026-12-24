@@ -1066,6 +1066,19 @@ export async function sendObjectsCommitted(parcelIds: number[], agentId?: number
   });
 }
 
+/**
+ * `world.turn_passed`
+ * A turn passed in the background. Graphics redraws what it changed, with no night, sunrise, or interruption.
+ */
+export async function sendTurnPassed(): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "",
+    entity: null,
+    action: "world:turn_passed",
+    params: {},
+  });
+}
+
 /** 改名は建物の形状を変えないので、対象の名称だけを同期する。 */
 export async function sendBuildingRenamed(agentId: number): Promise<void> {
   await invoke("send_window_action", {

@@ -18,7 +18,7 @@
  * - チュートリアル: 案内を読む間にターンが始まらず、明るい街で説明できるようにするため。
  * - 通常モードで誰も住んでいない間: 最初のターンをプレイヤーの手で始めさせ、開始ボタンを知らないまま待たせないため。
  */
-import { CITY_PLAY_MODES, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
@@ -42,9 +42,9 @@ export function epochCycleSeconds(turnSeconds: readonly number[]): number {
   return Math.max(MIN_CYCLE_SECONDS, Math.ceil(average / CYCLE_ROUNDING_SECONDS) * CYCLE_ROUNDING_SECONDS);
 }
 
-/** プレイモードごとの既定の停止状態。都市を遊ぶモード(通常とジオラマ)だけ進めて始める。 */
+/** プレイモードごとの既定の停止状態。通常モードだけ進めて始める。 */
 export function defaultStoppedForPlayMode(playMode: number): boolean {
-  return !CITY_PLAY_MODES.includes(playMode);
+  return playMode !== PLAY_MODE_NORMAL;
 }
 
 /** Unity から受けた残り時間と、受けた時刻(performance.now)。 */
@@ -127,7 +127,8 @@ export function useEpochClock(options: {
     };
   }, []);
 
-  const fixed = playMode === PLAY_MODE_TUTORIAL || awaitingResidents;
+  // ジオラマのターンは残り時間も空も使わずに裏で進む(diorama/useSilentTurns)。Unity の時計は正午で止めておく。
+  const fixed = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA || awaitingResidents;
   const sky: TurnSky = fixed ? "noon" : turnSky;
   const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;

@@ -4,7 +4,7 @@
  * Collect app operations (system statistics, settings, save/load), rather than gameplay controls.
  * The first slot shows a noninteractive mode icon in tutorial/read-only mode. Scenario mode provides one entry
  * to the scenario editor; normal debug mode uses that entry to enter scenario mode and open it.
- * Hide app icons marked `hiddenWhenReadOnly` in read-only mode.
+ * Hide app icons marked `hiddenWhenReadOnly` in read-only mode and `hiddenInDiorama` in a diorama.
  * While the core is unverified, a red label extends the tray upward.
  *
  * Width varies with button count and height with the label; report the measured size through `resize_system_tray`
@@ -13,7 +13,7 @@
  * 保存はメニューとターン後の自動保存から `SAVE_REQUEST_EVENT` で受けてここで実行し(`utils/saves.runSave`)、
  * 書き終えるまで保存アイコンを回転表示にする。成功は知らせず、失敗だけを通知する。
  */
-import { PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_READ_ONLY } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_READ_ONLY } from "../../constants";
 
 
 import { useEffect, useRef, useState } from "react";
@@ -39,6 +39,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
   const { visible, apiBaseUrl, playMode, debugExecution, unverified, epochExecuting } = useHudSession();
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   const readOnly = playMode === PLAY_MODE_READ_ONLY;
+  const diorama = playMode === PLAY_MODE_DIORAMA;
   const modeIndicator = MODE_INDICATORS[playMode];
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [opening, setOpening] = useState(false);
@@ -121,7 +122,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
               alt={t("windowType.scenario_tools")} className="hud-icon-img hud-icon-img--mono" draggable={false} />
           </button>
         )}
-        {TRAY_ICONS.filter((icon) => !(readOnly && icon.hiddenWhenReadOnly)).map((icon) => {
+        {TRAY_ICONS.filter((icon) => !(readOnly && icon.hiddenWhenReadOnly) && !(diorama && icon.hiddenInDiorama)).map((icon) => {
           const saving = icon.id === "save" && savingCount > 0;
           return (
             <button

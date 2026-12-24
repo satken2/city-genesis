@@ -380,7 +380,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(exports.defaultStoppedForPlayMode(2), true);
       assert.equal(exports.defaultStoppedForPlayMode(1), true);
       assert.equal(exports.defaultStoppedForPlayMode(3), true);
-      assert.equal(exports.defaultStoppedForPlayMode(4), false);
+      assert.equal(exports.defaultStoppedForPlayMode(4), true);
 
       // 1. トップメニュー相当(visible=false)で起動し、設定読み込みを完了させる。
       await React.act(async () => {

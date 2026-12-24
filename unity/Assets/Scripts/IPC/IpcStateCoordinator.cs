@@ -34,6 +34,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnSessionReset += HandleSessionReset;
             IpcClient.Instance.OnSessionReload += HandleSessionReload;
             IpcClient.Instance.OnWorldObjectsCommitted += HandleWorldObjectsCommitted;
+            IpcClient.Instance.OnWorldTurnPassed += HandleWorldTurnPassed;
             IpcClient.Instance.OnSessionForceReload += HandleSessionForceReload;
             IpcClient.Instance.OnSystemShutdown += HandleSystemShutdown;
             IpcClient.Instance.OnZoneUpdated += HandleZoneUpdated;
@@ -66,6 +67,7 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnSessionReset -= HandleSessionReset;
             IpcClient.Instance.OnSessionReload -= HandleSessionReload;
             IpcClient.Instance.OnWorldObjectsCommitted -= HandleWorldObjectsCommitted;
+            IpcClient.Instance.OnWorldTurnPassed -= HandleWorldTurnPassed;
             IpcClient.Instance.OnSessionForceReload -= HandleSessionForceReload;
             IpcClient.Instance.OnSystemShutdown -= HandleSystemShutdown;
             IpcClient.Instance.OnZoneUpdated -= HandleZoneUpdated;
@@ -1530,6 +1532,16 @@ public class IpcStateCoordinator : MonoBehaviour
         CellDataLoader.Instance?.ReloadAfterCommit(parcelIds, agentId, Array.Empty<int>());
 
         // Reflect the new facility in coverage displays.
+        ServiceCoverageOverlay.Instance?.Refresh();
+    }
+
+    /// <summary>
+    /// world:turn_passed: redraw what a background turn changed, including coastlines moved by finished land works. Unlike
+    /// session:reload, listeners that end drives or leave interiors are not told, and editing state and display stay as they are.
+    /// </summary>
+    private void HandleWorldTurnPassed()
+    {
+        StartCoroutine(PrepareCityThenReload(FindAnyObjectByType<TerrainManager>()));
         ServiceCoverageOverlay.Instance?.Refresh();
     }
 

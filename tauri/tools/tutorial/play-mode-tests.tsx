@@ -46,7 +46,10 @@ try {
   }
   await act(async () => { container.querySelector<HTMLButtonElement>("#scenario_tools")!.click(); });
   assert.ok(invocations.some(([command, args]: any[]) => command === "open_registered_window" && args.windowType === "scenario_tools"));
+  assert.ok(container.querySelector("#system_stats"), "the tray offers system statistics outside dioramas");
   await update(PLAY_MODE_DIORAMA);
+  assert.equal(container.querySelector("#system_stats"), null, "a diorama hides system statistics");
+  assert.ok(container.querySelector("#settings") && container.querySelector("#save"), "a diorama keeps settings and saving");
   const dioramaIcons = [...container.querySelectorAll(".icon-panel button")].map(button => button.id);
   assert.ok(!normalIcons.includes("diorama_brush"), "the brush belongs to dioramas only");
   assert.deepEqual(dioramaIcons.filter(id => id !== "diorama_brush"), normalIcons.filter(id => id !== "stat" && id !== "regulation"), "a diorama swaps statistics and policies for the brush");

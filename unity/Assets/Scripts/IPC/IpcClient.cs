@@ -61,6 +61,8 @@ public class IpcClient : MonoBehaviour
     // The UI committed a building or parcels to the backend: (parcel IDs to draw first, building agent ID or 0).
     // Leaves display state in place and skips city-level refetches.
     public event Action<int[], int> OnWorldObjectsCommitted;
+    // A turn passed in the background (dioramas). The city changed, but nothing else may: no presentation, editing goes on.
+    public event Action OnWorldTurnPassed;
     public event Action<int[]> OnEditPathFinish;
     // Abort path merge/split selection. Rust (window.rs) sends this when the path detail panel closes.
     // Windows are only hidden, not destroyed, so React unmount does not run;
@@ -915,6 +917,10 @@ public class IpcClient : MonoBehaviour
 
                 case "world:objects_committed":
                     OnWorldObjectsCommitted?.Invoke(GetParamInt1D(payload, "parcel_ids") ?? Array.Empty<int>(), GetParamInt(payload, "agent_id"));
+                    break;
+
+                case "world:turn_passed":
+                    OnWorldTurnPassed?.Invoke();
                     break;
 
                 case "session:force_reload":

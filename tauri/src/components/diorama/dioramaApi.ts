@@ -21,6 +21,8 @@ export type GoodsBalance = {
 
 export type DioramaPlan = { parcels: PaintedParcel[]; goods: GoodsBalance[] };
 
+export type DioramaTurn = { epoch: number; current_date: number; population: number };
+
 export type DioramaFinance = {
   funds: number;
   taxes: { category: number; amount: number; rate: number }[];
@@ -43,6 +45,11 @@ export function paintDiorama(apiBaseUrl: string, body: {
   return fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/diorama/brush"), {
     method: "POST", headers: JSON_HEADERS, body: JSON.stringify(body),
   });
+}
+
+/** Advance one turn. Other requests wait for it instead of failing, so nothing on screen has to be locked. */
+export function runDioramaTurn(apiBaseUrl: string): Promise<DioramaTurn> {
+  return fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/diorama/turn"), { method: "POST" });
 }
 
 export function fetchDioramaFinance(apiBaseUrl: string, signal?: AbortSignal): Promise<DioramaFinance> {
