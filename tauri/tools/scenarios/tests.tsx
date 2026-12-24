@@ -688,19 +688,14 @@ await act(async () => { setText(languageSelect, "es-ES"); });
 const optionRow = (option: string) => container.querySelector(`.new-game-confirm-field[data-option=${option}]`);
 assert.equal(container.querySelector(".new-game-confirm-title")?.textContent, "newGame.confirmTitle");
 assert.deepEqual([...container.querySelectorAll<HTMLElement>(".new-game-confirm-field")].map(field => field.dataset.option),
-  ["play_mode", "language", "ground_cover", "asset_pack", "skip_construction", "free_supply"], "city name and simulation days are chosen after the city appears");
-const modeButtons = () => [...optionRow("play_mode")!.querySelectorAll<HTMLButtonElement>("button")];
-assert.deepEqual(modeButtons().map(item => [item.textContent, item.getAttribute("aria-pressed")]),
-  [[`newGame.playMode.${PLAY_MODE_NORMAL}`, "true"], [`newGame.playMode.${PLAY_MODE_DIORAMA}`, "false"]], "the scenario's play mode is preselected");
-await act(async () => { modeButtons()[1].click(); });
-assert.deepEqual(modeButtons().map(item => item.getAttribute("aria-pressed")), ["false", "true"]);
+  ["language", "ground_cover", "asset_pack", "play_mode", "skip_construction", "free_supply"], "city name and simulation days are chosen after the city appears");
 await act(async () => { setText(optionRow("ground_cover")!.querySelector("select")!, "2"); });
-// チートモード枠に建設期間と費用の省略・商品の無限・無料供給をまとめ、1つでも選んだら実績無効の注意書きを強調する。
+// チートモード枠にジオラマ制作モード・建設期間と費用の省略・商品の無限・無料供給をまとめ、1つでも選んだら実績無効の注意書きを強調する。
 const cheatGroup = container.querySelector<HTMLElement>(".new-game-confirm-cheat")!;
 assert.ok(cheatGroup, "cheat options are grouped inside a framed section");
 assert.equal(cheatGroup.querySelector(".new-game-confirm-cheat-title")?.textContent, "newGame.cheatModeTitle");
 assert.deepEqual([...cheatGroup.querySelectorAll<HTMLElement>(".new-game-confirm-field")].map(field => field.dataset.option),
-  ["skip_construction", "free_supply"]);
+  ["play_mode", "skip_construction", "free_supply"]);
 const assistNote = cheatGroup.querySelector<HTMLElement>(".new-game-confirm-note")!;
 assert.equal(assistNote?.textContent, "newGame.assistNote");
 assert.ok(!assistNote.classList.contains("new-game-confirm-note--danger"), "assist note stays muted before any cheat option is checked");
@@ -715,13 +710,27 @@ await act(async () => { assistBoxes("skip_construction")[1].click(); });
 await act(async () => { assistBoxes("free_supply")[4].click(); });
 await act(async () => { assistBoxes("free_supply")[0].click(); });
 assert.ok(assistNote.classList.contains("new-game-confirm-note--danger"));
+const dioramaBox = () => assistBoxes("play_mode")[0];
+assert.equal(dioramaBox().parentElement?.textContent, `newGame.playMode.${PLAY_MODE_DIORAMA}`);
+assert.ok(!dioramaBox().checked, "the scenario's play mode is preselected");
 // 開始に失敗したら、理由をダイアログの中に出して開いたままにする。
 state.errors.create_session = { code: "SAVE_CORRUPT", params: {} };
 await act(async () => { button("newGame.startButton").click(); });
 await settle();
 assert.ok(overlay()?.querySelector(".new-game-confirm .save-dialog-error"), "a failed start is reported in the dialog");
 assert.ok(!button("newGame.startButton").disabled, "the dialog stays usable after a failure");
+const economySession = lastCall("create_session");
+assert.equal(economySession.playMode, PLAY_MODE_NORMAL, "without the diorama cheat the city runs the economic simulation");
+assert.deepEqual([economySession.skipConstruction, economySession.freeSupply], ["path", "electricity,vehicle_lease"],
+  "assists are sent in the core's order");
 delete state.errors.create_session;
+// ジオラマには商品の無限・無料供給が無いので、選ぶと項目が消え、先に選んであった分も送らない。
+await act(async () => { assistBoxes("skip_construction")[1].click(); });
+await act(async () => { dioramaBox().click(); });
+assert.ok(dioramaBox().checked);
+assert.equal(optionRow("free_supply"), null, "a diorama offers no free supply");
+assert.ok(optionRow("skip_construction"), "a diorama can still skip construction");
+assert.ok(assistNote.classList.contains("new-game-confirm-note--danger"), "the diorama alone locks achievements");
 await act(async () => { button("newGame.startButton").click(); });
 await settle();
 const session = lastCall("create_session");
@@ -731,7 +740,7 @@ assert.equal(session.scenarioIntro?.id, "local~mine");
 assert.deepEqual(session.scenarioIntro?.scenario_description, entry.scenario_description,
   "the introduction matches the scenario details");
 assert.deepEqual([session.language, session.groundCover, session.assetPack], ["es-ES", 2, "standard"]);
-assert.deepEqual([session.skipConstruction, session.freeSupply], ["path", "electricity,vehicle_lease"], "assists are sent in the core's order");
+assert.deepEqual([session.skipConstruction, session.freeSupply], [null, null], "hidden free supply is not sent");
 assert.ok(!("cityName" in session) && session.simulationDays === null,
   "city name stays for the mayor's office and fixed simulation days keep the scenario value");
 delete state.results.load_app_settings;

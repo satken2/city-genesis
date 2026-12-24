@@ -24,8 +24,8 @@
  * The save format version is not shown; only missing packs and the reason a scenario cannot load appear.
  *
  * Start opens a settings confirmation overlay within the window, not a native popup. It lists only the start
- * settings chosen before loading: city language, simulation days per epoch, ground cover, asset pack, and
- * construction skipping / free supply (which lock achievements); with none left, it only asks whether to start.
+ * settings chosen before loading: city language, simulation days per epoch, ground cover, asset pack, and the cheats
+ * that lock achievements (diorama, construction skipping, free supply); with none left, it only asks whether to start.
  * During play, warn about unsaved changes here. Keep the current city and Unity view until final Start.
  *
  * Once a scenario city finishes loading, enter the 3D mayor's office introduction directly.
@@ -35,9 +35,10 @@
  * If it differs from the scenario, the core regenerates names within the city. Settings the author fixed
  * (scenario_fixed_options of the scenario or tutorial list item) are hidden and keep the scenario values, except a
  * fixed language, which starts in the app language. Others are selectable with scenario values as defaults.
- * The play mode (economic simulation or diorama) is one of them; the core stores it in the city.
+ * The play mode is one of them: a cheat checkbox turns the economic simulation into a diorama. The core stores it in
+ * the city.
  */
-import { PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 
 
 import { useState, useEffect, useCallback, useMemo, type CSSProperties, type ReactNode } from "react";
@@ -60,7 +61,7 @@ import newGameBgImage from "../../assets/images/quest_complete_bg.jpg";
 import "./NewGameWindow.css";
 import { fetchApi } from "../../utils/api";
 import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
-import { ASSET_PACK_STANDARD, CITY_PLAY_MODES, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
+import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
 import type { ScenarioIntro } from "../common/InfoDialogWindow";
 
@@ -149,6 +150,13 @@ const ASSIST_OPTIONS: { key: AssistOption; values: string[]; labelKey: string }[
 ];
 
 const NO_ASSISTS: Record<AssistOption, string[]> = { skip_construction: [], free_supply: [] };
+
+/** Assists the player may choose (scenario starts only). Free supply belongs to the economic simulation. */
+function assistOptionsOf({ scenario, fixedOptions, playMode }: ConfirmSelection) {
+  if (!scenario) return [];
+  return ASSIST_OPTIONS.filter(({ key }) =>
+    !fixedOptions.includes(key) && !(key === "free_supply" && playMode === PLAY_MODE_DIORAMA));
+}
 
 function startOptionValuesOf(scenario: ScenarioEntry | null): Record<ExtraStartOption, number> {
   return {
@@ -422,8 +430,9 @@ export function NewGameWindow({
     const fixed = new Set(confirmSelection.fixedOptions);
     const chosen = (option: ScenarioStartOption, value: number) =>
       confirmSelection.scenario && !fixed.has(option) ? value : null;
+    const choosableAssists = assistOptionsOf(confirmSelection).map(({ key }) => key);
     const chosenAssists = (option: AssistOption) =>
-      confirmSelection.scenario && !fixed.has(option) && assists[option].length > 0 ? assists[option].join(",") : null;
+      choosableAssists.includes(option) && assists[option].length > 0 ? assists[option].join(",") : null;
     try {
       if (confirmSelection.scenarioId && !await prepareSaveLoad(apiBaseUrl, confirmSelection.scenarioId, true, t)) {
         setBusy(false);
@@ -537,8 +546,10 @@ export function NewGameWindow({
   const confirmScenario = confirmSelection?.scenario ?? null;
   const fixedOptions = new Set<ScenarioStartOption>(confirmSelection?.fixedOptions ?? []);
   const extraOptions = confirmScenario ? EXTRA_START_OPTIONS.filter(({ key }) => !fixedOptions.has(key)) : [];
-  const assistOptions = confirmScenario ? ASSIST_OPTIONS.filter(({ key }) => !fixedOptions.has(key)) : [];
-  const hasSelectedAssist = assistOptions.some(({ key }) => assists[key].length > 0);
+  const assistOptions = confirmSelection ? assistOptionsOf(confirmSelection) : [];
+  const canChooseDiorama = confirmScenario != null && !fixedOptions.has("play_mode");
+  const diorama = confirmSelection?.playMode === PLAY_MODE_DIORAMA;
+  const achievementsLocked = diorama || assistOptions.some(({ key }) => assists[key].length > 0);
   const toggleAssist = (key: AssistOption, value: string, checked: boolean) => setAssists({
     ...assists,
     [key]: ASSIST_OPTIONS.find(option => option.key === key)!.values
@@ -679,28 +690,6 @@ export function NewGameWindow({
 
             {hasStartFields && (
               <div className="new-game-confirm-fields">
-                {/* Play mode (scenario starts only) */}
-                {confirmScenario && !fixedOptions.has("play_mode") && (
-                  <div className="new-game-confirm-field" data-option="play_mode">
-                    <span className="new-game-confirm-label">{t("newGame.playMode.label")}</span>
-                    <div className="new-game-confirm-days">
-                      {CITY_PLAY_MODES.map((mode) => (
-                        <button
-                          key={mode}
-                          className={`new-game-confirm-days-btn new-game-confirm-mode-btn ${confirmSelection.playMode === mode ? "active" : ""}`}
-                          onClick={() => setConfirmSelection({ ...confirmSelection, playMode: mode })}
-                          disabled={busy}
-                          type="button"
-                          aria-pressed={confirmSelection.playMode === mode}
-                        >
-                          {t(`newGame.playMode.${mode}`)}
-                        </button>
-                      ))}
-                    </div>
-                    <span className="new-game-confirm-note">{t("newGame.simulationDaysNote")}</span>
-                  </div>
-                )}
-
                 {/* City language */}
                 {!fixedOptions.has("language") && (
                   <div className="new-game-confirm-field" data-option="language">
@@ -792,9 +781,26 @@ export function NewGameWindow({
                     </div>
                   </div>
                 )}
-                {assistOptions.length > 0 && (
+                {(canChooseDiorama || assistOptions.length > 0) && (
                   <fieldset className="new-game-confirm-cheat">
                     <legend className="new-game-confirm-cheat-title">{t("newGame.cheatModeTitle")}</legend>
+                    {canChooseDiorama && (
+                      <div className="new-game-confirm-field" data-option="play_mode">
+                        <div className="new-game-confirm-checks">
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={diorama}
+                              onChange={(e) => setConfirmSelection({
+                                ...confirmSelection, playMode: e.target.checked ? PLAY_MODE_DIORAMA : PLAY_MODE_NORMAL,
+                              })}
+                              disabled={busy}
+                            />
+                            {t(`newGame.playMode.${PLAY_MODE_DIORAMA}`)}
+                          </label>
+                        </div>
+                      </div>
+                    )}
                     {assistOptions.map(({ key, values, labelKey }) => (
                       <div className="new-game-confirm-field" key={key} data-option={key}>
                         <span className="new-game-confirm-label">{t(`${labelKey}.label`)}</span>
@@ -813,7 +819,7 @@ export function NewGameWindow({
                         </div>
                       </div>
                     ))}
-                    <span className={`new-game-confirm-note${hasSelectedAssist ? " new-game-confirm-note--danger" : ""}`}>
+                    <span className={`new-game-confirm-note${achievementsLocked ? " new-game-confirm-note--danger" : ""}`}>
                       {t("newGame.assistNote")}
                     </span>
                   </fieldset>

@@ -762,12 +762,6 @@
   transition: background 0.12s ease, color 0.12s ease;
 }
 
-/* Mode names are long in some languages; wrap them inside the two equal halves. */
-.new-game-confirm-mode-btn {
-  flex-basis: 0;
-  white-space: normal;
-}
-
 .new-game-confirm-days-btn:hover:not(:disabled) {
   background: var(--ui-key-hover);
 }
