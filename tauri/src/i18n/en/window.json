@@ -9,6 +9,7 @@
     "city_development": "Automatic City Development",
     "diorama_brush": "Brush",
     "diorama_finance": "Budget",
+    "diorama_score": "Resident satisfaction score",
     "household_demand": "Demand drivers",
     "agent_detail": "Facility Details",
     "confirm_dialog": "Confirm",

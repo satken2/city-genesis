@@ -1,0 +1,35 @@
+.diorama-score {
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  height: 100%;
+  padding: 0.8rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+  color: var(--ui-text);
+}
+
+.diorama-score__total {
+  font-size: 2rem;
+}
+
+.diorama-score__rows {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diorama-score__rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.2rem;
+  align-items: center;
+  gap: 0.6rem;
+  overflow-wrap: anywhere;
+}
+
+.diorama-score__value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
