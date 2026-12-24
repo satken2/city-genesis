@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parseller langs veien ved ferdigstillelse",
-      "both": "Begge sider",
+      "create": "Opprett parseller",
       "left": "Venstre side",
       "right": "Høyre side",
-      "split": "Venstre og høyre hver for seg",
       "none": "Ingen parseller",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Parsellareal",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: ingen parseller"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Bygningsmåte",

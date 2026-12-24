@@ -426,8 +426,6 @@ export async function startSessionPolling(): Promise<void> {
       const tutorialEnded = state.tutorialId !== null;
       state.tutorialId = null;
       if (tutorialEnded) {
-        // Discard heights clamped for the top tutorial bar so panels reopen at full height in normal play.
-        state.savedGeometries.clear();
         layoutHudWindows(null, null);
       }
     }

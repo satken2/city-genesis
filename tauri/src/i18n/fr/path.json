@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parcelles en bordure créées à l'achèvement",
-      "both": "Des deux côtés",
+      "create": "Créer des parcelles",
       "left": "Côté gauche",
       "right": "Côté droit",
-      "split": "Régler gauche et droite séparément",
       "none": "Aucune parcelle",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Surface de parcelle",
-      "diagramArea": "{{side}} : {{area}} m²",
-      "diagramNone": "{{side}} : aucune parcelle"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Mode de tracé",

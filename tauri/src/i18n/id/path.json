@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Kavling tepi jalan yang dibuat saat selesai",
-      "both": "Kedua sisi",
+      "create": "Buat kavling",
       "left": "Sisi kiri",
       "right": "Sisi kanan",
-      "split": "Atur kiri dan kanan terpisah",
       "none": "Jangan buat kavling",
       "preset": "{{name}} ({{area}} ㎡)",
-      "custom": "{{area}} ㎡",
-      "area": "Luas kavling",
-      "diagramArea": "{{side}}: {{area}} ㎡",
-      "diagramNone": "{{side}}: tanpa kavling"
+      "custom": "{{area}} ㎡"
     },
     "buildMethod": {
       "title": "Metode pemasangan",

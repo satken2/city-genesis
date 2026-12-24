@@ -29,7 +29,12 @@
     "startsOn": "Η κατασκευή ξεκινά στις {{date}}.",
     "resumesOn": "Η κατασκευή συνεχίζεται στις {{date}}.",
     "stopped": "Η κατασκευή έχει διακοπεί.",
-    "resume": "Επανέναρξη"
+    "resume": "Επανέναρξη",
+    "cityFunds": {
+      "balance": "Υπόλοιπο",
+      "revenue": "Μηνιαία έσοδα",
+      "revenue_week": "Εβδομαδιαία έσοδα"
+    }
   },
   "building_construction": {
     "placement": {

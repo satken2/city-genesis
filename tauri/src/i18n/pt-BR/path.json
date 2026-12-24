@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Lotes ao longo da via criados na conclusão",
-      "both": "Ambos os lados",
+      "create": "Criar lotes",
       "left": "Lado esquerdo",
       "right": "Lado direito",
-      "split": "Definir cada lado separadamente",
       "none": "Não criar lotes",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Área do lote",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: sem lotes"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Método de construção",

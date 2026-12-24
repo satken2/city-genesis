@@ -213,7 +213,7 @@ export function layoutHudWindows(
   const topReserved = hudTopReserved();
   const iconPanel = host.rect(LABEL_ICON_PANEL);
   if (iconPanel) {
-    const current = iconPanel.height > 1 ? iconPanel.height : ICON_PANEL_DEFAULT_HEIGHT;
+    const current = state.iconPanelHeight ?? (iconPanel.height > 1 ? iconPanel.height : ICON_PANEL_DEFAULT_HEIGHT);
     const usableH = Math.max(m.height - topReserved, 1);
     const height = clamp(iconPanelHeight ?? current, 1, Math.max(usableH - HUD_MARGIN * 2, 1));
     host.place(LABEL_ICON_PANEL, { x: m.x + HUD_MARGIN, y: m.y + topReserved + (usableH - height) / 2, width: ICON_PANEL_WIDTH, height });
@@ -317,6 +317,7 @@ export function reapplyUiCloak(): void {
 }
 
 export function resizeIconPanel(height: number): void {
+  state.iconPanelHeight = height;
   layoutHudWindows(height, null);
 }
 
@@ -344,8 +345,13 @@ function isDockedLayout(definition: WindowDefinition): boolean {
   return definition.layout !== "default";
 }
 
-/** ポップアップの今の位置とサイズを種別ごとに記憶する(`record_window_geometry`)。ドック配置はサイズだけ記憶する。 */
+/**
+ * Remember a popup's current position and size by window type (`record_window_geometry`).
+ * Docked layouts remember size only. Skip recording while the top tutorial subtitle bar is visible
+ * so heights narrowed for the bar never carry over into normal play.
+ */
 export function recordWindowGeometry(label: string, recordPosition: boolean): void {
+  if (host.isVisible("tutorial")) return;
   const window = state.openWindows.get(label);
   if (!window) return;
   const definition = state.registry[window.windowType];
@@ -354,7 +360,7 @@ export function recordWindowGeometry(label: string, recordPosition: boolean): vo
   if (host.isMaximized(label)) return;
   const rect = host.rect(label);
   if (!rect) return;
-  const entry: WindowGeometry = state.savedGeometries.get(window.windowType) ?? { x: 0, y: 0, width: 0, height: 0 };
+  const entry: WindowGeometry = state.savedGeometries.get(window.windowType) ?? { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
   entry.width = rect.width;
   entry.height = rect.height;
   if (recordPosition && !docked) {
@@ -535,6 +541,10 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
     existing.entity = payload.entity;
     existing.params = payload.params;
     if (host.hasWindow(label)) {
+      if (wasHidden && !definition.headless) {
+        const saved = state.savedGeometries.get(payload.window_type) ?? null;
+        placePopup(label, computeWindowGeometry(definition, payload, saved), definition.maximized);
+      }
       if (!definition.headless && !existing.awaitingRender) {
         host.show(label);
         reapplyUiCloak();

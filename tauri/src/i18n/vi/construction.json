@@ -29,7 +29,12 @@
     "startsOn": "Khởi công vào {{date}}.",
     "resumesOn": "Tiếp tục thi công vào {{date}}.",
     "stopped": "Đang tạm dừng thi công.",
-    "resume": "Tiếp tục"
+    "resume": "Tiếp tục",
+    "cityFunds": {
+      "balance": "Số dư",
+      "revenue": "Thu nhập hàng tháng",
+      "revenue_week": "Thu nhập hàng tuần"
+    }
   },
   "building_construction": {
     "placement": {

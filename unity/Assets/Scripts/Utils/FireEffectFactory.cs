@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -77,12 +78,12 @@ public static class FireEffectFactory
     /// <summary>花火の長さ。最後の玉はこれより前に開き、火花が消えていく途中で終わる。</summary>
     public const float FIREWORKS_SECONDS = 5f;
 
-    /// <summary>CreateFireworks の最後の火花が消えるまでの秒数。呼び出し側はこの後に破棄する。</summary>
+    /// <summary>PlayFireworks の最後の火花が消えるまでの秒数。呼び出し側はこの後に破棄する。</summary>
     public const float FIREWORKS_LIFETIME_SECONDS = 6f;
 
-    private const float FIREWORK_LAUNCH_SECONDS = 2.6f;
-    private const short FIREWORK_SHELLS = 14;
-    private const short FIREWORK_STARS = 90;
+    private const float FIREWORK_LAUNCH_SECONDS = 2.8f;
+    private const int FIREWORK_SHELLS = 20;
+    private const short FIREWORK_STARS = 110;
     private static readonly Color[] FireworkColors =
     {
         new Color(1f, 0.3f, 0.25f), new Color(1f, 0.72f, 0.3f), new Color(0.4f, 1f, 0.45f),
@@ -339,27 +340,66 @@ public static class FireEffectFactory
     }
 
     /// <summary>
-    /// 画面中央の地面(カメラから viewDistance m)を中心に、周りのランダムな地点から玉が上がって色とりどりに開く花火。
-    /// 大きさを視点の距離に比例させ、どの高さから見ても画面に収まるようにする。時間や画面の一時停止で止めない。
+    /// 画面中央の地面を原点に、中央のウィンドウを囲むように花火を開く。
+    /// 打ち上げ開始時の画角で配置を決め、カメラを動かしても花火は街の同じ場所に残す。
     /// </summary>
-    public static GameObject CreateFireworks(float viewDistance, Transform parent)
+    public static IEnumerator PlayFireworks(Camera view, Transform root, System.Action<float, float> scheduleBurst)
     {
         EnsureMaterials();
-        var root = new GameObject("Fireworks");
-        root.transform.SetParent(parent, false);
-        float d = Mathf.Max(viewDistance, 20f);
+        float depth = Vector3.Distance(view.transform.position, root.position) * 0.55f;
+        Vector3 middle = view.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, depth));
+        Vector3 right = view.ViewportToWorldPoint(new Vector3(1f, 0.5f, depth)) - middle;
+        Vector3 up = view.ViewportToWorldPoint(new Vector3(0.5f, 1f, depth)) - middle;
+        float height = 2f * up.magnitude;
+        float gravity = height * 1.05f;
+        Vector3 center = middle - root.position;
 
-        ParticleSystem shells = BuildFireworkShells(root.transform, d);
+        var shells = AddFireworkSystem(root, "FireworkShells", FIREWORK_SHELLS);
+        var main = shells.main;
+        main.duration = FIREWORK_LAUNCH_SECONDS;
+        main.startSize = height * 0.005f;
+        main.gravityModifier = gravity / -Physics.gravity.y;
+        var renderer = shells.GetComponent<ParticleSystemRenderer>();
+        renderer.renderMode = ParticleSystemRenderMode.Stretch;
+        renderer.velocityScale = 0.06f;
+        renderer.lengthScale = 1f;
+
         var subEmitters = shells.subEmitters;
         subEmitters.enabled = true;
-        subEmitters.AddSubEmitter(BuildFireworkFlash(shells.transform, d), ParticleSystemSubEmitterType.Death, ParticleSystemSubEmitterProperties.InheritColor);
-        subEmitters.AddSubEmitter(BuildFireworkStars(shells.transform, d), ParticleSystemSubEmitterType.Death, ParticleSystemSubEmitterProperties.InheritColor);
+        subEmitters.AddSubEmitter(BuildFireworkFlash(shells.transform, height), ParticleSystemSubEmitterType.Death, ParticleSystemSubEmitterProperties.InheritColor);
+        subEmitters.AddSubEmitter(BuildFireworkStars(shells.transform, height), ParticleSystemSubEmitterType.Death, ParticleSystemSubEmitterProperties.InheritColor);
         shells.Play(true);
-        return root;
+
+        // Unity 6000.6.5f1 の Windows 版が保持する Burst は最大 8 件で、大量に登録すると破棄時に落ちる。
+        // 玉は実時間に合わせて直接放ち、閃光と火花だけを各 1 件の Burst で出す。
+        var random = new System.Random();
+        float angle = (float)random.NextDouble() * 2f * Mathf.PI;
+        float start = Time.unscaledTime;
+        for (int i = 0; i < FIREWORK_SHELLS; i++)
+        {
+            float launch = i * FIREWORK_LAUNCH_SECONDS / FIREWORK_SHELLS;
+            while (Time.unscaledTime - start < launch) yield return null;
+
+            // 黄金角ずつ進めて連続する玉を離し、浅い視点でも手前の玉が地面に埋まらない高さを取る。
+            float radius = 0.88f + (float)random.NextDouble() * 0.22f;
+            float pan = radius * 0.72f * Mathf.Cos(angle);
+            Vector3 target = center + right * pan + up * (radius * 0.64f * Mathf.Sin(angle));
+            angle += 137.5f * Mathf.Deg2Rad;
+            float rise = Mathf.Max(target.y, height * 0.12f);
+            float flight = Mathf.Sqrt(2f * rise / gravity);
+            shells.Emit(new ParticleSystem.EmitParams
+            {
+                position = new Vector3(target.x, 0f, target.z),
+                velocity = Vector3.up * (gravity * flight),
+                startLifetime = flight,
+                startColor = FireworkColors[random.Next(FireworkColors.Length)],
+            }, 1);
+            scheduleBurst(flight, pan);
+        }
     }
 
     // ------------------------------------------------------------------
-    // Fireworks construction. d is the distance from the camera to the center of the show (m).
+    // 花火の大きさは、玉が開く奥行きでの画面の高さを基準にする。
     // ------------------------------------------------------------------
 
     /// <summary>加算合成で1回だけ放つ系。画面外でも進め、視点を振り戻したときに打ち直さない。</summary>
@@ -376,49 +416,14 @@ public static class FireEffectFactory
         return ps;
     }
 
-    /// <summary>
-    /// 打ち上げる玉。発射の時刻と地点をランダムにし、重力で減速して頂点の近く(高さ約0.28d)で寿命を迎え、そこで開く。
-    /// 色は開いた火花へ引き継ぐ。
-    /// </summary>
-    private static ParticleSystem BuildFireworkShells(Transform root, float d)
-    {
-        var ps = AddFireworkSystem(root, "FireworkShells", FIREWORK_SHELLS);
-        var main = ps.main;
-        main.duration = FIREWORK_LAUNCH_SECONDS;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.3f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(d * 0.46f, d * 0.56f);
-        main.startSize = d * 0.004f;
-        main.gravityModifier = d * 0.046f;
-
-        var palette = new Gradient { mode = GradientMode.Fixed };
-        var colorKeys = new GradientColorKey[FireworkColors.Length];
-        for (int i = 0; i < colorKeys.Length; i++) colorKeys[i] = new GradientColorKey(FireworkColors[i], (i + 1f) / colorKeys.Length);
-        palette.SetKeys(colorKeys, new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
-        main.startColor = new ParticleSystem.MinMaxGradient(palette) { mode = ParticleSystemGradientMode.RandomColor };
-
-        var random = new System.Random();
-        var bursts = new ParticleSystem.Burst[FIREWORK_SHELLS];
-        for (int i = 0; i < bursts.Length; i++) bursts[i] = new ParticleSystem.Burst((float)random.NextDouble() * FIREWORK_LAUNCH_SECONDS, (short)1);
-        System.Array.Sort(bursts, (a, b) => a.time.CompareTo(b.time));
-        ps.emission.SetBursts(bursts);
-
-        SetUpwardCone(ps, 3f, d * 0.4f);
-
-        var renderer = ps.GetComponent<ParticleSystemRenderer>();
-        renderer.renderMode = ParticleSystemRenderMode.Stretch;
-        renderer.velocityScale = 0.06f;
-        renderer.lengthScale = 1f;
-        return ps;
-    }
-
     /// <summary>玉が開いた瞬間の、玉の色の淡い光。</summary>
-    private static ParticleSystem BuildFireworkFlash(Transform shells, float d)
+    private static ParticleSystem BuildFireworkFlash(Transform shells, float height)
     {
         var ps = AddFireworkSystem(shells, "FireworkFlash", FIREWORK_SHELLS);
         var main = ps.main;
         main.duration = 0.1f;
         main.startLifetime = new ParticleSystem.MinMaxCurve(0.2f, 0.3f);
-        main.startSize = d * 0.3f;
+        main.startSize = height * 0.4f;
         main.startSpeed = 0f;
         ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)1) });
         var shape = ps.shape;
@@ -431,20 +436,20 @@ public static class FireEffectFactory
         return ps;
     }
 
-    /// <summary>開いた玉から球状に飛び、すぐに減速して垂れながら消える火花(半径約0.12d)。</summary>
-    private static ParticleSystem BuildFireworkStars(Transform shells, float d)
+    /// <summary>開いた玉から球状に飛び、すぐに減速して垂れながら消える火花。</summary>
+    private static ParticleSystem BuildFireworkStars(Transform shells, float height)
     {
         var ps = AddFireworkSystem(shells, "FireworkStars", FIREWORK_SHELLS * FIREWORK_STARS);
         var main = ps.main;
         main.duration = 0.1f;
         main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 1.8f);
-        main.startSize = new ParticleSystem.MinMaxCurve(d * 0.0025f, d * 0.004f);
-        main.gravityModifier = d * 0.006f;
+        main.startSize = new ParticleSystem.MinMaxCurve(height * 0.0035f, height * 0.005f);
+        main.gravityModifier = height * 0.006f;
         ps.emission.SetBursts(new[] { new ParticleSystem.Burst(0f, FIREWORK_STARS) });
         var shape = ps.shape;
         shape.shapeType = ParticleSystemShapeType.Sphere;
-        shape.radius = d * 0.002f;
-        SetBrake(ps, d * 0.22f, d * 0.27f, 3f);
+        shape.radius = height * 0.002f;
+        SetBrake(ps, height * 0.32f, height * 0.38f, 3f);
 
         SetColorOverLifetime(ps,
             new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },

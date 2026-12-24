@@ -29,7 +29,12 @@
     "startsOn": "Bygget startar {{date}}.",
     "resumesOn": "Bygget återupptas {{date}}.",
     "stopped": "Bygget är pausat.",
-    "resume": "Återuppta"
+    "resume": "Återuppta",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Månadsintäkter",
+      "revenue_week": "Veckointäkter"
+    }
   },
   "building_construction": {
     "placement": {

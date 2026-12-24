@@ -29,7 +29,12 @@
     "startsOn": "Строительство начнётся {{date}}.",
     "resumesOn": "Строительство возобновится {{date}}.",
     "stopped": "Строительство приостановлено.",
-    "resume": "Возобновить"
+    "resume": "Возобновить",
+    "cityFunds": {
+      "balance": "Баланс",
+      "revenue": "Месячный доход",
+      "revenue_week": "Недельный доход"
+    }
   },
   "building_construction": {
     "placement": {

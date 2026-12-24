@@ -29,7 +29,12 @@
     "startsOn": "Construction starts on {{date}}.",
     "resumesOn": "Construction resumes on {{date}}.",
     "stopped": "Construction is suspended.",
-    "resume": "Resume"
+    "resume": "Resume",
+    "cityFunds": {
+      "balance": "Balance",
+      "revenue": "Monthly revenue",
+      "revenue_week": "Weekly revenue"
+    }
   },
   "building_construction": {
     "placement": {

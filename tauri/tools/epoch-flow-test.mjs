@@ -161,8 +161,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           showUnlockedAchievements: async () => { calls.push("achievements"); await closed; },
         };
         if (name === "./notification") return { showNotification: async () => { notifications++; } };
-        if (name === "./playSound") return { playSound: (src) => { playedSounds.push(src); } };
-        if (name === "../assets/sounds/epoch-start.opus") return { default: "epoch-start.opus" };
+        if (name === "./playSound") return { playEpochStartSound: () => { playedSounds.push("epoch-start"); } };
         if (name === "./errors") return {
           errorInfo: (error) => ({ code: error.code, params: error.params ?? {} }),
           describeError: (error) => error.params ? `${error.code}: ${error.params.limit}` : "failed",
@@ -182,7 +181,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.deepEqual([calls, playedSounds, notifications], [[], [], 1]);
       continue;
     }
-    assert.deepEqual(playedSounds, ["epoch-start.opus"]);
+    assert.deepEqual(playedSounds, ["epoch-start"]);
     assert.deepEqual(calls, []);
     resolveReady();
     await flush();

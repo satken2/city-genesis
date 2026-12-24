@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "แปลงที่ดินริมทางที่สร้างเมื่อเสร็จ",
-      "both": "ทั้งสองฝั่ง",
+      "create": "สร้างแปลงที่ดิน",
       "left": "ฝั่งซ้าย",
       "right": "ฝั่งขวา",
-      "split": "กำหนดซ้ายขวาแยกกัน",
       "none": "ไม่สร้างแปลงที่ดิน",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "พื้นที่แปลง",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: ไม่มีแปลง"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "วิธีวางแนว",

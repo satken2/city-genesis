@@ -29,7 +29,12 @@
     "startsOn": "يبدأ البناء في {{date}}.",
     "resumesOn": "يُستأنف البناء في {{date}}.",
     "stopped": "البناء معلّق.",
-    "resume": "استئناف"
+    "resume": "استئناف",
+    "cityFunds": {
+      "balance": "الرصيد",
+      "revenue": "الإيرادات الشهرية",
+      "revenue_week": "الإيرادات الأسبوعية"
+    }
   },
   "building_construction": {
     "placement": {

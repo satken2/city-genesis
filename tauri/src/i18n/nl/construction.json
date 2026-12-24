@@ -29,7 +29,12 @@
     "startsOn": "De bouw start op {{date}}.",
     "resumesOn": "De bouw wordt hervat op {{date}}.",
     "stopped": "De bouw is stilgelegd.",
-    "resume": "Hervatten"
+    "resume": "Hervatten",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Maandelijkse inkomsten",
+      "revenue_week": "Wekelijkse inkomsten"
+    }
   },
   "building_construction": {
     "placement": {

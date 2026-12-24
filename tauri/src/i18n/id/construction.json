@@ -29,7 +29,12 @@
     "startsOn": "Pembangunan dimulai pada {{date}}.",
     "resumesOn": "Pembangunan dilanjutkan pada {{date}}.",
     "stopped": "Pembangunan ditunda.",
-    "resume": "Lanjutkan"
+    "resume": "Lanjutkan",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Pendapatan bulanan",
+      "revenue_week": "Pendapatan mingguan"
+    }
   },
   "building_construction": {
     "placement": {

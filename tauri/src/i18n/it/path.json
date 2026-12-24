@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Lotti lungo la strada creati al completamento",
-      "both": "Entrambi i lati",
+      "create": "Crea lotti",
       "left": "Lato sinistro",
       "right": "Lato destro",
-      "split": "Imposta separatamente sinistra e destra",
       "none": "Nessun lotto",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Superficie del lotto",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: nessun lotto"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Metodo di posa",

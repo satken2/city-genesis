@@ -29,7 +29,12 @@
     "startsOn": "{{date}}에 착공합니다.",
     "resumesOn": "{{date}}에 공사를 재개합니다.",
     "stopped": "공사를 중지했습니다.",
-    "resume": "재개"
+    "resume": "재개",
+    "cityFunds": {
+      "balance": "잔액",
+      "revenue": "월간 수입",
+      "revenue_week": "주간 수입"
+    }
   },
   "building_construction": {
     "placement": {

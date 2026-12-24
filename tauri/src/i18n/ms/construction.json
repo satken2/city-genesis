@@ -29,7 +29,12 @@
     "startsOn": "Pembinaan bermula pada {{date}}.",
     "resumesOn": "Pembinaan disambung semula pada {{date}}.",
     "stopped": "Pembinaan ditangguhkan.",
-    "resume": "Sambung semula"
+    "resume": "Sambung semula",
+    "cityFunds": {
+      "balance": "Baki",
+      "revenue": "Pendapatan bulanan",
+      "revenue_week": "Pendapatan mingguan"
+    }
   },
   "building_construction": {
     "placement": {

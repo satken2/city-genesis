@@ -64,10 +64,8 @@ import { RailTrackLayoutSettings } from "./RailTrackLayoutSettings";
 import { StationExitsSelect } from "./StationExitsSelect";
 import { PathAttachedVariantSelect } from "./PathAttachedVariantSelect";
 import { PathBuildSections } from "./PathBuildSections";
-import { PathBuildMethodSection } from "./PathBuildMethodSection";
-import { PathBuildDefaultsSection } from "./PathBuildDefaultsSection";
 import { PathTagSection } from "./PathTagSection";
-import { DEFAULT_LOT_AREA, PathLotSection, type LotAreas } from "./PathLotSection";
+import { defaultLotAreaForVariant, PathLotSection, type LotAreas } from "./PathLotSection";
 import { TAGS_CHANGED_EVENT } from "../../utils/constructionTags";
 import turnBackIcon from "../../assets/images/ui/turn-back.png";
 import "./PathConstructionPanel.css";
@@ -104,12 +102,14 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
   const selectedVariantData = pathConstruction.selectedVariantData;
   const selectedPathType = selectedVariantData?.type ?? null;
 
-  /* ---- Roadside parcel area per side (0 = none). Retained during continuous placement. ---- */
-  const [lotAreas, setLotAreas] = useState<LotAreas>({ left: DEFAULT_LOT_AREA, right: DEFAULT_LOT_AREA });
-  const [splitLots, setSplitLots] = useState(false);
+  /* ---- Roadside parcel area per side (0 = none). Retained during continuous placement; reset on variant switch. ---- */
+  const [createLots, setCreateLots] = useState(true);
+  const [lotAreas, setLotAreas] = useState<LotAreas>(() => {
+    const area = defaultLotAreaForVariant(null);
+    return { left: area, right: area };
+  });
   const allowsLots = selectedPathType === PATH_STREET && selectedVariantData?.frontage_allowed === true;
-  const canSplitLots = pathConstruction.buildMethod !== PATH_BUILD_METHOD_GRID;
-  const sentLotAreas = splitLots && canSplitLots ? lotAreas : { left: lotAreas.left, right: lotAreas.left };
+  const sentLotAreas: LotAreas = createLots ? lotAreas : { left: 0, right: 0 };
   usePathLotPreview(
     apiBaseUrl,
     pathConstruction.constructionBody,
@@ -140,8 +140,14 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
     )
       .then((data) => {
         if (controller.signal.aborted) return;
-        setLotAreas({ left: data.left_lot_area, right: data.right_lot_area });
-        setSplitLots(data.left_lot_area !== data.right_lot_area);
+        const hasLots = data.left_lot_area > 0 || data.right_lot_area > 0;
+        setCreateLots(hasLots);
+        if (hasLots) {
+          setLotAreas({ left: data.left_lot_area, right: data.right_lot_area });
+        } else {
+          const defaultArea = defaultLotAreaForVariant(masterData?.paths[data.path_variant]);
+          setLotAreas({ left: defaultArea, right: defaultArea });
+        }
         pathConstruction.selectVariant(data.path_variant);
       })
       .catch((err: unknown) => {
@@ -162,6 +168,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
 
   /* ---- Confirmation in progress ---- */
   const [isConfirming, setIsConfirming] = useState(false);
+  const [fundsRefreshKey, setFundsRefreshKey] = useState(0);
 
   /* ---- Construction project tag for placed paths (empty = none). Retained during continuous placement. ---- */
   const [projectTag, setProjectTag] = useState("");
@@ -238,8 +245,10 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
   const handleVariantSelect = useCallback((variantId: number) => {
     if (!tutorialVariantAllowed(variantId)) return;
     playSound(tileClickSound);
+    const defaultArea = defaultLotAreaForVariant(choiceMaster?.paths[variantId]);
+    setLotAreas({ left: defaultArea, right: defaultArea });
     pathConstruction.selectVariant(variantId);
-  }, [pathConstruction]);
+  }, [choiceMaster, pathConstruction]);
 
   /**
    * 通常の新規敷設は選択した規格を維持して連続配置する。
@@ -263,6 +272,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
       void invoke("close_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
       // Ordering increased committed funds, so refresh affordability guides for each standard.
       refreshAffordability();
+      setFundsRefreshKey((n) => n + 1);
       if (editPathId != null || finishedGuidedPath(guide, createdPathIds)) {
         // Return to STATE_NORMAL before switching visual modes.
         // Outside STATE_NORMAL, view:change_view changes are not stored in _normalStateMemory,
@@ -478,17 +488,6 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
         <PathVariantCard entry={selectedVariantData} variantId={pathConstruction.selectedVariant ?? undefined} />
       </div>
 
-      {/* Choose the placement method only for new paths (existing path editing changes the polyline itself). */}
-      {isNewBuild && (
-        <PathBuildMethodSection
-          pathType={selectedPathType}
-          buildMethod={pathConstruction.buildMethod}
-          gridDivisions={pathConstruction.gridDivisions}
-          onChangeBuildMethod={pathConstruction.changeBuildMethod}
-          onChangeGridDivision={pathConstruction.changeGridDivision}
-        />
-      )}
-
       {/* Choose the exits of a new station building (they cannot change after construction starts). */}
       {isNewBuild && selectedPathType === PATH_STATION_HOUSE && (
         <div className="pc-section">
@@ -538,32 +537,24 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
         />
       )}
 
-      {isNewBuild && pathConstruction.selectedVariant !== null && (
-        <PathBuildDefaultsSection
-          key={pathConstruction.selectedVariant}
-          apiBaseUrl={apiBaseUrl ?? ""}
-          variant={pathConstruction.selectedVariant}
-          disabled={isConfirming}
-        />
-      )}
-
       {allowsLots && (
         <PathLotSection
+          enabled={createLots}
+          onEnabledChange={setCreateLots}
           value={lotAreas}
           onChange={setLotAreas}
-          split={splitLots}
-          onSplitChange={setSplitLots}
-          canSplit={canSplitLots}
         />
       )}
 
       {/*
- * Shared body below the description card (shape, grid, cost, confirm/cancel).
+ * Shared body below the primary settings (shape, cost, grid, placement method, equipment/appearance, confirm/cancel).
  * Platform sides can only be specified during construction, so show them only for new track placement
  * (and only station variants with selectable sides).
  */}
       <PathBuildSections
         pc={pathConstruction}
+        apiBaseUrl={apiBaseUrl ?? ""}
+        fundsRefreshKey={fundsRefreshKey}
         editPathId={editPathId ?? null}
         gridMode={gridMode}
         gridSize={gridSize}

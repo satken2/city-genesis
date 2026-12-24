@@ -71,6 +71,7 @@ import { TagPicker } from "../common/TagPicker";
 import { TAGS_CHANGED_EVENT } from "../../utils/constructionTags";
 
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
+import { CityFundsCard } from "../common/CityFundsCard";
 import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { useVariantAffordability } from "../../hooks/useVariantAffordability";
 import { BuildingFacilityInfoCard, readHighSkillLabor, type HighSkillLabor } from "./BuildingFacilityInfoCard";
@@ -222,6 +223,7 @@ export function BuildingConstructionPanel({
   // bd_type used to filter existing-building edit options (the edited building's value). Null for new construction.
   const [editBdType, setEditBdType] = useState<number | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
+  const [fundsRefreshKey, setFundsRefreshKey] = useState(0);
   const [floors, setFloors] = useState(1);
   // Landmark (landmarks master ID). Selecting a variant with a landmark axis initializes the lowest unplaced ID;
   // variants without that axis keep null (omit it from the request, so the backend commits 0).
@@ -1708,6 +1710,7 @@ export function BuildingConstructionPanel({
     await sendEditBuildingUpdateEffectRange(null).catch(() => {});
     await sendClearHighlights(HIGHLIGHT_SOURCE).catch(() => {});
     if (continueAfterConfirm && selectedVariant !== null) {
+      setFundsRefreshKey((n) => n + 1);
       clearPlacementSelection();
       // Copy construction retains the source appearance; otherwise randomize appearance for each building.
       if (copySourceAgentId == null) {
@@ -2393,6 +2396,12 @@ export function BuildingConstructionPanel({
             availableFunds={availableFunds}
             requiredTotal={requiredTotal}
           />
+        </div>
+      )}
+
+      {selectedVariantData && (
+        <div className="bc-section">
+          <CityFundsCard apiBaseUrl={apiBaseUrl} refreshKey={fundsRefreshKey} />
         </div>
       )}
 

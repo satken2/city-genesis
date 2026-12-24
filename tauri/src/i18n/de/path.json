@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Bei Fertigstellung angelegte Grundstücke entlang der Straße",
-      "both": "Beide Seiten",
+      "create": "Grundstücke anlegen",
       "left": "Linke Seite",
       "right": "Rechte Seite",
-      "split": "Links und rechts getrennt",
       "none": "Keine Grundstücke",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Grundstücksfläche",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: keine Grundstücke"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Verlegeart",

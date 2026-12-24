@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Valmistuessa luotavat tienvarsitontit",
-      "both": "Molemmat puolet",
+      "create": "Luo tontit",
       "left": "Vasen puoli",
       "right": "Oikea puoli",
-      "split": "Vasen ja oikea erikseen",
       "none": "Ei tontteja",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Tontin pinta-ala",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: ei tontteja"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Rakennustapa",

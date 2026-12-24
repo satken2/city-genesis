@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parcelas junto a la vía al terminarla",
-      "both": "Ambos lados",
+      "create": "Crear parcelas",
       "left": "Lado izquierdo",
       "right": "Lado derecho",
-      "split": "Definir izquierda y derecha por separado",
       "none": "Sin parcelas",
       "preset": "{{name}} ({{area}} ㎡)",
-      "custom": "{{area}} ㎡",
-      "area": "Superficie de parcela",
-      "diagramArea": "{{side}}: {{area}} ㎡",
-      "diagramNone": "{{side}}: sin parcelas"
+      "custom": "{{area}} ㎡"
     },
     "buildMethod": {
       "title": "Método de trazado",

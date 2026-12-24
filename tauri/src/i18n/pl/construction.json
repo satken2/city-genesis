@@ -29,7 +29,12 @@
     "startsOn": "Budowa rozpocznie się {{date}}.",
     "resumesOn": "Budowa zostanie wznowiona {{date}}.",
     "stopped": "Budowa jest wstrzymana.",
-    "resume": "Wznów"
+    "resume": "Wznów",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Miesięczne przychody",
+      "revenue_week": "Tygodniowe przychody"
+    }
   },
   "building_construction": {
     "placement": {

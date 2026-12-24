@@ -9,6 +9,7 @@ import {
 import { remainingSecondsOf } from "../src/components/hud/useEpochClock";
 import {
   playCountdownBeep,
+  playEpochStartSound,
   resetAudioContextForTest,
   resolveSfxVolume,
 } from "../src/utils/playSound";
@@ -89,6 +90,8 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
   };
   type GainRecord = {
     peak: number | null;
+    setValues: Array<{ value: number; time: number }>;
+    expRamps: Array<{ value: number; time: number }>;
     disconnected: boolean;
   };
 
@@ -127,13 +130,13 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
       };
     }
     createGain() {
-      const rec: GainRecord = { peak: null, disconnected: false };
+      const rec: GainRecord = { peak: null, setValues: [], expRamps: [], disconnected: false };
       gains.push(rec);
       return {
         gain: {
-          setValueAtTime() {},
+          setValueAtTime(value: number, time: number) { rec.setValues.push({ value, time }); },
           linearRampToValueAtTime(v: number) { rec.peak = v; },
-          exponentialRampToValueAtTime() {},
+          exponentialRampToValueAtTime(value: number, time: number) { rec.expRamps.push({ value, time }); },
         },
         connect() {},
         disconnect() { rec.disconnected = true; },
@@ -191,6 +194,26 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
     resumeResolver?.();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(oscillators.length, 2);
+
+    // ターン開始音: 音量 0 なら無音、鳴動時は 440Hz 三角波でサスティン後に減衰する。
+    resetAudioContextForTest();
+    nextState = "running";
+    playEpochStartSound(0);
+    assert.equal(oscillators.length, 2);
+
+    playEpochStartSound(0.5);
+    assert.equal(oscillators.length, 3);
+    assert.equal(oscillators[2].type, "triangle");
+    assert.equal(oscillators[2].freq, 440);
+    assert.equal(oscillators[2].startedAt, 12);
+    assert.ok(Math.abs((oscillators[2].stoppedAt ?? 0) - 12.46) < 1e-9);
+    assert.ok(Math.abs((gains[2].peak ?? 0) - 0.16) < 1e-9);
+    assert.equal(gains[2].setValues.length, 2);
+    assert.ok(Math.abs(gains[2].setValues[1].time - 12.33) < 1e-9);
+    assert.ok(Math.abs(gains[2].expRamps[0].time - 12.45) < 1e-9);
+    oscillators[2].onended?.();
+    assert.equal(oscillators[2].disconnected, true);
+    assert.equal(gains[2].disconnected, true);
   } finally {
     resetAudioContextForTest();
     performance.now = origPerfNow;

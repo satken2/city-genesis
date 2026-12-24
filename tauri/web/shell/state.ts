@@ -115,6 +115,7 @@ export const state = {
   mutexGroups: mutexGroupsJson as Record<string, string[]>,
   openWindows: new Map<string, OpenWindowState>(),
   savedGeometries: new Map<string, WindowGeometry>(),
+  iconPanelHeight: null as number | null,
   apiBaseUrl: CORE_API_URL,
   currentMonitorIndex: 0,
   multiDisplay: false,

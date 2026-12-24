@@ -522,10 +522,13 @@ pub fn layout_hud_windows(
 /// Reposition HUD windows on the current monitor, optionally overriding tutorial visibility to avoid
 /// main-thread show/hide latency on macOS panels.
 pub fn relayout_hud_windows(app: &AppHandle, state: &SharedState, tutorial_visible_override: Option<bool>) {
-    let monitor_index = state.lock().current_monitor_index;
+    let (monitor_index, icon_panel_height) = {
+        let guard = state.lock();
+        (guard.current_monitor_index, guard.icon_panel_height)
+    };
     let monitors = app.available_monitors().unwrap_or_default();
     let tutorial_visible = tutorial_visible_override.unwrap_or_else(|| is_tutorial_visible(app));
-    layout_hud_windows_inner(app, &monitors, monitor_index, None, None, None, None, None, None, tutorial_visible);
+    layout_hud_windows_inner(app, &monitors, monitor_index, icon_panel_height, None, None, None, None, None, tutorial_visible);
 }
 
 fn layout_hud_windows_inner(
@@ -835,7 +838,8 @@ pub fn reapply_ui_cloak(app: &AppHandle, state: &SharedState) {
 /// reports each content height change to prevent transparent margins.
 pub fn resize_icon_panel(app: &AppHandle, state: &SharedState, height: f64) {
     let monitor_index = {
-        let guard = state.lock();
+        let mut guard = state.lock();
+        guard.icon_panel_height = Some(height);
         guard.current_monitor_index
     };
     let monitors: Vec<_> = app
@@ -862,44 +866,56 @@ pub fn hud_right_bottom_reserved(app: &AppHandle) -> f64 {
 
 /// Update system tray size to React's measurement and realign at the bottom right.
 pub fn resize_system_tray(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
-    let monitor_index = {
+    let (monitor_index, icon_panel_height) = {
         let guard = state.lock();
-        guard.current_monitor_index
+        (guard.current_monitor_index, guard.icon_panel_height)
     };
     let monitors: Vec<_> = app
         .available_monitors()
         .unwrap_or_default()
         .into_iter()
         .collect();
-    layout_hud_windows(app, &monitors, monitor_index, None, Some(LogicalSize::new(width, height)), None, None, None, None);
+    layout_hud_windows(app, &monitors, monitor_index, icon_panel_height, Some(LogicalSize::new(width, height)), None, None, None, None);
 }
 
 /// Fit the cockpit to its measured content and realign at the bottom center.
 pub fn resize_cockpit(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
-    let monitor_index = state.lock().current_monitor_index;
+    let (monitor_index, icon_panel_height) = {
+        let guard = state.lock();
+        (guard.current_monitor_index, guard.icon_panel_height)
+    };
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, Some(LogicalSize::new(width, height)), None, None, None);
+    layout_hud_windows(app, &monitors, monitor_index, icon_panel_height, None, Some(LogicalSize::new(width, height)), None, None, None);
 }
 
 /// Fit the citizen voice window to the measured card (0 while there is no card) and realign at the top right.
 pub fn resize_citizen_voice(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
-    let monitor_index = state.lock().current_monitor_index;
+    let (monitor_index, icon_panel_height) = {
+        let guard = state.lock();
+        (guard.current_monitor_index, guard.icon_panel_height)
+    };
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, Some(LogicalSize::new(width, height)), None, None);
+    layout_hud_windows(app, &monitors, monitor_index, icon_panel_height, None, None, Some(LogicalSize::new(width, height)), None, None);
 }
 
 /// Fit the epoch result card window to the measured card (0 while there is no card) and realign at the top left.
 pub fn resize_epoch_result_card(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
-    let monitor_index = state.lock().current_monitor_index;
+    let (monitor_index, icon_panel_height) = {
+        let guard = state.lock();
+        (guard.current_monitor_index, guard.icon_panel_height)
+    };
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, Some(LogicalSize::new(width, height)), None);
+    layout_hud_windows(app, &monitors, monitor_index, icon_panel_height, None, None, None, Some(LogicalSize::new(width, height)), None);
 }
 
 /// Fit the display tray to its measured buttons and missing-facility cards and realign at the bottom left.
 pub fn resize_display_tray(app: &AppHandle, state: &SharedState, width: f64, height: f64) {
-    let monitor_index = state.lock().current_monitor_index;
+    let (monitor_index, icon_panel_height) = {
+        let guard = state.lock();
+        (guard.current_monitor_index, guard.icon_panel_height)
+    };
     let monitors = app.available_monitors().unwrap_or_default();
-    layout_hud_windows(app, &monitors, monitor_index, None, None, None, None, None, Some(LogicalSize::new(width, height)));
+    layout_hud_windows(app, &monitors, monitor_index, icon_panel_height, None, None, None, None, Some(LogicalSize::new(width, height)));
 }
 
 /// Whether the layout is docked to a screen edge. Docked windows
@@ -908,13 +924,49 @@ fn is_docked_layout(layout: &WindowLayout) -> bool {
     !matches!(layout, WindowLayout::Default)
 }
 
+/// Update the saved geometry entry for `window_type`.
+///
+/// Skip recording while the top tutorial subtitle bar is visible so heights narrowed to fit below the
+/// bar never carry over into normal play or overwrite previously remembered sizes. For freely placed
+/// windows, initialize position when creating a new entry even on resize-only events so reopening
+/// never jumps to (0, 0).
+fn update_saved_geometry(
+    saved_geometries: &mut std::collections::HashMap<String, WindowGeometry>,
+    window_type: String,
+    size: LogicalSize<f64>,
+    pos: Option<PhysicalPosition<i32>>,
+    is_docked: bool,
+    record_position: bool,
+    tutorial_visible: bool,
+) {
+    if tutorial_visible {
+        return;
+    }
+    let is_new = !saved_geometries.contains_key(&window_type);
+    let entry = saved_geometries.entry(window_type).or_default();
+    entry.width = size.width;
+    entry.height = size.height;
+    if !is_docked && (record_position || is_new) {
+        if let Some(p) = pos {
+            entry.x = p.x;
+            entry.y = p.y;
+        }
+    }
+}
+
 /// Remember the window's current size (and position when needed) in state.
 ///
 /// Retained only for the current process, never persisted.
 /// Update position only when `record_position == true` and
 /// not docked. Always update size. Exclude maximized windows
-/// because their geometry is not meaningful for restoration.
+/// because their geometry is not meaningful for restoration, and
+/// skip recording while the top tutorial subtitle bar is visible.
 pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str, record_position: bool) {
+    let tutorial_visible = is_tutorial_visible(app);
+    if tutorial_visible {
+        return;
+    }
+
     let (window_type, is_docked) = {
         let guard = state.lock();
         let Some(window) = guard.open_windows.get(label) else {
@@ -948,23 +1000,22 @@ pub fn record_window_geometry(app: &AppHandle, state: &SharedState, label: &str,
     };
 
     // For docked layouts, update size only. Remember positions in physical coordinates (`WindowGeometry`).
-    let pos = if record_position && !is_docked {
+    let pos = if !is_docked {
         win.inner_position().ok()
     } else {
         None
     };
 
     let mut guard = state.lock();
-    let entry = guard
-        .saved_geometries
-        .entry(window_type)
-        .or_default();
-    entry.width = size.width;
-    entry.height = size.height;
-    if let Some(p) = pos {
-        entry.x = p.x;
-        entry.y = p.y;
-    }
+    update_saved_geometry(
+        &mut guard.saved_geometries,
+        window_type,
+        size,
+        pos,
+        is_docked,
+        record_position,
+        tutorial_visible,
+    );
 }
 
 /// Calculate popup placement (size and position) by layout type.
@@ -1301,6 +1352,16 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
             !w.awaiting_render && !definition.headless
         };
         if let Some(window) = app.get_webview_window(&label) {
+            // Recompute placement when reopening a hidden window so geometry reflects current
+            // constraints (such as the top tutorial subtitle bar appearing or disappearing).
+            if was_hidden && !definition.headless {
+                let saved = state.lock().saved_geometries.get(&payload.window_type).copied();
+                let placement = compute_window_geometry(&definition, &payload, saved, &popup_target(&app, &state));
+                // Restoring a maximized window shows it while still hidden; wait until popup_rendered.
+                if !window.is_maximized().unwrap_or(false) {
+                    placement.apply(&window);
+                }
+            }
             if focus {
                 show_popup(&window, &state)?;
             }
@@ -2371,6 +2432,79 @@ mod tests {
         let (pos_zero, size_zero) = trim_area_top(PhysicalPosition::new(0, 20), PhysicalSize::new(1920, 1060), 0, 0.0, 1.0);
         assert_eq!(pos_zero, PhysicalPosition::new(0, 20));
         assert_eq!(size_zero, PhysicalSize::new(1920, 1060));
+    }
+
+    #[test]
+    fn tutorial_subtitle_bar_skips_geometry_recording() {
+        use super::update_saved_geometry;
+        use crate::state::WindowGeometry;
+        use std::collections::HashMap;
+
+        let mut saved: HashMap<String, WindowGeometry> = HashMap::new();
+
+        // While the top tutorial subtitle bar is visible, narrowed dimensions must not be recorded.
+        update_saved_geometry(
+            &mut saved,
+            "building_construction".into(),
+            LogicalSize::new(384.0, 845.0),
+            Some(PhysicalPosition::new(74, 143)),
+            true,
+            true,
+            true,
+        );
+        assert!(saved.is_empty());
+
+        // In normal play, a resize-only event on a new free window initializes position so it never jumps to (0, 0).
+        update_saved_geometry(
+            &mut saved,
+            "city_budget".into(),
+            LogicalSize::new(1200.0, 820.0),
+            Some(PhysicalPosition::new(300, 120)),
+            false,
+            false,
+            false,
+        );
+        let budget = saved["city_budget"];
+        assert_eq!((budget.x, budget.y, budget.width, budget.height), (300, 120, 1200.0, 820.0));
+
+        // Subsequent resize-only events keep the stored position and update size only.
+        update_saved_geometry(
+            &mut saved,
+            "city_budget".into(),
+            LogicalSize::new(1100.0, 780.0),
+            Some(PhysicalPosition::new(999, 999)),
+            false,
+            false,
+            false,
+        );
+        let budget = saved["city_budget"];
+        assert_eq!((budget.x, budget.y, budget.width, budget.height), (300, 120, 1100.0, 780.0));
+
+        // Re-entering the tutorial must not overwrite previously remembered normal-play sizes.
+        update_saved_geometry(
+            &mut saved,
+            "city_budget".into(),
+            LogicalSize::new(1100.0, 640.0),
+            Some(PhysicalPosition::new(300, 200)),
+            false,
+            true,
+            true,
+        );
+        let budget = saved["city_budget"];
+        assert_eq!((budget.x, budget.y, budget.width, budget.height), (300, 120, 1100.0, 780.0));
+
+        // Docked windows store size only and leave position at 0.
+        update_saved_geometry(
+            &mut saved,
+            "building_construction".into(),
+            LogicalSize::new(420.0, 980.0),
+            Some(PhysicalPosition::new(74, 8)),
+            true,
+            true,
+            false,
+        );
+        let panel = saved["building_construction"];
+        assert_eq!((panel.x, panel.y, panel.width, panel.height), (0, 0, 420.0, 980.0));
     }
 
     #[test]

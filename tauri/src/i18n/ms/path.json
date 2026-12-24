@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Lot tepi jalan yang dicipta apabila siap",
-      "both": "Kedua-dua belah",
+      "create": "Buat lot",
       "left": "Sebelah kiri",
       "right": "Sebelah kanan",
-      "split": "Tetapkan kiri dan kanan berasingan",
       "none": "Jangan cipta lot",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Keluasan lot",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: tiada lot"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Kaedah bina",

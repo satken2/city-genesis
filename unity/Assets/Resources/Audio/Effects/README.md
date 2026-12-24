@@ -1,5 +1,11 @@
 # 単発効果音
 
+## 実績解除の花火
+
+`achievement-cheer.ogg` は [250603_201156-10_FR_Long_cheering — kevp888 (Kevin Luce) / Freesound](https://freesound.org/people/kevp888/sounds/861348/) の冒頭9.2秒を使う。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) で、ゲーム内の表記は `tauri/src/data/credits.ts` にある。音量を6 dB下げ、実績表示に合わせて5秒目からフェードアウトする。
+
+`firework-burst.ogg` は、玉が開く瞬間に鳴らす1.25秒のモノラル音。Steam向けの生成AI利用記録として、OpenAI Soundで生成した破裂音と低い衝撃音をFFmpegで重ね、音量と余韻を調整した素材である。歓声には生成音を含めていない。
+
 ## building-explosion.ogg
 
 `building-explosion.ogg` は、民間建物の爆破操作が成功したときだけ `VisualEffectManager.PlayExplosion` から再生する。

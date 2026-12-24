@@ -29,7 +29,12 @@
     "startsOn": "Lancement du chantier le {{date}}.",
     "resumesOn": "Reprise du chantier le {{date}}.",
     "stopped": "Le chantier est en attente.",
-    "resume": "Reprendre"
+    "resume": "Reprendre",
+    "cityFunds": {
+      "balance": "Solde",
+      "revenue": "Recettes mensuelles",
+      "revenue_week": "Recettes hebdomadaires"
+    }
   },
   "building_construction": {
     "placement": {

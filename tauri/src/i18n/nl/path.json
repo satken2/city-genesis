@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Percelen langs de weg na oplevering",
-      "both": "Beide kanten",
+      "create": "Percelen maken",
       "left": "Linkerkant",
       "right": "Rechterkant",
-      "split": "Links en rechts apart",
       "none": "Geen percelen",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Perceeloppervlakte",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: geen percelen"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Aanlegmethode",

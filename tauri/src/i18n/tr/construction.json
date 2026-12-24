@@ -29,7 +29,12 @@
     "startsOn": "İnşaat {{date}} tarihinde başlıyor.",
     "resumesOn": "İnşaat {{date}} tarihinde yeniden başlıyor.",
     "stopped": "İnşaat beklemede.",
-    "resume": "Devam ettir"
+    "resume": "Devam ettir",
+    "cityFunds": {
+      "balance": "Bakiye",
+      "revenue": "Aylık gelir",
+      "revenue_week": "Haftalık gelir"
+    }
   },
   "building_construction": {
     "placement": {

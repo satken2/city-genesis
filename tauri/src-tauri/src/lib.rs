@@ -373,7 +373,8 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(tutorial) = app.get_webview_window("tutorial") {
         tutorial_placement(Some(monitor)).apply(&tutorial);
     }
-    window::layout_hud_windows(&app, &monitors, new_index, None, None, None, None, None, None);
+    let icon_panel_height = state.lock().icon_panel_height;
+    window::layout_hud_windows(&app, &monitors, new_index, icon_panel_height, None, None, None, None, None);
     if let Some(hintbar) = app.get_webview_window("hintbar") {
         hintbar_placement(Some(monitor)).apply(&hintbar);
     }
@@ -2013,10 +2014,6 @@ fn start_session_polling(state: SharedState, app: tauri::AppHandle) {
                         != Some(PLAY_MODE_TUTORIAL as i64)
                 {
                     ended = guard.tutorial_id.take().is_some();
-                    if ended {
-                        // Discard heights clamped for the top tutorial bar so panels reopen at full height in normal play.
-                        guard.saved_geometries.clear();
-                    }
                 }
                 (changed, ended)
             };

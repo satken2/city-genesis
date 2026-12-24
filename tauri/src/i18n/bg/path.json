@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Парцели край пътя след завършване",
-      "both": "От двете страни",
+      "create": "Създаване на парцели",
       "left": "Отляво",
       "right": "Отдясно",
-      "split": "Поотделно отляво и отдясно",
       "none": "Без парцели",
       "preset": "{{name}} ({{area}} м²)",
-      "custom": "{{area}} м²",
-      "area": "Площ на парцела",
-      "diagramArea": "{{side}}: {{area}} м²",
-      "diagramNone": "{{side}}: без парцели"
+      "custom": "{{area}} м²"
     },
     "buildMethod": {
       "title": "Начин на полагане",

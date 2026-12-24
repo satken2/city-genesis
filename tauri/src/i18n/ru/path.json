@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Участки вдоль дороги, создаваемые по завершении",
-      "both": "С обеих сторон",
+      "create": "Создавать участки",
       "left": "Слева",
       "right": "Справа",
-      "split": "Отдельно слева и справа",
       "none": "Не создавать участки",
       "preset": "{{name}} ({{area}} м²)",
-      "custom": "{{area}} м²",
-      "area": "Площадь участка",
-      "diagramArea": "{{side}}: {{area}} м²",
-      "diagramNone": "{{side}}: без участков"
+      "custom": "{{area}} м²"
     },
     "buildMethod": {
       "title": "Способ прокладки",

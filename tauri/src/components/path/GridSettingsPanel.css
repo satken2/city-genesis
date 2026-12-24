@@ -1,9 +1,5 @@
 /* ---- Grid settings panel (embedded in PathConstructionPanel) ---- */
 
-.gs-panel {
-  max-width: 200px;
-}
-
 /* ---- Mode selection (icon buttons) ---- */
 
 .gs-mode-row {
@@ -51,6 +47,7 @@
 .gs-adjust {
   margin-top: 8px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 

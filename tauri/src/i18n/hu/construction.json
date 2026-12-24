@@ -29,7 +29,12 @@
     "startsOn": "Az építés kezdete: {{date}}.",
     "resumesOn": "Az építés folytatása: {{date}}.",
     "stopped": "Az építés szünetel.",
-    "resume": "Folytatás"
+    "resume": "Folytatás",
+    "cityFunds": {
+      "balance": "Egyenleg",
+      "revenue": "Havi bevétel",
+      "revenue_week": "Heti bevétel"
+    }
   },
   "building_construction": {
     "placement": {

@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parcele de-a lungul drumului create la finalizare",
-      "both": "Pe ambele părți",
+      "create": "Creează parcele",
       "left": "Pe stânga",
       "right": "Pe dreapta",
-      "split": "Separat pe stânga și pe dreapta",
       "none": "Fără parcele",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Suprafața parcelei",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: fără parcele"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Mod de trasare",

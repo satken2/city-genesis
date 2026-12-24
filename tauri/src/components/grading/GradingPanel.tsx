@@ -31,6 +31,7 @@ import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
+import { CityFundsCard } from "../common/CityFundsCard";
 import { NumberStepper } from "../common/NumberStepper";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useHintbarText } from "../../utils/hintbar";
@@ -261,6 +262,7 @@ export function GradingPanel({ apiBaseUrl, onClose }: GradingPanelProps) {
           availableFunds={shownEstimate?.available_funds ?? null}
           requiredTotal={shownEstimate?.required_total ?? null}
         />
+        <CityFundsCard apiBaseUrl={apiBaseUrl} className="grading-city-funds" />
         {(reasons.length > 0 || fresh?.error) && (
           <ul className="grading-reasons">
             {fresh?.error && (

@@ -228,15 +228,6 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     note: "Airport jet rumble (vehicle-jet-rumble.ogg). Ogg Vorbis, loudness normalized and loop crossfaded. License verified 2026-12-22.",
   },
   {
-    title: "Lost SoulZ The Labyrinth Theme",
-    category: "bgm",
-    author: "naomuhibu",
-    source: "Freesound",
-    url: "https://freesound.org/people/naomuhibu/sounds/732050/",
-    license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
-    note: "January BGM (bgm-01.opus). Converted from MP3 to Ogg Opus with ffmpeg at 112 kbps VBR. License verified 2026-10-04.",
-  },
-  {
     title: "Maybe Peaceful Sound",
     category: "bgm",
     author: "MessySloth",
@@ -297,7 +288,7 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     source: "Freesound",
     url: "https://freesound.org/people/akirawakira/sounds/488683/",
     license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
-    note: "September BGM (bgm-09.opus). Converted from MP3 to Ogg Opus with ffmpeg at 112 kbps VBR. License verified 2026-10-04.",
+    note: "September BGM (bgm-09.opus). Gain reduced by 7.5 dB and converted from MP3 to Ogg Opus with ffmpeg at 112 kbps VBR. License verified 2026-10-04.",
   },
   {
     title: "christmas carols on piano.wav",
@@ -307,6 +298,15 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     url: "https://freesound.org/people/Casonika/sounds/496393/",
     license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
     note: "December BGM (bgm-12.opus). Converted from WAV to Ogg Opus with ffmpeg at 112 kbps VBR. License verified 2026-10-04.",
+  },
+  {
+    title: "Piano loops 192 octave down long loop 120 bpm",
+    category: "bgm",
+    author: "josefpres",
+    source: "Freesound",
+    url: "https://freesound.org/people/josefpres/sounds/837174/",
+    license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
+    note: "March BGM (bgm-03.opus). Converted from WAV to Ogg Opus with ffmpeg at 112 kbps VBR. License verified 2026-12-25.",
   },
   {
     title: "Piano loops 204 octave down long loop 120 bpm",
@@ -332,6 +332,15 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     url: "https://freesound.org/people/FunWithSound/sounds/456966/",
     license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
     note: "Quest complete (fanfare.opus). Converted from the Freesound HQ Ogg preview to Ogg Opus with ffmpeg at 96 kbps VBR. License verified 2026-10-25.",
+  },
+  {
+    title: "250603_201156-10_FR_Long_cheering",
+    category: "sfx",
+    author: "kevp888 (Kevin Luce)",
+    source: "Freesound",
+    url: "https://freesound.org/people/kevp888/sounds/861348/",
+    license: "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
+    note: "Achievement fireworks (achievement-cheer.ogg). First 9.2 seconds, gain reduced by 6 dB, faded out from 5 seconds and converted to stereo Ogg Vorbis.",
   },
   {
     title: "Congrats",
@@ -478,15 +487,6 @@ export const CREDIT_ENTRIES: CreditEntry[] = [
     url: "https://freesound.org/people/MadPanCake/sounds/660770/",
     license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
     note: "Building and road placement confirm (hit-impact.opus). Converted from Ogg Vorbis to Ogg Opus with ffmpeg at 96 kbps VBR. License verified 2026-12-02.",
-  },
-  {
-    title: "sfx_start_generic_lessreverb.wav",
-    category: "sfx",
-    author: "Mihacappy",
-    source: "Freesound",
-    url: "https://freesound.org/people/Mihacappy/sounds/844143/",
-    license: "CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/",
-    note: "Epoch execution start (epoch-start.opus). Gain boosted by +30% (volume=1.3) and converted from WAV to Ogg Opus with ffmpeg at 96 kbps VBR. License verified 2026-12-02.",
   },
   {
     title: "Select, Granted 04.wav",

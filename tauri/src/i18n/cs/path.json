@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parcely podél silnice vytvořené po dokončení",
-      "both": "Obě strany",
+      "create": "Vytvořit parcely",
       "left": "Levá strana",
       "right": "Pravá strana",
-      "split": "Zvlášť vlevo a vpravo",
       "none": "Nevytvářet parcely",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Plocha parcely",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: bez parcel"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Způsob pokládky",

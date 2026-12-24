@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Lô đất ven đường tạo khi hoàn công",
-      "both": "Hai bên",
+      "create": "Tạo lô đất",
       "left": "Bên trái",
       "right": "Bên phải",
-      "split": "Đặt riêng trái và phải",
       "none": "Không tạo lô đất",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Diện tích lô đất",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: không có lô đất"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Cách bố trí",

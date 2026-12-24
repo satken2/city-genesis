@@ -29,7 +29,12 @@
     "startsOn": "Строежът започва на {{date}}.",
     "resumesOn": "Строежът се възобновява на {{date}}.",
     "stopped": "Строежът е спрян.",
-    "resume": "Възобнови"
+    "resume": "Възобнови",
+    "cityFunds": {
+      "balance": "Баланс",
+      "revenue": "Месечни приходи",
+      "revenue_week": "Седмични приходи"
+    }
   },
   "building_construction": {
     "placement": {

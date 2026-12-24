@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Ділянки вздовж дороги після завершення",
-      "both": "З обох боків",
+      "create": "Створити ділянки",
       "left": "Ліворуч",
       "right": "Праворуч",
-      "split": "Окремо для кожного боку",
       "none": "Без ділянок",
       "preset": "{{name}} ({{area}} м²)",
-      "custom": "{{area}} м²",
-      "area": "Площа ділянки",
-      "diagramArea": "{{side}}: {{area}} м²",
-      "diagramNone": "{{side}}: без ділянок"
+      "custom": "{{area}} м²"
     },
     "buildMethod": {
       "title": "Спосіб прокладання",

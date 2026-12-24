@@ -5,8 +5,8 @@ import { parseDaysSinceEpoch } from "./date";
 
 import bgmDefault from "../assets/sounds/bgm-default.opus";
 import bgmTopMenu from "../assets/sounds/bgm-topmenu.opus";
-import bgm01 from "../assets/sounds/bgm-01.opus";
 import bgm02 from "../assets/sounds/bgm-02.opus";
+import bgm03 from "../assets/sounds/bgm-03.opus";
 import bgm04 from "../assets/sounds/bgm-04.opus";
 import bgm05 from "../assets/sounds/bgm-05.opus";
 import bgm06 from "../assets/sounds/bgm-06.opus";
@@ -21,8 +21,8 @@ const BGM_TRACKS: Record<string, string> = {
   default: bgmDefault,
   topmenu: bgmTopMenu,
   result: bgmResult,
-  "01": bgm01,
   "02": bgm02,
+  "03": bgm03,
   "04": bgm04,
   "05": bgm05,
   "06": bgm06,

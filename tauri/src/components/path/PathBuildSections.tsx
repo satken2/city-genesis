@@ -1,9 +1,11 @@
 /**
  * Shared construction-screen body for PathConstructionPanel.
  *
- * Draw sections common to all variant types: shape (elevation/terrain following/embankment/platform side),
- * grid settings, construction cost card (path length/estimated cost/construction time), and confirm/cancel action bar.
- * The panel places type-specific settings (parallel track configuration, station building ends, road membership, etc.) above this.
+ * Draw sections below the primary settings: shape (elevation/terrain following/embankment/platform side),
+ * construction cost card (path length/estimated cost/construction time), grid settings, placement method,
+ * per-variant equipment/appearance defaults, and the sticky confirm/cancel action bar.
+ * The panel places type-specific settings (parallel track configuration, station building ends, project tag,
+ * roadside lots, etc.) above this.
  * Receives the usePathConstruction result, grid state, and confirm/cancel handlers.
  *
  * Rationale for settings here:
@@ -20,9 +22,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { useTranslation } from "react-i18next";
 import { NumberStepper } from "../common/NumberStepper";
 import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
+import { CityFundsCard } from "../common/CityFundsCard";
 import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { GridSettingsPanel } from "./GridSettingsPanel";
 import type { GridDisplayMode } from "./GridSettingsPanel";
+import { PathBuildMethodSection } from "./PathBuildMethodSection";
+import { PathBuildDefaultsSection } from "./PathBuildDefaultsSection";
 import { FOLLOW_TERRAIN_UNSET, usePathConstruction } from "./usePathConstruction";
 import {
   DIR_BOTH,
@@ -36,6 +41,9 @@ export type PathBuildState = ReturnType<typeof usePathConstruction>;
 
 type PathBuildSectionsProps = {
   pc: PathBuildState;
+  apiBaseUrl: string;
+  /** Increment after confirming a path to refresh the city funds summary card. */
+  fundsRefreshKey?: number;
   /** ID of an existing path being edited. null for new placement. Used to restore the grid's original state. */
   editPathId: number | null;
 
@@ -65,6 +73,8 @@ type PathBuildSectionsProps = {
 
 export function PathBuildSections({
   pc,
+  apiBaseUrl,
+  fundsRefreshKey,
   editPathId,
   gridMode,
   gridSize,
@@ -81,6 +91,8 @@ export function PathBuildSections({
   showPlatformSide,
 }: PathBuildSectionsProps) {
   const { t } = useTranslation();
+  const isNewBuild = editPathId === null;
+  const selectedPathType = pc.selectedVariantData?.type ?? null;
 
   /**
  * Elevation stepper change handler. Do not force focus to Unity with sendFocusGraphic() here,
@@ -234,6 +246,45 @@ export function PathBuildSections({
         </div>
       )}
 
+      {/*
+ * Construction cost section. Costs cannot be calculated until two nodes exist,
+ * so show a prompt to start placement.
+ */}
+      {pc.selectedVariant !== null && (
+        <div className="pc-section">
+          <div className="agent-detail-section-title">
+            {t("path_construction.costInfo", "建設費用")}
+          </div>
+          {pc.nodes.length < 2 ? (
+            <div className="pc-no-nodes-message">
+              {t("path_construction.noNodesYet")}
+            </div>
+          ) : (
+            <ConstructionInfoCard
+              pathLength={pc.pathLength}
+              estimatedCost={pc.estimatedCost}
+              standardCost={pc.estimatedStandardCost}
+              costRatioHelp={t("path_construction.costRatioHelp")}
+              estimatedDurationDays={pc.estimatedDurationDays}
+              isCostLoading={pc.isCostLoading}
+              maintenanceCost={pc.maintenanceCost}
+              epochRevenue={pc.epochRevenue}
+              availableFunds={pc.availableFunds}
+              requiredTotal={pc.estimatedCost}
+              showAvailableFunds={false}
+              supplyRatio={pc.supplyRatio}
+              expectedDurationDays={pc.expectedDurationDays}
+            />
+          )}
+        </div>
+      )}
+
+      {pc.selectedVariant !== null && (
+        <div className="pc-section">
+          <CityFundsCard apiBaseUrl={apiBaseUrl} refreshKey={fundsRefreshKey} />
+        </div>
+      )}
+
       {/* Grid settings (shown only after variant selection). */}
       {pc.selectedVariant !== null && (
         <div className="pc-section">
@@ -272,37 +323,24 @@ export function PathBuildSections({
         </div>
       )}
 
-      {/*
- * Construction cost section at the panel bottom. Costs cannot be calculated until two nodes exist,
- * so show a prompt to start placement.
- */}
-      {pc.selectedVariant !== null && (
-        <div className="pc-section">
-          <div className="agent-detail-section-title">
-            {t("path_construction.costInfo", "建設費用")}
-          </div>
-          {pc.nodes.length < 2 ? (
-            <div className="pc-no-nodes-message">
-              {t("path_construction.noNodesYet")}
-            </div>
-          ) : (
-            <ConstructionInfoCard
-              pathLength={pc.pathLength}
-              estimatedCost={pc.estimatedCost}
-              standardCost={pc.estimatedStandardCost}
-              costRatioHelp={t("path_construction.costRatioHelp")}
-              estimatedDurationDays={pc.estimatedDurationDays}
-              isCostLoading={pc.isCostLoading}
-              maintenanceCost={pc.maintenanceCost}
-              epochRevenue={pc.epochRevenue}
-              availableFunds={pc.availableFunds}
-              requiredTotal={pc.estimatedCost}
-              showAvailableFunds={false}
-              supplyRatio={pc.supplyRatio}
-              expectedDurationDays={pc.expectedDurationDays}
-            />
-          )}
-        </div>
+      {/* Choose the placement method only for new paths (existing path editing changes the polyline itself). */}
+      {isNewBuild && (
+        <PathBuildMethodSection
+          pathType={selectedPathType}
+          buildMethod={pc.buildMethod}
+          gridDivisions={pc.gridDivisions}
+          onChangeBuildMethod={pc.changeBuildMethod}
+          onChangeGridDivision={pc.changeGridDivision}
+        />
+      )}
+
+      {isNewBuild && pc.selectedVariant !== null && (
+        <PathBuildDefaultsSection
+          key={pc.selectedVariant}
+          apiBaseUrl={apiBaseUrl}
+          variant={pc.selectedVariant}
+          disabled={isConfirming}
+        />
       )}
 
       {/*

@@ -29,7 +29,12 @@
     "startsOn": "Lucrările încep pe {{date}}.",
     "resumesOn": "Lucrările se reiau pe {{date}}.",
     "stopped": "Lucrările sunt suspendate.",
-    "resume": "Reia"
+    "resume": "Reia",
+    "cityFunds": {
+      "balance": "Sold",
+      "revenue": "Venituri lunare",
+      "revenue_week": "Venituri săptămânale"
+    }
   },
   "building_construction": {
     "placement": {

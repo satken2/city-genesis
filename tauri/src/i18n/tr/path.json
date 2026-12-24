@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Tamamlandığında oluşturulacak yol kenarı parselleri",
-      "both": "İki taraf",
+      "create": "Parsel oluştur",
       "left": "Sol taraf",
       "right": "Sağ taraf",
-      "split": "Sol ve sağı ayrı ayarla",
       "none": "Parsel oluşturma",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Parsel alanı",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: parsel yok"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Döşeme yöntemi",

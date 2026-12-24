@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Elkészüléskor létrehozott út menti telkek",
-      "both": "Mindkét oldal",
+      "create": "Telkek létrehozása",
       "left": "Bal oldal",
       "right": "Jobb oldal",
-      "split": "Két oldal külön",
       "none": "Nincs telek",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Telekterület",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: nincs telek"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Elrendezési mód",

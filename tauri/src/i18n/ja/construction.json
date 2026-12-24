@@ -29,7 +29,12 @@
     "startsOn": "{{date}}に着工します。",
     "resumesOn": "{{date}}に工事を再開します。",
     "stopped": "工事を止めています。",
-    "resume": "再開"
+    "resume": "再開",
+    "cityFunds": {
+      "balance": "残高",
+      "revenue": "1ヶ月の収入",
+      "revenue_week": "1週間の収入"
+    }
   },
   "building_construction": {
     "placement": {

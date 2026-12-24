@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "قطع الأراضي على جانب الطريق المنشأة عند الاكتمال",
-      "both": "الجانبان",
+      "create": "إنشاء قطع أراضٍ",
       "left": "الجانب الأيسر",
       "right": "الجانب الأيمن",
-      "split": "ضبط كل جانب على حدة",
       "none": "بلا قطع أراضٍ",
       "preset": "{{name}} ({{area}} م²)",
-      "custom": "{{area}} م²",
-      "area": "مساحة القطعة",
-      "diagramArea": "{{side}}: {{area}} م²",
-      "diagramNone": "{{side}}: بلا قطع"
+      "custom": "{{area}} م²"
     },
     "buildMethod": {
       "title": "طريقة المد",

@@ -307,7 +307,7 @@ if (mode === "first") {
   assert.equal(played.at(-1), mayorRoomBgm);
   assert.equal(mayorRoomBgm.paused, false);
 
-  for (const [month, track] of [[3, "default"], [6, "06"], [8, "08"], [10, "10"], [11, "06"]] as const) {
+  for (const [month, track] of [[1, "default"], [3, "03"], [6, "06"], [8, "08"], [10, "10"], [11, "06"]] as const) {
     bgm.updateGameState(true, month);
     assert.match(played.at(-1)!.src, new RegExp("bgm-" + track + "-"));
   }

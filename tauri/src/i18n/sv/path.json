@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Tomter längs vägen när den är klar",
-      "both": "Båda sidor",
+      "create": "Skapa tomter",
       "left": "Vänster sida",
       "right": "Höger sida",
-      "split": "Ställ in vänster och höger var för sig",
       "none": "Inga tomter",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Tomtyta",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: inga tomter"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Utläggningssätt",

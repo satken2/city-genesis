@@ -35,6 +35,8 @@ pub struct AppState {
     /// process. Keyed by `window_type`. Docked windows store size
     /// only; freely placed windows store both position and size.
     pub saved_geometries: HashMap<String, WindowGeometry>,
+    /// Last content height reported by `IconPanel` before monitor/tutorial clamping.
+    pub icon_panel_height: Option<f64>,
     /// MMF writer for UI→Graphic.
     pub writer_channel: Option<IpcWriter>,
     pub api_base_url: String,
@@ -160,6 +162,7 @@ impl SharedState {
             mutex_groups,
             open_windows: HashMap::new(),
             saved_geometries: HashMap::new(),
+            icon_panel_height: None,
             writer_channel: None,
             api_base_url: launch.api_base_url.clone(),
             core_info: Arc::new(tokio::sync::OnceCell::new()),

@@ -35,6 +35,8 @@ public class VisualEffectManager : MonoBehaviour
     private IpcClient ipc;
     private float settingsVolume;
     private AudioClip explosionSound;
+    private AudioClip achievementCheer;
+    private AudioClip fireworkBurst;
     private readonly List<AudioSource> activeSounds = new List<AudioSource>();
     // AppRoot also contains children of other components, such as ambience and weather, so clear only children created here.
     private readonly List<GameObject> ownedEffects = new List<GameObject>();
@@ -50,6 +52,8 @@ public class VisualEffectManager : MonoBehaviour
         if (constructionCompleteSound == null) constructionCompleteSound = Resources.Load<AudioClip>("Audio/Effects/construction-complete");
         if (demolitionSound == null) demolitionSound = Resources.Load<AudioClip>("Audio/Effects/demolition");
         explosionSound = Resources.Load<AudioClip>("Audio/Effects/building-explosion");
+        achievementCheer = Resources.Load<AudioClip>("Audio/Effects/achievement-cheer");
+        fireworkBurst = Resources.Load<AudioClip>("Audio/Effects/firework-burst");
     }
 
     private void Update()
@@ -122,12 +126,37 @@ public class VisualEffectManager : MonoBehaviour
         var view = CameraController.Instance;
         if (view != null && view.TryGetViewCenter(out Vector3 center))
         {
-            var effect = FireEffectFactory.CreateFireworks(Vector3.Distance(view.transform.position, center), transform);
+            var effect = new GameObject("Fireworks");
+            effect.transform.SetParent(transform, false);
             Track(effect);
             effect.transform.position = center;
+            PlayAchievementCheer();
+            StartCoroutine(FireEffectFactory.PlayFireworks(view.GetComponent<Camera>(), effect.transform,
+                (flight, pan) => ScheduleFireworkBurst(effect, flight, pan)));
             StartCoroutine(DestroyAfterRealtime(effect, FireEffectFactory.FIREWORKS_LIFETIME_SECONDS));
         }
         StartCoroutine(AnswerFireworks(id));
+    }
+
+    // 歓声は実績ウィンドウが出てからもフェードが続くため、花火とは別に寿命を管理する。
+    private void PlayAchievementCheer()
+    {
+        if (achievementCheer == null || settingsVolume <= 0f) return;
+        var crowd = new GameObject("AchievementCheer");
+        crowd.transform.SetParent(transform, false);
+        Track(crowd);
+        AddSound(crowd, achievementCheer).Play();
+        StartCoroutine(DestroyAfterRealtime(crowd, achievementCheer.length + 0.1f));
+    }
+
+    // カメラの高度で音量が変わらないよう、玉が開くまでの時間と画面上の左右の位置を使って 2D で鳴らす。
+    private void ScheduleFireworkBurst(GameObject effect, float flight, float pan)
+    {
+        if (fireworkBurst == null || settingsVolume <= 0f) return;
+        var source = AddSound(effect, fireworkBurst);
+        source.panStereo = pan;
+        source.pitch = Random.Range(0.88f, 1.12f);
+        source.PlayDelayed(flight);
     }
 
     private IEnumerator AnswerFireworks(string id)
@@ -206,6 +235,16 @@ public class VisualEffectManager : MonoBehaviour
         }
     }
 
+    private AudioSource AddSound(GameObject owner, AudioClip clip)
+    {
+        var source = owner.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.clip = clip;
+        source.volume = soundVolume * settingsVolume;
+        activeSounds.Add(source);
+        return source;
+    }
+
     /// <summary>
     /// Play a sound effect at the specified 3D position with attenuation settings.
     /// </summary>
@@ -220,10 +259,7 @@ public class VisualEffectManager : MonoBehaviour
         Track(audioObj);
         audioObj.transform.position = position;
 
-        AudioSource source = audioObj.AddComponent<AudioSource>();
-        source.playOnAwake = false;
-        source.clip = clip;
-        source.volume = soundVolume * settingsVolume;
+        AudioSource source = AddSound(audioObj, clip);
 
         // 3D audio settings.
         source.spatialBlend = 1.0f; // Fully 3D sound.
@@ -239,7 +275,6 @@ public class VisualEffectManager : MonoBehaviour
         source.dopplerLevel = 0f; // Prevent pitch changes from rapid camera movement.
 
         source.Play();
-        activeSounds.Add(source);
 
         // Destroy the object after the clip finishes.
         StartCoroutine(DestroyAfterRealtime(audioObj, clip.length + 0.1f));

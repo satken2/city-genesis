@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Działki przydrożne tworzone po ukończeniu",
-      "both": "Obie strony",
+      "create": "Utwórz działki",
       "left": "Lewa strona",
       "right": "Prawa strona",
-      "split": "Osobno dla lewej i prawej",
       "none": "Bez działek",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Powierzchnia działki",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: bez działek"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Metoda układania",

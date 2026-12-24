@@ -29,7 +29,12 @@
     "startsOn": "จะเริ่มก่อสร้าง {{date}}",
     "resumesOn": "จะก่อสร้างต่อ {{date}}",
     "stopped": "พักการก่อสร้างอยู่",
-    "resume": "ดำเนินการต่อ"
+    "resume": "ดำเนินการต่อ",
+    "cityFunds": {
+      "balance": "ยอดคงเหลือ",
+      "revenue": "รายรับต่อเดือน",
+      "revenue_week": "รายรับต่อสัปดาห์"
+    }
   },
   "building_construction": {
     "placement": {

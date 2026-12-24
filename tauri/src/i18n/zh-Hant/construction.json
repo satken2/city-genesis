@@ -29,7 +29,12 @@
     "startsOn": "將於{{date}}開工。",
     "resumesOn": "將於{{date}}恢復施工。",
     "stopped": "已暫停施工。",
-    "resume": "恢復"
+    "resume": "恢復",
+    "cityFunds": {
+      "balance": "餘額",
+      "revenue": "月收入",
+      "revenue_week": "週收入"
+    }
   },
   "building_construction": {
     "placement": {

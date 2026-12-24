@@ -29,7 +29,12 @@
     "startsOn": "Byggeriet påbegyndes {{date}}.",
     "resumesOn": "Byggeriet genoptages {{date}}.",
     "stopped": "Byggeriet er sat i bero.",
-    "resume": "Genoptag"
+    "resume": "Genoptag",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Månedlige indtægter",
+      "revenue_week": "Ugentlige indtægter"
+    }
   },
   "building_construction": {
     "placement": {

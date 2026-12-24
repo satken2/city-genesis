@@ -142,16 +142,12 @@
   "path_construction": {
     "lots": {
       "title": "Parceller langs vejen ved færdiggørelse",
-      "both": "Begge sider",
+      "create": "Opret parceller",
       "left": "Venstre side",
       "right": "Højre side",
-      "split": "Venstre og højre hver for sig",
       "none": "Ingen parceller",
       "preset": "{{name}} ({{area}} m²)",
-      "custom": "{{area}} m²",
-      "area": "Parcelareal",
-      "diagramArea": "{{side}}: {{area}} m²",
-      "diagramNone": "{{side}}: ingen parceller"
+      "custom": "{{area}} m²"
     },
     "buildMethod": {
       "title": "Anlægsmetode",

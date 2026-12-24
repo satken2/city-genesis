@@ -29,7 +29,12 @@
     "startsOn": "Stavba začne {{date}}.",
     "resumesOn": "Stavba bude obnovena {{date}}.",
     "stopped": "Stavba je pozastavena.",
-    "resume": "Obnovit"
+    "resume": "Obnovit",
+    "cityFunds": {
+      "balance": "Zůstatek",
+      "revenue": "Měsíční příjmy",
+      "revenue_week": "Týdenní příjmy"
+    }
   },
   "building_construction": {
     "placement": {

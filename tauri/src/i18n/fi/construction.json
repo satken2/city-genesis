@@ -29,7 +29,12 @@
     "startsOn": "Rakentaminen alkaa {{date}}.",
     "resumesOn": "Rakentaminen jatkuu {{date}}.",
     "stopped": "Rakentaminen on keskeytetty.",
-    "resume": "Jatka"
+    "resume": "Jatka",
+    "cityFunds": {
+      "balance": "Saldo",
+      "revenue": "Kuukausitulot",
+      "revenue_week": "Viikkotulot"
+    }
   },
   "building_construction": {
     "placement": {

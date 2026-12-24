@@ -1,0 +1,46 @@
+/**
+ * Horizontal city funds summary card styles (CityFundsCard).
+ *
+ * Uses the shared App.css plate and typography tokens so it aligns visually with ConstructionInfoCard
+ * across all UI themes and color modes.
+ */
+
+.city-funds-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: var(--ui-radius);
+  background: var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-edge);
+}
+
+.city-funds-card__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  text-align: start;
+}
+
+.city-funds-card__item + .city-funds-card__item {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--ui-line);
+}
+
+.city-funds-card__label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ui-text-label);
+}
+
+.city-funds-card__value {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-family: "Consolas", "Menlo", monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-figure-fg);
+}
