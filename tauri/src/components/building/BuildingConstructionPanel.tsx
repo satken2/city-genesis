@@ -1966,7 +1966,11 @@ export function BuildingConstructionPanel({
                 const variantId = Number(idStr);
                 const unaffordable = isVariantUnaffordable(variantId);
                 return (
-                  <UnaffordableOverlay key={idStr} unaffordable={unaffordable}>
+                  <UnaffordableOverlay
+                    key={idStr}
+                    unaffordable={unaffordable}
+                    requiredFunds={variantAffordability?.variants[variantId]?.referenceCost ?? 0}
+                  >
                     <BuildingVariantCard
                       variantId={variantId}
                       entry={entry}

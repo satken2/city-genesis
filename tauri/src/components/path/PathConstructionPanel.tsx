@@ -461,7 +461,11 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
                 {visibleVariants.map(({ id, data }) => {
                   const unaffordable = isVariantUnaffordable(id);
                   return (
-                    <UnaffordableOverlay key={id} unaffordable={unaffordable}>
+                    <UnaffordableOverlay
+                      key={id}
+                      unaffordable={unaffordable}
+                      requiredFunds={variantAffordability?.variants[id]?.referenceCost ?? 0}
+                    >
                       <PathVariantCard
                         variantId={id}
                         entry={data}
