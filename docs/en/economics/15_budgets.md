@@ -23,7 +23,7 @@ Players set each category's budget as a proportion of its required amount. As ci
 | Construction | `LEDGER_CONSTRUCTION` | Construction and demolition of public buildings and paths |
 | Maintenance | `LEDGER_MAINTENANCE` | Repairs to and daily upkeep of public buildings and paths |
 | Social security | `LEDGER_WELFARE` | Household benefits |
-| Land acquisition | `LEDGER_LAND_PURCHASE` | Land for public works |
+| Land acquisition | `LEDGER_LAND_PURCHASE` | Land for public works, and private buildings and facilities the city buys to run as public ones |
 | Reserves | `LEDGER_RESERVE` | Cash retained without budget allocation |
 
 ## 15.3. Budgets and city activity
