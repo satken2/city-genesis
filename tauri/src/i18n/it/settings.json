@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Cielo durante il turno",
-      "description": "Come cambia il cielo mentre scorre il tempo. Durante il calcolo del turno scende la notte, tranne con «Sempre giorno»",
+      "description": "Come cambia il cielo mentre scorre il tempo e durante il calcolo del turno. La notte scende solo con «Fino a notte»",
       "noon": "Sempre giorno",
       "evening": "Fino a sera",
       "night": "Fino a notte"

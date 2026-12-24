@@ -224,8 +224,21 @@ public sealed class WeatherQaHost : MonoBehaviour
         Check(evening.CycleEnded && Mathf.Approximately(evening.Phase, WeatherClock.EveningPhase) && evening.Elevation > 3f && evening.Darkness == 0f,
             "an evening sky ends the cycle under a low sun without darkening");
         evening.Advance(0f, true);
-        evening.Advance(WeatherClock.SunsetSeconds, true);
-        Check(evening.Darkness == 1f, "an evening sky still turns to night during an epoch");
+        evening.Advance(100f, true);
+        Check(Mathf.Approximately(evening.Phase, WeatherClock.EveningPhase) && evening.Darkness == 0f && !evening.CycleEnded, "an evening sky holds the evening while the epoch runs");
+        evening.CompleteEpoch();
+        evening.Advance(0f, true);
+        evening.RequestDawn();
+        Check(evening.Current == WeatherClock.Stage.Waiting && evening.Advance(0f, false) && Mathf.Approximately(evening.Phase, WeatherClock.EveningPhase),
+            "the weather boundary of an evening sky comes in the evening");
+        evening.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
+        Check(evening.Darkness == 0f && evening.Elevation > WeatherClock.ElevationAt(WeatherClock.MorningPhase), "an evening sky returns to the morning without a night");
+        evening.Advance(WeatherClock.SunriseSeconds, false);
+        Check(evening.Current == WeatherClock.Stage.Day && Mathf.Approximately(evening.Phase, WeatherClock.MorningPhase), "the next day begins in the morning");
+        var early = new WeatherClock { Stopped = false };
+        early.Advance(early.CycleSeconds * 0.25f, false);
+        early.Advance(WeatherClock.SunsetSeconds, true);
+        Check(Mathf.Approximately(early.Phase, WeatherClock.EveningPhase) && early.Darkness == 0f, "an epoch started in the day moves an evening sky to the evening");
         var night = new WeatherClock { Sky = WeatherClock.TurnSky.Night, Stopped = false };
         night.Advance(night.CycleSeconds * (WeatherClock.NightFraction - 0.1f), false);
         Check(night.Elevation > 3f && night.Darkness == 0f, "the sun is still up shortly before night");
@@ -251,8 +264,8 @@ public sealed class WeatherQaHost : MonoBehaviour
             "an epoch started at night stays at night without becoming due again");
         night.CompleteEpoch();
         night.Advance(0f, true);
-        Check(night.Current == WeatherClock.Stage.Night && night.Darkness == 1f, "an epoch started at night waits at night as soon as it completes");
-        var rush = new WeatherClock { Stopped = false };
+        Check(night.Current == WeatherClock.Stage.Waiting && night.Darkness == 1f, "an epoch started at night waits at night as soon as it completes");
+        var rush = new WeatherClock { Sky = WeatherClock.TurnSky.Night, Stopped = false };
         rush.Advance(rush.CycleSeconds * 0.25f, false);
         rush.Advance(0f, true);
         Check(rush.Current == WeatherClock.Stage.Dusk && !rush.Running && rush.RemainingSeconds == 0f && rush.Elevation > 3f,
@@ -268,6 +281,7 @@ public sealed class WeatherQaHost : MonoBehaviour
         aborted.Advance(0f, false);
         Check(Mathf.Approximately(aborted.Phase, phaseBeforeAbort) && aborted.Darkness == 0f && aborted.Running && aborted.RemainingSeconds > 0f,
             "a run that fails before completing returns to the countdown where it was");
+        clock.Sky = WeatherClock.TurnSky.Night;
         clock.StartMorning();
         Check(clock.Current == WeatherClock.Stage.Day && Mathf.Approximately(clock.Phase, WeatherClock.MorningPhase) && clock.Darkness == 0f, "session start resets to the morning");
 
@@ -276,12 +290,12 @@ public sealed class WeatherQaHost : MonoBehaviour
         clock.CompleteEpoch();
         Check(!clock.Advance(WeatherClock.SunsetSeconds / 2f, true) && clock.Current == WeatherClock.Stage.Dusk, "a completed epoch waits for the sunset, even while paused");
         clock.Advance(WeatherClock.SunsetSeconds / 2f, true);
-        Check(clock.Current == WeatherClock.Stage.Night && clock.Elevation < 0f && clock.Darkness == 1f, "sunset ends at night");
+        Check(clock.Current == WeatherClock.Stage.Waiting && clock.Elevation < 0f && clock.Darkness == 1f, "sunset ends at night");
         clock.Advance(100f, true);
-        Check(clock.Current == WeatherClock.Stage.Night && clock.Darkness == 1f, "night holds until the presentation ends");
+        Check(clock.Current == WeatherClock.Stage.Waiting && clock.Darkness == 1f, "night holds until the presentation ends");
         clock.RequestDawn();
         clock.CompleteEpoch();
-        Check(!clock.Advance(0f, true) && clock.Current == WeatherClock.Stage.Night, "new completed run cancels the previous pending dawn");
+        Check(!clock.Advance(0f, true) && clock.Current == WeatherClock.Stage.Waiting, "new completed run cancels the previous pending dawn");
         clock.RequestDawn();
         Check(clock.Advance(0f, true) && clock.Phase < 0f && clock.Darkness == 1f, "weather boundary is still night and below the horizon");
         float earlyDawn = WeatherClock.SunriseSeconds / 3f;
@@ -343,36 +357,31 @@ public sealed class WeatherQaHost : MonoBehaviour
         noon.Advance(noon.CycleSeconds * 0.9f, false);
         Check(noon.Running && noon.Phase == WeatherClock.NoonPhase && Mathf.Abs(noon.RemainingSeconds - noon.CycleSeconds * 0.1f) < 0.01f, "a noon sky rests the sun at noon while the countdown goes on");
         noon.Advance(0f, true);
+        noon.Advance(100f, true);
+        Check(noon.Current == WeatherClock.Stage.Dusk && noon.Phase == WeatherClock.NoonPhase && noon.Darkness == 0f && !noon.CycleEnded,
+            "a noon sky stays at noon while the epoch runs without becoming due");
+        noon.CompleteEpoch();
+        noon.Advance(100f, true);
+        Check(noon.Current == WeatherClock.Stage.Waiting && noon.Phase == WeatherClock.NoonPhase && noon.Darkness == 0f, "a completed epoch waits at noon");
+        noon.RequestDawn();
+        Check(noon.Advance(0f, false) && noon.Phase == WeatherClock.NoonPhase, "the weather boundary comes at noon");
+        noon.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
+        Check(noon.Phase == WeatherClock.NoonPhase && noon.Darkness == 0f, "a noon sky stays at noon into the next day");
+        noon.Advance(WeatherClock.SunriseSeconds, false);
+        Check(noon.Current == WeatherClock.Stage.Day && Mathf.Abs(noon.RemainingSeconds - noon.CycleSeconds) < 0.01f, "the next day begins at noon with the full countdown");
+        noon.Sky = WeatherClock.TurnSky.Night;
+        noon.Advance(WeatherClock.SunriseSeconds, false);
+        noon.Advance(0f, true);
         noon.Advance(WeatherClock.SunsetSeconds, true);
-        Check(noon.Darkness == 1f, "a noon sky still turns to night during an epoch");
         noon.CompleteEpoch();
         noon.Advance(0f, true);
+        noon.Sky = WeatherClock.TurnSky.Noon;
+        noon.Advance(WeatherClock.SunsetSeconds * 0.5f, true);
+        Check(noon.Darkness > 0f && noon.Darkness < 1f, "a sky changed during an epoch moves the sun gradually");
+        noon.Advance(WeatherClock.SunsetSeconds * 0.5f, true);
+        Check(noon.Current == WeatherClock.Stage.Waiting && Mathf.Approximately(noon.Phase, WeatherClock.NoonPhase) && noon.Darkness == 0f, "the changed sky waits for the presentation's end");
         noon.RequestDawn();
-        noon.Advance(0f, false);
-        noon.Advance(WeatherClock.SunriseSeconds * 0.5f, false);
-        Check(noon.Phase > WeatherClock.MorningPhase && noon.Phase < WeatherClock.NoonPhase, "the sunrise climbs toward noon");
-        noon.Advance(WeatherClock.SunriseSeconds, false);
-        Check(noon.Current == WeatherClock.Stage.Day && noon.Phase == WeatherClock.NoonPhase, "a noon sky returns to noon after the presentation");
-
-        var daylight = new WeatherClock { Sky = WeatherClock.TurnSky.Daylight, Stopped = false };
-        daylight.Advance(daylight.CycleSeconds + 1f, false);
-        Check(daylight.CycleEnded && daylight.Phase == WeatherClock.NoonPhase, "a daylight sky ends the cycle at noon");
-        daylight.Advance(0f, true);
-        daylight.Advance(100f, true);
-        Check(daylight.Current == WeatherClock.Stage.Day && daylight.Phase == WeatherClock.NoonPhase && daylight.Darkness == 0f, "a daylight sky stays at noon while the epoch runs");
-        daylight.RequestDawn();
-        Check(!daylight.Advance(0f, true) && daylight.CycleEnded, "the next day does not begin before the epoch completes");
-        daylight.CompleteEpoch();
-        Check(!daylight.Advance(100f, true) && daylight.Darkness == 0f && daylight.CycleEnded, "a completed epoch waits in daylight");
-        daylight.RequestDawn();
-        Check(daylight.Advance(0f, false) && daylight.Phase == WeatherClock.NoonPhase && Mathf.Abs(daylight.RemainingSeconds - daylight.CycleSeconds) < 0.01f,
-            "the next day begins at noon with the full countdown and a weather boundary");
-        Check(!daylight.Advance(0f, false), "the daylight boundary is emitted only once");
-        daylight.CompleteEpoch();
-        daylight.Sky = WeatherClock.TurnSky.Evening;
-        daylight.Advance(WeatherClock.SunsetSeconds, true);
-        daylight.RequestDawn();
-        Check(daylight.Advance(0f, false) || daylight.Advance(0f, false), "a sky changed after completion still reaches the next day");
+        Check(noon.Advance(0f, false), "a sky changed after completion still reaches the next day");
 
         // WeatherController and IPC
         var ipc = new GameObject("IPC").AddComponent<IpcClient>();
@@ -475,27 +484,27 @@ public sealed class WeatherQaHost : MonoBehaviour
         yield return Frames(4);
         Check(controller.Clock.Phase == heldPhase && ApiClient.Reads == reads, "failed computation without completion does not change time or refetch weather");
         ipc.Complete("completed");
-        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Night, 6f, "a completed epoch reaches night while both clocks are paused");
-        Check(controller.CurrentIndex == beforeEdit, "weather stays unchanged through sunset");
+        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Waiting, 6f, "a completed epoch waits while both clocks are paused");
+        Check(controller.CurrentIndex == beforeEdit, "weather stays unchanged until the presentation ends");
         yield return Frames(4);
-        Check(controller.Clock.Current == WeatherClock.Stage.Night, "the night holds until the presentation ends");
+        Check(controller.Clock.Current == WeatherClock.Stage.Waiting, "the sky holds until the presentation ends");
         foreach (var preset in WeatherPreset.All) ApiClient.Climate.months[0].weather[preset.Id] = 0;
         ApiClient.Climate.months[0].weather["drizzle"] = 100;
         ipc.Reload();
         yield return Frames(4);
-        Check(controller.CurrentIndex == beforeEdit, "new climate proportions do not change weather at night");
+        Check(controller.CurrentIndex == beforeEdit, "new climate proportions do not change weather during the presentation");
         reads = ApiClient.Reads;
-        float rainAtNight = controller.RainAmount;
+        float rainBeforeDawn = controller.RainAmount;
         ipc.FinishEpoch();
         yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Dawn, 5f, "the presentation's end starts dawn");
-        Check(ApiClient.Reads == reads, "dawn reuses climate already refreshed at night");
-        Check(controller.CurrentIndex == Index("drizzle") && controller.RainAmount == rainAtNight, "new month weather is chosen at dawn without switching at once");
+        Check(ApiClient.Reads == reads, "dawn reuses climate already refreshed during the presentation");
+        Check(controller.CurrentIndex == Index("drizzle") && controller.RainAmount == rainBeforeDawn, "new month weather is chosen at dawn without switching at once");
         yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Day, 5f, "dawn completes while paused");
         Check(controller.Clock.Paused && TrafficClock.Paused, "dawn preserves pause settings");
 
         ipc.SetWeather("blizzard");
         ipc.Complete("locked");
-        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Night, 6f, "locked weather sunset");
+        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Waiting, 6f, "locked weather presentation");
         ApiClient.Fail = true;
         ipc.FinishEpoch();
         yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Day, 6f, "failed climate request still reaches morning");
@@ -877,13 +886,14 @@ public sealed class WeatherQaHost : MonoBehaviour
         Capture(camera, "t_evening");
         controller.Clock.Paused = false;
         controller.Clock.Stopped = false;
+        controller.Clock.Sky = WeatherClock.TurnSky.Night;
         ipc.Prepare("capture");
-        yield return Until(() => controller.Clock.Darkness == 1f, 5f, "a running epoch turns to night");
+        yield return Until(() => controller.Clock.Darkness == 1f, 5f, "a running epoch turns to night under the night sky");
         yield return Frames(8);
         Check(NightLights.Level == 1f, "the city lights up at night while the epoch runs");
         Capture(camera, "t_epoch_night");
         ipc.Complete("capture");
-        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Night, 6f, "capture night after completion");
+        yield return Until(() => controller.Clock.Current == WeatherClock.Stage.Waiting, 6f, "capture night after completion");
         Check(NightLights.Level == 1f && sun.shadowStrength == 0f, "the completed epoch waits at night");
         ipc.SetNight(true);
         ipc.ResetSession();

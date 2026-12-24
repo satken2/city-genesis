@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Niebo podczas tury",
-      "description": "Jak zmienia się niebo, gdy płynie czas. Podczas obliczania tury zapada noc, chyba że wybrano „Zawsze dzień”",
+      "description": "Jak zmienia się niebo, gdy płynie czas i podczas obliczania tury. Noc zapada tylko po wybraniu „Do nocy”",
       "noon": "Zawsze dzień",
       "evening": "Do wieczora",
       "night": "Do nocy"

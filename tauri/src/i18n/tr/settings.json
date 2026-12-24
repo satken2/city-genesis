@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Tur sırasında gökyüzü",
-      "description": "Süre işlerken gökyüzünün nasıl değiştiğidir. \"Hep gündüz\" dışında, tur hesaplanırken gece olur",
+      "description": "Süre işlerken ve tur hesaplanırken gökyüzünün nasıl değiştiğidir. Yalnızca \"Geceye kadar\" seçilince gece olur",
       "noon": "Hep gündüz",
       "evening": "Akşama kadar",
       "night": "Geceye kadar"

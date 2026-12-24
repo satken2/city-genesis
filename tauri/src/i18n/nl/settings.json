@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Lucht tijdens een beurt",
-      "description": "Hoe de lucht verandert terwijl de tijd loopt. Tijdens de berekening van een beurt wordt het nacht, behalve bij ‘Altijd dag’",
+      "description": "Hoe de lucht verandert terwijl de tijd loopt en een beurt wordt berekend. Het wordt alleen nacht bij ‘Tot de nacht’",
       "noon": "Altijd dag",
       "evening": "Tot de avond",
       "night": "Tot de nacht"

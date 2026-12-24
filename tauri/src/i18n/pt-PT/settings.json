@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Céu durante o turno",
-      "description": "Como o céu muda enquanto o tempo decorre. Durante o cálculo do turno, anoitece, exceto com \"Sempre dia\"",
+      "description": "Como o céu muda enquanto o tempo decorre e durante o cálculo do turno. Só anoitece com \"Até à noite\"",
       "noon": "Sempre dia",
       "evening": "Até ao entardecer",
       "night": "Até à noite"

@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Himlen under en omgång",
-      "description": "Hur himlen förändras medan tiden går. Det blir natt medan en omgång beräknas, utom med ”Alltid dag”",
+      "description": "Hur himlen förändras medan tiden går och medan en omgång beräknas. Det blir natt bara med ”Till natten”",
       "noon": "Alltid dag",
       "evening": "Till kvällen",
       "night": "Till natten"

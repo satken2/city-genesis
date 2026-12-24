@@ -174,7 +174,7 @@ public sealed class WeatherController : MonoBehaviour
         float seconds = Time.unscaledDeltaTime;
         bool executing = ipc != null && ipc.EpochExecuting;
         Clock.WorldPaused = TrafficClock.Paused || InteriorMode.IsActive;
-        // 新しい日は更新後の気候と日付で天気を選び直し、見えている夜の天気から通常の速さで移り変わる。
+        // 新しい日は更新後の気候と日付で天気を選び直し、見えている天気から通常の速さで移り変わる。
         if (Clock.Advance(seconds, executing) && !Locked)
         {
             int next = WeatherChain.Sample(random, weights);

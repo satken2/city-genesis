@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Ciel pendant un tour",
-      "description": "Évolution du ciel pendant le compte à rebours. La nuit tombe pendant le calcul d'un tour, sauf avec « Toujours le jour »",
+      "description": "Évolution du ciel pendant le compte à rebours et le calcul d'un tour. La nuit ne tombe qu'avec « Jusqu'à la nuit »",
       "noon": "Toujours le jour",
       "evening": "Jusqu'au soir",
       "night": "Jusqu'à la nuit"

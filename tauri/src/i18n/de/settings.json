@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Himmel während einer Runde",
-      "description": "So verändert sich der Himmel, während die Zeit läuft. Außer bei „Immer Tag“ wird es während der Berechnung einer Runde Nacht",
+      "description": "So verändert sich der Himmel, während die Zeit läuft und eine Runde berechnet wird. Nacht wird es nur bei „Bis zur Nacht“",
       "noon": "Immer Tag",
       "evening": "Bis zum Abend",
       "night": "Bis zur Nacht"

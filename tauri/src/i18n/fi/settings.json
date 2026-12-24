@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Taivas vuoron aikana",
-      "description": "Miten taivas muuttuu ajan kuluessa. Vuoron laskennan aikana tulee yö, ellei valittuna ole ”Aina päivä”",
+      "description": "Miten taivas muuttuu ajan kuluessa ja vuoron laskennan aikana. Yö tulee vain, kun valittuna on ”Yöhön asti”",
       "noon": "Aina päivä",
       "evening": "Iltaan asti",
       "night": "Yöhön asti"

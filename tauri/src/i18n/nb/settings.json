@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Himmelen under en runde",
-      "description": "Hvordan himmelen endrer seg mens tiden går. Det blir natt mens en runde beregnes, med mindre du velger «Alltid dag»",
+      "description": "Hvordan himmelen endrer seg mens tiden går og mens en runde beregnes. Det blir bare natt hvis du velger «Til natten»",
       "noon": "Alltid dag",
       "evening": "Til kvelden",
       "night": "Til natten"

@@ -252,7 +252,7 @@ fn send_epoch_stage(state: &SharedState, id: &str, event: &str) -> Result<bool, 
     Ok(connected)
 }
 
-/// 計算の完了を知らせる。Unity はこの後の再取得で新しい日付を読み、夜のまま演出の終わりを待つ。
+/// 計算の完了を知らせる。Unity はこの後の再取得で新しい日付を読み、太陽を止めたまま演出の終わりを待つ。
 #[tauri::command]
 fn notify_epoch_completed(state: tauri::State<'_, SharedState>, id: String) -> Result<bool, String> {
     send_epoch_stage(state.inner(), &id, "epoch:completed")

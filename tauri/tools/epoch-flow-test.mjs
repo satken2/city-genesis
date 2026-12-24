@@ -548,7 +548,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       assert.equal(latest.stopped, true);
       assert.equal(latest.fixed, true);
 
-      // 6. 通常モードで誰も住んでいない間も、止めたまま正午に置く。住み始めると、手で止めていなければ進める。
+      // 6. 通常モードで誰も住んでいない間も止めたままにする。空は設定に従う。住み始めると、手で止めていなければ進める。
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 0, population: 5000, blocked: false, onDue: () => {} }));
         await flush();
@@ -560,7 +560,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         await flush();
       });
       await drainListens();
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "noon" }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "evening" }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.awaitingResidents, true);
       sent.length = 0;
@@ -635,7 +635,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 4, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "noon" }]);
+      assert.deepEqual(sent, [{ cycleSeconds: 120, stopped: true, sky: "evening" }]);
       assert.equal(latest.stopped, true);
       assert.equal(latest.fixed, true);
       sent.length = 0;
@@ -661,7 +661,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
         root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
         await flush();
       });
-      assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "noon" }]);
+      assert.deepEqual(sent, []); // すでに止めているので、送る内容は変わらない
       sent.length = 0;
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 0, population: 20, blocked: false, sessionId: "city-b", epochSeq: 5, onDue: () => {} }));
@@ -697,8 +697,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       });
       assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "evening" }]);
 
-      // 13. 空の設定を変えるとすぐ送る。「昼のまま」は計算中も昼でいる空として、時間を固定している間の正午と区別して送る。
-      //     固定している間は設定によらない。
+      // 13. 空の設定を変えるとすぐ送る。誰も住んでいない間も設定に従い、チュートリアルは設定によらず昼のままにする。
       const changeTurnSky = (turn_sky) => React.act(async () => {
         for (const entry of activeListeners.get("settings-updated") ?? []) {
           entry.handler({ payload: { volumes: { master: 80, sfx: 70 }, turn_sky } });
@@ -709,7 +708,14 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       await changeTurnSky("night");
       assert.deepEqual(sent, [{ cycleSeconds: 30, stopped: true, sky: "night" }]);
       await changeTurnSky("noon");
-      assert.equal(sent.at(-1).sky, "daylight");
+      assert.equal(sent.at(-1).sky, "noon");
+      await changeTurnSky("night");
+      await React.act(async () => {
+        root.render(wrap({ visible: true, playMode: 0, population: 0, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
+        await flush();
+      });
+      assert.equal(sent.at(-1).sky, "night");
+      assert.equal(sent.at(-1).stopped, true);
       await React.act(async () => {
         root.render(wrap({ visible: true, playMode: 2, population: 500, blocked: false, sessionId: "city-b", epochSeq: 6, onDue: () => {} }));
         await flush();

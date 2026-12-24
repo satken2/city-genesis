@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Langit selama giliran",
-      "description": "Perubahan langit selama waktu berjalan. Saat giliran dihitung, langit menjadi malam, kecuali jika memilih \"Selalu siang\"",
+      "description": "Perubahan langit selama waktu berjalan dan saat giliran dihitung. Langit menjadi malam hanya jika memilih \"Hingga malam\"",
       "noon": "Selalu siang",
       "evening": "Hingga petang",
       "night": "Hingga malam"

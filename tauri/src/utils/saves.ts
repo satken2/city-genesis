@@ -150,8 +150,8 @@ export function requestSave(request: SaveRequest): Promise<void> {
 /**
  * 保存を実行し、コアがファイルを書き終えるまで待つ。コアは都市を写す間だけ都市を書き換える要求を待たせるので、
  * プレイヤーは保存中も操作を続けられる。
- * 通常セーブは直前に3Dを撮る。シナリオは作者が紹介情報で選んだ画像を保つので撮らない。自動保存はターン直後の日没で暗く、
- * 撮影で3Dを止めないよう撮らずに、その都市で最後に撮った画像を使う。
+ * 通常セーブは直前に3Dを撮る。シナリオは作者が紹介情報で選んだ画像を保つので撮らない。自動保存は撮影で3Dを
+ * 止めないよう撮らずに、その都市で最後に撮った画像を使う。
  */
 export async function runSave(apiBaseUrl: string, request: SaveRequest): Promise<void> {
   switch (request.kind) {

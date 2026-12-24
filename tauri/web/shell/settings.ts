@@ -43,7 +43,7 @@ function defaults(): AppSettings {
     hud_guide_presented: false,
     window_help_seen: [],
     autosave: true,
-    turn_sky: "evening",
+    turn_sky: "noon",
   };
 }
 

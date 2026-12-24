@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Bầu trời trong lượt",
-      "description": "Bầu trời thay đổi thế nào khi thời gian trôi. Trong lúc tính toán lượt, trời chuyển sang đêm, trừ khi chọn \"Luôn là ban ngày\"",
+      "description": "Bầu trời thay đổi thế nào khi thời gian trôi và trong lúc tính toán lượt. Trời chỉ chuyển sang đêm khi chọn \"Đến đêm\"",
       "noon": "Luôn là ban ngày",
       "evening": "Đến chiều tối",
       "night": "Đến đêm"

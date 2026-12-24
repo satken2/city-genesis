@@ -14,8 +14,8 @@
  * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開く・切り替えるたびとモードが変わるたびに
  * この既定へ戻す。通常モードではエポック完了時や誰も住んでいない待機状態の解除時にも手動停止を解除し、
  * 次のエポックへ進んだあとに止まったままにならないようにする。
- * 時間を固定する間は、設定によらず止めたまま太陽を正午に置き、止める・進めるの切り替えもさせない(開始だけで進む)。
- * - チュートリアル: 案内を読む間にターンが始まらず、明るい街で説明できるようにするため。
+ * 時間を固定する間は止めたままにし、止める・進めるの切り替えもさせない(開始だけで進む)。
+ * - チュートリアル: 案内を読む間にターンが始まらないようにするため。明るい街で説明できるよう、空も設定によらず昼のままにする。
  * - 通常モードで誰も住んでいない間: 最初のターンをプレイヤーの手で始めさせ、開始ボタンを知らないまま待たせないため。
  */
 import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
@@ -23,7 +23,7 @@ import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../c
 import { useCallback, useEffect, useRef, useState } from "react";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import {
-  IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockExtension, sendClockSettings, type ClockSky, type ClockState,
+  IPC_EVENT_CLOCK_STATE, IPC_EVENT_EPOCH_DUE, sendClockExtension, sendClockSettings, type ClockState,
 } from "../../utils/ipc";
 import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
@@ -105,7 +105,7 @@ export function useEpochClock(options: {
     }
   }
   const [sfxVolume, setSfxVolume] = useState(() => resolveSfxVolume());
-  const [turnSky, setTurnSky] = useState<TurnSky>("evening");
+  const [turnSky, setTurnSky] = useState<TurnSky>("noon");
   const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
   const [listening, setListening] = useState(false);
   const onDueRef = useRef(onDue);
@@ -128,9 +128,9 @@ export function useEpochClock(options: {
   }, []);
 
   // ジオラマのターンは残り時間も空も使わずに裏で進む(diorama/useSilentTurns)。Unity の時計は正午で止めておく。
-  const fixed = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA || awaitingResidents;
-  // 正午に置く空のうち、設定の「昼のまま」は計算中も昼のまま、時間を固定している間は計算中だけ夜にする。
-  const sky: ClockSky = !fixed && turnSky === "noon" ? "daylight" : fixed ? "noon" : turnSky;
+  const alwaysNoon = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA;
+  const fixed = alwaysNoon || awaitingResidents;
+  const sky: TurnSky = alwaysNoon ? "noon" : turnSky;
   const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;
   const cycleSeconds = epochCycleSeconds(turns.seconds);

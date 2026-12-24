@@ -76,7 +76,7 @@
     },
     "turnSky": {
       "label": "Obloha během kola",
-      "description": "Jak se obloha mění, zatímco běží čas. Při výpočtu kola nastane noc, pokud není zvoleno „Stále den“",
+      "description": "Jak se obloha mění, zatímco běží čas a počítá se kolo. Noc nastane jen při volbě „Do noci“",
       "noon": "Stále den",
       "evening": "Do večera",
       "night": "Do noci"
