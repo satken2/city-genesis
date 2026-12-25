@@ -14,7 +14,6 @@
     "fundsRatioLabel": "資金與支出之比",
     "fundsRatioValue": "{{n}}倍",
     "fundsRatioFormula": "資金 {{funds}} ÷ 下一回合支出 {{spending}}",
-    "fundsRatioHint": "表示目前資金是下一回合支出的多少倍。低於1倍時無法負擔全部支出，會先削減「{{tier}}」中的預算。",
     "noFacilities": "此分類下沒有對應的公共設施",
     "breakdown": "預算明細",
     "autoAdjustedNotice": "由於資金不足，預算已自動調整",

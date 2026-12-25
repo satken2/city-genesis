@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Midler mot utgifter",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Midler {{funds}} ÷ neste rundes utgifter {{spending}}",
-    "fundsRatioHint": "Hvor mange ganger midlene dine dekker neste rundes utgifter. Under 1× strekker de ikke til alt, og budsjettene under «{{tier}}» reduseres først.",
     "noFacilities": "Ingen offentlige anlegg i denne kategorien",
     "breakdown": "Budsjettfordeling",
     "autoAdjustedNotice": "Budsjettet ble justert automatisk fordi midlene ikke strakk til",

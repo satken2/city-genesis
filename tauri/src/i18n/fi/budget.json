@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Varat suhteessa menoihin",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Varat {{funds}} ÷ seuraavan vuoron menot {{spending}}",
-    "fundsRatioHint": "Kuinka monta kertaa varasi kattavat seuraavan vuoron menot. Alle 1×:n varat eivät riitä kaikkeen, ja ryhmän ”{{tier}}” budjetteja pienennetään ensin.",
     "noFacilities": "Tähän luokkaan ei kuulu julkisia laitoksia",
     "breakdown": "Budjetin erittely",
     "autoAdjustedNotice": "Budjettia mukautettiin automaattisesti varojen puutteen vuoksi",

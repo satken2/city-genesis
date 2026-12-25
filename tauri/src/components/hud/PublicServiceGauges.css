@@ -67,9 +67,9 @@
   background: #ef4444;
 }
 
-/* Pulse in step with the cockpit's alert icon. The keyframes are defined in Cockpit.css. */
+/* Pulse in step with the cockpit's alert icon. */
 .psg-track--critical {
-  animation: cockpit-alert-pulse 1.2s infinite ease-in-out;
+  animation: alert-pulse 1.2s infinite ease-in-out;
 }
 
 /* Cross replacing the bar when no facility can supply it. */

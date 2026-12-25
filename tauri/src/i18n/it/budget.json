@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Fondi rispetto alle spese",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fondi {{funds}} ÷ spese del prossimo turno {{spending}}",
-    "fundsRatioHint": "Quante volte i fondi coprono le spese del prossimo turno. Sotto 1× non bastano per tutto e i budget di “{{tier}}” vengono ridotti per primi.",
     "noFacilities": "Nessuna struttura pubblica in questa categoria",
     "breakdown": "Ripartizione del budget",
     "autoAdjustedNotice": "Il budget è stato adeguato automaticamente per mancanza di fondi",

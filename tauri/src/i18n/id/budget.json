@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Dana terhadap pengeluaran",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Dana {{funds}} ÷ pengeluaran giliran berikutnya {{spending}}",
-    "fundsRatioHint": "Berapa kali dana Anda mencukupi pengeluaran giliran berikutnya. Di bawah 1×, dana tidak cukup untuk semuanya dan anggaran pada “{{tier}}” dikurangi lebih dulu.",
     "noFacilities": "Tidak ada fasilitas umum yang sesuai",
     "breakdown": "Rincian anggaran",
     "autoAdjustedNotice": "Anggaran disesuaikan otomatis karena dana tidak mencukupi",

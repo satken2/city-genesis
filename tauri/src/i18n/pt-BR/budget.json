@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Recursos em relação ao gasto",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Recursos {{funds}} ÷ gasto do próximo turno {{spending}}",
-    "fundsRatioHint": "Quantas vezes seus recursos cobrem o gasto do próximo turno. Abaixo de 1×, não dá para cobrir tudo, e os orçamentos de “{{tier}}” são reduzidos primeiro.",
     "noFacilities": "Nenhuma instalação pública nesta categoria",
     "breakdown": "Detalhamento do orçamento",
     "autoAdjustedNotice": "O orçamento foi ajustado automaticamente por falta de recursos",

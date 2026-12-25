@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Giderlere göre fonlar",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fonlar {{funds}} ÷ sonraki turun gideri {{spending}}",
-    "fundsRatioHint": "Fonlarınızın sonraki turun giderini kaç kez karşıladığını gösterir. 1× altına düşerse tümü karşılanamaz ve önce “{{tier}}” grubundaki bütçeler azaltılır.",
     "noFacilities": "Bu kategoride kamu tesisi yok",
     "breakdown": "Bütçe dağılımı",
     "autoAdjustedNotice": "Fon yetersizliği nedeniyle bütçe otomatik olarak ayarlandı",

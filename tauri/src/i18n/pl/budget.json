@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Fundusze a wydatki",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fundusze {{funds}} ÷ wydatki następnej tury {{spending}}",
-    "fundsRatioHint": "Ile razy fundusze pokrywają wydatki następnej tury. Poniżej 1× nie wystarczą na wszystko i najpierw zmniejszane są budżety z grupy „{{tier}}”.",
     "noFacilities": "Brak obiektów publicznych w tej kategorii",
     "breakdown": "Podział budżetu",
     "autoAdjustedNotice": "Z powodu niedoboru środków budżet został automatycznie dostosowany",

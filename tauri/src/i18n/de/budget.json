@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Finanzmittel zu Ausgaben",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Finanzmittel {{funds}} ÷ Ausgaben der nächsten Runde {{spending}}",
-    "fundsRatioHint": "Wie oft Ihre Finanzmittel die Ausgaben der nächsten Runde decken. Unter 1× reichen sie nicht für alles, und die Budgets unter „{{tier}}“ werden zuerst gekürzt.",
     "noFacilities": "Keine passenden öffentlichen Einrichtungen",
     "breakdown": "Budgetaufschlüsselung",
     "autoAdjustedNotice": "Das Budget wurde wegen fehlender Mittel automatisch angepasst",

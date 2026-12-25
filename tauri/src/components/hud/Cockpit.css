@@ -213,23 +213,8 @@
 }
 
 /* Pulse red when at least one unresolved L1 notification exists. */
-@keyframes cockpit-alert-pulse {
-  0% {
-    background: rgba(239, 68, 68, 0.15);
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
-  }
-  50% {
-    background: rgba(239, 68, 68, 0.4);
-    box-shadow: 0 0 10px 2px rgba(239, 68, 68, 0.8);
-  }
-  100% {
-    background: rgba(239, 68, 68, 0.15);
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
-  }
-}
-
 .cockpit-alert--active {
-  animation: cockpit-alert-pulse 1.2s infinite ease-in-out;
+  animation: alert-pulse 1.2s infinite ease-in-out;
 }
 
 /* Notification count badge (warning = red, overlaid at the icon's upper right) */
@@ -350,7 +335,7 @@
 /* まもなく開始することを、横の警告アイコンと同じ赤点滅で知らせる。 */
 .cockpit-epoch-date--imminent {
   border-color: rgba(239, 68, 68, 0.7);
-  animation: cockpit-alert-pulse 1.2s infinite ease-in-out;
+  animation: alert-pulse 1.2s infinite ease-in-out;
 }
 
 .cockpit-epoch-date--imminent .cockpit-epoch-gauge {

@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Fundos face à despesa",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fundos {{funds}} ÷ despesa do próximo turno {{spending}}",
-    "fundsRatioHint": "Quantas vezes os fundos cobrem a despesa do próximo turno. Abaixo de 1×, não chegam para tudo e os orçamentos de «{{tier}}» são reduzidos primeiro.",
     "noFacilities": "Não há equipamentos públicos nesta categoria",
     "breakdown": "Discriminação do orçamento",
     "autoAdjustedNotice": "O orçamento foi ajustado automaticamente por falta de fundos",

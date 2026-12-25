@@ -17,8 +17,22 @@
 
 .funds-ratio__fill {
   height: 100%;
-  background: var(--ui-text);
+  background: var(--ui-good);
   transition: width 0.3s ease;
+}
+
+/* Same colors as the cockpit's public service gauges. */
+.funds-ratio--low .funds-ratio__fill {
+  background: #f97316;
+}
+
+.funds-ratio--short .funds-ratio__fill {
+  background: #ef4444;
+}
+
+/* Pulses in step with the cockpit's alert icon. The keyframes are in App.css. */
+.funds-ratio--short .funds-ratio__bar {
+  animation: alert-pulse 1.2s infinite ease-in-out;
 }
 
 /* Gaps at 1 and 10, cut in the color of the plate under the meter. */

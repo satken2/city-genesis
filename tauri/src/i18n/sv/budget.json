@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Medel i förhållande till utgifter",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Medel {{funds}} ÷ nästa omgångs utgifter {{spending}}",
-    "fundsRatioHint": "Hur många gånger dina medel täcker nästa omgångs utgifter. Under 1× räcker de inte till allt, och budgetarna under ”{{tier}}” minskas först.",
     "noFacilities": "Inga offentliga anläggningar i den här kategorin",
     "breakdown": "Budgetfördelning",
     "autoAdjustedNotice": "Budgeten justerades automatiskt på grund av otillräckliga medel",

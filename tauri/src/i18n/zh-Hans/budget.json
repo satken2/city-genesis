@@ -14,7 +14,6 @@
     "fundsRatioLabel": "资金与支出之比",
     "fundsRatioValue": "{{n}}倍",
     "fundsRatioFormula": "资金 {{funds}} ÷ 下一回合支出 {{spending}}",
-    "fundsRatioHint": "表示当前资金是下一回合支出的多少倍。低于1倍时无法负担全部支出，会先削减“{{tier}}”中的预算。",
     "noFacilities": "该分类下没有对应的公共设施",
     "breakdown": "预算明细",
     "autoAdjustedNotice": "由于资金不足，预算已自动调整",

@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Források a kiadáshoz képest",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Források {{funds}} ÷ a következő kör kiadása {{spending}}",
-    "fundsRatioHint": "Hányszorosan fedezik a forrásaid a következő kör kiadását. 1× alatt nem futja mindenre, és először a „{{tier}}” csoport költségvetése csökken.",
     "noFacilities": "Ebben a kategóriában nincs közlétesítmény",
     "breakdown": "A költségvetés részletezése",
     "autoAdjustedNotice": "Pénzhiány miatt a költségvetés automatikusan módosult",

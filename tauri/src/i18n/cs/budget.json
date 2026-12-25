@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Finance vůči výdajům",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Finance {{funds}} ÷ výdaje příštího kola {{spending}}",
-    "fundsRatioHint": "Kolikrát vaše finance pokryjí výdaje příštího kola. Pod 1× nestačí na všechno a nejdřív se sníží rozpočty ve skupině „{{tier}}“.",
     "noFacilities": "V této kategorii nejsou žádná veřejná zařízení",
     "breakdown": "Rozpis rozpočtu",
     "autoAdjustedNotice": "Kvůli nedostatku prostředků byl rozpočet automaticky upraven",

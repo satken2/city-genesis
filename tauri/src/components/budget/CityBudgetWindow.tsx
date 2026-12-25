@@ -829,7 +829,6 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
               </span>
             </div>
             <FundsRatioMeter ratio={ratio} scale />
-            <p className="budget-window__funds-hint">{t("budget.fundsRatioHint", { tier: t("budget.tier3") })}</p>
           </div>
 
           <div className="budget-window__details-row">

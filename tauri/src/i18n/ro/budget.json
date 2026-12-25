@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Fonduri față de cheltuieli",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fonduri {{funds}} ÷ cheltuielile turei următoare {{spending}}",
-    "fundsRatioHint": "De câte ori acoperă fondurile cheltuielile turei următoare. Sub 1× nu ajung pentru toate, iar bugetele din „{{tier}}” sunt reduse primele.",
     "noFacilities": "Nu există facilități publice în această categorie",
     "breakdown": "Detalierea bugetului",
     "autoAdjustedNotice": "Bugetul a fost ajustat automat din cauza lipsei de fonduri",

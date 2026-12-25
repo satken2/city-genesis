@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Middelen t.o.v. uitgaven",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Middelen {{funds}} ÷ uitgaven volgende beurt {{spending}}",
-    "fundsRatioHint": "Hoe vaak je middelen de uitgaven van de volgende beurt dekken. Onder 1× is er niet genoeg voor alles en wordt eerst gekort op de begrotingen onder “{{tier}}”.",
     "noFacilities": "Geen openbare voorzieningen in deze categorie",
     "breakdown": "Uitsplitsing begroting",
     "autoAdjustedNotice": "De begroting is automatisch bijgesteld wegens onvoldoende middelen",

@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Fondos frente al gasto",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Fondos {{funds}} ÷ gasto del próximo turno {{spending}}",
-    "fundsRatioHint": "Cuántas veces cubren tus fondos el gasto del próximo turno. Por debajo de 1× no llegan para todo y primero se recortan los presupuestos de «{{tier}}».",
     "noFacilities": "No hay servicios públicos en esta categoría",
     "breakdown": "Desglose del presupuesto",
     "autoAdjustedNotice": "El presupuesto se ajustó automáticamente por falta de fondos",

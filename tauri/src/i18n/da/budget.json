@@ -14,7 +14,6 @@
     "fundsRatioLabel": "Midler i forhold til udgifter",
     "fundsRatioValue": "{{n}}×",
     "fundsRatioFormula": "Midler {{funds}} ÷ næste rundes udgifter {{spending}}",
-    "fundsRatioHint": "Hvor mange gange dine midler dækker næste rundes udgifter. Under 1× rækker de ikke til det hele, og budgetterne under »{{tier}}« reduceres først.",
     "noFacilities": "Ingen offentlige anlæg i denne kategori",
     "breakdown": "Budgettets fordeling",
     "autoAdjustedNotice": "Budgettet er justeret automatisk, fordi der ikke er midler nok",
