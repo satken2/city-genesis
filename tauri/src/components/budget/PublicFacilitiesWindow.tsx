@@ -7,7 +7,8 @@ import { describeError } from "../../utils/errors";
  * Public service window component
  *
  * One tab per public service (products whose public_service is true in products_master), followed by the
- * logistics tab (LogisticsPane: trade hubs, freight stations and freight routes).
+ * logistics tab (LogisticsPane: trade hubs, freight stations and freight routes). Services in the cockpit meter come
+ * first in the meter's order, and the first tab is open initially unless the caller names a product.
  *
  * 無限・無料供給の対象は施設の能力が供給上限にならないため、設定の案内だけを表示する。
  * Other public service tabs use a 2x2 grid:
@@ -26,6 +27,7 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PLAY_MODE_DIORAMA, PRODUCT_ELECTRICITY } from "../../constants";
+import { COCKPIT_PUBLIC_SERVICE_PRODUCTS } from "../../local-constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
@@ -64,6 +66,12 @@ type PublicServiceProduct = {
   display_name: string;
   unit: string;
 };
+
+/** Tab position: the cockpit meter's order, then all other services at the same rank. */
+function tabRank(productId: number): number {
+  const index = COCKPIT_PUBLIC_SERVICE_PRODUCTS.indexOf(productId);
+  return index < 0 ? COCKPIT_PUBLIC_SERVICE_PRODUCTS.length : index;
+}
 
 type TFn2 = ReturnType<typeof useTranslation>["t"];
 
@@ -435,7 +443,7 @@ export function PublicFacilitiesWindow({
         display_name: entry.display_name,
         unit: entry.unit,
       }))
-      .sort((a, b) => a.id - b.id);
+      .sort((a, b) => tabRank(a.id) - tabRank(b.id) || a.id - b.id);
   }, [masterData?.products]);
 
   // マスターの取得後に指定品目を選ぶ。高圧財は、その供給元も一覧に含む公共サービスのタブへ案内する。
