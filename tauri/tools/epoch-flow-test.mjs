@@ -346,8 +346,8 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
               IPC_EVENT_CLOCK_STATE: "clock:state",
               IPC_EVENT_EPOCH_DUE: "epoch:due",
               sendClockExtension: async () => {},
-              sendClockSettings: async (cycleSeconds, stopped, sky) => {
-                sent.push({ cycleSeconds, stopped, sky });
+              sendClockSettings: async (cycleSeconds, stopped, sky, editing) => {
+                sent.push({ cycleSeconds, stopped, sky, ...(editing && { editing }) });
                 // Unity の応答を模擬し、送信時点の購読者へ即座に clock:state を返す。朝になる前は残り時間が無い。
                 const listeners = [...(activeListeners.get("clock:state") ?? [])];
                 for (const entry of listeners) {
@@ -642,6 +642,12 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
       sent.length = 0;
       await changeTurnSky("evening");
       assert.deepEqual(sent, []);
+
+      // 14. UI のウィンドウで編集を始めたときと終えたときに送り、周期の終わりを Unity に待たせる。
+      await turn({ sessionId: "city-b", epochSeq: 7, editing: true });
+      assert.equal(sent.at(-1).editing, true);
+      await turn({ sessionId: "city-b", epochSeq: 7 });
+      assert.equal(sent.at(-1).editing, undefined);
 
       await React.act(async () => {
         root.unmount();

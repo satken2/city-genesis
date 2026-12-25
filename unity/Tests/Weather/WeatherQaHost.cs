@@ -23,11 +23,11 @@ public class IpcClient : MonoBehaviour
     public event Action<bool> OnEpochExecuting;
     public bool EpochExecuting;
     public void Prepare(string id) { EpochExecuting = true; OnEpochPrepare?.Invoke(id); }
-    public event Action<float, bool, WeatherClock.TurnSky> OnClockSet;
+    public event Action<float, bool, WeatherClock.TurnSky, bool> OnClockSet;
     public int ClockStates, Dues;
     public float ClockRemaining;
     public bool ClockRunning, ClockEditing;
-    public void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky sky = WeatherClock.TurnSky.Evening) => OnClockSet?.Invoke(cycleSeconds, stopped, sky);
+    public void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky sky = WeatherClock.TurnSky.Evening, bool editing = false) => OnClockSet?.Invoke(cycleSeconds, stopped, sky, editing);
     public void EmitClockState(float remainingSeconds, bool running, bool worldPaused, bool editing) { ClockStates++; ClockRemaining = remainingSeconds; ClockRunning = running; ClockEditing = editing; }
     public void EmitEpochDue() => Dues++;
     public void Complete(string id) => OnEpochCompleted?.Invoke(id);
@@ -450,17 +450,23 @@ public sealed class WeatherQaHost : MonoBehaviour
         ipc.SetClock(120f, false);
         yield return Frames(2);
         Check(ipc.Dues == 3, "resuming at the cycle's end reports the epoch again");
+        ipc.SetClock(120f, false, editing: true);
+        yield return Frames(2);
+        Check(ipc.Dues == 3 && ipc.ClockEditing, "an edit in a UI window holds the epoch back and is reported");
+        ipc.SetClock(120f, false);
+        yield return Frames(2);
+        Check(ipc.Dues == 4 && !ipc.ClockEditing, "ending the window's edit makes the epoch due");
         controller.Clock.StartMorning();
         ipc.Prepare("early");
         yield return Frames(2);
-        Check(ipc.Dues == 3 && !ipc.ClockRunning && controller.Clock.Current == WeatherClock.Stage.Dusk, "an epoch started early sets the sun without becoming due");
+        Check(ipc.Dues == 4 && !ipc.ClockRunning && controller.Clock.Current == WeatherClock.Stage.Dusk, "an epoch started early sets the sun without becoming due");
         ipc.EpochExecuting = false;
         controller.Clock.StartMorning();
         yield return Frames(2);
         Check(ipc.ClockRunning && Mathf.Abs(ipc.ClockRemaining - 120f) < 0.5f, "a new cycle sends the full countdown");
         ipc.SetClock(120f, true, WeatherClock.TurnSky.Noon);
         yield return Until(() => controller.Clock.Phase == WeatherClock.NoonPhase, 5f, "a noon sky moves the sun to noon");
-        Check(ipc.Dues == 3 && !ipc.ClockRunning, "stopped time under a noon sky does not become due");
+        Check(ipc.Dues == 4 && !ipc.ClockRunning, "stopped time under a noon sky does not become due");
         ipc.SetClock(WeatherClock.DefaultCycleSeconds, true);
         controller.Clock.StartMorning();
         int reads = ApiClient.Reads;

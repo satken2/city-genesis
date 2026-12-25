@@ -43,6 +43,7 @@ import {
 } from "../map/CityMapCanvas";
 import { describeError, buildApiUrl, fetchApi } from "../../utils/api";
 import { useHintbarText } from "../../utils/hintbar";
+import { useReportEditing } from "../../hooks/useWindowEditing";
 import { sendSessionReload } from "../../utils/ipc";
 import { PATH_SIDE_LEFT, PATH_SIDE_RIGHT, PATH_STREET } from "../../constants";
 import {
@@ -160,6 +161,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [overlayVersion, setOverlayVersion] = useState(0);
 
   useHintbarText(t(`hint.zoneEdit.${tool}.${mode}`));
+  useReportEditing(true);
 
   // CityMapCanvas mirrors pointer/drawing callbacks through refs; read latest values from refs.
   const toolRef = useRef(tool);

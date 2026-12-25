@@ -59,6 +59,7 @@ import "./ParcelDetailPanel.css";
 import { playSound } from "../../utils/playSound";
 import okSound from "../../assets/sounds/ok.mp3";
 import { useHintbarText } from "../../utils/hintbar";
+import { useReportEditing } from "../../hooks/useWindowEditing";
 
 type ResourceListItem = {
   resource_id: number;
@@ -144,6 +145,7 @@ export function ParcelDetailPanel({
       ))
     ))
   );
+  useReportEditing(restrictionsChanged);
 
   // Automatically enable parcel outlines in the 3D view while the panel is displayed.
   // Apply the view preset on mount and restore the previous display on unmount.

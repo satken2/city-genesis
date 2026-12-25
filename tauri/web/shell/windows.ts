@@ -744,6 +744,7 @@ export function closeWindowByLabel(label: string): void {
   // 閉じるのを待つ呼び出し元へ。閉じるボタンだけでなく、一括で閉じた場合も届く。
   emit("popup-closed", { window_type: windowType });
   emitTo("hintbar", "hintbar:set-text", { owner: label, text: "" });
+  emitTo("cockpit", "window:editing", { owner: label, editing: false });
   startPostIntroGuidesIfDue();
 }
 

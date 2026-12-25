@@ -10,6 +10,7 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildablePathMaster, buildCategoryVariants, type PathVariantOption } from "../path/pathBuildCategories";
 import { useHintbarText } from "../../utils/hintbar";
+import { useReportEditing } from "../../hooks/useWindowEditing";
 import { sendSessionReload } from "../../utils/ipc";
 import { FlatTabs, type FlatTab } from "../common/FlatTabs";
 import { CityMapCanvas, type CityMapBounds, type CityMapCanvasHandle } from "../map/CityMapCanvas";
@@ -37,6 +38,7 @@ function defaultRoad(choices: PathVariantOption[], lanes: number) {
 
 export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t } = useTranslation();
+  useReportEditing(true);
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const mapRef = useRef<CityMapCanvasHandle>(null);

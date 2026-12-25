@@ -32,7 +32,7 @@ public sealed class WeatherController : MonoBehaviour
     private Coroutine query;
     private bool pending, suspended, sessionStart = true;
     private bool awaitingDawn;
-    private bool editing, connectorsOnly, dueSent;
+    private bool editing, connectorsOnly, windowEditing, dueSent;
     private bool publishedRunning, publishedWorldPaused, publishedEditing;
     private float publishedRemaining = -1f, publishedAt;
     private string presentationId, climateReadPresentationId;
@@ -340,8 +340,9 @@ public sealed class WeatherController : MonoBehaviour
         if (changed && !published) PublishWeather();
     }
 
-    private void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky turnSky)
+    private void SetClock(float cycleSeconds, bool stopped, WeatherClock.TurnSky turnSky, bool editingInWindow)
     {
+        windowEditing = editingInWindow;
         Clock.CycleSeconds = cycleSeconds > 0f ? cycleSeconds : WeatherClock.DefaultCycleSeconds;
         Clock.Stopped = stopped;
         Clock.Sky = turnSky;
@@ -356,7 +357,8 @@ public sealed class WeatherController : MonoBehaviour
 
     /// <summary>
     /// Unity's input states other than STATE_NORMAL are all editing; the next epoch waits at the cycle's end until editing ends.
-    /// Placing something new is not, since the core accepts it during the run.
+    /// Placing something new is not, since the core accepts it during the run. UI windows that edit without a state here report
+    /// it with the clock settings (windowEditing).
     /// </summary>
     private void StateApplied(string value)
     {
@@ -368,7 +370,7 @@ public sealed class WeatherController : MonoBehaviour
     /// <summary>Report the cycle's end once each time it becomes due, and the countdown whenever it departs from the UI's local count.</summary>
     private void UpdateEpochClock(bool executing)
     {
-        bool due = !suspended && !executing && !editing && !Clock.Stopped && !Clock.Paused && !Clock.WorldPaused && Clock.CycleEnded;
+        bool due = !suspended && !executing && !editing && !windowEditing && !Clock.Stopped && !Clock.Paused && !Clock.WorldPaused && Clock.CycleEnded;
         if (due && !dueSent) ipc?.EmitEpochDue();
         dueSent = due;
         PublishClock(false);
@@ -379,7 +381,7 @@ public sealed class WeatherController : MonoBehaviour
         if (ipc == null) return;
         bool running = Clock.Running;
         bool worldPaused = Clock.WorldPaused;
-        bool blocksStart = editing && !connectorsOnly;
+        bool blocksStart = windowEditing || (editing && !connectorsOnly);
         float remaining = Clock.RemainingSeconds;
         float expected = publishedRunning ? publishedRemaining - (Time.unscaledTime - publishedAt) : publishedRemaining;
         if (!force && running == publishedRunning && worldPaused == publishedWorldPaused && blocksStart == publishedEditing

@@ -26,12 +26,12 @@ export const IPC_EVENT_CLOCK_STATE = "clock:state";
 /** 周期が終わり、編集中でもないとき Unity が1回送る。UI は開始ボタンと同じ手順でエポックを始める。 */
 export const IPC_EVENT_EPOCH_DUE = "epoch:due";
 /**
- * 周期の長さ・時間を止めているか・空(計算中もその終わりの位置で待つ)を Unity の時計へ渡す。
- * 変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。
+ * 周期の長さ・時間を止めているか・空(計算中もその終わりの位置で待つ)・UI のウィンドウで編集中か(3Dの編集と同じく、
+ * 周期が終わっても編集の終わりを待つ)を Unity の時計へ渡す。変わったときと Unity の再起動時だけ送る。Unity は clock:state で応える。
  */
-export async function sendClockSettings(cycleSeconds: number, stopped: boolean, sky: TurnSky): Promise<void> {
+export async function sendClockSettings(cycleSeconds: number, stopped: boolean, sky: TurnSky, editing: boolean): Promise<void> {
   await invoke("send_window_action", {
-    windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, sky },
+    windowType: "cockpit", entity: null, action: "clock:set", params: { cycle_seconds: cycleSeconds, stopped, sky, editing },
   });
 }
 /**

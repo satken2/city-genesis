@@ -29,6 +29,7 @@ import { RestrictionFields, type RestrictionValues } from "../parcel/Restriction
 import zoneIcon from "../../assets/images/zone.png";
 import "./ZoneDetailPanel.css";
 import { useHintbarText } from "../../utils/hintbar";
+import { useReportEditing } from "../../hooks/useWindowEditing";
 
 type ZoneDetailPanelProps = {
   apiBaseUrl: string;
@@ -79,6 +80,7 @@ export function ZoneDetailPanel({
     restrictionValues.limit_volume_ratio !== (zoneData.limit_volume_ratio ?? null) ||
     restrictionValues.limit_height !== (zoneData.limit_height ?? null)
   );
+  useReportEditing(restrictionsChanged);
 
   // Notify district refresh only after a successful save, synchronizing Unity's label, regulation icons, and outline.
   const patchZone = async (zoneId: number, changes: Partial<ZoneData>) => {

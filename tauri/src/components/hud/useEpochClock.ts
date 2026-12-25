@@ -3,7 +3,7 @@
  *
  * 時計の正は Unity の太陽で、1周期は朝から始まり、設定の「空の移り変わり」に従って進む。周期が終わると Unity が `epoch:due` を送り、
  * onDue が開始ボタンと同じ手順でエポックを始める。始められなかったら、渡された stop で時間を止める。
- * UI が持つのは周期の長さ・時間を止めているか・空の選択だけで、変わったときと Unity の再起動時に送る。
+ * UI が持つのは周期の長さ・時間を止めているか・空の選択・ウィンドウで編集中か(`useWindowEditing`)だけで、変わったときと Unity の再起動時に送る。
  * 開始ボタンが押せない間(市庁舎の建設前)も止めて送る。時間を止めても交通の演出は止めない。
  *
  * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(最短30秒。記録が無い最初も30秒)。かけた時間は
@@ -85,9 +85,11 @@ export function useEpochClock(options: {
   /** エポック完了ごとに増える世代。次のエポックで手動停止を解除し、ターンにかけた時間を記録するために使う。 */
   epochSeq?: number;
   epochExecuting?: boolean;
+  /** UI のウィンドウで都市を編集中か。周期が終わっても、終わるまで次のエポックを待たせる。 */
+  editing?: boolean;
   onDue: (stop: () => void) => void;
 }) {
-  const { visible, playMode, blocked, sessionId = null, epochSeq = 0, epochExecuting = false, onDue } = options;
+  const { visible, playMode, blocked, sessionId = null, epochSeq = 0, epochExecuting = false, editing = false, onDue } = options;
   // 都市を開く・切り替えるたびとモードが変わるたびに既定の停止状態へ揃える。
   // 通常モードではエポック完了時にも手動停止を解除する。
   // 副作用で戻すと古い停止状態や周期のまま先に clock:set が飛んで 2 連送信になるため、レンダー中に揃える。
@@ -145,8 +147,8 @@ export function useEpochClock(options: {
   const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;
   const cycleSeconds = epochCycleSeconds(turns.seconds);
-  const latestSettingsRef = useRef({ cycleSeconds, stopped: sentStopped, sky });
-  latestSettingsRef.current = { cycleSeconds, stopped: sentStopped, sky };
+  const latestSettingsRef = useRef({ cycleSeconds, stopped: sentStopped, sky, editing });
+  latestSettingsRef.current = { cycleSeconds, stopped: sentStopped, sky, editing };
   const turnRef = useRef(turns.number);
   turnRef.current = turns.number;
 
@@ -188,7 +190,7 @@ export function useEpochClock(options: {
       listen("graphic-reconnected", () => {
         if (disposed) return;
         const current = latestSettingsRef.current;
-        void sendClockSettings(current.cycleSeconds, current.stopped, current.sky).catch(console.error);
+        void sendClockSettings(current.cycleSeconds, current.stopped, current.sky, current.editing).catch(console.error);
       }),
     ])
       .then(([fnState, fnDue, fnReconnect]) => {
@@ -215,8 +217,8 @@ export function useEpochClock(options: {
 
   useEffect(() => {
     if (!visible || !listening) return;
-    void sendClockSettings(cycleSeconds, sentStopped, sky).catch(console.error);
-  }, [visible, listening, sessionId, cycleSeconds, sentStopped, sky]);
+    void sendClockSettings(cycleSeconds, sentStopped, sky, editing).catch(console.error);
+  }, [visible, listening, sessionId, cycleSeconds, sentStopped, sky, editing]);
 
   const toggleStopped = useCallback(() => setStopped((value) => !value), []);
   const extendClock = useCallback(() => void sendClockExtension(CLOCK_EXTENSION_SECONDS).catch(console.error), []);

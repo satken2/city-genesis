@@ -58,7 +58,7 @@ export const EPOCH_RESULT_EVENT = "epoch:result";
 export const EPOCH_FINISHED_EVENT = "epoch:finished";
 
 /**
- * 既にある物を編集中なら理由を知らせて true。エポックは編集を終えてから始める(残り時間が 0 になったときも Unity が編集の
+ * 既にある物を3Dか UI のウィンドウ(`useWindowEditing`)で編集中なら理由を知らせて true。エポックは編集を終えてから始める(残り時間が 0 になったときも Unity が編集の
  * 終わりを待つ)。道路・建物の新しい配置は計算中もコアが受け付けるので、編集に数えない。
  */
 export async function notifyEditingBeforeEpoch(t: TFunction): Promise<boolean> {

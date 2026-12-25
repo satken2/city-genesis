@@ -1832,6 +1832,7 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     // 閉じるのを待つ呼び出し元へ。閉じるボタンだけでなく、一括で閉じた場合も届く。
     let _ = app.emit("popup-closed", json!({ "window_type": window_type }));
     let _ = app.emit_to("hintbar", "hintbar:set-text", serde_json::json!({ "owner": label, "text": "" }));
+    let _ = app.emit_to(LABEL_COCKPIT, "window:editing", serde_json::json!({ "owner": label, "editing": false }));
     crate::start_post_intro_guides_if_due(app, state);
 
     Ok(())

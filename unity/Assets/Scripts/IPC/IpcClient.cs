@@ -132,17 +132,18 @@ public class IpcClient : MonoBehaviour
     public event Action OnWeatherQuery;
     public event Action<string> OnWeatherSet;
     public event Action<bool, int?> OnNightViewSet;
-    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, the sky during the countdown). Sent on
-    // changes and Unity restarts only, so deliver the latest value on subscription like the ambience volume.
-    private Action<float, bool, WeatherClock.TurnSky> _onClockSet;
-    private (float cycleSeconds, bool stopped, WeatherClock.TurnSky sky)? _clockSettings;
-    public event Action<float, bool, WeatherClock.TurnSky> OnClockSet
+    // Epoch clock settings from the UI (cycle seconds, whether time is stopped, the sky during the countdown, whether a UI
+    // window is editing the city). Sent on changes and Unity restarts only, so deliver the latest value on subscription
+    // like the ambience volume.
+    private Action<float, bool, WeatherClock.TurnSky, bool> _onClockSet;
+    private (float cycleSeconds, bool stopped, WeatherClock.TurnSky sky, bool editing)? _clockSettings;
+    public event Action<float, bool, WeatherClock.TurnSky, bool> OnClockSet
     {
         add
         {
             _onClockSet += value;
             if (_clockSettings.HasValue)
-                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
+                value(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky, _clockSettings.Value.editing);
         }
         remove { _onClockSet -= value; }
     }
@@ -1075,8 +1076,9 @@ public class IpcClient : MonoBehaviour
                 case "clock:set":
                     _clockSettings = (GetParamFloat(payload, "cycle_seconds"),
                         bool.TryParse(GetParamString(payload, "stopped"), out bool stopped) && stopped,
-                        Enum.TryParse(GetParamString(payload, "sky"), true, out WeatherClock.TurnSky sky) ? sky : WeatherClock.TurnSky.Evening);
-                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky);
+                        Enum.TryParse(GetParamString(payload, "sky"), true, out WeatherClock.TurnSky sky) ? sky : WeatherClock.TurnSky.Evening,
+                        bool.TryParse(GetParamString(payload, "editing"), out bool windowEditing) && windowEditing);
+                    _onClockSet?.Invoke(_clockSettings.Value.cycleSeconds, _clockSettings.Value.stopped, _clockSettings.Value.sky, _clockSettings.Value.editing);
                     break;
 
                 case "clock:extend":

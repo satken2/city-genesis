@@ -95,6 +95,7 @@ import { TOOL_ICONS, iconUrl, openRegisteredWindow, type HudIconDef } from "./hu
 import { useHudGuideActive, useHudGuideTarget } from "./useHudGuide";
 import { setHudMode, useHudMode } from "./hudMode";
 import { useEpochClock } from "./useEpochClock";
+import { useAnyWindowEditing } from "../../hooks/useWindowEditing";
 import { useEpochProposals } from "./useEpochProposals";
 import { useEpochProgress } from "./useEpochProgress";
 import { useHudSession } from "./useHudSession";
@@ -388,6 +389,7 @@ export function Cockpit() {
       .catch(console.error);
   }, [runEpochNow]);
 
+  const windowEditing = useAnyWindowEditing();
   const { clock, stopped, fixed: clockFixed, worldPaused, sfxVolume, toggleStopped, extendClock } = useEpochClock({
     visible,
     playMode,
@@ -395,6 +397,7 @@ export function Cockpit() {
     sessionId,
     epochSeq,
     epochExecuting,
+    editing: windowEditing,
     onDue: runDueEpoch,
   });
 
