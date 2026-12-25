@@ -60,7 +60,8 @@
       "label": "Hintbalk",
       "show": "Tonen",
       "hide": "Verbergen",
-      "description": "Balk boven in het scherm met tips voor de bediening"
+      "description": "Balk boven in het scherm met tips voor de bediening",
+      "hideConfirm": "De hintbalk wordt verborgen. Je kunt hem weer tonen via Instellingen."
     },
     "citizenVoice": {
       "label": "Stem van de burger",

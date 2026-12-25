@@ -23,6 +23,7 @@ import {
   type CSSProperties,
 } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import { FONT_SIZE_PRESETS, useFontSize } from "../../contexts/FontSizeContext";
@@ -153,6 +154,16 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       cancelled = true;
     };
   }, [setFontSize]);
+
+  /** ヒントバーの×ボタンでも変わるので、開いている間も表示を合わせる。 */
+  useEffect(() => {
+    const unlisten = listen<AppSettings>("settings-updated", ({ payload }) => {
+      setHintbarVisible(payload.hintbar_visible !== false);
+    });
+    return () => {
+      unlisten.then((fn) => fn()).catch(console.error);
+    };
+  }, []);
 
   /**
    * Persist the current UI state to the settings file.

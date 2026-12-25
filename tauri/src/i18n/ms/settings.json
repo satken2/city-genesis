@@ -60,7 +60,8 @@
       "label": "Bar petunjuk",
       "show": "Tunjukkan",
       "hide": "Sembunyikan",
-      "description": "Bar di bahagian atas skrin yang memaparkan petunjuk kawalan"
+      "description": "Bar di bahagian atas skrin yang memaparkan petunjuk kawalan",
+      "hideConfirm": "Bar petunjuk akan disembunyikan. Anda boleh menunjukkannya semula dalam Tetapan."
     },
     "citizenVoice": {
       "label": "Suara warga kota",

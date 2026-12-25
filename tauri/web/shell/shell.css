@@ -37,11 +37,6 @@ body {
   background: transparent;
 }
 
-.shell-window--click-through,
-.shell-window--click-through > iframe {
-  pointer-events: none;
-}
-
 /* 大きさを変えるつまみ。OS のウィンドウの枠と同じく中身の外側に置く。 */
 .shell-window__resize {
   position: absolute;

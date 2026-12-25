@@ -20,8 +20,6 @@ export interface CreateOptions {
   visible: boolean;
   title?: string;
   resizable?: boolean;
-  /** 透明な部分も含めてクリックを下(3D画面)へ通す。Tauri の set_ignore_cursor_events(true) に当たる。 */
-  clickThrough?: boolean;
 }
 
 interface HostWindow {
@@ -120,7 +118,6 @@ export function fitToViewport(placement: Placement, area = monitor()): Placement
 export function createWindow(label: string, options: CreateOptions): void {
   const box = document.createElement("div");
   box.className = "shell-window";
-  if (options.clickThrough) box.classList.add("shell-window--click-through");
   const frame = document.createElement("iframe");
   frame.setAttribute(WINDOW_LABEL_ATTRIBUTE, label);
   frame.title = options.title ?? label;

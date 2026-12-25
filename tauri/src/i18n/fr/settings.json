@@ -60,7 +60,8 @@
       "label": "Barre d'astuces",
       "show": "Afficher",
       "hide": "Masquer",
-      "description": "Barre en haut de l'écran qui affiche des astuces d'utilisation"
+      "description": "Barre en haut de l'écran qui affiche des astuces d'utilisation",
+      "hideConfirm": "La barre d'astuces sera masquée. Vous pourrez la réafficher dans les Paramètres."
     },
     "citizenVoice": {
       "label": "Voix des citoyens",

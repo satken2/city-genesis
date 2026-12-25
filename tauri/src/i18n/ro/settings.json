@@ -60,7 +60,8 @@
       "label": "Bară de indicii",
       "show": "Afișează",
       "hide": "Ascunde",
-      "description": "Bară din partea de sus a ecranului care afișează indicii de utilizare"
+      "description": "Bară din partea de sus a ecranului care afișează indicii de utilizare",
+      "hideConfirm": "Bara de indicii va fi ascunsă. O poți afișa din nou din Setări."
     },
     "citizenVoice": {
       "label": "Vocea cetățenilor",

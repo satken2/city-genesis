@@ -60,7 +60,8 @@
       "label": "Hint Bar",
       "show": "Show",
       "hide": "Hide",
-      "description": "Bar at the top of the screen that shows operation hints"
+      "description": "Bar at the top of the screen that shows operation hints",
+      "hideConfirm": "This hides the hint bar. You can show it again in Settings."
     },
     "citizenVoice": {
       "label": "Citizen Voices",

@@ -60,7 +60,8 @@
       "label": "Barra de sugerencias",
       "show": "Mostrar",
       "hide": "Ocultar",
-      "description": "Barra en la parte superior que muestra sugerencias de uso"
+      "description": "Barra en la parte superior que muestra sugerencias de uso",
+      "hideConfirm": "Se ocultará la barra de sugerencias. Puedes volver a mostrarla en Ajustes."
     },
     "citizenVoice": {
       "label": "Voces ciudadanas",

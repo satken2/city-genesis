@@ -60,7 +60,8 @@
       "label": "İpucu çubuğu",
       "show": "Göster",
       "hide": "Gizle",
-      "description": "Ekranın üstünde işlem ipuçlarını gösteren çubuktur"
+      "description": "Ekranın üstünde işlem ipuçlarını gösteren çubuktur",
+      "hideConfirm": "İpucu çubuğu gizlenecek. Ayarlar'dan yeniden gösterebilirsiniz."
     },
     "citizenVoice": {
       "label": "Vatandaşların sesi",

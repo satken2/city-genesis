@@ -2243,9 +2243,8 @@ pub fn run() {
             .always_on_top(true)
             .skip_taskbar(true)
             .resizable(false);
-            let hintbar = window::build_placed(hintbar_builder, hintbar_placement(target_monitor), false)
+            window::build_placed(hintbar_builder, hintbar_placement(target_monitor), false)
                 .expect("failed to create hintbar window");
-            let _ = hintbar.set_ignore_cursor_events(true);
 
             // Create the full-width top tutorial subtitle window.
             // Initially hidden; show when starting a tutorial session.

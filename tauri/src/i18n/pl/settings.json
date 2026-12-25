@@ -60,7 +60,8 @@
       "label": "Pasek wskazówek",
       "show": "Pokazuj",
       "hide": "Nie pokazuj",
-      "description": "Pasek u góry ekranu z podpowiedziami dotyczącymi sterowania"
+      "description": "Pasek u góry ekranu z podpowiedziami dotyczącymi sterowania",
+      "hideConfirm": "Pasek wskazówek zostanie ukryty. Możesz go ponownie włączyć w Ustawieniach."
     },
     "citizenVoice": {
       "label": "Głosy obywateli",

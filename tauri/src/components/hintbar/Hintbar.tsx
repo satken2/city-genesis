@@ -1,7 +1,7 @@
 /**
  * 画面上部の常駐ヒントバー
  *
- * 開いているウィンドウの用途と操作を1〜2行で案内する。閉じるボタンは無く、クリックは下へ通す(Rust が作成時に設定)。
+ * 開いているウィンドウの用途と操作を1〜2行で案内する。×ボタンは確認のうえで設定の「ヒントバー」を非表示にする。
  * 案内はウィンドウ(owner)ごとに受け取り、案内を出し始めたのが最も新しいウィンドウのものを表示する。文言の差し替えでは
  * 順番を変えないので、後ろのウィンドウの状態が変わっても手前の案内を奪わない。手前のウィンドウが閉じて取り下げられると、
  * その前のウィンドウの案内に戻る。
@@ -13,7 +13,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { loadAppSettings, type AppSettings } from "../../utils/settings";
+import { useTranslation } from "react-i18next";
+import closeIcon from "../../assets/images/ui/close.png";
+import { requestConfirm } from "../../utils/confirmDialog";
+import { loadAppSettings, saveAppSettings, type AppSettings } from "../../utils/settings";
 import "./Hintbar.css";
 
 export type HintbarPayload = {
@@ -32,6 +35,7 @@ type SessionStatePayload = {
 };
 
 export function Hintbar() {
+  const { t } = useTranslation();
   const appWindow = useMemo(() => getCurrentWindow(), []);
   const [sessionActive, setSessionActive] = useState(false);
   const [tutorialActive, setTutorialActive] = useState(false);
@@ -107,6 +111,16 @@ export function Hintbar() {
     }
   }, [appWindow, visible]);
 
+  /** バーは、保存で届く settings-updated を受けて消える。 */
+  async function handleHide() {
+    if (!(await requestConfirm({ message: t("settings.hintbar.hideConfirm") }))) return;
+    try {
+      await saveAppSettings({ ...(await loadAppSettings()), hintbar_visible: false });
+    } catch (error) {
+      console.error("failed to hide hint bar", error);
+    }
+  }
+
   if (!visible) {
     return null;
   }
@@ -115,6 +129,9 @@ export function Hintbar() {
     <div className="hintbar-root">
       <div className="hintbar-frame">
         <span className="hintbar-text">{text}</span>
+        <button className="hintbar-close" onClick={() => void handleHide()} type="button" aria-label={t("common.close")}>
+          <img src={closeIcon} alt="" />
+        </button>
       </div>
     </div>
   );

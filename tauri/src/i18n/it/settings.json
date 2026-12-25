@@ -60,7 +60,8 @@
       "label": "Barra dei suggerimenti",
       "show": "Mostra",
       "hide": "Nascondi",
-      "description": "Barra nella parte superiore dello schermo che mostra suggerimenti sui comandi"
+      "description": "Barra nella parte superiore dello schermo che mostra suggerimenti sui comandi",
+      "hideConfirm": "La barra dei suggerimenti verrà nascosta. Puoi mostrarla di nuovo dalle Impostazioni."
     },
     "citizenVoice": {
       "label": "Voci dei cittadini",

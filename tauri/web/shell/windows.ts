@@ -171,7 +171,7 @@ export function createStartupWindows(hud: HudWindowSpec[] = DESKTOP_HUD, guides 
     host.createWindow(label, { url: page ?? appUrl(), placement: { x: 0, y: 0, width, height }, visible: false, title });
   }
   layoutHudWindows(null, null);
-  if (guides) host.createWindow("hintbar", { url: appUrl(), placement: hintbarPlacement(), visible: false, title: "Hintbar", clickThrough: true });
+  if (guides) host.createWindow("hintbar", { url: appUrl(), placement: hintbarPlacement(), visible: false, title: "Hintbar" });
   host.createWindow("tutorial", { url: appUrl(), placement: tutorialPlacement(), visible: false, title: "Tutorial" });
   host.createWindow("notification", {
     url: appUrl(),

@@ -60,7 +60,8 @@
       "label": "Vihjepalkki",
       "show": "Näytä",
       "hide": "Piilota",
-      "description": "Näytön yläreunan palkki, joka näyttää käyttövihjeitä"
+      "description": "Näytön yläreunan palkki, joka näyttää käyttövihjeitä",
+      "hideConfirm": "Vihjepalkki piilotetaan. Voit tuoda sen takaisin näkyviin asetuksissa."
     },
     "citizenVoice": {
       "label": "Kaupunkilaisten äänet",

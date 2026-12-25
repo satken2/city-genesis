@@ -60,7 +60,8 @@
       "label": "提示栏",
       "show": "显示",
       "hide": "不显示",
-      "description": "在画面上方显示操作提示的横栏"
+      "description": "在画面上方显示操作提示的横栏",
+      "hideConfirm": "将隐藏提示栏。可以在设置中重新显示。"
     },
     "citizenVoice": {
       "label": "市民心声",

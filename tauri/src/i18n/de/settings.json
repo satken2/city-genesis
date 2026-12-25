@@ -60,7 +60,8 @@
       "label": "Hinweisleiste",
       "show": "Anzeigen",
       "hide": "Ausblenden",
-      "description": "Leiste am oberen Bildschirmrand, die Bedienhinweise anzeigt"
+      "description": "Leiste am oberen Bildschirmrand, die Bedienhinweise anzeigt",
+      "hideConfirm": "Die Hinweisleiste wird ausgeblendet. Sie können sie in den Einstellungen wieder einblenden."
     },
     "citizenVoice": {
       "label": "Stimmen der Bürger",

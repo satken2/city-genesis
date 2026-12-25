@@ -60,7 +60,8 @@
       "label": "Barra de dicas",
       "show": "Mostrar",
       "hide": "Ocultar",
-      "description": "Barra no topo do ecrã que mostra dicas de utilização"
+      "description": "Barra no topo do ecrã que mostra dicas de utilização",
+      "hideConfirm": "A barra de dicas será ocultada. Pode voltar a mostrá-la nas Definições."
     },
     "citizenVoice": {
       "label": "Voz dos cidadãos",

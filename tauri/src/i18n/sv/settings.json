@@ -60,7 +60,8 @@
       "label": "Tipsrad",
       "show": "Visa",
       "hide": "Dölj",
-      "description": "En rad högst upp på skärmen som visar tips om hur du gör"
+      "description": "En rad högst upp på skärmen som visar tips om hur du gör",
+      "hideConfirm": "Tipsraden döljs. Du kan visa den igen i Inställningar."
     },
     "citizenVoice": {
       "label": "Medborgarnas röster",

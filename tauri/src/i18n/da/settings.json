@@ -60,7 +60,8 @@
       "label": "Tipbjælke",
       "show": "Vis",
       "hide": "Skjul",
-      "description": "Bjælke øverst på skærmen med tip om betjening"
+      "description": "Bjælke øverst på skærmen med tip om betjening",
+      "hideConfirm": "Tipbjælken skjules. Du kan vise den igen i Indstillinger."
     },
     "citizenVoice": {
       "label": "Borgernes stemmer",

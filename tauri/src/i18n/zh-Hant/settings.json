@@ -60,7 +60,8 @@
       "label": "提示列",
       "show": "顯示",
       "hide": "不顯示",
-      "description": "在畫面上方顯示操作提示的橫列"
+      "description": "在畫面上方顯示操作提示的橫列",
+      "hideConfirm": "將隱藏提示列。可以在設定中重新顯示。"
     },
     "citizenVoice": {
       "label": "市民心聲",

@@ -60,7 +60,8 @@
       "label": "Thanh gợi ý",
       "show": "Hiện",
       "hide": "Ẩn",
-      "description": "Thanh ở phía trên màn hình hiển thị gợi ý thao tác"
+      "description": "Thanh ở phía trên màn hình hiển thị gợi ý thao tác",
+      "hideConfirm": "Thanh gợi ý sẽ bị ẩn. Bạn có thể hiện lại trong Cài đặt."
     },
     "citizenVoice": {
       "label": "Tiếng nói công dân",

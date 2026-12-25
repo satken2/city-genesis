@@ -60,7 +60,8 @@
       "label": "Tippsáv",
       "show": "Megjelenítés",
       "hide": "Elrejtés",
-      "description": "A képernyő tetején kezelési tippeket megjelenítő sáv"
+      "description": "A képernyő tetején kezelési tippeket megjelenítő sáv",
+      "hideConfirm": "A tippsáv el lesz rejtve. A Beállításokban újra megjelenítheted."
     },
     "citizenVoice": {
       "label": "A polgárok hangja",

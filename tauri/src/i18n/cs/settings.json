@@ -60,7 +60,8 @@
       "label": "Panel nápovědy",
       "show": "Zobrazit",
       "hide": "Skrýt",
-      "description": "Panel v horní části obrazovky s nápovědou k ovládání"
+      "description": "Panel v horní části obrazovky s nápovědou k ovládání",
+      "hideConfirm": "Panel nápovědy bude skryt. Znovu ho můžete zobrazit v Nastavení."
     },
     "citizenVoice": {
       "label": "Hlasy občanů",

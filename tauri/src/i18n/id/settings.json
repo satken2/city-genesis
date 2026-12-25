@@ -60,7 +60,8 @@
       "label": "Bilah petunjuk",
       "show": "Tampilkan",
       "hide": "Sembunyikan",
-      "description": "Bilah di bagian atas layar yang menampilkan petunjuk pengoperasian"
+      "description": "Bilah di bagian atas layar yang menampilkan petunjuk pengoperasian",
+      "hideConfirm": "Bilah petunjuk akan disembunyikan. Anda dapat menampilkannya kembali di Pengaturan."
     },
     "citizenVoice": {
       "label": "Suara warga",

@@ -60,7 +60,8 @@
       "label": "Tipslinje",
       "show": "Vis",
       "hide": "Skjul",
-      "description": "Linje øverst på skjermen som viser tips om hvordan du styrer spillet"
+      "description": "Linje øverst på skjermen som viser tips om hvordan du styrer spillet",
+      "hideConfirm": "Tipslinjen skjules. Du kan vise den igjen i Innstillinger."
     },
     "citizenVoice": {
       "label": "Innbyggernes stemme",
