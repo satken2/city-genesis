@@ -4,6 +4,7 @@
  * `usePublicServiceGauges`. High-voltage goods are converted to service units there; do not use their actual
  * production or demand. Demand above capacity appears as a full bar, with the ratio in the tooltip.
  * The trade bar fills trade hub handling against hub capacity in the same way.
+ * Every bar turns orange above 75% of capacity, and red with the alert icon's pulse above 90%.
  * Use equal heights since absolute quantities with different units cannot be compared.
  * A cross replaces the bar while the city has no active facility able to supply it (`isSupplyMissing`); the display
  * tray hides its missing-facility card once an active or constructing facility exists (`isFacilityMissing`).
@@ -33,14 +34,19 @@ const GAUGE_ICON_SHAPE: Record<SupplyGauge["id"], GaugeIcon> = {
   [TRADE_GAUGE]: "ship",
 };
 
+/** Load / capacity ratios above which a bar turns orange, and red with blinking. */
+const HIGH_LOAD_RATIO = 0.75;
+const CRITICAL_LOAD_RATIO = 0.9;
+
 /** One bar filled by load / capacity. Load is null before retrieval, leaving an unfilled bar outline. */
 function GaugeColumn({ label, gauge, icon }: { label: string; gauge: SupplyGauge; icon: GaugeIcon }) {
   const { load, capacity } = gauge;
   const missing = isSupplyMissing(gauge);
   const ratio = load !== null && capacity > 0 ? load / capacity : 0;
+  const levelClass = ratio > CRITICAL_LOAD_RATIO ? " psg-track--critical" : ratio > HIGH_LOAD_RATIO ? " psg-track--high" : "";
   return (
     <span className="psg-col" title={load !== null && !missing ? `${label} ${Math.round(ratio * 100)}%` : label}>
-      <span className="psg-track">
+      <span className={`psg-track${levelClass}`}>
         {missing ? (
           <svg className="psg-missing" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" />
