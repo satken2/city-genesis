@@ -11,7 +11,8 @@ using UnityEngine;
 /// All follow one rule. A gate opens on the road-facing edge, a spine road runs in from it along one side, and rows lie across
 /// the site one behind another. A row repeats its parts at their authored size wherever they fit, so the number of units follows the
 /// site size and an irregular site simply loses the units that do not fit. Each plant only lists its rows from the front, most
-/// essential first: a shallow site keeps the essential rows and a deep one repeats the cycle behind a cross road.
+/// essential first: a shallow site keeps the essential rows and a deep one repeats the cycle behind a cross road. A site that takes
+/// none of them gets one small unit.
 /// Built in local coordinates relative to the road-facing edge (s along the edge, t inward), mirrored left/right by the seed.
 /// Parts missing from the model folder are skipped.
 /// </summary>
@@ -21,12 +22,14 @@ public static partial class OpenSpaceLayout
     const double FacilityRoad = 6.0;            // Service road width (m).
     const double FacilityFenceInset = .3;       // Fence line inside the site edge (m), as the shared site decorations place it.
     const int MaxFacilityProps = 4000;
+    const double StartStep = .25;               // First step in which a row looks further in for room (m). Each step is StartGrowth times the last.
+    const double StartGrowth = 1.25;
     const double ScatterTurn = Math.PI * 25 / 180;  // Largest turn of a loose thing off the site's axes (rad).
 
     /// <summary>Parts the plant plans place, for resolving them from the model folder.</summary>
     public static readonly string[] FacilityParts = { "site_main", "site_garage", "site_annex", "gate", "site_asphalt", "site_gravel", "site_light", "site_pipe", "site_office",
         "site_transformer", "site_regulator", "site_switchgear", "site_gantry",
-        "site_pump", "site_generator", "site_tank", "site_pctank", "site_reservoir",
+        "site_pump", "site_generator", "site_tank", "site_pctank", "site_reservoir", "site_booster",
         "site_blower", "site_digester", "site_clarifier", "site_basin",
         "site_plant", "site_shed", "site_bunker", "site_scale",
         "site_crusher", "site_conveyor", "site_rom", "site_workshop", "site_pond",
@@ -232,22 +235,64 @@ public static partial class OpenSpaceLayout
             if (CarsFollowUse) Plan.Props[Plan.Props.Count - 1].Use = Mathf.Max(draw / chance, 1e-4f);
         }
 
+        double ListLeft => Roads ? GateS + FacilityRoad * .5 + 1.5 : Env.MinX;  // Where a ListRow starts: beside the spine road.
+
+        /// <summary>Where along s, from left on, the band from t to t+across first has room for a length along. NaN without room.</summary>
+        double Room(double t, double along, double across, double left)
+        {
+            foreach (var (lo, hi) in Stretches(t, across))
+                if (hi - Math.Max(lo, left) + 1e-6 >= along) return Math.Max(lo, left);
+            return double.NaN;
+        }
+
+        /// <summary>
+        /// The shallowest depth from t on where a <see cref="ListRow"/> of the items has room for the first of them that fits at all.
+        /// A frontage that is not straight leaves no width right at the site's edge. Env.MaxY, where no row fits, when none does.
+        /// </summary>
+        public double Start(double t, params (string part, Face face)[] items)
+        {
+            foreach (var (part, face) in items)
+            {
+                double at = Start(t, part, face == Face.Spine, ListLeft);
+                if (at < Env.MaxY) return at;
+            }
+            return Env.MaxY;
+        }
+
+        /// <summary>The same for a <see cref="Row"/> of the part.</summary>
+        public double Start(double t, string part) => Start(t, part, false, double.NegativeInfinity);
+
+        double Start(double t, string part, bool side, double left)
+        {
+            if (!Sizes.TryGetValue(part, out var size)) return Env.MaxY;
+            double along = side ? size.y : size.x, across = side ? size.x : size.y;
+            for (double step = StartStep; t + across <= Env.MaxY + 1e-6; t += step, step *= StartGrowth)
+                if (!double.IsNaN(Room(t, along, across, left))) return t;
+            return Env.MaxY;
+        }
+
+        /// <summary>Place the first of the parts that fits the site at all, facing the street or turned along the site.</summary>
+        public void Lone(string[] parts)
+        {
+            foreach (string part in parts)
+                foreach (Face face in new[] { Face.Street, Face.Spine })
+                    if (ListRow(Start(Env.MinY, (part, face)), 0, new[] { (part, face) }) > 0) return;
+        }
+
         /// <summary>
         /// Row of one-off buildings at depth t: the listed parts once each in order, outward from the spine road, then filler parts
         /// while they fit (up to fillLimit), facing the street. Returns the depth taken.
         /// </summary>
         public double ListRow(double t, double gap, (string part, Face face)[] items, string filler = null, int fillLimit = 0)
         {
-            double cursor = Roads ? GateS + FacilityRoad * .5 + 1.5 : Env.MinX, depth = 0;
+            double cursor = ListLeft, depth = 0;
             for (int i = 0; i < items.Length + fillLimit; i++)
             {
                 string part = i < items.Length ? items[i].part : filler;
                 Face face = i < items.Length ? items[i].face : Face.Street;
                 if (part == null || !Sizes.TryGetValue(part, out var size)) continue;
                 bool side = face == Face.Spine;
-                double along = side ? size.y : size.x, across = side ? size.x : size.y, at = double.NaN;
-                foreach (var (lo, hi) in Stretches(t, across))
-                    if (hi - Math.Max(lo, cursor) + 1e-6 >= along) { at = Math.Max(lo, cursor); break; }
+                double along = side ? size.y : size.x, across = side ? size.x : size.y, at = Room(t, along, across, cursor);
                 if (double.IsNaN(at) || !Put(part, at + along * .5, t + across * .5, side ? -1 : 0, side ? 0 : face == Face.Yard ? 1 : -1)) continue;
                 cursor = at + along + gap;
                 depth = Math.Max(depth, across);
@@ -533,21 +578,42 @@ public static partial class OpenSpaceLayout
         return yard;
     }
 
+    /// <summary>What a utility plant falls back to on a site none of its rows fit. A model folder holds only its own plant's.</summary>
+    static readonly string[] SmallUnits = { "site_regulator", "site_switchgear", "site_booster", "site_digester" };
+
+    static void UtilityPlant(Plan p, int modelType, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    {
+        // A site too narrow for a unit beside the spine road goes without service roads.
+        foreach (bool roads in new[] { true, false })
+        {
+            var y = OpenYard(p, seed, sizes, modelType == Constants.MODEL_WASTE_PLANT, double.NaN, roads);
+            if (y == null) return;
+            if (modelType == Constants.MODEL_SUBSTATION) Substation(y);
+            else if (modelType == Constants.MODEL_WATER_STATION) WaterStation(y);
+            else if (modelType == Constants.MODEL_SEWAGE_PLANT) SewagePlant(y);
+            else WastePlant(y);
+            if (p.Props.Count == 0 && !y.Roads) y.Lone(SmallUnits);
+            if (p.Props.Count > 0 || !y.Roads) { y.Close(); return; }
+        }
+    }
+
     /// <summary>
     /// Substation: control building at the gate, then banks of bays one gantry span wide. Each bay lines up a transformer, a regulator,
-    /// and switchgear in front of its line gantry.
+    /// and switchgear in front of its line gantry. The control building gives way where it would leave no room for a transformer.
     /// </summary>
-    static void Substation(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static void Substation(FacilityYard y)
     {
-        var y = OpenYard(p, seed, sizes);
-        if (y == null) return;
-        double t = y.Env.MinY, d = y.ListRow(t, 2, new[] { ("site_office", Face.Spine) });
-        if (d > 0) t += d + 2;
-        double bay = sizes.TryGetValue("site_gantry", out var gantry) ? gantry.x : 0;
+        const double roadGap = 1.5;
+        var entry = ("site_office", Face.Spine);
+        double t = y.Start(y.Env.MinY, entry), d;
+        double behind = t + (y.Sizes.TryGetValue("site_office", out var office) ? office.x : 0) + 2;
+        if (y.Start(behind + (y.Roads ? FacilityRoad + roadGap : 0), "site_transformer") >= y.Env.MaxY) t = y.Env.MinY;
+        else if (y.ListRow(t, 2, new[] { entry }) > 0) t = behind;
+        double bay = y.Sizes.TryGetValue("site_gantry", out var gantry) ? gantry.x : 0;
         var rows = new (string part, double behind)[] { ("site_transformer", 2), ("site_regulator", 1.5), ("site_switchgear", 1.5), ("site_gantry", 2) };
         while (true)
         {
-            double road = y.CrossRoad(t), at = t + (road > 0 ? road + 1.5 : 0), start = at;
+            double road = y.CrossRoad(t), at = y.Start(t + (road > 0 ? road + roadGap : 0), rows[0].part), start = at;
             foreach (var row in rows)
             {
                 if ((d = y.Row(at, row.part, 1.8, bay)) <= 0) break;
@@ -556,27 +622,25 @@ public static partial class OpenSpaceLayout
             if (at == start) { if (road > 0) y.DropCrossRoad(); break; }
             t = at;
         }
-        y.Close();
     }
 
     /// <summary>
     /// Water station: pump house, generator, and surge tanks at the gate; behind a cross road, a field of buried reservoirs with
     /// header pipes in the gaps between rows, joined by a trunk pipe, and one elevated tank in the far rear corner.
     /// </summary>
-    static void WaterStation(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static void WaterStation(FacilityYard y)
     {
-        var y = OpenYard(p, seed, sizes);
-        if (y == null) return;
         const double gap = 4;
-        double t = y.Env.MinY, d = y.ListRow(t, 2.5, new[] { ("site_pump", Face.Street), ("site_generator", Face.Street), ("site_tank", Face.Street), ("site_tank", Face.Street) });
+        var entry = new[] { ("site_pump", Face.Street), ("site_generator", Face.Street), ("site_tank", Face.Street), ("site_tank", Face.Street) };
+        double t = y.Start(y.Env.MinY, entry), d = y.ListRow(t, 2.5, entry);
         if (d > 0) t += d + 2;
         double road = y.CrossRoad(t);
         t += road > 0 ? road + gap : 0;
-        if (sizes.TryGetValue("site_pctank", out var tank))
+        if (y.Sizes.TryGetValue("site_pctank", out var tank))
             y.Put("site_pctank", y.Env.MaxX - tank.x * .5, y.Env.MaxY - tank.y * .5, 0, -1);
         var headers = new List<(double s0, double s1, double t)>();
         var placed = new List<Coordinate>();
-        while ((d = y.Row(t, "site_reservoir", gap, 0, placed)) > 0)
+        while ((d = y.Row(t = y.Start(t, "site_reservoir"), "site_reservoir", gap, 0, placed)) > 0)
         {
             double s0 = double.MaxValue, s1 = double.MinValue;
             foreach (var c in placed) { s0 = Math.Min(s0, c.X); s1 = Math.Max(s1, c.X); }
@@ -590,25 +654,23 @@ public static partial class OpenSpaceLayout
         foreach (var h in headers) trunk = Math.Min(trunk, h.s0 - gap * .5);
         foreach (var h in headers) y.PipeRun(headers.Count > 1 ? trunk : h.s0, h.t, h.s1, h.t);
         if (headers.Count > 1) y.PipeRun(trunk, headers[0].t, trunk, headers[headers.Count - 1].t);
-        y.Close();
     }
 
     /// <summary>
     /// Sewage plant: office, blower house, and digesters at the gate; behind each cross road, a row of clarifiers and a row of
     /// reaction basins of the same width, each basin piped to the clarifier in front of it.
     /// </summary>
-    static void SewagePlant(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static void SewagePlant(FacilityYard y)
     {
-        var y = OpenYard(p, seed, sizes);
-        if (y == null) return;
         const double gap = 4;
-        double t = y.Env.MinY, d = y.ListRow(t, 2.5, new[] { ("site_office", Face.Street), ("site_blower", Face.Street) }, "site_digester", 4);
+        var entry = new[] { ("site_office", Face.Street), ("site_blower", Face.Street) };
+        double t = y.Start(y.Env.MinY, entry), d = y.ListRow(t, 2.5, entry, "site_digester", 4);
         if (d > 0) t += d + 2;
         var clarifiers = new List<Coordinate>();
         var basins = new List<Coordinate>();
         while (true)
         {
-            double road = y.CrossRoad(t), at = t + (road > 0 ? road + 2 : 0);
+            double road = y.CrossRoad(t), at = y.Start(t + (road > 0 ? road + 2 : 0), "site_clarifier");
             clarifiers.Clear(); basins.Clear();
             double front = y.Row(at, "site_clarifier", gap, 0, clarifiers);
             if (front > 0) at += front + gap;
@@ -623,31 +685,28 @@ public static partial class OpenSpaceLayout
             }
             t = at;
         }
-        y.Close();
     }
 
     /// <summary>
     /// Waste plant: incinerator plants behind a cross road with a weighbridge on it, then the office, a shed, and bunkers behind them.
     /// The road behind the plants and one along the far side close the loop the collection trucks drive.
     /// </summary>
-    static void WastePlant(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
+    static void WastePlant(FacilityYard y)
     {
-        var y = OpenYard(p, seed, sizes, true);
-        if (y == null) return;
         double t = y.Env.MinY, d;
         bool any = false;
         while (true)
         {
-            double road = y.CrossRoad(t), at = t + (road > 0 ? road + 2 : 0);
+            double road = y.CrossRoad(t), at = y.Start(t + (road > 0 ? road + 2 : 0), "site_plant");
             if ((d = y.Row(at, "site_plant", 12)) <= 0) { if (road > 0) y.DropCrossRoad(); break; }
-            if (!any && road > 0 && sizes.TryGetValue("site_scale", out var scale))
+            if (!any && road > 0 && y.Sizes.TryGetValue("site_scale", out var scale))
                 y.Add("site_scale", y.GateS + FacilityRoad + scale.x * .5, t + scale.y * .5 + .2, 0, -1, true);
             t = at + d + 2;
             any = true;
         }
         if (any && (d = y.CrossRoad(t)) > 0) t += d + 2;
-        y.ListRow(t, 3, new[] { ("site_office", Face.Street), ("site_shed", Face.Street), ("site_bunker", Face.Street), ("site_bunker", Face.Street) });
-        y.Close();
+        var rear = new[] { ("site_office", Face.Street), ("site_shed", Face.Street), ("site_bunker", Face.Street), ("site_bunker", Face.Street) };
+        y.ListRow(y.Start(t, rear), 3, rear);
     }
 
     const double PitOutlet = 8.0;        // From a crusher's center to its screen tower, where the yard conveyor starts (m), as site_crusher is authored.

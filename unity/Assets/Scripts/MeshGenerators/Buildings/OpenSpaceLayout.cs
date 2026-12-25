@@ -109,10 +109,8 @@ public static partial class OpenSpaceLayout
         if (polygon == null || polygon.Length < 3) return plan;
         uint seed = (uint)Mathf.RoundToInt(Mathf.Clamp01(visualVariant2)*1000000f);
         if (modelType == Constants.MODEL_PARK) { plan.IsPark = true; Park(plan, seed, visualVariant3, partSizes); return plan; }
-        if (modelType == Constants.MODEL_SUBSTATION) { Substation(plan, seed, partSizes); return plan; }
-        if (modelType == Constants.MODEL_WATER_STATION) { WaterStation(plan, seed, partSizes); return plan; }
-        if (modelType == Constants.MODEL_SEWAGE_PLANT) { SewagePlant(plan, seed, partSizes); return plan; }
-        if (modelType == Constants.MODEL_WASTE_PLANT) { WastePlant(plan, seed, partSizes); return plan; }
+        if (modelType is Constants.MODEL_SUBSTATION or Constants.MODEL_WATER_STATION or Constants.MODEL_SEWAGE_PLANT or Constants.MODEL_WASTE_PLANT)
+        { UtilityPlant(plan, modelType, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_LANDFILL) { Landfill(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_OPEN_PIT) { OpenPit(plan, seed, partSizes); return plan; }
         if (modelType == Constants.MODEL_QUARRY) { Quarry(plan, seed, partSizes); return plan; }
