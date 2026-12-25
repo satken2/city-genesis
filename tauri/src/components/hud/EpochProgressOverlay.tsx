@@ -1,5 +1,5 @@
 /**
- * Shown over the countdown and start button from epoch start until the controls return: the stage the core is processing,
+ * Shown over the date and start button from epoch start until the controls return: the stage the core is processing,
  * and which epoch of a multi-epoch run it is in.
  */
 import { useTranslation } from "react-i18next";

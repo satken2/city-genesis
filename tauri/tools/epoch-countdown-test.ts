@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import {
+  COUNTDOWN_ALERT_TURN_SECONDS,
   COUNTDOWN_BEEP_SECONDS,
   COUNTDOWN_BLINK_SECONDS,
   evaluateCountdownBeep,
+  isAlertedTurn,
   isCountdownImminent,
   nextCountdownTickDelayMs,
 } from "../src/components/hud/EpochCountdown";
@@ -21,17 +23,19 @@ assert.equal(resolveSfxVolume({ master: 0, sfx: 100 }), 0);
 assert.equal(resolveSfxVolume({ master: 150, sfx: -10 }), 0);
 assert.equal(resolveSfxVolume({ master: Number.NaN, sfx: 70 }), 0);
 
+const turn = { turn: 0, turnStartedAt: 0, countedSeconds: 0 };
+
 // 残り時間計算は、clock の受信時刻より古い now を渡しても残り時間が増えない。
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: true, receivedAt: 1000 }, 900),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: true, receivedAt: 1000 }, 900),
   10,
 );
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: true, receivedAt: 1000 }, 1500),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: true, receivedAt: 1000 }, 1500),
   9.5,
 );
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: false, receivedAt: 1000 }, 5000),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: false, receivedAt: 1000 }, 5000),
   10,
 );
 
@@ -42,6 +46,17 @@ assert.equal(nextCountdownTickDelayMs(9.5), 505);
 assert.equal(nextCountdownTickDelayMs(0.001), 16);
 assert.equal(nextCountdownTickDelayMs(0), null);
 assert.equal(nextCountdownTickDelayMs(-1), null);
+
+// 赤点滅と音で知らせるのは、止めていた間や延長も含めて1分以上かかるターンだけ。
+assert.equal(COUNTDOWN_ALERT_TURN_SECONDS, 60);
+assert.equal(isAlertedTurn(null), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 30, running: true, receivedAt: 0 }), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 5, running: true, receivedAt: 54_000 }), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 5, running: true, receivedAt: 55_000 }), true);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 60, running: true, receivedAt: 0 }), true);
+// 通知の遅れで長さが秒未満だけ足りなくても、1分のターンとして扱う。
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 40, running: true, receivedAt: 19_700 }), true);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 60, running: false, receivedAt: 0 }), false);
 
 // 残り1分未満の赤点滅条件。
 assert.equal(COUNTDOWN_BLINK_SECONDS, 60);
@@ -81,7 +96,6 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
   performance.now = () => fakeNow;
 
   type OscRecord = {
-    type: string;
     freq: number;
     startedAt: number | null;
     stoppedAt: number | null;
@@ -110,7 +124,6 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
     }
     createOscillator() {
       const rec: OscRecord = {
-        type: "",
         freq: 0,
         startedAt: null,
         stoppedAt: null,
@@ -119,8 +132,6 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
       };
       oscillators.push(rec);
       return {
-        get type() { return rec.type; },
-        set type(v: string) { rec.type = v; },
         frequency: { setValueAtTime: (v: number) => { rec.freq = v; } },
         connect() {},
         disconnect() { rec.disconnected = true; },
@@ -163,11 +174,10 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
     assert.equal(createdContexts, 0);
     assert.equal(oscillators.length, 0);
 
-    // 通常の鳴動: 880Hz サイン波、ゲインは volume * 0.6、終了後に disconnect。
+    // 通常の鳴動: 880Hz の正弦波1つ、ゲインは volume * 0.6、終了後に disconnect。
     playCountdownBeep(0.8);
     assert.equal(createdContexts, 1);
     assert.equal(oscillators.length, 1);
-    assert.equal(oscillators[0].type, "sine");
     assert.equal(oscillators[0].freq, 880);
     assert.equal(oscillators[0].startedAt, 12);
     assert.ok((oscillators[0].stoppedAt ?? 0) > 12);
@@ -195,25 +205,25 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(oscillators.length, 2);
 
-    // ターン開始音: 音量 0 なら無音、鳴動時は 440Hz 三角波でサスティン後に減衰する。
+    // ターン開始音: 音量 0 なら無音。鳴動時は高いほど早く消える倍音を同時に鳴らし、重ねても音割れしない。
     resetAudioContextForTest();
     nextState = "running";
     playEpochStartSound(0);
     assert.equal(oscillators.length, 2);
 
-    playEpochStartSound(0.5);
-    assert.equal(oscillators.length, 3);
-    assert.equal(oscillators[2].type, "triangle");
-    assert.equal(oscillators[2].freq, 440);
-    assert.equal(oscillators[2].startedAt, 12);
-    assert.ok(Math.abs((oscillators[2].stoppedAt ?? 0) - 12.46) < 1e-9);
-    assert.ok(Math.abs((gains[2].peak ?? 0) - 0.16) < 1e-9);
-    assert.equal(gains[2].setValues.length, 2);
-    assert.ok(Math.abs(gains[2].setValues[1].time - 12.33) < 1e-9);
-    assert.ok(Math.abs(gains[2].expRamps[0].time - 12.45) < 1e-9);
-    oscillators[2].onended?.();
-    assert.equal(oscillators[2].disconnected, true);
-    assert.equal(gains[2].disconnected, true);
+    playEpochStartSound(1);
+    const partials = oscillators.slice(2).map((oscillator, index) => ({ oscillator, gain: gains[index + 2] }));
+    assert.ok(partials.length > 5);
+    for (const [index, { oscillator, gain }] of partials.entries()) {
+      const next = partials[index + 1]?.oscillator;
+      assert.equal(oscillator.startedAt, 12);
+      assert.ok((oscillator.stoppedAt ?? 0) > gain.expRamps[0].time);
+      if (next && index > 0) assert.ok(next.freq > oscillator.freq && (next.stoppedAt ?? 0) <= (oscillator.stoppedAt ?? 0));
+      oscillator.onended?.();
+      assert.equal(oscillator.disconnected, true);
+      assert.equal(gain.disconnected, true);
+    }
+    assert.ok(partials.reduce((sum, { gain }) => sum + (gain.peak ?? 0), 0) <= 1);
   } finally {
     resetAudioContextForTest();
     performance.now = origPerfNow;
@@ -225,4 +235,4 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
   }
 }
 
-console.log("PASS: countdown tick delay, 1-minute blink, 10-second beep deduplication and Web Audio synthesis");
+console.log("PASS: countdown tick delay, alerts only in turns of a minute or longer, 1-minute blink, 10-second beep deduplication and Web Audio synthesis");

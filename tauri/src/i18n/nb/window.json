@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Skrivebeskyttet modus",
     "trayUnverified": "Ikke verifisert · demo",
     "cockpitUnstarted": "Ikke påbegynt: {{scheduled}} · Venter på byggestart: {{pending}}",
-    "cockpitFirstTurn": "Trykk på «Start» for å gå videre til neste runde",
     "bulldozerOn": "Bulldoser: PÅ (klikk for å fjerne)",
     "bulldozerConfirmScatter": "Alle dekorobjektene «{{name}}» i spredningsområdet slettes, sammen med hele området. Vil du virkelig slette dem?",
     "bulldozerConfirmBuilding": "«{{name}}» slettes umiddelbart sammen med leietakere og innbyggere, og kan ikke angres. Vil du virkelig slette den?",

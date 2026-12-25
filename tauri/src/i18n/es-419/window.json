@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Modo de solo lectura",
     "trayUnverified": "No verificado · Demo",
     "cockpitUnstarted": "Sin iniciar: {{scheduled}} · Esperando orden de inicio: {{pending}}",
-    "cockpitFirstTurn": "Presiona «Iniciar» para avanzar al siguiente turno",
     "bulldozerOn": "Bulldozer: ACTIVADO (clic para eliminar)",
     "bulldozerConfirmScatter": "Se eliminarán todos los props “{{name}}” del área dispersa. ¿Eliminar toda el área?",
     "bulldozerConfirmBuilding": "Se eliminará “{{name}}” al instante junto con sus ocupantes y ciudadanos, y no se puede deshacer. ¿Eliminar?",

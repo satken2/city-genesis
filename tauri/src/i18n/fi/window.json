@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Vain luku -tila",
     "trayUnverified": "Vahvistamaton · kokeiluversio",
     "cockpitUnstarted": "Aloittamatta: {{scheduled}} · Odottaa aloituskäskyä: {{pending}}",
-    "cockpitFirstTurn": "Siirry seuraavaan vuoroon painamalla ”Aloita”",
     "bulldozerOn": "Puskutraktori: PÄÄLLÄ (poista napsauttamalla)",
     "bulldozerConfirmScatter": "Tämä poistaa kaikki koriste-esineet ”{{name}}” koko levitysalueelta. Haluatko varmasti poistaa ne?",
     "bulldozerConfirmBuilding": "”{{name}}” poistetaan heti vuokralaisineen ja asukkaineen, eikä sitä voi perua. Haluatko varmasti poistaa sen?",

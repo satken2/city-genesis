@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Alleen-lezenmodus",
     "trayUnverified": "Niet geverifieerd · demo",
     "cockpitUnstarted": "Niet gestart: {{scheduled}} · Wacht op startopdracht: {{pending}}",
-    "cockpitFirstTurn": "Druk op “Starten” om naar de volgende beurt te gaan",
     "bulldozerOn": "Bulldozer: AAN (klik om te verwijderen)",
     "bulldozerConfirmScatter": "Hiermee verwijder je alle verspreide decorobjecten “{{name}}” in het hele gebied. Het hele gebied verwijderen?",
     "bulldozerConfirmBuilding": "Hiermee verwijder je “{{name}}” direct met huurders en burgers; dit kan niet ongedaan worden gemaakt. Toch verwijderen?",

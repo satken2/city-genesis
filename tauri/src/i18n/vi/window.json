@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Chế độ chỉ đọc",
     "trayUnverified": "Chưa xác thực · Bản dùng thử",
     "cockpitUnstarted": "Chưa khởi công: {{scheduled}} · Chờ lệnh khởi công: {{pending}}",
-    "cockpitFirstTurn": "Nhấn “Bắt đầu” để sang lượt tiếp theo",
     "bulldozerOn": "Xe ủi: BẬT (nhấp để xóa)",
     "bulldozerConfirmScatter": "Thao tác này sẽ xóa toàn bộ vật trang trí “{{name}}” được đặt theo vùng, cùng với cả vùng rải. Bạn có chắc muốn xóa?",
     "bulldozerConfirmBuilding": "Thao tác này sẽ xóa ngay “{{name}}” cùng người thuê và công dân, không thể hoàn tác. Bạn có chắc muốn xóa?",

@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Nur-Lese-Modus",
     "trayUnverified": "Nicht verifiziert · Demo",
     "cockpitUnstarted": "Nicht begonnen: {{scheduled}} · Warten auf Baufreigabe: {{pending}}",
-    "cockpitFirstTurn": "Drücken Sie „Start“, um zur nächsten Runde zu gelangen",
     "bulldozerOn": "Bulldozer: EIN (zum Entfernen klicken)",
     "bulldozerConfirmScatter": "Alle flächig verteilten Dekorationsobjekte „{{name}}“ werden samt ihrer Verteilungsfläche gelöscht. Wirklich löschen?",
     "bulldozerConfirmBuilding": "„{{name}}“ wird samt Mietern und Bürgern sofort und endgültig gelöscht. Wirklich löschen?",
