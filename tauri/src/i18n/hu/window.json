@@ -376,12 +376,7 @@
     "meterAirPollution": "← Légszennyezés →",
     "meterCrime": "← Közbiztonság hiánya →",
     "meterSunshine": "← Napfény hiánya →",
-    "meterNature": "← Természet gazdagsága →",
-    "resourceOil": "Olajmező",
-    "resourceOre": "Érctelep",
-    "resourceRareMetal": "Ritkafémek",
-    "resourceForest": "Erdő",
-    "resourceWater": "Vízforrás"
+    "meterNature": "← Természet gazdagsága →"
   },
   "grid_settings": {
     "title": "Rács",

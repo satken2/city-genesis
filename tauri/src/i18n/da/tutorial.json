@@ -130,42 +130,37 @@
         "night": "Lad os se på byen om natten en gang til. Nu er der lys i byen, som var mørk før."
       },
       "step21": {
-        "title": "Find en vandkilde",
-        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra vandkilder ved vandkanten eller fra grundvandsmagasiner og sendes ud til byen. Find først ud af, hvor der kan hentes vand ind. Tryk på »Visning« i cockpittet for at åbne visningspanelet.",
-        "show": "Vælg »Naturressourcer« blandt de lodrette faner, og skift til »Vis«. Vandkilder vises med lyseblåt på kortet. Klik på teksten “Vandkilde” på kortet for at åbne detaljerne."
-      },
-      "step22": {
         "title": "Byg et vandindtag",
-        "description": "Et vandindtag skal bygges på jord ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden.",
+        "description": "Nu er det vandets tur. Vandet i hanerne hentes fra vandkilder ved vandkanten eller fra grundvandsmagasiner og sendes ud til byen. Et vandindtag skal bygges på jord ved vandkanten, hvor der er en vandkilde. Det skal også bruge el og arbejdskraft for at køre, og derfor fik vi strømmen frem først. Byg et »Vandindtag« på parcellen med den røde markør oven på vandkilden. Når du vælger anlægget, vises vandkildernes områder på kortet med lyseblåt.",
         "confirmed": "Placeringen af vandindtaget er bekræftet. Tryk på “Næste”."
       },
-      "step23": {
+      "step22": {
         "title": "Byg en vanddistributionsstation",
         "description": "Det vand, der hentes ind, kan ikke leveres direkte til husstandene. Ligesom en transformerstation fordeler el, fordeler en vanddistributionsstation vand til bygningerne i området omkring den. Byg en »Vanddistributionsstation« på parcellen med den røde markør."
       },
-      "step24": {
+      "step23": {
         "title": "Forbind med en vandledning",
         "description": "Der skal en ledning til at føre vandet fra vandindtaget til vanddistributionsstationen. Åbn »Veje, jernbane og infrastruktur« i ikonpanelet, vælg »Vandledning« under »Vand«, og læg den fra vandindtagets tilslutningspunkt til vanddistributionsstationens tilslutningspunkt. Forbind punkterne i en lige linje, så ledningen ikke krydser hovedgaden."
       },
-      "step25": {
+      "step24": {
         "title": "Bekræft vandforsyningen",
         "description": "Tryk på knappen »Ryk datoen frem«, klik på vanddistributionsstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at »Modtaget mængde« for »Råvand under tryk« ikke er 0. Det kan tage nogle måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
-      "step26": {
+      "step25": {
         "title": "Indlem forstadsboligområdet",
         "description": "Nu skal du låse forstadsboligområdet op. Så længe et forstadsboligområde har vejforbindelse, kan du låse det op når som helst. Klik på hængelåsikonet over den røde markør for at åbne detaljepanelet.",
         "annex": "I detaljepanelet kan du se kvalifikationsprofilen for de indbyggere, der kommer til, når området låses op, hvor mange de forventes at blive, og cirka hvor meget el og vand der skal bruges. Betingelserne er opfyldt, så tryk på »Indlem forstaden« for at byde området velkommen i byen, og tryk på »Næste«, når det er gjort."
       },
-      "step27": {
+      "step26": {
         "title": "Åbn en metrolinje",
         "description": "Til sidst åbner vi en linje i den kollektive trafik. Tryk på »+ Ny linje« under »Kollektiv trafik« i ikonpanelet, og vælg »Metrolinje«. Klik efter tur på perronerne ved de to stationer med rød markør, klik på det første stoppested igen for at lukke sløjfen, og tryk på »Bekræft«."
       },
-      "step28": {
+      "step27": {
         "title": "Få metroen til at køre",
         "run": "Det tager tid, før køretøjerne når frem til linjen og begynder at køre. Ryk datoen 1–2 måneder frem.",
         "watch": "Metroen kører. Monorail, LRT, busser, færger og godstog kommer i gang på samme måde, når du åbner en linje."
       },
-      "step29": {
+      "step28": {
         "title": "Grundstenene er lagt",
         "description": "Forbind veje, skaf el og vand, indlem forstæder, og kør kollektiv trafik. Det er grundrytmen i byplanlægning. Du kan spille videre i denne by. Tryk på »Næste« for at afslutte vejledningen i grundlæggende styring."
       }

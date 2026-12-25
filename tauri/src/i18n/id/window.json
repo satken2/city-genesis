@@ -376,12 +376,7 @@
     "meterAirPollution": "← Polusi udara →",
     "meterCrime": "← Kerawanan →",
     "meterSunshine": "← Kurang sinar matahari →",
-    "meterNature": "← Kekayaan alam →",
-    "resourceOil": "Ladang minyak",
-    "resourceOre": "Urat bijih",
-    "resourceRareMetal": "Logam langka",
-    "resourceForest": "Hutan",
-    "resourceWater": "Sumber air"
+    "meterNature": "← Kekayaan alam →"
   },
   "grid_settings": {
     "title": "Grid",

@@ -376,12 +376,7 @@
     "meterAirPollution": "← Luftverschmutzung →",
     "meterCrime": "← Mangelnde Sicherheit →",
     "meterSunshine": "← Mangelnde Besonnung →",
-    "meterNature": "← Naturreichtum →",
-    "resourceOil": "Ölfeld",
-    "resourceOre": "Erzader",
-    "resourceRareMetal": "Seltene Metalle",
-    "resourceForest": "Wald",
-    "resourceWater": "Wasserquelle"
+    "meterNature": "← Naturreichtum →"
   },
   "grid_settings": {
     "title": "Raster",

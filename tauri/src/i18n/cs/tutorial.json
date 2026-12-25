@@ -130,42 +130,37 @@
         "night": "Podívejme se na noční město ještě jednou. Tam, kde byla předtím tma, se teď svítí."
       },
       "step21": {
-        "title": "Najděte vodní zdroj",
-        "description": "Teď přijde na řadu voda. Voda z vodovodu se odebírá z vodních zdrojů u břehu nebo z podzemních zvodní a posílá do města. Nejprve zjistěte, kde se dá voda odebírat. V kokpitu stiskněte tlačítko „Zobrazení“ a otevřete panel zobrazení.",
-        "show": "Na svislých kartách vyberte „Přírodní zdroje“ a přepněte na „Zobrazit“. Vodní zdroje jsou na mapě vyznačeny světle modře. Kliknutím na nápis „Vodní zdroj“ na mapě otevřete podrobnosti."
-      },
-      "step22": {
         "title": "Postavte vodní jímací objekt",
-        "description": "Vodní jímací objekt musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte zařízení „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem.",
+        "description": "Teď přijde na řadu voda. Voda z vodovodu se odebírá z vodních zdrojů u břehu nebo z podzemních zvodní a posílá do města. Vodní jímací objekt musí stát u vody tam, kde je vodní zdroj. K provozu potřebuje také elektřinu a pracovníky – proto jsme nejdřív zavedli elektřinu. Postavte zařízení „Vodní jímací objekt“ na parcele s červenou značkou nad vodním zdrojem. Když objekt vyberete, zobrazí se na mapě oblasti vodních zdrojů světle modře.",
         "confirmed": "Umístění zařízení pro odběr vody je potvrzeno. Klikněte na „Další“."
       },
-      "step23": {
+      "step22": {
         "title": "Postavte rozvodnu vody",
         "description": "Odebranou vodu nelze domácnostem rozvádět přímo. Podobně jako rozvodna rozvádí elektřinu, rozvodna vody rozvádí vodu do budov v celém okolí. Postavte budovu „Rozvodna vody“ na parcele s červenou značkou."
       },
-      "step24": {
+      "step23": {
         "title": "Propojte je přivaděčem",
         "description": "K dopravě vody z vodního jímacího objektu do rozvodny vody potřebujete potrubí. Na panelu ikon stiskněte tlačítko „Silnice, železnice a infrastruktura“, v části „Voda“ zvolte položku „Vodovodní přivaděč“ a veďte potrubí od přípojného bodu vodního jímacího objektu k přípojnému bodu rozvodny vody. Spojte oba body rovnou čarou, aby potrubí nekřížilo hlavní ulici."
       },
-      "step25": {
+      "step24": {
         "title": "Ověřte dodávku vody",
         "description": "Stiskněte tlačítko „Posunout datum“, klikněte na rozvodnu vody, otevřete její detail a na kartě „Nabídka, poptávka a obchod“ zkontrolujte, že hodnota „Přijaté množství“ u položky „Vysokotlaká voda“ není 0. Než se u vodního jímacího objektu sejdou pracovníci a voda dorazí, může to trvat několik měsíců."
       },
-      "step26": {
+      "step25": {
         "title": "Připojte příměstskou obytnou oblast",
         "description": "Odemkněme příměstskou obytnou oblast. Odemknout ji můžete kdykoli, pokud k ní vede silnice. Klikněte na ikonu zámku nad červenou značkou a otevřete panel podrobností.",
         "annex": "V panelu podrobností zjistíte, jakou kvalifikaci mají obyvatelé, kteří po odemknutí přibudou, kolik se jich očekává a kolik elektřiny a vody bude přibližně potřeba. Všechny podmínky jsou splněny, proto tlačítkem „Připojit předměstí“ připojte příměstskou obytnou oblast k městu a po dokončení stiskněte tlačítko „Další“."
       },
-      "step27": {
+      "step26": {
         "title": "Otevřete linku metra",
         "description": "Nakonec otevřeme linku veřejné dopravy. Na panelu ikon v části „Veřejná doprava“ stiskněte „+ Nová linka“ a vyberte „Linka metra“. Postupně klikněte na nástupiště obou stanic s červenou značkou, dalším kliknutím na první zastávku uzavřete okruh a stiskněte „Potvrdit“."
       },
-      "step28": {
+      "step27": {
         "title": "Rozjeďte metro",
         "run": "Než vozidla na linku dorazí a začnou jezdit, chvíli to trvá. Posuňte datum o 1–2 měsíce.",
         "watch": "Metro jezdí. Monorail, LRT, autobusy, trajekty i nákladní vlaky se rozjedou stejně, jakmile otevřete linku."
       },
-      "step29": {
+      "step28": {
         "title": "Základy budování města jsou hotové",
         "description": "Propojit silnice, zajistit elektřinu s vodou, připojovat předměstí a rozjet veřejnou dopravu – to je základní postup budování města. V tomto městě můžete hrát dál. Stiskněte „Další“ a dokončete výuku základního ovládání."
       }

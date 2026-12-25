@@ -42,6 +42,7 @@
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
 #include "Assets/Shaders/WaterNoise.hlsl"
+#include "Assets/Shaders/ResourceMap.hlsl"
 
 #define WATER_REFLECTANCE 0.02
 #define WATER_IOR 1.33
@@ -260,6 +261,10 @@ half4 WaterFragment(Varyings IN) : SV_Target
     float3 bottomShare = transmittance * (1.0 - fresnel) * (1.0 - foamMask);
     half3  fogShare    = MixFog(half3(0, 0, 0), inputData.fogCoord);
     color.rgb = MixFog(color.rgb, inputData.fogCoord) + bottomShare * (refracted - fogShare);
+
+    // --- Natural resource areas: the bottom carries its own paint, so paint only the share of light the water itself returns.
+    //     Painting both in full would show boundaries twice in shallow water. ---
+    color.rgb = lerp(ApplyResourceMap(color.rgb, positionWS), color.rgb, saturate(bottomShare.g));
 
     // --- 港の建設中: 必要な岸壁水深に届かない水面を塗る(ちょうど必要水深なら届く。コアの立地判定と同じ) ---
     float tooShallow = 1.0 - step(_RequiredBerthDepth, waterDepth);

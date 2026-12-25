@@ -5,7 +5,9 @@ import { resolveDisplayIcon, DISPLAY_LAYERS } from "./displayConstants";
 import type { DisplayLayer, DisplayMode } from "./displayConstants";
 import type { DisplaySelection } from "./useDisplayOptions";
 import { useDisplayOptions } from "./useDisplayOptions";
+import { resourceColor } from "./resourceColors";
 import { useMasterData } from "../../contexts/MasterDataContext";
+import type { MasterData } from "../../types";
 import {
   ALERT_AGENT_CONSTRUCTION_SHORTAGE,
   ALERT_AGENT_CRIME,
@@ -87,7 +89,7 @@ type LegendInfo = {
  * Resolve legend information from layer and mode IDs.
  * Treat modes without a defined legend as "none" and return placeholder explanatory text.
  */
-function getLegendInfo(layerId: string, modeId: string, t: TFunction): LegendInfo {
+function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData: MasterData | null): LegendInfo {
   if (layerId === "transit") {
     return { type: "none" };
   }
@@ -265,13 +267,10 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction): LegendInf
         return {
           type: "color",
           description: t("display.descResourceVisible"),
-          items: [
-            { color: "#262626", label: t("display.resourceOil") },
-            { color: "#e6991a", label: t("display.resourceOre") },
-            { color: "#9c27b0", label: t("display.resourceRareMetal") },
-            { color: "#2e7d32", label: t("display.resourceForest") },
-            { color: "#0099e6", label: t("display.resourceWater") },
-          ],
+          items: Object.values(masterData?.resource_types ?? {}).map((type) => ({
+            color: resourceColor(type.product_id),
+            label: type.display_name,
+          })),
         };
       case "hidden":
       default:
@@ -778,7 +777,7 @@ function LegendArea({
   modeId: string;
 }) {
   const { t } = useTranslation();
-  const info = getLegendInfo(layerId, modeId, t);
+  const info = getLegendInfo(layerId, modeId, t, useMasterData());
 
   if (!info.description && info.type === "none") {
     return null;

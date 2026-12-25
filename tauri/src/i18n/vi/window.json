@@ -376,12 +376,7 @@
     "meterAirPollution": "← Ô nhiễm không khí →",
     "meterCrime": "← Mức mất an ninh →",
     "meterSunshine": "← Mức thiếu nắng →",
-    "meterNature": "← Mức độ thiên nhiên →",
-    "resourceOil": "Mỏ dầu",
-    "resourceOre": "Mạch quặng",
-    "resourceRareMetal": "Kim loại hiếm",
-    "resourceForest": "Rừng",
-    "resourceWater": "Nguồn nước"
+    "meterNature": "← Mức độ thiên nhiên →"
   },
   "grid_settings": {
     "title": "Lưới",

@@ -376,12 +376,7 @@
     "meterAirPollution": "← Luftföroreningar →",
     "meterCrime": "← Otrygghet →",
     "meterSunshine": "← Dåligt solljus →",
-    "meterNature": "← Rik natur →",
-    "resourceOil": "Oljefält",
-    "resourceOre": "Malmfyndighet",
-    "resourceRareMetal": "Sällsynta metaller",
-    "resourceForest": "Skog",
-    "resourceWater": "Vattentäkt"
+    "meterNature": "← Rik natur →"
   },
   "grid_settings": {
     "title": "Rutnät",

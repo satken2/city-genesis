@@ -376,12 +376,7 @@
     "meterAirPollution": "← Ατμοσφαιρική ρύπανση →",
     "meterCrime": "← Χαμηλή δημόσια ασφάλεια →",
     "meterSunshine": "← Φτωχή ηλιοφάνεια →",
-    "meterNature": "← Πλούτος φύσης →",
-    "resourceOil": "Κοίτασμα πετρελαίου",
-    "resourceOre": "Κοίτασμα μεταλλεύματος",
-    "resourceRareMetal": "Σπάνια μέταλλα",
-    "resourceForest": "Δάσος",
-    "resourceWater": "Πηγή νερού"
+    "meterNature": "← Πλούτος φύσης →"
   },
   "grid_settings": {
     "title": "Πλέγμα",

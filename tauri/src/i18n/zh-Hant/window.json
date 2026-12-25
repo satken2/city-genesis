@@ -376,12 +376,7 @@
     "meterAirPollution": "← 空氣污染 →",
     "meterCrime": "← 治安惡劣 →",
     "meterSunshine": "← 日照不足 →",
-    "meterNature": "← 自然豐富度 →",
-    "resourceOil": "油田",
-    "resourceOre": "礦脈",
-    "resourceRareMetal": "稀有金屬",
-    "resourceForest": "森林",
-    "resourceWater": "水源"
+    "meterNature": "← 自然豐富度 →"
   },
   "grid_settings": {
     "title": "格線",

@@ -130,42 +130,37 @@
         "night": "Sehen wir uns die Stadt noch einmal bei Nacht an. Eben lag sie noch im Dunkeln, jetzt brennt dort Licht."
       },
       "step21": {
-        "title": "Eine Wasserquelle suchen",
-        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer oder aus einem Grundwasserleiter entnommen und in den Ort geleitet. Finden Sie zuerst heraus, wo sich Wasser entnehmen lässt. Klicken Sie im Cockpit auf „Anzeige“, um das Anzeigepanel zu öffnen.",
-        "show": "Wählen Sie in den senkrecht angeordneten Reitern „Natürliche Ressourcen“ und schalten Sie auf „Sichtbar“ um. Wasserquellen werden auf der Karte hellblau dargestellt. Klicken Sie auf der Karte auf den Schriftzug „Wasserquelle“, um die Details zu öffnen."
-      },
-      "step22": {
         "title": "Eine Wasserfassung bauen",
-        "description": "Eine Wasserfassung muss am Ufer gebaut werden, und zwar dort, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“.",
+        "description": "Als Nächstes ist die Wasserversorgung an der Reihe. Leitungswasser wird aus einer Wasserquelle am Ufer oder aus einem Grundwasserleiter entnommen und in den Ort geleitet. Eine Wasserfassung muss am Ufer gebaut werden, und zwar dort, wo es eine Wasserquelle gibt. Für den Betrieb braucht sie außerdem Strom und Arbeitskräfte. Deshalb wurde zuerst der Strom angeschlossen. Bauen Sie auf dem Grundstück mit der roten Markierung über der Wasserquelle eine „Wasserfassung“. Sobald Sie die Anlage auswählen, werden die Bereiche der Wasserquellen auf der Karte hellblau angezeigt.",
         "confirmed": "Der Standort der Wasserentnahmeanlage ist bestätigt. Klicke auf „Weiter“."
       },
-      "step23": {
+      "step22": {
         "title": "Eine Wasserverteilanlage bauen",
         "description": "Das entnommene Wasser lässt sich nicht direkt an die Haushalte verteilen. So wie das Umspannwerk den Strom verteilt, verteilt die Wasserverteilanlage das Wasser an die Gebäude in der Umgebung. Bauen Sie auf dem Grundstück mit der roten Markierung eine „Wasserverteilanlage“."
       },
-      "step24": {
+      "step23": {
         "title": "Mit einer Fernwasserleitung verbinden",
         "description": "Sie brauchen eine Leitung, die das Wasser von der Wasserfassung zur Wasserverteilanlage transportiert. Öffnen Sie in der Symbolleiste „Straßen, Bahnen und Infrastruktur“, wählen Sie unter „Wasser“ die „Fernwasserleitung“ und verlegen Sie die Leitung vom Anschluss der Wasserfassung zum Anschluss der Wasserverteilanlage. Verbinden Sie die Anschlüsse geradlinig, damit die Leitung die Hauptstraße nicht kreuzt."
       },
-      "step25": {
+      "step24": {
         "title": "Die Wasserversorgung prüfen",
         "description": "Klicken Sie auf die Schaltfläche „Datum vorrücken“ und dann auf die Wasserverteilanlage, um ihre Details zu öffnen. Prüfen Sie im Reiter „Angebot, Nachfrage & Handel“, dass der Wert „Empfangene Menge“ für Hochdruckwasser nicht 0 ist. Bis sich bei der Wasserfassung Arbeitskräfte einfinden und das Wasser ankommt, können einige Monate vergehen."
       },
-      "step26": {
+      "step25": {
         "title": "Vorort-Wohngebiet eingemeinden",
         "description": "Schalten Sie nun das Vorort-Wohngebiet frei. Ein Vorort-Wohngebiet lässt sich jederzeit freischalten, sofern es an eine Straße angeschlossen ist. Klicken Sie auf das Vorhängeschloss-Symbol über der roten Markierung, um das Detailpanel zu öffnen.",
         "annex": "Im Detailpanel sehen Sie das Qualifikationsprofil und die erwartete Zahl der Einwohner, die beim Freischalten hinzukommen, sowie den ungefähren Strom- und Wasserbedarf. Alle Voraussetzungen sind erfüllt: Klicken Sie auf „Vorort eingemeinden“, um das Gebiet in die Stadt aufzunehmen, und wenn das abgeschlossen ist, auf „Weiter“."
       },
-      "step27": {
+      "step26": {
         "title": "Eine U-Bahn-Linie eröffnen",
         "description": "Zum Schluss eröffnen wir eine Linie im öffentlichen Verkehr. Klicken Sie in der Symbolleiste unter „Öffentlicher Verkehr“ auf „Neue Linie“ und wählen Sie „U-Bahn-Linie“. Klicken Sie nacheinander auf die Bahnsteige der beiden Stationen mit roter Markierung, dann erneut auf die erste Haltestelle, um den Rundkurs zu schließen, und klicken Sie auf „Bestätigen“."
       },
-      "step28": {
+      "step27": {
         "title": "Die U-Bahn fahren lassen",
         "run": "Bis die Fahrzeuge auf der Linie eintreffen und losfahren, dauert es etwas. Rücken Sie das Datum um 1–2 Monate vor.",
         "watch": "Die U-Bahn fährt. Einschienenbahn, Stadtbahn, Busse, Fähren und Güterzüge fahren genauso, sobald Sie eine Linie eröffnen."
       },
-      "step29": {
+      "step28": {
         "title": "Die Grundlagen des Städtebaus sind geschafft",
         "description": "Straßen verbinden, Strom und Wasser liefern, Vororte aufnehmen und öffentlichen Verkehr anbieten – das ist der Grundablauf des Städtebaus. Sie können in dieser Stadt weiterspielen. Klicken Sie auf „Weiter“, um das Tutorial zur Grundsteuerung abzuschließen."
       }

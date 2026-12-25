@@ -130,42 +130,37 @@
         "night": "Mari lihat sekali lagi kota pada malam hari. Kota yang tadi gelap kini sudah diterangi lampu."
       },
       "step21": {
-        "title": "Cari sumber air",
-        "description": "Berikutnya adalah air bersih. Air bersih diambil dari sumber air di tepi perairan atau dari lapisan air tanah, lalu dialirkan ke kota. Pertama, cari tahu di mana air dapat diambil. Tekan “Tampilan” di kokpit untuk membuka panel tampilan.",
-        "show": "Pilih “Sumber daya alam” dari tab yang berjajar vertikal, lalu ubah ke “Terlihat”. Sumber air ditandai dengan warna biru muda di peta. Klik tulisan “Sumber air” di peta untuk membuka detailnya."
-      },
-      "step22": {
         "title": "Bangun fasilitas pengambilan air",
-        "description": "Fasilitas pengambilan air harus dibangun di lahan tepi air yang memiliki sumber air. Untuk beroperasi, fasilitas ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Fasilitas pengambilan air” di kavling dengan penanda merah di atas sumber air.",
+        "description": "Berikutnya adalah air bersih. Air bersih diambil dari sumber air di tepi perairan atau dari lapisan air tanah, lalu dialirkan ke kota. Fasilitas pengambilan air harus dibangun di lahan tepi air yang memiliki sumber air. Untuk beroperasi, fasilitas ini juga membutuhkan listrik dan pekerja; itulah sebabnya listrik dialirkan lebih dulu. Bangun “Fasilitas pengambilan air” di kavling dengan penanda merah di atas sumber air. Saat fasilitas ini dipilih, area sumber air ditampilkan di peta dengan warna biru muda.",
         "confirmed": "Penempatan fasilitas pengambilan air sudah dikonfirmasi. Tekan “Berikutnya”."
       },
-      "step23": {
+      "step22": {
         "title": "Bangun stasiun distribusi air",
         "description": "Air yang diambil tidak dapat langsung dibagikan ke rumah tangga. Seperti gardu induk menyalurkan listrik, stasiun distribusi air menyalurkan air ke bangunan di seluruh area sekitarnya. Bangun “Stasiun distribusi air” di kavling dengan penanda merah."
       },
-      "step24": {
+      "step23": {
         "title": "Hubungkan dengan pipa air baku",
         "description": "Diperlukan pipa untuk mengalirkan air dari fasilitas pengambilan air ke stasiun distribusi air. Buka “Jalan, rel, dan infrastruktur” di panel ikon, pilih “Pipa air baku” di “Air bersih”, lalu pasang pipa dari titik sambung fasilitas pengambilan air ke titik sambung stasiun distribusi air. Hubungkan kedua titik sambung dengan garis lurus agar pipa tidak memotong jalan utama."
       },
-      "step25": {
+      "step24": {
         "title": "Periksa pasokan air",
         "description": "Tekan tombol “Majukan tanggal”, klik stasiun distribusi air untuk membuka detailnya, lalu pastikan di tab “Pasar & transaksi” bahwa jumlah diterima untuk air bertekanan tinggi bukan 0. Mungkin butuh beberapa bulan sampai pekerja berkumpul di fasilitas pengambilan air dan airnya sampai."
       },
-      "step26": {
+      "step25": {
         "title": "Gabungkan Kawasan Pinggiran Kota",
         "description": "Mari buka kunci kawasan pinggiran kota. Selama terhubung dengan jalan, kuncinya bisa dibuka kapan saja. Klik ikon gembok di atas penanda merah untuk membuka panel detailnya.",
         "annex": "Di panel detail, Anda dapat memeriksa profil keahlian dan perkiraan jumlah penduduk yang bergabung saat kuncinya dibuka, serta perkiraan kebutuhan listrik dan air bersihnya. Semua syarat sudah terpenuhi, jadi tekan “Gabungkan kawasan ini” untuk menyambut kawasan ini ke dalam kota, lalu tekan “Berikutnya” setelah selesai."
       },
-      "step27": {
+      "step26": {
         "title": "Buka Rute Metro",
         "description": "Terakhir, mari buka rute transportasi umum. Tekan “Buat rute baru” di “Transportasi umum” pada panel ikon dan pilih “Rute metro”. Klik peron di dua stasiun dengan penanda merah secara bergantian, klik lagi halte pertama untuk menutup putaran, lalu tekan “Konfirmasi”."
       },
-      "step28": {
+      "step27": {
         "title": "Jalankan Metro",
         "run": "Perlu waktu sampai kendaraan tiba di rute dan mulai beroperasi. Majukan tanggal 1–2 bulan.",
         "watch": "Metro sudah berjalan. Monorel, LRT, bus, feri, dan kereta barang juga bergerak dengan cara yang sama saat Anda membuka rute."
       },
-      "step29": {
+      "step28": {
         "title": "Dasar pembangunan kota sudah siap",
         "description": "Menghubungkan jalan, menghadirkan listrik dan air, menggabungkan pinggiran kota, serta menjalankan transportasi umum—itulah alur dasar membangun kota. Anda bisa terus bermain di kota ini. Tekan “Berikutnya” untuk menyelesaikan tutorial Kontrol Dasar."
       }

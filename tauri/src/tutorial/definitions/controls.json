@@ -2567,79 +2567,12 @@
       ]
     },
     {
-      "id": "controls.water_source",
+      "id": "controls.intake",
       "legacyStep": 21,
       "phases": [
         {
           "id": "open",
           "textKey": "tutorial.controls.step21.description",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.visibility"
-            ],
-            "highlight": [
-              "hud.visibility"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                -428,
-                0,
-                -30
-              ],
-              "distance": 85,
-              "yaw": 26,
-              "pitch": 48
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "display_options"
-          }
-        },
-        {
-          "id": "show",
-          "textKey": "tutorial.controls.step21.show",
-          "ui": {
-            "policy": "highlight",
-            "allow": [
-              "hud.visibility"
-            ],
-            "highlight": [
-              "display.tabs",
-              "display.modes"
-            ]
-          },
-          "world": {
-            "mode": "observe",
-            "camera": {
-              "target": [
-                -428,
-                0,
-                -30
-              ],
-              "distance": 85,
-              "yaw": 26,
-              "pitch": 48
-            }
-          },
-          "until": {
-            "type": "window",
-            "window": "resource_detail"
-          }
-        }
-      ]
-    },
-    {
-      "id": "controls.intake",
-      "legacyStep": 22,
-      "phases": [
-        {
-          "id": "open",
-          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2676,7 +2609,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step22.description",
+          "textKey": "tutorial.controls.step21.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2726,12 +2659,11 @@
         },
         {
           "id": "confirmed",
-          "textKey": "tutorial.controls.step22.confirmed",
+          "textKey": "tutorial.controls.step21.confirmed",
           "ui": {
             "policy": "strict",
             "allow": [],
-            "highlight": [],
-            "hideLayer": "resource"
+            "highlight": []
           },
           "world": {
             "mode": "observe",
@@ -2774,11 +2706,11 @@
     },
     {
       "id": "controls.water_pump",
-      "legacyStep": 23,
+      "legacyStep": 22,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2815,7 +2747,7 @@
         },
         {
           "id": "select",
-          "textKey": "tutorial.controls.step23.description",
+          "textKey": "tutorial.controls.step22.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2880,11 +2812,11 @@
     },
     {
       "id": "controls.pipeline",
-      "legacyStep": 24,
+      "legacyStep": 23,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step23.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2926,7 +2858,7 @@
         },
         {
           "id": "variant",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step23.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -2972,7 +2904,7 @@
         },
         {
           "id": "draw",
-          "textKey": "tutorial.controls.step24.description",
+          "textKey": "tutorial.controls.step23.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -3045,11 +2977,11 @@
     },
     {
       "id": "controls.water_received",
-      "legacyStep": 25,
+      "legacyStep": 24,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step25.description",
+          "textKey": "tutorial.controls.step24.description",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -3097,11 +3029,11 @@
     },
     {
       "id": "controls.suburb_annex",
-      "legacyStep": 26,
+      "legacyStep": 25,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step26.description",
+          "textKey": "tutorial.controls.step25.description",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -3135,7 +3067,7 @@
         },
         {
           "id": "annex",
-          "textKey": "tutorial.controls.step26.annex",
+          "textKey": "tutorial.controls.step25.annex",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -3183,11 +3115,11 @@
     },
     {
       "id": "controls.metro_line",
-      "legacyStep": 27,
+      "legacyStep": 26,
       "phases": [
         {
           "id": "open",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -3238,7 +3170,7 @@
         },
         {
           "id": "new",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -3281,7 +3213,7 @@
         },
         {
           "id": "create",
-          "textKey": "tutorial.controls.step27.description",
+          "textKey": "tutorial.controls.step26.description",
           "ui": {
             "policy": "strict",
             "allow": [
@@ -3338,11 +3270,11 @@
     },
     {
       "id": "controls.metro_running",
-      "legacyStep": 28,
+      "legacyStep": 27,
       "phases": [
         {
           "id": "run",
-          "textKey": "tutorial.controls.step28.run",
+          "textKey": "tutorial.controls.step27.run",
           "ui": {
             "policy": "highlight",
             "allow": [
@@ -3378,7 +3310,7 @@
         },
         {
           "id": "watch",
-          "textKey": "tutorial.controls.step28.watch",
+          "textKey": "tutorial.controls.step27.watch",
           "ui": {
             "policy": "highlight",
             "allow": [],
@@ -3415,11 +3347,11 @@
     },
     {
       "id": "controls.summary",
-      "legacyStep": 29,
+      "legacyStep": 28,
       "phases": [
         {
           "id": "perform",
-          "textKey": "tutorial.controls.step29.description",
+          "textKey": "tutorial.controls.step28.description",
           "ui": {
             "policy": "highlight",
             "allow": [],

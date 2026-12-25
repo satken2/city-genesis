@@ -130,42 +130,37 @@
         "night": "Let's look at the city at night once more. The lights are on in the city that was dark before."
       },
       "step21": {
-        "title": "Find a Water Source",
-        "description": "Next is water. Tap water is drawn from water sources at the water's edge or from aquifers and sent to the town. First, find out where water can be drawn. Press “View” in the cockpit to open the View panel.",
-        "show": "Choose “Natural Resources” from the vertical tabs and switch it to “Visible”. Water sources appear in light blue on the map. Click the “Water source” label on the map to open its details."
-      },
-      "step22": {
         "title": "Build a Water Intake Facility",
-        "description": "A water intake facility must be built on land by the water where there is a water source. It also needs electricity and workers to run, which is why we connected the electricity first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source.",
+        "description": "Next is water. Tap water is drawn from water sources at the water's edge or from aquifers and sent to the town. A water intake facility must be built on land by the water where there is a water source. It also needs electricity and workers to run, which is why we connected the electricity first. Build a “Water Intake Facility” on the parcel with the red marker on top of the water source. When you choose the facility, the areas of water sources appear in light blue on the map.",
         "confirmed": "The water intake facility is in place. Select “Next” to continue."
       },
-      "step23": {
+      "step22": {
         "title": "Build a Water Distribution Station",
         "description": "The water you have drawn can't be supplied to homes as it is. Just as a substation distributes electricity, a water distribution station distributes water to the buildings in the area around it. Build a “Water Distribution Station” on the parcel with the red marker."
       },
-      "step24": {
+      "step23": {
         "title": "Connect with a Pipe",
         "description": "You need a water pipe to carry the water drawn by the water intake facility to the water distribution station. Open “Roads, Rail & Infrastructure” on the icon panel, choose “Water Aqueduct Pipe” under “Water”, and lay a pipe from the intake facility's connection terminal to the distribution station's connection terminal. Connect the two terminals in a straight line so that the pipe doesn't cross the avenue."
       },
-      "step25": {
+      "step24": {
         "title": "Confirm the Water Supply",
         "description": "Press the “Advance Date” button, then click the water distribution station to open its details. In the “Supply, Demand & Trade” tab, check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
       },
-      "step26": {
+      "step25": {
         "title": "Annex the Suburban Residential Area",
         "description": "Let's unlock the suburban residential area. You can unlock a suburban residential area at any time as long as it is connected by road. Click the padlock icon above the red marker to open its details panel.",
         "annex": "In the details panel, you can check the skill profile and expected number of the residents who will join when you unlock the area, and roughly how much electricity and water they will need. Everything is ready, so press “Annex Suburb” to bring the area into the city, then press “Next” when it is done."
       },
-      "step27": {
+      "step26": {
         "title": "Open a Metro Line",
         "description": "Finally, let's open a public transport line. Press “+ New line” in “Public Transport” on the icon panel and choose “Metro Line”. Click the platforms of the two stations with red markers in turn, click the first stop again to close the loop, and press “Confirm”."
       },
-      "step28": {
+      "step27": {
         "title": "Get the Metro Running",
         "run": "It takes time for vehicles to reach the line and start running. Advance the date by 1–2 months.",
         "watch": "The metro is running. Monorails, LRTs, buses, ferries, and freight trains start moving in the same way once you open a line."
       },
-      "step29": {
+      "step28": {
         "title": "The Basics Are in Place",
         "description": "Connect roads, bring in electricity and water, welcome suburbs, and run public transport. That is the basic flow of city building. You can keep playing in this city. Press “Next” to finish the Basic Controls tutorial."
       }

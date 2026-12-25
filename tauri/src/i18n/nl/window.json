@@ -376,12 +376,7 @@
     "meterAirPollution": "← Luchtvervuiling →",
     "meterCrime": "← Slechte openbare veiligheid →",
     "meterSunshine": "← Weinig zonlicht →",
-    "meterNature": "← Rijkdom aan natuur →",
-    "resourceOil": "Olieveld",
-    "resourceOre": "Ertsader",
-    "resourceRareMetal": "Zeldzame metalen",
-    "resourceForest": "Bos",
-    "resourceWater": "Waterbron"
+    "meterNature": "← Rijkdom aan natuur →"
   },
   "grid_settings": {
     "title": "Raster",

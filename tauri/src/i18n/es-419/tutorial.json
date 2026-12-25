@@ -130,42 +130,37 @@
         "night": "Veamos otra vez la ciudad de noche. Antes estaba a oscuras, pero ahora tiene las luces encendidas."
       },
       "step21": {
-        "title": "Busquemos una fuente de agua",
-        "description": "Ahora sigue el agua. El agua corriente se toma de fuentes de agua en la orilla o de acuíferos y se envía al pueblo. Primero averigua dónde se puede captar agua. Presiona «Visualización» en el panel de mando para abrir el panel de visualización.",
-        "show": "Elige «Recursos naturales» en las pestañas verticales y cambia a «Visible». Las fuentes de agua aparecen en azul claro en el mapa. Haz clic en el texto «Fuente de agua» del mapa para abrir los detalles."
-      },
-      "step22": {
         "title": "Construyamos una instalación de captación de agua",
-        "description": "La instalación de captación de agua debe construirse en la orilla, donde haya una fuente de agua. Además, necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Instalación de captación de agua» en la parcela del marcador rojo, sobre la fuente de agua.",
+        "description": "Ahora sigue el agua. El agua corriente se toma de fuentes de agua en la orilla o de acuíferos y se envía al pueblo. La instalación de captación de agua debe construirse en la orilla, donde haya una fuente de agua. Además, necesita electricidad y trabajadores para funcionar; por eso llevamos primero la electricidad. Construye una «Instalación de captación de agua» en la parcela del marcador rojo, sobre la fuente de agua. Al elegir la instalación, las zonas de las fuentes de agua aparecen en celeste en el mapa.",
         "confirmed": "Se confirmó la ubicación de la instalación de captación de agua. Pulsa «Siguiente»."
       },
-      "step23": {
+      "step22": {
         "title": "Construyamos una estación de distribución de agua",
         "description": "El agua captada no puede entregarse tal cual a los hogares. Igual que la subestación reparte la electricidad, la estación de distribución de agua reparte el agua a los edificios de los alrededores. Construye una «Estación de distribución de agua» en la parcela del marcador rojo."
       },
-      "step24": {
+      "step23": {
         "title": "Conectemos con una tubería",
         "description": "Hace falta una tubería que lleve el agua de la instalación de captación de agua a la estación de distribución de agua. Abre «Calles, ferrocarril e infraestructura» en el panel de iconos, elige «Tubería de aducción de agua» en «Agua» y tiéndela desde el terminal de conexión de la instalación de captación hasta el de la estación de distribución. Une los dos terminales en línea recta para que la tubería no cruce la avenida."
       },
-      "step25": {
+      "step24": {
         "title": "Comprobemos el suministro de agua",
         "description": "Presiona el botón «Avanzar la fecha», haz clic en la estación de distribución de agua para abrir sus detalles y, en la pestaña «Oferta, demanda y comercio», comprueba que la cantidad recibida de agua a alta presión no sea 0. Pueden pasar unos meses hasta que la instalación de captación reúna trabajadores y llegue el agua."
       },
-      "step26": {
+      "step25": {
         "title": "Anexa la zona residencial suburbana",
         "description": "Desbloqueemos la zona residencial suburbana. Estas zonas se pueden desbloquear en cualquier momento, siempre que estén conectadas por una calle. Haz clic en el icono de candado sobre el marcador rojo para abrir el panel de detalles.",
         "annex": "En el panel de detalles puedes ver el perfil de habilidades y la población prevista de los residentes que se sumarán al desbloquear la zona, además de cuánta electricidad y agua necesitarán aproximadamente. Se cumplen todas las condiciones, así que presiona «Anexar suburbio» para recibirla en la ciudad y, cuando termine, presiona «Siguiente»."
       },
-      "step27": {
+      "step26": {
         "title": "Abre una línea de metro",
         "description": "Por último, abre una línea de transporte público. Presiona «Nueva línea» en «Transporte público» del panel de iconos y elige «Línea de metro». Haz clic por turno en las plataformas de las dos estaciones con marcador rojo, vuelve a hacer clic en la primera parada para cerrar el recorrido y presiona «Confirmar»."
       },
-      "step28": {
+      "step27": {
         "title": "Pon en marcha el metro",
         "run": "Los vehículos tardan en llegar a la línea y empezar a circular. Avanza la fecha 1 o 2 meses.",
         "watch": "El metro ya está en marcha. El monorriel, el tren ligero, los autobuses, el ferri y los trenes de carga también se mueven cuando abres una línea."
       },
-      "step29": {
+      "step28": {
         "title": "Las bases están listas",
         "description": "Conectar calles, llevar luz y agua, recibir suburbios y poner en marcha el transporte público: ese es el flujo básico para construir una ciudad. Puedes seguir jugando en esta ciudad. Presiona «Siguiente» para completar el tutorial de controles básicos."
       }

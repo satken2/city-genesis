@@ -376,12 +376,7 @@
     "meterAirPollution": "← Air pollution →",
     "meterCrime": "← Poor public safety →",
     "meterSunshine": "← Poor sunlight →",
-    "meterNature": "← Abundance of nature →",
-    "resourceOil": "Oil field",
-    "resourceOre": "Ore deposit",
-    "resourceRareMetal": "Rare metals",
-    "resourceForest": "Forest",
-    "resourceWater": "Water source"
+    "meterNature": "← Abundance of nature →"
   },
   "grid_settings": {
     "title": "Grid",

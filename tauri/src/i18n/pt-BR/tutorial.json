@@ -130,42 +130,37 @@
         "night": "Veja a cidade à noite outra vez. Ela estava às escuras, mas agora as luzes estão acesas."
       },
       "step21": {
-        "title": "Encontre uma fonte de água",
-        "description": "Agora é a vez da água. A água encanada é captada em fontes de água na margem ou em aquíferos e enviada à cidade. Primeiro, descubra onde é possível captar água. Clique em “Exibição” no cockpit para abrir o painel de exibição.",
-        "show": "Nas abas verticais, escolha “Recursos naturais” e mude para “Visível”. As fontes de água aparecem em azul-claro no mapa. Clique no texto “Fonte de água” no mapa para abrir os detalhes."
-      },
-      "step22": {
         "title": "Construa uma captação de água",
-        "description": "A captação de água precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho, sobre a fonte de água.",
+        "description": "Agora é a vez da água. A água encanada é captada em fontes de água na margem ou em aquíferos e enviada à cidade. A captação de água precisa ser construída na margem, onde houver uma fonte de água. Para funcionar, ela também precisa de eletricidade e de trabalhadores, e é por isso que levamos a eletricidade primeiro. Construa uma “Captação de água” no lote com o marcador vermelho, sobre a fonte de água. Ao escolher a instalação, as áreas das fontes de água aparecem em azul-claro no mapa.",
         "confirmed": "A localização da instalação de captação de água foi confirmada. Clique em “Avançar”."
       },
-      "step23": {
+      "step22": {
         "title": "Construa uma estação de distribuição de água",
         "description": "A água captada não pode ser distribuída diretamente às casas. Assim como a subestação distribui a eletricidade, a estação de distribuição de água distribui a água aos edifícios ao redor. Construa uma “Estação de distribuição de água” no lote com o marcador vermelho."
       },
-      "step24": {
+      "step23": {
         "title": "Conecte com uma adutora",
         "description": "É preciso uma tubulação para levar a água da captação de água até a estação de distribuição de água. Abra “Vias, ferrovias e infraestrutura” no painel de ícones, escolha “Adutora de água” em “Água” e instale a tubulação do ponto de conexão da captação até o ponto de conexão da estação de distribuição. Ligue os dois pontos em linha reta para que a tubulação não cruze a avenida."
       },
-      "step25": {
+      "step24": {
         "title": "Confira o fornecimento de água",
         "description": "Aperte o botão “Avançar a data”, clique na estação de distribuição de água para abrir os detalhes e, na aba “Oferta, demanda e comércio”, confirme que a quantidade recebida de água de alta pressão não é 0. Pode levar alguns meses até que a captação de água reúna trabalhadores e a água chegue."
       },
-      "step26": {
+      "step25": {
         "title": "Anexe a área residencial suburbana",
         "description": "Vamos desbloquear a área residencial suburbana. Essas áreas podem ser desbloqueadas a qualquer momento, desde que estejam ligadas por uma via. Clique no ícone de cadeado acima do marcador vermelho para abrir o painel de detalhes.",
         "annex": "No painel de detalhes, você pode conferir o perfil de qualificações e a população prevista dos moradores que chegam com o desbloqueio, além de uma estimativa da eletricidade e da água necessárias. Todas as condições foram atendidas: clique em “Anexar subúrbio” para receber a área na cidade e, quando terminar, clique em “Próximo”."
       },
-      "step27": {
+      "step26": {
         "title": "Abra uma linha de metrô",
         "description": "Por fim, abra uma linha de transporte público. Clique em “Criar linha” em “Transporte público” no painel de ícones e escolha “Linha de metrô”. Clique, uma de cada vez, nas plataformas das duas estações com marcador vermelho, clique de novo na primeira parada para fechar o circuito e clique em “Confirmar”."
       },
-      "step28": {
+      "step27": {
         "title": "Coloque o metrô em operação",
         "run": "Leva tempo para os veículos chegarem à linha e começarem a circular. Avance a data 1 ou 2 meses.",
         "watch": "O metrô está em operação. Monotrilho, VLT, ônibus, balsa e trens de carga também passam a circular quando você cria uma linha."
       },
-      "step29": {
+      "step28": {
         "title": "O básico da construção da cidade está pronto",
         "description": "Conectar vias, levar luz e água, receber subúrbios e operar o transporte público: esse é o fluxo básico de construir uma cidade. Você pode continuar jogando nesta cidade. Clique em “Próximo” para concluir o tutorial de controles básicos."
       }

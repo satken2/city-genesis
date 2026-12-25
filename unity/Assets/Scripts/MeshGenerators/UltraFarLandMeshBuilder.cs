@@ -14,7 +14,7 @@ using UnityEngine;
 /// from <see cref="CoastlineStore"/>. No sea/outside-land mesh means
 /// the existing sea plane handles water without intersections or Z-fighting.
 ///
-/// Like <c>ResourceManager</c> grid subdivision, divide land AABB into <c>gridStep</c>
+/// Divide land AABB into <c>gridStep</c>
 /// cells; sample signed coastline distance (<see cref="CoastlineStore.SampleSignedDistanceGrid"/>)
 /// and far_map height at vertices. Marching-squares-style clipping traverses each cell's edges, collecting land corners
 /// and interpolated coastline intersections into a land polygon;

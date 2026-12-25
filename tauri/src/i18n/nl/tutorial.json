@@ -130,42 +130,37 @@
         "night": "Bekijk de stad nog eens bij nacht. Daarnet was het er nog donker, nu brandt er licht."
       },
       "step21": {
-        "title": "Zoek een waterbron",
-        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant of uit een watervoerende laag gehaald en naar de stad gestuurd. Zoek eerst uit waar je water kunt winnen. Klik in de cockpit op “Weergave” om het weergavepaneel te openen.",
-        "show": "Kies bij de verticale tabbladen “Natuurlijke hulpbronnen” en zet die op “Tonen”. Waterbronnen zie je in lichtblauw op de kaart. Klik op de tekst ‘Waterbron’ op de kaart om de details te openen."
-      },
-      "step22": {
         "title": "Bouw een waterinlaat",
-        "description": "Een waterinlaat moet aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron.",
+        "description": "Nu het water. Leidingwater wordt uit een waterbron aan de waterkant of uit een watervoerende laag gehaald en naar de stad gestuurd. Een waterinlaat moet aan de waterkant staan, op een plek met een waterbron. Om te draaien heeft hij ook stroom en personeel nodig; daarom hebben we eerst de stroom aangelegd. Bouw een “Waterinlaat” op het perceel met de rode markering boven de waterbron. Als je de installatie kiest, worden de gebieden met waterbronnen lichtblauw op de kaart weergegeven.",
         "confirmed": "De plaatsing van de waterinlaat is bevestigd. Klik op ‘Volgende’."
       },
-      "step23": {
+      "step22": {
         "title": "Bouw een waterdistributiestation",
         "description": "Het gewonnen water kun je niet zomaar aan huishoudens leveren. Zoals een onderstation stroom verdeelt, verdeelt een waterdistributiestation water over de gebouwen in de omgeving. Bouw een “Waterdistributiestation” op het perceel met de rode markering."
       },
-      "step24": {
+      "step23": {
         "title": "Verbind met een waterleiding",
         "description": "Je hebt een leiding nodig die het water van de waterinlaat naar het waterdistributiestation brengt. Open “Wegen, spoor en infrastructuur” in het pictogrammenpaneel, kies onder “Water” de “Waterleiding” en leg die van het aansluitpunt van de waterinlaat naar het aansluitpunt van het waterdistributiestation. Verbind de aansluitpunten in een rechte lijn, zodat de leiding de hoofdstraat niet kruist."
       },
-      "step25": {
+      "step24": {
         "title": "Controleer de watervoorziening",
         "description": "Klik op de knop “Datum vooruitzetten” en klik dan op het waterdistributiestation om de gegevens te openen. Kijk op het tabblad “Vraag, aanbod en handel” of de waarde “Ontvangen” bij hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
-      "step26": {
+      "step25": {
         "title": "Lijf de buitenwijk in",
         "description": "Ontgrendel nu de buitenwijk. Een buitenwijk kun je op elk moment ontgrendelen, als er maar een weg naartoe loopt. Klik op het hangslotpictogram boven de rode markering om het detailpaneel te openen.",
         "annex": "In het detailpaneel zie je het vaardigheidsprofiel en het verwachte aantal van de inwoners die er bij het ontgrendelen bij komen, en hoeveel stroom en water er ongeveer nodig is. Aan alle voorwaarden is voldaan, dus klik op “Buitenwijk inlijven” om de buitenwijk in de stad op te nemen, en klik op “Volgende” als dat klaar is."
       },
-      "step27": {
+      "step26": {
         "title": "Open een metrolijn",
         "description": "Tot slot openen we een lijn voor het openbaar vervoer. Klik in het pictogrammenpaneel bij “Openbaar vervoer” op “+ Nieuwe lijn” en kies “Metrolijn”. Klik om de beurt op de perrons van de twee stations met een rode markering, klik nog eens op de eerste halte om de rondrit te sluiten en klik op “Bevestigen”."
       },
-      "step28": {
+      "step27": {
         "title": "Laat de metro rijden",
         "run": "Het duurt even voordat de voertuigen op de lijn aankomen en gaan rijden. Zet de datum 1 à 2 maanden vooruit.",
         "watch": "De metro rijdt. Monorail, LRT, bussen, veerboten en vrachttreinen gaan net zo rijden zodra je een lijn opent."
       },
-      "step29": {
+      "step28": {
         "title": "De basis staat",
         "description": "Wegen aansluiten, stroom en water regelen, buitenwijken inlijven en openbaar vervoer laten rijden: dat is de basis van stedenbouw. Je kunt in deze stad verder spelen. Druk op “Volgende” om de tutorial Basisbediening af te ronden."
       }

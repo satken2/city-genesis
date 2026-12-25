@@ -130,42 +130,37 @@
         "night": "La oss se på byen om natten en gang til. Nå er det lys i byen som var mørk tidligere."
       },
       "step21": {
-        "title": "Finn en vannkilde",
-        "description": "Neste steg er vann. Vannet i springen hentes fra vannkilder ved vannkanten eller fra grunnvannsmagasiner og sendes til byen. Finn først ut hvor det er mulig å hente inn vann. Trykk på «Visning» i cockpiten for å åpne visningspanelet.",
-        "show": "Velg «Naturressurser» blant de loddrette fanene, og sett den til «Vis». Vannkildene vises i lyseblått på kartet. Klikk på teksten «Vannkilde» på kartet for å åpne detaljene."
-      },
-      "step22": {
         "title": "Bygg et vanninntak",
-        "description": "Et vanninntak må bygges på land ved vannkanten der det finnes en vannkilde. Det trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg et «Vanninntak» på parsellen med den røde markøren over vannkilden.",
+        "description": "Neste steg er vann. Vannet i springen hentes fra vannkilder ved vannkanten eller fra grunnvannsmagasiner og sendes til byen. Et vanninntak må bygges på land ved vannkanten der det finnes en vannkilde. Det trenger også strøm og arbeidere for å gå, og det er derfor vi la inn strøm først. Bygg et «Vanninntak» på parsellen med den røde markøren over vannkilden. Når du velger anlegget, vises områdene med vannkilder i lyseblått på kartet.",
         "confirmed": "Plasseringen av vanninntaket er bekreftet. Trykk på «Neste»."
       },
-      "step23": {
+      "step22": {
         "title": "Bygg en vanndistribusjonsstasjon",
         "description": "Vannet som hentes inn, kan ikke leveres til husholdningene som det er. På samme måte som en transformatorstasjon fordeler strøm, fordeler en vanndistribusjonsstasjon vann til bygningene i området rundt. Bygg en «Vanndistribusjonsstasjon» på parsellen med den røde markøren."
       },
-      "step24": {
+      "step23": {
         "title": "Koble til med vannledning",
         "description": "Du trenger en ledning som frakter vannet fra vanninntaket til vanndistribusjonsstasjonen. Åpne «Vei, jernbane og infrastruktur» i ikonpanelet, velg «Vannledning» under «Vann», og legg den fra tilkoblingspunktet på vanninntaket til tilkoblingspunktet på vanndistribusjonsstasjonen. Koble punktene sammen i en rett linje, så ledningen ikke krysser hovedgaten."
       },
-      "step25": {
+      "step24": {
         "title": "Sjekk vannforsyningen",
         "description": "Trykk på knappen «Flytt datoen frem», klikk på vanndistribusjonsstasjonen for å åpne detaljene, og kontroller i fanen «Tilbud, etterspørsel og handel» at mottatt mengde høytrykksvann ikke er 0. Det kan ta noen måneder før det kommer arbeidere til vanninntaket og vannet kommer frem."
       },
-      "step26": {
+      "step25": {
         "title": "Innlem forstadsboligområdet",
         "description": "Nå skal du låse opp forstadsboligområdet. Så lenge et forstadsboligområde har veiforbindelse, kan du låse det opp når som helst. Klikk på hengelåsikonet over den røde markøren for å åpne detaljpanelet.",
         "annex": "I detaljpanelet ser du kompetanseprofilen til beboerne som kommer til når området låses opp, hvor mange de er ventet å bli, og omtrent hvor mye strøm og vann som trengs. Alt er klart, så trykk på «Innlem forstaden» for å ønske området velkommen til byen, og trykk på «Neste» når det er gjort."
       },
-      "step27": {
+      "step26": {
         "title": "Åpne en T-banelinje",
         "description": "Til slutt åpner vi en kollektivlinje. Trykk på «+ Ny linje» under «Kollektivtransport» i ikonpanelet, og velg «T-banelinje». Klikk etter tur på plattformene på de to stasjonene med rød markør, klikk på den første holdeplassen igjen for å lukke sløyfen, og trykk på «Bekreft»."
       },
-      "step28": {
+      "step27": {
         "title": "Få T-banen til å gå",
         "run": "Det tar tid før kjøretøyene når frem til linjen og begynner å gå. Flytt datoen 1–2 måneder frem.",
         "watch": "T-banen går. Monorail, LRT, busser, ferger og godstog kommer i gang på samme måte når du åpner en linje."
       },
-      "step29": {
+      "step28": {
         "title": "Grunnlaget for byen er på plass",
         "description": "Koble sammen veier, skaff strøm og vann, innlem forsteder og kjør kollektivtransport. Det er grunnflyten i byutvikling. Du kan fortsette å spille i denne byen. Trykk på «Neste» for å fullføre opplæringen i grunnleggende styring."
       }

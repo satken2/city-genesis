@@ -376,12 +376,7 @@
     "meterAirPollution": "← Pollution de l'air →",
     "meterCrime": "← Insécurité →",
     "meterSunshine": "← Manque d'ensoleillement →",
-    "meterNature": "← Abondance de nature →",
-    "resourceOil": "Gisement de pétrole",
-    "resourceOre": "Filon de minerai",
-    "resourceRareMetal": "Métaux rares",
-    "resourceForest": "Forêt",
-    "resourceWater": "Source d'eau"
+    "meterNature": "← Abondance de nature →"
   },
   "grid_settings": {
     "title": "Grille",

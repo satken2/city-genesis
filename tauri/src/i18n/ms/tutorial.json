@@ -130,42 +130,37 @@
         "night": "Mari lihat pekan pada waktu malam sekali lagi. Pekan yang gelap tadi kini sudah diterangi lampu."
       },
       "step21": {
-        "title": "Cari sumber air",
-        "description": "Seterusnya ialah bekalan air. Air paip diambil dari sumber air di tepi perairan atau dari akuifer, kemudian disalurkan ke pekan. Mula-mula, cari tempat air boleh diambil. Tekan “Paparan” di kokpit untuk membuka panel paparan.",
-        "show": "Pilih “Sumber asli” daripada tab menegak dan tukar kepada “Papar”. Sumber air ditunjukkan dengan warna biru muda pada peta. Klik tulisan “Sumber air” pada peta untuk membuka butiran."
-      },
-      "step22": {
         "title": "Bina kemudahan pengambilan air",
-        "description": "Kemudahan pengambilan air mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air.",
+        "description": "Seterusnya ialah bekalan air. Air paip diambil dari sumber air di tepi perairan atau dari akuifer, kemudian disalurkan ke pekan. Kemudahan pengambilan air mesti dibina di tanah tepi air yang mempunyai sumber air. Ia juga memerlukan elektrik dan pekerja untuk beroperasi; itulah sebabnya elektrik disambungkan dahulu. Bina “Kemudahan pengambilan air” di lot bertanda merah di atas sumber air. Apabila kemudahan ini dipilih, kawasan sumber air dipaparkan pada peta dengan warna biru muda.",
         "confirmed": "Penempatan kemudahan pengambilan air telah disahkan. Tekan “Seterusnya”."
       },
-      "step23": {
+      "step22": {
         "title": "Bina stesen agihan air",
         "description": "Air yang diambil tidak boleh diagihkan terus kepada isi rumah. Sama seperti pencawang elektrik mengagihkan elektrik, stesen agihan air mengagihkan air kepada bangunan di seluruh kawasan sekitarnya. Bina “Stesen agihan air” di lot bertanda merah."
       },
-      "step24": {
+      "step23": {
         "title": "Sambungkan dengan paip penyalur air",
         "description": "Anda memerlukan paip untuk membawa air dari kemudahan pengambilan air ke stesen agihan air. Buka “Jalan, kereta api & infrastruktur” pada panel ikon, pilih “Paip penyalur air” di bawah “Bekalan air”, dan pasang paip dari titik sambungan kemudahan pengambilan air ke titik sambungan stesen agihan air. Sambungkan kedua-dua titik sambungan dengan garisan lurus supaya paip tidak melintasi jalan utama."
       },
-      "step25": {
+      "step24": {
         "title": "Sahkan bekalan air",
         "description": "Tekan butang “Majukan tarikh”, klik stesen agihan air untuk membuka butirannya, dan pastikan dalam tab “Permintaan, penawaran dan dagangan” bahawa jumlah diterima bagi air tekanan tinggi bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
       },
-      "step26": {
+      "step25": {
         "title": "Gabungkan Kawasan Pinggir Bandar",
         "description": "Mari buka kunci kawasan pinggir bandar. Selagi dihubungkan dengan jalan, kuncinya boleh dibuka pada bila-bila masa. Klik ikon mangga di atas penanda merah untuk membuka panel butirannya.",
         "annex": "Dalam panel butiran, anda boleh menyemak profil kemahiran dan anggaran bilangan penduduk yang akan menyertai bandar apabila kuncinya dibuka, serta anggaran keperluan elektrik dan air. Semua syarat telah dipenuhi, jadi tekan “Gabungkan kawasan ini” untuk menerima kawasan ini ke dalam bandar, kemudian tekan “Seterusnya” apabila selesai."
       },
-      "step27": {
+      "step26": {
         "title": "Buka Laluan Metro",
         "description": "Akhir sekali, mari buka laluan pengangkutan awam. Tekan “+ Laluan baharu” dalam “Pengangkutan awam” pada panel ikon dan pilih “Laluan metro”. Klik platform di dua stesen bertanda merah secara bergilir, klik hentian pertama sekali lagi untuk menutup pusingan, kemudian tekan “Sahkan”."
       },
-      "step28": {
+      "step27": {
         "title": "Jalankan Metro",
         "run": "Kenderaan memerlukan masa untuk sampai ke laluan dan mula bergerak. Majukan tarikh 1–2 bulan.",
         "watch": "Metro sudah bergerak. Monorel, LRT, bas, feri dan kereta api kargo juga bergerak dengan cara yang sama apabila anda membuka laluan."
       },
-      "step29": {
+      "step28": {
         "title": "Asas pembinaan bandar sudah sedia",
         "description": "Sambungkan jalan, bekalkan elektrik dan air, gabungkan pinggir bandar serta jalankan pengangkutan awam—itulah aliran asas pembinaan bandar. Anda boleh terus bermain di bandar ini. Tekan “Seterusnya” untuk menamatkan tutorial Kawalan Asas."
       }

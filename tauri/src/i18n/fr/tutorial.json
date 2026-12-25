@@ -130,42 +130,37 @@
         "night": "Regardons à nouveau la ville de nuit. Elle était dans le noir tout à l’heure ; maintenant, les lumières y sont allumées."
       },
       "step21": {
-        "title": "Cherchons une source d’eau",
-        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage ou dans une nappe souterraine, puis envoyée en ville. Cherchez d’abord où l’on peut capter de l’eau. Appuyez sur « Affichage » dans le cockpit pour ouvrir le panneau d’affichage.",
-        "show": "Choisissez « Ressources naturelles » dans les onglets verticaux et passez sur « Affiché ». Les sources d’eau apparaissent en bleu clair sur la carte. Cliquez sur le libellé « Source d'eau » sur la carte pour ouvrir les détails."
-      },
-      "step22": {
         "title": "Construisons une station de captage d’eau",
-        "description": "Une station de captage d’eau doit être construite sur un terrain au bord de l’eau, là où il y a une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau.",
+        "description": "Passons à l’eau. L’eau du robinet est puisée dans une source d’eau sur le rivage ou dans une nappe souterraine, puis envoyée en ville. Une station de captage d’eau doit être construite sur un terrain au bord de l’eau, là où il y a une source d’eau. Elle a aussi besoin d’électricité et de main-d’œuvre pour fonctionner, c’est pourquoi nous avons d’abord amené l’électricité. Construisez une « Station de captage d'eau » sur la parcelle au repère rouge, au-dessus de la source d’eau. Lorsque vous choisissez l’installation, les zones des sources d’eau s’affichent en bleu clair sur la carte.",
         "confirmed": "L’emplacement de la prise d’eau est confirmé. Appuyez sur « Suivant »."
       },
-      "step23": {
+      "step22": {
         "title": "Construisons une station de distribution d’eau",
         "description": "L’eau captée ne peut pas être distribuée telle quelle aux foyers. Comme la sous-station distribue l’électricité, la station de distribution d’eau distribue l’eau aux bâtiments des environs. Construisez une « Station de distribution d'eau » sur la parcelle au repère rouge."
       },
-      "step24": {
+      "step23": {
         "title": "Raccordons par une conduite",
         "description": "Il faut une conduite pour amener l’eau de la station de captage à la station de distribution d’eau. Ouvrez « Routes, voies ferrées et infrastructures » dans le panneau d’icônes, choisissez « Conduite d'eau principale » sous « Eau », et posez-la de la borne de raccordement de la station de captage à celle de la station de distribution d’eau. Reliez les deux bornes en ligne droite pour ne pas croiser l’avenue."
       },
-      "step25": {
+      "step24": {
         "title": "Vérifions l’alimentation en eau",
         "description": "Appuyez sur le bouton « Faire avancer la date », puis cliquez sur la station de distribution d’eau pour ouvrir son détail. Dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas à 0. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
       },
-      "step26": {
+      "step25": {
         "title": "Annexer la zone résidentielle de banlieue",
         "description": "Débloquons la zone résidentielle de banlieue. Une telle zone peut être débloquée à tout moment, pourvu qu’elle soit reliée par la route. Cliquez sur l’icône de cadenas au-dessus du repère rouge pour ouvrir le panneau de détails.",
         "annex": "Dans le panneau de détails, vous pouvez consulter le profil de compétences et le nombre prévu des habitants qui rejoindront la ville au déblocage, ainsi que les besoins approximatifs en électricité et en eau. Toutes les conditions sont réunies : appuyez sur « Annexer la banlieue » pour intégrer la zone à la ville, puis, une fois l’opération terminée, sur « Suivant »."
       },
-      "step27": {
+      "step26": {
         "title": "Ouvrir une ligne de métro",
         "description": "Pour finir, ouvrons une ligne de transport public. Appuyez sur « ＋ Nouvelle ligne » dans « Transports publics » du panneau d’icônes et choisissez « Ligne de métro ». Cliquez tour à tour sur les quais des deux gares au repère rouge, recliquez sur le premier arrêt pour fermer la boucle, puis appuyez sur « Valider »."
       },
-      "step28": {
+      "step27": {
         "title": "Faire rouler le métro",
         "run": "Il faut du temps pour que les véhicules arrivent sur la ligne et commencent à circuler. Faites avancer la date de 1 à 2 mois.",
         "watch": "Le métro roule. Monorail, tramway, bus, ferry et trains de fret démarrent de la même façon dès que vous ouvrez une ligne."
       },
-      "step29": {
+      "step28": {
         "title": "Les bases sont en place",
         "description": "Relier des routes, apporter l’électricité et l’eau, accueillir des banlieues et faire rouler les transports publics : voilà le rythme de base de la construction urbaine. Vous pouvez continuer à jouer dans cette ville. Appuyez sur « Suivant » pour terminer le tutoriel des commandes de base."
       }

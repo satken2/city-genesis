@@ -376,12 +376,7 @@
     "meterAirPollution": "← Contaminación del aire →",
     "meterCrime": "← Inseguridad →",
     "meterSunshine": "← Falta de sol →",
-    "meterNature": "← Abundancia de naturaleza →",
-    "resourceOil": "Yacimiento de petróleo",
-    "resourceOre": "Veta mineral",
-    "resourceRareMetal": "Metales raros",
-    "resourceForest": "Bosque",
-    "resourceWater": "Fuente de agua"
+    "meterNature": "← Abundancia de naturaleza →"
   },
   "grid_settings": {
     "title": "Cuadrícula",

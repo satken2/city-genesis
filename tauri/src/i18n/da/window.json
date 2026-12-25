@@ -376,12 +376,7 @@
     "meterAirPollution": "← Luftforurening →",
     "meterCrime": "← Utryghed →",
     "meterSunshine": "← Dårligt solskin →",
-    "meterNature": "← Naturrigdom →",
-    "resourceOil": "Oliefelt",
-    "resourceOre": "Malmforekomst",
-    "resourceRareMetal": "Sjældne metaller",
-    "resourceForest": "Skov",
-    "resourceWater": "Vandkilde"
+    "meterNature": "← Naturrigdom →"
   },
   "grid_settings": {
     "title": "Gitter",

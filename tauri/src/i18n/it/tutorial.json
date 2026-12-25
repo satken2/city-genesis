@@ -130,42 +130,37 @@
         "night": "Guarda di nuovo la città di notte. Prima era al buio, ora le luci sono accese."
       },
       "step21": {
-        "title": "Trova una fonte d'acqua",
-        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata dalle fonti d'acqua sulla riva o dalle falde sotterranee e inviata alla cittadina. Per prima cosa scopri dove si può prelevare l'acqua. Premi “Visualizzazione” nel cockpit per aprire il pannello di visualizzazione.",
-        "show": "Dalle schede verticali scegli “Risorse naturali” e impostala su “Visibile”. Le fonti d'acqua sono indicate in azzurro sulla mappa. Fai clic sulla scritta “Fonte d'acqua” sulla mappa per aprire i dettagli."
-      },
-      "step22": {
         "title": "Costruisci un'opera di presa",
-        "description": "L'opera di presa va costruita sulla riva, dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua.",
+        "description": "Ora passiamo all'acqua. L'acqua del rubinetto viene prelevata dalle fonti d'acqua sulla riva o dalle falde sotterranee e inviata alla cittadina. L'opera di presa va costruita sulla riva, dove c'è una fonte d'acqua. Per funzionare ha bisogno anche di elettricità e di lavoratori: per questo abbiamo portato prima l'elettricità. Costruisci un'“Opera di presa” sul lotto con il segnalino rosso sopra la fonte d'acqua. Quando scegli la struttura, le aree delle fonti d'acqua vengono mostrate in azzurro sulla mappa.",
         "confirmed": "La posizione dell’impianto di presa dell’acqua è confermata. Premi «Avanti»."
       },
-      "step23": {
+      "step22": {
         "title": "Costruisci una stazione di distribuzione idrica",
         "description": "L'acqua prelevata non può essere distribuita alle abitazioni così com'è. Come la sottostazione distribuisce l'elettricità, la stazione di distribuzione idrica distribuisce l'acqua agli edifici circostanti. Costruisci una “Stazione di distribuzione idrica” sul lotto con il segnalino rosso."
       },
-      "step24": {
+      "step23": {
         "title": "Collega con una condotta",
         "description": "Serve una condotta che porti l'acqua dall'opera di presa fino alla stazione di distribuzione idrica. Apri “Strade, ferrovie e infrastrutture” nel pannello delle icone, scegli “Condotta idrica principale” in “Acqua” e posa la condotta dal punto di allaccio dell'opera di presa a quello della stazione di distribuzione idrica. Collega i due punti in linea retta, in modo che la condotta non incroci il viale."
       },
-      "step25": {
+      "step24": {
         "title": "Verifica la fornitura d'acqua",
         "description": "Premi il pulsante “Fai avanzare la data”, clicca sulla stazione di distribuzione idrica per aprirne i dettagli e controlla nella scheda “Domanda, offerta e scambi” che la quantità ricevuta di acqua ad alta pressione non sia 0. Possono servire alcuni mesi perché i lavoratori arrivino all'opera di presa e l'acqua giunga a destinazione."
       },
-      "step26": {
+      "step25": {
         "title": "Annetti la zona residenziale suburbana",
         "description": "Sblocchiamo la zona residenziale suburbana. Queste zone si possono sbloccare in qualsiasi momento, purché siano collegate da una strada. Clicca sull'icona del lucchetto sopra il segnalino rosso per aprire il pannello dei dettagli.",
         "annex": "Nel pannello dei dettagli puoi controllare il profilo delle competenze e il numero previsto dei residenti che si aggiungeranno con lo sblocco, oltre a una stima dell'elettricità e dell'acqua necessarie. Tutte le condizioni sono soddisfatte: premi “Annetti il sobborgo” per accogliere la zona nella città e, al termine, premi “Avanti”."
       },
-      "step27": {
+      "step26": {
         "title": "Apri una linea della metropolitana",
         "description": "Infine, apri una linea di trasporto pubblico. Premi “+ Nuova linea” in “Trasporto pubblico” nel pannello delle icone e scegli “Linea della metropolitana”. Clicca a turno sulle banchine delle due stazioni con il segnalino rosso, clicca di nuovo sulla prima fermata per chiudere il giro e premi “Conferma”."
       },
-      "step28": {
+      "step27": {
         "title": "Fai partire la metropolitana",
         "run": "Ci vuole tempo perché i mezzi raggiungano la linea e inizino a circolare. Fai avanzare la data di 1-2 mesi.",
         "watch": "La metropolitana è in servizio. Anche monorotaia, LRT, autobus, traghetti e treni merci partono allo stesso modo quando apri una linea."
       },
-      "step29": {
+      "step28": {
         "title": "Le basi sono pronte",
         "description": "Collegare strade, portare elettricità e acqua, accogliere sobborghi e far viaggiare i mezzi pubblici: è questo il flusso di base della costruzione urbana. Puoi continuare a giocare in questa città. Premi “Avanti” per completare il tutorial dei comandi di base."
       }

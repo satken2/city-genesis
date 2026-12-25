@@ -46,6 +46,7 @@ void SplatmapFragment(
 
     outColor.rgb = ApplyTerrainMacroVariation(outColor.rgb, IN.positionWS);
     outColor.rgb = ApplyTerrainColorGrade(outColor.rgb, IN.positionWS);
+    outColor.rgb = ApplyResourceMap(outColor.rgb, IN.positionWS);
     outColor.rgb = ApplyContourLines(outColor.rgb, IN.positionWS);
 }
 #endif

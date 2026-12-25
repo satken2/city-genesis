@@ -376,12 +376,7 @@
     "meterAirPollution": "← Hava kirliliği →",
     "meterCrime": "← Güvensizlik →",
     "meterSunshine": "← Güneş eksikliği →",
-    "meterNature": "← Doğa zenginliği →",
-    "resourceOil": "Petrol sahası",
-    "resourceOre": "Maden damarı",
-    "resourceRareMetal": "Nadir metaller",
-    "resourceForest": "Orman",
-    "resourceWater": "Su kaynağı"
+    "meterNature": "← Doğa zenginliği →"
   },
   "grid_settings": {
     "title": "Izgara",

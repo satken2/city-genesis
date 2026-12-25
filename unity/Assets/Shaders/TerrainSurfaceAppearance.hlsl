@@ -1,6 +1,7 @@
 #ifndef TERRAIN_SURFACE_APPEARANCE_INCLUDED
 #define TERRAIN_SURFACE_APPEARANCE_INCLUDED
 #include "Assets/Shaders/ForestCoverage.hlsl"
+#include "Assets/Shaders/ResourceMap.hlsl"
 
 float _TerrainMacroVariationStrength;
 float _TerrainMacroVariationScale;

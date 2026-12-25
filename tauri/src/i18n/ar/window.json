@@ -376,12 +376,7 @@
     "meterAirPollution": "→ تلوث الهواء ←",
     "meterCrime": "→ تدني الأمن ←",
     "meterSunshine": "→ قلة الشمس ←",
-    "meterNature": "→ وفرة الطبيعة ←",
-    "resourceOil": "حقل نفط",
-    "resourceOre": "عرق خام",
-    "resourceRareMetal": "معادن نادرة",
-    "resourceForest": "غابة",
-    "resourceWater": "مصدر مياه"
+    "meterNature": "→ وفرة الطبيعة ←"
   },
   "grid_settings": {
     "title": "الشبكة",

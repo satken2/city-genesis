@@ -130,42 +130,37 @@
         "night": "Hãy nhìn lại thành phố về đêm. Thành phố lúc trước còn tối nay đã sáng đèn."
       },
       "step21": {
-        "title": "Tìm nguồn nước",
-        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước hoặc mạch nước ngầm rồi đưa vào thị trấn. Trước hết, hãy tìm xem nơi nào có thể lấy nước. Nhấn “Hiển thị” trên buồng lái để mở bảng hiển thị.",
-        "show": "Chọn “Tài nguyên thiên nhiên” trong các thẻ xếp dọc, rồi chuyển sang “Hiện”. Những chỗ màu xanh nhạt trên bản đồ là nguồn nước. Nhấp vào chữ “Nguồn nước” trên bản đồ để mở thông tin chi tiết."
-      },
-      "step22": {
         "title": "Xây công trình thu nước",
-        "description": "Công trình thu nước phải được xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước.",
+        "description": "Tiếp theo là nước máy. Nước máy được lấy từ nguồn nước ở ven nước hoặc mạch nước ngầm rồi đưa vào thị trấn. Công trình thu nước phải được xây trên khu đất ven nước có nguồn nước. Để vận hành còn cần điện và người làm, đó là lý do ta đưa điện đến trước. Hãy xây “Công trình thu nước” trên lô đất có điểm đánh dấu màu đỏ nằm trên nguồn nước. Khi chọn công trình, phạm vi của các nguồn nước sẽ hiện màu xanh nhạt trên bản đồ.",
         "confirmed": "Đã xác nhận vị trí đặt công trình lấy nước. Nhấn “Tiếp theo”."
       },
-      "step23": {
+      "step22": {
         "title": "Xây trạm phân phối nước",
         "description": "Nước lấy về chưa thể phân phối ngay cho các hộ gia đình. Cũng như trạm biến áp phân phối điện, trạm phân phối nước sẽ phân phối nước đến các tòa nhà trong vùng xung quanh. Hãy xây “Trạm phân phối nước” trên lô đất có điểm đánh dấu màu đỏ."
       },
-      "step24": {
+      "step23": {
         "title": "Nối bằng ống dẫn nước",
         "description": "Cần có đường ống để đưa nước từ công trình thu nước đến trạm phân phối nước. Mở “Đường, đường sắt và hạ tầng” trên bảng biểu tượng, chọn “Ống dẫn nước” trong mục “Nước”, rồi kéo ống từ điểm đấu nối của công trình thu nước đến điểm đấu nối của trạm phân phối nước. Để ống không cắt ngang đại lộ, hãy nối thẳng hai điểm đấu nối."
       },
-      "step25": {
+      "step24": {
         "title": "Kiểm tra việc cấp nước",
         "description": "Nhấn nút “Chuyển ngày”, nhấp vào trạm phân phối nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” xem lượng tiếp nhận nước cao áp đã khác 0 chưa. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
       },
-      "step26": {
+      "step25": {
         "title": "Sáp nhập khu dân cư ngoại ô",
         "description": "Hãy mở khóa khu dân cư ngoại ô. Bạn có thể mở khóa khu dân cư ngoại ô bất cứ lúc nào, miễn là đã có đường nối tới. Nhấp vào biểu tượng ổ khóa phía trên điểm đánh dấu màu đỏ để mở bảng chi tiết.",
         "annex": "Trong bảng chi tiết, bạn có thể xem xu hướng kỹ năng của những cư dân sẽ gia nhập khi mở khóa, dân số dự kiến, cùng lượng điện và nước cần thiết ước chừng. Mọi điều kiện đã đủ, hãy nhấn “Sáp nhập khu ngoại ô này” để đưa khu này vào thành phố, sau khi hoàn tất thì nhấn “Tiếp”."
       },
-      "step27": {
+      "step26": {
         "title": "Mở tuyến metro",
         "description": "Cuối cùng, hãy mở một tuyến giao thông công cộng. Trong “Giao thông công cộng” trên bảng biểu tượng, nhấn “+ Mở tuyến mới” và chọn “Tuyến metro”. Lần lượt nhấp vào sân ga của hai nhà ga có điểm đánh dấu màu đỏ, nhấp lại vào điểm dừng đầu tiên để khép vòng, rồi nhấn “Xác nhận”."
       },
-      "step28": {
+      "step27": {
         "title": "Cho metro chạy",
         "run": "Cần có thời gian để phương tiện đến tuyến và bắt đầu chạy. Hãy chuyển ngày tới 1–2 tháng sau.",
         "watch": "Metro đã chạy. Tàu một ray, LRT, xe buýt, phà và tàu hàng cũng chạy theo cách tương tự khi bạn mở tuyến."
       },
-      "step29": {
+      "step28": {
         "title": "Đã nắm được những điều cơ bản",
         "description": "Nối đường, cấp điện nước, sáp nhập ngoại ô và vận hành giao thông công cộng—đó là quy trình cơ bản để xây dựng thành phố. Bạn có thể tiếp tục chơi trong thành phố này. Nhấn “Tiếp” để hoàn tất hướng dẫn điều khiển cơ bản."
       }

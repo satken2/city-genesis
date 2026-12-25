@@ -229,6 +229,7 @@ Shader "Custom/DepthOffsetSimpleLitFar"
                 );
                 outColor.rgb = ApplyTerrainMacroVariation(outColor.rgb, input.positionWS);
                 outColor.rgb = ApplyTerrainColorGrade(outColor.rgb, input.positionWS);
+                outColor.rgb = ApplyResourceMap(outColor.rgb, input.positionWS);
                 outColor.rgb = ApplyContourLines(outColor.rgb, input.positionWS);
             }
 

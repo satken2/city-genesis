@@ -376,12 +376,7 @@
     "meterAirPollution": "← Poluição atmosférica →",
     "meterCrime": "← Falta de segurança →",
     "meterSunshine": "← Falta de sol →",
-    "meterNature": "← Abundância de natureza →",
-    "resourceOil": "Jazida de petróleo",
-    "resourceOre": "Jazida de minério",
-    "resourceRareMetal": "Metais raros",
-    "resourceForest": "Floresta",
-    "resourceWater": "Fonte de água"
+    "meterNature": "← Abundância de natureza →"
   },
   "grid_settings": {
     "title": "Grelha",

@@ -130,42 +130,37 @@
         "night": "Privește încă o dată orașul noaptea. Mai devreme era în întuneric, iar acum luminile sunt aprinse."
       },
       "step21": {
-        "title": "Caută o sursă de apă",
-        "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal sau dintr-un acvifer și trimisă în oraș. Mai întâi află unde se poate capta apa. Apasă „Afișare” în cockpit ca să deschizi panoul de afișare.",
-        "show": "Din filele verticale alege „Resurse naturale” și comută pe „Vizibil”. Sursele de apă apar pe hartă cu albastru deschis. Fă clic pe textul „Sursă de apă” de pe hartă pentru detalii."
-      },
-      "step22": {
         "title": "Construiește o stație de captare a apei",
-        "description": "Stația de captare a apei trebuie construită pe un teren de pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent, și de lucrători – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă.",
+        "description": "Urmează apa. Apa de la robinet este captată dintr-o sursă de apă de pe mal sau dintr-un acvifer și trimisă în oraș. Stația de captare a apei trebuie construită pe un teren de pe mal, acolo unde există o sursă de apă. Ca să funcționeze are nevoie și de curent, și de lucrători – de aceea am adus întâi curentul. Construiește o „Stație de captare a apei” pe parcela cu marcaj roșu de deasupra sursei de apă. Când alegi stația, zonele surselor de apă apar pe hartă în albastru deschis.",
         "confirmed": "Amplasarea instalației de captare a apei a fost confirmată. Apasă „Înainte”."
       },
-      "step23": {
+      "step22": {
         "title": "Construiește o stație de distribuție a apei",
         "description": "Apa captată nu poate fi trimisă ca atare în locuințe. Așa cum stația de transformare distribuie curentul, stația de distribuție a apei duce apa la clădirile din jur. Construiește o „Stație de distribuție a apei” pe parcela cu marcaj roșu."
       },
-      "step24": {
+      "step23": {
         "title": "Leagă-le cu o conductă de apă",
         "description": "Ai nevoie de o conductă care să ducă apa de la stația de captare la stația de distribuție a apei. Deschide „Drumuri, căi ferate și infrastructură” de pe panoul cu pictograme, alege „Conductă de aducțiune” din „Apă” și trage conducta de la punctul de racord al stației de captare până la punctul de racord al stației de distribuție a apei. Leagă cele două puncte în linie dreaptă, ca să nu traversezi bulevardul."
       },
-      "step25": {
+      "step24": {
         "title": "Verifică alimentarea cu apă",
         "description": "Apasă butonul „Avansează data”, apoi fă clic pe stația de distribuție a apei ca să îi deschizi detaliile. În fila „Cerere, ofertă și tranzacții”, verifică dacă la „Apă de înaltă presiune” valoarea „Cantitate primită” nu este 0. Pot trece câteva luni până se strâng lucrători la stația de captare și ajunge apa."
       },
-      "step26": {
+      "step25": {
         "title": "Anexează zona rezidențială suburbană",
         "description": "Deblochează acum zona rezidențială suburbană. O astfel de zonă poate fi deblocată oricând, dacă este legată prin drum. Fă clic pe pictograma lacătului de deasupra marcajului roșu ca să deschizi panoul cu detalii.",
         "annex": "În panoul cu detalii poți vedea profilul de calificare și numărul estimat al locuitorilor care vin odată cu deblocarea, precum și necesarul aproximativ de electricitate și apă. Toate condițiile sunt îndeplinite, așa că apasă „Anexează suburbia” ca să primești zona în oraș, iar când s-a terminat, apasă „Următorul”."
       },
-      "step27": {
+      "step26": {
         "title": "Deschide o linie de metrou",
         "description": "La final, deschide o linie de transport public. Pe panoul cu pictograme, la „Transport public”, apasă „＋ Linie nouă” și alege „Linie de metrou”. Fă clic pe rând pe peroanele celor două stații cu marcaj roșu, fă clic din nou pe prima stație ca să închizi circuitul și apasă „Confirmă”."
       },
-      "step28": {
+      "step27": {
         "title": "Pornește metroul",
         "run": "Durează până când vehiculele ajung pe linie și încep să circule. Avansează data cu 1–2 luni.",
         "watch": "Metroul circulă. Monoraiul, LRT-ul, autobuzele, feriboturile și trenurile de marfă pornesc la fel când deschizi o linie."
       },
-      "step29": {
+      "step28": {
         "title": "Ai învățat bazele construirii orașului",
         "description": "Legarea drumurilor, asigurarea curentului și apei, anexarea suburbiilor și pornirea transportului public: acesta este fluxul de bază al dezvoltării urbane. Poți continua să joci în acest oraș. Apasă „Următorul” pentru a încheia tutorialul de comenzi de bază."
       }

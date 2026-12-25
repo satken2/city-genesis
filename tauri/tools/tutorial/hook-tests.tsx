@@ -109,17 +109,6 @@ await settle(() => emit("tutorial:window_visibility", { label: "display", window
 assert.equal(snapshot()?.phaseId, "modes", "closing the panel keeps the reached stage");
 await settle(async () => { assert.equal(await guide!.check(), true); });
 DEFINITIONS.controls.steps.pop();
-// 水源の段階: 資源を表示して表示パネルを閉じても戻らず、開いた資源の詳細を閉じてからでも「次へ」で進める。
-await settle(() => root.render(<Harness scenario="controls" step={21} save="I" />));
-assert.equal(snapshot()?.phaseId, "open");
-await settle(() => emit("tutorial:window_visibility", { label: "display", window: "display_options", visible: true }));
-assert.equal(snapshot()?.phaseId, "show");
-await settle(() => emit("tutorial:window_visibility", { label: "display", window: "display_options", visible: false }));
-assert.equal(snapshot()?.phaseId, "show", "closing the display panel keeps the resource guidance");
-await settle(async () => { assert.equal(await guide!.check(), false, "the resource detail has not been opened yet"); });
-await settle(() => emit("tutorial:window_visibility", { label: "resource", window: "resource_detail", visible: true }));
-await settle(() => emit("tutorial:window_visibility", { label: "resource", window: "resource_detail", visible: false }));
-await settle(async () => { assert.equal(await guide!.check(), true, "the opened detail counts after it is closed"); });
 fixture.onAction = undefined;
 
 // 前のステップからブルドーザが有効なら、トグルを押し直さず次の案内に進める。
@@ -194,7 +183,7 @@ await settle(async () => { assert.equal(await guide!.check(), true); });
 // 編入ステップは対象ブロックの詳細開閉と完了判定に追従する。
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: false } });
 localStorage.setItem("tutorial_runtime_v1:controls:suburb", JSON.stringify({ bindings: { "lesson.suburb": { kind: "agents", id: 14 } }, setupDone: true }));
-await settle(() => root.render(<Harness scenario="controls" step={26} save="suburb" />));
+await settle(() => root.render(<Harness scenario="controls" step={25} save="suburb" />));
 assert.equal(snapshot()?.phaseId, "open");
 await observation({ label: "suburb", window: "suburb_detail", entity: 15, visible: true });
 assert.equal(snapshot()?.phaseId, "open");
@@ -206,21 +195,19 @@ assert.equal(snapshot()?.phaseId, "open");
 fixture.records.set("tutorial:1", { id: 1, checks: { suburb_annexed: true } });
 await settle(async () => { assert.equal(await guide!.check(), true); });
 fixture.records.set("tutorial:1", { id: 1, checks: { intake: false } });
-await settle(() => root.render(<Harness scenario="controls" step={22} save="water" />));
+await settle(() => root.render(<Harness scenario="controls" step={21} save="water" />));
 await observation({ label: "construction", window: "building_construction", visible: true });
 assert.equal(snapshot()?.phaseId, "select");
 await observation({ label: "construction", window: "building_construction", visible: false });
-assert.deepEqual(displayChanges, [], "cancelling must leave resources visible");
 await observation({ label: "construction", window: "building_construction", visible: true });
 fixture.records.set("tutorial:1", { id: 1, checks: { intake: true } });
 await observation({ label: "construction", window: "building_construction", visible: false });
 assert.equal(snapshot()?.phaseId, "confirmed");
-assert.deepEqual(displayChanges, [["resource", "hidden"]]);
 await settle(async () => { assert.equal(await guide!.check(), true); });
-await settle(() => root.render(<Harness scenario="controls" step={29} save="logo" />));
+await settle(() => root.render(<Harness scenario="controls" step={28} save="logo" />));
 assert.deepEqual(displayChanges.at(-1), ["alert", "hidden"]);
 await settle(() => emit("graphic-reconnected", {}));
-assert.deepEqual(displayChanges.slice(1), [["alert", "hidden"], ["alert", "hidden"]]);
+assert.deepEqual(displayChanges, [["alert", "hidden"], ["alert", "hidden"]]);
 await settle(() => root.unmount());
 assert.equal(snapshot()?.active, false);
 await browser.happyDOM.close();

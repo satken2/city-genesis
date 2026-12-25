@@ -376,12 +376,7 @@
     "meterAirPollution": "← Poluição do ar →",
     "meterCrime": "← Insegurança →",
     "meterSunshine": "← Falta de sol →",
-    "meterNature": "← Abundância de natureza →",
-    "resourceOil": "Campo de petróleo",
-    "resourceOre": "Veio de minério",
-    "resourceRareMetal": "Metais raros",
-    "resourceForest": "Floresta",
-    "resourceWater": "Fonte de água"
+    "meterNature": "← Abundância de natureza →"
   },
   "grid_settings": {
     "title": "Grade",

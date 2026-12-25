@@ -376,12 +376,7 @@
     "meterAirPollution": "← Забруднення повітря →",
     "meterCrime": "← Небезпечність →",
     "meterSunshine": "← Нестача сонця →",
-    "meterNature": "← Багатство природи →",
-    "resourceOil": "Нафтове родовище",
-    "resourceOre": "Рудне родовище",
-    "resourceRareMetal": "Рідкісні метали",
-    "resourceForest": "Ліс",
-    "resourceWater": "Джерело води"
+    "meterNature": "← Багатство природи →"
   },
   "grid_settings": {
     "title": "Сітка",

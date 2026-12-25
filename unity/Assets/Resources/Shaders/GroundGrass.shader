@@ -16,6 +16,7 @@ Shader "CityGenesis/GroundGrass"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
         #include "Assets/Shaders/Foliage.hlsl"
+        #include "Assets/Shaders/ResourceMap.hlsl"
 
         TEXTURE2D(_GrassField); SAMPLER(sampler_GrassField);
         CBUFFER_START(UnityPerMaterial)
@@ -83,7 +84,9 @@ Shader "CityGenesis/GroundGrass"
             half through = pow(saturate(dot(data.viewDirectionWS, -sun.direction)), 3);
             color += input.color.rgb * sun.color * sun.shadowAttenuation * sun.distanceAttenuation
                 * (.28 * wrap + .21 * through + .045) * input.color.a * (1 - snow);
-            return half4(MixFog(color, InitializeInputDataFog(float4(input.positionWS, 1), 0)), 1);
+            color = MixFog(color, InitializeInputDataFog(float4(input.positionWS, 1), 0));
+            // Grass covers the ground near the camera, so it carries the ground's resource paint.
+            return half4(ApplyResourceMap(color, input.positionWS), 1);
         }
 
         Varyings ShadowVertex(Attributes input)

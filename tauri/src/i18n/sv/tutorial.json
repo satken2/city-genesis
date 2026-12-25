@@ -130,42 +130,37 @@
         "night": "Nu tittar vi på staden på natten en gång till. Det lyser i staden som var mörk tidigare."
       },
       "step21": {
-        "title": "Hitta en vattentäkt",
-        "description": "Nu är det vattnets tur. Kranvattnet hämtas från vattentäkter vid strandkanten eller från grundvattenmagasin och leds till staden. Ta först reda på var det går att ta in vatten. Tryck på ”Visning” i cockpiten för att öppna visningspanelen.",
-        "show": "Välj ”Naturresurser” bland de lodräta flikarna och byt till ”Synlig”. Vattentäkterna visas i ljusblått på kartan. Klicka på texten ”Vattentäkt” på kartan för att öppna detaljerna."
-      },
-      "step22": {
         "title": "Bygg ett vattenintag",
-        "description": "Ett vattenintag måste byggas på mark vid vattnet där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten.",
+        "description": "Nu är det vattnets tur. Kranvattnet hämtas från vattentäkter vid strandkanten eller från grundvattenmagasin och leds till staden. Ett vattenintag måste byggas på mark vid vattnet där det finns en vattentäkt. Det behöver också el och personal för att gå, och det är därför vi drog fram elen först. Bygg ett ”Vattenintag” på tomten med den röda markören ovanpå vattentäkten. När du väljer anläggningen visas vattentäkternas områden i ljusblått på kartan.",
         "confirmed": "Vattenintagets placering är bekräftad. Tryck på ”Nästa”."
       },
-      "step23": {
+      "step22": {
         "title": "Bygg en vattendistributionsstation",
         "description": "Vattnet som tas in kan inte fördelas till hushållen som det är. Precis som en transformatorstation fördelar el levererar en vattendistributionsstation vatten till byggnaderna i området runt omkring. Bygg en ”Vattendistributionsstation” på tomten med den röda markören."
       },
-      "step24": {
+      "step23": {
         "title": "Anslut med en vattenledning",
         "description": "Det behövs en ledning som för vattnet från vattenintaget till vattendistributionsstationen. Öppna ”Vägar, järnväg och infrastruktur” i ikonpanelen, välj ”Vattenledning” under ”Vatten” och dra ledningen från vattenintagets anslutningspunkt till vattendistributionsstationens anslutningspunkt. Dra den rakt mellan punkterna så att den inte korsar huvudgatan."
       },
-      "step25": {
+      "step24": {
         "title": "Kontrollera vattenförsörjningen",
         "description": "Tryck på knappen ”Flytta fram datumet”, klicka på vattendistributionsstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att mottagen mängd högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
       },
-      "step26": {
+      "step25": {
         "title": "Införliva förortsbostadsområdet",
         "description": "Nu ska du låsa upp förortsbostadsområdet. Så länge ett förortsbostadsområde är anslutet med väg kan du låsa upp det när som helst. Klicka på hänglåsikonen ovanför den röda markören för att öppna detaljpanelen.",
         "annex": "I detaljpanelen ser du kompetensprofilen för de invånare som tillkommer när området låses upp, hur många de beräknas bli och ungefär hur mycket el och vatten som behövs. Alla villkor är uppfyllda, så tryck på ”Införliva förorten” för att välkomna området till staden och tryck på ”Nästa” när det är klart."
       },
-      "step27": {
+      "step26": {
         "title": "Öppna en tunnelbanelinje",
         "description": "Till sist öppnar vi en kollektivtrafiklinje. Tryck på ”+ Ny linje” under ”Kollektivtrafik” i ikonpanelen och välj ”Tunnelbanelinje”. Klicka i tur och ordning på plattformarna vid de två stationerna med röd markör, klicka på den första hållplatsen igen för att sluta slingan och tryck på ”Bekräfta”."
       },
-      "step28": {
+      "step27": {
         "title": "Få tunnelbanan att rulla",
         "run": "Det tar tid innan fordonen når fram till linjen och börjar gå. Flytta fram datumet 1–2 månader.",
         "watch": "Tunnelbanan rullar. Monorail, LRT, bussar, färjor och godståg kommer i gång på samma sätt när du öppnar en linje."
       },
-      "step29": {
+      "step28": {
         "title": "Grunderna är på plats",
         "description": "Anslut vägar, ordna el och vatten, införliva förorter och kör kollektivtrafik – det är grundflödet i stadsbyggande. Du kan fortsätta spela i den här staden. Tryck på ”Nästa” för att slutföra handledningen i grundläggande styrning."
       }

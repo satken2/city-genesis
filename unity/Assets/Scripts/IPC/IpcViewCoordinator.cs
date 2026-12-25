@@ -45,6 +45,9 @@ public class IpcViewCoordinator : MonoBehaviour
     /// </summary>
     private string _currentState = "STATE_NORMAL";
 
+    /// <summary>Whether the resource layer is currently forced by placing a resource-extracting facility (<see cref="SyncResourceDisplay"/>).</summary>
+    private bool _resourceShownForPlacement;
+
     /// <summary>
     /// Remembers layer display changes made by the user in STATE_NORMAL.
     /// Restored on the next return to STATE_NORMAL.
@@ -125,6 +128,7 @@ public class IpcViewCoordinator : MonoBehaviour
         ResetLayersToDefaults();
         _normalStateMemory.Clear();
         _currentState = "STATE_NORMAL";
+        _resourceShownForPlacement = false;
         ApplyDefaultLayers();
         NotifyStateChanged();
     }
@@ -245,6 +249,7 @@ public class IpcViewCoordinator : MonoBehaviour
         {
             ForceLayer("coverage", "hidden");
         }
+        SyncResourceDisplay(state);
 
         switch (state)
         {
@@ -334,6 +339,28 @@ public class IpcViewCoordinator : MonoBehaviour
 
         Debug.Log($"IpcViewCoordinator: SyncFromState -> {state} (currentState was {_currentState})");
         NotifyStateChanged();
+    }
+
+    /// <summary>
+    /// Show natural resource areas while placing a facility that extracts one (materials include a GOODS_RESOURCE product),
+    /// because such facilities work only on those areas. Leaving that selection restores the user's own setting;
+    /// other edits leave the layer as the user has it.
+    /// </summary>
+    private void SyncResourceDisplay(string state)
+    {
+        bool placing = state == "STATE_EDIT_BUILDING" && ExtractsNaturalResource(BuildingPlanManager.SelectedVariant);
+        if (placing) ForceLayer("resource", "visible");
+        else if (_resourceShownForPlacement) RestoreLayerToNormal("resource");
+        _resourceShownForPlacement = placing;
+    }
+
+    private static bool ExtractsNaturalResource(int variant)
+    {
+        var master = MasterDataStore.Instance;
+        if (master == null || !master.GetAgentMasterDictionary().TryGetValue(variant, out var facility) || facility.materials == null) return false;
+        foreach (int product in facility.materials.Keys)
+            if (master.GetProductMaster(product).type == Constants.GOODS_RESOURCE) return true;
+        return false;
     }
 
     /// <summary>

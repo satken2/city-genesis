@@ -130,42 +130,37 @@
         "night": "Kasabaya bir kez daha gece bakalım. Az önce karanlık olan kasabada artık ışıklar yanıyor."
       },
       "step21": {
-        "title": "Su kaynağı bulun",
-        "description": "Sırada su var. Şebeke suyu, su kıyısındaki su kaynaklarından veya akiferlerden alınıp kasabaya gönderilir. Önce suyun alınabileceği yerleri bulalım. Kokpitteki “Görünüm” düğmesine basarak görünüm panelini açın.",
-        "show": "Dikey sıralanmış sekmelerden “Doğal kaynaklar” sekmesini seçin ve “Görünür” olarak değiştirin. Haritada açık maviyle gösterilen yerler su kaynaklarıdır. Ayrıntılar için haritadaki “Su kaynağı” yazısına tıklayın."
-      },
-      "step22": {
         "title": "Su alma tesisi inşa edin",
-        "description": "Su alma tesisi, su kıyısında, su kaynağı olan bir yere inşa edilmelidir. İşlemesi için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin.",
+        "description": "Sırada su var. Şebeke suyu, su kıyısındaki su kaynaklarından veya akiferlerden alınıp kasabaya gönderilir. Su alma tesisi, su kıyısında, su kaynağı olan bir yere inşa edilmelidir. İşlemesi için elektrik ve çalışan da gerekir; önce elektriği getirmemizin nedeni budur. Su kaynağının üzerindeki kırmızı işaretli parsele bir “Su alma tesisi” inşa edin. Tesisi seçtiğinizde su kaynaklarının alanları haritada açık mavi renkte gösterilir.",
         "confirmed": "Su alma tesisinin yeri onaylandı. “İleri”ye bas."
       },
-      "step23": {
+      "step22": {
         "title": "Su dağıtım istasyonu inşa edin",
         "description": "Alınan su evlere olduğu gibi dağıtılamaz. Trafo merkezi elektriği nasıl dağıtıyorsa, su dağıtım istasyonu da çevredeki tüm binalara suyu öyle dağıtır. Kırmızı işaretli parsele bir “Su dağıtım istasyonu” inşa edin."
       },
-      "step24": {
+      "step23": {
         "title": "Su iletim hattıyla bağlayın",
         "description": "Su alma tesisinin aldığı suyu su dağıtım istasyonuna taşıyacak bir su borusu gerekir. Simge panelinde “Yol, demiryolu ve altyapı” düğmesine basın, “Su” altından “Ana su iletim hattı” seçeneğini seçin ve su alma tesisinin bağlantı noktasından su dağıtım istasyonunun bağlantı noktasına boruyu çekin. Borunun ana caddeyle kesişmemesi için iki bağlantı noktasını düz bir çizgiyle birleştirin."
       },
-      "step25": {
+      "step24": {
         "title": "Su arzını kontrol edin",
         "description": "“Tarihi ilerlet” düğmesine basın, su dağıtım istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde yüksek basınçlı su için alınan miktarın 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
-      "step26": {
+      "step25": {
         "title": "Banliyö Konut Bölgesini Şehre Katın",
         "description": "Banliyö konut bölgesinin kilidini açalım. Yol bağlantısı olduğu sürece banliyö konut bölgesinin kilidini istediğiniz zaman açabilirsiniz. Ayrıntılar panelini açmak için kırmızı işaretin üzerindeki kilit simgesine tıklayın.",
         "annex": "Ayrıntılar panelinde, kilit açıldığında katılacak sakinlerin beceri profilini ve tahmini sayısını, ayrıca gereken elektrik ve suyun yaklaşık miktarını görebilirsiniz. Tüm koşullar hazır; bölgeyi şehre katmak için “Banliyöyü şehre kat” düğmesine basın, tamamlandığında “İleri” düğmesine basın."
       },
-      "step27": {
+      "step26": {
         "title": "Bir Metro Hattı Açın",
         "description": "Son olarak bir toplu taşıma hattı açalım. Simge panelindeki “Toplu taşıma” altında “Yeni hat”a basın ve “Metro hattı”nı seçin. Kırmızı işaretli iki istasyonun peronlarına sırayla tıklayın, döngüyü kapatmak için ilk durağa yeniden tıklayın ve “Onayla”ya basın."
       },
-      "step28": {
+      "step27": {
         "title": "Metroyu Çalıştırın",
         "run": "Araçların hatta ulaşıp sefere başlaması zaman alır. Tarihi 1–2 ay ilerletin.",
         "watch": "Metro çalışıyor. Monoray, LRT, otobüs, feribot ve yük trenleri de bir hat açtığınızda aynı şekilde hareket eder."
       },
-      "step29": {
+      "step28": {
         "title": "Şehir kurmanın temelleri tamam",
         "description": "Yolları bağlamak, elektrik ile su getirmek, banliyöleri katmak ve toplu taşımayı çalıştırmak şehir kurmanın temel akışıdır. Bu şehirde oynamaya devam edebilirsiniz. Temel kontroller eğitimini tamamlamak için “İleri”ye basın."
       }

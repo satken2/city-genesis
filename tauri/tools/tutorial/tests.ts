@@ -219,7 +219,7 @@ menuOnly();
   check(trayButtons().map(b => [b.inert, b.hasAttribute("data-tutorial-highlight")]), [[true, false], [false, true], [true, false]], "a valued tray target highlights and unlocks only its own button");
   trayDistrict();
   const summary = DEFINITIONS.controls.steps.find(s => s.id === "controls.summary")!;
-  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [29, undefined, [133, 4.5, 182]], "the summary shows no marker and closes on the logo");
+  check([summary.legacyStep, summary.phases[0].world.markers, summary.phases[0].world.camera!.target], [28, undefined, [133, 4.5, 182]], "the summary shows no marker and closes on the logo");
   // 郊外住宅地の編入ステップ: 対象ブロックの詳細を開いたら、編入ボタンだけを許可・強調する。
   const suburbAnnex = DEFINITIONS.controls.steps.find(s => s.id === "controls.suburb_annex")!;
   const suburbEnv = fake();

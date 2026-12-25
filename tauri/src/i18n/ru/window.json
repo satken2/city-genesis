@@ -376,12 +376,7 @@
     "meterAirPollution": "← Загрязнение воздуха →",
     "meterCrime": "← Низкая безопасность →",
     "meterSunshine": "← Недостаток солнца →",
-    "meterNature": "← Обилие природы →",
-    "resourceOil": "Нефтяное месторождение",
-    "resourceOre": "Рудная жила",
-    "resourceRareMetal": "Редкие металлы",
-    "resourceForest": "Лес",
-    "resourceWater": "Источник воды"
+    "meterNature": "← Обилие природы →"
   },
   "grid_settings": {
     "title": "Сетка",

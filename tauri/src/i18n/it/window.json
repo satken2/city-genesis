@@ -376,12 +376,7 @@
     "meterAirPollution": "← Inquinamento atmosferico →",
     "meterCrime": "← Insicurezza →",
     "meterSunshine": "← Scarsa esposizione al sole →",
-    "meterNature": "← Ricchezza di natura →",
-    "resourceOil": "Giacimento petrolifero",
-    "resourceOre": "Filone di minerale",
-    "resourceRareMetal": "Metalli rari",
-    "resourceForest": "Foresta",
-    "resourceWater": "Fonte d'acqua"
+    "meterNature": "← Ricchezza di natura →"
   },
   "grid_settings": {
     "title": "Griglia",

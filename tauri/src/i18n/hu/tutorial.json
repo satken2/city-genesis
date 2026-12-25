@@ -130,42 +130,37 @@
         "night": "Nézzük meg még egyszer a várost éjjel. A korábban sötét városban most már égnek a fények."
       },
       "step21": {
-        "title": "Vízforrás keresése",
-        "description": "Most jöjjön a vízellátás. A vezetékes vizet vízparti vízforrásokból vagy felszín alatti vízadó rétegekből vesszük, és a településre juttatjuk. Először derítsük ki, hol lehet vizet kivenni. Nyomd meg a műszerfalon a „Nézet” gombot a nézetpanel megnyitásához.",
-        "show": "A függőlegesen sorakozó lapok közül válaszd a „Természeti erőforrások” lapot, és állítsd „Látható” értékre. A térképen világoskékkel jelölt területek a vízforrások. A részletekért kattints a térképen a „Vízforrás” feliratra."
-      },
-      "step22": {
         "title": "Vízkivételi mű építése",
-        "description": "A vízkivételi művet olyan vízparti területre kell építeni, ahol van vízforrás. Működéséhez áram és munkaerő is kell – ezért vezettük be előbb az áramot. Építs „Vízkivételi mű” létesítményt a vízforrás fölötti, piros jelölővel ellátott telekre.",
+        "description": "Most jöjjön a vízellátás. A vezetékes vizet vízparti vízforrásokból vagy felszín alatti vízadó rétegekből vesszük, és a településre juttatjuk. A vízkivételi művet olyan vízparti területre kell építeni, ahol van vízforrás. Működéséhez áram és munkaerő is kell – ezért vezettük be előbb az áramot. Építs „Vízkivételi mű” létesítményt a vízforrás fölötti, piros jelölővel ellátott telekre. A létesítmény kiválasztásakor a vízforrások területe világoskéken jelenik meg a térképen.",
         "confirmed": "A vízkivételi létesítmény helye rögzítve. Kattints a „Tovább” gombra."
       },
-      "step23": {
+      "step22": {
         "title": "Vízelosztó állomás építése",
         "description": "A kivett vizet nem lehet közvetlenül eljuttatni a háztartásokhoz. Ahogy az alállomás az áramot, úgy osztja el a vízelosztó állomás a vizet a környék épületei között. Építs „Vízelosztó állomás” létesítményt a piros jelölővel ellátott telekre."
       },
-      "step24": {
+      "step23": {
         "title": "Bekötés vízvezetékkel",
         "description": "Kell egy vízvezeték, amely a vízkivételi műből a vízelosztó állomáshoz szállítja a vizet. Nyisd meg az ikonpanelen az „Utak, vasút, infrastruktúra” menüt, válaszd a „Víz” csoportban a „Vízvezeték” elemet, és fektesd le a vízkivételi mű csatlakozási pontjától a vízelosztó állomás csatlakozási pontjáig. Egyenesen kösd össze a két csatlakozási pontot, hogy a vezeték ne keresztezze a főutat."
       },
-      "step25": {
+      "step24": {
         "title": "A vízellátás ellenőrzése",
         "description": "Nyomd meg a „Dátum léptetése” gombot, kattints a vízelosztó állomásra az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a „Nagynyomású víz” termék „Fogadott mennyiség” értéke nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
       },
-      "step26": {
+      "step25": {
         "title": "Csatold be az elővárosi lakóövezetet",
         "description": "Oldjuk fel az elővárosi lakóövezetet. Ha út vezet hozzá, egy elővárosi lakóövezetet bármikor feloldhatsz. Kattints a piros jelölő feletti lakat ikonra a részletek panel megnyitásához.",
         "annex": "A részletek panelen láthatod a feloldáskor csatlakozó lakók képzettségi profilját és várható számát, valamint a szükséges áram és víz hozzávetőleges mennyiségét. Minden feltétel adott, ezért az „Előváros becsatolása” gombbal fogadd be a területet a városba, majd ha kész, nyomd meg a „Tovább” gombot."
       },
-      "step27": {
+      "step26": {
         "title": "Nyiss metróvonalat",
         "description": "Végül nyissunk egy tömegközlekedési vonalat. Az ikonpanel „Tömegközlekedés” pontjában nyomd meg a „+ Új vonal” gombot, és válaszd a „Metróvonal” típust. Kattints sorban a két piros jelölős állomás peronjára, majd újra az első megállóra a kör bezárásához, és nyomd meg a „Jóváhagyás” gombot."
       },
-      "step28": {
+      "step27": {
         "title": "Indítsd el a metrót",
         "run": "Időbe telik, mire a járművek megérkeznek a vonalra, és közlekedni kezdenek. Léptesd a dátumot 1–2 hónappal.",
         "watch": "Jár a metró. A monorail, az LRT, a buszok, a kompok és a tehervonatok is ugyanígy indulnak el, ha vonalat nyitsz."
       },
-      "step29": {
+      "step28": {
         "title": "Megvannak az alapok",
         "description": "Utak összekötése, áram és víz biztosítása, elővárosok becsatolása és tömegközlekedés indítása – ez a városépítés alapmenete. Ebben a városban tovább játszhatsz. Nyomd meg a „Tovább” gombot az alapkezelési oktatóanyag befejezéséhez."
       }

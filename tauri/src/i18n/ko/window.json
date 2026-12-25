@@ -376,12 +376,7 @@
     "meterAirPollution": "← 대기 오염 →",
     "meterCrime": "← 치안 악화 →",
     "meterSunshine": "← 일조 부족 →",
-    "meterNature": "← 자연의 풍부함 →",
-    "resourceOil": "유전",
-    "resourceOre": "광맥",
-    "resourceRareMetal": "희귀 금속",
-    "resourceForest": "산림",
-    "resourceWater": "수원"
+    "meterNature": "← 자연의 풍부함 →"
   },
   "grid_settings": {
     "title": "그리드",

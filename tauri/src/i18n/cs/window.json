@@ -376,12 +376,7 @@
     "meterAirPollution": "← Znečištění ovzduší →",
     "meterCrime": "← Špatná bezpečnost →",
     "meterSunshine": "← Nedostatek slunce →",
-    "meterNature": "← Množství přírody →",
-    "resourceOil": "Ropné pole",
-    "resourceOre": "Rudné ložisko",
-    "resourceRareMetal": "Vzácné kovy",
-    "resourceForest": "Les",
-    "resourceWater": "Vodní zdroj"
+    "meterNature": "← Množství přírody →"
   },
   "grid_settings": {
     "title": "Mřížka",

@@ -376,12 +376,7 @@
     "meterAirPollution": "← Poluarea aerului →",
     "meterCrime": "← Siguranță publică slabă →",
     "meterSunshine": "← Însorire slabă →",
-    "meterNature": "← Bogăția naturii →",
-    "resourceOil": "Zăcământ de petrol",
-    "resourceOre": "Zăcământ de minereu",
-    "resourceRareMetal": "Metale rare",
-    "resourceForest": "Pădure",
-    "resourceWater": "Sursă de apă"
+    "meterNature": "← Bogăția naturii →"
   },
   "grid_settings": {
     "title": "Grilă",

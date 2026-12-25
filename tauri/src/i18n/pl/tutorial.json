@@ -130,42 +130,37 @@
         "night": "Spójrzmy jeszcze raz na miasto nocą. Tam, gdzie wcześniej było ciemno, teraz świecą się światła."
       },
       "step21": {
-        "title": "Znajdź źródło wody",
-        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródeł wody przy brzegu lub z podziemnych warstw wodonośnych i przesyła do miasteczka. Najpierw sprawdź, gdzie można ją pobierać. Naciśnij przycisk „Widok” w kokpicie, aby otworzyć panel widoku.",
-        "show": "Na pionowych kartach wybierz „Zasoby naturalne” i przełącz na „Widoczne”. Źródła wody są oznaczone na mapie kolorem jasnoniebieskim. Kliknij napis „Źródło wody” na mapie, aby otworzyć szczegóły."
-      },
-      "step22": {
         "title": "Zbuduj ujęcie wody",
-        "description": "Ujęcie wody trzeba zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody.",
+        "description": "Teraz pora na wodociąg. Wodę do wodociągu pobiera się ze źródeł wody przy brzegu lub z podziemnych warstw wodonośnych i przesyła do miasteczka. Ujęcie wody trzeba zbudować nad wodą, tam, gdzie jest źródło wody. Do działania potrzebuje też prądu i pracowników – właśnie dlatego najpierw doprowadziliśmy prąd. Zbuduj obiekt „Ujęcie wody” na działce z czerwonym znacznikiem nad źródłem wody. Po wybraniu obiektu obszary źródeł wody pojawią się na mapie w kolorze jasnoniebieskim.",
         "confirmed": "Potwierdzono lokalizację ujęcia wody. Kliknij „Dalej”."
       },
-      "step23": {
+      "step22": {
         "title": "Zbuduj stację dystrybucji wody",
         "description": "Pobranej wody nie można rozprowadzić bezpośrednio do domów. Tak jak podstacja rozprowadza prąd, stacja dystrybucji wody rozprowadza wodę do budynków w całej okolicy. Zbuduj obiekt „Stacja dystrybucji wody” na działce z czerwonym znacznikiem."
       },
-      "step24": {
+      "step23": {
         "title": "Połącz rurociągiem",
         "description": "Potrzebna jest rura, która doprowadzi wodę z ujęcia wody do stacji dystrybucji wody. Naciśnij przycisk „Drogi, kolej i infrastruktura” w panelu ikon, w kategorii „Wodociągi” wybierz pozycję „Magistrala wodociągowa” i poprowadź rurę od przyłącza ujęcia wody do przyłącza stacji dystrybucji wody. Połącz przyłącza w linii prostej, aby rura nie przecinała głównej ulicy."
       },
-      "step25": {
+      "step24": {
         "title": "Sprawdź dostawy wody",
         "description": "Naciśnij przycisk „Przesuń datę”, kliknij stację dystrybucji wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy wartość „Ilość odebrana” w pozycji „Woda pod wysokim ciśnieniem” jest inna niż 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
-      "step26": {
+      "step25": {
         "title": "Przyłącz podmiejskie osiedle",
         "description": "Odblokujmy podmiejskie osiedle. Możesz to zrobić w każdej chwili, o ile prowadzi do niego droga. Kliknij ikonę kłódki nad czerwonym znacznikiem, aby otworzyć panel szczegółów.",
         "annex": "W panelu szczegółów sprawdzisz profil umiejętności i przewidywaną liczbę mieszkańców, którzy dołączą po odblokowaniu, oraz przybliżone zapotrzebowanie na prąd i wodę. Warunki są spełnione, więc naciśnij przycisk „Przyłącz osiedle”, aby włączyć osiedle do miasta, a po zakończeniu naciśnij „Dalej”."
       },
-      "step27": {
+      "step26": {
         "title": "Otwórz linię metra",
         "description": "Na koniec otwórz linię transportu publicznego. W panelu ikon w „Transport publiczny” naciśnij „+ Nowa linia” i wybierz „Linia metra”. Kliknij po kolei perony dwóch stacji z czerwonymi znacznikami, kliknij ponownie pierwszy przystanek, aby zamknąć pętlę, i naciśnij „Zatwierdź”."
       },
-      "step28": {
+      "step27": {
         "title": "Uruchom metro",
         "run": "Zanim pojazdy dotrą na linię i zaczną kursować, minie trochę czasu. Przesuń datę o 1–2 miesiące.",
         "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
-      "step29": {
+      "step28": {
         "title": "Podstawy budowy miasta opanowane",
         "description": "Łączenie dróg, doprowadzanie prądu i wody, przyłączanie przedmieść i uruchamianie transportu publicznego to podstawowy rytm rozwoju miasta. Możesz dalej grać w tym mieście. Naciśnij „Dalej”, aby zakończyć samouczek podstawowego sterowania."
       }

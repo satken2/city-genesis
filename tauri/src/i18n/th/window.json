@@ -376,12 +376,7 @@
     "meterAirPollution": "← มลพิษทางอากาศ →",
     "meterCrime": "← ความไม่ปลอดภัย →",
     "meterSunshine": "← การขาดแสงแดด →",
-    "meterNature": "← ความอุดมสมบูรณ์ของธรรมชาติ →",
-    "resourceOil": "แหล่งน้ำมัน",
-    "resourceOre": "สายแร่",
-    "resourceRareMetal": "แร่หายาก",
-    "resourceForest": "ป่าไม้",
-    "resourceWater": "แหล่งน้ำ"
+    "meterNature": "← ความอุดมสมบูรณ์ของธรรมชาติ →"
   },
   "grid_settings": {
     "title": "ตาราง",

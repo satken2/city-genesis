@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 using System;
 using System.Collections;
@@ -26,18 +25,11 @@ public class ResourcesListResponse
 }
 
 /// <summary>
-/// Manager rendering natural resource distribution (oil fields, ore, rare metals, forests, water sources)
-/// as translucent heatmap-style overlays following terrain.
+/// Manager showing natural resource distribution (oil fields, ore, water sources, etc.) on the ground and the water.
 ///
-/// Rendering:
-/// - Subdivide each resource polygon AABB with an adaptive grid, aligning vertex heights to terrain.
-///   This avoids flat planes buried beneath terrain and drapes the surface like a sheet.
-/// - Compute 2D grid topology, scanline containment, and boundary-band fade off the main thread,
-///   emitting only vertices used by non-transparent cells.
-/// - Sample terrain heights incrementally under RenderWorkScheduler; when terrain tiles arrive,
-///   re-sample only vertices in the updated cell rather than rebuilding the full mesh.
-/// - Fade polygon boundaries using vertex alpha; Custom/ResourceHeatmap procedural noise
-///   creates a soft cloud/heatmap appearance.
+/// Areas have no mesh of their own. This bakes all of them into one map of signed distances to their boundaries, and the
+/// shaders of the terrain, grass, and water read it at their own positions (Assets/Shaders/ResourceMap.hlsl).
+/// An area therefore stays on the water surface where it lies on water, and needs no update when terrain tiles arrive.
 /// </summary>
 public class ResourceManager : BaseApiDataManager
 {
@@ -49,26 +41,17 @@ public class ResourceManager : BaseApiDataManager
 
     private List<ResourceItem> resourceCache = new List<ResourceItem>();
 
-    // Dedicated mesh object for heatmap rendering.
-    // Use a dedicated UV-bearing mesh rather than OverlayMeshRenderer shared with other managers.
-    private GameObject heatmapMeshObj;
-    private MeshFilter heatmapMeshFilter;
-    private MeshRenderer heatmapMeshRenderer;
-    private Mesh heatmapMesh;
-    private Material heatmapMaterial;
-
-    // Cells potentially containing resources while the 2D layout is still building.
-    private HashSet<Vector2Int> resourceTouchedCells = new HashSet<Vector2Int>();
-
-    // Cached 2D layout and vertex buffers for the current resourceCache.
-    // Terrain tile updates only refresh Y coordinates for vertices belonging to the updated cell.
-    private HeatmapMeshData builtData;
+    // Baked map of the current resourceCache; null until the layer is first shown.
+    private Texture2D resourceMap;
+    private Vector4 resourceMapGrid;
+    private Vector4[] resourceInks;
     private int loadGeneration = 0;
-    private int meshWorkGeneration = 0;
-    private Coroutine meshBuildCoroutine;
-    private Coroutine heightUpdateCoroutine;
-    private readonly HashSet<Vector2Int> dirtyHeightCells = new HashSet<Vector2Int>();
-    private readonly Queue<Vector2Int> dirtyHeightCellQueue = new Queue<Vector2Int>();
+    private Coroutine bakeCoroutine;
+
+    private static readonly int ResourceMapId = Shader.PropertyToID("_ResourceMap");
+    private static readonly int ResourceMapGridId = Shader.PropertyToID("_ResourceMapGrid");
+    private static readonly int ResourceMapSizeId = Shader.PropertyToID("_ResourceMapSize");
+    private static readonly int ResourceInksId = Shader.PropertyToID("_ResourceInks");
 
     // ---- Resource name labels (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
 
@@ -93,37 +76,29 @@ public class ResourceManager : BaseApiDataManager
     private const float CAMERA_POS_THRESHOLD = 1.0f;
     private const float CAMERA_ROT_THRESHOLD = 2.0f;
 
-    // Colors by resource type.
-    // Use RGB only as base color. Calculate alpha per vertex from edge fade.
-    // 1: Oil, 2: Ore, 3: Rare Metal (precious metals), 4: Forest, 5: Water (water sources), 6: Coal, 7: Natural Gas
-    private Dictionary<int, Color> resourceColors = new Dictionary<int, Color>
+    // Pattern numbers of ResourceMap.hlsl (RESOURCE_PATTERN_*).
+    private const float PATTERN_HATCH = 0f;
+    private const float PATTERN_WAVE = 1f;
+    private const float PATTERN_CROSS = 2f;
+    private const float PATTERN_BLOCK = 3f;
+
+    // Color and pattern by resource product. Colors match the UI legend in resourceColors.ts.
+    private static readonly Dictionary<int, (Color color, float pattern)> resourceStyles = new Dictionary<int, (Color, float)>
     {
-        { 1, new Color(0.1f, 0.1f, 0.1f, 1.0f) },       // Oil (black)
-        { 2, new Color(0.6f, 0.4f, 0.2f, 1.0f) },       // Ore (brown)
-        { 3, new Color(1.0f, 0.85f, 0.0f, 1.0f) },      // Rare Metal / Precious Metal (yellow)
-        { 4, new Color(0.18f, 0.49f, 0.2f, 1.0f) },     // Forest (green)
-        { 5, new Color(0.0f, 0.6f, 0.9f, 1.0f) },       // Water (light blue)
-        { 6, new Color(0.5f, 0.5f, 0.5f, 1.0f) },       // Coal (gray)
-        { 7, new Color(0.95f, 0.95f, 0.95f, 1.0f) }     // Natural Gas (white)
+        { Constants.RESOURCE_OIL, (new Color32(0x26, 0x26, 0x26, 0xff), PATTERN_CROSS) },
+        { Constants.RESOURCE_ORE, (new Color32(0xe6, 0x99, 0x1a, 0xff), PATTERN_HATCH) },
+        { Constants.RESOURCE_WATER, (new Color32(0x00, 0x99, 0xe6, 0xff), PATTERN_WAVE) },
+        { Constants.RESOURCE_NONMETALLIC, (new Color32(0xb0, 0x4f, 0x8a, 0xff), PATTERN_BLOCK) },
     };
+    private static readonly (Color color, float pattern) defaultStyle = (new Color32(0x80, 0x80, 0x80, 0xff), PATTERN_HATCH);
 
-    // Base subdivision grid spacing (meters) for small and medium resource polygons.
-    private const float GRID_STEP = 10f;
-
-    // Upper target for AABB grid sample points per resource.
-    // Very large polygons (e.g. map-spanning rivers) widen the grid step so build cost and vertex count stay bounded.
-    private const int MAX_GRID_POINTS_PER_RESOURCE = 65536;
-
-    // Fade distance outside polygon boundaries (meters).
-    // Generate vertices this far outside and gradually reduce alpha to zero for soft edges.
-    private const float EDGE_FADE = 12f;
-
-    // Lift above terrain surface (meters).
-    // Combines Z-fighting prevention with a floating-cloud appearance.
-    private const float HEIGHT_OFFSET = 0.5f;
-
-    // Vertices sampled per RenderWorkScheduler cooperative yield during terrain height sampling.
-    private const int HEIGHT_SAMPLE_BATCH_SIZE = 1024;
+    // Smallest texel of the map (m). Areas spread wider than MAP_MAX_TEXELS of these use larger texels.
+    private const float MAP_MIN_TEXEL = 5f;
+    private const int MAP_MAX_TEXELS = 2048;
+    // One channel per resource product present in the city.
+    private const int MAP_CHANNELS = 4;
+    // Distance to a boundary at which the stored value saturates (m). It also limits how wide the shader can draw the boundary line.
+    private const float MAP_DISTANCE_RANGE = 64f;
 
     private void Awake()
     {
@@ -135,33 +110,17 @@ public class ResourceManager : BaseApiDataManager
         Instance = this;
     }
 
-    private void OnEnable()
-    {
-        // Subscribe because terrain tile updates require resource mesh height realignment.
-        // Same subscription pattern as PathManager / BuildingManager.
-        TerrainManager.OnTerrainTileReady += OnTerrainTileReadyHandler;
-    }
-
-    private void OnDisable()
-    {
-        TerrainManager.OnTerrainTileReady -= OnTerrainTileReadyHandler;
-        StopMeshCoroutines();
-    }
-
     private void OnDestroy()
     {
-        StopMeshCoroutines();
-        if (Instance == this) Instance = null;
-        if (heatmapMeshObj != null) Destroy(heatmapMeshObj);
-        if (heatmapMesh != null) Destroy(heatmapMesh);
-        if (heatmapMaterial != null) Destroy(heatmapMaterial);
+        if (Instance != this) return;
+        Instance = null;
+        DiscardMap();
         if (uiCanvasRoot != null) Destroy(uiCanvasRoot);
     }
 
     /// <summary>
-    /// Toggle resource visibility.
-    /// Disable the mesh renderer and label Canvas when off; reuse the cached mesh when available,
-    /// or start an asynchronous build when toggling on for newly loaded resources.
+    /// Toggle resource visibility: the label Canvas, and the map the ground and water shaders read.
+    /// The map is baked on first display and reused until resources are reloaded.
     /// </summary>
     public void SetVisible(bool visible)
     {
@@ -174,65 +133,25 @@ public class ResourceManager : BaseApiDataManager
             uiCanvasRoot.SetActive(visible);
         }
 
-        if (!visible)
-        {
-            if (heatmapMeshRenderer != null)
-            {
-                heatmapMeshRenderer.enabled = false;
-            }
-            StopMeshCoroutines();
-            return;
-        }
-
         // Reset camera tracking on visibility enable to guarantee label position updates next frame
-        lastCamPos = Vector3.negativeInfinity;
+        if (visible) lastCamPos = Vector3.negativeInfinity;
 
-        if (!areResourcesLoaded) return;
-
-        if (builtData != null)
-        {
-            EnsureHeatmapMeshObjects();
-            if (heatmapMeshRenderer != null)
-            {
-                heatmapMeshRenderer.enabled = true;
-            }
-            StartHeightUpdateIfNeeded();
-        }
-        else
-        {
-            RequestHeatmapBuild();
-        }
+        if (visible && areResourcesLoaded && resourceMap == null) RequestBake();
+        PublishMap();
     }
 
-    /// <summary>
-    /// Create heatmap GameObject / Mesh / Material as needed.
-    /// Use ordinary MeshRenderer with UVs and vertex colors rather than OverlayMeshRenderer.
-    /// </summary>
-    private void EnsureHeatmapMeshObjects()
+    /// <summary>Hand the baked map to the shaders, or hide the layer while it is off or not baked yet.</summary>
+    private void PublishMap()
     {
-        if (heatmapMeshObj != null) return;
-
-        heatmapMeshObj = new GameObject("ResourceHeatmapMesh");
-        DontDestroyOnLoad(heatmapMeshObj);
-        heatmapMeshFilter = heatmapMeshObj.AddComponent<MeshFilter>();
-        heatmapMeshRenderer = heatmapMeshObj.AddComponent<MeshRenderer>();
-
-        Shader shader = Shader.Find("Custom/ResourceHeatmap");
-        if (shader == null)
+        if (!isVisible || resourceMap == null)
         {
-            Debug.LogError("ResourceManager: Custom/ResourceHeatmap シェーダーが見つかりません。");
+            Shader.SetGlobalVector(ResourceMapGridId, Vector4.zero);
             return;
         }
-        heatmapMaterial = new Material(shader);
-        heatmapMeshRenderer.material = heatmapMaterial;
-        heatmapMeshRenderer.shadowCastingMode = ShadowCastingMode.Off;
-        heatmapMeshRenderer.receiveShadows = false;
-
-        heatmapMesh = new Mesh { name = "ResourceHeatmap", indexFormat = IndexFormat.UInt32 };
-        heatmapMesh.MarkDynamic();
-        heatmapMeshFilter.mesh = heatmapMesh;
-
-        heatmapMeshRenderer.enabled = isVisible && builtData != null;
+        Shader.SetGlobalTexture(ResourceMapId, resourceMap);
+        Shader.SetGlobalVector(ResourceMapSizeId, new Vector4(resourceMap.width, resourceMap.height, 0f, 0f));
+        Shader.SetGlobalVectorArray(ResourceInksId, resourceInks);
+        Shader.SetGlobalVector(ResourceMapGridId, resourceMapGrid);
     }
 
     public bool IsInitialLoadReady => areResourcesLoaded && !isLoadInProgress;
@@ -255,8 +174,7 @@ public class ResourceManager : BaseApiDataManager
         loadGeneration++;
         resourceCache.Clear();
         areResourcesLoaded = false;
-        resourceTouchedCells.Clear();
-        InvalidateBuiltMesh();
+        DiscardMap();
         ClearAllResourceLabels();
     }
 
@@ -287,13 +205,10 @@ public class ResourceManager : BaseApiDataManager
                 {
                     resourceCache = response.resources;
                     areResourcesLoaded = true;
-                    InvalidateBuiltMesh();
-                    RecomputeResourceTouchedCells();
                     RebuildResourceLabels();
-                    if (isVisible)
-                    {
-                        RequestHeatmapBuild();
-                    }
+                    // Keep showing the previous map until the new one is baked.
+                    if (isVisible) RequestBake();
+                    else DiscardMap();
                 }
                 isLoadInProgress = false;
             },
@@ -310,67 +225,13 @@ public class ResourceManager : BaseApiDataManager
         );
     }
 
-    /// <summary>
-    /// Recalculate cells potentially containing resources from current resourceCache.
-    /// Used by OnTerrainTileReady while the 2D layout is still building.
-    /// Register every cell covered by each polygon AABB including fade margins.
-    /// </summary>
-    private void RecomputeResourceTouchedCells()
-    {
-        resourceTouchedCells.Clear();
-        foreach (var resource in resourceCache)
-        {
-            if (resource.polygon == null || resource.polygon.Count < 3) continue;
-
-            float minX = float.PositiveInfinity, maxX = float.NegativeInfinity;
-            float minZ = float.PositiveInfinity, maxZ = float.NegativeInfinity;
-            foreach (var pt in resource.polygon)
-            {
-                if (pt[0] < minX) minX = pt[0];
-                if (pt[0] > maxX) maxX = pt[0];
-                if (pt[1] < minZ) minZ = pt[1];
-                if (pt[1] > maxZ) maxZ = pt[1];
-            }
-            // Expand by fade distance to include boundary cells
-            minX -= EDGE_FADE; maxX += EDGE_FADE;
-            minZ -= EDGE_FADE; maxZ += EDGE_FADE;
-
-            TerrainManager.WorldRectToCellRange(minX, minZ, maxX, maxZ, out Vector2Int minCell, out Vector2Int maxCell);
-            for (int cx = minCell.x; cx <= maxCell.x; cx++)
-            {
-                for (int cz = minCell.y; cz <= maxCell.y; cz++)
-                {
-                    resourceTouchedCells.Add(new Vector2Int(cx, cz));
-                }
-            }
-        }
-    }
-
-    private void OnTerrainTileReadyHandler(Vector2Int cellIndex, Terrain terrain)
-    {
-        if (!areResourcesLoaded) return;
-
-        if (builtData != null)
-        {
-            if (!builtData.cellToVertices.ContainsKey(cellIndex)) return;
-            EnqueueDirtyHeightCell(cellIndex);
-            if (isVisible) StartHeightUpdateIfNeeded();
-        }
-        else if (meshBuildCoroutine != null && resourceTouchedCells.Contains(cellIndex))
-        {
-            // Terrain arrived while initial height sampling is in progress; re-sample this cell once built.
-            EnqueueDirtyHeightCell(cellIndex);
-        }
-    }
-
     // ---- Resource name labels (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
 
     private void Update()
     {
         Utils.SyncOverlayCanvasClickable(uiRaycaster);
 
-        // Heatmap meshes use world space and need no rebuilding on camera movement,
-        // but labels project to screen coordinates and need updated positions.
+        // Labels project to screen coordinates and need updated positions on camera movement.
         if (!isVisible || !areResourcesLoaded) return;
         if (uiCanvasRoot == null || !uiCanvasRoot.activeSelf) return;
         if (resourceLabelUIs.Count == 0) return;
@@ -462,7 +323,7 @@ public class ResourceManager : BaseApiDataManager
         text.verticalOverflow = VerticalWrapMode.Overflow;
 
         // Add a black text outline for readability.
-        // Keep labels legible regardless of heatmap colors (oil=black, water=cyan, etc.).
+        // Keep labels legible regardless of area colors (oil=black, water=cyan, etc.).
         Outline outline = labelGO.AddComponent<Outline>();
         outline.effectColor = Color.black;
         outline.effectDistance = new Vector2(2.5f, 2.5f);
@@ -527,452 +388,183 @@ public class ResourceManager : BaseApiDataManager
         resourceCentersById.Clear();
     }
 
-    internal readonly struct ResourceLayoutInput
-    {
-        public readonly Vector2[] polygon;
-        public readonly Color baseColor;
+    // ---- Resource map ----
 
-        public ResourceLayoutInput(Vector2[] polygon, Color baseColor)
-        {
-            this.polygon = polygon;
-            this.baseColor = baseColor;
-        }
+    private void StopBake()
+    {
+        if (bakeCoroutine != null) RenderWorkScheduler.Stop(this, bakeCoroutine);
+        bakeCoroutine = null;
     }
 
-    internal sealed class HeatmapMeshData
+    private void DiscardMap()
     {
-        public readonly List<Vector3> vertices = new List<Vector3>();
-        public readonly List<Color> colors = new List<Color>();
-        public readonly List<Vector2> uvs = new List<Vector2>();
-        public readonly List<int> indices = new List<int>();
-        public readonly Dictionary<Vector2Int, List<int>> cellToVertices = new Dictionary<Vector2Int, List<int>>();
+        StopBake();
+        if (resourceMap != null) Destroy(resourceMap);
+        resourceMap = null;
+        PublishMap();
     }
 
-    private void StopMeshCoroutines()
+    private void RequestBake()
     {
-        meshWorkGeneration++;
-        if (meshBuildCoroutine != null)
-        {
-            RenderWorkScheduler.Stop(this, meshBuildCoroutine);
-            meshBuildCoroutine = null;
-        }
-        if (heightUpdateCoroutine != null)
-        {
-            RenderWorkScheduler.Stop(this, heightUpdateCoroutine);
-            heightUpdateCoroutine = null;
-        }
+        StopBake();
+        bakeCoroutine = RenderWorkScheduler.Start(this, BakeMap(), "ResourceManager");
     }
 
-    private void InvalidateBuiltMesh()
+    private IEnumerator BakeMap()
     {
-        StopMeshCoroutines();
-        builtData = null;
-        dirtyHeightCells.Clear();
-        dirtyHeightCellQueue.Clear();
-        if (heatmapMesh != null)
-        {
-            heatmapMesh.Clear();
-        }
-        if (heatmapMeshRenderer != null)
-        {
-            heatmapMeshRenderer.enabled = false;
-        }
-    }
-
-    private void EnqueueDirtyHeightCell(Vector2Int cellIndex)
-    {
-        if (dirtyHeightCells.Add(cellIndex))
-        {
-            dirtyHeightCellQueue.Enqueue(cellIndex);
-        }
-    }
-
-    private void RequestHeatmapBuild()
-    {
-        if (!areResourcesLoaded || !isVisible) return;
-        if (meshBuildCoroutine != null) return;
-
-        EnsureHeatmapMeshObjects();
-        if (heatmapMesh == null) return;
-
-        var inputs = SnapshotLayoutInputs();
-        float cellSize = TerrainManager.CellSize > 0f ? TerrainManager.CellSize : 500f;
-        int generation = meshWorkGeneration;
-        meshBuildCoroutine = RenderWorkScheduler.Start(
-            this,
-            BuildHeatmapMeshCoroutine(inputs, cellSize, generation),
-            "ResourceManager");
-    }
-
-    private List<ResourceLayoutInput> SnapshotLayoutInputs()
-    {
-        var inputs = new List<ResourceLayoutInput>(resourceCache.Count);
+        var channels = new List<int>();
+        var areas = new List<(Vector2[] polygon, int channel)>();
         foreach (var resource in resourceCache)
         {
             if (resource.polygon == null || resource.polygon.Count < 3) continue;
-            var poly = new Vector2[resource.polygon.Count];
-            for (int i = 0; i < poly.Length; i++)
+            int channel = channels.IndexOf(resource.product_id);
+            if (channel < 0)
             {
-                poly[i] = new Vector2(resource.polygon[i][0], resource.polygon[i][1]);
-            }
-            Color baseColor = resourceColors.TryGetValue(resource.product_id, out var c)
-                ? c
-                : new Color(0.5f, 0.5f, 0.5f, 1.0f);
-            inputs.Add(new ResourceLayoutInput(poly, baseColor));
-        }
-        return inputs;
-    }
-
-    private IEnumerator BuildHeatmapMeshCoroutine(
-        List<ResourceLayoutInput> inputs,
-        float cellSize,
-        int generation)
-    {
-        try
-        {
-            Task<HeatmapMeshData> layoutTask = BackgroundWork.Run(() => BuildHeatmapLayout(inputs, cellSize));
-            while (!layoutTask.IsCompleted)
-            {
-                if (generation != meshWorkGeneration || !isVisible) yield break;
-                yield return null;
-            }
-            if (generation != meshWorkGeneration || !isVisible) yield break;
-
-            if (layoutTask.IsFaulted)
-            {
-                if (layoutTask.Exception != null)
+                if (channels.Count == MAP_CHANNELS)
                 {
-                    Debug.LogError($"ResourceManager: Failed to build heatmap layout: {layoutTask.Exception.Flatten()}");
-                }
-                yield break;
-            }
-
-            HeatmapMeshData data = layoutTask.Result;
-            int vertexCount = data.vertices.Count;
-            for (int i = 0; i < vertexCount; i++)
-            {
-                Vector3 v = data.vertices[i];
-                v.y = Utils.GetGroundHeight(new Vector3(v.x, 1000f, v.z)) + HEIGHT_OFFSET;
-                data.vertices[i] = v;
-
-                if (((i + 1) % HEIGHT_SAMPLE_BATCH_SIZE) == 0)
-                {
-                    yield return RenderWorkScheduler.Continue;
-                    if (generation != meshWorkGeneration || !isVisible) yield break;
-                }
-            }
-
-            if (generation != meshWorkGeneration || !isVisible) yield break;
-
-            EnsureHeatmapMeshObjects();
-            if (heatmapMesh == null) yield break;
-
-            heatmapMesh.Clear();
-            heatmapMesh.indexFormat = IndexFormat.UInt32;
-            if (vertexCount > 0)
-            {
-                heatmapMesh.SetVertices(data.vertices);
-                heatmapMesh.SetColors(data.colors);
-                heatmapMesh.SetUVs(0, data.uvs);
-                heatmapMesh.SetTriangles(data.indices, 0);
-                heatmapMesh.RecalculateBounds();
-            }
-
-            builtData = data;
-            if (heatmapMeshRenderer != null)
-            {
-                heatmapMeshRenderer.enabled = isVisible;
-            }
-
-            if (dirtyHeightCellQueue.Count > 0)
-            {
-                StartHeightUpdateIfNeeded();
-            }
-        }
-        finally
-        {
-            if (generation == meshWorkGeneration)
-            {
-                meshBuildCoroutine = null;
-            }
-        }
-    }
-
-    private void StartHeightUpdateIfNeeded()
-    {
-        if (!isVisible || builtData == null || dirtyHeightCellQueue.Count == 0) return;
-        if (heightUpdateCoroutine != null) return;
-
-        int generation = meshWorkGeneration;
-        heightUpdateCoroutine = RenderWorkScheduler.Start(
-            this,
-            UpdateDirtyHeightsCoroutine(generation),
-            "ResourceManager");
-    }
-
-    private IEnumerator UpdateDirtyHeightsCoroutine(int generation)
-    {
-        try
-        {
-            int sampledInBatch = 0;
-            bool modified = false;
-
-            while (dirtyHeightCellQueue.Count > 0)
-            {
-                if (generation != meshWorkGeneration || !isVisible || builtData == null) yield break;
-
-                Vector2Int cell = dirtyHeightCellQueue.Peek();
-                if (!builtData.cellToVertices.TryGetValue(cell, out List<int> vertIndices))
-                {
-                    dirtyHeightCellQueue.Dequeue();
-                    dirtyHeightCells.Remove(cell);
+                    Debug.LogWarning($"ResourceManager: product {resource.product_id} is not shown; the map holds {MAP_CHANNELS} products.");
                     continue;
                 }
-
-                for (int i = 0; i < vertIndices.Count; i++)
-                {
-                    int idx = vertIndices[i];
-                    Vector3 v = builtData.vertices[idx];
-                    v.y = Utils.GetGroundHeight(new Vector3(v.x, 1000f, v.z)) + HEIGHT_OFFSET;
-                    builtData.vertices[idx] = v;
-                    modified = true;
-
-                    sampledInBatch++;
-                    if (sampledInBatch >= HEIGHT_SAMPLE_BATCH_SIZE)
-                    {
-                        sampledInBatch = 0;
-                        yield return RenderWorkScheduler.Continue;
-                        if (generation != meshWorkGeneration || !isVisible || builtData == null) yield break;
-                    }
-                }
-
-                dirtyHeightCellQueue.Dequeue();
-                dirtyHeightCells.Remove(cell);
+                channel = channels.Count;
+                channels.Add(resource.product_id);
             }
-
-            if (modified && generation == meshWorkGeneration && builtData != null && heatmapMesh != null)
-            {
-                heatmapMesh.SetVertices(builtData.vertices);
-                heatmapMesh.RecalculateBounds();
-            }
+            var polygon = new Vector2[resource.polygon.Count];
+            for (int i = 0; i < polygon.Length; i++) polygon[i] = new Vector2(resource.polygon[i][0], resource.polygon[i][1]);
+            areas.Add((polygon, channel));
         }
-        finally
+        if (areas.Count == 0)
         {
-            if (generation == meshWorkGeneration)
-            {
-                heightUpdateCoroutine = null;
-            }
+            bakeCoroutine = null;
+            DiscardMap();
+            yield break;
         }
+
+        var task = BackgroundWork.Run(() => BakeDistances(areas));
+        yield return Utils.WaitTask(task);
+        bakeCoroutine = null;
+        if (task.IsFaulted) yield break;
+
+        var baked = task.Result;
+        var map = new Texture2D(baked.width, baked.height, TextureFormat.RGBA32, false, true) { name = "ResourceMap" };
+        map.SetPixelData(baked.data, 0);
+        map.Apply(false, true);
+        if (resourceMap != null) Destroy(resourceMap);
+        resourceMap = map;
+        resourceMapGrid = new Vector4(baked.origin.x, baked.origin.y, 1f / baked.texel, MAP_DISTANCE_RANGE);
+        resourceInks = new Vector4[MAP_CHANNELS];
+        for (int i = 0; i < channels.Count; i++)
+        {
+            var style = resourceStyles.TryGetValue(channels[i], out var found) ? found : defaultStyle;
+            Color ink = style.color.linear;
+            resourceInks[i] = new Vector4(ink.r, ink.g, ink.b, style.pattern);
+        }
+        PublishMap();
+    }
+
+    internal struct BakedDistances
+    {
+        public byte[] data;
+        public int width, height;
+        public Vector2 origin;
+        public float texel;
     }
 
     /// <summary>
-    /// Build 2D heatmap grid topology, edge-fade vertex colors, UVs, and per-cell vertex indices off the main thread.
-    /// Leaves Y at 0; callers sample terrain heights on the main thread afterwards.
+    /// Bake areas into interleaved channels of signed boundary distance (0 = MAP_DISTANCE_RANGE outside, 255 = inside).
+    /// The map covers every area plus the range, and overlapping areas of one channel merge. Runs off the main thread.
     /// </summary>
-    internal static HeatmapMeshData BuildHeatmapLayout(IReadOnlyList<ResourceLayoutInput> resources, float cellSize)
+    internal static BakedDistances BakeDistances(IReadOnlyList<(Vector2[] polygon, int channel)> areas)
     {
-        var data = new HeatmapMeshData();
-        if (resources == null || resources.Count == 0) return data;
-        if (cellSize <= 0f) cellSize = 500f;
-
+        var min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+        var max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+        foreach (var area in areas)
+        {
+            foreach (var point in area.polygon)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+        }
+        var margin = new Vector2(MAP_DISTANCE_RANGE, MAP_DISTANCE_RANGE);
+        min -= margin;
+        max += margin;
+        float texel = Mathf.Max(MAP_MIN_TEXEL, Mathf.Max(max.x - min.x, max.y - min.y) / (MAP_MAX_TEXELS - 1));
+        var baked = new BakedDistances
+        {
+            width = Mathf.Min(MAP_MAX_TEXELS, Mathf.CeilToInt((max.x - min.x) / texel) + 1),
+            height = Mathf.Min(MAP_MAX_TEXELS, Mathf.CeilToInt((max.y - min.y) / texel) + 1),
+            origin = min,
+            texel = texel,
+        };
+        baked.data = new byte[baked.width * baked.height * MAP_CHANNELS];
         var crossings = new List<float>();
-        for (int i = 0; i < resources.Count; i++)
-        {
-            var input = resources[i];
-            if (input.polygon == null || input.polygon.Length < 3) continue;
-            AddTessellatedResourceLayout(input.polygon, input.baseColor, cellSize, crossings, data);
-        }
-        return data;
+        foreach (var area in areas) BakeArea(area.polygon, area.channel, baked, crossings);
+        return baked;
     }
 
-    internal static float ComputeAdaptiveGridStep(float width, float height)
+    private static void BakeArea(Vector2[] polygon, int channel, BakedDistances baked, List<float> crossings)
     {
-        float step = GRID_STEP;
-        double area = (double)width * height;
-        if (area > 0.0)
+        Vector2 min = polygon[0], max = polygon[0];
+        foreach (var point in polygon)
         {
-            float adaptiveStep = Mathf.Sqrt((float)(area / MAX_GRID_POINTS_PER_RESOURCE));
-            if (adaptiveStep > step) step = adaptiveStep;
+            min = Vector2.Min(min, point);
+            max = Vector2.Max(max, point);
         }
-        return step;
-    }
+        ToTexels(min, max, baked, out int left, out int bottom, out int right, out int top);
+        int width = right - left + 1;
+        int height = top - bottom + 1;
 
-    /// <summary>
-    /// Subdivide one resource polygon into an adaptive grid using scanline containment and
-    /// boundary-band edge distance updates, emitting only vertices referenced by non-transparent cells.
-    /// </summary>
-    private static void AddTessellatedResourceLayout(
-        Vector2[] polygon,
-        Color baseColor,
-        float cellSize,
-        List<float> crossings,
-        HeatmapMeshData data)
-    {
-        float minX = float.PositiveInfinity, maxX = float.NegativeInfinity;
-        float minZ = float.PositiveInfinity, maxZ = float.NegativeInfinity;
-        for (int i = 0; i < polygon.Length; i++)
-        {
-            Vector2 pt = polygon[i];
-            if (pt.x < minX) minX = pt.x;
-            if (pt.x > maxX) maxX = pt.x;
-            if (pt.y < minZ) minZ = pt.y;
-            if (pt.y > maxZ) maxZ = pt.y;
-        }
-        minX -= EDGE_FADE; maxX += EDGE_FADE;
-        minZ -= EDGE_FADE; maxZ += EDGE_FADE;
-
-        float width = maxX - minX;
-        float height = maxZ - minZ;
-        float step = ComputeAdaptiveGridStep(width, height);
-
-        int nx = Mathf.Max(2, Mathf.CeilToInt(width / step) + 1);
-        int nz = Mathf.Max(2, Mathf.CeilToInt(height / step) + 1);
-
-        // Scanline parity determines containment for every grid point in O(nz * V + nx * nz).
-        bool[] insideGrid = new bool[nx * nz];
-        for (int j = 0; j < nz; j++)
-        {
-            float z = minZ + j * step;
-            crossings.Clear();
-            PolygonUtils.AppendRayCrossings(polygon, z, crossings);
-            if (crossings.Count == 0) continue;
-
-            crossings.Sort();
-            int passed = 0;
-            int crossingCount = crossings.Count;
-            for (int i = 0; i < nx; i++)
-            {
-                float x = minX + i * step;
-                while (passed < crossingCount && crossings[passed] <= x) passed++;
-                if (((crossingCount - passed) & 1) == 1)
-                {
-                    insideGrid[i * nz + j] = true;
-                }
-            }
-        }
-
-        // Only points within EDGE_FADE of an edge need exact boundary distance;
-        // initialize to fadeSq so interior/exterior points farther away saturate to alpha 1 or 0 without Sqrt.
-        float fadeSq = EDGE_FADE * EDGE_FADE;
-        float[] minDistSqGrid = new float[nx * nz];
-        Array.Fill(minDistSqGrid, fadeSq);
-
-        // Subdivide long edges so diagonal segments only touch grid points inside their narrow EDGE_FADE band.
-        float maxSegmentLen = Mathf.Max(step, EDGE_FADE * 2f);
-        int polyCount = polygon.Length;
-        for (int k = 0; k < polyCount; k++)
+        // Texels farther than the range from every edge keep the saturated distance.
+        var squared = new float[width * height];
+        Array.Fill(squared, MAP_DISTANCE_RANGE * MAP_DISTANCE_RANGE);
+        for (int k = 0; k < polygon.Length; k++)
         {
             Vector2 a = polygon[k];
-            Vector2 b = polygon[(k + 1) % polyCount];
-            float edgeLen = Vector2.Distance(a, b);
-            int subCount = edgeLen > maxSegmentLen ? Mathf.CeilToInt(edgeLen / maxSegmentLen) : 1;
-
-            for (int s = 0; s < subCount; s++)
+            Vector2 b = polygon[(k + 1) % polygon.Length];
+            // Split long edges so that diagonal ones visit only a band of texels around them.
+            int pieces = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b) / (MAP_DISTANCE_RANGE * 2f)));
+            for (int piece = 0; piece < pieces; piece++)
             {
-                Vector2 p0 = s == 0 ? a : Vector2.Lerp(a, b, (float)s / subCount);
-                Vector2 p1 = s == subCount - 1 ? b : Vector2.Lerp(a, b, (float)(s + 1) / subCount);
-
-                float sMinX = Mathf.Min(p0.x, p1.x) - EDGE_FADE;
-                float sMaxX = Mathf.Max(p0.x, p1.x) + EDGE_FADE;
-                float sMinZ = Mathf.Min(p0.y, p1.y) - EDGE_FADE;
-                float sMaxZ = Mathf.Max(p0.y, p1.y) + EDGE_FADE;
-
-                int i0 = Mathf.Max(0, Mathf.FloorToInt((sMinX - minX) / step));
-                int i1 = Mathf.Min(nx - 1, Mathf.CeilToInt((sMaxX - minX) / step));
-                int j0 = Mathf.Max(0, Mathf.FloorToInt((sMinZ - minZ) / step));
-                int j1 = Mathf.Min(nz - 1, Mathf.CeilToInt((sMaxZ - minZ) / step));
-
-                for (int i = i0; i <= i1; i++)
+                Vector2 from = Vector2.Lerp(a, b, (float)piece / pieces);
+                Vector2 to = Vector2.Lerp(a, b, (float)(piece + 1) / pieces);
+                ToTexels(Vector2.Min(from, to), Vector2.Max(from, to), baked, out int i0, out int j0, out int i1, out int j1);
+                for (int j = j0; j <= j1; j++)
                 {
-                    float x = minX + i * step;
-                    int colBase = i * nz;
-                    for (int j = j0; j <= j1; j++)
+                    for (int i = i0; i <= i1; i++)
                     {
-                        float z = minZ + j * step;
-                        float dSq = PolylineUtils.DistanceToSegmentSq(new Vector2(x, z), p0, p1);
-                        if (dSq < minDistSqGrid[colBase + j])
-                        {
-                            minDistSqGrid[colBase + j] = dSq;
-                        }
+                        var position = baked.origin + new Vector2(i, j) * baked.texel;
+                        int index = (j - bottom) * width + (i - left);
+                        squared[index] = Mathf.Min(squared[index], PolylineUtils.DistanceToSegmentSq(position, from, to));
                     }
                 }
             }
         }
 
-        float[] alphaGrid = new float[nx * nz];
-        float invTwoFade = 1f / (2f * EDGE_FADE);
-        for (int idx = 0; idx < alphaGrid.Length; idx++)
+        for (int j = bottom; j <= top; j++)
         {
-            float dSq = minDistSqGrid[idx];
-            if (dSq >= fadeSq)
+            crossings.Clear();
+            PolygonUtils.AppendRayCrossings(polygon, baked.origin.y + j * baked.texel, crossings);
+            crossings.Sort();
+            int passed = 0;
+            for (int i = left; i <= right; i++)
             {
-                alphaGrid[idx] = insideGrid[idx] ? 1f : 0f;
-            }
-            else
-            {
-                float dist = Mathf.Sqrt(dSq);
-                float signedDist = insideGrid[idx] ? dist : -dist;
-                alphaGrid[idx] = (signedDist + EDGE_FADE) * invTwoFade;
+                float x = baked.origin.x + i * baked.texel;
+                while (passed < crossings.Count && crossings[passed] <= x) passed++;
+                bool inside = ((crossings.Count - passed) & 1) == 1;
+                float distance = Mathf.Sqrt(squared[(j - bottom) * width + (i - left)]) / MAP_DISTANCE_RANGE;
+                byte value = (byte)Mathf.RoundToInt(127.5f + 127.5f * (inside ? distance : -distance));
+                int target = (j * baked.width + i) * MAP_CHANNELS + channel;
+                if (value > baked.data[target]) baked.data[target] = value;
             }
         }
+    }
 
-        // Emit vertices lazily only for grid corners referenced by non-transparent cells.
-        int[] idxGrid = new int[nx * nz];
-        Array.Fill(idxGrid, -1);
-
-        int GetOrCreateVertex(int gi, int gj)
-        {
-            int flat = gi * nz + gj;
-            int existing = idxGrid[flat];
-            if (existing >= 0) return existing;
-
-            float x = minX + gi * step;
-            float z = minZ + gj * step;
-            int vIdx = data.vertices.Count;
-            idxGrid[flat] = vIdx;
-
-            Color vc = baseColor;
-            vc.a = alphaGrid[flat];
-            data.vertices.Add(new Vector3(x, 0f, z));
-            data.colors.Add(vc);
-            // Use world XZ directly as UVs. The shader multiplies by _NoiseScale.
-            data.uvs.Add(new Vector2(x, z));
-
-            var cell = new Vector2Int(Mathf.FloorToInt(x / cellSize), Mathf.FloorToInt(z / cellSize));
-            if (!data.cellToVertices.TryGetValue(cell, out List<int> list))
-            {
-                list = new List<int>();
-                data.cellToVertices[cell] = list;
-            }
-            list.Add(vIdx);
-            return vIdx;
-        }
-
-        // Generate two triangles per cell. Skip if all four vertices are fully transparent.
-        for (int i = 0; i < nx - 1; i++)
-        {
-            int col0 = i * nz;
-            int col1 = (i + 1) * nz;
-            for (int j = 0; j < nz - 1; j++)
-            {
-                if (alphaGrid[col0 + j] <= 0f &&
-                    alphaGrid[col1 + j] <= 0f &&
-                    alphaGrid[col0 + j + 1] <= 0f &&
-                    alphaGrid[col1 + j + 1] <= 0f)
-                {
-                    continue;
-                }
-
-                int v00 = GetOrCreateVertex(i, j);
-                int v10 = GetOrCreateVertex(i + 1, j);
-                int v01 = GetOrCreateVertex(i, j + 1);
-                int v11 = GetOrCreateVertex(i + 1, j + 1);
-
-                // Upward (+Y) winding.
-                // Connect v00→v01→v11→v10 to face upward when viewed from above.
-                data.indices.Add(v00); data.indices.Add(v01); data.indices.Add(v11);
-                data.indices.Add(v00); data.indices.Add(v11); data.indices.Add(v10);
-            }
-        }
+    /// <summary>Texel range covering a rectangle widened by the distance range.</summary>
+    private static void ToTexels(Vector2 min, Vector2 max, BakedDistances baked, out int left, out int bottom, out int right, out int top)
+    {
+        left = Mathf.Max(0, Mathf.CeilToInt((min.x - MAP_DISTANCE_RANGE - baked.origin.x) / baked.texel));
+        bottom = Mathf.Max(0, Mathf.CeilToInt((min.y - MAP_DISTANCE_RANGE - baked.origin.y) / baked.texel));
+        right = Mathf.Min(baked.width - 1, Mathf.FloorToInt((max.x + MAP_DISTANCE_RANGE - baked.origin.x) / baked.texel));
+        top = Mathf.Min(baked.height - 1, Mathf.FloorToInt((max.y + MAP_DISTANCE_RANGE - baked.origin.y) / baked.texel));
     }
 }

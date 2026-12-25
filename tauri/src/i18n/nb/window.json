@@ -376,12 +376,7 @@
     "meterAirPollution": "← Luftforurensning →",
     "meterCrime": "← Utrygghet →",
     "meterSunshine": "← Dårlig sollys →",
-    "meterNature": "← Mye natur →",
-    "resourceOil": "Oljefelt",
-    "resourceOre": "Malmforekomst",
-    "resourceRareMetal": "Sjeldne metaller",
-    "resourceForest": "Skog",
-    "resourceWater": "Vannkilde"
+    "meterNature": "← Mye natur →"
   },
   "grid_settings": {
     "title": "Rutenett",

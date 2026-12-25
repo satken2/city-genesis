@@ -376,12 +376,7 @@
     "meterAirPollution": "← Ilmansaasteet →",
     "meterCrime": "← Turvattomuus →",
     "meterSunshine": "← Varjoisuus →",
-    "meterNature": "← Luonnon runsaus →",
-    "resourceOil": "Öljykenttä",
-    "resourceOre": "Malmio",
-    "resourceRareMetal": "Harvinaiset metallit",
-    "resourceForest": "Metsä",
-    "resourceWater": "Vesilähde"
+    "meterNature": "← Luonnon runsaus →"
   },
   "grid_settings": {
     "title": "Ruudukko",

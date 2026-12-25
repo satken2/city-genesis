@@ -376,12 +376,7 @@
     "meterAirPollution": "← Zanieczyszczenie powietrza →",
     "meterCrime": "← Brak bezpieczeństwa →",
     "meterSunshine": "← Brak nasłonecznienia →",
-    "meterNature": "← Bogactwo przyrody →",
-    "resourceOil": "Złoże ropy",
-    "resourceOre": "Żyła rudy",
-    "resourceRareMetal": "Metale rzadkie",
-    "resourceForest": "Las",
-    "resourceWater": "Źródło wody"
+    "meterNature": "← Bogactwo przyrody →"
   },
   "grid_settings": {
     "title": "Siatka",

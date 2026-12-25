@@ -376,12 +376,7 @@
     "meterAirPollution": "← Замърсяване на въздуха →",
     "meterCrime": "← Лош обществен ред →",
     "meterSunshine": "← Липса на слънце →",
-    "meterNature": "← Богатство на природата →",
-    "resourceOil": "Нефтено находище",
-    "resourceOre": "Рудно находище",
-    "resourceRareMetal": "Редки метали",
-    "resourceForest": "Гора",
-    "resourceWater": "Водоизточник"
+    "meterNature": "← Богатство на природата →"
   },
   "grid_settings": {
     "title": "Решетка",
