@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automatische Speicherung",
-      "description": "Überschreibt nach jeder Runde die automatische Speicherung der Stadt",
+      "description": "Überschreibt bei jedem Vorrücken des Datums die automatische Speicherung der Stadt",
       "on": "Verwenden",
       "off": "Nicht verwenden"
     },
     "turnSky": {
-      "label": "Himmel während einer Runde",
-      "description": "So verändert sich der Himmel, während die Zeit läuft und eine Runde berechnet wird. Nacht wird es nur bei „Bis zur Nacht“",
+      "label": "Himmelsverlauf",
+      "description": "So verändert sich der Himmel, bis das Datum das nächste Mal vorrückt und während es vorrückt. Nacht wird es nur bei „Bis zur Nacht“",
       "noon": "Immer Tag",
       "evening": "Bis zum Abend",
       "night": "Bis zur Nacht"

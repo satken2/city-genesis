@@ -86,7 +86,7 @@
     "unsavedChanges": "Nem mentett változtatások vannak",
     "immigrationEnabled": "Bevándorlás engedélyezése",
     "proposalTitle": "Javaslatok",
-    "proposalDescription": "Válassza ki, hogy a körök végén megjelenő javaslatokat minden alkalommal megerősítse, kérdés nélkül jóváhagyja, vagy ne is jelenjenek meg.",
+    "proposalDescription": "Válassza ki, hogy a dátum előrelépése után megjelenő javaslatokat minden alkalommal megerősítse, kérdés nélkül jóváhagyja, vagy ne is jelenjenek meg.",
     "proposalExpansion": "Útbővítés",
     "proposalFacilities": "Közlétesítmények építése",
     "proposalModeAsk": "Kérdezzen minden alkalommal",

@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desenvolvimento automático da cidade",
-      "body": "Cria automaticamente planos de vias e lotes de uma só vez. Em “Expansão automática”, basta definir quantos quarteirões expandir para que vias e lotes sejam adicionados em locais ligados à área urbana atual. Em “Desenvolvimento de área”, a região pintada é dividida em padrões como quadriculado ou subúrbio residencial.\nAs vias confirmadas entram como “Construção planejada” e geram lotes ao longo delas quando concluídas. Quando restam poucos lotes vagos, a cidade também propõe expansões semelhantes ao fim do turno."
+      "body": "Cria automaticamente planos de vias e lotes de uma só vez. Em “Expansão automática”, basta definir quantos quarteirões expandir para que vias e lotes sejam adicionados em locais ligados à área urbana atual. Em “Desenvolvimento de área”, a região pintada é dividida em padrões como quadriculado ou subúrbio residencial.\nAs vias confirmadas entram como “Construção planejada” e geram lotes ao longo delas quando concluídas. Quando restam poucos lotes vagos, a cidade também propõe expansões semelhantes depois que a data avança."
     },
     "construction_projects": {
       "title": "Projetos de construção",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regulamentos",
-      "body": "Define regras válidas para toda a cidade, como jornada de trabalho, seguridade social, educação, limites de velocidade, exigência de estacionamento, reparo de edifícios, recebimento de imigrantes e aprovação automática das propostas que surgem ao fim do turno.\nOs tipos e as alturas de edifícios permitidos são definidos por bairro, não aqui."
+      "body": "Define regras válidas para toda a cidade, como jornada de trabalho, seguridade social, educação, limites de velocidade, exigência de estacionamento, reparo de edifícios, recebimento de imigrantes e aprovação automática das propostas que surgem depois que a data avança.\nOs tipos e as alturas de edifícios permitidos são definidos por bairro, não aqui."
     },
     "city_statistics": {
       "title": "Estatísticas",

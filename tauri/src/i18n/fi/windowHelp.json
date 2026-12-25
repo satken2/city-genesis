@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Kaupungin automaattinen kehitys",
-      "body": "Luo teiden ja tonttien suunnitelmat yhdellä kertaa automaattisesti. Toiminnossa ”Automaattilaajennus” valitset vain laajennettavien korttelien määrän, jolloin nykyiseen kaupunkialueeseen liittyvistä kohdista valitaan paikat uusille teille ja tonteille. Toiminnossa ”Aluekehitys” maalaamasi alue jaetaan mallin mukaan, kuten ruutukaavaan tai esikaupunkialueeksi.\nVahvistetut tiet saavat tilan ”Rakentaminen suunniteltu”, ja niiden valmistuttua tien varteen syntyy tontteja. Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa samanlaista laajennusta vuoron lopussa."
+      "body": "Luo teiden ja tonttien suunnitelmat yhdellä kertaa automaattisesti. Toiminnossa ”Automaattilaajennus” valitset vain laajennettavien korttelien määrän, jolloin nykyiseen kaupunkialueeseen liittyvistä kohdista valitaan paikat uusille teille ja tonteille. Toiminnossa ”Aluekehitys” maalaamasi alue jaetaan mallin mukaan, kuten ruutukaavaan tai esikaupunkialueeksi.\nVahvistetut tiet saavat tilan ”Rakentaminen suunniteltu”, ja niiden valmistuttua tien varteen syntyy tontteja. Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa samanlaista laajennusta päivämäärän edettyä."
     },
     "construction_projects": {
       "title": "Rakennushankkeet",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Määräykset",
-      "body": "Päätä koko kaupunkia koskevista säännöistä. Niihin kuuluvat työajat, sosiaaliturva, koulutus, nopeusrajoitukset, pysäköintivelvoite, rakennusten korjaus, tulomuuton salliminen sekä vuoron lopussa tulevien ehdotusten automaattinen hyväksyminen.\nSallitut rakennustyypit ja -korkeudet päätetään kaupunginosittain eikä täällä."
+      "body": "Päätä koko kaupunkia koskevista säännöistä. Niihin kuuluvat työajat, sosiaaliturva, koulutus, nopeusrajoitukset, pysäköintivelvoite, rakennusten korjaus, tulomuuton salliminen sekä päivämäärän edettyä tulevien ehdotusten automaattinen hyväksyminen.\nSallitut rakennustyypit ja -korkeudet päätetään kaupunginosittain eikä täällä."
     },
     "city_statistics": {
       "title": "Tilastot",

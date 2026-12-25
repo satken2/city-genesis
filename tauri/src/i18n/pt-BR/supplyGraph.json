@@ -3,7 +3,7 @@
     "title": "Situação do fornecimento",
     "selected": "Selecionado",
     "providers": "Instalações que fornecem: {{product}}",
-    "executing": "Não é possível obter o diagrama de fornecimento enquanto a simulação está em execução.",
+    "executing": "Não é possível obter o diagrama de fornecimento enquanto a data avança.",
     "fetchError": "Não foi possível obter a situação do fornecimento.",
     "activeCount": "Em operação {{active}}/{{count}}",
     "production": "Última produção: {{amount}} {{unit}}",

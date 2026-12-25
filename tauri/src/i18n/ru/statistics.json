@@ -320,7 +320,7 @@
     "flowTabShopping": "Покупки",
     "flowTripsValue": "{{label}}: туда и обратно {{n}}/день",
     "flowEmpty": "Нет данных о передвижениях.",
-    "flowNotSimulated": "Поездки за покупками появятся после запуска симуляции.",
+    "flowNotSimulated": "Поездки за покупками появятся, когда сменится дата.",
     "zonePopulationTitle": "Население по районам",
     "zoneName": "Район",
     "nightPopulation": "Ночное",

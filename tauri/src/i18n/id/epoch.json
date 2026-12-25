@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Tanggal saat ini",
-    "afterDate": "Tanggal setelah dijalankan",
+    "afterDate": "Tanggal baru",
     "epochCount": "Jumlah giliran",
-    "message": "Selesaikan pekerjaan giliran ini dan majukan waktu?",
+    "message": "Majukan tanggal?",
     "no": "Tidak",
     "yes": "Ya",
-    "executing": "Menjalankan simulasi...",
+    "executing": "Memajukan tanggal",
     "errorSteamLimit": "Autentikasi Steam tidak dapat dikonfirmasi, sehingga giliran tidak dapat dijalankan lagi. (Tanpa autentikasi, Anda dapat bermain hingga populasi {{limit}} orang.)",
     "errorAlreadyRunning": "Giliran lain sedang berjalan. Jalankan lagi setelah selesai.",
-    "errorEditing": "Selesaikan pengeditan sebelum memulai giliran.",
-    "errorFailed": "Gagal menjalankan giliran: {{reason}}"
+    "errorEditing": "Selesaikan pengeditan sebelum memajukan tanggal.",
+    "errorFailed": "Gagal memajukan tanggal: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} giliran dijalankan)",
+    "epochCountSuffix": "({{count}} giliran)",
     "sectionConstruction": "Status pembangunan",
     "kindPath": "Jalan",
     "kindBuilding": "Fasilitas",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} dibangun: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Memetakan jaringan transportasi",
-      "prepare": "Menyiapkan periode ini",
-      "transit": "Mengatur transportasi umum",
-      "market": "Memperdagangkan barang",
-      "production": "Memproduksi dan mengonsumsi",
-      "commute": "Pergi bekerja dan bersekolah",
-      "growth": "Warga tumbuh dewasa",
-      "evaluate": "Menghitung penilaian kota",
-      "immigration": "Menerima pendatang",
-      "labor": "Mencari pekerjaan",
-      "spawn": "Toko dan perusahaan baru bermunculan",
-      "relocate": "Rumah tangga pindah tempat tinggal",
-      "construction": "Membangun gedung",
-      "finance": "Merapikan aliran uang",
-      "plan": "Menyusun rencana berikutnya",
-      "incident": "Menangani kebakaran dan kecelakaan",
-      "finalize": "Merangkum statistik"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

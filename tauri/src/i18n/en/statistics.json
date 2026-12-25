@@ -320,7 +320,7 @@
     "flowTabShopping": "Shopping",
     "flowTripsValue": "{{label}}: {{n}} round trips/day",
     "flowEmpty": "No travel data.",
-    "flowNotSimulated": "Shopping trips appear after you run the simulation.",
+    "flowNotSimulated": "Shopping trips will appear once the date moves forward.",
     "zonePopulationTitle": "Population by District",
     "zoneName": "District",
     "nightPopulation": "Night",

@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Tự động lưu",
-      "description": "Lưu đè lên bản tự động lưu của thành phố mỗi khi kết thúc lượt",
+      "description": "Lưu đè lên bản tự động lưu của thành phố mỗi khi chuyển ngày",
       "on": "Bật",
       "off": "Tắt"
     },
     "turnSky": {
-      "label": "Bầu trời trong lượt",
-      "description": "Bầu trời thay đổi thế nào khi thời gian trôi và trong lúc tính toán lượt. Trời chỉ chuyển sang đêm khi chọn \"Đến đêm\"",
+      "label": "Thay đổi của bầu trời",
+      "description": "Bầu trời thay đổi thế nào trong lúc chờ lần chuyển ngày tiếp theo và trong lúc đang chuyển ngày. Trời chỉ chuyển sang đêm khi chọn \"Đến đêm\"",
       "noon": "Luôn là ban ngày",
       "evening": "Đến chiều tối",
       "night": "Đến đêm"

@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulering pågår",
+    "pending": "Flytter datoen frem",
     "noData": "Ingen data",
     "actionError": "Kunne ikke åpne handlingsvinduet.",
     "indicators": {

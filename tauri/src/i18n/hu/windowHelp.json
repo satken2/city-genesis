@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatikus városfejlesztés",
-      "body": "Egyszerre, automatikusan készít el út- és telekterveket. Az „Auto-bővítés” lapon elég megadnod, hány tömbbel bővüljön a város, és a rendszer a jelenlegi beépített területhez csatlakozó helyeken ad hozzá utakat és telkeket. A „Területfejlesztés” lapon a befestett területet osztja fel választott minta, például sakktáblás vagy külvárosi elrendezés szerint.\nA jóváhagyott utak „Építés tervezve” állapotba kerülnek, és elkészülésükkor út menti telkek jönnek létre mellettük. Ha megfogyatkoznak az üres telkek, a város a kör végén magától is javasol hasonló bővítést."
+      "body": "Egyszerre, automatikusan készít el út- és telekterveket. Az „Auto-bővítés” lapon elég megadnod, hány tömbbel bővüljön a város, és a rendszer a jelenlegi beépített területhez csatlakozó helyeken ad hozzá utakat és telkeket. A „Területfejlesztés” lapon a befestett területet osztja fel választott minta, például sakktáblás vagy külvárosi elrendezés szerint.\nA jóváhagyott utak „Építés tervezve” állapotba kerülnek, és elkészülésükkor út menti telkek jönnek létre mellettük. Ha megfogyatkoznak az üres telkek, a város a dátum előrelépése után magától is javasol hasonló bővítést."
     },
     "construction_projects": {
       "title": "Építési projektek",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Szabályozás",
-      "body": "Itt állíthatod be a teljes városra érvényes szabályokat: többek között a munkaidőt, a szociális ellátást, az oktatást, a sebességkorlátokat, a parkolóhely-kötelezettséget, az épületek felújítását, a bevándorlás engedélyezését és a kör végi javaslatok automatikus jóváhagyását.\nAz építhető épülettípusokat és magasságokat nem itt, hanem kerületenként kell megadni."
+      "body": "Itt állíthatod be a teljes városra érvényes szabályokat: többek között a munkaidőt, a szociális ellátást, az oktatást, a sebességkorlátokat, a parkolóhely-kötelezettséget, az épületek felújítását, a bevándorlás engedélyezését és a dátum előrelépése után megjelenő javaslatok automatikus jóváhagyását.\nAz építhető épülettípusokat és magasságokat nem itt, hanem kerületenként kell megadni."
     },
     "city_statistics": {
       "title": "Statisztika",

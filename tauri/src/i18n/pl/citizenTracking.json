@@ -32,16 +32,16 @@
     "noRoute": "Brak trasy przejazdu",
     "noVisits": "Nie ma dokąd pójść.",
     "status": {
-      "not_ready": "Pojawi się po uruchomieniu symulacji.",
-      "busy": "Niedostępne podczas symulacji.",
+      "not_ready": "Pojawi się, gdy data przesunie się do przodu.",
+      "busy": "Niedostępne podczas przesuwania daty.",
       "no_home": "Czeka na mieszkanie, więc brak zapisów aktywności.",
       "missing": "Ten obywatel nie mieszka już w mieście.",
       "error": "Nie udało się wczytać."
     },
     "empty": "Nie obserwujesz żadnych obywateli.",
     "pickFailed": {
-      "not_ready": "Uruchom symulację, aby móc klikać samochody i pieszych i sprawdzać, kim są.",
-      "busy": "Podczas symulacji nie można wyświetlać obywateli.",
+      "not_ready": "Gdy data przesunie się do przodu, będzie można klikać samochody i pieszych i sprawdzać, kim są.",
+      "busy": "Podczas przesuwania daty nie można wyświetlać obywateli.",
       "none": "Nie znaleziono obywatela odpowiadającego temu samochodowi lub pieszemu.",
       "missing": "Ten obywatel nie mieszka już w mieście.",
       "no_home": "Ten obywatel czeka na mieszkanie.",

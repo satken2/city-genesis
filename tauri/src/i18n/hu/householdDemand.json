@@ -3,7 +3,7 @@
     "tab": "Háztartási terv",
     "plan": "Következő terv",
     "details": "Részletek",
-    "noPlan": "A terv a következő szimuláció után jelenik meg.",
+    "noPlan": "A terv a dátum előrelépése után jelenik meg.",
     "conditions": "Háztartás",
     "needs": "Napi szükségletek",
     "choices": "Lehetőségek és rendelések",

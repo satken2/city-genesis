@@ -9,7 +9,7 @@
     "envNoise": "Tiếng ồn",
     "envCrime": "Tội phạm",
     "envNature": "Thiên nhiên",
-    "envNoData": "Môi trường được tính khi chạy mô phỏng. Hiện chưa được tính.",
+    "envNoData": "Môi trường hiện chưa được tính. Kết quả sẽ hiển thị sau khi chuyển ngày.",
     "restrictions": "Quy định xây dựng",
     "zoneName": "Khu vực",
     "landPrice": "Giá đất",

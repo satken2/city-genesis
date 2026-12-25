@@ -320,7 +320,7 @@
     "flowTabShopping": "購物",
     "flowTripsValue": "{{label}}：每日往返 {{n}} 次",
     "flowEmpty": "沒有移動資料。",
-    "flowNotSimulated": "執行模擬後會顯示購物移動。",
+    "flowNotSimulated": "日期推進後會顯示購物移動。",
     "zonePopulationTitle": "各地區人口",
     "zoneName": "地區名",
     "nightPopulation": "夜間",

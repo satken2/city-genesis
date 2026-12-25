@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Basic Controls",
-      "description": "Learn what you are aiming for as mayor and how to plan first, then advance time. Tour the city to see how buildings, icons, railways, ports, and the airport work, then connect a road to a suburb, bring electricity and water to a home, and get a metro running.",
+      "description": "Learn what you are aiming for as mayor and how to plan first, then advance the date. Tour the city to see how buildings, icons, railways, ports, and the airport work, then connect a road to a suburb, bring electricity and water to a home, and get a metro running.",
       "step1": {
         "title": "Start Building Your City as Mayor",
         "role": "City Genesis is a game where you grow a city as its mayor. You plan roads and facilities, and decide how land is used, what taxes to charge and how much to budget for public services. Your job as mayor is to build a city where residents can live prosperous lives with peace of mind."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Try automatic city expansion",
-        "run": "From here, you will practice building a city with your own hands. First is the most basic thing: how to advance a turn. This game is turn-based, and time in the city doesn't move until you advance the turn. Press and hold “Start” in the cockpit to advance one month.",
+        "run": "From here, you will practice building a city with your own hands. Construction and people moving home progress as the date moves forward. The date doesn't move on its own during the tutorial, so press and hold the “Advance Date” button in the cockpit to move forward one month.",
         "proposal": "Drawing every small road by hand is a lot of work, so the game can create roads automatically when the city is short of vacant lots. The proposed roads can be a little unnatural, so check them carefully before you press “OK”.",
         "explain": "The roads you approved have been added to the construction plans. Construction hasn't started yet at this point, so if there are roads you don't need, you can delete their plans."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Complete the Road",
-        "description": "It takes a while to build a road. Advance time by about 2–3 months and wait for the road to be completed."
+        "description": "It takes a while to build a road. Advance the date by about 2–3 months and wait for the road to be completed."
       },
       "step15": {
         "title": "Parcels Created",
-        "description": "The road is complete, and parcels have been created along it. Putting up a building works in basically the same way: place the building where you like, then advance time and wait for construction to progress."
+        "description": "The road is complete, and parcels have been created along it. Putting up a building works in basically the same way: place the building where you like, then wait for construction to finish as the date moves forward."
       },
       "step16": {
         "title": "Check for Electricity",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Confirm the Power Supply",
-        "description": "Press “Start” to advance time, and wait for electricity from the offshore wind farm to reach the substation. It takes about two months for the substation to get up and running."
+        "description": "Press the “Advance Date” button and wait for electricity from the offshore wind farm to reach the substation. It takes about two months for the substation to get up and running."
       },
       "step20": {
         "title": "Check the lights again",
-        "description": "Visit the same household again at the red marker. If the room is still dark, press Esc to leave, advance time and visit again.",
+        "description": "Visit the same household again at the red marker. If the room is still dark, press Esc to leave, advance the date, and visit again.",
         "night": "Let's look at the city at night once more. The lights are on in the city that was dark before."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Confirm the Water Supply",
-        "description": "Press “Start” to advance time, then click the water distribution station to open its details. In the “Supply, Demand & Trade” tab, check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
+        "description": "Press the “Advance Date” button, then click the water distribution station to open its details. In the “Supply, Demand & Trade” tab, check that the Received amount of High-Pressure Water isn't 0. It may take a few months for workers to gather at the water intake facility and for the water to arrive."
       },
       "step26": {
         "title": "Annex the Suburban Residential Area",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Get the Metro Running",
-        "run": "It takes time for vehicles to reach the line and start running. Advance time by 1–2 months.",
+        "run": "It takes time for vehicles to reach the line and start running. Advance the date by 1–2 months.",
         "watch": "The metro is running. Monorails, LRTs, buses, ferries, and freight trains start moving in the same way once you open a line."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Skip tutorial",
     "hudGuide": {
       "welcome": "Welcome to City Genesis. Here is a quick walkthrough of the controls to get you started.",
-      "turnSystem": "This game is turn-based. While you plan policies or make changes, the city stays still.",
-      "turnAdvance": "Time only moves forward, by a month or a week, when the gauge behind the date fills up or you press the Start button.",
-      "turnTimer": "On the left is the current date in the city. The gauge behind it fills little by little, and the turn runs automatically once it is full.",
-      "turnTimerControl": "Treat it as a rough pace rather than a strict limit. Press + to add time, or click the date to pause it. There is no penalty for adding extra time.",
-      "turnExecute": "When you have nothing left to do this turn, press Start on the right to run the turn right away.",
-      "turnExecuteActions": "Click it to open the turn menu, or hold it down to skip the menu and run a turn immediately.",
       "display": "The eye icon hides or shows objects in the city and applies color overlays.",
       "map": "The map icon opens a flat map of the whole city.",
       "tracking": "The security camera icon lets you search residents by name and follow anyone you want to keep an eye on.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Buildings and roads that are already under construction or finished cannot be cleared with this tool. Demolish them from their details instead.",
       "services": "The lightning, water-drop, and ship gauges show how much spare capacity you have for power, water, and trade. The fuller they get, the less headroom remains.",
       "weather": "Click the weather icon to change the weather. It is purely visual and has no effect on how your city grows.",
-      "climate": "The temperature, rainfall, sunlight, and wind panel shows this turn's average weather conditions. They shift with the map and the date, and cannot be changed manually.",
+      "climate": "The temperature, rainfall, sunlight, and wind panel shows the current average weather conditions. They shift with the map and the date, and cannot be changed manually.",
       "climateEffects": "Those conditions affect farming as well as wind and solar output. Check here when crop yields or renewable power drop.",
       "score": "“Score” sums up how happy residents are with life in your city. If it is low, look for what is troubling them.",
-      "budget": "The chart shows how the city's funds changed over the last 24 turns. The meter below shows how many times those funds cover next turn's spending: the left notch marks 1×, the right notch 10×.",
+      "budget": "The chart shows how the city's funds have changed over time. The meter below shows how many times those funds cover the spending due when the date next moves forward: the left notch marks 1×, the right notch 10×.",
       "budgetShortage": "When the meter nears the left notch, funds are running short. Lower public facility operation or pause ongoing construction to avoid running out of cash.",
       "budgetSurplus": "When the meter is well past the right notch, you have spare funds. Hoarding money does not grow the city, so put it back into new projects.",
       "dioramaFunds": "“Budget” compares next turn's expected spending against last turn's income. Left of center means spending exceeds income; right of center means you have money to spare.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "When the bar leans right, you have spare funds. Hoarding money does not grow the city, so put it back into new projects.",
       "notifications": "The siren icon shows warnings and cautions. A flashing icon or a yellow badge means something in the city needs attention.",
       "notificationActions": "Click it to inspect each issue and trace what is causing it.",
+      "date": "This is the current date in the city. It moves forward on its own, a month or a week at a time, and each time construction progresses and new residents move in. One of these steps is called a “turn.”",
+      "dateGauge": "The date moves forward when the gauge behind it fills up. If you want more time to think, press + to extend it, or click the date to pause it. There is no penalty.",
+      "dateAdvance": "Press this button when you want to move ahead sooner. Hold it down to advance right away without confirming.",
       "iconPanel": "The buttons along the left edge let you carry out various city-building actions, such as building roads and facilities, setting up public transit, configuring regulations, and checking statistics. A detailed guide for each feature appears the first time you open its panel.",
       "displayTray": "At the bottom left are the display toggle buttons. Switch buildings, roads, props like trees, parcels, contour lines, districts, alerts, and planned works on or off with a single click. Useful when buildings get in the way of seeing roads."
     },

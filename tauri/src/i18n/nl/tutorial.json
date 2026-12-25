@@ -3,7 +3,7 @@
     "startButton": "Beginnen",
     "controls": {
       "title": "Basisbediening",
-      "description": "Leer waar je als burgemeester naar streeft en hoe je eerst plant en dan de tijd laat lopen. Bekijk in de stad hoe gebouwen, pictogrammen, spoor, havens en het vliegveld werken, sluit daarna een weg aan op een buitenwijk, breng stroom en water naar een huis en laat een metro rijden.",
+      "description": "Leer waar je als burgemeester naar streeft en hoe je eerst plant en dan de datum vooruitzet. Bekijk in de stad hoe gebouwen, pictogrammen, spoor, havens en het vliegveld werken, sluit daarna een weg aan op een buitenwijk, breng stroom en water naar een huis en laat een metro rijden.",
       "step1": {
         "title": "Bouw als burgemeester aan je stad",
         "role": "In City Genesis laat je als burgemeester een stad groeien. Je plant de aanleg van wegen en de bouw van voorzieningen, en je beslist over het grondgebruik, de belastingen en het budget voor openbare diensten. Jouw taak als burgemeester is een stad te maken waar de inwoners welvarend en zonder zorgen kunnen leven."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Laat de stad zelf groeien",
-        "run": "Vanaf hier ga je zelf oefenen met het bouwen van een stad. Eerst de basis: hoe je een beurt verdergaat. Dit spel verloopt in beurten, en de tijd in de stad staat stil tot je een beurt verdergaat. Houd “Starten” in de cockpit ingedrukt om een maand verder te gaan.",
+        "run": "Vanaf hier ga je zelf oefenen met het bouwen van een stad. Bouwwerkzaamheden en verhuizingen vorderen als de datum vooruitgaat. Tijdens de tutorial gaat de datum niet vanzelf vooruit, dus houd de knop “Datum vooruitzetten” in de cockpit ingedrukt om een maand verder te gaan.",
         "proposal": "Elk klein weggetje zelf tekenen is veel werk. Daarom kan het spel automatisch wegen aanleggen als er in de stad weinig vrije percelen zijn. De voorgestelde wegen zijn soms wat onnatuurlijk, dus bekijk ze goed voordat je op “OK” klikt.",
         "explain": "De goedgekeurde wegen zijn toegevoegd aan de bouwplannen. Op dit moment is de bouw nog niet begonnen, dus als er wegen bij zitten die je niet nodig hebt, kun je hun bouwplan verwijderen."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Maak de weg af",
-        "description": "De aanleg van een weg duurt een tijdje. Laat ongeveer 2 à 3 maanden verstrijken en wacht tot de weg klaar is."
+        "description": "De aanleg van een weg duurt een tijdje. Zet de datum ongeveer 2 à 3 maanden vooruit en wacht tot de weg klaar is."
       },
       "step15": {
         "title": "De percelen zijn klaar",
-        "description": "De weg is klaar en langs de weg zijn percelen ontstaan. Een gebouw neerzetten gaat in grote lijnen net zo: plaats het gebouw waar je wilt, laat de tijd lopen en wacht terwijl de bouw vordert."
+        "description": "De weg is klaar en langs de weg zijn percelen ontstaan. Een gebouw neerzetten gaat in grote lijnen net zo: plaats het gebouw waar je wilt en wacht tot de bouw klaar is terwijl de datum vooruitgaat."
       },
       "step16": {
         "title": "Controleer of er stroom is",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Controleer de stroomvoorziening",
-        "description": "Klik op “Starten” om de tijd te laten lopen en wacht tot de stroom van het offshore windpark het onderstation bereikt. Het duurt ongeveer twee maanden voordat het onderstation op gang is."
+        "description": "Klik op de knop “Datum vooruitzetten” en wacht tot de stroom van het offshore windpark het onderstation bereikt. Het duurt ongeveer twee maanden voordat het onderstation op gang is."
       },
       "step20": {
         "title": "Kijk opnieuw of het licht brandt",
-        "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, laat de tijd doorlopen en kom terug.",
+        "description": "Bezoek hetzelfde huishouden opnieuw bij de rode markering. Is het nog donker, ga dan met Esc naar buiten, zet de datum vooruit en kom terug.",
         "night": "Bekijk de stad nog eens bij nacht. Daarnet was het er nog donker, nu brandt er licht."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Controleer de watervoorziening",
-        "description": "Laat de tijd lopen met “Starten” en klik dan op het waterdistributiestation om de gegevens te openen. Kijk op het tabblad “Vraag, aanbod en handel” of de waarde “Ontvangen” bij hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
+        "description": "Klik op de knop “Datum vooruitzetten” en klik dan op het waterdistributiestation om de gegevens te openen. Kijk op het tabblad “Vraag, aanbod en handel” of de waarde “Ontvangen” bij hogedrukwater niet 0 is. Het kan een paar maanden duren voordat er genoeg personeel bij de waterinlaat werkt en het water aankomt."
       },
       "step26": {
         "title": "Lijf de buitenwijk in",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Laat de metro rijden",
-        "run": "Het duurt even voordat de voertuigen op de lijn aankomen en gaan rijden. Laat 1 à 2 maanden verstrijken.",
+        "run": "Het duurt even voordat de voertuigen op de lijn aankomen en gaan rijden. Zet de datum 1 à 2 maanden vooruit.",
         "watch": "De metro rijdt. Monorail, LRT, bussen, veerboten en vrachttreinen gaan net zo rijden zodra je een lijn opent."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Tutorial overslaan",
     "hudGuide": {
       "welcome": "Welkom bij City Genesis. Hier volgt een korte uitleg van de knoppen om op weg te komen.",
-      "turnSystem": "Dit spel werkt in beurten. Zolang je beleid bedenkt of iets aanpast, verandert er niets in de stad.",
-      "turnAdvance": "De tijd gaat alleen een maand of een week vooruit als de meter achter de datum vol is of als je op “Starten” drukt.",
-      "turnTimer": "Links staat de huidige datum in het spel. De meter erachter loopt langzaam vol, en zodra hij vol is, draait de beurt vanzelf.",
-      "turnTimerControl": "Het is alleen een richtlijn. Kom je tijd tekort, druk dan op + om tijd toe te voegen of klik op de datum om de tijd te pauzeren. Extra tijd toevoegen kost je niets.",
-      "turnExecute": "Ben je klaar met deze beurt, druk dan rechts op “Starten” om hem meteen uit te voeren.",
-      "turnExecuteActions": "Klik voor het beurtenmenu, of houd de knop ingedrukt om meteen één beurt te draaien zonder menu.",
       "display": "Met het oogje zet je objecten aan of uit en geef je ze kleurcodes.",
       "map": "Het kaarticoon opent een platte kaart van de stad.",
       "tracking": "Met de bewakingscamera zoek je inwoners op naam en volg je het dagelijks leven van wie je wilt.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Gebouwen en wegen die al in aanbouw of klaar zijn kun je hiermee niet weghalen. Die moet je laten slopen.",
       "services": "De meters met bliksem, waterdruppel en schip laten zien hoeveel ruimte je nog hebt voor stroom, water en handel. Hoe voller ze zijn, hoe krapper het wordt.",
       "weather": "Klik op het weericoon om het weer te veranderen. Het is alleen visueel en heeft geen invloed op de groei van de stad.",
-      "climate": "Het paneel voor temperatuur, neerslag, zon en wind toont het gemiddelde weer van deze beurt. Dat hangt af van de kaart en de datum en kun je niet zelf aanpassen.",
+      "climate": "Het paneel voor temperatuur, neerslag, zon en wind toont het huidige gemiddelde weer. Dat hangt af van de kaart en de datum en kun je niet zelf aanpassen.",
       "climateEffects": "Deze omstandigheden beïnvloeden landbouw, windenergie en zonne-energie. Kijk hier ook even als de oogst of de opwekking van zonne- en windenergie tegenvalt.",
       "score": "“Score” laat zien hoe tevreden inwoners zijn met het leven in je stad. Is de score laag, zoek dan uit waar ze tegenaan lopen.",
-      "budget": "De grafiek toont hoe de middelen van de stad in de laatste 24 beurten zijn veranderd. De meter eronder toont hoe vaak ze de uitgaven van de volgende beurt dekken: de linkerinkeping is 1×, de rechter 10×.",
+      "budget": "De grafiek toont hoe de middelen van de stad in de loop van de tijd zijn veranderd. De meter eronder toont hoe vaak ze de uitgaven dekken voor de volgende keer dat de datum vooruitgaat: de linkerinkeping is 1×, de rechter 10×.",
       "budgetShortage": "Komt de meter in de buurt van de linkerinkeping, dan raakt het geld op. Draai openbare voorzieningen terug of zet lopende bouw stil om niet zonder geld te komen zitten.",
       "budgetSurplus": "Staat de meter ver voorbij de rechterinkeping, dan houd je geld over. Oppotten helpt de stad niet vooruit, dus investeer het gerust.",
       "dioramaFunds": "“Begroting” zet de verwachte uitgaven van de volgende beurt af tegen de inkomsten van de vorige. Links van het midden geef je meer uit dan er binnenkomt; rechts heb je geld over.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Slaat de meter naar rechts uit, dan houd je geld over. Oppotten helpt de stad niet vooruit, dus investeer het gerust.",
       "notifications": "De sirene geeft waarschuwingen en meldingen aan. Knippert hij of staat er een geel cijfer bij, dan speelt er een probleem in de stad.",
       "notificationActions": "Klik op de sirene om de problemen en de oorzaken ervan verder uit te zoeken.",
+      "date": "Hier staat de huidige datum in de stad. De datum gaat vanzelf vooruit, telkens een maand of een week, en elke keer vordert de bouw en komen er nieuwe inwoners bij. Eén zo'n stap heet een “beurt”.",
+      "dateGauge": "Als de meter achter de datum vol is, gaat de datum vooruit. Wil je langer nadenken, druk dan op + om tijd toe te voegen of klik op de datum om die stil te zetten. Het kost je niets.",
+      "dateAdvance": "Druk op deze knop als je sneller verder wilt. Houd hem ingedrukt om de datum meteen vooruit te zetten, zonder bevestiging.",
       "iconPanel": "Met de knoppen langs de linkerrand voer je allerlei stadsbouwtaken uit, zoals wegen en gebouwen aanleggen, openbaar vervoer opzetten, regels instellen en statistieken bekijken. Een uitgebreide uitleg van elke functie verschijnt de eerste keer dat je het bijbehorende paneel opent.",
       "displayTray": "Linksonder zitten de weergaveknoppen. Met één klik schakel je gebouwen, wegen, decorobjecten zoals bomen, percelen, hoogtelijnen, wijken, waarschuwingen en geplande werken aan of uit. Handig wanneer gebouwen het zicht op wegen blokkeren."
     },

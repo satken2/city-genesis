@@ -32,16 +32,16 @@
     "noRoute": "Sem percurso",
     "noVisits": "Não tem para onde ir.",
     "status": {
-      "not_ready": "Aparece depois de executar a simulação.",
-      "busy": "Não disponível durante a simulação.",
+      "not_ready": "Aparecerá quando a data avançar.",
+      "busy": "Não disponível enquanto a data avança.",
       "no_home": "À espera de habitação, por isso não há atividade registada.",
       "missing": "Este cidadão já não vive na cidade.",
       "error": "Não foi possível obter os dados."
     },
     "empty": "Não há cidadãos a ser seguidos.",
     "pickFailed": {
-      "not_ready": "Execute a simulação para poder clicar em automóveis e peões e ver quem são.",
-      "busy": "Não é possível mostrar cidadãos durante a simulação.",
+      "not_ready": "Quando a data avançar, poderá clicar em automóveis e peões e ver quem são.",
+      "busy": "Não é possível mostrar cidadãos enquanto a data avança.",
       "none": "Não foi possível encontrar o cidadão neste automóvel ou a pé.",
       "missing": "Este cidadão já não vive na cidade.",
       "no_home": "Este cidadão está à espera de habitação.",

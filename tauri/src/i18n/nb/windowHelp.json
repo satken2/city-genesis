@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatisk byutvikling",
-      "body": "Lager planer for veier og parseller samlet og automatisk. I «Auto-utvidelse» velger du bare hvor mange kvartaler du vil utvide med, så velges steder som henger sammen med den eksisterende byen og det legges til veier og parseller. I «Områdeutvikling» deles det malte området inn etter et mønster som rutenett eller forstad.\nBekreftede veier får statusen «Bygging planlagt» og lager parseller langs veien når de er ferdige. Når det blir få ledige parseller igjen, foreslår byen også lignende utvidelser ved slutten av en runde."
+      "body": "Lager planer for veier og parseller samlet og automatisk. I «Auto-utvidelse» velger du bare hvor mange kvartaler du vil utvide med, så velges steder som henger sammen med den eksisterende byen og det legges til veier og parseller. I «Områdeutvikling» deles det malte området inn etter et mønster som rutenett eller forstad.\nBekreftede veier får statusen «Bygging planlagt» og lager parseller langs veien når de er ferdige. Når det blir få ledige parseller igjen, foreslår byen også lignende utvidelser etter at datoen har gått fremover."
     },
     "construction_projects": {
       "title": "Byggeprosjekter",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regulering",
-      "body": "Fastsett regler som gjelder for hele byen, blant annet arbeidstid, trygd og stønader, utdanning, fartsgrenser, parkeringskrav, vedlikehold av bygninger, innflytting og automatisk godkjenning av forslag ved slutten av en runde.\nHvilke bygningstyper og høyder som er tillatt, bestemmes ikke her, men for hver enkelt bydel."
+      "body": "Fastsett regler som gjelder for hele byen, blant annet arbeidstid, trygd og stønader, utdanning, fartsgrenser, parkeringskrav, vedlikehold av bygninger, innflytting og automatisk godkjenning av forslag som kommer etter at datoen har gått fremover.\nHvilke bygningstyper og høyder som er tillatt, bestemmes ikke her, men for hver enkelt bydel."
     },
     "city_statistics": {
       "title": "Statistikk",

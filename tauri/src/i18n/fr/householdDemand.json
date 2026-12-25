@@ -3,7 +3,7 @@
     "tab": "Plan du foyer",
     "plan": "Prochain plan",
     "details": "Voir les détails",
-    "noPlan": "Le plan apparaîtra après la prochaine simulation.",
+    "noPlan": "Le plan apparaîtra dès que la date avancera.",
     "conditions": "Foyer",
     "needs": "Besoins quotidiens",
     "choices": "Options et commandes",

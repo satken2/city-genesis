@@ -12,7 +12,7 @@
     "householdCount": "Hushåll i beräkningen",
     "scoreHistory": "Nöjdhet över tid",
     "epochLabel": "Omgång {{epoch}}",
-    "noHistory": "Det finns ingen historik ännu. Kör en omgång.",
+    "noHistory": "Det finns ingen historik ännu. Den visas när datumet går framåt.",
     "points": "p",
     "households": "hushåll",
     "avgNutrition": "Mat",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Målskript",
-    "scriptHint": "Körs uppifrån och ned i slutet av varje omgång, och målen visas i den ordning de skrivits. Lägg till keep=True sist i ett mål för att det ska bli ouppnått igen när villkoret inte längre är uppfyllt.",
+    "scriptHint": "Körs uppifrån och ned varje gång datumet går framåt, och målen visas i den ordning de skrivits. Lägg till keep=True sist i ett mål för att det ska bli ouppnått igen när villkoret inte längre är uppfyllt.",
     "functions": "Tillgängliga funktioner",
     "function": {
       "goal": "Lägg till ett mål (namn, villkor)",

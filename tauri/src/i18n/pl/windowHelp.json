@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatyczna rozbudowa miasta",
-      "body": "Automatycznie tworzy gotowe plany dróg i działek jednocześnie. W trybie „Auto-rozbudowa” wystarczy wybrać liczbę kwartałów do dobudowania, a system sam wskaże miejsca przylegające do obecnej zabudowy i doda drogi wraz z działkami. W trybie „Zabudowa obszaru” zamalowany teren dzielony jest według wybranego wzoru, np. siatki lub przedmieścia.\nZatwierdzone drogi otrzymują status „Budowa w planach”, a po ukończeniu wzdłuż nich powstają działki. Gdy wolnych działek zaczyna brakować, miasto samo proponuje podobną rozbudowę na koniec tury."
+      "body": "Automatycznie tworzy gotowe plany dróg i działek jednocześnie. W trybie „Auto-rozbudowa” wystarczy wybrać liczbę kwartałów do dobudowania, a system sam wskaże miejsca przylegające do obecnej zabudowy i doda drogi wraz z działkami. W trybie „Zabudowa obszaru” zamalowany teren dzielony jest według wybranego wzoru, np. siatki lub przedmieścia.\nZatwierdzone drogi otrzymują status „Budowa w planach”, a po ukończeniu wzdłuż nich powstają działki. Gdy wolnych działek zaczyna brakować, miasto samo proponuje podobną rozbudowę po przesunięciu daty."
     },
     "construction_projects": {
       "title": "Projekty budowlane",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Przepisy",
-      "body": "Ustalasz tu zasady obowiązujące w całym mieście: czas pracy, zabezpieczenie społeczne, edukację, ograniczenia prędkości, obowiązek miejsc parkingowych, naprawy budynków, przyjmowanie imigrantów czy automatyczne zatwierdzanie propozycji na koniec tury.\nDozwolone typy i wysokości budynków określa się nie tutaj, lecz osobno dla każdej dzielnicy."
+      "body": "Ustalasz tu zasady obowiązujące w całym mieście: czas pracy, zabezpieczenie społeczne, edukację, ograniczenia prędkości, obowiązek miejsc parkingowych, naprawy budynków, przyjmowanie imigrantów czy automatyczne zatwierdzanie propozycji pojawiających się po przesunięciu daty.\nDozwolone typy i wysokości budynków określa się nie tutaj, lecz osobno dla każdej dzielnicy."
     },
     "city_statistics": {
       "title": "Statystyki",

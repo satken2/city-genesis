@@ -320,7 +320,7 @@
     "flowTabShopping": "التسوق",
     "flowTripsValue": "{{label}}: {{n}} رحلة ذهاب وإياب/يوم",
     "flowEmpty": "لا توجد بيانات تنقل.",
-    "flowNotSimulated": "تظهر رحلات التسوق بعد تشغيل المحاكاة.",
+    "flowNotSimulated": "تظهر رحلات التسوق عندما يتقدّم التاريخ.",
     "zonePopulationTitle": "السكان حسب الحي",
     "zoneName": "اسم الحي",
     "nightPopulation": "ليلًا",

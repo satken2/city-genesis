@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosis ulang",
-    "note": "Menelusuri penyebab masalah secara berurutan berdasarkan hasil simulasi terakhir. Setelah ditangani, jalankan giliran berikutnya untuk memperbarui hasilnya.",
+    "note": "Menelusuri penyebab masalah secara berurutan berdasarkan hasil terbaru. Setelah ditangani, hasilnya akan diperbarui saat tanggal maju.",
     "noProblem": {
       "title": "Tidak ditemukan masalah",
       "description": "Saat ini tidak ada gangguan yang perlu dilaporkan untuk pelaku ekonomi ini."

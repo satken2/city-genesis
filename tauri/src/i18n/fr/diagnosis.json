@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Rediagnostiquer",
-    "note": "Remonte les causes du problème à partir du dernier résultat de simulation. Après correction, lancez le tour suivant pour actualiser.",
+    "note": "Remonte les causes du problème à partir des derniers résultats. Après correction, les résultats seront actualisés dès que la date avancera.",
     "noProblem": {
       "title": "Aucun problème détecté",
       "description": "Rien à signaler pour cet agent pour le moment."

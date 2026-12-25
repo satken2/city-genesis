@@ -9,7 +9,7 @@
     "envNoise": "Zgomot",
     "envCrime": "Criminalitate",
     "envNature": "Natură",
-    "envNoData": "Indicatorii de mediu se calculează când rulează simularea. Nu au fost calculați încă.",
+    "envNoData": "Indicatorii de mediu nu au fost calculați încă. Vor apărea după ce data avansează.",
     "restrictions": "Reglementări de construcție",
     "zoneName": "Cartier",
     "landPrice": "Prețul terenului",

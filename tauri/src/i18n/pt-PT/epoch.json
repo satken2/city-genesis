@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Data atual",
-    "afterDate": "Data após a execução",
+    "afterDate": "Nova data",
     "epochCount": "N.º de turnos",
-    "message": "Pretende concluir o trabalho deste turno e fazer avançar o tempo?",
+    "message": "Pretende avançar a data?",
     "yes": "Sim",
     "no": "Não",
-    "executing": "A executar a simulação…",
+    "executing": "A avançar a data",
     "errorSteamLimit": "Não foi possível confirmar a autenticação Steam, pelo que não é possível executar mais turnos. (Sem autenticação, pode jogar até uma população de {{limit}} habitantes.)",
     "errorAlreadyRunning": "Já está a ser executado outro turno. Tente novamente quando terminar.",
-    "errorEditing": "Conclua a edição antes de iniciar o turno.",
-    "errorFailed": "Falha ao executar o turno: {{reason}}"
+    "errorEditing": "Conclua a edição antes de avançar a data.",
+    "errorFailed": "Não foi possível avançar a data: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(turnos executados: {{count}})",
+    "epochCountSuffix": "(turnos: {{count}})",
     "sectionConstruction": "Obras em curso",
     "kindPath": "Estrada",
     "kindBuilding": "Instalação",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} instalado(s): {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "A analisar a rede de transportes",
-      "prepare": "A preparar este período",
-      "transit": "A organizar os transportes públicos",
-      "market": "A transacionar bens",
-      "production": "A produzir e a consumir",
-      "commute": "A ir para o trabalho e para a escola",
-      "growth": "Os cidadãos estão a crescer",
-      "evaluate": "A avaliar a cidade",
-      "immigration": "A acolher imigrantes",
-      "labor": "À procura de emprego",
-      "spawn": "A abrir novas lojas e empresas",
-      "relocate": "A tratar das mudanças de casa",
-      "construction": "A construir edifícios",
-      "finance": "A acertar as contas",
-      "plan": "A planear o próximo período",
-      "incident": "A responder a incêndios e acidentes",
-      "finalize": "A compilar as estatísticas"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

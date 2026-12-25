@@ -3,7 +3,7 @@
     "startButton": "Börja",
     "controls": {
       "title": "Grunderna",
-      "description": "Lär dig vad du siktar mot som borgmästare och hur du planerar innan du låter tiden gå. Se dig omkring i staden för att förstå hur byggnader, ikoner, järnvägar, hamnar och flygplats fungerar. Anslut sedan en väg till en förort, ordna el och vatten till ett hem och få en tunnelbana att rulla.",
+      "description": "Lär dig vad du siktar mot som borgmästare och hur du planerar innan du flyttar fram datumet. Se dig omkring i staden för att förstå hur byggnader, ikoner, järnvägar, hamnar och flygplats fungerar. Anslut sedan en väg till en förort, ordna el och vatten till ett hem och få en tunnelbana att rulla.",
       "step1": {
         "title": "Bygg en stad som borgmästare",
         "role": "City Genesis är ett spel där du som borgmästare får en stad att växa. Du planerar vägar och anläggningar och bestämmer hur marken ska användas, vilka skatter som gäller och hur mycket pengar den offentliga servicen får. Din uppgift som borgmästare är att skapa en stad där invånarna kan leva i välstånd och trygghet."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Låt staden växa av sig själv",
-        "run": "Nu får du själv öva på att bygga en stad. Vi börjar med det mest grundläggande: hur du spelar en omgång. Spelet är turbaserat, och tiden i staden står stilla tills du går vidare till nästa omgång. Håll ”Start” i cockpiten intryckt för att låta en månad gå.",
+        "run": "Nu får du själv öva på att bygga en stad. Byggen och flyttar fortskrider när datumet går framåt. Under handledningen går datumet inte framåt av sig självt, så håll knappen ”Flytta fram datumet” i cockpiten intryckt för att gå fram en månad.",
         "proposal": "Det är mycket jobb att dra varenda liten väg för hand, så spelet kan skapa vägar automatiskt när staden har ont om ledig mark. De föreslagna vägarna kan ibland se lite onaturliga ut, så granska dem noga innan du trycker på ”OK”.",
         "explain": "Vägarna du godkände har lagts till i byggplanerna. Än så länge har bygget inte börjat, så om det finns vägar du inte behöver kan du ta bort deras byggplaner."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Färdigställ vägen",
-        "description": "Det tar ett tag att bygga en väg. Låt ungefär 2–3 månader gå och vänta tills vägen är färdig."
+        "description": "Det tar ett tag att bygga en väg. Flytta fram datumet ungefär 2–3 månader och vänta tills vägen är färdig."
       },
       "step15": {
         "title": "Tomterna är klara",
-        "description": "Vägen är färdig och tomter har skapats längs den. När du bygger en byggnad går det i stort sett till på samma sätt: placera den där du vill, låt tiden gå och vänta medan bygget framskrider."
+        "description": "Vägen är färdig och tomter har skapats längs den. När du bygger en byggnad går det i stort sett till på samma sätt: placera den där du vill och vänta tills bygget blir klart medan datumet går framåt."
       },
       "step16": {
         "title": "Kontrollera att elen når fram",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Kontrollera elförsörjningen",
-        "description": "Tryck på ”Start” för att låta tiden gå och vänta tills elen från den havsbaserade vindkraftparken når transformatorstationen. Det tar ungefär två månader innan transformatorstationen är i gång."
+        "description": "Tryck på knappen ”Flytta fram datumet” och vänta tills elen från den havsbaserade vindkraftparken når transformatorstationen. Det tar ungefär två månader innan transformatorstationen är i gång."
       },
       "step20": {
         "title": "Kontrollera ljuset igen",
-        "description": "Besök samma hushåll igen vid den röda markören. Om det ännu är mörkt, gå ut med Esc, låt tiden gå och kom tillbaka.",
+        "description": "Besök samma hushåll igen vid den röda markören. Om det ännu är mörkt, gå ut med Esc, flytta fram datumet och kom tillbaka.",
         "night": "Nu tittar vi på staden på natten en gång till. Det lyser i staden som var mörk tidigare."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Kontrollera vattenförsörjningen",
-        "description": "Tryck på ”Start” för att låta tiden gå, klicka på vattendistributionsstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att mottagen mängd högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
+        "description": "Tryck på knappen ”Flytta fram datumet”, klicka på vattendistributionsstationen för att öppna detaljerna och kontrollera på fliken ”Utbud, efterfrågan och handel” att mottagen mängd högtrycksvatten inte är 0. Det kan ta några månader innan vattenintaget får personal och vattnet når fram."
       },
       "step26": {
         "title": "Införliva förortsbostadsområdet",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Få tunnelbanan att rulla",
-        "run": "Det tar tid innan fordonen når fram till linjen och börjar gå. Låt 1–2 månader gå.",
+        "run": "Det tar tid innan fordonen når fram till linjen och börjar gå. Flytta fram datumet 1–2 månader.",
         "watch": "Tunnelbanan rullar. Monorail, LRT, bussar, färjor och godståg kommer i gång på samma sätt när du öppnar en linje."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Hoppa över handledningen",
     "hudGuide": {
       "welcome": "Välkommen till City Genesis. Här får du en kort genomgång av kontrollerna för att komma igång.",
-      "turnSystem": "Spelet är turbaserat. Medan du planerar eller gör ändringar står staden helt still.",
-      "turnAdvance": "Tiden går bara framåt, en månad eller en vecka, när mätaren bakom datumet är full eller när du trycker på ”Start”.",
-      "turnTimer": "Till vänster ser du dagens datum i spelet. Mätaren bakom det fylls lite i taget, och när den är full körs omgången automatiskt.",
-      "turnTimerControl": "Den är bara ett riktmärke. Behöver du mer tid kan du lägga till med + eller klicka på datumet för att pausa tiden. Det finns ingen nackdel med att lägga till extra tid.",
-      "turnExecute": "När du inte har mer att göra den här omgången trycker du på ”Start” till höger för att köra omgången direkt.",
-      "turnExecuteActions": "Klicka för att öppna menyn för omgången, eller håll knappen nedtryckt för att köra omgången direkt utan meny.",
       "display": "Ögonikonen visar eller döljer olika objekt i staden och färglägger dem.",
       "map": "Kartikonen öppnar en platt karta över staden.",
       "tracking": "Övervakningskameran låter dig söka efter invånare på namn och följa enskilda personers vardag.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Byggnader och vägar som redan byggs eller är färdiga går inte att ta bort här. De måste rivas.",
       "services": "Mätarna med blixt, vattendroppe och fartyg visar hur mycket marginal som finns för el, vatten och handel. Ju fullare de blir, desto mindre reserv återstår.",
       "weather": "Klicka på väderikonen för att byta väder. Det är bara en visuell effekt och påverkar inte stadens utveckling.",
-      "climate": "Panelen med temperatur, nederbörd, sol och vind visar genomsnittsvädret under omgången. Det styrs av kartan och datumet och går inte att ändra.",
+      "climate": "Panelen med temperatur, nederbörd, sol och vind visar det aktuella genomsnittsvädret. Det styrs av kartan och datumet och går inte att ändra.",
       "climateEffects": "Vädret påverkar jordbruk samt vind- och solkraft. Titta här om skördar eller förnybar elproduktion är låg.",
       "score": "”Poäng” visar hur nöjda invånarna är med livet i staden. Är poängen låg, leta upp vad invånarna har problem med.",
-      "budget": "Diagrammet visar hur stadens medel har förändrats under de senaste 24 omgångarna. Mätaren under visar hur många gånger de täcker nästa omgångs utgifter: vänster skåra är 1×, höger skåra 10×.",
+      "budget": "Diagrammet visar hur stadens medel har förändrats över tid. Mätaren under visar hur många gånger de täcker utgifterna nästa gång datumet går framåt: vänster skåra är 1×, höger skåra 10×.",
       "budgetShortage": "Närmar sig mätaren den vänstra skåran börjar pengarna ta slut. Dra ned driften i offentliga anläggningar eller pausa pågående byggen så att kassan inte sinar.",
       "budgetSurplus": "Ligger mätaren långt förbi den högra skåran har du pengar över. Pengar på hög får inte staden att växa, så investera dem i stadens utveckling.",
       "dioramaFunds": "”Budget” jämför nästa omgångs beräknade utgifter med förra omgångens inkomster. Åt vänster överstiger utgifterna inkomsterna; åt höger har du pengar över.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Pekar mätaren åt höger har du pengar över. Pengar på hög får inte staden att växa, så investera dem i stadens utveckling.",
       "notifications": "Sirenikonen visar varningar och påpekanden. Blinkar den eller har en gul siffra har något problem uppstått i staden.",
       "notificationActions": "Klicka på ikonen för att undersöka problemen närmare och se vad som ligger bakom.",
+      "date": "Här visas stadens aktuella datum. Det går framåt av sig självt, en månad eller en vecka i taget. Varje gång fortskrider byggena och nya invånare flyttar in. Ett sådant steg kallas en ”omgång”.",
+      "dateGauge": "När mätaren bakom datumet är full går datumet framåt. Behöver du mer tid att tänka kan du lägga till med + eller klicka på datumet för att pausa det. Det finns ingen nackdel med det.",
+      "dateAdvance": "Tryck på den här knappen när du vill komma vidare snabbare. Håll den nedtryckt för att flytta fram datumet direkt utan bekräftelse.",
       "iconPanel": "Med knapparna längs vänsterkanten kan du utföra olika åtgärder i stadsbygget, som att bygga vägar och byggnader, ordna kollektivtrafik, ställa in regler och se statistik. En närmare beskrivning av varje funktion visas första gången du öppnar panelen.",
       "displayTray": "Längst ned till vänster finns visningsknapparna. Med en knapp växlar du visningen av byggnader, vägar, dekorobjekt som träd, tomter, höjdkurvor, stadsdelar, varningar och planerade byggen. Bra när byggnader skymmer vägarna."
     },

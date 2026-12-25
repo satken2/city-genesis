@@ -86,7 +86,7 @@
     "unsavedChanges": "有未保存的更改",
     "immigrationEnabled": "允许移民迁入",
     "proposalTitle": "建议",
-    "proposalDescription": "选择回合结束时提出的建议是每次确认、不经确认直接批准，还是不再提出。",
+    "proposalDescription": "选择日期推进后提出的建议是每次确认、不经确认直接批准，还是不再提出。",
     "proposalExpansion": "道路扩展",
     "proposalFacilities": "公共设施建设",
     "proposalModeAsk": "每次确认",

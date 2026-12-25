@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Yeniden teşhis et",
-    "note": "Son simülasyon sonucuna göre sorunun nedenlerini adım adım izler. Sorunu giderdikten sonra bir sonraki turu çalıştırdığınızda sonuç güncellenir.",
+    "note": "En son sonuçlara göre sorunun nedenlerini adım adım izler. Sorunu giderdikten sonra, tarih ilerlediğinde sonuç güncellenir.",
     "noProblem": {
       "title": "Sorun bulunamadı",
       "description": "Şu anda bu ekonomik aktör için bildirilecek bir sorun yok."

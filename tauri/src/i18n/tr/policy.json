@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simülasyon sürüyor",
+    "pending": "Tarih ilerletiliyor",
     "noData": "Veri yok",
     "actionError": "İşlem ekranı açılamadı.",
     "indicators": {

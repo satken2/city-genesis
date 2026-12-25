@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Développement urbain automatique",
-      "body": "Crée automatiquement et en une fois des plans de routes et de parcelles. Avec « Extension auto », il suffit de choisir le nombre d'îlots à ajouter pour que des routes et des parcelles soient créées aux endroits reliés à la zone urbaine actuelle. Avec « Développement de zone », la zone peinte est découpée selon des modèles comme le quadrillage ou la banlieue résidentielle.\nLes routes confirmées passent en « Construction planifiée » et génèrent des parcelles en bordure une fois achevées. Quand les parcelles vacantes se font rares, la ville propose elle aussi des extensions similaires à la fin du tour."
+      "body": "Crée automatiquement et en une fois des plans de routes et de parcelles. Avec « Extension auto », il suffit de choisir le nombre d'îlots à ajouter pour que des routes et des parcelles soient créées aux endroits reliés à la zone urbaine actuelle. Avec « Développement de zone », la zone peinte est découpée selon des modèles comme le quadrillage ou la banlieue résidentielle.\nLes routes confirmées passent en « Construction planifiée » et génèrent des parcelles en bordure une fois achevées. Quand les parcelles vacantes se font rares, la ville propose elle aussi des extensions similaires une fois que la date a avancé."
     },
     "construction_projects": {
       "title": "Projets de construction",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Réglementations",
-      "body": "Définissez les règles applicables à toute la ville : temps de travail, protection sociale, éducation, limitations de vitesse, stationnement obligatoire, entretien des bâtiments, accueil de l'immigration et approbation automatique des propositions de fin de tour, entre autres.\nLes types et hauteurs de bâtiments autorisés ne se décident pas ici, mais par quartier."
+      "body": "Définissez les règles applicables à toute la ville : temps de travail, protection sociale, éducation, limitations de vitesse, stationnement obligatoire, entretien des bâtiments, accueil de l'immigration et approbation automatique des propositions faites après chaque avancée de la date, entre autres.\nLes types et hauteurs de bâtiments autorisés ne se décident pas ici, mais par quartier."
     },
     "city_statistics": {
       "title": "Statistiques",

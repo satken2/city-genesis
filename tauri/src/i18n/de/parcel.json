@@ -9,7 +9,7 @@
     "envNoise": "Lärm",
     "envCrime": "Kriminalität",
     "envNature": "Natur",
-    "envNoData": "Umweltwerte werden beim Ausführen der Simulation berechnet. Noch nicht berechnet.",
+    "envNoData": "Die Umweltwerte wurden noch nicht berechnet. Sie erscheinen, sobald das Datum vorrückt.",
     "restrictions": "Bauvorschriften",
     "zoneName": "Stadtbezirk",
     "landPrice": "Grundstückspreis",

@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulering pågår",
+    "pending": "Flyttar fram datumet",
     "noData": "Inga data",
     "actionError": "Det gick inte att öppna åtgärdsvyn.",
     "indicators": {

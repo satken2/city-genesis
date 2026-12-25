@@ -12,7 +12,7 @@
     "householdCount": "Domicílios avaliados",
     "scoreHistory": "Evolução da satisfação",
     "epochLabel": "Turno {{epoch}}",
-    "noHistory": "Não há dados de histórico. Execute um turno.",
+    "noHistory": "Não há dados de histórico. Eles aparecerão quando a data avançar.",
     "points": "pt",
     "households": "domicílios",
     "avgNutrition": "Alimentação",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Script de metas",
-    "scriptHint": "É executado de cima para baixo no fim de cada turno, e as metas aparecem na ordem escrita. Adicione keep=True ao final de uma meta para que ela volte a ficar pendente quando a condição deixar de ser atendida.",
+    "scriptHint": "É executado de cima para baixo sempre que a data avança, e as metas aparecem na ordem escrita. Adicione keep=True ao final de uma meta para que ela volte a ficar pendente quando a condição deixar de ser atendida.",
     "functions": "Funções disponíveis",
     "function": {
       "goal": "Adicionar uma meta (nome, condição)",

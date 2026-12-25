@@ -12,7 +12,7 @@
     "householdCount": "Ménages pris en compte",
     "scoreHistory": "Évolution de la satisfaction",
     "epochLabel": "Tour {{epoch}}",
-    "noHistory": "Aucun historique disponible. Exécutez un tour.",
+    "noHistory": "Aucun historique disponible. Il s'affichera dès que la date avancera.",
     "points": "pt",
     "households": "ménages",
     "avgNutrition": "Alimentation",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Script des objectifs",
-    "scriptHint": "S'exécute de haut en bas à la fin de chaque tour ; les objectifs apparaissent dans l'ordre d'écriture. Ajoutez keep=True à la fin d'un objectif pour qu'il redevienne non atteint lorsque sa condition n'est plus remplie.",
+    "scriptHint": "S'exécute de haut en bas chaque fois que la date avance ; les objectifs apparaissent dans l'ordre d'écriture. Ajoutez keep=True à la fin d'un objectif pour qu'il redevienne non atteint lorsque sa condition n'est plus remplie.",
     "functions": "Fonctions disponibles",
     "function": {
       "goal": "Ajouter un objectif (nom, condition)",

@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Data curentă",
-    "afterDate": "Data după rulare",
+    "afterDate": "Data nouă",
     "epochCount": "Număr de ture",
-    "message": "Închei acțiunile din această tură și dai timpul înainte?",
+    "message": "Avansezi data?",
     "yes": "Da",
     "no": "Nu",
-    "executing": "Simularea rulează…",
+    "executing": "Data avansează",
     "errorSteamLimit": "Autentificarea Steam nu a putut fi confirmată, așa că nu mai poți rula ture. (Fără autentificare, poți juca până la o populație de {{limit}}.)",
     "errorAlreadyRunning": "Rulează deja o altă tură. Încearcă din nou după ce se termină.",
-    "errorEditing": "Termină editarea înainte de a începe tura.",
-    "errorFailed": "Rularea turei a eșuat: {{reason}}"
+    "errorEditing": "Termină editarea înainte de a avansa data.",
+    "errorFailed": "Data nu a putut fi avansată: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(ture rulate: {{count}})",
+    "epochCountSuffix": "(ture: {{count}})",
     "sectionConstruction": "Stadiul construcțiilor",
     "kindPath": "Drum",
     "kindBuilding": "Facilitate",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} amplasate: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Se analizează rețeaua de transport",
-      "prepare": "Se pregătește perioada curentă",
-      "transit": "Se organizează transportul public",
-      "market": "Se tranzacționează mărfuri",
-      "production": "Se produce și se consumă",
-      "commute": "Lumea merge la muncă și la școală",
-      "growth": "Cetățenii cresc",
-      "evaluate": "Se evaluează orașul",
-      "immigration": "Se primesc imigranți",
-      "labor": "Se caută locuri de muncă",
-      "spawn": "Se deschid magazine și firme noi",
-      "relocate": "Gospodăriile se mută",
-      "construction": "Se construiesc clădiri",
-      "finance": "Se fac socotelile",
-      "plan": "Se planifică perioada următoare",
-      "incident": "Se intervine la incendii și accidente",
-      "finalize": "Se centralizează statisticile"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

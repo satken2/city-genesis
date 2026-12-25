@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Opnieuw diagnosticeren",
-    "note": "Spoort de oorzaken van het probleem stap voor stap op aan de hand van het laatste simulatieresultaat. Voer na het ingrijpen de volgende beurt uit om het resultaat bij te werken.",
+    "note": "Spoort de oorzaken van het probleem stap voor stap op aan de hand van de laatste resultaten. Na het ingrijpen worden de resultaten bijgewerkt zodra de datum vooruitgaat.",
     "noProblem": {
       "title": "Geen problemen gevonden",
       "description": "Er valt voor deze economische actor op dit moment niets te melden."

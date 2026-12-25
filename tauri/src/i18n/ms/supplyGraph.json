@@ -3,7 +3,7 @@
     "title": "Status bekalan",
     "selected": "Dipilih",
     "providers": "Pembekal {{product}}",
-    "executing": "Maklumat bekalan tidak dapat dimuatkan semasa simulasi sedang berjalan.",
+    "executing": "Maklumat bekalan tidak dapat dimuatkan semasa tarikh sedang dimajukan.",
     "fetchError": "Maklumat bekalan tidak dapat dimuatkan.",
     "activeCount": "Aktif {{active}} / {{count}}",
     "production": "Pengeluaran terakhir: {{amount}} {{unit}}",

@@ -3,7 +3,7 @@
     "startButton": "Mulai",
     "controls": {
       "title": "Kontrol Dasar",
-      "description": "Pelajari tujuan Anda sebagai wali kota serta cara merencanakan dulu, lalu memajukan waktu. Berkelilinglah di kota untuk melihat cara kerja bangunan, ikon, rel, pelabuhan, dan bandara, lalu hubungkan jalan ke pinggiran kota, alirkan listrik dan air ke rumah, dan jalankan metro.",
+      "description": "Pelajari tujuan Anda sebagai wali kota serta cara merencanakan dulu, lalu memajukan tanggal. Berkelilinglah di kota untuk melihat cara kerja bangunan, ikon, rel, pelabuhan, dan bandara, lalu hubungkan jalan ke pinggiran kota, alirkan listrik dan air ke rumah, dan jalankan metro.",
       "step1": {
         "title": "Mulai membangun kota sebagai wali kota",
         "role": "City Genesis adalah game tempat Anda mengembangkan kota sebagai wali kota. Anda merencanakan pembangunan jalan dan fasilitas, serta menentukan penggunaan lahan, pajak, dan anggaran untuk layanan publik. Tugas wali kota adalah mewujudkan kota tempat penduduk dapat hidup sejahtera dan tenteram."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Biarkan kota berkembang sendiri",
-        "run": "Mulai dari sini, Anda akan berlatih membangun kota secara langsung. Pertama, hal yang paling dasar: cara memajukan giliran. Game ini berbasis giliran, dan waktu di kota tidak berjalan sampai Anda memajukan giliran. Tekan dan tahan “Mulai” di kokpit untuk memajukan waktu 1 bulan.",
+        "run": "Mulai dari sini, Anda akan berlatih membangun kota secara langsung. Pembangunan dan perpindahan penduduk berlangsung seiring majunya tanggal. Selama tutorial, tanggal tidak maju dengan sendirinya, jadi tekan dan tahan tombol “Majukan tanggal” di kokpit untuk maju 1 bulan.",
         "proposal": "Menggambar semua jalan kecil satu per satu dengan tangan cukup merepotkan, jadi game ini dapat membuat jalan secara otomatis saat lahan kosong di kota tinggal sedikit. Jalan yang diusulkan secara otomatis kadang terlihat agak janggal, jadi periksa baik-baik isinya sebelum menekan tombol “OK”.",
         "explain": "Jalan yang Anda setujui telah masuk ke rencana pembangunan. Saat ini pembangunannya belum dimulai, jadi jika ada jalan yang tidak diperlukan, Anda bisa menghapus rencananya."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Selesaikan jalan",
-        "description": "Pembangunan jalan memerlukan waktu. Majukan giliran sekitar 2–3 bulan dan tunggu sampai jalan selesai."
+        "description": "Pembangunan jalan memerlukan waktu. Majukan tanggal sekitar 2–3 bulan dan tunggu sampai jalan selesai."
       },
       "step15": {
         "title": "Kavling telah terbentuk",
-        "description": "Jalan telah selesai, dan kavling terbentuk di sepanjangnya. Untuk membuat bangunan, langkah dasarnya sama. Tempatkan bangunan di lokasi yang Anda suka, lalu majukan waktu dan tunggu pembangunannya berjalan."
+        "description": "Jalan telah selesai, dan kavling terbentuk di sepanjangnya. Untuk membuat bangunan, langkah dasarnya sama. Tempatkan bangunan di lokasi yang Anda suka, lalu tunggu pembangunannya selesai seiring majunya tanggal."
       },
       "step16": {
         "title": "Periksa apakah listrik sudah sampai",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Periksa pasokan listrik",
-        "description": "Majukan waktu dengan “Mulai” dan tunggu sampai listrik dari pembangkit listrik tenaga angin lepas pantai mencapai gardu induk. Perlu sekitar 2 bulan sampai gardu induk mulai beroperasi."
+        "description": "Tekan tombol “Majukan tanggal” dan tunggu sampai listrik dari pembangkit listrik tenaga angin lepas pantai mencapai gardu induk. Perlu sekitar 2 bulan sampai gardu induk mulai beroperasi."
       },
       "step20": {
         "title": "Periksa kembali lampunya",
-        "description": "Kunjungi lagi keluarga yang sama di penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan waktu, lalu kembali.",
+        "description": "Kunjungi lagi keluarga yang sama di penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan tanggal, lalu kembali.",
         "night": "Mari lihat sekali lagi kota pada malam hari. Kota yang tadi gelap kini sudah diterangi lampu."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Periksa pasokan air",
-        "description": "Majukan waktu dengan “Mulai”, klik stasiun distribusi air untuk membuka detailnya, lalu pastikan di tab “Pasar & transaksi” bahwa jumlah diterima untuk air bertekanan tinggi bukan 0. Mungkin butuh beberapa bulan sampai pekerja berkumpul di fasilitas pengambilan air dan airnya sampai."
+        "description": "Tekan tombol “Majukan tanggal”, klik stasiun distribusi air untuk membuka detailnya, lalu pastikan di tab “Pasar & transaksi” bahwa jumlah diterima untuk air bertekanan tinggi bukan 0. Mungkin butuh beberapa bulan sampai pekerja berkumpul di fasilitas pengambilan air dan airnya sampai."
       },
       "step26": {
         "title": "Gabungkan Kawasan Pinggiran Kota",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Jalankan Metro",
-        "run": "Perlu waktu sampai kendaraan tiba di rute dan mulai beroperasi. Majukan waktu 1–2 bulan.",
+        "run": "Perlu waktu sampai kendaraan tiba di rute dan mulai beroperasi. Majukan tanggal 1–2 bulan.",
         "watch": "Metro sudah berjalan. Monorel, LRT, bus, feri, dan kereta barang juga bergerak dengan cara yang sama saat Anda membuka rute."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Lewati tutorial",
     "hudGuide": {
       "welcome": "Selamat datang di City Genesis. Mari lihat sekilas kontrol dasar sebelum Anda mulai.",
-      "turnSystem": "Permainan ini berbasis giliran. Selama Anda memikirkan kebijakan atau melakukan pengaturan, kota tidak berubah.",
-      "turnAdvance": "Waktu hanya maju satu bulan atau satu minggu saat meteran di belakang tanggal penuh atau Anda menekan tombol “Mulai”.",
-      "turnTimer": "Di sebelah kiri ada tanggal saat ini di dalam permainan. Meteran di belakangnya terisi sedikit demi sedikit, dan begitu penuh, giliran berjalan otomatis.",
-      "turnTimerControl": "Ini hanya sebagai patokan. Jika waktu kurang, tekan tombol + untuk menambahnya atau klik tanggal untuk menjedanya. Menambah waktu tidak membawa penalti apa pun.",
-      "turnExecute": "Jika tidak ada lagi yang perlu dilakukan di giliran ini, tekan “Mulai” di sebelah kanan untuk langsung menjalankannya.",
-      "turnExecuteActions": "Klik tombol untuk membuka menu giliran, atau tekan dan tahan untuk langsung menjalankan giliran tanpa membuka menu.",
       "display": "Ikon mata digunakan untuk menampilkan, menyembunyikan, dan mewarnai berbagai objek di kota.",
       "map": "Ikon peta membuka peta datar seluruh kota.",
       "tracking": "Ikon kamera pengawas memungkinkan Anda mencari penduduk berdasarkan nama dan lainnya, serta memantau keseharian penduduk yang menarik perhatian Anda.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Bangunan dan jalan yang sudah mulai dibangun atau selesai tidak bisa dihapus dengan alat ini, melainkan harus dibongkar.",
       "services": "Meteran petir, tetes air, dan kapal menunjukkan sisa kapasitas listrik, air, serta ekspor-impor. Makin mendekati penuh, makin besar permintaan atau volume yang ditangani, dan makin sedikit ruang yang tersisa.",
       "weather": "Klik ikon cuaca untuk mengganti cuaca. Cuaca hanya efek visual dan tidak memengaruhi perkembangan kota.",
-      "climate": "Panel suhu, curah hujan, sinar matahari, dan angin menampilkan cuaca rata-rata giliran ini. Cuaca berubah mengikuti parameter khas peta dan tanggal, dan tidak dapat diatur oleh pemain.",
+      "climate": "Panel suhu, curah hujan, sinar matahari, dan angin menampilkan cuaca rata-rata saat ini. Cuaca berubah mengikuti parameter khas peta dan tanggal, dan tidak dapat diatur oleh pemain.",
       "climateEffects": "Kondisi ini memengaruhi hasil pertanian serta daya pembangkit angin dan surya. Periksa di sini jika hasil panen atau energi terbarukan rendah.",
       "score": "“Skor” menunjukkan seberapa puas penduduk terhadap kehidupan di kota Anda secara keseluruhan. Jika skor rendah, cari tahu kendala yang dialami penduduk.",
-      "budget": "Grafik menunjukkan perubahan dana kota selama 24 giliran terakhir. Meteran di bawahnya menunjukkan berapa kali dana itu mencukupi pengeluaran giliran berikutnya: takik kiri berarti 1×, takik kanan 10×.",
+      "budget": "Grafik menunjukkan perubahan dana kota dari waktu ke waktu. Meteran di bawahnya menunjukkan berapa kali dana itu mencukupi pengeluaran berikutnya saat tanggal maju: takik kiri berarti 1×, takik kanan 10×.",
       "budgetShortage": "Saat meteran mendekati takik kiri, dana mulai menipis. Turunkan operasional fasilitas umum atau hentikan sementara pembangunan agar kas tidak kosong.",
       "budgetSurplus": "Saat meteran jauh melewati takik kanan, dana berlebih. Menimbun uang tidak membuat kota berkembang, jadi investasikan untuk membangun kota.",
       "dioramaFunds": "“Anggaran” membandingkan perkiraan belanja giliran berikutnya dengan pemasukan giliran lalu. Miring ke kiri berarti belanja melebihi pemasukan; miring ke kanan berarti dana berlebih.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Saat meteran miring ke kanan, dana berlebih. Menimbun uang tidak membuat kota berkembang, jadi investasikan untuk membangun kota.",
       "notifications": "Ikon sirene menampilkan peringatan dan perhatian. Jika berkedip atau muncul angka kuning, berarti ada masalah di kota.",
       "notificationActions": "Klik ikon ini untuk memeriksa masalah yang terjadi beserta penyebabnya lebih dalam.",
+      "date": "Di sini ditampilkan tanggal saat ini di kota. Tanggal maju secara otomatis, satu bulan atau satu minggu setiap kalinya, dan setiap kali itu pula pembangunan berlanjut serta penduduk baru pindah ke kota. Satu langkah ini disebut “giliran”.",
+      "dateGauge": "Tanggal maju saat meteran di belakangnya penuh. Jika ingin berpikir lebih lama, tekan tombol + untuk menambah waktu atau klik tanggal untuk menjedanya. Tidak ada penalti apa pun.",
+      "dateAdvance": "Tekan tombol ini jika ingin maju lebih cepat. Tekan dan tahan untuk langsung memajukan tanggal tanpa konfirmasi.",
       "iconPanel": "Tombol-tombol di sisi kiri layar memungkinkan Anda melakukan berbagai tindakan membangun kota, seperti membangun jalan dan bangunan, mengatur transportasi umum, menetapkan regulasi, serta melihat statistik. Penjelasan rinci untuk setiap fitur akan muncul saat panelnya pertama kali dibuka.",
       "displayTray": "Di kiri bawah terdapat tombol alih tampilan. Dengan satu tombol, Anda dapat menampilkan atau menyembunyikan bangunan, jalan, objek dekoratif seperti pohon, kavling, garis kontur, distrik, peringatan, serta proyek yang direncanakan. Gunakan saat bangunan menutupi jalan."
     },

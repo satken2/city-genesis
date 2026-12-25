@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Otomatik kayıt",
-      "description": "Her tur sonunda şehrin otomatik kaydının üzerine yazar",
+      "description": "Tarih her ilerlediğinde şehrin otomatik kaydının üzerine yazar",
       "on": "Açık",
       "off": "Kapalı"
     },
     "turnSky": {
-      "label": "Tur sırasında gökyüzü",
-      "description": "Süre işlerken ve tur hesaplanırken gökyüzünün nasıl değiştiğidir. Yalnızca \"Geceye kadar\" seçilince gece olur",
+      "label": "Gökyüzünün değişimi",
+      "description": "Tarihin ilerlemesi beklenirken ve tarih ilerletilirken gökyüzünün nasıl değiştiğidir. Yalnızca \"Geceye kadar\" seçilince gece olur",
       "noon": "Hep gündüz",
       "evening": "Akşama kadar",
       "night": "Geceye kadar"

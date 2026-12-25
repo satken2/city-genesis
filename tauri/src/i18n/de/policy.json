@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulation läuft",
+    "pending": "Datum rückt vor",
     "noData": "Keine Daten",
     "actionError": "Das Bedienfenster konnte nicht geöffnet werden.",
     "indicators": {

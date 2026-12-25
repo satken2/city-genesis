@@ -3,7 +3,7 @@
     "startButton": "Kezdés",
     "controls": {
       "title": "Alapok",
-      "description": "Ismerd meg, mi a polgármester célja, és hogyan tervezz, mielőtt elindítod az időt. Nézz körül a városban, hogyan működnek az épületek, ikonok, vasutak, kikötők és a repülőtér, majd köss utat egy elővároshoz, vezess áramot és vizet egy lakásba, és indíts metrót.",
+      "description": "Ismerd meg, mi a polgármester célja, és hogyan tervezz, mielőtt lépteted a dátumot. Nézz körül a városban, hogyan működnek az épületek, ikonok, vasutak, kikötők és a repülőtér, majd köss utat egy elővároshoz, vezess áramot és vizet egy lakásba, és indíts metrót.",
       "step1": {
         "title": "Városépítés polgármesterként",
         "role": "A City Genesis olyan játék, amelyben polgármesterként fejleszted a városodat. Te tervezed meg az utak és létesítmények építését, és te döntesz a területhasználatról, az adókról és a közszolgáltatások költségvetéséről. A polgármester dolga, hogy olyan várost hozzon létre, ahol a lakók jólétben és biztonságban élhetnek."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Hadd nőjön a város magától",
-        "run": "Innentől saját kezűleg gyakorolhatod a városépítést. Kezdjük a legalapvetőbb dologgal: hogyan léptetheted a köröket. A játék körökre osztott, és a városban nem telik az idő, amíg nem lépsz a következő körre. Tartsd lenyomva a műszerfalon az „Indítás” gombot, és léptesd az időt egy hónappal.",
+        "run": "Innentől saját kezűleg gyakorolhatod a városépítést. Az építkezések és a költözések a dátum előrelépésével haladnak. Az oktatóanyag alatt a dátum nem lép előre magától, ezért tartsd lenyomva a műszerfalon a „Dátum léptetése” gombot, és lépj előre egy hónapot.",
         "proposal": "Minden apró utat kézzel meghúzni fáradságos, ezért ha kevés az üres terület a városban, a játék automatikusan is tud utakat létrehozni. A javasolt utak néha kissé természetellenesek, ezért alaposan nézd át őket, mielőtt megnyomod az „OK” gombot.",
         "explain": "A jóváhagyott utak bekerültek az építési tervek közé. Az építkezés ekkor még nem kezdődött el, így ha van köztük felesleges út, törölheted az építési tervét."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Az út befejezése",
-        "description": "Az út megépítése eltart egy ideig. Léptesd az időt körülbelül 2–3 hónappal, és várd meg, míg elkészül az út."
+        "description": "Az út megépítése eltart egy ideig. Léptesd a dátumot körülbelül 2–3 hónappal, és várd meg, míg elkészül az út."
       },
       "step15": {
         "title": "Elkészültek a telkek",
-        "description": "Az út elkészült, és mentén telkek jöttek létre. Egy épület létrehozása is nagyjából ugyanígy zajlik: helyezd el az épületet, ahol szeretnéd, léptesd az időt, és várj, amíg halad az építkezés."
+        "description": "Az út elkészült, és mentén telkek jöttek létre. Egy épület létrehozása is nagyjából ugyanígy zajlik: helyezd el az épületet, ahol szeretnéd, majd várd meg, amíg a dátum előrelépésével befejeződik az építkezés."
       },
       "step16": {
         "title": "Van-e áram?",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Az áramellátás ellenőrzése",
-        "description": "Az „Indítás” gombbal léptesd az időt, és várd meg, míg a tengeri szélerőmű árama eléri az alállomást. Körülbelül két hónap kell ahhoz, hogy az alállomás működni kezdjen."
+        "description": "Nyomd meg a „Dátum léptetése” gombot, és várd meg, míg a tengeri szélerőmű árama eléri az alállomást. Körülbelül két hónap kell ahhoz, hogy az alállomás működni kezdjen."
       },
       "step20": {
         "title": "Nézd meg újra a világítást",
-        "description": "Látogasd meg újra ugyanazt a családot a piros jelzésnél. Ha még sötét van, az Esc billentyűvel lépj ki, léptesd az időt, majd térj vissza.",
+        "description": "Látogasd meg újra ugyanazt a családot a piros jelzésnél. Ha még sötét van, az Esc billentyűvel lépj ki, léptesd a dátumot, majd térj vissza.",
         "night": "Nézzük meg még egyszer a várost éjjel. A korábban sötét városban most már égnek a fények."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "A vízellátás ellenőrzése",
-        "description": "Az „Indítás” gombbal léptesd az időt, kattints a vízelosztó állomásra az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a „Nagynyomású víz” termék „Fogadott mennyiség” értéke nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
+        "description": "Nyomd meg a „Dátum léptetése” gombot, kattints a vízelosztó állomásra az adatlapja megnyitásához, és a „Kereslet, kínálat, kereskedelem” lapon ellenőrizd, hogy a „Nagynyomású víz” termék „Fogadott mennyiség” értéke nem 0. Néhány hónapba is beletelhet, mire a vízkivételi műhöz elég dolgozó érkezik, és megjön a víz."
       },
       "step26": {
         "title": "Csatold be az elővárosi lakóövezetet",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Indítsd el a metrót",
-        "run": "Időbe telik, mire a járművek megérkeznek a vonalra, és közlekedni kezdenek. Léptesd az időt 1–2 hónappal.",
+        "run": "Időbe telik, mire a járművek megérkeznek a vonalra, és közlekedni kezdenek. Léptesd a dátumot 1–2 hónappal.",
         "watch": "Jár a metró. A monorail, az LRT, a buszok, a kompok és a tehervonatok is ugyanígy indulnak el, ha vonalat nyitsz."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Oktatóanyag kihagyása",
     "hudGuide": {
       "welcome": "Üdv a City Genesisben! Íme egy rövid útmutató az alapkezeléshez.",
-      "turnSystem": "A játék körökre osztott. Amíg döntéseken gondolkodsz vagy állítasz valamit, a város nem változik.",
-      "turnAdvance": "Az idő csak akkor lép előre egy hónappal vagy egy héttel, ha a dátum mögötti mérő megtelik, vagy megnyomod az „Indítás” gombot.",
-      "turnTimer": "Bal oldalt a játékbeli dátum látható. A mögötte lévő mérő lassan telik, és amikor megtelt, a kör automatikusan elindul.",
-      "turnTimerControl": "Ez csak iránymutatás. Ha több idő kell, a + gombbal adhatsz hozzá, vagy a dátumra kattintva megállíthatod. Az idő hozzáadásáért nem jár semmilyen büntetés.",
-      "turnExecute": "Ha ebben a körben már végeztél, a jobb oldali „Indítás” gombbal rögtön elindíthatod a kört.",
-      "turnExecuteActions": "Kattintással megnyílik a körmenü, hosszan nyomva tartva pedig menü nélkül, azonnal elindul a kör.",
       "display": "A szem ikonnal ki- és bekapcsolhatod a különféle objektumokat, és színkódolhatod is őket.",
       "map": "A térkép ikon megnyitja a város sík térképét.",
       "tracking": "A megfigyelőkamera ikonnal név alapján kereshetsz lakókat, és követheted a kiválasztott polgárok mindennapjait.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "A már épülő vagy kész épületeket és utakat ezzel az eszközzel nem lehet törölni, azokat le kell bontani.",
       "services": "A villám, a vízcsepp és a hajó mérője azt mutatja, mennyi tartalék maradt az áram-, víz- és kereskedelmi kapacitásban. Minél közelebb vannak a telihez, annál kisebb a mozgástér.",
       "weather": "Az időjárás ikonra kattintva megváltoztathatod az időjárást. Ez csak látványelem, a város fejlődését nem befolyásolja.",
-      "climate": "A hőmérséklet, csapadék, napsütés és szél panelje az aktuális kör átlagos időjárását mutatja. A térképtől és a dátumtól függ, kézzel nem állítható.",
+      "climate": "A hőmérséklet, csapadék, napsütés és szél panelje a jelenlegi átlagos időjárást mutatja. A térképtől és a dátumtól függ, kézzel nem állítható.",
       "climateEffects": "Ezek a viszonyok befolyásolják a mezőgazdaság, a szél- és a napenergia teljesítményét. Ha kevés a termés vagy a megújuló forrásokból termelt áram, ide is érdemes ránézni.",
       "score": "A „Pontszám” összegzi, mennyire elégedettek a lakók a városi élettel. Ha alacsony, nézz utána, mi okoz nekik gondot.",
-      "budget": "A grafikon azt mutatja, hogyan változtak a város forrásai az elmúlt 24 körben. Az alatta lévő mérő azt jelzi, hányszorosan fedezik a következő kör kiadását: a bal rovátka 1×, a jobb 10×.",
+      "budget": "A grafikon azt mutatja, hogyan változtak a város forrásai az idők során. Az alatta lévő mérő azt jelzi, hányszorosan fedezik a dátum következő előrelépésekor esedékes kiadást: a bal rovátka 1×, a jobb 10×.",
       "budgetShortage": "Ha a mérő a bal rovátkához közelít, fogytán a pénz. Csökkentsd a közlétesítmények kihasználtságát vagy állíts le folyamatban lévő építkezéseket, hogy ne fogyjon el a keret.",
       "budgetSurplus": "Ha a mérő jóval túljut a jobb rovátkán, van szabad pénzed. A halmozott pénztől nem nő a város, úgyhogy forgasd vissza bátran a fejlesztésbe.",
       "dioramaFunds": "A „Költségvetés” a következő kör várható kiadásait veti össze az előző kör bevételével. Balra kilengve a kiadás meghaladja a bevételt, jobbra viszont marad plusz pénz.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Ha a mérő jobbra áll, van szabad pénzed. A halmozott pénztől nem nő a város, úgyhogy forgasd vissza bátran a fejlesztésbe.",
       "notifications": "A sziréna ikon a figyelmeztetéseket és jelzéseket mutatja. Ha villog vagy sárga szám látható rajta, valamilyen gond akadt a városban.",
       "notificationActions": "Az ikonra kattintva részletesen megvizsgálhatod a felmerült problémákat és azok okát.",
+      "date": "Itt a város aktuális dátuma látható. A dátum magától lép előre, egyszerre egy hónapot vagy egy hetet, és ilyenkor haladnak az építkezések, és új lakók költöznek be. Egy ilyen lépést „körnek” nevezünk.",
+      "dateGauge": "Amikor a dátum mögötti mérő megtelik, a dátum előrelép. Ha több időre van szükséged a gondolkodáshoz, a + gombbal adhatsz hozzá, vagy a dátumra kattintva megállíthatod. Ezért nem jár semmilyen büntetés.",
+      "dateAdvance": "Ha hamarabb szeretnél továbblépni, nyomd meg ezt a gombot. Hosszan nyomva tartva a dátum megerősítés nélkül, azonnal előrelép.",
       "iconPanel": "A bal oldalon sorakozó gombokkal többféle városépítési műveletet végezhetsz, például utakat és épületeket építhetsz, tömegközlekedést szervezhetsz, szabályozásokat állíthatsz be és statisztikákat nézhetsz meg. Az egyes funkciók részletes leírása a paneljük első megnyitásakor jelenik meg.",
       "displayTray": "Balra lent vannak a nézetkapcsoló gombok. Egy gombbal ki- és bekapcsolhatod az épületek, utak, díszelemek (például fák), telkek, szintvonalak, kerületek, figyelmeztetések és tervezett munkák megjelenítését. Használd, ha az épületek takarják az utakat."
     },

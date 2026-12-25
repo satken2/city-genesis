@@ -320,7 +320,7 @@
     "flowTabShopping": "Alışveriş",
     "flowTripsValue": "{{label}}: günde {{n}} gidiş-dönüş",
     "flowEmpty": "Hareket verisi yok.",
-    "flowNotSimulated": "Alışveriş hareketleri, simülasyonu çalıştırdığınızda gösterilir.",
+    "flowNotSimulated": "Alışveriş hareketleri, tarih ilerlediğinde gösterilir.",
     "zonePopulationTitle": "Mahallelere göre nüfus",
     "zoneName": "Mahalle adı",
     "nightPopulation": "Gece",

@@ -320,7 +320,7 @@
     "flowTabShopping": "Nákupy",
     "flowTripsValue": "{{label}}: {{n}} × tam a zpět/den",
     "flowEmpty": "Žádná data o pohybu.",
-    "flowNotSimulated": "Nákupní cesty se zobrazí po spuštění simulace.",
+    "flowNotSimulated": "Nákupní cesty se zobrazí, jakmile se datum posune.",
     "zonePopulationTitle": "Obyvatelstvo podle čtvrtí",
     "zoneName": "Čtvrť",
     "nightPopulation": "Noc",

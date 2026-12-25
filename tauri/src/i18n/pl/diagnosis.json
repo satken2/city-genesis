@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnozuj ponownie",
-    "note": "Na podstawie wyników ostatniej symulacji kolejno śledzi przyczyny problemu. Po wprowadzeniu poprawek wykonaj następną turę, aby odświeżyć wyniki.",
+    "note": "Na podstawie ostatnich wyników kolejno śledzi przyczyny problemu. Po wprowadzeniu poprawek wyniki odświeżą się, gdy data przesunie się do przodu.",
     "noProblem": {
       "title": "Nie znaleziono problemów",
       "description": "Ten podmiot gospodarczy nie ma obecnie żadnych problemów do zgłoszenia."

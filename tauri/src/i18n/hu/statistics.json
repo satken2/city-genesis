@@ -320,7 +320,7 @@
     "flowTabShopping": "Vásárlás",
     "flowTripsValue": "{{label}}: {{n}} oda-vissza út/nap",
     "flowEmpty": "Nincsenek forgalmi adatok.",
-    "flowNotSimulated": "A vásárlási utak a szimuláció futtatása után jelennek meg.",
+    "flowNotSimulated": "A vásárlási utak a dátum előrelépése után jelennek meg.",
     "zonePopulationTitle": "Népesség kerületenként",
     "zoneName": "Kerület",
     "nightPopulation": "Éjjel",

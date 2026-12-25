@@ -86,7 +86,7 @@
     "unsavedChanges": "Ai modificări nesalvate",
     "immigrationEnabled": "Permite imigrația",
     "proposalTitle": "Propuneri",
-    "proposalDescription": "Alegeți dacă propunerile de la sfârșitul fiecărei ture sunt confirmate de fiecare dată, aprobate fără confirmare sau nu sunt făcute deloc.",
+    "proposalDescription": "Alegeți dacă propunerile apărute după avansarea datei sunt confirmate de fiecare dată, aprobate fără confirmare sau nu sunt făcute deloc.",
     "proposalExpansion": "Extinderea drumurilor",
     "proposalFacilities": "Construcția facilităților publice",
     "proposalModeAsk": "Întreabă de fiecare dată",

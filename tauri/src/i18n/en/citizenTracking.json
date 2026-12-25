@@ -32,16 +32,16 @@
     "noRoute": "No route",
     "noVisits": "Has nowhere to go.",
     "status": {
-      "not_ready": "Shown after the simulation runs.",
-      "busy": "Not available while the simulation is running.",
+      "not_ready": "Shown once the date moves forward.",
+      "busy": "Not available while the date is advancing.",
       "no_home": "Waiting for housing, so there is no recorded activity.",
       "missing": "This citizen no longer lives in the city.",
       "error": "Could not load."
     },
     "empty": "No citizens are being tracked.",
     "pickFailed": {
-      "not_ready": "Run the simulation to click cars and pedestrians and see who they are.",
-      "busy": "Citizens can't be shown while the simulation is running.",
+      "not_ready": "Once the date moves forward, you can click cars and pedestrians to see who they are.",
+      "busy": "Citizens can't be shown while the date is advancing.",
       "none": "Couldn't find who is in this car or on foot.",
       "missing": "This citizen no longer lives in the city.",
       "no_home": "This citizen is waiting for housing.",

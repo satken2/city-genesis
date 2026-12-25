@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulaatio käynnissä",
+    "pending": "Päivämäärä etenee",
     "noData": "Ei tietoja",
     "actionError": "Toimintonäkymän avaaminen epäonnistui.",
     "indicators": {

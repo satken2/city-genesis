@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Dezvoltare automată a orașului",
-      "body": "Generează automat planuri de drumuri și parcele toate odată. În fila „Extindere auto”, este suficient să alegi numărul de cvartale cu care vrei să extinzi orașul, iar sistemul alege locuri legate de zona urbană actuală și adaugă drumuri și parcele. În fila „Dezvoltare zonă”, suprafața colorată este împărțită după modele precum grilă sau suburbie rezidențială.\nDrumurile confirmate primesc starea „Construcție planificată”, iar la finalizare generează parcele de-a lungul lor. Când rămân puține parcele libere, orașul îți propune în mod similar extinderi la sfârșitul turei."
+      "body": "Generează automat planuri de drumuri și parcele toate odată. În fila „Extindere auto”, este suficient să alegi numărul de cvartale cu care vrei să extinzi orașul, iar sistemul alege locuri legate de zona urbană actuală și adaugă drumuri și parcele. În fila „Dezvoltare zonă”, suprafața colorată este împărțită după modele precum grilă sau suburbie rezidențială.\nDrumurile confirmate primesc starea „Construcție planificată”, iar la finalizare generează parcele de-a lungul lor. Când rămân puține parcele libere, orașul îți propune în mod similar extinderi după ce data avansează."
     },
     "construction_projects": {
       "title": "Proiecte de construcție",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Reglementări",
-      "body": "Stabilești reguli aplicabile întregului oraș, precum programul de lucru, asigurările sociale, educația, limitele de viteză, locurile de parcare obligatorii, reparațiile clădirilor, primirea imigranților și aprobarea automată a propunerilor de la sfârșitul turei.\nTipurile și înălțimea clădirilor permise nu se stabilesc aici, ci separat pentru fiecare cartier."
+      "body": "Stabilești reguli aplicabile întregului oraș, precum programul de lucru, asigurările sociale, educația, limitele de viteză, locurile de parcare obligatorii, reparațiile clădirilor, primirea imigranților și aprobarea automată a propunerilor apărute după avansarea datei.\nTipurile și înălțimea clădirilor permise nu se stabilesc aici, ci separat pentru fiecare cartier."
     },
     "city_statistics": {
       "title": "Statistici",

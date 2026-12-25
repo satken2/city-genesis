@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatische stadsontwikkeling",
-      "body": "Maakt in één keer automatisch plannen voor wegen en percelen. Bij “Auto-uitbreiding” geef je alleen aan met hoeveel blokken je wilt uitbreiden; de stad kiest dan plekken die aansluiten op het bestaande stedelijke gebied en voegt daar wegen en percelen toe. Bij “Gebiedsontwikkeling” wordt het ingekleurde gebied ingedeeld volgens een patroon, zoals een raster of een voorstad.\nBevestigde wegen krijgen de status “Bouw gepland” en vormen na oplevering percelen langs de weg. Wanneer vrije percelen schaars worden, stelt de stad aan het einde van een beurt op dezelfde manier een uitbreiding voor."
+      "body": "Maakt in één keer automatisch plannen voor wegen en percelen. Bij “Auto-uitbreiding” geef je alleen aan met hoeveel blokken je wilt uitbreiden; de stad kiest dan plekken die aansluiten op het bestaande stedelijke gebied en voegt daar wegen en percelen toe. Bij “Gebiedsontwikkeling” wordt het ingekleurde gebied ingedeeld volgens een patroon, zoals een raster of een voorstad.\nBevestigde wegen krijgen de status “Bouw gepland” en vormen na oplevering percelen langs de weg. Wanneer vrije percelen schaars worden, stelt de stad op dezelfde manier een uitbreiding voor nadat de datum is vooruitgegaan."
     },
     "construction_projects": {
       "title": "Bouwprojecten",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Voorschriften",
-      "body": "Stel regels in die voor de hele stad gelden, waaronder werktijden, sociale zekerheid, onderwijs, maximumsnelheden, parkeernorm, herstel van gebouwen, immigratie en het automatisch goedkeuren van voorstellen aan het einde van een beurt.\nWelke gebouwtypes en -hoogten zijn toegestaan, bepaal je niet hier maar per wijk."
+      "body": "Stel regels in die voor de hele stad gelden, waaronder werktijden, sociale zekerheid, onderwijs, maximumsnelheden, parkeernorm, herstel van gebouwen, immigratie en het automatisch goedkeuren van voorstellen nadat de datum is vooruitgegaan.\nWelke gebouwtypes en -hoogten zijn toegestaan, bepaal je niet hier maar per wijk."
     },
     "city_statistics": {
       "title": "Statistieken",

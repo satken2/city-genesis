@@ -9,7 +9,7 @@
     "envNoise": "Geluid",
     "envCrime": "Criminaliteit",
     "envNature": "Natuur",
-    "envNoData": "Omgevingsscores worden berekend wanneer de simulatie draait. Ze zijn nog niet berekend.",
+    "envNoData": "De omgevingsscores zijn nog niet berekend. Ze verschijnen zodra de datum vooruitgaat.",
     "restrictions": "Bouwvoorschriften",
     "zoneName": "Wijk",
     "landPrice": "Grondprijs",

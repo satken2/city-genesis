@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosis semula",
-    "note": "Menjejak punca masalah satu demi satu berdasarkan keputusan simulasi terakhir. Selepas mengambil tindakan, jalankan giliran seterusnya untuk mengemas kini keputusan.",
+    "note": "Menjejak punca masalah satu demi satu berdasarkan keputusan terkini. Selepas anda mengambil tindakan, keputusan akan dikemas kini apabila tarikh bergerak ke hadapan.",
     "noProblem": {
       "title": "Tiada masalah ditemui",
       "description": "Buat masa ini tiada masalah yang perlu dilaporkan bagi entiti ekonomi ini."

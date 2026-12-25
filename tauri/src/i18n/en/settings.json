@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Autosave",
-      "description": "Overwrites this city's autosave each time a turn ends",
+      "description": "Overwrites this city's autosave each time the date moves forward",
       "on": "On",
       "off": "Off"
     },
     "turnSky": {
-      "label": "Sky During a Turn",
-      "description": "How the sky changes while the timer runs and while a turn is being calculated. Night falls only when set to Until Night",
+      "label": "Sky Progression",
+      "description": "How the sky changes before the date next moves forward and while it is advancing. Night falls only when set to Until Night",
       "noon": "Always Day",
       "evening": "Until Evening",
       "night": "Until Night"

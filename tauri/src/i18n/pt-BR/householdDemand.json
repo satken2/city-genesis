@@ -3,7 +3,7 @@
     "tab": "Plano familiar",
     "plan": "Próximo plano",
     "details": "Ver detalhes",
-    "noPlan": "O plano aparecerá após a próxima simulação.",
+    "noPlan": "O plano aparecerá quando a data avançar.",
     "conditions": "Família",
     "needs": "Necessidades diárias",
     "choices": "Opções e pedidos",

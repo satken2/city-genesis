@@ -320,7 +320,7 @@
     "flowTabShopping": "Ostosmatkat",
     "flowTripsValue": "{{label}}: {{n}} edestakaista matkaa/vrk",
     "flowEmpty": "Liikkumistietoja ei ole.",
-    "flowNotSimulated": "Ostosmatkat näkyvät, kun simulaatio on ajettu.",
+    "flowNotSimulated": "Ostosmatkat näkyvät, kun päivämäärä on edennyt.",
     "zonePopulationTitle": "Väestö kaupunginosittain",
     "zoneName": "Kaupunginosa",
     "nightPopulation": "Yö",

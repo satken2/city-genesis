@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulasi sedang berjalan",
+    "pending": "Memajukan tanggal",
     "noData": "Belum ada data",
     "actionError": "Tidak dapat membuka layar tindakan.",
     "indicators": {

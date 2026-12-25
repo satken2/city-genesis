@@ -320,7 +320,7 @@
     "flowTabShopping": "Cumpărături",
     "flowTripsValue": "{{label}}: {{n}} dus-întors/zi",
     "flowEmpty": "Nu există date despre deplasări.",
-    "flowNotSimulated": "Drumurile la cumpărături apar după ce rulezi simularea.",
+    "flowNotSimulated": "Drumurile la cumpărături apar după ce data avansează.",
     "zonePopulationTitle": "Populație pe cartiere",
     "zoneName": "Cartier",
     "nightPopulation": "Noapte",

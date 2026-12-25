@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Simpan automatik",
-      "description": "Menyimpan ganti simpanan automatik bandar setiap kali giliran tamat",
+      "description": "Menyimpan ganti simpanan automatik bandar setiap kali tarikh bergerak ke hadapan",
       "on": "Guna",
       "off": "Jangan guna"
     },
     "turnSky": {
-      "label": "Langit semasa giliran",
-      "description": "Perubahan langit semasa masa berjalan dan semasa giliran dikira. Langit menjadi malam hanya jika \"Hingga malam\" dipilih",
+      "label": "Perubahan langit",
+      "description": "Perubahan langit sementara menunggu tarikh bergerak ke hadapan dan semasa tarikh sedang dimajukan. Langit menjadi malam hanya jika \"Hingga malam\" dipilih",
       "noon": "Sentiasa siang",
       "evening": "Hingga petang",
       "night": "Hingga malam"

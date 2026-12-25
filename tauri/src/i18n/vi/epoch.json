@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Ngày hiện tại",
-    "afterDate": "Ngày sau khi chạy",
+    "afterDate": "Ngày sau khi chuyển",
     "epochCount": "Số lượt",
-    "message": "Hoàn tất công việc lượt này và cho thời gian trôi tiếp?",
+    "message": "Bạn có muốn chuyển ngày không?",
     "yes": "Có",
     "no": "Không",
-    "executing": "Đang chạy mô phỏng…",
+    "executing": "Đang chuyển ngày",
     "errorSteamLimit": "Không xác minh được xác thực Steam nên không thể chạy thêm lượt. (Khi chưa xác thực, bạn có thể chơi đến dân số {{limit}} người.)",
     "errorAlreadyRunning": "Đang chạy một lượt khác. Hãy thử lại khi lượt đó kết thúc.",
-    "errorEditing": "Hãy chỉnh sửa xong trước khi bắt đầu lượt.",
-    "errorFailed": "Chạy lượt thất bại: {{reason}}"
+    "errorEditing": "Hãy chỉnh sửa xong trước khi chuyển ngày.",
+    "errorFailed": "Không thể chuyển ngày: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(chạy {{count}} lượt)",
+    "epochCountSuffix": "({{count}} lượt)",
     "sectionConstruction": "Tình hình xây dựng",
     "kindPath": "Đường",
     "kindBuilding": "Công trình",
@@ -49,25 +49,6 @@
     "autoFacility": "Đã đặt {{count}} {{name}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Đang khảo sát mạng lưới giao thông",
-      "prepare": "Đang chuẩn bị cho lượt này",
-      "transit": "Đang bố trí giao thông công cộng",
-      "market": "Đang giao dịch hàng hóa",
-      "production": "Đang sản xuất và tiêu dùng",
-      "commute": "Đang đi làm và đi học",
-      "growth": "Công dân đang lớn lên",
-      "evaluate": "Đang đánh giá thành phố",
-      "immigration": "Đang đón người nhập cư",
-      "labor": "Đang tìm việc làm",
-      "spawn": "Cửa hàng và công ty mới đang ra đời",
-      "relocate": "Đang chuyển nhà",
-      "construction": "Đang xây dựng các tòa nhà",
-      "finance": "Đang quyết toán dòng tiền",
-      "plan": "Đang lập kế hoạch tiếp theo",
-      "incident": "Đang xử lý hỏa hoạn và sự cố",
-      "finalize": "Đang tổng hợp thống kê"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

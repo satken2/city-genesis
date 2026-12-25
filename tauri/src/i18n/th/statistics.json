@@ -320,7 +320,7 @@
     "flowTabShopping": "จับจ่ายซื้อของ",
     "flowTripsValue": "{{label}}: {{n}} เที่ยวไปกลับ/วัน",
     "flowEmpty": "ไม่มีข้อมูลการเดินทาง",
-    "flowNotSimulated": "การเดินทางไปซื้อของจะแสดงหลังจากเริ่มการจำลอง",
+    "flowNotSimulated": "การเดินทางไปซื้อของจะแสดงหลังจากวันที่เดินหน้า",
     "zonePopulationTitle": "ประชากรรายเขต",
     "zoneName": "ชื่อเขต",
     "nightPopulation": "กลางคืน",

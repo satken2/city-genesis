@@ -32,16 +32,16 @@
     "noRoute": "Rota yok",
     "noVisits": "Gidecek yeri yok.",
     "status": {
-      "not_ready": "Simülasyon çalıştırıldığında görüntülenir.",
-      "busy": "Simülasyon sırasında görüntülenemez.",
+      "not_ready": "Tarih ilerlediğinde görüntülenir.",
+      "busy": "Tarih ilerletilirken görüntülenemez.",
       "no_home": "Konut beklediği için kayıtlı bir etkinlik yok.",
       "missing": "Bu vatandaş artık şehirde değil.",
       "error": "Alınamadı."
     },
     "empty": "Takip edilen vatandaş yok.",
     "pickFailed": {
-      "not_ready": "Simülasyonu çalıştırdığınızda araçlara ve yayalara tıklayarak vatandaşları görüntüleyebilirsiniz.",
-      "busy": "Simülasyon sırasında vatandaşlar görüntülenemez.",
+      "not_ready": "Tarih ilerlediğinde araçlara ve yayalara tıklayarak vatandaşları görüntüleyebilirsiniz.",
+      "busy": "Tarih ilerletilirken vatandaşlar görüntülenemez.",
       "none": "Bu araçtaki veya yayadaki vatandaş bulunamadı.",
       "missing": "Bu vatandaş artık şehirde değil.",
       "no_home": "Bu vatandaş konut bekliyor.",

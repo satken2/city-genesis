@@ -3,7 +3,7 @@
     "title": "Chaîne d’approvisionnement",
     "selected": "Sélection",
     "providers": "Fournisseurs de {{product}}",
-    "executing": "Les informations d’approvisionnement sont indisponibles pendant la simulation.",
+    "executing": "Les informations d’approvisionnement sont indisponibles pendant que la date avance.",
     "fetchError": "Impossible de charger les informations d’approvisionnement.",
     "activeCount": "Actifs {{active}} / {{count}}",
     "production": "Dernière production : {{amount}} {{unit}}",

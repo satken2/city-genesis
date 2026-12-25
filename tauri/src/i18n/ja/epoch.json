@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "現在の日付",
-    "afterDate": "実行後の日付",
+    "afterDate": "進めた後の日付",
     "epochCount": "ターン数",
-    "message": "このターンの作業を完了して、時間を進めますか？",
+    "message": "日付を進めますか？",
     "yes": "はい",
     "no": "いいえ",
-    "executing": "シミュレーション実行中...",
+    "executing": "日付を進めています",
     "errorSteamLimit": "Steamの認証が確認できないため、これ以上ターンを実行できません。(未認証では人口{{limit}}人までプレイできます)",
     "errorAlreadyRunning": "別のターンを実行中です。終わってからもう一度実行してください。",
-    "errorEditing": "編集を終えてから、ターンを開始してください。",
-    "errorFailed": "ターンの実行に失敗しました: {{reason}}"
+    "errorEditing": "編集を終えてから、日付を進めてください。",
+    "errorFailed": "日付を進められませんでした: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} 期実行)",
+    "epochCountSuffix": "({{count}}ターン分)",
     "sectionConstruction": "建設状況",
     "kindPath": "道路",
     "kindBuilding": "施設",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}}を{{count}}つ設置しました"
   },
   "epochProgress": {
-    "counter": "{{step}}({{index}}/{{count}})",
-    "steps": {
-      "route": "交通網を調べています",
-      "prepare": "今期の準備をしています",
-      "transit": "公共交通を手配しています",
-      "market": "商品を取引しています",
-      "production": "生産と消費をしています",
-      "commute": "通勤・通学をしています",
-      "growth": "市民が成長しています",
-      "evaluate": "街の評価を計算しています",
-      "immigration": "移民を受け入れています",
-      "labor": "仕事を探しています",
-      "spawn": "新しいお店や会社ができています",
-      "relocate": "転居をしています",
-      "construction": "建物を建設しています",
-      "finance": "お金の流れを整理しています",
-      "plan": "次の計画を立てています",
-      "incident": "火災や事故に対応しています",
-      "finalize": "統計をまとめています"
-    }
+    "counter": "{{label}}({{index}}/{{count}})"
   }
 }

@@ -86,7 +86,7 @@
     "unsavedChanges": "You have unsaved changes",
     "immigrationEnabled": "Allow immigration",
     "proposalTitle": "Proposals",
-    "proposalDescription": "Choose whether the proposals made at the end of each turn are confirmed each time, approved without asking, or not made at all.",
+    "proposalDescription": "Choose whether the proposals made after the date moves forward are confirmed each time, approved without asking, or not made at all.",
     "proposalExpansion": "Road expansion",
     "proposalFacilities": "Public facility construction",
     "proposalModeAsk": "Ask each time",

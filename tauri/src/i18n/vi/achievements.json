@@ -12,7 +12,7 @@
     "householdCount": "Số hộ được tính",
     "scoreHistory": "Diễn biến mức hài lòng",
     "epochLabel": "Lượt {{epoch}}",
-    "noHistory": "Chưa có dữ liệu lịch sử. Hãy chạy một lượt.",
+    "noHistory": "Chưa có dữ liệu lịch sử. Dữ liệu sẽ hiển thị sau khi chuyển ngày.",
     "points": "điểm",
     "households": "hộ",
     "avgNutrition": "Dinh dưỡng",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Kịch bản lệnh mục tiêu",
-    "scriptHint": "Chạy từ trên xuống dưới khi kết thúc mỗi lượt, và các mục tiêu hiển thị theo thứ tự đã viết. Thêm keep=True vào cuối mục tiêu để nó trở lại chưa đạt khi điều kiện không còn được đáp ứng.",
+    "scriptHint": "Chạy từ trên xuống dưới mỗi khi chuyển ngày, và các mục tiêu hiển thị theo thứ tự đã viết. Thêm keep=True vào cuối mục tiêu để nó trở lại chưa đạt khi điều kiện không còn được đáp ứng.",
     "functions": "Các hàm dùng được",
     "function": {
       "goal": "Thêm một mục tiêu (tên, điều kiện)",

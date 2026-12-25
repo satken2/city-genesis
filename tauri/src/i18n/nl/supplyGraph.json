@@ -3,7 +3,7 @@
     "title": "Voorzieningsketen",
     "selected": "Geselecteerd",
     "providers": "Leveranciers – {{product}}",
-    "executing": "Tijdens de simulatie is de voorzieningsinformatie niet beschikbaar.",
+    "executing": "De voorzieningsinformatie is niet beschikbaar terwijl de datum vooruitgaat.",
     "fetchError": "Kan de voorzieningsinformatie niet laden.",
     "activeCount": "Actief {{active}}/{{count}}",
     "production": "Laatste productie: {{amount}} {{unit}}",

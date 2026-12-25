@@ -3,7 +3,7 @@
     "title": "Tình hình cung ứng",
     "selected": "Đang chọn",
     "providers": "Cơ sở cung ứng: {{product}}",
-    "executing": "Không thể tải sơ đồ cung ứng khi đang chạy mô phỏng.",
+    "executing": "Không thể tải sơ đồ cung ứng khi đang chuyển ngày.",
     "fetchError": "Không thể tải tình hình cung ứng.",
     "activeCount": "Đang hoạt động {{active}}/{{count}}",
     "production": "Sản lượng lần trước: {{amount}} {{unit}}",

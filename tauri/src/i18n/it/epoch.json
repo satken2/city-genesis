@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Data attuale",
-    "afterDate": "Data dopo l'esecuzione",
+    "afterDate": "Nuova data",
     "epochCount": "Numero di turni",
-    "message": "Vuoi concludere le operazioni di questo turno e far avanzare il tempo?",
+    "message": "Vuoi far avanzare la data?",
     "no": "No",
     "yes": "Sì",
-    "executing": "Simulazione in corso...",
+    "executing": "La data sta avanzando",
     "errorSteamLimit": "Impossibile verificare l'autenticazione Steam: non puoi eseguire altri turni. (Senza autenticazione puoi giocare fino a {{limit}} abitanti.)",
     "errorAlreadyRunning": "È già in esecuzione un altro turno. Riprova quando sarà terminato.",
-    "errorEditing": "Termina le modifiche prima di avviare il turno.",
-    "errorFailed": "Esecuzione del turno non riuscita: {{reason}}"
+    "errorEditing": "Termina le modifiche prima di far avanzare la data.",
+    "errorFailed": "Impossibile far avanzare la data: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} turni eseguiti)",
+    "epochCountSuffix": "({{count}} turni)",
     "sectionConstruction": "Stato dei lavori",
     "kindPath": "Strada",
     "kindBuilding": "Struttura",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} realizzati: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Analisi della rete dei trasporti",
-      "prepare": "Preparazione del turno",
-      "transit": "Organizzazione del trasporto pubblico",
-      "market": "Scambio delle merci",
-      "production": "Produzione e consumo",
-      "commute": "Spostamenti verso lavoro e scuola",
-      "growth": "Crescita dei cittadini",
-      "evaluate": "Valutazione della città",
-      "immigration": "Accoglienza degli immigrati",
-      "labor": "Ricerca di lavoro",
-      "spawn": "Apertura di nuovi negozi e aziende",
-      "relocate": "Traslochi",
-      "construction": "Costruzione degli edifici",
-      "finance": "Regolazione dei flussi di denaro",
-      "plan": "Pianificazione del prossimo turno",
-      "incident": "Gestione di incendi e incidenti",
-      "finalize": "Elaborazione delle statistiche"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

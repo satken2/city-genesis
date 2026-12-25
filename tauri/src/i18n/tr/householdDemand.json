@@ -3,7 +3,7 @@
     "tab": "Hane planı",
     "plan": "Sonraki plan",
     "details": "Ayrıntıları gör",
-    "noPlan": "Plan bir sonraki simülasyondan sonra görünecek.",
+    "noPlan": "Plan, tarih ilerlediğinde görünecek.",
     "conditions": "Hane koşulları",
     "needs": "Günlük ihtiyaçlar",
     "choices": "Seçenekler ve siparişler",

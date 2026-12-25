@@ -32,16 +32,16 @@
     "noRoute": "Ingen rute",
     "noVisits": "Har ingen steder å dra.",
     "status": {
-      "not_ready": "Vises når simuleringen har kjørt.",
-      "busy": "Kan ikke vises mens simuleringen kjører.",
+      "not_ready": "Vises når datoen går fremover.",
+      "busy": "Kan ikke vises mens datoen flyttes frem.",
       "no_home": "Venter på bolig, så det finnes ingen registrert aktivitet.",
       "missing": "Denne innbyggeren bor ikke lenger i byen.",
       "error": "Kunne ikke hentes."
     },
     "empty": "Du følger ingen innbyggere.",
     "pickFailed": {
-      "not_ready": "Kjør simuleringen, så kan du klikke på biler og fotgjengere og se hvem de er.",
-      "busy": "Innbyggere kan ikke vises mens simuleringen kjører.",
+      "not_ready": "Når datoen går fremover, kan du klikke på biler og fotgjengere og se hvem de er.",
+      "busy": "Innbyggere kan ikke vises mens datoen flyttes frem.",
       "none": "Fant ikke hvem som sitter i denne bilen eller går her.",
       "missing": "Denne innbyggeren bor ikke lenger i byen.",
       "no_home": "Denne innbyggeren venter på bolig.",

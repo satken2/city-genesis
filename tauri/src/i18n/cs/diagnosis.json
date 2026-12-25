@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Znovu diagnostikovat",
-    "note": "Na základě posledních výsledků simulace postupně dohledává příčiny problému. Po nápravě spusťte další kolo a výsledek se aktualizuje.",
+    "note": "Na základě posledních výsledků postupně dohledává příčiny problému. Po nápravě se výsledek aktualizuje, jakmile se datum posune.",
     "noProblem": {
       "title": "Nebyly nalezeny žádné problémy",
       "description": "U tohoto ekonomického subjektu teď není co hlásit."

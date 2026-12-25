@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Bieżąca data",
-    "afterDate": "Data po wykonaniu",
+    "afterDate": "Nowa data",
     "epochCount": "Liczba tur",
-    "message": "Zakończyć działania w tej turze i przesunąć czas do przodu?",
+    "message": "Przesunąć datę do przodu?",
     "no": "Nie",
     "yes": "Tak",
-    "executing": "Trwa symulacja...",
+    "executing": "Trwa przesuwanie daty",
     "errorSteamLimit": "Nie udało się potwierdzić uwierzytelnienia Steam, więc nie można wykonywać kolejnych tur. (Bez uwierzytelnienia możesz grać, dopóki ludność nie przekroczy {{limit}}).",
     "errorAlreadyRunning": "Trwa wykonywanie innej tury. Spróbuj ponownie, gdy się zakończy.",
-    "errorEditing": "Zakończ edycję przed rozpoczęciem tury.",
-    "errorFailed": "Nie udało się wykonać tury: {{reason}}"
+    "errorEditing": "Zakończ edycję przed przesunięciem daty.",
+    "errorFailed": "Nie udało się przesunąć daty: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "(wykonane tury: {{count}})",
+    "epochCountSuffix": "(tury: {{count}})",
     "sectionConstruction": "Stan budowy",
     "kindPath": "Droga",
     "kindBuilding": "Obiekt",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} – postawiono: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Badanie sieci transportowej",
-      "prepare": "Przygotowanie bieżącej tury",
-      "transit": "Organizacja transportu publicznego",
-      "market": "Handel towarami",
-      "production": "Produkcja i konsumpcja",
-      "commute": "Dojazdy do pracy i szkoły",
-      "growth": "Dorastanie obywateli",
-      "evaluate": "Ocena miasta",
-      "immigration": "Przyjmowanie imigrantów",
-      "labor": "Poszukiwanie pracy",
-      "spawn": "Powstawanie nowych sklepów i firm",
-      "relocate": "Przeprowadzki",
-      "construction": "Wznoszenie budynków",
-      "finance": "Rozliczanie przepływów pieniężnych",
-      "plan": "Planowanie następnej tury",
-      "incident": "Reagowanie na pożary i wypadki",
-      "finalize": "Zestawianie statystyk"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

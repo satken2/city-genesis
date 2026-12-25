@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Aktuelles Datum",
-    "afterDate": "Datum nach Ausführung",
+    "afterDate": "Neues Datum",
     "epochCount": "Anzahl Runden",
-    "message": "Möchten Sie die Arbeit dieser Runde abschließen und die Zeit voranschreiten lassen?",
+    "message": "Möchten Sie das Datum vorrücken?",
     "no": "Nein",
     "yes": "Ja",
-    "executing": "Simulation läuft...",
+    "executing": "Datum rückt vor",
     "errorSteamLimit": "Die Steam-Authentifizierung konnte nicht bestätigt werden, daher können keine weiteren Runden ausgeführt werden. (Ohne Authentifizierung können Sie bis zu einer Bevölkerung von {{limit}} spielen.)",
     "errorAlreadyRunning": "Es wird bereits eine andere Runde ausgeführt. Versuchen Sie es nach deren Abschluss erneut.",
-    "errorEditing": "Beenden Sie die Bearbeitung, bevor Sie die Runde starten.",
-    "errorFailed": "Die Runde konnte nicht ausgeführt werden: {{reason}}"
+    "errorEditing": "Beenden Sie die Bearbeitung, bevor Sie das Datum vorrücken.",
+    "errorFailed": "Das Datum konnte nicht vorgerückt werden: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} Runden ausgeführt)",
+    "epochCountSuffix": "({{count}} Runden)",
     "sectionConstruction": "Baufortschritt",
     "kindPath": "Straße",
     "kindBuilding": "Einrichtung",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} errichtet: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Verkehrsnetz wird untersucht",
-      "prepare": "Diese Runde wird vorbereitet",
-      "transit": "Öffentlicher Verkehr wird organisiert",
-      "market": "Waren werden gehandelt",
-      "production": "Es wird produziert und konsumiert",
-      "commute": "Pendeln zur Arbeit und zur Schule",
-      "growth": "Die Bürger wachsen heran",
-      "evaluate": "Bewertung der Stadt wird berechnet",
-      "immigration": "Zuwanderer werden aufgenommen",
-      "labor": "Arbeitsplätze werden gesucht",
-      "spawn": "Neue Geschäfte und Unternehmen entstehen",
-      "relocate": "Haushalte ziehen um",
-      "construction": "Gebäude werden gebaut",
-      "finance": "Geldflüsse werden abgerechnet",
-      "plan": "Der nächste Plan wird erstellt",
-      "incident": "Brände und Unfälle werden bekämpft",
-      "finalize": "Statistiken werden zusammengestellt"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

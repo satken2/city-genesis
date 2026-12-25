@@ -3,7 +3,7 @@
     "tab": "Huishoudplan",
     "plan": "Volgend plan",
     "details": "Details bekijken",
-    "noPlan": "Het plan verschijnt na de volgende simulatie.",
+    "noPlan": "Het plan verschijnt zodra de datum vooruitgaat.",
     "conditions": "Huishouden",
     "needs": "Dagelijkse behoeften",
     "choices": "Opties en bestellingen",

@@ -12,7 +12,7 @@
     "householdCount": "Laskettuja kotitalouksia",
     "scoreHistory": "Tyytyväisyyden kehitys",
     "epochLabel": "Vuoro {{epoch}}",
-    "noHistory": "Historiatietoja ei vielä ole. Suorita vuoro.",
+    "noHistory": "Historiatietoja ei vielä ole. Ne tulevat näkyviin, kun päivämäärä on edennyt.",
     "points": "p",
     "households": "kotitaloutta",
     "avgNutrition": "Ravitsemus",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Tavoiteskripti",
-    "scriptHint": "Suoritetaan ylhäältä alas jokaisen vuoron lopussa, ja tavoitteet näkyvät kirjoitusjärjestyksessä. Lisää tavoitteen loppuun keep=True, jos sen pitää palata saavuttamattomaksi, kun ehto ei enää täyty.",
+    "scriptHint": "Suoritetaan ylhäältä alas aina, kun päivämäärä etenee, ja tavoitteet näkyvät kirjoitusjärjestyksessä. Lisää tavoitteen loppuun keep=True, jos sen pitää palata saavuttamattomaksi, kun ehto ei enää täyty.",
     "functions": "Käytettävissä olevat funktiot",
     "function": {
       "goal": "Lisää tavoite (nimi, ehto)",

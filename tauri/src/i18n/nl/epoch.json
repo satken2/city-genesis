@@ -1,16 +1,16 @@
 {
   "epochConfirm": {
     "currentDate": "Huidige datum",
-    "afterDate": "Datum na uitvoering",
+    "afterDate": "Nieuwe datum",
     "epochCount": "Aantal beurten",
-    "message": "Het werk voor deze beurt afronden en de tijd vooruitzetten?",
+    "message": "De datum vooruitzetten?",
     "yes": "Ja",
     "no": "Nee",
-    "executing": "Simulatie loopt…",
+    "executing": "Datum gaat vooruit",
     "errorSteamLimit": "De verificatie via Steam kon niet worden bevestigd, dus je kunt geen beurten meer uitvoeren. (Zonder verificatie kun je spelen tot een bevolking van {{limit}}.)",
     "errorAlreadyRunning": "Er wordt al een andere beurt uitgevoerd. Probeer het opnieuw als die klaar is.",
-    "errorEditing": "Rond het bewerken af voordat je de beurt start.",
-    "errorFailed": "Beurt uitvoeren mislukt: {{reason}}"
+    "errorEditing": "Rond het bewerken af voordat je de datum vooruitzet.",
+    "errorFailed": "De datum kon niet worden vooruitgezet: {{reason}}"
   },
   "epochResult": {
     "epochCountSuffix": "(beurten: {{count}})",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} geplaatst: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Vervoersnetwerk in kaart brengen",
-      "prepare": "Deze beurt voorbereiden",
-      "transit": "Openbaar vervoer regelen",
-      "market": "Goederen verhandelen",
-      "production": "Produceren en consumeren",
-      "commute": "Naar werk en school reizen",
-      "growth": "Burgers groeien op",
-      "evaluate": "De stad beoordelen",
-      "immigration": "Immigranten verwelkomen",
-      "labor": "Werk zoeken",
-      "spawn": "Nieuwe winkels en bedrijven openen",
-      "relocate": "Huishoudens verhuizen",
-      "construction": "Gebouwen bouwen",
-      "finance": "Geldstromen verwerken",
-      "plan": "Volgende beurt plannen",
-      "incident": "Branden en ongevallen afhandelen",
-      "finalize": "Statistieken samenstellen"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

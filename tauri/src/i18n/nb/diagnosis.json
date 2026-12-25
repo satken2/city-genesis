@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnostiser på nytt",
-    "note": "Følger årsakene til problemet trinn for trinn ut fra forrige simuleringsresultat. Når du har gjort tiltak, kjører du neste runde for å oppdatere resultatet.",
+    "note": "Følger årsakene til problemet trinn for trinn ut fra de siste resultatene. Når du har gjort tiltak, oppdateres resultatene neste gang datoen går fremover.",
     "noProblem": {
       "title": "Fant ingen problemer",
       "description": "Det er ingenting å rapportere for denne økonomiske aktøren akkurat nå."

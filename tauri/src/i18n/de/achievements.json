@@ -12,7 +12,7 @@
     "householdCount": "Erfasste Haushalte",
     "scoreHistory": "Verlauf der Zufriedenheit",
     "epochLabel": "Runde {{epoch}}",
-    "noHistory": "Keine Verlaufsdaten vorhanden. Bitte führen Sie eine Runde aus.",
+    "noHistory": "Noch keine Verlaufsdaten vorhanden. Sie erscheinen, sobald das Datum vorrückt.",
     "points": "Pkt.",
     "households": "Haushalte",
     "avgNutrition": "Ernährung",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Zielskript",
-    "scriptHint": "Wird am Ende jeder Runde von oben nach unten ausgeführt; die Ziele erscheinen in der geschriebenen Reihenfolge. Mit keep=True am Ende eines Ziels gilt es wieder als offen, sobald seine Bedingung nicht mehr erfüllt ist.",
+    "scriptHint": "Wird jedes Mal, wenn das Datum vorrückt, von oben nach unten ausgeführt; die Ziele erscheinen in der geschriebenen Reihenfolge. Mit keep=True am Ende eines Ziels gilt es wieder als offen, sobald seine Bedingung nicht mehr erfüllt ist.",
     "functions": "Verfügbare Funktionen",
     "function": {
       "goal": "Ein Ziel hinzufügen (Name, Bedingung)",

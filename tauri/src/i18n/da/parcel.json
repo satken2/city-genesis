@@ -9,7 +9,7 @@
     "envNoise": "Støj",
     "envCrime": "Kriminalitet",
     "envNature": "Natur",
-    "envNoData": "Miljøet beregnes, når simulationen kører. Det er ikke beregnet endnu.",
+    "envNoData": "Miljøet er ikke beregnet endnu. Det vises, når datoen rykker frem.",
     "restrictions": "Byggebestemmelser",
     "zoneName": "Bydel",
     "landPrice": "Grundpris",

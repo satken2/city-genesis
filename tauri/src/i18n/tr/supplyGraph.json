@@ -3,7 +3,7 @@
     "title": "Tedarik durumu",
     "selected": "Seçili",
     "providers": "{{product}} tedarik tesisleri",
-    "executing": "Simülasyon çalışırken tedarik şeması alınamaz.",
+    "executing": "Tarih ilerletilirken tedarik şeması alınamaz.",
     "fetchError": "Tedarik durumu alınamadı.",
     "activeCount": "Çalışan {{active}} / {{count}}",
     "production": "Son üretim: {{amount}} {{unit}}",

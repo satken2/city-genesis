@@ -320,7 +320,7 @@
     "flowTabShopping": "쇼핑",
     "flowTripsValue": "{{label}}: 하루 {{n}}회 왕복",
     "flowEmpty": "이동 데이터가 없습니다.",
-    "flowNotSimulated": "쇼핑 이동은 시뮬레이션을 실행하면 표시됩니다.",
+    "flowNotSimulated": "쇼핑 이동은 날짜가 진행되면 표시됩니다.",
     "zonePopulationTitle": "지구별 인구",
     "zoneName": "지구명",
     "nightPopulation": "야간",

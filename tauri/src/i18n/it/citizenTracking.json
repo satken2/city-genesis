@@ -32,16 +32,16 @@
     "noRoute": "Nessun percorso",
     "noVisits": "Non ha luoghi in cui andare.",
     "status": {
-      "not_ready": "Visibile dopo l'esecuzione della simulazione.",
-      "busy": "Non disponibile durante la simulazione.",
+      "not_ready": "Sarà visibile quando la data avanzerà.",
+      "busy": "Non disponibile mentre la data avanza.",
       "no_home": "In attesa di un alloggio: nessuna attività registrata.",
       "missing": "Questo cittadino non vive più in città.",
       "error": "Impossibile caricare i dati."
     },
     "empty": "Non stai seguendo nessun cittadino.",
     "pickFailed": {
-      "not_ready": "Esegui la simulazione per poter cliccare su auto e pedoni e vedere chi sono.",
-      "busy": "Non è possibile mostrare i cittadini durante la simulazione.",
+      "not_ready": "Quando la data avanzerà, potrai cliccare su auto e pedoni e vedere chi sono.",
+      "busy": "Non è possibile mostrare i cittadini mentre la data avanza.",
       "none": "Non è stato trovato il cittadino di quest'auto o di questo pedone.",
       "missing": "Questo cittadino non vive più in città.",
       "no_home": "Questo cittadino è in attesa di un alloggio.",

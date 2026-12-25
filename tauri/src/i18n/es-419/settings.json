@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Guardado automático",
-      "description": "Al terminar cada turno, sobrescribe el guardado automático de la ciudad",
+      "description": "Cada vez que avanza la fecha, sobrescribe el guardado automático de la ciudad",
       "on": "Activado",
       "off": "Desactivado"
     },
     "turnSky": {
-      "label": "Cielo durante el turno",
-      "description": "Cómo cambia el cielo mientras corre el tiempo y durante el cálculo del turno. Solo se hace de noche con «Hasta la noche»",
+      "label": "Cambios en el cielo",
+      "description": "Cómo cambia el cielo antes de que avance la fecha y mientras avanza. Solo se hace de noche con «Hasta la noche»",
       "noon": "Siempre de día",
       "evening": "Hasta el atardecer",
       "night": "Hasta la noche"

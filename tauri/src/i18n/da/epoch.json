@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Nuværende dato",
-    "afterDate": "Dato efter kørslen",
+    "afterDate": "Ny dato",
     "epochCount": "Antal runder",
-    "message": "Vil du afslutte denne runde og lade tiden gå?",
+    "message": "Vil du rykke datoen frem?",
     "yes": "Ja",
     "no": "Nej",
-    "executing": "Simulerer…",
+    "executing": "Datoen rykker frem",
     "errorSteamLimit": "Steam-godkendelsen kunne ikke bekræftes, så der kan ikke køres flere runder. (Uden godkendelse kan du spille op til et indbyggertal på {{limit}}.)",
     "errorAlreadyRunning": "En anden runde kører allerede. Prøv igen, når den er færdig.",
-    "errorEditing": "Afslut redigeringen, før du starter runden.",
-    "errorFailed": "Runden kunne ikke køres: {{reason}}"
+    "errorEditing": "Afslut redigeringen, før du rykker datoen frem.",
+    "errorFailed": "Datoen kunne ikke rykkes frem: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} runder kørt)",
+    "epochCountSuffix": "({{count}} runder)",
     "sectionConstruction": "Byggestatus",
     "kindPath": "Vej",
     "kindBuilding": "Anlæg",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} placeret: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Kortlægger transportnettet",
-      "prepare": "Forbereder perioden",
-      "transit": "Planlægger den kollektive trafik",
-      "market": "Handler med varer",
-      "production": "Producerer og forbruger",
-      "commute": "Pendler til arbejde og skole",
-      "growth": "Borgerne vokser op",
-      "evaluate": "Vurderer byen",
-      "immigration": "Tager imod tilflyttere",
-      "labor": "Søger arbejde",
-      "spawn": "Nye butikker og firmaer åbner",
-      "relocate": "Husstande flytter",
-      "construction": "Opfører bygninger",
-      "finance": "Gør pengestrømmene op",
-      "plan": "Planlægger næste periode",
-      "incident": "Håndterer brande og ulykker",
-      "finalize": "Samler statistik"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

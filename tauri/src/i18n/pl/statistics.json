@@ -320,7 +320,7 @@
     "flowTabShopping": "Zakupy",
     "flowTripsValue": "{{label}}: {{n}} (tam i z powrotem / dzień)",
     "flowEmpty": "Brak danych o podróżach.",
-    "flowNotSimulated": "Podróże na zakupy pojawią się po uruchomieniu symulacji.",
+    "flowNotSimulated": "Podróże na zakupy pojawią się, gdy data przesunie się do przodu.",
     "zonePopulationTitle": "Ludność według dzielnic",
     "zoneName": "Dzielnica",
     "nightPopulation": "W nocy",

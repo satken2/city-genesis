@@ -3,7 +3,7 @@
     "startButton": "Rozpocznij",
     "controls": {
       "title": "Podstawy obsługi",
-      "description": "Poznaj cele burmistrza i dowiedz się, jak najpierw planować, a potem uruchamiać czas. Rozejrzyj się po mieście i zobacz, jak działają budynki, ikony, kolej, porty i lotnisko, a następnie podłącz drogę do przedmieścia, doprowadź prąd i wodę do domu i uruchom metro.",
+      "description": "Poznaj cele burmistrza i dowiedz się, jak najpierw planować, a potem przesuwać datę do przodu. Rozejrzyj się po mieście i zobacz, jak działają budynki, ikony, kolej, porty i lotnisko, a następnie podłącz drogę do przedmieścia, doprowadź prąd i wodę do domu i uruchom metro.",
       "step1": {
         "title": "Zacznij budować miasto jako burmistrz",
         "role": "City Genesis to gra, w której jako burmistrz rozwijasz miasto. Planujesz budowę dróg i obiektów, decydujesz o przeznaczeniu terenu, podatkach i budżecie na usługi publiczne. Zadaniem burmistrza jest stworzenie miasta, w którym mieszkańcy żyją dostatnio i spokojnie."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Niech miasto rozrasta się samo",
-        "run": "Teraz poćwiczysz budowanie miasta własnymi rękami. Zacznijmy od podstaw, czyli od tego, jak rozegrać turę. Gra jest turowa: dopóki nie rozegrasz tury, czas w mieście stoi w miejscu. Naciśnij i przytrzymaj przycisk „Start” w kokpicie, aby przesunąć czas o 1 miesiąc.",
+        "run": "Teraz poćwiczysz budowanie miasta własnymi rękami. Budowy i przeprowadzki posuwają się naprzód wraz z datą. W samouczku data nie przesuwa się sama, więc naciśnij i przytrzymaj przycisk „Przesuń datę” w kokpicie, aby przesunąć ją o 1 miesiąc.",
         "proposal": "Ręczne prowadzenie każdej małej drogi jest żmudne, dlatego gdy w mieście jest mało wolnych działek, gra może tworzyć drogi automatycznie. Proponowane drogi bywają trochę nienaturalne, więc sprawdź je uważnie, zanim naciśniesz przycisk „OK”.",
         "explain": "Zatwierdzone drogi trafiły do planów budowy. Budowa jeszcze się nie zaczęła, więc jeśli któraś droga jest zbędna, możesz usunąć jej plan."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Ukończ drogę",
-        "description": "Budowa drogi trochę potrwa. Przesuń czas o około 2–3 miesiące i poczekaj, aż droga będzie gotowa."
+        "description": "Budowa drogi trochę potrwa. Przesuń datę o około 2–3 miesiące i poczekaj, aż droga będzie gotowa."
       },
       "step15": {
         "title": "Powstały działki",
-        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki stawia się w zasadzie tak samo: umieść budynek w wybranym miejscu, przesuwaj czas i czekaj na postępy budowy."
+        "description": "Droga jest gotowa, a wzdłuż niej powstały działki. Budynki stawia się w zasadzie tak samo: umieść budynek w wybranym miejscu i poczekaj, aż wraz z kolejnymi przesunięciami daty budowa dobiegnie końca."
       },
       "step16": {
         "title": "Sprawdź, czy dociera prąd",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Sprawdź dostawy prądu",
-        "description": "Przesuwaj czas przyciskiem „Start” i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji. Uruchomienie podstacji trwa około 2 miesięcy."
+        "description": "Naciskaj przycisk „Przesuń datę” i poczekaj, aż prąd z morskiej farmy wiatrowej dotrze do podstacji. Uruchomienie podstacji trwa około 2 miesięcy."
       },
       "step20": {
         "title": "Sprawdź ponownie, czy jest światło",
-        "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń czas i wróć.",
+        "description": "Odwiedź ponownie tę samą rodzinę przy czerwonym znaczniku. Jeśli nadal jest ciemno, wyjdź klawiszem Esc, przesuń datę i wróć.",
         "night": "Spójrzmy jeszcze raz na miasto nocą. Tam, gdzie wcześniej było ciemno, teraz świecą się światła."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Sprawdź dostawy wody",
-        "description": "Przesuń czas przyciskiem „Start”, kliknij stację dystrybucji wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy wartość „Ilość odebrana” w pozycji „Woda pod wysokim ciśnieniem” jest inna niż 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
+        "description": "Naciśnij przycisk „Przesuń datę”, kliknij stację dystrybucji wody, aby otworzyć jej szczegóły, i na karcie „Podaż, popyt i handel” sprawdź, czy wartość „Ilość odebrana” w pozycji „Woda pod wysokim ciśnieniem” jest inna niż 0. Zanim do ujęcia wody zgłoszą się pracownicy i woda dotrze na miejsce, może minąć kilka miesięcy."
       },
       "step26": {
         "title": "Przyłącz podmiejskie osiedle",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Uruchom metro",
-        "run": "Zanim pojazdy dotrą na linię i zaczną kursować, minie trochę czasu. Przesuń czas o 1–2 miesiące.",
+        "run": "Zanim pojazdy dotrą na linię i zaczną kursować, minie trochę czasu. Przesuń datę o 1–2 miesiące.",
         "watch": "Metro już jeździ. Kolej jednoszynowa, LRT, autobusy, promy i pociągi towarowe ruszają tak samo, gdy otworzysz linię."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Pomiń samouczek",
     "hudGuide": {
       "welcome": "Witaj w City Genesis. Oto krótki przegląd obsługi na początek.",
-      "turnSystem": "Gra jest turowa. Kiedy obmyślasz decyzje albo wprowadzasz zmiany, miasto stoi w miejscu.",
-      "turnAdvance": "Czas przesuwa się o miesiąc lub tydzień tylko wtedy, gdy wskaźnik za datą się zapełni albo naciśniesz „Start”.",
-      "turnTimer": "Po lewej widać aktualną datę w grze. Wskaźnik za nią stopniowo się zapełnia, a gdy jest pełny, tura uruchamia się automatycznie.",
-      "turnTimerControl": "To tylko czas orientacyjny. Jeśli go brakuje, dodaj czas przyciskiem + albo kliknij datę, żeby go zatrzymać. Dodanie czasu nie wiąże się z żadną karą.",
-      "turnExecute": "Gdy w tej turze nie masz już nic do zrobienia, naciśnij „Start” po prawej, aby uruchomić ją od razu.",
-      "turnExecuteActions": "Kliknięcie otwiera menu tury, a przytrzymanie przycisku uruchamia turę od razu bez otwierania menu.",
       "display": "Ikona oka pozwala włączać, wyłączać i kolorować różne obiekty w mieście.",
       "map": "Ikona mapy otwiera płaską mapę całego miasta.",
       "tracking": "Ikona kamery pozwala wyszukiwać mieszkańców po imieniu i śledzić codzienne życie wybranych osób.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Budynków i dróg już w budowie ani ukończonych nie usuniesz tym narzędziem. Trzeba je wyburzyć.",
       "services": "Wskaźniki z błyskawicą, kroplą wody i statkiem pokazują zapas mocy dla prądu, wody i handlu. Im bardziej wskaźnik się zapełnia, tym większy popyt lub obroty i tym mniejszy zapas.",
       "weather": "Kliknij ikonę pogody, żeby zmienić pogodę. To wyłącznie efekt wizualny i nie ma wpływu na rozwój miasta.",
-      "climate": "Panel temperatury, opadów, nasłonecznienia i wiatru pokazuje średnie warunki pogodowe w tej turze. Zależą od mapy i daty, nie można ich zmieniać.",
+      "climate": "Panel temperatury, opadów, nasłonecznienia i wiatru pokazuje aktualne średnie warunki pogodowe. Zależą od mapy i daty, nie można ich zmieniać.",
       "climateEffects": "Warunki te wpływają na rolnictwo oraz produkcję z wiatru i słońca. Zajrzyj tutaj, gdy plony albo produkcja zielonej energii spadają.",
       "score": "„Ocena” pokazuje, jak bardzo mieszkańcy są zadowoleni z życia w mieście. Gdy jest niska, poszukaj, z czym mają problem.",
-      "budget": "Wykres pokazuje, jak zmieniały się fundusze miasta w ostatnich 24 turach. Wskaźnik poniżej pokazuje, ile razy pokrywają one wydatki następnej tury: lewe nacięcie to 1×, a prawe 10×.",
+      "budget": "Wykres pokazuje, jak z czasem zmieniały się fundusze miasta. Wskaźnik poniżej pokazuje, ile razy pokrywają one wydatki przy następnym przesunięciu daty: lewe nacięcie to 1×, a prawe 10×.",
       "budgetShortage": "Gdy wskaźnik zbliża się do lewego nacięcia, zaczyna brakować pieniędzy. Ogranicz pracę obiektów publicznych albo wstrzymaj trwające budowy, żeby uniknąć braku gotówki.",
       "budgetSurplus": "Gdy wskaźnik sięga daleko poza prawe nacięcie, masz wolne środki. Samo gromadzenie pieniędzy nie rozwija miasta, więc śmiało je inwestuj.",
       "dioramaFunds": "„Budżet” zestawia przewidywane wydatki kolejnej tury z dochodami z poprzedniej. Wychylenie w lewo oznacza przewagę wydatków nad dochodami, a w prawo nadwyżkę pieniędzy.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Gdy wskaźnik wychyla się w prawo, masz wolne środki. Samo gromadzenie pieniędzy nie rozwija miasta, więc śmiało je inwestuj.",
       "notifications": "Ikona syreny oznacza ostrzeżenia i uwagi. Migająca ikona lub żółta liczba sygnalizują, że w mieście pojawił się jakiś problem.",
       "notificationActions": "Kliknij tę ikonę, żeby dokładniej zbadać problemy i sprawdzić ich przyczyny.",
+      "date": "Tu widać aktualną datę w mieście. Data sama przesuwa się do przodu, za każdym razem o miesiąc lub tydzień, a wtedy postępują budowy i wprowadzają się nowi mieszkańcy. Jeden taki krok to „tura”.",
+      "dateGauge": "Data przesuwa się do przodu, gdy wskaźnik za nią się zapełni. Jeśli chcesz spokojnie pomyśleć, dodaj czas przyciskiem + albo kliknij datę, żeby ją zatrzymać. Nie wiąże się to z żadną karą.",
+      "dateAdvance": "Naciśnij ten przycisk, gdy chcesz szybciej przejść dalej. Przytrzymanie przesuwa datę od razu, bez potwierdzenia.",
       "iconPanel": "Przyciski po lewej stronie pozwalają wykonywać różne działania przy budowie miasta, takie jak budowa dróg i budynków, organizacja transportu publicznego, ustalanie przepisów czy przeglądanie statystyk. Szczegółowy opis każdej funkcji pojawi się przy pierwszym otwarciu jej panelu.",
       "displayTray": "W lewym dolnym rogu znajdują się przyciski przełączania widoku. Jednym przyciskiem włączysz lub wyłączysz budynki, drogi, obiekty dekoracyjne takie jak drzewa, działki, poziomice, dzielnice, alerty i planowane prace. Przydają się, gdy budynki zasłaniają drogi."
     },

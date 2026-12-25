@@ -86,7 +86,7 @@
     "unsavedChanges": "Há alterações não salvas",
     "immigrationEnabled": "Permitir imigração",
     "proposalTitle": "Propostas",
-    "proposalDescription": "Escolha se as propostas feitas no fim de cada turno serão confirmadas toda vez, aprovadas sem confirmação ou não serão feitas.",
+    "proposalDescription": "Escolha se as propostas feitas depois que a data avança serão confirmadas toda vez, aprovadas sem confirmação ou não serão feitas.",
     "proposalExpansion": "Expansão de vias",
     "proposalFacilities": "Construção de instalações públicas",
     "proposalModeAsk": "Perguntar toda vez",

@@ -86,7 +86,7 @@
     "unsavedChanges": "Des modifications ne sont pas enregistrées",
     "immigrationEnabled": "Autoriser l’immigration",
     "proposalTitle": "Propositions",
-    "proposalDescription": "Choisissez si les propositions faites à la fin de chaque tour sont confirmées à chaque fois, approuvées sans confirmation ou jamais faites.",
+    "proposalDescription": "Choisissez si les propositions faites après chaque avancée de la date sont confirmées à chaque fois, approuvées sans confirmation ou jamais faites.",
     "proposalExpansion": "Extension des routes",
     "proposalFacilities": "Construction d'équipements publics",
     "proposalModeAsk": "Demander à chaque fois",

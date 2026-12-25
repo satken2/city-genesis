@@ -3,7 +3,7 @@
     "startButton": "Mula",
     "controls": {
       "title": "Kawalan asas",
-      "description": "Ketahui matlamat anda sebagai datuk bandar serta cara merancang dahulu sebelum memajukan masa. Jelajahi bandar untuk melihat cara bangunan, ikon, landasan kereta api, pelabuhan dan lapangan terbang berfungsi, kemudian sambungkan jalan ke pinggir bandar, bekalkan elektrik dan air ke rumah dan jalankan metro.",
+      "description": "Ketahui matlamat anda sebagai datuk bandar serta cara merancang dahulu sebelum memajukan tarikh. Jelajahi bandar untuk melihat cara bangunan, ikon, landasan kereta api, pelabuhan dan lapangan terbang berfungsi, kemudian sambungkan jalan ke pinggir bandar, bekalkan elektrik dan air ke rumah dan jalankan metro.",
       "step1": {
         "title": "Mulakan pembinaan bandar sebagai datuk bandar",
         "role": "City Genesis ialah permainan membangunkan bandar sebagai datuk bandar. Anda merancang pembinaan jalan dan kemudahan, serta menentukan kegunaan tanah, cukai dan belanjawan perkhidmatan awam. Tugas datuk bandar ialah membina bandar yang penduduknya dapat hidup makmur dan tenteram."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Biarkan bandar berkembang sendiri",
-        "run": "Mulai sekarang, anda akan berlatih membina bandar dengan tangan sendiri. Kita mulakan dengan perkara paling asas, iaitu cara memajukan giliran. Permainan ini berasaskan giliran, dan masa di bandar tidak bergerak sehingga anda memajukan giliran. Tekan dan tahan “Mula” di kokpit untuk memajukan masa 1 bulan.",
+        "run": "Mulai sekarang, anda akan berlatih membina bandar dengan tangan sendiri. Kerja pembinaan dan perpindahan penduduk berjalan apabila tarikh bergerak ke hadapan. Semasa tutorial, tarikh tidak bergerak sendiri, jadi tekan dan tahan butang “Majukan tarikh” di kokpit untuk memajukannya 1 bulan.",
         "proposal": "Melukis semua jalan kecil satu demi satu dengan tangan memang meletihkan, jadi permainan ini boleh membuat jalan secara automatik apabila tanah kosong di bandar tinggal sedikit. Jalan yang dicadangkan secara automatik kadangkala agak janggal, jadi semak cadangan itu dengan teliti sebelum menekan butang “OK”.",
         "explain": "Jalan yang anda luluskan telah ditambahkan ke dalam pelan pembinaan. Buat masa ini pembinaannya belum bermula, jadi jika ada jalan yang tidak diperlukan, anda boleh memadamkan pelannya."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Siapkan jalan",
-        "description": "Pembinaan jalan mengambil sedikit masa. Majukan giliran kira-kira 2–3 bulan dan tunggu sehingga jalan siap."
+        "description": "Pembinaan jalan mengambil sedikit masa. Majukan tarikh kira-kira 2–3 bulan dan tunggu sehingga jalan siap."
       },
       "step15": {
         "title": "Lot telah dicipta",
-        "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Langkah asasnya sama apabila anda membina bangunan. Letakkan bangunan di tempat yang anda suka, kemudian majukan masa dan tunggu pembinaannya berjalan."
+        "description": "Jalan telah siap, dan lot telah dicipta di sepanjangnya. Langkah asasnya sama apabila anda membina bangunan. Letakkan bangunan di tempat yang anda suka, kemudian tunggu pembinaannya siap apabila tarikh bergerak ke hadapan."
       },
       "step16": {
         "title": "Semak bekalan elektrik",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Sahkan bekalan elektrik",
-        "description": "Majukan masa dengan “Mula” dan tunggu elektrik dari ladang angin luar pesisir sampai ke pencawang elektrik. Pencawang elektrik mengambil masa kira-kira 2 bulan untuk mula beroperasi."
+        "description": "Tekan butang “Majukan tarikh” dan tunggu elektrik dari ladang angin luar pesisir sampai ke pencawang elektrik. Pencawang elektrik mengambil masa kira-kira 2 bulan untuk mula beroperasi."
       },
       "step20": {
         "title": "Periksa lampu sekali lagi",
-        "description": "Lawati semula keluarga yang sama pada penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan masa dan kembali.",
+        "description": "Lawati semula keluarga yang sama pada penanda merah. Jika masih gelap, tekan Esc untuk keluar, majukan tarikh dan kembali.",
         "night": "Mari lihat pekan pada waktu malam sekali lagi. Pekan yang gelap tadi kini sudah diterangi lampu."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Sahkan bekalan air",
-        "description": "Majukan masa dengan “Mula”, klik stesen agihan air untuk membuka butirannya, dan pastikan dalam tab “Permintaan, penawaran dan dagangan” bahawa jumlah diterima bagi air tekanan tinggi bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
+        "description": "Tekan butang “Majukan tarikh”, klik stesen agihan air untuk membuka butirannya, dan pastikan dalam tab “Permintaan, penawaran dan dagangan” bahawa jumlah diterima bagi air tekanan tinggi bukan 0. Mungkin perlu beberapa bulan sebelum pekerja berkumpul di kemudahan pengambilan air dan air sampai."
       },
       "step26": {
         "title": "Gabungkan Kawasan Pinggir Bandar",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Jalankan Metro",
-        "run": "Kenderaan memerlukan masa untuk sampai ke laluan dan mula bergerak. Majukan masa 1–2 bulan.",
+        "run": "Kenderaan memerlukan masa untuk sampai ke laluan dan mula bergerak. Majukan tarikh 1–2 bulan.",
         "watch": "Metro sudah bergerak. Monorel, LRT, bas, feri dan kereta api kargo juga bergerak dengan cara yang sama apabila anda membuka laluan."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Langkau tutorial",
     "hudGuide": {
       "welcome": "Selamat datang ke City Genesis. Mari lihat penerangan ringkas kawalan asas untuk anda bermula.",
-      "turnSystem": "Permainan ini berasaskan giliran. Semasa anda memikirkan dasar atau membuat tetapan, bandar tidak berubah.",
-      "turnAdvance": "Masa hanya mara sebulan atau seminggu apabila meter di belakang tarikh penuh atau anda menekan butang “Mula”.",
-      "turnTimer": "Di sebelah kiri ialah tarikh semasa dalam permainan. Meter di belakangnya terisi sedikit demi sedikit, dan apabila penuh, giliran berjalan secara automatik.",
-      "turnTimerControl": "Ia sekadar panduan. Jika masa tidak cukup, tekan butang + untuk menambahnya atau klik tarikh untuk menjedanya. Tiada sebarang penalti jika anda menambah masa.",
-      "turnExecute": "Apabila tiada lagi yang perlu dilakukan pada giliran ini, tekan “Mula” di sebelah kanan untuk menjalankannya terus.",
-      "turnExecuteActions": "Klik butang untuk membuka menu giliran, atau tekan dan tahan untuk terus menjalankan giliran tanpa membuka menu.",
       "display": "Ikon mata digunakan untuk memapar, menyembunyikan dan mewarnakan pelbagai objek di bandar.",
       "map": "Ikon peta membuka peta rata seluruh bandar.",
       "tracking": "Ikon kamera litar tertutup membolehkan anda mencari penduduk mengikut nama dan menjejak kehidupan penduduk yang diminati.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Bangunan dan jalan yang sudah mula dibina atau siap tidak boleh dipadam dengan alat ini, sebaliknya perlu dirobohkan.",
       "services": "Meter kilat, titisan air dan kapal menunjukkan baki kapasiti elektrik, air serta eksport-import. Semakin penuh meter, semakin tinggi permintaan atau jumlah kendalian dan semakin sedikit baki kapasiti.",
       "weather": "Klik ikon cuaca untuk menukar cuaca. Cuaca hanyalah kesan visual dan tidak menjejaskan pembangunan bandar.",
-      "climate": "Panel suhu, hujan, cahaya matahari dan angin memaparkan cuaca purata giliran ini. Ia berubah mengikut peta dan tarikh serta tidak boleh diubah secara manual.",
+      "climate": "Panel suhu, hujan, cahaya matahari dan angin memaparkan cuaca purata semasa. Ia berubah mengikut peta dan tarikh serta tidak boleh diubah secara manual.",
       "climateEffects": "Keadaan ini mempengaruhi hasil pertanian serta jana kuasa angin dan suria. Semak di sini jika hasil tanaman atau tenaga boleh baharu rendah.",
       "score": "“Skor” menunjukkan tahap kepuasan penduduk terhadap kehidupan di bandar anda secara keseluruhan. Jika skor rendah, cari masalah yang dihadapi penduduk.",
-      "budget": "Carta menunjukkan perubahan dana bandar dalam 24 giliran lepas. Meter di bawahnya menunjukkan berapa kali ganda dana itu menampung perbelanjaan giliran seterusnya: takuk kiri bermakna 1×, takuk kanan 10×.",
+      "budget": "Carta menunjukkan perubahan dana bandar dari semasa ke semasa. Meter di bawahnya menunjukkan berapa kali ganda dana itu menampung perbelanjaan seterusnya apabila tarikh bergerak ke hadapan: takuk kiri bermakna 1×, takuk kanan 10×.",
       "budgetShortage": "Apabila meter menghampiri takuk kiri, wang semakin tidak mencukupi. Kurangkan operasi kemudahan awam atau hentikan dahulu pembinaan yang sedang berjalan supaya dana tidak kehabisan.",
       "budgetSurplus": "Apabila meter jauh melepasi takuk kanan, anda mempunyai lebihan wang. Menyimpan wang sahaja tidak memajukan bandar, jadi laburkannya untuk pembangunan.",
       "dioramaFunds": "“Belanjawan” membandingkan jangkaan perbelanjaan giliran seterusnya dengan pendapatan giliran lalu. Condong ke kiri bermakna belanja melebihi pendapatan; condong ke kanan bermakna wang berbaki.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Apabila meter condong ke kanan, anda mempunyai lebihan wang. Menyimpan wang sahaja tidak memajukan bandar, jadi laburkannya untuk pembangunan.",
       "notifications": "Ikon siren memaparkan amaran dan perhatian. Jika ia berkelip atau ada nombor kuning, terdapat masalah yang berlaku di bandar.",
       "notificationActions": "Klik ikon ini untuk menyemak masalah yang berlaku serta puncanya dengan lebih mendalam.",
+      "date": "Di sini dipaparkan tarikh semasa di bandar. Tarikh bergerak ke hadapan secara automatik, sebulan atau seminggu setiap kali, dan pada setiap kali itu kerja pembinaan berjalan serta penduduk baharu berpindah masuk. Satu langkah ini dipanggil “giliran”.",
+      "dateGauge": "Tarikh bergerak ke hadapan apabila meter di belakangnya penuh. Jika anda mahu berfikir lebih lama, tekan butang + untuk menambah masa atau klik tarikh untuk menjedanya. Tiada sebarang penalti.",
+      "dateAdvance": "Tekan butang ini apabila anda mahu bergerak ke hadapan lebih awal. Tekan dan tahan untuk terus memajukan tarikh tanpa pengesahan.",
       "iconPanel": "Butang-butang di sebelah kiri skrin membolehkan anda melakukan pelbagai tindakan membina bandar, seperti membina jalan dan bangunan, menyediakan pengangkutan awam, menetapkan peraturan dan menyemak statistik. Penerangan terperinci bagi setiap fungsi akan dipaparkan apabila panelnya dibuka buat kali pertama.",
       "displayTray": "Di bahagian bawah kiri ialah butang togol paparan. Dengan satu butang, anda boleh memapar atau menyembunyikan bangunan, jalan, objek hiasan seperti pokok, lot, garis kontur, daerah, amaran dan kerja terancang. Gunakan apabila bangunan melindungi jalan."
     },

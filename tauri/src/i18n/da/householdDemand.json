@@ -3,7 +3,7 @@
     "tab": "Husstandsplan",
     "plan": "Næste plan",
     "details": "Vis detaljer",
-    "noPlan": "Planen vises efter næste simulering.",
+    "noPlan": "Planen vises, når datoen rykker frem.",
     "conditions": "Husstand",
     "needs": "Daglige behov",
     "choices": "Muligheder og ordrer",

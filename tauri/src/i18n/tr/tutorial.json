@@ -3,7 +3,7 @@
     "startButton": "Başla",
     "controls": {
       "title": "Temel kontroller",
-      "description": "Belediye başkanı olarak neyi hedeflediğinizi ve zamanı ilerletmeden önce nasıl plan yapacağınızı öğrenin. Şehri gezip binaların, simgelerin, demiryollarının, limanların ve havalimanının nasıl çalıştığını görün; ardından bir banliyöye yol bağlayın, bir eve elektrik ve su götürün ve bir metroyu çalıştırın.",
+      "description": "Belediye başkanı olarak neyi hedeflediğinizi ve tarihi ilerletmeden önce nasıl plan yapacağınızı öğrenin. Şehri gezip binaların, simgelerin, demiryollarının, limanların ve havalimanının nasıl çalıştığını görün; ardından bir banliyöye yol bağlayın, bir eve elektrik ve su götürün ve bir metroyu çalıştırın.",
       "step1": {
         "title": "Belediye başkanı olarak şehrinizi kurmaya başlayın",
         "role": "City Genesis, belediye başkanı olarak bir şehri büyüttüğünüz bir oyundur. Yolların ve tesislerin inşasını planlar; arazinin nasıl kullanılacağına, vergilere ve kamu hizmetlerine ayrılacak bütçeye siz karar verirsiniz. Belediye başkanının görevi, sakinlerin refah ve huzur içinde yaşayabileceği bir şehir kurmaktır."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Şehir kendi kendine büyüsün",
-        "run": "Şimdi kendi ellerinizle şehir kurma alıştırması yapacaksınız. En temel konuyla, turu ilerletmekle başlayalım. Bu oyun tur tabanlıdır; siz turu ilerletene kadar şehirde zaman akmaz. Kokpitteki “Başlat” düğmesini basılı tutarak zamanı 1 ay ilerletin.",
+        "run": "Şimdi kendi ellerinizle şehir kurma alıştırması yapacaksınız. İnşaatlar ve taşınmalar tarih ilerledikçe gerçekleşir. Eğitim sırasında tarih kendiliğinden ilerlemez; bu yüzden kokpitteki “Tarihi ilerlet” düğmesini basılı tutarak 1 ay ilerleyin.",
         "proposal": "Küçük yolların hepsini elle çizmek zahmetlidir; bu yüzden oyun, şehirde boş arazi azaldığında yolları otomatik olarak oluşturabilir. Otomatik önerilen yollar bazen biraz tuhaf olabilir; içeriği iyice kontrol ettikten sonra “Tamam” düğmesine basın.",
         "explain": "Onayladığınız yollar inşaat planlarına eklendi. İnşaat bu aşamada henüz başlamadı; gereksiz yollar varsa planlarını silebilirsiniz."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Yolu tamamlayın",
-        "description": "Yol inşaatı biraz zaman alır. Turu 2–3 ay kadar ilerletip yolun tamamlanmasını bekleyin."
+        "description": "Yol inşaatı biraz zaman alır. Tarihi 2–3 ay kadar ilerletip yolun tamamlanmasını bekleyin."
       },
       "step15": {
         "title": "Parseller oluşturuldu",
-        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Bina yaparken de temel adımlar aynıdır. Binayı istediğiniz yere yerleştirin, zamanı ilerletin ve inşaatın ilerlemesini bekleyin."
+        "description": "Yol tamamlandı ve yol boyunca parseller oluştu. Bina yaparken de temel adımlar aynıdır. Binayı istediğiniz yere yerleştirin, ardından tarih ilerledikçe inşaatın tamamlanmasını bekleyin."
       },
       "step16": {
         "title": "Elektriğin gelip gelmediğini kontrol edin",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Elektrik arzını kontrol edin",
-        "description": "“Başlat” düğmesiyle zamanı ilerletin ve açık deniz rüzgar çiftliğinin elektriğinin trafo merkezine ulaşmasını bekleyin. Trafo merkezinin devreye girmesi yaklaşık 2 ay sürer."
+        "description": "“Tarihi ilerlet” düğmesine basın ve açık deniz rüzgar çiftliğinin elektriğinin trafo merkezine ulaşmasını bekleyin. Trafo merkezinin devreye girmesi yaklaşık 2 ay sürer."
       },
       "step20": {
         "title": "Işığı tekrar kontrol edin",
-        "description": "Kırmızı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, zamanı ilerletin ve tekrar gelin.",
+        "description": "Kırmızı işarette aynı haneyi tekrar ziyaret edin. Oda hâlâ karanlıksa Esc ile çıkın, tarihi ilerletin ve tekrar gelin.",
         "night": "Kasabaya bir kez daha gece bakalım. Az önce karanlık olan kasabada artık ışıklar yanıyor."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Su arzını kontrol edin",
-        "description": "“Başlat” düğmesiyle zamanı ilerletin, su dağıtım istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde yüksek basınçlı su için alınan miktarın 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
+        "description": "“Tarihi ilerlet” düğmesine basın, su dağıtım istasyonuna tıklayarak ayrıntılarını açın ve “Arz, talep ve ticaret” sekmesinde yüksek basınçlı su için alınan miktarın 0 olmadığını doğrulayın. Su alma tesisine çalışanların gelmesi ve suyun ulaşması birkaç ay sürebilir."
       },
       "step26": {
         "title": "Banliyö Konut Bölgesini Şehre Katın",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Metroyu Çalıştırın",
-        "run": "Araçların hatta ulaşıp sefere başlaması zaman alır. Zamanı 1–2 ay ilerletin.",
+        "run": "Araçların hatta ulaşıp sefere başlaması zaman alır. Tarihi 1–2 ay ilerletin.",
         "watch": "Metro çalışıyor. Monoray, LRT, otobüs, feribot ve yük trenleri de bir hat açtığınızda aynı şekilde hareket eder."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Eğitimi atla",
     "hudGuide": {
       "welcome": "City Genesis’e hoş geldiniz. Başlamanız için temel kontrolleri kısaca tanıtalım.",
-      "turnSystem": "Bu oyun tur tabanlıdır. Siz kararlarınızı düşünürken ya da düzenleme yaparken şehir değişmez.",
-      "turnAdvance": "Zaman yalnızca tarihin arkasındaki gösterge dolduğunda veya “Başlat” düğmesine bastığınızda bir ay ya da bir hafta ilerler.",
-      "turnTimer": "Solda oyundaki güncel tarih yer alır. Arkasındaki gösterge yavaş yavaş dolar ve tamamen dolduğunda tur otomatik olarak başlar.",
-      "turnTimerControl": "Ancak bu süre bağlayıcı değildir. Süre yetmezse + düğmesiyle uzatabilir veya tarihe tıklayarak durdurabilirsiniz. Süre eklemenin herhangi bir cezası yoktur.",
-      "turnExecute": "Bu turda yapacak işiniz kalmadıysa sağdaki “Başlat” düğmesine basıp turu hemen ilerletebilirsiniz.",
-      "turnExecuteActions": "Tıklayarak tur menüsünü açabilir, basılı tutarak menüyü açmadan turu hemen başlatabilirsiniz.",
       "display": "Göz simgesi, şehirdeki çeşitli nesneleri gizleyip göstermenizi ve renklendirmenizi sağlar.",
       "map": "Harita simgesi şehrin düz haritasını açar.",
       "tracking": "Güvenlik kamerası simgesiyle sakinleri adıyla arayabilir, merak ettiğiniz kişilerin hayatını takip edebilirsiniz.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "İnşaatı başlamış veya tamamlanmış bina ve yollar bu araçla silinemez; bunları yıkım işlemiyle kaldırmanız gerekir.",
       "services": "Şimşek, su damlası ve gemi göstergeleri elektrik, su ve dış ticaret kapasitesinde ne kadar pay kaldığını gösterir. Gösterge doldukça talep veya işlem hacmi artmış, boş kapasite azalmış demektir.",
       "weather": "Hava durumu simgesine tıklayıp havayı değiştirebilirsiniz. Bu yalnızca görsel bir efekttir ve şehrin gelişimini etkilemez.",
-      "climate": "Sıcaklık, yağış, güneş ve rüzgâr paneli bu turun ortalama hava koşullarını gösterir. Haritaya ve tarihe göre değişir, elle değiştirilemez.",
+      "climate": "Sıcaklık, yağış, güneş ve rüzgâr paneli şu anki ortalama hava koşullarını gösterir. Haritaya ve tarihe göre değişir, elle değiştirilemez.",
       "climateEffects": "Bu koşullar tarım ile rüzgâr ve güneş enerjisinin verimini etkiler. Tarım ürünlerinin veya yenilenebilir enerjinin üretimi düşükse burayı da kontrol edin.",
       "score": "“Puan”, sakinlerin bu şehirdeki yaşamdan genel olarak ne kadar memnun olduğunu gösterir. Düşükse halkı neyin zorladığına bakın.",
-      "budget": "Grafik, şehrin fonlarının son 24 turda nasıl değiştiğini gösterir. Alttaki gösterge, bu fonların sonraki turun giderini kaç kez karşıladığını gösterir: soldaki çentik 1×, sağdaki çentik 10×.",
+      "budget": "Grafik, şehrin fonlarının zaman içinde nasıl değiştiğini gösterir. Alttaki gösterge, bu fonların, tarih bir sonraki kez ilerlediğinde yapılacak gideri kaç kez karşıladığını gösterir: soldaki çentik 1×, sağdaki çentik 10×.",
       "budgetShortage": "Gösterge soldaki çentiğe yaklaştığında para azalıyor demektir. Nakit sıkıntısına düşmemek için kamu tesislerinin çalışma oranını düşürün veya süren inşaatları duraklatın.",
       "budgetSurplus": "Gösterge sağdaki çentiği epeyce aştığında elinizde fazla para vardır. Kasada para biriktirmek şehri büyütmez; yatırım yapıp şehri geliştirin.",
       "dioramaFunds": "“Bütçe”, önceki turun gelirine karşılık sonraki turun tahmini giderini gösterir. Sola kayıyorsa gider geliri aşıyordur; sağa kayıyorsa paranız artıyor demektir.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Gösterge sağa kaydığında elinizde fazla para vardır. Kasada para biriktirmek şehri büyütmez; yatırım yapıp şehri geliştirin.",
       "notifications": "Siren simgesi uyarıları ve dikkat edilmesi gereken durumları gösterir. Yanıp sönüyorsa veya sarı bir sayı görünüyorsa şehirde bir sorun vardır.",
       "notificationActions": "Simgeye tıklayarak yaşanan sorunları ve nedenlerini ayrıntılı biçimde inceleyebilirsiniz.",
+      "date": "Burada şehrin güncel tarihi gösterilir. Tarih, her seferinde bir ay ya da bir hafta olmak üzere kendiliğinden ilerler; her ilerleyişinde inşaatlar yol alır ve şehre yeni sakinler taşınır. Bu adımların her birine “tur” denir.",
+      "dateGauge": "Tarihin arkasındaki gösterge dolduğunda tarih ilerler. Düşünmek için daha fazla zaman isterseniz + düğmesiyle süreyi uzatabilir veya tarihe tıklayarak durdurabilirsiniz. Bunun herhangi bir cezası yoktur.",
+      "dateAdvance": "Daha erken ilerlemek istediğinizde bu düğmeye basın. Basılı tutarsanız tarih, onay istenmeden hemen ilerler.",
       "iconPanel": "Ekranın solundaki düğmelerle yol ve bina yapımı, toplu taşıma düzenleme, kuralları belirleme ve istatistikleri inceleme gibi çeşitli şehir kurma işlemlerini yapabilirsiniz. Her özelliğin ayrıntılı açıklaması, ilgili paneli ilk açtığınızda gösterilir.",
       "displayTray": "Sol alttaki düğmeler görünüm anahtarlarıdır. Tek düğmeyle binaları, yolları, ağaç gibi dekor nesnelerini, parselleri, eş yükselti eğrilerini, mahalleleri, uyarıları ve planlanan işleri açıp kapatabilirsiniz. Binalar yolları kapattığında kullanın."
     },

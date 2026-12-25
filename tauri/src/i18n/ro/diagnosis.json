@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Rediagnostichează",
-    "note": "Pe baza rezultatelor ultimei simulări, urmărește pe rând cauzele problemei. După ce rezolvi problema, rulează tura următoare ca să se actualizeze rezultatul.",
+    "note": "Pe baza ultimelor rezultate, urmărește pe rând cauzele problemei. După ce rezolvi problema, rezultatele se actualizează când data avansează.",
     "noProblem": {
       "title": "Nu s-a găsit nicio problemă",
       "description": "Momentan nu există nicio disfuncție de raportat pentru acest agent economic."

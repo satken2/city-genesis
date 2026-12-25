@@ -2,11 +2,10 @@
 import { useEffect, useState } from "react";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 
-/** GET /api/v1/epochs/progress. step is empty while idle. */
+/** GET /api/v1/epochs/progress. Both are 0 while idle. */
 export type EpochProgress = {
   index: number;
   count: number;
-  step: string;
 };
 
 const PROGRESS_POLL_INTERVAL_MS = 300;

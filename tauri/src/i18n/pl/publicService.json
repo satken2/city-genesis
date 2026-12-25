@@ -86,7 +86,7 @@
     "unsavedChanges": "Masz niezapisane zmiany",
     "immigrationEnabled": "Zezwalaj na imigrację",
     "proposalTitle": "Propozycje",
-    "proposalDescription": "Wybierz, czy propozycje z końca każdej tury mają być za każdym razem potwierdzane, zatwierdzane bez pytania, czy w ogóle nie składane.",
+    "proposalDescription": "Wybierz, czy propozycje pojawiające się po przesunięciu daty mają być za każdym razem potwierdzane, zatwierdzane bez pytania, czy w ogóle nie składane.",
     "proposalExpansion": "Rozbudowa dróg",
     "proposalFacilities": "Budowa obiektów publicznych",
     "proposalModeAsk": "Pytaj za każdym razem",

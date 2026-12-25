@@ -3,7 +3,7 @@
     "title": "حالة الإمداد",
     "selected": "المحدد",
     "providers": "منشآت إمداد {{product}}",
-    "executing": "لا يمكن جلب مخطط الإمداد أثناء تشغيل المحاكاة.",
+    "executing": "لا يمكن جلب مخطط الإمداد أثناء تقديم التاريخ.",
     "fetchError": "تعذّر جلب حالة الإمداد.",
     "activeCount": "العاملة {{active}} / {{count}}",
     "production": "الإنتاج السابق: {{amount}} {{unit}}",

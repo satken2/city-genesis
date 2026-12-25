@@ -12,7 +12,7 @@
     "householdCount": "Beoordeelde huishoudens",
     "scoreHistory": "Tevredenheid door de tijd",
     "epochLabel": "Beurt {{epoch}}",
-    "noHistory": "Nog geen historische gegevens. Voer een beurt uit.",
+    "noHistory": "Nog geen historische gegevens. Ze verschijnen zodra de datum vooruitgaat.",
     "points": "pt",
     "households": "hh.",
     "avgNutrition": "Voeding",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Doelenscript",
-    "scriptHint": "Wordt aan het einde van elke beurt van boven naar beneden uitgevoerd; doelen verschijnen in de geschreven volgorde. Zet keep=True aan het einde van een doel om het weer onvoltooid te maken zodra niet meer aan de voorwaarde wordt voldaan.",
+    "scriptHint": "Wordt telkens als de datum vooruitgaat van boven naar beneden uitgevoerd; doelen verschijnen in de geschreven volgorde. Zet keep=True aan het einde van een doel om het weer onvoltooid te maken zodra niet meer aan de voorwaarde wordt voldaan.",
     "functions": "Beschikbare functies",
     "function": {
       "goal": "Een doel toevoegen (naam, voorwaarde)",

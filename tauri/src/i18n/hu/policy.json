@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Szimuláció folyamatban",
+    "pending": "Dátumléptetés folyamatban",
     "noData": "Nincs adat",
     "actionError": "Nem sikerült megnyitni a műveleti képernyőt.",
     "indicators": {

@@ -3,7 +3,7 @@
     "title": "Supply chain",
     "selected": "Selected",
     "providers": "{{product}} suppliers",
-    "executing": "Supply information is unavailable while the simulation is running.",
+    "executing": "Supply information is unavailable while the date is advancing.",
     "fetchError": "Could not load supply information.",
     "activeCount": "Active {{active}} / {{count}}",
     "production": "Last production: {{amount}} {{unit}}",

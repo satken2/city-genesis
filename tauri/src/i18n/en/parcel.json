@@ -9,7 +9,7 @@
     "envNoise": "Noise",
     "envCrime": "Crime",
     "envNature": "Nature",
-    "envNoData": "Environment scores are computed when the simulation runs. Not computed yet.",
+    "envNoData": "Environment scores haven't been computed yet. They will appear once the date moves forward.",
     "restrictions": "Building Regulations",
     "zoneName": "District",
     "landPrice": "Land Price",

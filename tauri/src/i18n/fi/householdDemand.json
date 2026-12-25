@@ -3,7 +3,7 @@
     "tab": "Kotitalouden suunnitelma",
     "plan": "Seuraava suunnitelma",
     "details": "Näytä tiedot",
-    "noPlan": "Suunnitelma näkyy seuraavan simulaation jälkeen.",
+    "noPlan": "Suunnitelma näkyy, kun päivämäärä on edennyt.",
     "conditions": "Kotitalous",
     "needs": "Arjen tarpeet",
     "choices": "Vaihtoehdot ja tilaukset",

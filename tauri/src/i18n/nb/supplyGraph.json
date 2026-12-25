@@ -3,7 +3,7 @@
     "title": "Forsyningssituasjon",
     "selected": "Valgt",
     "providers": "Leverandører – {{product}}",
-    "executing": "Forsyningskartet er ikke tilgjengelig mens simuleringen kjører.",
+    "executing": "Forsyningskartet er ikke tilgjengelig mens datoen flyttes frem.",
     "fetchError": "Kunne ikke hente forsyningssituasjonen.",
     "activeCount": "I drift {{active}} / {{count}}",
     "production": "Forrige produksjon: {{amount}} {{unit}}",

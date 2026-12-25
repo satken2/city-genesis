@@ -32,16 +32,16 @@
     "noRoute": "Geen route",
     "noVisits": "Gaat nergens heen.",
     "status": {
-      "not_ready": "Wordt getoond nadat de simulatie heeft gedraaid.",
-      "busy": "Niet beschikbaar terwijl de simulatie draait.",
+      "not_ready": "Wordt getoond zodra de datum vooruitgaat.",
+      "busy": "Niet beschikbaar terwijl de datum vooruitgaat.",
       "no_home": "Wacht op een woning, dus er is nog geen activiteit vastgelegd.",
       "missing": "Deze burger woont niet meer in de stad.",
       "error": "Laden mislukt."
     },
     "empty": "Je volgt nog geen burgers.",
     "pickFailed": {
-      "not_ready": "Voer de simulatie uit; daarna kun je op auto's en voetgangers klikken om te zien wie het zijn.",
-      "busy": "Burgers kunnen niet worden getoond terwijl de simulatie draait.",
+      "not_ready": "Zodra de datum vooruitgaat, kun je op auto's en voetgangers klikken om te zien wie het zijn.",
+      "busy": "Burgers kunnen niet worden getoond terwijl de datum vooruitgaat.",
       "none": "Kon niet vinden wie er in deze auto zit of hier loopt.",
       "missing": "Deze burger woont niet meer in de stad.",
       "no_home": "Deze burger wacht op een woning.",

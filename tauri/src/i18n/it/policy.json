@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulazione in corso",
+    "pending": "La data sta avanzando",
     "noData": "Nessun dato",
     "actionError": "Impossibile aprire la schermata dell'azione.",
     "indicators": {

@@ -12,7 +12,7 @@
     "householdCount": "Gospodării evaluate",
     "scoreHistory": "Evoluția satisfacției",
     "epochLabel": "Tura {{epoch}}",
-    "noHistory": "Nu există încă date istorice. Rulează o tură.",
+    "noHistory": "Nu există încă date istorice. Vor apărea după ce data avansează.",
     "points": "pct.",
     "households": "gosp.",
     "avgNutrition": "Hrană",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Scriptul obiectivelor",
-    "scriptHint": "Rulează de sus în jos la sfârșitul fiecărei ture, iar obiectivele apar în ordinea scrisă. Adaugă keep=True la finalul unui obiectiv pentru ca acesta să redevină neîndeplinit când condiția nu mai este respectată.",
+    "scriptHint": "Rulează de sus în jos la fiecare avansare a datei, iar obiectivele apar în ordinea scrisă. Adaugă keep=True la finalul unui obiectiv pentru ca acesta să redevină neîndeplinit când condiția nu mai este respectată.",
     "functions": "Funcții disponibile",
     "function": {
       "goal": "Adaugă un obiectiv (nume, condiție)",

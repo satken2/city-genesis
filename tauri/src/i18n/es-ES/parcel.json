@@ -9,7 +9,7 @@
     "envNoise": "Ruido",
     "envCrime": "Delincuencia",
     "envNature": "Naturaleza",
-    "envNoData": "Los valores del entorno se calculan al ejecutar la simulación. Todavía no se han calculado.",
+    "envNoData": "Los valores del entorno todavía no se han calculado. Aparecerán cuando avance la fecha.",
     "restrictions": "Normativa de construcción",
     "zoneName": "Distrito",
     "landPrice": "Valor del suelo",

@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Tự động phát triển đô thị",
-      "body": "Tự động lập đồng loạt kế hoạch đường và lô đất. Với “Mở rộng tự động”, bạn chỉ cần chọn số khối muốn mở rộng, hệ thống sẽ chọn vị trí nối liền với khu đô thị hiện tại để thêm đường và lô đất. Với “Phát triển vùng”, vùng bạn tô sẽ được chia theo các mẫu như dạng bàn cờ hoặc khu dân cư ngoại ô.\nCác con đường đã xác nhận sẽ chuyển sang “Đã lên kế hoạch xây dựng” và khi hoàn thành sẽ tạo lô đất ven đường. Khi số lô đất trống ít đi, vào cuối lượt thành phố cũng sẽ đề xuất mở rộng theo cách tương tự."
+      "body": "Tự động lập đồng loạt kế hoạch đường và lô đất. Với “Mở rộng tự động”, bạn chỉ cần chọn số khối muốn mở rộng, hệ thống sẽ chọn vị trí nối liền với khu đô thị hiện tại để thêm đường và lô đất. Với “Phát triển vùng”, vùng bạn tô sẽ được chia theo các mẫu như dạng bàn cờ hoặc khu dân cư ngoại ô.\nCác con đường đã xác nhận sẽ chuyển sang “Đã lên kế hoạch xây dựng” và khi hoàn thành sẽ tạo lô đất ven đường. Khi số lô đất trống ít đi, sau khi chuyển ngày, thành phố cũng sẽ đề xuất mở rộng theo cách tương tự."
     },
     "construction_projects": {
       "title": "Dự án xây dựng",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Quy định",
-      "body": "Thiết lập các quy định có hiệu lực trên toàn thành phố, bao gồm giờ làm việc, an sinh xã hội, giáo dục, tốc độ giới hạn, tỷ lệ chỗ đỗ xe bắt buộc, sửa chữa tòa nhà, tiếp nhận người nhập cư và tự động phê duyệt các đề xuất xuất hiện vào cuối lượt.\nLoại và chiều cao tòa nhà được phép xây không đặt ở đây mà quyết định theo từng khu vực."
+      "body": "Thiết lập các quy định có hiệu lực trên toàn thành phố, bao gồm giờ làm việc, an sinh xã hội, giáo dục, tốc độ giới hạn, tỷ lệ chỗ đỗ xe bắt buộc, sửa chữa tòa nhà, tiếp nhận người nhập cư và tự động phê duyệt các đề xuất xuất hiện sau khi chuyển ngày.\nLoại và chiều cao tòa nhà được phép xây không đặt ở đây mà quyết định theo từng khu vực."
     },
     "city_statistics": {
       "title": "Thống kê",

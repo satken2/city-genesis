@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Đang mô phỏng",
+    "pending": "Đang chuyển ngày",
     "noData": "Chưa có dữ liệu",
     "actionError": "Không thể mở màn hình thao tác.",
     "indicators": {

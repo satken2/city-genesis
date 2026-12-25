@@ -12,7 +12,7 @@
     "householdCount": "Vurderte husholdninger",
     "scoreHistory": "Tilfredshet over tid",
     "epochLabel": "Runde {{epoch}}",
-    "noHistory": "Ingen historikk ennå. Kjør en runde.",
+    "noHistory": "Ingen historikk ennå. Den vises når datoen går fremover.",
     "points": "p",
     "households": "husholdn.",
     "avgNutrition": "Ernæring",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Målskript",
-    "scriptHint": "Kjøres ovenfra og ned på slutten av hver runde, og målene vises i den rekkefølgen de er skrevet. Legg til keep=True til slutt i et mål for at det skal bli uoppnådd igjen når vilkåret ikke lenger er oppfylt.",
+    "scriptHint": "Kjøres ovenfra og ned hver gang datoen går fremover, og målene vises i den rekkefølgen de er skrevet. Legg til keep=True til slutt i et mål for at det skal bli uoppnådd igjen når vilkåret ikke lenger er oppfylt.",
     "functions": "Tilgjengelige funksjoner",
     "function": {
       "goal": "Legg til et mål (navn, vilkår)",

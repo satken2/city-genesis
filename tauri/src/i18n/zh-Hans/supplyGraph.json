@@ -3,7 +3,7 @@
     "title": "供应情况",
     "selected": "当前选择",
     "providers": "{{product}}供应设施",
-    "executing": "模拟运行期间无法获取供应信息。",
+    "executing": "日期推进期间无法获取供应信息。",
     "fetchError": "无法获取供应信息。",
     "activeCount": "运行 {{active}}／{{count}}",
     "production": "上次产量：{{amount}} {{unit}}",

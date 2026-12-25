@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Autozapis",
-      "description": "Po każdej turze nadpisuje autozapis miasta",
+      "description": "Po każdym przesunięciu daty nadpisuje autozapis miasta",
       "on": "Włączony",
       "off": "Wyłączony"
     },
     "turnSky": {
-      "label": "Niebo podczas tury",
-      "description": "Jak zmienia się niebo, gdy płynie czas i podczas obliczania tury. Noc zapada tylko po wybraniu „Do nocy”",
+      "label": "Zmiany nieba",
+      "description": "Jak zmienia się niebo przed następnym przesunięciem daty i w jego trakcie. Noc zapada tylko po wybraniu „Do nocy”",
       "noon": "Zawsze dzień",
       "evening": "Do wieczora",
       "night": "Do nocy"

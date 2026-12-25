@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Date actuelle",
-    "afterDate": "Date après exécution",
+    "afterDate": "Nouvelle date",
     "epochCount": "Nombre de tours",
-    "message": "Terminer le travail de ce tour et faire avancer le temps ?",
+    "message": "Faire avancer la date ?",
     "no": "Non",
     "yes": "Oui",
-    "executing": "Exécution de la simulation...",
+    "executing": "La date avance",
     "errorSteamLimit": "L'authentification Steam n'a pas pu être vérifiée : aucun tour supplémentaire ne peut être exécuté. (Sans vérification, vous pouvez jouer jusqu'à une population de {{limit}} habitants.)",
     "errorAlreadyRunning": "Un autre tour est déjà en cours d’exécution. Réessayez lorsqu’il sera terminé.",
-    "errorEditing": "Terminez les modifications avant de lancer le tour.",
-    "errorFailed": "Échec de l'exécution du tour : {{reason}}"
+    "errorEditing": "Terminez les modifications avant de faire avancer la date.",
+    "errorFailed": "Impossible de faire avancer la date : {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} tours exécutés)",
+    "epochCountSuffix": "({{count}} tours)",
     "sectionConstruction": "État des chantiers",
     "kindPath": "Route",
     "kindBuilding": "Installation",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} implanté(s) : {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Calcul des itinéraires",
-      "prepare": "Préparation du tour",
-      "transit": "Organisation des transports publics",
-      "market": "Échange de marchandises",
-      "production": "Production et consommation",
-      "commute": "Trajets quotidiens",
-      "growth": "Les citoyens grandissent",
-      "evaluate": "Évaluation de la ville",
-      "immigration": "Accueil des immigrants",
-      "labor": "Recherche d'emploi",
-      "spawn": "Ouverture d'entreprises",
-      "relocate": "Déménagements",
-      "construction": "Construction des bâtiments",
-      "finance": "Règlement des finances",
-      "plan": "Planification de la suite",
-      "incident": "Gestion des incidents",
-      "finalize": "Calcul des statistiques"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

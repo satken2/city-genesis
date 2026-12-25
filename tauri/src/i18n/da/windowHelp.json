@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatisk byudvikling",
-      "body": "Laver automatisk planer for veje og parceller samlet. I »Auto-udvidelse« vælger du blot, hvor mange kvarterer der skal udvides med, hvorefter der udvælges steder i tilknytning til den eksisterende by og tilføjes veje og parceller. I »Områdeudvikling« opdeles det malede område efter et mønster som gitter eller forstad.\nBekræftede veje får statussen »Byggeri planlagt« og danner parceller langs vejen, når de står færdige. Når der er få ledige parceller tilbage, foreslår byen også lignende udvidelser ved slutningen af en runde."
+      "body": "Laver automatisk planer for veje og parceller samlet. I »Auto-udvidelse« vælger du blot, hvor mange kvarterer der skal udvides med, hvorefter der udvælges steder i tilknytning til den eksisterende by og tilføjes veje og parceller. I »Områdeudvikling« opdeles det malede område efter et mønster som gitter eller forstad.\nBekræftede veje får statussen »Byggeri planlagt« og danner parceller langs vejen, når de står færdige. Når der er få ledige parceller tilbage, foreslår byen også lignende udvidelser, efter at datoen er rykket frem."
     },
     "construction_projects": {
       "title": "Byggeprojekter",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Bestemmelser",
-      "body": "Fastsæt regler, der gælder for hele byen, herunder arbejdstid, social sikring, uddannelse, hastighedsgrænser, parkeringskrav, reparation af bygninger, tilflytning samt automatisk godkendelse af forslag ved slutningen af en runde.\nHvilke bygningstyper og højder der må opføres, fastsættes ikke her, men for hver enkelt bydel."
+      "body": "Fastsæt regler, der gælder for hele byen, herunder arbejdstid, social sikring, uddannelse, hastighedsgrænser, parkeringskrav, reparation af bygninger, tilflytning samt automatisk godkendelse af forslag, der kommer, efter at datoen er rykket frem.\nHvilke bygningstyper og højder der må opføres, fastsættes ikke her, men for hver enkelt bydel."
     },
     "city_statistics": {
       "title": "Statistik",

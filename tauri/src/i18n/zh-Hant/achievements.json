@@ -12,7 +12,7 @@
     "householdCount": "統計戶數",
     "scoreHistory": "滿意度趨勢",
     "epochLabel": "第{{epoch}}回合",
-    "noHistory": "沒有歷史資料。請先進行回合。",
+    "noHistory": "沒有歷史資料。日期推進後就會顯示。",
     "points": "分",
     "households": "戶",
     "avgNutrition": "營養",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "目標指令碼",
-    "scriptHint": "每回合結束時由上往下執行，目標依撰寫順序排列。在 goal 結尾加上 keep=True，條件不再滿足時會恢復為未達成。",
+    "scriptHint": "每次日期推進時由上往下執行，目標依撰寫順序排列。在 goal 結尾加上 keep=True，條件不再滿足時會恢復為未達成。",
     "functions": "可用函式",
     "function": {
       "goal": "新增一個目標（名稱, 條件）",

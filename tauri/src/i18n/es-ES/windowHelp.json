@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desarrollo urbano automático",
-      "body": "Crea automáticamente planes de vías y parcelas de una sola vez. En «Expansión automática», basta con elegir cuántas manzanas ampliar para que se añadan vías y parcelas en puntos conectados al casco urbano actual. En «Desarrollo de área», la zona que pintes se divide siguiendo patrones como cuadrícula o barrio residencial suburbano.\nLas vías confirmadas pasan a «Construcción planificada» y, al terminarse, generan parcelas a sus lados. Cuando quedan pocas parcelas vacías, la ciudad también propondrá ampliaciones similares al final del turno."
+      "body": "Crea automáticamente planes de vías y parcelas de una sola vez. En «Expansión automática», basta con elegir cuántas manzanas ampliar para que se añadan vías y parcelas en puntos conectados al casco urbano actual. En «Desarrollo de área», la zona que pintes se divide siguiendo patrones como cuadrícula o barrio residencial suburbano.\nLas vías confirmadas pasan a «Construcción planificada» y, al terminarse, generan parcelas a sus lados. Cuando quedan pocas parcelas vacías, la ciudad también propondrá ampliaciones similares después de que avance la fecha."
     },
     "construction_projects": {
       "title": "Proyectos de construcción",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Normativa",
-      "body": "Establece las reglas que rigen en toda la ciudad: jornada laboral, seguridad social, educación, límites de velocidad, aparcamiento obligatorio, reparación de edificios, acogida de inmigrantes y aprobación automática de las propuestas de fin de turno, entre otras.\nLos tipos y alturas de edificios permitidos no se deciden aquí, sino en cada distrito."
+      "body": "Establece las reglas que rigen en toda la ciudad: jornada laboral, seguridad social, educación, límites de velocidad, aparcamiento obligatorio, reparación de edificios, acogida de inmigrantes y aprobación automática de las propuestas que surgen tras avanzar la fecha, entre otras.\nLos tipos y alturas de edificios permitidos no se deciden aquí, sino en cada distrito."
     },
     "city_statistics": {
       "title": "Estadísticas",

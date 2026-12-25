@@ -3,7 +3,7 @@
     "title": "Estado do abastecimento",
     "selected": "Selecionado",
     "providers": "Fornecedores – {{product}}",
-    "executing": "Não é possível obter o diagrama de abastecimento enquanto a simulação está em curso.",
+    "executing": "Não é possível obter o diagrama de abastecimento enquanto a data avança.",
     "fetchError": "Não foi possível obter o estado do abastecimento.",
     "activeCount": "Ativos {{active}}/{{count}}",
     "production": "Produção anterior: {{amount}} {{unit}}",

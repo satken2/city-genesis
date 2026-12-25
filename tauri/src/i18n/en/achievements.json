@@ -12,7 +12,7 @@
     "householdCount": "Assessed Households",
     "scoreHistory": "Satisfaction over time",
     "epochLabel": "Turn {{epoch}}",
-    "noHistory": "No history data available yet. Please run a turn.",
+    "noHistory": "No history yet. It will appear once the date moves forward.",
     "points": "pt",
     "households": "HHs",
     "avgNutrition": "Nutrition",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Goal script",
-    "scriptHint": "Runs from top to bottom at the end of each turn, and goals appear in the order written. Add keep=True at the end of a goal to make it incomplete again when its condition stops being met.",
+    "scriptHint": "Runs from top to bottom each time the date moves forward, and goals appear in the order written. Add keep=True at the end of a goal to make it incomplete again when its condition stops being met.",
     "functions": "Available functions",
     "function": {
       "goal": "Add a goal (name, condition)",

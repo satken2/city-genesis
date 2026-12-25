@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnostisera igen",
-    "note": "Spårar orsakerna till problemet steg för steg utifrån det senaste simuleringsresultatet. När du har åtgärdat det uppdateras resultatet när du kör nästa omgång.",
+    "note": "Spårar orsakerna till problemet steg för steg utifrån de senaste resultaten. När du har åtgärdat det uppdateras resultaten nästa gång datumet går framåt.",
     "noProblem": {
       "title": "Inga problem hittades",
       "description": "Det finns för närvarande inga problem att rapportera för den här ekonomiska aktören."

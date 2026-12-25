@@ -3,7 +3,7 @@
     "title": "Forsyningsstatus",
     "selected": "Valgt",
     "providers": "Leverandører – {{product}}",
-    "executing": "Forsyningsoversigten er ikke tilgængelig, mens simuleringen kører.",
+    "executing": "Forsyningsoversigten er ikke tilgængelig, mens datoen rykker frem.",
     "fetchError": "Forsyningsstatus kunne ikke hentes.",
     "activeCount": "I drift {{active}}/{{count}}",
     "production": "Seneste produktion: {{amount}} {{unit}}",

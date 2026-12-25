@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatický rozvoj města",
-      "body": "Automaticky vytvoří plány silnic a parcel najednou. V režimu „Auto-rozšíření“ stačí zvolit počet nových bloků a silnice s parcelami přibudou v místech navazujících na stávající zástavbu. V režimu „Rozvoj oblasti“ se označená plocha rozdělí podle zvoleného vzoru, například pravoúhlé sítě nebo předměstské zástavby.\nPotvrzené silnice získají stav „Plánovaná výstavba“ a po dokončení podél nich vzniknou parcely. Jakmile docházejí volné parcely, město na konci kola samo navrhne podobné rozšíření."
+      "body": "Automaticky vytvoří plány silnic a parcel najednou. V režimu „Auto-rozšíření“ stačí zvolit počet nových bloků a silnice s parcelami přibudou v místech navazujících na stávající zástavbu. V režimu „Rozvoj oblasti“ se označená plocha rozdělí podle zvoleného vzoru, například pravoúhlé sítě nebo předměstské zástavby.\nPotvrzené silnice získají stav „Plánovaná výstavba“ a po dokončení podél nich vzniknou parcely. Jakmile docházejí volné parcely, město po posunutí data samo navrhne podobné rozšíření."
     },
     "construction_projects": {
       "title": "Stavební projekty",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regulace",
-      "body": "Nastavujete zde pravidla platná pro celé město: pracovní dobu, sociální zabezpečení, vzdělávání, rychlostní limity, povinnost parkovacích míst, opravy budov, přijímání přistěhovalců nebo automatické schvalování návrhů na konci kola.\nPovolené typy a výška budov se nenastavují tady, ale zvlášť pro každou čtvrť."
+      "body": "Nastavujete zde pravidla platná pro celé město: pracovní dobu, sociální zabezpečení, vzdělávání, rychlostní limity, povinnost parkovacích míst, opravy budov, přijímání přistěhovalců nebo automatické schvalování návrhů po posunutí data.\nPovolené typy a výška budov se nenastavují tady, ale zvlášť pro každou čtvrť."
     },
     "city_statistics": {
       "title": "Statistiky",

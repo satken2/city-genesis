@@ -44,9 +44,7 @@
  *   途中で離せば通常のクリックとして確認を開く。
  *   通常モードではエポックが進むと手動停止を解除し、次のエポックは進行状態で始まる。
  *   時間を固定している間(チュートリアル。`useEpochClock`)は、止める・進めるは切り替えられない(開始だけで進む)。
- * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
- *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the night until the
- *   presentation finishes.
+ * - Epoch execution: until the controls return, `EpochProgressOverlay` covers the date and the start button.
  *
  * This is the only HUD window guaranteed to exist once, so it owns BGM playback and opening windows for 3D
  * object selections, preventing duplicate playback/opening.

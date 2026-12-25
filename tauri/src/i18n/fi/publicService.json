@@ -86,7 +86,7 @@
     "unsavedChanges": "Tallentamattomia muutoksia",
     "immigrationEnabled": "Salli tulomuutto",
     "proposalTitle": "Ehdotukset",
-    "proposalDescription": "Valitse, vahvistetaanko jokaisen vuoron lopussa tehdyt ehdotukset joka kerta, hyväksytäänkö ne kysymättä vai jätetäänkö ne tekemättä.",
+    "proposalDescription": "Valitse, vahvistetaanko päivämäärän edettyä tehdyt ehdotukset joka kerta, hyväksytäänkö ne kysymättä vai jätetäänkö ne tekemättä.",
     "proposalExpansion": "Tieverkon laajennus",
     "proposalFacilities": "Julkisten laitosten rakentaminen",
     "proposalModeAsk": "Kysy joka kerta",

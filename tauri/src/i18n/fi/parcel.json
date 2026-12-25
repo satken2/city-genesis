@@ -9,7 +9,7 @@
     "envNoise": "Melu",
     "envCrime": "Rikollisuus",
     "envNature": "Luonto",
-    "envNoData": "Ympäristöarvot lasketaan simulaation aikana. Niitä ei ole vielä laskettu.",
+    "envNoData": "Ympäristöarvoja ei ole vielä laskettu. Ne tulevat näkyviin, kun päivämäärä on edennyt.",
     "restrictions": "Rakentamismääräykset",
     "zoneName": "Kaupunginosa",
     "landPrice": "Maan hinta",

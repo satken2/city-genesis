@@ -12,7 +12,7 @@
     "householdCount": "Isi rumah dinilai",
     "scoreHistory": "Perkembangan kepuasan",
     "epochLabel": "Giliran {{epoch}}",
-    "noHistory": "Belum ada data sejarah. Jalankan satu giliran dahulu.",
+    "noHistory": "Belum ada data sejarah. Data akan muncul selepas tarikh bergerak ke hadapan.",
     "points": "mata",
     "households": "isi rumah",
     "avgNutrition": "Pemakanan",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Skrip matlamat",
-    "scriptHint": "Dijalankan dari atas ke bawah pada akhir setiap giliran, dan matlamat dipaparkan mengikut susunan ditulis. Tambah keep=True di hujung matlamat supaya ia kembali belum tercapai apabila syaratnya tidak lagi dipenuhi.",
+    "scriptHint": "Dijalankan dari atas ke bawah setiap kali tarikh bergerak ke hadapan, dan matlamat dipaparkan mengikut susunan ditulis. Tambah keep=True di hujung matlamat supaya ia kembali belum tercapai apabila syaratnya tidak lagi dipenuhi.",
     "functions": "Fungsi yang tersedia",
     "function": {
       "goal": "Tambah matlamat (nama, syarat)",

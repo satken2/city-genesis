@@ -12,7 +12,7 @@
     "householdCount": "Hodnocené domácnosti",
     "scoreHistory": "Vývoj spokojenosti",
     "epochLabel": "Kolo {{epoch}}",
-    "noHistory": "Zatím nejsou k dispozici žádná historická data. Spusťte kolo.",
+    "noHistory": "Zatím nejsou k dispozici žádná historická data. Zobrazí se, jakmile se datum posune.",
     "points": "b.",
     "households": "dom.",
     "avgNutrition": "Strava",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Skript cílů",
-    "scriptHint": "Spouští se shora dolů na konci každého tahu a cíle se zobrazují v pořadí zápisu. Přidejte na konec cíle keep=True, aby se vrátil mezi nesplněné, jakmile podmínka přestane platit.",
+    "scriptHint": "Spouští se shora dolů pokaždé, když se datum posune, a cíle se zobrazují v pořadí zápisu. Přidejte na konec cíle keep=True, aby se vrátil mezi nesplněné, jakmile podmínka přestane platit.",
     "functions": "Dostupné funkce",
     "function": {
       "goal": "Přidat cíl (jméno, podmínka)",

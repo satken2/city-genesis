@@ -86,7 +86,7 @@
     "unsavedChanges": "未保存の変更があります",
     "immigrationEnabled": "移民の受け入れを許可",
     "proposalTitle": "提案",
-    "proposalDescription": "ターンの終わりに出る提案を、毎回確認するか、確認せずに承認するか、出さないかを選びます。",
+    "proposalDescription": "日付が進んだあとに出る提案を、毎回確認するか、確認せずに承認するか、出さないかを選びます。",
     "proposalExpansion": "道路の拡張",
     "proposalFacilities": "公共施設の建設",
     "proposalModeAsk": "毎回確認する",

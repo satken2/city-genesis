@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Sviluppo automatico della città",
-      "body": "Crea automaticamente in un colpo solo piani di strade e lotti. In “Espansione auto” basta decidere di quanti isolati espandersi per aggiungere strade e lotti in punti collegati all'area urbana attuale. In “Sviluppo area” la zona tracciata viene suddivisa secondo schemi come la griglia o il sobborgo residenziale.\nLe strade confermate passano in “Costruzione pianificata” e, una volta ultimate, creano lotti lungo i lati. Quando i lotti liberi scarseggiano, a fine turno è la città stessa a proporre espansioni simili."
+      "body": "Crea automaticamente in un colpo solo piani di strade e lotti. In “Espansione auto” basta decidere di quanti isolati espandersi per aggiungere strade e lotti in punti collegati all'area urbana attuale. In “Sviluppo area” la zona tracciata viene suddivisa secondo schemi come la griglia o il sobborgo residenziale.\nLe strade confermate passano in “Costruzione pianificata” e, una volta ultimate, creano lotti lungo i lati. Quando i lotti liberi scarseggiano, è la città stessa a proporre espansioni simili dopo l'avanzamento della data."
     },
     "construction_projects": {
       "title": "Progetti di costruzione",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Norme",
-      "body": "Imposta le regole valide per tutta la città: orari di lavoro, previdenza sociale, istruzione, limiti di velocità, obbligo di parcheggio, riparazione degli edifici, accoglienza dell'immigrazione e approvazione automatica delle proposte di fine turno, tra le altre.\nI tipi e le altezze degli edifici consentiti non si decidono qui, ma quartiere per quartiere."
+      "body": "Imposta le regole valide per tutta la città: orari di lavoro, previdenza sociale, istruzione, limiti di velocità, obbligo di parcheggio, riparazione degli edifici, accoglienza dell'immigrazione e approvazione automatica delle proposte fatte dopo l'avanzamento della data, tra le altre.\nI tipi e le altezze degli edifici consentiti non si decidono qui, ma quartiere per quartiere."
     },
     "city_statistics": {
       "title": "Statistiche",

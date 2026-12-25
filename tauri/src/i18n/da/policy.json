@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulationen kører",
+    "pending": "Datoen rykker frem",
     "noData": "Ingen data",
     "actionError": "Handlingsvinduet kunne ikke åbnes.",
     "indicators": {

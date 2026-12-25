@@ -3,7 +3,7 @@
     "title": "Stav dodávek",
     "selected": "Vybráno",
     "providers": "Dodavatelé: {{product}}",
-    "executing": "Během simulace nelze zobrazit graf dodávek.",
+    "executing": "Zatímco se datum posouvá, nelze zobrazit graf dodávek.",
     "fetchError": "Stav dodávek se nepodařilo načíst.",
     "activeCount": "V provozu {{active}}/{{count}}",
     "production": "Poslední výroba: {{amount}} {{unit}}",

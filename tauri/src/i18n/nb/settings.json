@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Autolagring",
-      "description": "Overskriver byens autolagring hver gang en runde er ferdig",
+      "description": "Overskriver byens autolagring hver gang datoen går fremover",
       "on": "På",
       "off": "Av"
     },
     "turnSky": {
-      "label": "Himmelen under en runde",
-      "description": "Hvordan himmelen endrer seg mens tiden går og mens en runde beregnes. Det blir bare natt hvis du velger «Til natten»",
+      "label": "Endringer på himmelen",
+      "description": "Hvordan himmelen endrer seg frem til neste gang datoen går fremover, og mens datoen flyttes frem. Det blir bare natt hvis du velger «Til natten»",
       "noon": "Alltid dag",
       "evening": "Til kvelden",
       "night": "Til natten"

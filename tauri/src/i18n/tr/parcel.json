@@ -9,7 +9,7 @@
     "envNoise": "Gürültü",
     "envCrime": "Suç",
     "envNature": "Doğa",
-    "envNoData": "Çevre puanları simülasyon çalıştırıldığında hesaplanır. Henüz hesaplanmadı.",
+    "envNoData": "Çevre puanları henüz hesaplanmadı. Tarih ilerlediğinde görünecek.",
     "restrictions": "Yapı yönetmelikleri",
     "zoneName": "Mahalle",
     "landPrice": "Arsa fiyatı",

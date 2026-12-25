@@ -9,7 +9,7 @@
     "envNoise": "Kebisingan",
     "envCrime": "Kejahatan",
     "envNature": "Alam",
-    "envNoData": "Lingkungan dihitung saat simulasi dijalankan. Belum dihitung.",
+    "envNoData": "Lingkungan belum dihitung. Akan ditampilkan setelah tanggal maju.",
     "restrictions": "Peraturan bangunan",
     "zoneName": "Distrik",
     "landPrice": "Harga tanah",

@@ -320,7 +320,7 @@
     "flowTabShopping": "Membeli-belah",
     "flowTripsValue": "{{label}}: {{n}} perjalanan pergi balik/hari",
     "flowEmpty": "Tiada data perjalanan.",
-    "flowNotSimulated": "Perjalanan membeli-belah akan dipaparkan selepas anda menjalankan simulasi.",
+    "flowNotSimulated": "Perjalanan membeli-belah akan dipaparkan selepas tarikh bergerak ke hadapan.",
     "zonePopulationTitle": "Penduduk mengikut daerah",
     "zoneName": "Nama daerah",
     "nightPopulation": "Malam",

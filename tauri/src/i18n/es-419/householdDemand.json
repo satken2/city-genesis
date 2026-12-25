@@ -3,7 +3,7 @@
     "tab": "Plan del hogar",
     "plan": "Próximo plan",
     "details": "Ver detalles",
-    "noPlan": "El plan aparecerá tras la próxima simulación.",
+    "noPlan": "El plan aparecerá cuando avance la fecha.",
     "conditions": "Hogar",
     "needs": "Necesidades diarias",
     "choices": "Opciones y pedidos",

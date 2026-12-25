@@ -3,7 +3,7 @@
     "title": "Toimitustilanne",
     "selected": "Valittu",
     "providers": "Toimittajat – {{product}}",
-    "executing": "Toimitustilannetta ei voi hakea simulaation aikana.",
+    "executing": "Toimitustilannetta ei voi hakea päivämäärän edetessä.",
     "fetchError": "Toimitustilanteen haku epäonnistui.",
     "activeCount": "Toiminnassa {{active}}/{{count}}",
     "production": "Edellinen tuotanto: {{amount}} {{unit}}",

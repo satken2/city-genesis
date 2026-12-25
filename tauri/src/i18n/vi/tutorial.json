@@ -3,7 +3,7 @@
     "startButton": "Bắt đầu",
     "controls": {
       "title": "Thao tác cơ bản",
-      "description": "Tìm hiểu mục tiêu của thị trưởng và cách lập kế hoạch trước rồi mới cho thời gian trôi. Dạo quanh thành phố để xem các tòa nhà, biểu tượng, đường sắt, bến cảng và sân bay hoạt động ra sao, sau đó nối đường tới khu ngoại ô, đưa điện và nước vào nhà và cho metro chạy.",
+      "description": "Tìm hiểu mục tiêu của thị trưởng và cách lập kế hoạch trước rồi mới chuyển ngày. Dạo quanh thành phố để xem các tòa nhà, biểu tượng, đường sắt, bến cảng và sân bay hoạt động ra sao, sau đó nối đường tới khu ngoại ô, đưa điện và nước vào nhà và cho metro chạy.",
       "step1": {
         "title": "Bắt đầu xây dựng thành phố với vai trò thị trưởng",
         "role": "City Genesis là trò chơi bạn phát triển thành phố trong vai thị trưởng. Bạn lên kế hoạch xây đường sá và công trình, quyết định cách sử dụng đất, thuế và ngân sách cho dịch vụ công. Việc của thị trưởng là xây dựng một thành phố nơi cư dân được sống sung túc và yên tâm."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Để thành phố tự mở rộng",
-        "run": "Từ đây, bạn sẽ tự tay tập xây dựng thành phố. Trước hết là điều cơ bản nhất: cách chuyển lượt. Đây là trò chơi theo lượt, nên thời gian trong thành phố không trôi cho đến khi bạn chuyển lượt. Hãy nhấn giữ “Bắt đầu” trên buồng lái để thời gian trôi 1 tháng.",
+        "run": "Từ đây, bạn sẽ tự tay tập xây dựng thành phố. Việc thi công và dọn nhà sẽ tiến triển mỗi khi chuyển ngày. Trong phần hướng dẫn, ngày không tự động chuyển, nên hãy nhấn giữ nút “Chuyển ngày” trên buồng lái để chuyển tới 1 tháng sau.",
         "proposal": "Tự tay kẻ từng con đường nhỏ rất vất vả, nên trò chơi có chức năng tự động làm đường khi thành phố còn ít đất trống. Đường được đề xuất tự động đôi khi hơi thiếu tự nhiên, nên hãy xem kỹ nội dung rồi mới nhấn nút “OK”.",
         "explain": "Những con đường bạn phê duyệt đã được thêm vào kế hoạch xây dựng. Lúc này việc thi công chưa bắt đầu, nên nếu có con đường nào không cần thiết, bạn có thể xóa kế hoạch xây dựng của nó."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Hoàn thành con đường",
-        "description": "Làm đường cần một khoảng thời gian. Hãy chuyển lượt cho khoảng 2–3 tháng trôi qua và chờ con đường hoàn thành."
+        "description": "Làm đường cần một khoảng thời gian. Hãy chuyển ngày tới khoảng 2–3 tháng sau và chờ con đường hoàn thành."
       },
       "step15": {
         "title": "Đã có lô đất",
-        "description": "Con đường đã hoàn thành và các lô đất đã hình thành dọc theo đường. Khi xây tòa nhà, trình tự cơ bản cũng giống như vậy. Hãy đặt tòa nhà ở nơi bạn muốn, rồi để thời gian trôi và chờ việc thi công tiến triển."
+        "description": "Con đường đã hoàn thành và các lô đất đã hình thành dọc theo đường. Khi xây tòa nhà, trình tự cơ bản cũng giống như vậy. Hãy đặt tòa nhà ở nơi bạn muốn, rồi chờ ngày chuyển tiếp cho đến khi thi công xong."
       },
       "step16": {
         "title": "Kiểm tra xem điện đã đến chưa",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Kiểm tra việc cấp điện",
-        "description": "Nhấn “Bắt đầu” để thời gian trôi và chờ điện từ trang trại điện gió ngoài khơi tới trạm biến áp. Trạm biến áp cần khoảng 2 tháng để bắt đầu hoạt động."
+        "description": "Nhấn nút “Chuyển ngày” và chờ điện từ trang trại điện gió ngoài khơi tới trạm biến áp. Trạm biến áp cần khoảng 2 tháng để bắt đầu hoạt động."
       },
       "step20": {
         "title": "Kiểm tra lại đèn",
-        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, cho thời gian trôi đi rồi quay lại.",
+        "description": "Hãy thăm lại hộ gia đình đó tại dấu màu đỏ. Nếu phòng vẫn tối, nhấn Esc để ra ngoài, chuyển ngày rồi quay lại.",
         "night": "Hãy nhìn lại thành phố về đêm. Thành phố lúc trước còn tối nay đã sáng đèn."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Kiểm tra việc cấp nước",
-        "description": "Nhấn “Bắt đầu” để thời gian trôi, nhấp vào trạm phân phối nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” xem lượng tiếp nhận nước cao áp đã khác 0 chưa. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
+        "description": "Nhấn nút “Chuyển ngày”, nhấp vào trạm phân phối nước để mở chi tiết, rồi kiểm tra trong thẻ “Cung cầu và giao dịch” xem lượng tiếp nhận nước cao áp đã khác 0 chưa. Có thể mất vài tháng để công trình thu nước tuyển đủ người làm và nước đến nơi."
       },
       "step26": {
         "title": "Sáp nhập khu dân cư ngoại ô",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Cho metro chạy",
-        "run": "Cần có thời gian để phương tiện đến tuyến và bắt đầu chạy. Hãy để thời gian trôi 1–2 tháng.",
+        "run": "Cần có thời gian để phương tiện đến tuyến và bắt đầu chạy. Hãy chuyển ngày tới 1–2 tháng sau.",
         "watch": "Metro đã chạy. Tàu một ray, LRT, xe buýt, phà và tàu hàng cũng chạy theo cách tương tự khi bạn mở tuyến."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Bỏ qua hướng dẫn",
     "hudGuide": {
       "welcome": "Chào mừng đến với City Genesis. Hãy xem nhanh qua các thao tác cơ bản trước khi bắt đầu nhé.",
-      "turnSystem": "Trò chơi này đi theo lượt. Trong lúc bạn suy nghĩ chính sách hay thao tác, thành phố sẽ đứng yên.",
-      "turnAdvance": "Thời gian chỉ trôi thêm 1 tháng hoặc 1 tuần khi thanh tiến trình phía sau ngày tháng đầy hoặc khi bạn bấm nút “Bắt đầu”.",
-      "turnTimer": "Bên trái là ngày hiện tại trong game. Thanh tiến trình phía sau đầy dần lên, và khi đầy thì lượt sẽ tự động chạy.",
-      "turnTimerControl": "Đây chỉ là mốc tham khảo thôi. Nếu thiếu thời gian, bấm nút + để cộng thêm hoặc nhấp vào ngày tháng để tạm dừng. Cộng thêm thời gian không bị phạt gì cả.",
-      "turnExecute": "Khi thấy lượt này không còn việc gì cần làm, bấm nút “Bắt đầu” bên phải để chạy lượt ngay.",
-      "turnExecuteActions": "Nhấp nút để mở menu chạy lượt, còn nhấn giữ sẽ chạy ngay mà không cần mở menu.",
       "display": "Biểu tượng con mắt dùng để bật tắt các đối tượng trong thành phố và tô màu theo thông tin.",
       "map": "Biểu tượng bản đồ mở bản đồ phẳng của cả thành phố.",
       "tracking": "Biểu tượng camera giám sát cho phép tìm cư dân theo tên và theo dõi cuộc sống của những người bạn quan tâm.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Các tòa nhà và đường đã khởi công hoặc hoàn thiện không xóa được bằng công cụ này mà phải giải tỏa.",
       "services": "Các đồng hồ tia sét, giọt nước và con tàu cho biết điện, nước và xuất nhập khẩu còn dư bao nhiêu công suất. Càng gần đầy nghĩa là nhu cầu hay lượng hàng càng tăng và phần dư càng ít.",
       "weather": "Bấm biểu tượng thời tiết để đổi kiểu thời tiết. Đây chỉ là hiệu ứng hình ảnh và không ảnh hưởng tới sự phát triển của thành phố.",
-      "climate": "Bảng nhiệt độ, lượng mưa, nắng và gió cho biết thời tiết trung bình của lượt này. Thời tiết thay đổi theo bản đồ và ngày tháng, bạn không tự chỉnh được.",
+      "climate": "Bảng nhiệt độ, lượng mưa, nắng và gió cho biết thời tiết trung bình hiện tại. Thời tiết thay đổi theo bản đồ và ngày tháng, bạn không tự chỉnh được.",
       "climateEffects": "Thời tiết ảnh hưởng tới hiệu suất nông nghiệp, điện gió và điện mặt trời. Khi nông sản hay điện tái tạo thấp, hãy kiểm tra ở đây.",
       "score": "“Điểm” thể hiện mức độ hài lòng chung của cư dân với cuộc sống trong thành phố. Khi điểm thấp, hãy tìm xem người dân đang gặp khó khăn gì.",
-      "budget": "Biểu đồ cho thấy quỹ của thành phố thay đổi thế nào trong 24 lượt gần nhất. Thanh bên dưới cho biết quỹ hiện tại gấp mấy lần chi tiêu lượt tới: vạch trái là 1×, vạch phải là 10×.",
+      "budget": "Biểu đồ cho thấy quỹ của thành phố đã thay đổi thế nào từ trước đến nay. Thanh bên dưới cho biết quỹ hiện tại gấp mấy lần chi tiêu của lần chuyển ngày tiếp theo: vạch trái là 1×, vạch phải là 10×.",
       "budgetShortage": "Khi thanh tiến gần vạch trái nghĩa là tiền sắp thiếu. Hãy giảm công suất công trình công cộng hoặc tạm dừng công trình đang xây để tránh hụt vốn.",
       "budgetSurplus": "Khi thanh vượt xa vạch phải nghĩa là đang dư tiền. Để tiền nằm im không giúp thành phố lớn lên, cứ mạnh dạn đầu tư phát triển nhé.",
       "dioramaFunds": "“Ngân sách” so sánh chi tiêu dự kiến của lượt tới với thu nhập lượt trước. Lệch sang trái là chi vượt thu, còn lệch sang phải là đang dư tiền.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Khi thanh lệch sang phải nghĩa là đang dư tiền. Để tiền nằm im không giúp thành phố lớn lên, cứ mạnh dạn đầu tư phát triển nhé.",
       "notifications": "Biểu tượng còi báo động là cảnh báo và lưu ý. Nếu biểu tượng nhấp nháy hoặc có số màu vàng, thành phố đang gặp vấn đề nào đó.",
       "notificationActions": "Bấm vào biểu tượng này để xem kỹ vấn đề đang xảy ra và truy ra nguyên nhân.",
+      "date": "Đây là ngày tháng hiện tại của thành phố. Ngày sẽ tự động chuyển, mỗi lần 1 tháng hoặc 1 tuần, và cứ mỗi lần như vậy việc thi công lại tiến triển và có cư dân mới dọn đến. Mỗi lần chuyển ngày như thế gọi là một “lượt”.",
+      "dateGauge": "Khi thanh tiến trình phía sau ngày tháng đầy, ngày sẽ chuyển. Nếu muốn suy nghĩ kỹ hơn, bấm nút + để cộng thêm thời gian hoặc nhấp vào ngày tháng để tạm dừng. Không bị phạt gì cả.",
+      "dateAdvance": "Khi muốn đi tiếp sớm hơn, hãy bấm nút này. Nhấn giữ sẽ chuyển ngày ngay mà không cần xác nhận.",
       "iconPanel": "Các nút dọc bên trái màn hình cho phép bạn thực hiện nhiều thao tác xây dựng thành phố như làm đường, xây công trình, tổ chức giao thông công cộng, thiết lập quy định và xem thống kê. Hướng dẫn chi tiết cho từng chức năng sẽ hiện ra lần đầu bạn mở bảng tương ứng.",
       "displayTray": "Góc dưới bên trái là dãy nút bật tắt hiển thị. Chỉ một nút bấm là tắt mở được tòa nhà, đường, vật trang trí như cây cối, lô đất, đường đồng mức, khu vực, cảnh báo và công trình đang lên kế hoạch. Hãy dùng khi nhà che khuất đường."
     },

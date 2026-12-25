@@ -320,7 +320,7 @@
     "flowTabShopping": "Einkauf",
     "flowTripsValue": "{{label}}: {{n}} Hin- und Rückfahrten/Tag",
     "flowEmpty": "Keine Mobilitätsdaten vorhanden.",
-    "flowNotSimulated": "Einkaufswege werden angezeigt, nachdem Sie die Simulation ausgeführt haben.",
+    "flowNotSimulated": "Einkaufswege werden angezeigt, sobald das Datum vorrückt.",
     "zonePopulationTitle": "Bevölkerung nach Stadtbezirk",
     "zoneName": "Stadtbezirk",
     "nightPopulation": "Nacht",

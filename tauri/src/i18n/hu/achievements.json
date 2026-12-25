@@ -12,7 +12,7 @@
     "householdCount": "Értékelt háztartások",
     "scoreHistory": "Az elégedettség alakulása",
     "epochLabel": "{{epoch}}. kör",
-    "noHistory": "Még nincsenek előzményadatok. Futtass le egy kört.",
+    "noHistory": "Még nincsenek előzményadatok. A dátum előrelépése után jelennek meg.",
     "points": "pont",
     "households": "háztartás",
     "avgNutrition": "Táplálkozás",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Célszkript",
-    "scriptHint": "Minden kör végén fentről lefelé fut le, és a célok a leírt sorrendben jelennek meg. Írj keep=True-t a cél végére, ha újra teljesítetlenné kell válnia, amikor a feltétel már nem teljesül.",
+    "scriptHint": "A dátum minden előrelépésekor fentről lefelé fut le, és a célok a leírt sorrendben jelennek meg. Írj keep=True-t a cél végére, ha újra teljesítetlenné kell válnia, amikor a feltétel már nem teljesül.",
     "functions": "Használható függvények",
     "function": {
       "goal": "Cél hozzáadása (név, feltétel)",

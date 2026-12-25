@@ -3,7 +3,7 @@
     "title": "Försörjningsläge",
     "selected": "Vald",
     "providers": "Leverantörer av: {{product}}",
-    "executing": "Försörjningsläget kan inte hämtas medan simuleringen körs.",
+    "executing": "Försörjningsläget kan inte hämtas medan datumet flyttas fram.",
     "fetchError": "Kunde inte hämta försörjningsläget.",
     "activeCount": "I drift {{active}}/{{count}}",
     "production": "Senaste produktion: {{amount}} {{unit}}",

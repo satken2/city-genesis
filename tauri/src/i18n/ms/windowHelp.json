@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Pembangunan bandar automatik",
-      "body": "Menjana pelan jalan dan lot tanah secara automatik serentak. Dalam “Peluasan Auto”, anda hanya perlu menentukan bilangan blok untuk diluaskan, lalu sistem akan memilih lokasi yang bersambung dengan kawasan bandar sedia ada untuk menambah jalan dan lot. Dalam “Pembangunan Kawasan”, kawasan yang dilorek akan dibahagikan mengikut corak seperti grid atau perumahan pinggir bandar.\nJalan yang disahkan akan menjadi “Pembinaan dirancang”, dan apabila siap, lot akan tercipta di tepi jalan. Apabila lot kosong semakin berkurangan, pihak bandar juga akan mencadangkan peluasan serupa pada akhir giliran."
+      "body": "Menjana pelan jalan dan lot tanah secara automatik serentak. Dalam “Peluasan Auto”, anda hanya perlu menentukan bilangan blok untuk diluaskan, lalu sistem akan memilih lokasi yang bersambung dengan kawasan bandar sedia ada untuk menambah jalan dan lot. Dalam “Pembangunan Kawasan”, kawasan yang dilorek akan dibahagikan mengikut corak seperti grid atau perumahan pinggir bandar.\nJalan yang disahkan akan menjadi “Pembinaan dirancang”, dan apabila siap, lot akan tercipta di tepi jalan. Apabila lot kosong semakin berkurangan, pihak bandar juga akan mencadangkan peluasan serupa selepas tarikh bergerak ke hadapan."
     },
     "construction_projects": {
       "title": "Projek pembinaan",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Peraturan",
-      "body": "Menetapkan peraturan yang berkuat kuasa di seluruh bandar, termasuk waktu bekerja, keselamatan sosial, pendidikan, had laju, keperluan tempat letak kereta, pembaikan bangunan, penerimaan imigran serta kelulusan automatik bagi cadangan yang muncul pada akhir giliran.\nJenis dan ketinggian bangunan yang boleh dibina tidak ditetapkan di sini, sebaliknya ditentukan mengikut daerah."
+      "body": "Menetapkan peraturan yang berkuat kuasa di seluruh bandar, termasuk waktu bekerja, keselamatan sosial, pendidikan, had laju, keperluan tempat letak kereta, pembaikan bangunan, penerimaan imigran serta kelulusan automatik bagi cadangan yang muncul selepas tarikh bergerak ke hadapan.\nJenis dan ketinggian bangunan yang boleh dibina tidak ditetapkan di sini, sebaliknya ditentukan mengikut daerah."
     },
     "city_statistics": {
       "title": "Statistik",

@@ -3,7 +3,7 @@
     "startButton": "Começar",
     "controls": {
       "title": "Controlos básicos",
-      "description": "Aprenda o que procurar na presidência da câmara e como planear antes de avançar o tempo. Passeie pela cidade para ver como funcionam edifícios, ícones, ferrovias, portos e aeroporto; depois ligue uma estrada a um subúrbio, leve eletricidade e água a uma casa e ponha um metro a circular.",
+      "description": "Aprenda o que procurar na presidência da câmara e como planear antes de avançar a data. Passeie pela cidade para ver como funcionam edifícios, ícones, ferrovias, portos e aeroporto; depois ligue uma estrada a um subúrbio, leve eletricidade e água a uma casa e ponha um metro a circular.",
       "step1": {
         "title": "Comece a construir a cidade como presidente da câmara",
         "role": "City Genesis é um jogo em que faz crescer uma cidade no papel de presidente da câmara. Planeia a construção de estradas e equipamentos e decide o uso do solo, os impostos e o orçamento dos serviços públicos. A missão de quem preside à câmara é criar uma cidade onde os moradores vivam com prosperidade e tranquilidade."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Deixe a cidade crescer sozinha",
-        "run": "A partir daqui, vai praticar a construção de uma cidade com as suas próprias mãos. Comecemos pelo mais básico: como avançar o turno. Este jogo é por turnos, e o tempo da cidade não passa enquanto não avançar o turno. Mantenha premido «Iniciar» no painel de comando para avançar 1 mês.",
+        "run": "A partir daqui, vai praticar a construção de uma cidade com as suas próprias mãos. As obras e as mudanças de casa progridem à medida que a data avança. Durante o tutorial, a data não avança sozinha, por isso mantenha premido o botão «Avançar a data» no painel de comando para avançar 1 mês.",
         "proposal": "Traçar à mão todas as estradas pequenas dá muito trabalho, por isso o jogo pode criar estradas automaticamente quando a cidade tem poucos lotes vazios. As estradas propostas ficam, por vezes, um pouco estranhas, por isso verifique-as bem antes de clicar no botão «OK».",
         "explain": "As estradas que aprovou foram acrescentadas aos planos de construção. A obra ainda não começou, por isso, se houver alguma estrada desnecessária, pode eliminar o respetivo plano."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Conclua a estrada",
-        "description": "Construir uma estrada demora algum tempo. Avance o tempo cerca de 2 a 3 meses e espere que a estrada fique concluída."
+        "description": "Construir uma estrada demora algum tempo. Avance a data cerca de 2 a 3 meses e espere que a estrada fique concluída."
       },
       "step15": {
         "title": "Os lotes estão criados",
-        "description": "A estrada está concluída e foram criados lotes ao longo dela. Construir um edifício funciona basicamente da mesma forma: coloque-o onde quiser, avance o tempo e espere que a obra progrida."
+        "description": "A estrada está concluída e foram criados lotes ao longo dela. Construir um edifício funciona basicamente da mesma forma: coloque-o onde quiser e espere que a obra termine à medida que a data avança."
       },
       "step16": {
         "title": "Verifique se a eletricidade chega",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Verifique o abastecimento de eletricidade",
-        "description": "Clique em «Iniciar» para avançar o tempo e espere que a eletricidade do parque eólico marítimo chegue à subestação. A subestação demora cerca de 2 meses a entrar em funcionamento."
+        "description": "Prima o botão «Avançar a data» e espere que a eletricidade do parque eólico marítimo chegue à subestação. A subestação demora cerca de 2 meses a entrar em funcionamento."
       },
       "step20": {
         "title": "Veja se já há luz",
-        "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance o tempo e volte.",
+        "description": "Volte a visitar a mesma família na marca vermelha. Se ainda estiver escuro, saia com Esc, avance a data e volte.",
         "night": "Observe novamente a cidade à noite. Há pouco estava às escuras, mas agora tem as luzes acesas."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Verifique o abastecimento de água",
-        "description": "Avance o tempo com «Iniciar», clique na estação de distribuição de água para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a quantidade recebida de água de alta pressão não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
+        "description": "Prima o botão «Avançar a data», clique na estação de distribuição de água para abrir os detalhes e, no separador «Oferta, procura e comércio», confirme que a quantidade recebida de água de alta pressão não é 0. Pode demorar alguns meses até a captação de água reunir trabalhadores e a água chegar."
       },
       "step26": {
         "title": "Anexe a área residencial suburbana",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Ponha o metro a circular",
-        "run": "Os veículos demoram algum tempo a chegar à linha e a começar a circular. Avance o tempo 1 a 2 meses.",
+        "run": "Os veículos demoram algum tempo a chegar à linha e a começar a circular. Avance a data 1 a 2 meses.",
         "watch": "O metro já circula. Monocarril, LRT, autocarros, ferry e comboios de mercadorias também se movem quando cria uma linha."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Saltar tutorial",
     "hudGuide": {
       "welcome": "Bem-vindo ao City Genesis. Eis uma breve explicação dos comandos para começar.",
-      "turnSystem": "Este jogo é por turnos. Enquanto planeia políticas ou faz alterações, a cidade mantém-se parada.",
-      "turnAdvance": "O tempo só avança, um mês ou uma semana, quando o medidor atrás da data fica cheio ou prime «Iniciar».",
-      "turnTimer": "À esquerda está a data atual no jogo. O medidor atrás dela vai enchendo aos poucos e, quando fica cheio, o turno avança automaticamente.",
-      "turnTimerControl": "É apenas uma referência. Se precisar de mais tempo, prima + para acrescentar ou clique na data para o colocar em pausa. Aumentar o tempo não traz qualquer penalização.",
-      "turnExecute": "Quando já não tiver nada para fazer neste turno, prima «Iniciar» à direita para avançar de imediato.",
-      "turnExecuteActions": "Clicar abre o menu de turnos; manter o botão premido executa o turno logo sem abrir o menu.",
       "display": "O ícone do olho mostra ou oculta os vários objetos e permite colori-los.",
       "map": "O ícone do mapa abre um mapa plano de toda a cidade.",
       "tracking": "O ícone da câmara permite procurar moradores pelo nome e acompanhar a vida dos habitantes que lhe interessam.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Edifícios e estradas já em obra ou concluídos não podem ser apagados com esta ferramenta; têm de ser demolidos.",
       "services": "Os medidores com raio, gota de água e navio mostram a margem disponível de eletricidade, água e comércio externo. Quanto mais cheios, menor é a margem.",
       "weather": "Clique no ícone do tempo para mudar o estado do céu. É apenas um efeito visual e não afeta o desenvolvimento da cidade.",
-      "climate": "O painel de temperatura, chuva, sol e vento mostra o clima médio deste turno. Muda consoante o mapa e a data e não pode ser alterado.",
+      "climate": "O painel de temperatura, chuva, sol e vento mostra o clima médio atual. Muda consoante o mapa e a data e não pode ser alterado.",
       "climateEffects": "Estas condições influenciam a agricultura e a produção eólica e solar. Se as colheitas ou a energia renovável baixarem, consulte este painel.",
       "score": "«Pontuação» resume o grau de satisfação dos moradores com a vida na cidade. Se estiver baixa, procure o que está a causar dificuldades.",
-      "budget": "O gráfico mostra como os fundos da cidade mudaram nos últimos 24 turnos. O medidor em baixo indica quantas vezes cobrem a despesa do próximo turno: a marca da esquerda é 1× e a da direita, 10×.",
+      "budget": "O gráfico mostra como os fundos da cidade mudaram ao longo do tempo. O medidor em baixo indica quantas vezes cobrem a despesa prevista para a próxima vez que a data avançar: a marca da esquerda é 1× e a da direita, 10×.",
       "budgetShortage": "Quando o medidor se aproxima da marca da esquerda, o dinheiro está a acabar. Reduza a atividade das instalações públicas ou suspenda obras em curso para evitar ficar sem fundos.",
       "budgetSurplus": "Quando o medidor ultrapassa largamente a marca da direita, há dinheiro de sobra. Guardar dinheiro parado não faz a cidade crescer, por isso invista para a desenvolver.",
       "dioramaFunds": "«Orçamento» compara a despesa prevista para o próximo turno com a receita do anterior. Para a esquerda, a despesa supera a receita; para a direita, há dinheiro disponível.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Com o medidor inclinado para a direita, há dinheiro de sobra. Guardar dinheiro parado não faz a cidade crescer, por isso invista para a desenvolver.",
       "notifications": "O ícone da sirene assinala alertas e avisos. Se estiver a piscar ou tiver um número amarelo, há algum problema na cidade.",
       "notificationActions": "Clique neste ícone para analisar em detalhe os problemas detetados e a respetiva causa.",
+      "date": "Aqui está a data atual da cidade. Avança automaticamente, um mês ou uma semana de cada vez, e a cada avanço as obras progridem e chegam novos moradores. Cada um destes avanços chama-se «turno».",
+      "dateGauge": "A data avança quando o medidor atrás dela fica cheio. Se quiser pensar com calma, prima + para acrescentar tempo ou clique na data para a colocar em pausa. Não há qualquer penalização.",
+      "dateAdvance": "Prima este botão quando quiser avançar mais cedo. Mantenha-o premido para avançar de imediato sem confirmar.",
       "iconPanel": "Os botões na lateral esquerda permitem realizar várias ações na construção da cidade, como construir estradas e edifícios, organizar os transportes públicos, definir regulamentos e consultar estatísticas. Uma explicação detalhada de cada funcionalidade surge na primeira vez que abre o respetivo painel.",
       "displayTray": "No canto inferior esquerdo estão os botões de vista. Com um clique liga ou desliga edifícios, estradas, elementos decorativos como árvores, lotes, curvas de nível, bairros, alertas e obras planeadas. Útil quando os edifícios tapam as estradas."
     },

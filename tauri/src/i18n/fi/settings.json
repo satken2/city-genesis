@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automaattitallennus",
-      "description": "Tallentaa kaupungin automaattitallennuksen päälle jokaisen vuoron päätteeksi",
+      "description": "Tallentaa kaupungin automaattitallennuksen päälle aina, kun päivämäärä etenee",
       "on": "Käytössä",
       "off": "Pois käytöstä"
     },
     "turnSky": {
-      "label": "Taivas vuoron aikana",
-      "description": "Miten taivas muuttuu ajan kuluessa ja vuoron laskennan aikana. Yö tulee vain, kun valittuna on ”Yöhön asti”",
+      "label": "Taivaan muuttuminen",
+      "description": "Miten taivas muuttuu ennen kuin päivämäärä seuraavan kerran etenee ja sen edetessä. Yö tulee vain, kun valittuna on ”Yöhön asti”",
       "noon": "Aina päivä",
       "evening": "Iltaan asti",
       "night": "Yöhön asti"

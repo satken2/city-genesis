@@ -320,7 +320,7 @@
     "flowTabShopping": "Winkelen",
     "flowTripsValue": "{{label}}: {{n}} retourritten/dag",
     "flowEmpty": "Geen verplaatsingsgegevens.",
-    "flowNotSimulated": "Winkelritten verschijnen zodra je de simulatie uitvoert.",
+    "flowNotSimulated": "Winkelritten verschijnen zodra de datum vooruitgaat.",
     "zonePopulationTitle": "Bevolking per wijk",
     "zoneName": "Wijk",
     "nightPopulation": "Nacht",

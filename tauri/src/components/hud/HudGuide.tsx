@@ -27,12 +27,6 @@ const ICON_PANEL_TARGETS = MENU_ICONS.map((icon) => `hud.${icon.id}`);
 
 const PAGES: Page[] = [
   { text: "welcome" },
-  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock", "hud.execute"], text: "turnSystem" },
-  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock", "hud.execute"], text: "turnAdvance" },
-  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "turnTimer" },
-  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "turnTimerControl" },
-  { window: "cockpit", targets: ["hud.execute"], text: "turnExecute" },
-  { window: "cockpit", targets: ["hud.execute"], text: "turnExecuteActions" },
   { window: "cockpit", targets: ["hud.visibility"], text: "display" },
   { window: "cockpit", targets: ["hud.map"], text: "map" },
   { window: "cockpit", targets: ["hud.citizen_list"], text: "tracking" },
@@ -51,6 +45,9 @@ const PAGES: Page[] = [
   { window: "cockpit", targets: ["hud.diorama_funds"], text: "dioramaFundsSurplus" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notifications" },
   { window: "cockpit", targets: ["hud.notifications"], text: "notificationActions" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "date" },
+  { window: "cockpit", targets: ["hud.epochExtend", "hud.epochClock"], text: "dateGauge" },
+  { window: "cockpit", targets: ["hud.execute"], text: "dateAdvance" },
   { window: "icon-panel", targets: ICON_PANEL_TARGETS, text: "iconPanel", leftEdge: true },
   { window: "display-tray", targets: ["hud.displayTray"], text: "displayTray" },
 ];

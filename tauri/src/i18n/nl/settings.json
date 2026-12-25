@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automatisch opslaan",
-      "description": "Overschrijft na elke beurt de automatische opslag van de stad",
+      "description": "Overschrijft de automatische opslag van de stad telkens als de datum vooruitgaat",
       "on": "Aan",
       "off": "Uit"
     },
     "turnSky": {
-      "label": "Lucht tijdens een beurt",
-      "description": "Hoe de lucht verandert terwijl de tijd loopt en een beurt wordt berekend. Het wordt alleen nacht bij ‘Tot de nacht’",
+      "label": "Verloop van de lucht",
+      "description": "Hoe de lucht verandert tot de datum weer vooruitgaat en terwijl de datum vooruitgaat. Het wordt alleen nacht bij ‘Tot de nacht’",
       "noon": "Altijd dag",
       "evening": "Tot de avond",
       "night": "Tot de nacht"

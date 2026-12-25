@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulare în curs",
+    "pending": "Data avansează",
     "noData": "Fără date",
     "actionError": "Ecranul acțiunii nu a putut fi deschis.",
     "indicators": {

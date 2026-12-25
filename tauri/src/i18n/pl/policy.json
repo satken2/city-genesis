@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Trwa symulacja",
+    "pending": "Trwa przesuwanie daty",
     "noData": "Brak danych",
     "actionError": "Nie udało się otworzyć ekranu działania.",
     "indicators": {

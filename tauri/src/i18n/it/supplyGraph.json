@@ -3,7 +3,7 @@
     "title": "Stato della fornitura",
     "selected": "Selezionato",
     "providers": "Strutture che forniscono: {{product}}",
-    "executing": "Lo schema di fornitura non è disponibile durante la simulazione.",
+    "executing": "Lo schema di fornitura non è disponibile mentre la data avanza.",
     "fetchError": "Impossibile caricare lo stato della fornitura.",
     "activeCount": "Attive {{active}} / {{count}}",
     "production": "Ultima produzione: {{amount}} {{unit}}",

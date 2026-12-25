@@ -320,7 +320,7 @@
     "flowTabShopping": "Compras",
     "flowTripsValue": "{{label}}: {{n}} viajes de ida y vuelta/día",
     "flowEmpty": "No hay datos de desplazamientos.",
-    "flowNotSimulated": "Los viajes de compras se muestran después de ejecutar la simulación.",
+    "flowNotSimulated": "Los viajes de compras se mostrarán cuando avance la fecha.",
     "zonePopulationTitle": "Población por distrito",
     "zoneName": "Distrito",
     "nightPopulation": "Noche",

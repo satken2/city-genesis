@@ -320,7 +320,7 @@
     "flowTabShopping": "Indkøb",
     "flowTripsValue": "{{label}}: {{n}} returture/dag",
     "flowEmpty": "Ingen transportdata.",
-    "flowNotSimulated": "Indkøbsture vises, når du har kørt simuleringen.",
+    "flowNotSimulated": "Indkøbsture vises, når datoen rykker frem.",
     "zonePopulationTitle": "Befolkning pr. bydel",
     "zoneName": "Bydel",
     "nightPopulation": "Nat",

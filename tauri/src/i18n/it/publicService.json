@@ -86,7 +86,7 @@
     "unsavedChanges": "Ci sono modifiche non salvate",
     "immigrationEnabled": "Consenti l'immigrazione",
     "proposalTitle": "Proposte",
-    "proposalDescription": "Scegli se le proposte di fine turno vanno confermate ogni volta, approvate senza chiedere conferma o non fatte affatto.",
+    "proposalDescription": "Scegli se le proposte fatte dopo l'avanzamento della data vanno confermate ogni volta, approvate senza chiedere conferma o non fatte affatto.",
     "proposalExpansion": "Espansione delle strade",
     "proposalFacilities": "Costruzione di strutture pubbliche",
     "proposalModeAsk": "Chiedi ogni volta",

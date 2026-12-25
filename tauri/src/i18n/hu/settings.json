@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automatikus mentés",
-      "description": "Minden kör végén felülírja a város automatikus mentését",
+      "description": "A dátum minden előrelépésekor felülírja a város automatikus mentését",
       "on": "Be",
       "off": "Ki"
     },
     "turnSky": {
-      "label": "Égbolt a kör alatt",
-      "description": "Így változik az égbolt, miközben telik az idő, és a kör kiszámítása alatt. Éjszaka csak az „Éjszakáig” beállításnál lesz",
+      "label": "Az égbolt változása",
+      "description": "Így változik az égbolt a dátum következő előrelépéséig, valamint a dátum léptetése közben. Éjszaka csak az „Éjszakáig” beállításnál lesz",
       "noon": "Mindig nappal",
       "evening": "Estig",
       "night": "Éjszakáig"

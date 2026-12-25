@@ -86,7 +86,7 @@
     "unsavedChanges": "Det finns osparade ändringar",
     "immigrationEnabled": "Tillåt invandring",
     "proposalTitle": "Förslag",
-    "proposalDescription": "Välj om förslag i slutet av varje omgång ska bekräftas varje gång, godkännas utan att fråga eller inte läggas fram alls.",
+    "proposalDescription": "Välj om förslag som kommer när datumet har gått framåt ska bekräftas varje gång, godkännas utan att fråga eller inte läggas fram alls.",
     "proposalExpansion": "Vägutbyggnad",
     "proposalFacilities": "Byggande av offentliga anläggningar",
     "proposalModeAsk": "Fråga varje gång",

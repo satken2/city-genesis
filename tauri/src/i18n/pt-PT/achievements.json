@@ -12,7 +12,7 @@
     "householdCount": "Agregados avaliados",
     "scoreHistory": "Evolução da satisfação",
     "epochLabel": "Turno {{epoch}}",
-    "noHistory": "Ainda não há histórico. Execute um turno.",
+    "noHistory": "Ainda não há histórico. Aparecerá quando a data avançar.",
     "points": "pt",
     "households": "agregados",
     "avgNutrition": "Alimentação",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Script de objetivos",
-    "scriptHint": "É executado de cima para baixo no fim de cada turno, e os objetivos aparecem pela ordem escrita. Acrescente keep=True no fim de um objetivo para que volte a ficar por cumprir quando a condição deixar de se verificar.",
+    "scriptHint": "É executado de cima para baixo sempre que a data avança, e os objetivos aparecem pela ordem escrita. Acrescente keep=True no fim de um objetivo para que volte a ficar por cumprir quando a condição deixar de se verificar.",
     "functions": "Funções disponíveis",
     "function": {
       "goal": "Adicionar um objetivo (nome, condição)",

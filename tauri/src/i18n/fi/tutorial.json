@@ -3,7 +3,7 @@
     "startButton": "Aloita",
     "controls": {
       "title": "Perusohjaus",
-      "description": "Opi, mihin pormestarina tähdätään ja miten suunnitellaan ennen kuin aika etenee. Tutustu kaupunkiin ja siihen, miten rakennukset, kuvakkeet, rautatiet, satamat ja lentoasema toimivat. Yhdistä sitten tie esikaupunkiin, tuo sähkö ja vesi kotiin ja laita metro liikkeelle.",
+      "description": "Opi, mihin pormestarina tähdätään ja miten suunnitellaan ennen kuin päivämäärää siirretään eteenpäin. Tutustu kaupunkiin ja siihen, miten rakennukset, kuvakkeet, rautatiet, satamat ja lentoasema toimivat. Yhdistä sitten tie esikaupunkiin, tuo sähkö ja vesi kotiin ja laita metro liikkeelle.",
       "step1": {
         "title": "Aloita kaupunkirakentaminen pormestarina",
         "role": "City Genesis on peli, jossa kasvatat kaupunkia sen pormestarina. Suunnittelet teiden ja laitosten rakentamisen ja päätät maankäytöstä, veroista sekä julkisten palvelujen budjeteista. Pormestarin tehtävä on luoda kaupunki, jossa asukkaat voivat elää vauraasti ja turvallisin mielin."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Anna kaupungin kasvaa itsestään",
-        "run": "Nyt pääset itse harjoittelemaan kaupungin rakentamista. Aloitetaan tärkeimmästä perusasiasta eli siitä, miten vuoro pelataan. Peli on vuoropohjainen, eikä aika kulu kaupungissa, ennen kuin siirryt seuraavaan vuoroon. Pidä ohjaamon ”Aloita”-painiketta painettuna ja anna kulua yksi kuukausi.",
+        "run": "Nyt pääset itse harjoittelemaan kaupungin rakentamista. Rakennustyöt ja muutot edistyvät, kun päivämäärä etenee. Opetusohjelman aikana päivämäärä ei etene itsestään, joten pidä ohjaamon ”Siirrä päivämäärää eteenpäin” -painiketta painettuna ja etene yksi kuukausi.",
         "proposal": "Kaikkien pienten teiden vetäminen käsin on työlästä, joten peli voi luoda teitä automaattisesti, kun kaupungissa on vähän tyhjää maata. Ehdotetut tiet voivat joskus olla hieman luonnottomia, joten tarkista ne huolellisesti, ennen kuin painat ”OK”-painiketta.",
         "explain": "Hyväksymäsi tiet on lisätty rakennussuunnitelmiin. Rakentaminen ei ole vielä alkanut, joten voit poistaa tarpeettomien teiden rakennussuunnitelmat."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Rakenna tie valmiiksi",
-        "description": "Tien rakentaminen kestää jonkin aikaa. Anna kulua noin 2–3 kuukautta ja odota, että tie valmistuu."
+        "description": "Tien rakentaminen kestää jonkin aikaa. Siirrä päivämäärää noin 2–3 kuukautta eteenpäin ja odota, että tie valmistuu."
       },
       "step15": {
         "title": "Tontit ovat valmiit",
-        "description": "Tie on valmis, ja sen varrelle on syntynyt tontteja. Rakennusten rakentaminen sujuu pääpiirteissään samalla tavalla: sijoita rakennus haluamaasi paikkaan, anna ajan edetä ja odota, että rakentaminen edistyy."
+        "description": "Tie on valmis, ja sen varrelle on syntynyt tontteja. Rakennusten rakentaminen sujuu pääpiirteissään samalla tavalla: sijoita rakennus haluamaasi paikkaan ja odota, että rakentaminen valmistuu päivämäärän edetessä."
       },
       "step16": {
         "title": "Tarkista, tuleeko sähköä",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Tarkista sähkönjakelu",
-        "description": "Anna ajan edetä painamalla ”Aloita” ja odota, että merituulivoimalan sähkö saapuu sähköasemalle. Sähköaseman käynnistyminen kestää noin kaksi kuukautta."
+        "description": "Paina ”Siirrä päivämäärää eteenpäin” -painiketta ja odota, että merituulivoimalan sähkö saapuu sähköasemalle. Sähköaseman käynnistyminen kestää noin kaksi kuukautta."
       },
       "step20": {
         "title": "Tarkista valot uudelleen",
-        "description": "Käy uudelleen samassa kodissa punaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, anna ajan kulua ja palaa.",
+        "description": "Käy uudelleen samassa kodissa punaisen merkin kohdalla. Jos siellä on yhä pimeää, poistu Esc-näppäimellä, siirrä päivämäärää eteenpäin ja palaa.",
         "night": "Katsotaan kaupunkia yöllä vielä kerran. Äsken pimeässä kaupungissa palavat nyt valot."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Tarkista vedenjakelu",
-        "description": "Anna ajan edetä ”Aloita”-painikkeella ja avaa vedenjakeluaseman tiedot napsauttamalla asemaa. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että hyödykkeen ”Runkovesi” arvo ”Vastaanotettu” ei ole 0. Voi kestää muutamia kuukausia, ennen kuin vedenottamo saa työntekijät ja vesi tulee perille."
+        "description": "Paina ”Siirrä päivämäärää eteenpäin” -painiketta ja avaa vedenjakeluaseman tiedot napsauttamalla asemaa. Tarkista ”Kysyntä, tarjonta ja kauppa” -välilehdeltä, että hyödykkeen ”Runkovesi” arvo ”Vastaanotettu” ei ole 0. Voi kestää muutamia kuukausia, ennen kuin vedenottamo saa työntekijät ja vesi tulee perille."
       },
       "step26": {
         "title": "Liitä esikaupunkiasuinalue",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Laita metro liikkeelle",
-        "run": "Kestää jonkin aikaa, ennen kuin kalusto saapuu linjalle ja alkaa liikennöidä. Anna kulua 1–2 kuukautta.",
+        "run": "Kestää jonkin aikaa, ennen kuin kalusto saapuu linjalle ja alkaa liikennöidä. Siirrä päivämäärää 1–2 kuukautta eteenpäin.",
         "watch": "Metro kulkee. Monorail, LRT, bussit, lautat ja tavarajunat lähtevät liikkeelle samalla tavalla, kun avaat linjan."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Ohita opetusohjelma",
     "hudGuide": {
       "welcome": "Tervetuloa City Genesisiin. Käydään lyhyesti läpi perustoiminnot alkuun pääsemiseksi.",
-      "turnSystem": "Peli on vuoropohjainen. Kun mietit päätöksiä tai teet muutoksia, kaupunki ei muutu.",
-      "turnAdvance": "Aika etenee kuukauden tai viikon vain silloin, kun päivämäärän takana oleva mittari täyttyy tai painat ”Aloita”.",
-      "turnTimer": "Vasemmalla näkyy pelin nykyinen päivämäärä. Sen takana oleva mittari täyttyy vähitellen, ja kun se on täynnä, vuoro käynnistyy automaattisesti.",
-      "turnTimerControl": "Se on vain suuntaa antava. Jos aika loppuu kesken, lisää sitä +-painikkeella tai pysäytä aika napsauttamalla päivämäärää. Lisäajan ottamisesta ei tule mitään haittaa.",
-      "turnExecute": "Kun tällä vuorolla ei ole enää tekemistä, paina oikealta ”Aloita” ja käynnistä vuoro heti.",
-      "turnExecuteActions": "Napsauttamalla avaat vuorovalikon, ja pitkään painamalla vuoro käynnistyy saman tien ilman valikkoa.",
       "display": "Silmäkuvakkeella näytät, piilotat ja värität kaupungin eri kohteita.",
       "map": "Karttakuvake avaa kaksiulotteisen kartan koko kaupungista.",
       "tracking": "Valvontakamerakuvakkeella haet asukkaita esimerkiksi nimellä ja seuraat haluamiesi asukkaiden arkea.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Jo rakenteilla olevia tai valmiita rakennuksia ja teitä ei voi poistaa tällä työkalulla, vaan ne on purettava.",
       "services": "Salama-, pisara- ja laivamittarit kertovat, paljonko sähkön, veden ja kaupan kapasiteetissa on varaa. Mitä täydempi mittari, sitä vähemmän varaa jää.",
       "weather": "Sääkuvaketta napsauttamalla voit vaihtaa säätä. Se on pelkkä visuaalinen tehoste eikä vaikuta kaupungin kehitykseen.",
-      "climate": "Lämpötilan, sateen, auringon ja tuulen paneeli kertoo tämän vuoron keskimääräisen sään. Se vaihtelee kartan ja päivämäärän mukaan, etkä voi itse muuttaa sitä.",
+      "climate": "Lämpötilan, sateen, auringon ja tuulen paneeli kertoo nykyisen keskimääräisen sään. Se vaihtelee kartan ja päivämäärän mukaan, etkä voi itse muuttaa sitä.",
       "climateEffects": "Sää vaikuttaa maatalouteen sekä tuuli- ja aurinkovoimaan. Jos sato tai uusiutuvan sähkön tuotanto jää vähäiseksi, tarkista myös tämä.",
       "score": "”Pisteet” kertoo kokonaisuutena, kuinka tyytyväisiä asukkaat ovat elämään kaupungissa. Kun pisteet ovat matalat, etsi mikä asukkaita vaivaa.",
-      "budget": "Kaavio näyttää, miten kaupungin varat ovat muuttuneet viimeisten 24 vuoron aikana. Alla oleva mittari näyttää, kuinka monta kertaa ne kattavat seuraavan vuoron menot: vasen lovi on 1× ja oikea 10×.",
+      "budget": "Kaavio näyttää, miten kaupungin varat ovat muuttuneet ajan mittaan. Alla oleva mittari näyttää, kuinka monta kertaa ne kattavat menot, kun päivämäärä seuraavan kerran etenee: vasen lovi on 1× ja oikea 10×.",
       "budgetShortage": "Kun mittari lähestyy vasenta lovea, raha on loppumassa. Laske julkisten laitosten käyttöastetta tai keskeytä käynnissä olevia työmaita, ettei kassa tyhjene.",
       "budgetSurplus": "Kun mittari on selvästi oikean loven yli, rahaa on yli tarpeen. Rahan kasaaminen ei kasvata kaupunkia, joten sijoita se rohkeasti kehitykseen.",
       "dioramaFunds": "”Budjetti” vertaa seuraavan vuoron arvioituja menoja edellisen vuoron tuloihin. Vasemmalle kääntyvä mittari tarkoittaa, että menot ylittävät tulot; oikealla rahaa jää yli.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Kun mittari on oikealla, rahaa on yli tarpeen. Rahan kasaaminen ei kasvata kaupunkia, joten sijoita se rohkeasti kehitykseen.",
       "notifications": "Sireenikuvake kertoo varoituksista ja huomautuksista. Vilkkuva kuvake tai keltainen numero tarkoittaa, että kaupungissa on jokin ongelma.",
       "notificationActions": "Napsauttamalla kuvaketta pääset tutkimaan ongelmia ja niiden syitä tarkemmin.",
+      "date": "Tässä näkyy kaupungin nykyinen päivämäärä. Se etenee itsestään kuukauden tai viikon kerrallaan, ja joka kerta rakennustyöt edistyvät ja kaupunkiin muuttaa uusia asukkaita. Yhtä tällaista askelta kutsutaan nimellä ”vuoro”.",
+      "dateGauge": "Päivämäärä etenee, kun sen takana oleva mittari täyttyy. Jos haluat enemmän aikaa miettiä, lisää sitä +-painikkeella tai pysäytä päivämäärä napsauttamalla sitä. Siitä ei tule mitään haittaa.",
+      "dateAdvance": "Paina tätä painiketta, kun haluat edetä nopeammin. Pitkään painamalla päivämäärä etenee heti ilman vahvistusta.",
       "iconPanel": "Vasemman reunan painikkeilla hoidat monenlaisia kaupungin rakentamiseen liittyviä toimintoja, kuten teiden ja rakennusten rakentamisen, joukkoliikenteen, säädökset ja tilastojen tarkastelun. Kunkin toiminnon tarkempi ohje näytetään, kun avaat sen näkymän ensimmäisen kerran.",
       "displayTray": "Vasemmassa alakulmassa ovat näkymän pikapainikkeet. Yhdellä napilla näytät tai piilotat rakennukset, tiet, koriste-esineet kuten puut, tontit, korkeuskäyrät, kaupunginosat, hälytykset ja suunnitellut työt. Käytä niitä, kun rakennukset peittävät teitä."
     },

@@ -86,7 +86,7 @@
     "unsavedChanges": "Es gibt ungespeicherte Änderungen",
     "immigrationEnabled": "Zuwanderung erlauben",
     "proposalTitle": "Vorschläge",
-    "proposalDescription": "Legt fest, ob die Vorschläge am Ende jeder Runde jedes Mal bestätigt, ohne Rückfrage genehmigt oder gar nicht gemacht werden.",
+    "proposalDescription": "Legt fest, ob die Vorschläge nach dem Vorrücken des Datums jedes Mal bestätigt, ohne Rückfrage genehmigt oder gar nicht gemacht werden.",
     "proposalExpansion": "Straßenausbau",
     "proposalFacilities": "Bau öffentlicher Einrichtungen",
     "proposalModeAsk": "Jedes Mal fragen",

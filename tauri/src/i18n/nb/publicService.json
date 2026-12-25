@@ -86,7 +86,7 @@
     "unsavedChanges": "Du har ulagrede endringer",
     "immigrationEnabled": "Tillat innflytting",
     "proposalTitle": "Forslag",
-    "proposalDescription": "Velg om forslag på slutten av hver runde skal bekreftes hver gang, godkjennes uten å spørre eller ikke foreslås.",
+    "proposalDescription": "Velg om forslag som kommer etter at datoen har gått fremover, skal bekreftes hver gang, godkjennes uten å spørre eller ikke foreslås.",
     "proposalExpansion": "Veiutbygging",
     "proposalFacilities": "Bygging av offentlige anlegg",
     "proposalModeAsk": "Spør hver gang",

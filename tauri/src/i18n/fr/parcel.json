@@ -9,7 +9,7 @@
     "envNoise": "Bruit",
     "envCrime": "Délinquance",
     "envNature": "Nature",
-    "envNoData": "Les indicateurs d'environnement sont calculés lors de l'exécution de la simulation. Ils ne le sont pas encore.",
+    "envNoData": "Les indicateurs d'environnement ne sont pas encore calculés. Ils s'afficheront dès que la date avancera.",
     "restrictions": "Réglementation de construction",
     "zoneName": "Quartier",
     "landPrice": "Prix du terrain",

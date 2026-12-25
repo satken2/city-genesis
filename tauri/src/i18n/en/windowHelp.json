@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatic City Development",
-      "body": "Automatically generate road and land parcel plans all at once. In “Auto Expand,” simply choose how many blocks to expand by, and roads and parcels will be added in spots connected to the existing city. In “Area Fill,” the area you paint is laid out using patterns such as grid or suburban layouts.\nConfirmed roads start as “Construction Planned” and generate roadside parcels once completed. When vacant parcels run low, the city will also propose similar expansions at the end of a turn."
+      "body": "Automatically generate road and land parcel plans all at once. In “Auto Expand,” simply choose how many blocks to expand by, and roads and parcels will be added in spots connected to the existing city. In “Area Fill,” the area you paint is laid out using patterns such as grid or suburban layouts.\nConfirmed roads start as “Construction Planned” and generate roadside parcels once completed. When vacant parcels run low, the city will also propose similar expansions after the date moves forward."
     },
     "construction_projects": {
       "title": "Construction Projects",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regulations",
-      "body": "Set rules that apply across the entire city, including working hours, social security, education, speed limits, parking requirements, building maintenance, immigration, and auto-approval for end-of-turn proposals.\nRules on allowed building types and heights are set per district rather than here."
+      "body": "Set rules that apply across the entire city, including working hours, social security, education, speed limits, parking requirements, building maintenance, immigration, and auto-approval for proposals made after the date moves forward.\nRules on allowed building types and heights are set per district rather than here."
     },
     "city_statistics": {
       "title": "Statistics",

@@ -3,7 +3,7 @@
     "tab": "Plán domácnosti",
     "plan": "Příští plán",
     "details": "Zobrazit podrobnosti",
-    "noPlan": "Plán se zobrazí po další simulaci.",
+    "noPlan": "Plán se zobrazí, jakmile se datum posune.",
     "conditions": "Domácnost",
     "needs": "Denní potřeby",
     "choices": "Možnosti a objednávky",

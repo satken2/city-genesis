@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Otomatik şehir geliştirme",
-      "body": "Yol ve parsel planlarını topluca ve otomatik olarak oluşturur. “Otomatik Genişlet” sekmesinde yalnızca genişletilecek blok sayısını belirlemeniz yeterlidir; mevcut kentsel alana bağlanan yerler seçilerek yollar ve parseller eklenir. “Alan Geliştirme” ise boyadığınız alanı ızgara veya banliyö konut alanı gibi düzenlerle böler.\nOnaylanan yollar “İnşaat planlandı” durumuna geçer ve tamamlandığında yol kenarında parseller oluşur. Boş parseller azaldığında şehir de tur sonunda benzer genişleme önerileri sunar."
+      "body": "Yol ve parsel planlarını topluca ve otomatik olarak oluşturur. “Otomatik Genişlet” sekmesinde yalnızca genişletilecek blok sayısını belirlemeniz yeterlidir; mevcut kentsel alana bağlanan yerler seçilerek yollar ve parseller eklenir. “Alan Geliştirme” ise boyadığınız alanı ızgara veya banliyö konut alanı gibi düzenlerle böler.\nOnaylanan yollar “İnşaat planlandı” durumuna geçer ve tamamlandığında yol kenarında parseller oluşur. Boş parseller azaldığında şehir de tarih ilerledikten sonra benzer genişleme önerileri sunar."
     },
     "construction_projects": {
       "title": "İnşaat projeleri",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Yönetmelikler",
-      "body": "Şehrin tamamı için geçerli kuralları buradan belirlersiniz. Çalışma saatleri, sosyal güvenlik, eğitim, hız sınırları, otopark zorunluluğu, bina onarımı, göçmen kabulü ve tur sonunda gelen önerilerin otomatik onaylanması gibi ayarlar burada yer alır.\nİnşa edilebilecek bina türleri ve yükseklikleri buradan değil, her mahalle için ayrı ayrı belirlenir."
+      "body": "Şehrin tamamı için geçerli kuralları buradan belirlersiniz. Çalışma saatleri, sosyal güvenlik, eğitim, hız sınırları, otopark zorunluluğu, bina onarımı, göçmen kabulü ve tarih ilerledikten sonra gelen önerilerin otomatik onaylanması gibi ayarlar burada yer alır.\nİnşa edilebilecek bina türleri ve yükseklikleri buradan değil, her mahalle için ayrı ayrı belirlenir."
     },
     "city_statistics": {
       "title": "İstatistikler",

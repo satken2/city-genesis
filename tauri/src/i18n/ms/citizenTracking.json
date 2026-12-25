@@ -32,16 +32,16 @@
     "noRoute": "Tiada rute",
     "noVisits": "Tiada tempat untuk dituju.",
     "status": {
-      "not_ready": "Dipaparkan selepas simulasi dijalankan.",
-      "busy": "Tidak dapat dipaparkan semasa simulasi berjalan.",
+      "not_ready": "Dipaparkan selepas tarikh bergerak ke hadapan.",
+      "busy": "Tidak dapat dipaparkan semasa tarikh sedang dimajukan.",
       "no_home": "Sedang menunggu kediaman, jadi tiada rekod aktiviti.",
       "missing": "Warga kota ini tidak lagi tinggal di bandar.",
       "error": "Tidak dapat dimuatkan."
     },
     "empty": "Tiada warga kota yang sedang dijejak.",
     "pickFailed": {
-      "not_ready": "Jalankan simulasi untuk mengklik kereta dan pejalan kaki bagi melihat warga kota.",
-      "busy": "Warga kota tidak dapat dipaparkan semasa simulasi berjalan.",
+      "not_ready": "Selepas tarikh bergerak ke hadapan, anda boleh mengklik kereta dan pejalan kaki untuk melihat warga kota.",
+      "busy": "Warga kota tidak dapat dipaparkan semasa tarikh sedang dimajukan.",
       "none": "Warga kota dalam kereta atau pejalan kaki ini tidak ditemui.",
       "missing": "Warga kota ini tidak lagi tinggal di bandar.",
       "no_home": "Warga kota ini sedang menunggu kediaman.",

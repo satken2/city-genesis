@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Salvare automată",
-      "description": "La sfârșitul fiecărei ture suprascrie salvarea automată a orașului",
+      "description": "La fiecare avansare a datei suprascrie salvarea automată a orașului",
       "on": "Activat",
       "off": "Dezactivat"
     },
     "turnSky": {
-      "label": "Cerul în timpul turei",
-      "description": "Cum se schimbă cerul pe măsură ce trece timpul și în timpul calculării turei. Se face noapte doar cu opțiunea „Până noaptea”",
+      "label": "Schimbarea cerului",
+      "description": "Cum se schimbă cerul până la următoarea avansare a datei și în timpul acesteia. Se face noapte doar cu opțiunea „Până noaptea”",
       "noon": "Mereu zi",
       "evening": "Până seara",
       "night": "Până noaptea"

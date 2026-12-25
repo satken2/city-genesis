@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "当前日期",
-    "afterDate": "执行后的日期",
+    "afterDate": "推进后的日期",
     "epochCount": "回合数",
-    "message": "完成本回合的操作并推进时间吗？",
+    "message": "要推进日期吗？",
     "no": "否",
     "yes": "是",
-    "executing": "模拟执行中...",
+    "executing": "正在推进日期",
     "errorSteamLimit": "无法确认Steam认证，因此无法继续进行回合。（未认证状态下可游玩至人口{{limit}}人）",
     "errorAlreadyRunning": "另一个回合正在进行中。请在其完成后再试。",
-    "errorEditing": "请先完成编辑，再开始回合。",
-    "errorFailed": "回合执行失败：{{reason}}"
+    "errorEditing": "请先完成编辑，再推进日期。",
+    "errorFailed": "无法推进日期：{{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "（执行了{{count}}个回合）",
+    "epochCountSuffix": "（{{count}}个回合）",
     "sectionConstruction": "建设状况",
     "kindPath": "道路",
     "kindBuilding": "设施",
@@ -49,25 +49,6 @@
     "autoFacility": "已设置{{name}} {{count}} 处"
   },
   "epochProgress": {
-    "counter": "{{step}}（{{index}}/{{count}}）",
-    "steps": {
-      "route": "正在规划路线",
-      "prepare": "正在准备本期",
-      "transit": "正在安排公共交通",
-      "market": "正在交易商品",
-      "production": "正在生产与消费",
-      "commute": "正在上班上学",
-      "growth": "市民正在成长",
-      "evaluate": "正在评估城市",
-      "immigration": "正在接纳移民",
-      "labor": "正在寻找工作",
-      "spawn": "新店铺和公司正在开业",
-      "relocate": "正在搬家",
-      "construction": "正在建造建筑",
-      "finance": "正在整理资金流向",
-      "plan": "正在制定下期计划",
-      "incident": "正在应对火灾和事故",
-      "finalize": "正在汇总统计"
-    }
+    "counter": "{{label}}（{{index}}/{{count}}）"
   }
 }

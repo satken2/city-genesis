@@ -9,7 +9,7 @@
     "envNoise": "Hałas",
     "envCrime": "Przestępczość",
     "envNature": "Przyroda",
-    "envNoData": "Wskaźniki środowiskowe są obliczane podczas symulacji. Nie zostały jeszcze obliczone.",
+    "envNoData": "Wskaźniki środowiskowe nie zostały jeszcze obliczone. Pojawią się, gdy data przesunie się do przodu.",
     "restrictions": "Przepisy budowlane",
     "zoneName": "Dzielnica",
     "landPrice": "Cena gruntu",

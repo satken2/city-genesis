@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosticar novamente",
-    "note": "Rastreia as causas do problema passo a passo com base no resultado da última simulação. Depois de resolver, execute o próximo turno para atualizar o resultado.",
+    "note": "Rastreia as causas do problema passo a passo com base nos resultados mais recentes. Depois de resolver, os resultados serão atualizados quando a data avançar.",
     "noProblem": {
       "title": "Nenhum problema encontrado",
       "description": "No momento, não há problemas a relatar para este agente econômico."

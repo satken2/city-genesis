@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desenvolvimento urbano automático",
-      "body": "Cria automaticamente planos de estradas e lotes de uma só vez. Em «Expansão automática», basta escolher quantos quarteirões ampliar para que sejam acrescentadas estradas e lotes em locais ligados à malha urbana atual. Em «Desenvolvimento de área», a área pintada é dividida segundo modelos como quadrícula ou subúrbio residencial.\nAs estradas confirmadas ficam como «Construção planeada» e, ao serem concluídas, geram lotes junto a elas. Quando restam poucos lotes vagos, a cidade propõe também ampliações semelhantes no fim do turno."
+      "body": "Cria automaticamente planos de estradas e lotes de uma só vez. Em «Expansão automática», basta escolher quantos quarteirões ampliar para que sejam acrescentadas estradas e lotes em locais ligados à malha urbana atual. Em «Desenvolvimento de área», a área pintada é dividida segundo modelos como quadrícula ou subúrbio residencial.\nAs estradas confirmadas ficam como «Construção planeada» e, ao serem concluídas, geram lotes junto a elas. Quando restam poucos lotes vagos, a cidade propõe também ampliações semelhantes depois de a data avançar."
     },
     "construction_projects": {
       "title": "Projetos de construção",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regulamentos",
-      "body": "Define regras aplicáveis a toda a cidade, incluindo horário de trabalho, segurança social, educação, limites de velocidade, obrigação de estacionamento, reparação de edifícios, acolhimento de imigrantes e aprovação automática das propostas apresentadas no fim do turno.\nOs tipos e alturas de edifícios permitidos definem-se por bairro, não aqui."
+      "body": "Define regras aplicáveis a toda a cidade, incluindo horário de trabalho, segurança social, educação, limites de velocidade, obrigação de estacionamento, reparação de edifícios, acolhimento de imigrantes e aprovação automática das propostas apresentadas depois de a data avançar.\nOs tipos e alturas de edifícios permitidos definem-se por bairro, não aqui."
     },
     "city_statistics": {
       "title": "Estatísticas",

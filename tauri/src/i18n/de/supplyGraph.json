@@ -3,7 +3,7 @@
     "title": "Versorgungslage",
     "selected": "Ausgewählt",
     "providers": "Versorgungseinrichtungen für {{product}}",
-    "executing": "Während die Simulation läuft, ist die Versorgungsübersicht nicht verfügbar.",
+    "executing": "Während das Datum vorrückt, ist die Versorgungsübersicht nicht verfügbar.",
     "fetchError": "Die Versorgungslage konnte nicht geladen werden.",
     "activeCount": "In Betrieb {{active}} / {{count}}",
     "production": "Letzte Produktion: {{amount}} {{unit}}",

@@ -12,7 +12,7 @@
     "householdCount": "Değerlendirilen hane sayısı",
     "scoreHistory": "Memnuniyetin seyri",
     "epochLabel": "Tur {{epoch}}",
-    "noHistory": "Henüz geçmiş verisi yok. Lütfen bir tur çalıştırın.",
+    "noHistory": "Henüz geçmiş verisi yok. Tarih ilerlediğinde görünecek.",
     "points": "puan",
     "households": "hane",
     "avgNutrition": "Beslenme",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Hedef betiği",
-    "scriptHint": "Her turun sonunda yukarıdan aşağıya çalışır; hedefler yazıldıkları sırayla görünür. Koşul artık sağlanmadığında hedefin yeniden tamamlanmamış sayılması için sonuna keep=True ekleyin.",
+    "scriptHint": "Tarih her ilerlediğinde yukarıdan aşağıya çalışır; hedefler yazıldıkları sırayla görünür. Koşul artık sağlanmadığında hedefin yeniden tamamlanmamış sayılması için sonuna keep=True ekleyin.",
     "functions": "Kullanılabilir işlevler",
     "function": {
       "goal": "Hedef ekle (ad, koşul)",

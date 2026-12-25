@@ -32,16 +32,16 @@
     "noRoute": "Žádná trasa",
     "noVisits": "Nemá kam chodit.",
     "status": {
-      "not_ready": "Zobrazí se po spuštění simulace.",
-      "busy": "Během simulace nelze zobrazit.",
+      "not_ready": "Zobrazí se, jakmile se datum posune.",
+      "busy": "Zatímco se datum posouvá, nelze zobrazit.",
       "no_home": "Čeká na bydlení, proto není zaznamenána žádná činnost.",
       "missing": "Tento občan už ve městě nežije.",
       "error": "Nepodařilo se načíst."
     },
     "empty": "Nesledujete žádné občany.",
     "pickFailed": {
-      "not_ready": "Po spuštění simulace můžete kliknutím na auta a chodce zobrazit, o koho jde.",
-      "busy": "Během simulace nelze občany zobrazit.",
+      "not_ready": "Jakmile se datum posune, můžete kliknutím na auta a chodce zobrazit, o koho jde.",
+      "busy": "Zatímco se datum posouvá, nelze občany zobrazit.",
       "none": "Nepodařilo se zjistit, kdo sedí v tomto autě nebo jde pěšky.",
       "missing": "Tento občan už ve městě nežije.",
       "no_home": "Tento občan čeká na bydlení.",

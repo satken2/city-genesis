@@ -3,7 +3,7 @@
     "title": "Ellátási helyzet",
     "selected": "Kijelölve",
     "providers": "Ellátó létesítmények – {{product}}",
-    "executing": "A szimuláció futása közben az ellátási ábra nem érhető el.",
+    "executing": "A dátum léptetése közben az ellátási ábra nem érhető el.",
     "fetchError": "Nem sikerült betölteni az ellátási helyzetet.",
     "activeCount": "Működik: {{active}}/{{count}}",
     "production": "Legutóbbi termelés: {{amount}} {{unit}}",

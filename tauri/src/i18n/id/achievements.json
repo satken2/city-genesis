@@ -12,7 +12,7 @@
     "householdCount": "Rumah tangga yang dihitung",
     "scoreHistory": "Perkembangan kepuasan",
     "epochLabel": "Giliran {{epoch}}",
-    "noHistory": "Belum ada data riwayat. Jalankan giliran terlebih dahulu.",
+    "noHistory": "Belum ada data riwayat. Data akan muncul setelah tanggal maju.",
     "points": "poin",
     "households": "rumah tangga",
     "avgNutrition": "Gizi",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Skrip target",
-    "scriptHint": "Dijalankan dari atas ke bawah di akhir setiap giliran, dan target tampil sesuai urutan penulisan. Tambahkan keep=True di akhir sebuah target agar kembali belum tercapai saat syaratnya tidak lagi terpenuhi.",
+    "scriptHint": "Dijalankan dari atas ke bawah setiap kali tanggal maju, dan target tampil sesuai urutan penulisan. Tambahkan keep=True di akhir sebuah target agar kembali belum tercapai saat syaratnya tidak lagi terpenuhi.",
     "functions": "Fungsi yang tersedia",
     "function": {
       "goal": "Tambahkan target (nama, syarat)",

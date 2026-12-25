@@ -3,7 +3,7 @@
     "title": "供應情況",
     "selected": "目前選取",
     "providers": "{{product}}供應設施",
-    "executing": "模擬執行期間無法取得供應資訊。",
+    "executing": "日期推進期間無法取得供應資訊。",
     "fetchError": "無法取得供應資訊。",
     "activeCount": "運作 {{active}}／{{count}}",
     "production": "上次產量：{{amount}} {{unit}}",

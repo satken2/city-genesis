@@ -320,7 +320,7 @@
     "flowTabShopping": "Mua sắm",
     "flowTripsValue": "{{label}}: {{n}} lượt khứ hồi/ngày",
     "flowEmpty": "Không có dữ liệu di chuyển.",
-    "flowNotSimulated": "Lượt đi mua sắm sẽ hiển thị sau khi bạn chạy mô phỏng.",
+    "flowNotSimulated": "Lượt đi mua sắm sẽ hiển thị sau khi chuyển ngày.",
     "zonePopulationTitle": "Dân số theo khu vực",
     "zoneName": "Tên khu vực",
     "nightPopulation": "Ban đêm",

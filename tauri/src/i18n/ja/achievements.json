@@ -12,7 +12,7 @@
     "householdCount": "集計世帯数",
     "scoreHistory": "満足度の推移",
     "epochLabel": "ターン {{epoch}}",
-    "noHistory": "履歴データがありません。ターンを実行してください。",
+    "noHistory": "履歴データがありません。日付が進むと表示されます。",
     "points": "pt",
     "households": "世帯",
     "avgNutrition": "栄養",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "目標スクリプト",
-    "scriptHint": "ターンの終わりに上から実行し、書いた順に目標が並びます。goal の最後に keep=True を付けると、条件を満たさなくなったときに未達成へ戻ります。",
+    "scriptHint": "日付が進むたびに上から実行し、書いた順に目標が並びます。goal の最後に keep=True を付けると、条件を満たさなくなったときに未達成へ戻ります。",
     "functions": "使える関数",
     "function": {
       "goal": "目標を1つ加える(名前, 条件)",

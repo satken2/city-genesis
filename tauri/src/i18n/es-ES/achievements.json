@@ -12,7 +12,7 @@
     "householdCount": "Hogares considerados",
     "scoreHistory": "Evolución de la satisfacción",
     "epochLabel": "Turno {{epoch}}",
-    "noHistory": "No hay datos históricos. Ejecuta un turno.",
+    "noHistory": "No hay datos históricos. Aparecerán cuando avance la fecha.",
     "points": "pt",
     "households": "hogares",
     "avgNutrition": "Nutrición",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Script de objetivos",
-    "scriptHint": "Se ejecuta de arriba abajo al final de cada turno, y los objetivos aparecen en el orden escrito. Añade keep=True al final de un objetivo para que vuelva a quedar pendiente cuando deje de cumplirse su condición.",
+    "scriptHint": "Se ejecuta de arriba abajo cada vez que avanza la fecha, y los objetivos aparecen en el orden escrito. Añade keep=True al final de un objetivo para que vuelva a quedar pendiente cuando deje de cumplirse su condición.",
     "functions": "Funciones disponibles",
     "function": {
       "goal": "Añadir un objetivo (nombre, condición)",

@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Simulatie loopt",
+    "pending": "Datum gaat vooruit",
     "noData": "Geen gegevens",
     "actionError": "Het actiescherm kon niet worden geopend.",
     "indicators": {

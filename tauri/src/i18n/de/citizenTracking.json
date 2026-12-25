@@ -32,16 +32,16 @@
     "noRoute": "Keine Route",
     "noVisits": "Hat keine Ziele.",
     "status": {
-      "not_ready": "Wird nach dem Ausführen der Simulation angezeigt.",
-      "busy": "Während der Simulation nicht verfügbar.",
+      "not_ready": "Wird angezeigt, sobald das Datum vorrückt.",
+      "busy": "Nicht verfügbar, während das Datum vorrückt.",
       "no_home": "Wartet auf eine Wohnung, daher gibt es keine Aufzeichnungen.",
       "missing": "Dieser Bürger lebt nicht mehr in der Stadt.",
       "error": "Konnte nicht geladen werden."
     },
     "empty": "Es werden keine Bürger beobachtet.",
     "pickFailed": {
-      "not_ready": "Führen Sie die Simulation aus, um Autos und Fußgänger anzuklicken und die jeweiligen Bürger anzuzeigen.",
-      "busy": "Während der Simulation können keine Bürger angezeigt werden.",
+      "not_ready": "Sobald das Datum vorrückt, können Sie Autos und Fußgänger anklicken und die jeweiligen Bürger anzeigen.",
+      "busy": "Während das Datum vorrückt, können keine Bürger angezeigt werden.",
       "none": "Zu diesem Auto bzw. Fußgänger wurde kein Bürger gefunden.",
       "missing": "Dieser Bürger lebt nicht mehr in der Stadt.",
       "no_home": "Dieser Bürger wartet auf eine Wohnung.",

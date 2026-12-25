@@ -3,7 +3,7 @@
     "title": "Aprovizionare",
     "selected": "Selectat",
     "providers": "Furnizori pentru {{product}}",
-    "executing": "Diagrama de aprovizionare nu este disponibilă cât timp rulează simularea.",
+    "executing": "Diagrama de aprovizionare nu este disponibilă cât timp data avansează.",
     "fetchError": "Situația aprovizionării nu a putut fi încărcată.",
     "activeCount": "Active {{active}} / {{count}}",
     "production": "Producția precedentă: {{amount}} {{unit}}",

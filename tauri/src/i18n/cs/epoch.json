@@ -1,16 +1,16 @@
 {
   "epochConfirm": {
     "currentDate": "Aktuální datum",
-    "afterDate": "Datum po spuštění",
+    "afterDate": "Nové datum",
     "epochCount": "Počet kol",
-    "message": "Dokončit práci v tomto kole a posunout čas?",
+    "message": "Posunout datum?",
     "yes": "Ano",
     "no": "Ne",
-    "executing": "Probíhá simulace…",
+    "executing": "Datum se posouvá",
     "errorSteamLimit": "Ověření přes Steam se nepodařilo potvrdit, další kola proto nelze spustit. (Bez ověření lze hrát do počtu obyvatel {{limit}}.)",
     "errorAlreadyRunning": "Již probíhá jiné kolo. Zkuste to znovu, až skončí.",
-    "errorEditing": "Než spustíte kolo, dokončete úpravy.",
-    "errorFailed": "Kolo se nepodařilo spustit: {{reason}}"
+    "errorEditing": "Než posunete datum, dokončete úpravy.",
+    "errorFailed": "Datum se nepodařilo posunout: {{reason}}"
   },
   "epochResult": {
     "epochCountSuffix": "(počet kol: {{count}})",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} – postaveno: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Mapování dopravní sítě",
-      "prepare": "Příprava tohoto kola",
-      "transit": "Zajišťování veřejné dopravy",
-      "market": "Obchodování se zbožím",
-      "production": "Výroba a spotřeba",
-      "commute": "Cesty do práce a do školy",
-      "growth": "Občané dospívají",
-      "evaluate": "Hodnocení města",
-      "immigration": "Přijímání přistěhovalců",
-      "labor": "Hledání práce",
-      "spawn": "Vznikají nové obchody a firmy",
-      "relocate": "Stěhování domácností",
-      "construction": "Výstavba budov",
-      "finance": "Vypořádání financí",
-      "plan": "Plánování dalšího kola",
-      "incident": "Zásahy u požárů a nehod",
-      "finalize": "Sestavování statistik"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

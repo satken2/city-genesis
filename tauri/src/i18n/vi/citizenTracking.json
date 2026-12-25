@@ -32,16 +32,16 @@
     "noRoute": "Không có lộ trình",
     "noVisits": "Không có nơi nào để đi.",
     "status": {
-      "not_ready": "Sẽ hiển thị sau khi chạy mô phỏng.",
-      "busy": "Không thể hiển thị trong khi đang mô phỏng.",
+      "not_ready": "Sẽ hiển thị sau khi chuyển ngày.",
+      "busy": "Không thể hiển thị trong khi đang chuyển ngày.",
       "no_home": "Đang chờ nhà ở nên chưa có ghi nhận hoạt động.",
       "missing": "Công dân này không còn sống ở thành phố.",
       "error": "Không thể tải."
     },
     "empty": "Chưa theo dõi công dân nào.",
     "pickFailed": {
-      "not_ready": "Hãy chạy mô phỏng để có thể nhấp vào xe hoặc người đi bộ và xem đó là công dân nào.",
-      "busy": "Không thể hiển thị công dân trong khi đang mô phỏng.",
+      "not_ready": "Sau khi chuyển ngày, bạn có thể nhấp vào xe hoặc người đi bộ để xem đó là công dân nào.",
+      "busy": "Không thể hiển thị công dân trong khi đang chuyển ngày.",
       "none": "Không tìm thấy công dân trên chiếc xe hoặc người đi bộ này.",
       "missing": "Công dân này không còn sống ở thành phố.",
       "no_home": "Công dân này đang chờ nhà ở.",

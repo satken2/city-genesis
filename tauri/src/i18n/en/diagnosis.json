@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Re-diagnose",
-    "note": "Traces the causes of the problem based on the last simulation result. After fixing, run the next turn to refresh.",
+    "note": "Traces the causes of the problem based on the latest results. After you fix something, the results update once the date moves forward.",
     "noProblem": {
       "title": "No problems found",
       "description": "There is nothing to report for this agent right now."

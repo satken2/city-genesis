@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Data atual",
-    "afterDate": "Data após a execução",
+    "afterDate": "Nova data",
     "epochCount": "Número de turnos",
-    "message": "Concluir o trabalho deste turno e avançar o tempo?",
+    "message": "Avançar a data?",
     "no": "Não",
     "yes": "Sim",
-    "executing": "Executando a simulação...",
+    "executing": "Avançando a data",
     "errorSteamLimit": "Não foi possível confirmar a autenticação da Steam, por isso não é possível executar mais turnos. (Sem autenticação, é possível jogar até uma população de {{limit}} pessoas.)",
     "errorAlreadyRunning": "Outro turno já está em execução. Tente novamente quando ele terminar.",
-    "errorEditing": "Conclua a edição antes de iniciar o turno.",
-    "errorFailed": "Falha ao executar o turno: {{reason}}"
+    "errorEditing": "Conclua a edição antes de avançar a data.",
+    "errorFailed": "Não foi possível avançar a data: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} turnos executados)",
+    "epochCountSuffix": "({{count}} turnos)",
     "sectionConstruction": "Situação das obras",
     "kindPath": "Via",
     "kindBuilding": "Instalação",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} instalado(s): {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Mapeando a rede de transporte",
-      "prepare": "Preparando este período",
-      "transit": "Organizando o transporte público",
-      "market": "Negociando mercadorias",
-      "production": "Produzindo e consumindo",
-      "commute": "Indo ao trabalho e à escola",
-      "growth": "Os cidadãos estão crescendo",
-      "evaluate": "Avaliando a cidade",
-      "immigration": "Recebendo imigrantes",
-      "labor": "Procurando emprego",
-      "spawn": "Abrindo novas lojas e empresas",
-      "relocate": "Fazendo mudanças",
-      "construction": "Construindo edifícios",
-      "finance": "Organizando o fluxo de dinheiro",
-      "plan": "Planejando o próximo período",
-      "incident": "Atendendo a incêndios e acidentes",
-      "finalize": "Compilando estatísticas"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

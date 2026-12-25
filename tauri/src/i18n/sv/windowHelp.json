@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatisk stadsutveckling",
-      "body": "Skapar planer för vägar och tomter samlat och automatiskt. I ”Auto-utbyggnad” väljer du bara hur många kvarter du vill utöka med, så väljs platser som ansluter till den befintliga staden och fylls på med vägar och tomter. I ”Områdesutveckling” delas det målade området in efter ett mönster som rutnät eller förort.\nBekräftade vägar får statusen ”Bygge planerat” och skapar tomter längs vägen när de är klara. När det blir ont om lediga tomter föreslår staden också liknande utbyggnader i slutet av en omgång."
+      "body": "Skapar planer för vägar och tomter samlat och automatiskt. I ”Auto-utbyggnad” väljer du bara hur många kvarter du vill utöka med, så väljs platser som ansluter till den befintliga staden och fylls på med vägar och tomter. I ”Områdesutveckling” delas det målade området in efter ett mönster som rutnät eller förort.\nBekräftade vägar får statusen ”Bygge planerat” och skapar tomter längs vägen när de är klara. När det blir ont om lediga tomter föreslår staden också liknande utbyggnader när datumet har gått framåt."
     },
     "construction_projects": {
       "title": "Byggprojekt",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Regler",
-      "body": "Bestäm regler som gäller för hela staden, bland annat arbetstider, social trygghet, utbildning, hastighetsgränser, parkeringskrav, reparation av byggnader, invandring och automatiskt godkännande av förslag i slutet av en omgång.\nVilka typer av byggnader och vilka höjder som är tillåtna bestäms inte här utan per stadsdel."
+      "body": "Bestäm regler som gäller för hela staden, bland annat arbetstider, social trygghet, utbildning, hastighetsgränser, parkeringskrav, reparation av byggnader, invandring och automatiskt godkännande av förslag som kommer när datumet har gått framåt.\nVilka typer av byggnader och vilka höjder som är tillåtna bestäms inte här utan per stadsdel."
     },
     "city_statistics": {
       "title": "Statistik",

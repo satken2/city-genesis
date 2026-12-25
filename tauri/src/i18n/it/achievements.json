@@ -12,7 +12,7 @@
     "householdCount": "Nuclei familiari valutati",
     "scoreHistory": "Andamento della soddisfazione",
     "epochLabel": "Turno {{epoch}}",
-    "noHistory": "Nessun dato storico. Esegui un turno.",
+    "noHistory": "Nessun dato storico. Apparirà quando la data avanzerà.",
     "points": "pt",
     "households": "nuclei",
     "avgNutrition": "Alimentazione",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Script degli obiettivi",
-    "scriptHint": "Viene eseguito dall'alto in basso alla fine di ogni turno e gli obiettivi compaiono nell'ordine scritto. Aggiungi keep=True alla fine di un obiettivo per farlo tornare incompleto quando la condizione non è più soddisfatta.",
+    "scriptHint": "Viene eseguito dall'alto in basso ogni volta che la data avanza e gli obiettivi compaiono nell'ordine scritto. Aggiungi keep=True alla fine di un obiettivo per farlo tornare incompleto quando la condizione non è più soddisfatta.",
     "functions": "Funzioni disponibili",
     "function": {
       "goal": "Aggiungi un obiettivo (nome, condizione)",

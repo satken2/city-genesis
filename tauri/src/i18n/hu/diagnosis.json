@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Újradiagnosztizálás",
-    "note": "A legutóbbi szimuláció eredménye alapján lépésről lépésre visszavezeti a probléma okait. A javítás után futtasd le a következő kört az eredmények frissítéséhez.",
+    "note": "A legutóbbi eredmények alapján lépésről lépésre visszavezeti a probléma okait. A javítás után az eredmények a dátum előrelépésekor frissülnek.",
     "noProblem": {
       "title": "Nem található probléma",
       "description": "Ennél a gazdasági szereplőnél jelenleg nincs jelentendő zavar."

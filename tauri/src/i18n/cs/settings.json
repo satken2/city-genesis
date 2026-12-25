@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automatické ukládání",
-      "description": "Na konci každého kola přepíše automatické uložení města",
+      "description": "Při každém posunutí data přepíše automatické uložení města",
       "on": "Zapnuto",
       "off": "Vypnuto"
     },
     "turnSky": {
-      "label": "Obloha během kola",
-      "description": "Jak se obloha mění, zatímco běží čas a počítá se kolo. Noc nastane jen při volbě „Do noci“",
+      "label": "Proměny oblohy",
+      "description": "Jak se obloha mění před dalším posunutím data a během něj. Noc nastane jen při volbě „Do noci“",
       "noon": "Stále den",
       "evening": "Do večera",
       "night": "Do noci"

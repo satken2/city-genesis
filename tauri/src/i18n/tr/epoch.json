@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Bugünkü tarih",
-    "afterDate": "Çalıştırma sonrası tarih",
+    "afterDate": "Yeni tarih",
     "epochCount": "Tur sayısı",
-    "message": "Bu turdaki işlemleri bitirip zamanı ilerletmek istiyor musunuz?",
+    "message": "Tarihi ilerletmek istiyor musunuz?",
     "no": "Hayır",
     "yes": "Evet",
-    "executing": "Simülasyon çalışıyor...",
+    "executing": "Tarih ilerletiliyor",
     "errorSteamLimit": "Steam kimlik doğrulaması onaylanamadığından daha fazla tur çalıştırılamaz. (Doğrulama olmadan nüfus {{limit}} kişiye ulaşana kadar oynayabilirsiniz.)",
     "errorAlreadyRunning": "Başka bir tur çalışıyor. Bittikten sonra tekrar çalıştırın.",
-    "errorEditing": "Turu başlatmadan önce düzenlemeyi bitirin.",
-    "errorFailed": "Tur çalıştırılamadı: {{reason}}"
+    "errorEditing": "Tarihi ilerletmeden önce düzenlemeyi bitirin.",
+    "errorFailed": "Tarih ilerletilemedi: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} tur çalıştırıldı)",
+    "epochCountSuffix": "({{count}} tur)",
     "sectionConstruction": "İnşaat durumu",
     "kindPath": "Yol",
     "kindBuilding": "Tesis",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} kuruldu: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Ulaşım ağı inceleniyor",
-      "prepare": "Bu tur için hazırlık yapılıyor",
-      "transit": "Toplu taşıma düzenleniyor",
-      "market": "Mallar alınıp satılıyor",
-      "production": "Üretim ve tüketim yapılıyor",
-      "commute": "İşe ve okula gidiliyor",
-      "growth": "Vatandaşlar büyüyor",
-      "evaluate": "Şehrin değerlendirmesi hesaplanıyor",
-      "immigration": "Göçmenler kabul ediliyor",
-      "labor": "İş aranıyor",
-      "spawn": "Yeni dükkânlar ve şirketler açılıyor",
-      "relocate": "Taşınmalar yapılıyor",
-      "construction": "Binalar inşa ediliyor",
-      "finance": "Para akışları düzenleniyor",
-      "plan": "Bir sonraki plan hazırlanıyor",
-      "incident": "Yangınlara ve kazalara müdahale ediliyor",
-      "finalize": "İstatistikler derleniyor"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

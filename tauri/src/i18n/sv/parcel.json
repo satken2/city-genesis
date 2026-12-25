@@ -9,7 +9,7 @@
     "envNoise": "Buller",
     "envCrime": "Brottslighet",
     "envNature": "Natur",
-    "envNoData": "Miljövärdena beräknas när simuleringen körs. De har inte beräknats ännu.",
+    "envNoData": "Miljövärdena har inte beräknats ännu. De visas när datumet går framåt.",
     "restrictions": "Byggregler",
     "zoneName": "Stadsdel",
     "landPrice": "Markpris",

@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosticer igen",
-    "note": "Følger årsagerne til problemet trin for trin ud fra det seneste simuleringsresultat. Når du har rettet problemet, bliver resultatet opdateret, når du kører næste runde.",
+    "note": "Følger årsagerne til problemet trin for trin ud fra de seneste resultater. Når du har rettet problemet, bliver resultaterne opdateret, næste gang datoen rykker frem.",
     "noProblem": {
       "title": "Ingen problemer fundet",
       "description": "Der er ingen problemer at rapportere for denne aktør lige nu."

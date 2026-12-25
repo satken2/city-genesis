@@ -86,7 +86,7 @@
     "unsavedChanges": "Máte neuložené změny",
     "immigrationEnabled": "Povolit přistěhovalectví",
     "proposalTitle": "Návrhy",
-    "proposalDescription": "Zvolte, zda se návrhy na konci každého kola mají pokaždé potvrzovat, schvalovat bez potvrzení, nebo vůbec nenavrhovat.",
+    "proposalDescription": "Zvolte, zda se návrhy po posunutí data mají pokaždé potvrzovat, schvalovat bez potvrzení, nebo vůbec nenavrhovat.",
     "proposalExpansion": "Rozšiřování silnic",
     "proposalFacilities": "Výstavba veřejných zařízení",
     "proposalModeAsk": "Pokaždé se zeptat",

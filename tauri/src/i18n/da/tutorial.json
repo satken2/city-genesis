@@ -3,7 +3,7 @@
     "startButton": "Start",
     "controls": {
       "title": "Grundlæggende styring",
-      "description": "Lær, hvad du sigter efter som borgmester, og hvordan du planlægger, før du lader tiden gå. Se dig omkring i byen for at forstå, hvordan bygninger, ikoner, jernbaner, havne og lufthavn fungerer. Forbind derefter en vej til en forstad, skaf el og vand til et hjem, og få en metro til at køre.",
+      "description": "Lær, hvad du sigter efter som borgmester, og hvordan du planlægger, før du rykker datoen frem. Se dig omkring i byen for at forstå, hvordan bygninger, ikoner, jernbaner, havne og lufthavn fungerer. Forbind derefter en vej til en forstad, skaf el og vand til et hjem, og få en metro til at køre.",
       "step1": {
         "title": "Byg en by som borgmester",
         "role": "City Genesis er et spil, hvor du som borgmester får en by til at vokse. Du planlægger veje og anlæg og bestemmer, hvordan jorden bruges, hvilke skatter der gælder, og hvor mange penge den offentlige service får. Din opgave som borgmester er at skabe en by, hvor indbyggerne kan leve i velstand og tryghed."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Lad byen vokse af sig selv",
-        "run": "Nu skal du selv øve dig i at bygge en by. Vi begynder med det mest grundlæggende: hvordan du spiller en runde. Spillet er turbaseret, og tiden i byen står stille, indtil du går videre til næste runde. Hold »Start« i cockpittet nede for at lade der gå en måned.",
+        "run": "Nu skal du selv øve dig i at bygge en by. Byggeri og flytninger sker, efterhånden som datoen rykker frem. Under tutorialen rykker datoen ikke frem af sig selv, så hold knappen »Ryk datoen frem« i cockpittet nede for at gå en måned frem.",
         "proposal": "Det er et stort arbejde at trække hver eneste lille vej i hånden, så spillet kan lave veje automatisk, når byen har få ledige arealer. De foreslåede veje kan nogle gange være lidt unaturlige, så se dem godt igennem, før du trykker på »OK«.",
         "explain": "De veje, du godkendte, er føjet til byggeplanerne. Byggeriet er ikke begyndt endnu, så hvis der er veje, du ikke har brug for, kan du slette byggeplanerne for dem."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Gør vejen færdig",
-        "description": "Det tager et stykke tid at bygge en vej. Lad der gå omkring 2–3 måneder, og vent, til vejen er færdig."
+        "description": "Det tager et stykke tid at bygge en vej. Ryk datoen omkring 2–3 måneder frem, og vent, til vejen er færdig."
       },
       "step15": {
         "title": "Parcellerne er klar",
-        "description": "Vejen er færdig, og der er opstået parceller langs den. Når du opfører en bygning, foregår det stort set på samme måde: Placer den, hvor du vil, lad tiden gå, og vent, mens byggeriet skrider frem."
+        "description": "Vejen er færdig, og der er opstået parceller langs den. Når du opfører en bygning, foregår det stort set på samme måde: Placer den, hvor du vil, og vent, til byggeriet bliver færdigt, mens datoen rykker frem."
       },
       "step16": {
         "title": "Tjek, om der er el",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Bekræft elforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, og vent på, at strømmen fra havvindmølleparken når transformerstationen. Der går omkring to måneder, før transformerstationen er i gang."
+        "description": "Tryk på knappen »Ryk datoen frem«, og vent på, at strømmen fra havvindmølleparken når transformerstationen. Der går omkring to måneder, før transformerstationen er i gang."
       },
       "step20": {
         "title": "Tjek lyset igen",
-        "description": "Besøg den samme husstand ved den røde markør igen. Er der stadig mørkt, så gå ud med Esc, lad tiden gå, og kom tilbage.",
+        "description": "Besøg den samme husstand ved den røde markør igen. Er der stadig mørkt, så gå ud med Esc, ryk datoen frem, og kom tilbage.",
         "night": "Lad os se på byen om natten en gang til. Nu er der lys i byen, som var mørk før."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Bekræft vandforsyningen",
-        "description": "Tryk på »Start« for at lade tiden gå, klik på vanddistributionsstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at »Modtaget mængde« for »Råvand under tryk« ikke er 0. Det kan tage nogle måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
+        "description": "Tryk på knappen »Ryk datoen frem«, klik på vanddistributionsstationen for at åbne dens detaljer, og tjek under fanen »Udbud, efterspørgsel og handel«, at »Modtaget mængde« for »Råvand under tryk« ikke er 0. Det kan tage nogle måneder, før der kommer arbejdere til vandindtaget, og vandet når frem."
       },
       "step26": {
         "title": "Indlem forstadsboligområdet",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Få metroen til at køre",
-        "run": "Det tager tid, før køretøjerne når frem til linjen og begynder at køre. Lad der gå 1–2 måneder.",
+        "run": "Det tager tid, før køretøjerne når frem til linjen og begynder at køre. Ryk datoen 1–2 måneder frem.",
         "watch": "Metroen kører. Monorail, LRT, busser, færger og godstog kommer i gang på samme måde, når du åbner en linje."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Spring tutorialen over",
     "hudGuide": {
       "welcome": "Velkommen til City Genesis. Her er en kort gennemgang af knapperne for dig, der er ny.",
-      "turnSystem": "Spillet er turbaseret. Mens du planlægger eller foretager ændringer, står byen stille.",
-      "turnAdvance": "Tiden går kun en måned eller en uge frem, når måleren bag datoen er fuld, eller når du trykker på »Start«.",
-      "turnTimer": "Til venstre ser du den aktuelle dato i spillet. Måleren bag den fyldes lidt efter lidt, og når den er fuld, kører runden automatisk.",
-      "turnTimerControl": "Den er bare en pejling. Mangler du tid, kan du lægge mere til med + eller klikke på datoen for at sætte tiden på pause. Der er ingen straf for at lægge ekstra tid til.",
-      "turnExecute": "Har du ikke mere at gøre i denne runde, så tryk på »Start« til højre for at køre runden med det samme.",
-      "turnExecuteActions": "Klik for at åbne menuen for runden, eller hold knappen nede for at køre runden straks uden at åbne menuen.",
       "display": "Øjeikonet skjuler eller viser objekter i byen og farvelægger dem efter data.",
       "map": "Kortikonet åbner et fladt kort over hele byen.",
       "tracking": "Overvågningskameraet lader dig søge efter indbyggere på navn og følge bestemte borgeres hverdag.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Bygninger og veje, der allerede er under opførelse eller færdige, kan ikke fjernes her. De skal rives ned.",
       "services": "Målerne med lyn, vanddråbe og skib viser, hvor meget luft der er i el-, vand- og handelskapaciteten. Jo tættere på fuld, desto mindre reserve er der tilbage.",
       "weather": "Klik på vejrikonet for at skifte vejr. Det er rent visuelt og påvirker ikke byens udvikling.",
-      "climate": "Panelet med temperatur, nedbør, sol og vind viser rundens gennemsnitlige vejrforhold. De styres af kortet og datoen og kan ikke ændres manuelt.",
+      "climate": "Panelet med temperatur, nedbør, sol og vind viser de aktuelle gennemsnitlige vejrforhold. De styres af kortet og datoen og kan ikke ændres manuelt.",
       "climateEffects": "Forholdene påvirker landbrug samt vind- og solenergi. Kig her, hvis høsten eller den grønne strømproduktion er lav.",
       "score": "»Score« viser samlet set, hvor tilfredse indbyggerne er med livet i byen. Er den lav, så find ud af, hvad der generer dem.",
-      "budget": "Diagrammet viser, hvordan byens midler har ændret sig i de seneste 24 runder. Måleren nedenunder viser, hvor mange gange de dækker næste rundes udgifter: venstre hak er 1×, højre hak 10×.",
+      "budget": "Diagrammet viser, hvordan byens midler har ændret sig over tid. Måleren nedenunder viser, hvor mange gange de dækker udgifterne, næste gang datoen rykker frem: venstre hak er 1×, højre hak 10×.",
       "budgetShortage": "Nærmer måleren sig det venstre hak, er pengene ved at slippe op. Skru ned for driften på offentlige anlæg eller sæt igangværende byggeri på pause, så kassen ikke løber tør.",
       "budgetSurplus": "Er måleren langt forbi det højre hak, har du penge til overs. Penge på kistebunden får ikke byen til at vokse, så invester dem aktivt.",
       "dioramaFunds": "»Budget« sammenligner næste rundes forventede udgifter med forrige rundes indtægter. Mod venstre overstiger udgifterne indtægterne; mod højre er der penge i overskud.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Peger måleren mod højre, har du penge til overs. Penge på kistebunden får ikke byen til at vokse, så invester dem aktivt.",
       "notifications": "Sireneikonet viser advarsler og bemærkninger. Blinker det eller har et gult tal, er der et problem et sted i byen.",
       "notificationActions": "Klik på ikonet for at undersøge problemet og finde årsagen.",
+      "date": "Her vises den aktuelle dato i byen. Den rykker frem af sig selv, en måned eller en uge ad gangen, og hver gang skrider byggeriet frem, og nye indbyggere flytter ind. Sådan et trin kaldes en »runde«.",
+      "dateGauge": "Når måleren bag datoen er fuld, rykker datoen frem. Mangler du tid til at tænke, kan du lægge mere til med + eller klikke på datoen for at sætte den på pause. Der er ingen straf for det.",
+      "dateAdvance": "Tryk på denne knap, når du vil hurtigere videre. Hold den nede for at rykke datoen frem med det samme uden bekræftelse.",
       "iconPanel": "Med knapperne langs venstre kant kan du udføre forskellige opgaver i bybyggeriet, som at anlægge veje og bygninger, oprette offentlig transport, fastsætte regler og se statistik. En nærmere forklaring for hver funktion vises første gang, du åbner dens panel.",
       "displayTray": "Nederst til venstre ligger visningsknapperne. Med ét klik slår du bygninger, veje, dekorationsobjekter som træer, parceller, højdekurver, bydele, advarsler og planlagte arbejder til eller fra. Brug dem, når bygninger dækker for vejene."
     },

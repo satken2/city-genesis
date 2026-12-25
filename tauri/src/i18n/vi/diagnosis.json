@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Chẩn đoán lại",
-    "note": "Dựa trên kết quả mô phỏng lần trước, lần lượt lần theo nguyên nhân của vấn đề. Sau khi khắc phục, hãy chạy lượt tiếp theo để cập nhật kết quả.",
+    "note": "Dựa trên kết quả gần nhất, lần lượt lần theo nguyên nhân của vấn đề. Sau khi bạn khắc phục, kết quả sẽ được cập nhật khi chuyển ngày.",
     "noProblem": {
       "title": "Không tìm thấy vấn đề",
       "description": "Hiện chủ thể kinh tế này không có trục trặc nào cần báo cáo."

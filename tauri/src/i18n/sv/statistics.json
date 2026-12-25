@@ -320,7 +320,7 @@
     "flowTabShopping": "Inköp",
     "flowTripsValue": "{{label}}: {{n}} tur och retur/dag",
     "flowEmpty": "Det finns inga resedata.",
-    "flowNotSimulated": "Inköpsresor visas när du har kört simuleringen.",
+    "flowNotSimulated": "Inköpsresor visas när datumet går framåt.",
     "zonePopulationTitle": "Befolkning per stadsdel",
     "zoneName": "Stadsdel",
     "nightPopulation": "Natt",

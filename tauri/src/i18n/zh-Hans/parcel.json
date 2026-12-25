@@ -9,7 +9,7 @@
     "envNoise": "噪音",
     "envCrime": "犯罪",
     "envNature": "自然",
-    "envNoData": "环境值在执行模拟时计算，目前尚未计算。",
+    "envNoData": "环境值尚未计算。日期推进后将会显示。",
     "restrictions": "建筑法规",
     "zoneName": "所属地区",
     "landPrice": "地价",

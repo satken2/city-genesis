@@ -3,7 +3,7 @@
     "title": "Status pasokan",
     "selected": "Dipilih",
     "providers": "Fasilitas pemasok {{product}}",
-    "executing": "Diagram pasokan tidak dapat dimuat karena simulasi sedang berjalan.",
+    "executing": "Diagram pasokan tidak dapat dimuat selama tanggal sedang dimajukan.",
     "fetchError": "Tidak dapat memuat status pasokan.",
     "activeCount": "Beroperasi {{active}}/{{count}}",
     "production": "Produksi terakhir: {{amount}} {{unit}}",

@@ -3,7 +3,7 @@
     "title": "Stan dostaw",
     "selected": "Wybrane",
     "providers": "Obiekty dostarczające: {{product}}",
-    "executing": "Nie można pobrać schematu dostaw podczas symulacji.",
+    "executing": "Nie można pobrać schematu dostaw podczas przesuwania daty.",
     "fetchError": "Nie udało się pobrać stanu dostaw.",
     "activeCount": "Czynne {{active}} / {{count}}",
     "production": "Ostatnia produkcja: {{amount}} {{unit}}",

@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Sauvegarde automatique",
-      "description": "À la fin de chaque tour, écrase la sauvegarde automatique de la ville",
+      "description": "Chaque fois que la date avance, écrase la sauvegarde automatique de la ville",
       "on": "Activé",
       "off": "Désactivé"
     },
     "turnSky": {
-      "label": "Ciel pendant un tour",
-      "description": "Évolution du ciel pendant le compte à rebours et le calcul d'un tour. La nuit ne tombe qu'avec « Jusqu'à la nuit »",
+      "label": "Évolution du ciel",
+      "description": "Aspect du ciel en attendant que la date avance, puis pendant qu'elle avance. La nuit ne tombe qu'avec « Jusqu'à la nuit »",
       "noon": "Toujours le jour",
       "evening": "Jusqu'au soir",
       "night": "Jusqu'à la nuit"

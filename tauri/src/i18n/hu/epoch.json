@@ -1,19 +1,19 @@
 {
   "epochConfirm": {
     "currentDate": "Jelenlegi dátum",
-    "afterDate": "Dátum a futtatás után",
+    "afterDate": "Új dátum",
     "epochCount": "Körök száma",
-    "message": "Befejezed a kör teendőit, és előrelépteted az időt?",
+    "message": "Előrelépteted a dátumot?",
     "yes": "Igen",
     "no": "Nem",
-    "executing": "Szimuláció fut…",
+    "executing": "Dátumléptetés folyamatban",
     "errorSteamLimit": "A Steam-hitelesítés nem erősíthető meg, ezért több kör nem futtatható. (Hitelesítés nélkül legfeljebb {{limit}} fős népességig lehet játszani.)",
     "errorAlreadyRunning": "Már fut egy másik kör. Ha véget ért, próbáld újra.",
-    "errorEditing": "A kör indítása előtt fejezd be a szerkesztést.",
-    "errorFailed": "Nem sikerült lefuttatni a kört: {{reason}}"
+    "errorEditing": "A dátum léptetése előtt fejezd be a szerkesztést.",
+    "errorFailed": "Nem sikerült léptetni a dátumot: {{reason}}"
   },
   "epochResult": {
-    "epochCountSuffix": "({{count}} kör lefuttatva)",
+    "epochCountSuffix": "({{count}} kör)",
     "sectionConstruction": "Építkezések",
     "kindPath": "Út",
     "kindBuilding": "Létesítmény",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} – elhelyezve: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "A közlekedési hálózat feltérképezése",
-      "prepare": "Felkészülés az időszakra",
-      "transit": "A tömegközlekedés megszervezése",
-      "market": "Kereskedés az árukkal",
-      "production": "Termelés és fogyasztás",
-      "commute": "Munkába és iskolába járás",
-      "growth": "A polgárok felnőnek",
-      "evaluate": "A város értékelése",
-      "immigration": "Bevándorlók fogadása",
-      "labor": "Munkakeresés",
-      "spawn": "Új boltok és cégek nyílnak",
-      "relocate": "Költözések",
-      "construction": "Épületek építése",
-      "finance": "A pénzforgalom elszámolása",
-      "plan": "A következő időszak tervezése",
-      "incident": "Reagálás tüzekre és balesetekre",
-      "finalize": "Statisztikák összesítése"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

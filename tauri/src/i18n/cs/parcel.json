@@ -9,7 +9,7 @@
     "envNoise": "Hluk",
     "envCrime": "Kriminalita",
     "envNature": "Příroda",
-    "envNoData": "Prostředí se vypočítává při běhu simulace. Zatím vypočítáno nebylo.",
+    "envNoData": "Prostředí zatím nebylo vypočítáno. Zobrazí se, jakmile se datum posune.",
     "restrictions": "Stavební regulace",
     "zoneName": "Čtvrť",
     "landPrice": "Cena pozemku",

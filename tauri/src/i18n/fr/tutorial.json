@@ -3,7 +3,7 @@
     "startButton": "Commencer",
     "controls": {
       "title": "Commandes de base",
-      "description": "Découvrez votre objectif de maire et comment planifier avant de faire avancer le temps. Visitez la ville pour voir à quoi servent les bâtiments, les icônes, les trains, les ports et l’aéroport, puis reliez une route à une banlieue, apportez l’électricité et l’eau à un logement et mettez un métro en service.",
+      "description": "Découvrez votre objectif de maire et comment planifier avant de faire avancer la date. Visitez la ville pour voir à quoi servent les bâtiments, les icônes, les trains, les ports et l’aéroport, puis reliez une route à une banlieue, apportez l’électricité et l’eau à un logement et mettez un métro en service.",
       "step1": {
         "title": "Commencez à bâtir en tant que maire",
         "role": "Dans City Genesis, vous développez une ville en tant que maire. Vous planifiez la construction des routes et des équipements, et vous décidez de l’usage des terrains, des impôts et des budgets consacrés aux services publics. Votre mission de maire : bâtir une ville où les habitants vivent dans l’aisance et en toute tranquillité."
@@ -89,7 +89,7 @@
       },
       "step12": {
         "title": "Laisser la ville s’étendre toute seule",
-        "run": "À partir d’ici, vous allez vous exercer à bâtir une ville par vous-même. Commençons par le plus élémentaire : faire avancer les tours. Le jeu se déroule au tour par tour, et le temps ne s’écoule pas dans la ville tant que vous ne faites pas avancer le tour. Maintenez « Démarrer » enfoncé dans le cockpit pour avancer d’un mois.",
+        "run": "À partir d’ici, vous allez vous exercer à bâtir une ville par vous-même. Les travaux et les emménagements progressent à mesure que la date avance. Pendant le tutoriel, la date n’avance pas toute seule : maintenez le bouton « Faire avancer la date » enfoncé dans le cockpit pour avancer d’un mois.",
         "proposal": "Tracer chaque petite route à la main serait fastidieux : quand la ville manque de terrains vacants, le jeu peut donc créer des routes automatiquement. Les routes proposées sont parfois un peu étranges : vérifiez-les bien avant d’appuyer sur « OK ».",
         "explain": "Les routes approuvées ont été ajoutées aux projets de construction. À ce stade, les travaux n’ont pas encore commencé : si certaines routes sont inutiles, vous pouvez supprimer leur projet."
       },
@@ -100,11 +100,11 @@
       },
       "step14": {
         "title": "Terminons la route",
-        "description": "La construction d’une route prend un certain temps. Faites avancer le temps de 2 à 3 mois environ et attendez que la route soit achevée."
+        "description": "La construction d’une route prend un certain temps. Faites avancer la date de 2 à 3 mois environ et attendez que la route soit achevée."
       },
       "step15": {
         "title": "Les parcelles sont prêtes",
-        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Pour un bâtiment, le principe est le même : placez-le où vous voulez, puis faites avancer le temps et attendez que les travaux progressent."
+        "description": "La route est achevée et des parcelles ont été créées le long de celle-ci. Pour un bâtiment, le principe est le même : placez-le où vous voulez, puis attendez que les travaux s’achèvent à mesure que la date avance."
       },
       "step16": {
         "title": "Vérifions l’électricité",
@@ -122,11 +122,11 @@
       },
       "step19": {
         "title": "Vérifions l’alimentation électrique",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps et attendez que l’électricité du parc éolien en mer arrive à la sous-station. Il faut environ deux mois pour que celle-ci entre en service."
+        "description": "Appuyez sur le bouton « Faire avancer la date » et attendez que l’électricité du parc éolien en mer arrive à la sous-station. Il faut environ deux mois pour que celle-ci entre en service."
       },
       "step20": {
         "title": "Vérifiez à nouveau l’éclairage",
-        "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, avancez le temps et revenez.",
+        "description": "Retournez chez le même ménage au repère rouge. Si la pièce est encore sombre, appuyez sur Échap pour sortir, faites avancer la date et revenez.",
         "night": "Regardons à nouveau la ville de nuit. Elle était dans le noir tout à l’heure ; maintenant, les lumières y sont allumées."
       },
       "step21": {
@@ -149,7 +149,7 @@
       },
       "step25": {
         "title": "Vérifions l’alimentation en eau",
-        "description": "Appuyez sur « Démarrer » pour faire avancer le temps, puis cliquez sur la station de distribution d’eau pour ouvrir son détail. Dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas à 0. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
+        "description": "Appuyez sur le bouton « Faire avancer la date », puis cliquez sur la station de distribution d’eau pour ouvrir son détail. Dans l’onglet « Offre, demande et échanges », vérifiez que la quantité reçue d’eau sous haute pression n’est pas à 0. Il peut falloir quelques mois pour que la station de captage trouve des travailleurs et que l’eau arrive."
       },
       "step26": {
         "title": "Annexer la zone résidentielle de banlieue",
@@ -162,7 +162,7 @@
       },
       "step28": {
         "title": "Faire rouler le métro",
-        "run": "Il faut du temps pour que les véhicules arrivent sur la ligne et commencent à circuler. Faites avancer le temps de 1 à 2 mois.",
+        "run": "Il faut du temps pour que les véhicules arrivent sur la ligne et commencent à circuler. Faites avancer la date de 1 à 2 mois.",
         "watch": "Le métro roule. Monorail, tramway, bus, ferry et trains de fret démarrent de la même façon dès que vous ouvrez une ligne."
       },
       "step29": {
@@ -173,12 +173,6 @@
     "hudGuideSkip": "Passer le tutoriel",
     "hudGuide": {
       "welcome": "Bienvenue dans City Genesis. Voici un rapide aperçu des commandes pour bien débuter.",
-      "turnSystem": "Ce jeu fonctionne au tour par tour. Tant que vous réfléchissez ou faites vos réglages, la ville ne bouge pas.",
-      "turnAdvance": "Le temps avance d’un mois ou d’une semaine uniquement quand la jauge derrière la date est pleine ou quand vous appuyez sur « Démarrer ».",
-      "turnTimer": "À gauche s’affiche la date du jour dans la ville. La jauge derrière elle se remplit peu à peu et, une fois pleine, le tour passe automatiquement.",
-      "turnTimerControl": "C’est un simple repère. Si vous manquez de temps, ajoutez-en avec le bouton + ou cliquez sur la date pour mettre le temps en pause. Ajouter du temps n’entraîne aucune pénalité.",
-      "turnExecute": "Si vous avez fini ce que vous vouliez faire pour ce tour, cliquez sur « Démarrer » à droite pour le lancer aussitôt.",
-      "turnExecuteActions": "Un clic ouvre le menu des tours, tandis qu’un appui long lance directement le tour sans passer par le menu.",
       "display": "L’icône en forme d’œil permet d’afficher, de masquer ou de colorer les différents éléments de la ville.",
       "map": "L’icône de carte ouvre une vue en plan de toute la ville.",
       "tracking": "L’icône de caméra sert à retrouver un habitant par son nom et à suivre le quotidien des citoyens qui vous intéressent.",
@@ -186,10 +180,10 @@
       "bulldozerLimits": "Les bâtiments et routes déjà en chantier ou terminés ne peuvent pas être retirés avec cet outil : il faut les démolir.",
       "services": "Les jauges de l’éclair, de la goutte et du navire montrent la marge disponible pour l’électricité, l’eau et le commerce extérieur. Plus elles approchent du maximum, moins il reste de réserve.",
       "weather": "Cliquez sur l’icône météo pour changer le temps. C’est purement visuel et sans effet sur la croissance de la ville.",
-      "climate": "Le panneau de température, pluie, ensoleillement et vent indique la météo moyenne du tour. Elle varie selon la carte et la date, sans pouvoir être modifiée.",
+      "climate": "Le panneau de température, pluie, ensoleillement et vent indique la météo moyenne actuelle. Elle varie selon la carte et la date, sans pouvoir être modifiée.",
       "climateEffects": "Ces conditions influencent l’agriculture ainsi que la production éolienne et solaire. Jetez-y un œil si les récoltes ou l’énergie renouvelable baissent.",
       "score": "Le « Score » résume la satisfaction générale des habitants. S’il est bas, cherchez ce qui pose problème en ville.",
-      "budget": "Le graphique montre l’évolution des fonds de la ville sur les 24 derniers tours. La jauge en dessous indique combien de fois ils couvrent les dépenses du prochain tour : l’encoche de gauche marque 1×, celle de droite 10×.",
+      "budget": "Le graphique montre l’évolution des fonds de la ville au fil du temps. La jauge en dessous indique combien de fois ils couvrent les dépenses prévues à la prochaine avancée de la date : l’encoche de gauche marque 1×, celle de droite 10×.",
       "budgetShortage": "Quand la jauge approche de l’encoche de gauche, les fonds viennent à manquer. Réduisez le rythme des services publics ou mettez des chantiers en pause pour éviter la panne de trésorerie.",
       "budgetSurplus": "Quand la jauge dépasse largement l’encoche de droite, vous avez de la marge. Garder cet argent en caisse ne fait pas grandir la ville, alors investissez-le.",
       "dioramaFunds": "Le « Budget » compare les dépenses prévues au prochain tour aux recettes du tour précédent. À gauche, les dépenses dépassent les recettes ; à droite, il reste de l’argent disponible.",
@@ -197,6 +191,9 @@
       "dioramaFundsSurplus": "Quand la barre penche à droite, vous avez de la marge. Garder cet argent en caisse ne fait pas grandir la ville, alors investissez-le.",
       "notifications": "L’icône de sirène signale les alertes et avertissements. Si elle clignote ou affiche un chiffre jaune, un problème touche la ville.",
       "notificationActions": "Cliquez dessus pour voir les détails de chaque problème et remonter à sa cause.",
+      "date": "Ici s’affiche la date actuelle de la ville. Elle avance automatiquement, d’un mois ou d’une semaine à la fois ; à chaque fois, les travaux progressent et de nouveaux habitants emménagent. Chacune de ces étapes s’appelle un « tour ».",
+      "dateGauge": "Quand la jauge derrière la date est pleine, la date avance. Pour réfléchir plus longtemps, ajoutez du temps avec le bouton + ou cliquez sur la date pour la mettre en pause. Il n’y a aucune pénalité.",
+      "dateAdvance": "Appuyez sur ce bouton pour avancer sans attendre. Maintenez-le enfoncé pour avancer immédiatement, sans confirmation.",
       "iconPanel": "Les boutons alignés à gauche vous permettent d’effectuer diverses actions de construction et de gestion, comme bâtir des routes et des bâtiments, organiser les transports en commun, définir des réglementations ou consulter les statistiques. Des explications détaillées s’affichent la première fois que vous ouvrez chaque panneau.",
       "displayTray": "En bas à gauche se trouvent les boutons d’affichage. D’un clic, affichez ou masquez bâtiments, routes, décors comme les arbres, parcelles, courbes de niveau, quartiers, alertes et chantiers planifiés. Utile quand les bâtiments cachent les routes."
     },

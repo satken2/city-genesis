@@ -320,7 +320,7 @@
     "flowTabShopping": "買い物",
     "flowTripsValue": "{{label}}: {{n}} 往復/日",
     "flowEmpty": "移動データがありません。",
-    "flowNotSimulated": "買い物の移動は、シミュレーションを実行すると表示されます。",
+    "flowNotSimulated": "買い物の移動は、日付が進むと表示されます。",
     "zonePopulationTitle": "地区別人口",
     "zoneName": "地区名",
     "nightPopulation": "夜間",

@@ -320,7 +320,7 @@
     "flowTabShopping": "Handleturer",
     "flowTripsValue": "{{label}}: {{n}} tur-retur/dag",
     "flowEmpty": "Ingen reisedata.",
-    "flowNotSimulated": "Handleturer vises når du har kjørt simuleringen.",
+    "flowNotSimulated": "Handleturer vises når datoen går fremover.",
     "zonePopulationTitle": "Befolkning per bydel",
     "zoneName": "Bydel",
     "nightPopulation": "Natt",

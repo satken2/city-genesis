@@ -12,7 +12,7 @@
     "householdCount": "Liczba ocenianych gospodarstw domowych",
     "scoreHistory": "Zadowolenie w czasie",
     "epochLabel": "Tura {{epoch}}",
-    "noHistory": "Brak danych historycznych. Wykonaj turę.",
+    "noHistory": "Brak danych historycznych. Pojawią się, gdy data przesunie się do przodu.",
     "points": "pkt",
     "households": "gosp. dom.",
     "avgNutrition": "Wyżywienie",
@@ -54,7 +54,7 @@
   },
   "goalEdit": {
     "script": "Skrypt celów",
-    "scriptHint": "Wykonywany od góry do dołu na koniec każdej tury; cele są wyświetlane w kolejności zapisu. Dodaj keep=True na końcu celu, aby wracał do stanu nieosiągniętego, gdy warunek przestanie być spełniony.",
+    "scriptHint": "Wykonywany od góry do dołu po każdym przesunięciu daty; cele są wyświetlane w kolejności zapisu. Dodaj keep=True na końcu celu, aby wracał do stanu nieosiągniętego, gdy warunek przestanie być spełniony.",
     "functions": "Dostępne funkcje",
     "function": {
       "goal": "Dodaj cel (nazwa, warunek)",

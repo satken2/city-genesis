@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Automatisk gemning",
-      "description": "Overskriver byens automatiske gemning, hver gang en runde slutter",
+      "description": "Overskriver byens automatiske gemning, hver gang datoen rykker frem",
       "on": "Til",
       "off": "Fra"
     },
     "turnSky": {
-      "label": "Himlen under en runde",
-      "description": "Hvordan himlen ændrer sig, mens tiden går, og mens en runde beregnes. Det bliver kun nat, hvis du vælger „Til nat“",
+      "label": "Himlens forandring",
+      "description": "Hvordan himlen ændrer sig, indtil datoen næste gang rykker frem, og mens datoen rykker frem. Det bliver kun nat, hvis du vælger „Til nat“",
       "noon": "Altid dag",
       "evening": "Til aften",
       "night": "Til nat"

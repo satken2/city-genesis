@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Salvamento automático",
-      "description": "Ao fim de cada turno, sobrescreve o salvamento automático da cidade",
+      "description": "Sempre que a data avança, sobrescreve o salvamento automático da cidade",
       "on": "Usar",
       "off": "Não usar"
     },
     "turnSky": {
-      "label": "Céu durante o turno",
-      "description": "Como o céu muda enquanto o tempo corre e durante o cálculo do turno. Só anoitece com \"Até a noite\"",
+      "label": "Mudanças no céu",
+      "description": "Como o céu muda antes de a data avançar e enquanto ela avança. Só anoitece com \"Até a noite\"",
       "noon": "Sempre dia",
       "evening": "Até o entardecer",
       "night": "Até a noite"

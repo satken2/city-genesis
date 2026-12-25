@@ -1,7 +1,7 @@
 {
   "diagnosis": {
     "refresh": "Diagnosoi uudelleen",
-    "note": "Jäljittää ongelman syyt vaihe vaiheelta edellisen simulaation tulosten perusteella. Kun olet korjannut ongelman, aja seuraava vuoro, niin tulokset päivittyvät.",
+    "note": "Jäljittää ongelman syyt vaihe vaiheelta viimeisimpien tulosten perusteella. Kun olet korjannut ongelman, tulokset päivittyvät päivämäärän edetessä.",
     "noProblem": {
       "title": "Ongelmia ei löytynyt",
       "description": "Tällä taloustoimijalla ei ole tällä hetkellä raportoitavia ongelmia."

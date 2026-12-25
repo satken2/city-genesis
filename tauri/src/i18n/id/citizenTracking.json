@@ -32,16 +32,16 @@
     "noRoute": "Tidak ada rute perjalanan",
     "noVisits": "Tidak ada tempat tujuan.",
     "status": {
-      "not_ready": "Akan ditampilkan setelah simulasi dijalankan.",
-      "busy": "Tidak dapat ditampilkan selama simulasi berjalan.",
+      "not_ready": "Akan ditampilkan setelah tanggal maju.",
+      "busy": "Tidak dapat ditampilkan selama tanggal sedang dimajukan.",
       "no_home": "Tidak ada catatan aktivitas karena masih menunggu tempat tinggal.",
       "missing": "Warga ini sudah tidak berada di kota.",
       "error": "Gagal memuat."
     },
     "empty": "Tidak ada warga yang sedang dilacak.",
     "pickFailed": {
-      "not_ready": "Setelah simulasi dijalankan, Anda dapat mengklik mobil atau orang untuk menampilkan warganya.",
-      "busy": "Warga tidak dapat ditampilkan selama simulasi berjalan.",
+      "not_ready": "Setelah tanggal maju, Anda dapat mengklik mobil atau orang untuk menampilkan warganya.",
+      "busy": "Warga tidak dapat ditampilkan selama tanggal sedang dimajukan.",
       "none": "Warga di mobil atau pejalan kaki ini tidak ditemukan.",
       "missing": "Warga ini sudah tidak berada di kota.",
       "no_home": "Warga ini sedang menunggu tempat tinggal.",

@@ -71,13 +71,13 @@
     },
     "autosave": {
       "label": "Guardar automaticamente",
-      "description": "No fim de cada turno, guarda por cima do jogo guardado automaticamente da cidade",
+      "description": "Sempre que a data avança, guarda por cima do jogo guardado automaticamente da cidade",
       "on": "Ativado",
       "off": "Desativado"
     },
     "turnSky": {
-      "label": "Céu durante o turno",
-      "description": "Como o céu muda enquanto o tempo decorre e durante o cálculo do turno. Só anoitece com \"Até à noite\"",
+      "label": "Mudanças no céu",
+      "description": "Como o céu muda antes de a data avançar e enquanto avança. Só anoitece com \"Até à noite\"",
       "noon": "Sempre dia",
       "evening": "Até ao entardecer",
       "night": "Até à noite"

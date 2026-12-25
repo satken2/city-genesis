@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "模擬進行中",
+    "pending": "正在推進日期",
     "noData": "暫無實績",
     "actionError": "無法開啟操作畫面。",
     "indicators": {

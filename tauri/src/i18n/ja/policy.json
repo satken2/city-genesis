@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "シミュレーション中",
+    "pending": "日付を進めています",
     "noData": "実績なし",
     "actionError": "操作画面を開けませんでした。",
     "indicators": {

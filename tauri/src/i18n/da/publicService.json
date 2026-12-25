@@ -86,7 +86,7 @@
     "unsavedChanges": "Du har ændringer, der ikke er gemt",
     "immigrationEnabled": "Tillad tilflytning",
     "proposalTitle": "Forslag",
-    "proposalDescription": "Vælg, om forslag i slutningen af hver runde skal bekræftes hver gang, godkendes uden at spørge eller slet ikke stilles.",
+    "proposalDescription": "Vælg, om forslag, der kommer, efter at datoen er rykket frem, skal bekræftes hver gang, godkendes uden at spørge eller slet ikke stilles.",
     "proposalExpansion": "Vejudbygning",
     "proposalFacilities": "Opførelse af offentlige anlæg",
     "proposalModeAsk": "Spørg hver gang",

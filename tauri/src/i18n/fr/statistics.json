@@ -320,7 +320,7 @@
     "flowTabShopping": "Courses",
     "flowTripsValue": "{{label}} : {{n}} allers-retours/jour",
     "flowEmpty": "Aucune donnée de déplacement.",
-    "flowNotSimulated": "Les déplacements pour les courses s'affichent après l'exécution de la simulation.",
+    "flowNotSimulated": "Les déplacements pour les courses s'afficheront dès que la date avancera.",
     "zonePopulationTitle": "Population par quartier",
     "zoneName": "Quartier",
     "nightPopulation": "Nuit",

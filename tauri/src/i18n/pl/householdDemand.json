@@ -3,7 +3,7 @@
     "tab": "Plan domowy",
     "plan": "Następny plan",
     "details": "Zobacz szczegóły",
-    "noPlan": "Plan pojawi się po kolejnej symulacji.",
+    "noPlan": "Plan pojawi się, gdy data przesunie się do przodu.",
     "conditions": "Gospodarstwo",
     "needs": "Codzienne potrzeby",
     "choices": "Opcje i zamówienia",

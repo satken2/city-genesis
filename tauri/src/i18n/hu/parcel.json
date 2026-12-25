@@ -9,7 +9,7 @@
     "envNoise": "Zaj",
     "envCrime": "Bűnözés",
     "envNature": "Természet",
-    "envNoData": "A környezeti értékeket a szimuláció futása számítja ki. Még nincsenek kiszámítva.",
+    "envNoData": "A környezeti értékek még nincsenek kiszámítva. A dátum előrelépése után jelennek meg.",
     "restrictions": "Építési szabályozás",
     "zoneName": "Kerület",
     "landPrice": "Telekár",

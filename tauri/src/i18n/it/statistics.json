@@ -320,7 +320,7 @@
     "flowTabShopping": "Acquisti",
     "flowTripsValue": "{{label}}: {{n}} viaggi di andata e ritorno/giorno",
     "flowEmpty": "Nessun dato sugli spostamenti.",
-    "flowNotSimulated": "Gli spostamenti per acquisti appaiono dopo aver eseguito la simulazione.",
+    "flowNotSimulated": "Gli spostamenti per acquisti appariranno quando la data avanzerà.",
     "zonePopulationTitle": "Popolazione per quartiere",
     "zoneName": "Quartiere",
     "nightPopulation": "Notturna",

@@ -86,7 +86,7 @@
     "unsavedChanges": "저장되지 않은 변경 사항이 있습니다",
     "immigrationEnabled": "이민 허용",
     "proposalTitle": "제안",
-    "proposalDescription": "턴이 끝날 때 나오는 제안을 매번 확인할지, 확인 없이 승인할지, 제안하지 않을지 선택합니다.",
+    "proposalDescription": "날짜가 진행된 뒤 나오는 제안을 매번 확인할지, 확인 없이 승인할지, 제안하지 않을지 선택합니다.",
     "proposalExpansion": "도로 확장",
     "proposalFacilities": "공공시설 건설",
     "proposalModeAsk": "매번 확인",

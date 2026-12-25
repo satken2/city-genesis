@@ -1,16 +1,16 @@
 {
   "epochConfirm": {
     "currentDate": "Nykyinen päivämäärä",
-    "afterDate": "Päivämäärä ajon jälkeen",
+    "afterDate": "Uusi päivämäärä",
     "epochCount": "Vuoroja",
-    "message": "Lopetetaanko tämän vuoron työt ja siirretäänkö aikaa eteenpäin?",
+    "message": "Siirretäänkö päivämäärää eteenpäin?",
     "yes": "Kyllä",
     "no": "Ei",
-    "executing": "Simulaatio käynnissä…",
+    "executing": "Päivämäärä etenee",
     "errorSteamLimit": "Steam-tunnistautumista ei voitu vahvistaa, joten vuoroja ei voi ajaa enempää. (Ilman tunnistautumista voit pelata {{limit}} asukkaan väkilukuun asti.)",
     "errorAlreadyRunning": "Toinen vuoro on jo käynnissä. Yritä uudelleen, kun se on päättynyt.",
-    "errorEditing": "Lopeta muokkaus ennen vuoron aloittamista.",
-    "errorFailed": "Vuoron ajo epäonnistui: {{reason}}"
+    "errorEditing": "Lopeta muokkaus ennen kuin siirrät päivämäärää eteenpäin.",
+    "errorFailed": "Päivämäärää ei voitu siirtää eteenpäin: {{reason}}"
   },
   "epochResult": {
     "epochCountSuffix": "({{count}} vuoroa)",
@@ -49,25 +49,6 @@
     "autoFacility": "{{name}} sijoitettu: {{count}}"
   },
   "epochProgress": {
-    "counter": "{{step}} ({{index}}/{{count}})",
-    "steps": {
-      "route": "Kartoitetaan liikenneverkkoa",
-      "prepare": "Valmistellaan vuoroa",
-      "transit": "Järjestetään joukkoliikennettä",
-      "market": "Käydään kauppaa",
-      "production": "Tuotetaan ja kulutetaan",
-      "commute": "Kuljetaan töihin ja kouluun",
-      "growth": "Kaupunkilaiset kasvavat",
-      "evaluate": "Arvioidaan kaupunkia",
-      "immigration": "Otetaan vastaan tulomuuttajia",
-      "labor": "Etsitään töitä",
-      "spawn": "Uusia kauppoja ja yrityksiä avataan",
-      "relocate": "Kotitaloudet muuttavat",
-      "construction": "Rakennetaan",
-      "finance": "Selvitetään rahavirtoja",
-      "plan": "Suunnitellaan seuraavaa vuoroa",
-      "incident": "Hoidetaan tulipaloja ja onnettomuuksia",
-      "finalize": "Kootaan tilastoja"
-    }
+    "counter": "{{label}} ({{index}}/{{count}})"
   }
 }

@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatische Stadtentwicklung",
-      "body": "Erstellt Straßen- und Grundstückspläne gemeinsam und automatisch. Bei „Auto-Erweiterung“ legen Sie lediglich fest, um wie viele Blöcke erweitert werden soll; daraufhin werden an das bestehende Stadtgebiet angrenzende Stellen gewählt und dort Straßen und Grundstücke ergänzt. Bei „Flächenentwicklung“ wird der übermalte Bereich nach einem Muster wie Schachbrett oder Vorort aufgeteilt.\nBestätigte Straßen erhalten den Status „Bau geplant“; nach ihrer Fertigstellung entstehen Grundstücke entlang der Straße. Wenn freie Grundstücke knapp werden, schlägt die Stadt am Ende einer Runde auf ähnliche Weise Erweiterungen vor."
+      "body": "Erstellt Straßen- und Grundstückspläne gemeinsam und automatisch. Bei „Auto-Erweiterung“ legen Sie lediglich fest, um wie viele Blöcke erweitert werden soll; daraufhin werden an das bestehende Stadtgebiet angrenzende Stellen gewählt und dort Straßen und Grundstücke ergänzt. Bei „Flächenentwicklung“ wird der übermalte Bereich nach einem Muster wie Schachbrett oder Vorort aufgeteilt.\nBestätigte Straßen erhalten den Status „Bau geplant“; nach ihrer Fertigstellung entstehen Grundstücke entlang der Straße. Wenn freie Grundstücke knapp werden, schlägt die Stadt nach dem Vorrücken des Datums auf ähnliche Weise Erweiterungen vor."
     },
     "construction_projects": {
       "title": "Bauprojekte",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Vorschriften",
-      "body": "Hier legen Sie Regeln fest, die für die gesamte Stadt gelten. Dazu gehören Arbeitszeiten, soziale Sicherheit, Bildung, Tempolimits, Stellplatzpflicht, Instandsetzung von Gebäuden, Zuwanderung sowie die automatische Genehmigung von Vorschlägen am Ende einer Runde.\nWelche Gebäudearten und -höhen zulässig sind, wird nicht hier, sondern für jeden Stadtbezirk einzeln festgelegt."
+      "body": "Hier legen Sie Regeln fest, die für die gesamte Stadt gelten. Dazu gehören Arbeitszeiten, soziale Sicherheit, Bildung, Tempolimits, Stellplatzpflicht, Instandsetzung von Gebäuden, Zuwanderung sowie die automatische Genehmigung von Vorschlägen nach dem Vorrücken des Datums.\nWelche Gebäudearten und -höhen zulässig sind, wird nicht hier, sondern für jeden Stadtbezirk einzeln festgelegt."
     },
     "city_statistics": {
       "title": "Statistiken",

@@ -3,7 +3,7 @@
     "tab": "Husholdningsplan",
     "plan": "Neste plan",
     "details": "Vis detaljer",
-    "noPlan": "Planen vises etter neste simulering.",
+    "noPlan": "Planen vises når datoen går fremover.",
     "conditions": "Husstand",
     "needs": "Daglige behov",
     "choices": "Valg og bestillinger",

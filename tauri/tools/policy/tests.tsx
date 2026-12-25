@@ -132,7 +132,7 @@ assert.ok(!container.querySelector<HTMLButtonElement>('[data-guide="policy.inves
   "見学中でも別の指標を調査できる");
 await act(async () => dispatch("epoch:executing", { executing: true }));
 assert.equal(container.querySelectorAll(".policy-indicator").length, 0, "実行中は以前の診断を表示しない");
-assert.ok(container.textContent!.includes("シミュレーション中"));
+assert.ok(container.textContent!.includes("日付を進めています"));
 const requests = globals.policyRequests;
 await act(async () => dispatch("session-state", { session: { play_mode: PLAY_MODE_NORMAL } }));
 await act(async () => dispatch("epoch:executing", { executing: false }));

@@ -3,7 +3,7 @@
     "tab": "Household plan",
     "plan": "Next plan",
     "details": "View details",
-    "noPlan": "The plan will appear after the next simulation.",
+    "noPlan": "The plan will appear once the date moves forward.",
     "conditions": "Household",
     "needs": "Daily needs",
     "choices": "Options and orders",

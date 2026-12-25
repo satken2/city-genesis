@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Pengembangan kota otomatis",
-      "body": "Membuat rencana jalan dan kavling secara otomatis sekaligus. Pada “Perluasan Otomatis”, Anda cukup menentukan jumlah blok yang ingin diperluas, lalu sistem akan memilih lokasi yang terhubung dengan kawasan perkotaan saat ini untuk menambahkan jalan dan kavling. Pada “Pengembangan Area”, area yang Anda warnai akan dibagi dengan pola seperti kisi atau permukiman pinggiran kota.\nJalan yang sudah dikonfirmasi akan berstatus “Pembangunan direncanakan” dan membentuk kavling di tepi jalan setelah selesai. Ketika kavling kosong menipis, pemerintah kota juga akan mengajukan usulan perluasan serupa pada akhir giliran."
+      "body": "Membuat rencana jalan dan kavling secara otomatis sekaligus. Pada “Perluasan Otomatis”, Anda cukup menentukan jumlah blok yang ingin diperluas, lalu sistem akan memilih lokasi yang terhubung dengan kawasan perkotaan saat ini untuk menambahkan jalan dan kavling. Pada “Pengembangan Area”, area yang Anda warnai akan dibagi dengan pola seperti kisi atau permukiman pinggiran kota.\nJalan yang sudah dikonfirmasi akan berstatus “Pembangunan direncanakan” dan membentuk kavling di tepi jalan setelah selesai. Ketika kavling kosong menipis, pemerintah kota juga akan mengajukan usulan perluasan serupa setelah tanggal maju."
     },
     "construction_projects": {
       "title": "Proyek konstruksi",
@@ -38,7 +38,7 @@
     },
     "city_regulation": {
       "title": "Peraturan",
-      "body": "Menetapkan aturan yang berlaku untuk seluruh kota, mencakup jam kerja, jaminan sosial, pendidikan, batas kecepatan, kewajiban penyediaan parkir, perbaikan bangunan, penerimaan pendatang, serta persetujuan otomatis untuk usulan yang muncul di akhir giliran.\nJenis dan ketinggian bangunan yang boleh didirikan tidak diatur di sini, melainkan ditetapkan per distrik."
+      "body": "Menetapkan aturan yang berlaku untuk seluruh kota, mencakup jam kerja, jaminan sosial, pendidikan, batas kecepatan, kewajiban penyediaan parkir, perbaikan bangunan, penerimaan pendatang, serta persetujuan otomatis untuk usulan yang muncul setelah tanggal maju.\nJenis dan ketinggian bangunan yang boleh didirikan tidak diatur di sini, melainkan ditetapkan per distrik."
     },
     "city_statistics": {
       "title": "Statistik",

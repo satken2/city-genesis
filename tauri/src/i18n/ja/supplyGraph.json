@@ -3,7 +3,7 @@
     "title": "供給状況",
     "selected": "選択中",
     "providers": "{{product}}の供給施設",
-    "executing": "シミュレーション実行中のため供給図を取得できません。",
+    "executing": "日付を進めている間は供給図を取得できません。",
     "fetchError": "供給状況を取得できませんでした。",
     "activeCount": "稼働 {{active}}／{{count}}",
     "production": "前回生産量：{{amount}} {{unit}}",

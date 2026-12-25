@@ -1,6 +1,6 @@
 {
   "policy": {
-    "pending": "Probíhá simulace",
+    "pending": "Datum se posouvá",
     "noData": "Bez dat",
     "actionError": "Obrazovku akce se nepodařilo otevřít.",
     "indicators": {
