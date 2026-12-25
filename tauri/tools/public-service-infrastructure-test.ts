@@ -25,7 +25,7 @@ const facility = (agent_id: number, production_capacity: number | null): PublicF
   agent_id, production_capacity, name: String(agent_id), variant: 1, status: 1, reserves: 0, balance: 0, utilization_rate: 0.5,
 });
 const supply = (product_id: number, facilities: PublicFacilityAgent[]): PublicServiceSupply => ({
-  product_id, free_supply: false, facilities, supply_capacity: 10, production: 9, demand: 8,
+  product_id, free_supply: false, facilities, facility_count: facilities.length, supply_capacity: 10, production: 9, demand: 8,
 });
 const supplies = {
   [PRODUCT_ELECTRICITY]: supply(PRODUCT_ELECTRICITY, [facility(1, 3000)]),
@@ -55,28 +55,24 @@ assert.equal(getPublicServiceCapacity(PRODUCT_ELECTRICITY, {}), 0);
 assert.equal(getPublicServiceCapacity(PRODUCT_ELECTRICITY, { [PRODUCT_ELECTRICITY]: supplies[PRODUCT_ELECTRICITY] }), 0,
   "高圧側の容量が無い場合は供給上限も0になる");
 
-const row = (product_id: number, supply_capacity: number, constructing_count = 0): PublicServiceSupply => ({
-  product_id, free_supply: false, supply_capacity, constructing_count, production: 0, demand: 0,
+const row = (product_id: number, facility_count: number): PublicServiceSupply => ({
+  product_id, free_supply: false, facility_count, supply_capacity: 0, production: 0, demand: 0,
 });
 assert.equal(hasPublicServiceFacility(PRODUCT_ELECTRICITY, {
-  [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 0, 1),
-  [PRODUCT_HIGH_ELECTRICITY]: row(PRODUCT_HIGH_ELECTRICITY, 0, 1),
-}), true, "発電所・変電所が両方とも建設中なら施設ありとみなす");
+  [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 1),
+  [PRODUCT_HIGH_ELECTRICITY]: row(PRODUCT_HIGH_ELECTRICITY, 2),
+}), true, "発電所と変電所があれば、能力が未計算でも施設ありとみなす");
 assert.equal(hasPublicServiceFacility(PRODUCT_ELECTRICITY, {
-  [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 0, 1),
-  [PRODUCT_HIGH_ELECTRICITY]: row(PRODUCT_HIGH_ELECTRICITY, 10, 0),
-}), true, "片方が稼働中・もう片方が建設中でも施設ありとみなす");
-assert.equal(hasPublicServiceFacility(PRODUCT_ELECTRICITY, {
-  [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 0, 0),
-  [PRODUCT_HIGH_ELECTRICITY]: row(PRODUCT_HIGH_ELECTRICITY, 0, 1),
-}), false, "発電所だけ建設中で変電所が無い場合は不足のまま");
+  [PRODUCT_ELECTRICITY]: row(PRODUCT_ELECTRICITY, 0),
+  [PRODUCT_HIGH_ELECTRICITY]: row(PRODUCT_HIGH_ELECTRICITY, 1),
+}), false, "発電所だけで変電所が無い場合は不足のまま");
 assert.equal(hasPublicServiceFacility(PRODUCT_WATER_SUPPLY, {
-  [PRODUCT_WATER_SUPPLY]: row(PRODUCT_WATER_SUPPLY, 0, 1),
-  [PRODUCT_HIGH_WATER]: row(PRODUCT_HIGH_WATER, 0, 1),
-}), true, "水道も取水側・ポンプ側の両方が建設中なら施設ありとみなす");
+  [PRODUCT_WATER_SUPPLY]: row(PRODUCT_WATER_SUPPLY, 1),
+  [PRODUCT_HIGH_WATER]: row(PRODUCT_HIGH_WATER, 0),
+}), false, "配水場だけで取水施設が無い場合は不足のまま");
 assert.equal(hasPublicServiceFacility(PRODUCT_FIRE_SERVICE, {
-  [PRODUCT_FIRE_SERVICE]: row(PRODUCT_FIRE_SERVICE, 0, 1),
-}), true, "高圧インフラを持たないサービスは自身の建設中だけで施設ありになる");
+  [PRODUCT_FIRE_SERVICE]: row(PRODUCT_FIRE_SERVICE, 1),
+}), true, "高圧インフラを持たないサービスは自身の施設だけで施設ありになる");
 
 const hub = (agent_id: number, variant: number, status: number, capacity = 100): LogisticsHub => ({
   agent_id, name: String(agent_id), variant, status, capacity, import_handled: 10, export_handled: 20, utilization: 0.2,

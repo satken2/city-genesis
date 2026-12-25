@@ -8,8 +8,8 @@
  * because export demand is the whole domestic supply and always fills capacity. The support hub (VARIANT_IMPORT)
  * that every city starts with inside City Hall is excluded, so trade stays missing until the city has a hub of its own.
  *
- * The cockpit meter checks active capacity (`isSupplyMissing`), while the missing-facility card counts facilities under
- * construction as well (`isFacilityMissing`, updated per epoch).
+ * The cockpit meter checks active capacity (`isSupplyMissing`), while the missing-facility card looks for a facility in
+ * operation or under construction (`isFacilityMissing`).
  *
  * Poll at a longer interval, pause during simulation, and refetch on completion.
  */

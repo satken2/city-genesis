@@ -1070,8 +1070,8 @@ export type PublicServiceSupply = {
   free_supply: boolean;
   /** Total capacity of active suppliers, scaled by the last epoch's climate yield (solar and wind fall below nominal). */
   supply_capacity: number;
-  /** Count of supplying facilities under construction, updated at the end of each epoch. */
-  constructing_count?: number;
+  /** Supplying facilities in operation or under construction now. Capacity stays 0 until a city runs its first epoch. */
+  facility_count: number;
   demand: number;
   production: number;
   /** Supplying facility list, included only when fetched with include_facilities=true. */
