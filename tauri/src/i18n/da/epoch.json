@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "Venter på, at redigeringen afsluttes",
     "steps": {
       "route": "Kortlægger transportnettet",
       "prepare": "Forbereder perioden",

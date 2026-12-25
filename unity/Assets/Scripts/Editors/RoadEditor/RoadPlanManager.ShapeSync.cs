@@ -230,7 +230,7 @@ public partial class RoadPlanManager
                         : pt.position.y - Utils.GetPathSurfaceHeight(pt.position);
                     newPos.y = Utils.GetPathSurfaceHeight(newPos) + relY;
                     SelectPoint(cmd.index);
-                    MoveAnchorPosition(cmd.index, newPos);
+                    MoveAnchorPosition(cmd.index, newPos, false);
                     CommitShapeChange();
                     EmitSelectNode();
                 }
@@ -276,7 +276,7 @@ public partial class RoadPlanManager
 
     /// <summary>
     /// Additional 2D synchronization fields in edit_path:update_shape:
-    /// phase (placing/editing/inactive), selected_index, lateral_offsets, alignment (samples and labels).
+    /// phase (placing/editing/inactive), selected_index, whether each end is snapped, lateral_offsets, alignment (samples and labels).
     /// </summary>
     private Dictionary<string, object> BuildShapeSyncExtras()
     {
@@ -287,6 +287,8 @@ public partial class RoadPlanManager
             ["phase"] = phaseName,
             ["revision"] = routeRevision,
             ["selected_index"] = selectedPointIndex,
+            ["start_snapped"] = points.Count > 0 && points[0].snapped,
+            ["end_snapped"] = points.Count > 0 && points[points.Count - 1].snapped,
             ["lateral_offsets"] = new List<float>(LateralOffsets ?? System.Array.Empty<float>()),
             // Whether to show the 2D panel profile (height editing) strip and its lower height limit (master min_height).
             ["height_editable"] = IsHeightEditable(),

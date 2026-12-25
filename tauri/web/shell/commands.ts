@@ -41,7 +41,6 @@ import {
   resizeIconPanel,
   resizeNotificationWindow,
   resizeSystemTray,
-  setEpochEditing,
   unlockEpoch,
 } from "./windows";
 
@@ -82,7 +81,7 @@ const commands: Record<string, Command> = {
     const id = stringArg(args, "id", "begin_epoch_presentation");
     if (state.isLoading || state.epochPresentationId !== null) throw "EPOCH_ALREADY_RUNNING";
     state.epochPresentationId = id;
-    state.epochEditing = state.epochUnlocked = false;
+    state.epochUnlocked = false;
     const connected = state.graphicConnected;
     if (connected) {
       try {
@@ -96,10 +95,9 @@ const commands: Record<string, Command> = {
     return connected;
   },
   is_world_editing: () => state.graphicConnected && state.worldEditing,
-  set_epoch_editing: (_caller, args) => setEpochEditing(args.editing === true),
   request_epoch_redraw: (_caller, args) => {
     const connected = state.graphicConnected;
-    if (connected) sendUiAction("", null, "epoch:redraw", { id: stringArg(args, "id", "request_epoch_redraw"), reload: args.reload === true });
+    if (connected) sendUiAction("", null, "epoch:redraw", { id: stringArg(args, "id", "request_epoch_redraw") });
     return connected;
   },
   unlock_epoch: (_caller, args) => {

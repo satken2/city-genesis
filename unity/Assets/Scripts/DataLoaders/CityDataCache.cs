@@ -408,6 +408,8 @@ public sealed class CityDataCache : MonoBehaviour
     public void Register(ConstructionPathSummary path) { if (paths.PutIfNotOlder(path)) Revision++; }
     /// <summary>改名や再建プレビューのように、境界を変えずにパスの内容を差し替える。</summary>
     public void ReplacePath(ConstructionPathSummary path) { paths.Replace(path); Revision++; }
+    /// <summary>Drop a road or building that was drawn before the core answered its placement (CellDataLoader.ShowPlacement).</summary>
+    public void RemovePlacement(int id) { paths.Remove(id); buildings.Remove(id); Revision++; }
     public void Register(ParcelSummary parcel) { if (parcels.PutIfNotOlder(parcel)) Revision++; }
     public void Register(NodeData node) { nodes.Put(node); Revision++; }
 
@@ -588,7 +590,7 @@ public sealed class CityDataCache : MonoBehaviour
         }
         foreach (int id in table.Ids())
         {
-            if (listed.Contains(id)) continue;
+            if (listed.Contains(id) || CellDataLoader.IsUnansweredPlacement(id)) continue;
             table.Remove(id);
             refreshed?.Add(id);
         }

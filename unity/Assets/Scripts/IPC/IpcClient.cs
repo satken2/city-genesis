@@ -61,6 +61,10 @@ public class IpcClient : MonoBehaviour
     // The UI committed a building or parcels to the backend: (parcel IDs to draw first, building agent ID or 0).
     // Leaves display state in place and skips city-level refetches.
     public event Action<int[], int> OnWorldObjectsCommitted;
+    // The UI sent new roads (the creation entries) or the building in the placement preview (null) to the core. Argument 1: placement ID.
+    public event Action<string, Newtonsoft.Json.Linq.JArray> OnWorldPlacementSent;
+    // The core answered that placement: created parcel IDs, building ID, and path IDs. All empty when it was refused.
+    public event Action<string, int[], int, int[]> OnWorldPlacementAnswered;
     // A turn passed in the background (dioramas). The city changed, but nothing else may: no presentation, editing goes on.
     public event Action OnWorldTurnPassed;
     public event Action<int[]> OnEditPathFinish;
@@ -152,15 +156,14 @@ public class IpcClient : MonoBehaviour
     public event Action<string> OnEpochCompleted;
     // 計算で実績を解除したときの花火。打ち終えたら EmitEpochFireworksDone で返す。
     public event Action<string> OnEpochFireworks;
-    // Redraw request for a turn: request ID, and whether to fetch the city now (false waits for a session:reload already received).
-    // Reply with EmitEpochRedrawn.
-    public event Action<string, bool> OnEpochRedraw;
+    // Request to report when the session:reload received just before is on screen (argument: request ID). Reply with EmitEpochRedrawn.
+    public event Action<string> OnEpochRedraw;
     // From epoch:prepare until the presentation ends (epoch:executing false); cleared on session switches and game end.
     public bool EpochExecuting { get; private set; }
-    // The UI opens this while the shapes of roads and terrain stay fixed during the run, and again before the presentation ends.
-    private bool epochEditing;
-    // Blocks edits/drags while allowing read-only normal selection clicks.
-    public bool EditingLocked => EpochExecuting && !epochEditing;
+    // The UI returns the controls once the result is on screen, before the presentation ends.
+    private bool epochUnlocked;
+    // Blocks edits/drags while allowing read-only normal selection clicks and new placements (IpcStateCoordinator.PlacingNew).
+    public bool EditingLocked => EpochExecuting && !epochUnlocked;
     private string epochPresentationId;
     // Capture request just before saving a game/scenario (argument: request ID). Send the image directly to the core.
     public event Action<string> OnCameraCaptureThumbnail;
@@ -930,13 +933,21 @@ public class IpcClient : MonoBehaviour
                     OnWorldTurnPassed?.Invoke();
                     break;
 
-                case "epoch:editing":
-                    epochEditing = EpochExecuting && bool.TryParse(GetParamString(payload, "editing"), out bool editing) && editing;
+                case "world:placement_sent":
+                    OnWorldPlacementSent?.Invoke(GetParamString(payload, "id"), GetParamToken(payload, "paths") as Newtonsoft.Json.Linq.JArray);
+                    break;
+
+                case "world:placement_answered":
+                    OnWorldPlacementAnswered?.Invoke(GetParamString(payload, "id"), GetParamInt1D(payload, "parcel_ids") ?? Array.Empty<int>(),
+                        GetParamInt(payload, "agent_id"), GetParamInt1D(payload, "path_ids") ?? Array.Empty<int>());
+                    break;
+
+                case "epoch:unlocked":
+                    epochUnlocked = EpochExecuting;
                     break;
 
                 case "epoch:redraw":
-                    OnEpochRedraw?.Invoke(GetParamString(payload, "id"),
-                        bool.TryParse(GetParamString(payload, "reload"), out bool reload) && reload);
+                    OnEpochRedraw?.Invoke(GetParamString(payload, "id"));
                     break;
 
                 case "session:force_reload":
@@ -1080,7 +1091,7 @@ public class IpcClient : MonoBehaviour
 
                 case "epoch:prepare":
                     EpochExecuting = true;
-                    epochEditing = false;
+                    epochUnlocked = false;
                     epochPresentationId = GetParamString(payload, "id");
                     OnEpochPrepare?.Invoke(epochPresentationId);
                     break;

@@ -196,7 +196,6 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
             return Err("EPOCH_ALREADY_RUNNING".into());
         }
         guard.epoch_presentation_id = Some(id.clone());
-        guard.epoch_editing = false;
         guard.epoch_unlocked = false;
         guard.graphic_connected
     };
@@ -210,25 +209,21 @@ fn begin_epoch_presentation(app: tauri::AppHandle, state: tauri::State<'_, Share
     Ok(connected)
 }
 
-/// Whether Unity is in an editing state. Epochs are not started by hand then, as the automatic start also waits.
+/// Whether Unity is editing existing objects (placing new roads and buildings does not count). Epochs are not started by hand
+/// then, as the automatic start also waits.
 #[tauri::command]
 fn is_world_editing(state: tauri::State<'_, SharedState>) -> bool {
     let guard = state.lock();
     guard.graphic_connected && guard.world_editing
 }
 
-#[tauri::command]
-fn set_epoch_editing(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, editing: bool) -> bool {
-    window::set_epoch_editing(&app, state.inner(), editing)
-}
-
-/// Ask Unity to show what the epoch changed in roads, parcels, and terrain. The reply is `epoch:redrawn` with the same ID.
+/// Ask Unity to report when the `session:reload` sent just before is on screen. The reply is `epoch:redrawn` with the same ID.
 /// Return false without sending if Unity is disconnected.
 #[tauri::command]
-fn request_epoch_redraw(state: tauri::State<'_, SharedState>, id: String, reload: bool) -> Result<bool, String> {
+fn request_epoch_redraw(state: tauri::State<'_, SharedState>, id: String) -> Result<bool, String> {
     let connected = state.lock().graphic_connected;
     if connected {
-        ipc::send_ui_action(state.inner(), "".into(), None, "epoch:redraw".into(), serde_json::json!({"id": id, "reload": reload}))?;
+        ipc::send_ui_action(state.inner(), "".into(), None, "epoch:redraw".into(), serde_json::json!({"id": id}))?;
     }
     Ok(connected)
 }
@@ -2411,7 +2406,6 @@ pub fn run() {
             send_window_action,
             begin_epoch_presentation,
             is_world_editing,
-            set_epoch_editing,
             request_epoch_redraw,
             unlock_epoch,
             notify_epoch_completed,

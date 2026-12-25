@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "Đang chờ chỉnh sửa xong",
     "steps": {
       "route": "Đang khảo sát mạng lưới giao thông",
       "prepare": "Đang chuẩn bị cho lượt này",

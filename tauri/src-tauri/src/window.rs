@@ -1315,10 +1315,6 @@ pub async fn open_window(app: AppHandle, state: SharedState, payload: OpenWindow
         let mut guard = state.lock();
         let definition = guard.registry.get(&payload.window_type).cloned()
             .ok_or_else(|| format!("unknown window_type: {}", payload.window_type))?;
-        if EPOCH_EDIT_WINDOW_TYPES.contains(&payload.window_type.as_str())
-            && guard.epoch_presentation_id.is_some() && !guard.epoch_unlocked && !guard.epoch_editing {
-            return Err(format!("{} is closed during the epoch run", payload.window_type));
-        }
         let existing = guard.open_windows.values()
             .find(|w| w.instance_key == instance_key)
             .map(|w| (w.label.clone(), w.hidden));
@@ -1486,9 +1482,6 @@ const EDIT_MODE_WINDOW_TYPES: &[&str] = &[
     "suburb_edit",
 ];
 
-/// Editing windows usable during an epoch run while placement is open (`epoch_editing`).
-const EPOCH_EDIT_WINDOW_TYPES: &[&str] = &["path_build", "building_construction"];
-
 /// 都市を切り替えたら同期・花火・描き直しの待機を解放する。UIは実行IDの失効を確認し、古い計算や結果表示へ進まない。
 pub fn cancel_epoch_presentation(app: &AppHandle, state: &SharedState) {
     let id = state.lock().epoch_presentation_id.clone();
@@ -1500,41 +1493,15 @@ pub fn cancel_epoch_presentation(app: &AppHandle, state: &SharedState) {
     }
 }
 
-fn send_epoch_editing(app: &AppHandle, state: &SharedState, editing: bool) {
-    if state.lock().graphic_connected {
-        if let Err(error) = ipc::send_ui_action(state, "".into(), None, "epoch:editing".into(), json!({"editing": editing})) {
-            log::error!("epoch editing: {error}");
-        }
-    }
-    let _ = app.emit("epoch:editing", json!({"editing": editing}));
-}
-
-/// Open or close road and building placement during an epoch run. Returns whether it took effect: it cannot open outside a run,
-/// and cannot close while a placement window is open. New windows are refused from the moment it closes (`open_window`).
-pub fn set_epoch_editing(app: &AppHandle, state: &SharedState, editing: bool) -> bool {
-    {
-        let mut guard = state.lock();
-        if guard.epoch_presentation_id.is_none() || guard.epoch_unlocked { return !editing; }
-        if !editing && guard.open_windows.values().any(|w| !w.hidden && EPOCH_EDIT_WINDOW_TYPES.contains(&w.window_type.as_str())) {
-            return false;
-        }
-        if guard.epoch_editing == editing { return true; }
-        guard.epoch_editing = editing;
-    }
-    send_epoch_editing(app, state, editing);
-    true
-}
-
 /// Return the controls once the epoch's result is on screen. The presentation (achievements, then the sunrise) goes on.
 pub fn unlock_epoch(app: &AppHandle, state: &SharedState, id: &str) {
     {
         let mut guard = state.lock();
         if guard.epoch_presentation_id.as_deref() != Some(id) || guard.epoch_unlocked { return; }
         guard.epoch_unlocked = true;
-        guard.epoch_editing = false;
     }
     if state.lock().graphic_connected {
-        if let Err(error) = ipc::send_ui_action(state, "".into(), None, "epoch:editing".into(), json!({"editing": true})) {
+        if let Err(error) = ipc::send_ui_action(state, "".into(), None, "epoch:unlocked".into(), json!({"id": id})) {
             log::error!("epoch unlock: {error}");
         }
     }
@@ -1546,7 +1513,6 @@ pub fn finish_epoch_presentation(app: &AppHandle, state: &SharedState, id: &str)
         let mut guard = state.lock();
         if guard.epoch_presentation_id.as_deref() != Some(id) { return; }
         guard.epoch_presentation_id = None;
-        guard.epoch_editing = false;
         (guard.graphic_connected, std::mem::take(&mut guard.epoch_unlocked))
     };
     if connected {
@@ -2038,7 +2004,6 @@ pub fn get_connection_status(state: &SharedState) -> Value {
         // Exclude hidden windows awaiting reuse from the visible popup count.
         "open_window_count": guard.open_windows.values().filter(|w| !w.hidden).count(),
         "epoch_executing": guard.epoch_presentation_id.is_some() && !guard.epoch_unlocked,
-        "epoch_editing": guard.epoch_editing,
     })
 }
 

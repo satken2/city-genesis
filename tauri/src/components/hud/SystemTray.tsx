@@ -131,7 +131,7 @@ export function SystemTray({ backendConnected = true }: { backendConnected?: boo
               className="hud-icon-btn system-tray-icon"
               type="button"
               title={t(saving ? "common.saving" : icon.tooltipKey)}
-              disabled={(!backendConnected && icon.id !== "settings") || (epochExecuting && icon.duringEpoch !== "view")}
+              disabled={(!backendConnected && icon.id !== "settings") || (epochExecuting && !icon.enabledDuringEpoch)}
               style={{ padding: icon.padding }}
               onClick={() => handleTrayClick(icon)}
             >

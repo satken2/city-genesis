@@ -92,7 +92,7 @@ public partial class RoadPlanManager
     /// All drag and elevation change paths (keys/IPC) pass here. Anchors constrained to a track junction plane
     /// take that plane's height regardless of the requested height (ConstrainJunctionPlaneHeights).
     /// </summary>
-    private void MoveAnchorPosition(int index, Vector3 newPosition)
+    private void MoveAnchorPosition(int index, Vector3 newPosition, bool snapped)
     {
         if (index < 0 || index >= points.Count) return;
 
@@ -101,6 +101,7 @@ public partial class RoadPlanManager
         Vector3 deltaXZ = new Vector3(newPosition.x - oldPosition.x, 0f, newPosition.z - oldPosition.z);
         pt.position = newPosition;
         pt.proposalGenerated = false;
+        pt.snapped = snapped;
 
         if (pt.control_out_manual && pt.control_out.HasValue) pt.control_out = pt.control_out.Value + deltaXZ;
         if (pt.control_in_manual && pt.control_in.HasValue) pt.control_in = pt.control_in.Value + deltaXZ;

@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "Várakozás a szerkesztés befejezésére",
     "steps": {
       "route": "A közlekedési hálózat feltérképezése",
       "prepare": "Felkészülés az időszakra",

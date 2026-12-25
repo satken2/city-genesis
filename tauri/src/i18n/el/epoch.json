@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "Αναμονή για το τέλος της επεξεργασίας",
     "steps": {
       "route": "Ανάλυση του δικτύου μεταφορών",
       "prepare": "Προετοιμασία του γύρου",

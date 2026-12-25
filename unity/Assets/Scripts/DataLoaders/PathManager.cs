@@ -5858,7 +5858,7 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     public void RemovePathLocally(int pathId)
     {
-        if (!pathObjectsCache.TryGetValue(pathId, out GameObject obj)) return;
+        if (!pathObjectsCache.TryGetValue(pathId, out GameObject obj) && !pathDataCache.ContainsKey(pathId)) return;
 
         var mergeNodes = new HashSet<int>();
         if (pathDataCache.TryGetValue(pathId, out PathSummary removedPath))
@@ -6809,22 +6809,56 @@ public partial class PathManager : BaseApiDataManager
             }
         }
 
-        foreach (var path in response.paths)
+        foreach (var path in response.paths) RegisterAndDraw(path);
+    }
+
+    /// <summary>Register one path in list form and draw it now if it crosses a loaded cell.</summary>
+    public void RegisterAndDraw(ConstructionPathSummary path)
+    {
+        CityDataCache.Ensure().Register(path);
+        SavePathToCache(path);
+        RegisterPathCells(path);
+        LodTier? tier = null;
+        foreach (var cell in GetPathCoveredCellsCached(path))
         {
-            CityDataCache.Ensure().Register(path);
-            SavePathToCache(path);
-            RegisterPathCells(path);
-            LodTier? tier = null;
-            foreach (var cell in GetPathCoveredCellsCached(path))
-            {
-                if (cellPathLod.TryGetValue(cell, out LodTier t) && (tier == null || t > tier)) tier = t;
-            }
-            if (tier == null) continue;
-            TryRebuildPathOnce(path, tier.Value, updateIntersections: true, forceRebuild: true, reason: "commit", batchMember: false);
-            // Leave the path unrecorded so the load batch that follows still treats it as new and rebuilds what depends on it
-            // (adjacent tracks, merging roads, depot terminals, intersections).
-            pathVersionCache.Remove(path.path_id);
+            if (cellPathLod.TryGetValue(cell, out LodTier t) && (tier == null || t > tier)) tier = t;
         }
+        if (tier == null) return;
+        TryRebuildPathOnce(path, tier.Value, updateIntersections: true, forceRebuild: true, reason: "commit", batchMember: false);
+        // Leave the path unrecorded so the load batch that follows still treats it as new and rebuilds what depends on it
+        // (adjacent tracks, merging roads, depot terminals, intersections).
+        pathVersionCache.Remove(path.path_id);
+    }
+
+    /// <summary>
+    /// Planned path in list form from an entry of POST /paths, before the core has registered it. The entry uses the list's field names;
+    /// fields it leaves out get the values the core gives new paths. Null for an unknown variant.
+    /// </summary>
+    public static ConstructionPathSummary FromOrder(Newtonsoft.Json.Linq.JToken order, int pathId)
+    {
+        var path = order.ToObject<ConstructionPathSummary>();
+        var master = MasterDataStore.Instance?.GetPathMaster(path.path_variant);
+        if (master == null || path.start_point == null || path.end_point == null) return null;
+        path.path_id = pathId;
+        path.path_type = master.type;
+        path.width = master.width;
+        if (path.status == 0) path.status = Constants.STATUS_SCHEDULED_CONSTRUCTION;
+        path.start_node_id = path.end_node_id = path.zone_id = path.left_zone_id = path.right_zone_id = Constants.VALUE_NONE;
+        if (order["travel_direction"] == null) path.travel_direction = Constants.DIR_BOTH;
+        if (order["follow_terrain"] == null) path.follow_terrain = Constants.VALUE_NONE;
+        if (order["appearance"] == null) path.appearance = PathParts.DefaultAppearance(path.path_variant);
+        path.durability = 1f;
+        // An entry gives a waypoint without control points as a bare coordinate.
+        path.waypoints = (path.waypoints ?? new List<object>()).ConvertAll(waypoint =>
+            waypoint is Newtonsoft.Json.Linq.JArray position ? new Newtonsoft.Json.Linq.JObject { ["position"] = position } : waypoint);
+        if (path.path_type == Constants.PATH_STATION_HOUSE && path.passage_mode == null)
+        {
+            path.passage_mode = StationHousePath.JudgePassageMode(path.path_variant,
+                IntersectionPolygonUtil.SamplePlan(path) ?? new List<Vector3> { Anchor(path.GetStartPointList()), Anchor(path.GetEndPointList()) });
+        }
+        return path;
+
+        static Vector3 Anchor(List<float> point) => new Vector3(point[0], 0f, point[point.Count - 1]);
     }
 
     private IEnumerator FetchNodeAndUpdateIntersection(int nodeId)

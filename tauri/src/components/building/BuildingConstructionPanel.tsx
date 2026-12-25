@@ -64,6 +64,7 @@ import {
 } from "../../utils/ipc";
 import type { BuildingPlacementState, EffectRangeRegion, PathInterferenceHighlight } from "../../utils/ipc";
 import { fetchApi } from "../../utils/api";
+import { place } from "../../utils/placements";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { NumberStepper } from "../common/NumberStepper";
 import { FlatTabs } from "../common/FlatTabs";
@@ -1695,18 +1696,42 @@ export function BuildingConstructionPanel({
   }
 
   /**
- * Shared processing after construction confirmation succeeds. New construction in scenario
+ * Create a building without waiting for the core's answer (`utils/placements`). The rest follows when it arrives, usually after
+ * this panel has closed.
+ */
+  async function placeBuilding(url: string, body: Record<string, unknown>) {
+    const { registered } = await place(null, async () => {
+      const created = await fetchApi<{ agent_id: number; parcel_id?: number | null }>(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const siteParcelId = created?.parcel_id ?? parcelId;
+      return { agentId: created?.agent_id, parcelIds: siteParcelId != null ? [siteParcelId] : [] };
+    });
+    registered.then(({ agentId }) => {
+      notifyTagAssigned();
+      if (!continueAfterConfirm && agentId) {
+        void invoke("open_registered_window", {
+          windowType: "agent_detail",
+          entityId: String(agentId),
+          params: { extra: { silentOpen: true } },
+        });
+      }
+    }).catch(notifyConfirmError);
+  }
+
+  /**
+ * Shared processing after confirming a building. New construction in scenario
  * creation mode clears the position, randomizes the next building's appearance, and continues placing.
- * Explicitly clear service area overlays (unmount cleanup may not arrive after closing the window),
- * then tell Unity which building and site were committed so it draws them.
+ * Explicitly clear service area overlays (unmount cleanup may not arrive after closing the window).
  * For normal/tutorial mode, existing-building edits, and City Hall relocation, return to STATE_NORMAL
  * before changing view mode. Otherwise view:change_view is not stored in _normalStateMemory,
  * and a later STATE_NORMAL from Rust would restore default.
  * Finally enable planned-building display so the player can inspect the result, then close the panel.
  */
-  async function finishAfterConfirm(agentId: number | undefined, siteParcelId: number | null | undefined) {
+  async function finishAfterConfirm() {
     playSound(confirmHitSound);
-    const siteParcelIds = siteParcelId != null ? [siteParcelId] : [];
     await sendEditBuildingUpdateEffectRange(null).catch(() => {});
     await sendClearHighlights(HIGHLIGHT_SOURCE).catch(() => {});
     if (continueAfterConfirm && selectedVariant !== null) {
@@ -1723,10 +1748,8 @@ export function BuildingConstructionPanel({
         setPlacedLandmarkIds(previous => previous.includes(landmark) ? previous : [...previous, landmark]);
       }
       await sendBuildingPlacementCommand(selectedVariant, { reset: true });
-      await sendObjectsCommitted(siteParcelIds, agentId);
       return;
     }
-    await sendObjectsCommitted(siteParcelIds, agentId);
     await sendChangeState("STATE_NORMAL");
     await sendChangeDisplay("building", "default", null, ["plan"]);
     onClose();
@@ -1763,7 +1786,6 @@ export function BuildingConstructionPanel({
     if (selectedVariant === null || parcelId === null || selectedVariantData === null) return;
     const baseUrl = apiBaseUrl.replace(/\/+$/, "");
     try {
-      let agentId: number | undefined = editAgentId ?? undefined;
       if (editAgentId != null) {
         await fetchApi(`${baseUrl}/api/v1/agents/${editAgentId}`, {
           method: "PATCH",
@@ -1775,35 +1797,23 @@ export function BuildingConstructionPanel({
             ...buildAppearanceFields(),
           }),
         });
+        await sendObjectsCommitted([parcelId], editAgentId);
       } else {
-        const created = await fetchApi<{ agent_id: number }>(`${baseUrl}/api/v1/buildings/`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            parcel_id: parcelId,
-            type: selectedVariantData.type,
-            variant: selectedVariant,
-            ...footprintFields(),
-            floors,
-            ...(landmark != null ? { landmark } : {}),
-            ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
-            // Copy mode retains the original actual footprint and discounts faithful copies.
-            ...(copySourceAgentId != null ? { copy_source_agent_id: copySourceAgentId } : {}),
-            ...(projectTag ? { tag: projectTag } : {}),
-            ...buildAppearanceFields(),
-          }),
+        await placeBuilding(`${baseUrl}/api/v1/buildings/`, {
+          parcel_id: parcelId,
+          type: selectedVariantData.type,
+          variant: selectedVariant,
+          ...footprintFields(),
+          floors,
+          ...(landmark != null ? { landmark } : {}),
+          ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
+          // Copy mode retains the original actual footprint and discounts faithful copies.
+          ...(copySourceAgentId != null ? { copy_source_agent_id: copySourceAgentId } : {}),
+          ...(projectTag ? { tag: projectTag } : {}),
+          ...buildAppearanceFields(),
         });
-        notifyTagAssigned();
-        agentId = created?.agent_id;
-        if (!continueAfterConfirm && created && created.agent_id) {
-          void invoke("open_registered_window", {
-            windowType: "agent_detail",
-            entityId: String(created.agent_id),
-            params: { extra: { silentOpen: true } },
-          });
-        }
       }
-      await finishAfterConfirm(agentId, parcelId);
+      await finishAfterConfirm();
     } catch (err) {
       notifyConfirmError(err);
     }
@@ -1820,33 +1830,21 @@ export function BuildingConstructionPanel({
     if (selectedVariant === null || pickedPosition === null || selectedVariantData === null || !directPreviewReady) return;
     const baseUrl = apiBaseUrl.replace(/\/+$/, "");
     try {
-      const created = await fetchApi<{ agent_id: number; parcel_id?: number | null }>(`${baseUrl}/api/v1/buildings/direct`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          variant: selectedVariant,
-          type: selectedVariantData.type,
-          position: pickedPosition,
-          floors,
-          width: rectWidth,
-          depth: rectDepth,
-          // Rotation accepts negatives and values over 360, so normalize to [0,360) with mod 360 on confirmation.
-          angle: normalizeAngle(rectAngle),
-          ...(landmark != null ? { landmark } : {}),
-          ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
-          ...(projectTag ? { tag: projectTag } : {}),
-          ...buildAppearanceFields(),
-        }),
+      await placeBuilding(`${baseUrl}/api/v1/buildings/direct`, {
+        variant: selectedVariant,
+        type: selectedVariantData.type,
+        position: pickedPosition,
+        floors,
+        width: rectWidth,
+        depth: rectDepth,
+        // Rotation accepts negatives and values over 360, so normalize to [0,360) with mod 360 on confirmation.
+        angle: normalizeAngle(rectAngle),
+        ...(landmark != null ? { landmark } : {}),
+        ...(acknowledgeAcquisition ? { acknowledge_acquisition: true } : {}),
+        ...(projectTag ? { tag: projectTag } : {}),
+        ...buildAppearanceFields(),
       });
-      notifyTagAssigned();
-      if (!continueAfterConfirm && created && created.agent_id) {
-        void invoke("open_registered_window", {
-          windowType: "agent_detail",
-          entityId: String(created.agent_id),
-          params: { extra: { silentOpen: true } },
-        });
-      }
-      await finishAfterConfirm(created?.agent_id, created?.parcel_id);
+      await finishAfterConfirm();
     } catch (err) {
       notifyConfirmError(err);
     }

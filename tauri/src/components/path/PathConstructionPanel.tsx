@@ -251,29 +251,45 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
   }, [choiceMaster, pathConstruction]);
 
   /**
-   * 通常の新規敷設は選択した規格を維持して連続配置する。
-   * 既存パスの編集とチュートリアルで確定を案内した敷設は、成功時にパネルを閉じる。
+   * A new placement moves on to the next one with the same variant, without waiting for the core's answer.
+   * Editing an existing path, or a placement the tutorial guided to confirmation, closes the panel on success. The tutorial goes on
+   * from the registered path, so it waits for the answer.
    */
   const handleConfirm = useCallback(async () => {
     setIsConfirming(true);
     const guide = snapshot();
+    const notifyError = (err: unknown) => {
+      playSound(errorBeepSound);
+      void showNotification({ message: describeError(err, t), durationMs: 8000, silent: true });
+    };
     try {
-      const createdPathIds = await pathConstruction.confirmPath({
+      const { registered } = await pathConstruction.confirmPath({
         ...(projectTag ? { tag: projectTag } : {}),
         ...(allowsLots ? { left_lot_area: sentLotAreas.left, right_lot_area: sentLotAreas.right } : {}),
       });
       playSound(confirmHitSound);
-      if (projectTag && createdPathIds.length > 0) {
-        void emit(TAGS_CHANGED_EVENT, { tag: projectTag }).catch(console.error);
-      }
-      // On success, notify Unity that editing ended and which paths to draw.
-      await sendEditPathFinish(editPathId != null ? [editPathId] : createdPathIds);
+      if (editPathId != null) await sendEditPathFinish([editPathId]);
       // Close the confirmed shape's 2D editor, whose work is complete (no effect if not open).
       void invoke("close_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
-      // Ordering increased committed funds, so refresh affordability guides for each standard.
-      refreshAffordability();
-      setFundsRefreshKey((n) => n + 1);
-      if (editPathId != null || finishedGuidedPath(guide, createdPathIds)) {
+      const settled = registered.then((createdPathIds) => {
+        if (projectTag && createdPathIds.length > 0) {
+          void emit(TAGS_CHANGED_EVENT, { tag: projectTag }).catch(console.error);
+        }
+        // Ordering increased committed funds, so refresh affordability guides for each standard.
+        refreshAffordability();
+        setFundsRefreshKey((n) => n + 1);
+        return createdPathIds;
+      });
+      let guidedPathIds: number[] = [];
+      if (guide?.active) {
+        guidedPathIds = await settled.catch((err) => {
+          pathConstruction.continuePlacement();
+          throw err;
+        });
+      } else {
+        settled.catch(notifyError);
+      }
+      if (editPathId != null || finishedGuidedPath(guide, guidedPathIds)) {
         // Return to STATE_NORMAL before switching visual modes.
         // Outside STATE_NORMAL, view:change_view changes are not stored in _normalStateMemory,
         // so a later STATE_NORMAL from Rust would revert to default.
@@ -295,9 +311,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
       }
     } catch (err) {
       setIsConfirming(false);
-      playSound(errorBeepSound);
-      const displayMessage = describeError(err, t);
-      void showNotification({ message: displayMessage, durationMs: 8000, silent: true });
+      notifyError(err);
     }
   }, [editPathId, onClose, pathConstruction, projectTag, allowsLots, sentLotAreas.left, sentLotAreas.right, refreshAffordability, t]);
 

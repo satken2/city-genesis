@@ -53,7 +53,8 @@ public class IpcClient : MonoBehaviour
 public static class IpcStateCoordinator
 {
     public static event Action<string> OnStateApplied;
-    public static void Apply(string state) => OnStateApplied?.Invoke(state);
+    public static bool PlacingNew { get; private set; }
+    public static void Apply(string state, bool placingNew = false) { PlacingNew = placingNew; OnStateApplied?.Invoke(state); }
 }
 public class GameStateManager : MonoBehaviour
 {
@@ -436,9 +437,12 @@ public sealed class WeatherQaHost : MonoBehaviour
         IpcStateCoordinator.Apply("STATE_EDIT_CONNECTOR");
         yield return Frames(2);
         Check(!ipc.ClockEditing, "showing a facility's terminals is not an edit that blocks the start");
+        IpcStateCoordinator.Apply("STATE_EDIT_PATH", placingNew: true);
+        yield return Frames(2);
+        Check(!ipc.ClockEditing && ipc.Dues == 2, "placing a new road does not hold the epoch back");
         IpcStateCoordinator.Apply("STATE_NORMAL");
         yield return Frames(2);
-        Check(ipc.Dues == 2, "ending another edit makes the epoch due again");
+        Check(ipc.Dues == 2, "a due epoch is not reported again when the placement ends");
         yield return Frames(4);
         Check(ipc.Dues == 2, "a due epoch is reported once");
         ipc.SetClock(120f, true);

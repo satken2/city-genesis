@@ -120,6 +120,9 @@ export type PathShapeUpdatePayload = {
   can_confirm?: boolean;
   max_span_violations?: PathMaxSpanViolation[];
   selected_points?: number[][];
+  /** Whether each end was placed on an existing or planned path, or a terminal. The core attaches such ends again if their target has moved. */
+  start_snapped?: boolean;
+  end_snapped?: boolean;
   start_control?: number[];
   end_control?: number[];
   embankment_heights?: number[];

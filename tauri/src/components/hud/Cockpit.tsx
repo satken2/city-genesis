@@ -97,7 +97,7 @@ import { useHudGuideActive, useHudGuideTarget } from "./useHudGuide";
 import { setHudMode, useHudMode } from "./hudMode";
 import { useEpochClock } from "./useEpochClock";
 import { useEpochProposals } from "./useEpochProposals";
-import { useEpochStage } from "./useEpochStage";
+import { useEpochProgress } from "./useEpochProgress";
 import { useHudSession } from "./useHudSession";
 import { useWeather } from "./useWeather";
 import { WeatherStatus } from "./WeatherStatus";
@@ -114,7 +114,7 @@ export function Cockpit() {
   const { t, i18n } = useTranslation();
   const { visible, sessionId, debugExecution, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks, inInterior } = useHudSession();
-  const epochProgress = useEpochStage(apiBaseUrl, epochExecuting);
+  const epochProgress = useEpochProgress(apiBaseUrl, epochExecuting);
   useEpochProposals(apiBaseUrl, sessionId, epochExecuting);
   const hudGuideActive = useHudGuideActive();
   useHudGuideTarget(visible);
@@ -491,7 +491,7 @@ export function Cockpit() {
         <div className="cockpit-tools">
           {TOOL_ICONS.map((icon) => {
             const active = icon.id === "bulldozer" && mode === "bulldozer";
-            const disabled = Boolean(inInterior && icon.disabledInInterior) || (epochExecuting && icon.duringEpoch !== "view");
+            const disabled = Boolean(inInterior && icon.disabledInInterior) || (epochExecuting && !icon.enabledDuringEpoch);
             const bulldozerTooltipKey = scenarioMode
               ? (active ? "taskbar.bulldozerInstantOn" : "taskbar.bulldozerInstantOff")
               : (active ? "taskbar.bulldozerOn" : "taskbar.bulldozerOff");

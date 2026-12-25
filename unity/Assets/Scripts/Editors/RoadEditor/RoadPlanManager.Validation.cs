@@ -21,8 +21,7 @@ public partial class RoadPlanManager
     // Cached local estimates of building footprints (world XZ polygons) interfering with the current path.
     private List<List<Vector3>> cachedBuildingInterference;
 
-    // Cached existing path segments for elevation intersection checks.
-    // Existing paths do not change during editing, so reuse built segments.
+    // Cached existing path segments for elevation intersection checks. Dropped when a turn redraws the city (RefreshAfterRedraw).
     private Dictionary<int, List<ElevationSegment>> existingElevSegCache = new Dictionary<int, List<ElevationSegment>>();
 
     // Extra margin for corridor BBOX filtering of building interference.
@@ -275,7 +274,6 @@ public partial class RoadPlanManager
             // Transit section paths only link stops and have no body (same rule as core).
             if (exPath == null || exPath.path_type == Constants.PATH_STATION_HOUSE || exPath.path_type == Constants.PATH_TRANSPORT) continue;
 
-            // Cache existing path segments because they do not change during editing.
             if (!existingElevSegCache.TryGetValue(otherPathId, out List<ElevationSegment> exSegments))
             {
                 exSegments = BuildExistingElevationSegments(exPath);

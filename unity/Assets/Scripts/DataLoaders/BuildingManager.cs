@@ -904,46 +904,49 @@ public class BuildingManager : BaseApiDataManager
             }
         }
 
-        foreach (int id in idsToRemove)
+        foreach (int id in idsToRemove) RemoveBuildingLocally(id);
+    }
+
+    /// <summary>Destroy the building's object and every cache entry. Does nothing for an unknown ID.</summary>
+    public void RemoveBuildingLocally(int id)
+    {
+        if (buildingObjectsCache.TryGetValue(id, out GameObject obj))
         {
-            if (buildingObjectsCache.TryGetValue(id, out GameObject obj))
-            {
-                if (obj != null) DrawLodStats.OnDrawLodChanged(DrawLodStats.Category.Building, DrawLodInfo.GetDrawLod(obj, DrawLod.Normal), null);
-                Destroy(obj);
-                buildingObjectsCache.Remove(id);
-            }
-            UnregisterBuildingCell(id);
-            // Remove terminal node and parcel reverse index entries together
-            if (buildingDataCache.TryGetValue(id, out BuildingSummary removedData))
-            {
-                if (removedData.infra_node_id > 0)
-                {
-                    buildingIdByInfraNodeId.Remove(removedData.infra_node_id);
-                }
-                if (removedData.depot_node_id > 0)
-                {
-                    buildingIdByDepotNodeId.Remove(removedData.depot_node_id);
-                }
-                if (removedData.parcel_id > 0
-                    && buildingIdsByParcel.TryGetValue(removedData.parcel_id, out HashSet<int> byParcel))
-                {
-                    byParcel.Remove(id);
-                    if (byParcel.Count == 0) buildingIdsByParcel.Remove(removedData.parcel_id);
-                }
-            }
-            coastalBuildingIds.Remove(id);
-            buildingDataCache.Remove(id);
-            BuildingRoadAccessIndex.Remove(id);
-            ConstructionAmbience.Unregister(ConstructionAmbience.Kind.Building, id);
-            // Remove view gate and LRU bookkeeping together
-            detailedBuildingIds.Remove(id);
-            buildingLastVisibleFrame.Remove(id);
-            FinishDeferredDetail(id);
-            buildingVersionCache.Remove(id);
-            buildingDimensions.Remove(id);
-            buildingTerrainSignatures.Remove(id);
-            buildingGeometryRevisions.Remove(id);
+            if (obj != null) DrawLodStats.OnDrawLodChanged(DrawLodStats.Category.Building, DrawLodInfo.GetDrawLod(obj, DrawLod.Normal), null);
+            Destroy(obj);
+            buildingObjectsCache.Remove(id);
         }
+        UnregisterBuildingCell(id);
+        // Remove terminal node and parcel reverse index entries together
+        if (buildingDataCache.TryGetValue(id, out BuildingSummary removedData))
+        {
+            if (removedData.infra_node_id > 0)
+            {
+                buildingIdByInfraNodeId.Remove(removedData.infra_node_id);
+            }
+            if (removedData.depot_node_id > 0)
+            {
+                buildingIdByDepotNodeId.Remove(removedData.depot_node_id);
+            }
+            if (removedData.parcel_id > 0
+                && buildingIdsByParcel.TryGetValue(removedData.parcel_id, out HashSet<int> byParcel))
+            {
+                byParcel.Remove(id);
+                if (byParcel.Count == 0) buildingIdsByParcel.Remove(removedData.parcel_id);
+            }
+        }
+        coastalBuildingIds.Remove(id);
+        buildingDataCache.Remove(id);
+        BuildingRoadAccessIndex.Remove(id);
+        ConstructionAmbience.Unregister(ConstructionAmbience.Kind.Building, id);
+        // Remove view gate and LRU bookkeeping together
+        detailedBuildingIds.Remove(id);
+        buildingLastVisibleFrame.Remove(id);
+        FinishDeferredDetail(id);
+        buildingVersionCache.Remove(id);
+        buildingDimensions.Remove(id);
+        buildingTerrainSignatures.Remove(id);
+        buildingGeometryRevisions.Remove(id);
     }
 
     // ================================================================
@@ -2956,29 +2959,10 @@ public class BuildingManager : BaseApiDataManager
                         return;
                     if (buildingDataCache.TryGetValue(agentId, out var cached) && cached.version > building.version)
                         return;
-                    CityDataCache.Ensure().Register(building);
-                    float[] cp = building.centerPointArray;
-                    if (cp == null || cp.Length < 2) return;
-
-                    // Do not create visible objects in cells outside the loaded range (update data only; merged loading generates them on reentry).
-                    // Update existing visible objects even outside the range (incremental unloading parks them later).
-                    Vector3 center = new Vector3(cp[0], 0f, cp[1]);
-                    bool shownOutside = buildingObjectsCache.TryGetValue(agentId, out GameObject shownObj) && shownObj != null && shownObj.activeSelf;
-                    if (loadedCells.Contains(TerrainManager.WorldToCell(center)) || shownOutside)
-                    {
-                        DrawLod lod = GetCurrentDrawLod(agentId);
-                        if (lod == DrawLod.Far) CreateFarBuildingObject(building);
-                        else CreateOrUpdateBuildingObject(building, IsBuildingInDynamicCell(building), forceRebuild: true, drawLod: lod);
-                        buildingVersionCache[agentId] = building.version;
-                    }
-                    else
-                    {
-                        RegisterBuildingDataToCache(building);
-                        RegisterBuildingCell(agentId, center, shown: false);
-                        buildingVersionCache.Remove(agentId);
-                    }
+                    if (!RegisterAndDraw(building)) return;
                     if (playExplosion)
                     {
+                        float[] cp = building.centerPointArray;
                         explodedVersions[agentId] = building.version;
                         float radius = FireEffectManager.ResolveFootprintRadius(building);
                         var parcel = building.parcel_id > 0 ? GetParcelManager()?.GetParcelSummary(building.parcel_id) : null;
@@ -2993,6 +2977,34 @@ public class BuildingManager : BaseApiDataManager
         {
             if (playExplosion && generation == explosionGeneration) pendingExplosions.Remove(agentId);
         }
+    }
+
+    /// <summary>
+    /// Register one building and draw it now. In cells outside the loaded range, only update data unless it is already visible
+    /// (merged loading generates it on reentry, and incremental unloading parks visible ones later). False without a position.
+    /// </summary>
+    public bool RegisterAndDraw(BuildingSummary building)
+    {
+        CityDataCache.Ensure().Register(building);
+        float[] cp = building.centerPointArray;
+        if (cp == null || cp.Length < 2) return false;
+        int agentId = building.agent_id;
+        Vector3 center = new Vector3(cp[0], 0f, cp[1]);
+        bool shownOutside = buildingObjectsCache.TryGetValue(agentId, out GameObject shownObj) && shownObj != null && shownObj.activeSelf;
+        if (loadedCells.Contains(TerrainManager.WorldToCell(center)) || shownOutside)
+        {
+            DrawLod lod = GetCurrentDrawLod(agentId);
+            if (lod == DrawLod.Far) CreateFarBuildingObject(building);
+            else CreateOrUpdateBuildingObject(building, IsBuildingInDynamicCell(building), forceRebuild: true, drawLod: lod);
+            buildingVersionCache[agentId] = building.version;
+        }
+        else
+        {
+            RegisterBuildingDataToCache(building);
+            RegisterBuildingCell(agentId, center, shown: false);
+            buildingVersionCache.Remove(agentId);
+        }
+        return true;
     }
 
     /// <summary>

@@ -55,10 +55,8 @@ export type HudSession = {
   epochPrecipitation: number | null;
   /** m/s */
   epochWindSpeed: number | null;
-  /** Epoch execution in progress, until its result is on screen. Only viewing is available. */
+  /** Epoch execution in progress, until its result is on screen. Only viewing and placing new roads and buildings are available. */
   epochExecuting: boolean;
-  /** Road and building placement is locked: during an epoch except while the cockpit opens it (`useEpochStage`). */
-  placementLocked: boolean;
   /** エポック結果の受信ごとに増える単調増加カウンタ。実行後の人口更新と同じバッチで進める。 */
   epochSeq: number;
   /** City works planned but not started yet (waiting for the next epoch or for land). */
@@ -87,7 +85,6 @@ export function useHudSession(): HudSession {
   const [epochPrecipitation, setEpochPrecipitation] = useState<number | null>(null);
   const [epochWindSpeed, setEpochWindSpeed] = useState<number | null>(null);
   const [epochExecuting, setEpochExecuting] = useState(false);
-  const [epochEditing, setEpochEditing] = useState(false);
   const [epochSeq, setEpochSeq] = useState(0);
   const [scheduledWorks, setScheduledWorks] = useState(0);
   const [pendingWorks, setPendingWorks] = useState(0);
@@ -99,7 +96,6 @@ export function useHudSession(): HudSession {
     let unlistenSession: (() => void) | undefined;
     let unlistenRename: (() => void) | undefined;
     let unlistenEpoch: (() => void) | undefined;
-    let unlistenEditing: (() => void) | undefined;
     let unlistenResult: (() => void) | undefined;
     let unlistenLoading: (() => void) | undefined;
     let unlistenInterior: (() => void) | undefined;
@@ -173,20 +169,10 @@ export function useHudSession(): HudSession {
       .listen<{ executing: boolean }>("epoch:executing", (event) => {
         if (disposed) return;
         setEpochExecuting(event.payload.executing);
-        setEpochEditing(false);
       })
       .then((fn) => {
         if (disposed) fn();
         else unlistenEpoch = fn;
-      })
-      .catch(console.error);
-
-    listen<{ editing: boolean }>("epoch:editing", (event) => {
-      if (!disposed) setEpochEditing(event.payload.editing);
-    })
-      .then((fn) => {
-        if (disposed) fn();
-        else unlistenEditing = fn;
       })
       .catch(console.error);
 
@@ -225,7 +211,6 @@ export function useHudSession(): HudSession {
       unlistenSession?.();
       unlistenRename?.();
       unlistenEpoch?.();
-      unlistenEditing?.();
       unlistenResult?.();
       unlistenLoading?.();
       unlistenInterior?.();
@@ -251,7 +236,6 @@ export function useHudSession(): HudSession {
     epochPrecipitation,
     epochWindSpeed,
     epochExecuting,
-    placementLocked: epochExecuting && !epochEditing,
     epochSeq,
     scheduledWorks,
     pendingWorks,

@@ -55,6 +55,12 @@ public struct PathBuildPoint
     /// <summary>Point inserted by a route proposal. Moving it promotes it to a player-specified point.</summary>
     public bool proposalGenerated;
 
+    /// <summary>
+    /// Snapped to an existing or planned path, or a terminal, when it was placed. Sent for the end anchors so that the core can
+    /// attach them again if what they were snapped to moves before the path is registered.
+    /// </summary>
+    public bool snapped;
+
     /// <summary>Outgoing control, only for start/waypoints. Corresponds to segment Bezier P1. Y is relative to the anchor's surface.</summary>
     public Vector3? control_out
     {
@@ -104,6 +110,7 @@ public struct PathBuildPoint
         controlInRelative = null;
         role = r;
         proposalGenerated = false;
+        snapped = false;
         control_out_manual = false;
         control_in_manual = false;
         control_height_manual = false;

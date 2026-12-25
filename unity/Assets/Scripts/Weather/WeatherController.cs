@@ -354,10 +354,13 @@ public sealed class WeatherController : MonoBehaviour
         PublishClock(true);
     }
 
-    /// <summary>Unity's input states other than STATE_NORMAL are all editing; the next epoch waits at the cycle's end until editing ends.</summary>
+    /// <summary>
+    /// Unity's input states other than STATE_NORMAL are all editing; the next epoch waits at the cycle's end until editing ends.
+    /// Placing something new is not, since the core accepts it during the run.
+    /// </summary>
     private void StateApplied(string value)
     {
-        editing = value != "STATE_NORMAL";
+        editing = value != "STATE_NORMAL" && !IpcStateCoordinator.PlacingNew;
         // A facility's detail panel shows its terminals in this state, and an epoch's start ends it (IpcStateCoordinator).
         connectorsOnly = value == "STATE_EDIT_CONNECTOR";
     }

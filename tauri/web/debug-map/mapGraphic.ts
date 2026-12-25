@@ -70,7 +70,6 @@ function receive(json: string): void {
       send("epoch:ready", { id: params?.id });
       break;
     case "epoch:redraw":
-      emitTo(LABEL_DEBUG_MAP, "session:reload", {});
       send("epoch:redrawn", { id: params?.id });
       break;
     case "epoch:fireworks":
@@ -79,6 +78,7 @@ function receive(json: string): void {
     case "session:reload":
     case "session:force_reload":
     case "world:objects_committed":
+    case "world:placement_answered":
     case "world:turn_passed":
     case "building:exploded":
     case "zone:updated":

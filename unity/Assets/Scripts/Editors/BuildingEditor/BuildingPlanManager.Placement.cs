@@ -142,6 +142,14 @@ public partial class BuildingPlanManager
         if (!directCommitted && hasRawPlacementPosition) OnTerrainHoverDirect(lastRawPlacementPosition);
     }
 
+    /// <summary>The city was redrawn during placement. A fixed position is validated again by the UI; the ghost snaps to the new roads.</summary>
+    public void RefreshAfterRedraw()
+    {
+        if (!isBuildingModeActive || isEditMode || !IsDirectPlacement) return;
+        if (directCommitted) EmitPlacementState();
+        else RefreshPlacementPreview();
+    }
+
     private void ResetRoadAnchor()
     {
         roadAnchorActive = false;

@@ -1,4 +1,5 @@
 import { requireApiSuccess } from "../../utils/api";
+import { place } from "../../utils/placements";
 import { describeError } from "../../utils/errors";
 /**
  * State management hook for the path construction panel.
@@ -293,6 +294,7 @@ export function usePathConstruction(
   const [nodes, setNodes] = useState<BuildPoint[]>([]);
   const [rawPoints, setRawPoints] = useState<number[][]>([]);
   const [rawEmbankmentHeights, setRawEmbankmentHeights] = useState<number[]>([]);
+  const [snappedEnds, setSnappedEnds] = useState<{ start_snapped?: true; end_snapped?: true }>({});
   const [startControl, setStartControl] = useState<ControlPoint>(null);
   const [endControl, setEndControl] = useState<ControlPoint>(null);
   // Intermediate anchor controls received from Unity, with the same order/count as rawPoints.slice(1,-1).
@@ -722,6 +724,7 @@ export function usePathConstruction(
           curved: isCurved,
           travel_direction: comp.travel_direction ?? DIR_BOTH,
           path_temp_id: `${tempIdBase}_${idx}`,
+          ...snappedEnds,
         };
         // For station variants with platform side selection, apply the same side to all tracks.
         if (hasPlatformSide) {
@@ -803,6 +806,7 @@ export function usePathConstruction(
     // Assign temporary IDs only for new creation.
     if (pathId == null) {
       pathData.path_temp_id = "build";
+      Object.assign(pathData, snappedEnds);
     }
 
     // Station platform side can be set only during construction; omit for existing path updates.
@@ -852,7 +856,7 @@ export function usePathConstruction(
       paths.push(attachedPathData(pathData, effectiveAttachedVariant, selectedVariantData?.attach_offset ?? 0));
     }
     return { paths, align_station_tracks: false };
-  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, startExit, endExit, passageMode, platformSide, followTerrain, effectiveAttachedVariant]);
+  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, startExit, endExit, passageMode, platformSide, followTerrain, effectiveAttachedVariant, snappedEnds]);
 
   const [localCanConfirm, setLocalCanConfirm] = useState(false);
   const [maxSpanViolations, setMaxSpanViolations] = useState<PathMaxSpanViolation[]>([]);
@@ -973,9 +977,10 @@ export function usePathConstruction(
 
   /**
  * Confirm submission. For new paths, add extraFields to each path (e.g. construction project tag; exclude these
- * from prevalidation and estimate geometry) and return created path IDs. Existing updates return an empty array.
+ * from prevalidation and estimate geometry). New paths are shown at once without waiting for the core (`utils/placements`), so this
+ * resolves before they are registered; `registered` settles with their IDs. Existing updates wait for the core and have none.
  */
-  const confirmPath = useCallback(async (extraFields?: Record<string, unknown>): Promise<number[]> => {
+  const confirmPath = useCallback(async (extraFields?: Record<string, unknown>): Promise<{ registered: Promise<number[]> }> => {
     const tutorialState = snapshot();
     if (!allowsPathBody(constructionBody)) throw new Error(t("tutorial.guide.placementRequired"));
     if (!apiBaseUrl || !constructionBody || !canConfirm || !localCanConfirmRef.current
@@ -985,52 +990,56 @@ export function usePathConstruction(
     const pendingStatus = pathId == null && pendingPlacement ? { status: STATUS_PENDING } : {};
     const submission = { ...constructionBody, paths: constructionBody.paths.map(p => ({ ...p, ...pendingStatus, ...extraFields })) };
     if (!allowsPathBody(submission) || (tutorialState?.active && snapshot()?.runId !== tutorialState.runId)) throw new Error(t("tutorial.guide.placementRequired"));
-    let response: { paths: Array<{ path_id: number }> };
-    try {
-      response = await fetchApi<{ paths: Array<{ path_id: number }> }>(
-        `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/${pathId ?? ""}`,
-        { method: pathId == null ? "POST" : "PATCH", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(pathId == null
-            ? submission
-            : submission.paths[0]) }
-      );
-    } catch (submitError) {
-      // Submission validates the shape itself, so a rejection can mean the city changed after the last validation.
-      // Validate again to show the current reasons and highlights.
-      let checked: PathValidationResult;
+    const base = `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths`;
+    const send = <T,>(url: string, method: string, body: string) =>
+      fetchApi<T>(url, { method, headers: { "Content-Type": "application/json" }, body });
+    const settle = () => {
+      setValidation(null);
+      localCanConfirmRef.current = false;
+      setLocalCanConfirm(false);
+      void sendClearHighlights("path_build");
+    };
+
+    if (pathId != null) {
       try {
-        checked = await fetchApi<PathValidationResult>(
-          `${apiBaseUrl.replace(/\/+$/, "")}/api/v1/paths/validate`,
-          { method: "POST", headers: { "Content-Type": "application/json" }, body: validationKey }
-        );
-      } catch {
+        await send(`${base}/${pathId}`, "PATCH", JSON.stringify(submission.paths[0]));
+      } catch (submitError) {
+        // Submission validates the shape itself, so a rejection can mean the city changed after the last validation.
+        // Validate again to show the current reasons and highlights.
+        const checked = await send<PathValidationResult>(`${base}/validate`, "POST", validationKey).catch(() => { throw submitError; });
+        if (currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) throw submitError;
+        setValidation({ key: validationKey, result: checked });
+        if (shapeRevision) void sendEditPathAlignment(shapeRevision, checked.alignments, describeJunctionLabels(checked, t)).catch(console.error);
+        void sendHighlightObjects(checked, "path_build").catch(console.error);
+        if (!checked.is_valid && !checked.pending_placeable) throw new Error(describePathValidation(checked, t).join("\n"));
         throw submitError;
       }
-      if (currentValidationKey.current !== validationKey || currentShapeRevision.current !== shapeRevision) throw submitError;
-      setValidation({ key: validationKey, result: checked });
-      if (shapeRevision) void sendEditPathAlignment(shapeRevision, checked.alignments, describeJunctionLabels(checked, t)).catch(console.error);
-      void sendHighlightObjects(checked, "path_build").catch(console.error);
-      if (!checked.is_valid && !checked.pending_placeable) throw new Error(describePathValidation(checked, t).join("\n"));
-      throw submitError;
+      settle();
+      // Edits change length/shape, and changing away from street/highway variants also removes road membership.
+      void notifyRoadsChanged(undefined, "path_build");
+      return { registered: Promise.resolve([]) };
     }
-    if (pathId == null && tutorialState?.active && snapshot()?.runId === tutorialState.runId) {
-      await observe({ savedPaths: (response?.paths ?? []).map(p => p.path_id) });
-    }
-    setValidation(null);
-    localCanConfirmRef.current = false;
-    setLocalCanConfirm(false);
-    void sendClearHighlights("path_build");
-    // Notify regardless of type. Placement may split existing road sections through intersections/snapping, adding member sections.
-    // Existing edits change length/shape, and changing away from street/highway variants also removes membership.
-    void notifyRoadsChanged(undefined, "path_build");
-    if (pathId == null && response?.paths?.length) {
-      void invoke("open_registered_window", {
-        windowType: "path_detail",
-        entityId: String(response.paths[0].path_id),
-        params: { extra: { silentOpen: true } },
-      });
-    }
-    return pathId == null ? (response?.paths ?? []).map((p) => p.path_id) : [];
+
+    const { registered } = await place(submission.paths, async () => {
+      const response = await send<{ paths: Array<{ path_id: number }> }>(`${base}/`, "POST", JSON.stringify(submission));
+      return { pathIds: (response?.paths ?? []).map((p) => p.path_id) };
+    });
+    settle();
+    return {
+      registered: registered.then(async ({ pathIds }) => {
+        if (tutorialState?.active && snapshot()?.runId === tutorialState.runId) await observe({ savedPaths: pathIds });
+        // Placement may split existing road sections through intersections/snapping, adding member sections.
+        void notifyRoadsChanged(undefined, "path_build");
+        if (pathIds.length > 0) {
+          void invoke("open_registered_window", {
+            windowType: "path_detail",
+            entityId: String(pathIds[0]),
+            params: { extra: { silentOpen: true } },
+          });
+        }
+        return pathIds;
+      }),
+    };
   }, [apiBaseUrl, constructionBody, canConfirm, pendingPlacement, validationKey, shapeRevision, pathId, t, validationMessages]);
 
   /* ---- Fetch city traffic direction for default direction assignment ---- */
@@ -1162,6 +1171,10 @@ export function usePathConstruction(
         const points = event.payload.selected_points;
         if (points && points.length > 0) {
           setRawPoints(points);
+          setSnappedEnds({
+            ...(event.payload.start_snapped ? { start_snapped: true } : {}),
+            ...(event.payload.end_snapped ? { end_snapped: true } : {}),
+          });
           if (event.payload.embankment_heights && Array.isArray(event.payload.embankment_heights)) {
             setRawEmbankmentHeights(event.payload.embankment_heights);
           }

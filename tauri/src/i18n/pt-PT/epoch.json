@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "A aguardar o fim da edição",
     "steps": {
       "route": "A analisar a rede de transportes",
       "prepare": "A preparar este período",

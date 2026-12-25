@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "En attente de la fin des modifications",
     "steps": {
       "route": "Calcul des itinéraires",
       "prepare": "Préparation du tour",

@@ -107,6 +107,7 @@ public partial class RoadPlanManager
         int authored = 0;
         for (int i = 0; i < count; i++)
         {
+            bool snapped = false;
             float emb = route.embankments[i];
             if (float.IsNaN(emb) || float.IsInfinity(emb) || Mathf.Abs(emb) > 5f) return;
             if (route.generated[i] != 0 && route.generated[i] != 1) return;
@@ -124,11 +125,13 @@ public partial class RoadPlanManager
                 if (Mathf.Abs(original[authored].embankmentHeight-emb) > .001f) return;
                 // Keep fixed coordinates exactly as edited rather than replacing them with rounded reply values.
                 p.x = old.x; p.z = old.z;
+                snapped = original[authored].snapped;
                 if (route.height_mode == "fixed" || authored == 0 || authored == original.Count-1) p.y = old.y;
                 authored++;
             }
             var point = new PathBuildPoint(p, i == 0 ? PathPointRole.Start : i == count-1 ? PathPointRole.End : PathPointRole.Waypoint);
             point.proposalGenerated = generated;
+            point.snapped = snapped;
             point.embankmentHeight = emb;
             var ci = route.controls_in[i]; var co = route.controls_out[i];
             if (i > 0) { point.control_in = new Vector3(ci[0], ci[1], ci[2]); point.control_in_manual = true; }

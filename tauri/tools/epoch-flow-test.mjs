@@ -96,7 +96,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 
 // 計算の成功後に完了を知らせて夜のまま再取得し、描き終えたら操作を返す。実績があれば花火の応答と実績の表示を閉じるのを
 // 待ってから、結果をカードへ渡し、祝いを出して演出を終え、提案づくりと自動保存へ進む合図を出す。
-// 編集中は、残り時間が 0 になって始めるとき以外は始めない。
+// 既にある物の編集中は、残り時間が 0 になって始めるとき以外は始めない。
 {
   const source = await readFile(new URL("../src/utils/epochExecution.ts", import.meta.url), "utf8");
   const code = ts.transpileModule(source, {
@@ -123,8 +123,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
           calls.push(event);
           if (scenario === "result-error") throw new Error("cannot show results");
         } };
-        if (name === "./epochPresentation") return { redrawForEpoch: async (reload) => {
-          assert.equal(reload, false);
+        if (name === "./epochPresentation") return { waitForEpochRedraw: async () => {
           calls.push("redraw");
           if (scenario === "redraw-error") throw new Error("IPC unavailable");
           return true;
@@ -236,7 +235,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 }
 // ブラウザ版も同じ要求と応答を中継し、古い実行IDと未接続時の送信を除外する。
 {
-  const state = { epochPresentationId: null, epochEditing: false, epochUnlocked: false, worldEditing: false, graphicConnected: true, isLoading: false };
+  const state = { epochPresentationId: null, epochUnlocked: false, worldEditing: false, graphicConnected: true, isLoading: false };
   const actions = [], events = [];
   const modules = {
     "./state": { state },
@@ -262,10 +261,10 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   state.graphicConnected = false;
   assert.equal(await exports.runCommand("cockpit", "begin_epoch_fireworks", { id: "web-epoch" }), false);
   assert.equal(actions.length, 3);
-  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw", reload: true }), false);
+  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw" }), false);
   state.graphicConnected = true;
-  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw", reload: true }), true);
-  assert.equal(JSON.stringify(actions[3]), JSON.stringify({ action: "epoch:redraw", params: { id: "redraw", reload: true } }));
+  assert.equal(await exports.runCommand("cockpit", "request_epoch_redraw", { id: "redraw" }), true);
+  assert.equal(JSON.stringify(actions[3]), JSON.stringify({ action: "epoch:redraw", params: { id: "redraw" } }));
 
   const ipcSource = await readFile(new URL("../web/shell/ipc.ts", import.meta.url), "utf8");
   const ipcSandbox = { exports: {}, console, queueMicrotask, require: name => modules[name] ?? {} };
@@ -281,89 +280,6 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
   }
   await flush();
   assert.deepEqual(events.map(item => item.event), ["epoch:ready", "epoch:fireworks_done"]);
-}
-
-// 計算の途中の道路・建物の配置は、形が変わらない段階に入って3Dを描き直してから、コア・ウィンドウの順に開ける。
-// コアが編集の終わりを待ち始めたら、配置のウィンドウが無くなったところで閉じてコアを進める。複数エポックの実行では開けない。
-{
-  const require = createRequire(import.meta.url);
-  const React = require("react");
-  const { createRoot } = require("react-dom/client");
-  const { Window } = require("happy-dom");
-  const source = await readFile(new URL("../src/components/hud/useEpochStage.ts", import.meta.url), "utf8");
-  const code = ts.transpileModule(source, {
-    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
-  }).outputText;
-  const previous = { window: globalThis.window, document: globalThis.document, act: globalThis.IS_REACT_ACT_ENVIRONMENT };
-  const dom = new Window();
-  Object.assign(globalThis, { window: dom.window, document: dom.window.document, IS_REACT_ACT_ENVIRONMENT: true });
-  try {
-    for (const scenario of ["open", "not-drawn", "core-refused", "ui-refused", "several"]) {
-      const calls = [], exports = {};
-      let progress = { index: 1, count: scenario === "several" ? 3 : 1, step: "route", stage: "start", waiting_for_editing: false };
-      let placing = true, poll;
-      vm.runInNewContext(code, {
-        exports, console, setTimeout: (fn) => { poll = fn; return 1; }, clearTimeout: () => { poll = undefined; },
-        require: (name) => {
-          if (name === "react") return React;
-          if (name.endsWith("/core")) return { invoke: async (command, { editing }) => {
-            assert.equal(command, "set_epoch_editing");
-            const done = editing ? scenario !== "ui-refused" : !placing;
-            calls.push(`ui:${editing}:${done}`);
-            return done;
-          } };
-          if (name.endsWith("/epochPresentation")) return { redrawForEpoch: async (reload) => {
-            calls.push(`redraw:${reload}`);
-            return scenario !== "not-drawn";
-          } };
-          if (name.endsWith("/api")) return {
-            buildApiUrl: (base, path) => base + path,
-            fetchApi: async (url, init) => {
-              if (url.endsWith("/progress")) return progress;
-              const { editing } = JSON.parse(init.body);
-              assert.deepEqual([init.method, url], ["PUT", "http://core/api/v1/epochs/editing"]);
-              calls.push(`core:${editing}`);
-              return { editing: editing && scenario !== "core-refused" };
-            },
-          };
-          throw new Error(`unexpected import: ${name}`);
-        },
-      });
-      let latest;
-      const Harness = ({ executing }) => { latest = exports.useEpochStage("http://core", executing); return null; };
-      const root = createRoot(dom.window.document.createElement("div"));
-      const render = (executing) => React.act(async () => { root.render(React.createElement(Harness, { executing })); await flush(); });
-      const next = (change) => React.act(async () => { progress = { ...progress, ...change }; poll(); await flush(); await flush(); });
-
-      await render(true);
-      assert.deepEqual(calls, [], "始めの着工が済むまでは描き直さない");
-      await next({ stage: "main" });
-      await next({});
-      const opened = {
-        open: ["redraw:true", "core:true", "ui:true:true"],
-        "not-drawn": ["redraw:true"],
-        "core-refused": ["redraw:true", "core:true"],
-        "ui-refused": ["redraw:true", "core:true", "ui:true:false", "core:false"],
-        several: [],
-      }[scenario];
-      assert.deepEqual(calls, opened, scenario);
-      if (scenario === "open") {
-        await next({ waiting_for_editing: true });
-        assert.equal(latest.waiting_for_editing, true);
-        assert.deepEqual(calls.slice(3), ["ui:false:false"], "配置中はコアを待たせたままにする");
-        placing = false;
-        await next({});
-        assert.deepEqual(calls.slice(4), ["ui:false:true", "core:false"]);
-      }
-      await render(false);
-      assert.equal(latest, null);
-      assert.equal(poll, undefined);
-      await React.act(async () => root.unmount());
-    }
-  } finally {
-    Object.assign(globalThis, { window: previous.window, document: previous.document, IS_REACT_ACT_ENVIRONMENT: previous.act });
-    dom.close();
-  }
 }
 
 // useEpochClock は受信リスナーの登録完了を待ってから clock:set を送り、都市開始時の 2 連送信(stopped: true→false)を起こさない。

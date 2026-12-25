@@ -151,11 +151,9 @@ export const state = {
   graphicContractError: null as string | null,
   graphicVersion: null as string | null,
   epochPresentationId: null as string | null,
-  /** 計算の途中でも道路・建物の配置を開けているか。 */
-  epochEditing: false,
   /** 演出が終わる前に操作を返したか。 */
   epochUnlocked: false,
-  /** Unity が編集中と知らせているか(clock:state)。 */
+  /** 既にある物を編集中と Unity が知らせているか(clock:state)。 */
   worldEditing: false,
   systemMenuOpen: false,
   uiCloaked: false,

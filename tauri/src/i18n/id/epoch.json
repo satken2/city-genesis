@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "Menunggu pengeditan selesai",
     "steps": {
       "route": "Memetakan jaringan transportasi",
       "prepare": "Menyiapkan periode ini",

@@ -760,6 +760,18 @@ public partial class RoadPlanManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// The city was redrawn while a path is being placed or edited. Heights and intersections of the shape follow the new terrain and paths,
+    /// and the UI validates it again.
+    /// </summary>
+    public void RefreshAfterRedraw()
+    {
+        if (phase == RoadEditorPhase.Inactive) return;
+        existingElevSegCache.Clear();
+        if (isDragging) UpdateShapePreview();
+        else CommitShapeChange();
+    }
+
     // =====================================================================
     // Public API: input handlers (called by TerrainInputHandler)
     // =====================================================================
@@ -916,7 +928,7 @@ public partial class RoadPlanManager : MonoBehaviour
             snappedPos.y = Utils.GetPathSurfaceHeight(snappedPos) + relY;
 
             // Make manual controls follow the anchor and recalculate only unadjusted controls.
-            MoveAnchorPosition(dragPointIndex, snappedPos);
+            MoveAnchorPosition(dragPointIndex, snappedPos, lastSnapWasElevated);
         }
         else if (dragTarget == DragTarget.ControlIn || dragTarget == DragTarget.ControlOut)
         {
@@ -955,7 +967,7 @@ public partial class RoadPlanManager : MonoBehaviour
 
         Vector3 newPos = points[dragPointIndex].position;
         newPos.y = Utils.GetPathSurfaceHeight(newPos) + relY;
-        MoveAnchorPosition(dragPointIndex, newPos);
+        MoveAnchorPosition(dragPointIndex, newPos, false);
     }
 
     /// <summary>
@@ -1058,7 +1070,7 @@ public partial class RoadPlanManager : MonoBehaviour
         // Inherit the snapped node or path elevation and synchronize the displayed height.
         position.y = Utils.GetPathSurfaceHeight(position)
             + (TryGetWaterBedHeight(position, out float bedHeight) ? bedHeight : ResolvePlacementHeight());
-        points.Add(new PathBuildPoint(position, role) { embankmentHeight = currentEmbankmentHeight });
+        points.Add(new PathBuildPoint(position, role) { embankmentHeight = currentEmbankmentHeight, snapped = lastSnapWasElevated });
     }
 
     // =====================================================================
@@ -1240,7 +1252,7 @@ public partial class RoadPlanManager : MonoBehaviour
         if (!IsEditMode || nodeIndex < 0 || nodeIndex >= points.Count) return;
         Vector3 position = points[nodeIndex].position;
         position.y = Utils.GetPathSurfaceHeight(position) + height;
-        MoveAnchorPosition(nodeIndex, position);
+        MoveAnchorPosition(nodeIndex, position, false);
         CommitShapeChange();
         EmitSelectNode();
     }

@@ -3,7 +3,7 @@ import { showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useEpochEditing } from "../../hooks/useEpochExecuting";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { invoke } from "@tauri-apps/api/core";
 import type { PathData } from "../../types";
 import {
@@ -81,7 +81,8 @@ export function PathOperationPanel({
 
   const base = apiBaseUrl.replace(/\/+$/, "");
   const isPreConstruction = PRE_CONSTRUCTION.has(path.status);
-  const cancelableDuringEpoch = useEpochEditing() && isPreConstruction;
+  // The core accepts canceling planned works at any time during an epoch run.
+  const cancelableDuringEpoch = useEpochExecuting() && isPreConstruction;
   // A stopped work can also be deleted (cancelled), as before construction.
   const isStopped = isConstructionStopped(path.status, path.construction_start_date);
   // Collapsed paths are reconstructed rather than repaired.

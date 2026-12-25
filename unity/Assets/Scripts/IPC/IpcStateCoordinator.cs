@@ -20,6 +20,12 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     public static event Action<string> OnStateApplied;
 
+    /// <summary>
+    /// Whether the current state places new roads or a new building. The core accepts these during an epoch run, so neither input
+    /// nor the epoch clock waits for them, unlike edits of what already exists.
+    /// </summary>
+    public static bool PlacingNew { get; private set; }
+
     private void OnEnable()
     {
         if (IpcClient.Instance != null)
@@ -34,6 +40,8 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnSessionReset += HandleSessionReset;
             IpcClient.Instance.OnSessionReload += HandleSessionReload;
             IpcClient.Instance.OnWorldObjectsCommitted += HandleWorldObjectsCommitted;
+            IpcClient.Instance.OnWorldPlacementSent += HandleWorldPlacementSent;
+            IpcClient.Instance.OnWorldPlacementAnswered += HandleWorldPlacementAnswered;
             IpcClient.Instance.OnWorldTurnPassed += HandleWorldTurnPassed;
             IpcClient.Instance.OnSessionForceReload += HandleSessionForceReload;
             IpcClient.Instance.OnSystemShutdown += HandleSystemShutdown;
@@ -68,6 +76,8 @@ public class IpcStateCoordinator : MonoBehaviour
             IpcClient.Instance.OnSessionReset -= HandleSessionReset;
             IpcClient.Instance.OnSessionReload -= HandleSessionReload;
             IpcClient.Instance.OnWorldObjectsCommitted -= HandleWorldObjectsCommitted;
+            IpcClient.Instance.OnWorldPlacementSent -= HandleWorldPlacementSent;
+            IpcClient.Instance.OnWorldPlacementAnswered -= HandleWorldPlacementAnswered;
             IpcClient.Instance.OnWorldTurnPassed -= HandleWorldTurnPassed;
             IpcClient.Instance.OnSessionForceReload -= HandleSessionForceReload;
             IpcClient.Instance.OnSystemShutdown -= HandleSystemShutdown;
@@ -112,6 +122,7 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     private void HandleBuildingConstructionPickSource()
     {
+        PlacingNew = true;
         if (InputSystemManager.Instance != null)
         {
             InputSystemManager.Instance.SetModePreset(InputModePreset.PICK_BUILDING);
@@ -136,6 +147,7 @@ public class IpcStateCoordinator : MonoBehaviour
     private void HandleChangeState(string state, Dictionary<string, object> ipcParams)
     {
         Debug.Log($"IpcStateCoordinator: ステート変更 -> {state}");
+        PlacingNew = (state == "STATE_EDIT_PATH" && !HasId(ipcParams, "path_id")) || (state == "STATE_EDIT_BUILDING" && !HasId(ipcParams, "agent_id"));
 
         // 通常表示を挟まずに別の編集へ移るときも、敷設の案内を次の画面へ持ち越さない。
         if (state != "STATE_EDIT_PATH" && state != "STATE_NORMAL") EndPathPlacement();
@@ -306,12 +318,16 @@ public class IpcStateCoordinator : MonoBehaviour
         OnStateApplied?.Invoke(state);
     }
 
+    private static bool HasId(Dictionary<string, object> ipcParams, string key)
+        => ipcParams != null && ipcParams.TryGetValue(key, out object id) && id != null && Convert.ToInt32(id) > 0;
+
     /// <summary>
     /// Returns to normal mode for internal Unity reasons using the same procedure as UI STATE_NORMAL.
     /// Restore the remembered normal display before applying all modes (see ApplyStateNormal notes).
     /// </summary>
     private void ReturnToNormalState()
     {
+        PlacingNew = false;
         ApplyStateNormal();
 
         var coordinator = FindAnyObjectByType<IpcViewCoordinator>();
@@ -1548,18 +1564,47 @@ public class IpcStateCoordinator : MonoBehaviour
     }
 
     /// <summary>
-    /// epoch:redraw: bring placement surfaces up to date with a turn and reply, so the UI can open road and building placement.
-    /// With reload, fetch what the start of the turn changed (coastlines and city settings cannot change there).
-    /// Without it, the UI has just sent session:reload; wait for that one.
+    /// world:placement_sent: draw what the UI sent to the core as planned until it answers. During an epoch run the answer takes seconds.
     /// </summary>
-    private void HandleEpochRedraw(string id, bool reload) => StartCoroutine(RedrawForEpoch(id, reload));
+    private void HandleWorldPlacementSent(string id, Newtonsoft.Json.Linq.JArray paths)
+    {
+        if (paths != null)
+        {
+            FindAnyObjectByType<RoadPlanManager>()?.FinishRoadPlacement();
+            CellDataLoader.Instance?.ShowPlacement(id, paths);
+            return;
+        }
+        BuildingSummary building = FindAnyObjectByType<BuildingPlanManager>()?.PreviewedBuilding;
+        if (building != null) CellDataLoader.Instance?.ShowPlacement(id, building);
+    }
 
-    private System.Collections.IEnumerator RedrawForEpoch(string id, bool reload)
+    /// <summary>
+    /// world:placement_answered: replace what world:placement_sent drew with the core's records, or just remove it if refused.
+    /// The player may already be placing the next one, so leave the editing state alone.
+    /// </summary>
+    private void HandleWorldPlacementAnswered(string id, int[] parcelIds, int agentId, int[] pathIds)
+    {
+        if (agentId <= 0 && pathIds.Length == 0)
+        {
+            CellDataLoader.Instance?.RemovePlacement(id);
+            return;
+        }
+        CellDataLoader.Instance?.ReloadAfterCommit(parcelIds, agentId, pathIds, id);
+        if (agentId > 0) ServiceCoverageOverlay.Instance?.Refresh();
+    }
+
+    /// <summary>
+    /// epoch:redraw: reply once the session:reload the UI has just sent is on screen, so it can return the controls.
+    /// </summary>
+    private void HandleEpochRedraw(string id) => StartCoroutine(RedrawForEpoch(id));
+
+    private System.Collections.IEnumerator RedrawForEpoch(string id)
     {
         float startedAt = Time.realtimeSinceStartup;
-        if (reload) CellDataLoader.Instance?.ReloadAllData();
         while (cityReloads > 0 || (CellDataLoader.Instance != null && !CellDataLoader.Instance.IsReloadApplied)) yield return null;
         Debug.Log($"IpcStateCoordinator: epoch:redraw id={id} took {Time.realtimeSinceStartup - startedAt:F2}s");
+        FindAnyObjectByType<RoadPlanManager>()?.RefreshAfterRedraw();
+        FindAnyObjectByType<BuildingPlanManager>()?.RefreshAfterRedraw();
         IpcClient.Instance?.EmitEpochRedrawn(id);
     }
 

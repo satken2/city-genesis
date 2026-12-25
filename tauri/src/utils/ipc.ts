@@ -1066,6 +1066,38 @@ export async function sendObjectsCommitted(parcelIds: number[], agentId?: number
   });
 }
 
+/** What the core created for a placement. All omitted when it refused. */
+export type PlacedIds = { parcelIds?: number[]; agentId?: number; pathIds?: number[] };
+
+/**
+ * `world.placement_sent`
+ * New roads or a building were sent to the core. Graphics ends the placement of the roads and draws them (or the building
+ * in the placement preview) as planned until `world.placement_answered` with the same ID. Send through `utils/placements`.
+ *
+ * @param paths Entries sent to POST /paths, or null for the previewed building.
+ */
+export async function sendPlacementSent(id: string, paths: Record<string, unknown>[] | null): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "",
+    entity: null,
+    action: "world:placement_sent",
+    params: { id, paths },
+  });
+}
+
+/**
+ * `world.placement_answered`
+ * The core answered a placement. Graphics replaces what it drew with the created objects, then synchronizes the rest of the city.
+ */
+export async function sendPlacementAnswered(id: string, placed: PlacedIds): Promise<void> {
+  await invoke("send_window_action", {
+    windowType: "",
+    entity: null,
+    action: "world:placement_answered",
+    params: { id, parcel_ids: placed.parcelIds ?? [], agent_id: placed.agentId ?? 0, path_ids: placed.pathIds ?? [] },
+  });
+}
+
 /**
  * `world.turn_passed`
  * A turn passed in the background. Graphics redraws what it changed, with no night, sunrise, or interruption.
@@ -1154,10 +1186,10 @@ export async function sendTransitLinesChanged(): Promise<void> {
 
 /**
  * `edit_path.finish`
- * End path placement; Unity resets editing state, draws the committed paths first, then synchronizes the rest
- * of the city. Call after Tauri submits directly to the backend.
+ * End the shape edit of existing paths; Unity resets editing state, draws the changed paths first, then synchronizes the rest
+ * of the city. Call after Tauri submits directly to the backend. New paths use `world.placement_sent` instead.
  *
- * @param pathIds Paths the commit created or changed.
+ * @param pathIds Paths the commit changed.
  */
 export async function sendEditPathFinish(pathIds: number[]): Promise<void> {
   await invoke("send_window_action", {

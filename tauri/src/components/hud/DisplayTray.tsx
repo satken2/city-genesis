@@ -177,12 +177,10 @@ function TrayButton({ id, guideValue, icon, on, tooltip, onClick }: TrayButtonPr
 function MissingFacilityCard({
   apiBaseUrl,
   epochExecuting,
-  placementLocked,
   cityHallPlaced,
 }: {
   apiBaseUrl: string;
   epochExecuting: boolean;
-  placementLocked: boolean;
   cityHallPlaced: boolean | null;
 }) {
   const { t } = useTranslation();
@@ -197,7 +195,6 @@ function MissingFacilityCard({
     <button
       type="button"
       className="display-tray-missing"
-      disabled={placementLocked}
       onClick={() =>
         void openRegisteredWindow(
           "building_construction",
@@ -213,7 +210,7 @@ function MissingFacilityCard({
 
 export function DisplayTray() {
   const { t } = useTranslation();
-  const { visible, apiBaseUrl, playMode, cityHallPlaced, epochExecuting, placementLocked } = useHudSession();
+  const { visible, apiBaseUrl, playMode, cityHallPlaced, epochExecuting } = useHudSession();
   useHudGuideTarget(visible);
   const { selections, selectMode, toggleFlag } = useDisplayOptions();
   const stackRef = useRef<HTMLDivElement | null>(null);
@@ -296,8 +293,7 @@ export function DisplayTray() {
   return (
     <div ref={stackRef} className="display-tray-stack">
       {playMode === PLAY_MODE_NORMAL && (
-        <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting}
-          placementLocked={placementLocked} cityHallPlaced={cityHallPlaced} />
+        <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
       )}
       <div className="hud-panel display-tray">
         {TRAY_ITEMS.map((item) => {

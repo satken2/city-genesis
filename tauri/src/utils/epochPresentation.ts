@@ -32,15 +32,12 @@ async function requestEpochStage(id: string, eventName: string, command: string,
   return { ready: ready.finally(dispose) };
 }
 
-/**
- * 道路・区画・地形の表示を、エポックが変えた後のコアに合わせる。合ったら true。
- * reload は今の都市を取り直すか。`session:reload` を送った直後なら false にして、その描き直しを待つ。
- */
-export async function redrawForEpoch(reload: boolean): Promise<boolean> {
+/** 直前に送った `session:reload` の描き直しが済み、道路・区画・地形の表示がエポックの後のコアに合うのを待つ。合ったら true。 */
+export async function waitForEpochRedraw(): Promise<boolean> {
   const startedAt = performance.now();
-  const { ready } = await requestEpochStage(crypto.randomUUID(), "epoch:redrawn", "request_epoch_redraw", { reload }, REDRAW_TIMEOUT_MS);
+  const { ready } = await requestEpochStage(crypto.randomUUID(), "epoch:redrawn", "request_epoch_redraw", {}, REDRAW_TIMEOUT_MS);
   const drawn = await ready;
-  logInfoToFile(`epoch presentation: redraw reload=${reload} drawn=${drawn} ${Math.round(performance.now() - startedAt)}ms`);
+  logInfoToFile(`epoch presentation: redraw drawn=${drawn} ${Math.round(performance.now() - startedAt)}ms`);
   return drawn;
 }
 

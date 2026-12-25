@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}}({{index}}/{{count}})",
-    "waitingForEditing": "編集の終了を待っています",
     "steps": {
       "route": "交通網を調べています",
       "prepare": "今期の準備をしています",

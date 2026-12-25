@@ -483,10 +483,6 @@
   line-height: 1.15;
 }
 
-.cockpit-progress--waiting {
-  border-color: var(--ui-warn);
-}
-
 /* Two lines: the area is only as wide as the countdown and button, and stage names are long in some languages. */
 .cockpit-progress-text {
   display: -webkit-box;

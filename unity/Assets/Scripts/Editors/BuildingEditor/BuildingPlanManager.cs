@@ -538,6 +538,9 @@ public partial class BuildingPlanManager : MonoBehaviour
         BuildAndShowPreviewMesh(polygon, floors, centerPoint, height, berthLine);
     }
 
+    /// <summary>Record the preview mesh was built from, a new one for each build. Null without a preview.</summary>
+    public BuildingSummary PreviewedBuilding { get; private set; }
+
     /// <summary>
     /// Generates and displays a preview mesh from the given footprint polygon, floors, center, and height.
     /// Shared by IPC reception (OnUpdateShapeFromIpc), cache rebuilding (RebuildPreviewFromCache),
@@ -590,6 +593,7 @@ public partial class BuildingPlanManager : MonoBehaviour
                 : null
         };
 
+        PreviewedBuilding = buildingData;
         // Generate the mesh with BuildingMeshBuilder.
         BuildingMeshResult meshResult = new BuildingMeshBuilder().Generate(buildingData);
 
@@ -963,6 +967,7 @@ public partial class BuildingPlanManager : MonoBehaviour
         cachedCenterPoint = null;
         cachedHeight = 0f;
         cachedBerthLine = null;
+        PreviewedBuilding = null;
     }
 
     // ======================================================================

@@ -26,7 +26,7 @@ import { formatExactAmount } from "../../utils/money";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { useEpochEditing } from "../../hooks/useEpochExecuting";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import type { AgentData, AgentResponse } from "../../types";
 import {
   CONSTRUCTION_START_NEVER,
@@ -126,7 +126,8 @@ export function PublicFacilityPanel({
   const [loading, setLoading] = useState(false);
   // Expansion state of the target utilization slider. Closed by default; opens only when its value is clicked.
   const [sliderOpen, setSliderOpen] = useState(false);
-  const cancelableDuringEpoch = useEpochEditing() && PRE_CONSTRUCTION.has(agent.status);
+  // The core accepts canceling planned works at any time during an epoch run.
+  const cancelableDuringEpoch = useEpochExecuting() && PRE_CONSTRUCTION.has(agent.status);
 
   const base = apiBaseUrl.replace(/\/+$/, "");
 

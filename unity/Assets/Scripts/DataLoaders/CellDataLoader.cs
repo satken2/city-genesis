@@ -594,28 +594,94 @@ public class CellDataLoader : MonoBehaviour
         ApplyReload();
     }
 
+    // ================================================================
+    // Placements the core has not answered yet
+    // ================================================================
+
+    /// <summary>
+    /// Roads and buildings drawn as planned from what the UI sent, by placement ID. They are kept in the city cache under negative IDs,
+    /// which no core record has, so loading, LOD, and snapping treat them like any planned object.
+    /// </summary>
+    private readonly Dictionary<string, List<int>> placements = new Dictionary<string, List<int>>();
+    private const int FirstPlacementId = -1000; // Values just below 0 are unset markers.
+    private static int nextPlacementId = FirstPlacementId;
+
+    public static bool IsUnansweredPlacement(int id) => id <= FirstPlacementId;
+
+    /// <summary>Draw roads from the entries the UI sent to POST /paths.</summary>
+    public void ShowPlacement(string placementId, Newtonsoft.Json.Linq.JArray paths)
+    {
+        if (pathManager == null) return;
+        var ids = placements[placementId] = new List<int>();
+        foreach (var entry in paths)
+        {
+            var path = PathManager.FromOrder(entry, nextPlacementId);
+            if (path == null) continue;
+            ids.Add(nextPlacementId--);
+            pathManager.RegisterAndDraw(path);
+        }
+    }
+
+    /// <summary>Draw a building from the record behind its placement preview.</summary>
+    public void ShowPlacement(string placementId, BuildingSummary building)
+    {
+        if (buildingManager == null) return;
+        building.agent_id = nextPlacementId--;
+        building.status = Constants.STATUS_SCHEDULED_CONSTRUCTION;
+        placements[placementId] = new List<int> { building.agent_id };
+        buildingManager.RegisterAndDraw(building);
+    }
+
+    public void RemovePlacement(string placementId)
+    {
+        if (!placements.Remove(placementId, out var ids)) return;
+        foreach (int id in ids)
+        {
+            CityDataCache.Ensure().RemovePlacement(id);
+            pathManager?.RemovePathLocally(id);
+            buildingManager?.RemoveBuildingLocally(id);
+        }
+    }
+
     /// <summary>Drawing of the objects an edit just committed, followed by ReloadAllData. Stopped by ClearAllManagerData.</summary>
     private Coroutine committedReload;
+    // Committed objects not drawn yet. A commit that arrives while the previous one is still being drawn takes over its objects.
+    private readonly HashSet<int> committedParcels = new HashSet<int>(), committedBuildings = new HashSet<int>(), committedPaths = new HashSet<int>();
+    private readonly HashSet<string> committedPlacements = new HashSet<string>();
 
     /// <summary>
     /// ReloadAllData after the UI commits a building, parcels, or paths. The synchronization compares the whole city before anything is redrawn,
     /// so first fetch the committed objects by ID and draw them. The synchronization still follows for what the edit changed
-    /// around them (shaved or removed parcels, split paths, props).
+    /// around them (shaved or removed parcels, split paths, props). The objects replace what ShowPlacement drew for placementId.
     /// </summary>
-    public void ReloadAfterCommit(IReadOnlyList<int> parcelIds, int agentId, IReadOnlyList<int> pathIds)
+    public void ReloadAfterCommit(IReadOnlyList<int> parcelIds, int agentId, IReadOnlyList<int> pathIds, string placementId = null)
     {
         if (committedReload != null) RenderWorkScheduler.Stop(this, committedReload);
-        committedReload = RenderWorkScheduler.Start(this, DrawCommittedThenReload(parcelIds, agentId, pathIds), "CellDataLoader");
+        committedParcels.UnionWith(parcelIds);
+        if (agentId > 0) committedBuildings.Add(agentId);
+        committedPaths.UnionWith(pathIds);
+        if (placementId != null) committedPlacements.Add(placementId);
+        committedReload = RenderWorkScheduler.Start(this, DrawCommittedThenReload(), "CellDataLoader");
     }
 
-    private IEnumerator DrawCommittedThenReload(IReadOnlyList<int> parcelIds, int agentId, IReadOnlyList<int> pathIds)
+    private IEnumerator DrawCommittedThenReload()
     {
         // Buildings read their parcel (base elevation, reuse key), so apply parcels first.
-        if (parcelManager != null && parcelIds.Count > 0) yield return parcelManager.FetchParcels(parcelIds);
-        if (buildingManager != null && agentId > 0) yield return buildingManager.FetchBuilding(agentId);
-        if (pathManager != null && pathIds.Count > 0) yield return pathManager.FetchPaths(pathIds);
+        if (parcelManager != null && committedParcels.Count > 0) yield return parcelManager.FetchParcels(new List<int>(committedParcels));
+        if (buildingManager != null) foreach (int agentId in new List<int>(committedBuildings)) yield return buildingManager.FetchBuilding(agentId);
+        if (pathManager != null && committedPaths.Count > 0) yield return pathManager.FetchPaths(new List<int>(committedPaths));
+        foreach (string placementId in committedPlacements) RemovePlacement(placementId);
+        ClearCommitted();
         committedReload = null;
         ReloadAllData();
+    }
+
+    private void ClearCommitted()
+    {
+        committedParcels.Clear();
+        committedBuildings.Clear();
+        committedPaths.Clear();
+        committedPlacements.Clear();
     }
 
     private void ApplyReload()
@@ -735,6 +801,8 @@ public class CellDataLoader : MonoBehaviour
         reloadAfterSync = null;
         if (committedReload != null) RenderWorkScheduler.Stop(this, committedReload);
         committedReload = null;
+        ClearCommitted();
+        placements.Clear();
 
         // Invalidate the GPU height window and per-frame terrain height cache.
         // Otherwise, while loading the next save, Utils.GetGroundHeight would return

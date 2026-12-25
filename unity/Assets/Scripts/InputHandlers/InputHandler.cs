@@ -199,7 +199,7 @@ public class InputHandler : MonoBehaviour
     private bool lastEditingLocked;
     private PathManager cachedPathManager;
 
-    private static bool IsEditingLocked => IpcClient.Instance != null && IpcClient.Instance.EditingLocked;
+    private static bool IsEditingLocked => IpcClient.Instance != null && IpcClient.Instance.EditingLocked && !IpcStateCoordinator.PlacingNew;
 
     // Cached manager references
     private RoadPlanManager cachedRoadPlanManager;
@@ -796,6 +796,8 @@ public class InputHandler : MonoBehaviour
         int mode = GetModeForObjectType(objectType);
         if (obj == null || mode == InputMode.MODE_NONE) return false;
         if (IsEditingLocked && mode != InputMode.MODE_NORMAL) return false;
+        // The core does not know a placement's ID until it answers.
+        if (obj.TryGetComponent(out ObjectIdInfo info) && CellDataLoader.IsUnansweredPlacement(info.id)) return false;
         // 区画は枠線を表示しているときだけ選べる。見えない区画にクリックを取らせない。
         if (objectType == InputObjectType.PARCEL
             && VisualModeHandler.Instance != null

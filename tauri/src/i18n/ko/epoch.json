@@ -57,7 +57,6 @@
   },
   "epochProgress": {
     "counter": "{{step}} ({{index}}/{{count}})",
-    "waitingForEditing": "편집이 끝나기를 기다리는 중",
     "steps": {
       "route": "경로 탐색 중",
       "prepare": "이번 기 준비 중",
