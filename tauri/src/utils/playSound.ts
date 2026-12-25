@@ -3,32 +3,41 @@ import { loadAppSettings, type AppSettings } from "./settings";
 
 const cache = new Map<string, HTMLAudioElement>();
 
+/** 音を成す正弦波の1つ。gain は音の中での強さの比、decaySeconds は鳴り始めから聞こえなくなるまで。 */
+type TonePartial = { frequencyHz: number; gain: number; decaySeconds: number };
+
 type ToneSpec = {
-  type: OscillatorType;
-  frequencyHz: number;
   attackSeconds: number;
-  sustainSeconds: number;
-  releaseSeconds: number;
+  /** 効果音音量に対する基準ゲイン。BGM や環境音の上からでも聞き取れる強さにしつつ、最大音量時のクリップを避ける。 */
   baseGain: number;
+  partials: readonly TonePartial[];
 };
 
-// 効果音音量に対する基準ゲイン。BGM や環境音の上からでも聞き取れる強さにしつつ、最大音量時のクリップを避ける。
 const COUNTDOWN_BEEP_TONE: ToneSpec = {
-  type: "sine",
-  frequencyHz: 880,
   attackSeconds: 0.005,
-  sustainSeconds: 0,
-  releaseSeconds: 0.075,
   baseGain: 0.6,
+  partials: [{ frequencyHz: 880, gain: 1, decaySeconds: 0.08 }],
 };
-// カウントダウンの「ピッ」(880Hz)と対になる1オクターブ下の「プー」。持続音のため基準ゲインを抑えて聴感音量を揃える。
+/**
+ * トライアングルを打った「チーン」。曲げた鋼の棒が響くときの周波数は 1:3:5… の2乗に比例して並び(ここでは 19.7Hz × 奇数の2乗)、
+ * 高いものほど早く消える。わずかにずれた組は、余韻をゆっくり揺らすためのもの。
+ */
 const EPOCH_START_TONE: ToneSpec = {
-  type: "triangle",
-  frequencyHz: 440,
-  attackSeconds: 0.01,
-  sustainSeconds: 0.32,
-  releaseSeconds: 0.12,
-  baseGain: 0.32,
+  attackSeconds: 0.002,
+  baseGain: 0.2,
+  partials: [
+    { frequencyHz: 1596, gain: 0.12, decaySeconds: 2.6 },
+    { frequencyHz: 2384, gain: 0.3, decaySeconds: 2.8 },
+    { frequencyHz: 2386.5, gain: 0.15, decaySeconds: 2.8 },
+    { frequencyHz: 3329, gain: 0.35, decaySeconds: 2.4 },
+    { frequencyHz: 4432, gain: 0.5, decaySeconds: 2.2 },
+    { frequencyHz: 4435.5, gain: 0.25, decaySeconds: 2.2 },
+    { frequencyHz: 5693, gain: 0.3, decaySeconds: 1.6 },
+    { frequencyHz: 7112, gain: 0.25, decaySeconds: 1.1 },
+    { frequencyHz: 8688, gain: 0.15, decaySeconds: 0.7 },
+    { frequencyHz: 10421, gain: 0.1, decaySeconds: 0.4 },
+    { frequencyHz: 12313, gain: 0.06, decaySeconds: 0.25 },
+  ],
 };
 // Autoplay 制限等で resume() が遅れて解決した場合に、遅れた合図音が後から鳴るのを防ぐ上限。
 const TONE_MAX_RESUME_DELAY_MS = 200;
@@ -58,39 +67,35 @@ function getAudioContext(): AudioContext | null {
   return sharedAudioContext;
 }
 
-function scheduleTone(ctx: AudioContext, spec: ToneSpec, peakGain: number) {
+function scheduleTone(ctx: AudioContext, spec: ToneSpec, volume: number) {
   const start = ctx.currentTime;
-  const attackEnd = start + spec.attackSeconds;
-  const sustainEnd = attackEnd + spec.sustainSeconds;
-  const end = sustainEnd + spec.releaseSeconds;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = spec.type;
-  osc.frequency.setValueAtTime(spec.frequencyHz, start);
-  // 0 から立ち上げて指数減衰させ、開始・終了時のクリックノイズを防ぐ。
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.linearRampToValueAtTime(peakGain, attackEnd);
-  if (spec.sustainSeconds > 0) {
-    gain.gain.setValueAtTime(peakGain, sustainEnd);
+  for (const partial of spec.partials) {
+    const end = start + partial.decaySeconds;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.setValueAtTime(partial.frequencyHz, start);
+    // 0 から立ち上げて指数減衰させ、開始・終了時のクリックノイズを防ぐ。
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(volume * spec.baseGain * partial.gain, start + spec.attackSeconds);
+    gain.gain.exponentialRampToValueAtTime(0.0001, end);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.onended = () => {
+      osc.disconnect();
+      gain.disconnect();
+    };
+    osc.start(start);
+    osc.stop(end + 0.01);
   }
-  gain.gain.exponentialRampToValueAtTime(0.0001, end);
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.onended = () => {
-    osc.disconnect();
-    gain.disconnect();
-  };
-  osc.start(start);
-  osc.stop(end + 0.01);
 }
 
-function playTone(spec: ToneSpec, volume: number) {
-  if (!Number.isFinite(volume) || volume <= 0) return;
-  const peakGain = Math.min(1, volume) * spec.baseGain;
+function playTone(spec: ToneSpec, requestedVolume: number) {
+  if (!Number.isFinite(requestedVolume) || requestedVolume <= 0) return;
+  const volume = Math.min(1, requestedVolume);
   const ctx = getAudioContext();
   if (!ctx) return;
   if (ctx.state === "running") {
-    scheduleTone(ctx, spec, peakGain);
+    scheduleTone(ctx, spec, volume);
     return;
   }
   const requestedAt = performance.now();
@@ -98,7 +103,7 @@ function playTone(spec: ToneSpec, volume: number) {
     .resume()
     .then(() => {
       if (ctx.state === "running" && performance.now() - requestedAt < TONE_MAX_RESUME_DELAY_MS) {
-        scheduleTone(ctx, spec, peakGain);
+        scheduleTone(ctx, spec, volume);
       }
     })
     .catch(() => {});
@@ -128,7 +133,7 @@ export function playCountdownBeep(volume: number) {
   playTone(COUNTDOWN_BEEP_TONE, volume);
 }
 
-/** エポック開始の合図として、低めの電子音「プー」を Web Audio API で合成して鳴らす。 */
+/** エポック開始の合図として、トライアングルの「チーン」を Web Audio API で合成して鳴らす。 */
 export function playEpochStartSound(volume?: number) {
   let resolved = volume;
   if (resolved === undefined) {
