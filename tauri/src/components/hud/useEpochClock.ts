@@ -6,17 +6,18 @@
  * UI が持つのは周期の長さ・時間を止めているか・空の選択だけで、変わったときと Unity の再起動時に送る。
  * 開始ボタンが押せない間(市庁舎の建設前)も止めて送る。時間を止めても交通の演出は止めない。
  *
- * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(記録が無ければ2分、最短30秒)。かけた時間は
- * 前のエポックの完了から次のエポックの開始までの実時間で、時間を止めていても延長しても固定していても同じに数える。
+ * 周期の長さは、直近3ターンにかけた時間の平均を10秒単位で切り上げたもの(最短30秒。記録が無い最初も30秒)。かけた時間は
+ * 朝になって残り時間が示されてから次のエポックの開始までの実時間で、時間を止めていても延長しても固定していても同じに数える。
+ * 朝になる前の演出は含めず、通知の遅れで延びる分も秒未満を切り捨てて除く。どちらも数えると切り上げで次の10秒に届き、
+ * 放置しているだけで周期が伸び続ける。
  * 記録は保存せず、下の停止状態と同じく都市を開く・切り替えるたびとモードが変わるたびに捨てる。
  * 残り時間の延長(`extendClock`)は Unity がその日だけ残り時間を延ばすもので、UI の周期の長さは変えない。
  *
  * 通常モードは進めた状態、それ以外のモードは止めた状態で始め、都市を開く・切り替えるたびとモードが変わるたびに
- * この既定へ戻す。通常モードではエポック完了時や誰も住んでいない待機状態の解除時にも手動停止を解除し、
- * 次のエポックへ進んだあとに止まったままにならないようにする。
- * 時間を固定する間は止めたままにし、止める・進めるの切り替えもさせない(開始だけで進む)。
- * - チュートリアル: 案内を読む間にターンが始まらないようにするため。明るい街で説明できるよう、空も設定によらず昼のままにする。
- * - 通常モードで誰も住んでいない間: 最初のターンをプレイヤーの手で始めさせ、開始ボタンを知らないまま待たせないため。
+ * この既定へ戻す。通常モードではエポック完了時にも手動停止を解除し、次のエポックへ進んだあとに止まったままに
+ * ならないようにする。
+ * チュートリアルでは、案内を読む間にターンが始まらないよう時間を固定し、止める・進めるの切り替えもさせない
+ * (開始だけで進む)。明るい街で説明できるよう、空も設定によらず昼のままにする。
  */
 import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../constants";
 
@@ -28,7 +29,7 @@ import {
 import { resolveSfxVolume } from "../../utils/playSound";
 import { loadAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
 
-const FIRST_CYCLE_SECONDS = 120;
+const FIRST_CYCLE_SECONDS = 30;
 const MIN_CYCLE_SECONDS = 30;
 const CYCLE_HISTORY_TURNS = 3;
 const CYCLE_ROUNDING_SECONDS = 10;
@@ -47,8 +48,19 @@ export function defaultStoppedForPlayMode(playMode: number): boolean {
   return playMode !== PLAY_MODE_NORMAL;
 }
 
-/** Unity から受けた残り時間と、受けた時刻(performance.now)。 */
-export type EpochClockSnapshot = { remainingSeconds: number; running: boolean; worldPaused?: boolean; receivedAt: number };
+/** Unity から受けた残り時間と、受けた時点でのそのターンの進み具合。時刻は performance.now。 */
+export type EpochClockSnapshot = {
+  remainingSeconds: number;
+  running: boolean;
+  worldPaused?: boolean;
+  receivedAt: number;
+  /** 受けたときのターンの番号(`useEpochClock` の中だけの通し番号)。 */
+  turn: number;
+  /** そのターンで残り時間が初めて示された時刻。朝になる前の、残り時間が無い間は null。 */
+  turnStartedAt: number | null;
+  /** そのターンで残り時間が実際に減った秒数。止めていた間と延長した分は含まない。 */
+  countedSeconds: number;
+};
 
 function subscribe<T>(event: string, handler: (payload: T) => void): () => void {
   let disposed = false;
@@ -67,8 +79,6 @@ function subscribe<T>(event: string, handler: (payload: T) => void): () => void 
 export function useEpochClock(options: {
   visible: boolean;
   playMode: number;
-  /** 取得前は null。 */
-  population: number | null;
   blocked: boolean;
   /** 開いている都市のセッション識別子。別都市へ切り替わった検知に使う。 */
   sessionId?: string | null;
@@ -77,36 +87,38 @@ export function useEpochClock(options: {
   epochExecuting?: boolean;
   onDue: (stop: () => void) => void;
 }) {
-  const { visible, playMode, population, blocked, sessionId = null, epochSeq = 0, epochExecuting = false, onDue } = options;
-  const awaitingResidents = playMode === PLAY_MODE_NORMAL && population === 0;
+  const { visible, playMode, blocked, sessionId = null, epochSeq = 0, epochExecuting = false, onDue } = options;
   // 都市を開く・切り替えるたびとモードが変わるたびに既定の停止状態へ揃える。
-  // 通常モードではエポック完了時や人口0の待機終了時にも手動停止を解除する。
+  // 通常モードではエポック完了時にも手動停止を解除する。
   // 副作用で戻すと古い停止状態や周期のまま先に clock:set が飛んで 2 連送信になるため、レンダー中に揃える。
-  const [scope, setScope] = useState({ visible, playMode, sessionId, epochSeq, awaitingResidents, epochExecuting });
+  const [scope, setScope] = useState({ visible, playMode, sessionId, epochSeq, epochExecuting });
   const [stopped, setStopped] = useState(() => (visible ? defaultStoppedForPlayMode(playMode) : true));
-  // startedAt はターンの始まり、executedAt はそのターンで最後にエポックを始めた時刻(どちらも performance.now)。
-  const [turns, setTurns] = useState(() => ({ startedAt: performance.now(), executedAt: null as number | null, seconds: [] as number[] }));
+  const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
+  // number は今のターンの番号、executedAt はそのターンで最後にエポックを始めた時刻(performance.now)、seconds は直近のターンにかけた秒数。
+  const [turns, setTurns] = useState({ number: 0, executedAt: null as number | null, seconds: [] as number[] });
+  // 次のターンへ進んでから最初の通知までは、前のターンの終わりの値を出さない。
+  const turnClock = clock?.turn === turns.number ? clock : null;
   const sessionReset = scope.visible !== visible || scope.playMode !== playMode || scope.sessionId !== sessionId;
   const turnEnded = scope.epochSeq !== epochSeq;
-  const resumeOnProgress = turnEnded || (scope.awaitingResidents && !awaitingResidents);
-  if (sessionReset || turnEnded || scope.awaitingResidents !== awaitingResidents || scope.epochExecuting !== epochExecuting) {
-    setScope({ visible, playMode, sessionId, epochSeq, awaitingResidents, epochExecuting });
-    if (visible && (sessionReset || (resumeOnProgress && !defaultStoppedForPlayMode(playMode)))) {
+  if (sessionReset || turnEnded || scope.epochExecuting !== epochExecuting) {
+    setScope({ visible, playMode, sessionId, epochSeq, epochExecuting });
+    if (visible && (sessionReset || (turnEnded && !defaultStoppedForPlayMode(playMode)))) {
       setStopped(defaultStoppedForPlayMode(playMode));
     }
     const now = performance.now();
     if (sessionReset) {
-      setTurns({ startedAt: now, executedAt: null, seconds: [] });
+      setTurns({ number: turns.number + 1, executedAt: null, seconds: [] });
     } else if (turnEnded) {
-      const spent = ((turns.executedAt ?? now) - turns.startedAt) / 1000;
-      setTurns({ startedAt: now, executedAt: null, seconds: [...turns.seconds, spent].slice(-CYCLE_HISTORY_TURNS) });
+      const executedAt = turns.executedAt ?? now;
+      // 朝になる前に始めたターンは0秒とみなす。
+      const spent = Math.max(0, Math.floor((executedAt - (turnClock?.turnStartedAt ?? executedAt)) / 1000));
+      setTurns({ number: turns.number + 1, executedAt: null, seconds: [...turns.seconds, spent].slice(-CYCLE_HISTORY_TURNS) });
     } else if (epochExecuting && !scope.epochExecuting) {
       setTurns({ ...turns, executedAt: now });
     }
   }
   const [sfxVolume, setSfxVolume] = useState(() => resolveSfxVolume());
   const [turnSky, setTurnSky] = useState<TurnSky>("noon");
-  const [clock, setClock] = useState<EpochClockSnapshot | null>(null);
   const [listening, setListening] = useState(false);
   const onDueRef = useRef(onDue);
   onDueRef.current = onDue;
@@ -128,14 +140,15 @@ export function useEpochClock(options: {
   }, []);
 
   // ジオラマのターンは残り時間も空も使わずに裏で進む(diorama/useSilentTurns)。Unity の時計は正午で止めておく。
-  const alwaysNoon = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA;
-  const fixed = alwaysNoon || awaitingResidents;
-  const sky: TurnSky = alwaysNoon ? "noon" : turnSky;
+  const fixed = playMode === PLAY_MODE_TUTORIAL || playMode === PLAY_MODE_DIORAMA;
+  const sky: TurnSky = fixed ? "noon" : turnSky;
   const shownStopped = stopped || fixed;
   const sentStopped = shownStopped || blocked;
   const cycleSeconds = epochCycleSeconds(turns.seconds);
   const latestSettingsRef = useRef({ cycleSeconds, stopped: sentStopped, sky });
   latestSettingsRef.current = { cycleSeconds, stopped: sentStopped, sky };
+  const turnRef = useRef(turns.number);
+  turnRef.current = turns.number;
 
   // Unity は clock:set に即座に clock:state で応えるため、受信リスナーの登録完了を待ってから設定を送る。
   // graphic-reconnected もここで1度だけ購読し、設定変更時の再登録による送信遅延を避ける。
@@ -152,11 +165,21 @@ export function useEpochClock(options: {
     void Promise.all([
       listen<ClockState>(IPC_EVENT_CLOCK_STATE, ({ payload }) => {
         if (disposed || !payload || !Number.isFinite(payload.remaining_seconds)) return;
-        setClock({
-          remainingSeconds: payload.remaining_seconds,
-          running: payload.running === true,
-          worldPaused: payload.world_paused === true,
-          receivedAt: performance.now(),
+        const receivedAt = performance.now();
+        const turn = turnRef.current;
+        setClock((latest) => {
+          const previous = latest?.turn === turn ? latest : null;
+          return {
+            remainingSeconds: payload.remaining_seconds,
+            running: payload.running === true,
+            worldPaused: payload.world_paused === true,
+            receivedAt,
+            turn,
+            turnStartedAt: previous?.turnStartedAt ?? (payload.remaining_seconds > 0 ? receivedAt : null),
+            countedSeconds: previous
+              ? previous.countedSeconds + previous.remainingSeconds - remainingSecondsOf(previous, receivedAt)
+              : 0,
+          };
         });
       }),
       listen(IPC_EVENT_EPOCH_DUE, () => {
@@ -199,11 +222,22 @@ export function useEpochClock(options: {
   const extendClock = useCallback(() => void sendClockExtension(CLOCK_EXTENSION_SECONDS).catch(console.error), []);
 
   const worldPaused = clock?.worldPaused === true;
-  return { clock, stopped: shownStopped, fixed, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock };
+  return { clock: turnClock, stopped: shownStopped, fixed, worldPaused, sfxVolume, toggleStopped, extendClock };
 }
 
 /** 手元で減らした残り秒数。 */
 export function remainingSecondsOf(clock: EpochClockSnapshot, now: number): number {
   const elapsedSeconds = Math.max(0, now - clock.receivedAt) / 1000;
   return clock.running ? Math.max(0, clock.remainingSeconds - elapsedSeconds) : clock.remainingSeconds;
+}
+
+/** 通知を受けた時点で、そのターンの残り時間がどこまで減ったか(0〜1)。延長すると、延びた分だけ戻る。 */
+export function countedFractionOf(clock: EpochClockSnapshot): number {
+  const total = clock.countedSeconds + clock.remainingSeconds;
+  return total > 0 ? clock.countedSeconds / total : 0;
+}
+
+/** このまま進めたときの、ターンの始まりから終わりまでの実時間の秒数。止めていた間と延長した分も含む。 */
+export function turnSecondsOf(clock: EpochClockSnapshot): number {
+  return (clock.receivedAt - (clock.turnStartedAt ?? clock.receivedAt)) / 1000 + clock.remainingSeconds;
 }

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import {
+  COUNTDOWN_ALERT_TURN_SECONDS,
   COUNTDOWN_BEEP_SECONDS,
   COUNTDOWN_BLINK_SECONDS,
   evaluateCountdownBeep,
+  isAlertedTurn,
   isCountdownImminent,
   nextCountdownTickDelayMs,
 } from "../src/components/hud/EpochCountdown";
@@ -21,17 +23,19 @@ assert.equal(resolveSfxVolume({ master: 0, sfx: 100 }), 0);
 assert.equal(resolveSfxVolume({ master: 150, sfx: -10 }), 0);
 assert.equal(resolveSfxVolume({ master: Number.NaN, sfx: 70 }), 0);
 
+const turn = { turn: 0, turnStartedAt: 0, countedSeconds: 0 };
+
 // 残り時間計算は、clock の受信時刻より古い now を渡しても残り時間が増えない。
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: true, receivedAt: 1000 }, 900),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: true, receivedAt: 1000 }, 900),
   10,
 );
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: true, receivedAt: 1000 }, 1500),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: true, receivedAt: 1000 }, 1500),
   9.5,
 );
 assert.equal(
-  remainingSecondsOf({ remainingSeconds: 10, running: false, receivedAt: 1000 }, 5000),
+  remainingSecondsOf({ ...turn, remainingSeconds: 10, running: false, receivedAt: 1000 }, 5000),
   10,
 );
 
@@ -42,6 +46,17 @@ assert.equal(nextCountdownTickDelayMs(9.5), 505);
 assert.equal(nextCountdownTickDelayMs(0.001), 16);
 assert.equal(nextCountdownTickDelayMs(0), null);
 assert.equal(nextCountdownTickDelayMs(-1), null);
+
+// 赤点滅と音で知らせるのは、止めていた間や延長も含めて1分以上かかるターンだけ。
+assert.equal(COUNTDOWN_ALERT_TURN_SECONDS, 60);
+assert.equal(isAlertedTurn(null), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 30, running: true, receivedAt: 0 }), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 5, running: true, receivedAt: 54_000 }), false);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 5, running: true, receivedAt: 55_000 }), true);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 60, running: true, receivedAt: 0 }), true);
+// 通知の遅れで長さが秒未満だけ足りなくても、1分のターンとして扱う。
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 40, running: true, receivedAt: 19_700 }), true);
+assert.equal(isAlertedTurn({ ...turn, remainingSeconds: 60, running: false, receivedAt: 0 }), false);
 
 // 残り1分未満の赤点滅条件。
 assert.equal(COUNTDOWN_BLINK_SECONDS, 60);
@@ -220,4 +235,4 @@ assert.equal(COUNTDOWN_BEEP_SECONDS, 10);
   }
 }
 
-console.log("PASS: countdown tick delay, 1-minute blink, 10-second beep deduplication and Web Audio synthesis");
+console.log("PASS: countdown tick delay, alerts only in turns of a minute or longer, 1-minute blink, 10-second beep deduplication and Web Audio synthesis");

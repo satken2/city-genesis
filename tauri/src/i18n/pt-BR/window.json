@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Modo somente leitura",
     "trayUnverified": "Não autenticado · Demonstração",
     "cockpitUnstarted": "Não iniciadas: {{scheduled}} · Aguardando ordem de início: {{pending}}",
-    "cockpitFirstTurn": "Pressione “Iniciar” para avançar para o próximo turno",
     "bulldozerOn": "Demolir: ATIVADO (clique para remover)",
     "bulldozerConfirmScatter": "Todos os objetos decorativos “{{name}}” distribuídos nesta área serão excluídos junto com a área. Deseja mesmo excluir?",
     "bulldozerConfirmBuilding": "“{{name}}” será excluído na hora junto com os ocupantes e cidadãos, sem como desfazer. Deseja mesmo excluir?",

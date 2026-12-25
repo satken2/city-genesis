@@ -1,5 +1,5 @@
 /**
- * Shown over the countdown and start button from epoch start until the controls return: the stage the core is processing,
+ * Shown over the date and start button from epoch start until the controls return: the stage the core is processing,
  * which epoch of a multi-epoch run it is in, and whether the run is waiting for the player to finish placing roads or buildings.
  */
 import { useTranslation } from "react-i18next";

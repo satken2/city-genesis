@@ -2,8 +2,8 @@
  * Cockpit (persistent panel at the bottom center)
  *
  * Combines the most frequently used information and controls:
- * [common tools] [public service adequacy] [city name/date / realized climate / score/budget] [alerts] [epoch
- * countdown / start now].
+ * [common tools] [public service adequacy] [city name/weather / realized climate / score/budget] [alerts] [date with
+ * the epoch gauge / start now].
  *
  * - Tracking list: open citizens added through Track in the citizen panel. This persistent window also shows
  *   notifications explaining why a citizen could not be identified after clicking a car or pedestrian in the
@@ -31,18 +31,16 @@
  * - Unstarted work: while the city has planned works that have not started or works on hold awaiting the order to
  *   start, a yellow band extends the panel upward with both counts. Click to open construction projects, whose
  *   "All" card lists them. The counts come with the shared session state, so they follow orders within one poll.
- * - Epoch countdown: time until the next epoch starts by itself (`useEpochClock`). Click the countdown itself to
- *   stop/resume time (outlined in yellow while stopped), with a small start-now button beside it of the same height
- *   (opens the confirmation as before, where several epochs can be chosen).
- *   An epoch started by the countdown goes through the same checks as start now, and stops time when it cannot run.
+ * - Date and epoch gauge: the gauge behind the in-game date fills until the next epoch starts by itself (`EpochCountdown`,
+ *   `useEpochClock`). Click the date to stop/resume time (outlined in yellow while stopped), with a small start-now button
+ *   beside it of the same height (opens the confirmation, where several epochs can be chosen).
+ *   An epoch started by the full gauge goes through the same checks as start now, and stops time when it cannot run.
+ *   A diorama has no epoch controls, so its date is beside the weather instead.
  *   左の + は押すたびに残り時間を1分延ばす(時間を固定している間は押せない)。
  *   開始ボタンを1秒押し続けると、枠線が上の中央から左回りに1周して、確認せずに1ターンを始める。
  *   途中で離せば通常のクリックとして確認を開く。
  *   通常モードではエポックが進むと手動停止を解除し、次のエポックは進行状態で始まる。
- *   時間を固定している間(チュートリアルと、通常モードで誰も住んでいない間。`useEpochClock`)は --:-- を出し、
- *   止める・進めるは切り替えられない(開始だけで進む)。
- *   通常モードで誰も住んでいない間は、開始ボタンが押せるようになると、その上で揺れる吹き出しが開始を促す。
- *   進行中に残り1分を切ると警告アイコンと同じ赤点滅を始め、残り10秒を切ると1秒ごとに短い電子音を鳴らす。
+ *   時間を固定している間(チュートリアル。`useEpochClock`)は、止める・進めるは切り替えられない(開始だけで進む)。
  * - Epoch execution: from start until the simulation returns, an overlay covering the whole panel shows the core's
  *   progress (`epoch:progress_visible` from Rust). Afterwards the panel stays dimmed through the night until the
  *   presentation finishes.
@@ -112,7 +110,7 @@ const EXECUTE_HOLD_MS = 1000;
 
 export function Cockpit() {
   const { t, i18n } = useTranslation();
-  const { visible, sessionId, debugExecution, apiBaseUrl, isLocked, populationLimitReached, cityName, population, currentDate, epochExecuting, epochSeq, playMode,
+  const { visible, sessionId, debugExecution, apiBaseUrl, isLocked, populationLimitReached, cityName, currentDate, epochExecuting, epochSeq, playMode,
     epochTemperature, epochPrecipitation, epochSunlight, epochWindSpeed, scheduledWorks, pendingWorks, inInterior } = useHudSession();
   const epochProgress = useEpochStage(apiBaseUrl, epochExecuting);
   useEpochProposals(apiBaseUrl, sessionId, epochExecuting);
@@ -120,7 +118,7 @@ export function Cockpit() {
   useHudGuideTarget(visible);
   const scenarioMode = playMode === PLAY_MODE_SCENARIO;
   // A diorama is not run as a business: no trade or budget plan, only its own simple finances. Its turns pass
-  // in the background, so there is no countdown or start button either.
+  // in the background, so there is no epoch gauge or start button either.
   const diorama = playMode === PLAY_MODE_DIORAMA;
   const { weather, failed: weatherFailed, select: selectWeather, toggleNight, changeNightBrightness } = useWeather(visible);
   const mode = useHudMode();
@@ -389,10 +387,9 @@ export function Cockpit() {
       .catch(console.error);
   }, [runEpochNow]);
 
-  const { clock, stopped, fixed: clockFixed, worldPaused, awaitingResidents, sfxVolume, toggleStopped, extendClock } = useEpochClock({
+  const { clock, stopped, fixed: clockFixed, worldPaused, sfxVolume, toggleStopped, extendClock } = useEpochClock({
     visible,
     playMode,
-    population,
     blocked: isLocked || hudGuideActive === true,
     sessionId,
     epochSeq,
@@ -482,11 +479,6 @@ export function Cockpit() {
           {t("taskbar.cockpitUnstarted", { scheduled: scheduledWorks, pending: pendingWorks })}
         </button>
       )}
-      {awaitingResidents && !isLocked && !epochExecuting && (
-        <div className="cockpit-first-turn">
-          <span className="cockpit-first-turn-balloon">{t("taskbar.cockpitFirstTurn")}</span>
-        </div>
-      )}
       <div className="cockpit-main">
         <div className="cockpit-tools">
           {TOOL_ICONS.map((icon) => {
@@ -556,10 +548,8 @@ export function Cockpit() {
             </span>)}
           </button>
           <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow(diorama ? "diorama_score" : "achievements")} />
-          <div className="cockpit-date-weather" data-guide="hud.date">
-            <span className={`cockpit-date${epochExecuting ? " cockpit-date--loading" : ""}`} aria-busy={epochExecuting || undefined}>
-              {formattedDate}
-            </span>
+          <div className="cockpit-date-weather" data-guide="hud.weather">
+            {diorama && <span className="cockpit-date">{formattedDate}</span>}
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
             {debugExecution && (
               <button type="button" className="cockpit-weather cockpit-weather-select"
@@ -611,6 +601,7 @@ export function Cockpit() {
             +
           </button>
           <EpochCountdown
+            date={formattedDate}
             clock={clock}
             stopped={stopped}
             disabled={isLocked || worldPaused}

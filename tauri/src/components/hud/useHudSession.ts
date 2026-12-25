@@ -43,11 +43,9 @@ export type HudSession = {
   debugExecution: boolean;
   cityName: string;
   /**
-   * null before retrieval. An epoch's result updates it at once, before the next poll, so that what follows from it
-   * (the epoch clock's cycle) is settled by the sunrise.
+   * Days since January 1, 1800; null before retrieval. An epoch's result updates it at once, before the next poll, so
+   * that the date changes together with the epoch gauge behind it.
    */
-  population: number | null;
-  /** Days since January 1, 1800; null before retrieval. */
   currentDate: number | null;
   /** Realized climate of the most recently started epoch. null before execution or retrieval. */
   epochTemperature: number | null;
@@ -59,7 +57,7 @@ export type HudSession = {
   epochExecuting: boolean;
   /** Road and building placement is locked: during an epoch except while the cockpit opens it (`useEpochStage`). */
   placementLocked: boolean;
-  /** エポック結果の受信ごとに増える単調増加カウンタ。実行後の人口更新と同じバッチで進める。 */
+  /** エポック結果の受信ごとに増える単調増加カウンタ。実行後の日付更新と同じバッチで進める。 */
   epochSeq: number;
   /** City works planned but not started yet (waiting for the next epoch or for land). */
   scheduledWorks: number;
@@ -80,7 +78,6 @@ export function useHudSession(): HudSession {
   const [populationLimitReached, setPopulationLimitReached] = useState(false);
   const [debugExecution, setDebugExecution] = useState(false);
   const [cityName, setCityName] = useState("");
-  const [population, setPopulation] = useState<number | null>(null);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [epochTemperature, setEpochTemperature] = useState<number | null>(null);
   const [epochSunlight, setEpochSunlight] = useState<number | null>(null);
@@ -136,7 +133,6 @@ export function useHudSession(): HudSession {
 
       const cityData = payload.city?.city as Record<string, unknown> | undefined;
       setCityName((cityData?.name as string) ?? "");
-      setPopulation((cityData?.population as number) ?? null);
       setCurrentDate((cityData?.current_date as number) ?? null);
       setEpochTemperature((cityData?.epoch_temperature as number) ?? null);
       setEpochSunlight((cityData?.epoch_sunlight as number) ?? null);
@@ -192,7 +188,7 @@ export function useHudSession(): HudSession {
 
     listen<EpochResultParams>(EPOCH_RESULT_EVENT, (event) => {
       if (disposed) return;
-      setPopulation(event.payload.report.population.after);
+      setCurrentDate(event.payload.currentDate);
       setEpochSeq((seq) => seq + 1);
     })
       .then((fn) => {
@@ -244,7 +240,6 @@ export function useHudSession(): HudSession {
     populationLimitReached,
     debugExecution,
     cityName,
-    population,
     currentDate,
     epochTemperature,
     epochSunlight,

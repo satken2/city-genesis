@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Mod doar citire",
     "trayUnverified": "Neautentificat · Demo",
     "cockpitUnstarted": "Neîncepute: {{scheduled}} · În așteptarea ordinului de începere: {{pending}}",
-    "cockpitFirstTurn": "Apasă „Start” pentru a trece la tura următoare",
     "bulldozerOn": "Buldozer: ACTIV (clic pentru a șterge)",
     "bulldozerConfirmScatter": "Toate elementele decorative „{{name}}” din zona de împrăștiere vor fi șterse, împreună cu zona. Sigur vrei să le ștergi?",
     "bulldozerConfirmBuilding": "„{{name}}” va fi șters pe loc, cu tot cu ocupanți și cetățeni, fără posibilitate de anulare. Sigur vrei să îl ștergi?",

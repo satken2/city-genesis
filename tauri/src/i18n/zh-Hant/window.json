@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "唯讀模式",
     "trayUnverified": "未驗證 · 試玩版",
     "cockpitUnstarted": "未開工：{{scheduled}}項　等待開工指令：{{pending}}項",
-    "cockpitFirstTurn": "點擊「開始」推進回合",
     "bulldozerOn": "推土機：開（點擊拆除）",
     "bulldozerConfirmScatter": "將刪除散布範圍內的全部「{{name}}」裝飾物。確定要整片刪除嗎？",
     "bulldozerConfirmBuilding": "將立即刪除「{{name}}」及其進駐者與市民，且無法復原。確定要刪除嗎？",

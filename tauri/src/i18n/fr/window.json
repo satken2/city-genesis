@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Mode lecture seule",
     "trayUnverified": "Non vérifié · Démo",
     "cockpitUnstarted": "Non démarrés : {{scheduled}} · En attente de l'ordre de lancement : {{pending}}",
-    "cockpitFirstTurn": "Appuyez sur « Démarrer » pour passer au tour suivant",
     "bulldozerOn": "Bulldozer : ACTIVÉ (cliquez pour supprimer)",
     "bulldozerConfirmScatter": "Tous les décors « {{name}} » de la zone dispersée seront supprimés. Supprimer toute la zone ?",
     "bulldozerConfirmBuilding": "« {{name}} » sera immédiatement supprimé avec ses occupants et habitants, sans retour possible. Supprimer ?",

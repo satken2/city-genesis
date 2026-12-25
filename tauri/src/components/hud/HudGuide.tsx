@@ -39,7 +39,7 @@ const PAGES: Page[] = [
   { window: "cockpit", targets: ["hud.bulldozer"], text: "bulldozer" },
   { window: "cockpit", targets: ["hud.bulldozer"], text: "bulldozerLimits" },
   { window: "cockpit", targets: ["hud.publicServices"], text: "services" },
-  { window: "cockpit", targets: ["hud.date"], text: "date" },
+  { window: "cockpit", targets: ["hud.weather"], text: "weather" },
   { window: "cockpit", targets: ["hud.climate"], text: "climate" },
   { window: "cockpit", targets: ["hud.climate"], text: "climateEffects" },
   { window: "cockpit", targets: ["hud.score"], text: "score" },

@@ -184,7 +184,6 @@
     "trayReadOnlyMode": "Salt okunur mod",
     "trayUnverified": "Doğrulanmadı · Deneme sürümü",
     "cockpitUnstarted": "İnşaatı başlamamış: {{scheduled}} · Başlatma talimatı bekleyen: {{pending}}",
-    "cockpitFirstTurn": "Sonraki tura geçmek için “Başlat”a basın",
     "bulldozerOn": "Buldozer: AÇIK (silmek için tıklayın)",
     "bulldozerConfirmScatter": "Alana yayılmış “{{name}}” dekor nesnelerinin tümü, yayılma alanıyla birlikte silinecek. Silmek istediğinizden emin misiniz?",
     "bulldozerConfirmBuilding": "“{{name}}” kiracıları ve vatandaşlarıyla birlikte anında silinecek ve geri alınamaz. Silmek istediğinizden emin misiniz?",
