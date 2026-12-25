@@ -70,7 +70,7 @@
     "climateSettings": "Réglez le climat du scénario mois par mois. Glissez les points verticalement (température, précipitations, ensoleillement) et les limites de couleur latéralement (météo), puis « Appliquer ».",
     "cityInsignia": "Choisissez motifs et couleurs du blason et du drapeau. « Appliquer » enregistre et met aussi à jour les drapeaux des bâtiments.",
     "scenarioTools": "Modifiez en bloc la ville du scénario : achèvement immédiat des routes et bâtiments, création de ressources et d'agents, réglage des compétences des citoyens.",
-    "questEdit": "Modifiez conditions, échéance, récompenses et nom de l'objectif.",
+    "goalEdit": "Écrivez les conditions des objectifs sous forme de script, puis définissez leurs titres, messages de réussite et récompenses.",
     "propertyEdit": "Éditez directement les valeurs d'une entité, puis enregistrez.",
     "suburbDetail": "Consultez le profil des habitants, la liaison routière et les besoins prévus en infrastructures de la zone, puis annexez-la si ce n'est pas encore fait.",
     "suburbCreation": "Tracez le périmètre de la zone par clic gauche dans la vue 3D et fermez-le par clic droit. Placez ensuite les accès sur le périmètre avec Maj+clic gauche (ou l'outil d'accès), puis créez la zone."

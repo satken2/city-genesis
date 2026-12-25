@@ -26,6 +26,7 @@ import { achievementNameLabels } from "../../utils/achievements";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { requestConfirm, showNotice } from "../../utils/confirmDialog";
 import { describeError } from "../../utils/errors";
+import { scenarioGoalsText } from "../../utils/goals";
 import {
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
@@ -37,6 +38,7 @@ import {
 } from "../../utils/ipc";
 import { resolveLocalizedText, textDirection, type LocalizedText } from "../../utils/locale";
 import { scenarioDisplayTitle, type ScenarioStartOption } from "../../utils/saves";
+import type { Goals } from "../../types";
 import type { ScenarioIntro } from "../common/InfoDialogWindow";
 import { TUTORIAL_SCENARIOS } from "../tutorial/tutorialSteps";
 import {
@@ -55,7 +57,6 @@ type CityIntroMeta = {
   city_agent_id?: number | null;
   scenario_title?: LocalizedText | null;
   scenario_description?: LocalizedText | null;
-  scenario_objective?: LocalizedText | null;
   scenario_fixed_options?: ScenarioStartOption[] | null;
 };
 
@@ -251,7 +252,7 @@ export function MayorOfficeLetterWindow({
       try {
         // Subscribe before sending interior:enter so immediate failure/exit notifications from Unity are never missed.
         if (!(await bindListeners())) return;
-        const [{ city }, steamPersona, sessionMeta, initialThumb] = await Promise.all([
+        const [{ city }, steamPersona, sessionMeta, initialThumb, cityGoals] = await Promise.all([
           fetchApi<{ city: CityIntroMeta }>(
             buildApiUrl(apiBaseUrl, "/api/v1/city/"),
             { signal: controller.signal, cache: "reload" },
@@ -265,6 +266,9 @@ export function MayorOfficeLetterWindow({
             : tutorialScenario
               ? loadImageUrl(tutorialScenario.image, controller.signal)
               : Promise.resolve(null),
+          isVisit
+            ? fetchApi<Goals>(buildApiUrl(apiBaseUrl, "/api/v1/goals"), { signal: controller.signal }).catch(() => null)
+            : Promise.resolve(null),
         ]);
         loadedThumb = initialThumb;
         if (disposed || controller.signal.aborted) return;
@@ -306,7 +310,7 @@ export function MayorOfficeLetterWindow({
             title: scenarioDisplayTitle(scenario, lang),
             description: resolveLocalizedText(scenario.scenario_description, lang) || tRef.current("newGame.detailNoDescription"),
             objectiveLabel: tRef.current("newGame.detailObjectiveLabel"),
-            objective: resolveLocalizedText(scenario.scenario_objective, lang) || tRef.current("newGame.detailNoObjective"),
+            objective: scenarioGoalsText(scenario.scenario_goals, lang) || tRef.current("newGame.detailNoObjective"),
             thumbnail: loadedThumb?.image ?? null,
             direction: dirRef.current,
           });
@@ -326,7 +330,7 @@ export function MayorOfficeLetterWindow({
             title: resolveLocalizedText(city.scenario_title ?? undefined, lang) || city.name,
             description: resolveLocalizedText(city.scenario_description ?? undefined, lang) || tRef.current("newGame.detailNoDescription"),
             objectiveLabel: tRef.current("newGame.detailObjectiveLabel"),
-            objective: resolveLocalizedText(city.scenario_objective ?? undefined, lang) || tRef.current("newGame.detailNoObjective"),
+            objective: scenarioGoalsText(cityGoals?.goals.map((goal) => goal.title), lang) || tRef.current("newGame.detailNoObjective"),
             thumbnail: loadedThumb?.image ?? null,
             direction: dirRef.current,
           });

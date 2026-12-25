@@ -1082,118 +1082,26 @@ export type PublicServiceSupplyData = {
   services: PublicServiceSupply[];
 };
 
-// ---------------------------------------------------------------------------
-// Achievement quests (quest). Types corresponding to the core API.
-// Conditions have three layers:
-// metric resolution × temporal derivation × logical composition.
-// See city-genesis/docs/ja/economics/16_スコアと達成目標.md for concepts.
-// ---------------------------------------------------------------------------
-
-/** Quest condition metric reference: how to select a numeric value on the city object. */
-export type QuestMetric = {
-  /** Dot-separated attribute/dictionary path (e.g. "population", "budgets.3"). */
-  path: string;
-  /** Key when path resolves to a dictionary (such as a product ID). Alternative syntax equivalent to dot notation. */
-  index?: number | string | null;
-  /** Aggregation method when path resolves to a dictionary. */
-  agg?: "sum" | "mean" | "max" | "min" | "count" | null;
-};
-
-/** Temporal derivation mode: which time reference is used to evaluate the metric. */
-export type QuestClauseMode = "value" | "delta" | "delta_pct" | "moving_avg" | "streak";
-
-/** Quest comparison operator. */
-export type QuestCompareOp = ">" | "<" | ">=" | "<=" | "==" | "!=";
-
-/** Single quest condition clause: one metric and one comparison. */
-export type QuestClause = {
-  metric: QuestMetric;
-  mode?: QuestClauseMode;
-  /** moving_avg window width / required consecutive epochs for streak. */
-  window?: number;
-  compare: QuestCompareOp;
-  /** Constant on the right side of comparison. Ignored when target_metric is set. */
-  target?: number | null;
-  /** Use another metric on the right side for relative comparisons (such as education budget >= fire service budget). */
-  target_metric?: QuestMetric | null;
-};
-
-/** Composite quest condition node combining clauses with all / any / not. */
-export type QuestCondition = {
-  op: "all" | "any" | "not";
-  clauses: (QuestClause | QuestCondition)[];
-};
-
-/** Quest completion notification method. */
-export type QuestNotify = "modal" | "toast" | "off";
-
-/** Quest lifecycle state. */
-export type QuestStatus = "locked" | "active" | "completed" | "failed";
-
-/** Quest completion reward. */
-export type QuestReward = {
-  /** grant_money: inject a grant into city government cash. */
-  type: "grant_money";
-  amount: number;
-};
-
-/**
- * Evaluation state of each condition clause for one quest from GET /api/v1/quests. Used for progress in
- * list/detail views.
- */
-export type QuestClauseState = {
-  clause_key: string;
-  metric: QuestMetric | null;
-  mode: QuestClauseMode;
-  window: number;
-  compare: QuestCompareOp;
-  target: number | null;
+/** Judgment of one scenario goal. Values are null when the condition is not a single size comparison or has no value yet. */
+export type GoalState = {
+  /** Name of the goal in the goal script. */
+  key: string;
+  /** The goal reverts to incomplete when its condition stops holding. */
+  keep: boolean;
+  completed: boolean;
   current: number | null;
-  satisfied: boolean | null;
-  /** Current consecutive completed epochs in streak mode. */
-  streak: number | null;
-  progress: number;
+  target: number | null;
+  compare: ">=" | ">" | "<=" | "<" | null;
 };
 
-/** One quest from GET /api/v1/quests. Names/descriptions are author-written multilingual text (display using resolveLocalizedText). */
-export type Quest = {
-  id: number;
-  name: LocalizedText;
-  description: LocalizedText;
-  condition: QuestCondition;
-  latch: boolean;
-  notify: QuestNotify;
-  deadline_epoch: number | null;
-  deadline_within: number | null;
-  prerequisites: number[];
-  reward: QuestReward | null;
-  category: string;
-  hidden: boolean;
-  is_force_completable: boolean;
-  status: QuestStatus;
-  activated_epoch: number;
+/** One goal from GET /api/v1/goals, also returned by an epoch run that completed it. Texts are author-written (resolveLocalizedText). */
+export type Goal = GoalState & {
+  title: LocalizedText;
+  completion_text: LocalizedText;
+  /** Grant paid on first completion; 0 for none. */
+  reward: number;
   completed_epoch: number | null;
-  /** Measured clause values at completion (clause_key → {current, target, compare}). */
-  achieved_values: Record<string, { current: number | null; target: number | null; compare: string }>;
-  /** Overall quest progress 0..1 (calculated by server). */
-  progress: number;
-  clause_states: QuestClauseState[];
 };
 
-/**
- * One completed_quests / failed_quests entry in the epoch execution response. notify selects celebration window
- * (modal), notification popup (toast), or no notification (off).
- */
-export type QuestNotification = {
-  id: number;
-  name: LocalizedText;
-  description: LocalizedText;
-  latch: boolean;
-  notify: QuestNotify;
-  category: string;
-  hidden: boolean;
-  reward: QuestReward | null;
-  achieved_values: Record<string, { current: number | null; target: number | null; compare: string }>;
-  completed_epoch: number | null;
-  status: string;
-};
+/** GET /api/v1/goals, in the order the author wrote them. */
+export type Goals = { goals: Goal[]; cleared: boolean };

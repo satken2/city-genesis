@@ -70,7 +70,7 @@
     "climateSettings": "Atur iklim skenario per bulan. Seret titik ke atas/bawah untuk suhu, curah hujan, dan sinar matahari, seret batas warna ke kiri/kanan untuk komposisi cuaca, lalu tekan “Terapkan”.",
     "cityInsignia": "Pilih motif dan warna lambang serta bendera kota. Simpan dengan “Terapkan”; bendera pada bangunan juga ikut berubah.",
     "scenarioTools": "Edit kota skenario secara massal: selesaikan jalan dan bangunan sekaligus, buat sumber daya dan pelaku ekonomi, serta sesuaikan keahlian warga.",
-    "questEdit": "Edit syarat, batas waktu, hadiah, dan nama pencapaian.",
+    "goalEdit": "Tulis syarat target sebagai skrip, lalu tentukan judul, pesan saat tercapai, dan hadiahnya.",
     "propertyEdit": "Edit nilai entitas secara langsung dan simpan.",
     "suburbDetail": "Periksa profil penduduk, koneksi jalan, dan perkiraan kebutuhan infrastruktur kawasan ini, lalu gabungkan jika belum.",
     "suburbCreation": "Klik kiri di tampilan 3D untuk menggambar batas kawasan, lalu klik kanan untuk menutupnya. Setelah itu, pasang pintu masuk di batasnya dengan Shift+klik kiri (atau alat pintu masuk) dan buat kawasannya."

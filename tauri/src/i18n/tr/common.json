@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Kaydedilemedi. Kayıt konumundaki boş alanı ve yazma izinlerini kontrol edin.",
     "SAVE_LOAD_FAILED": "Kayıt yüklenemedi.",
     "SAVE_DELETE_FAILED": "Kayıt silinemedi.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Bu hedef elle tamamlanmış olarak işaretlenemez.",
     "PARAMETERS_LOCKED": "Parametreleri şehri kurmadan önce veya senaryo düzenleme modunda değiştirin.",
     "VERIFICATION_FAILED": "Steam kimlik doğrulaması onaylanamadı.",
     "VERIFICATION_UNAVAILABLE": "Doğrulama sunucusuna bağlanılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Üzerinde bina bulunan bir parselle çakışıyor.",
     "SUBURB_OVERLAPS_EXISTING": "Mevcut bir banliyö konut bölgesiyle çakışıyor.",
     "SUBURB_PARCEL_FAILED": "Banliyö konut bölgesinin sınır parseli oluşturulamadı.",
-    "SUBURB_SCENARIO_ONLY": "Bu işlem yalnızca senaryo düzenleme modunda yapılabilir."
+    "SUBURB_SCENARIO_ONLY": "Bu işlem yalnızca senaryo düzenleme modunda yapılabilir.",
+    "GOAL_SCRIPT_SYNTAX": "{{line}}. satır doğru yazılmamış.",
+    "GOAL_SCRIPT_UNSUPPORTED": "{{line}}. satırda hedef betiklerinin desteklemediği bir yazım var.",
+    "GOAL_SCRIPT_NAME": "{{line}}. satırdaki “{{name}}” bilinen bir ad değil.",
+    "GOAL_SCRIPT_ID": "{{line}}. satırdaki {{name}} numarası yok.",
+    "GOAL_SCRIPT_ARGUMENT": "{{line}}. satırda {{name}} için verilen bağımsız değişkenler hatalı.",
+    "GOAL_SCRIPT_DUPLICATE": "{{line}}. satırdaki “{{name}}” hedef adı zaten kullanılıyor.",
+    "GOAL_SCRIPT_TOO_LONG": "Betik çok uzun."
   },
   "localizedText": {
     "languages": "Giriş dili",

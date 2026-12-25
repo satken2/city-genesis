@@ -12,11 +12,12 @@
  * city still lacks, in `MISSING_FACILITY_PRIORITY` order, and opens the building construction panel on click
  * (pre-selecting that facility's category when applicable).
  * 市役所の有無は直接判定し、品目別の警告は無限・無料供給と建設中の施設を考慮する `isFacilityMissing` に従う。
+ * While nothing is missing, the scenario's goal checklist (`GoalCard`) takes its place.
  * The card extends the window upward, so report the measured size through `resize_display_tray` as with the system
  * tray. Left-docked popups do not avoid the card and cover it.
  */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
 
@@ -25,11 +26,13 @@ import {
   BD_CATEGORY_POWER,
   BD_CATEGORY_WATER,
   PLAY_MODE_NORMAL,
+  PLAY_MODE_SCENARIO,
   PRODUCT_ELECTRICITY,
   PRODUCT_WATER_SUPPLY,
 } from "../../constants";
 import { sendViewQueryState } from "../../utils/ipc";
 import { useDisplayOptions } from "../display/useDisplayOptions";
+import { GoalCard } from "./GoalCard";
 import { openRegisteredWindow } from "./hudCommon";
 import { useHudGuideTarget } from "./useHudGuide";
 import { useHudSession } from "./useHudSession";
@@ -178,10 +181,13 @@ function MissingFacilityCard({
   apiBaseUrl,
   epochExecuting,
   cityHallPlaced,
+  children,
 }: {
   apiBaseUrl: string;
   epochExecuting: boolean;
   cityHallPlaced: boolean | null;
+  /** Shown in place of the card while nothing is missing. */
+  children: ReactNode;
 }) {
   const { t } = useTranslation();
   const gauges = usePublicServiceGauges(apiBaseUrl, epochExecuting);
@@ -190,7 +196,8 @@ function MissingFacilityCard({
     ...gauges.filter(isFacilityMissing).map((gauge) => gauge.id),
   ]);
   const facility = MISSING_FACILITY_PRIORITY.find(({ id }) => missing.has(id));
-  if (facility === undefined) return null;
+  // 不足の有無が分かる前に目標を出すと、すぐ警告に入れ替わってちらつく。
+  if (facility === undefined) return gauges.every((gauge) => gauge.load !== null) ? children : null;
   return (
     <button
       type="button"
@@ -210,7 +217,7 @@ function MissingFacilityCard({
 
 export function DisplayTray() {
   const { t } = useTranslation();
-  const { visible, apiBaseUrl, playMode, cityHallPlaced, epochExecuting } = useHudSession();
+  const { visible, sessionId, apiBaseUrl, playMode, cityHallPlaced, epochExecuting } = useHudSession();
   useHudGuideTarget(visible);
   const { selections, selectMode, toggleFlag } = useDisplayOptions();
   const stackRef = useRef<HTMLDivElement | null>(null);
@@ -290,11 +297,16 @@ export function DisplayTray() {
 
   if (!visible) return null;
 
+  const goalCard = <GoalCard key={sessionId} apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} />;
+
   return (
     <div ref={stackRef} className="display-tray-stack">
       {playMode === PLAY_MODE_NORMAL && (
-        <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced} />
+        <MissingFacilityCard apiBaseUrl={apiBaseUrl} epochExecuting={epochExecuting} cityHallPlaced={cityHallPlaced}>
+          {goalCard}
+        </MissingFacilityCard>
       )}
+      {playMode === PLAY_MODE_SCENARIO && goalCard}
       <div className="hud-panel display-tray">
         {TRAY_ITEMS.map((item) => {
           const on = isOn(item);

@@ -25,12 +25,6 @@
     "sectionScore": "Pontszám",
     "scoreGain": "Pluszpontok",
     "scoreLoss": "Levonások",
-    "questState": {
-      "completed": "Teljesítve",
-      "active": "Folyamatban",
-      "locked": "Zárolva",
-      "failed": "Sikertelen"
-    },
     "trendHint": "Az utolsó {{count}} kör trendje: {{trend}}",
     "trend": {
       "up": "Emelkedő",
@@ -50,8 +44,7 @@
     "statFire": "Tűzesetek",
     "statTraffic": "Közlekedési balesetek",
     "statCrime": "Bűnözés",
-    "questCompleted": "Teljesítve!",
-    "questFailed": "Lejárt a határidő",
+    "goalCompleted": "Teljesítve!",
     "autoRoad": "Tervezett utak: {{count}}",
     "autoFacility": "{{name}} – elhelyezve: {{count}}"
   },

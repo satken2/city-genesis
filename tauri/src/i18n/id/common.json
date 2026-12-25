@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Gagal menyimpan. Periksa ruang kosong dan izin tulis di lokasi penyimpanan.",
     "SAVE_LOAD_FAILED": "Data simpanan tidak dapat dimuat.",
     "SAVE_DELETE_FAILED": "Data simpanan tidak dapat dihapus.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Target ini tidak dapat ditandai tercapai secara manual.",
     "PARAMETERS_LOCKED": "Ubah parameter sebelum kota didirikan atau dalam mode pembuatan skenario.",
     "VERIFICATION_FAILED": "Autentikasi Steam tidak dapat dikonfirmasi.",
     "VERIFICATION_UNAVAILABLE": "Tidak dapat terhubung ke server autentikasi. Periksa koneksi Anda, lalu coba lagi.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Tumpang tindih dengan kavling yang sudah ada bangunannya.",
     "SUBURB_OVERLAPS_EXISTING": "Tumpang tindih dengan kawasan pinggiran kota yang sudah ada.",
     "SUBURB_PARCEL_FAILED": "Kavling batas kawasan pinggiran kota tidak bisa dibuat.",
-    "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya bisa dilakukan dalam mode pembuatan skenario."
+    "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya bisa dilakukan dalam mode pembuatan skenario.",
+    "GOAL_SCRIPT_SYNTAX": "Baris {{line}} tidak ditulis dengan benar.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Baris {{line}} memakai sesuatu yang tidak didukung skrip target.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” di baris {{line}} bukan nama yang dikenal.",
+    "GOAL_SCRIPT_ID": "Nomor {{name}} di baris {{line}} tidak ada.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumen {{name}} di baris {{line}} tidak benar.",
+    "GOAL_SCRIPT_DUPLICATE": "Nama target “{{name}}” di baris {{line}} sudah dipakai.",
+    "GOAL_SCRIPT_TOO_LONG": "Skrip terlalu panjang."
   },
   "localizedText": {
     "languages": "Bahasa input",

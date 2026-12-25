@@ -25,12 +25,6 @@
     "sectionScore": "Punteggio",
     "scoreGain": "Punti guadagnati",
     "scoreLoss": "Penalità",
-    "questState": {
-      "completed": "Raggiunto",
-      "active": "In corso",
-      "locked": "Bloccato",
-      "failed": "Fallito"
-    },
     "trendHint": "Tendenza negli ultimi {{count}} turni: {{trend}}",
     "trend": {
       "up": "In crescita",
@@ -50,8 +44,7 @@
     "statFire": "Incendi",
     "statTraffic": "Incidenti stradali",
     "statCrime": "Criminalità",
-    "questCompleted": "Raggiunto!",
-    "questFailed": "Scaduto",
+    "goalCompleted": "Raggiunto!",
     "autoRoad": "Strade pianificate: {{count}}",
     "autoFacility": "{{name}} realizzati: {{count}}"
   },

@@ -70,7 +70,7 @@
     "climateSettings": "Tetapkan iklim senario bagi setiap bulan. Seret titik ke atas/bawah untuk suhu, kerpasan dan cahaya matahari, seret sempadan warna ke kiri/kanan untuk campuran cuaca, kemudian tekan “Guna”.",
     "cityInsignia": "Pilih motif dan warna lambang serta bendera bandar. Simpan dengan “Guna”; bendera pada bangunan turut berubah.",
     "scenarioTools": "Sunting bandar senario secara pukal: siapkan jalan dan bangunan sekali gus, cipta sumber dan entiti ekonomi, serta laraskan kemahiran warga kota.",
-    "questEdit": "Sunting syarat, tarikh akhir, ganjaran dan nama pencapaian.",
+    "goalEdit": "Tulis syarat matlamat sebagai skrip, kemudian tetapkan tajuk, mesej apabila tercapai dan ganjaran.",
     "propertyEdit": "Sunting nilai entiti secara terus dan simpan.",
     "suburbDetail": "Semak profil penduduk, sambungan jalan dan anggaran keperluan infrastruktur kawasan ini, dan gabungkannya jika belum digabungkan.",
     "suburbCreation": "Klik kiri dalam paparan 3D untuk melukis sempadan kawasan, dan klik kanan untuk menutupnya. Kemudian letakkan pintu masuk pada sempadan dengan Shift+klik kiri (atau alat pintu masuk) dan cipta kawasan itu."

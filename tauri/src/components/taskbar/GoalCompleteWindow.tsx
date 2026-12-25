@@ -1,32 +1,36 @@
 /**
- * Quest completion notification window
+ * Goal completion notification window
  *
- * Celebration popup shown after epoch execution when newly completed quests have notify="modal".
+ * Celebration popup shown after an epoch run completes goals, and at the end of a tutorial.
  * Play fanfare.opus with a confetti animation.
  *
  * No title bar (registry chromeless). Show simultaneous completions one per page, using Next and Close on the
  * last page; clicking outside the card content also advances.
- * Each page displays measured values at completion (achieved_values) and rewards (reward).
+ * Each page displays the author's completion text, the measured value against the target, and the reward.
  *
- * Receive the completed quest array from the parent and call onClose after all pages have been viewed and
+ * Receive the completed goals from the parent and call onClose after all pages have been viewed and
  * closed.
  */
 
 import { formatExactAmount } from "../../utils/money";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import type { QuestNotification } from "../../types";
+import type { Goal } from "../../types";
 // Always reference audio through imports. Passing a literal path directly to Audio excludes it from the bundle,
 // leaving the file missing and playback silent in production builds.
 import fanfareSound from "../../assets/sounds/fanfare.opus";
-import questCompleteBg from "../../assets/images/quest_complete_bg.jpg";
+import completionBg from "../../assets/images/quest_complete_bg.jpg";
 import congratulationsImage from "../../assets/images/congratulations.png";
+import { formatGoalValue, goalCompareSymbol } from "../../utils/goals";
 import { logInfoToFile } from "../../utils/log";
 import { resolveIntlLocale, resolveLocalizedText } from "../../utils/locale";
-import "./QuestCompleteWindow.css";
+import "./GoalCompleteWindow.css";
 
-type QuestCompleteWindowProps = {
-  quests: QuestNotification[];
+/** What one page shows. A finished tutorial has only the texts. */
+export type CelebratedGoal = Pick<Goal, "title" | "completion_text" | "reward" | "current" | "target" | "compare">;
+
+type GoalCompleteWindowProps = {
+  goals: CelebratedGoal[];
   onClose: () => void;
   /**
    * Opening timestamp. Reopening a visible window does not remount it,
@@ -67,32 +71,23 @@ function scatterConfetti(): ConfettiPiece[] {
   }));
 }
 
-function formatValue(v: number | null): string {
-  if (v === null || v === undefined) return "—";
-  // Show up to two decimal places; preserve integers and apply digit grouping.
-  return Number.isInteger(v)
-    ? v.toLocaleString()
-    : v.toLocaleString(undefined, { maximumFractionDigits: 2 });
-}
-
 /** Log playback success/failure to tauri.log so silence can be diagnosed from device logs. */
 function playFanfare(audio: HTMLAudioElement): void {
   audio.currentTime = 0;
   audio.play()
-    .then(() => logInfoToFile("quest_complete: fanfare started"))
+    .then(() => logInfoToFile("goal_complete: fanfare started"))
     .catch((e: unknown) => {
       const error = e instanceof Error ? e : null;
-      console.error("[quest_complete] fanfare failed:", error?.name, error?.message ?? String(e));
+      console.error("[goal_complete] fanfare failed:", error?.name, error?.message ?? String(e));
     });
 }
 
-export function QuestCompleteWindow({ quests, onClose, openedAt }: QuestCompleteWindowProps) {
+export function GoalCompleteWindow({ goals, onClose, openedAt }: GoalCompleteWindowProps) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [pageIndex, setPageIndex] = useState(0);
 
-  const modalQuests = useMemo(() => quests.filter((q) => q.notify === "modal"), [quests]);
   // Fixed per opening and page; rerolling on other rerenders would restyle pieces mid-flight.
   const confetti = useMemo(() => scatterConfetti(), [openedAt, pageIndex]);
 
@@ -106,13 +101,13 @@ export function QuestCompleteWindow({ quests, onClose, openedAt }: QuestComplete
     };
   }, [openedAt]);
 
-  if (modalQuests.length === 0) {
+  if (goals.length === 0) {
     return null;
   }
 
-  const quest = modalQuests[Math.min(pageIndex, modalQuests.length - 1)];
-  const isLastPage = pageIndex >= modalQuests.length - 1;
-  const achievedEntries = Object.values(quest.achieved_values ?? {});
+  const goal = goals[Math.min(pageIndex, goals.length - 1)];
+  const isLastPage = pageIndex >= goals.length - 1;
+  const completionText = resolveLocalizedText(goal.completion_text, i18n.language);
 
   function handleNext() {
     if (isLastPage) {
@@ -126,18 +121,18 @@ export function QuestCompleteWindow({ quests, onClose, openedAt }: QuestComplete
 
   return (
     <div
-      className="quest-complete-overlay"
+      className="goal-complete-overlay"
       style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(10, 18, 32, 0.35) 0%, rgba(8, 14, 26, 0.68) 100%), url(${questCompleteBg})`,
+        backgroundImage: `linear-gradient(to bottom, rgba(10, 18, 32, 0.35) 0%, rgba(8, 14, 26, 0.68) 100%), url(${completionBg})`,
       }}
       onClick={handleNext}
     >
       {/* Confetti: include openedAt and pageIndex in keys to replay animations along with the fanfare. */}
-      <div className="quest-complete-confetti" aria-hidden={true}>
+      <div className="goal-complete-confetti" aria-hidden={true}>
         {confetti.map((piece, i) => (
           <span
             key={`${openedAt}-${pageIndex}-${i}`}
-            className="quest-complete-confetti-piece"
+            className="goal-complete-confetti-piece"
             style={{
               left: `${piece.left}%`,
               width: piece.width,
@@ -152,58 +147,53 @@ export function QuestCompleteWindow({ quests, onClose, openedAt }: QuestComplete
         ))}
       </div>
 
-      <div className="quest-complete-card" onClick={(e) => e.stopPropagation()}>
-        <div className="quest-complete-header">
+      <div className="goal-complete-card" onClick={(e) => e.stopPropagation()}>
+        <div className="goal-complete-header">
           <img
             src={congratulationsImage}
             alt="Congratulations!"
-            className="quest-complete-caption"
+            className="goal-complete-caption"
             draggable={false}
           />
         </div>
 
-        <div className="quest-complete-content">
+        <div className="goal-complete-content">
 
-        <div className="quest-complete-item">
-          <span className="quest-complete-item-name">{resolveLocalizedText(quest.name, i18n.language)}</span>
-          <span className="quest-complete-item-desc">{resolveLocalizedText(quest.description, i18n.language)}</span>
+        <div className="goal-complete-item">
+          <span className="goal-complete-item-name">{resolveLocalizedText(goal.title, i18n.language)}</span>
+          {completionText && <span className="goal-complete-item-desc">{completionText}</span>}
 
-          {/* Measured values at completion, shown as measured / target to capture the achievement moment. */}
-          {achievedEntries.length > 0 && (
-            <div className="quest-complete-values">
-              {achievedEntries.map((entry, i) => (
-                <span key={i} className="quest-complete-value-row">
-                  <span className="quest-complete-value-current">{formatValue(entry.current)}</span>
-                  <span className="quest-complete-value-sep">{entry.compare}</span>
-                  <span className="quest-complete-value-target">{formatValue(entry.target)}</span>
-                </span>
-              ))}
-            </div>
+          {goal.compare !== null && (
+            <span className="goal-complete-values">
+              <span className="goal-complete-value-current">{formatGoalValue(goal.current, locale)}</span>
+              <span className="goal-complete-value-sep">{goalCompareSymbol(goal.compare)}</span>
+              <span className="goal-complete-value-target">{formatGoalValue(goal.target, locale)}</span>
+            </span>
           )}
 
           {/* Completion reward (grant) */}
-          {quest.reward?.type === "grant_money" && (
-            <div className="quest-complete-reward">
-              <span className="quest-complete-reward-label">{t("questComplete.reward")}</span>
-              <span className="quest-complete-reward-value">
-                {formatExactAmount(quest.reward.amount, locale)}
+          {goal.reward > 0 && (
+            <div className="goal-complete-reward">
+              <span className="goal-complete-reward-label">{t("goalComplete.reward")}</span>
+              <span className="goal-complete-reward-value">
+                {formatExactAmount(goal.reward, locale)}
               </span>
             </div>
           )}
         </div>
 
         {/* Page position indicator for multiple completions */}
-        {modalQuests.length > 1 && (
-          <span className="quest-complete-pager">
-            {pageIndex + 1} / {modalQuests.length}
+        {goals.length > 1 && (
+          <span className="goal-complete-pager">
+            {pageIndex + 1} / {goals.length}
           </span>
         )}
 
         </div>
 
-        <div className="quest-complete-footer">
-          <button className="quest-complete-close" onClick={handleNext} type="button">
-            {isLastPage ? t("questComplete.close") : t("questComplete.next")}
+        <div className="goal-complete-footer">
+          <button className="goal-complete-close" onClick={handleNext} type="button">
+            {isLastPage ? t("goalComplete.close") : t("goalComplete.next")}
           </button>
         </div>
       </div>

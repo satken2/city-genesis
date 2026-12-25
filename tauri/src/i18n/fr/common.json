@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Échec de la sauvegarde. Vérifiez l’espace disque et les droits d’écriture.",
     "SAVE_LOAD_FAILED": "Impossible de charger la sauvegarde.",
     "SAVE_DELETE_FAILED": "Impossible de supprimer la sauvegarde.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Cet objectif ne peut pas être terminé manuellement.",
     "PARAMETERS_LOCKED": "Modifiez les paramètres avant de fonder la ville ou en mode de création de scénario.",
     "VERIFICATION_FAILED": "La vérification Steam a échoué.",
     "VERIFICATION_UNAVAILABLE": "Le serveur de vérification est indisponible. Vérifiez la connexion puis réessayez.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Chevauche une parcelle où se trouve déjà un bâtiment.",
     "SUBURB_OVERLAPS_EXISTING": "Chevauche une zone résidentielle de banlieue existante.",
     "SUBURB_PARCEL_FAILED": "Impossible de créer la parcelle de délimitation de la zone résidentielle de banlieue.",
-    "SUBURB_SCENARIO_ONLY": "Cette opération n'est possible qu'en mode de création de scénario."
+    "SUBURB_SCENARIO_ONLY": "Cette opération n'est possible qu'en mode de création de scénario.",
+    "GOAL_SCRIPT_SYNTAX": "La ligne {{line}} n'est pas écrite correctement.",
+    "GOAL_SCRIPT_UNSUPPORTED": "La ligne {{line}} utilise une écriture que les scripts d'objectifs ne prennent pas en charge.",
+    "GOAL_SCRIPT_NAME": "« {{name}} », à la ligne {{line}}, n'est pas un nom connu.",
+    "GOAL_SCRIPT_ID": "Le numéro {{name}} de la ligne {{line}} n'existe pas.",
+    "GOAL_SCRIPT_ARGUMENT": "Les arguments de {{name}} à la ligne {{line}} sont incorrects.",
+    "GOAL_SCRIPT_DUPLICATE": "Le nom d'objectif « {{name}} » de la ligne {{line}} est déjà utilisé.",
+    "GOAL_SCRIPT_TOO_LONG": "Le script est trop long."
   },
   "localizedText": {
     "languages": "Langue de saisie",

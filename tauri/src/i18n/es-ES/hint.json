@@ -70,7 +70,7 @@
     "climateSettings": "Fija el clima del escenario mes a mes. Arrastra los puntos arriba o abajo para temperatura, precipitación y soleamiento, y los límites de color a los lados para el tiempo; luego «Aplicar».",
     "cityInsignia": "Elige figuras y colores del escudo y la bandera. Al guardar con «Aplicar», también cambian las banderas de los edificios.",
     "scenarioTools": "Edita en bloque la ciudad del escenario: completa al instante vías y edificios, crea recursos y agentes económicos y ajusta las habilidades de los ciudadanos.",
-    "questEdit": "Edita condiciones, plazo, recompensas y nombre de un logro.",
+    "goalEdit": "Escribe las condiciones de los objetivos como script y define sus títulos, mensajes al completar y recompensas.",
     "propertyEdit": "Edita directamente los valores de una entidad y guárdalos.",
     "suburbDetail": "Consulta el perfil de los residentes, la conexión vial y la demanda prevista de infraestructuras de la zona, y anéxala si aún no lo está.",
     "suburbCreation": "Dibuja el perímetro de la zona con clic izquierdo en la vista 3D y ciérralo con clic derecho. Luego coloca los accesos sobre el perímetro con Shift+clic izquierdo (o con la herramienta de accesos) y crea la zona."

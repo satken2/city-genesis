@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Saving failed. Check free disk space and write permissions.",
     "SAVE_LOAD_FAILED": "The save could not be loaded.",
     "SAVE_DELETE_FAILED": "The save could not be deleted.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "This objective cannot be completed manually.",
     "PARAMETERS_LOCKED": "Change parameters before founding the city or in scenario editing mode.",
     "VERIFICATION_FAILED": "Steam verification failed.",
     "VERIFICATION_UNAVAILABLE": "The verification server is unavailable. Check your connection and try again.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlaps a parcel with an existing building.",
     "SUBURB_OVERLAPS_EXISTING": "Overlaps an existing suburban residential area.",
     "SUBURB_PARCEL_FAILED": "Failed to create the boundary parcel for the suburban area.",
-    "SUBURB_SCENARIO_ONLY": "This action is only available in scenario editing mode."
+    "SUBURB_SCENARIO_ONLY": "This action is only available in scenario editing mode.",
+    "GOAL_SCRIPT_SYNTAX": "Line {{line}} is not written correctly.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Line {{line}} uses something that goal scripts do not support.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” on line {{line}} is not a known name.",
+    "GOAL_SCRIPT_ID": "Number {{name}} on line {{line}} does not exist.",
+    "GOAL_SCRIPT_ARGUMENT": "The arguments of {{name}} on line {{line}} are incorrect.",
+    "GOAL_SCRIPT_DUPLICATE": "The goal name “{{name}}” on line {{line}} is already in use.",
+    "GOAL_SCRIPT_TOO_LONG": "The script is too long."
   },
   "localizedText": {
     "languages": "Input language",

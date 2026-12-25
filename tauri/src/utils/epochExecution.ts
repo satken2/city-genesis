@@ -4,7 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
 import { MAX_UNVERIFIED_POPULATION } from "../constants";
 import type { EpochReport } from "../components/taskbar/EpochResultWindow";
-import type { QuestNotification } from "../types";
+import type { Goal } from "../types";
 import { showUnlockedAchievements, takeUnlockedAchievements } from "./achievements";
 import { buildApiUrl, fetchApi } from "./api";
 import { showNotice } from "./confirmDialog";
@@ -26,8 +26,7 @@ type EpochResponse = {
   epoch?: number;
   current_date: number;
   epoch_report?: EpochReport;
-  completed_quests?: QuestNotification[];
-  failed_quests?: QuestNotification[];
+  completed_goals: Goal[];
 };
 
 /**
@@ -52,8 +51,7 @@ export type EpochResultParams = {
   epochCount: number;
   /** 実行後の日付(1800年1月1日からの日数) */
   currentDate: number;
-  completedQuests: QuestNotification[];
-  failedQuests: QuestNotification[];
+  completedGoals: Goal[];
 };
 export const EPOCH_RESULT_EVENT = "epoch:result";
 /** 演出を終えた合図。常駐のコックピットが提案づくりと自動保存へ進む(`hud/useEpochProposals`)。 */
@@ -113,7 +111,7 @@ export async function executeEpochs(options: {
     await presentation.unlock().catch(console.error);
     logInfoToFile(`epoch execution: done epoch=${data.epoch ?? "?"}`);
 
-    const quests: QuestNotification[] = data.completed_quests ?? [];
+    const goals = data.completed_goals;
     const achievements = await takeUnlockedAchievements(apiBaseUrl).catch((error: unknown) => {
       console.error("failed to take unlocked achievements", error);
       return [];
@@ -125,17 +123,10 @@ export async function executeEpochs(options: {
       await showUnlockedAchievements(achievements).catch(console.error);
       if (!await presentation.isCurrent()) return "superseded";
     }
-    const failedQuests: QuestNotification[] = data.failed_quests ?? [];
-    const toastQuests = quests.filter((q) => q.notify === "toast");
-    for (const q of toastQuests) {
+    // 維持する目標は未達成に戻って何度も達成しうるので、お祝いの窓ではなく短い通知にする。
+    for (const goal of goals.filter((goal) => goal.keep)) {
       void showNotification({
-        message: t("questComplete.toastCompleted", { name: resolveLocalizedText(q.name, language) }),
-        durationMs: 5000,
-      });
-    }
-    for (const q of failedQuests) {
-      void showNotification({
-        message: t("questComplete.toastFailed", { name: resolveLocalizedText(q.name, language) }),
+        message: t("goalComplete.toast", { name: resolveLocalizedText(goal.title, language) }),
         durationMs: 5000,
       });
     }
@@ -145,15 +136,15 @@ export async function executeEpochs(options: {
         report: data.epoch_report,
         epochCount: count,
         currentDate: Number(data.current_date),
-        completedQuests: quests,
-        failedQuests,
+        completedGoals: goals,
       };
       await emit(EPOCH_RESULT_EVENT, result);
     }
-    if (quests.some((q) => q.notify === "modal")) {
+    const celebratedGoals = goals.filter((goal) => !goal.keep);
+    if (celebratedGoals.length > 0) {
       await invoke("open_registered_window", {
-        windowType: "quest_complete",
-        params: { extra: { quests, openedAt: Date.now() } },
+        windowType: "goal_complete",
+        params: { extra: { goals: celebratedGoals, openedAt: Date.now() } },
       });
     }
     await presentation.finish();

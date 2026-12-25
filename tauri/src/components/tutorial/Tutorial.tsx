@@ -30,7 +30,9 @@ import { invoke } from "@tauri-apps/api/core";
 import { TUTORIAL_SCENARIOS } from "./tutorialSteps";
 import { useTutorialGuide } from "../../tutorial/useTutorialGuide";
 import { useHudGuideActive } from "../hud/useHudGuide";
-import { fetchApi } from "../../utils/api";
+import type { CelebratedGoal } from "../taskbar/GoalCompleteWindow";
+import type { Goal } from "../../types";
+import { buildApiUrl, fetchApi } from "../../utils/api";
 import { resolveIntlLocale } from "../../utils/locale";
 import { showNotification } from "../../utils/notification";
 import "./Tutorial.css";
@@ -379,35 +381,25 @@ export function Tutorial() {
           // All steps complete → show the completion message.
           clearProgress(saveId, tutorialId);
 
-          // Complete the backend tutorial achievement quest (forced-completion type).
+          // Record the clear in the player profile and celebrate the first completion in this city.
           try {
-            const res = await fetch(`${apiBaseUrl}/api/v1/quests`);
-            if (res.ok) {
-              const data = await res.json();
-              const quests = data.quests || [];
-              const tutorialQuest = quests.find((q: any) => q.is_force_completable);
-              if (tutorialQuest && tutorialQuest.status !== "completed") {
-                await fetch(`${apiBaseUrl}/api/v1/quests/${tutorialQuest.id}/complete`, {
-                  method: "PUT",
-                });
-
-                // Show the quest completion celebration window.
-                // QuestCompleteWindow displays only notify="modal", so
-                // pass the GET /quests quest directly as the notification payload,
-                // including fields such as notify/tier/achieved_values.
-                await invoke("open_registered_window", {
-                  windowType: "quest_complete",
-                  params: {
-                    extra: {
-                      quests: [{ ...tutorialQuest, notify: "modal", status: "completed" }],
-                      openedAt: Date.now(),
-                    },
-                  },
-                });
-              }
+            const { completion } = await fetchApi<{ completion: Pick<Goal, "title" | "completion_text"> | null }>(
+              buildApiUrl(apiBaseUrl, "/api/v1/tutorials/complete"),
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ save_id: saveId, scenario: tutorialId }),
+              },
+            );
+            if (completion) {
+              const goal: CelebratedGoal = { ...completion, reward: 0, current: null, target: null, compare: null };
+              await invoke("open_registered_window", {
+                windowType: "goal_complete",
+                params: { extra: { goals: [goal], openedAt: Date.now() } },
+              });
             }
           } catch (e) {
-            console.error("Failed to complete tutorial quest on backend:", e);
+            console.error("Failed to record the tutorial completion:", e);
           }
 
           setCompleted(true);

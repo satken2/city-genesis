@@ -30,7 +30,7 @@ const requests: { url: string; method?: string; body?: string }[] = [];
 let finish: (response: Response) => void;
 globalThis.fetch = async (url, options) => {
   requests.push({ url: String(url), method: options?.method, body: options?.body as string | undefined });
-  if (options?.method !== "PATCH") return Response.json({ quests: [] });
+  if (options?.method !== "PATCH") return Response.json({});
   return new Promise<Response>(resolve => { finish = resolve; });
 };
 const patches = () => requests.filter(r => r.method === "PATCH");

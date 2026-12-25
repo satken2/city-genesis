@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Không lưu được. Hãy kiểm tra dung lượng trống và quyền ghi tại nơi lưu.",
     "SAVE_LOAD_FAILED": "Không tải được dữ liệu lưu.",
     "SAVE_DELETE_FAILED": "Không xóa được dữ liệu lưu.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Không thể đánh dấu hoàn thành mục tiêu này bằng tay.",
     "PARAMETERS_LOCKED": "Hãy thay đổi tham số trước khi thành lập thành phố hoặc ở chế độ tạo kịch bản.",
     "VERIFICATION_FAILED": "Không xác minh được xác thực Steam.",
     "VERIFICATION_UNAVAILABLE": "Không kết nối được với máy chủ xác thực. Hãy kiểm tra kết nối rồi thử lại.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Chồng lên lô đất đã có công trình.",
     "SUBURB_OVERLAPS_EXISTING": "Chồng lên khu dân cư ngoại ô hiện có.",
     "SUBURB_PARCEL_FAILED": "Không thể tạo lô đất ranh giới của khu dân cư ngoại ô.",
-    "SUBURB_SCENARIO_ONLY": "Chỉ có thể thực hiện thao tác này trong chế độ tạo kịch bản."
+    "SUBURB_SCENARIO_ONLY": "Chỉ có thể thực hiện thao tác này trong chế độ tạo kịch bản.",
+    "GOAL_SCRIPT_SYNTAX": "Dòng {{line}} viết chưa đúng.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Dòng {{line}} dùng cách viết mà kịch bản lệnh mục tiêu không hỗ trợ.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” ở dòng {{line}} không phải là tên dùng được.",
+    "GOAL_SCRIPT_ID": "Số {{name}} ở dòng {{line}} không tồn tại.",
+    "GOAL_SCRIPT_ARGUMENT": "Đối số của {{name}} ở dòng {{line}} không đúng.",
+    "GOAL_SCRIPT_DUPLICATE": "Tên mục tiêu “{{name}}” ở dòng {{line}} đã được dùng.",
+    "GOAL_SCRIPT_TOO_LONG": "Kịch bản lệnh quá dài."
   },
   "localizedText": {
     "languages": "Ngôn ngữ nhập",

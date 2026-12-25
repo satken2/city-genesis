@@ -25,12 +25,6 @@
     "sectionScore": "Scor",
     "scoreGain": "Puncte câștigate",
     "scoreLoss": "Puncte pierdute",
-    "questState": {
-      "completed": "Îndeplinită",
-      "active": "În desfășurare",
-      "locked": "Blocată",
-      "failed": "Eșuată"
-    },
     "trendHint": "Tendința în ultimele ture ({{count}}): {{trend}}",
     "trend": {
       "up": "În creștere",
@@ -50,8 +44,7 @@
     "statFire": "Incendii",
     "statTraffic": "Accidente rutiere",
     "statCrime": "Criminalitate",
-    "questCompleted": "Îndeplinită!",
-    "questFailed": "Termen depășit",
+    "goalCompleted": "Îndeplinită!",
     "autoRoad": "Drumuri planificate: {{count}}",
     "autoFacility": "{{name}} amplasate: {{count}}"
   },

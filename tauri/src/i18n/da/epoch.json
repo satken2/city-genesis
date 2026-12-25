@@ -25,12 +25,6 @@
     "sectionScore": "Score",
     "scoreGain": "Pluspoint",
     "scoreLoss": "Minuspoint",
-    "questState": {
-      "completed": "Opnået",
-      "active": "I gang",
-      "locked": "Låst",
-      "failed": "Mislykket"
-    },
     "trendHint": "Udvikling over de seneste {{count}} runder: {{trend}}",
     "trend": {
       "up": "Stigende",
@@ -50,8 +44,7 @@
     "statFire": "Brande",
     "statTraffic": "Trafikulykker",
     "statCrime": "Kriminalitet",
-    "questCompleted": "Opnået!",
-    "questFailed": "Fristen er overskredet",
+    "goalCompleted": "Opnået!",
     "autoRoad": "Planlagte veje: {{count}}",
     "autoFacility": "{{name}} placeret: {{count}}"
   },

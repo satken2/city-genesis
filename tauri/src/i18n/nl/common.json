@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Opslaan mislukt. Controleer de vrije schijfruimte en de schrijfrechten.",
     "SAVE_LOAD_FAILED": "Het opgeslagen spel kon niet worden geladen.",
     "SAVE_DELETE_FAILED": "Het opgeslagen spel kon niet worden verwijderd.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Dit doel kun je niet handmatig als behaald markeren.",
     "PARAMETERS_LOCKED": "Wijzig parameters voordat je de stad sticht, of in de scenario-editormodus.",
     "VERIFICATION_FAILED": "De verificatie via Steam is mislukt.",
     "VERIFICATION_UNAVAILABLE": "De verificatieserver is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlapt met een perceel waarop al een gebouw staat.",
     "SUBURB_OVERLAPS_EXISTING": "Overlapt met een bestaande buitenwijk.",
     "SUBURB_PARCEL_FAILED": "Het grensperceel van de buitenwijk kon niet worden gemaakt.",
-    "SUBURB_SCENARIO_ONLY": "Deze handeling is alleen mogelijk in de scenario-editormodus."
+    "SUBURB_SCENARIO_ONLY": "Deze handeling is alleen mogelijk in de scenario-editormodus.",
+    "GOAL_SCRIPT_SYNTAX": "Regel {{line}} is niet goed geschreven.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Regel {{line}} gebruikt iets wat doelenscripts niet ondersteunen.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” op regel {{line}} is geen bekende naam.",
+    "GOAL_SCRIPT_ID": "Nummer {{name}} op regel {{line}} bestaat niet.",
+    "GOAL_SCRIPT_ARGUMENT": "De argumenten van {{name}} op regel {{line}} kloppen niet.",
+    "GOAL_SCRIPT_DUPLICATE": "De doelnaam “{{name}}” op regel {{line}} is al in gebruik.",
+    "GOAL_SCRIPT_TOO_LONG": "Het script is te lang."
   },
   "localizedText": {
     "languages": "Invoertaal",

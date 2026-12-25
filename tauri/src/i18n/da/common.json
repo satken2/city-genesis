@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Spillet kunne ikke gemmes. Kontrollér den ledige diskplads og skriverettighederne.",
     "SAVE_LOAD_FAILED": "Det gemte spil kunne ikke indlæses.",
     "SAVE_DELETE_FAILED": "Det gemte spil kunne ikke slettes.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Dette mål kan ikke markeres som opnået manuelt.",
     "PARAMETERS_LOCKED": "Parametrene kan kun ændres, før byen grundlægges, eller i scenarieredigering.",
     "VERIFICATION_FAILED": "Steam-godkendelsen kunne ikke bekræftes.",
     "VERIFICATION_UNAVAILABLE": "Der er ikke forbindelse til godkendelsesserveren. Kontrollér forbindelsen, og prøv igen.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlapper en parcel med en eksisterende bygning.",
     "SUBURB_OVERLAPS_EXISTING": "Overlapper et eksisterende forstadsboligområde.",
     "SUBURB_PARCEL_FAILED": "Forstadsboligområdets grænseparcel kunne ikke oprettes.",
-    "SUBURB_SCENARIO_ONLY": "Denne handling kan kun udføres i scenarieredigering."
+    "SUBURB_SCENARIO_ONLY": "Denne handling kan kun udføres i scenarieredigering.",
+    "GOAL_SCRIPT_SYNTAX": "Linje {{line}} er ikke skrevet korrekt.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Linje {{line}} bruger noget, som målscripts ikke understøtter.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” på linje {{line}} er ikke et kendt navn.",
+    "GOAL_SCRIPT_ID": "Nummer {{name}} på linje {{line}} findes ikke.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumenterne til {{name}} på linje {{line}} er forkerte.",
+    "GOAL_SCRIPT_DUPLICATE": "Målnavnet “{{name}}” på linje {{line}} er allerede i brug.",
+    "GOAL_SCRIPT_TOO_LONG": "Scriptet er for langt."
   },
   "localizedText": {
     "languages": "Sprog for indtastning",

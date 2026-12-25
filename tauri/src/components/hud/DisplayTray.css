@@ -49,6 +49,21 @@
   font-size: 1rem;
 }
 
+/* Goal checklist in the same place and width as the missing-facility card, on the panel color of the tray. */
+.display-tray-goals {
+  contain: inline-size;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ui-window-fill);
+  text-align: start;
+  user-select: none;
+}
+
+.display-tray-goals:hover {
+  background: color-mix(in srgb, var(--ui-text) 8%, var(--ui-window-fill));
+}
+
 .display-tray {
   align-items: center;
   justify-content: center;

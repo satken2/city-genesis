@@ -618,7 +618,7 @@
     "chromeless": true,
     "actions": []
   },
-  "quest_complete": {
+  "goal_complete": {
     "title": "目標達成",
     "width": 480,
     "height": 540,
@@ -715,13 +715,12 @@
     "empty_shell": true,
     "actions": []
   },
-  "quest_edit": {
-    "title": "達成クエスト編集",
-    "width": 520,
+  "goal_edit": {
+    "title": "目標を編集",
+    "width": 1040,
     "height": 760,
     "resizable": true,
     "policy": "single",
-    "layout": "left_panel_narrow",
     "actions": []
   },
   "scenario_manager": {

@@ -1,12 +1,12 @@
 /**
- * Quest completion notification styles
+ * Goal completion notification styles
  *
- * Shown when a quest with notify="modal" is newly completed after epoch execution.
- * The titleless window shows a celebration image with fanfare (fanfare.opus) and confetti, and the quest sits on a
+ * Shown when an epoch run completes goals.
+ * The titleless window shows a celebration image with fanfare (fanfare.opus) and confetti, and the goal sits on a
  * plate. Looks other than the image and confetti come from the App.css UI theme role tokens.
  */
 
-.quest-complete-overlay {
+.goal-complete-overlay {
   position: fixed;
   inset: 0;
   box-sizing: border-box;
@@ -17,18 +17,18 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: quest-complete-fade-in 0.3s ease-out;
+  animation: goal-complete-fade-in 0.3s ease-out;
   overflow: hidden;
 }
 
-@keyframes quest-complete-fade-in {
+@keyframes goal-complete-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 /* ── Confetti ── */
 
-.quest-complete-confetti {
+.goal-complete-confetti {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -40,17 +40,17 @@
  * keyframe interval), while tumbling about a tilted axis --spin degrees so its face flickers.
  * Size, position, timing, --sway and --spin are randomized per piece by the component.
  */
-.quest-complete-confetti-piece {
+.goal-complete-confetti-piece {
   position: absolute;
   top: -20px;
   border-radius: 1px;
   opacity: 0;
-  animation-name: quest-complete-confetti-fall, quest-complete-confetti-tumble;
+  animation-name: goal-complete-confetti-fall, goal-complete-confetti-tumble;
   animation-timing-function: ease-in-out, linear;
   animation-fill-mode: both;
 }
 
-@keyframes quest-complete-confetti-fall {
+@keyframes goal-complete-confetti-fall {
   0% { translate: 0 0; opacity: 1; }
   20% { translate: var(--sway) 20vh; }
   40% { translate: calc(var(--sway) * -1) 40vh; }
@@ -59,14 +59,14 @@
   100% { translate: 0 calc(100vh + 40px); opacity: 0; }
 }
 
-@keyframes quest-complete-confetti-tumble {
+@keyframes goal-complete-confetti-tumble {
   from { rotate: 1 0.6 0.3 0deg; }
   to { rotate: 1 0.6 0.3 var(--spin); }
 }
 
 /* ── Card layout ── */
 
-.quest-complete-card {
+.goal-complete-card {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -78,10 +78,10 @@
   background: transparent;
   border: none;
   z-index: 1;
-  animation: quest-complete-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: goal-complete-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@keyframes quest-complete-pop {
+@keyframes goal-complete-pop {
   from {
     transform: scale(0.85);
     opacity: 0;
@@ -94,7 +94,7 @@
 
 /* ── Top Header / Congratulations Caption ── */
 
-.quest-complete-header {
+.goal-complete-header {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -102,16 +102,16 @@
   padding-bottom: 8px;
 }
 
-.quest-complete-caption {
+.goal-complete-caption {
   width: 330px;
   max-width: 88%;
   height: auto;
   user-select: none;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
-  animation: quest-complete-caption-float 2.5s ease-in-out infinite alternate;
+  animation: goal-complete-caption-float 2.5s ease-in-out infinite alternate;
 }
 
-@keyframes quest-complete-caption-float {
+@keyframes goal-complete-caption-float {
   from {
     transform: translateY(0);
   }
@@ -122,7 +122,7 @@
 
 /* ── Center Content Area (plate) ── */
 
-.quest-complete-content {
+.goal-complete-content {
   margin: 0 24px;
   padding: 20px 22px;
   background: var(--ui-plate-bg);
@@ -134,7 +134,7 @@
   gap: 12px;
 }
 
-.quest-complete-item {
+.goal-complete-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -143,53 +143,48 @@
   padding: 0;
 }
 
-.quest-complete-item-name {
+.goal-complete-item-name {
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--ui-text);
   text-align: center;
 }
 
-.quest-complete-item-desc {
+.goal-complete-item-desc {
   font-size: 1rem;
   line-height: 1.45;
   color: var(--ui-text-body);
   text-align: center;
+  white-space: pre-wrap;
 }
 
 /* Measured value at completion (measured value, comparison operator, target) */
-.quest-complete-values {
+.goal-complete-values {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
   margin-top: 4px;
 }
 
-.quest-complete-value-row {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.quest-complete-value-current {
+.goal-complete-value-current {
   font-size: 1.85rem;
   font-weight: 700;
   color: var(--ui-figure-fg);
 }
 
-.quest-complete-value-sep {
+.goal-complete-value-sep {
   font-size: 1.05rem;
   color: var(--ui-text-label);
 }
 
-.quest-complete-value-target {
+.goal-complete-value-target {
   font-size: 1.35rem;
   color: var(--ui-text-body);
 }
 
 /* Completion reward (grant), shown as a readout. The amount uses the good color. */
-.quest-complete-reward {
+.goal-complete-reward {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -202,20 +197,20 @@
   box-shadow: var(--ui-well-edge);
 }
 
-.quest-complete-reward-label {
+.goal-complete-reward-label {
   font-size: 0.95rem;
   color: var(--ui-text-label);
   font-weight: 600;
 }
 
-.quest-complete-reward-value {
+.goal-complete-reward-value {
   font-size: 1.38rem;
   font-weight: 700;
   color: var(--ui-good);
 }
 
-/* Page position when multiple quests are completed */
-.quest-complete-pager {
+/* Page position when multiple goals are completed */
+.goal-complete-pager {
   text-align: center;
   font-size: 0.95rem;
   color: var(--ui-text-label);
@@ -223,14 +218,14 @@
 
 /* ── Bottom Footer / Close Button ── */
 
-.quest-complete-footer {
+.goal-complete-footer {
   display: flex;
   justify-content: center;
   align-items: center;
   padding-bottom: 26px;
 }
 
-.quest-complete-close {
+.goal-complete-close {
   padding: 10px 44px;
   border: none;
   border-radius: var(--ui-key-radius);
@@ -243,6 +238,6 @@
   transition: background 0.15s ease;
 }
 
-.quest-complete-close:hover {
+.goal-complete-close:hover {
   background: var(--ui-key-on-hover);
 }

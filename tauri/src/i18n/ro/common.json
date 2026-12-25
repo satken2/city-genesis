@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Salvarea a eșuat. Verifică spațiul liber și permisiunile de scriere ale destinației.",
     "SAVE_LOAD_FAILED": "Salvarea nu a putut fi încărcată.",
     "SAVE_DELETE_FAILED": "Salvarea nu a putut fi ștearsă.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Acest obiectiv nu poate fi marcat manual ca îndeplinit.",
     "PARAMETERS_LOCKED": "Modifică parametrii înainte de fondarea orașului sau în modul de creare a scenariilor.",
     "VERIFICATION_FAILED": "Autentificarea Steam nu a putut fi confirmată.",
     "VERIFICATION_UNAVAILABLE": "Nu se poate realiza conexiunea cu serverul de autentificare. Verifică conexiunea și încearcă din nou.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Se suprapune cu o parcelă pe care există o clădire.",
     "SUBURB_OVERLAPS_EXISTING": "Se suprapune cu o zonă rezidențială suburbană existentă.",
     "SUBURB_PARCEL_FAILED": "Nu s-a putut crea parcela de hotar a zonei rezidențiale suburbane.",
-    "SUBURB_SCENARIO_ONLY": "Această operație se poate face doar în modul de creare a scenariilor."
+    "SUBURB_SCENARIO_ONLY": "Această operație se poate face doar în modul de creare a scenariilor.",
+    "GOAL_SCRIPT_SYNTAX": "Rândul {{line}} nu este scris corect.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Rândul {{line}} folosește ceva ce scripturile de obiective nu acceptă.",
+    "GOAL_SCRIPT_NAME": "„{{name}}” de pe rândul {{line}} nu este un nume cunoscut.",
+    "GOAL_SCRIPT_ID": "Numărul {{name}} de pe rândul {{line}} nu există.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumentele lui {{name}} de pe rândul {{line}} sunt incorecte.",
+    "GOAL_SCRIPT_DUPLICATE": "Numele de obiectiv „{{name}}” de pe rândul {{line}} este deja folosit.",
+    "GOAL_SCRIPT_TOO_LONG": "Scriptul este prea lung."
   },
   "localizedText": {
     "languages": "Limba de introducere",

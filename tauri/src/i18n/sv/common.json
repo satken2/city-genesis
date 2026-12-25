@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Det gick inte att spara. Kontrollera ledigt diskutrymme och skrivbehörighet.",
     "SAVE_LOAD_FAILED": "Det gick inte att läsa in det sparade spelet.",
     "SAVE_DELETE_FAILED": "Det gick inte att ta bort det sparade spelet.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Det här målet kan inte markeras som uppnått manuellt.",
     "PARAMETERS_LOCKED": "Ändra parametrarna innan staden grundas eller i läget för scenarioskapande.",
     "VERIFICATION_FAILED": "Steam-verifieringen kunde inte bekräftas.",
     "VERIFICATION_UNAVAILABLE": "Det går inte att ansluta till verifieringsservern. Kontrollera anslutningen och försök igen.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Överlappar en tomt med en befintlig byggnad.",
     "SUBURB_OVERLAPS_EXISTING": "Överlappar ett befintligt förortsbostadsområde.",
     "SUBURB_PARCEL_FAILED": "Det gick inte att skapa förortsbostadsområdets gränstomt.",
-    "SUBURB_SCENARIO_ONLY": "Den här åtgärden kan bara utföras i läget för scenarioskapande."
+    "SUBURB_SCENARIO_ONLY": "Den här åtgärden kan bara utföras i läget för scenarioskapande.",
+    "GOAL_SCRIPT_SYNTAX": "Rad {{line}} är inte korrekt skriven.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Rad {{line}} använder något som målskript inte stöder.",
+    "GOAL_SCRIPT_NAME": "”{{name}}” på rad {{line}} är inget känt namn.",
+    "GOAL_SCRIPT_ID": "Nummer {{name}} på rad {{line}} finns inte.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumenten till {{name}} på rad {{line}} är felaktiga.",
+    "GOAL_SCRIPT_DUPLICATE": "Målnamnet ”{{name}}” på rad {{line}} används redan.",
+    "GOAL_SCRIPT_TOO_LONG": "Skriptet är för långt."
   },
   "localizedText": {
     "languages": "Inmatningsspråk",

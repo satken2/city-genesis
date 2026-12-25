@@ -25,12 +25,6 @@
     "sectionScore": "Puan",
     "scoreGain": "Kazanılan puan",
     "scoreLoss": "Kesintiler",
-    "questState": {
-      "completed": "Tamamlandı",
-      "active": "Devam ediyor",
-      "locked": "Kilitli",
-      "failed": "Başarısız"
-    },
     "trendHint": "Son {{count}} turun eğilimi: {{trend}}",
     "trend": {
       "up": "Yükseliyor",
@@ -50,8 +44,7 @@
     "statFire": "Yangınlar",
     "statTraffic": "Trafik kazaları",
     "statCrime": "Suç",
-    "questCompleted": "Tamamlandı!",
-    "questFailed": "Süresi doldu",
+    "goalCompleted": "Tamamlandı!",
     "autoRoad": "Planlanan yollar: {{count}}",
     "autoFacility": "{{name}} kuruldu: {{count}}"
   },

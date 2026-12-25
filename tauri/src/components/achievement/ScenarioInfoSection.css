@@ -65,12 +65,6 @@
   color: var(--ui-text);
 }
 
-.scenario-info__read-block {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 /* Preserve line breaks entered by the author. */
 .scenario-info__read-text {
   margin: 0;

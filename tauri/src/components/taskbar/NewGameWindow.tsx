@@ -51,6 +51,7 @@ import { TUTORIAL_SCENARIOS } from "../tutorial/tutorialSteps";
 import { ScenarioThumbnail } from "../common/ScenarioThumbnail";
 import { normalizeGroundCover } from "../terrain/terrainData";
 import { formatMapSize } from "../../utils/mapSize";
+import { scenarioGoalsText } from "../../utils/goals";
 import { FlatTabs } from "../common/FlatTabs";
 import { TerrainFacts } from "../common/TerrainFacts";
 import { RequiredPacks, ScenarioOriginBadges } from "../common/ScenarioSource";
@@ -165,8 +166,8 @@ function startOptionValuesOf(scenario: ScenarioEntry | null): Record<ExtraStartO
 }
 
 function scenarioIntroOf(scenario: ScenarioEntry): ScenarioIntro {
-  const { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective } = scenario;
-  return { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_objective };
+  const { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_goals } = scenario;
+  return { id, content_revision, scenario_title, scenario_city_name, scenario_description, scenario_goals };
 }
 
 /**
@@ -399,7 +400,7 @@ export function NewGameWindow({
         climate: entry.climate?.name ?? "",
       },
       cleared: isScenarioCleared(entry.id),
-      objective: resolveLocalizedText(entry.scenario_objective, i18n.language) || null,
+      objective: scenarioGoalsText(entry.scenario_goals, i18n.language) || null,
       credits: entry.scenario_credits ?? "",
       compatibility: entry.compatibility ?? null,
       onStart: () => void handleStartScenario(entry),

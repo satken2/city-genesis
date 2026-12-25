@@ -25,12 +25,6 @@
     "sectionScore": "评分",
     "scoreGain": "加分",
     "scoreLoss": "扣分",
-    "questState": {
-      "completed": "已达成",
-      "active": "进行中",
-      "locked": "未解锁",
-      "failed": "失败"
-    },
     "trendHint": "最近{{count}}个回合的趋势：{{trend}}",
     "trend": {
       "up": "上升趋势",
@@ -50,8 +44,7 @@
     "statFire": "火灾",
     "statTraffic": "交通事故",
     "statCrime": "犯罪",
-    "questCompleted": "达成！",
-    "questFailed": "已超期",
+    "goalCompleted": "达成！",
     "autoRoad": "已规划道路 {{count}} 条",
     "autoFacility": "已设置{{name}} {{count}} 处"
   },

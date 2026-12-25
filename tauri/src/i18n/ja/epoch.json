@@ -25,12 +25,6 @@
     "sectionScore": "スコア",
     "scoreGain": "加点",
     "scoreLoss": "減点",
-    "questState": {
-      "completed": "達成",
-      "active": "進行中",
-      "locked": "未解放",
-      "failed": "失敗"
-    },
     "trendHint": "直近{{count}}ターンの傾向: {{trend}}",
     "trend": {
       "up": "上昇傾向",
@@ -50,8 +44,7 @@
     "statFire": "火災",
     "statTraffic": "交通事故",
     "statCrime": "犯罪",
-    "questCompleted": "達成！",
-    "questFailed": "期限切れ",
+    "goalCompleted": "達成！",
     "autoRoad": "道路を{{count}}本計画しました",
     "autoFacility": "{{name}}を{{count}}つ設置しました"
   },

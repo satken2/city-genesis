@@ -25,12 +25,6 @@
     "sectionScore": "Điểm",
     "scoreGain": "Điểm cộng",
     "scoreLoss": "Điểm trừ",
-    "questState": {
-      "completed": "Đã đạt",
-      "active": "Đang thực hiện",
-      "locked": "Chưa mở khóa",
-      "failed": "Thất bại"
-    },
     "trendHint": "Xu hướng {{count}} lượt gần đây: {{trend}}",
     "trend": {
       "up": "Đang tăng",
@@ -50,8 +44,7 @@
     "statFire": "Hỏa hoạn",
     "statTraffic": "Tai nạn giao thông",
     "statCrime": "Tội phạm",
-    "questCompleted": "Đã đạt!",
-    "questFailed": "Hết hạn",
+    "goalCompleted": "Đã đạt!",
     "autoRoad": "Đã quy hoạch {{count}} đường",
     "autoFacility": "Đã đặt {{count}} {{name}}"
   },

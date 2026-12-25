@@ -25,12 +25,6 @@
     "sectionScore": "Оцінка",
     "scoreGain": "Бонуси",
     "scoreLoss": "Штрафи",
-    "questState": {
-      "completed": "Виконано",
-      "active": "Триває",
-      "locked": "Заблоковано",
-      "failed": "Провалено"
-    },
     "trendHint": "Тенденція за останні ходи ({{count}}): {{trend}}",
     "trend": {
       "up": "Зростання",
@@ -50,8 +44,7 @@
     "statFire": "Пожежі",
     "statTraffic": "ДТП",
     "statCrime": "Злочинність",
-    "questCompleted": "Виконано!",
-    "questFailed": "Термін минув",
+    "goalCompleted": "Виконано!",
     "autoRoad": "Заплановано доріг: {{count}}",
     "autoFacility": "Збудовано ({{name}}): {{count}}"
   },

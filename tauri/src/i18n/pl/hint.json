@@ -70,7 +70,7 @@
     "climateSettings": "Ustal klimat scenariusza dla każdego miesiąca. Przeciągaj punkty w pionie (temperatura, opady, nasłonecznienie), a granice kolorów w poziomie (udział pogody), potem „Zastosuj”.",
     "cityInsignia": "Wybierz wzór i kolory herbu i flagi miasta. Po „Zastosuj” nowa flaga pojawi się też na budynkach.",
     "scenarioTools": "Zbiorcza edycja miasta scenariusza: ukończ wszystkie drogi i budynki, twórz zasoby i podmioty gospodarcze, dostosuj umiejętności obywateli.",
-    "questEdit": "Edytuj warunki, termin, nagrody i nazwę osiągnięcia.",
+    "goalEdit": "Zapisz warunki celów w skrypcie i ustal ich tytuły, teksty po osiągnięciu oraz nagrody.",
     "propertyEdit": "Edytuj wartości encji bezpośrednio i zapisz.",
     "suburbDetail": "Sprawdź profil mieszkańców, połączenie drogowe i przewidywane zapotrzebowanie na infrastrukturę, a jeśli osiedle nie jest jeszcze przyłączone, przyłącz je.",
     "suburbCreation": "Lewym przyciskiem narysuj w widoku 3D granicę osiedla, a prawym ją zamknij. Potem rozmieść na niej wjazdy, klikając lewym przyciskiem z klawiszem Shift (lub narzędziem wjazdów), i utwórz osiedle."

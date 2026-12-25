@@ -25,12 +25,6 @@
     "sectionScore": "Score",
     "scoreGain": "Points gagnés",
     "scoreLoss": "Points perdus",
-    "questState": {
-      "completed": "Atteint",
-      "active": "En cours",
-      "locked": "Verrouillé",
-      "failed": "Échoué"
-    },
     "trendHint": "Tendance des {{count}} derniers tours : {{trend}}",
     "trend": {
       "up": "En hausse",
@@ -50,8 +44,7 @@
     "statFire": "Incendies",
     "statTraffic": "Accidents de la route",
     "statCrime": "Délinquance",
-    "questCompleted": "Atteint !",
-    "questFailed": "Échéance dépassée",
+    "goalCompleted": "Atteint !",
     "autoRoad": "Routes planifiées : {{count}}",
     "autoFacility": "{{name}} implanté(s) : {{count}}"
   },

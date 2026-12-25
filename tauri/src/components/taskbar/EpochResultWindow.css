@@ -10,8 +10,8 @@
  *   to transparency at mid-height. Fade slightly toward the right; an elliptical shadow behind the score
  *   improves legibility.
  * - Hero: date left, score right.
- * - Quest strip: wrapping chips for completed, failed, and nearly completed quests.
- * - Main: two columns, statistics at natural height above achievements filling the remainder, and construction
+ * - Goal strip: wrapping chips for completed and nearly completed goals.
+ * - Main: two columns, statistics at natural height above goals filling the remainder, and construction
  *   status filling the right column; headings (shared App.css agent-detail-section-title) outside cards.
  * - Footer: right-aligned Close.
  *
@@ -236,7 +236,7 @@
   flex: 0 0 auto;
 }
 
-/* ── Body: quest strip + two columns ── */
+/* ── Body: goal strip + two columns ── */
 .epoch-result-body {
   display: flex;
   flex-direction: column;
@@ -246,15 +246,15 @@
   padding: 4px 28px 0;
 }
 
-/* ── Quest strip: horizontal chips for completed, failed, and nearly completed quests ── */
-.epoch-result-quest-strip {
+/* ── Goal strip: horizontal chips for completed and nearly completed goals ── */
+.epoch-result-goal-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 /* Chips are plates. The icon color, label, or progress bar indicates type. */
-.epoch-result-quest-chip {
+.epoch-result-goal-chip {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -267,19 +267,12 @@
   max-width: 320px;
 }
 
-.epoch-result-quest-chip-icon {
+.epoch-result-goal-chip-icon {
+  color: var(--ui-good);
   font-weight: 600;
 }
 
-.epoch-result-quest-chip--completed .epoch-result-quest-chip-icon {
-  color: var(--ui-good);
-}
-
-.epoch-result-quest-chip--failed .epoch-result-quest-chip-icon {
-  color: var(--ui-danger);
-}
-
-.epoch-result-quest-chip-name {
+.epoch-result-goal-chip-name {
   color: var(--ui-text);
   font-weight: 500;
   white-space: nowrap;
@@ -287,14 +280,14 @@
   text-overflow: ellipsis;
 }
 
-.epoch-result-quest-chip-label {
+.epoch-result-goal-chip-label {
   color: var(--ui-text-muted);
   font-size: 1rem;
   white-space: nowrap;
 }
 
-/* Progress bar in a nearly completed quest chip */
-.epoch-result-quest-chip-bar {
+/* Progress bar in a nearly completed goal chip */
+.epoch-result-goal-chip-bar {
   width: 70px;
   height: 6px;
   background-color: var(--ui-meter-bg);
@@ -304,13 +297,13 @@
   flex-shrink: 0;
 }
 
-.epoch-result-quest-chip-bar-fill {
+.epoch-result-goal-chip-bar-fill {
   display: block;
   height: 100%;
   background-color: var(--ui-accent);
 }
 
-.epoch-result-quest-chip-pct {
+.epoch-result-goal-chip-pct {
   color: var(--ui-text-muted);
   font-size: 1rem;
   flex-shrink: 0;
@@ -531,161 +524,6 @@
 
 .epoch-result-trend-neutral {
   color: var(--ui-text-muted);
-}
-
-/* ── Achievements list ── */
-.epoch-result-quests {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* One plate per achievement. */
-.epoch-result-quest {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-block: 8px 9px;
-  padding-inline: 14px 12px;
-  border-radius: var(--ui-radius);
-  background-color: var(--ui-plate-bg);
-  box-shadow: var(--ui-plate-edge);
-}
-
-/* Display completed/failed achievements subtly on one line. */
-.epoch-result-quest--completed,
-.epoch-result-quest--failed {
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
-.epoch-result-quest-head {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-
-.epoch-result-quest-name {
-  flex: 0 1 auto;
-  min-width: 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ui-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.epoch-result-quest--completed .epoch-result-quest-name,
-.epoch-result-quest--failed .epoch-result-quest-name {
-  flex: 1 1 auto;
-  font-weight: 500;
-  color: var(--ui-text-label);
-}
-
-/* Continue descriptions after names on one line, truncating overflow; title holds the full text. */
-.epoch-result-quest-desc {
-  flex: 1 1 0;
-  min-width: 0;
-  font-size: 1rem;
-  color: var(--ui-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.epoch-result-quest-deadline {
-  flex: 0 0 auto;
-  font-size: 0.95rem;
-  color: var(--ui-warn);
-  white-space: nowrap;
-}
-
-.epoch-result-quest-pct {
-  flex: 0 0 auto;
-  margin-inline-start: auto;
-  font-size: 1rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--ui-text);
-}
-
-.epoch-result-quest-mark {
-  flex: 0 0 auto;
-  font-weight: 700;
-}
-
-.epoch-result-quest--completed .epoch-result-quest-mark {
-  color: var(--ui-good);
-}
-
-.epoch-result-quest--failed .epoch-result-quest-mark {
-  color: var(--ui-danger);
-}
-
-.epoch-result-quest-state {
-  flex: 0 0 auto;
-  font-size: 1rem;
-  color: var(--ui-text-muted);
-}
-
-/* One condition = progress bar + current value / comparison target + temporal mode label */
-.epoch-result-quest-clause {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.epoch-result-quest-bar {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 4rem;
-  height: 5px;
-  background-color: var(--ui-meter-bg);
-  border-radius: var(--ui-well-radius);
-  box-shadow: var(--ui-meter-edge);
-  overflow: hidden;
-}
-
-.epoch-result-quest-bar > span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  inset-inline-start: 0;
-  background-color: var(--ui-accent);
-}
-
-.epoch-result-quest-clause--ok .epoch-result-quest-bar > span {
-  background-color: var(--ui-good);
-}
-
-.epoch-result-quest-values {
-  flex: 0 0 auto;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ui-text-muted);
-  white-space: nowrap;
-}
-
-.epoch-result-quest-current {
-  font-weight: 600;
-  color: var(--ui-text-body);
-}
-
-.epoch-result-quest-mode {
-  flex: 0 0 auto;
-  padding: 1px 6px;
-  font-size: 1rem;
-  color: var(--ui-text-label);
-  border-radius: var(--ui-well-radius);
-  background-color: var(--ui-well-bg);
-  box-shadow: var(--ui-well-edge);
-  white-space: nowrap;
 }
 
 /* ── Construction status (combined road/public facility list) ── */

@@ -70,7 +70,7 @@
     "climateSettings": "Đặt khí hậu của kịch bản theo từng tháng. Kéo điểm lên xuống để chỉnh nhiệt độ, lượng mưa, ánh nắng; kéo ranh giới màu sang ngang để chỉnh tỷ lệ thời tiết, rồi nhấn “Áp dụng”.",
     "cityInsignia": "Chọn hình và màu cho huy hiệu và cờ thành phố. Lưu bằng “Áp dụng”; cờ trên các tòa nhà cũng đổi theo.",
     "scenarioTools": "Sửa hàng loạt thành phố của kịch bản: hoàn thành ngay đường và tòa nhà, tạo tài nguyên và chủ thể kinh tế, chỉnh kỹ năng công dân.",
-    "questEdit": "Sửa điều kiện, thời hạn, phần thưởng và tên của mục tiêu.",
+    "goalEdit": "Viết điều kiện của mục tiêu bằng kịch bản lệnh, rồi đặt tiêu đề, lời nhắn khi hoàn thành và phần thưởng.",
     "propertyEdit": "Sửa trực tiếp giá trị của thực thể rồi lưu.",
     "suburbDetail": "Xem đặc điểm cư dân, kết nối đường và nhu cầu hạ tầng dự kiến của khu ngoại ô, rồi sáp nhập nếu chưa sáp nhập.",
     "suburbCreation": "Nhấp chuột trái trong chế độ xem 3D để vẽ ranh giới khu ngoại ô, nhấp chuột phải để khép lại. Sau đó Shift+nhấp chuột trái (hoặc dùng công cụ lối ra vào) để đặt lối ra vào trên ranh giới rồi tạo khu."

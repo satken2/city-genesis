@@ -25,12 +25,6 @@
     "sectionScore": "Score",
     "scoreGain": "Pluspunten",
     "scoreLoss": "Minpunten",
-    "questState": {
-      "completed": "Behaald",
-      "active": "Bezig",
-      "locked": "Vergrendeld",
-      "failed": "Mislukt"
-    },
     "trendHint": "Trend over de laatste {{count}} beurten: {{trend}}",
     "trend": {
       "up": "Stijgend",
@@ -50,8 +44,7 @@
     "statFire": "Branden",
     "statTraffic": "Verkeersongevallen",
     "statCrime": "Criminaliteit",
-    "questCompleted": "Behaald!",
-    "questFailed": "Termijn verstreken",
+    "goalCompleted": "Behaald!",
     "autoRoad": "Geplande wegen: {{count}}",
     "autoFacility": "{{name}} geplaatst: {{count}}"
   },

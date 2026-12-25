@@ -31,7 +31,7 @@ const firstTutorial = TUTORIAL_SCENARIOS[0].id;
 Object.assign(globalThis, { window, document: window.document, HTMLElement: window.HTMLElement,
   IS_REACT_ACT_ENVIRONMENT: true });
 const entry = { id: "local~mine", is_scenario: true, saved_at: "20261003_215934", scenario_title: { en: "My scenario" } as Record<string, string>, author: "Author",
-  scenario_description: { en: "Description", ja: "説明" }, scenario_objective: { en: "Objective" }, language: "ja",
+  scenario_description: { en: "Description", ja: "説明" }, scenario_goals: [{ en: "First goal" }, { en: "Second goal" }], language: "ja",
   scenario_city_name: { ja: "見本市", en: "Sample Town" }, scenario_fixed_options: ["simulation_days"], simulation_days: 30, asset_pack: "standard",
   map_width: 2000, map_height: 1000, ground_cover: 4 as number | undefined, climate: climate("島の気候"),
   saved_core_version: "1.0.0", created_core_version: "1.0.0", compatibility: { loadable: true }, origin: "local",
@@ -70,7 +70,7 @@ let savedGames: Record<string, object> = {};
 const saveEntry = { id: "", city_name: "港町", save_name: "", population: 1234, current_date: 400, epoch: 3, simulation_days: 30,
   saved_at: "20260930_120000", is_scenario: false, language: "ja", saved_core_version: "1.0.0", created_core_version: "1.0.0",
   compatibility: { loadable: true }, required_packs: [], pack_status: {} };
-const playingCity = { name: "港町", scenario_title: { en: "Port" }, scenario_description: {}, scenario_objective: {},
+const playingCity = { name: "港町", scenario_title: { en: "Port" }, scenario_description: {},
   scenario_city_name: { en: "Port Town" }, scenario_fixed_options: ["ground_cover"], simulation_days: 30, climate: climate("港の気候"), ground_cover: 1, asset_pack: "standard" };
 /** 変更系の要求(保存・シナリオ作成・画像の保留)だけを拾う。一覧・詳細の取得はほかの分岐が返す */
 function saveMenuResponse(url: string, init?: RequestInit): Response | null {
@@ -524,7 +524,7 @@ assert.equal(languageTabs.length, SUPPORTED_LANGUAGES.length);
 assert.ok(languageTabs[0].textContent?.startsWith("settings.language.en"), "English comes first");
 assert.ok(languageTabs[0].textContent?.includes("localizedText.required"));
 assert.equal(container.querySelector(".localized-text [aria-selected=true]")?.textContent, "settings.language.ja", "the display language opens first");
-assert.equal(container.querySelectorAll(".localized-text__panel textarea").length, 2);
+assert.equal(container.querySelectorAll(".localized-text__panel textarea").length, 1);
 assert.equal((container.querySelector("textarea") as HTMLTextAreaElement).value, "説明");
 assert.ok(container.querySelector(".localized-text__panel")?.contains(container.querySelector("textarea")), "the fields switched by the tabs are framed");
 assert.ok(!container.querySelector(".localized-text__panel")?.textContent?.includes("scenarios.author"), "the author is outside the tab frame");
@@ -620,6 +620,7 @@ const facts = () => container.querySelector(".new-game-detail .terrain-facts");
 assert.equal(facts()?.querySelector("title")?.textContent, "groundCover.4");
 assert.ok(facts()?.textContent?.includes(entry.climate.name));
 assert.ok(facts()?.textContent?.includes("2 × 1 km"), "the map size comes from the entry");
+assert.equal(container.querySelector(".new-game-detail-block-text")?.textContent, "First goal\nSecond goal", "goals are listed in order");
 assert.ok(!container.querySelector(".new-game-detail")?.textContent?.includes("flat.png"), "the terrain source file name is not shown");
 const workshopTile = [...container.querySelectorAll<HTMLButtonElement>(".new-game-tile")]
   .find(value => value.textContent?.includes("scenarios.origin.workshop"))!;

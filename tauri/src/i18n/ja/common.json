@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "保存できませんでした。保存先の空き容量と書き込み権限を確認してください。",
     "SAVE_LOAD_FAILED": "保存データを読み込めませんでした。",
     "SAVE_DELETE_FAILED": "保存データを削除できませんでした。",
-    "QUEST_NOT_FORCE_COMPLETABLE": "この目標は手動で達成にできません。",
     "PARAMETERS_LOCKED": "パラメータは都市創設前かシナリオ制作モードで変更してください。",
     "VERIFICATION_FAILED": "Steamの認証を確認できませんでした。",
     "VERIFICATION_UNAVAILABLE": "認証サーバーに接続できません。接続状況を確認してから再試行してください。",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "既存の建物がある区画と重なっています。",
     "SUBURB_OVERLAPS_EXISTING": "既存の郊外住宅地と重なっています。",
     "SUBURB_PARCEL_FAILED": "郊外住宅地の境界区画を作成できませんでした。",
-    "SUBURB_SCENARIO_ONLY": "この操作はシナリオ制作モードでのみ実行できます。"
+    "SUBURB_SCENARIO_ONLY": "この操作はシナリオ制作モードでのみ実行できます。",
+    "GOAL_SCRIPT_SYNTAX": "{{line}}行目の書き方が正しくありません。",
+    "GOAL_SCRIPT_UNSUPPORTED": "{{line}}行目に、目標スクリプトでは使えない書き方があります。",
+    "GOAL_SCRIPT_NAME": "{{line}}行目の「{{name}}」は使えない名前です。",
+    "GOAL_SCRIPT_ID": "{{line}}行目の番号 {{name}} は存在しません。",
+    "GOAL_SCRIPT_ARGUMENT": "{{line}}行目の {{name}} の引数が正しくありません。",
+    "GOAL_SCRIPT_DUPLICATE": "{{line}}行目の目標名「{{name}}」は、すでに使われています。",
+    "GOAL_SCRIPT_TOO_LONG": "スクリプトが長すぎます。"
   },
   "localizedText": {
     "languages": "入力する言語",

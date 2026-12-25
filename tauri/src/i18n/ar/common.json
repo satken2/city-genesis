@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "تعذّر الحفظ. تحقق من المساحة الخالية في وجهة الحفظ ومن صلاحيات الكتابة.",
     "SAVE_LOAD_FAILED": "تعذّر تحميل بيانات الحفظ.",
     "SAVE_DELETE_FAILED": "تعذّر حذف بيانات الحفظ.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "لا يمكن إكمال هذا الهدف يدويًا.",
     "PARAMETERS_LOCKED": "غيّر المعلمات قبل تأسيس المدينة أو في وضع إنشاء السيناريوهات.",
     "VERIFICATION_FAILED": "تعذّر التحقق من المصادقة عبر Steam.",
     "VERIFICATION_UNAVAILABLE": "تعذّر الاتصال بخادم المصادقة. تحقق من حالة الاتصال ثم أعد المحاولة.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "يتداخل مع قطعة أرض عليها مبنى قائم.",
     "SUBURB_OVERLAPS_EXISTING": "يتداخل مع ضاحية سكنية قائمة.",
     "SUBURB_PARCEL_FAILED": "تعذّر إنشاء قطعة أرض حدود الضاحية السكنية.",
-    "SUBURB_SCENARIO_ONLY": "لا يمكن تنفيذ هذا الإجراء إلا في وضع إنشاء السيناريوهات."
+    "SUBURB_SCENARIO_ONLY": "لا يمكن تنفيذ هذا الإجراء إلا في وضع إنشاء السيناريوهات.",
+    "GOAL_SCRIPT_SYNTAX": "السطر {{line}} غير مكتوب بشكل صحيح.",
+    "GOAL_SCRIPT_UNSUPPORTED": "يستخدم السطر {{line}} صيغة لا تدعمها نصوص الأهداف.",
+    "GOAL_SCRIPT_NAME": "الاسم \"{{name}}\" في السطر {{line}} غير معروف.",
+    "GOAL_SCRIPT_ID": "الرقم {{name}} في السطر {{line}} غير موجود.",
+    "GOAL_SCRIPT_ARGUMENT": "وسائط {{name}} في السطر {{line}} غير صحيحة.",
+    "GOAL_SCRIPT_DUPLICATE": "اسم الهدف \"{{name}}\" في السطر {{line}} مستخدم بالفعل.",
+    "GOAL_SCRIPT_TOO_LONG": "النص البرمجي طويل جدًا."
   },
   "localizedText": {
     "languages": "لغة الإدخال",

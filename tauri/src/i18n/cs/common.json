@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Uložení se nezdařilo. Zkontrolujte volné místo na disku a oprávnění k zápisu.",
     "SAVE_LOAD_FAILED": "Uloženou hru se nepodařilo načíst.",
     "SAVE_DELETE_FAILED": "Uloženou hru se nepodařilo smazat.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Tento cíl nelze splnit ručně.",
     "PARAMETERS_LOCKED": "Parametry lze měnit před založením města nebo v režimu tvorby scénáře.",
     "VERIFICATION_FAILED": "Ověření přes Steam se nezdařilo.",
     "VERIFICATION_UNAVAILABLE": "Nelze se připojit k ověřovacímu serveru. Zkontrolujte připojení a zkuste to znovu.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Překrývá se s parcelou, na které stojí budova.",
     "SUBURB_OVERLAPS_EXISTING": "Překrývá se s existující příměstskou obytnou oblastí.",
     "SUBURB_PARCEL_FAILED": "Hraniční parcelu příměstské obytné oblasti se nepodařilo vytvořit.",
-    "SUBURB_SCENARIO_ONLY": "Tuto akci lze provést jen v režimu tvorby scénáře."
+    "SUBURB_SCENARIO_ONLY": "Tuto akci lze provést jen v režimu tvorby scénáře.",
+    "GOAL_SCRIPT_SYNTAX": "Řádek {{line}} není zapsán správně.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Řádek {{line}} používá něco, co skripty cílů nepodporují.",
+    "GOAL_SCRIPT_NAME": "„{{name}}“ na řádku {{line}} není známé jméno.",
+    "GOAL_SCRIPT_ID": "Číslo {{name}} na řádku {{line}} neexistuje.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumenty {{name}} na řádku {{line}} nejsou správné.",
+    "GOAL_SCRIPT_DUPLICATE": "Jméno cíle „{{name}}“ na řádku {{line}} se už používá.",
+    "GOAL_SCRIPT_TOO_LONG": "Skript je příliš dlouhý."
   },
   "localizedText": {
     "languages": "Jazyk zadávání",

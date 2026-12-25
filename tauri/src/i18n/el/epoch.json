@@ -25,12 +25,6 @@
     "sectionScore": "Βαθμολογία",
     "scoreGain": "Προσθήκες",
     "scoreLoss": "Αφαιρέσεις",
-    "questState": {
-      "completed": "Επιτεύχθηκε",
-      "active": "Σε εξέλιξη",
-      "locked": "Κλειδωμένο",
-      "failed": "Απέτυχε"
-    },
     "trendHint": "Τάση των τελευταίων {{count}} γύρων: {{trend}}",
     "trend": {
       "up": "Ανοδική",
@@ -50,8 +44,7 @@
     "statFire": "Πυρκαγιές",
     "statTraffic": "Τροχαία ατυχήματα",
     "statCrime": "Εγκληματικότητα",
-    "questCompleted": "Επιτεύχθηκε!",
-    "questFailed": "Η προθεσμία έληξε",
+    "goalCompleted": "Επιτεύχθηκε!",
     "autoRoad": "Σχεδιασμένοι δρόμοι: {{count}}",
     "autoFacility": "{{name}} – τοποθετήθηκαν: {{count}}"
   },

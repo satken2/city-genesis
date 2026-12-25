@@ -70,7 +70,7 @@
     "climateSettings": "A forgatókönyv havi éghajlata. Húzd a pontokat fel-le (hőmérséklet, csapadék, napsütés), a színhatárokat oldalra (időjárás aránya), majd nyomd meg az „Alkalmaz” gombot.",
     "cityInsignia": "Válaszd ki a címer és a városzászló motívumát és színeit. „Alkalmaz” után az épületek zászlói is frissülnek.",
     "scenarioTools": "A forgatókönyv városának tömeges szerkesztése: utak és épületek befejezése egy lépésben, erőforrások és gazdasági szereplők létrehozása, képzettségek állítása.",
-    "questEdit": "Teljesítmény szerkesztése: feltételek, határidő, jutalmak, név.",
+    "goalEdit": "Írd meg a célok feltételeit szkriptként, és add meg a címeket, a teljesítéskori szövegeket és a jutalmakat.",
     "propertyEdit": "Entitásértékek közvetlen szerkesztése és mentése.",
     "suburbDetail": "Nézd meg az övezet lakossági profilját, közúti kapcsolatát és várható közműigényét, és csatold be, ha még nincs becsatolva.",
     "suburbCreation": "A 3D nézetben bal kattintással rajzold meg az övezet határát, jobb kattintással zárd le. Ezután Shift+bal kattintással (vagy a bejárat eszközzel) tegyél rá bejáratokat, és hozd létre az övezetet."

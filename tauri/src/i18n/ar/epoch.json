@@ -25,12 +25,6 @@
     "sectionScore": "الدرجة",
     "scoreGain": "النقاط المكتسبة",
     "scoreLoss": "النقاط المخصومة",
-    "questState": {
-      "completed": "منجزة",
-      "active": "قيد التقدم",
-      "locked": "مقفلة",
-      "failed": "فاشلة"
-    },
     "trendHint": "الاتجاه خلال آخر {{count}} من الجولات: {{trend}}",
     "trend": {
       "up": "اتجاه صاعد",
@@ -50,8 +44,7 @@
     "statFire": "الحرائق",
     "statTraffic": "حوادث المرور",
     "statCrime": "الجرائم",
-    "questCompleted": "أُنجزت!",
-    "questFailed": "انتهت المهلة",
+    "goalCompleted": "أُنجزت!",
     "autoRoad": "الطرق المخطط لها: {{count}}",
     "autoFacility": "{{name}} – تم الإنشاء: {{count}}"
   },

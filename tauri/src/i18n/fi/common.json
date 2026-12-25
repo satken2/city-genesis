@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Tallennus epäonnistui. Tarkista vapaa levytila ja kirjoitusoikeudet.",
     "SAVE_LOAD_FAILED": "Tallennusta ei voitu ladata.",
     "SAVE_DELETE_FAILED": "Tallennusta ei voitu poistaa.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Tätä tavoitetta ei voi merkitä suoritetuksi käsin.",
     "PARAMETERS_LOCKED": "Muuta parametreja ennen kaupungin perustamista tai skenaarioeditorissa.",
     "VERIFICATION_FAILED": "Steam-tunnistautumista ei voitu vahvistaa.",
     "VERIFICATION_UNAVAILABLE": "Tunnistautumispalvelimeen ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Päällekkäin tontin kanssa, jolla on rakennus.",
     "SUBURB_OVERLAPS_EXISTING": "Päällekkäin olemassa olevan esikaupunkiasuinalueen kanssa.",
     "SUBURB_PARCEL_FAILED": "Esikaupunkiasuinalueen rajatonttia ei voitu luoda.",
-    "SUBURB_SCENARIO_ONLY": "Tämän toiminnon voi suorittaa vain skenaarioeditorissa."
+    "SUBURB_SCENARIO_ONLY": "Tämän toiminnon voi suorittaa vain skenaarioeditorissa.",
+    "GOAL_SCRIPT_SYNTAX": "Rivi {{line}} on kirjoitettu väärin.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Rivillä {{line}} on jotain, mitä tavoiteskriptit eivät tue.",
+    "GOAL_SCRIPT_NAME": "”{{name}}” rivillä {{line}} ei ole tunnettu nimi.",
+    "GOAL_SCRIPT_ID": "Numeroa {{name}} rivillä {{line}} ei ole olemassa.",
+    "GOAL_SCRIPT_ARGUMENT": "Funktion {{name}} argumentit rivillä {{line}} ovat virheelliset.",
+    "GOAL_SCRIPT_DUPLICATE": "Tavoitteen nimi ”{{name}}” rivillä {{line}} on jo käytössä.",
+    "GOAL_SCRIPT_TOO_LONG": "Skripti on liian pitkä."
   },
   "localizedText": {
     "languages": "Syöttökieli",

@@ -25,12 +25,6 @@
     "sectionScore": "Skor",
     "scoreGain": "Penambahan",
     "scoreLoss": "Pengurangan",
-    "questState": {
-      "completed": "Tercapai",
-      "active": "Sedang berjalan",
-      "locked": "Terkunci",
-      "failed": "Gagal"
-    },
     "trendHint": "Tren {{count}} giliran terakhir: {{trend}}",
     "trend": {
       "up": "Cenderung naik",
@@ -50,8 +44,7 @@
     "statFire": "Kebakaran",
     "statTraffic": "Kecelakaan lalu lintas",
     "statCrime": "Kejahatan",
-    "questCompleted": "Tercapai!",
-    "questFailed": "Melewati tenggat",
+    "goalCompleted": "Tercapai!",
     "autoRoad": "Jalan direncanakan: {{count}}",
     "autoFacility": "{{name}} dibangun: {{count}}"
   },

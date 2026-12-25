@@ -70,7 +70,7 @@
     "climateSettings": "Imposta il clima dello scenario mese per mese. Trascina i punti su e giù per temperatura, precipitazioni e soleggiamento, i confini dei colori di lato per i tipi di tempo, poi “Applica”.",
     "cityInsignia": "Scegli figure e colori di stemma e bandiera. Salvando con “Applica”, la bandiera cambia anche sugli edifici.",
     "scenarioTools": "Modifica in blocco la città dello scenario: completa subito strade ed edifici, crea risorse e agenti economici, regola le competenze dei cittadini.",
-    "questEdit": "Modifica condizioni, scadenza, premi e nome di un obiettivo.",
+    "goalEdit": "Scrivi le condizioni degli obiettivi in uno script e imposta titoli, messaggi al completamento e ricompense.",
     "propertyEdit": "Modifica direttamente i valori di un'entità e salvali.",
     "suburbDetail": "Controlla il profilo dei residenti, il collegamento stradale e il fabbisogno di infrastrutture previsto; se la zona non è ancora annessa, annettila.",
     "suburbCreation": "Disegna il perimetro con il clic sinistro nella vista 3D e chiudilo con il destro. Poi posiziona gli accessi sul perimetro con Maiusc+clic sinistro (o con lo strumento degli accessi) e crea la zona."

@@ -4,21 +4,20 @@
  * Opened only when the player clicks the result card (`hud/EpochResultCard`) after an epoch run, displaying
  * epoch_report from the backend POST /api/v1/epochs response.
  *
- * No title bar (registry chromeless); close using the footer button or Esc. Layout: hero, quest strip,
+ * No title bar (registry chromeless); close using the footer button or Esc. Layout: hero, goal strip,
  * two-column main area, footer.
  * - Background: resulting month's image (seasonImageUrl from `utils/season`, falling back to the default image
  *   or none), faintly filling the upper half and fading out at mid-height.
  * - Hero: resulting game date on the left and a large score on the right. Show the current score and composition
  *   (living standards + living environment − disaster penalty), using latest from GET /api/v1/score with the
  *   achievements window's breakdown, without a chart library.
- * - Quest strip: quests completed this epoch, previewing celebration windows, plus progress bars for active
- *   quests at least 70% complete. Use server-calculated progress from GET /api/v1/quests.
+ * - Goal strip: goals completed this epoch, previewing celebration windows, plus progress bars for goals at least 70%
+ *   complete.
  * - Left, primary column: statistics tiles above achievements. Blocks have no card frames because their tiles
  *   are already cards, avoiding nested frames.
  *   Statistics cover population/GDP/prices/income/unemployment/medical, nutrition, and leisure
  *   adequacy/fires/traffic accidents/crime.
- *   Achievements show active descriptions, current/target values per condition, progress, and completed/failed
- *   quests from GET /api/v1/quests. Fill remaining height and scroll overflow.
+ *   Goals are the checklist from GET /api/v1/goals in the author's order. Fill remaining height and scroll overflow.
  * - Right: one construction list combining roads/public facilities with type badges. Group tagged work into one
  *   row per tag (construction project), before untagged rows. Below each project's volume-weighted progress bar,
  *   show member road/building icons (gray incomplete, green complete). Road badges use master variant categories
@@ -46,8 +45,10 @@ import { STEAM_WISHLIST_LINK } from "../../utils/externalLinks";
 import { formatExactAmount, formatCompactAmount } from "../../utils/money";
 import { resolveIntlLocale, resolveLocalizedText } from "../../utils/locale";
 import { seasonImageUrl } from "../../utils/season";
-import { formatQuestValue, questCompareLabel } from "../../utils/quest";
-import type { Quest, QuestClauseState, QuestNotification } from "../../types";
+import { goalFraction } from "../../utils/goals";
+import { useGoals } from "../../hooks/useGoals";
+import { GoalList } from "../common/GoalList";
+import type { Goal } from "../../types";
 import { SaveDialogButton } from "./SaveDialog";
 import populationIcon from "../../assets/images/stats/population.png";
 import tourismIcon from "../../assets/images/stats/tourism.png";
@@ -158,14 +159,13 @@ type EpochResultWindowProps = {
   currentDate: number;
   onClose: () => void | Promise<void>;
   apiBaseUrl: string;
-  /** Quests completed this epoch, or accumulated across all epochs when count > 1 */
-  completedQuests?: QuestNotification[];
-  /** Quests that failed due to expiration this epoch */
-  failedQuests?: QuestNotification[];
+  /** Goals completed during the run. */
+  completedGoals?: Goal[];
 };
 
-/** Progress threshold for showing a quest as nearly complete in the strip */
+/** Progress threshold for showing a goal as nearly complete in the strip */
 const NEAR_COMPLETION_THRESHOLD = 0.7;
+const NO_GOALS: Goal[] = [];
 
 /**
  * Absolute-level warning thresholds.
@@ -276,12 +276,11 @@ export function EpochResultWindow({
   currentDate,
   onClose,
   apiBaseUrl,
-  completedQuests = [],
-  failedQuests = [],
+  completedGoals = [],
 }: EpochResultWindowProps) {
   const { t, i18n } = useTranslation();
   const locale = resolveIntlLocale(i18n.language);
-  const [quests, setQuests] = useState<Quest[]>([]);
+  const goals = useGoals(apiBaseUrl).goals?.goals ?? NO_GOALS;
   const [scoreLatest, setScoreLatest] = useState<ScoreLatest | null>(null);
 
   // Switch to dedicated result BGM (bgm-result.opus) while epoch results are displayed.
@@ -291,25 +290,6 @@ export function EpochResultWindow({
       void emit("bgm:release", { id: "epoch_result" });
     };
   }, []);
-
-  // Fetch achievements as source data for the lower-left list and nearly-complete strip.
-  useEffect(() => {
-    const controller = new AbortController();
-    (async () => {
-      try {
-        const data = await fetchApi<{ quests: Quest[] }>(
-          buildApiUrl(apiBaseUrl, "/api/v1/quests"),
-          { signal: controller.signal },
-        );
-        setQuests(data.quests);
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          console.error("failed to fetch quests", err);
-        }
-      }
-    })();
-    return () => controller.abort();
-  }, [apiBaseUrl]);
 
   // Fetch the governance score (current score and composition).
   useEffect(() => {
@@ -330,25 +310,12 @@ export function EpochResultWindow({
     return () => controller.abort();
   }, [apiBaseUrl]);
 
-  // Nearly completed quests: progress >= 70%, active, and not hidden.
-  // Showing how close they are motivates the next epoch.
-  const nearQuests = useMemo(() => {
-    const completedIds = new Set(completedQuests.map((q) => q.id));
-    return quests
-      .filter(
-        (q) =>
-          q.status === "active" &&
-          !q.hidden &&
-          !q.is_force_completable &&
-          !completedIds.has(q.id) &&
-          q.progress >= NEAR_COMPLETION_THRESHOLD &&
-          q.progress < 1,
-      )
-      .sort((a, b) => b.progress - a.progress)
-      .slice(0, 4);
-    // Exclude completedQuests from dependencies: the window receives this static array only once.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [quests]);
+  // Nearly completed goals, closest first. Showing how close they are motivates the next epoch.
+  const nearGoals = useMemo(() => goals
+    .map((goal) => ({ goal, fraction: goalFraction(goal) ?? 0 }))
+    .filter(({ goal, fraction }) => !goal.completed && fraction >= NEAR_COMPLETION_THRESHOLD)
+    .sort((a, b) => b.fraction - a.fraction)
+    .slice(0, 4), [goals]);
 
   // Display road/public facility construction together in one list with type badges.
   const constructionItems = report.construction_progress;
@@ -359,15 +326,6 @@ export function EpochResultWindow({
 
   const stats = report.statistics;
   const trendWindow = stats.trend_window ?? 0;
-
-  // Order achievements by active (highest progress first), completed, then failed.
-  // Omit locked and secret-until-complete achievements, since their conditions are also hidden in the achievements window.
-  const listedQuests = useMemo(() => {
-    const order: Partial<Record<Quest["status"], number>> = { active: 0, completed: 1, failed: 2 };
-    return quests
-      .filter((q) => order[q.status] !== undefined && !(q.hidden && q.status !== "completed"))
-      .sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0) || b.progress - a.progress);
-  }, [quests]);
 
   // Statistics tile data combines value, absolute-level warning color, and trend direction.
   const statTiles = useMemo(() => {
@@ -513,45 +471,23 @@ export function EpochResultWindow({
       </header>
 
       <div className="epoch-result-body">
-        {/* Quest strip: horizontal chips for completed, failed, and nearly completed quests. */}
-        {(completedQuests.length > 0 || failedQuests.length > 0 || nearQuests.length > 0) && (
-          <div className="epoch-result-quest-strip">
-            {completedQuests.map((q) => (
-              <div
-                key={`done-${q.id}`}
-                className="epoch-result-quest-chip epoch-result-quest-chip--completed"
-                title={resolveLocalizedText(q.description, i18n.language)}
-              >
-                <span className="epoch-result-quest-chip-icon">&#10003;</span>
-                <span className="epoch-result-quest-chip-name">{resolveLocalizedText(q.name, i18n.language)}</span>
-                <span className="epoch-result-quest-chip-label">{t("epochResult.questCompleted")}</span>
+        {/* Goal strip: horizontal chips for completed and nearly completed goals. */}
+        {(completedGoals.length > 0 || nearGoals.length > 0) && (
+          <div className="epoch-result-goal-strip">
+            {completedGoals.map((goal) => (
+              <div key={`done-${goal.key}`} className="epoch-result-goal-chip">
+                <span className="epoch-result-goal-chip-icon">&#10003;</span>
+                <span className="epoch-result-goal-chip-name">{resolveLocalizedText(goal.title, i18n.language)}</span>
+                <span className="epoch-result-goal-chip-label">{t("epochResult.goalCompleted")}</span>
               </div>
             ))}
-            {failedQuests.map((q) => (
-              <div
-                key={`failed-${q.id}`}
-                className="epoch-result-quest-chip epoch-result-quest-chip--failed"
-                title={resolveLocalizedText(q.description, i18n.language)}
-              >
-                <span className="epoch-result-quest-chip-icon">&#10005;</span>
-                <span className="epoch-result-quest-chip-name">{resolveLocalizedText(q.name, i18n.language)}</span>
-                <span className="epoch-result-quest-chip-label">{t("epochResult.questFailed")}</span>
-              </div>
-            ))}
-            {nearQuests.map((q) => (
-              <div
-                key={`near-${q.id}`}
-                className="epoch-result-quest-chip epoch-result-quest-chip--near"
-                title={resolveLocalizedText(q.description, i18n.language)}
-              >
-                <span className="epoch-result-quest-chip-name">{resolveLocalizedText(q.name, i18n.language)}</span>
-                <span className="epoch-result-quest-chip-bar">
-                  <span
-                    className="epoch-result-quest-chip-bar-fill"
-                    style={{ width: `${Math.round(q.progress * 100)}%` }}
-                  />
+            {nearGoals.map(({ goal, fraction }) => (
+              <div key={`near-${goal.key}`} className="epoch-result-goal-chip">
+                <span className="epoch-result-goal-chip-name">{resolveLocalizedText(goal.title, i18n.language)}</span>
+                <span className="epoch-result-goal-chip-bar">
+                  <span className="epoch-result-goal-chip-bar-fill" style={{ width: `${Math.floor(fraction * 100)}%` }} />
                 </span>
-                <span className="epoch-result-quest-chip-pct">{Math.round(q.progress * 100)}%</span>
+                <span className="epoch-result-goal-chip-pct">{Math.floor(fraction * 100)}%</span>
               </div>
             ))}
           </div>
@@ -586,11 +522,13 @@ export function EpochResultWindow({
               </div>
             </section>
 
-            {/* Achievements: active conditions/current values, filling the left column's remaining height and scrolling overflow. */}
+            {/* Goals fill the left column's remaining height and scroll overflow. */}
             <section className="epoch-result-block epoch-result-block--fill">
               <h3 className="agent-detail-section-title epoch-result-section-title">{t("achievements.title")}</h3>
               <div className="epoch-result-scroll">
-                <QuestList quests={listedQuests} />
+                {goals.length === 0
+                  ? <p className="epoch-result-empty">{t("achievements.noGoals")}</p>
+                  : <GoalList goals={goals} detailed />}
               </div>
             </section>
           </div>{/* /.epoch-result-col-stats */}
@@ -613,90 +551,6 @@ export function EpochResultWindow({
         )}
         <SaveDialogButton kind="primary" onClick={() => void onClose()}>{t("common.close")}</SaveDialogButton>
       </footer>
-    </div>
-  );
-}
-
-/**
- * Achievements list. Active quests show name, description, deadline, overall progress, and each condition's
- * progress bar/current/target values.
- * Display completed/failed quests subtly as one line containing name and state.
- * Omit condition metric names, which are internal paths; author-written names/descriptions communicate the
- * objective.
- */
-function QuestList({ quests }: { quests: Quest[] }): ReactNode {
-  const { t, i18n } = useTranslation();
-  const locale = resolveIntlLocale(i18n.language);
-
-  if (quests.length === 0) {
-    return <p className="epoch-result-empty">{t("achievements.noQuests")}</p>;
-  }
-
-  return (
-    <ul className="epoch-result-quests">
-      {quests.map((q) => {
-        const name = resolveLocalizedText(q.name, i18n.language);
-        if (q.status !== "active") {
-          return (
-            <li key={q.id} className={`epoch-result-quest epoch-result-quest--${q.status}`}>
-              <div className="epoch-result-quest-head">
-                <span className="epoch-result-quest-mark" aria-hidden={true}>
-                  {q.status === "completed" ? "✓" : "✕"}
-                </span>
-                <span className="epoch-result-quest-name">{name}</span>
-                <span className="epoch-result-quest-state">{t(`epochResult.questState.${q.status}`)}</span>
-              </div>
-            </li>
-          );
-        }
-        const description = resolveLocalizedText(q.description, i18n.language);
-        return (
-          <li key={q.id} className="epoch-result-quest epoch-result-quest--active">
-            <div className="epoch-result-quest-head">
-              <span className="epoch-result-quest-name">{name}</span>
-              {description && <span className="epoch-result-quest-desc" title={description}>{description}</span>}
-              {q.deadline_epoch !== null && (
-                <span className="epoch-result-quest-deadline">
-                  {t("achievements.deadlineEpoch", { epoch: q.deadline_epoch })}
-                </span>
-              )}
-              {/* Truncate so incomplete achievements never display 100%. */}
-              <span className="epoch-result-quest-pct">{Math.floor(q.progress * 100)}%</span>
-            </div>
-            {q.clause_states.map((clause) => (
-              <QuestClauseLine key={clause.clause_key} clause={clause} locale={locale} />
-            ))}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/**
- * One condition row, combining a progress bar with "current value / comparison target".
- * Use a small label for temporal conditions such as change from the previous epoch or consecutive streaks. Color
- * fulfilled condition bars as completed.
- */
-function QuestClauseLine({ clause, locale }: { clause: QuestClauseState; locale: string }): ReactNode {
-  const { t } = useTranslation();
-  const modeLabel =
-    clause.mode === "streak"
-      ? t("achievements.streakProgress", { current: clause.streak ?? 0, window: clause.window })
-      : clause.mode !== "value"
-        ? t(`achievements.mode.${clause.mode}`, { window: clause.window })
-        : null;
-  return (
-    <div className={`epoch-result-quest-clause${clause.satisfied ? " epoch-result-quest-clause--ok" : ""}`}>
-      <span className="epoch-result-quest-bar" aria-hidden={true}>
-        <span style={{ width: `${Math.round(Math.min(1, Math.max(0, clause.progress)) * 100)}%` }} />
-      </span>
-      <span className="epoch-result-quest-values">
-        <span className="epoch-result-quest-current">{formatQuestValue(clause.current, locale)}</span>
-        {" / "}
-        {questCompareLabel(clause.compare)} {formatQuestValue(clause.target, locale)}
-      </span>
-      {modeLabel && <span className="epoch-result-quest-mode">{modeLabel}</span>}
     </div>
   );
 }

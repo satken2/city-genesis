@@ -25,12 +25,6 @@
     "sectionScore": "Pisteet",
     "scoreGain": "Lisäpisteet",
     "scoreLoss": "Miinuspisteet",
-    "questState": {
-      "completed": "Saavutettu",
-      "active": "Käynnissä",
-      "locked": "Lukittu",
-      "failed": "Epäonnistui"
-    },
     "trendHint": "Kehitys viimeisten {{count}} vuoron aikana: {{trend}}",
     "trend": {
       "up": "Nouseva",
@@ -50,8 +44,7 @@
     "statFire": "Tulipalot",
     "statTraffic": "Liikenneonnettomuudet",
     "statCrime": "Rikollisuus",
-    "questCompleted": "Saavutettu!",
-    "questFailed": "Määräaika umpeutui",
+    "goalCompleted": "Saavutettu!",
     "autoRoad": "Suunnitellut tiet: {{count}}",
     "autoFacility": "{{name}} sijoitettu: {{count}}"
   },

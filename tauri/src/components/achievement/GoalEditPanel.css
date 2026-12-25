@@ -1,0 +1,166 @@
+.goal-edit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  color: var(--ui-text);
+}
+
+.goal-edit__loading {
+  padding: 16px;
+  color: var(--ui-text-label);
+}
+
+/* 左にスクリプト、右に目標ごとの文。狭い窓では縦に並べる。 */
+.goal-edit__columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  gap: 14px;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.goal-edit__column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.goal-edit__hint {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--ui-text-label);
+}
+
+.goal-edit__error {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  box-shadow: var(--ui-danger-edge);
+}
+
+.goal-edit__script {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
+  font: 1rem/1.6 Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  white-space: pre;
+  resize: vertical;
+}
+
+.goal-edit__script:focus, .goal-edit__reward:focus {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: -2px;
+}
+
+.goal-edit__functions {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.goal-edit__functions dd {
+  margin: 0;
+  color: var(--ui-text-body);
+}
+
+.goal-edit__function {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  box-shadow: var(--ui-key-edge);
+  font: 1rem Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  text-align: start;
+  cursor: pointer;
+}
+
+.goal-edit__function:hover {
+  background: var(--ui-key-hover);
+}
+
+.goal-edit__function option {
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+}
+
+.goal-edit__goals {
+  border-collapse: collapse;
+}
+
+.goal-edit__goals th, .goal-edit__goals td {
+  padding: 4px 6px;
+  text-align: start;
+  font-weight: 400;
+}
+
+.goal-edit__goals th, .goal-edit__progress {
+  color: var(--ui-text-label);
+}
+
+.goal-edit__goals .goal-mark {
+  display: block;
+  margin: 0;
+}
+
+.goal-edit__key {
+  overflow-wrap: anywhere;
+}
+
+.goal-edit__progress {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.goal-edit__reward {
+  box-sizing: border-box;
+  width: 10rem;
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--ui-well-radius);
+  background: var(--ui-well-bg);
+  color: var(--ui-well-fg);
+  box-shadow: var(--ui-well-edge);
+  font-size: 1rem;
+}
+
+.goal-edit__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 10px 14px;
+}
+
+.goal-edit__save {
+  padding: 8px 28px;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-primary-bg, var(--ui-key-bg));
+  color: var(--ui-primary-fg, var(--ui-key-fg));
+  box-shadow: var(--ui-key-edge);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.goal-edit__save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

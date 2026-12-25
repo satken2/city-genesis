@@ -38,7 +38,7 @@ type Texts = Record<string, LocalizedText | undefined>;
 type ValueOption = Extract<ScenarioStartOption, "play_mode" | "simulation_days" | "ground_cover">;
 type Options = Record<ValueOption, number>;
 
-const TEXT_KEYS = ["scenario_title", "scenario_description", "scenario_objective", "scenario_city_name"] as const;
+const TEXT_KEYS = ["scenario_title", "scenario_description", "scenario_city_name"] as const;
 const START_OPTIONS: ValueOption[] = ["play_mode", "simulation_days", "ground_cover"];
 const ASSIST_OPTIONS: ScenarioStartOption[] = ["skip_construction", "free_supply"];
 
@@ -150,7 +150,6 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
       <LocalizedTextFields disabled={busy} value={texts} onChange={setTexts} fields={[
         { key: "scenario_title", label: t("achievements.scenarioTitleLabel"), maxLength: 160 },
         { key: "scenario_description", label: t("achievements.scenarioDescriptionLabel"), maxLength: 8000, multiline: true },
-        { key: "scenario_objective", label: t("achievements.scenarioObjectiveLabel"), maxLength: 4000, multiline: true },
         { key: "scenario_city_name", label: t("scenarios.initialCityName"), maxLength: 120 },
       ]} />
       <label className="scenario-info__field"><span>{t("scenarios.author")}</span>

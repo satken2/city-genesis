@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "儲存失敗。請檢查磁碟空間和寫入權限。",
     "SAVE_LOAD_FAILED": "無法載入存檔。",
     "SAVE_DELETE_FAILED": "無法刪除存檔。",
-    "QUEST_NOT_FORCE_COMPLETABLE": "此目標無法手動完成。",
     "PARAMETERS_LOCKED": "請在建立城市之前或場景編輯模式下修改參數。",
     "VERIFICATION_FAILED": "Steam驗證失敗。",
     "VERIFICATION_UNAVAILABLE": "無法連線至驗證伺服器。請檢查連線後再試。",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "與已有建築的地塊重疊。",
     "SUBURB_OVERLAPS_EXISTING": "與現有的郊區住宅區重疊。",
     "SUBURB_PARCEL_FAILED": "無法建立郊區住宅區的邊界地塊。",
-    "SUBURB_SCENARIO_ONLY": "此操作只能在場景編輯模式下執行。"
+    "SUBURB_SCENARIO_ONLY": "此操作只能在場景編輯模式下執行。",
+    "GOAL_SCRIPT_SYNTAX": "第{{line}}行的寫法不正確。",
+    "GOAL_SCRIPT_UNSUPPORTED": "第{{line}}行使用了目標指令碼不支援的寫法。",
+    "GOAL_SCRIPT_NAME": "第{{line}}行的「{{name}}」不是可用的名稱。",
+    "GOAL_SCRIPT_ID": "第{{line}}行的編號 {{name}} 不存在。",
+    "GOAL_SCRIPT_ARGUMENT": "第{{line}}行 {{name}} 的引數不正確。",
+    "GOAL_SCRIPT_DUPLICATE": "第{{line}}行的目標名稱「{{name}}」已被使用。",
+    "GOAL_SCRIPT_TOO_LONG": "指令碼過長。"
   },
   "localizedText": {
     "languages": "輸入語言",

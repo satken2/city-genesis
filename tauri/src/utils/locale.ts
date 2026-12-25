@@ -145,7 +145,7 @@ export function resolveIntlLocale(language: string | undefined): string {
 
 /**
  * Author-written multilingual text ({language code: text}) for scenario descriptions, initial city names, and
- * quest names/descriptions. English is mandatory as the fallback when display-language text is absent, matching
+ * goal titles/completion texts. English is mandatory as the fallback when display-language text is absent, matching
  * core localized_text rules.
  */
 export type LocalizedText = Partial<Record<SupportedLanguage, string>>;

@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "A mentés sikertelen. Ellenőrizd a szabad tárhelyet és az írási jogosultságot.",
     "SAVE_LOAD_FAILED": "Nem sikerült betölteni a mentést.",
     "SAVE_DELETE_FAILED": "Nem sikerült törölni a mentést.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Ez a cél nem teljesíthető kézzel.",
     "PARAMETERS_LOCKED": "A paramétereket a város megalapítása előtt vagy forgatókönyv-szerkesztő módban módosíthatod.",
     "VERIFICATION_FAILED": "Nem sikerült a Steam-hitelesítés.",
     "VERIFICATION_UNAVAILABLE": "A hitelesítési kiszolgáló nem érhető el. Ellenőrizd a kapcsolatot, és próbáld újra.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Átfedésben van egy telekkel, amelyen már áll épület.",
     "SUBURB_OVERLAPS_EXISTING": "Átfedésben van egy meglévő elővárosi lakóövezettel.",
     "SUBURB_PARCEL_FAILED": "Az elővárosi lakóövezet határtelkét nem sikerült létrehozni.",
-    "SUBURB_SCENARIO_ONLY": "Ez a művelet csak forgatókönyv-szerkesztő módban végezhető el."
+    "SUBURB_SCENARIO_ONLY": "Ez a művelet csak forgatókönyv-szerkesztő módban végezhető el.",
+    "GOAL_SCRIPT_SYNTAX": "A(z) {{line}}. sor hibásan van megírva.",
+    "GOAL_SCRIPT_UNSUPPORTED": "A(z) {{line}}. sor olyasmit használ, amit a célszkriptek nem támogatnak.",
+    "GOAL_SCRIPT_NAME": "A(z) {{line}}. sorban szereplő „{{name}}” ismeretlen név.",
+    "GOAL_SCRIPT_ID": "A(z) {{line}}. sorban szereplő {{name}} szám nem létezik.",
+    "GOAL_SCRIPT_ARGUMENT": "A(z) {{name}} argumentumai a(z) {{line}}. sorban hibásak.",
+    "GOAL_SCRIPT_DUPLICATE": "A(z) {{line}}. sorban szereplő „{{name}}” célnév már foglalt.",
+    "GOAL_SCRIPT_TOO_LONG": "A szkript túl hosszú."
   },
   "localizedText": {
     "languages": "Beviteli nyelv",

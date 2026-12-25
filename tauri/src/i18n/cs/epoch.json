@@ -25,12 +25,6 @@
     "sectionScore": "Skóre",
     "scoreGain": "Body navíc",
     "scoreLoss": "Srážky",
-    "questState": {
-      "completed": "Splněno",
-      "active": "Probíhá",
-      "locked": "Uzamčeno",
-      "failed": "Nesplněno"
-    },
     "trendHint": "Trend za poslední kola ({{count}}): {{trend}}",
     "trend": {
       "up": "Roste",
@@ -50,8 +44,7 @@
     "statFire": "Požáry",
     "statTraffic": "Dopravní nehody",
     "statCrime": "Kriminalita",
-    "questCompleted": "Splněno!",
-    "questFailed": "Lhůta vypršela",
+    "goalCompleted": "Splněno!",
     "autoRoad": "Naplánované silnice: {{count}}",
     "autoFacility": "{{name}} – postaveno: {{count}}"
   },

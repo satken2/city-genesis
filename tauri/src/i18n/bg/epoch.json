@@ -25,12 +25,6 @@
     "sectionScore": "Оценка",
     "scoreGain": "Плюсове",
     "scoreLoss": "Минуси",
-    "questState": {
-      "completed": "Изпълнена",
-      "active": "В ход",
-      "locked": "Заключена",
-      "failed": "Неуспешна"
-    },
     "trendHint": "Тенденция за последните {{count}} хода: {{trend}}",
     "trend": {
       "up": "Възходяща",
@@ -50,8 +44,7 @@
     "statFire": "Пожари",
     "statTraffic": "Пътни произшествия",
     "statCrime": "Престъпност",
-    "questCompleted": "Изпълнена!",
-    "questFailed": "Срокът изтече",
+    "goalCompleted": "Изпълнена!",
     "autoRoad": "Планирани пътища: {{count}}",
     "autoFacility": "{{name}} – поставени: {{count}}"
   },

@@ -1,5 +1,5 @@
 /**
- * Multilingual text inputs (scenario introductions and quest names/descriptions).
+ * Multilingual text inputs (scenario introductions and goal texts).
  *
  * Switch language tabs to edit all fields in one language together. Missing display-language text
  * falls back to English, so put English first and mark it required. Mark tabs with entered text;

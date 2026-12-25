@@ -17,6 +17,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ExternalLink } from "../../utils/externalLinks";
+import { scenarioGoalsText } from "../../utils/goals";
 import { resolveLocalizedText } from "../../utils/locale";
 import { scenarioDisplayTitle, type ScenarioEntry } from "../../utils/saves";
 import { ExternalLinkButton } from "./ExternalLinkButton";
@@ -26,7 +27,7 @@ import "./InfoDialogWindow.css";
 
 /** Scenario list item fields shown on a scenario page */
 export type ScenarioIntro = Pick<ScenarioEntry,
-  "id" | "content_revision" | "scenario_title" | "scenario_city_name" | "scenario_description" | "scenario_objective">;
+  "id" | "content_revision" | "scenario_title" | "scenario_city_name" | "scenario_description" | "scenario_goals">;
 
 type TextPage = {
   kind: "text";
@@ -125,7 +126,7 @@ function ScenarioPageView({ apiBaseUrl, scenario }: { apiBaseUrl: string; scenar
         </p>
         <h3 className="agent-detail-section-title info-dialog-subheading">{t("newGame.detailObjectiveLabel")}</h3>
         <p className="info-dialog-text info-dialog-text--authored">
-          {resolveLocalizedText(scenario.scenario_objective, i18n.language) || t("newGame.detailNoObjective")}
+          {scenarioGoalsText(scenario.scenario_goals, i18n.language) || t("newGame.detailNoObjective")}
         </p>
       </div>
     </>

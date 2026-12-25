@@ -205,7 +205,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     }
     resolveCore({
       epoch: 3, current_date: 123, epoch_report: scenario === "no-report" ? undefined : {},
-      completed_quests: [{ id: 1, name: "q", notify: "modal" }],
+      completed_goals: [{ key: "reach", title: { en: "g" }, keep: false }],
     });
     await flush();
     if (unlocks) {
@@ -228,7 +228,7 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
     assert.equal(finishes, cancelled ? 0 : 1);
     assert.equal(signals, cancelled ? 0 : 1);
     const drawn = ["compute", "complete", "reload", "redraw", "unlock"];
-    const results = ["epoch:result", "quest_complete", "finish"];
+    const results = ["epoch:result", "goal_complete", "finish"];
     if (["success", "redraw-error", "automatic"].includes(scenario)) assert.deepEqual(calls, [...drawn, ...results]);
     if (scenario === "achievements") assert.deepEqual(calls, [...drawn, "fireworks", "achievements", ...results]);
   }

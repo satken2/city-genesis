@@ -55,12 +55,12 @@
   font-size: 1rem;
 }
 
-.achieve-dashboard button:focus-visible, .quest-card--editable:focus-visible, .quest-line--editable:focus-visible {
+.achieve-dashboard button:focus-visible {
   outline: 2px solid var(--ui-accent);
   outline-offset: 2px;
 }
 
-.achieve-dashboard__add-quest-btn, .resident-score-modes button {
+.achieve-dashboard__edit-goals, .resident-score-modes button {
   padding: 4px 12px;
   border-radius: var(--ui-key-radius);
   background: var(--ui-key-bg);
@@ -68,143 +68,14 @@
   box-shadow: var(--ui-key-edge);
 }
 
-.achieve-dashboard__add-quest-btn:hover, .resident-score-modes button:hover {
+.achieve-dashboard__edit-goals:hover, .resident-score-modes button:hover {
   background: var(--ui-key-hover);
 }
 
 /* ==================== 達成目標 ==================== */
 
-.quest-group {
-  display: grid;
-  gap: 6px;
+.achieve-dashboard__goals {
   margin-top: 16px;
-}
-
-.quest-card, .quest-line {
-  border-radius: var(--ui-well-radius);
-  background: var(--ui-well-bg);
-  color: var(--ui-well-fg);
-  box-shadow: var(--ui-well-edge);
-}
-
-.quest-card--editable, .quest-line--editable {
-  cursor: pointer;
-  border-radius: var(--ui-radius);
-  background: var(--ui-key-bg);
-  color: var(--ui-key-fg);
-  box-shadow: var(--ui-key-edge);
-}
-
-.quest-card--editable:hover, .quest-line--editable:hover {
-  background: var(--ui-key-hover);
-}
-
-.quest-card {
-  display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-}
-
-.quest-card__head, .quest-line {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.quest-card__name {
-  flex: 1;
-  min-width: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.quest-card__pct {
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.quest-card__desc {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--ui-text-body);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.quest-card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 4px 16px;
-  font-size: 1rem;
-  color: var(--ui-text-label);
-}
-
-.quest-card__clauses {
-  display: grid;
-  gap: 2px;
-}
-
-.quest-card__clause, .quest-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-}
-
-.quest-card__clause b {
-  color: var(--ui-well-fg);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.quest-card__meta {
-  margin-inline-start: auto;
-}
-
-.quest-line {
-  align-items: center;
-  padding: 8px 14px;
-  font-size: 1rem;
-}
-
-.quest-line__name {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.quest-line__end {
-  color: var(--ui-text-label);
-  font-variant-numeric: tabular-nums;
-}
-
-.quest-line--locked {
-  color: var(--ui-text-muted);
-}
-
-.quest-icon {
-  flex: none;
-  width: 1em;
-  height: 1em;
-}
-
-.quest-line--completed .quest-icon, .quest-card__clause .quest-icon {
-  color: var(--ui-good);
-}
-
-.quest-line--failed .quest-icon, .quest-line--failed .quest-line__end {
-  color: var(--ui-danger);
-}
-
-.achieve-dashboard .quest-delete-btn {
-  display: inline-flex;
-  padding: 2px;
-  background: transparent;
-  color: var(--ui-danger);
 }
 
 /* ==================== 住民満足度 ==================== */

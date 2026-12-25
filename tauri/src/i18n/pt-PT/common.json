@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Não foi possível guardar. Verifique o espaço livre e as permissões de escrita do destino.",
     "SAVE_LOAD_FAILED": "Não foi possível carregar o jogo guardado.",
     "SAVE_DELETE_FAILED": "Não foi possível eliminar o jogo guardado.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Este objetivo não pode ser concluído manualmente.",
     "PARAMETERS_LOCKED": "Altere os parâmetros antes de fundar a cidade ou no modo de criação de cenários.",
     "VERIFICATION_FAILED": "Não foi possível confirmar a autenticação Steam.",
     "VERIFICATION_UNAVAILABLE": "Não é possível ligar ao servidor de autenticação. Verifique a ligação e tente novamente.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Sobrepõe-se a um lote que já tem um edifício.",
     "SUBURB_OVERLAPS_EXISTING": "Sobrepõe-se a uma área residencial suburbana existente.",
     "SUBURB_PARCEL_FAILED": "Não foi possível criar o lote de limite da área residencial suburbana.",
-    "SUBURB_SCENARIO_ONLY": "Esta operação só pode ser feita no modo de criação de cenários."
+    "SUBURB_SCENARIO_ONLY": "Esta operação só pode ser feita no modo de criação de cenários.",
+    "GOAL_SCRIPT_SYNTAX": "A linha {{line}} não está escrita corretamente.",
+    "GOAL_SCRIPT_UNSUPPORTED": "A linha {{line}} usa algo que os scripts de objetivos não suportam.",
+    "GOAL_SCRIPT_NAME": "“{{name}}”, na linha {{line}}, não é um nome conhecido.",
+    "GOAL_SCRIPT_ID": "O número {{name}} da linha {{line}} não existe.",
+    "GOAL_SCRIPT_ARGUMENT": "Os argumentos de {{name}} na linha {{line}} estão incorretos.",
+    "GOAL_SCRIPT_DUPLICATE": "O nome de objetivo “{{name}}” da linha {{line}} já está a ser utilizado.",
+    "GOAL_SCRIPT_TOO_LONG": "O script é demasiado longo."
   },
   "localizedText": {
     "languages": "Idioma de introdução",

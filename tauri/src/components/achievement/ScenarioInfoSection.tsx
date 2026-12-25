@@ -1,15 +1,13 @@
 /**
  * Scenario information section (top of the goals column in the achievements window)
  *
- * Displays the scenario title, description, and completion conditions.
+ * Displays the scenario title and description above the goals.
  * These are multilingual introductions written by the scenario author and do not affect the simulation.
- * The content matches the scenario details on the New Game screen, allowing players to review their objectives
- * during play.
  * Use the UI language, falling back to English when that language has no text.
  *
  * Display only. Edit introductions exclusively in ScenarioMetadataWindow after saving as a scenario, keeping
  * multilingual inputs and starting settings together. Show directions there in scenario authoring mode.
- * During normal play, render nothing if all three fields are empty.
+ * During normal play, render nothing if both fields are empty.
  */
 
 import { useEffect, useState } from "react";
@@ -29,7 +27,6 @@ type CityScenarioFields = {
   city: {
     scenario_title?: LocalizedText;
     scenario_description?: LocalizedText;
-    scenario_objective?: LocalizedText;
   };
 };
 
@@ -75,10 +72,9 @@ export function ScenarioInfoSection({ apiBaseUrl, scenarioMode }: ScenarioInfoSe
 
   const title = resolveLocalizedText(texts.scenario_title, i18n.language);
   const description = resolveLocalizedText(texts.scenario_description, i18n.language);
-  const objective = resolveLocalizedText(texts.scenario_objective, i18n.language);
 
   // During normal play, an empty section serves no purpose for a scenario with no introduction.
-  if (!scenarioMode && !title && !description && !objective) return null;
+  if (!scenarioMode && !title && !description) return null;
 
   return (
     <div className="scenario-info">
@@ -90,14 +86,6 @@ export function ScenarioInfoSection({ apiBaseUrl, scenarioMode }: ScenarioInfoSe
         )}
         {title && <div className="scenario-info__read-title">{title}</div>}
         {description && <p className="scenario-info__read-text">{description}</p>}
-        {objective && (
-          <div className="scenario-info__read-block">
-            <span className="scenario-info__label">
-              {t("achievements.scenarioObjectiveLabel")}
-            </span>
-            <p className="scenario-info__read-text">{objective}</p>
-          </div>
-        )}
       </div>
     </div>
   );

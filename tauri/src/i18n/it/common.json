@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Salvataggio non riuscito. Controlla lo spazio libero e i permessi di scrittura della destinazione.",
     "SAVE_LOAD_FAILED": "Impossibile caricare la partita salvata.",
     "SAVE_DELETE_FAILED": "Impossibile eliminare la partita salvata.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Questo obiettivo non può essere raggiunto manualmente.",
     "PARAMETERS_LOCKED": "Modifica i parametri prima di fondare la città o in modalità creazione scenari.",
     "VERIFICATION_FAILED": "Impossibile verificare l'autenticazione Steam.",
     "VERIFICATION_UNAVAILABLE": "Impossibile connettersi al server di autenticazione. Controlla la connessione e riprova.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Si sovrappone a un lotto con un edificio esistente.",
     "SUBURB_OVERLAPS_EXISTING": "Si sovrappone a una zona residenziale suburbana esistente.",
     "SUBURB_PARCEL_FAILED": "Impossibile creare il lotto di confine della zona residenziale suburbana.",
-    "SUBURB_SCENARIO_ONLY": "Questa operazione è possibile solo in modalità creazione scenari."
+    "SUBURB_SCENARIO_ONLY": "Questa operazione è possibile solo in modalità creazione scenari.",
+    "GOAL_SCRIPT_SYNTAX": "La riga {{line}} non è scritta correttamente.",
+    "GOAL_SCRIPT_UNSUPPORTED": "La riga {{line}} usa qualcosa che gli script degli obiettivi non supportano.",
+    "GOAL_SCRIPT_NAME": "“{{name}}”, alla riga {{line}}, non è un nome conosciuto.",
+    "GOAL_SCRIPT_ID": "Il numero {{name}} alla riga {{line}} non esiste.",
+    "GOAL_SCRIPT_ARGUMENT": "Gli argomenti di {{name}} alla riga {{line}} non sono corretti.",
+    "GOAL_SCRIPT_DUPLICATE": "Il nome di obiettivo “{{name}}” alla riga {{line}} è già in uso.",
+    "GOAL_SCRIPT_TOO_LONG": "Lo script è troppo lungo."
   },
   "localizedText": {
     "languages": "Lingua di inserimento",

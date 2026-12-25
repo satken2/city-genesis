@@ -70,7 +70,7 @@
     "climateSettings": "Klima des Szenarios je Monat festlegen. Punkte hoch/runter ziehen für Temperatur, Niederschlag und Sonne, Farbgrenzen seitwärts für den Wettermix, dann „Anwenden“.",
     "cityInsignia": "Motiv und Farben von Wappen und Stadtflagge wählen. „Übernehmen“ speichert; auch die Flaggen an Gebäuden ändern sich.",
     "scenarioTools": "Szenariostadt gesammelt bearbeiten: Straßen und Gebäude sofort fertigstellen, Ressourcen und Wirtschaftsakteure anlegen, Qualifikationen der Bürger anpassen.",
-    "questEdit": "Bedingungen, Frist, Belohnungen und Namen eines Erfolgs bearbeiten.",
+    "goalEdit": "Schreibe die Bedingungen der Ziele als Skript und lege Titel, Text beim Erreichen und Belohnung fest.",
     "propertyEdit": "Werte einer Entität direkt ändern und speichern.",
     "suburbDetail": "Prüfen Sie Einwohnerprofil, Straßenanschluss und voraussichtlichen Infrastrukturbedarf und gemeinden Sie den Vorort ein, falls das noch nicht geschehen ist.",
     "suburbCreation": "Zeichnen Sie per Linksklick in der 3D-Ansicht den Umriss des Vororts und schließen Sie ihn per Rechtsklick. Setzen Sie dann per Umschalt+Linksklick (oder mit dem Zufahrtswerkzeug) Zufahrten auf den Umriss und erstellen Sie das Gebiet."

@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Gagal menyimpan. Semak ruang kosong cakera dan kebenaran menulis.",
     "SAVE_LOAD_FAILED": "Data simpanan tidak dapat dimuatkan.",
     "SAVE_DELETE_FAILED": "Data simpanan tidak dapat dipadam.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Objektif ini tidak boleh diselesaikan secara manual.",
     "PARAMETERS_LOCKED": "Ubah parameter sebelum bandar dibuka atau dalam mod penyuntingan senario.",
     "VERIFICATION_FAILED": "Pengesahan Steam gagal.",
     "VERIFICATION_UNAVAILABLE": "Tidak dapat bersambung ke pelayan pengesahan. Semak sambungan anda dan cuba lagi.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Bertindih dengan lot yang sudah ada bangunan.",
     "SUBURB_OVERLAPS_EXISTING": "Bertindih dengan kawasan pinggir bandar yang sedia ada.",
     "SUBURB_PARCEL_FAILED": "Lot sempadan kawasan pinggir bandar tidak dapat dicipta.",
-    "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya boleh dilakukan dalam mod penyuntingan senario."
+    "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya boleh dilakukan dalam mod penyuntingan senario.",
+    "GOAL_SCRIPT_SYNTAX": "Baris {{line}} tidak ditulis dengan betul.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Baris {{line}} menggunakan sesuatu yang tidak disokong oleh skrip matlamat.",
+    "GOAL_SCRIPT_NAME": "“{{name}}” pada baris {{line}} bukan nama yang dikenali.",
+    "GOAL_SCRIPT_ID": "Nombor {{name}} pada baris {{line}} tidak wujud.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumen {{name}} pada baris {{line}} tidak betul.",
+    "GOAL_SCRIPT_DUPLICATE": "Nama matlamat “{{name}}” pada baris {{line}} sudah digunakan.",
+    "GOAL_SCRIPT_TOO_LONG": "Skrip terlalu panjang."
   },
   "localizedText": {
     "languages": "Bahasa input",

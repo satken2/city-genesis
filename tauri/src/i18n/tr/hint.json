@@ -70,7 +70,7 @@
     "climateSettings": "Senaryonun iklimini ay ay belirleyin. Sıcaklık, yağış ve güneşlenme için noktaları yukarı-aşağı, hava durumu oranı için renk sınırlarını sağa-sola sürükleyin, sonra “Uygula” düğmesine basın.",
     "cityInsignia": "Armanın ve şehir bayrağının desenini ve renklerini seçin. “Uygula” ile kaydedince binalardaki bayraklar da değişir.",
     "scenarioTools": "Senaryo şehrini toplu düzenleyin: yolları ve binaları tek seferde tamamlayın, kaynak ve ekonomik aktör oluşturun, vatandaş becerilerini ayarlayın.",
-    "questEdit": "Başarının koşullarını, süresini, ödüllerini ve adını düzenleyin.",
+    "goalEdit": "Hedeflerin koşullarını betik olarak yazın; başlıklarını, tamamlama metinlerini ve ödüllerini belirleyin.",
     "propertyEdit": "Varlığın değerlerini doğrudan düzenleyip kaydedin.",
     "suburbDetail": "Bölgenin sakin profilini, yol bağlantısını ve tahmini altyapı ihtiyacını inceleyin; henüz katılmadıysa şehre katın.",
     "suburbCreation": "Bölgenin sınırını 3D görünümde sol tıklayarak çizin, sağ tıklayarak kapatın. Ardından sınır üzerinde Shift+sol tıkla (veya giriş aracıyla) girişleri yerleştirip bölgeyi oluşturun."

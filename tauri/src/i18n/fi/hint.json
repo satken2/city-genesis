@@ -70,7 +70,7 @@
     "climateSettings": "Aseta skenaarion ilmasto kuukausittain. Vedä pisteitä pystysuunnassa (lämpötila, sademäärä, auringonvalo) ja värien rajoja vaakasuunnassa (säätyyppien osuudet) ja paina ”Käytä”.",
     "cityInsignia": "Valitse vaakunan ja kaupungin lipun kuvio ja värit. Kun tallennat ”Käytä”-painikkeella, myös rakennusten liput vaihtuvat.",
     "scenarioTools": "Muokkaa skenaarion kaupunkia kerralla: valmista tiet ja rakennukset, luo luonnonvaroja ja taloustoimijoita ja säädä kaupunkilaisten osaamista.",
-    "questEdit": "Muokkaa tavoitteen ehtoja, määräaikaa, palkkioita ja nimeä.",
+    "goalEdit": "Kirjoita tavoitteiden ehdot skriptinä ja määritä otsikot, saavutustekstit ja palkkiot.",
     "propertyEdit": "Muokkaa kohteen arvoja suoraan ja tallenna.",
     "suburbDetail": "Tarkista alueen asukasprofiili, tieyhteys ja arvioitu infrastruktuurin tarve ja liitä alue kaupunkiin, jos sitä ei ole vielä liitetty.",
     "suburbCreation": "Piirrä alueen reuna 3D-näkymään vasemmalla painikkeella ja sulje se oikealla. Lisää sitten reunalle sisäänkäynnit napsauttamalla vasemmalla Shift pohjassa (tai sisäänkäyntityökalulla) ja luo alue."

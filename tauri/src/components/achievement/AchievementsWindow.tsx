@@ -1,26 +1,22 @@
 import { describeError } from "../../utils/errors";
 import { PLAY_MODE_SCENARIO } from "../../constants";
-import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { invoke } from "@tauri-apps/api/core";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { ScenarioInfoSection } from "./ScenarioInfoSection";
-import type { Quest, QuestClauseState, QuestStatus, ZoneResponse } from "../../types";
+import type { ZoneResponse } from "../../types";
 import { ResponsiveContainer, ComposedChart, Bar, Line, CartesianGrid, ReferenceLine, XAxis, YAxis, Tooltip } from "recharts";
-import { resolveIntlLocale, resolveLocalizedText } from "../../utils/locale";
-import { formatQuestValue, questCompareLabel } from "../../utils/quest";
-import { requestConfirm } from "../../utils/confirmDialog";
+import { resolveIntlLocale } from "../../utils/locale";
+import { useGoals } from "../../hooks/useGoals";
+import { GoalList } from "../common/GoalList";
+import { openRegisteredWindow } from "../hud/hudCommon";
 import { SatisfactionFace, getSatisfactionAppearance } from "../common/SatisfactionFace";
 import { Meter } from "../common/Meter";
 import { ZoneLink } from "../common/ZoneLink";
 import "./AchievementsWindow.css";
 import { useRemPx } from "../../hooks/useRemPx";
 import { useHintbarText } from "../../utils/hintbar";
-
-type QuestsResponse = {
-  quests: Quest[];
-};
 
 /**
  * Maximum contribution of one household to the city score.
@@ -29,9 +25,6 @@ type QuestsResponse = {
  * Used as the chart axis maximum for score per household, matching the cockpit.
  */
 const MAX_SCORE_PER_HOUSEHOLD = 2.0;
-
-/** 目標を状態ごとにまとめて出す順。進行中だけを中身つきのカードにし、ほかは1行にする。 */
-const QUEST_GROUPS: QuestStatus[] = ["active", "locked", "completed", "failed"];
 
 type CollapseEvent = {
   agent_id: number;
@@ -81,31 +74,21 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const fmt = (value: number, digits = 1) => value.toLocaleString(locale, { maximumFractionDigits: digits });
   const [historyMode, setHistoryMode] = useState<"household" | "total">("household");
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
-  const [quests, setQuests] = useState<Quest[]>([]);
+  const { goals, error: goalsError } = useGoals(apiBaseUrl);
   const [scoreData, setScoreData] = useState<ScoreResponse | null>(null);
   const [zoneNames, setZoneNames] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [deletingQuestId, setDeletingQuestId] = useState<number | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function load() {
       try {
-        const [questsRes, scoreRes] = await Promise.all([
-          fetchApi<QuestsResponse>(
-            buildApiUrl(apiBaseUrl, "/api/v1/quests"),
-            { signal: controller.signal }
-          ),
-          fetchApi<ScoreResponse>(
-            buildApiUrl(apiBaseUrl, "/api/v1/score/"),
-            { signal: controller.signal }
-          ),
-        ]);
-
-        setQuests(questsRes.quests);
-        setScoreData(scoreRes);
+        setScoreData(await fetchApi<ScoreResponse>(
+          buildApiUrl(apiBaseUrl, "/api/v1/score/"),
+          { signal: controller.signal }
+        ));
       } catch (err) {
         if (!controller.signal.aborted) {
           setError(describeError(err));
@@ -139,52 +122,12 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     return () => controller.abort();
   }, [apiBaseUrl, scoreData, t]);
 
-  /** Open quest_edit in creation mode when the Add button is pressed. */
-  async function handleOpenCreateQuest() {
-    await invoke("open_registered_window", {
-      windowType: "quest_edit",
-      params: { extra: {} },
-    });
-  }
-
-  /** Open quest_edit in edit mode when a quest is clicked (scenario mode only). */
-  async function handleOpenEditQuest(questId: number) {
-    if (!scenarioMode) return;
-    await invoke("open_registered_window", {
-      windowType: "quest_edit",
-      params: { extra: { editQuestId: questId } },
-    });
-  }
-
-  /** Confirm and delete the quest when its Delete button is pressed. */
-  async function handleDeleteQuest(e: ReactMouseEvent, questId: number) {
-    e.stopPropagation();
-    if (deletingQuestId !== null) return;
-    const confirmed = await requestConfirm({
-      titleKey: "achievements.deleteQuest",
-      message: t("achievements.deleteQuestConfirm"),
-      confirmLabel: t("common.delete"),
-      tone: "danger",
-    });
-    if (!confirmed) return;
-
-    setDeletingQuestId(questId);
-    try {
-      await fetchApi(buildApiUrl(apiBaseUrl, `/api/v1/quests/${questId}`), { method: "DELETE" });
-      setQuests((prev) => prev.filter((q) => q.id !== questId));
-    } catch (err) {
-      console.error("[AchievementsWindow] Failed to delete quest:", err);
-    } finally {
-      setDeletingQuestId(null);
-    }
-  }
-
-  if (loading) {
+  if (loading || (!goals && !goalsError)) {
     return <div className="achieve-window__loading">{t("common.loading")}</div>;
   }
 
-  if (error) {
-    return <div className="achieve-window__error">{t("common.fetchError")}: {error}</div>;
+  if (error || !goals) {
+    return <div className="achieve-window__error">{t("common.fetchError")}: {error ?? describeError(goalsError)}</div>;
   }
 
   const latest = scoreData?.latest;
@@ -211,107 +154,22 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   const historyMinimum = Math.floor(Math.min(0, ...history.map((item) => item.collapsePenalty + item.trafficPenalty)) * 2) / 2;
 
-  /** シナリオ作成中は目標をクリック・Enter で編集画面に開く。 */
-  const editableProps = (questId: number) => scenarioMode ? {
-    role: "button",
-    tabIndex: 0,
-    onClick: () => void handleOpenEditQuest(questId),
-    onKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => {
-      if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        void handleOpenEditQuest(questId);
-      }
-    },
-  } : {};
-
-  const deleteButton = (questId: number) => scenarioMode && (
-    <button
-      className="quest-delete-btn"
-      type="button"
-      disabled={deletingQuestId === questId}
-      onClick={(e) => void handleDeleteQuest(e, questId)}
-      title={t("achievements.deleteQuest")}
-      aria-label={t("achievements.deleteQuest")}
-    >
-      <QuestIcon kind="cross" />
-    </button>
-  );
-
-  function renderActiveQuest(quest: Quest) {
-    // Hide secret quests' names, descriptions, and conditions until completion (show them in scenario mode).
-    const masked = quest.hidden && !scenarioMode;
-    const progress = Math.max(0, Math.min(1, quest.progress ?? 0));
-    return (
-      <div key={quest.id} className={scenarioMode ? "quest-card quest-card--editable" : "quest-card"} {...editableProps(quest.id)}>
-        <div className="quest-card__head">
-          <span className="quest-card__name">{masked ? t("achievements.hiddenQuestName") : resolveLocalizedText(quest.name, i18n.language)}</span>
-          {!masked && <span className="quest-card__pct">{Math.round(progress * 100)}%</span>}
-          {deleteButton(quest.id)}
-        </div>
-        <p className="quest-card__desc">
-          {masked ? t("achievements.hiddenQuestDesc") : resolveLocalizedText(quest.description, i18n.language)}
-        </p>
-        {!masked && <>
-          <Meter value={progress} color="var(--ui-accent)" />
-          <div className="quest-card__foot">
-            <div className="quest-card__clauses">
-              {quest.clause_states.map((cs) => <ClauseRow key={cs.clause_key} clause={cs} />)}
-            </div>
-            <div className="quest-card__meta">
-              {quest.category && <span>{quest.category}</span>}
-              {quest.deadline_epoch !== null && <span>{t("achievements.deadlineEpoch", { epoch: quest.deadline_epoch })}</span>}
-              {quest.reward?.type === "grant_money" && <span>{t("achievements.rewardMoney", { amount: fmt(quest.reward.amount) })}</span>}
-            </div>
-          </div>
-        </>}
-      </div>
-    );
-  }
-
-  /** 未解放・達成済み・期限切れの目標は名前だけの1行にする。右端は達成したターンか、過ぎた期限。 */
-  function renderQuestLine(quest: Quest) {
-    const masked = quest.hidden && quest.status !== "completed" && !scenarioMode;
-    const end = quest.status === "completed" && quest.completed_epoch !== null
-      ? t("achievements.epochLabel", { epoch: quest.completed_epoch })
-      : quest.status === "failed" && quest.deadline_epoch !== null
-        ? t("achievements.deadlineEpoch", { epoch: quest.deadline_epoch })
-        : null;
-    return (
-      <div key={quest.id} className={`quest-line quest-line--${quest.status}${scenarioMode ? " quest-line--editable" : ""}`} {...editableProps(quest.id)}>
-        <QuestIcon kind={quest.status === "completed" ? "check" : quest.status === "failed" ? "cross" : "lock"} />
-        <span className="quest-line__name">{masked ? t("achievements.hiddenQuestName") : resolveLocalizedText(quest.name, i18n.language)}</span>
-        {end && <span className="quest-line__end">{end}</span>}
-        {deleteButton(quest.id)}
-      </div>
-    );
-  }
-
   return (
     <div className="achieve-dashboard">
-      <section className="achieve-dashboard__pane" aria-labelledby="quest-title">
+      <section className="achieve-dashboard__pane" aria-labelledby="goals-title">
         <header className="achieve-dashboard__heading">
-          <h2 id="quest-title">{t("achievements.title")}</h2>
-          <span>{t("achievements.completedCount", { completed: quests.filter((q) => q.status === "completed").length, total: quests.length })}</span>
+          <h2 id="goals-title">{t("achievements.title")}</h2>
+          <span>{t("achievements.completedCount", { completed: goals.goals.filter((goal) => goal.completed).length, total: goals.goals.length })}</span>
           {scenarioMode && (
-            <button className="achieve-dashboard__add-quest-btn" type="button" onClick={() => void handleOpenCreateQuest()}>
-              {t("achievements.addQuest")}
+            <button className="achieve-dashboard__edit-goals" type="button" onClick={() => void openRegisteredWindow("goal_edit")}>
+              {t("achievements.editGoals")}
             </button>
           )}
         </header>
         <ScenarioInfoSection apiBaseUrl={apiBaseUrl} scenarioMode={scenarioMode} />
-        {quests.length === 0 ? (
-          <p className="achieve-dashboard__empty">{t("achievements.noQuests")}</p>
-        ) : QUEST_GROUPS.map((status) => {
-          const group = quests.filter((quest) => quest.status === status);
-          if (group.length === 0) return null;
-          return (
-            <section key={status} className="quest-group">
-              <h3 className="agent-detail-section-title">{t(`achievements.status.${status}`)}</h3>
-              {status === "locked" && <p className="achieve-dashboard__note">{t("achievements.lockedNote")}</p>}
-              {group.map((quest) => status === "active" ? renderActiveQuest(quest) : renderQuestLine(quest))}
-            </section>
-          );
-        })}
+        {goals.goals.length === 0
+          ? <p className="achieve-dashboard__empty">{t("achievements.noGoals")}</p>
+          : <div className="achieve-dashboard__goals"><GoalList goals={goals.goals} detailed /></div>}
       </section>
 
       <section className="achieve-dashboard__pane" aria-labelledby="resident-score-title">
@@ -424,40 +282,6 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
           </section>
         </>}
       </section>
-    </div>
-  );
-}
-
-/** 目標の状態の印。字の色に合わせた線で描き、色は親の CSS が決める。 */
-function QuestIcon({ kind }: { kind: "check" | "cross" | "lock" }) {
-  return (
-    <svg className={`quest-icon quest-icon--${kind}`} viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth={kind === "lock" ? 1.6 : 2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {kind === "check" && <path d="M2 7.5l3.4 3.4L12 3.6" />}
-      {kind === "cross" && <path d="M3 3l8 8M11 3l-8 8" />}
-      {kind === "lock" && <><rect x="2.5" y="6.2" width="9" height="6.3" /><path d="M4.5 6V4.2a2.5 2.5 0 0 1 5 0V6" /></>}
-    </svg>
-  );
-}
-
-/**
- * Display row for one quest condition clause.
- * Show "current value" and "operator + target value", followed by a small label for the temporal mode
- * (delta / moving_avg / streak, etc.). For streak, display "n / window consecutive epochs".
- */
-function ClauseRow({ clause }: { clause: QuestClauseState }) {
-  const { t, i18n } = useTranslation();
-  const locale = resolveIntlLocale(i18n.language);
-  const modeLabel =
-    clause.mode !== "value" ? t(`achievements.mode.${clause.mode}`, { window: clause.window }) : null;
-  return (
-    <div className="quest-card__clause">
-      <span>{t("achievements.questCurrent")} <b>{formatQuestValue(clause.current, locale)}</b></span>
-      <span>{t("achievements.questTarget")} <b>{questCompareLabel(clause.compare)} {formatQuestValue(clause.target, locale)}</b></span>
-      {clause.mode === "streak" && (
-        <span>{t("achievements.streakProgress", { current: clause.streak ?? 0, window: clause.window })}</span>
-      )}
-      {modeLabel && clause.mode !== "streak" && <span>{modeLabel}</span>}
-      {clause.satisfied === true && <QuestIcon kind="check" />}
     </div>
   );
 }

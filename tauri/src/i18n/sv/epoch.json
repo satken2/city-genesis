@@ -25,12 +25,6 @@
     "sectionScore": "Poäng",
     "scoreGain": "Pluspoäng",
     "scoreLoss": "Avdrag",
-    "questState": {
-      "completed": "Uppnått",
-      "active": "Pågår",
-      "locked": "Låst",
-      "failed": "Misslyckat"
-    },
     "trendHint": "Trend de senaste {{count}} omgångarna: {{trend}}",
     "trend": {
       "up": "Stigande",
@@ -50,8 +44,7 @@
     "statFire": "Bränder",
     "statTraffic": "Trafikolyckor",
     "statCrime": "Brott",
-    "questCompleted": "Uppnått!",
-    "questFailed": "Tidsgränsen har passerat",
+    "goalCompleted": "Uppnått!",
     "autoRoad": "Planerade vägar: {{count}}",
     "autoFacility": "{{name}} placerade: {{count}}"
   },

@@ -25,12 +25,6 @@
     "sectionScore": "Wertung",
     "scoreGain": "Pluspunkte",
     "scoreLoss": "Abzüge",
-    "questState": {
-      "completed": "Erreicht",
-      "active": "Laufend",
-      "locked": "Gesperrt",
-      "failed": "Gescheitert"
-    },
     "trendHint": "Trend der letzten {{count}} Runden: {{trend}}",
     "trend": {
       "up": "Steigend",
@@ -50,8 +44,7 @@
     "statFire": "Brände",
     "statTraffic": "Verkehrsunfälle",
     "statCrime": "Kriminalität",
-    "questCompleted": "Erreicht!",
-    "questFailed": "Frist abgelaufen",
+    "goalCompleted": "Erreicht!",
     "autoRoad": "Geplante Straßen: {{count}}",
     "autoFacility": "{{name}} errichtet: {{count}}"
   },

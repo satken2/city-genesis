@@ -25,12 +25,6 @@
     "sectionScore": "Оценка",
     "scoreGain": "Начисления",
     "scoreLoss": "Штрафы",
-    "questState": {
-      "completed": "Выполнено",
-      "active": "Выполняется",
-      "locked": "Не открыто",
-      "failed": "Провалено"
-    },
     "trendHint": "Тенденция за последние ходы ({{count}}): {{trend}}",
     "trend": {
       "up": "Рост",
@@ -50,8 +44,7 @@
     "statFire": "Пожары",
     "statTraffic": "ДТП",
     "statCrime": "Преступность",
-    "questCompleted": "Выполнено!",
-    "questFailed": "Срок истёк",
+    "goalCompleted": "Выполнено!",
     "autoRoad": "Запланировано дорог: {{count}}",
     "autoFacility": "Построено ({{name}}): {{count}}"
   },

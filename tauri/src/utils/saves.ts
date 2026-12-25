@@ -52,7 +52,7 @@ export type ScenarioEntry = CommonSaveEntry & {
   /** Whether the official signature is valid. */
   official?: boolean;
   /** Description and initial city name: author-written multilingual text; resolveLocalizedText selects the display language. */
-  scenario_description?: LocalizedText; scenario_objective?: LocalizedText;
+  scenario_description?: LocalizedText; scenario_goals?: LocalizedText[];
   scenario_city_name?: LocalizedText;
   /** Start settings locked by the author. Players choose unlocked settings when starting a game. */
   scenario_fixed_options?: ScenarioStartOption[];

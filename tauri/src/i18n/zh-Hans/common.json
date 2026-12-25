@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "保存失败。请检查磁盘空间和写入权限。",
     "SAVE_LOAD_FAILED": "无法加载存档。",
     "SAVE_DELETE_FAILED": "无法删除存档。",
-    "QUEST_NOT_FORCE_COMPLETABLE": "此目标无法手动完成。",
     "PARAMETERS_LOCKED": "请在建立城市之前或场景编辑模式下修改参数。",
     "VERIFICATION_FAILED": "Steam验证失败。",
     "VERIFICATION_UNAVAILABLE": "无法连接验证服务器。请检查连接后重试。",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "与已有建筑的地块重叠。",
     "SUBURB_OVERLAPS_EXISTING": "与现有的郊区住宅区重叠。",
     "SUBURB_PARCEL_FAILED": "无法创建郊区住宅区的边界地块。",
-    "SUBURB_SCENARIO_ONLY": "此操作只能在场景编辑模式下执行。"
+    "SUBURB_SCENARIO_ONLY": "此操作只能在场景编辑模式下执行。",
+    "GOAL_SCRIPT_SYNTAX": "第{{line}}行的写法不正确。",
+    "GOAL_SCRIPT_UNSUPPORTED": "第{{line}}行使用了目标脚本不支持的写法。",
+    "GOAL_SCRIPT_NAME": "第{{line}}行的“{{name}}”不是可用的名称。",
+    "GOAL_SCRIPT_ID": "第{{line}}行的编号 {{name}} 不存在。",
+    "GOAL_SCRIPT_ARGUMENT": "第{{line}}行 {{name}} 的参数不正确。",
+    "GOAL_SCRIPT_DUPLICATE": "第{{line}}行的目标名称“{{name}}”已被使用。",
+    "GOAL_SCRIPT_TOO_LONG": "脚本过长。"
   },
   "localizedText": {
     "languages": "输入语言",

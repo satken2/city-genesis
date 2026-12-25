@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Lagringen mislyktes. Kontroller ledig diskplass og skrivetilgang.",
     "SAVE_LOAD_FAILED": "Det lagrede spillet kunne ikke lastes.",
     "SAVE_DELETE_FAILED": "Det lagrede spillet kunne ikke slettes.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Dette målet kan ikke fullføres manuelt.",
     "PARAMETERS_LOCKED": "Endre parametere før byen grunnlegges, eller i modus for scenarioredigering.",
     "VERIFICATION_FAILED": "Steam-autentiseringen kunne ikke bekreftes.",
     "VERIFICATION_UNAVAILABLE": "Får ikke kontakt med autentiseringsserveren. Kontroller tilkoblingen og prøv igjen.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlapper en parsell med en eksisterende bygning.",
     "SUBURB_OVERLAPS_EXISTING": "Overlapper et eksisterende forstadsboligområde.",
     "SUBURB_PARCEL_FAILED": "Kunne ikke opprette grenseparsellen for forstadsboligområdet.",
-    "SUBURB_SCENARIO_ONLY": "Denne handlingen kan bare utføres i modus for scenarioredigering."
+    "SUBURB_SCENARIO_ONLY": "Denne handlingen kan bare utføres i modus for scenarioredigering.",
+    "GOAL_SCRIPT_SYNTAX": "Linje {{line}} er ikke skrevet riktig.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Linje {{line}} bruker noe målskript ikke støtter.",
+    "GOAL_SCRIPT_NAME": "«{{name}}» på linje {{line}} er ikke et kjent navn.",
+    "GOAL_SCRIPT_ID": "Nummer {{name}} på linje {{line}} finnes ikke.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumentene til {{name}} på linje {{line}} er feil.",
+    "GOAL_SCRIPT_DUPLICATE": "Målnavnet «{{name}}» på linje {{line}} er allerede i bruk.",
+    "GOAL_SCRIPT_TOO_LONG": "Skriptet er for langt."
   },
   "localizedText": {
     "languages": "Inndataspråk",

@@ -70,7 +70,7 @@
     "climateSettings": "Defina o clima do cenário mês a mês. Arraste os pontos para cima ou para baixo (temperatura, precipitação, insolação) e os limites das cores para os lados (tipos de tempo); depois, “Aplicar”.",
     "cityInsignia": "Escolha figuras e cores do brasão e da bandeira. Ao salvar com “Aplicar”, as bandeiras dos edifícios também mudam.",
     "scenarioTools": "Edite a cidade do cenário em bloco: conclua vias e edifícios na hora, crie recursos e agentes econômicos e ajuste as qualificações dos cidadãos.",
-    "questEdit": "Edite condições, prazo, recompensas e nome de uma conquista.",
+    "goalEdit": "Escreva as condições das metas em um script e defina títulos, mensagens ao concluir e recompensas.",
     "propertyEdit": "Edite diretamente os valores de uma entidade e salve.",
     "suburbDetail": "Confira o perfil dos moradores, a ligação viária e a demanda prevista de infraestrutura da área e anexe-a se ainda não estiver anexada.",
     "suburbCreation": "Desenhe o perímetro da área com o botão esquerdo na visualização 3D e feche-o com o direito. Depois, posicione os acessos no perímetro com Shift+clique esquerdo (ou com a ferramenta de acessos) e crie a área."

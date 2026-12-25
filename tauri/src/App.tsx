@@ -8,7 +8,7 @@ import { emit, listen } from "@tauri-apps/api/event";
 import "./App.css";
 import closeIcon from "./assets/images/ui/close.png";
 import helpIcon from "./assets/images/ui/help.png";
-import type { QueryState, QuestNotification, WindowContext, WindowDefinition } from "./types";
+import type { QueryState, WindowContext, WindowDefinition } from "./types";
 import { buildApiUrl } from "./utils/api";
 import { IPC_EVENT_WORLD_CONFIRM_KEY } from "./utils/ipc";
 import { WINDOW_HELP_TYPES, openWindowHelp, presentWindowHelpOnce } from "./components/help/WindowHelp";
@@ -67,14 +67,14 @@ const ResourceConstructionPanel = lazy(() => import("./components/resource/Resou
 const PropPlacementPanel = lazy(() => import("./components/prop/PropPlacementPanel").then(m => ({ default: m.PropPlacementPanel })));
 const GradingPanel = lazy(() => import("./components/grading/GradingPanel").then(m => ({ default: m.GradingPanel })));
 const AchievementsWindow = lazy(() => import("./components/achievement/AchievementsWindow").then(m => ({ default: m.AchievementsWindow })));
-const QuestEditPanel = lazy(() => import("./components/achievement/QuestEditPanel").then(m => ({ default: m.QuestEditPanel })));
+const GoalEditPanel = lazy(() => import("./components/achievement/GoalEditPanel").then(m => ({ default: m.GoalEditPanel })));
 const CityRegulationWindow = lazy(() => import("./components/regulation/CityRegulationWindow").then(m => ({ default: m.CityRegulationWindow })));
 const CityStatisticsWindow = lazy(() => import("./components/statistics/CityStatisticsWindow").then(m => ({ default: m.CityStatisticsWindow })));
 const DisplayOptionsPanel = lazy(() => import("./components/display/DisplayOptionsPanel").then(m => ({ default: m.DisplayOptionsPanel })));
 const EpochConfirmWindow = lazy(() => import("./components/taskbar/EpochConfirmWindow").then(m => ({ default: m.EpochConfirmWindow })));
 const ConstructionProjectsWindow = lazy(() => import("./components/construction/ConstructionProjectsWindow").then(m => ({ default: m.ConstructionProjectsWindow })));
 const EpochResultWindow = lazy(() => import("./components/taskbar/EpochResultWindow").then(m => ({ default: m.EpochResultWindow })));
-const QuestCompleteWindow = lazy(() => import("./components/taskbar/QuestCompleteWindow").then(m => ({ default: m.QuestCompleteWindow })));
+const GoalCompleteWindow = lazy(() => import("./components/taskbar/GoalCompleteWindow").then(m => ({ default: m.GoalCompleteWindow })));
 const AchievementUnlockedWindow = lazy(() => import("./components/taskbar/AchievementUnlockedWindow").then(m => ({ default: m.AchievementUnlockedWindow })));
 const InfoDialogWindow = lazy(() => import("./components/common/InfoDialogWindow").then(m => ({ default: m.InfoDialogWindow })));
 const TerrainEditorCanvas = lazy(() => import("./components/terrain/TerrainEditorCanvas").then(m => ({ default: m.TerrainEditorCanvas })));
@@ -106,6 +106,7 @@ import type { InfoDialogContent, ScenarioIntro } from "./components/common/InfoD
 import type { VoiceRemark } from "./components/citizen/citizenVoiceRemark";
 import { emitConfirmDialogResult, type ConfirmDialogRequest } from "./utils/confirmDialog";
 import type { UnlockedAchievement } from "./utils/achievements";
+import type { CelebratedGoal } from "./components/taskbar/GoalCompleteWindow";
 import type { EpochResultParams } from "./utils/epochExecution";
 
 import { IconPanel } from "./components/hud/IconPanel";
@@ -130,7 +131,7 @@ import { MasterDataProvider } from "./contexts/MasterDataContext";
  * Window types with dedicated panels. Render these with dedicated components instead of the generic JSON
  * display.
  */
-const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "household_demand", "suburb_detail", "suburb_edit", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "vehicle_detail", "citizen_list", "citizen_relations", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "quest_complete", "achievement_unlocked", "info_dialog", "scenario_start", "mayor_office_letter", "mayor_office_name", "mayor_office_map", "aerial_capture", "terrain_editor", "terrain_3d_preview", "property_edit", "quest_edit", "city_map", "zone_edit", "city_development", "diorama_brush", "diorama_finance", "diorama_score", "city_expansion_proposal", "city_facility_proposal", "agent_creation"]);
+const SPECIALIZED_PANEL_TYPES = new Set(["agent_detail", "household_demand", "suburb_detail", "suburb_edit", "parcel_detail", "zone_detail", "intersection_detail", "building_direct_acquisition", "confirm_dialog", "path_build", "path_shape_editor", "building_footprint_editor", "path_detail", "path_rebuild", "city_budget", "public_facilities", "transit_management", "transit_creation", "transit_detail", "road_detail", "settings", "credits", "asset_manager", "citizen_detail", "vehicle_detail", "citizen_list", "citizen_relations", "top_page", "building_construction", "building_appearance", "parcel_creation", "save_load", "save_list", "scenario_manager", "scenario_tools", "scenario_sign", "scenario_metadata", "new_game", "city_government", "city_insignia", "climate_settings", "climate_effects", "system_stats", "resource_detail", "resource_edit", "prop_placement", "grading", "achievements", "city_regulation", "city_statistics", "display_options", "epoch_confirm", "city_notifications", "construction_projects", "epoch_result", "goal_complete", "achievement_unlocked", "info_dialog", "scenario_start", "mayor_office_letter", "mayor_office_name", "mayor_office_map", "aerial_capture", "terrain_editor", "terrain_3d_preview", "property_edit", "goal_edit", "city_map", "zone_edit", "city_development", "diorama_brush", "diorama_finance", "diorama_score", "city_expansion_proposal", "city_facility_proposal", "agent_creation"]);
 
 
 /** Suspense の内側で遅延ロードしたパネルの DOM が確定した時だけ通知する。非表示中は描画フレームを待てない。 */
@@ -705,19 +706,14 @@ function App() {
                     epochCount={extra.epochCount ?? 1}
                     currentDate={extra.currentDate ?? 0}
                     apiBaseUrl={context.api_base_url}
-                    completedQuests={extra.completedQuests ?? []}
-                    failedQuests={extra.failedQuests ?? []}
+                    completedGoals={extra.completedGoals ?? []}
                     onClose={closeWindow}
                   />
                 );
               })()
-            ) : context.window_type === "quest_complete" ? (
-              <QuestCompleteWindow
-                quests={
-                  (((context.params as Record<string, unknown> | null)?.extra as
-                    | { quests?: QuestNotification[] }
-                    | undefined)?.quests) ?? []
-                }
+            ) : context.window_type === "goal_complete" ? (
+              <GoalCompleteWindow
+                goals={(windowExtra(context)?.goals as CelebratedGoal[] | undefined) ?? []}
                 openedAt={Number(windowExtra(context)?.openedAt) || undefined}
                 onClose={closeWindow}
               />
@@ -795,16 +791,8 @@ function App() {
                     : undefined
                 }
               />
-            ) : context.window_type === "quest_edit" ? (
-              <QuestEditPanel
-                apiBaseUrl={context.api_base_url}
-                onClose={closeWindow}
-                editQuestId={
-                  (context.params as Record<string, unknown> | null)?.extra
-                    ? ((context.params as Record<string, unknown>).extra as Record<string, unknown>).editQuestId as number | undefined
-                    : undefined
-                }
-              />
+            ) : context.window_type === "goal_edit" ? (
+              <GoalEditPanel apiBaseUrl={context.api_base_url} onClose={closeWindow} />
             ) : context.definition.empty_shell ? null : (
               <>
                 <WindowMeta context={context} />

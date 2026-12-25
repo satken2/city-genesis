@@ -25,12 +25,6 @@
     "sectionScore": "คะแนน",
     "scoreGain": "คะแนนบวก",
     "scoreLoss": "คะแนนลบ",
-    "questState": {
-      "completed": "สำเร็จ",
-      "active": "กำลังดำเนินการ",
-      "locked": "ยังไม่ปลดล็อก",
-      "failed": "ล้มเหลว"
-    },
     "trendHint": "แนวโน้มใน {{count}} เทิร์นล่าสุด: {{trend}}",
     "trend": {
       "up": "แนวโน้มขาขึ้น",
@@ -50,8 +44,7 @@
     "statFire": "เพลิงไหม้",
     "statTraffic": "อุบัติเหตุจราจร",
     "statCrime": "อาชญากรรม",
-    "questCompleted": "สำเร็จ!",
-    "questFailed": "หมดเวลา",
+    "goalCompleted": "สำเร็จ!",
     "autoRoad": "วางแผนถนน {{count}} เส้น",
     "autoFacility": "ตั้ง{{name}} {{count}} แห่ง"
   },

@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Nie udało się zapisać. Sprawdź wolne miejsce na dysku i uprawnienia do zapisu.",
     "SAVE_LOAD_FAILED": "Nie udało się wczytać zapisu gry.",
     "SAVE_DELETE_FAILED": "Nie udało się usunąć zapisu gry.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Tego celu nie można zaliczyć ręcznie.",
     "PARAMETERS_LOCKED": "Parametry można zmieniać przed założeniem miasta lub w trybie tworzenia scenariusza.",
     "VERIFICATION_FAILED": "Nie udało się potwierdzić uwierzytelnienia Steam.",
     "VERIFICATION_UNAVAILABLE": "Nie można połączyć się z serwerem uwierzytelniania. Sprawdź połączenie i spróbuj ponownie.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Nakłada się na działkę, na której stoi budynek.",
     "SUBURB_OVERLAPS_EXISTING": "Nakłada się na istniejące podmiejskie osiedle.",
     "SUBURB_PARCEL_FAILED": "Nie udało się utworzyć działki granicznej podmiejskiego osiedla.",
-    "SUBURB_SCENARIO_ONLY": "Tę operację można wykonać tylko w trybie tworzenia scenariusza."
+    "SUBURB_SCENARIO_ONLY": "Tę operację można wykonać tylko w trybie tworzenia scenariusza.",
+    "GOAL_SCRIPT_SYNTAX": "Wiersz {{line}} jest zapisany niepoprawnie.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Wiersz {{line}} używa zapisu, którego skrypty celów nie obsługują.",
+    "GOAL_SCRIPT_NAME": "„{{name}}” w wierszu {{line}} nie jest znaną nazwą.",
+    "GOAL_SCRIPT_ID": "Numer {{name}} w wierszu {{line}} nie istnieje.",
+    "GOAL_SCRIPT_ARGUMENT": "Argumenty {{name}} w wierszu {{line}} są niepoprawne.",
+    "GOAL_SCRIPT_DUPLICATE": "Nazwa celu „{{name}}” w wierszu {{line}} jest już używana.",
+    "GOAL_SCRIPT_TOO_LONG": "Skrypt jest za długi."
   },
   "localizedText": {
     "languages": "Język wprowadzania",

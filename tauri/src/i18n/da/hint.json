@@ -70,7 +70,7 @@
     "climateSettings": "Fastsæt scenariets klima måned for måned. Træk punkter op eller ned for temperatur, nedbør og solskin, træk farvegrænser til siden for vejrfordelingen, og tryk på »Anvend«.",
     "cityInsignia": "Vælg motiv og farver til byvåben og byflag. Gem med »Anvend«; flagene på bygninger opdateres også.",
     "scenarioTools": "Rediger scenariets by samlet: færdiggør veje og bygninger med det samme, opret ressourcer og aktører, og justér borgernes kvalifikationer.",
-    "questEdit": "Rediger betingelser, frist, belønninger og navn for et mål.",
+    "goalEdit": "Skriv målenes betingelser som et script, og angiv titler, tekster når målene nås, og belønninger.",
     "propertyEdit": "Ændr en entitets værdier direkte, og gem dem.",
     "suburbDetail": "Se områdets indbyggerprofil, vejforbindelse og forventede forsyningsbehov, og indlem det, hvis det ikke allerede er indlemmet.",
     "suburbCreation": "Venstreklik i 3D-visningen for at tegne områdets grænse, og højreklik for at lukke den. Placer derefter indkørsler på grænsen med Shift+venstreklik (eller indkørselsværktøjet), og opret området."

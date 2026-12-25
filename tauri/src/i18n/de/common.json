@@ -140,7 +140,6 @@
     "SAVE_WRITE_FAILED": "Speichern fehlgeschlagen. Prüfen Sie den freien Speicherplatz und die Schreibrechte am Speicherort.",
     "SAVE_LOAD_FAILED": "Der Spielstand konnte nicht geladen werden.",
     "SAVE_DELETE_FAILED": "Der Spielstand konnte nicht gelöscht werden.",
-    "QUEST_NOT_FORCE_COMPLETABLE": "Dieses Ziel kann nicht manuell als erreicht markiert werden.",
     "PARAMETERS_LOCKED": "Ändern Sie die Parameter vor der Stadtgründung oder im Szenario-Editor-Modus.",
     "VERIFICATION_FAILED": "Die Steam-Authentifizierung konnte nicht bestätigt werden.",
     "VERIFICATION_UNAVAILABLE": "Keine Verbindung zum Authentifizierungsserver. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
@@ -255,7 +254,14 @@
     "SUBURB_OVERLAPS_BUILDING": "Überschneidet sich mit einem Grundstück, auf dem bereits ein Gebäude steht.",
     "SUBURB_OVERLAPS_EXISTING": "Überschneidet sich mit einem bestehenden Vorort-Wohngebiet.",
     "SUBURB_PARCEL_FAILED": "Das Randgrundstück des Vorort-Wohngebiets konnte nicht erstellt werden.",
-    "SUBURB_SCENARIO_ONLY": "Dieser Vorgang ist nur im Szenario-Editor-Modus möglich."
+    "SUBURB_SCENARIO_ONLY": "Dieser Vorgang ist nur im Szenario-Editor-Modus möglich.",
+    "GOAL_SCRIPT_SYNTAX": "Zeile {{line}} ist nicht korrekt geschrieben.",
+    "GOAL_SCRIPT_UNSUPPORTED": "Zeile {{line}} verwendet etwas, das Zielskripte nicht unterstützen.",
+    "GOAL_SCRIPT_NAME": "„{{name}}“ in Zeile {{line}} ist kein bekannter Name.",
+    "GOAL_SCRIPT_ID": "Die Nummer {{name}} in Zeile {{line}} gibt es nicht.",
+    "GOAL_SCRIPT_ARGUMENT": "Die Argumente von {{name}} in Zeile {{line}} sind nicht korrekt.",
+    "GOAL_SCRIPT_DUPLICATE": "Der Zielname „{{name}}“ in Zeile {{line}} wird bereits verwendet.",
+    "GOAL_SCRIPT_TOO_LONG": "Das Skript ist zu lang."
   },
   "localizedText": {
     "languages": "Eingabesprache",
