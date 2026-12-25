@@ -7,8 +7,8 @@ using UnityEngine;
 /// <summary>
 /// Building colors (API color1 / color2, "#RRGGBB"). Model faces whose material names start with SLOT_COLOR1 / SLOT_COLOR2
 /// are drawn in the building's color 1 / color 2; the model decides which faces take which color. The color replaces the
-/// material's base color, so slot materials are authored with achromatic textures. Buildings without colors keep the model's
-/// own colors. One copy per source material and color is shared by all buildings and retained across sessions; its name
+/// material's base color, so slot materials are authored with achromatic textures. Buildings without colors and distant
+/// buildings keep the model's own colors. One copy per source material and color is shared by all buildings and retained across sessions; its name
 /// carries the color so that pooling materials by name never merges two colors.
 /// </summary>
 public static class BuildingColorSlots

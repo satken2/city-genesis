@@ -15,7 +15,7 @@ Ordinary buildings place wall and corner parts around each floor's footprint. Si
 
 Roofs are generated without shape parts, taking surface material from `ceil` and windowless gable material from `generic-wall`. Roof rise scales with floor height, preventing taller buildings from receiving disproportionately large roofs. `interior-floor`, if present, supplies each floor and doubles as the rooftop for flat roofs. When `building_shape` is `SHAPE_FULL`, footprints filling their parcels ([building geometry](C_building-geometry.md)) render one top-floor layer of walls and corners with roof and rooftop structures.
 
-Pitched roofs use real-world distances along the roof surface for UVs, with U parallel to the eaves and V along the slope. Detached houses and small factories use the same [Color 2 material](R_material-resolution.md) for `ceil` and the roof of the distant model. A grayscale texture preserves the sheet-metal seams and variations in tone when a color is set.
+Pitched roofs use real-world distances along the roof surface for UVs, with U parallel to the eaves and V along the slope. Detached houses and small factories use the same [Color 2 material](R_material-resolution.md) for `ceil` and the roof of the distant model, which keeps the material's own color. A grayscale texture preserves the sheet-metal seams and variations in tone when a color is set.
 
 Generated flat roofs use the first material in `ceil` for the roof surface, with UVs aligned to the front edge at real-world scale. When the second material supplies a low parapet, the generator raises the waterproof membrane and the equipment on it by the thickness of the roof finish to prevent flickering where the membrane overlaps the tops of walls and corners.
 

@@ -58,7 +58,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
     /// separateExterior is for shown buildings: ground panels (for every model type) and other site decorations (where applicable)
     /// become ExteriorJobs, and scatter and fill parts become Scatter for <see cref="InstancedPartRenderer"/> instead of being combined.
     /// At Far only Scatter is separated, because FarBuildingBatcher combines the distant mesh including its ground panel.
-    /// The combined mesh is drawn in the building's colors (<see cref="BuildingColorSlots"/>); separated parts keep their own materials.
+    /// The combined mesh is drawn in the building's colors (<see cref="BuildingColorSlots"/>); separated parts and Far keep the model's own colors.
     /// </summary>
     public BuildingMeshResult Generate(BuildingSummary buildingData, bool isDynamic, DrawLod drawLod, bool separateExterior = false, bool animate = false)
     {
@@ -71,7 +71,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         bool far = drawLod == DrawLod.Far || drawLod == DrawLod.Hidden;
         if (far && !AssemblesAtFar(buildingData))
         {
-            return ClosedBuildingLook.Apply(BuildingColorSlots.Paint(EnsureMaterials(GenerateFarBuilding(buildingData, separateExterior)), buildingData),
+            return ClosedBuildingLook.Apply(EnsureMaterials(GenerateFarBuilding(buildingData, separateExterior)),
                 buildingData, GetModelType(buildingData), far: true);
         }
 
@@ -100,7 +100,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
                 result.Scatter = scatter;
                 result.Motion = motion != null && !motion.IsEmpty ? motion : null;
             }
-            return ClosedBuildingLook.Apply(BuildingColorSlots.Paint(result, buildingData), buildingData, modelType, far);
+            return ClosedBuildingLook.Apply(far ? result : BuildingColorSlots.Paint(result, buildingData), buildingData, modelType, far);
         }
         finally
         {

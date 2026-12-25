@@ -447,11 +447,14 @@ public class BuildingManager : BaseApiDataManager
     /// <summary>
     /// Mark every loaded cell as needing refetch. Called synchronously when data refetching (CellDataLoader.ReloadAllData) is requested.
     /// The marker survives batch cancellation and is cleared when that cell is successfully fetched and applied.
+    /// Outlines retained outside the loaded cells are never fetched again, so CellUnloadWorker compares them with the city cache.
     /// </summary>
     public void MarkLoadedCellsStale()
     {
         staleBuildingCells.UnionWith(loadedCells);
         staleMarkRevision++;
+        foreach (var cell in previewCellsWithObjects)
+            if (!loadedCells.Contains(cell)) pendingUnloadCells[cell] = ++unloadGeneration;
     }
 
     // ================================================================
@@ -2454,7 +2457,8 @@ public class BuildingManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Park detail in departing cells and retain nearby outlines. Clear received versions to compare current data and restoration keys on reentry.
+    /// Park detail in departing cells and retain nearby outlines, drawn from the city cache's latest record (a building it no longer holds was removed).
+    /// Clear received versions to compare current data and restoration keys on reentry.
     /// Retain the data cache, cell reverse index, terminal/parcel indices, and construction sounds according to data lifetime.
     /// </summary>
     private void ParkUnloadedBuilding(int id, Vector2Int cell)
@@ -2462,10 +2466,17 @@ public class BuildingManager : BaseApiDataManager
         if (loadedCells.Contains(cell)) return;
         if (!buildingCellById.TryGetValue(id, out Vector2Int currentCell) || currentCell != cell) return;
         FinishDeferredDetail(id);
-        if (!buildingObjectsCache.ContainsKey(id)) return;
-        if (KeepBuildingPreviewCell(cell) && buildingDataCache.TryGetValue(id, out BuildingSummary data))
+        if (!buildingObjectsCache.TryGetValue(id, out GameObject shown)) return;
+        if (!CityDataCache.Ensure().TryGetBuilding(id, out BuildingSummary data))
         {
-            CreateFarBuildingObject(data);
+            RemoveBuildingLocally(id);
+            return;
+        }
+        if (KeepBuildingPreviewCell(cell))
+        {
+            bool current = DrawLodInfo.GetDrawLod(shown, DrawLod.Normal) == DrawLod.Far
+                && buildingDataCache.TryGetValue(id, out BuildingSummary drawn) && drawn.version == data.version;
+            if (!current) CreateFarBuildingObject(data);
             buildingVersionCache.Remove(id);
             cellsWithShownObjects.Remove(cell);
             previewCellsWithObjects.Add(cell);
