@@ -20,17 +20,20 @@ import { FlatTabs } from "../common/FlatTabs";
 import { useAutoSave } from "../../hooks/useAutoSave";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { BudgetOverlay } from "./BudgetOverlay";
+import { FundsRatioMeter } from "./FundsRatioMeter";
 import { TaxRatesPane } from "./TaxRatesPane";
 import {
   ResponsiveContainer,
   BarChart,
   ComposedChart,
   LineChart,
+  Area,
   Bar,
   Line,
   XAxis,
   YAxis,
   CartesianGrid,
+  ReferenceDot,
   ReferenceLine,
   Tooltip as RechartsTooltip,
   Legend,
@@ -46,6 +49,7 @@ import {
   RATIO_MAX_PERCENT,
   deriveBudgets,
   expectedSpending,
+  fundsRatio,
   getCategoryTier,
   ratioPercent,
 } from "../../utils/budgetForecast";
@@ -185,17 +189,14 @@ const LEDGER_CITYHALL_KEY = "1";
 /** Hidden budget categories (savings is not a spending allocation; city administration is empty). */
 const HIDDEN_CATEGORY_KEYS = new Set([LEDGER_RESERVE_KEY, LEDGER_CITYHALL_KEY]);
 
-/** Maximum past epochs in the cash trend chart (older history would crowd the X axis and is discarded). */
-const RESERVES_HISTORY_MAX = 24;
 /** Number of recent points, including the current one, used for the least-squares forecast slope. */
 const FORECAST_LOOKBACK = 6;
 /** Number of future epochs to forecast. */
 const FORECAST_HORIZON = 4;
 
-/** Cash trend colors: actual = dark blue; current = accent color; forecast = gray dashed line. */
-const COLOR_RESERVES_ACTUAL = "#2c5687";
-const COLOR_RESERVES_CURRENT = "#4ea1ff";
-const COLOR_RESERVES_FORECAST = "var(--ui-text-muted)";
+/** Funds chart colors: the text color for the line and area, as in the cockpit, and a gray dashed forecast. */
+const COLOR_FUNDS = "var(--ui-text)";
+const COLOR_FUNDS_FORECAST = "var(--ui-text-label)";
 
 /**
  * Chart axis/grid colors. Match shared flat design tokens (--flat-* in App.css), but keep literal
@@ -215,7 +216,7 @@ const BALANCE_ROW_PRE_COMPRESS = "preCompress";
 /** Opacity of the pre-reduction spending bar (draw lightly to distinguish it from committed spending). */
 const PRE_COMPRESS_OPACITY = 0.3;
 
-/** Maintenance priority group order in the left pane (Tier 1, highest priority, first). */
+/** Maintenance priority group order in the list (Tier 1, highest priority, first). */
 const TIER_ORDER = [1, 2, 3, 4] as const;
 
 /**
@@ -241,51 +242,37 @@ function sumByCategory(
   return sums;
 }
 
-/** One cash trend chart row. Actual, current, and forecast are separate series with distinct colors/line styles. */
-type ReservesChartRow = {
-  /** X-axis label (epoch number). */
-  label: string;
-  /** Committed cash at the end of a past epoch. */
-  actual?: number;
-  /** Current cash during the player operation phase. Separate series to color only one bar brightly. */
-  current?: number;
-  /** Extrapolation of the recent trend. Set the same value at the current point to connect the dashed line to the bar. */
+/** One funds chart row. */
+type FundsChartRow = {
+  epoch: number;
+  /** Funds at the end of a past epoch, or the current funds in the row of the current epoch. */
+  funds?: number;
+  /** Extrapolation of the recent trend. The current row repeats its funds so the dashed line starts at the area's edge. */
   forecast?: number;
 };
 
 /**
- * Build cash trend chart data.
- *
- * After bars for committed end-of-epoch cash (actual) and current cash (current), draw a dashed
- * forecast extrapolating the per-epoch change (slope) from least-squares regression over the last
- * FORECAST_LOOKBACK points, out to FORECAST_HORIZON epochs.
- * Anchor the forecast at the last observation so the line always starts at the current bar's height.
+ * Build the funds chart: every past epoch the core still holds, the current funds, and a forecast extrapolating the
+ * per-epoch change (slope) from least-squares regression over the last FORECAST_LOOKBACK points, out to
+ * FORECAST_HORIZON epochs.
  * With only one point (no epoch run yet), no slope is available, so omit the forecast.
  */
-function buildReservesChartData(
+function buildFundsChartData(
   history: ReservesHistoryPoint[],
   currentEpoch: number,
   currentReserves: number,
-): ReservesChartRow[] {
-  const past = history.slice(-RESERVES_HISTORY_MAX);
-  const rows: ReservesChartRow[] = past.map((p) => ({
-    label: String(p.epoch),
-    actual: p.reserves,
-  }));
-  const currentRow: ReservesChartRow = {
-    label: String(currentEpoch),
-    current: currentReserves,
-  };
-  rows.push(currentRow);
+): FundsChartRow[] {
+  const rows: FundsChartRow[] = [
+    ...history.map((p) => ({ epoch: p.epoch, funds: p.reserves })),
+    { epoch: currentEpoch, funds: currentReserves },
+  ];
+  if (rows.length < 2) return rows;
 
-  // Observed values for regression (past committed values plus current). X spacing is uniform, so use array indices.
-  const series = [...past.map((p) => p.reserves), currentReserves];
-  if (series.length < 2) return rows;
-
-  const window = series.slice(-FORECAST_LOOKBACK);
+  // X spacing is uniform, so use array indices.
+  const window = rows.slice(-FORECAST_LOOKBACK).map((row) => row.funds ?? 0);
   const n = window.length;
   const meanX = (n - 1) / 2;
-  const meanY = window.reduce((s, v) => s + v, 0) / n;
+  const meanY = window.reduce((sum, v) => sum + v, 0) / n;
   let cov = 0;
   let varX = 0;
   for (let i = 0; i < n; i++) {
@@ -294,13 +281,10 @@ function buildReservesChartData(
   }
   const slope = varX > 0 ? cov / varX : 0;
 
-  // Align the dashed line's start with the current bar (anchor at the latest observation, not the regression endpoint).
-  currentRow.forecast = currentReserves;
+  // Anchor at the latest observation rather than the regression endpoint, so the dashed line meets the area.
+  rows[rows.length - 1].forecast = currentReserves;
   for (let k = 1; k <= FORECAST_HORIZON; k++) {
-    rows.push({
-      label: String(currentEpoch + k),
-      forecast: currentReserves + slope * k,
-    });
+    rows.push({ epoch: currentEpoch + k, forecast: currentReserves + slope * k });
   }
   return rows;
 }
@@ -563,7 +547,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
   );
 
   // Maintenance priority (Tier) per category. Read-only server settings, since the UI does not currently edit them.
-  // Used for left-pane grouping and automatic adjustment previews (deriveBudgets) when funds are insufficient.
+  // Used for grouping the list and automatic adjustment previews (deriveBudgets) when funds are insufficient.
   const tiers = useMemo(() => budgetData?.budget_tiers ?? {}, [budgetData]);
 
   // Budget base amounts (required amounts). Sum the same per-facility values as the budget panel's
@@ -589,17 +573,8 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
   // but cash changes after allocation can make only the server result true, so check both.
   const autoAdjusted = derived.autoAdjusted || Boolean(budgetData?.budget_auto_adjusted);
 
-  /**
- * Cash trend chart data. Connect bars for committed end-of-epoch cash and current cash
- * to a dashed line extrapolating the recent trend.
- */
-  const reservesChartData = useMemo(
-    () =>
-      buildReservesChartData(
-        budgetData?.reserves_history ?? [],
-        currentEpoch,
-        cityReserves,
-      ),
+  const fundsChartData = useMemo(
+    () => buildFundsChartData(budgetData?.reserves_history ?? [], currentEpoch, cityReserves),
     [budgetData?.reserves_history, currentEpoch, cityReserves],
   );
 
@@ -737,6 +712,12 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
   /** Balance (income minus committed spending). Positive means surplus; negative means drawing down cash. */
   const netBalance = balanceChart.totalRevenue - balanceChart.totalExpense;
 
+  /** Funds against spending before cuts for lack of cash. No spending has no finite ratio to print. */
+  const ratio = fundsRatio(cityReserves, balanceChart.totalDesired);
+  const ratioText = Number.isFinite(ratio)
+    ? t("budget.fundsRatioValue", { n: ratio.toLocaleString(locale, { maximumSignificantDigits: 3 }) })
+    : "—";
+
   const formatEpochLabel = (label: string | number | undefined) =>
     t("budget.reservesEpochLabel", { defaultValue: "ターン {{n}}", n: label });
 
@@ -752,17 +733,6 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
 
   return (
     <div className="budget-window">
-      {/* Header. */}
-      <div className="budget-window__header">
-        <div className="budget-window__reserves-card">
-          <span className="budget-window__reserves-card-label">{t("budget.reservesCardTitle", { defaultValue: "資金" })}</span>
-          <span className="budget-window__reserves-card-value"><Money value={cityReserves} unit /></span>
-        </div>
-        <div className="budget-window__period-info">
-          {t("budget.planPeriod", { period: nextPeriod })}
-        </div>
-      </div>
-
       {/* Automatic adjustment banner for insufficient funds. */}
       {autoAdjusted && (
         <div className="budget-window__auto-adjust-banner">
@@ -770,14 +740,285 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
         </div>
       )}
 
-      {/* Main split: left 1/3 = budget/tax tabs; right 2/3 = tax revenue/cash trends and income/expenditure balance. */}
+      {/* Main split: funds, tax revenue, and balance on the left; the narrower budget/tax list on the right. */}
       <div className="budget-window__split-container">
 
+        {/* Funds above; tax revenue trend and income/expenditure balance side by side below. */}
+        <div className="budget-window__main-area">
+          {/* Funds: the cockpit's budget display enlarged, with the chart above and the ratio meter below. */}
+          <div className="budget-window__funds-section">
+            <h3 className="agent-detail-section-title budget-window__section-title">
+              {t("budget.reservesCardTitle", { defaultValue: "資金" })}
+            </h3>
+            <div className="budget-window__figure-row">
+              <span className="budget-window__figure"><Money value={cityReserves} unit /></span>
+            </div>
+            <div className="budget-window__chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={fundsChartData} margin={{ top: 18, right: 16, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} vertical={false} />
+                  <XAxis
+                    dataKey="epoch"
+                    tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
+                    tickLine={false}
+                    minTickGap={remPx(2)}
+                    stroke={CHART_AXIS_LINE}
+                  />
+                  <YAxis
+                    tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
+                    tickLine={false}
+                    width={remPx(4.81)}
+                    tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
+                    stroke={CHART_AXIS_LINE}
+                  />
+                  <RechartsTooltip
+                    content={<ChartValueTooltip locale={locale} formatLabel={formatEpochLabel} />}
+                    cursor={{ stroke: CHART_AXIS_LINE }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: "0.93rem" }} itemSorter={null} />
+                  {/* Draw a zero line to make insolvency (negative cash) immediately visible. */}
+                  <ReferenceLine y={0} stroke={CHART_ZERO_LINE} />
+                  <Area
+                    type="linear"
+                    dataKey="funds"
+                    name={t("budget.reservesCardTitle", { defaultValue: "資金" })}
+                    stroke={COLOR_FUNDS}
+                    strokeWidth={2}
+                    fill={COLOR_FUNDS}
+                    fillOpacity={0.22}
+                    legendType="rect"
+                    isAnimationActive={false}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey="forecast"
+                    name={t("budget.reservesForecast", { defaultValue: "予測(直近トレンド)" })}
+                    stroke={COLOR_FUNDS_FORECAST}
+                    strokeWidth={2}
+                    strokeDasharray="5 4"
+                    legendType="plainline"
+                    dot={false}
+                    isAnimationActive={false}
+                  />
+                  <ReferenceDot
+                    x={currentEpoch}
+                    y={cityReserves}
+                    r={4.5}
+                    fill={COLOR_FUNDS}
+                    stroke="var(--ui-plate-bg)"
+                    strokeWidth={2}
+                    label={{
+                      value: t("budget.reservesCurrent", { defaultValue: "現在" }),
+                      position: "top",
+                      fill: COLOR_FUNDS,
+                      fontSize: "0.93rem",
+                      fontWeight: 600,
+                    }}
+                  />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="budget-window__figure-row">
+              <span className="budget-window__figure-label">{t("budget.fundsRatioLabel")}</span>
+              <span className="budget-window__figure">{ratioText}</span>
+              <span className="budget-window__figure-note">
+                {t("budget.fundsRatioFormula", {
+                  funds: formatCompactAmount(cityReserves, locale, true),
+                  spending: formatCompactAmount(balanceChart.totalDesired, locale, true),
+                })}
+              </span>
+            </div>
+            <FundsRatioMeter ratio={ratio} scale />
+            <p className="budget-window__funds-hint">{t("budget.fundsRatioHint", { tier: t("budget.tier3") })}</p>
+          </div>
+
+          <div className="budget-window__details-row">
+            {/* Tax revenue trends by category (past epoch actuals). Lines for total plus five taxes. */}
+            <div className="budget-window__chart-section">
+              <h3 className="agent-detail-section-title budget-window__section-title">
+                {t("tax.revenueHistoryTitle", { defaultValue: "税収推移(カテゴリ別)" })}
+              </h3>
+              <div className="budget-window__chart">
+                {taxRevenueChartData.length === 0 ? (
+                  <div className="budget-window__chart-empty">{t("common.noData")}</div>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={taxRevenueChartData}
+                      margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} vertical={false} />
+                      <XAxis
+                        dataKey="epoch"
+                        tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
+                        tickLine={false}
+                        stroke={CHART_AXIS_LINE}
+                      />
+                      <YAxis
+                        tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
+                        tickLine={false}
+                        width={remPx(4.81)}
+                        tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
+                        stroke={CHART_AXIS_LINE}
+                      />
+                      <RechartsTooltip
+                        content={<ChartValueTooltip locale={locale} formatLabel={formatEpochLabel} />}
+                        cursor={{ stroke: CHART_AXIS_LINE }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: "0.93rem" }} iconType="plainline" />
+                      {/* Draw the total line first as a thicker solid reference line. */}
+                      <Line
+                        type="monotone"
+                        dataKey="total"
+                        name={t("tax.revenueTotal", { defaultValue: "合計" })}
+                        stroke={COLOR_TAX_REVENUE_TOTAL}
+                        strokeWidth={2.5}
+                        dot={false}
+                        activeDot={{ r: 4 }}
+                        isAnimationActive={false}
+                      />
+                      {TAX_REVENUE_META.map((meta) => (
+                        <Line
+                          key={meta.key}
+                          type="monotone"
+                          dataKey={meta.key}
+                          name={t(meta.labelKey)}
+                          stroke={meta.color}
+                          strokeWidth={2}
+                          dot={false}
+                          activeDot={{ r: 4 }}
+                          isAnimationActive={false}
+                        />
+                      ))}
+                    </LineChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
+            </div>
+
+            {/* 資金不足による圧縮前の希望支出額は、比較用の薄い横棒で示す。 */}
+            <div className="budget-window__balance-section">
+              <h3 className="agent-detail-section-title budget-window__section-title">
+                {t("budget.balanceTitle", { defaultValue: "収支バランス" })}
+              </h3>
+              {/* Balance summary: income minus spending. A negative value draws down cash. */}
+              <div className="budget-window__balance-summary">
+                <span className="budget-window__balance-summary-label">
+                  {t("budget.balanceNet", { defaultValue: "収支差" })}
+                </span>
+                <span
+                  className={[
+                    "budget-window__balance-summary-value",
+                    netBalance < 0
+                      ? "budget-window__balance-summary-value--deficit"
+                      : "budget-window__balance-summary-value--surplus",
+                  ].join(" ")}
+                >
+                  {netBalance >= 0 ? "+" : "-"}
+                  <Money value={Math.abs(netBalance)} unit />
+                </span>
+              </div>
+              <div className="budget-window__balance-chart">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={balanceChart.rows}
+                    layout="vertical"
+                    margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
+                    barCategoryGap="28%"
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} horizontal={false} />
+                    <XAxis
+                      type="number"
+                      tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
+                      tickLine={false}
+                      tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
+                      stroke={CHART_AXIS_LINE}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      tick={({ x, y, payload, className }) => {
+                        // 翻訳で指定した改行を保ち、複数行の中央を横棒に揃える。
+                        const lines = String(payload.value).split("\n");
+                        return (
+                          <text
+                            className={className}
+                            x={x}
+                            y={y}
+                            textAnchor="end"
+                            dominantBaseline="central"
+                            fontSize="1rem"
+                            fill={CHART_AXIS_TEXT}
+                            stroke="none"
+                          >
+                            {lines.map((line, index) => (
+                              <tspan
+                                key={index}
+                                x={x}
+                                dy={`${index === 0 ? -(lines.length - 1) * 0.6 : 1.2}em`}
+                              >
+                                {line}
+                              </tspan>
+                            ))}
+                          </text>
+                        );
+                      }}
+                      interval={0}
+                      tickLine={false}
+                      width="auto"
+                      stroke={CHART_AXIS_LINE}
+                    />
+                    <RechartsTooltip
+                      content={
+                        <ChartValueTooltip
+                          locale={locale}
+                          totalLabel={t("budget.total", { defaultValue: "合計" })}
+                        />
+                      }
+                      cursor={{ fill: CHART_CURSOR_FILL }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: "0.93rem" }} />
+                    {balanceChart.series.map((s) => (
+                      <Bar
+                        key={s.key}
+                        dataKey={s.key}
+                        stackId="balance"
+                        name={s.label}
+                        fill={s.color}
+                        maxBarSize={72}
+                        isAnimationActive={false}
+                      />
+                    ))}
+                    {/*
+ * Pre-reduction spending. Draw in lighter versions of committed-spending colors and omit from
+ * the legend to avoid listing each category twice.
+   */}
+                    {balanceChart.compressed &&
+                      balanceChart.preSeries.map((s) => (
+                        <Bar
+                          key={s.key}
+                          dataKey={s.key}
+                          stackId="balance"
+                          name={s.label}
+                          fill={s.color}
+                          fillOpacity={PRE_COMPRESS_OPACITY}
+                          legendType="none"
+                          maxBarSize={72}
+                          isAnimationActive={false}
+                        />
+                      ))}
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/*
- * Left column: budget/tax tabs. Both display values in upper-right badges;
+ * Right column: budget/tax tabs. Both display values in upper-right badges;
  * show sliders only while the "Edit" toggle is on (values alone suffice for viewing).
  */}
-        <div className="budget-window__left-pane">
+        <div className="budget-window__list-pane">
           <div className="budget-window__pane-header">
             <FlatTabs<"budget" | "tax">
               tabs={[
@@ -787,12 +1028,6 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
               active={activeTab}
               onChange={setActiveTab}
             />
-            {/* Autosave sending indicator. Without a commit button, this is the only indication a request was sent. */}
-            {(isBudgetSaving || isTaxSaving) && (
-              <span className="budget-window__saving-note">
-                {t("budget.autoSaving", { defaultValue: "保存中..." })}
-              </span>
-            )}
             <button
               type="button"
               className={[
@@ -812,6 +1047,15 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
                 ? t("budget.editRatiosDone", { defaultValue: "編集を終える" })
                 : t("budget.editRatios", { defaultValue: "編集" })}
             </button>
+          </div>
+          <div className="budget-window__period-row">
+            <span className="budget-window__period-info">{t("budget.planPeriod", { period: nextPeriod })}</span>
+            {/* Autosave sending indicator. Without a commit button, this is the only indication a request was sent. */}
+            {(isBudgetSaving || isTaxSaving) && (
+              <span className="budget-window__saving-note">
+                {t("budget.autoSaving", { defaultValue: "保存中..." })}
+              </span>
+            )}
           </div>
 
           {/*
@@ -896,256 +1140,6 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
               isEditing={isEditing}
               onSavingChange={setIsTaxSaving}
             />
-          </div>
-        </div>
-
-        {/* Right area: tax revenue/cash trends side by side above; income/expenditure balance below. */}
-        <div className="budget-window__right-area">
-          <div className="budget-window__charts-row">
-            {/* Top left: tax revenue trends by category (past epoch actuals). Lines for total plus five taxes. */}
-            <div className="budget-window__chart-section">
-              <h3 className="agent-detail-section-title budget-window__section-title">
-                {t("tax.revenueHistoryTitle", { defaultValue: "税収推移(カテゴリ別)" })}
-              </h3>
-              <div className="budget-window__chart">
-                {taxRevenueChartData.length === 0 ? (
-                  <div className="budget-window__chart-empty">{t("common.noData")}</div>
-                ) : (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                      data={taxRevenueChartData}
-                      margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} vertical={false} />
-                      <XAxis
-                        dataKey="epoch"
-                        tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
-                        tickLine={false}
-                        stroke={CHART_AXIS_LINE}
-                      />
-                      <YAxis
-                        tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
-                        tickLine={false}
-                        width={remPx(4.81)}
-                        tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
-                        stroke={CHART_AXIS_LINE}
-                      />
-                      <RechartsTooltip
-                        content={<ChartValueTooltip locale={locale} formatLabel={formatEpochLabel} />}
-                        cursor={{ stroke: CHART_AXIS_LINE }}
-                      />
-                      <Legend wrapperStyle={{ fontSize: "0.93rem" }} iconType="plainline" />
-                      {/* Draw the total line first as a thicker solid reference line. */}
-                      <Line
-                        type="monotone"
-                        dataKey="total"
-                        name={t("tax.revenueTotal", { defaultValue: "合計" })}
-                        stroke={COLOR_TAX_REVENUE_TOTAL}
-                        strokeWidth={2.5}
-                        dot={false}
-                        activeDot={{ r: 4 }}
-                        isAnimationActive={false}
-                      />
-                      {TAX_REVENUE_META.map((meta) => (
-                        <Line
-                          key={meta.key}
-                          type="monotone"
-                          dataKey={meta.key}
-                          name={t(meta.labelKey)}
-                          stroke={meta.color}
-                          strokeWidth={2}
-                          dot={false}
-                          activeDot={{ r: 4 }}
-                          isAnimationActive={false}
-                        />
-                      ))}
-                    </LineChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-            </div>
-
-            {/*
- * Top right: city government cash (reserves). Bars for committed end-of-epoch values and current cash;
- * a dashed line extrapolates the recent trend.
- */}
-            <div className="budget-window__chart-section">
-              <h3 className="agent-detail-section-title budget-window__section-title">
-                {t("budget.reservesTrendTitle", { defaultValue: "現金推移" })}
-              </h3>
-              <div className="budget-window__chart">
-                <ResponsiveContainer width="100%" height="100%">
-                  <ComposedChart
-                    data={reservesChartData}
-                    margin={{ top: 4, right: 16, left: 0, bottom: 0 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} vertical={false} />
-                    <XAxis
-                      dataKey="label"
-                      tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
-                      tickLine={false}
-                      stroke={CHART_AXIS_LINE}
-                    />
-                    <YAxis
-                      tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
-                      tickLine={false}
-                      width={remPx(4.81)}
-                      tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
-                      stroke={CHART_AXIS_LINE}
-                    />
-                    <RechartsTooltip
-                      content={<ChartValueTooltip locale={locale} formatLabel={formatEpochLabel} />}
-                      cursor={{ fill: CHART_CURSOR_FILL }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: "0.93rem" }} />
-                    {/* Draw a zero line to make insolvency (negative cash) immediately visible. */}
-                    <ReferenceLine y={0} stroke={CHART_ZERO_LINE} />
-                    {/* Use the same stackId for actual and current so they render as one bar at each X position. */}
-                    <Bar
-                      dataKey="actual"
-                      stackId="reserves"
-                      name={t("budget.reservesActual", { defaultValue: "ターン末実績" })}
-                      fill={COLOR_RESERVES_ACTUAL}
-                      isAnimationActive={false}
-                    />
-                    <Bar
-                      dataKey="current"
-                      stackId="reserves"
-                      name={t("budget.reservesCurrent", { defaultValue: "現在" })}
-                      fill={COLOR_RESERVES_CURRENT}
-                      isAnimationActive={false}
-                    />
-                    <Line
-                      type="linear"
-                      dataKey="forecast"
-                      name={t("budget.reservesForecast", { defaultValue: "予測(直近トレンド)" })}
-                      stroke={COLOR_RESERVES_FORECAST}
-                      strokeWidth={2}
-                      strokeDasharray="5 4"
-                      dot={{ r: 2, fill: COLOR_RESERVES_FORECAST }}
-                      connectNulls={false}
-                      isAnimationActive={false}
-                    />
-                  </ComposedChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </div>
-
-          {/* 資金不足による圧縮前の希望支出額は、比較用の薄い横棒で示す。 */}
-          <div className="budget-window__balance-section">
-            <h3 className="agent-detail-section-title budget-window__section-title">
-              {t("budget.balanceTitle", { defaultValue: "収支バランス" })}
-            </h3>
-            {/* Balance summary: income minus spending. A negative value draws down cash. */}
-            <div className="budget-window__balance-summary">
-              <span className="budget-window__balance-summary-label">
-                {t("budget.balanceNet", { defaultValue: "収支差" })}
-              </span>
-              <span
-                className={[
-                  "budget-window__balance-summary-value",
-                  netBalance < 0
-                    ? "budget-window__balance-summary-value--deficit"
-                    : "budget-window__balance-summary-value--surplus",
-                ].join(" ")}
-              >
-                {netBalance >= 0 ? "+" : "-"}
-                <Money value={Math.abs(netBalance)} unit />
-              </span>
-            </div>
-            <div className="budget-window__balance-chart">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={balanceChart.rows}
-                  layout="vertical"
-                  margin={{ top: 4, right: 8, left: 0, bottom: 0 }}
-                  barCategoryGap="28%"
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_LINE} horizontal={false} />
-                  <XAxis
-                    type="number"
-                    tick={{ fontSize: "0.93rem", fill: CHART_AXIS_TEXT }}
-                    tickLine={false}
-                    tickFormatter={(v) => formatCompactAmount(Number(v), locale, false)}
-                    stroke={CHART_AXIS_LINE}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="name"
-                    tick={({ x, y, payload, className }) => {
-                      // 翻訳で指定した改行を保ち、複数行の中央を横棒に揃える。
-                      const lines = String(payload.value).split("\n");
-                      return (
-                        <text
-                          className={className}
-                          x={x}
-                          y={y}
-                          textAnchor="end"
-                          dominantBaseline="central"
-                          fontSize="1rem"
-                          fill={CHART_AXIS_TEXT}
-                          stroke="none"
-                        >
-                          {lines.map((line, index) => (
-                            <tspan
-                              key={index}
-                              x={x}
-                              dy={`${index === 0 ? -(lines.length - 1) * 0.6 : 1.2}em`}
-                            >
-                              {line}
-                            </tspan>
-                          ))}
-                        </text>
-                      );
-                    }}
-                    interval={0}
-                    tickLine={false}
-                    width="auto"
-                    stroke={CHART_AXIS_LINE}
-                  />
-                  <RechartsTooltip
-                    content={
-                      <ChartValueTooltip
-                        locale={locale}
-                        totalLabel={t("budget.total", { defaultValue: "合計" })}
-                      />
-                    }
-                    cursor={{ fill: CHART_CURSOR_FILL }}
-                  />
-                  <Legend wrapperStyle={{ fontSize: "0.93rem" }} />
-                  {balanceChart.series.map((s) => (
-                    <Bar
-                      key={s.key}
-                      dataKey={s.key}
-                      stackId="balance"
-                      name={s.label}
-                      fill={s.color}
-                      maxBarSize={72}
-                      isAnimationActive={false}
-                    />
-                  ))}
-                  {/*
- * Pre-reduction spending. Draw in lighter versions of committed-spending colors and omit from
- * the legend to avoid listing each category twice.
- */}
-                  {balanceChart.compressed &&
-                    balanceChart.preSeries.map((s) => (
-                      <Bar
-                        key={s.key}
-                        dataKey={s.key}
-                        stackId="balance"
-                        name={s.label}
-                        fill={s.color}
-                        fillOpacity={PRE_COMPRESS_OPACITY}
-                        legendType="none"
-                        maxBarSize={72}
-                        isAnimationActive={false}
-                      />
-                    ))}
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
           </div>
         </div>
 

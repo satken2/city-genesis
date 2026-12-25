@@ -202,7 +202,7 @@
     "epochExtend": "Dodaj 1 minutę do pozostałego czasu",
     "executeHold": "Przytrzymaj, aby od razu rozpocząć bez potwierdzenia",
     "budgetMeterLabel": "Budżet",
-    "budgetMeterTooltip": "(Ostatnie przychody − przewidywane płatności w następnej turze) / ostatnie przychody",
+    "budgetMeterTooltip": "Fundusze z ostatnich 24 tur i ile razy pokrywają wydatki następnej tury (lewy koniec 0,1×, prawy 100×)",
     "scoreMeterLabel": "Ocena",
     "scoreMeterTooltip": "Ocena zarządzania (na gospodarstwo domowe / maks. 2.0)",
     "menuCitizenList": "Lista obywateli"

@@ -202,7 +202,7 @@
     "epochExtend": "Legg 1 minutt til gjenværende tid",
     "executeHold": "Hold inne for å starte med en gang uten bekreftelse",
     "budgetMeterLabel": "Budsjett",
-    "budgetMeterTooltip": "(Siste inntekter − forventede utbetalinger neste runde) / siste inntekter",
+    "budgetMeterTooltip": "Midler de siste 24 rundene og hvor mange ganger de dekker neste rundes utgifter (helt til venstre 0,1×, helt til høyre 100×)",
     "scoreMeterLabel": "Poeng",
     "scoreMeterTooltip": "Styringspoeng (per husholdning / maks. 2,0)",
     "menuCitizenList": "Innbyggerliste"

@@ -202,7 +202,7 @@
     "epochExtend": "남은 시간 1분 늘리기",
     "executeHold": "길게 누르면 확인 없이 바로 시작",
     "budgetMeterLabel": "예산",
-    "budgetMeterTooltip": "(최근 수입 − 다음 턴 지급 전망) / 최근 수입",
+    "budgetMeterTooltip": "최근 24턴의 자금 추이와 자금이 다음 턴 지출의 몇 배인지(왼쪽 끝 0.1배, 오른쪽 끝 100배)",
     "scoreMeterLabel": "점수",
     "scoreMeterTooltip": "시정 점수(1가구당 / 만점 2.0)",
     "menuCitizenList": "시민 목록"

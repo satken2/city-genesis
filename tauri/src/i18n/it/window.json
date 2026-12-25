@@ -202,7 +202,7 @@
     "epochExtend": "Aggiungi 1 minuto al tempo rimanente",
     "executeHold": "Tieni premuto per avviare subito senza conferma",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Entrate recenti − pagamenti previsti nel prossimo turno) / entrate recenti",
+    "budgetMeterTooltip": "Fondi negli ultimi 24 turni e quante volte coprono le spese del prossimo turno (0,1× a sinistra, 100× a destra)",
     "scoreMeterLabel": "Punteggio",
     "scoreMeterTooltip": "Punteggio di governo (per nucleo familiare / massimo 2.0)",
     "menuCitizenList": "Elenco cittadini"

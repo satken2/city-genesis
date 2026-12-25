@@ -202,7 +202,7 @@
     "epochExtend": "Add 1 minute to the remaining time",
     "executeHold": "Hold to start right away without confirming",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Recent revenue − next turn projected payments) / recent revenue",
+    "budgetMeterTooltip": "Funds over the last 24 turns, and how many times they cover next turn's spending (left end 0.1×, right end 100×)",
     "scoreMeterLabel": "Score",
     "scoreMeterTooltip": "Governance score (per household, max 2.0)",
     "menuCitizenList": "Citizen list"

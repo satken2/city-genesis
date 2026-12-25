@@ -2,8 +2,8 @@
  * Cockpit (persistent panel at the bottom center)
  *
  * Combines the most frequently used information and controls:
- * [common tools] [public service adequacy] [city name/weather / realized climate / score/budget] [alerts] [date with
- * the epoch gauge / start now].
+ * [city name / score] [common tools] [public service adequacy] [realized climate / weather] [budget] [alerts] [date
+ * with the epoch gauge / start now].
  *
  * - Tracking list: open citizens added through Track in the citizen panel. This persistent window also shows
  *   notifications explaining why a citizen could not be identified after clicking a car or pedestrian in the
@@ -22,6 +22,9 @@
  *   instead when its capacity is zero, i.e. the facility is not built yet. Click to open public facilities.
  * - Realized climate: temperature, precipitation, sunlight, and wind speed of the most recently started epoch in
  *   a 2×2 layout. Click to open climate settings in scenario authoring mode, or the climate window otherwise.
+ *   The weather menu is below it, with the night view and its brightness in debug sessions.
+ * - Budget: the city's funds over the last epochs and how many times the next epoch's spending they cover
+ *   (`BudgetMiniMeter`). A diorama shows its own funds meter instead.
  * - Alerts: L1 notifications use two severity levels. One or more warnings (city functions are deteriorating and
  *   action can be taken now) trigger blinking and a red badge. Cautions (not immediately solvable, or affecting
  *   only growth/spare capacity) use a yellow badge without blinking. Persistent blinking for nonurgent issues
@@ -480,6 +483,18 @@ export function Cockpit() {
         </button>
       )}
       <div className="cockpit-main">
+        <div className="cockpit-city-column">
+          <button
+            className="cockpit-city"
+            type="button"
+            title={t("cityGovernment.tooltip")}
+            onClick={() => void openRegisteredWindow("city_government")}
+          >
+            {cityName || "—"}
+          </button>
+          <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow(diorama ? "diorama_score" : "achievements")} />
+        </div>
+
         <div className="cockpit-tools">
           {TOOL_ICONS.map((icon) => {
             const active = icon.id === "bulldozer" && mode === "bulldozer";
@@ -513,30 +528,7 @@ export function Cockpit() {
           onOpen={() => void openRegisteredWindow("public_facilities")}
         />
 
-        <div className="cockpit-status">
-          {debugExecution && weather?.night ? (
-            <label className="cockpit-night-brightness" title={t("weather.nightBrightness")}>
-              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M13.5 10.5A6.2 6.2 0 0 1 5.5 2.5a6.2 6.2 0 1 0 8 8Z" />
-              </svg>
-              <input type="range" min={1} max={5} step={1} aria-label={t("weather.nightBrightness")}
-                value={weather.night_brightness ?? 4}
-                onChange={(event) => void changeNightBrightness(event.currentTarget.valueAsNumber)} />
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.4">
-                <circle cx="8" cy="8" r="3" fill="none" />
-                <path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16M2.4 2.4l1.8 1.8m7.6 7.6 1.8 1.8M2.4 13.6l1.8-1.8m7.6-7.6 1.8-1.8" />
-              </svg>
-            </label>
-          ) : (
-            <button
-              className="cockpit-city"
-              type="button"
-              title={t("cityGovernment.tooltip")}
-              onClick={() => void openRegisteredWindow("city_government")}
-            >
-              {cityName || "—"}
-            </button>
-          )}
+        <div className="cockpit-climate-column">
           <button type="button" className="cockpit-climate"
             disabled={isLocked || (scenarioMode && epochExecuting)} data-guide="hud.climate"
             aria-label={t(scenarioMode ? "climateSettings.title" : "windowType.climate_effects")}
@@ -547,7 +539,6 @@ export function Cockpit() {
               <span>{formatClimateValue(key, epochClimate[key], locale)}</span>
             </span>)}
           </button>
-          <ScoreMiniMeter apiBaseUrl={apiBaseUrl} onOpen={() => void openRegisteredWindow(diorama ? "diorama_score" : "achievements")} />
           <div className="cockpit-date-weather" data-guide="hud.weather">
             {diorama && <span className="cockpit-date">{formattedDate}</span>}
             <WeatherStatus weather={weather} failed={weatherFailed} onSelect={selectWeather} />
@@ -559,20 +550,27 @@ export function Cockpit() {
                 <span aria-hidden="true">🌙</span>
               </button>
             )}
+            {debugExecution && weather?.night && (
+              <input className="cockpit-night-brightness" type="range" min={1} max={5} step={1}
+                title={t("weather.nightBrightness")} aria-label={t("weather.nightBrightness")}
+                value={weather.night_brightness ?? 4}
+                onChange={(event) => void changeNightBrightness(event.currentTarget.valueAsNumber)} />
+            )}
           </div>
-          {diorama ? (
-            <DioramaFundsMeter
-              apiBaseUrl={apiBaseUrl}
-              epochExecuting={epochExecuting}
-              onOpen={() => void openRegisteredWindow("diorama_finance")}
-            />
-          ) : (
-            <BudgetMiniMeter
-              apiBaseUrl={apiBaseUrl}
-              onOpen={() => void openRegisteredWindow("city_budget")}
-            />
-          )}
         </div>
+
+        {diorama ? (
+          <DioramaFundsMeter
+            apiBaseUrl={apiBaseUrl}
+            epochExecuting={epochExecuting}
+            onOpen={() => void openRegisteredWindow("diorama_finance")}
+          />
+        ) : (
+          <BudgetMiniMeter
+            apiBaseUrl={apiBaseUrl}
+            onOpen={() => void openRegisteredWindow("city_budget")}
+          />
+        )}
 
         <button
           id="notifications"

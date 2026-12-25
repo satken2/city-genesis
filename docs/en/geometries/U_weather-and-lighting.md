@@ -18,7 +18,7 @@ Saved climate contains monthly weather proportions, average temperatures, precip
 
 The cockpit allows weather selection and locking in any play mode, because weather does not affect the simulation. The UI sends a weather ID through `weather:set`, with `null` releasing the lock. On changes and `weather:query`, Unity returns current weather and candidate proportions through `weather:state` ([IPC](../programs/ipc.md)). Unity owns candidates and probabilities; the UI performs no selection draw.
 
-In debug sessions, the night view can be selected independently of the weather. Turning on night view replaces the city name in the cockpit with a five-step brightness slider. The leftmost position is nearly dark. The second position from the right is the default. The slider adjusts the sky, moonlight and ambient light while keeping stars, windows and streetlights at the same brightness. Unity stores the selection and brightness and reports both to the UI with the weather. The selection affects rendering only. Time of day and the countdown to the next epoch continue as usual.
+In debug sessions, the night view can be selected independently of the weather. Turning on night view shows a five-step brightness slider next to the night view button in the cockpit. The leftmost position is nearly dark. The second position from the right is the default. The slider adjusts the sky, moonlight and ambient light while keeping stars, windows and streetlights at the same brightness. Unity stores the selection and brightness and reports both to the UI with the weather. The selection affects rendering only. Time of day and the countdown to the next epoch continue as usual.
 
 ## Rendering
 

@@ -5,9 +5,9 @@
  * 開かないものは板)、資金・割合・グラフ・収支差は値の欄。維持の優先度(Tier)の群は面を持たず、見出しの
  * 文字の明るさで優先度を表す。
  *
- * Layout: header (funds, planning period) + [left: budget/tax tabs] / [right: tax revenue trend +
- * cash trend / income/expenditure balance]. Category details and per-product tax rates open
- * in .budget-overlay, covering the whole window.
+ * Layout: [left: funds chart and ratio meter / tax revenue trend + income/expenditure balance] / [right, narrower:
+ * budget/tax tabs with the planning period]. Category details and per-product tax rates open in .budget-overlay,
+ * covering the whole window.
  */
 
 .budget-window {
@@ -21,48 +21,6 @@
   color: var(--ui-text);
 }
 
-/*
- * Header: funds (left) and planning period (right). It only establishes context for the whole
- * window, so place directly on the background; cards are reserved for the four body subpanels.
- */
-.budget-window__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding: 0 2px;
-  flex-shrink: 0;
-}
-
-.budget-window__reserves-card {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 4px 14px 5px;
-  border: none;
-  border-radius: var(--ui-well-radius);
-  background: var(--ui-well-bg);
-  color: var(--ui-well-fg);
-  box-shadow: var(--ui-well-edge);
-}
-
-.budget-window__reserves-card-label {
-  font-size: 1rem;
-  color: var(--ui-text-label);
-}
-
-.budget-window__reserves-card-value {
-  font-size: 1.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--ui-figure-fg);
-}
-
-.budget-window__period-info {
-  font-size: 1rem;
-  color: var(--ui-text-body);
-}
-
 /* Automatic adjustment banner for insufficient funds. */
 .budget-window__auto-adjust-banner {
   flex-shrink: 0;
@@ -74,7 +32,7 @@
   border-radius: var(--ui-radius);
 }
 
-/* Main split: left 1/3 = budget/tax tabs; right 2/3 = tax revenue/cash trends and income/expenditure balance. */
+/* Main split: the budget/tax list takes 2/9 of the width, and the charts the rest. */
 .budget-window__split-container {
   display: flex;
   gap: 10px;
@@ -82,9 +40,9 @@
   min-height: 0; /* Required to enable scrolling. */
 }
 
-/* Use gaps between cards rather than borders for divisions in the right area and nested lower section. */
-.budget-window__right-area {
-  flex: 2;
+/* Use gaps between cards rather than borders for divisions. */
+.budget-window__main-area {
+  flex: 7;
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -92,15 +50,17 @@
   gap: 10px;
 }
 
-/* Top row: tax revenue trend (left) and cash trend (right), each taking half. */
-.budget-window__charts-row {
-  flex: 0 0 auto;
+/* Tax revenue trend and income/expenditure balance. */
+.budget-window__details-row {
+  flex: 1;
+  min-height: 0;
   display: flex;
   gap: 10px;
 }
 
 /* Shared plate for the four subpanels. */
-.budget-window__left-pane,
+.budget-window__list-pane,
+.budget-window__funds-section,
 .budget-window__chart-section,
 .budget-window__balance-section {
   display: flex;
@@ -113,15 +73,16 @@
   border-radius: var(--ui-radius);
 }
 
-/* Left column: fixed tabs/edit toggle and scrollable tab content. */
-.budget-window__left-pane {
-  flex: 1;
+/* Right column: fixed tabs/edit toggle and scrollable tab content. */
+.budget-window__list-pane {
+  flex: 2;
   min-width: 240px;
 }
 
-/* Left pane heading row: budget/tax tabs and slider visibility toggle. */
+/* List heading row: budget/tax tabs and slider visibility toggle. Long labels wrap in the narrow column. */
 .budget-window__pane-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   padding-bottom: 8px;
@@ -143,10 +104,24 @@
   font-size: 1.1rem;
 }
 
-/* Autosave sending indicator. Show subtly to the left of the edit toggle. */
-.budget-window__saving-note {
-  margin-inline-start: auto;
+/* Planning period. The autosave sending indicator overlaps its end, so the list does not shift while saving. */
+.budget-window__period-row {
+  position: relative;
+  padding-bottom: 8px;
+  flex-shrink: 0;
   font-size: 1rem;
+}
+
+.budget-window__period-info {
+  color: var(--ui-text-body);
+}
+
+.budget-window__saving-note {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 8px;
+  padding-inline-start: 8px;
+  background: var(--ui-plate-bg);
   color: var(--ui-text-muted);
 }
 
@@ -166,11 +141,6 @@
   background: var(--ui-key-bg);
 }
 
-/* Compact the button while the sending indicator takes up spacing. */
-.budget-window__saving-note + .budget-window__edit-btn {
-  margin-inline-start: 0;
-}
-
 .budget-window__edit-btn:hover:not(.budget-window__edit-btn--active) {
   background: var(--ui-key-hover);
 }
@@ -182,7 +152,7 @@
 
 /*
  * Tab content (stacked Tier groups for budgets, tax cards for taxes). Only this area scrolls
- * vertically in the left pane. Keep inactive tabs mounted with hidden to preserve state.
+ * vertically in the list pane. Keep inactive tabs mounted with hidden to preserve state.
  */
 .budget-window__tab-panel {
   flex: 1;
@@ -344,13 +314,60 @@
   accent-color: var(--ui-accent);
 }
 
-/* Top charts (tax revenue and cash trends). Fix chart height and leave remaining height to the balance below. */
+/* Funds: figures and meter keep their height, and the chart takes the rest. */
+.budget-window__funds-section {
+  flex: 1.15;
+}
+
+.budget-window__figure-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.budget-window__chart + .budget-window__figure-row {
+  margin-top: 6px;
+}
+
+.budget-window__figure {
+  font-size: 1.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ui-figure-fg);
+}
+
+.budget-window__figure-label {
+  color: var(--ui-text-label);
+}
+
+.budget-window__figure-note {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: var(--ui-text-label);
+}
+
+.budget-window__funds-section .funds-ratio {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.budget-window__funds-hint {
+  flex-shrink: 0;
+  margin: 4px 0 0;
+  color: var(--ui-text-label);
+}
+
 .budget-window__chart-section {
-  flex: 1;
+  flex: 2;
 }
 
 .budget-window__chart {
-  height: 200px;
+  flex: 1;
+  min-height: 0;
   background: var(--ui-field-bg);
   border-radius: var(--ui-well-radius);
   box-shadow: var(--ui-field-edge);
@@ -366,9 +383,8 @@
   color: var(--ui-text-muted);
 }
 
-/* Bottom: income/expenditure balance (full width). */
 .budget-window__balance-section {
-  flex: 1;
+  flex: 3;
 }
 
 /* Balance summary row (income minus expenditure). */

@@ -202,7 +202,7 @@
     "epochExtend": "Thêm 1 phút vào thời gian còn lại",
     "executeHold": "Nhấn giữ để bắt đầu ngay mà không cần xác nhận",
     "budgetMeterLabel": "Ngân sách",
-    "budgetMeterTooltip": "(Thu nhập gần nhất − khoản chi dự kiến lượt tới) / thu nhập gần nhất",
+    "budgetMeterTooltip": "Quỹ trong 24 lượt gần nhất và quỹ gấp mấy lần chi tiêu lượt tới (đầu trái 0,1×, đầu phải 100×)",
     "scoreMeterLabel": "Điểm",
     "scoreMeterTooltip": "Điểm quản trị (mỗi hộ gia đình / tối đa 2,0)",
     "menuCitizenList": "Danh sách công dân"

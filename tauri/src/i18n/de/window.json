@@ -202,7 +202,7 @@
     "epochExtend": "1 Minute zur verbleibenden Zeit hinzufügen",
     "executeHold": "Gedrückt halten, um sofort ohne Bestätigung zu starten",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Letzte Einnahmen − erwartete Zahlungen der nächsten Runde) / letzte Einnahmen",
+    "budgetMeterTooltip": "Finanzmittel der letzten 24 Runden und wie oft sie die Ausgaben der nächsten Runde decken (links 0,1×, rechts 100×)",
     "scoreMeterLabel": "Wertung",
     "scoreMeterTooltip": "Verwaltungswertung (pro Haushalt / Höchstwert 2,0)",
     "menuCitizenList": "Bürgerliste"

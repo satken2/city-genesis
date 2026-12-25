@@ -1,6 +1,6 @@
 /**
  * Derive next-epoch budgets and spending forecasts. Shared by CityBudgetWindow and the cockpit BudgetMiniMeter
- * so both show the same balance.
+ * so both show the same figures.
  */
 
 import { LEDGER_RESERVE } from "../constants";
@@ -122,4 +122,24 @@ export function expectedSpending(
     spending[key] = Math.min(budget, payments[key] ?? 0);
   }
   return spending;
+}
+
+/** Both ends of the funds-to-spending meter, which is logarithmic. */
+export const FUNDS_RATIO_MIN = 0.1;
+export const FUNDS_RATIO_MAX = 100;
+
+/**
+ * How many times the next epoch's spending the funds cover. Pass spending at the requested budgets (`desired`):
+ * budgets cut for lack of cash never exceed the funds, which would keep the ratio from falling below 1.
+ * Without spending the funds cover any number of epochs.
+ */
+export function fundsRatio(funds: number, spending: number): number {
+  if (funds <= 0) return 0;
+  return spending > 0 ? funds / spending : Infinity;
+}
+
+/** Position of a ratio on the logarithmic meter, from 0 (left end) to 1 (right end). */
+export function fundsRatioPosition(ratio: number): number {
+  const clamped = Math.min(Math.max(ratio, FUNDS_RATIO_MIN), FUNDS_RATIO_MAX);
+  return Math.log(clamped / FUNDS_RATIO_MIN) / Math.log(FUNDS_RATIO_MAX / FUNDS_RATIO_MIN);
 }

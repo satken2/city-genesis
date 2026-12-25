@@ -1,6 +1,6 @@
 /**
- * Funds meter in the cockpit of a diorama. The same balance meter as the budget's, fed by the diorama's own finances,
- * which have no budget plan. Click to open them.
+ * Funds meter in the cockpit of a diorama: the balance per turn of its own finances, which have no budget plan.
+ * Click to open them.
  */
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -45,7 +45,7 @@ export function DioramaFundsMeter({ apiBaseUrl, epochExecuting, onOpen }: {
   }, [apiBaseUrl, epochExecuting, refresh]);
 
   return (
-    <button type="button" id="budget" className="hud-mini-meter" onClick={onOpen} title={t("windowType.diorama_finance")}>
+    <button type="button" id="diorama_funds" className="hud-mini-meter" onClick={onOpen} title={t("windowType.diorama_finance")}>
       <span className="hud-mini-meter__label">{t("taskbar.budgetMeterLabel")}</span>
       <div className="hud-mini-meter__bar">
         {finance ? <BalanceMeter value={balanceRatio(finance)} /> : <span className="hud-mini-meter__placeholder">—</span>}

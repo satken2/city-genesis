@@ -202,7 +202,7 @@
     "epochExtend": "Přidat 1 minutu ke zbývajícímu času",
     "executeHold": "Podržením spustíte hned bez potvrzení",
     "budgetMeterLabel": "Rozpočet",
-    "budgetMeterTooltip": "(Nedávné příjmy − očekávané platby v příštím kole) / nedávné příjmy",
+    "budgetMeterTooltip": "Finance za posledních 24 kol a kolikrát pokryjí výdaje příštího kola (levý okraj 0,1×, pravý okraj 100×)",
     "scoreMeterLabel": "Skóre",
     "scoreMeterTooltip": "Hodnocení správy (na domácnost / maximum 2,0)",
     "menuCitizenList": "Seznam občanů"

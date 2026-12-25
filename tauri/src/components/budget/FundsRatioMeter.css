@@ -1,0 +1,68 @@
+/* The scale is physical, so it reads from left to right in every language. */
+.funds-ratio {
+  direction: ltr;
+}
+
+.funds-ratio__bar {
+  position: relative;
+  height: 7px;
+  overflow: hidden;
+  background: var(--ui-meter-bg);
+  border-radius: var(--ui-well-radius);
+}
+
+.funds-ratio--scale .funds-ratio__bar {
+  height: 16px;
+}
+
+.funds-ratio__fill {
+  height: 100%;
+  background: var(--ui-text);
+  transition: width 0.3s ease;
+}
+
+/* Gaps at 1 and 10, cut in the color of the plate under the meter. */
+.funds-ratio__notch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ui-plate-bg);
+}
+
+.funds-ratio__scale {
+  position: relative;
+  height: calc(10px + 1.35rem);
+}
+
+.funds-ratio__tick {
+  position: absolute;
+  top: 2px;
+  width: 1px;
+  height: 4px;
+  margin-left: -0.5px;
+  background: var(--ui-text-muted);
+}
+
+.funds-ratio__tick--major {
+  height: 8px;
+  background: var(--ui-text-label);
+}
+
+.funds-ratio__label {
+  position: absolute;
+  top: 10px;
+  translate: -50% 0;
+  color: var(--ui-text-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.funds-ratio__label[data-end="min"] {
+  translate: none;
+}
+
+.funds-ratio__label[data-end="max"] {
+  translate: -100% 0;
+}

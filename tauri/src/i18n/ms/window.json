@@ -202,7 +202,7 @@
     "epochExtend": "Tambah 1 minit pada baki masa",
     "executeHold": "Tekan lama untuk terus mula tanpa pengesahan",
     "budgetMeterLabel": "Belanjawan",
-    "budgetMeterTooltip": "(Hasil terkini − anggaran bayaran giliran seterusnya) / hasil terkini",
+    "budgetMeterTooltip": "Dana dalam 24 giliran lepas dan berapa kali ganda ia menampung perbelanjaan giliran seterusnya (hujung kiri 0.1×, hujung kanan 100×)",
     "scoreMeterLabel": "Skor",
     "scoreMeterTooltip": "Skor tadbir urus (setiap isi rumah / maks. 2.0)",
     "menuCitizenList": "Senarai warga kota"

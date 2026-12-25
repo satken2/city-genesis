@@ -202,7 +202,7 @@
     "epochExtend": "1 minuut aan de resterende tijd toevoegen",
     "executeHold": "Ingedrukt houden om direct te starten zonder bevestiging",
     "budgetMeterLabel": "Begroting",
-    "budgetMeterTooltip": "(Recente inkomsten − verwachte uitgaven volgende beurt) / recente inkomsten",
+    "budgetMeterTooltip": "Middelen in de laatste 24 beurten en hoe vaak ze de uitgaven van de volgende beurt dekken (links 0,1×, rechts 100×)",
     "scoreMeterLabel": "Score",
     "scoreMeterTooltip": "Bestuursscore (per huishouden, max. 2,0)",
     "menuCitizenList": "Burgerlijst"

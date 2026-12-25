@@ -202,7 +202,7 @@
     "epochExtend": "Kalan süreye 1 dakika ekle",
     "executeHold": "Onay olmadan hemen başlatmak için basılı tutun",
     "budgetMeterLabel": "Bütçe",
-    "budgetMeterTooltip": "(Son gelir − sonraki turun tahmini ödemeleri) / son gelir",
+    "budgetMeterTooltip": "Son 24 turdaki fonlar ve sonraki turun giderini kaç kez karşıladıkları (sol uç 0,1×, sağ uç 100×)",
     "scoreMeterLabel": "Puan",
     "scoreMeterTooltip": "Yönetim puanı (hane başına / tam puan 2.0)",
     "menuCitizenList": "Vatandaş listesi"

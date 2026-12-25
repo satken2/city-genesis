@@ -202,7 +202,7 @@
     "epochExtend": "Ajouter 1 minute au temps restant",
     "executeHold": "Maintenir pour démarrer immédiatement sans confirmation",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Recettes récentes − paiements prévus du tour suivant) / recettes récentes",
+    "budgetMeterTooltip": "Fonds sur les 24 derniers tours, et combien de fois ils couvrent les dépenses du prochain tour (0,1× à gauche, 100× à droite)",
     "scoreMeterLabel": "Score",
     "scoreMeterTooltip": "Score de gouvernance (par ménage, maximum 2,0)",
     "menuCitizenList": "Liste des citoyens"

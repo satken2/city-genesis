@@ -202,7 +202,7 @@
     "epochExtend": "Lägg till 1 minut till den återstående tiden",
     "executeHold": "Håll ned för att starta direkt utan bekräftelse",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Senaste intäkter − beräknade utbetalningar nästa omgång) / senaste intäkter",
+    "budgetMeterTooltip": "Medel under de senaste 24 omgångarna och hur många gånger de täcker nästa omgångs utgifter (längst till vänster 0,1×, längst till höger 100×)",
     "scoreMeterLabel": "Poäng",
     "scoreMeterTooltip": "Förvaltningspoäng (per hushåll, max 2,0)",
     "menuCitizenList": "Medborgarlista"

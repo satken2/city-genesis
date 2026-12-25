@@ -202,7 +202,7 @@
     "epochExtend": "Adicionar 1 minuto ao tempo restante",
     "executeHold": "Segure para iniciar imediatamente sem confirmar",
     "budgetMeterLabel": "Orçamento",
-    "budgetMeterTooltip": "(Receita recente − pagamentos previstos para o próximo turno) / receita recente",
+    "budgetMeterTooltip": "Recursos nos últimos 24 turnos e quantas vezes cobrem o gasto do próximo turno (0,1× à esquerda, 100× à direita)",
     "scoreMeterLabel": "Pontuação",
     "scoreMeterTooltip": "Pontuação de gestão (por domicílio / máximo 2.0)",
     "menuCitizenList": "Lista de cidadãos"

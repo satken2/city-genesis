@@ -202,7 +202,7 @@
     "epochExtend": "剩餘時間延長1分鐘",
     "executeHold": "長按可不經確認立即開始",
     "budgetMeterLabel": "預算",
-    "budgetMeterTooltip": "(近期收入 − 下一回合預估支付) / 近期收入",
+    "budgetMeterTooltip": "過去24回合的資金變化，以及資金是下一回合支出的多少倍(左端0.1倍，右端100倍)",
     "scoreMeterLabel": "評分",
     "scoreMeterTooltip": "施政評分（每戶，滿分2.0）",
     "menuCitizenList": "市民清單"

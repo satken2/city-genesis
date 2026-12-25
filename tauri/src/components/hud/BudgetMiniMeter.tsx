@@ -1,29 +1,26 @@
 /**
- * Budget mini meter (persistent in the cockpit)
+ * Budget display (persistent in the cockpit)
  *
- * Shows the balance ratio of the city's latest period revenue against projected spending for the next epoch:
- * (revenue − projected spending) / revenue.
- * BalanceMeter's center means break-even; moving left indicates a projected deficit.
+ * Above, the city's funds over the last epochs as an area chart from zero. Below, a thin logarithmic meter of how many
+ * times the next epoch's spending the funds cover (`FundsRatioMeter`, notched at 1 and 10). No figures are shown; the
+ * budget window opened on click has both with a scale and numbers.
  *
  * - Refresh through backend REST polling every 10 seconds.
- * - Click to open CityBudgetWindow.
- *
- * Revenue sums every total_revenue key from the last completed epoch (taxes and public enterprise revenue,
- * excluding borrowing).
- * Projected spending uses the same derivation as the budget window's spending balance (utils/budgetForecast),
- * based on budgets derived from saved ratios and expected payments. The resulting balance matches the budget
- * window.
+ * - Spending uses the same derivation as the budget window (utils/budgetForecast), so both show the same ratio.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { deriveBudgets, expectedSpending, ratioPercent } from "../../utils/budgetForecast";
-import { BalanceMeter } from "../common/BalanceMeter";
-import "./hud.css";
+import { deriveBudgets, expectedSpending, fundsRatio, ratioPercent } from "../../utils/budgetForecast";
+import { FundsRatioMeter } from "../budget/FundsRatioMeter";
+import "./BudgetMiniMeter.css";
 
 /** Backend polling interval in milliseconds */
 const POLL_INTERVAL_MS = 10_000;
+
+/** Past epochs in the chart. The current funds follow them at the right end. */
+const HISTORY_EPOCHS = 24;
 
 type BudgetsResponse = {
   projected_required: Record<string, number>;
@@ -31,22 +28,32 @@ type BudgetsResponse = {
   category_ratio?: Record<string, number>;
   budget_tiers?: Record<string, number>;
   current_reserves?: number;
-  total_revenue: Record<string, number>;
+  reserves_history?: { epoch: number; reserves: number }[];
 };
 
-/** Total projected spending for the next epoch. */
-function sumExpectedSpending(res: BudgetsResponse): number {
+/** Total spending for the next epoch at the requested budgets, before cuts for lack of cash. */
+function requestedSpending(res: BudgetsResponse): number {
   const ratiosPct: Record<string, number> = {};
   for (const key of Object.keys(res.projected_required)) {
     ratiosPct[key] = ratioPercent(res.category_ratio?.[key]);
   }
-  const { budgets } = deriveBudgets(
+  const { desired } = deriveBudgets(
     ratiosPct,
     res.projected_required,
     res.budget_tiers ?? {},
     res.current_reserves ?? 0,
   );
-  return Object.values(expectedSpending(budgets, res.projected_payment)).reduce((sum, v) => sum + v, 0);
+  return Object.values(expectedSpending(desired, res.projected_payment)).reduce((sum, v) => sum + v, 0);
+}
+
+/** Line and area paths in a 100×100 box, stretched to the widget. A single point becomes a level line. */
+function chartPaths(values: number[]): { line: string; area: string } {
+  const points = values.length === 1 ? [values[0], values[0]] : values;
+  const max = Math.max(0, ...points);
+  const range = max - Math.min(0, ...points) || 1;
+  const y = (value: number) => (((max - value) / range) * 100).toFixed(2);
+  const line = points.map((value, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(2)} ${y(value)}`).join("");
+  return { line, area: `${line}L100 ${y(0)}L0 ${y(0)}Z` };
 }
 
 export function BudgetMiniMeter({
@@ -57,8 +64,7 @@ export function BudgetMiniMeter({
   onOpen: () => void;
 }) {
   const { t } = useTranslation();
-  const [revenue, setRevenue] = useState<number | null>(null);
-  const [spending, setSpending] = useState<number | null>(null);
+  const [data, setData] = useState<BudgetsResponse | null>(null);
 
   useEffect(() => {
     if (!apiBaseUrl) return;
@@ -72,9 +78,7 @@ export function BudgetMiniMeter({
           buildApiUrl(apiBaseUrl, "/api/v1/city/budgets"),
           { signal: controller.signal },
         );
-        if (cancelled) return;
-        setRevenue(Object.values(res.total_revenue).reduce((sum, v) => sum + v, 0));
-        setSpending(sumExpectedSpending(res));
+        if (!cancelled) setData(res);
       } catch {
         // Keep the previous value on retrieval failure (including aborts) to avoid flicker.
       }
@@ -89,31 +93,31 @@ export function BudgetMiniMeter({
     };
   }, [apiBaseUrl]);
 
-  const hasData = revenue !== null && spending !== null;
-  // Avoid division by zero when revenue <= 0. Spending without revenue is a deficit: use the left edge for positive projected spending, or center for zero.
-  const balance =
-    hasData && revenue! > 0
-      ? (revenue! - spending!) / revenue!
-      : hasData && spending! > 0
-        ? -Infinity
-        : 0;
+  const display = useMemo(() => {
+    if (!data) return null;
+    const funds = data.current_reserves ?? 0;
+    const history = (data.reserves_history ?? []).slice(-HISTORY_EPOCHS).map((point) => point.reserves);
+    return { paths: chartPaths([...history, funds]), ratio: fundsRatio(funds, requestedSpending(data)) };
+  }, [data]);
 
   return (
     <button
       type="button"
       id="budget"
-      className="hud-mini-meter"
+      className="budget-mini"
       onClick={onOpen}
       title={t("taskbar.budgetMeterTooltip")}
+      aria-label={t("taskbar.budgetMeterLabel")}
     >
-      <span className="hud-mini-meter__label">{t("taskbar.budgetMeterLabel")}</span>
-      <div className="hud-mini-meter__bar">
-        {hasData ? (
-          <BalanceMeter value={balance} />
-        ) : (
-          <span className="hud-mini-meter__placeholder">—</span>
+      <svg className="budget-mini__chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {display && (
+          <>
+            <path className="budget-mini__area" d={display.paths.area} />
+            <path className="budget-mini__line" d={display.paths.line} />
+          </>
         )}
-      </div>
+      </svg>
+      <FundsRatioMeter ratio={display?.ratio ?? null} />
     </button>
   );
 }

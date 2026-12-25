@@ -202,7 +202,7 @@
     "epochExtend": "Læg 1 minut til den resterende tid",
     "executeHold": "Hold nede for at starte med det samme uden bekræftelse",
     "budgetMeterLabel": "Budget",
-    "budgetMeterTooltip": "(Seneste indtægter − forventede udgifter i næste runde) / seneste indtægter",
+    "budgetMeterTooltip": "Midler i de seneste 24 runder, og hvor mange gange de dækker næste rundes udgifter (yderst til venstre 0,1×, yderst til højre 100×)",
     "scoreMeterLabel": "Score",
     "scoreMeterTooltip": "Forvaltningsscore (pr. husstand / maks. 2,0)",
     "menuCitizenList": "Borgerliste"

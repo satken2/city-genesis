@@ -202,7 +202,7 @@
     "epochExtend": "残り時間を1分延ばす",
     "executeHold": "長押しで確認せずにすぐ始める",
     "budgetMeterLabel": "予算",
-    "budgetMeterTooltip": "(直近の収入 − 次ターン支払見込み) / 直近の収入",
+    "budgetMeterTooltip": "資金の推移(過去24ターン)と、資金が次のターンの支出の何倍あるか(左端0.1倍、右端100倍)",
     "scoreMeterLabel": "スコア",
     "scoreMeterTooltip": "施政スコア（1世帯あたり / 満点2.0）",
     "menuCitizenList": "市民リスト"

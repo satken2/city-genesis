@@ -202,7 +202,7 @@
     "epochExtend": "Adaugă 1 minut la timpul rămas",
     "executeHold": "Ține apăsat pentru a începe imediat fără confirmare",
     "budgetMeterLabel": "Buget",
-    "budgetMeterTooltip": "(Venituri recente − plăți estimate pentru tura următoare) / venituri recente",
+    "budgetMeterTooltip": "Fondurile din ultimele 24 de ture și de câte ori acoperă cheltuielile turei următoare (capătul stâng 0,1×, capătul drept 100×)",
     "scoreMeterLabel": "Scor",
     "scoreMeterTooltip": "Scor de guvernare (pe gospodărie / maxim 2,0)",
     "menuCitizenList": "Lista cetățenilor"

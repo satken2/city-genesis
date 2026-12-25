@@ -202,7 +202,7 @@
     "epochExtend": "Lisää 1 minuutti jäljellä olevaan aikaan",
     "executeHold": "Pidä painettuna aloittaaksesi heti ilman vahvistusta",
     "budgetMeterLabel": "Budjetti",
-    "budgetMeterTooltip": "(Viimeisimmät tulot − seuraavan vuoron arvioidut maksut) / viimeisimmät tulot",
+    "budgetMeterTooltip": "Varat viimeisten 24 vuoron ajalta ja kuinka monta kertaa ne kattavat seuraavan vuoron menot (vasen pää 0,1×, oikea pää 100×)",
     "scoreMeterLabel": "Pisteet",
     "scoreMeterTooltip": "Hallintopisteet (kotitaloutta kohden, enintään 2,0)",
     "menuCitizenList": "Kaupunkilaisluettelo"

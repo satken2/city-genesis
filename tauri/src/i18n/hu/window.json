@@ -202,7 +202,7 @@
     "epochExtend": "1 perc hozzáadása a hátralévő időhöz",
     "executeHold": "Nyomva tartva azonnal, megerősítés nélkül indul",
     "budgetMeterLabel": "Költségvetés",
-    "budgetMeterTooltip": "(Legutóbbi bevétel − a következő kör várható kifizetései) / legutóbbi bevétel",
+    "budgetMeterTooltip": "Források az elmúlt 24 körben, és hányszorosan fedezik a következő kör kiadását (bal szél 0,1×, jobb szél 100×)",
     "scoreMeterLabel": "Pontszám",
     "scoreMeterTooltip": "Városvezetési pontszám (háztartásonként / maximum 2,0)",
     "menuCitizenList": "Polgárlista"

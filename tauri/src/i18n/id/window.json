@@ -202,7 +202,7 @@
     "epochExtend": "Tambah 1 menit ke sisa waktu",
     "executeHold": "Tahan untuk langsung mulai tanpa konfirmasi",
     "budgetMeterLabel": "Anggaran",
-    "budgetMeterTooltip": "(Pendapatan terakhir − perkiraan pembayaran giliran berikutnya) / pendapatan terakhir",
+    "budgetMeterTooltip": "Dana selama 24 giliran terakhir dan berapa kali dana itu mencukupi pengeluaran giliran berikutnya (ujung kiri 0,1×, ujung kanan 100×)",
     "scoreMeterLabel": "Skor",
     "scoreMeterTooltip": "Skor tata kelola (per rumah tangga / maksimum 2,0)",
     "menuCitizenList": "Daftar warga"
