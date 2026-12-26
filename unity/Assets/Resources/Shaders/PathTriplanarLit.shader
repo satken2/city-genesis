@@ -262,13 +262,14 @@ Shader "Custom/PathTriplanarLit"
 
                 half3 geomNormalWS = normalize(input.normalWS);
                 half3 weights = TriplanarWeights(geomNormalWS);
-                half3 albedo = SampleTriplanarAlbedo(input.positionWS, weights) * _BaseColor.rgb;
+                half3 albedo = SampleTriplanarAlbedo(input.positionWS, weights);
                 half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
                 half coverage = 1;
                 [branch] if (_GardenPattern > 0) coverage = Garden(input.positionWS.xz,input.margin,albedo,normalWS);
 
                 SurfaceData surfaceData = (SurfaceData)0;
-                surfaceData.albedo = albedo;
+                // 接写の芝は別の縮尺でもう一度サンプルするため、模様を混ぜた後に材質の色を掛ける。
+                surfaceData.albedo = albedo * _BaseColor.rgb;
                 surfaceData.alpha = 1.0h;
                 surfaceData.metallic = _Metallic;
                 surfaceData.smoothness = _Smoothness;
