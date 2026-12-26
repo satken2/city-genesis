@@ -4,6 +4,7 @@
     "groups": {
       "general": "一般",
       "display": "画面",
+      "graphics": "グラフィック",
       "sound": "サウンド",
       "system": "システム",
       "about": "情報",
@@ -145,6 +146,34 @@
       "label": "クレジット",
       "description": "本作が利用している素材・ソフトウェアの権利表記です",
       "action": "表示"
+    },
+    "graphics": {
+      "on": "オン",
+      "off": "オフ",
+      "quality": {
+        "label": "画質プリセット",
+        "description": "木の詳細距離・窓の反射・太陽の影の解像度をまとめて切り替えます",
+        "low": "軽量",
+        "standard": "標準",
+        "high": "高品質"
+      },
+      "propDistance": "プロップ描画距離",
+      "farDistance": "遠景モデル距離",
+      "sunShadows": "太陽の影",
+      "softShadows": "ソフトシャドウ",
+      "propShadows": "木とプロップの影",
+      "grass": "草",
+      "ambientOcclusion": "アンビエントオクルージョン (SSAO)",
+      "smaa": "アンチエイリアス (SMAA)",
+      "msaa": "アンチエイリアス (MSAA)",
+      "motionBlur": "モーションブラー",
+      "closeModels": "接写モデル",
+      "detailModels": "詳細モデル",
+      "buildingAnimations": "建物の動き",
+      "buildingFade": "建物のフェードイン",
+      "vehicles": "車",
+      "pedestrians": "歩行者",
+      "signText": "看板の文字"
     }
   },
   "saveLoad": {

@@ -8,7 +8,8 @@ using UnityEngine.Rendering.Universal;
 public enum GraphicsQuality { Low, Standard, High }
 
 /// <summary>
-/// 描画だけに使う設定。GraphicsSettingsPanel で変更した値を graphics_settings.json に保存し、起動時に AppRoot で読み込む。
+/// 描画だけに使う設定。Tauri の設定画面から IPC (`graphics:set`) で受け取った値を適用して graphics_settings.json にも保存し、
+/// 起動時や観察専用モード(--viewer)でも AppRoot で読み込む。
 /// 画質を切り替えても各機能のスイッチと距離倍率は保持する。
 /// </summary>
 public static class GraphicsConfig
@@ -143,6 +144,56 @@ public static class GraphicsConfig
         {
             Debug.LogWarning($"GraphicsConfig: {path} に保存できません: {e.Message}");
         }
+    }
+
+    /// <summary>Apply graphics settings sent from Tauri (`graphics:set`), refresh Unity rendering, and persist for viewer launches.</summary>
+    public static void ApplyPayload(Dictionary<string, object> payload)
+    {
+        if (payload == null) return;
+
+        if (payload.TryGetValue("quality", out var qObj) && qObj != null
+            && Enum.TryParse(qObj.ToString(), true, out GraphicsQuality parsed)
+            && Enum.IsDefined(typeof(GraphicsQuality), parsed))
+        {
+            Quality = parsed;
+        }
+
+        SunShadows = ReadBool(payload, "sun_shadows", SunShadows);
+        SoftShadows = ReadBool(payload, "soft_shadows", SoftShadows);
+        PropShadows = ReadBool(payload, "prop_shadows", PropShadows);
+        Grass = ReadBool(payload, "grass", Grass);
+        AmbientOcclusion = ReadBool(payload, "ambient_occlusion", AmbientOcclusion);
+        Smaa = ReadBool(payload, "smaa", Smaa);
+        Msaa = ReadBool(payload, "msaa", Msaa);
+        MotionBlur = ReadBool(payload, "motion_blur", MotionBlur);
+        CloseModels = ReadBool(payload, "close_models", CloseModels);
+        DetailModels = ReadBool(payload, "detail_models", DetailModels);
+        BuildingAnimations = ReadBool(payload, "building_animations", BuildingAnimations);
+        BuildingFade = ReadBool(payload, "building_fade", BuildingFade);
+        Vehicles = ReadBool(payload, "vehicles", Vehicles);
+        Pedestrians = ReadBool(payload, "pedestrians", Pedestrians);
+        SignText = ReadBool(payload, "sign_text", SignText);
+        PropDistanceScale = Mathf.Clamp(ReadFloat(payload, "prop_distance_scale", PropDistanceScale), 0.25f, 2f);
+        FarDistanceScale = Mathf.Clamp(ReadFloat(payload, "far_distance_scale", FarDistanceScale), 0.25f, 2f);
+
+        ApplyAmbientOcclusion();
+        ApplyAntiAliasing();
+        ApplyQuality();
+        Save();
+    }
+
+    private static bool ReadBool(Dictionary<string, object> payload, string key, bool fallback)
+    {
+        if (!payload.TryGetValue(key, out var raw) || raw == null) return fallback;
+        if (raw is bool b) return b;
+        return bool.TryParse(raw.ToString(), out var parsed) ? parsed : fallback;
+    }
+
+    private static float ReadFloat(Dictionary<string, object> payload, string key, float fallback)
+    {
+        if (!payload.TryGetValue(key, out var raw) || raw == null) return fallback;
+        try { return Convert.ToSingle(raw, System.Globalization.CultureInfo.InvariantCulture); }
+        catch { return fallback; }
     }
 
     // パイプラインごとの上限を守り、エディターの再生終了時にアセットの値を戻す。

@@ -4,6 +4,7 @@
     "groups": {
       "general": "Algemeen",
       "display": "Scherm",
+      "graphics": "Grafisch",
       "sound": "Geluid",
       "system": "Systeem",
       "about": "Info",
@@ -145,6 +146,34 @@
       "label": "Credits",
       "description": "Vermeldingen voor de materialen en software die dit spel gebruikt",
       "action": "Bekijken"
+    },
+    "graphics": {
+      "on": "Aan",
+      "off": "Uit",
+      "quality": {
+        "label": "Kwaliteitsniveau",
+        "description": "Past boomdetailafstand, raamreflecties en schaduwresolutie tegelijk aan",
+        "low": "Laag",
+        "standard": "Standaard",
+        "high": "Hoog"
+      },
+      "propDistance": "Tekenafstand objecten",
+      "farDistance": "Afstand verre modellen",
+      "sunShadows": "Zonneschaduwen",
+      "softShadows": "Zachte schaduwen",
+      "propShadows": "Schaduwen van bomen en objecten",
+      "grass": "Gras",
+      "ambientOcclusion": "Ambient Occlusion (SSAO)",
+      "smaa": "Anti-aliasing (SMAA)",
+      "msaa": "Anti-aliasing (MSAA)",
+      "motionBlur": "Bewegingsonscherpte",
+      "closeModels": "Close-upmodellen",
+      "detailModels": "Gedetailleerde modellen",
+      "buildingAnimations": "Gebouwanimaties",
+      "buildingFade": "Gebouwen infaden",
+      "vehicles": "Auto's",
+      "pedestrians": "Voetgangers",
+      "signText": "Tekst op borden"
     }
   },
   "saveLoad": {

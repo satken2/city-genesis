@@ -19,6 +19,15 @@
       "outside": "Luar"
     },
     "gone": "Kendaraan ini sudah tidak ada.",
-    "bulkCarrier": "Kapal curah"
+    "bulkCarrier": "Kapal curah",
+    "mode": {
+      "auto": "Otomatis",
+      "manual": "Manual"
+    },
+    "controls": {
+      "path": "W: Maju / S: Rem & mundur / A·D: Belokan berikutnya / Seret klik kanan: Lihat sekitar",
+      "air": "WASD: Gerak / R·F: Naik & turun / Seret klik kanan: Lihat sekitar",
+      "sea": "W: Maju / S: Rem & mundur / A·D: Belok / Seret klik kanan: Lihat sekitar"
+    }
   }
 }

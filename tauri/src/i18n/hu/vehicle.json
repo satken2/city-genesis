@@ -19,6 +19,15 @@
       "outside": "Kívülről"
     },
     "gone": "Ez a jármű már nincs itt.",
-    "bulkCarrier": "Ömlesztettáru-szállító"
+    "bulkCarrier": "Ömlesztettáru-szállító",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Kézi"
+    },
+    "controls": {
+      "path": "W: Előre / S: Fék és tolatás / A·D: Következő irány / Jobb egérgomb húzása: Körbenézés",
+      "air": "WASD: Mozgás / R·F: Fel és le / Jobb egérgomb húzása: Körbenézés",
+      "sea": "W: Előre / S: Fék és tolatás / A·D: Kormányzás / Jobb egérgomb húzása: Körbenézés"
+    }
   }
 }

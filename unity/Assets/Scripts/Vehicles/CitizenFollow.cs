@@ -159,7 +159,6 @@ public sealed class CitizenFollow : MonoBehaviour
         var input = InputHandler.Instance;
         if (id <= 0 || (input != null && !input.IsNormalMode)) { IpcClient.Instance?.EmitCitizenFollowState(id, false); return; }
         Stop(true);
-        if (DriveMode.IsOpen) DriveMode.Instance.Close(false);
         VehicleRide.Instance?.Leave();
         if (InteriorMode.IsActive && !InteriorMode.IsMenuMode && !InteriorMode.IsLoadingBackdrop)
             InteriorMode.Instance.ForceCloseImmediate(restoreCamera: true);

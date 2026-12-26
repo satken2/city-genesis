@@ -19,6 +19,15 @@
       "outside": "Exterior"
     },
     "gone": "Acest vehicul nu mai este aici.",
-    "bulkCarrier": "Vrachier"
+    "bulkCarrier": "Vrachier",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manual"
+    },
+    "controls": {
+      "path": "W: Înainte / S: Frână și marșarier / A·D: Următoarea direcție / Tragere clic dreapta: Privire",
+      "air": "WASD: Deplasare / R·F: Sus și jos / Tragere clic dreapta: Privire",
+      "sea": "W: Înainte / S: Frână și marșarier / A·D: Virare / Tragere clic dreapta: Privire"
+    }
   }
 }

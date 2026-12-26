@@ -53,7 +53,7 @@
     "transitDetail": "Fréquentation et solde de la ligne. Changez tarif, intervalle, véhicules et couleur dans l'onglet « Réglages », puis enregistrez ; l'itinéraire et la suppression s'y trouvent aussi.",
     "citizenList": "Cherchez des citoyens par nom ou âge et ajoutez-les à la liste de suivi. Le bouton caméra permet de les suivre.",
     "citizenDetail": "Consultez le ménage, l'emploi, le cadre de vie et les activités du citoyen. Suivez-le avec la caméra ou agissez sur lui, de la prime à l'expulsion.",
-    "vehicleDetail": "Consultez les passagers et la destination du véhicule choisi. Appuyez sur Monter pour embarquer, puis passez du poste de conduite aux sièges ou à la vue extérieure.",
+    "vehicleDetail": "Affiche les passagers et la destination du véhicule. Cliquez sur Monter pour changer de vue ou passer en conduite manuelle.",
     "citizenRelations": "Cliquez sur une personne pour afficher ses parents, ses enfants et son conjoint. Collègues, Camarades et Voisins affichent les gens de son travail, de son école et de son voisinage. Un cadre pointillé entoure un même ménage. Jusqu'à 20 personnes sont affichées ; les plus anciennes disparaissent en premier.",
     "cityBudget": "Fixez les budgets (santé, éducation, etc.) et les taux d'imposition. Avec « Modifier », réglez chaque budget en % du besoin ; le baisser réduit l'activité des équipements concernés. Si l'argent manque, les priorités basses sont réduites d'abord.",
     "constructionProjects": "Travaux regroupés par projet : coût total, durée restante et avancement. L'icône œil les affiche ou les masque dans la vue 3D. Dans le diagramme de Gantt, faites glisser une barre pour changer son début, et son extrémité droite pour changer sa fin.",

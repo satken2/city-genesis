@@ -125,44 +125,65 @@ public sealed class TransitRouteGeometry
         busHalfWidth = VehicleModelResolver.GetVehicleWidth(Constants.VEHICLE_BUS) * .5f;
         foreach (var data in candidates)
         {
-            if (!routePaths.Contains(data.path_id) || data.status != Constants.STATUS_ACTIVE || !paths.TryGetPathPolyline(data.path_id, out var full, false) || full.Count < 2) continue;
-            if (!paths.TryGetPathPolyline(data.path_id, out var trimmed) || trimmed.Count < 2) continue;
-            var g = new Geometry { data = data, full = new VehiclePolyline(full), trimmed = new VehiclePolyline(trimmed), rail = TrackIntersectionMeshGenerator.IsTrackType(data.path_type),
-                platform = (MasterDataStore.Instance?.GetPathMaster(data.path_variant)?.platform_width ?? 0f) > 0f };
-            g.trimStart = g.full.Project(trimmed[0]); g.trimEnd = g.full.Project(trimmed[trimmed.Count-1]);
-            if (g.rail)
-            {
-                TrackPath.GetTrackMasterParams(data, out float width, out int lanes, out _, out _, out _, out _, out _, out _);
-                g.offset = Math.Abs(TrackPath.GetTrackCenterOffset(width, Math.Max(1,lanes), 0, TrackPath.GetTrackCenterWidth(data)));
-                TrackLateralProfile profile = paths.GetTrackLateralProfile(data);
-                g.lateral = profile != null && !profile.IsUniform ? profile : null;
-                g.island = TrackPath.IsIslandPlatform(data);
-                ReadRailConnectors(data.start_node_id); ReadRailConnectors(data.end_node_id);
-            }
-            // Non-road, non-rail paths (such as ferry piers and routes) travel on the centerline; LRT walkways use tramOffset below.
-            else if (RoadMarkingRules.IsRoad(data))
-            {
-                RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
-                g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
-                g.parkingWidth = ParkedVehicleManager.OccupiedWidth(data.path_id);
-                float outward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, true, g.parkingWidth);
-                float inward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, false, g.parkingWidth);
-                // 折り返しの半径は往復の走行位置の間隔の半分。片側駐車による中心の移動は半径に含めない。
-                g.offset = Mathf.Abs(outward + inward) * .5f;
-                g.busShift = (outward - inward) * .5f;
-                g.startIncoming = -RoadMarkingRules.Outward(data, data.start_node_id);
-                g.endIncoming = -RoadMarkingRules.Outward(data, data.end_node_id);
-                if (RoadMarkingRules.HasPaint(data) && g.trimmed.Length >= 25f)
-                {
-                    g.startTurns = RoadMarkingRules.Available(data, data.start_node_id);
-                    g.endTurns = RoadMarkingRules.Available(data, data.end_node_id);
-                }
-            }
-            g.tramOffset = LrtRoadParts.IsLrt(data.path_variant) ? LrtRoadParts.Offset(data) : g.offset;
-            if (LrtRoadParts.IsEmbedded(data.path_variant))
-            { ReadRailConnectors(data.start_node_id); ReadRailConnectors(data.end_node_id); }
-            geometry[data.path_id] = g;
+            if (!routePaths.Contains(data.path_id)) continue;
+            AddGeometry(data);
         }
+    }
+
+    /// <summary>Ensure one active path is loaded into the geometry cache immediately (used when manual transit enters a branch).</summary>
+    public bool EnsurePath(int pathId)
+    {
+        if (geometry.ContainsKey(pathId)) return true;
+        if (paths == null) return false;
+        var data = paths.GetPathData(pathId);
+        if (data == null) return false;
+        if (busHalfWidth <= 0f) busHalfWidth = VehicleModelResolver.GetVehicleWidth(Constants.VEHICLE_BUS) * .5f;
+        return AddGeometry(data);
+    }
+
+    /// <summary>Full centerline length (m) of a cached path, or 0 if unavailable.</summary>
+    public float GetPathLength(int pathId) => geometry.TryGetValue(pathId, out var g) ? g.full.Length : 0f;
+
+    private bool AddGeometry(PathSummary data)
+    {
+        if (data == null || data.status != Constants.STATUS_ACTIVE || !paths.TryGetPathPolyline(data.path_id, out var full, false) || full.Count < 2) return false;
+        if (!paths.TryGetPathPolyline(data.path_id, out var trimmed) || trimmed.Count < 2) return false;
+        var g = new Geometry { data = data, full = new VehiclePolyline(full), trimmed = new VehiclePolyline(trimmed), rail = TrackIntersectionMeshGenerator.IsTrackType(data.path_type),
+            platform = (MasterDataStore.Instance?.GetPathMaster(data.path_variant)?.platform_width ?? 0f) > 0f };
+        g.trimStart = g.full.Project(trimmed[0]); g.trimEnd = g.full.Project(trimmed[trimmed.Count-1]);
+        if (g.rail)
+        {
+            TrackPath.GetTrackMasterParams(data, out float width, out int lanes, out _, out _, out _, out _, out _, out _);
+            g.offset = Math.Abs(TrackPath.GetTrackCenterOffset(width, Math.Max(1,lanes), 0, TrackPath.GetTrackCenterWidth(data)));
+            TrackLateralProfile profile = paths.GetTrackLateralProfile(data);
+            g.lateral = profile != null && !profile.IsUniform ? profile : null;
+            g.island = TrackPath.IsIslandPlatform(data);
+            ReadRailConnectors(data.start_node_id); ReadRailConnectors(data.end_node_id);
+        }
+        // Non-road, non-rail paths (such as ferry piers and routes) travel on the centerline; LRT walkways use tramOffset below.
+        else if (RoadMarkingRules.IsRoad(data))
+        {
+            RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
+            g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
+            g.parkingWidth = ParkedVehicleManager.OccupiedWidth(data.path_id);
+            float outward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, true, g.parkingWidth);
+            float inward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, false, g.parkingWidth);
+            // 折り返しの半径は往復の走行位置の間隔の半分。片側駐車による中心の移動は半径に含めない。
+            g.offset = Mathf.Abs(outward + inward) * .5f;
+            g.busShift = (outward - inward) * .5f;
+            g.startIncoming = -RoadMarkingRules.Outward(data, data.start_node_id);
+            g.endIncoming = -RoadMarkingRules.Outward(data, data.end_node_id);
+            if (RoadMarkingRules.HasPaint(data) && g.trimmed.Length >= 25f)
+            {
+                g.startTurns = RoadMarkingRules.Available(data, data.start_node_id);
+                g.endTurns = RoadMarkingRules.Available(data, data.end_node_id);
+            }
+        }
+        g.tramOffset = LrtRoadParts.IsLrt(data.path_variant) ? LrtRoadParts.Offset(data) : g.offset;
+        if (LrtRoadParts.IsEmbedded(data.path_variant))
+        { ReadRailConnectors(data.start_node_id); ReadRailConnectors(data.end_node_id); }
+        geometry[data.path_id] = g;
+        return true;
     }
 
     private void ReadRailConnectors(int node)

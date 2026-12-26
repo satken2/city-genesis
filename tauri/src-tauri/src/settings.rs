@@ -16,6 +16,55 @@ const FALLBACK_LANGUAGE: &str = "en";
 /// Regions that write Chinese in Traditional script, for tags without a script subtag (zh-TW, zh-HK, zh-MO).
 const TRADITIONAL_CHINESE_REGIONS: [&str; 3] = ["tw", "hk", "mo"];
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct GraphicsSettings {
+    /// Quality preset ("low" | "standard" | "high").
+    pub quality: String,
+    pub sun_shadows: bool,
+    pub soft_shadows: bool,
+    pub prop_shadows: bool,
+    pub grass: bool,
+    pub ambient_occlusion: bool,
+    pub smaa: bool,
+    pub msaa: bool,
+    pub motion_blur: bool,
+    pub close_models: bool,
+    pub detail_models: bool,
+    pub building_animations: bool,
+    pub building_fade: bool,
+    pub vehicles: bool,
+    pub pedestrians: bool,
+    pub sign_text: bool,
+    pub prop_distance_scale: f64,
+    pub far_distance_scale: f64,
+}
+
+impl Default for GraphicsSettings {
+    fn default() -> Self {
+        Self {
+            quality: "standard".to_string(),
+            sun_shadows: true,
+            soft_shadows: true,
+            prop_shadows: true,
+            grass: true,
+            ambient_occlusion: true,
+            smaa: true,
+            msaa: true,
+            motion_blur: true,
+            close_models: true,
+            detail_models: true,
+            building_animations: true,
+            building_fade: true,
+            vehicles: true,
+            pedestrians: true,
+            sign_text: true,
+            prop_distance_scale: 1.0,
+            far_distance_scale: 1.0,
+        }
+    }
+}
+
 /**
  * Application settings structure. Centralizes user settings such as language, font size, volume, HUD/popup
  * monitors, and hint bar/citizen voice visibility. serde's default attributes allow safe deserialization when settings are
@@ -51,6 +100,8 @@ pub struct AppSettings {
     pub autosave: bool,
     /// ターンの残り時間が進む間と計算中の空(UI の utils/settings.ts の TURN_SKIES)。
     pub turn_sky: String,
+    /// 3D 描画設定。UI の設定画面から変更し、IPC (`graphics:set`) で Unity へ同期する。
+    pub graphics: GraphicsSettings,
 }
 
 impl Default for AppSettings {
@@ -76,6 +127,7 @@ impl Default for AppSettings {
             window_help_seen: Vec::new(),
             autosave: true,
             turn_sky: "noon".to_string(),
+            graphics: GraphicsSettings::default(),
         }
     }
 }
@@ -199,6 +251,7 @@ mod tests {
         assert_eq!(settings.ui_theme, "signage");
         assert_eq!(settings.opening_presented_edition, 0);
         assert_eq!(settings.turn_sky, "noon");
+        assert_eq!(settings.graphics, GraphicsSettings::default());
     }
 
     #[test]

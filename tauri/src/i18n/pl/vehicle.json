@@ -19,6 +19,15 @@
       "outside": "Z zewnątrz"
     },
     "gone": "Tego pojazdu już nie ma.",
-    "bulkCarrier": "Masowiec"
+    "bulkCarrier": "Masowiec",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Ręcznie"
+    },
+    "controls": {
+      "path": "W: Naprzód / S: Hamowanie i wsteczny / A·D: Następny skręt / PPM + przeciągnięcie: Rozglądanie",
+      "air": "WASD: Ruch / R·F: Góra i dół / PPM + przeciągnięcie: Rozglądanie",
+      "sea": "W: Naprzód / S: Hamowanie i wsteczny / A·D: Sterowanie / PPM + przeciągnięcie: Rozglądanie"
+    }
   }
 }

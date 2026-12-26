@@ -59,9 +59,9 @@ Numeric aliases of the same geometry are registered as [terrain props](M_terrain
 
 Ordinary vehicles, public transport, ropeways, aircraft, ships, and pedestrians use `TrafficClock`, rather than Unity-wide `Time.timeScale`. Traffic pause stops this clock and [visual time](U_weather-and-lighting.md). Vehicles report positions and speeds to shared audio management instead of playing independent sounds ([sound](../programs/sound.md)).
 
-## Drive mode
+## Riding and manual control
 
-`DriveMode` lets players drive cars, ride trains, or watch moving vehicles from aboard. It reuses existing visual vehicles and moves the managed-area center to the ride position. Ride state is neither core data nor saved. Startup uses a UI round trip ([IPC](../programs/ipc.md)).
+Players can click any moving car, bus, train, aircraft, or ship to board it (`VehicleRide`) and switch between watching its automatic motion and driving it manually. It reuses existing visual vehicles and moves the managed-area center to the ride position. Cars and public transport stay on roads or tracks while the player controls speed and picks the next branch; aircraft use the same controls as fly mode, and ships steer over open water. Ride state is neither core data nor saved. The vehicle panel coordinates boarding and control mode over [IPC](../programs/ipc.md).
 
 ## Ropeway circulation
 

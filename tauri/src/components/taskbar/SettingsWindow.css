@@ -76,6 +76,10 @@
   color: var(--ui-text-body);
 }
 
+.settings-slider-value--wide {
+  width: 58px;
+}
+
 /*
  * =========================================================================
  * State display

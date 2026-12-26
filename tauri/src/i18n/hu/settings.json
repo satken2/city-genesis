@@ -4,6 +4,7 @@
     "groups": {
       "general": "Általános",
       "display": "Kijelző",
+      "graphics": "Grafika",
       "sound": "Hang",
       "system": "Rendszer",
       "about": "Névjegy",
@@ -145,6 +146,34 @@
       "label": "Közreműködők",
       "description": "A játékban felhasznált tartalmak és szoftverek jogi közleményei",
       "action": "Megtekintés"
+    },
+    "graphics": {
+      "on": "Be",
+      "off": "Ki",
+      "quality": {
+        "label": "Minőségi szint",
+        "description": "Egyszerre állítja a fák részletességi távolságát, az ablaktükröződést és az árnyékfelbontást",
+        "low": "Alacsony",
+        "standard": "Normál",
+        "high": "Magas"
+      },
+      "propDistance": "Díszítőelemek látótávolsága",
+      "farDistance": "Távoli modellek távolsága",
+      "sunShadows": "Napárnyékok",
+      "softShadows": "Lágy árnyékok",
+      "propShadows": "Fák és elemek árnyékai",
+      "grass": "Fű",
+      "ambientOcclusion": "Környezeti árnyékolás (SSAO)",
+      "smaa": "Élsimítás (SMAA)",
+      "msaa": "Élsimítás (MSAA)",
+      "motionBlur": "Mozgási elmosódás",
+      "closeModels": "Közeli modellek",
+      "detailModels": "Részletes modellek",
+      "buildingAnimations": "Épületanimációk",
+      "buildingFade": "Épületek előtűnése",
+      "vehicles": "Autók",
+      "pedestrians": "Gyalogosok",
+      "signText": "Táblafeliratok"
     }
   },
   "saveLoad": {

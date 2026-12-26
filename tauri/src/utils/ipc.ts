@@ -7,7 +7,7 @@
  */
 
 import { invoke } from "@tauri-apps/api/core";
-import type { TurnSky } from "./settings";
+import type { GraphicsSettings, TurnSky } from "./settings";
 
 /** 案内の変更・再接続時に全体を置き換える。カメラは lookUp で仰角を指定し、accidentPath の道路に事故車があればその車体を注視する。 */
 export async function sendTutorialGuide(state: import("../tutorial/model").Snapshot): Promise<void> {
@@ -129,6 +129,7 @@ export async function requestAerialCapture(saveId: string): Promise<void> {
   });
 }
 export type VehicleView = "driver" | "left" | "right" | "outside";
+export type VehicleControlKind = "path" | "air" | "sea";
 /**
  * Vehicle clicked in the 3D view. Unity sends the whole state on every change and in reply to `queryVehicle`.
  * alive turns false when the vehicle leaves the scene; view is the current ride view, null while not riding.
@@ -138,6 +139,10 @@ export type VehicleState = {
   /** Whether it has passenger seats (left/right views). Cargo vehicles only offer the driver's view. */
   seats?: boolean;
   view?: VehicleView | null;
+  /** Whether player manual driving/flying is active while riding. */
+  manual?: boolean;
+  /** Control scheme shown while driving manually ("path" for cars/transit, "air" for aircraft, "sea" for ships). */
+  control_kind?: VehicleControlKind;
 } & (
   | { kind?: undefined }
   /** Private car, van, or truck. destination_id is set only while the car actually drives to it. */
@@ -168,11 +173,9 @@ export async function rideVehicle(view: VehicleView): Promise<void> {
 export async function leaveVehicle(): Promise<void> {
   await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:leave", params: {} });
 }
-/** The 3D drive button was pressed. The cockpit holds current-language wording and responds with `openDriveMode` to start. */
-export const IPC_EVENT_DRIVE_REQUEST = "drive:request";
-/** Unity displays the boarding selection screen. Supply all wording together in the UI's current language. */
-export async function openDriveMode(labels: Record<string, string>): Promise<void> {
-  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "drive:open", params: labels });
+/** Switch the boarded vehicle between automatic watching and player manual control. */
+export async function setVehicleManual(manual: boolean): Promise<void> {
+  await invoke("send_window_action", { windowType: "vehicle_detail", entity: null, action: "vehicle:manual", params: { manual } });
 }
 /** Interior mode lifecycle notification from Unity (`interior:state`). */
 export type InteriorStateEvent = {
@@ -271,6 +274,11 @@ export const IPC_EVENT_CITIZEN_PICK_FAILED = "citizen:pick_failed";
 /** Volume for Unity sound effects/ambient audio. volume = master volume × effects volume (0–1). */
 export async function sendAmbienceVolume(volume: number): Promise<void> {
   await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "ambience:volume", params: { volume } });
+}
+
+/** 3D 描画設定を Unity (`GraphicsConfig`) へ送る。初回読み込み・設定変更・Unity 再接続時だけ送る。 */
+export async function sendGraphicsSettings(graphics: GraphicsSettings): Promise<void> {
+  await invoke("send_window_action", { windowType: "cockpit", entity: null, action: "graphics:set", params: graphics });
 }
 
 /** rain/snow range from 0=none to 3=heavy. weight is occurrence percentage under current climate/season; even zero-weight weather can be selected manually. */

@@ -16,6 +16,7 @@ public partial class VehicleManager
         private readonly VehicleManager cars;
         private readonly Vehicle vehicle;
         private bool selected;
+        private bool manual;
         private CitizenPickResult pick;
         private Vector3? arrival;
 
@@ -23,6 +24,9 @@ public partial class VehicleManager
 
         public override bool Alive => cars != null && cars.IsActive(vehicle);
         public override bool HasSeats => vehicle.vehicleType != Constants.VEHICLE_TRUCK;
+        public override string ControlKind => "path";
+        public override bool IsManual => manual && cars != null && cars.DrivenVehicle == vehicle;
+        public override string RideCaption => IsManual ? cars.ManualDriveCaption : "";
         private bool Following => pick != null && cars.FollowedVehicle == vehicle;
 
         public override void Selected()
@@ -52,10 +56,35 @@ public partial class VehicleManager
 
         public override bool Board() { FollowTrip(); return true; }
 
+        public override void Leave()
+        {
+            SetManual(false);
+        }
+
+        public override void SetManual(bool enabled)
+        {
+            if (cars == null) return;
+            if (enabled)
+            {
+                if (cars.BeginManualDrive(vehicle)) manual = true;
+            }
+            else if (manual)
+            {
+                manual = false;
+                if (cars.DrivenVehicle == vehicle) cars.EndManualDrive();
+            }
+        }
+
+        public override void UpdateManual(float dt, Camera viewCamera)
+        {
+            if (!IsManual) return;
+            cars.UpdateManualInput(dt);
+        }
+
         /// <summary>Put the car on the sampled trip from its current road. Citizen following has priority because only one car can be designated.</summary>
         private void FollowTrip()
         {
-            if (!Alive || CitizenFollow.IsFollowing || Following || pick?.trip?.steps == null || pick.step_index == null) return;
+            if (!Alive || manual || CitizenFollow.IsFollowing || Following || pick?.trip?.steps == null || pick.step_index == null) return;
             int start = pick.trip.steps.FindIndex(pick.step_index.Value, step => step.path_id == vehicle.pathId && step.forward == vehicle.forward);
             if (start >= 0) cars.AdoptFollow(vehicle, FollowRun.ForCar(pick.trip, start, arrival));
         }
@@ -77,7 +106,7 @@ public partial class VehicleManager
             state["vehicle_type"] = vehicle.vehicleType;
             state["variant"] = vehicle.variantId;
             state["citizen_id"] = pick?.citizen_id;
-            state["destination_id"] = Following ? pick.to_agent_id : (int?)null;
+            state["destination_id"] = !IsManual && Following ? pick.to_agent_id : (int?)null;
         }
     }
 }

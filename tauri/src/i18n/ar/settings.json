@@ -4,6 +4,7 @@
     "groups": {
       "general": "عام",
       "display": "الشاشة",
+      "graphics": "الرسوميات",
       "sound": "الصوت",
       "system": "النظام",
       "about": "حول",
@@ -145,6 +146,34 @@
       "label": "الاعتمادات",
       "description": "إشعارات الحقوق للمواد والبرمجيات المستخدمة في هذه اللعبة",
       "action": "عرض"
+    },
+    "graphics": {
+      "on": "مفعّل",
+      "off": "معطّل",
+      "quality": {
+        "label": "مستوى الجودة",
+        "description": "يغيّر مسافة تفاصيل الأشجار وانعكاسات النوافذ ودقة ظلال الشمس معاً",
+        "low": "منخفضة",
+        "standard": "قياسية",
+        "high": "عالية"
+      },
+      "propDistance": "مسافة رسم العناصر",
+      "farDistance": "مسافة النماذج البعيدة",
+      "sunShadows": "ظلال الشمس",
+      "softShadows": "ظلال ناعمة",
+      "propShadows": "ظلال الأشجار والعناصر",
+      "grass": "العشب",
+      "ambientOcclusion": "الإطباق المحيطي (SSAO)",
+      "smaa": "مضاد التعرّج (SMAA)",
+      "msaa": "مضاد التعرّج (MSAA)",
+      "motionBlur": "ضبابية الحركة",
+      "closeModels": "النماذج القريبة",
+      "detailModels": "النماذج المفصّلة",
+      "buildingAnimations": "حركات المباني",
+      "buildingFade": "تلاشي ظهور المباني",
+      "vehicles": "السيارات",
+      "pedestrians": "المشاة",
+      "signText": "نصوص اللوحات"
     }
   },
   "saveLoad": {

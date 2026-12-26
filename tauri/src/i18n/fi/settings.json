@@ -4,6 +4,7 @@
     "groups": {
       "general": "Yleiset",
       "display": "Näyttö",
+      "graphics": "Grafiikka",
       "sound": "Ääni",
       "system": "Järjestelmä",
       "about": "Tietoja",
@@ -145,6 +146,34 @@
       "label": "Tekijät",
       "description": "Pelissä käytettyjen aineistojen ja ohjelmistojen tekijä- ja oikeustiedot",
       "action": "Näytä"
+    },
+    "graphics": {
+      "on": "Päällä",
+      "off": "Pois",
+      "quality": {
+        "label": "Laatuasetus",
+        "description": "Muuttaa puiden yksityiskohtaetäisyyttä, ikkunaheijastuksia ja varjojen tarkkuutta yhdessä",
+        "low": "Matala",
+        "standard": "Vakio",
+        "high": "Korkea"
+      },
+      "propDistance": "Somisteiden piirtoetäisyys",
+      "farDistance": "Kaukomaallien etäisyys",
+      "sunShadows": "Auringon varjot",
+      "softShadows": "Pehmeät varjot",
+      "propShadows": "Puiden ja somisteiden varjot",
+      "grass": "Ruoho",
+      "ambientOcclusion": "Ympäristön varjostus (SSAO)",
+      "smaa": "Reunanpehmennys (SMAA)",
+      "msaa": "Reunanpehmennys (MSAA)",
+      "motionBlur": "Liikesumennus",
+      "closeModels": "Lähikuvamallit",
+      "detailModels": "Yksityiskohtaiset mallit",
+      "buildingAnimations": "Rakennusten animaatiot",
+      "buildingFade": "Rakennusten häivytys",
+      "vehicles": "Autot",
+      "pedestrians": "Jalankulkijat",
+      "signText": "Kylttien tekstit"
     }
   },
   "saveLoad": {

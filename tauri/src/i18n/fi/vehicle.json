@@ -19,6 +19,15 @@
       "outside": "Ulkoa"
     },
     "gone": "Tätä ajoneuvoa ei enää ole.",
-    "bulkCarrier": "Irtolastialus"
+    "bulkCarrier": "Irtolastialus",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuaalinen"
+    },
+    "controls": {
+      "path": "W: Eteenpäin / S: Jarru ja peruutus / A·D: Seuraava käännös / Oikea veto: Katso ympärille",
+      "air": "WASD: Liiku / R·F: Ylös ja alas / Oikea veto: Katso ympärille",
+      "sea": "W: Eteenpäin / S: Jarru ja peruutus / A·D: Ohjaa / Oikea veto: Katso ympärille"
+    }
   }
 }

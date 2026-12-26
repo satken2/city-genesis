@@ -9,7 +9,7 @@ public class ModeTextDisplay : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI modeText;
 
-    public void ShowFlyMode() => Show("Fly mode | Esc: exit");
+    public void ShowFlyMode() => Show("Fly | WASD/RF: move | Right-drag: look | Esc: exit");
 
     public void ShowCinematicMode(bool orbit, bool paused, bool hasPivot)
     {
@@ -18,8 +18,8 @@ public class ModeTextDisplay : MonoBehaviour
         Show($"{head} | Space: {space} | Shift: {(orbit ? "travel" : "orbit")} | Esc: exit");
     }
 
-    /// <summary>Text is built by <see cref="DriveMode.RideCaption"/>.</summary>
-    public void ShowDriveMode(string caption) => Show(caption);
+    /// <summary>Text is built by <see cref="VehicleRide.RideCaption"/>.</summary>
+    public void ShowRideMode(string caption) => Show(caption);
 
     public void Clear() => Show("");
 

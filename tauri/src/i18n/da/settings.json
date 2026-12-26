@@ -4,6 +4,7 @@
     "groups": {
       "general": "Generelt",
       "display": "Skærm",
+      "graphics": "Grafik",
       "sound": "Lyd",
       "system": "System",
       "about": "Om",
@@ -145,6 +146,34 @@
       "label": "Kreditering",
       "description": "Rettighedsoplysninger for de materialer og programmer, spillet bruger",
       "action": "Vis"
+    },
+    "graphics": {
+      "on": "Til",
+      "off": "Fra",
+      "quality": {
+        "label": "Kvalitetsniveau",
+        "description": "Skifter trædetaljeafstand, vinduesrefleksioner og skyggeopløsning samlet",
+        "low": "Lav",
+        "standard": "Standard",
+        "high": "Høj"
+      },
+      "propDistance": "Tegneafstand for objekter",
+      "farDistance": "Afstand for fjernmodeller",
+      "sunShadows": "Solskygger",
+      "softShadows": "Bløde skygger",
+      "propShadows": "Træ- og objektskygger",
+      "grass": "Græs",
+      "ambientOcclusion": "Omgivelsesokklusion (SSAO)",
+      "smaa": "Kantudjævning (SMAA)",
+      "msaa": "Kantudjævning (MSAA)",
+      "motionBlur": "Bevægelsessløring",
+      "closeModels": "Nærbilledemodeller",
+      "detailModels": "Detaljerede modeller",
+      "buildingAnimations": "Bygningsanimationer",
+      "buildingFade": "Indtoning af bygninger",
+      "vehicles": "Biler",
+      "pedestrians": "Fodgængere",
+      "signText": "Skiltetekst"
     }
   },
   "saveLoad": {

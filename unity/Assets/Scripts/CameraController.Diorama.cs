@@ -15,6 +15,8 @@ public partial class CameraController
     private DioramaBlurPass dioramaPass;
     private float dioramaFocusDistance; // Kept while the screen center sees no ground, such as when looking above the horizon.
 
+    public bool IsDioramaMode => isDioramaMode;
+
     public void ToggleDioramaMode()
     {
         isDioramaMode = !isDioramaMode;
@@ -29,6 +31,7 @@ public partial class CameraController
             RenderPipelineManager.beginCameraRendering -= EnqueueDioramaPass;
         }
 
+        UpdateUIButtons();
         // Leaving a Button selected also treats Space/arrow keys as Submit/Navigation.
         EventSystem.current?.SetSelectedGameObject(null);
     }

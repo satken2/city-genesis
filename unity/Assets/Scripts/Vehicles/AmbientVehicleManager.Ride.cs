@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Clicking and riding aircraft and ships. They have no GameObject, so hits are tested against the oriented model box.
@@ -48,12 +49,156 @@ public sealed partial class AmbientVehicleManager
         private readonly AmbientVehicleManager manager;
         private readonly Vehicle vehicle;
 
+        private const float ShipTurnRate = 28f;
+        private const float ShipAccel = 6f;
+        private const float ShipBrake = 12f;
+        private const float ShipCoast = 5f;
+        private const float ShipMaxReverse = 6f;
+
         public AmbientTarget(AmbientVehicleManager manager, Vehicle vehicle) { this.manager = manager; this.vehicle = vehicle; }
+
+        private bool Aircraft => IsAircraft(vehicle);
 
         public override bool Alive => manager != null && manager.vehicles.Contains(vehicle);
         public override bool HasSeats => Eyes[vehicle.spec.model].seat.HasValue;
+        public override string ControlKind => Aircraft ? "air" : "sea";
+        public override bool IsManual => vehicle.manual;
+        public override bool SteersWithLook => Aircraft;
+        public override string RideCaption => !vehicle.manual ? ""
+            : Aircraft ? "Manual | WASD/RF: fly | Right-drag: look | Esc: leave"
+            : "Manual | W/S: throttle/rev | A/D: steer | Right-drag: look | Esc: leave";
+
         public override bool Board() { manager.ridden = vehicle; return true; }
-        public override void Leave() { if (manager != null) manager.ridden = null; }
+        public override void Leave()
+        {
+            SetManual(false);
+            if (manager != null) manager.ridden = null;
+        }
+
+        public override void SetManual(bool enabled)
+        {
+            if (manager == null || vehicle.manual == enabled) return;
+            if (enabled)
+            {
+                vehicle.routeLength = float.PositiveInfinity;
+                vehicle.expiresAt = float.PositiveInfinity;
+                if (Aircraft)
+                {
+                    vehicle.manualLift = vehicle.flight != null ? vehicle.flight.lift : Mathf.Max(0f, -vehicle.model.bounds.min.y);
+                    if (vehicle.flight != null)
+                    {
+                        VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, vehicle.flight.agentId);
+                        vehicle.flight = null;
+                    }
+                    // Freeze immediately on ground or in the air so manual flight starts cleanly from a hover/stop.
+                    vehicle.speed = 0f;
+                    vehicle.climb = 0f;
+                    vehicle.manualVelocity = 0f;
+                }
+                else
+                {
+                    vehicle.call = null;
+                    vehicle.manualVelocity = vehicle.speed;
+                }
+                vehicle.manual = true;
+                return;
+            }
+
+            vehicle.manual = false;
+            vehicle.climb = 0f;
+            if (Aircraft)
+            {
+                Vector3 world = vehicle.position + manager.Offset;
+                float ground = Utils.GetGroundHeight(world) + vehicle.manualLift;
+                if (world.y <= ground + 5f)
+                {
+                    // Stay parked where landed instead of flying through terrain.
+                    vehicle.speed = 0f;
+                    vehicle.routeLength = float.PositiveInfinity;
+                }
+                else
+                {
+                    float minSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 80f;
+                    float maxSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 120f;
+                    vehicle.speed = Mathf.Clamp(vehicle.speed, minSpd, maxSpd);
+                    vehicle.travelled = 0f;
+                    vehicle.routeLength = AirRouteHalfLength * 2f;
+                }
+            }
+            else
+            {
+                float minSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 3.5f;
+                float maxSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 6f;
+                vehicle.speed = Mathf.Clamp(Mathf.Abs(vehicle.manualVelocity), minSpd, maxSpd);
+                vehicle.targetHeading = vehicle.heading;
+                vehicle.decisionTimer = 0f;
+                vehicle.expiresAt = TrafficClock.Time + ShipLifetimeMin;
+            }
+        }
+
+        public override void ApplyManualLookDelta(float deltaYaw)
+        {
+            if (vehicle.manual && Aircraft)
+                vehicle.heading = Mathf.Repeat(vehicle.heading + deltaYaw, 360f);
+        }
+
+        public override void UpdateManual(float dt, Camera viewCamera)
+        {
+            if (!vehicle.manual || manager == null || dt <= 0f) return;
+            if (Aircraft)
+            {
+                if (!Application.isFocused || viewCamera == null || CameraController.Instance == null)
+                {
+                    vehicle.speed = 0f;
+                    return;
+                }
+                Vector3 world = vehicle.position + manager.Offset;
+                Vector3 nextWorld = CameraController.Instance.ComputeFlyMovement(world, viewCamera.transform, dt);
+                float minY = Utils.GetGroundHeight(nextWorld) + vehicle.manualLift;
+                if (nextWorld.y < minY) nextWorld.y = minY;
+                vehicle.speed = (nextWorld - world).magnitude / Mathf.Max(.0001f, dt);
+                vehicle.position = nextWorld - manager.Offset;
+                return;
+            }
+
+            bool focused = Application.isFocused;
+            bool forwardKey = focused && InputUtil.KeyPressed(Key.W);
+            bool reverseKey = focused && InputUtil.KeyPressed(Key.S);
+            float maxForward = Mathf.Max(14f, (vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 5f) * 3f);
+            if (forwardKey && !reverseKey)
+            {
+                float rate = vehicle.manualVelocity < 0f ? ShipBrake : ShipAccel;
+                vehicle.manualVelocity = Mathf.MoveTowards(vehicle.manualVelocity, maxForward, rate * dt);
+            }
+            else if (reverseKey && !forwardKey)
+            {
+                float rate = vehicle.manualVelocity > 0f ? ShipBrake : ShipAccel;
+                vehicle.manualVelocity = Mathf.MoveTowards(vehicle.manualVelocity, -ShipMaxReverse, rate * dt);
+            }
+            else
+            {
+                vehicle.manualVelocity = Mathf.MoveTowards(vehicle.manualVelocity, 0f, ShipCoast * dt);
+            }
+
+            if (focused)
+            {
+                float steer = 0f;
+                if (InputUtil.KeyPressed(Key.A) || InputUtil.KeyPressed(Key.LeftArrow)) steer -= 1f;
+                if (InputUtil.KeyPressed(Key.D) || InputUtil.KeyPressed(Key.RightArrow)) steer += 1f;
+                if (steer != 0f) vehicle.heading = Mathf.Repeat(vehicle.heading + steer * ShipTurnRate * dt, 360f);
+            }
+
+            if (Mathf.Abs(vehicle.manualVelocity) > 1e-4f)
+            {
+                Vector3 nextPos = vehicle.position + vehicle.Direction * (vehicle.manualVelocity * dt);
+                nextPos.y = 0f;
+                if (manager.IsNavigableSea(nextPos))
+                    vehicle.position = nextPos;
+                else
+                    vehicle.manualVelocity = 0f;
+            }
+            vehicle.speed = Mathf.Abs(vehicle.manualVelocity);
+        }
 
         public override bool TryGetPose(out Vector3 position, out Quaternion rotation)
         {

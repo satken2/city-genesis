@@ -4,6 +4,7 @@
     "groups": {
       "general": "Chung",
       "display": "Màn hình",
+      "graphics": "Đồ họa",
       "sound": "Âm thanh",
       "system": "Hệ thống",
       "about": "Thông tin",
@@ -145,6 +146,34 @@
       "label": "Ghi công",
       "description": "Thông tin bản quyền của tài nguyên và phần mềm được dùng trong trò chơi",
       "action": "Xem"
+    },
+    "graphics": {
+      "on": "Bật",
+      "off": "Tắt",
+      "quality": {
+        "label": "Mức chất lượng",
+        "description": "Thay đổi đồng thời khoảng cách chi tiết cây, phản chiếu cửa sổ và độ phân giải bóng nắng",
+        "low": "Thấp",
+        "standard": "Tiêu chuẩn",
+        "high": "Cao"
+      },
+      "propDistance": "Khoảng cách hiển thị vật trang trí",
+      "farDistance": "Khoảng cách mô hình xa",
+      "sunShadows": "Bóng mặt trời",
+      "softShadows": "Bóng mềm",
+      "propShadows": "Bóng cây và vật trang trí",
+      "grass": "Cỏ",
+      "ambientOcclusion": "Che khuất môi trường (SSAO)",
+      "smaa": "Khử răng cưa (SMAA)",
+      "msaa": "Khử răng cưa (MSAA)",
+      "motionBlur": "Làm mờ chuyển động",
+      "closeModels": "Mô hình cận cảnh",
+      "detailModels": "Mô hình chi tiết",
+      "buildingAnimations": "Hoạt ảnh công trình",
+      "buildingFade": "Hiệu ứng hiện dần công trình",
+      "vehicles": "Ô tô",
+      "pedestrians": "Người đi bộ",
+      "signText": "Chữ trên biển hiệu"
     }
   },
   "saveLoad": {

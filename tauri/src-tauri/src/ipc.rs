@@ -868,10 +868,6 @@ pub fn handle_incoming_message(
             // Reason the citizen associated with a clicked vehicle or pedestrian could not be inferred. The persistent cockpit displays a notification.
             let _ = app.emit_to(window::LABEL_COCKPIT, "citizen:pick_failed", envelope.payload);
         }
-        "drive:request" => {
-            // 3D view drive button. The cockpit holds the selection screen text in the current language and responds with drive:open to start.
-            let _ = app.emit_to(window::LABEL_COCKPIT, "drive:request", envelope.payload);
-        }
         "camera:thumbnail_captured" => {
             // Response to camera:capture_thumbnail (capture immediately before saving). The requesting window identifies its request by id.
             let _ = app.emit("camera:thumbnail_captured", envelope.payload);

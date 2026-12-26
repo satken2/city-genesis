@@ -670,7 +670,6 @@ public sealed partial class InteriorMode : MonoBehaviour
 
     private void CloseCompetingModes()
     {
-        DriveMode.Instance?.Close(true);
         VehicleRide.Instance?.Leave();
         CitizenFollow.Instance?.Stop(true);
         RadialMenuController.Instance?.CloseAndCancel();

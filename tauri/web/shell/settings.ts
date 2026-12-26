@@ -1,4 +1,5 @@
 import { languageFromLocaleTag } from "../../src/utils/locale";
+import { DEFAULT_GRAPHICS_SETTINGS, GRAPHICS_QUALITIES, type GraphicsQuality, type GraphicsSettings } from "../../src/utils/settings";
 
 /**
  * アプリの設定。`src-tauri/src/settings.rs` の移植で、項目と既定値は Rust の AppSettings と同じ。
@@ -22,6 +23,7 @@ export interface AppSettings {
   window_help_seen: string[];
   autosave: boolean;
   turn_sky: string;
+  graphics: GraphicsSettings;
 }
 
 const STORAGE_KEY = "city-genesis.settings";
@@ -44,6 +46,42 @@ function defaults(): AppSettings {
     window_help_seen: [],
     autosave: true,
     turn_sky: "noon",
+    graphics: { ...DEFAULT_GRAPHICS_SETTINGS },
+  };
+}
+
+function normalizeGraphics(raw: unknown): GraphicsSettings {
+  const base = DEFAULT_GRAPHICS_SETTINGS;
+  if (raw === null || typeof raw !== "object") return { ...base };
+  const value = raw as Record<string, unknown>;
+  const flag = (key: keyof GraphicsSettings): boolean =>
+    typeof value[key] === "boolean" ? (value[key] as boolean) : (base[key] as boolean);
+  const scale = (key: "prop_distance_scale" | "far_distance_scale"): number =>
+    typeof value[key] === "number" && Number.isFinite(value[key])
+      ? Math.max(0.25, Math.min(2, value[key] as number))
+      : base[key];
+  const quality = typeof value.quality === "string" && (GRAPHICS_QUALITIES as readonly string[]).includes(value.quality)
+    ? (value.quality as GraphicsQuality)
+    : base.quality;
+  return {
+    quality,
+    sun_shadows: flag("sun_shadows"),
+    soft_shadows: flag("soft_shadows"),
+    prop_shadows: flag("prop_shadows"),
+    grass: flag("grass"),
+    ambient_occlusion: flag("ambient_occlusion"),
+    smaa: flag("smaa"),
+    msaa: flag("msaa"),
+    motion_blur: flag("motion_blur"),
+    close_models: flag("close_models"),
+    detail_models: flag("detail_models"),
+    building_animations: flag("building_animations"),
+    building_fade: flag("building_fade"),
+    vehicles: flag("vehicles"),
+    pedestrians: flag("pedestrians"),
+    sign_text: flag("sign_text"),
+    prop_distance_scale: scale("prop_distance_scale"),
+    far_distance_scale: scale("far_distance_scale"),
   };
 }
 
@@ -72,6 +110,7 @@ function normalize(raw: unknown): AppSettings {
     window_help_seen: pick("window_help_seen", (v) => Array.isArray(v) && v.every((item) => typeof item === "string")),
     autosave: pick("autosave", (v) => typeof v === "boolean"),
     turn_sky: pick("turn_sky", (v) => typeof v === "string"),
+    graphics: normalizeGraphics(value.graphics),
   };
 }
 

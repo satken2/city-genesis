@@ -48,7 +48,6 @@
  *
  * This is the only HUD window guaranteed to exist once, so it owns BGM playback and opening windows for 3D
  * object selections, preventing duplicate playback/opening.
- * It also handles the 3D view's `drive:request` so the selection screen receives text in the current language.
  */
 import { PLAY_MODE_DIORAMA, PLAY_MODE_SCENARIO } from "../../constants";
 
@@ -60,12 +59,10 @@ import { useTranslation } from "react-i18next";
 
 import {
   sendChangeState,
-  openDriveMode,
   sendRemoveObjectConfirmResult,
   IPC_EVENT_REMOVE_OBJECT_REQUEST_CONFIRM,
   IPC_EVENT_WORLD_SELECT_OBJECT,
   IPC_EVENT_CITIZEN_PICK_FAILED,
-  IPC_EVENT_DRIVE_REQUEST,
 } from "../../utils/ipc";
 import { clearFollowedCitizen, listenFollowState } from "../../utils/citizenTracking";
 import { showNotification } from "../../utils/notification";
@@ -74,6 +71,7 @@ import { useHintbarText } from "../../utils/hintbar";
 import { formatEpochDate } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
 import { BgmManager } from "../../utils/bgm";
+import { GraphicsSettingsSync } from "../../utils/graphicsSettings";
 import { playSound } from "../../utils/playSound";
 import uiConfirmTickSound from "../../assets/sounds/ui-confirm-tick.opus";
 import { requestConfirm } from "../../utils/confirmDialog";
@@ -150,11 +148,13 @@ export function Cockpit() {
     return () => observer.disconnect();
   }, [visible]);
 
-  // Manage the BGM controller lifecycle.
+  // Manage the BGM controller and Unity graphics settings synchronization lifecycle.
   useEffect(() => {
     const bgm = new BgmManager();
+    const graphics = new GraphicsSettingsSync();
     return () => {
       bgm.destroy();
+      graphics.destroy();
     };
   }, []);
 
@@ -254,36 +254,6 @@ export function Cockpit() {
       unlisten?.();
     };
   }, [t]);
-
-  /**
-   * Start request from the 3D drive button. Exit persistent bulldozer/district editing modes, then start with
-   * selection text in the current language.
-   * Reject requests until City Hall has been placed.
-   */
-  useEffect(() => {
-    const appWindow = getCurrentWindow();
-    let unlisten: (() => void) | undefined;
-    // Unity treats a second drive:open as a close, so a listener left behind by a cleanup that ran before
-    // registration finished (as StrictMode does in development) would close the drive right after opening it.
-    let disposed = false;
-    appWindow
-      .listen(IPC_EVENT_DRIVE_REQUEST, () => {
-        if (isLocked) return;
-        void (async () => {
-          if (mode !== null) {
-            await sendChangeState("STATE_NORMAL", undefined, "cockpit");
-            await setHudMode(null);
-          }
-          await openDriveMode(t("drive", { returnObjects: true }) as Record<string, string>);
-        })().catch(console.error);
-      })
-      .then((fn) => (disposed ? fn() : (unlisten = fn)))
-      .catch(console.error);
-    return () => {
-      disposed = true;
-      unlisten?.();
-    };
-  }, [isLocked, mode, t]);
 
   // Clear notifications on session disconnection so reloading a different city
   // does not retain the previous city's count badge.

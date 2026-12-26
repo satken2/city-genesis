@@ -140,7 +140,6 @@ public sealed partial class PedestrianManager : MonoBehaviour
             scanTimer = Mathf.Max(.1f, rangeScanInterval);
         }
         if (TrafficClock.Paused) return;
-        dt *= DriveMode.SpeedMultiplier;
         if (MasterDataStore.Instance?.GeneralParams != null)
             SlowWalkSpeed = Mathf.Max(.1f, WalkSpeed * (1 - walkSpeedJitter));
         MovePedestrians(dt, center);

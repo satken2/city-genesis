@@ -4,6 +4,7 @@
     "groups": {
       "general": "일반",
       "display": "화면",
+      "graphics": "그래픽",
       "sound": "사운드",
       "system": "시스템",
       "about": "정보",
@@ -145,6 +146,34 @@
       "label": "크레디트",
       "description": "본 작품에 사용된 소재·소프트웨어의 저작권 표기입니다",
       "action": "보기"
+    },
+    "graphics": {
+      "on": "켜기",
+      "off": "끄기",
+      "quality": {
+        "label": "품질 프리셋",
+        "description": "나무 세부 거리, 창문 반사, 태양 그림자 해상도를 한꺼번에 변경합니다",
+        "low": "낮음",
+        "standard": "표준",
+        "high": "높음"
+      },
+      "propDistance": "소품 렌더링 거리",
+      "farDistance": "원경 모델 거리",
+      "sunShadows": "태양 그림자",
+      "softShadows": "부드러운 그림자",
+      "propShadows": "나무 및 소품 그림자",
+      "grass": "잔디",
+      "ambientOcclusion": "앰비언트 오클루전 (SSAO)",
+      "smaa": "안티앨리어싱 (SMAA)",
+      "msaa": "안티앨리어싱 (MSAA)",
+      "motionBlur": "모션 블러",
+      "closeModels": "근접 모델",
+      "detailModels": "상세 모델",
+      "buildingAnimations": "건물 애니메이션",
+      "buildingFade": "건물 페이드인",
+      "vehicles": "차량",
+      "pedestrians": "보행자",
+      "signText": "간판 텍스트"
     }
   },
   "saveLoad": {

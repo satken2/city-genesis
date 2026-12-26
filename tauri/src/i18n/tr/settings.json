@@ -4,6 +4,7 @@
     "groups": {
       "general": "Genel",
       "display": "Ekran",
+      "graphics": "Grafikler",
       "sound": "Ses",
       "system": "Sistem",
       "about": "Hakkında",
@@ -145,6 +146,34 @@
       "label": "Emeği geçenler",
       "description": "Bu oyunda kullanılan materyal ve yazılımların hak bildirimleri",
       "action": "Görüntüle"
+    },
+    "graphics": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "quality": {
+        "label": "Kalite Ön Ayarı",
+        "description": "Ağaç detay mesafesi, pencere yansımaları ve güneş gölge çözünürlüğünü birlikte değiştirir",
+        "low": "Düşük",
+        "standard": "Standart",
+        "high": "Yüksek"
+      },
+      "propDistance": "Nesne Çizim Mesafesi",
+      "farDistance": "Uzak Model Mesafesi",
+      "sunShadows": "Güneş Gölgeleri",
+      "softShadows": "Yumuşak Gölgeler",
+      "propShadows": "Ağaç ve Nesne Gölgeleri",
+      "grass": "Çimen",
+      "ambientOcclusion": "Ortam Perdeleme (SSAO)",
+      "smaa": "Kenar Yumuşatma (SMAA)",
+      "msaa": "Kenar Yumuşatma (MSAA)",
+      "motionBlur": "Hareket Bulanıklığı",
+      "closeModels": "Yakın Çekim Modelleri",
+      "detailModels": "Detaylı Modeller",
+      "buildingAnimations": "Bina Animasyonları",
+      "buildingFade": "Bina Yumuşak Geçişi",
+      "vehicles": "Arabalar",
+      "pedestrians": "Yayalar",
+      "signText": "Tabela Yazıları"
     }
   },
   "saveLoad": {

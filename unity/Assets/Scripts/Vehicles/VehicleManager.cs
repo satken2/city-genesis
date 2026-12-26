@@ -114,7 +114,7 @@ public partial class VehicleManager : MonoBehaviour
     /// Whether to run at all. With cars switched off in the graphics settings, run only for a ride or a followed citizen,
     /// whose car is spawned on request; ambient cars stay absent (CommitRoads).
     /// </summary>
-    private static bool Wanted => GraphicsConfig.Vehicles || DriveMode.IsOpen || CitizenFollow.IsFollowing;
+    private static bool Wanted => GraphicsConfig.Vehicles || VehicleRide.IsRiding || CitizenFollow.IsFollowing;
 
     private void Awake()
     {
@@ -194,7 +194,7 @@ public partial class VehicleManager : MonoBehaviour
             scanTimer = Mathf.Max(.1f, rangeScanInterval);
         }
         if (seeding) FillNewCoverage();
-        float trafficDt = dt * DriveMode.SpeedMultiplier * TrafficClock.Scale;
+        float trafficDt = dt * TrafficClock.Scale;
         // Reevaluate following gaps in small increments even during fast-forward to avoid jumping past leading cars.
         for (float left = trafficDt; left > .00001f; left -= Mathf.Min(left, 1f / 30f))
             MoveVehicles(Mathf.Min(left, 1f / 30f), center);
@@ -216,7 +216,7 @@ public partial class VehicleManager : MonoBehaviour
     /// </summary>
     public static Vector3 ResolveTrafficCenter(CameraCellChecker checker, float maxLead)
     {
-        if (DriveMode.TryGetLoadCenter(out var ride) || VehicleRide.TryGetLoadCenter(out ride)) return ride;
+        if (VehicleRide.TryGetLoadCenter(out var ride)) return ride;
         if (CitizenFollow.TryGetLoadCenter(out var follow)) return follow;
         var camera = Camera.main;
         Vector3 center = checker != null ? checker.CurrentWorldPosition : (camera != null ? camera.transform.position : Vector3.zero);
@@ -816,14 +816,47 @@ public partial class VehicleManager : MonoBehaviour
                         gap = Mathf.Min(gap, v.Remaining - v.queue.Length*.5f
                             - LevelCrossingCycle.StopOffset + RoadMotionControl.StopMargin);
                     }
-                    if (v.holdAtEnd && (crossing == null || v.Remaining > v.queue.Length*.5f + .28f))
+                    if (v != DrivenVehicle && v.holdAtEnd && (crossing == null || v.Remaining > v.queue.Length*.5f + .28f))
                     {
                         float stop = v.Remaining - (crossing == null ? 0 : LevelCrossingCycle.StopOffset);
                         gap = Mathf.Min(gap,RoadMotionControl.StopLineGap(stop,v.motionRemaining,free));
                     }
                 }
-                v.speed=RoadMotionControl.FollowingSpeed(free,v.speed,gap,dt);
-                v.connectorSpeed=v.speed;
+                if (v == DrivenVehicle)
+                {
+                    if (manualVelocity < 0f)
+                    {
+                        float backDist = -manualVelocity * dt;
+                        if (v.InIntersection)
+                        {
+                            v.connectorS -= backDist;
+                            if (v.connectorS <= 0f) { v.connectorS = 0f; manualVelocity = 0f; }
+                        }
+                        else
+                        {
+                            float nextS = v.s + (v.forward ? -backDist : backDist);
+                            float clamped = Mathf.Clamp(nextS, 0f, v.TotalLength);
+                            if (!Mathf.Approximately(nextS, clamped)) manualVelocity = 0f;
+                            v.s = clamped;
+                        }
+                        v.speed = Mathf.Abs(manualVelocity);
+                        v.connectorSpeed = v.speed;
+                        v.age += dt;
+                        remaining = 0f;
+                    }
+                    else
+                    {
+                        float allowed = RoadMotionControl.FollowingSpeed(Mathf.Max(manualVelocity, 0f), manualVelocity, gap, dt);
+                        v.speed = Mathf.Min(manualVelocity, allowed);
+                        v.connectorSpeed = v.speed;
+                        manualVelocity = v.speed;
+                    }
+                }
+                else
+                {
+                    v.speed=RoadMotionControl.FollowingSpeed(free,v.speed,gap,dt);
+                    v.connectorSpeed=v.speed;
+                }
                 v.motionRemaining-=dt;
             }
             bool invalid = false;
@@ -890,6 +923,7 @@ public partial class VehicleManager : MonoBehaviour
                     if (!Transition(v))
                     {
                         // Do not remove cars immediately at dead ends without exits or use them to balance counts. If immobile past the deadline, remove as blocked cars.
+                        if (v == DrivenVehicle) manualVelocity = 0f;
                         v.age += remaining; remaining = 0; break;
                     }
                     continue;
@@ -953,7 +987,7 @@ public partial class VehicleManager : MonoBehaviour
             if (v == DrivenVehicle) chosen = ChooseDriveCandidate(v);
             next = candidates[chosen].road; nextForward = candidates[chosen].forward;
         }
-        if (v == DrivenVehicle) RequestedDrivePath = -1;
+        if (v == DrivenVehicle) { RequestedDrivePath = -1; manualBranchPath = -1; }
         if (next.data.path_id != v.pathId) { v.previousPath2 = v.previousPath; v.previousPath = v.pathId; }
         v.Sample(out Vector3 p0, out Vector3 t0);
         v.entryPath = v.pathId; v.entryForward = v.forward; v.entryLane = v.lane; v.entryLength = v.TotalLength;
@@ -1042,8 +1076,7 @@ public partial class VehicleManager : MonoBehaviour
     private void Despawn(int index)
     {
         var v = active[index];
-        if (v == DrivenVehicle) DrivenVehicle = null;
-        if (v == WatchedVehicle) WatchedVehicle = null;
+        if (v == DrivenVehicle) { DrivenVehicle = null; manualVelocity = 0f; manualBranchPath = -1; manualBranches.Clear(); }
         if (v == FollowedVehicle) EndFollowRun();
         if (v.go != null)
         {

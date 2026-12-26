@@ -76,7 +76,7 @@ public sealed class RopewayCabinManager : MonoBehaviour
         if (paths == null) paths = FindAnyObjectByType<PathManager>();
         if (paths == null || Camera.main == null || CameraCellChecker.Instance == null || MasterDataStore.Instance == null) return;
         center = CameraCellChecker.Instance.CurrentWorldPosition;
-        if (DriveMode.TryGetLoadCenter(out var rideCenter) || VehicleRide.TryGetLoadCenter(out rideCenter)) center = rideCenter;
+        if (VehicleRide.TryGetLoadCenter(out var rideCenter)) center = rideCenter;
         if (worker == null && Time.unscaledTime >= nextScan)
         {
             nextScan = Time.unscaledTime + .5f;

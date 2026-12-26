@@ -4,6 +4,7 @@
     "groups": {
       "general": "常规",
       "display": "画面",
+      "graphics": "图形",
       "sound": "声音",
       "system": "系统",
       "about": "信息",
@@ -145,6 +146,34 @@
       "label": "鸣谢",
       "description": "本作所使用素材与软件的版权标示",
       "action": "查看"
+    },
+    "graphics": {
+      "on": "开",
+      "off": "关",
+      "quality": {
+        "label": "画质预设",
+        "description": "同时切换树木细节距离、窗户反射与太阳阴影分辨率",
+        "low": "低",
+        "standard": "标准",
+        "high": "高"
+      },
+      "propDistance": "装饰物绘制距离",
+      "farDistance": "远景模型距离",
+      "sunShadows": "太阳阴影",
+      "softShadows": "柔和阴影",
+      "propShadows": "树木与装饰物阴影",
+      "grass": "草地",
+      "ambientOcclusion": "环境光遮蔽 (SSAO)",
+      "smaa": "抗锯齿 (SMAA)",
+      "msaa": "抗锯齿 (MSAA)",
+      "motionBlur": "动态模糊",
+      "closeModels": "近景精细模型",
+      "detailModels": "详细模型",
+      "buildingAnimations": "建筑动画",
+      "buildingFade": "建筑淡入",
+      "vehicles": "车辆",
+      "pedestrians": "行人",
+      "signText": "招牌文字"
     }
   },
   "saveLoad": {

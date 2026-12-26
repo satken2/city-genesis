@@ -4,6 +4,7 @@
     "groups": {
       "general": "Ogólne",
       "display": "Ekran",
+      "graphics": "Grafika",
       "sound": "Dźwięk",
       "system": "System",
       "about": "Informacje",
@@ -145,6 +146,34 @@
       "label": "Twórcy i licencje",
       "description": "Informacje o prawach do materiałów i oprogramowania użytych w grze",
       "action": "Pokaż"
+    },
+    "graphics": {
+      "on": "Wł.",
+      "off": "Wył.",
+      "quality": {
+        "label": "Poziom jakości",
+        "description": "Wspólnie zmienia zasięg detali drzew, odbicia w oknach i rozdzielczość cieni",
+        "low": "Niska",
+        "standard": "Standardowa",
+        "high": "Wysoka"
+      },
+      "propDistance": "Zasięg obiektów otoczenia",
+      "farDistance": "Zasięg dalekich modeli",
+      "sunShadows": "Cienie słońca",
+      "softShadows": "Miękkie cienie",
+      "propShadows": "Cienie drzew i obiektów",
+      "grass": "Trawa",
+      "ambientOcclusion": "Okluzja otoczenia (SSAO)",
+      "smaa": "Wygładzanie krawędzi (SMAA)",
+      "msaa": "Wygładzanie krawędzi (MSAA)",
+      "motionBlur": "Rozmycie ruchu",
+      "closeModels": "Modele zbliżeń",
+      "detailModels": "Modele szczegółowe",
+      "buildingAnimations": "Animacje budynków",
+      "buildingFade": "Płynne pojawianie budynków",
+      "vehicles": "Samochody",
+      "pedestrians": "Piesi",
+      "signText": "Napisy na szyldach"
     }
   },
   "saveLoad": {

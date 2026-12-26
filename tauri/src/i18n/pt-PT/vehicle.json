@@ -19,6 +19,15 @@
       "outside": "Exterior"
     },
     "gone": "Este veículo já não está aqui.",
-    "bulkCarrier": "Graneleiro"
+    "bulkCarrier": "Graneleiro",
+    "mode": {
+      "auto": "Automático",
+      "manual": "Manual"
+    },
+    "controls": {
+      "path": "W: Avançar / S: Travar e marcha-atrás / A·D: Próximo desvio / Arrastar botão direito: Olhar",
+      "air": "WASD: Mover / R·F: Subir e descer / Arrastar botão direito: Olhar",
+      "sea": "W: Avançar / S: Travar e marcha-atrás / A·D: Virar / Arrastar botão direito: Olhar"
+    }
   }
 }

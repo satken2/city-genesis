@@ -25,6 +25,7 @@ import {
   leaveVehicle,
   queryVehicle,
   rideVehicle,
+  setVehicleManual,
   type VehicleState,
   type VehicleView,
 } from "../../utils/ipc";
@@ -154,6 +155,8 @@ export function VehiclePanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   }
 
   const views: VehicleView[] = vehicle.seats ? ["driver", "left", "right", "outside"] : ["driver", "outside"];
+  const manual = vehicle.manual === true;
+  const controlKind = vehicle.control_kind ?? "path";
 
   return (
     <div className="agent-detail">
@@ -169,19 +172,42 @@ export function VehiclePanel({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       )}
       {riding && (
-        <div className="agent-detail-tabs vehicle-panel__views">
-          {views.map((view) => (
+        <>
+          <div className="agent-detail-tabs vehicle-panel__views">
+            {views.map((view) => (
+              <button
+                key={view}
+                type="button"
+                className={`agent-detail-tab${view === vehicle.view ? " agent-detail-tab--active" : ""}`}
+                aria-pressed={view === vehicle.view}
+                onClick={() => void rideVehicle(view).catch(console.error)}
+              >
+                {t(`vehicle.view.${view}`)}
+              </button>
+            ))}
+          </div>
+          <div className="agent-detail-tabs vehicle-panel__mode">
             <button
-              key={view}
               type="button"
-              className={`agent-detail-tab${view === vehicle.view ? " agent-detail-tab--active" : ""}`}
-              aria-pressed={view === vehicle.view}
-              onClick={() => void rideVehicle(view).catch(console.error)}
+              className={`agent-detail-tab${!manual ? " agent-detail-tab--active" : ""}`}
+              aria-pressed={!manual}
+              onClick={() => void setVehicleManual(false).catch(console.error)}
             >
-              {t(`vehicle.view.${view}`)}
+              {t("vehicle.mode.auto")}
             </button>
-          ))}
-        </div>
+            <button
+              type="button"
+              className={`agent-detail-tab${manual ? " agent-detail-tab--active" : ""}`}
+              aria-pressed={manual}
+              onClick={() => void setVehicleManual(true).catch(console.error)}
+            >
+              {t("vehicle.mode.manual")}
+            </button>
+          </div>
+          {manual && (
+            <p className="vehicle-panel__controls">{t(`vehicle.controls.${controlKind}`)}</p>
+          )}
+        </>
       )}
       {vehicle.alive ? (
         <button

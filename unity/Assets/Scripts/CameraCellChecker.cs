@@ -51,7 +51,6 @@ public class CameraCellChecker : MonoBehaviour
         if (!viewState.Update(gameCamera)) return;
         Vector3 centerPoint;
         if (!InteriorMode.TryGetLoadCenter(out centerPoint)
-            && !DriveMode.TryGetLoadCenter(out centerPoint)
             && !VehicleRide.TryGetLoadCenter(out centerPoint)
             && !TryGetGroundHitPoint(out centerPoint)) centerPoint = gameCamera.transform.position;
         CurrentWorldPosition = centerPoint;

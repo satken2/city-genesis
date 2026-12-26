@@ -19,6 +19,15 @@
       "outside": "Utifrån"
     },
     "gone": "Det här fordonet är borta.",
-    "bulkCarrier": "Bulkfartyg"
+    "bulkCarrier": "Bulkfartyg",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuell"
+    },
+    "controls": {
+      "path": "W: Framåt / S: Broms & back / A·D: Nästa avfart / Högerdra: Se dig omkring",
+      "air": "WASD: Flytta / R·F: Upp & ned / Högerdra: Se dig omkring",
+      "sea": "W: Framåt / S: Broms & back / A·D: Styr / Högerdra: Se dig omkring"
+    }
   }
 }

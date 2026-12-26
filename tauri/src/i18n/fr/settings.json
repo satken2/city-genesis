@@ -4,6 +4,7 @@
     "groups": {
       "general": "Général",
       "display": "Affichage",
+      "graphics": "Graphismes",
       "sound": "Son",
       "system": "Système",
       "about": "Informations",
@@ -145,6 +146,34 @@
       "label": "Crédits",
       "description": "Attributions des ressources et logiciels utilisés dans ce jeu",
       "action": "Afficher"
+    },
+    "graphics": {
+      "on": "Activé",
+      "off": "Désactivé",
+      "quality": {
+        "label": "Préréglage qualité",
+        "description": "Règle ensemble la distance de détail des arbres, les reflets des fenêtres et la résolution des ombres",
+        "low": "Faible",
+        "standard": "Standard",
+        "high": "Élevée"
+      },
+      "propDistance": "Distance d’affichage des décors",
+      "farDistance": "Distance des modèles lointains",
+      "sunShadows": "Ombres du soleil",
+      "softShadows": "Ombres douces",
+      "propShadows": "Ombres des arbres et décors",
+      "grass": "Herbe",
+      "ambientOcclusion": "Occlusion ambiante (SSAO)",
+      "smaa": "Anticrénelage (SMAA)",
+      "msaa": "Anticrénelage (MSAA)",
+      "motionBlur": "Flou de mouvement",
+      "closeModels": "Modèles rapprochés",
+      "detailModels": "Modèles détaillés",
+      "buildingAnimations": "Animations des bâtiments",
+      "buildingFade": "Fondu des bâtiments",
+      "vehicles": "Voitures",
+      "pedestrians": "Piétons",
+      "signText": "Texte des enseignes"
     }
   },
   "saveLoad": {

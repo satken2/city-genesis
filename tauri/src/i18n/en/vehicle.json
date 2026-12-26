@@ -19,6 +19,15 @@
       "outside": "Outside"
     },
     "gone": "This vehicle is gone.",
-    "bulkCarrier": "Bulk carrier"
+    "bulkCarrier": "Bulk carrier",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manual"
+    },
+    "controls": {
+      "path": "W: Forward / S: Brake & reverse / A·D: Next turn / Right-drag: Look around",
+      "air": "WASD: Move / R·F: Up & down / Right-drag: Look around",
+      "sea": "W: Forward / S: Brake & reverse / A·D: Steer / Right-drag: Look around"
+    }
   }
 }

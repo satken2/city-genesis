@@ -19,6 +19,15 @@
       "outside": "Esterno"
     },
     "gone": "Questo veicolo non c’è più.",
-    "bulkCarrier": "Portarinfuse"
+    "bulkCarrier": "Portarinfuse",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuale"
+    },
+    "controls": {
+      "path": "W: Avanti / S: Frena e retromarcia / A·D: Prossima svolta / Trascina tasto destro: Guardati intorno",
+      "air": "WASD: Muovi / R·F: Sali e scendi / Trascina tasto destro: Guardati intorno",
+      "sea": "W: Avanti / S: Frena e retromarcia / A·D: Vira / Trascina tasto destro: Guardati intorno"
+    }
   }
 }

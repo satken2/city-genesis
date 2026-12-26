@@ -19,6 +19,15 @@
       "outside": "Bên ngoài"
     },
     "gone": "Phương tiện này không còn nữa.",
-    "bulkCarrier": "Tàu chở hàng rời"
+    "bulkCarrier": "Tàu chở hàng rời",
+    "mode": {
+      "auto": "Tự động",
+      "manual": "Thủ công"
+    },
+    "controls": {
+      "path": "W: Tiến / S: Phanh & lùi / A·D: Rẽ kế tiếp / Kéo chuột phải: Quan sát",
+      "air": "WASD: Di chuyển / R·F: Lên & xuống / Kéo chuột phải: Quan sát",
+      "sea": "W: Tiến / S: Phanh & lùi / A·D: Đánh lái / Kéo chuột phải: Quan sát"
+    }
   }
 }

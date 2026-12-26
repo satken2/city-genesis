@@ -19,6 +19,15 @@
       "outside": "Luar"
     },
     "gone": "Kenderaan ini sudah tiada.",
-    "bulkCarrier": "Kapal pukal"
+    "bulkCarrier": "Kapal pukal",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manual"
+    },
+    "controls": {
+      "path": "W: Maju / S: Brek & undur / A·D: Simpang seterusnya / Seret klik kanan: Lihat sekeliling",
+      "air": "WASD: Gerak / R·F: Naik & turun / Seret klik kanan: Lihat sekeliling",
+      "sea": "W: Maju / S: Brek & undur / A·D: Belok / Seret klik kanan: Lihat sekeliling"
+    }
   }
 }

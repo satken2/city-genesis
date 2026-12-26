@@ -4,6 +4,7 @@
     "groups": {
       "general": "Generale",
       "display": "Schermo",
+      "graphics": "Grafica",
       "sound": "Audio",
       "system": "Sistema",
       "about": "Informazioni",
@@ -145,6 +146,34 @@
       "label": "Riconoscimenti",
       "description": "Note sui diritti dei materiali e del software usati in questo gioco",
       "action": "Mostra"
+    },
+    "graphics": {
+      "on": "Attivo",
+      "off": "Disattivo",
+      "quality": {
+        "label": "Qualità grafica",
+        "description": "Modifica insieme distanza dettagli alberi, riflessi delle finestre e risoluzione delle ombre",
+        "low": "Bassa",
+        "standard": "Standard",
+        "high": "Alta"
+      },
+      "propDistance": "Distanza di disegno oggetti",
+      "farDistance": "Distanza modelli lontani",
+      "sunShadows": "Ombre solari",
+      "softShadows": "Ombre morbide",
+      "propShadows": "Ombre alberi e oggetti",
+      "grass": "Erba",
+      "ambientOcclusion": "Occlusione ambientale (SSAO)",
+      "smaa": "Antialiasing (SMAA)",
+      "msaa": "Antialiasing (MSAA)",
+      "motionBlur": "Sfocatura di movimento",
+      "closeModels": "Modelli ravvicinati",
+      "detailModels": "Modelli dettagliati",
+      "buildingAnimations": "Animazioni edifici",
+      "buildingFade": "Dissolvenza edifici",
+      "vehicles": "Auto",
+      "pedestrians": "Pedoni",
+      "signText": "Testo delle insegne"
     }
   },
   "saveLoad": {

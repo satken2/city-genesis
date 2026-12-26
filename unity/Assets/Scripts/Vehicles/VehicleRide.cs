@@ -39,6 +39,18 @@ public abstract class RideTarget
     public virtual bool Board() => true;
     public virtual void Leave() { }
 
+    /// <summary>Control family reported to the vehicle panel ("path" for cars/transit, "air" for aircraft, "sea" for ships).</summary>
+    public virtual string ControlKind => "path";
+    /// <summary>Whether manual control is currently active on this vehicle.</summary>
+    public virtual bool IsManual => false;
+    /// <summary>True for aircraft in manual mode, where driver right-drag turns the heading directly like fly mode.</summary>
+    public virtual bool SteersWithLook => false;
+    /// <summary>Short English caption shown in ModeTextDisplay while riding, or empty when none.</summary>
+    public virtual string RideCaption => "";
+    public virtual void SetManual(bool enabled) { }
+    public virtual void UpdateManual(float dt, Camera viewCamera) { }
+    public virtual void ApplyManualLookDelta(float deltaYaw) { }
+
     /// <summary>
     /// Load of one run whose daily average is known. The core has no load per run, so runs vary within ±20% of the average;
     /// keys identify the run, which keeps its load until people get on or off.
@@ -106,11 +118,13 @@ public sealed class VehicleRide : MonoBehaviour
     /// <summary>Whether a cabin model surrounds the camera. It moves with the view, so camera motion blur would smear it.</summary>
     public static bool IsInCabin => Instance != null && Instance.cabin != null && Instance.cabin.Visible;
     public static string[] KeepWindowTypes => IsRiding ? PanelWindow : null;
+    public static string RideCaption => IsRiding ? (Instance.lastCaption ?? "") : "";
 
     private RideTarget target;
     private Dictionary<string, object> state = new() { ["alive"] = false };
     private float nextState;
     private bool riding, placed;
+    private string lastCaption = "";
     private RideView view;
     private Camera cam;
     private Vector3 position, savedPosition;
@@ -183,8 +197,14 @@ public sealed class VehicleRide : MonoBehaviour
         nextState = Time.unscaledTime + StateInterval;
         if (target != null)
         {
-            var next = new Dictionary<string, object> { ["alive"] = target.Alive, ["seats"] = target.HasSeats,
-                ["view"] = riding ? view.ToString().ToLowerInvariant() : null };
+            var next = new Dictionary<string, object>
+            {
+                ["alive"] = target.Alive,
+                ["seats"] = target.HasSeats,
+                ["view"] = riding ? view.ToString().ToLowerInvariant() : null,
+                ["manual"] = riding && target.IsManual,
+                ["control_kind"] = target.ControlKind,
+            };
             target.Describe(next);
             if (!force && Same(state, next)) return;
             state = next;
@@ -216,14 +236,31 @@ public sealed class VehicleRide : MonoBehaviour
         ResetLook();
         chase.Reset();
         ApplyCamera();
+        RefreshCaption(true);
         EmitState(false);
+    }
+
+    /// <summary>Toggle manual control while riding. Bringing Unity forward lets WASD/RF keys work immediately after clicking the panel button.</summary>
+    public void SetManual(bool enabled)
+    {
+        if (target == null || !target.Alive || !riding) return;
+        if (target.IsManual == enabled) return;
+        target.SetManual(enabled);
+        if (enabled && target.SteersWithLook && view == RideView.Driver)
+        {
+            // Fold any seat look-around offset into the vehicle heading so forward flight matches the current view.
+            target.ApplyManualLookDelta(yawOffset);
+            yawOffset = 0f;
+        }
+        RefreshCaption(true);
+        EmitState(false);
+        if (enabled) WindowUtil.BringToForeground();
     }
 
     private bool Board()
     {
         var input = InputHandler.Instance;
         if (InteriorMode.IsActive || (input != null && !input.IsNormalMode)) return false;
-        DriveMode.Instance?.Close(true);
         CitizenFollow.Instance?.Stop(true);
         var controller = CameraController.Instance;
         if (controller != null) { controller.StopCinematicMode(); controller.SetFlyMode(false); controller.SetTopDownMode(false); }
@@ -235,11 +272,13 @@ public sealed class VehicleRide : MonoBehaviour
         savedFov = cam.fieldOfView; savedNear = cam.nearClipPlane;
         cam.fieldOfView = 65; cam.nearClipPlane = .1f;
         riding = true;
+        lastCaption = "";
         cabin = target.Cabin != null ? RideCabin.Create(target.Cabin) : null;
         UpdatePassengers();
         TrafficClock.SetPaused(false);
-        controller?.RefreshCameraModePresentation();
+        RefreshCaption(true);
         CameraCellChecker.Instance?.ResetViewState();
+        WindowUtil.BringToForeground();
         return true;
     }
 
@@ -247,8 +286,10 @@ public sealed class VehicleRide : MonoBehaviour
     {
         if (!riding) return;
         riding = false;
+        lastCaption = "";
         ResetLook();
         RemoveCabin();
+        if (target != null && target.IsManual) target.SetManual(false);
         target?.Leave();
         if (cam != null)
         {
@@ -265,7 +306,7 @@ public sealed class VehicleRide : MonoBehaviour
         BindEvents();
         if (target == null) return;
         if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { Clear(); return; }
-        if (riding && (!target.Alive || DriveMode.IsOpen || CitizenFollow.IsFollowing
+        if (riding && (!target.Alive || CitizenFollow.IsFollowing
             || (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape)))) Leave();
         if (!target.Alive)
         {
@@ -274,7 +315,20 @@ public sealed class VehicleRide : MonoBehaviour
             return;
         }
         if (riding && view != RideView.Outside) HandleLookAround();
+        if (riding && target.IsManual)
+        {
+            target.UpdateManual(Time.deltaTime * TrafficClock.Scale, cam);
+            RefreshCaption(false);
+        }
         if (Time.unscaledTime >= nextState) { EmitState(false); UpdatePassengers(); }
+    }
+
+    private void RefreshCaption(bool force)
+    {
+        string next = riding && target != null ? (target.RideCaption ?? "") : "";
+        if (!force && next == lastCaption) return;
+        lastCaption = next;
+        CameraController.Instance?.RefreshCameraModePresentation();
     }
 
     private void ResetLook()
@@ -302,8 +356,19 @@ public sealed class VehicleRide : MonoBehaviour
         prevMouse = current;
         if (delta.sqrMagnitude < 1e-4f) return;
 
-        yawOffset += delta.x * LookSensitivity;
-        pitchOffset = Mathf.Clamp(BasePitch + pitchOffset - delta.y * LookSensitivity, MinPitch, MaxPitch) - BasePitch;
+        float deltaYaw = delta.x * LookSensitivity;
+        if (target != null && target.IsManual && target.SteersWithLook && view == RideView.Driver)
+        {
+            target.ApplyManualLookDelta(deltaYaw);
+        }
+        else
+        {
+            yawOffset += deltaYaw;
+        }
+        bool flyLook = target != null && target.IsManual && target.SteersWithLook;
+        float minP = flyLook ? -85f : MinPitch;
+        float maxP = flyLook ? 85f : MaxPitch;
+        pitchOffset = Mathf.Clamp(BasePitch + pitchOffset - delta.y * LookSensitivity, minP, maxP) - BasePitch;
     }
 
     private void LateUpdate()
@@ -321,8 +386,9 @@ public sealed class VehicleRide : MonoBehaviour
         if (cabin != null) { if (!cabin.Visible) return; eye = cabin.Eye(view); }
         else if (!target.TryGetEye(view, out eye)) return;
         // Smooth only the vehicle's base orientation so look-around stays immediate while turns stay smooth,
-        // and position never lags behind the body at speed.
-        smoothedRotation = !placed ? rotation
+        // and position never lags behind the body at speed. In fly-style manual aircraft steering, match heading immediately.
+        bool directHeading = target != null && target.IsManual && target.SteersWithLook && view == RideView.Driver;
+        smoothedRotation = !placed || directHeading ? rotation
             : Quaternion.Slerp(smoothedRotation, rotation, 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime));
         Vector3 forward = smoothedRotation * Vector3.forward;
         float headingYaw = Mathf.Atan2(forward.x, forward.z) * Mathf.Rad2Deg;

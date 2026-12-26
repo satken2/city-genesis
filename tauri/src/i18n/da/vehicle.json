@@ -19,6 +19,15 @@
       "outside": "Udefra"
     },
     "gone": "Dette køretøj er væk.",
-    "bulkCarrier": "Bulkskib"
+    "bulkCarrier": "Bulkskib",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuel"
+    },
+    "controls": {
+      "path": "W: Frem / S: Brems & bak / A·D: Næste sving / Højretræk: Kig rundt",
+      "air": "WASD: Bevæg / R·F: Op & ned / Højretræk: Kig rundt",
+      "sea": "W: Frem / S: Brems & bak / A·D: Styr / Højretræk: Kig rundt"
+    }
   }
 }

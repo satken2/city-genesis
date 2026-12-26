@@ -19,6 +19,15 @@
       "outside": "Extérieur"
     },
     "gone": "Ce véhicule n’est plus là.",
-    "bulkCarrier": "Vraquier"
+    "bulkCarrier": "Vraquier",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuel"
+    },
+    "controls": {
+      "path": "W : Avancer / S : Freiner et reculer / A·D : Direction suivante / Clic droit glissé : Regarder",
+      "air": "WASD : Déplacer / R·F : Monter et descendre / Clic droit glissé : Regarder",
+      "sea": "W : Avancer / S : Freiner et reculer / A·D : Virer / Clic droit glissé : Regarder"
+    }
   }
 }

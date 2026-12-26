@@ -4,6 +4,7 @@
     "groups": {
       "general": "Umum",
       "display": "Layar",
+      "graphics": "Grafik",
       "sound": "Suara",
       "system": "Sistem",
       "about": "Informasi",
@@ -145,6 +146,34 @@
       "label": "Kredit",
       "description": "Atribusi hak atas aset dan perangkat lunak yang digunakan dalam permainan ini",
       "action": "Lihat"
+    },
+    "graphics": {
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "quality": {
+        "label": "Preset Kualitas",
+        "description": "Mengubah jarak detail pohon, pantulan jendela, dan resolusi bayangan matahari sekaligus",
+        "low": "Rendah",
+        "standard": "Standar",
+        "high": "Tinggi"
+      },
+      "propDistance": "Jarak Gambar Properti",
+      "farDistance": "Jarak Model Jauh",
+      "sunShadows": "Bayangan Matahari",
+      "softShadows": "Bayangan Halus",
+      "propShadows": "Bayangan Pohon & Properti",
+      "grass": "Rumput",
+      "ambientOcclusion": "Ambient Occlusion (SSAO)",
+      "smaa": "Anti-Aliasing (SMAA)",
+      "msaa": "Anti-Aliasing (MSAA)",
+      "motionBlur": "Buram Gerak",
+      "closeModels": "Model Jarak Dekat",
+      "detailModels": "Model Detail",
+      "buildingAnimations": "Animasi Bangunan",
+      "buildingFade": "Fade-In Bangunan",
+      "vehicles": "Mobil",
+      "pedestrians": "Pejalan Kaki",
+      "signText": "Teks Papan Nama"
     }
   },
   "saveLoad": {

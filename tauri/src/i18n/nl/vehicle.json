@@ -19,6 +19,15 @@
       "outside": "Buiten"
     },
     "gone": "Dit voertuig is er niet meer.",
-    "bulkCarrier": "Bulkcarrier"
+    "bulkCarrier": "Bulkcarrier",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Handmatig"
+    },
+    "controls": {
+      "path": "W: Vooruit / S: Remmen & achteruit / A·D: Volgende afslag / Rechts slepen: Rondkijken",
+      "air": "WASD: Bewegen / R·F: Omhoog & omlaag / Rechts slepen: Rondkijken",
+      "sea": "W: Vooruit / S: Remmen & achteruit / A·D: Sturen / Rechts slepen: Rondkijken"
+    }
   }
 }

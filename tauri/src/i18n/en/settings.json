@@ -4,6 +4,7 @@
     "groups": {
       "general": "General",
       "display": "Display",
+      "graphics": "Graphics",
       "sound": "Sound",
       "system": "System",
       "about": "About",
@@ -145,6 +146,34 @@
       "label": "Credits",
       "description": "Attributions for the assets and software used in this game",
       "action": "View"
+    },
+    "graphics": {
+      "on": "On",
+      "off": "Off",
+      "quality": {
+        "label": "Quality Preset",
+        "description": "Switches tree detail distance, daytime window reflections, and sun shadow resolution together",
+        "low": "Low",
+        "standard": "Standard",
+        "high": "High"
+      },
+      "propDistance": "Prop Draw Distance",
+      "farDistance": "Far Model Distance",
+      "sunShadows": "Sun Shadows",
+      "softShadows": "Soft Shadows",
+      "propShadows": "Tree & Prop Shadows",
+      "grass": "Grass",
+      "ambientOcclusion": "Ambient Occlusion (SSAO)",
+      "smaa": "Anti-Aliasing (SMAA)",
+      "msaa": "Anti-Aliasing (MSAA)",
+      "motionBlur": "Motion Blur",
+      "closeModels": "Close-Up Models",
+      "detailModels": "Detailed Models",
+      "buildingAnimations": "Building Animations",
+      "buildingFade": "Building Fade-In",
+      "vehicles": "Cars",
+      "pedestrians": "Pedestrians",
+      "signText": "Sign Text"
     }
   },
   "saveLoad": {

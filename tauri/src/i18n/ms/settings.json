@@ -4,6 +4,7 @@
     "groups": {
       "general": "Umum",
       "display": "Paparan",
+      "graphics": "Grafik",
       "sound": "Bunyi",
       "system": "Sistem",
       "about": "Maklumat",
@@ -145,6 +146,34 @@
       "label": "Kredit",
       "description": "Pernyataan hak bagi aset dan perisian yang digunakan dalam permainan ini",
       "action": "Lihat"
+    },
+    "graphics": {
+      "on": "Hidup",
+      "off": "Mati",
+      "quality": {
+        "label": "Pratetap Kualiti",
+        "description": "Menukar jarak perincian pokok, pantulan tingkap, dan resolusi bayang matahari serentak",
+        "low": "Rendah",
+        "standard": "Standard",
+        "high": "Tinggi"
+      },
+      "propDistance": "Jarak Paparan Prop",
+      "farDistance": "Jarak Model Jauh",
+      "sunShadows": "Bayang Matahari",
+      "softShadows": "Bayang Lembut",
+      "propShadows": "Bayang Pokok & Prop",
+      "grass": "Rumput",
+      "ambientOcclusion": "Ambient Occlusion (SSAO)",
+      "smaa": "Anti-Aliasing (SMAA)",
+      "msaa": "Anti-Aliasing (MSAA)",
+      "motionBlur": "Kabur Gerakan",
+      "closeModels": "Model Jarak Dekat",
+      "detailModels": "Model Terperinci",
+      "buildingAnimations": "Animasi Bangunan",
+      "buildingFade": "Pudar Masuk Bangunan",
+      "vehicles": "Kereta",
+      "pedestrians": "Pejalan Kaki",
+      "signText": "Teks Papan Tanda"
     }
   },
   "saveLoad": {

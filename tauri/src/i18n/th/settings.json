@@ -4,6 +4,7 @@
     "groups": {
       "general": "ทั่วไป",
       "display": "หน้าจอ",
+      "graphics": "กราฟิก",
       "sound": "เสียง",
       "system": "ระบบ",
       "about": "ข้อมูล",
@@ -145,6 +146,34 @@
       "label": "เครดิต",
       "description": "การแสดงสิทธิ์ของสื่อและซอฟต์แวร์ที่เกมนี้ใช้",
       "action": "แสดง"
+    },
+    "graphics": {
+      "on": "เปิด",
+      "off": "ปิด",
+      "quality": {
+        "label": "ระดับคุณภาพ",
+        "description": "เปลี่ยนระยะรายละเอียดต้นไม้ เงาสะท้อนหน้าต่าง และความละเอียดเงาแสงอาทิตย์พร้อมกัน",
+        "low": "ต่ำ",
+        "standard": "มาตรฐาน",
+        "high": "สูง"
+      },
+      "propDistance": "ระยะแสดงวัตถุประกอบ",
+      "farDistance": "ระยะโมเดลไกล",
+      "sunShadows": "เงาแสงอาทิตย์",
+      "softShadows": "เงานุ่ม",
+      "propShadows": "เงาต้นไม้และวัตถุประกอบ",
+      "grass": "หญ้า",
+      "ambientOcclusion": "แสงเงาบรรยากาศ (SSAO)",
+      "smaa": "ลดรอยหยัก (SMAA)",
+      "msaa": "ลดรอยหยัก (MSAA)",
+      "motionBlur": "ภาพเบลอจากการเคลื่อนไหว",
+      "closeModels": "โมเดลระยะใกล้",
+      "detailModels": "โมเดลละเอียด",
+      "buildingAnimations": "แอนิเมชันอาคาร",
+      "buildingFade": "ค่อยๆ ปรากฏอาคาร",
+      "vehicles": "รถยนต์",
+      "pedestrians": "คนเดินเท้า",
+      "signText": "ข้อความป้าย"
     }
   },
   "saveLoad": {

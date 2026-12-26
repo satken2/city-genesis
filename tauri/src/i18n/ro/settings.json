@@ -4,6 +4,7 @@
     "groups": {
       "general": "General",
       "display": "Ecran",
+      "graphics": "Grafică",
       "sound": "Sunet",
       "system": "Sistem",
       "about": "Despre",
@@ -145,6 +146,34 @@
       "label": "Credite",
       "description": "Mențiunile de drepturi pentru resursele și programele folosite în acest joc",
       "action": "Afișează"
+    },
+    "graphics": {
+      "on": "Pornit",
+      "off": "Oprit",
+      "quality": {
+        "label": "Nivel de calitate",
+        "description": "Schimbă împreună distanța de detaliu a copacilor, reflexiile ferestrelor și rezoluția umbrelor",
+        "low": "Scăzută",
+        "standard": "Standard",
+        "high": "Ridicată"
+      },
+      "propDistance": "Distanță de afișare obiecte",
+      "farDistance": "Distanță modele îndepărtate",
+      "sunShadows": "Umbre solare",
+      "softShadows": "Umbre moi",
+      "propShadows": "Umbre copaci și obiecte",
+      "grass": "Iarbă",
+      "ambientOcclusion": "Ocluzie ambientală (SSAO)",
+      "smaa": "Antialiasing (SMAA)",
+      "msaa": "Antialiasing (MSAA)",
+      "motionBlur": "Estompare de mișcare",
+      "closeModels": "Modele de aproape",
+      "detailModels": "Modele detaliate",
+      "buildingAnimations": "Animații clădiri",
+      "buildingFade": "Apariție treptată clădiri",
+      "vehicles": "Mașini",
+      "pedestrians": "Pietoni",
+      "signText": "Text pe indicatoare"
     }
   },
   "saveLoad": {

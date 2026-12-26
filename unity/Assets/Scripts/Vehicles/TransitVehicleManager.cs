@@ -51,6 +51,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     private readonly List<Line> lines = new();
     private readonly Dictionary<int, Line> lineById = new();
     private readonly HashSet<int> routePaths = new();
+    private readonly HashSet<int> combinedGeometryPaths = new();
     private TransitRouteGeometry routeGeometry;
     private readonly Dictionary<string, GameObject> visible = new();
     private readonly Dictionary<string, Stack<GameObject>> pool = new();
@@ -99,7 +100,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         { Buses.Clear(); ClearCrossings(); scanTimer = 0; HideUnused(true); return; }
         if (paths == null) paths = FindAnyObjectByType<PathManager>();
         if (paths == null || CameraCellChecker.Instance == null) return;
-        driveDelta = Time.deltaTime * DriveMode.SpeedMultiplier * TrafficClock.Scale;
+        driveDelta = Time.deltaTime * TrafficClock.Scale;
         clock += driveDelta;
         if (revision != store.Revision) { revision = store.Revision; RebuildLines(store.Lines); }
         if (warmWorker == null && warmedRevision != revision && lines.Count > 0 && ModelManager.Instance != null
@@ -110,7 +111,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
             warmWorker = RenderWorkScheduler.Start(this, WarmPool(new List<Line>(lines)), "transitWarmup", () => false, RenderWorkPriority.Low);
         }
         Vector3 center = CameraCellChecker.Instance.CurrentWorldPosition;
-        if (DriveMode.TryGetLoadCenter(out var rideCenter) || VehicleRide.TryGetLoadCenter(out rideCenter)) center = rideCenter;
+        if (VehicleRide.TryGetLoadCenter(out var rideCenter)) center = rideCenter;
         scanTimer -= Time.deltaTime;
         if (scanTimer <= 0) { scanTimer = .5f; RefreshGeometry(center); RefreshYards(center); }
         UpdateCrossings();
@@ -222,10 +223,18 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
     private void RefreshGeometry(Vector3 center)
     {
         routeGeometry ??= new TransitRouteGeometry(paths);
-        if (routePaths.Count == 0) { routeGeometry.Clear(); ClearCrossings(); return; }
+        if (routePaths.Count == 0 && manual == null) { routeGeometry.Clear(); ClearCrossings(); return; }
         float margin = 0;
         foreach (var l in lines) margin = Mathf.Max(margin, l.data.cars_per_train*Mathf.Max(1,l.data.length_per_vehicle));
-        routeGeometry.Refresh(routePaths, paths.GetPathsNearCircle(center, renderRadius + margin));
+        HashSet<int> activePaths = routePaths;
+        if (manual != null)
+        {
+            combinedGeometryPaths.Clear();
+            foreach (int id in routePaths) combinedGeometryPaths.Add(id);
+            CollectManualPaths(combinedGeometryPaths);
+            activePaths = combinedGeometryPaths;
+        }
+        routeGeometry.Refresh(activePaths, paths.GetPathsNearCircle(center, renderRadius + margin));
         RefreshCrossings();
     }
 
@@ -246,29 +255,45 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         {
             bool driven = line.data.line_agent_id == DrivenLineId && train == drivenTrain;
             if (!driven && train % stride != 0) continue;
+            bool isManual = IsManualDriving(line.data.line_agent_id, train);
             // Use the line's selected appearance for every train; only invalid selections fall back deterministically by line ID/train index. Keep all cars consistent across reversals and pool reuse.
             int variant = VehicleModelResolver.PickTransitVariantId(line.type, line.data.vehicle_model, unchecked(line.data.line_agent_id * 397 + train));
             double trainTime = TrainTime(line,train,headway);
             double runTime = line.motion.Schedule(trainTime, cycle);
-            int step = line.motion.AtTime(runTime, out double distance, out bool stopped);
-            if (step < 0) continue;
-            bool reversed = line.motion.Reversed[step];
-            var positions = line.positions; var directions = line.directions;
-            bool forward = line.motion.Steps[step].to_fraction > line.motion.Steps[step].from_fraction;
+            double distance = 0;
+            bool stopped = false;
+            int step = isManual ? 0 : line.motion.AtTime(runTime, out distance, out stopped);
+            double soundDistance = 0;
+            bool reversed;
+            bool ready;
             bool bus = line.type == Constants.VEHICLE_BUS;
-            if (!bus && !driven)
+            var positions = line.positions; var directions = line.directions;
+            if (isManual)
             {
-                if (!routeGeometry.Sample(line,distance,distance,forward,out var anchor,out _)) continue;
-                Vector3 delta = anchor-center; delta.y = 0;
-                // Before vehicle-end searches, reject trains entirely out of range, retaining padding for trains whose front alone is visible.
-                float reach = renderRadius + (cars*.5f+1)*spacing;
-                if (delta.sqrMagnitude > reach*reach) continue;
+                stopped = Mathf.Abs(manual.velocity) < .05f;
+                soundDistance = manual.distance;
+                ready = PlaceManualCars(line, spacing, positions, directions, out reversed);
             }
-            bool ready = PlaceCars(line,distance,forward,spacing,positions,directions);
+            else
+            {
+                if (step < 0) continue;
+                soundDistance = distance;
+                reversed = line.motion.Reversed[step];
+                bool forward = line.motion.Steps[step].to_fraction > line.motion.Steps[step].from_fraction;
+                if (!bus && !driven)
+                {
+                    if (!routeGeometry.Sample(line,distance,distance,forward,out var anchor,out _)) continue;
+                    Vector3 delta = anchor-center; delta.y = 0;
+                    // Before vehicle-end searches, reject trains entirely out of range, retaining padding for trains whose front alone is visible.
+                    float reach = renderRadius + (cars*.5f+1)*spacing;
+                    if (delta.sqrMagnitude > reach*reach) continue;
+                }
+                ready = PlaceCars(line,distance,forward,spacing,positions,directions);
+            }
             bool near = false;
             for (int car = 0; ready && car < cars; car++)
             {
-                if (bus && stopped) BusTurnaround(line,step,runTime,ref positions[car],ref directions[car]);
+                if (!isManual && bus && stopped) BusTurnaround(line,step,runTime,ref positions[car],ref directions[car]);
                 Vector3 delta = positions[car]-center; delta.y = 0;
                 near |= delta.sqrMagnitude <= renderRadius*renderRadius;
             }
@@ -278,7 +303,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
                 if (!ready)
                 {
                     // Do not advance only the clock beyond unloaded connections. Retain the last train pose and view while waiting for loading.
-                    driveOffset -= driveDelta;
+                    if (!isManual) driveOffset -= driveDelta;
                     string prefix = line.data.line_agent_id + ":" + train + ":";
                     foreach (var entry in visible) if (entry.Key.StartsWith(prefix, StringComparison.Ordinal)) used.Add(entry.Key);
                     continue;
@@ -305,7 +330,7 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
                 else if (!pool.TryGetValue(modelKey, out var stock) || stock.Count == 0) needsCreation = true;
             }
             if (!driven && needsCreation && !anyVisible && trainCreationsThisFrame > 0) continue;
-            ReportSound(line, train, variant, trainTime, distance, positions[cars/2]);
+            ReportSound(line, train, variant, trainTime, soundDistance, positions[cars/2]);
             bool created = false;
             for (int car = 0; car < cars; car++)
             {

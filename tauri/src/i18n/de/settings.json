@@ -4,6 +4,7 @@
     "groups": {
       "general": "Allgemein",
       "display": "Anzeige",
+      "graphics": "Grafik",
       "sound": "Sound",
       "system": "System",
       "about": "Info",
@@ -145,6 +146,34 @@
       "label": "Credits",
       "description": "Urheberrechtshinweise zu den in diesem Spiel verwendeten Materialien und Programmen",
       "action": "Anzeigen"
+    },
+    "graphics": {
+      "on": "Ein",
+      "off": "Aus",
+      "quality": {
+        "label": "Qualitätsstufe",
+        "description": "Ändert Baumdetail-Distanz, Fensterreflexionen und Schattenauflösung gemeinsam",
+        "low": "Niedrig",
+        "standard": "Standard",
+        "high": "Hoch"
+      },
+      "propDistance": "Sichtweite für Objekte",
+      "farDistance": "Distanz für Fernmodelle",
+      "sunShadows": "Sonnenschatten",
+      "softShadows": "Weiche Schatten",
+      "propShadows": "Baum- & Objektschatten",
+      "grass": "Gras",
+      "ambientOcclusion": "Umgebungsverdeckung (SSAO)",
+      "smaa": "Kantenglättung (SMAA)",
+      "msaa": "Kantenglättung (MSAA)",
+      "motionBlur": "Bewegungsunschärfe",
+      "closeModels": "Nahaufnahme-Modelle",
+      "detailModels": "Detailmodelle",
+      "buildingAnimations": "Gebäudeanimationen",
+      "buildingFade": "Gebäude einblenden",
+      "vehicles": "Autos",
+      "pedestrians": "Fußgänger",
+      "signText": "Schildertext"
     }
   },
   "saveLoad": {

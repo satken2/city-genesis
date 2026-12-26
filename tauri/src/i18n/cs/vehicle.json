@@ -19,6 +19,15 @@
       "outside": "Zvenku"
     },
     "gone": "Toto vozidlo už tu není.",
-    "bulkCarrier": "Loď na sypký náklad"
+    "bulkCarrier": "Loď na sypký náklad",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Ruční"
+    },
+    "controls": {
+      "path": "W: Vpřed / S: Brzda a zpátečka / A·D: Další odbočka / Tažení pravým tlačítkem: Rozhlížení",
+      "air": "WASD: Pohyb / R·F: Nahoru a dolů / Tažení pravým tlačítkem: Rozhlížení",
+      "sea": "W: Vpřed / S: Brzda a zpátečka / A·D: Kormidlování / Tažení pravým tlačítkem: Rozhlížení"
+    }
   }
 }

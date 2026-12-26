@@ -19,6 +19,15 @@
       "outside": "Dışarıdan"
     },
     "gone": "Bu araç artık yok.",
-    "bulkCarrier": "Dökme yük gemisi"
+    "bulkCarrier": "Dökme yük gemisi",
+    "mode": {
+      "auto": "Otomatik",
+      "manual": "Manuel"
+    },
+    "controls": {
+      "path": "W: İleri / S: Fren ve geri / A·D: Sonraki yön / Sağ tık sürükle: Etrafa bak",
+      "air": "WASD: Hareket / R·F: Yukarı ve aşağı / Sağ tık sürükle: Etrafa bak",
+      "sea": "W: İleri / S: Fren ve geri / A·D: Dönüş / Sağ tık sürükle: Etrafa bak"
+    }
   }
 }

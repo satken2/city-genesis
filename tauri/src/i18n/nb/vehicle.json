@@ -19,6 +19,15 @@
       "outside": "Utenfra"
     },
     "gone": "Dette kjøretøyet er borte.",
-    "bulkCarrier": "Bulkskip"
+    "bulkCarrier": "Bulkskip",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuell"
+    },
+    "controls": {
+      "path": "W: Fremover / S: Brems og rygg / A·D: Neste avkjøring / Høyreklikk og dra: Se rundt",
+      "air": "WASD: Beveg / R·F: Opp og ned / Høyreklikk og dra: Se rundt",
+      "sea": "W: Fremover / S: Brems og rygg / A·D: Styr / Høyreklikk og dra: Se rundt"
+    }
   }
 }

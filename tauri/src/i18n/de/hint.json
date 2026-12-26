@@ -53,7 +53,7 @@
     "transitDetail": "Fahrgäste und Finanzen der Linie prüfen. Fahrpreis, Taktabstand, Fahrzeuge und Farbe im Tab „Einstellungen“ ändern und speichern; dort auch Route bearbeiten oder Linie auflösen.",
     "citizenList": "Bürger nach Name oder Alter suchen und auf die Beobachtungsliste setzen. Per Kamerasymbol mit der Kamera folgen.",
     "citizenDetail": "Haushalt, Arbeit, Lebenslage und Aktivitäten des Bürgers prüfen. Mit der Kamera folgen oder eingreifen, von Prämie bis Räumung.",
-    "vehicleDetail": "Zeigt Fahrgäste und Ziel des angeklickten Fahrzeugs. Mit „Mitfahren“ steigst du ein und wechselst zwischen Fahrerplatz, Sitzplätzen und Außenansicht.",
+    "vehicleDetail": "Zeigt Fahrgäste und Ziel des Fahrzeugs. Zum Einsteigen, Perspektivwechsel oder manuellen Steuern auf Einsteigen klicken.",
     "citizenRelations": "Person anklicken, um ihre Eltern, Kinder und den Ehepartner anzuzeigen. Kollegen, Mitschüler und Nachbarn zeigen Personen aus Arbeit, Schule und Nachbarschaft. Ein gepunkteter Rahmen umfasst einen Haushalt. Es werden bis zu 20 Personen angezeigt, die ältesten verschwinden zuerst.",
     "cityBudget": "Budgets für Gesundheit, Bildung usw. und Steuersätze festlegen. Mit „Bearbeiten“ jedes Budget als Anteil am Bedarf setzen; weniger drosselt die Einrichtungen. Bei Geldmangel wird zuerst bei niedriger Priorität gekürzt.",
     "constructionProjects": "Bauarbeiten nach Projekt mit Gesamtkosten, Restbauzeit und Fortschritt. Das Augensymbol blendet sie in der 3D-Ansicht ein oder aus. Im Gantt-Diagramm ändert das Ziehen eines Balkens den Beginn, das Ziehen seines rechten Endes das Ende.",

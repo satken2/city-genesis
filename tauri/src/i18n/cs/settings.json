@@ -4,6 +4,7 @@
     "groups": {
       "general": "Obecné",
       "display": "Obrazovka",
+      "graphics": "Grafika",
       "sound": "Zvuk",
       "system": "Systém",
       "about": "O hře",
@@ -145,6 +146,34 @@
       "label": "Autoři a zdroje",
       "description": "Informace o právech k materiálům a softwaru použitým v této hře",
       "action": "Zobrazit"
+    },
+    "graphics": {
+      "on": "Zap.",
+      "off": "Vyp.",
+      "quality": {
+        "label": "Úroveň kvality",
+        "description": "Současně mění vzdálenost detailů stromů, odrazy v oknech a rozlišení stínů",
+        "low": "Nízká",
+        "standard": "Standardní",
+        "high": "Vysoká"
+      },
+      "propDistance": "Vzdálenost vykreslování objektů",
+      "farDistance": "Vzdálenost vzdálených modelů",
+      "sunShadows": "Sluneční stíny",
+      "softShadows": "Měkké stíny",
+      "propShadows": "Stíny stromů a objektů",
+      "grass": "Tráva",
+      "ambientOcclusion": "Okolní zastínění (SSAO)",
+      "smaa": "Vyhlazování hran (SMAA)",
+      "msaa": "Vyhlazování hran (MSAA)",
+      "motionBlur": "Rozmazání pohybu",
+      "closeModels": "Detailní blízké modely",
+      "detailModels": "Podrobné modely",
+      "buildingAnimations": "Animace budov",
+      "buildingFade": "Plynulé zobrazování budov",
+      "vehicles": "Auta",
+      "pedestrians": "Chodci",
+      "signText": "Text na cedulích"
     }
   },
   "saveLoad": {

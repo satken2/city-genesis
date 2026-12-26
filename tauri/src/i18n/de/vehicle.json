@@ -19,6 +19,15 @@
       "outside": "Außen"
     },
     "gone": "Dieses Fahrzeug ist nicht mehr da.",
-    "bulkCarrier": "Massengutfrachter"
+    "bulkCarrier": "Massengutfrachter",
+    "mode": {
+      "auto": "Auto",
+      "manual": "Manuell"
+    },
+    "controls": {
+      "path": "W: Vorwärts / S: Bremsen & Rückwärts / A·D: Nächster Abzweig / Rechtsklick ziehen: Umsehen",
+      "air": "WASD: Bewegen / R·F: Hoch & Runter / Rechtsklick ziehen: Umsehen",
+      "sea": "W: Vorwärts / S: Bremsen & Rückwärts / A·D: Steuern / Rechtsklick ziehen: Umsehen"
+    }
   }
 }

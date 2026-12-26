@@ -247,7 +247,7 @@ public class InputHandler : MonoBehaviour
         // Block all mouse input (click/hover/drag) in fly/photography/drive/ride/interior/tutorial modes.
         // Disable 3D object selection and hover (including tooltips) completely during free flight,
         // returning before any other checks.
-        if (!ApiClient.BackendConnected || TutorialRuntime.BlocksWorldInput || DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.BlocksWorldInput || (CameraController.Instance != null && CameraController.Instance.BlocksWorldInput))
+        if (!ApiClient.BackendConnected || TutorialRuntime.BlocksWorldInput || VehicleRide.IsRiding || InteriorMode.BlocksWorldInput || (CameraController.Instance != null && CameraController.Instance.BlocksWorldInput))
         {
             ClearHover();
             TooltipManager.Instance?.Hide();

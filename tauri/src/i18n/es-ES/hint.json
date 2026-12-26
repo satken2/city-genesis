@@ -53,7 +53,7 @@
     "transitDetail": "Revisa los pasajeros y el balance de la línea. Cambia tarifa, intervalo de paso, vehículos y color en la pestaña «Ajustes» y guarda; allí también se edita la ruta o se suprime la línea.",
     "citizenList": "Busca ciudadanos por nombre o edad y añádelos a la lista de seguimiento. El botón de cámara sigue al ciudadano.",
     "citizenDetail": "Revisa el hogar, el trabajo, las condiciones de vida y la actividad del ciudadano. Síguelo con la cámara o actúa sobre él, desde recompensas hasta el desalojo.",
-    "vehicleDetail": "Consulta los pasajeros y el destino del vehículo seleccionado. Pulsa Subir para montar y cambia entre el puesto del conductor, los asientos y la vista exterior.",
+    "vehicleDetail": "Consulta los pasajeros y el destino del vehículo seleccionado. Pulsa Subir para cambiar de vista o conducir manualmente.",
     "citizenRelations": "Haz clic en una persona para ver a sus padres, hijos y cónyuge. Colegas, Compañeros de clase y Vecinos muestran a gente de su trabajo, su colegio y su barrio. Un marco punteado agrupa un mismo hogar. Se muestran hasta 20 personas y las más antiguas desaparecen primero.",
     "cityBudget": "Fija los presupuestos de sanidad, educación, etc. y los tipos impositivos. Con «Editar», fija cada uno en % de lo necesario; bajarlo reduce la actividad de esas instalaciones. Si falta dinero, se recorta primero lo de menor prioridad.",
     "constructionProjects": "Obras agrupadas por proyecto, con coste total, tiempo restante y avance. Los iconos de ojo las muestran u ocultan en la vista 3D. En el diagrama de Gantt, al arrastrar una barra cambia su inicio, y al arrastrar su extremo derecho, su final.",

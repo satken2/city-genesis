@@ -69,6 +69,9 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         public PortCall call;           // Port-call route and berth position; null for ambient ships and aircraft.
         public Flight flight;           // Airport visit legs; null for other vehicles.
         public float climb;             // Vertical slope of the nose (rise per horizontal metre); 0 keeps the model level.
+        public bool manual;             // Under player manual control through VehicleRide.
+        public float manualLift;        // Model ground clearance retained during manual aircraft flight.
+        public float manualVelocity;    // Signed forward/reverse speed [m/s] for manual ship control.
         public DrawLod lod = DrawLod.Normal;   // Previous frame's rendering LOD, allowing separate promotion/demotion thresholds.
         public Vector3 Direction => new Vector3(Mathf.Sin(heading * Mathf.Deg2Rad), 0, Mathf.Cos(heading * Mathf.Deg2Rad));
         public Quaternion Rotation => Quaternion.LookRotation(Direction + Vector3.up * climb, Vector3.up);
@@ -212,11 +215,15 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         for (int i = vehicles.Count - 1; i >= 0; i--)
         {
             var v = vehicles[i];
-            if (v.flight != null) MoveFlight(v, dt);
-            else if (v.spec.air) MoveAircraft(v, dt);
+            if (v.manual)
+            {
+                // Manual motion is driven by VehicleRide.Update -> AmbientTarget.UpdateManual.
+            }
+            else if (v.flight != null) MoveFlight(v, dt);
+            else if (IsAircraft(v)) MoveAircraft(v, dt);
             else if (v.call != null) MovePortShip(v, dt, camera);
             else MoveShip(v, dt);
-            if (v.dead || v.travelled >= v.routeLength)
+            if (!v.manual && (v.dead || v.travelled >= v.routeLength))
             {
                 RemoveVehicleAt(i);
                 continue;
@@ -244,15 +251,19 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
                 ? SelectLod(v, Vector3.Distance(view.transform.position, bounds.center), tanHalfFov, view.orthographic)
                 : DrawLod.Normal;
             var parts = v.lod == DrawLod.Close ? v.model.close : v.lod == DrawLod.Far ? v.model.far : v.model.normal;
+            bool aircraft = IsAircraft(v);
+            bool hideGear = v.manual
+                ? aircraft && (v.position.y + offset.y - Utils.GetGroundHeight(v.position + offset) > v.manualLift + 30f)
+                : v.spec.air;
             foreach (var part in parts)
             {
                 // 上空を通過する機体は脚を格納し、進入・地上走行・離陸に使う発着便は脚を出す。
-                if (v.spec.air && part.landingGear) continue;
+                if (hideGear && part.landingGear) continue;
                 var rp = new RenderParams(part.material)
                 {
                     worldBounds = bounds,
-                    shadowCastingMode = v.spec.air || v.lod == DrawLod.Far ? ShadowCastingMode.Off : ShadowCastingMode.On,
-                    receiveShadows = !v.spec.air,
+                    shadowCastingMode = aircraft || v.lod == DrawLod.Far ? ShadowCastingMode.Off : ShadowCastingMode.On,
+                    receiveShadows = !aircraft,
                 };
                 Graphics.RenderMesh(rp, part.mesh, part.submesh, matrix * part.local);
             }
@@ -260,7 +271,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
             if (activeFlight)
                 VehicleAmbience.ReportJet(v.flight.agentId, v.position + offset, v.flight.velocity, v.flight.thrust);
             // 空港の発着便も上空の機体も同じ翼端を使う。駐機中は消し、上昇・降下の傾きには機体と一緒に従わせる。
-            if (v.spec.air || activeFlight)
+            if (v.spec.air || activeFlight || (v.manual && aircraft))
             {
                 Vector3 tip = v.spec.model switch
                 {
@@ -363,6 +374,22 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
             v.position = focus - v.Direction * AirRouteHalfLength;
             vehicles.Add(v);
         }
+    }
+
+    private static bool IsAircraft(Vehicle v)
+        => v != null && (v.spec.air || v.flight != null
+            || v.spec.model == "ambient_airliner"
+            || v.spec.model == "ambient_propeller"
+            || v.spec.model == "ambient_helicopter");
+
+    private bool IsNavigableSea(Vector3 saved)
+    {
+        if (terrain == null) return true;
+        float halfW = terrain.GetMapWidth() * .5f, halfH = terrain.GetMapHeight() * .5f;
+        if (Mathf.Abs(saved.x) > halfW + SeaMargin || Mathf.Abs(saved.z) > halfH + SeaMargin) return false;
+        if (CoastlineStore.HasCoastline && CoastlineStore.IsLand(saved.x, saved.z)) return false;
+        if (Mathf.Abs(saved.x) < halfW && Mathf.Abs(saved.z) < halfH && Utils.GetGroundHeight(saved + Offset) > -1f) return false;
+        return true;
     }
 
     private static void MoveAircraft(Vehicle v, float dt)

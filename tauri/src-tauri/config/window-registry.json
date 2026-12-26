@@ -63,7 +63,7 @@
   "vehicle_detail": {
     "title": "Vehicle",
     "width": 340,
-    "height": 320,
+    "height": 380,
     "resizable": true,
     "policy": "single",
     "layout": "left_top",

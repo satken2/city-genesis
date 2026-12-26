@@ -1,6 +1,52 @@
 import { invoke } from "@tauri-apps/api/core";
 import { emit } from "@tauri-apps/api/event";
 
+export const GRAPHICS_QUALITIES = ["low", "standard", "high"] as const;
+export type GraphicsQuality = (typeof GRAPHICS_QUALITIES)[number];
+
+/** 3D 描画設定。Unity の GraphicsConfig と項目・既定値を揃え、IPC (`graphics:set`) で同期する。 */
+export type GraphicsSettings = {
+  quality: GraphicsQuality;
+  sun_shadows: boolean;
+  soft_shadows: boolean;
+  prop_shadows: boolean;
+  grass: boolean;
+  ambient_occlusion: boolean;
+  smaa: boolean;
+  msaa: boolean;
+  motion_blur: boolean;
+  close_models: boolean;
+  detail_models: boolean;
+  building_animations: boolean;
+  building_fade: boolean;
+  vehicles: boolean;
+  pedestrians: boolean;
+  sign_text: boolean;
+  prop_distance_scale: number;
+  far_distance_scale: number;
+};
+
+export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
+  quality: "standard",
+  sun_shadows: true,
+  soft_shadows: true,
+  prop_shadows: true,
+  grass: true,
+  ambient_occlusion: true,
+  smaa: true,
+  msaa: true,
+  motion_blur: true,
+  close_models: true,
+  detail_models: true,
+  building_animations: true,
+  building_fade: true,
+  vehicles: true,
+  pedestrians: true,
+  sign_text: true,
+  prop_distance_scale: 1,
+  far_distance_scale: 1,
+};
+
 /**
  * Application settings types, matching Rust settings::AppSettings. Includes language, font size, volume,
  * HUD/popup monitors, hint bar/citizen voice visibility, etc. Rust commands (switch_monitor / set_multi_display /
@@ -35,6 +81,8 @@ export type AppSettings = {
   autosave: boolean;
   /** ターンの残り時間が進む間と計算中の空(TURN_SKIES)。 */
   turn_sky: TurnSky;
+  /** 3D 描画設定。 */
+  graphics?: GraphicsSettings;
 };
 
 /** UI テーマ。先頭が既定で、Rust の AppSettings の既定値と揃える。名前は i18n の settings.uiTheme.<名前>。 */

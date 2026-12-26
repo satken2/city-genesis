@@ -4,6 +4,7 @@
     "groups": {
       "general": "Geral",
       "display": "Tela",
+      "graphics": "Gráficos",
       "sound": "Som",
       "system": "Sistema",
       "about": "Sobre",
@@ -145,6 +146,34 @@
       "label": "Créditos",
       "description": "Créditos dos recursos e softwares usados neste jogo",
       "action": "Ver"
+    },
+    "graphics": {
+      "on": "Ligado",
+      "off": "Desligado",
+      "quality": {
+        "label": "Qualidade gráfica",
+        "description": "Ajusta juntos a distância de detalhe das árvores, reflexos nas janelas e resolução das sombras",
+        "low": "Baixa",
+        "standard": "Padrão",
+        "high": "Alta"
+      },
+      "propDistance": "Distância de desenho de adereços",
+      "farDistance": "Distância de modelos distantes",
+      "sunShadows": "Sombras do sol",
+      "softShadows": "Sombras suaves",
+      "propShadows": "Sombras de árvores e adereços",
+      "grass": "Grama",
+      "ambientOcclusion": "Oclusão de ambiente (SSAO)",
+      "smaa": "Antisserrilhamento (SMAA)",
+      "msaa": "Antisserrilhamento (MSAA)",
+      "motionBlur": "Desfoque de movimento",
+      "closeModels": "Modelos de perto",
+      "detailModels": "Modelos detalhados",
+      "buildingAnimations": "Animações de edifícios",
+      "buildingFade": "Aparição gradual de edifícios",
+      "vehicles": "Carros",
+      "pedestrians": "Pedestres",
+      "signText": "Texto de letreiros"
     }
   },
   "saveLoad": {

@@ -4,6 +4,7 @@
     "groups": {
       "general": "Allmänt",
       "display": "Skärm",
+      "graphics": "Grafik",
       "sound": "Ljud",
       "system": "System",
       "about": "Om",
@@ -145,6 +146,34 @@
       "label": "Medverkande",
       "description": "Upphovsrättsinformation för material och programvara som används i spelet",
       "action": "Visa"
+    },
+    "graphics": {
+      "on": "På",
+      "off": "Av",
+      "quality": {
+        "label": "Kvalitetsnivå",
+        "description": "Ändrar träddetaljavstånd, fönsterreflektioner och skuggupplösning samtidigt",
+        "low": "Låg",
+        "standard": "Standard",
+        "high": "Hög"
+      },
+      "propDistance": "Ritavstånd för objekt",
+      "farDistance": "Avstånd för fjärrmodeller",
+      "sunShadows": "Solskuggor",
+      "softShadows": "Mjuka skuggor",
+      "propShadows": "Träd- och objektskuggor",
+      "grass": "Gräs",
+      "ambientOcclusion": "Omgivningsocklusion (SSAO)",
+      "smaa": "Kantutjämning (SMAA)",
+      "msaa": "Kantutjämning (MSAA)",
+      "motionBlur": "Rörelseoskärpa",
+      "closeModels": "Närbildsmodeller",
+      "detailModels": "Detaljerade modeller",
+      "buildingAnimations": "Byggnadsanimationer",
+      "buildingFade": "Toning av byggnader",
+      "vehicles": "Bilar",
+      "pedestrians": "Fotgängare",
+      "signText": "Skylttext"
     }
   },
   "saveLoad": {

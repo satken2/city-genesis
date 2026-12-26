@@ -1019,12 +1019,12 @@ public class IpcClient : MonoBehaviour
                     _onAmbienceVolume?.Invoke(EffectiveAmbienceVolume);
                     break;
 
-                case "weather:query":
-                    OnWeatherQuery?.Invoke();
+                case "graphics:set":
+                    GraphicsConfig.ApplyPayload(GetParamsDictionary(payload));
                     break;
 
-                case "drive:open":
-                    DriveMode.Ensure().Open(GetParamsDictionary(payload));
+                case "weather:query":
+                    OnWeatherQuery?.Invoke();
                     break;
 
                 case "interior:enter":
@@ -1057,6 +1057,10 @@ public class IpcClient : MonoBehaviour
 
                 case "vehicle:leave":
                     VehicleRide.Ensure().Leave();
+                    break;
+
+                case "vehicle:manual":
+                    VehicleRide.Ensure().SetManual(GetParamBool(payload, "manual"));
                     break;
 
                 case "vehicle:close":
@@ -1907,15 +1911,6 @@ public class IpcClient : MonoBehaviour
     public void EmitCitizenPickFailed(string status)
     {
         SendEnvelope("citizen:pick_failed", new Dictionary<string, object> { ["status"] = status });
-    }
-
-    /// <summary>
-    /// Sends drive:request. As driving selection text must use the UI's current language,
-    /// ask the persistent cockpit to start and begin on its drive:open reply.
-    /// </summary>
-    public void EmitDriveRequest()
-    {
-        SendEnvelope("drive:request", new Dictionary<string, object>());
     }
 
     /// <summary>

@@ -53,7 +53,7 @@
     "transitDetail": "A vonal utasforgalma és pénzügyei. A viteldíjat, követési időt, járműszámot és színt a „Beállítások” lapon módosíthatod és mentheted; ott az útvonal szerkesztése és a megszüntetés is.",
     "citizenList": "Keress polgárokat név vagy kor szerint, és vedd fel őket a követési listádra. A kamera gombbal követheted a polgárt.",
     "citizenDetail": "A polgár háztartása, munkája, életkörülményei és tevékenységei. Követheted a kamerával, vagy intézkedhetsz, például jutalmat adhatsz neki, vagy kilakoltathatod.",
-    "vehicleDetail": "Megmutatja a kiválasztott jármű utasait és úti célját. A Felszállás gombbal beszállhatsz, majd válthatsz a vezetőülés, az utasülések és a külső nézet között.",
+    "vehicleDetail": "Megjeleníti a jármű utasait és úti célját. A Beszállás gombbal válthatsz nézetet vagy kézi vezérlésre.",
     "citizenRelations": "Kattints egy emberre, hogy lásd a szüleit, gyermekeit és házastársát. A Munkatársak, Osztálytársak és Szomszédok gomb a munkahelyéről, iskolájából és szomszédságából mutat embereket. A pontozott keret egy háztartást jelöl. Legfeljebb 20 ember látszik, a legrégebbiek tűnnek el először.",
     "cityBudget": "Állítsd be az egészségügy, oktatás stb. költségvetését és az adókulcsokat. A „Szerkesztés” gombbal a szükséges összeg arányában add meg; a csökkentés visszafogja a létesítményeket. Forráshiánykor először az alacsonyabb prioritású tételek csökkennek.",
     "constructionProjects": "Építési munkák projektenként: teljes költség, hátralévő idő, készültség. A szem ikon ki-be kapcsolja őket a 3D nézetben. A Gantt-diagramon a sáv húzása a kezdést, a jobb vége húzása a befejezést módosítja.",

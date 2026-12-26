@@ -53,7 +53,7 @@
     "transitDetail": "Se linjens resenärer och ekonomi. Ändra biljettpris, avgångsintervall, fordon och färg på fliken ”Inställningar” och spara; där kan du också redigera resvägen eller lägga ned linjen.",
     "citizenList": "Sök medborgare efter namn eller ålder och lägg till dem i bevakningslistan. Kameraknappen följer medborgaren.",
     "citizenDetail": "Se medborgarens hushåll, arbete, levnadsvillkor och aktiviteter. Följ med kameran eller agera, från belöning till vräkning.",
-    "vehicleDetail": "Se passagerare och mål för fordonet du klickade på. Tryck på Stig på för att åka med och växla mellan förarplatsen, sittplatserna och vyn utifrån.",
+    "vehicleDetail": "Visa fordonets passagerare och destination. Klicka på Kliv ombord för att byta vy eller växla till manuell körning.",
     "citizenRelations": "Klicka på en person för att visa föräldrar, barn och make eller maka. Kollegor, Klasskamrater och Grannar visar personer från arbetet, skolan och grannskapet. En prickad ram omger ett hushåll. Upp till 20 personer visas och de äldsta försvinner först.",
     "cityBudget": "Bestäm budget för sjukvård, utbildning m.m. och skattesatser. Tryck på ”Redigera” för att ange varje budget som andel av behovet; lägre budget stryper verksamheten. Vid pengabrist skärs lägst prioritet först.",
     "constructionProjects": "Byggen per projekt, med total kostnad, återstående byggtid och förlopp. Ögonikonerna visar eller döljer dem i 3D-vyn. I Gantt-schemat drar du en stapel för att ändra när den startar och dess högra ände för att ändra när den slutar.",

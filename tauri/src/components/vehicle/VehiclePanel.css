@@ -8,8 +8,15 @@
 }
 
 /* Share the row by label length so the longest view name is not cut. */
-.vehicle-panel__views .agent-detail-tab {
+.vehicle-panel__views .agent-detail-tab,
+.vehicle-panel__mode .agent-detail-tab {
   flex: 1 1 auto;
+}
+
+.vehicle-panel__controls {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ui-text-muted);
 }
 
 .vehicle-panel__board {

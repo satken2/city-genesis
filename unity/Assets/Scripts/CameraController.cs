@@ -45,7 +45,6 @@ public partial class CameraController : MonoBehaviour
     [SerializeField] private Button trafficPauseButton;  // Pause button for traffic animation, including cars and pedestrians.
     [SerializeField] private Sprite trafficPauseIcon;    // Icon while moving (click to pause).
     [SerializeField] private Sprite trafficResumeIcon;   // Icon while paused (click to resume).
-    [SerializeField] private Button driveModeButton;     // Button to start or stop driving.
 
     [Header("フライモード設定")]
     // Mouse sensitivity in fly mode (degrees/pixel). Multiply mouse displacement by this value to change the viewing angle.
@@ -90,6 +89,8 @@ public partial class CameraController : MonoBehaviour
     private bool isFlyMode = false;
     private float lookYaw;   // Horizontal viewing angle in fly/capture mode (degrees about the world Y axis).
     private float lookPitch; // Pitch angle in fly/capture mode, in degrees.
+    private bool isMouseLooking; // Right-drag look-around state shared by fly and capture modes.
+    private Vector2 lastLookMouse;
     private bool tauriUiHidden; // Whether a request to hide Tauri's UI has been sent for fly/capture/drive/interior mode.
     private string tauriUiKeepKey = ""; // Serialized keep_window_types last sent with view:ui_visibility.
 
@@ -106,7 +107,7 @@ public partial class CameraController : MonoBehaviour
     // Top-left Unity HUD panels (camera toolbar and compass) hidden while inside an interior room.
     private GameObject cameraPanelRef;
     private GameObject compassPanelRef;
-    private GraphicsSettingsPanel graphicsSettingsPanelRef;
+    private CameraToolbarMenu cameraToolbarMenuRef;
     private bool topLeftHudLookupDone = false;
 
     // Editor manager used to decide when dragging starts. Retained to avoid scanning all objects on every press;
@@ -259,14 +260,11 @@ public partial class CameraController : MonoBehaviour
         {
             trafficPauseButton.onClick.AddListener(ToggleTrafficPause);
         }
-        if (driveModeButton != null)
-        {
-            driveModeButton.onClick.AddListener(DriveMode.RequestToggle);
-        }
         if (dioramaModeButton != null)
         {
             dioramaModeButton.onClick.AddListener(ToggleDioramaMode);
         }
+        SetupTopLeftToolbar();
         TrafficClock.PausedChanged += HandleTrafficPausedChanged;
         UpdateUIButtons();
         SyncTopLeftHudVisibility(InteriorMode.IsActive);
@@ -301,14 +299,7 @@ public partial class CameraController : MonoBehaviour
         {
             GameStateManager.Instance.OnStateChanged -= HandleGameStateChanged;
         }
-
-        // Always restore the locked cursor when disabled during fly mode,
-        // otherwise the cursor becomes unusable throughout the game.
-        if (isFlyMode)
-        {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
+        isMouseLooking = false;
     }
 
     /// <summary>
@@ -439,7 +430,7 @@ public partial class CameraController : MonoBehaviour
     private void LateUpdate()
     {
         UpdateMenuBlur();
-        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
+        if (VehicleRide.IsRiding || InteriorMode.IsActive || AerialPhotoCapture.IsCapturing) return;
         // Do not save views from the observation-only window; the saved view belongs to the working window.
         if (!syncEnabled || ViewerSession.Enabled) return;
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsGameStarted()) return;
@@ -540,7 +531,7 @@ public partial class CameraController : MonoBehaviour
             return;
         }
         if (GameStateManager.Instance != null && !GameStateManager.Instance.IsWorldVisible) return;
-        if (DriveMode.BlocksCamera || VehicleRide.IsRiding || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera || AerialPhotoCapture.IsCapturing) return;
+        if (VehicleRide.IsRiding || CitizenFollow.BlocksCamera || InteriorMode.BlocksCamera || AerialPhotoCapture.IsCapturing) return;
         // In scenes with GameStateManager (the main game), reject all camera controls before game start
         // or while loading locks the camera.
         // Scenes without GameStateManager, such as standalone mesh tests,
@@ -852,7 +843,7 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleTopDownMode()
     {
-        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive) return;
+        if (VehicleRide.IsRiding || InteriorMode.IsActive) return;
         SetTopDownMode(!isTopDownMode);
     }
 
@@ -901,20 +892,20 @@ public partial class CameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// Update camera-only presentation for fly mode, capture mode, or an active drive.
+    /// Update camera-only presentation for fly mode, capture mode, or vehicle riding.
     /// Hide Tauri's UI to show only the 3D view, notifying the UI only on changes, and display controls in the caption.
-    /// Fly/capture modes lock and hide the cursor for continuous mouse look without screen-edge limits
-    /// (third-person driving uses right-drag at the cursor position, so it does not lock the cursor).
+    /// Keep the cursor free because fly/capture modes look around with right-drag, matching vehicle and interior views.
     /// Do not switch captions in scenes without ModeTextDisplay, such as mesh tests.
     /// </summary>
     public void RefreshCameraModePresentation()
     {
         bool exclusive = isFlyMode || IsCinematicMode;
-        Cursor.lockState = exclusive ? CursorLockMode.Locked : CursorLockMode.None;
-        Cursor.visible = !exclusive;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        if (exclusive || VehicleRide.IsRiding) cameraToolbarMenuRef?.CloseMenu();
         bool interiorHidesUi = InteriorMode.HidesGameplayUi;
-        bool hideUi = exclusive || DriveMode.IsRiding || VehicleRide.IsRiding || interiorHidesUi;
-        string[] keepTypes = exclusive || DriveMode.IsRiding ? null
+        bool hideUi = exclusive || VehicleRide.IsRiding || interiorHidesUi;
+        string[] keepTypes = exclusive ? null
             : interiorHidesUi ? InteriorMode.ActiveKeepWindowTypes
             : VehicleRide.KeepWindowTypes;
         string keepKey = keepTypes != null && keepTypes.Length > 0 ? string.Join(",", keepTypes) : "";
@@ -926,6 +917,7 @@ public partial class CameraController : MonoBehaviour
         }
 
         SyncTopLeftHudVisibility(InteriorMode.IsActive);
+        UpdateUIButtons();
 
         if (modeTextDisplayRef == null)
         {
@@ -943,9 +935,9 @@ public partial class CameraController : MonoBehaviour
         {
             modeTextDisplayRef.ShowFlyMode();
         }
-        else if (DriveMode.IsRiding)
+        else if (VehicleRide.IsRiding && !string.IsNullOrEmpty(VehicleRide.RideCaption))
         {
-            modeTextDisplayRef.ShowDriveMode(DriveMode.RideCaption);
+            modeTextDisplayRef.ShowRideMode(VehicleRide.RideCaption);
         }
         else
         {
@@ -953,26 +945,38 @@ public partial class CameraController : MonoBehaviour
         }
     }
 
+    private void SetupTopLeftToolbar()
+    {
+        Button anyPanelButton = trafficPauseButton ?? cameraModeButton ?? flyModeButton
+            ?? cinematicModeButton ?? dioramaModeButton;
+        if (anyPanelButton == null || anyPanelButton.transform.parent == null) return;
+        cameraPanelRef = anyPanelButton.transform.parent.gameObject;
+        cameraToolbarMenuRef = cameraPanelRef.GetComponent<CameraToolbarMenu>();
+        if (cameraToolbarMenuRef == null) cameraToolbarMenuRef = cameraPanelRef.AddComponent<CameraToolbarMenu>();
+        Sprite menuIcon = camera45Icon != null ? camera45Icon : (cameraModeButton != null && cameraModeButton.image != null ? cameraModeButton.image.sprite : null);
+        cameraToolbarMenuRef.Initialize(trafficPauseButton, flyModeButton, cinematicModeButton, dioramaModeButton, cameraModeButton, menuIcon);
+    }
+
     private void SyncTopLeftHudVisibility(bool hide)
     {
         if (!topLeftHudLookupDone)
         {
             topLeftHudLookupDone = true;
-            Button anyPanelButton = cameraModeButton ?? flyModeButton ?? trafficPauseButton
-                ?? driveModeButton ?? cinematicModeButton ?? dioramaModeButton;
-            if (anyPanelButton != null && anyPanelButton.transform.parent != null)
+            if (cameraPanelRef == null)
             {
-                cameraPanelRef = anyPanelButton.transform.parent.gameObject;
-                graphicsSettingsPanelRef = cameraPanelRef.GetComponentInChildren<GraphicsSettingsPanel>(true);
+                Button anyPanelButton = cameraModeButton ?? flyModeButton ?? trafficPauseButton
+                    ?? cinematicModeButton ?? dioramaModeButton;
+                if (anyPanelButton != null && anyPanelButton.transform.parent != null)
+                {
+                    cameraPanelRef = anyPanelButton.transform.parent.gameObject;
+                    cameraToolbarMenuRef = cameraPanelRef.GetComponent<CameraToolbarMenu>();
+                }
             }
             CompassPanel compass = FindAnyObjectByType<CompassPanel>(FindObjectsInactive.Include);
             if (compass != null) compassPanelRef = compass.gameObject;
         }
 
-        if (hide && graphicsSettingsPanelRef != null)
-        {
-            graphicsSettingsPanelRef.HidePanel();
-        }
+        if (hide) cameraToolbarMenuRef?.CloseMenu();
         if (cameraPanelRef != null && cameraPanelRef.activeSelf == hide)
         {
             cameraPanelRef.SetActive(!hide);
@@ -985,56 +989,52 @@ public partial class CameraController : MonoBehaviour
 
     public void ToggleFlyMode()
     {
-        if (DriveMode.IsOpen || VehicleRide.IsRiding || InteriorMode.IsActive) return;
+        if (VehicleRide.IsRiding || InteriorMode.IsActive) return;
         SetFlyMode(!isFlyMode);
     }
 
     /// <summary>
     /// Per-frame fly-mode processing.
-    /// Use mouse displacement to change yaw/pitch and WASD to move relative to the current viewing direction.
-    /// Looking up/down while moving forward also ascends/descends (view-relative free flight). R/F additionally moves along world Y.
+    /// Right-drag mouse adjusts yaw/pitch and WASD+R/F moves relative to the current viewing direction.
     /// </summary>
     private void HandleFlyModeMovement()
     {
         ApplyMouseLook();
-
-        // Move with WASD relative to the view. The forward vector includes pitch, so movement follows the viewing direction directly.
-        float moveX = GetAxisRawHorizontal(); // A/D (strafe left/right).
-        float moveZ = GetAxisRawVertical();   // W/S (forward/backward).
-        Vector3 moveDir = transform.forward * moveZ + transform.right * moveX;
-
-        float moveSpeed = GetHeightAdjustedMoveSpeed() * flySpeedMultiplier;
-        transform.position += moveDir * moveSpeed * Time.deltaTime;
-
-        // R/F moves vertically along the world Y axis.
-        float vertical = 0f;
-        if (InputUtil.KeyPressed(Key.R)) vertical += 1f;
-        if (InputUtil.KeyPressed(Key.F)) vertical -= 1f;
-        if (vertical != 0f)
-        {
-            transform.position += Vector3.up * (vertical * GetHeightAdjustedHeightSpeed() * flySpeedMultiplier * Time.deltaTime);
-        }
-
-        // Prevent passing through the ground; do not descend below the surface.
-        float groundHeight = Utils.GetGroundHeight(transform.position);
-        if (transform.position.y < groundHeight)
-        {
-            transform.position = new Vector3(transform.position.x, groundHeight, transform.position.z);
-        }
-
-        // Synchronize the current height for altitude-dependent speed calculations.
+        transform.position = ComputeFlyMovement(transform.position, transform, Time.deltaTime);
         currentHeight = transform.position.y;
     }
 
     /// <summary>
-    /// Update viewing angles from mouse displacement and apply them to the camera, shared by fly/capture modes.
-    /// A Locked cursor provides continuous deltas regardless of screen edges.
+    /// Update viewing angles while right-dragging the mouse, shared by fly and capture modes.
+    /// Does not lock the cursor so top-left toolbar buttons and UI overlays remain reachable.
     /// Mouse input cannot tilt pitch beyond +/-89 degrees, preventing flips past straight up/down
     /// (capture starting straight down retains that angle).
     /// </summary>
     private void ApplyMouseLook()
     {
-        Vector2 mouseDelta = Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero;
+        if (!Application.isFocused)
+        {
+            isMouseLooking = false;
+            return;
+        }
+        if (InputUtil.RightMouseWasPressedThisFrame)
+        {
+            bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            isMouseLooking = !overUi;
+            lastLookMouse = InputUtil.MousePosition;
+        }
+        if (InputUtil.RightMouseWasReleasedThisFrame || !InputUtil.RightMouseIsPressed)
+        {
+            isMouseLooking = false;
+            return;
+        }
+        if (!isMouseLooking) return;
+
+        Vector2 current = InputUtil.MousePosition;
+        Vector2 mouseDelta = current - lastLookMouse;
+        lastLookMouse = current;
+        if (mouseDelta.sqrMagnitude < 1e-4f) return;
+
         lookYaw += mouseDelta.x * flyMouseSensitivity;
         lookPitch = Mathf.Clamp(lookPitch - mouseDelta.y * flyMouseSensitivity,
             Mathf.Min(-89f, lookPitch), Mathf.Max(89f, lookPitch));
@@ -1046,6 +1046,51 @@ public partial class CameraController : MonoBehaviour
         Vector3 euler = transform.rotation.eulerAngles;
         lookYaw = euler.y;
         lookPitch = NormalizePitchAngle(euler.x);
+        isMouseLooking = false;
+    }
+
+    /// <summary>Move a position with the same WASD + R/F + altitude-scaled speed as fly mode, clamped to ground and city bounds.</summary>
+    public Vector3 ComputeFlyMovement(Vector3 position, Transform orientation, float deltaTime)
+    {
+        float moveX = GetAxisRawHorizontal();
+        float moveZ = GetAxisRawVertical();
+        Vector3 moveDir = orientation.forward * moveZ + orientation.right * moveX;
+
+        float savedHeight = currentHeight;
+        currentHeight = Mathf.Max(0f, position.y);
+        float moveSpeed = GetHeightAdjustedMoveSpeed() * flySpeedMultiplier;
+        position += moveDir * moveSpeed * deltaTime;
+
+        float vertical = 0f;
+        if (InputUtil.KeyPressed(Key.R)) vertical += 1f;
+        if (InputUtil.KeyPressed(Key.F)) vertical -= 1f;
+        if (vertical != 0f)
+        {
+            position += Vector3.up * (vertical * GetHeightAdjustedHeightSpeed() * flySpeedMultiplier * deltaTime);
+        }
+        currentHeight = savedHeight;
+
+        float groundHeight = Utils.GetGroundHeight(position);
+        if (position.y < groundHeight) position.y = groundHeight;
+        return ClampToCityBoundary(position);
+    }
+
+    /// <summary>Clamp a world position to the detailed + background terrain rectangle, matching normal and fly camera bounds.</summary>
+    public Vector3 ClampToCityBoundary(Vector3 pos)
+    {
+        if (terrainManagerRef == null)
+        {
+            if (terrainManagerLookupDone) return pos;
+            terrainManagerLookupDone = true;
+            terrainManagerRef = FindAnyObjectByType<TerrainManager>();
+            if (terrainManagerRef == null) return pos;
+        }
+        float halfWidth = terrainManagerRef.GetMapWidth() / 2f;
+        float halfHeight = terrainManagerRef.GetMapHeight() / 2f;
+        Rect background = terrainManagerRef.BackgroundBounds;
+        pos.x = Mathf.Clamp(pos.x, Mathf.Min(-halfWidth, background.xMin), Mathf.Max(halfWidth, background.xMax));
+        pos.z = Mathf.Clamp(pos.z, Mathf.Min(-halfHeight, background.yMin), Mathf.Max(halfHeight, background.yMax));
+        return pos;
     }
 
     /// <summary>
@@ -1059,30 +1104,10 @@ public partial class CameraController : MonoBehaviour
 
     /// <summary>
     /// Clamp the camera to the combined detailed and background terrain bounds.
-    /// The map uses world coordinates centered at the origin, as in CameraCellChecker / UnityCellToBackendCell,
-    /// so valid bounds are X [-mapWidth/2, +mapWidth/2] and Z [-mapHeight/2, +mapHeight/2].
-    /// Do not clamp in scenes without TerrainManager, such as mesh tests.
     /// </summary>
     private void ClampPositionToCityBoundary()
     {
-        if (terrainManagerRef == null)
-        {
-            // This point is reached after game start and camera unlock, when terrain settings are loaded,
-            // so one lookup attempt is sufficient. If absent, leave clamping disabled for that scene.
-            if (terrainManagerLookupDone) return;
-            terrainManagerLookupDone = true;
-            terrainManagerRef = FindAnyObjectByType<TerrainManager>();
-            if (terrainManagerRef == null) return;
-        }
-
-        float halfWidth = terrainManagerRef.GetMapWidth() / 2f;
-        float halfHeight = terrainManagerRef.GetMapHeight() / 2f;
-
-        Vector3 pos = transform.position;
-        Rect background = terrainManagerRef.BackgroundBounds;
-        pos.x = Mathf.Clamp(pos.x, Mathf.Min(-halfWidth, background.xMin), Mathf.Max(halfWidth, background.xMax));
-        pos.z = Mathf.Clamp(pos.z, Mathf.Min(-halfHeight, background.yMin), Mathf.Max(halfHeight, background.yMax));
-        transform.position = pos;
+        transform.position = ClampToCityBoundary(transform.position);
     }
 
     private void UpdateUIButtons()
@@ -1126,6 +1151,8 @@ public partial class CameraController : MonoBehaviour
         {
             trafficPauseButton.image.sprite = TrafficClock.Paused ? trafficResumeIcon : trafficPauseIcon;
         }
+
+        cameraToolbarMenuRef?.UpdateVisuals(isFlyMode, IsCinematicMode, isDioramaMode, isTopDownMode);
     }
 
     private float GetAxisRawHorizontal()
@@ -1233,7 +1260,7 @@ public partial class CameraController : MonoBehaviour
     /// </summary>
     public void FocusOnArea(float minX, float minZ, float maxX, float maxZ)
     {
-        if (DriveMode.IsRiding || VehicleRide.IsRiding || CitizenFollow.IsFollowing || InteriorMode.IsActive) return;
+        if (VehicleRide.IsRiding || CitizenFollow.IsFollowing || InteriorMode.IsActive) return;
         if (cam == null) cam = GetComponent<Camera>();
 
         Vector3 pivot = new Vector3((minX + maxX) * 0.5f, 0f, (minZ + maxZ) * 0.5f);

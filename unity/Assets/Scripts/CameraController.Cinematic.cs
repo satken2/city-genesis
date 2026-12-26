@@ -27,8 +27,7 @@ public partial class CameraController
 
     private bool CanStartCinematicMode()
     {
-        return !DriveMode.IsOpen
-            && !VehicleRide.IsRiding
+        return !VehicleRide.IsRiding
             && !InteriorMode.IsActive
             && (GameStateManager.Instance == null ||
                 (GameStateManager.Instance.IsGameStarted() && GameStateManager.Instance.IsWorldVisible))

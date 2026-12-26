@@ -4,6 +4,7 @@
     "groups": {
       "general": "Generelt",
       "display": "Skjerm",
+      "graphics": "Grafikk",
       "sound": "Lyd",
       "system": "System",
       "about": "Om",
@@ -145,6 +146,34 @@
       "label": "Medvirkende",
       "description": "Rettighetsinformasjon for materiell og programvare som brukes i spillet",
       "action": "Vis"
+    },
+    "graphics": {
+      "on": "På",
+      "off": "Av",
+      "quality": {
+        "label": "Kvalitetsnivå",
+        "description": "Endrer tredetaljavstand, vindusrefleksjoner og skyggeoppløsning samlet",
+        "low": "Lav",
+        "standard": "Standard",
+        "high": "Høy"
+      },
+      "propDistance": "Tegneavstand for objekter",
+      "farDistance": "Avstand for fjernmodeller",
+      "sunShadows": "Solskygger",
+      "softShadows": "Myke skygger",
+      "propShadows": "Tre- og objektskygger",
+      "grass": "Gress",
+      "ambientOcclusion": "Omgivelsesokklusjon (SSAO)",
+      "smaa": "Kantutjevning (SMAA)",
+      "msaa": "Kantutjevning (MSAA)",
+      "motionBlur": "Bevegelsesuskarphet",
+      "closeModels": "Nærbildemodeller",
+      "detailModels": "Detaljerte modeller",
+      "buildingAnimations": "Bygningsanimasjoner",
+      "buildingFade": "Inntoning av bygninger",
+      "vehicles": "Biler",
+      "pedestrians": "Fotgjengere",
+      "signText": "Skilttekst"
     }
   },
   "saveLoad": {

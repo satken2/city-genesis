@@ -4,6 +4,7 @@
     "groups": {
       "general": "一般",
       "display": "畫面",
+      "graphics": "圖形",
       "sound": "聲音",
       "system": "系統",
       "about": "資訊",
@@ -145,6 +146,34 @@
       "label": "製作鳴謝",
       "description": "本作所使用素材與軟體的版權標示",
       "action": "檢視"
+    },
+    "graphics": {
+      "on": "開",
+      "off": "關",
+      "quality": {
+        "label": "畫質預設",
+        "description": "一併切換樹木細節距離、窗戶反射與太陽陰影解析度",
+        "low": "低",
+        "standard": "標準",
+        "high": "高"
+      },
+      "propDistance": "裝飾物繪製距離",
+      "farDistance": "遠景模型距離",
+      "sunShadows": "太陽陰影",
+      "softShadows": "柔和陰影",
+      "propShadows": "樹木與裝飾物陰影",
+      "grass": "草地",
+      "ambientOcclusion": "環境光遮蔽 (SSAO)",
+      "smaa": "反鋸齒 (SMAA)",
+      "msaa": "反鋸齒 (MSAA)",
+      "motionBlur": "動態模糊",
+      "closeModels": "近景精細模型",
+      "detailModels": "詳細模型",
+      "buildingAnimations": "建築動畫",
+      "buildingFade": "建築淡入",
+      "vehicles": "車輛",
+      "pedestrians": "行人",
+      "signText": "招牌文字"
     }
   },
   "saveLoad": {

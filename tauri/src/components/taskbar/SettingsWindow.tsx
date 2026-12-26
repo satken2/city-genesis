@@ -4,12 +4,13 @@
  * Popup opened from settings in the system tray or top menu. App.tsx's titlebar component provides the title
  * bar, so omit title/close controls here.
  *
- * Six groups:
+ * Seven groups:
  * - General: language (SUPPORTED_LANGUAGES in utils/locale.ts), font size (large/medium/small presets or 8–32px
  *   custom input), UI theme and color mode (utils/settings.ts UI_THEMES・UI_COLOR_MODES), hint bar and citizen voice visibility,
  *   autosave, and the sky during a turn (TURN_SKIES).
  * - Display: move HUD (icon panel/cockpit/system tray) and 3D view (Unity window) independently between
  *   monitors; multi-display mode and destination for popups separate from HUD; reset window positions/sizes.
+ * - Graphics: 3D rendering quality preset, individual feature toggles, and LOD draw distances (synchronized to Unity's GraphicsConfig).
  * - Sound: master/BGM/sound effect sliders (placeholders).
  * - System: CPU/GPU acceleration selection.
  * - Information: open credits for required asset/OSS attribution.
@@ -27,7 +28,19 @@ import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 import { FONT_SIZE_PRESETS, useFontSize } from "../../contexts/FontSizeContext";
-import { TURN_SKIES, UI_COLOR_MODES, UI_THEMES, loadAppSettings, saveAppSettings, type AppSettings, type TurnSky } from "../../utils/settings";
+import {
+  DEFAULT_GRAPHICS_SETTINGS,
+  GRAPHICS_QUALITIES,
+  TURN_SKIES,
+  UI_COLOR_MODES,
+  UI_THEMES,
+  loadAppSettings,
+  saveAppSettings,
+  type AppSettings,
+  type GraphicsQuality,
+  type GraphicsSettings,
+  type TurnSky,
+} from "../../utils/settings";
 import { fetchApi, buildApiUrl } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { sendMoveGraphicDisplay } from "../../utils/ipc";
@@ -51,6 +64,34 @@ const VOLUME_KEYS = [
   { key: "bgm", defaultValue: 60 },
   { key: "sfx", defaultValue: 70 },
 ] as const;
+
+type GraphicsToggleKey = {
+  [K in keyof GraphicsSettings]: GraphicsSettings[K] extends boolean ? K : never;
+}[keyof GraphicsSettings];
+
+/** 3D rendering feature toggles synchronized to Unity's GraphicsConfig, in display order. */
+const GRAPHICS_TOGGLES: readonly { key: GraphicsToggleKey; i18nKey: string }[] = [
+  { key: "sun_shadows", i18nKey: "sunShadows" },
+  { key: "soft_shadows", i18nKey: "softShadows" },
+  { key: "prop_shadows", i18nKey: "propShadows" },
+  { key: "grass", i18nKey: "grass" },
+  { key: "ambient_occlusion", i18nKey: "ambientOcclusion" },
+  { key: "smaa", i18nKey: "smaa" },
+  { key: "msaa", i18nKey: "msaa" },
+  { key: "motion_blur", i18nKey: "motionBlur" },
+  { key: "close_models", i18nKey: "closeModels" },
+  { key: "detail_models", i18nKey: "detailModels" },
+  { key: "building_animations", i18nKey: "buildingAnimations" },
+  { key: "building_fade", i18nKey: "buildingFade" },
+  { key: "vehicles", i18nKey: "vehicles" },
+  { key: "pedestrians", i18nKey: "pedestrians" },
+  { key: "sign_text", i18nKey: "signText" },
+];
+
+const GRAPHICS_SCALE_STEP = 0.25;
+const GRAPHICS_SCALE_MIN_STEPS = 1; // x0.25
+const GRAPHICS_SCALE_MAX_STEPS = 8; // x2.00
+const PROP_HIDDEN_BASE_DISTANCE_M = 1500; // Matches Unity DrawLodConfig.PropHiddenEnterDistance.
 
 /** Accepted custom font size range in pixels */
 const FONT_SIZE_MIN = 8;
@@ -98,6 +139,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [turnSky, setTurnSky] = useState<TurnSky | undefined>(undefined);
 
   const [multiDisplay, setMultiDisplay] = useState(false);
+  const [graphics, setGraphics] = useState<GraphicsSettings>(() => ({ ...DEFAULT_GRAPHICS_SETTINGS }));
 
   /** GPU state: enabled = config.toml setting; active = CuPy actually running. */
   const [gpuEnabled, setGpuEnabled] = useState(false);
@@ -132,6 +174,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         setAutosave(settings.autosave);
         setTurnSky(settings.turn_sky);
         setMultiDisplay(settings.multi_display === true);
+        setGraphics({ ...DEFAULT_GRAPHICS_SETTINGS, ...settings.graphics });
       })
       .catch((err) => {
         console.error("failed to load settings", err);
@@ -342,6 +385,23 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     const nextVolumes = { ...volumes, [key]: clamped };
     setVolumes(nextVolumes);
     void persistCurrentSettings({ volumes: nextVolumes });
+  }
+
+  function updateGraphics(patch: Partial<GraphicsSettings>) {
+    setGraphics((prev) => {
+      const next = { ...prev, ...patch };
+      void persistCurrentSettings({ graphics: next });
+      return next;
+    });
+  }
+
+  function handleGraphicsQualityChange(quality: GraphicsQuality) {
+    updateGraphics({ quality });
+  }
+
+  function handleGraphicsScaleSteps(key: "prop_distance_scale" | "far_distance_scale", steps: number) {
+    const clamped = Math.max(GRAPHICS_SCALE_MIN_STEPS, Math.min(GRAPHICS_SCALE_MAX_STEPS, Math.round(steps)));
+    updateGraphics({ [key]: clamped * GRAPHICS_SCALE_STEP });
   }
 
   async function handleGpuToggle(enableGpu: boolean) {
@@ -648,6 +708,97 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               {t("settings.windowReset.action")}
             </button>
           </SettingsRow>
+        </div>
+      </section>
+
+      <section className="settings-group">
+        <h3 className="settings-group-title">{t("settings.groups.graphics")}</h3>
+        <div className="settings-card">
+          <SettingsRow
+            label={t("settings.graphics.quality.label")}
+            description={t("settings.graphics.quality.description")}
+          >
+            <div className="settings-seg">
+              {GRAPHICS_QUALITIES.map((quality) => (
+                <button
+                  key={quality}
+                  className={`settings-seg-btn ${graphics.quality === quality ? "active" : ""}`}
+                  onClick={() => handleGraphicsQualityChange(quality)}
+                  type="button"
+                >
+                  {t(`settings.graphics.quality.${quality}`)}
+                </button>
+              ))}
+            </div>
+          </SettingsRow>
+
+          {(() => {
+            const propSteps = Math.max(
+              GRAPHICS_SCALE_MIN_STEPS,
+              Math.min(GRAPHICS_SCALE_MAX_STEPS, Math.round(graphics.prop_distance_scale / GRAPHICS_SCALE_STEP)),
+            );
+            const propFill = ((propSteps - GRAPHICS_SCALE_MIN_STEPS) / (GRAPHICS_SCALE_MAX_STEPS - GRAPHICS_SCALE_MIN_STEPS)) * 100;
+            const farSteps = Math.max(
+              GRAPHICS_SCALE_MIN_STEPS,
+              Math.min(GRAPHICS_SCALE_MAX_STEPS, Math.round(graphics.far_distance_scale / GRAPHICS_SCALE_STEP)),
+            );
+            const farFill = ((farSteps - GRAPHICS_SCALE_MIN_STEPS) / (GRAPHICS_SCALE_MAX_STEPS - GRAPHICS_SCALE_MIN_STEPS)) * 100;
+            return (
+              <>
+                <SettingsRow label={t("settings.graphics.propDistance")} stretch>
+                  <input
+                    className="settings-slider"
+                    type="range"
+                    min={GRAPHICS_SCALE_MIN_STEPS}
+                    max={GRAPHICS_SCALE_MAX_STEPS}
+                    step={1}
+                    value={propSteps}
+                    style={{ "--settings-fill": `${propFill}%` } as CSSProperties}
+                    onChange={(e) => handleGraphicsScaleSteps("prop_distance_scale", Number(e.target.value))}
+                  />
+                  <span className="settings-slider-value settings-slider-value--wide">
+                    {Math.round(PROP_HIDDEN_BASE_DISTANCE_M * graphics.prop_distance_scale)} m
+                  </span>
+                </SettingsRow>
+
+                <SettingsRow label={t("settings.graphics.farDistance")} stretch>
+                  <input
+                    className="settings-slider"
+                    type="range"
+                    min={GRAPHICS_SCALE_MIN_STEPS}
+                    max={GRAPHICS_SCALE_MAX_STEPS}
+                    step={1}
+                    value={farSteps}
+                    style={{ "--settings-fill": `${farFill}%` } as CSSProperties}
+                    onChange={(e) => handleGraphicsScaleSteps("far_distance_scale", Number(e.target.value))}
+                  />
+                  <span className="settings-slider-value settings-slider-value--wide">
+                    ×{graphics.far_distance_scale.toFixed(2)}
+                  </span>
+                </SettingsRow>
+              </>
+            );
+          })()}
+
+          {GRAPHICS_TOGGLES.map((item) => {
+            const enabled = graphics[item.key];
+            return (
+              <SettingsRow key={item.key} label={t(`settings.graphics.${item.i18nKey}`)}>
+                <div className="settings-seg">
+                  {([true, false] as const).map((value) => (
+                    <button
+                      key={value ? "on" : "off"}
+                      className={`settings-seg-btn ${enabled === value ? "active" : ""}`}
+                      onClick={() => updateGraphics({ [item.key]: value })}
+                      type="button"
+                    >
+                      {t(value ? "settings.graphics.on" : "settings.graphics.off")}
+                    </button>
+                  ))}
+                </div>
+              </SettingsRow>
+            );
+          })}
         </div>
       </section>
 
