@@ -24,6 +24,9 @@
  * by the edit are separated into new districts). The core still validates size (ZONE_SIZE_ERROR); this panel
  * displays any error. On success with changes, refresh map vectors and 3D through session:reload.
  *
+ * Fill each road side with its district's color in addition to district outlines. An outline covers only the
+ * built-up area, so planned roads added to an existing district would otherwise show no result after painting.
+ *
  * District fills change only with data and belong in overlayDraw. Use animatedOverlayDraw for the moving brush,
  * highlights, and stroke trail without redrawing the whole map.
  */
@@ -138,6 +141,23 @@ function randomZoneColor(): string {
   return `#${[r, g, b].map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("")}`;
 }
 
+/** Combine road bands into one path per district so panning does not refill every road. */
+function buildRoadBands(frontages: Frontage[], faceZones: ReadonlyMap<FaceKey, number>): Map<number, Path2D> {
+  const bands = new Map<number, Path2D>();
+  for (const { face, band } of frontages) {
+    const zoneId = faceZones.get(face) ?? 0;
+    if (zoneId <= 0 || !band) continue;
+    let path = bands.get(zoneId);
+    if (!path) bands.set(zoneId, (path = new Path2D()));
+    // Left and right bands wind in opposite directions; align them so overlaps at intersections do not cancel out.
+    const ring = signedArea(band) < 0 ? [...band].reverse() : band;
+    path.moveTo(ring[0][0], ring[0][1]);
+    for (let i = 1; i < ring.length; i++) path.lineTo(ring[i][0], ring[i][1]);
+    path.closePath();
+  }
+  return bands;
+}
+
 function fillRing(ctx: CanvasRenderingContext2D, ring: Ring): void {
   // For districts without outlines, do not reuse the previous district's drawing path.
   ctx.beginPath();
@@ -180,6 +200,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const streetsRef = useRef<StreetEdge[]>([]);
   const frontagesRef = useRef<Frontage[]>([]);
   const roadTargetsRef = useRef<RoadTarget[]>([]);
+  const roadBandsRef = useRef(new Map<number, Path2D>());
   /** District membership per road side (<= 0 means unassigned). Avoid sending sides already belonging to the extension target. */
   const faceZonesRef = useRef(new Map<FaceKey, number>());
   /** Local road centerline midpoint, used to detect roads outside the city's rectangle. */
@@ -227,6 +248,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     frontagesRef.current = buildFrontages(streets, vectors.parcels);
     roadTargetsRef.current = buildRoadTargets(streets, frontagesRef.current);
     faceZonesRef.current = faceZones;
+    roadBandsRef.current = buildRoadBands(frontagesRef.current, faceZones);
     streetMidsRef.current = mids;
     setZones(
       vectors.zones
@@ -433,6 +455,12 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         fillRing(s, zone.polygon);
         s.fillStyle = zone.color;
         s.fill();
+      }
+      for (const [zoneId, band] of roadBandsRef.current) {
+        const zone = zonesByIdRef.current.get(zoneId);
+        if (!zone) continue;
+        s.fillStyle = zone.color;
+        s.fill(band);
       }
     });
   }, []);

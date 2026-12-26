@@ -26,6 +26,13 @@ console.log("PASS: district expansion selects empty districts and the correct ro
 const paints: { style: string; points: number[][] }[] = [];
 const contexts = new WeakMap<HTMLCanvasElement, CanvasRenderingContext2D>();
 const originalGetContext = window.HTMLCanvasElement.prototype.getContext;
+class MockPath2D {
+  points: number[][] = [];
+  moveTo(x: number, z: number) { this.points.push([x, z]); }
+  lineTo(x: number, z: number) { this.points.push([x, z]); }
+  closePath() {}
+}
+Object.assign(globalThis, { Path2D: MockPath2D });
 window.HTMLCanvasElement.prototype.getContext = function () {
   if (!contexts.has(this)) {
     let points: number[][] = [];
@@ -34,7 +41,10 @@ window.HTMLCanvasElement.prototype.getContext = function () {
       beginPath: () => { points = []; },
       moveTo: (x: number, z: number) => { points.push([x, z]); },
       lineTo: (x: number, z: number) => { points.push([x, z]); },
-      fill() { if (points.length) paints.push({ style: this.fillStyle, points: [...points] }); },
+      fill(path?: MockPath2D) {
+        const filled = path?.points ?? points;
+        if (filled.length) paints.push({ style: this.fillStyle, points: [...filled] });
+      },
       stroke() { if (points.length) paints.push({ style: this.strokeStyle, points: [...points] }); },
       closePath() {}, setTransform() {}, getTransform: () => ({}), clearRect() {}, drawImage() {},
       save() {}, restore() {}, arc() {},
@@ -64,8 +74,10 @@ for (const polygon of [null, undefined, [], [[0, 0]], [[0, 0], [1, 1]]] as const
   });
   paints.length = 0;
   mapProps.overlayDraw!(ctx, view);
-  assert.equal(paints.length, 1);
-  assert.equal(paints[0].style, outer.color);
+  assert.deepEqual(paints.map((paint) => paint.style).sort(), ["#123456", outer.color, outer.color]);
+  assert.deepEqual(paints[0].points, outer.polygon);
+  const band = paints.find((paint) => paint.style === "#123456")!;
+  assert.ok(band.points.every(([, z]) => z >= 0 && z <= 4), "a road side takes its own district's color");
 
   await act(async () => { editContainer.querySelector<HTMLButtonElement>('[data-guide-value="expand"]')!.click(); });
   await act(async () => { mapProps.onCursorWorldPos!({ x: 50, z: 2 }); });
@@ -82,7 +94,7 @@ for (const polygon of [null, undefined, [], [[0, 0]], [[0, 0], [1, 1]]] as const
 }
 await act(async () => { editRoot.unmount(); });
 window.HTMLCanvasElement.prototype.getContext = originalGetContext;
-console.log("PASS: district editing renders only polygon outlines and still selects empty districts by road side");
+console.log("PASS: district editing renders outlines and colored road sides, and still selects empty districts by road side");
 
 let zone = { zone_id: 7, name: "District", color: "#abcdef", auto_managed: true, area: 100, polygon: [] as Ring,
   allowed_bd_mask: 0, limit_coverage_ratio: 0.6, limit_volume_ratio: 2, limit_height: 30 };
