@@ -55,6 +55,17 @@
       "12": "An sinh xã hội",
       "14": "Thu mua đất"
     },
+    "settingsLink": {
+      "2": "Đổi giá dịch vụ y tế",
+      "3": "Đổi tuổi tốt nghiệp",
+      "4": "Đổi giá dịch vụ an ninh",
+      "5": "Đổi giá dịch vụ phòng cháy chữa cháy",
+      "6": "Đổi giá hạ tầng",
+      "8": "Đổi lịch và tốc độ xây dựng",
+      "9": "Đổi thiết lập sửa chữa",
+      "11": "Đổi vận hành và giá vé giao thông công cộng",
+      "12": "Đổi thiết lập an sinh xã hội"
+    },
     "upkeepRow": "Duy tu thường xuyên: {{name}} {{km}} km",
     "buildingUpkeepRow": "Duy tu thường xuyên: {{name}} ({{n}} tòa)",
     "welfare": {

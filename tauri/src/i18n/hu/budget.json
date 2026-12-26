@@ -55,6 +55,17 @@
       "12": "Szociális ellátás",
       "14": "Telekvásárlás"
     },
+    "settingsLink": {
+      "2": "Egészségügyi szolgáltatás árának módosítása",
+      "3": "Iskola befejezésének korának módosítása",
+      "4": "Közbiztonsági szolgáltatás árának módosítása",
+      "5": "Tűzoltósági szolgáltatás árának módosítása",
+      "6": "Infrastruktúra árainak módosítása",
+      "8": "Építkezések ütemezésének és sebességének módosítása",
+      "9": "Felújítási beállítások módosítása",
+      "11": "Tömegközlekedés járatainak és díjainak módosítása",
+      "12": "Szociális ellátás beállításainak módosítása"
+    },
     "upkeepRow": "Napi fenntartás: {{name}} {{km}} km",
     "buildingUpkeepRow": "Napi fenntartás: {{name}} ({{n}} épület)",
     "welfare": {

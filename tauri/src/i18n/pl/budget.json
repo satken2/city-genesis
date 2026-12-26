@@ -55,6 +55,17 @@
       "12": "Zabezpieczenie społeczne",
       "14": "Wykup gruntu"
     },
+    "settingsLink": {
+      "2": "Zmień cenę usług opieki zdrowotnej",
+      "3": "Zmień wiek ukończenia szkoły",
+      "4": "Zmień cenę bezpieczeństwa publicznego",
+      "5": "Zmień cenę straży pożarnej",
+      "6": "Zmień ceny infrastruktury",
+      "8": "Zmień harmonogram i tempo budowy",
+      "9": "Zmień ustawienia napraw",
+      "11": "Zmień kursowanie i ceny transportu publicznego",
+      "12": "Zmień ustawienia zabezpieczenia społecznego"
+    },
     "upkeepRow": "Bieżące utrzymanie: {{name}} {{km}} km",
     "buildingUpkeepRow": "Bieżące utrzymanie: {{name}} (budynki: {{n}})",
     "welfare": {

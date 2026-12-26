@@ -55,6 +55,17 @@
       "12": "Previdenza sociale",
       "14": "Acquisizione dei terreni"
     },
+    "settingsLink": {
+      "2": "Modifica prezzo dei servizi sanitari",
+      "3": "Modifica età di fine scuola",
+      "4": "Modifica prezzo della sicurezza pubblica",
+      "5": "Modifica prezzo dei vigili del fuoco",
+      "6": "Modifica prezzi delle infrastrutture",
+      "8": "Modifica programma e velocità di costruzione",
+      "9": "Modifica impostazioni di riparazione",
+      "11": "Modifica servizio e tariffe del trasporto pubblico",
+      "12": "Modifica impostazioni di previdenza sociale"
+    },
     "upkeepRow": "Manutenzione ordinaria: {{name}} {{km}} km",
     "buildingUpkeepRow": "Manutenzione ordinaria: {{name}} ({{n}} edifici)",
     "welfare": {

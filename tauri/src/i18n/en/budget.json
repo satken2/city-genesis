@@ -55,6 +55,17 @@
       "12": "Social Security",
       "14": "Land Purchase"
     },
+    "settingsLink": {
+      "2": "Change medical service price",
+      "3": "Change school graduation age",
+      "4": "Change security service price",
+      "5": "Change fire service price",
+      "6": "Change infrastructure prices",
+      "8": "Change construction schedule & speed",
+      "9": "Change repair settings",
+      "11": "Change transit service & fares",
+      "12": "Change social security settings"
+    },
     "upkeepRow": "Daily upkeep: {{name}} {{km}} km",
     "buildingUpkeepRow": "Daily upkeep: {{name}} ({{n}} buildings)",
     "welfare": {

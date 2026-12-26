@@ -3,12 +3,29 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
+import { invoke } from "@tauri-apps/api/core";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
-import { STATUS_ACTIVE, STATUS_CONSTRUCTING } from "../../constants";
+import {
+  LEDGER_CONSTRUCTION,
+  LEDGER_EDUCATION,
+  LEDGER_FIRE,
+  LEDGER_INFRASTRUCTURE,
+  LEDGER_MAINTENANCE,
+  LEDGER_MEDICAL,
+  LEDGER_SECURITY,
+  LEDGER_TRANSPORT,
+  LEDGER_WELFARE,
+  PRODUCT_ELECTRICITY,
+  PRODUCT_FIRE_SERVICE,
+  PRODUCT_MEDICAL_SERVICES,
+  PRODUCT_SECURITY_SERVICE,
+  STATUS_ACTIVE,
+  STATUS_CONSTRUCTING,
+} from "../../constants";
 import type { BudgetCategoryEntry, MasterData } from "../../types";
 import { formatEpochDateRange } from "../../utils/date";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -188,6 +205,58 @@ const LEDGER_CITYHALL_KEY = "1";
 
 /** Hidden budget categories (savings is not a spending allocation; city administration is empty). */
 const HIDDEN_CATEGORY_KEYS = new Set([LEDGER_RESERVE_KEY, LEDGER_CITYHALL_KEY]);
+
+type CategorySettingsLink = {
+  windowType: string;
+  /** Passed as params.extra so already-open windows switch to the target tab. */
+  extra?: Record<string, unknown>;
+};
+
+/**
+ * Shortcuts from budget category cards to the separate window where each category's operating or pricing policy
+ * is configured. Labels live under i18n `budget.settingsLink.<category_id>`. Omit categories without a dedicated
+ * settings window (Other and Land Purchase).
+ */
+const CATEGORY_SETTINGS_LINKS: Partial<Record<number, CategorySettingsLink>> = {
+  [LEDGER_MEDICAL]: { windowType: "public_facilities", extra: { initialProductId: PRODUCT_MEDICAL_SERVICES } },
+  [LEDGER_EDUCATION]: { windowType: "city_regulation", extra: { initialTab: "education" } },
+  [LEDGER_SECURITY]: { windowType: "public_facilities", extra: { initialProductId: PRODUCT_SECURITY_SERVICE } },
+  [LEDGER_FIRE]: { windowType: "public_facilities", extra: { initialProductId: PRODUCT_FIRE_SERVICE } },
+  [LEDGER_INFRASTRUCTURE]: { windowType: "public_facilities", extra: { initialProductId: PRODUCT_ELECTRICITY } },
+  [LEDGER_CONSTRUCTION]: { windowType: "construction_projects" },
+  [LEDGER_MAINTENANCE]: { windowType: "city_regulation", extra: { initialTab: "building" } },
+  [LEDGER_TRANSPORT]: { windowType: "transit_management" },
+  [LEDGER_WELFARE]: { windowType: "city_regulation", extra: { initialTab: "labor" } },
+};
+
+function openCategorySettingsLink(link: CategorySettingsLink): void {
+  const args = link.extra
+    ? { windowType: link.windowType, params: { extra: link.extra } }
+    : { windowType: link.windowType };
+  void invoke("open_registered_window", args).catch((err) => {
+    console.error("Failed to open category settings window", err);
+  });
+}
+
+/** Original SVG icon resembling a web external-link / open-in-new-window glyph. */
+function ExternalWindowIcon() {
+  return (
+    <svg
+      className="budget-category-card__link-icon rtl-mirror"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9.5 2.5h4v4" />
+      <path d="M13.5 2.5L7 9" />
+      <path d="M12 9v3.5a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1H7" />
+    </svg>
+  );
+}
 
 /** Number of recent points, including the current one, used for the least-squares forecast slope. */
 const FORECAST_LOOKBACK = 6;
@@ -1077,6 +1146,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
                       const catKey = String(catId);
                       const ratioPct = pendingRatios[catKey] ?? 100;
                       const iconUrl = resolveLedgerIcon(catId);
+                      const settingsLink = CATEGORY_SETTINGS_LINKS[catId];
                       return (
                         <div
                           key={catId}
@@ -1091,7 +1161,7 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
                           <div className="budget-category-card__icon">
                             {iconUrl && <img src={iconUrl} alt="" draggable={false} />}
                           </div>
-                          {/* Right: title and allocation (plus slider while editing). */}
+                          {/* Right: title, allocation, settings shortcut link, and slider while editing. */}
                           <div className="budget-category-card__body">
                             <span className="budget-category-card__name">
                               {t(`budget.category.${catId}`, { defaultValue: cat.display_name })}
@@ -1099,6 +1169,19 @@ export function CityBudgetWindow({ apiBaseUrl, initialEditing = false }: { apiBa
                             <span className="budget-category-card__amount">
                               <Money value={pendingBudgets[catKey] ?? 0} unit />
                             </span>
+                            {settingsLink && (
+                              <button
+                                type="button"
+                                className="budget-category-card__link"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openCategorySettingsLink(settingsLink);
+                                }}
+                              >
+                                {t(`budget.settingsLink.${catId}`)}
+                                <ExternalWindowIcon />
+                              </button>
+                            )}
                             {/* Budget slider: required-amount ratio (0-150%). */}
                             {isEditing && (
                               <div

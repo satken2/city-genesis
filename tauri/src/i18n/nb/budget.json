@@ -55,6 +55,17 @@
       "12": "Sosiale ytelser",
       "14": "Grunnerverv"
     },
+    "settingsLink": {
+      "2": "Endre pris for helsetjenester",
+      "3": "Endre alder ved skoleslutt",
+      "4": "Endre pris for trygghetstjenester",
+      "5": "Endre pris for brannvesen",
+      "6": "Endre priser for infrastruktur",
+      "8": "Endre byggeplan og byggefart",
+      "9": "Endre vedlikeholdsinnstillinger",
+      "11": "Endre drift og takster for kollektivtransport",
+      "12": "Endre innstillinger for trygd og stønader"
+    },
     "upkeepRow": "Løpende vedlikehold: {{name}} {{km}} km",
     "buildingUpkeepRow": "Løpende vedlikehold: {{name}} ({{n}} bygg)",
     "welfare": {

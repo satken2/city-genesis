@@ -55,6 +55,17 @@
       "12": "Keselamatan sosial",
       "14": "Pengambilan tanah"
     },
+    "settingsLink": {
+      "2": "Tukar harga perkhidmatan perubatan",
+      "3": "Tukar umur tamat sekolah",
+      "4": "Tukar harga perkhidmatan keselamatan awam",
+      "5": "Tukar harga perkhidmatan bomba",
+      "6": "Tukar harga infrastruktur",
+      "8": "Tukar jadual & kelajuan pembinaan",
+      "9": "Tukar tetapan pembaikan",
+      "11": "Tukar operasi & tambang pengangkutan awam",
+      "12": "Tukar tetapan keselamatan sosial"
+    },
     "upkeepRow": "Penyelenggaraan harian: {{name}} {{km}} km",
     "buildingUpkeepRow": "Penyelenggaraan harian: {{name}} ({{n}} bangunan)",
     "welfare": {

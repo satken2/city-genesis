@@ -55,6 +55,17 @@
       "12": "Jaminan sosial",
       "14": "Pengadaan lahan"
     },
+    "settingsLink": {
+      "2": "Ubah harga layanan kesehatan",
+      "3": "Ubah usia lulus sekolah",
+      "4": "Ubah harga layanan keamanan umum",
+      "5": "Ubah harga layanan pemadam kebakaran",
+      "6": "Ubah harga infrastruktur",
+      "8": "Ubah jadwal & kecepatan konstruksi",
+      "9": "Ubah pengaturan perbaikan",
+      "11": "Ubah operasi & tarif transportasi umum",
+      "12": "Ubah pengaturan jaminan sosial"
+    },
     "upkeepRow": "Pemeliharaan rutin: {{name}} {{km}} km",
     "buildingUpkeepRow": "Pemeliharaan rutin: {{name}} ({{n}} bangunan)",
     "welfare": {

@@ -55,6 +55,17 @@
       "12": "Sosyal güvenlik",
       "14": "Arazi edinimi"
     },
+    "settingsLink": {
+      "2": "Sağlık hizmeti fiyatını değiştir",
+      "3": "Okul mezuniyet yaşını değiştir",
+      "4": "Kamu güvenliği fiyatını değiştir",
+      "5": "İtfaiye hizmeti fiyatını değiştir",
+      "6": "Altyapı fiyatlarını değiştir",
+      "8": "İnşaat planını ve hızını değiştir",
+      "9": "Onarım ayarlarını değiştir",
+      "11": "Toplu taşıma sefer ve ücretlerini değiştir",
+      "12": "Sosyal güvenlik ayarlarını değiştir"
+    },
     "upkeepRow": "Günlük bakım: {{name}} {{km}} km",
     "buildingUpkeepRow": "Günlük bakım: {{name}} ({{n}} bina)",
     "welfare": {

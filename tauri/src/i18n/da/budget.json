@@ -55,6 +55,17 @@
       "12": "Social sikring",
       "14": "Arealerhvervelse"
     },
+    "settingsLink": {
+      "2": "Ændr pris for sundhedstjenester",
+      "3": "Ændr alder ved skoleafslutning",
+      "4": "Ændr pris for tryghedstjenester",
+      "5": "Ændr pris for brandvæsen",
+      "6": "Ændr priser for infrastruktur",
+      "8": "Ændr byggeplan og byggetempo",
+      "9": "Ændr indstillinger for reparation",
+      "11": "Ændr drift og takster for kollektiv trafik",
+      "12": "Ændr indstillinger for social sikring"
+    },
     "upkeepRow": "Daglig drift: {{name}} {{km}} km",
     "buildingUpkeepRow": "Daglig drift: {{name}} ({{n}} bygninger)",
     "welfare": {

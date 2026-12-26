@@ -55,6 +55,17 @@
       "12": "Sociální zabezpečení",
       "14": "Výkup pozemků"
     },
+    "settingsLink": {
+      "2": "Změnit cenu zdravotnických služeb",
+      "3": "Změnit věk ukončení školy",
+      "4": "Změnit cenu bezpečnostních služeb",
+      "5": "Změnit cenu hasičských služeb",
+      "6": "Změnit ceny infrastruktury",
+      "8": "Změnit plán a rychlost výstavby",
+      "9": "Změnit nastavení oprav",
+      "11": "Změnit provoz a jízdné veřejné dopravy",
+      "12": "Změnit nastavení sociálního zabezpečení"
+    },
     "upkeepRow": "Běžná údržba: {{name}} {{km}} km",
     "buildingUpkeepRow": "Běžná údržba: {{name}} (budov: {{n}})",
     "welfare": {

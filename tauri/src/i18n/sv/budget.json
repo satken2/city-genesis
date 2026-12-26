@@ -55,6 +55,17 @@
       "12": "Social trygghet",
       "14": "Markförvärv"
     },
+    "settingsLink": {
+      "2": "Ändra pris för vårdtjänster",
+      "3": "Ändra ålder vid skolavslut",
+      "4": "Ändra pris för trygghetstjänster",
+      "5": "Ändra pris för räddningstjänst",
+      "6": "Ändra priser för infrastruktur",
+      "8": "Ändra byggplan och byggtakt",
+      "9": "Ändra reparationsinställningar",
+      "11": "Ändra trafik och biljettpriser för kollektivtrafik",
+      "12": "Ändra inställningar för social trygghet"
+    },
     "upkeepRow": "Löpande underhåll: {{name}} {{km}} km",
     "buildingUpkeepRow": "Löpande underhåll: {{name}} ({{n}} byggnader)",
     "welfare": {

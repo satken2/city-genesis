@@ -302,6 +302,40 @@
   color: var(--ui-text-label);
 }
 
+/* External-link-style shortcut to the related settings window below the allocation amount. */
+.budget-category-card__link {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: start;
+  color: var(--ui-accent);
+  cursor: pointer;
+}
+
+.budget-category-card__link:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.budget-category-card__link:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.budget-category-card__link-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-start: 0.3em;
+  vertical-align: -0.1em;
+}
+
 .budget-category-card__slider-row {
   display: flex;
   align-items: center;

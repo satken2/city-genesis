@@ -55,6 +55,17 @@
       "12": "Seguridade social",
       "14": "Aquisição de terrenos"
     },
+    "settingsLink": {
+      "2": "Alterar preço dos serviços de saúde",
+      "3": "Alterar idade de conclusão escolar",
+      "4": "Alterar preço da segurança pública",
+      "5": "Alterar preço dos bombeiros",
+      "6": "Alterar preços da infraestrutura",
+      "8": "Alterar cronograma e ritmo de obras",
+      "9": "Alterar configurações de reparo",
+      "11": "Alterar operação e tarifas do transporte público",
+      "12": "Alterar configurações de seguridade social"
+    },
     "upkeepRow": "Manutenção cotidiana: {{name}} {{km}} km",
     "buildingUpkeepRow": "Manutenção cotidiana: {{name}} ({{n}} edifícios)",
     "welfare": {

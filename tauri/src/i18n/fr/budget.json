@@ -55,6 +55,17 @@
       "12": "Protection sociale",
       "14": "Acquisition foncière"
     },
+    "settingsLink": {
+      "2": "Modifier le tarif des services de santé",
+      "3": "Modifier l'âge de fin de scolarité",
+      "4": "Modifier le tarif des services de sécurité",
+      "5": "Modifier le tarif des services d'incendie",
+      "6": "Modifier les tarifs des infrastructures",
+      "8": "Modifier le calendrier et le rythme des travaux",
+      "9": "Modifier les paramètres d'entretien",
+      "11": "Modifier la desserte et les tarifs des transports publics",
+      "12": "Modifier les paramètres de protection sociale"
+    },
     "upkeepRow": "Entretien courant : {{name}} {{km}} km",
     "buildingUpkeepRow": "Entretien courant : {{name}} ({{n}} bâtiments)",
     "welfare": {

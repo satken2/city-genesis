@@ -55,6 +55,17 @@
       "12": "Sosiaaliturva",
       "14": "Maanhankinta"
     },
+    "settingsLink": {
+      "2": "Muuta terveydenhuollon hintaa",
+      "3": "Muuta koulun päättymisikää",
+      "4": "Muuta yleisen turvallisuuden hintaa",
+      "5": "Muuta pelastustoimen hintaa",
+      "6": "Muuta infrastruktuurin hintoja",
+      "8": "Muuta rakennusaikataulua ja -nopeutta",
+      "9": "Muuta korjausasetuksia",
+      "11": "Muuta joukkoliikenteen vuoroja ja lippuja",
+      "12": "Muuta sosiaaliturvan asetuksia"
+    },
     "upkeepRow": "Päivittäinen ylläpito: {{name}} {{km}} km",
     "buildingUpkeepRow": "Päivittäinen ylläpito: {{name}} ({{n}} kpl)",
     "welfare": {

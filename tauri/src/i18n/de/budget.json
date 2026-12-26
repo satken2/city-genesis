@@ -55,6 +55,17 @@
       "12": "Soziale Sicherung",
       "14": "Grunderwerb"
     },
+    "settingsLink": {
+      "2": "Preis für Gesundheitsdienste ändern",
+      "3": "Schulabschlussalter ändern",
+      "4": "Preis für öffentliche Sicherheit ändern",
+      "5": "Preis für Brandschutz ändern",
+      "6": "Infrastrukturpreise ändern",
+      "8": "Bauzeitplan und Bautempo ändern",
+      "9": "Instandsetzungseinstellungen ändern",
+      "11": "Betrieb und Fahrpreise des ÖPNV ändern",
+      "12": "Einstellungen für soziale Sicherheit ändern"
+    },
     "upkeepRow": "Laufender Unterhalt: {{name}} {{km}} km",
     "buildingUpkeepRow": "Laufender Unterhalt: {{name}} ({{n}} Gebäude)",
     "welfare": {

@@ -55,6 +55,17 @@
       "12": "Protecție socială",
       "14": "Achiziție de terenuri"
     },
+    "settingsLink": {
+      "2": "Modifică prețul serviciilor de sănătate",
+      "3": "Modifică vârsta de absolvire",
+      "4": "Modifică prețul siguranței publice",
+      "5": "Modifică prețul serviciilor de pompieri",
+      "6": "Modifică prețurile infrastructurii",
+      "8": "Modifică programul și ritmul construcțiilor",
+      "9": "Modifică setările de reparații",
+      "11": "Modifică programul și tarifele transportului public",
+      "12": "Modifică setările de asigurări sociale"
+    },
     "upkeepRow": "Întreținere curentă: {{name}} {{km}} km",
     "buildingUpkeepRow": "Întreținere curentă: {{name}} (clădiri: {{n}})",
     "welfare": {

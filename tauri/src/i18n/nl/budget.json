@@ -55,6 +55,17 @@
       "12": "Sociale zekerheid",
       "14": "Grondverwerving"
     },
+    "settingsLink": {
+      "2": "Prijs van zorgdiensten wijzigen",
+      "3": "Eindleeftijd school wijzigen",
+      "4": "Prijs van openbare veiligheid wijzigen",
+      "5": "Prijs van brandweer wijzigen",
+      "6": "Infrastructuurprijzen wijzigen",
+      "8": "Bouwplanning en -snelheid wijzigen",
+      "9": "Herstelinstellingen wijzigen",
+      "11": "Dienstregeling en tarieven OV wijzigen",
+      "12": "Instellingen sociale zekerheid wijzigen"
+    },
     "upkeepRow": "Dagelijks onderhoud: {{name}} {{km}} km",
     "buildingUpkeepRow": "Dagelijks onderhoud: {{name}} ({{n}} gebouwen)",
     "welfare": {
