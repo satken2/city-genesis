@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Verifică populația cartierului și cererea și oferta de parcele; schimbă numele, culoarea și reglementările de construcție. Limitele se schimbă din „Editarea cartierelor”.",
     "cityDevelopmentArea": "Cu Ctrl+tragere, colorează zona de dezvoltat, verifică drumurile și parcelele propuse cu „Previzualizare” și confirmă. Trage ca să muți harta; rotița face zoom.",
-    "cityDevelopmentAutoGrowth": "Setați dimensiunea extinderii, verificați planul cu Previzualizare, apoi confirmați. Opțional, folosiți Ctrl+tragere peste drumurile existente pentru a limita zona. Trageți pentru a muta harta; derulați pentru zoom.",
+    "cityDevelopmentAutoGrowth": "Setați dimensiunea extinderii, verificați planul cu Previzualizare, apoi confirmați. Opțional, folosiți Ctrl+tragere pe hartă pentru a limita zona. Trageți pentru a muta harta; derulați pentru zoom.",
     "dioramaBrush": "Cu Ctrl+tragere, pictează pe parcele tipurile de clădiri și înălțimea alese. Trage ca să muți harta; rotița face zoom.",
     "cityMap": "Harta întregului oraș. Trage ca să muți harta; rotița face zoom. Comută straturile și hărțile termice, iar din panoul din stânga cauți locuri, afli cum ajungi și pui pioneze.",
     "bulldozer": "Dă clic ca să ștergi parcele libere, clădiri, drumuri și căi ferate planificate și elemente decorative plasate individual. Apasă din nou butonul ca să termini.",

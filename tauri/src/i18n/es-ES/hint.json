@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Revisa la población y la oferta y demanda de parcelas del distrito, y cambia nombre, color y normativa de construcción. Su extensión se cambia en «Editar distritos».",
     "cityDevelopmentArea": "Ctrl+arrastrar para pintar el área a urbanizar, revisa en «Vista previa» las vías y parcelas previstas y confirma. Arrastrar: mover el mapa, rueda: zoom.",
-    "cityDevelopmentAutoGrowth": "Indica el tamaño de expansión, comprueba el plan con Vista previa y confirma. Opcionalmente, usa Ctrl+arrastrar sobre vías existentes para limitar la zona. Arrastra para mover el mapa; usa la rueda para hacer zoom.",
+    "cityDevelopmentAutoGrowth": "Indica el tamaño de expansión, comprueba el plan con Vista previa y confirma. Opcionalmente, usa Ctrl+arrastrar sobre el mapa para limitar la zona. Arrastra para mover el mapa; usa la rueda para hacer zoom.",
     "dioramaBrush": "Ctrl+arrastrar para pintar en las parcelas los tipos de edificio y la altura elegidos. Arrastrar: mover el mapa, rueda: zoom.",
     "cityMap": "Mapa de toda la ciudad. Arrastrar: mover, rueda: zoom. Cambia capas y mapas de calor; en el panel izquierdo busca lugares y cómo llegar, y pon pines.",
     "bulldozer": "Haz clic para eliminar parcelas vacías, edificios, vías y vías férreas planificados, y elementos decorativos colocados individualmente. Vuelve a pulsar el botón para salir.",

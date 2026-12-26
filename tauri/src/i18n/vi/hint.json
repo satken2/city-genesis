@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Xem dân số và cung cầu lô đất của khu vực; đổi tên, màu và quy định xây dựng. Phạm vi khu vực được đổi trong “Chỉnh sửa khu vực”.",
     "cityDevelopmentArea": "Ctrl+kéo tô vùng cần phát triển, xem quy hoạch đường và lô đất bằng “Xem trước” rồi xác nhận. Kéo để di chuyển bản đồ, cuộn chuột để thu phóng.",
-    "cityDevelopmentAutoGrowth": "Nhập quy mô mở rộng, kiểm tra kế hoạch bằng Xem trước rồi xác nhận. Tùy chọn Ctrl+kéo đè lên đường hiện có để giới hạn vùng mở rộng. Kéo để di chuyển bản đồ; cuộn chuột để thu phóng.",
+    "cityDevelopmentAutoGrowth": "Nhập quy mô mở rộng, kiểm tra kế hoạch bằng Xem trước rồi xác nhận. Tùy chọn Ctrl+kéo trên bản đồ để giới hạn vùng mở rộng. Kéo để di chuyển bản đồ; cuộn chuột để thu phóng.",
     "dioramaBrush": "Ctrl+kéo để tô loại tòa nhà và chiều cao đã chọn lên lô đất. Kéo để di chuyển bản đồ, cuộn chuột để thu phóng.",
     "cityMap": "Bản đồ toàn thành phố. Kéo để di chuyển bản đồ, cuộn chuột để thu phóng. Chuyển lớp và bản đồ nhiệt; dùng khung bên trái để tìm địa điểm, chỉ đường và cắm ghim.",
     "bulldozer": "Nhấp để xóa lô đất trống, tòa nhà, đường và đường ray đang quy hoạch, cùng vật trang trí đặt riêng lẻ. Nhấn nút lần nữa để kết thúc.",

@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Sprawdź ludność dzielnicy i podaż działek, zmieniaj nazwę, kolor i przepisy budowlane. Granice dzielnicy zmienisz w oknie „Edycja dzielnic”.",
     "cityDevelopmentArea": "Zamaluj Ctrl+przeciąganiem obszar zabudowy, sprawdź w podglądzie plan dróg i działek i zatwierdź. Przeciąganie przesuwa mapę, kółko przybliża i oddala.",
-    "cityDevelopmentAutoGrowth": "Ustaw skalę rozbudowy, sprawdź plan w Podglądzie, a następnie zatwierdź. Opcjonalnie zaznacz obszar z Ctrl+przeciągnięciem na istniejących drogach, aby zawęzić wybór. Przeciągnij, aby przesuwać mapę; przewijaj, aby powiększać.",
+    "cityDevelopmentAutoGrowth": "Ustaw skalę rozbudowy, sprawdź plan w Podglądzie, a następnie zatwierdź. Opcjonalnie zaznacz obszar z Ctrl+przeciągnięciem na mapie, aby zawęzić wybór. Przeciągnij, aby przesuwać mapę; przewijaj, aby powiększać.",
     "dioramaBrush": "Ctrl+przeciąganiem maluj na działkach wybrane typy budynków i wysokość. Przeciąganie przesuwa mapę, kółko przybliża i oddala.",
     "cityMap": "Mapa całego miasta. Przeciąganie przesuwa mapę, kółko przybliża i oddala. Przełączaj warstwy i mapy cieplne, a w lewym panelu szukaj miejsc i dojazdu oraz wstawiaj pinezki.",
     "bulldozer": "Kliknij, by usunąć puste działki, planowane budynki, drogi i tory oraz pojedynczo umieszczone obiekty dekoracyjne. Ponowne naciśnięcie przycisku kończy.",

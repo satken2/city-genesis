@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Ampiezza espansione",
       "blocksUnit": "isolati",
+      "avoidExisting": "Evita edifici e lotti esistenti",
       "scopeCity": "Nessuna area selezionata: sceglie automaticamente dove espandere nell'intera città (Ctrl+trascina per limitare l'area).",
       "scopeArea": "Sceglie automaticamente dove espandere nell'area selezionata (fai clic su Cancella per tutta la città).",
       "noCandidate": "Nessun punto adatto all'espansione trovato nell'area selezionata.",

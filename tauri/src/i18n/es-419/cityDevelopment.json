@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Cantidad de expansión",
       "blocksUnit": "manzanas",
+      "avoidExisting": "Evitar edificios y parcelas existentes",
       "scopeCity": "Sin área pintada: elige automáticamente dónde expandir en toda la ciudad (Ctrl+arrastrar para limitar el área).",
       "scopeArea": "Elige automáticamente dónde expandir dentro del área pintada (pulsa Limpiar para buscar en toda la ciudad).",
       "noCandidate": "No se encontró un lugar adecuado para expandir dentro del área pintada.",

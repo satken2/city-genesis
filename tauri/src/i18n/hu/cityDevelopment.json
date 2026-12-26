@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Bővítés mértéke",
       "blocksUnit": "tömb",
+      "avoidExisting": "Meglévő épületek és telkek elkerülése",
       "scopeCity": "Nincs kijelölt terület: automatikusan az egész városból választ bővítési helyet (Ctrl+húzással szűkíthető).",
       "scopeArea": "Automatikusan a kijelölt területen belül választ bővítési helyet (Törlés gombbal visszaáll az egész városra).",
       "noCandidate": "Nem található megfelelő bővítési hely a kijelölt területen.",

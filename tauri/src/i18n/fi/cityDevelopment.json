@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Laajennuksen määrä",
       "blocksUnit": "korttelia",
+      "avoidExisting": "Vältä olemassa olevia rakennuksia ja tontteja",
       "scopeCity": "Aluetta ei rajattu: valitsee laajennuspaikan automaattisesti koko kaupungista (Ctrl+veto rajaa aluetta).",
       "scopeArea": "Valitsee laajennuspaikan automaattisesti maalatulta alueelta (Tyhjennä palauttaa koko kaupungin).",
       "noCandidate": "Maalatulta alueelta ei löytynyt sopivaa laajennuskohtaa.",

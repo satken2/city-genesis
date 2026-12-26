@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Ampleur de l'extension",
       "blocksUnit": "îlots",
+      "avoidExisting": "Éviter les bâtiments et parcelles existants",
       "scopeCity": "Aucune zone peinte : choisit automatiquement où étendre la ville entière (Ctrl+glisser pour limiter la zone).",
       "scopeArea": "Choisit automatiquement où étendre dans la zone peinte (cliquez sur Effacer pour toute la ville).",
       "noCandidate": "Aucun emplacement adapté à l'extension n'a été trouvé dans la zone peinte.",

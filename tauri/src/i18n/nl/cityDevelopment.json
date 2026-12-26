@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Uitbreidingsomvang",
       "blocksUnit": "blokken",
+      "avoidExisting": "Bestaande gebouwen en percelen vermijden",
       "scopeCity": "Geen gebied geschilderd: kiest automatisch een uitbreidingslocatie in de hele stad (Ctrl+slepen om te beperken).",
       "scopeArea": "Kiest automatisch een uitbreidingslocatie binnen het geschilderde gebied (klik op Wissen voor de hele stad).",
       "noCandidate": "Geen geschikte plek gevonden om uit te breiden binnen het gemarkeerde gebied.",

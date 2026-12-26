@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Quy mô mở rộng",
       "blocksUnit": "khối",
+      "avoidExisting": "Tránh các tòa nhà và lô đất hiện có",
       "scopeCity": "Chưa tô vùng: tự động chọn vị trí mở rộng trên toàn thành phố (Ctrl+kéo để giới hạn vùng).",
       "scopeArea": "Tự động chọn vị trí mở rộng trong vùng đã tô (nhấn Xóa để quay lại toàn thành phố).",
       "noCandidate": "Không tìm thấy vị trí phù hợp để mở rộng trong vùng đã tô.",

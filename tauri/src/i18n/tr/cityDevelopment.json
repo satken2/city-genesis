@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Genişletme miktarı",
       "blocksUnit": "blok",
+      "avoidExisting": "Mevcut binalardan ve parsellerden kaçın",
       "scopeCity": "Alan boyanmadı: genişleme konumu tüm şehirden otomatik seçilir (alanı sınırlamak için Ctrl+sürükle).",
       "scopeArea": "Genişleme konumu boyanan alan içinden otomatik seçilir (tüm şehir için Temizle'ye tıklayın).",
       "noCandidate": "Boyanan alanda genişletmeye uygun yer bulunamadı.",

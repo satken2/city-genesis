@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Periksa populasi distrik serta penawaran dan permintaan kavling, lalu ubah nama, warna, dan peraturan bangunannya. Area distrik diubah di Edit distrik.",
     "cityDevelopmentArea": "Ctrl+seret untuk mewarnai area pengembangan, periksa rencana jalan dan kavling di Pratinjau, lalu konfirmasi. Seret untuk menggeser peta, gulir untuk zoom.",
-    "cityDevelopmentAutoGrowth": "Atur ukuran perluasan, periksa rencana dengan Pratinjau, lalu konfirmasi. Opsional: Ctrl+seret di atas jalan yang ada untuk membatasi area perluasan. Seret untuk menggeser peta; gulir untuk memperbesar/memperkecil.",
+    "cityDevelopmentAutoGrowth": "Atur ukuran perluasan, periksa rencana dengan Pratinjau, lalu konfirmasi. Opsional: Ctrl+seret pada peta untuk membatasi area perluasan. Seret untuk menggeser peta; gulir untuk memperbesar/memperkecil.",
     "dioramaBrush": "Ctrl+seret untuk mewarnai kavling dengan jenis bangunan dan ketinggian yang dipilih. Seret untuk menggeser peta, gulir untuk zoom.",
     "cityMap": "Peta seluruh kota. Seret untuk menggeser peta, gulir untuk zoom. Ganti lapisan dan peta panas, dan gunakan panel samping untuk mencari tempat, melihat rute, dan memasang pin.",
     "bulldozer": "Klik untuk menghapus lahan kosong, bangunan dan jalan yang direncanakan, rel, dan objek dekoratif yang ditempatkan satu per satu. Tekan tombol lagi untuk berhenti.",

@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Dimensão da expansão",
       "blocksUnit": "quarteirões",
+      "avoidExisting": "Evitar edifícios e lotes existentes",
       "scopeCity": "Sem área pintada: escolhe automaticamente onde expandir em toda a cidade (Ctrl+arrastar para limitar a área).",
       "scopeArea": "Escolhe automaticamente onde expandir dentro da área pintada (clique em Limpar para toda a cidade).",
       "noCandidate": "Não foi encontrado um local adequado para expandir na área pintada.",

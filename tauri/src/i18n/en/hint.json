@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Check the district's population and parcel supply, and change its name, color and building regulations. Its area is changed in district editing.",
     "cityDevelopmentArea": "Ctrl+drag to paint the area to develop, check the planned roads and parcels with Preview, then confirm. Drag to pan; scroll to zoom.",
-    "cityDevelopmentAutoGrowth": "Set the expansion size, check the plan with Preview, then confirm. Optionally Ctrl+drag over existing roads to limit where the city expands. Drag to pan; scroll to zoom.",
+    "cityDevelopmentAutoGrowth": "Set the expansion size, check the plan with Preview, then confirm. Optionally Ctrl+drag on the map to limit where the city expands. Drag to pan; scroll to zoom.",
     "dioramaBrush": "Ctrl+drag to paint the selected building types and height onto parcels. Drag to pan; scroll to zoom.",
     "cityMap": "A map of the whole city. Drag to pan; scroll to zoom. Switch layers and heatmaps, and use the side panel to search places, get directions and drop pins.",
     "bulldozer": "Click to delete empty lots, planned buildings, roads and railways, and individually placed props. Press the button again to stop.",

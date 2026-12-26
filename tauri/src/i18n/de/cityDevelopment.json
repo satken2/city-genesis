@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Erweiterungsumfang",
       "blocksUnit": "Blöcke",
+      "avoidExisting": "Bestehende Gebäude und Grundstücke meiden",
       "scopeCity": "Kein Bereich markiert: wählt den Erweiterungsort automatisch in der gesamten Stadt (Strg+Ziehen zum Eingrenzen).",
       "scopeArea": "Wählt den Erweiterungsort automatisch im markierten Bereich (mit Leeren wieder gesamte Stadt).",
       "noCandidate": "Im markierten Bereich wurde kein geeigneter Platz zum Erweitern gefunden.",

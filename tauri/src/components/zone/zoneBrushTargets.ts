@@ -30,7 +30,8 @@ export function parseFaceKey(key: FaceKey): { pathId: number; side: number } {
 export type StreetEdge = { pathId: number; startNodeId: number; endNodeId: number; centerline: Ring; width: number };
 
 export type Block = { ring: Ring; faces: FaceKey[]; bounds: Bounds };
-export type Frontage = { face: FaceKey; rings: Ring[]; bounds: Bounds };
+/** band is the half-road band included in rings; null when the frontage road itself is not loaded. */
+export type Frontage = { face: FaceKey; rings: Ring[]; bounds: Bounds; band: Ring | null };
 export type RoadTarget = { faces: FaceKey[]; rings: Ring[]; bounds: Bounds; neighbors: FaceKey[] };
 
 export function pointInRing(x: number, z: number, ring: Ring): boolean {
@@ -199,6 +200,7 @@ export function buildFrontages(
   parcels: { front_path_id?: number; front_path_side?: number; polygon?: Ring | null }[]
 ): Frontage[] {
   const groups = new Map<FaceKey, Ring[]>();
+  const bands = new Map<FaceKey, Ring>();
   const add = (key: FaceKey, ring: Ring) => {
     const rings = groups.get(key);
     if (rings) rings.push(ring);
@@ -206,8 +208,10 @@ export function buildFrontages(
   };
   for (const street of streets) {
     for (const side of [PATH_SIDE_LEFT, PATH_SIDE_RIGHT]) {
-      const ribbon = halfRibbon(street.centerline, street.width / 2, side);
-      if (ribbon) add(faceKey(street.pathId, side), ribbon);
+      const band = halfRibbon(street.centerline, street.width / 2, side);
+      if (!band) continue;
+      add(faceKey(street.pathId, side), band);
+      bands.set(faceKey(street.pathId, side), band);
     }
   }
   for (const parcel of parcels) {
@@ -217,7 +221,7 @@ export function buildFrontages(
     if (!parcel.polygon || parcel.polygon.length < 3) continue;
     add(faceKey(pathId, side), parcel.polygon);
   }
-  return [...groups].map(([face, rings]) => ({ face, rings, bounds: ringBounds(rings) }));
+  return [...groups].map(([face, rings]) => ({ face, rings, bounds: ringBounds(rings), band: bands.get(face) ?? null }));
 }
 
 /**

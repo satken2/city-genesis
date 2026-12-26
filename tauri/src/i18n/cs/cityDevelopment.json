@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Rozsah rozšíření",
       "blocksUnit": "bloků",
+      "avoidExisting": "Vyhnout se stávajícím budovám a parcelám",
       "scopeCity": "Bez vyznačené oblasti: místo rozšíření se vybere automaticky z celého města (Ctrl+tažením oblast omezíte).",
       "scopeArea": "Místo rozšíření se vybere automaticky ve vyznačené oblasti (tlačítkem Vymazat se vrátíte k celému městu).",
       "noCandidate": "V označené oblasti nebylo nalezeno vhodné místo pro rozšíření.",

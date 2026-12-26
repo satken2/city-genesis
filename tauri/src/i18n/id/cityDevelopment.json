@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Ukuran perluasan",
       "blocksUnit": "blok",
+      "avoidExisting": "Hindari bangunan dan kavling yang ada",
       "scopeCity": "Tanpa area yang ditandai: memilih lokasi perluasan otomatis di seluruh kota (Ctrl+seret untuk membatasi area).",
       "scopeArea": "Memilih lokasi perluasan otomatis di dalam area yang ditandai (klik Hapus untuk seluruh kota).",
       "noCandidate": "Tidak ditemukan lokasi yang cocok untuk diperluas di area tersebut.",

@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Saiz peluasan",
       "blocksUnit": "blok",
+      "avoidExisting": "Elakkan bangunan dan lot sedia ada",
       "scopeCity": "Tiada kawasan diwarnakan: memilih lokasi pengembangan secara automatik di seluruh bandar (Ctrl+seret untuk hadkan kawasan).",
       "scopeArea": "Memilih lokasi pengembangan secara automatik dalam kawasan yang diwarnakan (klik Kosongkan untuk seluruh bandar).",
       "noCandidate": "Tiada lokasi sesuai ditemui untuk peluasan di kawasan bertanda.",

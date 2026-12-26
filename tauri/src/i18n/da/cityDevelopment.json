@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Udvidelsesomfang",
       "blocksUnit": "kvarterer",
+      "avoidExisting": "Undgå eksisterende bygninger og grunde",
       "scopeCity": "Intet område malet: vælger automatisk udvidelsessted i hele byen (Ctrl+træk for at begrænse området).",
       "scopeArea": "Vælger automatisk udvidelsessted inden for det malede område (klik Ryd for hele byen).",
       "noCandidate": "Der blev ikke fundet noget egnet sted at udvide i det malede område.",
