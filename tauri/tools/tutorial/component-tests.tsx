@@ -25,6 +25,9 @@ const session = async (id: string | null, extra: Record<string, unknown> = {}) =
   settle(() => emit("session-state", { current_save_id: id, apiBaseUrl: "http://fixture", tutorialId: "controls", ...extra }));
 const show = () => settle(() => emit("tutorial:show", "controls"));
 const introRequests = () => invocations.filter(([command, args]) => command === "open_registered_window" && (args as { windowType?: string }).windowType === "info_dialog").length;
+const confirmRequests = () => invocations
+  .filter(([command, args]) => command === "open_registered_window" && (args as { windowType?: string }).windowType === "confirm_dialog")
+  .map(([, args]) => (args as { params?: { extra?: { titleKey?: string; confirmRequest?: { requestId: string; message: string; confirmLabel?: string } } } }).params?.extra);
 const originalFetch = globalThis.fetch;
 const requests: { url: string; method?: string; body?: string }[] = [];
 let finish: (response: Response) => void;
@@ -60,11 +63,20 @@ try {
     await settle(() => description.click());
     assert.equal(description.textContent, expected, "clicking the subtitle reveals the full text immediately");
     assert.equal(container.querySelector("kbd")?.textContent, "Esc");
+    assert.ok(button("tutorial.exit.button"), "the early-exit button stays available while visiting a home");
   }
   room.visit = undefined;
   await act(async () => { root.render(<Tutorial />); });
   assert.ok(button("tutorial.nextButton"));
-  assert.equal(button("tutorial.guide.exit"), undefined, "steps have no exit button (the system tray ends the game)");
+  assert.ok(button("tutorial.exit.button"), "steps always offer an exit button at the bottom-end corner");
+  // Canceling the confirmation dialog keeps the tutorial open without switching play mode.
+  await settle(() => button("tutorial.exit.button")!.click());
+  assert.equal(confirmRequests().length, 1);
+  assert.equal(confirmRequests().at(-1)?.titleKey, "tutorial.exit.title");
+  assert.equal(confirmRequests().at(-1)?.confirmRequest?.message, "tutorial.exit.confirm");
+  await settle(() => emit("confirm_dialog:result", { requestId: confirmRequests().at(-1)!.confirmRequest!.requestId, confirmed: false }));
+  assert.equal(patches().length, 0, "canceling exit does not leave tutorial mode");
+  assert.ok(button("tutorial.nextButton"), "canceling exit keeps the current step open");
   // Clicking Next while text is still revealing completes the current line without skipping the step.
   assert.notEqual(container.querySelector(".tutorial-step-description")?.textContent, "description1");
   for (let step = 0; step < 3; step++) {
@@ -73,6 +85,7 @@ try {
     await settle(() => button("tutorial.nextButton")!.click());
   }
   assert.equal(button("tutorial.nextButton"), undefined, "the last step leads to the completion message");
+  assert.equal(button("tutorial.exit.button"), undefined, "the completion message uses only the main finish button");
   assert.equal(requests.some(r => r.method === "DELETE"), false, "completion does not end the session");
   assert.ok(button("tutorial.complete.button")!.classList.contains("tutorial-next-button--blink"), "the completion finish button blinks slowly");
   await settle(() => container.querySelector<HTMLElement>(".tutorial-step-description")!.click());
@@ -97,6 +110,20 @@ try {
   await session("second"); await show();
   assert.equal(introRequests(), 0, "subsequent tutorials also start without opening info_dialog");
   assert.ok(button("tutorial.nextButton"), "next tutorial starts without remounting the window");
+  // Confirming early exit leaves tutorial mode without posting completion, and keeps the tutorial hidden on re-show.
+  const patchesBeforeExit = patches().length;
+  const completesBeforeExit = requests.filter(r => r.url.endsWith("/api/v1/tutorials/complete")).length;
+  windowState.hidden = false;
+  await settle(() => button("tutorial.exit.button")!.click());
+  await settle(() => emit("confirm_dialog:result", { requestId: confirmRequests().at(-1)!.confirmRequest!.requestId, confirmed: true }));
+  assert.equal(patches().length, patchesBeforeExit + 1, "confirmed early exit switches back to normal mode");
+  assert.deepEqual(JSON.parse(patches().at(-1)!.body!), { play_mode: PLAY_MODE_NORMAL });
+  await settle(() => { finish(Response.json({ success: true, play_mode: PLAY_MODE_NORMAL })); });
+  assert.equal(requests.filter(r => r.url.endsWith("/api/v1/tutorials/complete")).length, completesBeforeExit, "early exit does not record tutorial completion");
+  assert.equal(windowState.hidden, true, "early exit hides the tutorial window");
+  windowState.hidden = false;
+  await show();
+  assert.equal(windowState.hidden, true, "an early-exited tutorial stays hidden when shown again");
   await session(null); await session("second"); await show();
   assert.equal(introRequests(), 0);
   const home = DEFINITIONS.controls.steps.find(step => step.id === "controls.house")!;

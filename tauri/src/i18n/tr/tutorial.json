@@ -64,6 +64,7 @@
         "title": "Yük Trenleri ve Havalimanı",
         "border_freight": "Sınır yük istasyonu da şehir dışından gelen yüklerin ortaya çıktığı özel bir binadır. Bunu, ülke içinde inşa edilebilen uluslararası yük istasyonuna raylarla bağlarsanız şehir dışından yük getirebilirsiniz. Elbette dışarıya yük de gönderebilirsiniz.",
         "overpass": "Raylar, burada olduğu gibi yolla aynı seviyede kesişerek hemzemin geçit oluşturabilir. İkisinden birini yükselterek farklı seviyelerde kesişmelerini de sağlayabilirsiniz.",
+        "farm": "Şehirdeki boş arazilerde bazen bu şekilde tarım arazileri oluşabilir. Boş arazide kendiliğinden oluşan bu tarım arazilerinin üzerine, kamulaştırma veya yıkım maliyeti ödemeden bina ve yol inşa edebilirsiniz.",
         "airport": "Bir uçak pisti yapıp bitişiğindeki araziye havalimanı terminali inşa ederek şehir dışından turist getiren bir havalimanı kurabilirsiniz. Havalimanları geniş bir alanda yüksek gürültü çıkarır ve çevrelerinde artık yüksek bina yapılamaz; bu yüzden onları yerleşim alanlarından en az birkaç kilometre uzağa kurun.",
         "freight": "Sınır yük istasyonu ile uluslararası yük istasyonunu bir yük treni hattıyla bağlayarak dış dünyayla mal alışverişi yaparsınız. İstasyonun yanına bir yük peronu ekleyip raylarla bağlayın.",
         "depot": "Bu bir araç deposu. Yük treni, metro, monoray ve otobüs hatlarının hepsine, araçları sefere çıkaracak bir depo gerekir. Depo kapasite sınırına ulaşırsa veya çalışan bulamazsa sefere çıkabilecek araç sayısı azalır.",
@@ -91,7 +92,7 @@
         "title": "Şehir kendi kendine büyüsün",
         "run": "Şimdi kendi ellerinizle şehir kurma alıştırması yapacaksınız. İnşaatlar ve taşınmalar tarih ilerledikçe gerçekleşir. Eğitim sırasında tarih kendiliğinden ilerlemez; bu yüzden kokpitteki “Tarihi ilerlet” düğmesini basılı tutarak 1 ay ilerleyin.",
         "proposal": "Küçük yolların hepsini elle çizmek zahmetlidir; bu yüzden oyun, şehirde boş arazi azaldığında yolları otomatik olarak oluşturabilir. Otomatik önerilen yollar bazen biraz tuhaf olabilir; içeriği iyice kontrol ettikten sonra “Tamam” düğmesine basın.",
-        "explain": "Onayladığınız yollar inşaat planlarına eklendi. İnşaat bu aşamada henüz başlamadı; gereksiz yollar varsa planlarını silebilirsiniz."
+        "explain": "Onayladığınız yollar inşaat planlarına eklendi. İnşaat bu aşamada henüz başlamadı; gereksiz yollar varsa planlarını silebilirsiniz. Sol taraftaki menüdeki “Otomatik şehir geliştirme” üzerinden de bir alan belirleyip topluca yol oluşturabilirsiniz."
       },
       "step13": {
         "title": "Banliyöye Yol Bağlayın",
@@ -196,6 +197,12 @@
       "title": "Eğitim tamamlandı",
       "description": "Tebrikler! Eğitimi tamamladınız. “Bitir” düğmesine bastığınızda rehber kapanır ve bu şehirde serbestçe oynamaya devam edebilirsiniz.",
       "button": "Bitir"
+    },
+    "exit": {
+      "button": "Eğitimi bitir",
+      "title": "Eğitimi bitir",
+      "confirm": "Eğitimi bitirmek istiyor musunuz?\nRehber kapanacak ve bu şehirde normal oyun olarak devam edebileceksiniz.",
+      "confirmButton": "Bitir"
     },
     "nextButton": "İleri",
     "checking": "Kontrol ediliyor...",

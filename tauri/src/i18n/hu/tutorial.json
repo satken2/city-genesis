@@ -64,6 +64,7 @@
         "title": "Tehervonatok és repülőtér",
         "border_freight": "A határ menti teherpályaudvar is különleges épület, ahol a városon kívülről érkező áruk megjelennek. Ha vágánnyal összekötöd egy nemzetközi teherpályaudvarral, amelyet az országon belül építhetsz fel, árut szállíthatsz be a városon kívülről. Természetesen kifelé is szállíthatsz.",
         "overpass": "A vágány így, szintben is keresztezheti az utat; ilyenkor vasúti átjáró jön létre. Az egyiket felüljáróra is emelheted, hogy különböző szinten keresztezzék egymást.",
+        "farm": "A város üres területein időnként ilyen mezőgazdasági földek jelenhetnek meg. Az üres területen magától kialakult termőföldre kisajátítási és bontási költség nélkül építhetsz épületeket és utakat.",
         "airport": "Ha kifutópályát építesz, és a szomszédos területre repülőtéri terminált, olyan repülőteret kapsz, ahová a városon kívülről érkeznek turisták. A repülőtér nagy területen erős zajt okoz, és a környékén többé nem lehet magas épületeket építeni, ezért a beépített területektől legalább néhány kilométerre építsd meg.",
         "freight": "Ha a határ menti és a nemzetközi teherpályaudvart tehervonallal kötöd össze, árut cserélhetsz a külvilággal. Tegyél teherperont az állomás mellé, és kösd be vágánnyal.",
         "depot": "Ez egy járműtelep. Minden vonalhoz – legyen az tehervasút, metró, monorail vagy busz – kell egy járműtelep, ahonnan a járművek elindulnak. Ha a járműtelep eléri a kapacitása határát, vagy nem tud embereket felvenni, kevesebb jármű közlekedhet.",
@@ -91,7 +92,7 @@
         "title": "Hadd nőjön a város magától",
         "run": "Innentől saját kezűleg gyakorolhatod a városépítést. Az építkezések és a költözések a dátum előrelépésével haladnak. Az oktatóanyag alatt a dátum nem lép előre magától, ezért tartsd lenyomva a műszerfalon a „Dátum léptetése” gombot, és lépj előre egy hónapot.",
         "proposal": "Minden apró utat kézzel meghúzni fáradságos, ezért ha kevés az üres terület a városban, a játék automatikusan is tud utakat létrehozni. A javasolt utak néha kissé természetellenesek, ezért alaposan nézd át őket, mielőtt megnyomod az „OK” gombot.",
-        "explain": "A jóváhagyott utak bekerültek az építési tervek közé. Az építkezés ekkor még nem kezdődött el, így ha van köztük felesleges út, törölheted az építési tervét."
+        "explain": "A jóváhagyott utak bekerültek az építési tervek közé. Az építkezés ekkor még nem kezdődött el, így ha van köztük felesleges út, törölheted az építési tervét. A bal oldali menüben található „Automatikus városfejlesztés” segítségével egy területet kijelölve egyszerre is készíthetsz utakat."
       },
       "step13": {
         "title": "Köss utat az elővároshoz",
@@ -196,6 +197,12 @@
       "title": "Oktatóanyag teljesítve",
       "description": "Gratulálunk! Teljesítetted az oktatóanyagot. A „Befejezés” gombbal bezárhatod az útmutatót, és szabadon játszhatsz tovább ezzel a várossal.",
       "button": "Befejezés"
+    },
+    "exit": {
+      "button": "Oktatóanyag befejezése",
+      "title": "Oktatóanyag befejezése",
+      "confirm": "Befejezed az oktatóanyagot?\nAz útmutató bezárul, és normál játékban folytathatod ezt a várost.",
+      "confirmButton": "Befejezés"
     },
     "nextButton": "Tovább",
     "checking": "Ellenőrzés…",

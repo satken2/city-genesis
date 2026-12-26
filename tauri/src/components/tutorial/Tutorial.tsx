@@ -10,8 +10,9 @@
  *   (clicking the text or Next reveals the full line immediately); the Next button sits on the end side and
  *   pulses slowly while available.
  * - Progress persists in localStorage per save ID.
- * - No Quit button; players can exit/save through the system tray.
- * - After all steps, show completion. Finish exits scenario mode and hides this window, preserving the city for
+ * - A small exit button at the bottom-end corner lets the player end the tutorial at any time via confirmation,
+ *   switching the city back to normal play without recording tutorial completion.
+ * - After all steps, show completion. Finish exits tutorial mode and hides this window, preserving the city for
  *   normal play.
  *
  * Visibility:
@@ -33,6 +34,7 @@ import { useHudGuideActive } from "../hud/useHudGuide";
 import type { CelebratedGoal } from "../taskbar/GoalCompleteWindow";
 import type { Goal } from "../../types";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { requestConfirm } from "../../utils/confirmDialog";
 import { resolveIntlLocale } from "../../utils/locale";
 import { showNotification } from "../../utils/notification";
 import "./Tutorial.css";
@@ -110,6 +112,9 @@ type TutorialCaptionProps = {
   primaryDisabled?: boolean;
   primaryBlink?: boolean;
   onPrimary?: () => void;
+  exitLabel?: string;
+  exitDisabled?: boolean;
+  onExit?: () => void;
   debugText?: string;
 };
 
@@ -128,6 +133,9 @@ function TutorialCaption({
   primaryDisabled = false,
   primaryBlink = false,
   onPrimary,
+  exitLabel,
+  exitDisabled = false,
+  onExit,
   debugText,
 }: TutorialCaptionProps) {
   const effectiveKey = `${descriptionKey}\0${descriptionText}`;
@@ -190,34 +198,46 @@ function TutorialCaption({
         )}
       </div>
       <div className="tutorial-actions">
-        {leaveHomeText ? (
-          <div className="tutorial-leave-hint">
-            <kbd className="tutorial-kbd">Esc</kbd> {leaveHomeText}
-          </div>
-        ) : (
-          <>
-            {retryLabel && onRetry && (
-              <button className="tutorial-retry-button" type="button" onClick={onRetry}>
-                {retryLabel}
-              </button>
-            )}
-            {primaryLabel && onPrimary && (
-              <button
-                className={`tutorial-next-button${primaryBlink && !primaryDisabled ? " tutorial-next-button--blink" : ""}`}
-                onClick={() => {
-                  if (!textComplete) {
-                    revealAll();
-                    return;
-                  }
-                  onPrimary();
-                }}
-                disabled={primaryDisabled}
-                type="button"
-              >
-                {primaryLabel}
-              </button>
-            )}
-          </>
+        <div className="tutorial-primary-actions">
+          {leaveHomeText ? (
+            <div className="tutorial-leave-hint">
+              <kbd className="tutorial-kbd">Esc</kbd> {leaveHomeText}
+            </div>
+          ) : (
+            <>
+              {retryLabel && onRetry && (
+                <button className="tutorial-retry-button" type="button" onClick={onRetry}>
+                  {retryLabel}
+                </button>
+              )}
+              {primaryLabel && onPrimary && (
+                <button
+                  className={`tutorial-next-button${primaryBlink && !primaryDisabled ? " tutorial-next-button--blink" : ""}`}
+                  onClick={() => {
+                    if (!textComplete) {
+                      revealAll();
+                      return;
+                    }
+                    onPrimary();
+                  }}
+                  disabled={primaryDisabled}
+                  type="button"
+                >
+                  {primaryLabel}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+        {exitLabel && onExit && (
+          <button
+            className="tutorial-exit-button"
+            type="button"
+            disabled={exitDisabled}
+            onClick={onExit}
+          >
+            {exitLabel}
+          </button>
         )}
       </div>
       {import.meta.env.DEV && debugText && (
@@ -239,8 +259,10 @@ export function Tutorial() {
   const [visible, setVisible] = useState(false);
   /** Whether the completion message is shown after all steps */
   const [showComplete, setShowComplete] = useState(false);
-  /** Whether Finish is being sent to exit scenario mode after completion */
+  /** Whether Finish is being sent to exit tutorial mode */
   const [finishing, setFinishing] = useState(false);
+  /** Whether the early-exit confirmation dialog is open */
+  const [confirmingExit, setConfirmingExit] = useState(false);
 
   const currentScenario = useMemo(() => {
     return TUTORIAL_SCENARIOS.find((s) => s.id === tutorialId) || TUTORIAL_SCENARIOS[0];
@@ -283,6 +305,7 @@ export function Tutorial() {
           if (current_save_id !== prevSaveIdRef.current) {
             prevSaveIdRef.current = current_save_id;
             setFinishing(false);
+            setConfirmingExit(false);
             setCheckState("idle");
             const storedStep = loadProgress(current_save_id, activeTutorialId, activeTotalSteps);
             if (storedStep >= activeTotalSteps) {
@@ -305,6 +328,7 @@ export function Tutorial() {
           setSaveId(null);
           setVisible(false);
           setFinishing(false);
+          setConfirmingExit(false);
           setCheckState("idle");
         }
 
@@ -422,9 +446,8 @@ export function Tutorial() {
   }, [checkState, apiBaseUrl, currentStep, saveId, guide, steps, tutorialId, totalSteps]);
 
   /**
-   * Finish handler on the completion message.
-   * The tutorial city runs in scenario mode to support delegated operations such as construction time skips.
-   * Exit that mode before hiding this window, allowing the city to continue in normal play.
+   * Exit tutorial mode and return the city to normal play.
+   * Shared by the completion screen and early exit; early exit omits the completion API so no clear is recorded.
    */
   const handleFinish = useCallback(async () => {
     if (finishing || !apiBaseUrl) return;
@@ -435,6 +458,8 @@ export function Tutorial() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ play_mode: PLAY_MODE_NORMAL }),
       });
+      clearProgress(saveId, tutorialId);
+      setCompleted(true);
       setVisible(false);
       await appWindow.hide().catch(() => {});
     } catch {
@@ -442,7 +467,26 @@ export function Tutorial() {
     } finally {
       setFinishing(false);
     }
-  }, [finishing, apiBaseUrl, appWindow, t]);
+  }, [finishing, apiBaseUrl, saveId, tutorialId, appWindow, t]);
+
+  /** Ask for confirmation before leaving an in-progress tutorial. */
+  const handleRequestExit = useCallback(async () => {
+    if (finishing || confirmingExit || !apiBaseUrl) return;
+    const targetSaveId = prevSaveIdRef.current;
+    setConfirmingExit(true);
+    let confirmed = false;
+    try {
+      confirmed = await requestConfirm({
+        titleKey: "tutorial.exit.title",
+        message: t("tutorial.exit.confirm"),
+        confirmLabel: t("tutorial.exit.confirmButton"),
+      });
+    } finally {
+      setConfirmingExit(false);
+    }
+    if (!confirmed || prevSaveIdRef.current !== targetSaveId) return;
+    await handleFinish();
+  }, [finishing, confirmingExit, apiBaseUrl, t, handleFinish]);
 
   if (!visible || !hudGuideDone) {
     return null;
@@ -496,6 +540,9 @@ export function Tutorial() {
       primaryDisabled={checkState === "checking" || !guide.ready}
       primaryBlink={checkState !== "checking" && guide.ready}
       onPrimary={() => void handleComplete()}
+      exitLabel={t("tutorial.exit.button")}
+      exitDisabled={finishing || confirmingExit || !apiBaseUrl}
+      onExit={() => void handleRequestExit()}
       debugText={import.meta.env.DEV && guide.managed && !guide.visit ? guide.debug : undefined}
     />
   );

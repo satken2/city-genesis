@@ -64,6 +64,7 @@
         "title": "Comboios de mercadorias e aeroporto",
         "border_freight": "A estação fronteiriça de mercadorias também é um edifício especial, onde surgem mercadorias vindas de fora da cidade. Se a ligar por via férrea a uma estação internacional de mercadorias, que pode ser construída dentro do país, poderá trazer mercadorias de fora da cidade. Claro que também pode enviá-las para o exterior.",
         "overpass": "As vias férreas podem cruzar uma estrada ao mesmo nível, como aqui, formando uma passagem de nível. Também pode elevar uma das duas para que se cruzem em desnível.",
+        "farm": "Em terrenos vazios da cidade podem por vezes surgir terras agrícolas como esta. Nestas terras agrícolas que se formam naturalmente em terrenos livres, pode construir edifícios e estradas sem custos de aquisição nem de demolição.",
         "airport": "Construa uma pista de aterragem e, no terreno contíguo, um terminal aeroportuário para ter um aeroporto que recebe turistas de fora da cidade. Um aeroporto faz muito barulho numa área extensa e, além disso, impede a construção de edifícios altos nas imediações, por isso construa-o, no mínimo, a vários quilómetros das zonas urbanizadas.",
         "freight": "Ligue a estação fronteiriça de mercadorias e a estação internacional de mercadorias com uma linha de mercadorias para fazer trocas com o exterior. Junte uma plataforma de mercadorias à estação e ligue-a com vias férreas.",
         "depot": "Este é um depósito. Todas as linhas de comboios de mercadorias, metro, monocarril e autocarros precisam de um depósito de onde saiam os veículos. Se o depósito atingir o limite da sua capacidade ou não conseguir contratar pessoal, poderão circular menos veículos.",
@@ -91,7 +92,7 @@
         "title": "Deixe a cidade crescer sozinha",
         "run": "A partir daqui, vai praticar a construção de uma cidade com as suas próprias mãos. As obras e as mudanças de casa progridem à medida que a data avança. Durante o tutorial, a data não avança sozinha, por isso mantenha premido o botão «Avançar a data» no painel de comando para avançar 1 mês.",
         "proposal": "Traçar à mão todas as estradas pequenas dá muito trabalho, por isso o jogo pode criar estradas automaticamente quando a cidade tem poucos lotes vazios. As estradas propostas ficam, por vezes, um pouco estranhas, por isso verifique-as bem antes de clicar no botão «OK».",
-        "explain": "As estradas que aprovou foram acrescentadas aos planos de construção. A obra ainda não começou, por isso, se houver alguma estrada desnecessária, pode eliminar o respetivo plano."
+        "explain": "As estradas que aprovou foram acrescentadas aos planos de construção. A obra ainda não começou, por isso, se houver alguma estrada desnecessária, pode eliminar o respetivo plano. Também pode usar «Desenvolvimento urbano automático» no menu à esquerda para definir uma área e criar estradas de uma só vez."
       },
       "step13": {
         "title": "Ligue uma estrada ao subúrbio",
@@ -196,6 +197,12 @@
       "title": "Tutorial concluído",
       "description": "Parabéns! Concluiu o tutorial. Prima «Terminar» para fechar o guia e continuar a jogar livremente nesta cidade.",
       "button": "Terminar"
+    },
+    "exit": {
+      "button": "Terminar tutorial",
+      "title": "Terminar tutorial",
+      "confirm": "Pretende terminar o tutorial?\nO guia será fechado e poderá continuar a jogar nesta cidade no modo normal.",
+      "confirmButton": "Terminar"
     },
     "nextButton": "Seguinte",
     "checking": "A verificar…",

@@ -64,6 +64,7 @@
         "title": "Godståg och flygplats",
         "border_freight": "Gränsgodsstationen är också en särskild byggnad där gods utifrån dyker upp. Dra spår mellan den och en internationell godsstation, som du kan bygga inom landet, så kan du frakta in gods utifrån. Du kan förstås också skicka ut gods.",
         "overpass": "Spår kan korsa en väg i samma plan, som här, och bilda en plankorsning. Du kan också lägga en av dem på viadukt så att de korsar varandra på olika nivåer.",
+        "farm": "På obebyggd mark i staden kan det ibland uppstå jordbruksmark som den här. På jordbruksmark som har uppstått naturligt på ledig mark kan du bygga byggnader och vägar utan kostnader för inlösen eller rivning.",
         "airport": "Bygg en start- och landningsbana och en flygplatsterminal på marken intill, så får du en flygplats dit turister utifrån kommer. En flygplats bullrar kraftigt över ett stort område, och i trakten runt den går det inte längre att bygga högt. Bygg den därför minst några kilometer från bebyggelsen.",
         "freight": "Bind ihop gränsgodsstationen och den internationella godsstationen med en godslinje för att byta varor med omvärlden. Lägg en godsplattform bredvid stationen och anslut den med spår.",
         "depot": "Det här är en depå. Alla linjer – godståg, tunnelbana, monorail och buss – behöver en depå som skickar ut fordonen. Om en depå når sin kapacitetsgräns eller inte lyckas anställa folk kan färre fordon gå.",
@@ -91,7 +92,7 @@
         "title": "Låt staden växa av sig själv",
         "run": "Nu får du själv öva på att bygga en stad. Byggen och flyttar fortskrider när datumet går framåt. Under handledningen går datumet inte framåt av sig självt, så håll knappen ”Flytta fram datumet” i cockpiten intryckt för att gå fram en månad.",
         "proposal": "Det är mycket jobb att dra varenda liten väg för hand, så spelet kan skapa vägar automatiskt när staden har ont om ledig mark. De föreslagna vägarna kan ibland se lite onaturliga ut, så granska dem noga innan du trycker på ”OK”.",
-        "explain": "Vägarna du godkände har lagts till i byggplanerna. Än så länge har bygget inte börjat, så om det finns vägar du inte behöver kan du ta bort deras byggplaner."
+        "explain": "Vägarna du godkände har lagts till i byggplanerna. Än så länge har bygget inte börjat, så om det finns vägar du inte behöver kan du ta bort deras byggplaner. Du kan också använda ”Automatisk stadsutveckling” i menyn till vänster för att ange ett område och anlägga vägar samlat."
       },
       "step13": {
         "title": "Anslut en väg till förorten",
@@ -196,6 +197,12 @@
       "title": "Handledningen är klar",
       "description": "Grattis! Nu är handledningen klar. Tryck på ”Avsluta” för att stänga guiden och fortsätta spela fritt i den här staden.",
       "button": "Avsluta"
+    },
+    "exit": {
+      "button": "Avsluta handledningen",
+      "title": "Avsluta handledningen",
+      "confirm": "Vill du avsluta handledningen?\nGuiden stängs och du kan fortsätta spela den här staden i vanligt läge.",
+      "confirmButton": "Avsluta"
     },
     "nextButton": "Nästa",
     "checking": "Kontrollerar…",

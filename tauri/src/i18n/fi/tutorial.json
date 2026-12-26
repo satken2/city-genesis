@@ -64,6 +64,7 @@
         "title": "Tavarajunat ja lentoasema",
         "border_freight": "Myös rajan rahtiasema on erityinen rakennus, johon kaupungin ulkopuolelta tuleva rahti ilmestyy. Kun vedät raiteet siltä kansainväliselle rahtiasemalle, jonka voit rakentaa oman maasi puolelle, voit tuoda rahtia kaupungin ulkopuolelta. Rahtia voi tietysti myös viedä ulos.",
         "overpass": "Raiteet voivat ylittää tien samassa tasossa, kuten tässä, jolloin syntyy tasoristeys. Voit myös nostaa toisen niistä sillalle, jolloin ne kulkevat eri tasoissa.",
+        "farm": "Kaupungin vapaille alueille voi toisinaan syntyä tällaista viljelysmaata. Vapaalle maalle luonnostaan syntyneelle viljelysmaalle voit rakentaa rakennuksia ja teitä ilman lunastus- tai purkukustannuksia.",
         "airport": "Kun rakennat kiitotien ja sen viereiselle maalle lentoterminaalin, saat lentoaseman, jolle saapuu matkailijoita kaupungin ulkopuolelta. Lentoasema aiheuttaa kovaa melua laajalla alueella, eikä sen ympäristöön voi enää rakentaa korkeita rakennuksia. Rakenna se siksi vähintään muutaman kilometrin päähän asutuksesta.",
         "freight": "Kun yhdistät rajan rahtiaseman ja kansainvälisen rahtiaseman tavaralinjalla, voit käydä kauppaa ulkomaailman kanssa. Lisää aseman viereen rahtilaituri ja yhdistä se raiteilla.",
         "depot": "Tämä on varikko. Kaikki linjat – tavarajunat, metro, monorail ja bussit – tarvitsevat varikon, josta kalusto lähtee liikenteeseen. Jos varikon kapasiteetti täyttyy tai se ei saa palkattua väkeä, liikenteeseen pääsee vähemmän kalustoa.",
@@ -91,7 +92,7 @@
         "title": "Anna kaupungin kasvaa itsestään",
         "run": "Nyt pääset itse harjoittelemaan kaupungin rakentamista. Rakennustyöt ja muutot edistyvät, kun päivämäärä etenee. Opetusohjelman aikana päivämäärä ei etene itsestään, joten pidä ohjaamon ”Siirrä päivämäärää eteenpäin” -painiketta painettuna ja etene yksi kuukausi.",
         "proposal": "Kaikkien pienten teiden vetäminen käsin on työlästä, joten peli voi luoda teitä automaattisesti, kun kaupungissa on vähän tyhjää maata. Ehdotetut tiet voivat joskus olla hieman luonnottomia, joten tarkista ne huolellisesti, ennen kuin painat ”OK”-painiketta.",
-        "explain": "Hyväksymäsi tiet on lisätty rakennussuunnitelmiin. Rakentaminen ei ole vielä alkanut, joten voit poistaa tarpeettomien teiden rakennussuunnitelmat."
+        "explain": "Hyväksymäsi tiet on lisätty rakennussuunnitelmiin. Rakentaminen ei ole vielä alkanut, joten voit poistaa tarpeettomien teiden rakennussuunnitelmat. Voit myös luoda teitä kerralla rajaamalla alueen vasemmanpuoleisen valikon ”Kaupungin automaattinen kehitys” -toiminnolla."
       },
       "step13": {
         "title": "Yhdistä tie esikaupunkialueeseen",
@@ -196,6 +197,12 @@
       "title": "Opetusohjelma suoritettu",
       "description": "Onnittelut! Opetusohjelma on nyt suoritettu. Paina ”Lopeta”, niin opastus sulkeutuu ja voit jatkaa tämän kaupungin rakentamista vapaasti.",
       "button": "Lopeta"
+    },
+    "exit": {
+      "button": "Lopeta opetusohjelma",
+      "title": "Lopeta opetusohjelma",
+      "confirm": "Lopetetaanko opetusohjelma?\nOpastus sulkeutuu, ja voit jatkaa tämän kaupungin pelaamista normaalitilassa.",
+      "confirmButton": "Lopeta"
     },
     "nextButton": "Seuraava",
     "checking": "Tarkistetaan…",

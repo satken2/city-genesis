@@ -64,6 +64,7 @@
         "title": "Godstog og lufthavn",
         "border_freight": "Grænsegodsstationen er også en særlig bygning, hvor gods udefra dukker op. Læg spor mellem den og en international godsterminal, som du kan bygge inden for landets grænser, så kan du fragte gods ind udefra. Du kan selvfølgelig også sende gods ud.",
         "overpass": "Spor kan krydse en vej i samme niveau som her og danne en jernbaneoverkørsel. Du kan også hæve en af dem, så de krydser hinanden i forskellig højde.",
+        "farm": "Der kan nogle gange opstå landbrugsjord som denne på ubebyggede grunde i byen. På landbrugsjord, der er opstået naturligt på ubebygget jord, kan du bygge bygninger og veje uden omkostninger til opkøb eller nedrivning.",
         "airport": "Byg en landingsbane og en lufthavnsterminal på jorden ved siden af, så får du en lufthavn, hvor turister udefra ankommer. En lufthavn larmer kraftigt over et stort område, og i omegnen kan der ikke længere bygges højt. Byg den derfor mindst nogle kilometer fra bebyggelsen.",
         "freight": "Forbind grænsegodsstationen og den internationale godsterminal med en godslinje for at udveksle varer med omverdenen. Læg en godsperron ved siden af stationen, og forbind den med spor.",
         "depot": "Dette er et depot. Alle linjer – godstog, metro, monorail og bus – har brug for et depot, der sender køretøjerne ud. Hvis et depot når sin kapacitetsgrænse eller ikke kan ansætte folk, kan færre køretøjer køre.",
@@ -91,7 +92,7 @@
         "title": "Lad byen vokse af sig selv",
         "run": "Nu skal du selv øve dig i at bygge en by. Byggeri og flytninger sker, efterhånden som datoen rykker frem. Under tutorialen rykker datoen ikke frem af sig selv, så hold knappen »Ryk datoen frem« i cockpittet nede for at gå en måned frem.",
         "proposal": "Det er et stort arbejde at trække hver eneste lille vej i hånden, så spillet kan lave veje automatisk, når byen har få ledige arealer. De foreslåede veje kan nogle gange være lidt unaturlige, så se dem godt igennem, før du trykker på »OK«.",
-        "explain": "De veje, du godkendte, er føjet til byggeplanerne. Byggeriet er ikke begyndt endnu, så hvis der er veje, du ikke har brug for, kan du slette byggeplanerne for dem."
+        "explain": "De veje, du godkendte, er føjet til byggeplanerne. Byggeriet er ikke begyndt endnu, så hvis der er veje, du ikke har brug for, kan du slette byggeplanerne for dem. Du kan også bruge »Automatisk byudvikling« i menuen til venstre til at angive et område og anlægge veje samlet."
       },
       "step13": {
         "title": "Forbind en vej til forstaden",
@@ -196,6 +197,12 @@
       "title": "Tutorial gennemført",
       "description": "Tillykke! Du har gennemført tutorialen. Tryk på »Afslut« for at lukke vejledningen og fortsætte frit med denne by.",
       "button": "Afslut"
+    },
+    "exit": {
+      "button": "Afslut tutorial",
+      "title": "Afslut tutorial",
+      "confirm": "Vil du afslutte tutorialen?\nVejledningen lukkes, og du kan fortsætte med denne by i almindeligt spil.",
+      "confirmButton": "Afslut"
     },
     "nextButton": "Næste",
     "checking": "Kontrollerer…",

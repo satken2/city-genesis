@@ -64,6 +64,7 @@
         "title": "Trens de carga e aeroporto",
         "border_freight": "A estação de cargas de fronteira também é um edifício especial, onde surgem cargas vindas de fora da cidade. Se você ligá-la por via férrea a uma estação internacional de cargas, que pode ser construída dentro do país, poderá trazer cargas de fora da cidade. É claro que também dá para enviar cargas para fora.",
         "overpass": "As vias férreas podem cruzar uma rua no mesmo nível, como aqui, formando uma passagem de nível. Você também pode elevar uma das duas para que se cruzem em níveis diferentes.",
+        "farm": "Em terrenos vazios da cidade, às vezes podem surgir áreas agrícolas como esta. Nessas áreas agrícolas que surgem naturalmente em terrenos vazios, você pode construir edifícios e vias sem pagar custos de desapropriação nem de demolição.",
         "airport": "Construa uma pista de pouso e, no terreno ao lado, um terminal aeroportuário para ter um aeroporto que recebe turistas de fora da cidade. O aeroporto faz muito barulho em uma área ampla e, além disso, impede a construção de edifícios altos nos arredores, então construa-o a pelo menos alguns quilômetros das áreas urbanizadas.",
         "freight": "Ligue a estação de cargas de fronteira e a estação internacional de cargas com uma linha de carga para trocar mercadorias com o mundo fora da cidade. Coloque uma plataforma de carga ao lado da estação e conecte-a com via férrea.",
         "depot": "Este é um depósito. Todas as linhas de trem de carga, metrô, monotrilho e ônibus precisam de um depósito de onde saiam os veículos. Se o depósito chegar ao limite da capacidade ou não conseguir contratar pessoal, menos veículos poderão circular.",
@@ -91,7 +92,7 @@
         "title": "Deixe a cidade crescer sozinha",
         "run": "Daqui em diante, você vai praticar a construção de uma cidade com as próprias mãos. As obras e as mudanças de moradores acontecem conforme a data avança. Durante o tutorial, a data não avança sozinha, então mantenha o botão “Avançar a data” pressionado no cockpit para avançar 1 mês.",
         "proposal": "Traçar à mão todas as vias pequenas dá muito trabalho, então o jogo pode criar vias automaticamente quando a cidade tem poucos lotes vazios. As vias propostas às vezes ficam um pouco estranhas, então confira bem antes de clicar no botão “OK”.",
-        "explain": "As vias que você aprovou foram incluídas nos planos de construção. A obra ainda não começou, então, se houver alguma via desnecessária, você pode excluir o plano dela."
+        "explain": "As vias que você aprovou foram incluídas nos planos de construção. A obra ainda não começou, então, se houver alguma via desnecessária, você pode excluir o plano dela. Você também pode usar “Desenvolvimento automático da cidade” no menu à esquerda para definir uma área e criar vias de uma só vez."
       },
       "step13": {
         "title": "Conecte uma via ao subúrbio",
@@ -196,6 +197,12 @@
       "title": "Tutorial concluído",
       "description": "Parabéns! Você concluiu o tutorial. Clique em “Sair” para fechar o guia e continuar jogando livremente nesta cidade.",
       "button": "Sair"
+    },
+    "exit": {
+      "button": "Sair do tutorial",
+      "title": "Sair do tutorial",
+      "confirm": "Deseja sair do tutorial?\nO guia será fechado e você poderá continuar jogando nesta cidade no modo normal.",
+      "confirmButton": "Sair"
     },
     "nextButton": "Próximo",
     "checking": "Verificando...",

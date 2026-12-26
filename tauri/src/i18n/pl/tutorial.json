@@ -64,6 +64,7 @@
         "title": "Pociągi towarowe i lotnisko",
         "border_freight": "Graniczna stacja towarowa to też specjalny budynek, w którym pojawiają się towary spoza miasta. Połącz ją torami z międzynarodową stacją towarową, którą można zbudować w kraju, a możliwe będzie sprowadzanie towarów spoza miasta. Oczywiście możesz też je wywozić.",
         "overpass": "Tory mogą przecinać drogę na tym samym poziomie, jak tutaj – powstaje wtedy przejazd kolejowy. Możesz też poprowadzić drogę albo tory estakadą, aby krzyżowały się na różnych poziomach.",
+        "farm": "Na wolnych terenach w mieście mogą czasem pojawiać się takie pola uprawne. Na gruntach rolnych powstałych samoistnie na pustym terenie możesz stawiać budynki i budować drogi bez kosztów wykupu ani rozbiórki.",
         "airport": "Zbuduj pas startowy, a na przylegającym terenie terminal lotniczy, i powstanie lotnisko, na które przylatują turyści spoza miasta. Lotnisko powoduje duży hałas na rozległym obszarze, a w jego okolicy nie można stawiać wysokich budynków, więc buduj je co najmniej kilka kilometrów od zabudowy miejskiej.",
         "freight": "Połącz graniczną stację towarową i międzynarodową stację towarową linią towarową, aby wymieniać towary ze światem zewnętrznym. Dodaj peron towarowy obok stacji i połącz go torami.",
         "depot": "To zajezdnia. Każda linia – kolei towarowej, metra, kolei jednoszynowej czy autobusów – potrzebuje zajezdni, która wysyła na nią pojazdy. Gdy zajezdnia osiągnie granicę pojemności albo nie może zatrudnić ludzi, na linie wyjeżdża mniej pojazdów.",
@@ -91,7 +92,7 @@
         "title": "Niech miasto rozrasta się samo",
         "run": "Teraz poćwiczysz budowanie miasta własnymi rękami. Budowy i przeprowadzki posuwają się naprzód wraz z datą. W samouczku data nie przesuwa się sama, więc naciśnij i przytrzymaj przycisk „Przesuń datę” w kokpicie, aby przesunąć ją o 1 miesiąc.",
         "proposal": "Ręczne prowadzenie każdej małej drogi jest żmudne, dlatego gdy w mieście jest mało wolnych działek, gra może tworzyć drogi automatycznie. Proponowane drogi bywają trochę nienaturalne, więc sprawdź je uważnie, zanim naciśniesz przycisk „OK”.",
-        "explain": "Zatwierdzone drogi trafiły do planów budowy. Budowa jeszcze się nie zaczęła, więc jeśli któraś droga jest zbędna, możesz usunąć jej plan."
+        "explain": "Zatwierdzone drogi trafiły do planów budowy. Budowa jeszcze się nie zaczęła, więc jeśli któraś droga jest zbędna, możesz usunąć jej plan. W opcji „Automatyczna rozbudowa miasta” w menu po lewej możesz też wskazać obszar i utworzyć drogi za jednym razem."
       },
       "step13": {
         "title": "Podłącz drogę do przedmieścia",
@@ -196,6 +197,12 @@
       "title": "Samouczek ukończony",
       "description": "Gratulacje! Samouczek został ukończony. Kliknij „Zakończ”, aby zamknąć przewodnik i dalej swobodnie grać w tym mieście.",
       "button": "Zakończ"
+    },
+    "exit": {
+      "button": "Zakończ samouczek",
+      "title": "Zakończ samouczek",
+      "confirm": "Zakończyć samouczek?\nPrzewodnik zostanie zamknięty, a Ty możesz kontynuować grę tym miastem w zwykłym trybie.",
+      "confirmButton": "Zakończ"
     },
     "nextButton": "Dalej",
     "checking": "Sprawdzanie...",

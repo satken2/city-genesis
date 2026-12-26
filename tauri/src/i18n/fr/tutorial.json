@@ -64,6 +64,7 @@
         "title": "Trains de fret et aéroport",
         "border_freight": "La gare frontière de fret est elle aussi un bâtiment spécial, où apparaissent des marchandises venant de l’extérieur de la ville. Reliez-la par une voie ferrée à une gare internationale de fret, que vous pouvez construire dans votre pays, et vous pourrez faire venir des marchandises de l’extérieur. Bien sûr, vous pouvez aussi en expédier.",
         "overpass": "Une voie ferrée peut croiser une route au même niveau, comme ici, et former un passage à niveau. Vous pouvez aussi surélever l’une des deux pour qu’elles se croisent à des hauteurs différentes.",
+        "farm": "Des terres agricoles comme celle-ci peuvent parfois apparaître sur les terrains vacants de la ville. Sur ces terres agricoles formées naturellement sur un terrain libre, vous pouvez bâtir des bâtiments et des routes sans frais d’acquisition ni de démolition.",
         "airport": "Construisez une piste d’atterrissage, puis une aérogare sur un terrain attenant, et vous obtenez un aéroport où arrivent des touristes de l’extérieur de la ville. Un aéroport fait beaucoup de bruit sur une vaste zone et empêche de construire des bâtiments élevés aux alentours : placez-le à plusieurs kilomètres au moins des zones urbanisées.",
         "freight": "Une ligne de fret entre la gare frontière de fret et la gare internationale de fret permet d’échanger des marchandises avec l’extérieur. Ajoutez un quai de fret à côté de la gare et reliez-le par des voies ferrées.",
         "depot": "Voici un dépôt. Toutes les lignes de fret ferroviaire, de métro, de monorail et de bus ont besoin d’un dépôt d’où partent leurs véhicules. Si un dépôt atteint la limite de sa capacité ou ne parvient pas à recruter, moins de véhicules peuvent circuler.",
@@ -91,7 +92,7 @@
         "title": "Laisser la ville s’étendre toute seule",
         "run": "À partir d’ici, vous allez vous exercer à bâtir une ville par vous-même. Les travaux et les emménagements progressent à mesure que la date avance. Pendant le tutoriel, la date n’avance pas toute seule : maintenez le bouton « Faire avancer la date » enfoncé dans le cockpit pour avancer d’un mois.",
         "proposal": "Tracer chaque petite route à la main serait fastidieux : quand la ville manque de terrains vacants, le jeu peut donc créer des routes automatiquement. Les routes proposées sont parfois un peu étranges : vérifiez-les bien avant d’appuyer sur « OK ».",
-        "explain": "Les routes approuvées ont été ajoutées aux projets de construction. À ce stade, les travaux n’ont pas encore commencé : si certaines routes sont inutiles, vous pouvez supprimer leur projet."
+        "explain": "Les routes approuvées ont été ajoutées aux projets de construction. À ce stade, les travaux n’ont pas encore commencé : si certaines routes sont inutiles, vous pouvez supprimer leur projet. Vous pouvez aussi passer par « Développement urbain automatique » dans le menu de gauche pour définir une zone et créer des routes en une fois."
       },
       "step13": {
         "title": "Relier une route à la banlieue",
@@ -196,6 +197,12 @@
       "title": "Tutoriel terminé",
       "description": "Félicitations ! Le tutoriel est terminé. Appuyez sur « Terminer » pour fermer le guide et continuer à jouer librement dans cette ville.",
       "button": "Terminer"
+    },
+    "exit": {
+      "button": "Quitter le tutoriel",
+      "title": "Quitter le tutoriel",
+      "confirm": "Voulez-vous quitter le tutoriel ?\nLe guide se fermera et vous pourrez continuer à jouer dans cette ville en partie normale.",
+      "confirmButton": "Quitter"
     },
     "nextButton": "Suivant",
     "checking": "Vérification...",

@@ -380,7 +380,7 @@ if (process.env.TUTORIAL_API_TEST_URL) {
     check(stops[stops.findIndex(p => p.id === before) + 1].id, after, "show " + after + " after " + before);
   }
   check(stops.slice(stops.findIndex(p => p.id === "slum")).map(p => p.id), ["slum", "monorail", "ropeway", "stations", "power", "checkpoint",
-    "border_freight", "overpass", "airport", "freight", "depot", "lrt", "landmark", "port", "cruise", "island", "landfill",
+    "border_freight", "overpass", "farm", "airport", "freight", "depot", "lrt", "landmark", "port", "cruise", "island", "landfill",
     "oil", "oil_base", "offshore", "ferry", "ore", "suburb", "farewell"], "the second half of the tour goes around the town without turning back");
   const tourCamera = (id: string) => stops.find(p => p.id === id)!.world.camera!;
   check(stops.some(p => p.id === "resource"), false, "omit the depleted deposit");

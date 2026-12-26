@@ -64,6 +64,7 @@
         "title": "Güterzüge und Flughafen",
         "border_freight": "Auch der Grenzgüterbahnhof ist ein besonderes Gebäude, an dem Güter von außerhalb der Stadt erscheinen. Verbinden Sie ihn über Gleise mit einem Internationalen Güterbahnhof, den Sie im eigenen Land bauen können, dann lassen sich Güter von außerhalb in die Stadt bringen. Natürlich können Sie auch Güter hinausbefördern.",
         "overpass": "Gleise können eine Straße wie hier auf gleicher Höhe kreuzen und so einen Bahnübergang bilden. Sie können auch eines von beiden höher legen, sodass sie sich auf verschiedenen Ebenen kreuzen.",
+        "farm": "Auf unbebauten Flächen in der Stadt kann manchmal solches Ackerland entstehen. Auf Ackerland, das von selbst auf einer freien Fläche entstanden ist, können Sie Gebäude und Straßen ohne Erwerbs- oder Abrisskosten errichten.",
         "airport": "Bauen Sie eine Start- und Landebahn und auf dem angrenzenden Land ein Flughafenterminal, und Sie haben einen Flughafen, über den Touristen von außerhalb der Stadt anreisen. Ein Flughafen verursacht in weitem Umkreis viel Lärm, und in seiner Umgebung lassen sich keine hohen Gebäude mehr bauen. Bauen Sie ihn deshalb mindestens mehrere Kilometer von bebauten Gebieten entfernt.",
         "freight": "Eine Güterlinie zwischen dem Grenzgüterbahnhof und dem Internationalen Güterbahnhof ermöglicht den Warenaustausch mit der Außenwelt. Setzen Sie neben den Bahnhof einen Güterbahnsteig und schließen Sie ihn mit Gleisen an.",
         "depot": "Das ist ein Betriebshof. Jede Linie, ob Güterzug, U-Bahn, Einschienenbahn oder Bus, braucht einen Betriebshof, der die Fahrzeuge losschickt. Erreicht ein Betriebshof seine Kapazitätsgrenze oder findet er kein Personal, können weniger Fahrzeuge fahren.",
@@ -91,7 +92,7 @@
         "title": "Die Stadt von selbst wachsen lassen",
         "run": "Ab hier üben Sie, selbst eine Stadt aufzubauen. Bauarbeiten und Umzüge gehen voran, wenn das Datum vorrückt. Während des Tutorials rückt das Datum nicht von selbst vor. Halten Sie deshalb im Cockpit die Schaltfläche „Datum vorrücken“ gedrückt, um einen Monat weiterzugehen.",
         "proposal": "Jede kleine Straße von Hand zu ziehen, ist mühsam. Deshalb kann das Spiel automatisch Straßen anlegen, wenn freie Grundstücke in der Stadt knapp sind. Die vorgeschlagenen Straßen wirken manchmal etwas unnatürlich. Prüfen Sie den Vorschlag also genau, bevor Sie auf „OK“ klicken.",
-        "explain": "Die angenommenen Straßen wurden in die Bauplanung aufgenommen. Der Bau hat zu diesem Zeitpunkt noch nicht begonnen. Wenn Sie eine Straße nicht brauchen, können Sie ihren Bauplan also löschen."
+        "explain": "Die angenommenen Straßen wurden in die Bauplanung aufgenommen. Der Bau hat zu diesem Zeitpunkt noch nicht begonnen. Wenn Sie eine Straße nicht brauchen, können Sie ihren Bauplan also löschen. Über „Automatische Stadtentwicklung“ im Menü auf der linken Seite können Sie außerdem einen Bereich festlegen und Straßen auf einmal anlegen."
       },
       "step13": {
         "title": "Straße zum Vorort verbinden",
@@ -196,6 +197,12 @@
       "title": "Tutorial abgeschlossen",
       "description": "Herzlichen Glückwunsch! Damit haben Sie das Tutorial abgeschlossen. Wenn Sie auf „Beenden“ klicken, wird die Anleitung geschlossen und Sie können mit dieser Stadt frei weiterspielen.",
       "button": "Beenden"
+    },
+    "exit": {
+      "button": "Tutorial beenden",
+      "title": "Tutorial beenden",
+      "confirm": "Möchten Sie das Tutorial beenden?\nDie Anleitung wird geschlossen und Sie können mit dieser Stadt im normalen Spiel weiterspielen.",
+      "confirmButton": "Beenden"
     },
     "nextButton": "Weiter",
     "checking": "Wird geprüft...",

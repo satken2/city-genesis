@@ -64,6 +64,7 @@
         "title": "Trenuri de marfă și aeroport",
         "border_freight": "Și gara de marfă de frontieră este o clădire specială, unde apar mărfuri din afara orașului. Leag-o prin cale ferată de o gară internațională de marfă, pe care o poți construi în țara ta, și vei putea aduce mărfuri din afara orașului. Bineînțeles, poți și să expediezi mărfuri.",
         "overpass": "Calea ferată poate traversa un drum la același nivel, ca aici, formând o trecere la nivel. Poți și să ridici pe viaduct drumul sau calea ferată, ca să se intersecteze la înălțimi diferite.",
+        "farm": "Pe terenurile libere din oraș pot apărea uneori terenuri agricole ca acesta. Pe terenurile agricole formate natural pe spații libere poți construi clădiri și drumuri fără costuri de expropriere sau demolare.",
         "airport": "Construiește o pistă de aterizare și, pe terenul alăturat, un terminal aeroportuar, și obții un aeroport prin care sosesc turiști din afara orașului. Un aeroport face mult zgomot pe o zonă întinsă, iar în jurul lui nu se mai pot ridica clădiri înalte, așa că amplasează-l la cel puțin câțiva kilometri de zonele urbane.",
         "freight": "O linie de marfă între gara de marfă de frontieră și gara internațională de marfă permite schimbul de mărfuri cu exteriorul. Adaugă un peron de marfă lângă gară și leagă-l prin cale ferată.",
         "depot": "Acesta este un depou. Toate liniile de trenuri de marfă, metrou, monorai și autobuz au nevoie de un depou din care să plece vehiculele. Dacă un depou ajunge la limita capacității sau nu reușește să angajeze personal, pot circula mai puține vehicule.",
@@ -91,7 +92,7 @@
         "title": "Lasă orașul să crească singur",
         "run": "De aici începi să exersezi construirea unui oraș cu propriile mâini. Lucrările și mutările progresează pe măsură ce data avansează. În tutorial, data nu avansează singură, așa că ține apăsat butonul „Avansează data” din cockpit ca să avansezi cu o lună.",
         "proposal": "E obositor să tragi de mână fiecare drum mic, așa că jocul poate crea drumuri automat atunci când orașul are puține terenuri libere. Drumurile propuse pot fi uneori puțin nefirești, așa că verifică-le cu atenție înainte să apeși „OK”.",
-        "explain": "Drumurile aprobate au fost adăugate la planurile de construcție. În acest moment lucrările încă nu au început, așa că, dacă unele drumuri sunt inutile, le poți șterge planurile."
+        "explain": "Drumurile aprobate au fost adăugate la planurile de construcție. În acest moment lucrările încă nu au început, așa că, dacă unele drumuri sunt inutile, le poți șterge planurile. Poți folosi și „Dezvoltare automată a orașului” din meniul din stânga pentru a delimita o zonă și a crea drumuri toate odată."
       },
       "step13": {
         "title": "Conectează un drum la suburbie",
@@ -196,6 +197,12 @@
       "title": "Tutorial finalizat",
       "description": "Felicitări! Ai terminat tutorialul. Apasă pe „Încheie” ca să închizi ghidul și să joci liber mai departe în acest oraș.",
       "button": "Încheie"
+    },
+    "exit": {
+      "button": "Încheie tutorialul",
+      "title": "Încheie tutorialul",
+      "confirm": "Vrei să închei tutorialul?\nGhidul se va închide și poți continua să joci acest oraș în modul normal.",
+      "confirmButton": "Încheie"
     },
     "nextButton": "Următorul",
     "checking": "Se verifică…",

@@ -64,6 +64,7 @@
         "title": "Freight Trains and the Airport",
         "border_freight": "The border freight station is also a special building, where freight from outside the city appears. Connect it by track to an International Freight Depot, which you can build in your own country, and you can bring in freight from outside the city. Of course, you can also send freight out.",
         "overpass": "Tracks can cross a road at ground level like this, forming a level crossing. You can also elevate one of them so that they cross at different heights.",
+        "farm": "Farmland can appear like this on vacant land in the city. On farmland that has formed naturally on vacant land, you can build buildings and roads without paying land acquisition or demolition costs.",
         "airport": "Build a runway and put up an airport terminal on the land next to it, and you have an airport that brings in tourists from outside the city. An airport makes a lot of noise over a wide area, and tall buildings can no longer be built around it, so build it at least several kilometers away from built-up areas.",
         "freight": "Link the border freight station and the International Freight Depot with a freight line to trade goods with the outside world. Add a freight platform beside the station and connect it by track.",
         "depot": "This is a depot. Every freight rail, metro, monorail and bus line needs a depot to send out its vehicles. If a depot reaches the limit of its capacity or can't hire enough people, fewer vehicles can run.",
@@ -91,7 +92,7 @@
         "title": "Try automatic city expansion",
         "run": "From here, you will practice building a city with your own hands. Construction and people moving home progress as the date moves forward. The date doesn't move on its own during the tutorial, so press and hold the “Advance Date” button in the cockpit to move forward one month.",
         "proposal": "Drawing every small road by hand is a lot of work, so the game can create roads automatically when the city is short of vacant lots. The proposed roads can be a little unnatural, so check them carefully before you press “OK”.",
-        "explain": "The roads you approved have been added to the construction plans. Construction hasn't started yet at this point, so if there are roads you don't need, you can delete their plans."
+        "explain": "The roads you approved have been added to the construction plans. Construction hasn't started yet at this point, so if there are roads you don't need, you can delete their plans. You can also use “Automatic City Development” in the menu on the left to specify an area and build roads all at once."
       },
       "step13": {
         "title": "Connect a Road to the Suburb",
@@ -196,6 +197,12 @@
       "title": "Tutorial Complete",
       "description": "Congratulations! You have completed the tutorial. Press “Finish” to close the guide and keep playing this city freely.",
       "button": "Finish"
+    },
+    "exit": {
+      "button": "End Tutorial",
+      "title": "End Tutorial",
+      "confirm": "End the tutorial?\nThe guide will close, and you can continue playing this city in normal play.",
+      "confirmButton": "End"
     },
     "nextButton": "Next",
     "checking": "Verifying...",

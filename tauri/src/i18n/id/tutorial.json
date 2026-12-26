@@ -64,6 +64,7 @@
         "title": "Kereta Barang dan Bandara",
         "border_freight": "Stasiun barang perbatasan juga merupakan bangunan khusus, tempat munculnya barang dari luar kota. Jika stasiun ini dihubungkan dengan rel ke depo barang internasional, yang bisa dibangun di dalam negeri, Anda dapat mendatangkan barang dari luar kota. Tentu saja, Anda juga dapat mengirim barang ke luar.",
         "overpass": "Rel dapat melintasi jalan pada ketinggian yang sama seperti ini dan membentuk perlintasan sebidang. Anda juga dapat meninggikan salah satunya agar keduanya bersilangan pada ketinggian yang berbeda.",
+        "farm": "Lahan pertanian seperti ini terkadang dapat muncul di lahan kosong dalam kota. Di lahan pertanian yang terbentuk secara alami pada lahan kosong seperti ini, Anda bisa membangun gedung dan jalan tanpa biaya pembebasan lahan maupun pembongkaran.",
         "airport": "Bangun landasan pacu, lalu dirikan terminal bandara di lahan yang bersebelahan, dan jadilah bandara yang mendatangkan wisatawan dari luar kota. Bandara menimbulkan kebisingan besar di area yang luas, dan bangunan tinggi tidak bisa lagi didirikan di sekitarnya, jadi bangunlah setidaknya beberapa kilometer dari kawasan perkotaan.",
         "freight": "Hubungkan stasiun barang perbatasan dan depo barang internasional dengan rute kereta barang untuk bertukar barang dengan dunia luar. Tambahkan peron barang di samping stasiun, lalu sambungkan dengan rel.",
         "depot": "Ini adalah depo. Setiap rute kereta barang, metro, monorel, dan bus memerlukan depo untuk memberangkatkan kendaraannya. Jika depo mencapai batas kapasitasnya atau tidak dapat merekrut pekerja, kendaraan yang bisa beroperasi akan berkurang.",
@@ -91,7 +92,7 @@
         "title": "Biarkan kota berkembang sendiri",
         "run": "Mulai dari sini, Anda akan berlatih membangun kota secara langsung. Pembangunan dan perpindahan penduduk berlangsung seiring majunya tanggal. Selama tutorial, tanggal tidak maju dengan sendirinya, jadi tekan dan tahan tombol “Majukan tanggal” di kokpit untuk maju 1 bulan.",
         "proposal": "Menggambar semua jalan kecil satu per satu dengan tangan cukup merepotkan, jadi game ini dapat membuat jalan secara otomatis saat lahan kosong di kota tinggal sedikit. Jalan yang diusulkan secara otomatis kadang terlihat agak janggal, jadi periksa baik-baik isinya sebelum menekan tombol “OK”.",
-        "explain": "Jalan yang Anda setujui telah masuk ke rencana pembangunan. Saat ini pembangunannya belum dimulai, jadi jika ada jalan yang tidak diperlukan, Anda bisa menghapus rencananya."
+        "explain": "Jalan yang Anda setujui telah masuk ke rencana pembangunan. Saat ini pembangunannya belum dimulai, jadi jika ada jalan yang tidak diperlukan, Anda bisa menghapus rencananya. Anda juga bisa menggunakan “Pengembangan kota otomatis” di menu sebelah kiri untuk menentukan area dan membuat jalan sekaligus."
       },
       "step13": {
         "title": "Hubungkan Jalan ke Pinggiran Kota",
@@ -196,6 +197,12 @@
       "title": "Tutorial selesai",
       "description": "Selamat! Tutorial ini telah selesai. Tekan “Keluar” untuk menutup panduan dan terus bermain bebas di kota ini.",
       "button": "Keluar"
+    },
+    "exit": {
+      "button": "Akhiri tutorial",
+      "title": "Akhiri tutorial",
+      "confirm": "Akhiri tutorial?\nPanduan akan ditutup dan Anda dapat melanjutkan kota ini dalam permainan normal.",
+      "confirmButton": "Akhiri"
     },
     "nextButton": "Berikutnya",
     "checking": "Memeriksa...",

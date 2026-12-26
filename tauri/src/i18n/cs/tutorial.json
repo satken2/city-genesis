@@ -64,6 +64,7 @@
         "title": "Nákladní vlaky a letiště",
         "border_freight": "Hraniční nákladové nádraží je také zvláštní budova, kde se objevuje náklad zvenčí. Spojte ho kolejemi s mezinárodním nákladovým nádražím, které lze postavit uvnitř země, a můžete do města dovážet náklad zvenčí. Náklad samozřejmě můžete i vyvážet.",
         "overpass": "Koleje mohou silnici křížit ve stejné výšce jako tady, čímž vznikne železniční přejezd. Silnici nebo koleje můžete také vést po estakádě, aby se křížily v různých výškách.",
+        "farm": "Na volných plochách ve městě může někdy vzniknout zemědělská půda jako tato. Na zemědělské půdě, která takto přirozeně vznikla na volném pozemku, můžete stavět budovy a silnice bez nákladů na výkup či demolici.",
         "airport": "Postavte přistávací dráhu a na sousedním pozemku letištní terminál a máte letiště, kam přilétají turisté odjinud. Letiště působí velký hluk v širokém okolí a kolem něj se nedají stavět vysoké budovy, proto ho stavte alespoň několik kilometrů od zástavby.",
         "freight": "Propojte hraniční a mezinárodní nákladové nádraží nákladní linkou a vyměňujte si zboží s okolním světem. Vedle nádraží přidejte nákladní nástupiště a spojte ho kolejemi.",
         "depot": "Toto je depo. Každá linka nákladní železnice, metra, monorailu i autobusů potřebuje depo, které na ni vypravuje vozidla. Když depo narazí na hranici kapacity nebo nesežene zaměstnance, může jezdit méně vozidel.",
@@ -91,7 +92,7 @@
         "title": "Nechte město růst samo",
         "run": "Odteď si budete stavbu města zkoušet vlastníma rukama. Stavby a stěhování pokračují s tím, jak se datum posouvá. V tutoriálu se datum neposouvá samo, proto v kokpitu stiskněte a podržte tlačítko „Posunout datum“ a posuňte datum o 1 měsíc.",
         "proposal": "Vést ručně každou malou silnici je pracné, proto umí hra při nedostatku volných parcel ve městě vytvářet silnice automaticky. Navržené silnice mohou být trochu nepřirozené, takže je pečlivě zkontrolujte, než stisknete tlačítko „OK“.",
-        "explain": "Schválené silnice přibyly do plánů výstavby. Stavba zatím nezačala, takže pokud některou silnici nepotřebujete, můžete její plán smazat."
+        "explain": "Schválené silnice přibyly do plánů výstavby. Stavba zatím nezačala, takže pokud některou silnici nepotřebujete, můžete její plán smazat. Pomocí položky „Automatický rozvoj města“ v nabídce vlevo můžete také určit oblast a vytvořit silnice najednou."
       },
       "step13": {
         "title": "Připojte silnici k předměstí",
@@ -196,6 +197,12 @@
       "title": "Tutoriál dokončen",
       "description": "Gratulujeme! Tutoriál je u konce. Stisknutím „Ukončit“ zavřete průvodce a v tomto městě můžete dál volně hrát.",
       "button": "Ukončit"
+    },
+    "exit": {
+      "button": "Ukončit tutoriál",
+      "title": "Ukončit tutoriál",
+      "confirm": "Chcete ukončit tutoriál?\nPrůvodce se zavře a v tomto městě můžete pokračovat v běžné hře.",
+      "confirmButton": "Ukončit"
     },
     "nextButton": "Další",
     "checking": "Ověřování…",

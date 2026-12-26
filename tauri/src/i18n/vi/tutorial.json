@@ -64,6 +64,7 @@
         "title": "Tàu hàng và sân bay",
         "border_freight": "Ga hàng hóa biên giới cũng là công trình đặc biệt, nơi hàng hóa từ bên ngoài thành phố xuất hiện. Dùng đường ray nối ga này với ga hàng hóa quốc tế mà bạn có thể xây ở trong nước, bạn sẽ chở được hàng từ bên ngoài vào thành phố. Tất nhiên, bạn cũng có thể chở hàng ra ngoài.",
         "overpass": "Đường ray có thể cắt đường bộ cùng mức như thế này để tạo thành đường ngang. Bạn cũng có thể nâng một trong hai lên cao để chúng giao nhau khác mức.",
+        "farm": "Trên những khu đất trống trong thành phố đôi khi có thể xuất hiện đất nông nghiệp như thế này. Với đất nông nghiệp tự hình thành trên đất trống như vậy, bạn có thể xây dựng công trình và làm đường mà không tốn chi phí thu hồi hay tháo dỡ.",
         "airport": "Làm đường băng rồi xây nhà ga sân bay trên khu đất liền kề, bạn sẽ có một sân bay đón khách du lịch từ bên ngoài thành phố. Sân bay gây tiếng ồn lớn trên phạm vi rộng, và xung quanh sân bay không thể xây nhà cao tầng nữa, nên hãy xây cách khu đô thị ít nhất vài kilômét.",
         "freight": "Nối ga hàng hóa biên giới với ga hàng hóa quốc tế bằng tuyến tàu hàng để trao đổi hàng hóa với bên ngoài thành phố. Đặt sân ga hàng bên cạnh nhà ga rồi nối bằng đường ray.",
         "depot": "Đây là depot. Tuyến nào cũng vậy, dù là tàu hàng, metro, tàu một ray hay xe buýt, đều cần depot để đưa phương tiện ra chạy. Khi depot đã hết sức chứa hoặc không tuyển được người, số phương tiện có thể chạy sẽ giảm.",
@@ -91,7 +92,7 @@
         "title": "Để thành phố tự mở rộng",
         "run": "Từ đây, bạn sẽ tự tay tập xây dựng thành phố. Việc thi công và dọn nhà sẽ tiến triển mỗi khi chuyển ngày. Trong phần hướng dẫn, ngày không tự động chuyển, nên hãy nhấn giữ nút “Chuyển ngày” trên buồng lái để chuyển tới 1 tháng sau.",
         "proposal": "Tự tay kẻ từng con đường nhỏ rất vất vả, nên trò chơi có chức năng tự động làm đường khi thành phố còn ít đất trống. Đường được đề xuất tự động đôi khi hơi thiếu tự nhiên, nên hãy xem kỹ nội dung rồi mới nhấn nút “OK”.",
-        "explain": "Những con đường bạn phê duyệt đã được thêm vào kế hoạch xây dựng. Lúc này việc thi công chưa bắt đầu, nên nếu có con đường nào không cần thiết, bạn có thể xóa kế hoạch xây dựng của nó."
+        "explain": "Những con đường bạn phê duyệt đã được thêm vào kế hoạch xây dựng. Lúc này việc thi công chưa bắt đầu, nên nếu có con đường nào không cần thiết, bạn có thể xóa kế hoạch xây dựng của nó. Bạn cũng có thể dùng “Tự động phát triển đô thị” trong menu bên trái để chỉ định khu vực và tạo đường đồng loạt."
       },
       "step13": {
         "title": "Nối đường tới khu ngoại ô",
@@ -196,6 +197,12 @@
       "title": "Hoàn thành hướng dẫn",
       "description": "Chúc mừng! Bạn đã hoàn thành phần hướng dẫn. Nhấn “Kết thúc” để đóng phần chỉ dẫn và tiếp tục chơi tự do với thành phố này.",
       "button": "Kết thúc"
+    },
+    "exit": {
+      "button": "Kết thúc hướng dẫn",
+      "title": "Kết thúc hướng dẫn",
+      "confirm": "Bạn có muốn kết thúc phần hướng dẫn không?\nChỉ dẫn sẽ đóng lại và bạn có thể tiếp tục chơi thành phố này ở chế độ thông thường.",
+      "confirmButton": "Kết thúc"
     },
     "nextButton": "Tiếp",
     "checking": "Đang kiểm tra…",

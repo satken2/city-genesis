@@ -64,6 +64,7 @@
         "title": "Kereta Api Kargo dan Lapangan Terbang",
         "border_freight": "Stesen kargo sempadan juga bangunan khas, iaitu tempat kargo dari dunia luar muncul. Sambungkannya dengan landasan ke stesen kargo antarabangsa, yang boleh dibina di dalam negara, dan anda boleh membawa masuk kargo dari luar sempadan bandar. Sudah tentu, kargo juga boleh dihantar keluar.",
         "overpass": "Landasan boleh melintasi jalan pada aras yang sama seperti ini dan membentuk lintasan kereta api. Anda juga boleh meninggikan salah satunya supaya kedua-duanya bersilang pada aras yang berbeza.",
+        "farm": "Tanah pertanian seperti ini kadangkala boleh muncul di tanah kosong dalam bandar. Di atas tanah pertanian yang terbentuk secara semula jadi pada tanah kosong ini, anda boleh membina bangunan dan jalan tanpa kos pengambilan tanah atau perobohan.",
         "airport": "Bina landasan kapal terbang dan dirikan terminal lapangan terbang di tanah bersebelahan, maka siaplah lapangan terbang yang membawa pelancong dari luar sempadan bandar. Lapangan terbang mengeluarkan bunyi bising yang kuat di kawasan yang luas, dan bangunan tinggi tidak lagi boleh dibina di sekitarnya, jadi binalah sekurang-kurangnya beberapa kilometer dari kawasan bandar.",
         "freight": "Hubungkan stesen kargo sempadan dengan stesen kargo antarabangsa melalui laluan kereta api kargo untuk bertukar barangan dengan dunia luar. Tambahkan platform kargo di sebelah stesen dan sambungkannya dengan landasan.",
         "depot": "Inilah depoh. Setiap laluan kereta api kargo, metro, monorel dan bas memerlukan depoh untuk menghantar kenderaan keluar. Jika depoh mencapai had kapasitinya atau tidak dapat mengambil pekerja, bilangan kenderaan yang boleh beroperasi akan berkurang.",
@@ -91,7 +92,7 @@
         "title": "Biarkan bandar berkembang sendiri",
         "run": "Mulai sekarang, anda akan berlatih membina bandar dengan tangan sendiri. Kerja pembinaan dan perpindahan penduduk berjalan apabila tarikh bergerak ke hadapan. Semasa tutorial, tarikh tidak bergerak sendiri, jadi tekan dan tahan butang “Majukan tarikh” di kokpit untuk memajukannya 1 bulan.",
         "proposal": "Melukis semua jalan kecil satu demi satu dengan tangan memang meletihkan, jadi permainan ini boleh membuat jalan secara automatik apabila tanah kosong di bandar tinggal sedikit. Jalan yang dicadangkan secara automatik kadangkala agak janggal, jadi semak cadangan itu dengan teliti sebelum menekan butang “OK”.",
-        "explain": "Jalan yang anda luluskan telah ditambahkan ke dalam pelan pembinaan. Buat masa ini pembinaannya belum bermula, jadi jika ada jalan yang tidak diperlukan, anda boleh memadamkan pelannya."
+        "explain": "Jalan yang anda luluskan telah ditambahkan ke dalam pelan pembinaan. Buat masa ini pembinaannya belum bermula, jadi jika ada jalan yang tidak diperlukan, anda boleh memadamkan pelannya. Anda juga boleh menggunakan “Pembangunan bandar automatik” pada menu di sebelah kiri untuk menetapkan kawasan dan membina jalan secara serentak."
       },
       "step13": {
         "title": "Sambungkan Jalan ke Pinggir Bandar",
@@ -196,6 +197,12 @@
       "title": "Tutorial selesai",
       "description": "Tahniah! Tutorial ini telah selesai. Tekan “Tamat” untuk menutup panduan dan terus bermain dengan bebas di bandar ini.",
       "button": "Tamat"
+    },
+    "exit": {
+      "button": "Tamatkan tutorial",
+      "title": "Tamatkan tutorial",
+      "confirm": "Tamatkan tutorial?\nPanduan akan ditutup dan anda boleh meneruskan bandar ini dalam permainan biasa.",
+      "confirmButton": "Tamatkan"
     },
     "nextButton": "Seterusnya",
     "checking": "Menyemak...",

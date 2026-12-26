@@ -926,6 +926,32 @@
           }
         },
         {
+          "id": "farm",
+          "textKey": "tutorial.controls.step9.farm",
+          "ui": {
+            "policy": "highlight",
+            "allow": [],
+            "highlight": []
+          },
+          "world": {
+            "mode": "observe",
+            "camera": {
+              "target": [
+                369,
+                2,
+                -210
+              ],
+              "distance": 135,
+              "yaw": 135,
+              "pitch": 35
+            }
+          },
+          "until": {
+            "type": "page",
+            "id": "tour.farm"
+          }
+        },
+        {
           "id": "airport",
           "textKey": "tutorial.controls.step9.airport",
           "ui": {

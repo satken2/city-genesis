@@ -64,6 +64,7 @@
         "title": "Vrachttreinen en vliegveld",
         "border_freight": "Ook het grensvrachtstation is een bijzonder gebouw, waar vracht van buiten de stad verschijnt. Verbind het via spoor met een internationaal vrachtstation, dat je in eigen land kunt bouwen, en je kunt vracht van buiten de stad aanvoeren. Natuurlijk kun je ook vracht afvoeren.",
         "overpass": "Spoor kan een weg zoals hier gelijkvloers kruisen, zodat er een overweg ontstaat. Je kunt een van de twee ook hoger leggen, zodat ze elkaar ongelijkvloers kruisen.",
+        "farm": "Op braakliggende grond in de stad kan soms landbouwgrond zoals deze ontstaan. Op landbouwgrond die vanzelf op lege grond is ontstaan, kun je gebouwen en wegen aanleggen zonder kosten voor grondaankoop of sloop.",
         "airport": "Leg een start- en landingsbaan aan en bouw op het aangrenzende terrein een luchthaventerminal, en je hebt een vliegveld waar toeristen van buiten de stad aankomen. Een vliegveld maakt in een wijde omtrek veel lawaai, en in de omgeving kun je geen hoge gebouwen meer bouwen. Leg het dus minstens enkele kilometers van bebouwd gebied aan.",
         "freight": "Met een vrachtlijn tussen het grensvrachtstation en het internationale vrachtstation wissel je goederen uit met de buitenwereld. Zet een vrachtperron naast het station en verbind het met spoor.",
         "depot": "Dit is een depot. Elke lijn, of het nu gaat om vrachttreinen, metro’s, monorails of bussen, heeft een depot nodig van waaruit de voertuigen vertrekken. Zit een depot aan zijn maximale capaciteit of kan het geen personeel vinden, dan kunnen er minder voertuigen rijden.",
@@ -91,7 +92,7 @@
         "title": "Laat de stad zelf groeien",
         "run": "Vanaf hier ga je zelf oefenen met het bouwen van een stad. Bouwwerkzaamheden en verhuizingen vorderen als de datum vooruitgaat. Tijdens de tutorial gaat de datum niet vanzelf vooruit, dus houd de knop “Datum vooruitzetten” in de cockpit ingedrukt om een maand verder te gaan.",
         "proposal": "Elk klein weggetje zelf tekenen is veel werk. Daarom kan het spel automatisch wegen aanleggen als er in de stad weinig vrije percelen zijn. De voorgestelde wegen zijn soms wat onnatuurlijk, dus bekijk ze goed voordat je op “OK” klikt.",
-        "explain": "De goedgekeurde wegen zijn toegevoegd aan de bouwplannen. Op dit moment is de bouw nog niet begonnen, dus als er wegen bij zitten die je niet nodig hebt, kun je hun bouwplan verwijderen."
+        "explain": "De goedgekeurde wegen zijn toegevoegd aan de bouwplannen. Op dit moment is de bouw nog niet begonnen, dus als er wegen bij zitten die je niet nodig hebt, kun je hun bouwplan verwijderen. Via “Automatische stadsontwikkeling” in het menu links kun je ook een gebied aangeven om wegen in één keer aan te leggen."
       },
       "step13": {
         "title": "Sluit een weg aan op de buitenwijk",
@@ -196,6 +197,12 @@
       "title": "Tutorial voltooid",
       "description": "Gefeliciteerd! Je hebt de tutorial voltooid. Klik op “Afsluiten” om de uitleg te sluiten en vrij verder te spelen met deze stad.",
       "button": "Afsluiten"
+    },
+    "exit": {
+      "button": "Tutorial afsluiten",
+      "title": "Tutorial afsluiten",
+      "confirm": "Wil je de tutorial afsluiten?\nDe uitleg wordt gesloten en je kunt gewoon verder spelen met deze stad.",
+      "confirmButton": "Afsluiten"
     },
     "nextButton": "Volgende",
     "checking": "Controleren…",

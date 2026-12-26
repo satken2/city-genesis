@@ -64,6 +64,7 @@
         "title": "Treni merci e aeroporto",
         "border_freight": "Anche la stazione merci di confine è un edificio speciale, in cui compaiono merci provenienti da fuori città. Se la colleghi con i binari a uno scalo merci internazionale, che puoi costruire all'interno del Paese, potrai far arrivare merci da fuori città. Naturalmente puoi anche spedirle all'esterno.",
         "overpass": "I binari possono incrociare una strada allo stesso livello, come qui, formando un passaggio a livello. Puoi anche far passare uno dei due in sopraelevata, così che si incrocino su livelli diversi.",
+        "farm": "Sui terreni liberi della città possono talvolta formarsi campi coltivati come questo. Sui terreni agricoli sorti spontaneamente su aree libere puoi costruire edifici e strade senza costi di acquisizione né di demolizione.",
         "airport": "Costruisci una pista di volo e, sul terreno adiacente, un terminal aeroportuale: avrai un aeroporto che porta turisti da fuori città. Un aeroporto produce molto rumore su un'area estesa e, inoltre, impedisce di costruire edifici alti nei dintorni, quindi costruiscilo ad almeno qualche chilometro dalle aree urbane.",
         "freight": "Collega la stazione merci di confine e lo scalo merci internazionale con una linea merci per scambiare merci con l'esterno. Aggiungi una banchina merci accanto alla stazione e collegala con i binari.",
         "depot": "Questo è un deposito. Tutte le linee di treni merci, metropolitana, monorotaia e autobus hanno bisogno di un deposito da cui far partire i mezzi. Se il deposito raggiunge il limite della sua capacità o non riesce ad assumere personale, possono circolare meno mezzi.",
@@ -91,7 +92,7 @@
         "title": "Lascia che la città cresca da sola",
         "run": "Da qui in poi farai pratica costruendo una città con le tue mani. I lavori e i traslochi procedono man mano che la data avanza. Durante il tutorial la data non avanza da sola, quindi tieni premuto il pulsante “Fai avanzare la data” nel cockpit per avanzare di un mese.",
         "proposal": "Tracciare a mano tutte le strade minori è faticoso, quindi il gioco può creare strade automaticamente quando in città scarseggiano i lotti liberi. Le strade proposte a volte sono un po' innaturali, quindi controllale bene prima di premere il pulsante “OK”.",
-        "explain": "Le strade che hai approvato sono state aggiunte ai progetti di costruzione. I lavori non sono ancora iniziati, quindi, se ci sono strade che non ti servono, puoi eliminarne il progetto."
+        "explain": "Le strade che hai approvato sono state aggiunte ai progetti di costruzione. I lavori non sono ancora iniziati, quindi, se ci sono strade che non ti servono, puoi eliminarne il progetto. Puoi anche usare “Sviluppo automatico della città” nel menu a sinistra per selezionare una zona e creare strade tutte in una volta."
       },
       "step13": {
         "title": "Collega una strada al sobborgo",
@@ -196,6 +197,12 @@
       "title": "Tutorial completato",
       "description": "Congratulazioni! Hai completato il tutorial. Premi “Esci” per chiudere la guida e continuare a giocare liberamente con questa città.",
       "button": "Esci"
+    },
+    "exit": {
+      "button": "Esci dal tutorial",
+      "title": "Esci dal tutorial",
+      "confirm": "Vuoi uscire dal tutorial?\nLa guida si chiuderà e potrai continuare a giocare in questa città in modalità normale.",
+      "confirmButton": "Esci"
     },
     "nextButton": "Avanti",
     "checking": "Verifica in corso...",

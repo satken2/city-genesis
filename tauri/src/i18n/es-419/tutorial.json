@@ -64,6 +64,7 @@
         "title": "Trenes de carga y aeropuerto",
         "border_freight": "La estación fronteriza de carga también es un edificio especial, donde aparecen mercancías que llegan de fuera de la ciudad. Si la conectas por vía férrea con una estación internacional de carga, que puedes construir dentro del país, podrás traer mercancías de fuera de la ciudad. Por supuesto, también puedes enviar mercancías hacia afuera.",
         "overpass": "Las vías férreas pueden cruzar una calle al mismo nivel, como aquí, y formar un paso a nivel. También puedes elevar una de las dos para que se crucen a desnivel.",
+        "farm": "En los terrenos vacíos de la ciudad a veces pueden aparecer tierras de cultivo como esta. Sobre estas tierras de cultivo surgidas de forma natural en terrenos vacíos, puedes construir edificios y calles sin pagar costos de adquisición ni de demolición.",
         "airport": "Si construyes una pista de aterrizaje y una terminal aeroportuaria en el terreno contiguo, tendrás un aeropuerto al que llegarán turistas de fuera de la ciudad. Un aeropuerto genera mucho ruido en una zona muy amplia y, además, impide construir edificios altos en los alrededores, así que constrúyelo por lo menos a varios kilómetros de las zonas urbanizadas.",
         "freight": "Une la estación fronteriza de carga y la estación internacional de carga con una línea de carga para intercambiar mercancías con el exterior. Agrega una plataforma de carga junto a la estación y conéctala con vías férreas.",
         "depot": "Este es un depósito. Todas las líneas de trenes de carga, metro, monorriel y autobús necesitan un depósito que ponga en circulación sus vehículos. Si el depósito llega al límite de su capacidad o no logra contratar personal, podrán circular menos vehículos.",
@@ -91,7 +92,7 @@
         "title": "Deja que la ciudad crezca sola",
         "run": "A partir de aquí practicarás cómo construir una ciudad con tus propias manos. Las obras y las mudanzas progresan a medida que avanza la fecha. Durante el tutorial la fecha no avanza sola, así que mantén presionado el botón «Avanzar la fecha» en el panel de mando para avanzar un mes.",
         "proposal": "Trazar a mano todas las calles pequeñas es mucho trabajo, así que el juego puede crear calles automáticamente cuando a la ciudad le quedan pocos terrenos baldíos. Las calles propuestas a veces son un poco extrañas, así que revísalas bien antes de presionar el botón «Aceptar».",
-        "explain": "Las calles que aprobaste se agregaron a los planes de construcción. La obra todavía no comienza, así que, si hay calles que no necesitas, puedes eliminar sus planes."
+        "explain": "Las calles que aprobaste se agregaron a los planes de construcción. La obra todavía no comienza, así que, si hay calles que no necesitas, puedes eliminar sus planes. También puedes usar «Desarrollo urbano automático» en el menú de la izquierda para indicar un área y crear calles de una sola vez."
       },
       "step13": {
         "title": "Conecta una calle al suburbio",
@@ -196,6 +197,12 @@
       "title": "Tutorial completado",
       "description": "¡Felicidades! Con esto termina el tutorial. Presiona «Terminar» para cerrar la guía y seguir jugando libremente en esta ciudad.",
       "button": "Terminar"
+    },
+    "exit": {
+      "button": "Salir del tutorial",
+      "title": "Salir del tutorial",
+      "confirm": "¿Deseas salir del tutorial?\nSe cerrará la guía y podrás seguir jugando en esta ciudad en modo normal.",
+      "confirmButton": "Salir"
     },
     "nextButton": "Siguiente",
     "checking": "Comprobando...",
