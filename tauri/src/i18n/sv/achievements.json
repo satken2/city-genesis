@@ -62,6 +62,7 @@
       "tourists": "Antal turister i staden",
       "living_environment": "Nöjdhet med boendemiljön (0–100)",
       "noise": "Buller vid bostäder (0–100)",
+      "safety": "Trygghet vid bostäder (0–100)",
       "commute_minutes": "Genomsnittlig restid till arbetet (enkel väg, minuter)",
       "facilities": "Antal anläggningar i drift",
       "active": "1 om anläggningen med detta nummer är i drift, annars 0",

@@ -62,6 +62,7 @@
       "tourists": "Antal turister i byen",
       "living_environment": "Tilfredshed med bomiljøet (0–100)",
       "noise": "Støj ved boliger (0–100)",
+      "safety": "Tryghed ved boliger (0–100)",
       "commute_minutes": "Gennemsnitlig rejsetid til arbejde (én vej, minutter)",
       "facilities": "Antal anlæg i drift",
       "active": "1, hvis anlægget med dette nummer er i drift, ellers 0",

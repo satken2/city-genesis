@@ -62,6 +62,7 @@
       "tourists": "停留中的游客人数",
       "living_environment": "居住环境满意度（0～100）",
       "noise": "住宅噪音（0～100）",
+      "safety": "住宅区治安（0～100）",
       "commute_minutes": "平均通勤时间（单程，分钟）",
       "facilities": "运营中的设施数量",
       "active": "该编号的设施运营中为1，否则为0",

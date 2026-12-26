@@ -62,6 +62,7 @@
       "tourists": "A városban tartózkodó turisták száma",
       "living_environment": "Elégedettség a lakókörnyezettel (0–100)",
       "noise": "Zaj a lakóhelyeken (0–100)",
+      "safety": "Közbiztonság a lakóhelyeken (0–100)",
       "commute_minutes": "Átlagos ingázási idő (egy irányban, perc)",
       "facilities": "Működő létesítmények száma",
       "active": "1, ha az ilyen számú létesítmény működik, különben 0",

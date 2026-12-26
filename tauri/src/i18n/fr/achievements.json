@@ -62,6 +62,7 @@
       "tourists": "Nombre de touristes sur place",
       "living_environment": "Satisfaction du cadre de vie (0–100)",
       "noise": "Bruit dans les logements (0–100)",
+      "safety": "Sécurité autour des logements (0–100)",
       "commute_minutes": "Temps de trajet domicile-travail moyen (aller, minutes)",
       "facilities": "Nombre d'installations en service",
       "active": "1 si l'installation portant ce numéro est en service, sinon 0",

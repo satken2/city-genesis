@@ -62,6 +62,7 @@
       "tourists": "Počet turistů ve městě",
       "living_environment": "Spokojenost s obytným prostředím (0–100)",
       "noise": "Hluk u obydlí (0–100)",
+      "safety": "Bezpečnost u obydlí (0–100)",
       "commute_minutes": "Průměrná doba cesty do práce (jedním směrem, min)",
       "facilities": "Počet zařízení v provozu",
       "active": "1, pokud je zařízení s tímto číslem v provozu, jinak 0",

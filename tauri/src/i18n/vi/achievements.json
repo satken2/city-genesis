@@ -62,6 +62,7 @@
       "tourists": "Số du khách đang lưu trú",
       "living_environment": "Mức hài lòng về môi trường sống (0–100)",
       "noise": "Tiếng ồn tại nhà ở (0–100)",
+      "safety": "An ninh tại nhà ở (0–100)",
       "commute_minutes": "Thời gian đi làm trung bình (một chiều, phút)",
       "facilities": "Số cơ sở đang hoạt động",
       "active": "1 nếu cơ sở mang số này đang hoạt động, ngược lại là 0",

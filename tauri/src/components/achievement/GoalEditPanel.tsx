@@ -38,6 +38,7 @@ const CITY_FUNCTIONS: { name: string; choices?: "facilities" | "lines" | "produc
   { name: "tourists" },
   { name: "living_environment" },
   { name: "noise" },
+  { name: "safety" },
   { name: "commute_minutes" },
   { name: "facilities", choices: "facilities" },
   { name: "active", numbered: true },

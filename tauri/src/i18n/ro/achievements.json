@@ -62,6 +62,7 @@
       "tourists": "Numărul de turiști din oraș",
       "living_environment": "Satisfacția față de condițiile de locuire (0–100)",
       "noise": "Zgomotul la locuințe (0–100)",
+      "safety": "Siguranța publică la locuințe (0–100)",
       "commute_minutes": "Durata medie a navetei (dus, minute)",
       "facilities": "Numărul de unități în funcțiune",
       "active": "1 dacă unitatea cu acest număr este în funcțiune, altfel 0",
