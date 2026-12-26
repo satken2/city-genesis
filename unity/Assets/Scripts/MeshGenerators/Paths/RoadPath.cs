@@ -514,7 +514,7 @@ public class RoadPath : IPathMeshGenerator
                     for (int i = 0; i < tile.vertices.Length; i++) tile.colors[i] = TrackTileColor(tile.vertices[i], fittingBounds);
                 }
                 if (isBody && meshToUse.subMeshCount == 1 && cachedMaterials.Length > 0 &&
-                    cachedMaterials[0] != null && cachedMaterials[0].IsKeywordEnabled("_DIRT_WHEEL_TRACKS"))
+                    HasDirtShoulder(cachedMaterials[0]))
                 {
                     // 轍の横位置は元タイルの頂点だけで決める。UVにはスプライン全長と全体での位置を渡し、LOD区間の境界でも轍をつなぐ。
                     var tile = channel.GetMesh(0);
@@ -741,6 +741,17 @@ public class RoadPath : IPathMeshGenerator
         return go;
     }
 
+    internal static bool HasDirtShoulder(Material material)
+        => material != null && material.IsKeywordEnabled("_DIRT_WHEEL_TRACKS");
+
+    internal static Vector3 GroundDirtEdge(Vector3 point)
+    {
+        float ground = Utils.GetGroundHeight(point);
+        if (Mathf.Abs(point.y - ground) <= .45f)
+            point.y = ground - Mathf.Lerp(.014f, .06f, Mathf.PerlinNoise(point.x * .83f, point.z * .83f));
+        return point;
+    }
+
     // スプライン変形後の外端だけを地形に埋める。中央の走行面と交差点の切断高さは維持し、
     // 高架など地形から離れた部分は地面まで引き延ばさない。
     internal static void GroundDirtShoulder(MeshFilter filter)
@@ -755,10 +766,7 @@ public class RoadPath : IPathMeshGenerator
         {
             if (colors[i].a != 0) continue;
             Vector3 p = toWorld.MultiplyPoint3x4(vertices[i]);
-            float ground = Utils.GetGroundHeight(p);
-            if (Mathf.Abs(p.y - ground) > .45f) continue;
-            p.y = ground - Mathf.Lerp(.014f, .06f, Mathf.PerlinNoise(p.x * .83f, p.z * .83f));
-            vertices[i] = toLocal.MultiplyPoint3x4(p);
+            vertices[i] = toLocal.MultiplyPoint3x4(GroundDirtEdge(p));
         }
         mesh.vertices = vertices;
         mesh.RecalculateBounds();

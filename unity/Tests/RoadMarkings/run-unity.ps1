@@ -19,7 +19,7 @@ foreach ($name in @('path-asphalt-albedo.png','path-asphalt-normal.png','path-co
 foreach ($name in @('PATH_ASPHALT','PATH_ASPHALT.LIGHT','PATH_CONCRETE','PATH_SAND','BuildingMaterial')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Resources/$name.mat", "$unityRoot/Assets/Resources/$name.mat.meta" -Destination "$qaRoot/Assets/Resources" -Force
 }
-foreach ($name in @('RoadSurface.hlsl','PathDirt.hlsl','RoadRain.hlsl','RendererFade.hlsl','BuildingWear.hlsl','SurfaceSnow.hlsl','SnowLitForwardPass.hlsl')) {
+foreach ($name in @('RoadSurface.hlsl','PathDirt.hlsl','RoadSoil.hlsl','RoadRain.hlsl','RendererFade.hlsl','BuildingWear.hlsl','SurfaceSnow.hlsl','SnowLitForwardPass.hlsl')) {
     Copy-Item -LiteralPath "$unityRoot/Assets/Shaders/$name" -Destination "$qaRoot/Assets/Shaders" -Force
 }
 foreach ($name in @('PC_RPAsset.asset','PC_Renderer.asset','DefaultVolumeProfile.asset','UniversalRenderPipelineGlobalSettings.asset')) {

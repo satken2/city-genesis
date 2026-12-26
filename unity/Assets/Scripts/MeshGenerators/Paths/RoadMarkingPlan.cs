@@ -12,6 +12,7 @@ public sealed class RoadMarkingPlan
     public Rect Bounds { get; private set; }
     public bool Empty => Vertices.Count == 0;
     public bool ReceivesRain { get; set; }
+    public Material DirtMaterial { get; set; }
     private bool hasBounds;
     private Mesh mesh;
     private string signature;

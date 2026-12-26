@@ -304,6 +304,9 @@ public sealed class RoadMarkingContext : MonoBehaviour
         return Vector3.Lerp(points[lo], points[hi], t) + Vector3.Cross(Vector3.up, tangent).normalized * coordinate.y;
     }
 
+    internal static float VergeWidth(Vector2 point)
+        => .32f + .23f * Mathf.PerlinNoise(point.x * .72f, point.y * .72f);
+
     public void Apply(GameObject body)
     {
         var filter = body.GetComponent<MeshFilter>(); var renderer = body.GetComponent<MeshRenderer>();
@@ -326,7 +329,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
             // UV3.w は路肩の内端から外端への重み。白線とタイヤ跡は上面だけに描く。
             if (outward != Vector3.zero)
             {
-                float width = .32f + .23f * Mathf.PerlinNoise(p.x * .72f, p.z * .72f);
+                float width = VergeWidth(IntersectionPolygonUtil.XZ(p));
                 Vector3 end = p + outward * width;
                 end.y = Utils.GetGroundHeight(end) - .035f;
                 if (Mathf.Abs(top - end.y) < .5f)

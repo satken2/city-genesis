@@ -3147,6 +3147,8 @@ public partial class TerrainManager : BaseApiDataManager
         // 都市の地表種別は一つ。路肩には全道路で共有する地表の代表色を渡す。
         var verge = Color.Lerp(ground.groundColorA, ground.groundColorB, .4f);
         Shader.SetGlobalVector("_DirtVergeColor", verge);
+        // 未舗装路は土のアルベドと同じ色空間で混ぜる。SetGlobalVector は自動変換しない。
+        Shader.SetGlobalVector("_DirtShoulderColor", QualitySettings.activeColorSpace == ColorSpace.Linear ? verge.linear : verge);
 
         // The following values are shared and independent of ground cover type.
         material.SetFloat(TerrainMacroVariationScaleId, Mathf.Max(1f, terrainMacroVariationScale));

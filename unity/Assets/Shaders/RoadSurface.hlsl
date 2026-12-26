@@ -4,6 +4,7 @@
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 #include "Assets/Shaders/RendererFade.hlsl"
 #include "Assets/Shaders/RoadRain.hlsl"
+#include "Assets/Shaders/RoadSoil.hlsl"
 #include "Assets/Shaders/SurfaceSnow.hlsl"
 
 TEXTURE2D(_RoadPageTable); SAMPLER(sampler_RoadPageTable);
@@ -19,6 +20,8 @@ float _RoadBandCount, _RoadPaintEnabled;
 TEXTURE2D(_RoadGrain); SAMPLER(sampler_RoadGrain);
 float4 _RoadWheelCenters, _RoadWearLimits, _DirtVergeColor;
 float _RoadAsphalt;
+float4 _JunctionSoil, _JunctionBank;
+float _JunctionNoiseScale;
 
 struct RoadAttributes
 {
@@ -284,6 +287,33 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
     half retention = 1, paintLeft = 1, depression = 0;
     if (_RoadAsphalt > .5 || input.paint.w > 0)
         retention = RoadWear(input.positionWS, input.paint, input.state, distanceToCamera, surface, normalWS, paintLeft, depression);
+    // 交差点の UV3.w の負値は入口から続く土の量。中間だけを小石の粒度で崩し、両端は接続先と一致させる。
+    float soil = saturate(-1 - input.paint.w);
+    UNITY_BRANCH if (input.paint.w < 0 && (soil > 0 || input.paint.z < .999))
+    {
+        float2 p = input.positionWS.xz;
+        float grain;
+        float2 bumps = RoadSoilGrain(TEXTURE2D_ARGS(_RoadGrain, sampler_RoadGrain), p, grain).rg;
+        float dust = PathDirtFbm(p * 1.13) - .5;
+        float macro = PathDirtFbm(p * _JunctionNoiseScale);
+        float shoulder = 1 - smoothstep(.20, .98, input.paint.z + grain * .74 + dust * .83);
+        float bank = saturate(.13 + .24 * macro + .37 * shoulder - dust * .66);
+        float3 earth = RoadSoilColor(_JunctionSoil.rgb, _JunctionBank.rgb, bank, max(.19, .98 + dust * .56 + grain * 1.42), grain, shoulder);
+        float scatter = PathDirtGradNoise(p * 2.6) + grain * .7;
+        soil = smoothstep(.06, .94, soil + soil * (1 - soil) * scatter * 1.6);
+        // 広がった路肩は草を塗らず、舗装の端から土がのぞくようにする。
+        float rim = smoothstep(.04, .68, 1 - input.paint.z + scatter * .42 + grain * .3);
+        float onDirt = smoothstep(0, .45, soil);
+        float3 verge = _DirtShoulderColor.rgb * max(.42, .96 + dust + grain * 1.75);
+        float3 shoulderColor = lerp(earth, verge, _DirtShoulderColor.a * .65);
+        surface.albedo = lerp(surface.albedo, shoulderColor, rim * (1 - onDirt));
+        soil = lerp(soil, 1, rim * onDirt * .85);
+        surface.albedo = lerp(surface.albedo, earth, soil);
+        surface.smoothness = lerp(surface.smoothness, .05, soil);
+        normalWS = normalize(lerp(normalWS, normalize(geomNormalWS + float3(bumps.x, 0, bumps.y) * 1.105), soil));
+        retention = lerp(retention, lerp(.75h, 1, shoulder), soil);
+        paintLeft *= 1 - soil;
+    }
     float fade = 1 - smoothstep(400, 540, distanceToCamera);
     float paint = 0;
     if (_RoadPaintEnabled > .5 && input.paint.z > .99)

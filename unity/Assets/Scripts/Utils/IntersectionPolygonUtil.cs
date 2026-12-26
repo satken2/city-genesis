@@ -15,6 +15,9 @@ public sealed class PathEndSection
     public float Width;
     public float Distance;
     public float BodyDepth;
+    public float DirtShoulderWidth;
+    public bool HasPavedVerge;
+    public bool IsDirt;
     public Vector2 Center => new Vector2(Position.x, Position.z);
     public Vector2 Left => new Vector2(-Direction.y, Direction.x);
 }

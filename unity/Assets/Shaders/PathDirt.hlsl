@@ -12,9 +12,7 @@
 //   α = 0.0  なじませスカートの外端。ほぼ完全に抜ける。
 //   その間はスカートを横断する線形グラデーション。
 //   スカートは路面の外側から下へ垂らして平地でも地形へ潜らせ、見える縁をスカートと地形の交線にする。
-//   **頂点カラーを持たないメッシュには Unity が白(α=1)を供給するため、
-//     交差点ポリゴンのような外部生成メッシュは侵食されずそのまま描かれる**
-//   (RoadIntersectionMeshGenerator は依存を明示するため白を明示設定している)。
+//   交差点の角も同じαで路肩を描く。道路の切断面にはスカートを置かない。
 //
 // アルファブレンドではなくクリップ(cutout)である理由:
 //   路面は地形から 0.2m 浮いた板(RoadPartHeights)なので、半透明にすると板の下の
@@ -44,42 +42,11 @@ CBUFFER_END
 
 TEXTURE2D(_DirtDetailMap);
 SAMPLER(sampler_DirtDetailMap);
-float4 _DirtVergeColor;
+#include "Assets/Shaders/RoadSoil.hlsl"
 
 // URP がシャドウキャスター描画時に設定する光源パラメータ(ShadowCaster パス専用)。
 float3 _LightDirection;
 float3 _LightPosition;
-
-// ---------------- プロシージャルノイズ ----------------
-// ワールドXZ座標を入力にするため、メッシュのUV・タイリング・頂点密度に依存しない。
-// 路面は画面占有が大きいのでオクターブ数は2に抑えている。
-
-float2 PathDirtHash2(float2 p)
-{
-    p = float2(dot(p, float2(127.1, 311.7)), dot(p, float2(269.5, 183.3)));
-    return frac(sin(p) * 43758.5453123) * 2.0 - 1.0;
-}
-
-// 勾配(Perlin風)ノイズ。-1..1 程度。
-float PathDirtGradNoise(float2 p)
-{
-    float2 i = floor(p);
-    float2 f = frac(p);
-    float2 u = f * f * (3.0 - 2.0 * f); // smoothstep 補間
-    float a = dot(PathDirtHash2(i + float2(0, 0)), f - float2(0, 0));
-    float b = dot(PathDirtHash2(i + float2(1, 0)), f - float2(1, 0));
-    float c = dot(PathDirtHash2(i + float2(0, 1)), f - float2(0, 1));
-    float d = dot(PathDirtHash2(i + float2(1, 1)), f - float2(1, 1));
-    return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
-}
-
-// 2オクターブの fbm。0..1 に正規化して返す。
-float PathDirtFbm(float2 p)
-{
-    float v = PathDirtGradNoise(p) * 0.6667;
-    v += PathDirtGradNoise(p * 2.0) * 0.3333;
-    return saturate(v * 0.5 + 0.5);
-}
 
 // ---------------- 縁の侵食 ----------------
 
@@ -114,7 +81,7 @@ void PathDirtClip(float vertexAlpha, float3 positionWS, float end)
 
 // ---------------- 土の色と凹凸 ----------------
 
-// 横位置は路面幅の0～1、縦位置はスプライン両端からの距離(m)。白い頂点色の交差点・乗入口には轍が出ない。
+// 横位置は路面幅の0～1、縦位置はスプライン両端からの距離(m)。交差点と乗入口は全長が0。
 float3 PathDirtRoadCoordinates(float across, float2 uv)
 {
     return float3(across, uv.x * uv.y, uv.x * (1.0 - uv.y));
@@ -125,20 +92,19 @@ half PathDirtSurface(float3 positionWS, float3 road, float3 state, float edge, i
     half retention = 1;
     float macro = PathDirtFbm(positionWS.xz * _MacroNoiseScale);
     float2 p = positionWS.xz;
-    float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
     polish = _Smoothness;
 #if defined(_DIRT_WHEEL_TRACKS)
-    // 土の粒は地形と同じ向きに置き、車輪の筋だけをスプラインに沿わせる。
-    float3 stones = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, mul(float2x2(.88,-.49,.49,.88),p) * .176).rgb - .5;
-    float3 grit = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * 1.84).rgb - .5;
-    float grain = detail.b * .83 + stones.b * .64 + grit.b * .58;
+    float grain;
+    float2 slopeDetail = RoadSoilGrain(TEXTURE2D_ARGS(_DirtDetailMap, sampler_DirtDetailMap), p, grain).rg;
     float close = 1 - smoothstep(20, 70, distance(positionWS, GetCameraPositionWS()));
     float dust = PathDirtFbm(p * 1.13) - .5;
     float brush = PathDirtGradNoise(float2(road.x * 53, road.y * 3.4) + dust) * close;
     float drift = (macro - .5) * .14 + dust * .072;
     float rut = abs(abs(road.x - .5 + drift) - .25) + grain * .044;
-    float age = state.x;
-    float track = (1 - smoothstep(.018 + age * .025, .106 + age * .06, rut)) * smoothstep(0, 1.8, min(road.y, road.z));
+    // 切断面では轍と摩耗を一緒に薄め、交差点と同じワールド座標の土だけを残す。
+    float approach = smoothstep(0, 1.8, min(road.y, road.z));
+    float age = state.x * approach;
+    float track = (1 - smoothstep(.018 + age * .025, .106 + age * .06, rut)) * approach;
     track *= saturate(.74 + dust * 1.65 + brush * .66 + grain * .72);
     float loose = 1 - track * .54;
     float shoulder = 1 - smoothstep(.20, .98, edge + grain * .74 + dust * .83);
@@ -149,13 +115,13 @@ half PathDirtSurface(float3 positionWS, float3 road, float3 state, float edge, i
     retention = lerp(.75h, 1, shoulder) * (1 - .9h * track);
     float wet = smoothstep(.24, .88, (macro + dust) * track);
     float bank = saturate(.13 + .24 * macro + .37 * shoulder + .48 * track + .26 * wet - dust * .66);
-    albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, bank);
-    albedo *= max(.19, .98 + dust * .56 + grain * loose * 1.42 + brush * track * .36 - wet * .2);
-    albedo *= 1 - age * (.09 + .61 * track);
-    albedo = lerp(albedo, _DirtVergeColor.rgb * max(.42, .94 + grain * 1.4), _DirtVergeColor.a * shoulder * .86);
+    float light = max(.19, .98 + dust * .56 + grain * loose * 1.42 + brush * track * .36 - wet * .2);
+    light *= 1 - age * (.09 + .61 * track);
+    albedo = RoadSoilColor(_BaseColor.rgb, _SecondColor.rgb, bank, light, grain, shoulder);
     polish += track * .1 + wet * .24;
-    float2 bumps = (detail.rg * 1.48 + stones.rg * .87 + grit.rg * .46) * (1 + loose * 1.21 + age);
+    float2 bumps = slopeDetail * (1 + loose * 1.21 + age);
 #else
+    float3 detail = SAMPLE_TEXTURE2D(_DirtDetailMap, sampler_DirtDetailMap, p * .5).rgb - .5;
     albedo = lerp(_BaseColor.rgb, _SecondColor.rgb, macro) * (1 + detail.b * .85);
     float2 bumps = detail.rg * 2;
 #endif

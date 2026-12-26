@@ -121,6 +121,12 @@ public sealed class RoadMarkingSurface : MonoBehaviour
         properties.SetFloat("_RoadBandCount", Context != null ? Context.BandCount : 0);
         properties.SetVector("_RoadDistances", new Vector4(Context?.Length ?? 0, Context?.Phase ?? 0,
             Context?.PavedHalfWidth ?? 0, Plan?.ReceivesRain == true ? 1 : 0));
+        if (Plan?.DirtMaterial != null)
+        {
+            properties.SetColor("_JunctionSoil", Plan.DirtMaterial.GetColor("_BaseColor"));
+            properties.SetColor("_JunctionBank", Plan.DirtMaterial.GetColor("_SecondColor"));
+            properties.SetFloat("_JunctionNoiseScale", Plan.DirtMaterial.GetFloat("_MacroNoiseScale"));
+        }
         if (Context != null)
         {
             properties.SetVectorArray("_RoadBands", Context.Bands);

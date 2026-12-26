@@ -95,14 +95,11 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                     }
             }
             var crossing = LevelCrossingLayout.Build(nodeId, nodePosition, paths, roadResult.Sections, railConnectors);
-            Mesh roadMesh = railsOnly ? null : BuildSurfaceMesh(roadResult.Geometry, nodePosition, roadResult.Sections, mainLine, "RoadIntersection", crossing);
-            if (!railsOnly && roadMesh == null)
-            {
-                return null;
-            }
-
             PathSummary representative = null;
             Material roadMaterial = railsOnly ? null : LoadRoadMaterial(paths, out representative);
+            Material dirt = null;
+            bool dirtSurface = RoadPath.HasDirtShoulder(roadMaterial);
+            bool asphalt = roadMaterial?.name == "PATH_ASPHALT";
             foreach (var path in paths)
             {
                 if (!roadResult.Sections.TryGetValue(path.path_id, out var section)) continue;
@@ -112,7 +109,31 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                     ?? ModelManager.Instance?.GetModel($"Models/Paths/p{path.path_type}/body");
                 var source = body != null ? body.GetComponent<MeshFilter>()?.sharedMesh : null;
                 section.BodyDepth = source != null ? source.bounds.size.y : 0f;
+                if (source == null || source.subMeshCount != 1 || !RoadMarkingRules.IsRoad(path)) continue;
+                if (!dirtSurface && (!asphalt || MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.body_material != "PATH_SAND")) continue;
+                var material = RoadPath.GetOrCreateRoadMaterial(body.GetComponent<MeshRenderer>()?.sharedMaterial);
+                if (RoadPath.HasDirtShoulder(material))
+                {
+                    section.IsDirt = true;
+                    dirt = material;
+                    // 幅は走行面基準で伸縮するため、外側に張り出す土も本体と同じ比率で求める。
+                    float surfaceWidth = RoadPath.GetBodySurfaceBounds(source).size.x;
+                    if (surfaceWidth > .001f)
+                        section.DirtShoulderWidth = Mathf.Max(0f, source.bounds.size.x / surfaceWidth - 1f) * section.Width * .5f;
+                }
             }
+
+            bool mixed = dirt != null && asphalt;
+            if (mixed)
+            {
+                foreach (var path in paths)
+                {
+                    if (!roadResult.Sections.TryGetValue(path.path_id, out var section) || section.IsDirt) continue;
+                    section.HasPavedVerge = RoadMarkingRules.HasPaint(path) && ResolveSidewalkWidth(path) <= 0 && PathManager.IsGroundedPath(path);
+                }
+            }
+            Mesh roadMesh = railsOnly ? null : BuildSurfaceMesh(roadResult.Geometry, nodePosition, roadResult.Sections, mainLine, "RoadIntersection", crossing, mixed);
+            if (!railsOnly && roadMesh == null) return null;
 
             List<SidewalkConnectorSpec> sidewalkConnectors = null;
             Dictionary<int, SidewalkSetback> sidewalkSetbacks = null;
@@ -129,7 +150,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             BuildBoundaryParts(nodeId, nodePosition, horizontalPlane, elevatedNode, paths, roadResult.Sections, sidewalkConnectors, roadResult.Corners);
             sidewalkConnectors.RemoveAll(spec => spec.Part == "wall" && WallBlocksRail(spec, railConnectors));
             int surfaceVertexCount = roadMesh != null ? roadMesh.vertexCount : 0;
-            if (roadMesh != null) AddBodyShell(roadMesh, nodePosition, roadResult.Sections);
+            if (roadMesh != null) AddBodyShell(roadMesh, nodePosition, roadResult, mainLine, mixed);
             RoadMarkingPlan markings = null;
             bool marked = paths.Exists(RoadMarkingRules.HasPaint);
             if (roadMesh != null && (marked
@@ -143,10 +164,24 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
                     // 接続面は1枚なので、太い道の本線を横切る水たまりは作らない。
                     markings.ReceivesRain = paths.TrueForAll(RoadMarkingRules.IsSmallStreet)
                         && !PathTunnelParts.IsTunnel(paths[0], nodePosition);
+                    if (mixed) markings.DirtMaterial = dirt;
                     var coordinates = new List<Vector4>();
                     var vertices = roadMesh.vertices;
+                    var colors = mixed ? roadMesh.colors : null;
                     for (int i = 0; i < vertices.Length; i++)
-                        coordinates.Add(new Vector4(vertices[i].x, vertices[i].z, i < surfaceVertexCount ? 1 : 0, 0));
+                    {
+                        float edge = i < surfaceVertexCount ? 1 : 0;
+                        float blend = 0;
+                        if (mixed)
+                        {
+                            edge = colors[i].a;
+                            // 通常道路の UV3.w は路肩の幅方向の重み。混在交差点では -1 が舗装、-2 が土。
+                            float coverage = edge == 0 ? colors[i].r
+                                : DirtCoverage(IntersectionPolygonUtil.XZ(vertices[i] + nodePosition), roadResult.Sections);
+                            blend = -1 - coverage;
+                        }
+                        coordinates.Add(new Vector4(vertices[i].x, vertices[i].z, edge, blend));
+                    }
                     roadMesh.SetUVs(3, coordinates);
                     // 交差点は独立した耐久度を持たない。舗装材を決めた道路に合わせる。
                     RoadCondition.Stamp(roadMesh, RoadCondition.Slot(representative));
@@ -362,8 +397,82 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             }
         }
     }
-    private static void AddBodyShell(Mesh mesh, Vector3 node, Dictionary<int, PathEndSection> sections)
+
+    // 隣り合う道路の路肩を角に沿ってつなぐ。道路の切断面は開けておく。
+    private static void AddDirtShoulder(IntersectionCorner corner, Vector3 node, Dictionary<int, PathEndSection> sections,
+        MainLineSurface mainLine, List<Vector3> vertices, List<int> triangles, List<Color> colors, bool mixed)
     {
+        var from = sections[corner.FromPath];
+        var to = sections[corner.ToPath];
+        if (!mixed && (!from.IsDirt || !to.IsDirt)) return;
+
+        // 内カーブでは法線に沿って広げると路肩が折り返す。両端の外縁を直線で結び、
+        // 分岐が鋭くて既に路肩同士が重なるときは、その中点へ扇状に寄せる。
+        Vector2 first = corner.Points[0], last = corner.Points[^1];
+        float fromWidth = from.HasPavedVerge ? RoadMarkingContext.VergeWidth(first) : from.DirtShoulderWidth;
+        float toWidth = to.HasPavedVerge ? RoadMarkingContext.VergeWidth(last) : to.DirtShoulderWidth;
+        if (fromWidth <= 0 && toWidth <= 0) return;
+        Vector2 start = first + from.Left * fromWidth;
+        Vector2 end = last - to.Left * toWidth;
+        bool inside = Vector2.Dot(from.Left, to.Direction) > 0;
+        bool overlap = inside && Vector2.Dot(last - first, end - start) <= 0;
+        float length = 0, along = 0;
+        for (int i = 1; i < corner.Points.Count; i++)
+            length += Vector2.Distance(corner.Points[i-1], corner.Points[i]);
+        if (length < .001f) return;
+        int previousInner = -1, previousOuter = -1;
+        for (int i = 0; i < corner.Points.Count; i++)
+        {
+            if (i > 0) along += Vector2.Distance(corner.Points[i-1], corner.Points[i]);
+            float t = along / length;
+            Vector2 p = corner.Points[i], dir = corner.Directions[i];
+            Vector3 inner = SectionSurfacePoint(new Vector3(p.x, 0, p.y), sections, RoadPartHeights.BODY_ABOVE_SPLINE, mainLine);
+            int innerIndex = vertices.Count;
+            vertices.Add(inner - node);
+            colors.Add(Color.white);
+            if (i > 0)
+            {
+                triangles.Add(previousInner); triangles.Add(innerIndex); triangles.Add(previousOuter);
+            }
+            previousInner = innerIndex;
+            if (overlap && i > 0) continue;
+
+            float width = Mathf.Lerp(fromWidth, toWidth, t);
+            float depth = mixed ? RoadPartHeights.BODY_ABOVE_SPLINE + RoadPartHeights.ROAD_SPLINE_OFFSET
+                : Mathf.Lerp(from.BodyDepth, to.BodyDepth, t);
+            Vector2 edge = inside ? Vector2.Lerp(start, end, overlap ? .5f : t) : p + new Vector2(dir.y, -dir.x) * width;
+            Vector3 outer = new Vector3(edge.x, inner.y - depth, edge.y);
+            int outerIndex = vertices.Count;
+            vertices.Add(RoadPath.GroundDirtEdge(outer) - node);
+            // 外端は切断面の外にあるため、道の幅で距離がずれないよう路肩に沿って土の量を渡す。
+            float coverage = Mathf.Lerp(from.IsDirt ? 1 : 0, to.IsDirt ? 1 : 0, overlap ? .5f : t);
+            colors.Add(new Color(coverage, 1, 1, 0));
+            if (i > 0)
+            {
+                triangles.Add(previousOuter); triangles.Add(innerIndex); triangles.Add(outerIndex);
+            }
+            previousOuter = outerIndex;
+        }
+    }
+
+    // 道幅の差や斜めの接続でも、各道路の切断面でその道路の材質に一致させる。
+    private static float DirtCoverage(Vector2 point, Dictionary<int, PathEndSection> sections)
+    {
+        float dirt = float.MaxValue, pavement = float.MaxValue;
+        foreach (var section in sections.Values)
+        {
+            Vector2 delta = point - section.Center;
+            float across = Mathf.Clamp(Vector2.Dot(delta, section.Left), -section.Width * .5f, section.Width * .5f);
+            float distance = (delta - section.Left * across).magnitude;
+            if (section.IsDirt) dirt = Mathf.Min(dirt, distance);
+            else pavement = Mathf.Min(pavement, distance);
+        }
+        return 1f - Mathf.Clamp01(dirt / Mathf.Clamp(dirt + pavement, .01f, 2.6f));
+    }
+
+    private static void AddBodyShell(Mesh mesh, Vector3 node, IntersectionPolygonUtil.IntersectionCalculationResult layout, MainLineSurface mainLine, bool mixed)
+    {
+        var sections = layout.Sections;
         var top = mesh.vertices; var topTriangles = mesh.triangles; var topNormals = mesh.normals;
         var vertices = new List<Vector3>(top); var triangles = new List<int>(topTriangles);
         bool hasDepth = false;
@@ -403,10 +512,20 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             vertices.Add(top[i]); vertices.Add(top[j]); vertices.Add(vertices[top.Length+j]); vertices.Add(vertices[top.Length+i]);
             triangles.Add(k); triangles.Add(k+1); triangles.Add(k+2); triangles.Add(k); triangles.Add(k+2); triangles.Add(k+3);
         }
+        int shoulderStart = vertices.Count;
+        var colors = new List<Color>(vertices.Count);
+        for (int i = 0; i < vertices.Count; i++) colors.Add(Color.white);
+        foreach (var corner in layout.Corners)
+            AddDirtShoulder(corner, node, sections, mainLine, vertices, triangles, colors, mixed);
         mesh.SetVertices(vertices); mesh.SetTriangles(triangles,0);
-        var colors = new Color[vertices.Count]; Array.Fill(colors,Color.white); mesh.colors=colors;
+        mesh.SetColors(colors);
         mesh.RecalculateNormals(); mesh.RecalculateBounds();
-        var normals = mesh.normals; Array.Copy(topNormals, normals, top.Length); mesh.normals = normals;
+        var normals = mesh.normals;
+        Array.Copy(topNormals, normals, top.Length);
+        // 狭い分岐で地面へ急に下がる部分も、走行面と同じ向きで光を受ける。
+        for (int i = shoulderStart; i < vertices.Count; i++)
+            normals[i] = ClosestSectionNormal(vertices[i] + node, sections);
+        mesh.normals = normals;
     }
 
     /// <summary>
@@ -934,12 +1053,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
 
     private static Material LoadRoadMaterial(List<PathSummary> paths, out PathSummary selectedPath)
     {
-        // Intersection asphalt uses the representative connected variant's road material
-        // (highest variant number), matching road-body appearance.
-        // At paved/unpaved junctions, higher-numbered unpaved variants become representative,
-        // making intersections dirt (asphalt when both are paved).
-        // Use the same RoadPath material cache (same-name Resources reassignment + renderQueue adjustment)
-        // so intersection pavement color/render settings match ordinary roads.
+        // 道路の材質は同名の共有プールから取り、接続する道路と描画順をそろえる。
         selectedPath = null;
         if (paths != null)
         {
@@ -969,6 +1083,10 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
 
             if (selectedPath != null)
             {
+                // 本線の舗装を保ち、未舗装側の入口だけ土にする。接続順やバリアント番号に依存させない。
+                var store = MasterDataStore.Instance;
+                if (store != null && store.GetPathMaster(selectedPath.path_variant)?.body_material == "PATH_SAND")
+                    selectedPath = paths.Find(p => RoadMarkingRules.IsRoad(p) && store.GetPathMaster(p.path_variant)?.body_material == "PATH_ASPHALT") ?? selectedPath;
                 // Master body_material (.mat name directly under Resources) defines the road-surface material.
                 // Allows sheet-only intersection material replacement, independent of prefab material names.
                 var master = MasterDataStore.Instance != null ? MasterDataStore.Instance.GetPathMaster(selectedPath.path_variant) : null;
@@ -1009,7 +1127,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
     /// <summary>
     /// Create intersection top-surface mesh. Derive height from <see cref="SectionSurfacePoint"/>, normals from <see cref="SurfaceNormal"/>.
     /// </summary>
-    private static Mesh BuildSurfaceMesh(Geometry geometry, Vector3 center, Dictionary<int, PathEndSection> sections, MainLineSurface mainLine, string meshName, LevelCrossingLayout crossing)
+    private static Mesh BuildSurfaceMesh(Geometry geometry, Vector3 center, Dictionary<int, PathEndSection> sections, MainLineSurface mainLine, string meshName, LevelCrossingLayout crossing, bool mixed)
     {
         if (geometry == null || geometry.IsEmpty)
         {
@@ -1017,8 +1135,10 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
         }
 
         var points = new List<Vector2>();
-        List<int> surface = crossing == null ? TriangulateSurface(geometry, points, mainLine != null || !IsLevel(sections))
-            : TriangulateWithSpacing(geometry, points, true, .55f);
+        // 平地でも入口からの距離を補間できるように、材質が切り替わる交差点には内点を置く。
+        List<int> surface = crossing != null || mixed
+            ? TriangulateWithSpacing(geometry, points, true, crossing != null ? .55f : 1f)
+            : TriangulateSurface(geometry, points, mainLine != null || !IsLevel(sections));
         if (points.Count < 3 || surface.Count < 3)
         {
             return null;
