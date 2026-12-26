@@ -23,7 +23,7 @@ public static partial class OpenSpaceLayout
     const double FarmAisle = 3.0;        // Between rows of houses (m).
     const double FarmHouseGap = .25;     // Gap between houses in a row, as a share of the house's width.
     const double FarmCropMargin = .4;    // Bare strip between the site edge and the crop (m).
-    const double FarmFlushCrop = .15;    // A crop lower than this (stubble) lies flush on the ground without an edge (m).
+    const double FarmFlushCrop = .15;    // これより低い刈り跡には立体の株を置かない。
     const double FarmHerdPitch = 30;     // One herd per square of this side of open ground (m).
     const double FarmHerdReach = 6;      // Animals of a herd graze within this far of its middle (m).
     const double FarmBalePitch = 14;     // One draw of a bale per square of this side (m).
@@ -33,6 +33,15 @@ public static partial class OpenSpaceLayout
     /// greenhouses, pasture), so a site takes the parts of its own folder alone.
     /// </summary>
     public static bool OwnFolderParts(int modelType) => modelType == Constants.MODEL_FARM;
+
+    // 農機が取り回せない鋭い隅は草地のまま残す。狭い畑では面が消えないようにする。
+    static Geometry RoundFarmCorners(Geometry area)
+    {
+        double radius = Math.Min(4.5, Math.Sqrt(area.Area) * .065);
+        var corners = new BufferParameters { QuadrantSegments = 4 };
+        var inner = area.Buffer(-radius, corners);
+        return inner.IsEmpty ? area : And(area, inner.Buffer(radius, corners));
+    }
 
     static void Farm(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes, IReadOnlyDictionary<string, float> heights)
     {
@@ -59,17 +68,21 @@ public static partial class OpenSpaceLayout
         if (houses.Count > 0)
         {
             double first = y.Env.MinY + (machines.Count + clutter.Count > 0 ? FarmYardDepth : 0), t = first, reach = 0;
+            var work = new List<Geometry> { Rect(whole.MinX - 1, whole.MinY - 1, whole.MaxX + 1, first) };
             while (t < y.Env.MaxY)
             {
-                double depth = FarmRow(y, houses, t);
+                double depth = FarmRow(y, houses, t, work);
                 if (depth > 0) reach = t + depth;
                 t += depth > 0 ? depth + FarmAisle : 2;
             }
             yardEnd = reach > 0 ? reach + FarmAisle : first;
             if (yardEnd > whole.MinY)
             {
-                Geometry yard = And(y.Site, Rect(whole.MinX - 1, whole.MinY - 1, whole.MaxX + 1, yardEnd));
-                Emit(p, y.F, yard, "site_yard", .012f);
+                // 棟の奥行きがまちまちでも、土は棟まわりの通路と手前の作業場にだけ敷く。
+                Geometry yard = And(y.Site, NetTopologySuite.Operation.Union.UnaryUnionOp.Union(work));
+                int before = p.Surfaces.Count;
+                Emit(p, y.F, RoundFarmCorners(yard), "site_yard", .012f);
+                for (int i = before; i < p.Surfaces.Count; i++) p.Surfaces[i].FarmYard = true;
                 var front = new List<(string part, float share)>(machines);
                 front.AddRange(clutter);
                 y.Scatter(And(y.Field, Rect(whole.MinX - 1, whole.MinY - 1, whole.MaxX + 1, first)), 8, seed, 1, front);
@@ -88,7 +101,7 @@ public static partial class OpenSpaceLayout
             // Rows run the longer way of the site.
             bool inward = y.Env.Height >= y.Env.Width;
             int before = p.Surfaces.Count;
-            Emit(p, y.F, crop, "site_crop", .02f);
+            Emit(p, y.F, RoundFarmCorners(crop), "site_crop", .02f);
             float tip = raised && heights.TryGetValue("site_ears", out float ears) ? Mathf.Max(height, ears) : height;
             float pitch = sizes["site_crop"].x;
             // 整形の畑では端に半端な畝を残さず、列に入りきらない幅を左右の余白に分ける。
@@ -123,7 +136,7 @@ public static partial class OpenSpaceLayout
     /// One row of houses across the site at depth t, left to right: each slot takes the first (largest) house that fits there.
     /// Returns the depth of the deepest house placed (0 when none fit).
     /// </summary>
-    static double FarmRow(FacilityYard y, List<string> houses, double t)
+    static double FarmRow(FacilityYard y, List<string> houses, double t, List<Geometry> work)
     {
         double depth = 0;
         for (double s = y.Env.MinX; s < y.Env.MaxX;)
@@ -133,6 +146,7 @@ public static partial class OpenSpaceLayout
             {
                 Vector2 size = y.Sizes[house];
                 if (!y.Put(house, s + size.x * .5, t + size.y * .5, 0, -1)) continue;
+                work.Add(Rect(s - FarmAisle, t - FarmAisle, s + size.x + FarmAisle, t + size.y + FarmAisle));
                 step = size.x * (1 + FarmHouseGap);
                 depth = Math.Max(depth, size.y);
                 break;

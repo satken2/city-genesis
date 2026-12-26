@@ -27,6 +27,8 @@ public static partial class OpenSpaceLayout
         public Vector2 RowOrigin;
         public float RowPitch;
         public float CropHeight;   // 土の面とは独立した株の高さ。刈り跡は 0。
+        internal bool FarmYard;    // 埋立処分場の覆土も site_yard を使うので、部品名だけでは区別できない。
+        internal bool FarmGround => FarmYard || Rows.HasValue;
         public float FarLift;      // Height above ground in the distant mesh (m), which reads the terrain coarsely and so needs more room than Lift. 0 leaves the surface out of it.
     }
     public class Prop

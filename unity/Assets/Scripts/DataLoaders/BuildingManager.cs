@@ -2570,6 +2570,23 @@ public class BuildingManager : BaseApiDataManager
     private static Material siteAsphalt, siteGrass;
     private static Shader triplanarShader;
     private static readonly Dictionary<(Material, string),Material> gardenMaterials = new();
+    private static Shader farmGroundShader;
+    private static readonly Dictionary<(Material, bool), Material> farmMaterials = new();
+
+    // 作物の種類は部品の材質名で決まる。立体の株を表示する距離だけは描画側の複製に設定する。
+    internal static Material FarmGroundMaterial(Material source, bool yard)
+    {
+        if (source == null || source.name == ClosedBuildingLook.FieldMaterial || !source.HasProperty("_BaseMap")) return source;
+        if (farmMaterials.TryGetValue((source, yard), out var shared)) return shared;
+        farmGroundShader ??= Resources.Load<Shader>("Shaders/FarmGround");
+        if (farmGroundShader == null || !farmGroundShader.isSupported) return source;
+        shared = new Material(source) { shader = farmGroundShader, name = yard ? source.name + " (Farm Yard)" : source.name };
+        shared.SetFloat("_Yard", yard ? 1f : 0f);
+        shared.SetTexture("_DirtDetailMap", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
+        shared.SetTexture("_GrassMap", Resources.Load<Texture2D>("Textures/site-grass-albedo"));
+        farmMaterials.Add((source, yard), shared);
+        return shared;
+    }
 
     // 下地を先に描き、芝、砂、舗装の順に縁だけをなじませる。屋根や柱と同じ材質でも地面だけに適用する。
     internal static Material GardenMaterial(Material source, string layer)
@@ -2608,7 +2625,7 @@ public class BuildingManager : BaseApiDataManager
     // 汎用の DepthOffsetLit へ差し替えず、地形に沿って分割した面でも模様を連続させる。
     internal static Material GetSiteMaterial(Material source)
     {
-        if (source == null || source == siteAsphalt || source == siteGrass) return source;
+        if (source == null || source == siteAsphalt || source == siteGrass || source.shader == farmGroundShader) return source;
         // 三方向投影の材質は自身で深度を補正する。汎用のシェーダーに替えると岩肌や土の法線が失われる。
         if (triplanarShader == null) triplanarShader = Shader.Find("Custom/PathTriplanarLit");
         if (source.shader == triplanarShader) return source;
@@ -2706,6 +2723,8 @@ public class BuildingManager : BaseApiDataManager
         if (siteAsphalt != null) Destroy(siteAsphalt);
         foreach (var mat in gardenMaterials.Values) if (mat != null) Destroy(mat);
         gardenMaterials.Clear();
+        foreach (var mat in farmMaterials.Values) if (mat != null) Destroy(mat);
+        farmMaterials.Clear();
         siteAsphalt = siteGrass = null;
     };
 

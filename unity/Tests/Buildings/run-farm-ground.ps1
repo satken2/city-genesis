@@ -31,12 +31,12 @@ Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettin
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Shaders/RendererFade.hlsl" "$qaRoot/Assets/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Shaders/BuildingWear.hlsl", "$unityRoot/Assets/Shaders/SurfaceSnow.hlsl", "$unityRoot/Assets/Shaders/SnowLitForwardPass.hlsl" "$qaRoot/Assets/Shaders" -Force
-Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Shaders/Foliage.hlsl", "$unityRoot/Assets/Shaders/ResourceMap.hlsl" "$qaRoot/Assets/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Shaders" -Force | Out-Null
 Copy-Item "$unityRoot/Assets/Resources/Shaders/GroundGrass.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/FarmGround.shader*" "$qaRoot/Assets/Resources/Shaders" -Force
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Resources/Textures" -Force | Out-Null
-Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.*" "$qaRoot/Assets/Resources/Textures" -Force
+Copy-Item "$unityRoot/Assets/Resources/Textures/path-dirt-detail.*", "$unityRoot/Assets/Resources/Textures/site-grass-albedo.*" "$qaRoot/Assets/Resources/Textures" -Force
 Copy-Item "$unityRoot/Assets/Resources/COMMON_CONCRETE.mat*" "$qaRoot/Assets/Resources" -Force
 $offsetShader = Get-Content -LiteralPath "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader" -Raw -Encoding UTF8
 Set-Content -LiteralPath "$qaRoot/Assets/Shaders/DepthOffsetLit.shader" -Value $offsetShader -Encoding UTF8

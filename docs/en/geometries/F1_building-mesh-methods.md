@@ -125,13 +125,15 @@ Grain farms, vegetable fields, and ranches (`MODEL_FARM`) take the whole parcel 
 | `site_animal1`… / `site_bale1`… | Herds of animals grazing and bales lying on the open ground |
 | `gate` / `fence-w` / `site_shed` | With a gate, a fence encloses the site, the gate opens at the middle of the road-facing edge, and a shed stands beside it |
 
-The building layout determines the planted area and the row positions. Rows run along the longer dimension of the site, with equal margins on both sides. The surface follows the terrain. Its UVs are in meters, with U across the rows and V along them. The building handles selection for the site.
+The dirt yard follows the work area by the street and the aisles around the houses. Both the yard and the planted area have rounded corners inside the parcel. Grass blends into each surface according to the distance from its edge, with patches of grass between houses as well. The whole parcel remains selectable.
+
+The building layout determines the planted area and the row positions. Rows run along the longer dimension of the site, with equal margins on both sides. The surface follows the terrain. Its UVs are in meters, with U across the rows and V along them.
 
 The width of the `site_crop` sample sets the row spacing. Its top material identifies the crop and supplies the distant texture. Plant height follows the taller of `site_crop` and `site_ears` when both are present. Exteriors with a low `site_crop`, such as stubble, use only the surface texture.
 
 Up close, the standard wheat and vegetable fields show individual plants on ridges of soil. Each patch samples the terrain height and the planted area, thinning out the plants toward the boundary. The soil also has a finely irregular edge. Close-ups show wheat leaves and ears and the overlapping leaves of vegetables. [Graphics quality and distance](E_lod.md) determine how much detail remains as the camera moves away.
 
-Houses, the gate, and the shed are combined into the building mesh. Machines, clutter, animals, and bales are drawn with shared models like park trees. The distant view draws only the crop's surface and the `_far` models of the houses and the shed. To keep large fields continuous over uneven ground, the distant crop surface samples terrain height at half the spacing used for other sites.
+Houses, the gate, and the shed are combined into the building mesh. Machines, clutter, animals, and bales are drawn with shared models like park trees. The distant view draws the `_far` models of the houses and shed along with the yard and crop surfaces, including their grass patterns. To keep both surfaces continuous over uneven ground, the distant view samples terrain height more often than for other sites.
 
 ## Works whose units connect
 

@@ -14,7 +14,7 @@ using UnityEngine;
 /// - Site that draws its ground (<see cref="BuildingMeshBuilder.HasGroundSite"/>): the floor of master draw_floor over the site the detailed mesh covers,
 ///   laid on the terrain as a crop is, under everything else. A park also stands plain pyramids on it so it does not read as a flat board.
 ///   Such a site with nothing to show from afar is the terrain itself, never a box.
-/// - 農地は地形に沿う作付けの面に畝の模様を残す。株のメッシュは遠景では使わない。
+/// - 農地は地形に沿う作付けと作業場の面に畝と草の模様を残す。株のメッシュは遠景では使わない。
 /// - A landfill's garbage, soil, and roads (<see cref="OpenSpaceLayout.Surface.FarLift"/>) cover the hill the backend has raised.
 /// - Depot: a strip of the track material along each track, the shed's `yard_shed*_far` where the detailed mesh stands them, and the units around the tracks as a plant's.
 /// - Port: the quay slab, yard, and in-site roads, and the `{part}_far` of its facility module, cranes, and yard cargo where the detailed mesh stands them.
@@ -172,7 +172,7 @@ public static class FarBuildingMeshBuilder
             }
             foreach (OpenSpaceLayout.Surface crop in plan.Surfaces)
             {
-                if (!crop.Rows.HasValue && crop.FarLift <= 0f) continue;
+                if (!crop.FarmGround && crop.FarLift <= 0f) continue;
                 if (crop.Rows.HasValue && ClosedBuildingLook.IsClosed(buildingData))
                 {
                     AddSurface(crop, AssetPackStore.LoadNamedMaterial(ClosedBuildingLook.FieldMaterial), Ground, parts);
@@ -445,9 +445,17 @@ public static class FarBuildingMeshBuilder
         OpenSpaceBuildingMeshBuilder.Triangulate(surface, out List<Vector2> points, out List<int> source);
         Vector2 along = (surface.Rows ?? Vector2.up) * uvScale, across = new Vector2(along.y, -along.x);
         int first = parts.vertices.Count;
+        float step = SurfaceStep, lift = surface.Lift;
+        if (surface.FarmGround)
+        {
+            // 棟の間の狭い部分にも縁から離れた頂点を残す。地形の起伏を粗く拾うぶんだけ土を浮かせる。
+            step = 8f;
+            lift = .03f;
+            material = BuildingManager.FarmGroundMaterial(material, surface.FarmYard);
+            parts.uv2 ??= new List<Vector2>();
+            while (parts.uv2.Count < first) parts.uv2.Add(Vector2.zero);
+        }
         List<int> triangles = parts.TrianglesFor(material);
-        // 広い農地を地面すれすれで覆うため、畝のある面は地形を細かく読み、起伏で途切れるのを防ぐ。
-        float step = surface.Rows.HasValue ? SurfaceStep * .5f : SurfaceStep, lift = surface.Lift;
         if (surface.FarLift > 0f)
         {
             // Covers a raised hill: a triangle's flat face dips under the hill's curve between the points it reads. The curve is gentler
@@ -466,6 +474,7 @@ public static class FarBuildingMeshBuilder
         {
             parts.vertices.Add(new Vector3(point.x, ground(point) + lift, point.y));
             parts.uvs.Add(new Vector2(Vector2.Dot(point - surface.RowOrigin, across), Vector2.Dot(point - surface.RowOrigin, along)));
+            if (surface.FarmGround) parts.uv2.Add(OpenSpaceBuildingMeshBuilder.FarmEdge(surface, point));
         }
     }
 

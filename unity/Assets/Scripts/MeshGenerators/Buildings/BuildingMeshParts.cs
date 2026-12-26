@@ -6,6 +6,7 @@ internal sealed class BuildingMeshParts
 {
     public readonly List<Vector3> vertices = new List<Vector3>();
     public readonly List<Vector2> uvs = new List<Vector2>();
+    public List<Vector2> uv2;
     public readonly List<Material> materials = new List<Material>();
     public readonly List<List<int>> triangles = new List<List<int>>();
 
@@ -26,6 +27,11 @@ internal sealed class BuildingMeshParts
         };
         mesh.SetVertices(vertices);
         mesh.SetUVs(0, uvs);
+        if (uv2 != null)
+        {
+            while (uv2.Count < vertices.Count) uv2.Add(Vector2.zero);
+            mesh.SetUVs(1, uv2);
+        }
         mesh.subMeshCount = triangles.Count;
         for (int i = 0; i < triangles.Count; i++)
         {

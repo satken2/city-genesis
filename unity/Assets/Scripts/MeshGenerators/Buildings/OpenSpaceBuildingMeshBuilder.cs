@@ -573,6 +573,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
             {
                 if(surface.Side!=null)continue;
                 Material mat=Resolve(surface.Material);
+                if (surface.FarmGround) mat = BuildingManager.FarmGroundMaterial(mat, surface.FarmYard);
                 if (detailed && mat != null)
                 {
                     // 園路の縁石の代わりに材質内で縁を表す。プールの縁と競技面は元の形を保つ。
@@ -834,33 +835,35 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         }
         finally {foreach(var mesh in owned)Object.Destroy(mesh);}
     }
-    /// <summary>Turn a crop surface's UVs from local XZ into its rows' frame: u across the rows and v along them, from the rows' origin.</summary>
+    // 縁の草と土の境目を全距離で同じ幅にする。遠景では頂点の間隔が広いため、距離を途中で打ち切らない。
+    internal static Vector2 FarmEdge(OpenSpaceLayout.Surface surface, Vector2 point)
+    {
+        float distance = float.MaxValue;
+        void Measure(Vector2[] ring)
+        {
+            for (int a = 0, b = ring.Length - 1; a < ring.Length; b = a++)
+                distance = Mathf.Min(distance, PolylineUtils.DistanceToSegmentSq(point, ring[a], ring[b]));
+        }
+        Measure(surface.Polygon);
+        if (surface.Holes != null) foreach (var hole in surface.Holes) Measure(hole);
+        return new Vector2(Mathf.Sqrt(distance), 0);
+    }
+
+    /// <summary>作付けは畝を基準にし、作業場は敷地の座標を保つ。縁までの距離はどちらも第2UVに持つ。</summary>
     public static void RowUvs(Mesh mesh,OpenSpaceLayout.Surface surface)
     {
-        if(mesh==null || !surface.Rows.HasValue)return;
-        Vector2 along=surface.Rows.Value,across=new Vector2(along.y,-along.x);
+        if(mesh==null || !surface.FarmGround)return;
+        Vector2 along=surface.Rows??Vector2.up,across=new Vector2(along.y,-along.x);
         var uv=mesh.uv;
-        var edge=surface.CropHeight>0?new Vector2[uv.Length]:null;
+        var edge=new Vector2[uv.Length];
         for(int i=0;i<uv.Length;i++)
         {
-            // 境界に接する地面は地形格子まで分割されている。輪郭までの距離を補間し、土の縁だけを細かく崩す。
-            if(edge!=null)
-            {
-                float distance=4f;
-                void Measure(Vector2[] ring)
-                {
-                    for(int a=0,b=ring.Length-1;a<ring.Length;b=a++)
-                        distance=Mathf.Min(distance,PolylineUtils.DistanceToSegmentSq(uv[i],ring[a],ring[b]));
-                }
-                Measure(surface.Polygon);
-                if(surface.Holes!=null)foreach(var hole in surface.Holes)Measure(hole);
-                edge[i].x=Mathf.Sqrt(distance);
-            }
+            edge[i]=FarmEdge(surface,uv[i]);
             Vector2 offset=uv[i]-surface.RowOrigin;
             uv[i]=new Vector2(Vector2.Dot(offset,across),Vector2.Dot(offset,along));
         }
         mesh.uv=uv;
-        if(edge!=null)mesh.uv2=edge;
+        mesh.uv2=edge;
     }
     /// <summary>
     /// Transforms, relative to the building, of a span's pieces and of the legs under its joints (see <see cref="OpenSpaceLayout.Span"/>).
@@ -1087,7 +1090,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
         bool plain=surface.Holes==null || surface.Holes.Length==0;
         // 丸めた縁石を端から順に切ると、角の頂点ごとに敷地を横断する細長い三角形ができる。
         // 地形との交点が増えないよう、近い頂点同士を結ぶ制約付きドロネー分割に回す。
-        bool lotEdge=surface.Coverage!=null || surface.Material=="site_curb" || surface.Side=="site_curb";
+        bool lotEdge=surface.FarmGround || surface.Coverage!=null || surface.Material=="site_curb" || surface.Side=="site_curb";
         if(plain && (!lotEdge || surface.Polygon.Length<=4))
         {
             var outer=Oriented(surface.Polygon,true);

@@ -84,7 +84,7 @@ public sealed class FarmCropRenderer : MonoBehaviour
             case "MAT_FIELD_RIDGE": kind = Kind.Vegetable; break;
             default: return;
         }
-        if (!SystemInfo.SupportsTextureFormat(TextureFormat.RGBAHalf)) return;
+        if (!crop.HasProperty("_Range") || !SystemInfo.SupportsTextureFormat(TextureFormat.RGBAHalf)) return;
         shader ??= Resources.Load<Shader>("Shaders/GroundGrass");
         if (shader == null || !shader.isSupported) return;
         var member = owner.gameObject.AddComponent<FarmCropMember>();
@@ -99,18 +99,12 @@ public sealed class FarmCropRenderer : MonoBehaviour
             if (sx < .5f || sx > 2) continue;
             if (!soils.TryGetValue((crop, surface.RowPitch), out var soil))
             {
-                var ground = Resources.Load<Shader>("Shaders/FarmGround");
-                if (ground != null && ground.isSupported)
-                {
-                    soil = new Material(crop) { shader = ground };
-                    soil.SetFloat("_Pitch", surface.RowPitch);
-                    soil.SetTexture("_DirtDetailMap", Resources.Load<Texture2D>("Textures/path-dirt-detail"));
-                    soils.Add((crop, surface.RowPitch), soil);
-                }
+                soil = new Material(crop);
+                soil.SetFloat("_Pitch", surface.RowPitch);
+                soils.Add((crop, surface.RowPitch), soil);
             }
-            if (soil != null)
-                for (int i = 0; i < sources.Length; i++)
-                    if (sources[i] != null && sources[i].name == crop.name && sources[i].shader == crop.shader) materials[i] = soil;
+            for (int i = 0; i < sources.Length; i++)
+                if (sources[i] != null && sources[i].name == crop.name && sources[i].shader == crop.shader) materials[i] = soil;
             Vector2 across = new(along.y, -along.x);
             Vector2 anchor = origin + surface.RowOrigin;
             var region = new PropGeometry.Region();

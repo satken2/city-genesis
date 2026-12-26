@@ -105,13 +105,10 @@ public static class FarmGroundQA
         Require(lit != null && terrainShader != null, "Missing depth-offset shaders");
         var plants = Resources.Load<Shader>("Shaders/GroundGrass");
         Require(plants != null && !ShaderUtil.ShaderHasError(plants), "GroundGrass shader");
-        var converted = new Dictionary<Material, Material>();
-        Material Offset(Material source)
-        {
-            if (source == null || source.shader == lit) return source;
-            if (!converted.TryGetValue(source, out Material material)) converted[source] = material = new Material(source) { shader = lit };
-            return material;
-        }
+        var offset = assembly.GetType("BuildingManager").GetMethod("GetSharedDepthOffsetMaterials", BindingFlags.NonPublic | BindingFlags.Static);
+        Material[] Offset(Material[] sources) => (Material[])offset.Invoke(null, new object[] { sources });
+        var farmShader = Resources.Load<Shader>("Shaders/FarmGround");
+        Require(farmShader != null && !ShaderUtil.ShaderHasError(farmShader), "FarmGround shader");
 
         // Grassland rising 6% away from the road, with gentle swells.
         const int res = 1025;
@@ -160,6 +157,7 @@ public static class FarmGroundQA
         Require((bool)layout.GetMethod("OwnFolderParts").Invoke(null, new object[] { MODEL_FARM }), "A farm does not take the parts of its own folder alone");
 
         Vector2[] wedge = { new Vector2(-45, -40), new Vector2(45, -40), new Vector2(25, 40), new Vector2(-40, 20) };
+        Vector2[] pointed = { new Vector2(-37, -54), new Vector2(38, -54), new Vector2(63, 31), new Vector2(18, 52), new Vector2(-85, 69), new Vector2(-52, -8) };
         // (name, exterior folder, parcel with the road-facing edge first, crop, least houses, least animals, least bales, fenced)
         var farms = new (string name, string folder, Vector2[] parcel, bool crop, int houses, int animals, int bales, bool fenced)[]
         {
@@ -169,6 +167,7 @@ public static class FarmGroundQA
             ("stubble", "a1000/600", Box(60, 50), true, 0, 0, 3, false),
             ("ridges", "a1002/0", wedge, true, 0, 0, 0, false),
             ("greenhouses", "a1002/500", wedge, false, 8, 0, 0, false),
+            ("greenhouses-point", "a1002/500", pointed, false, 20, 0, 0, false),
             ("greenhouses-smallest", "a1002/500", Box(32, 32), false, 2, 0, 0, false),
             ("pasture", "a1003/0", Box(60, 50), false, 0, 4, 0, true),
             ("barns", "a1003/500", wedge, false, 3, 0, 0, false),
@@ -206,10 +205,20 @@ public static class FarmGroundQA
             foreach (object prop in props) Require(Inside(farm.parcel, (Vector2)Field(prop, "Position")), $"{farm.name}: {Part(prop)} lies off the parcel");
             var surfaces = ((IEnumerable)Field(plan, "Surfaces")).Cast<object>().ToList();
             var crops = surfaces.Where(surface => Field(surface, "Rows") != null).ToList();
+            var yards = surfaces.Where(surface => (string)Field(surface, "Material") == "site_yard").ToList();
             bool standing = parts.ContainsKey("site_ears");
             int houses = props.Count(p => Part(p).StartsWith("site_house")), animals = props.Count(p => Part(p).StartsWith("site_animal"));
             int bales = props.Count(p => Part(p).StartsWith("site_bale"));
             Require((crops.Count > 0) == farm.crop, $"{farm.name}: {crops.Count} crop surfaces");
+            Require((yards.Count > 0) == (houses > 0), farm.name + ": working yard");
+            foreach (var area in crops.Concat(yards))
+            {
+                var outline = (Vector2[])Field(area, "Polygon");
+                Require(outline.Length > farm.parcel.Length, farm.name + ": rounded field corners");
+                Require(farm.parcel.All(corner => !Inside(outline, corner)), farm.name + ": grass at parcel corners");
+            }
+            foreach (var house in props.Where(p => Part(p).StartsWith("site_house")))
+                Require(yards.Any(y => Inside((Vector2[])Field(y, "Polygon"), (Vector2)Field(house, "Position"))), farm.name + ": house outside yard");
             Require(houses >= farm.houses && animals >= farm.animals && bales >= farm.bales, $"{farm.name}: {houses} houses, {animals} animals, {bales} bales");
             Require((Field(plan, "Gate") != null) == farm.fenced, farm.name + ": gate");
             if (farm.crop)
@@ -228,17 +237,33 @@ public static class FarmGroundQA
             float radius = farm.parcel.Max(p => p.magnitude);
             Vector2 u = (farm.parcel[1] - farm.parcel[0]).normalized, v = new Vector2(-u.y, u.x);
             float inward = Mathf.Atan2(v.x, v.y) * Mathf.Rad2Deg;
-            if (standing)
+            if (crops.Count + yards.Count > 0)
             {
                 // 遠景専用の面でも、頂点の間で地形に埋もれて作付けが途切れないかを調べる。
                 var farParts = Activator.CreateInstance(assembly.GetType("BuildingMeshParts"), true);
                 var surface = assembly.GetType("FarBuildingMeshBuilder").GetMethod("AddSurface", BindingFlags.Static | BindingFlags.NonPublic);
                 Func<Vector2, float> height = p => Ground(p.x, p.y) - center.y;
-                var top = parts["site_crop"].GetComponentInChildren<Renderer>().sharedMaterial;
-                foreach (var area in crops) surface.Invoke(null, new object[] { area, top, height, farParts, 1f });
+                var addHouse = assembly.GetType("FarBuildingMeshBuilder").GetMethod("AddStretched", BindingFlags.Static | BindingFlags.NonPublic);
+                foreach (var house in props.Where(p => Part(p).StartsWith("site_house")))
+                {
+                    var at = (Vector2)Field(house, "Position");
+                    var dir = (Vector2)Field(house, "Forward");
+                    var model = cache[$"Models/Buildings/{farm.folder}/{Part(house)}_far"];
+                    var rotation = Quaternion.LookRotation(new Vector3(dir.x, 0, dir.y));
+                    addHouse.Invoke(null, new object[] { model, null, 0f, rotation, new Vector3(at.x, height(at), at.y), farParts, null });
+                }
+                int first = ((List<Vector3>)Field(farParts, "vertices")).Count;
+                foreach (var area in crops.Concat(yards))
+                {
+                    var top = parts[(string)Field(area, "Material")].GetComponentInChildren<Renderer>().sharedMaterial;
+                    surface.Invoke(null, new object[] { area, top, height, farParts, 1f });
+                }
                 var distant = (Mesh)farParts.GetType().GetMethod("ToMesh").Invoke(farParts, null);
                 var points = distant.vertices;
-                var indices = distant.triangles;
+                var distantMats = Offset(((List<Material>)Field(farParts, "materials")).ToArray());
+                int groundSlot = Array.FindIndex(distantMats, m => m.shader == farmShader);
+                Require(groundSlot >= 0 && distantMats[groundSlot].GetFloat("_Range") == 0, farm.name + ": distant ground shader");
+                var indices = distant.GetTriangles(groundSlot);
                 float depth = 0;
                 for (int i = 0; i < indices.Length; i += 3)
                 {
@@ -248,10 +273,12 @@ public static class FarmGroundQA
                 var farObject = new GameObject("Far");
                 farObject.transform.position = center;
                 farObject.AddComponent<MeshFilter>().sharedMesh = distant;
-                farObject.AddComponent<MeshRenderer>().sharedMaterial = Offset(top);
+                farObject.AddComponent<MeshRenderer>().sharedMaterials = distantMats;
+                var margins = distant.uv2.Skip(first).Select(uv => uv.x).ToArray();
+                Require(margins.Min() < .01f && margins.Max() > 2, farm.name + ": distant ground edge");
                 Capture(farm.name + "-far", center, radius * .8f, 42f, inward + 25f);
-                stats.Add($"{farm.name}: far crop {points.Length} vertices, maximum burial {depth:F3} m");
-                Require(indices.Length > 0 && depth < .01f, $"{farm.name}: far crop below terrain by {depth:F3} m");
+                stats.Add($"{farm.name}: far ground {points.Length - first} vertices, maximum burial {depth:F3} m");
+                Require(indices.Length > 0 && depth < .01f, $"{farm.name}: far ground below terrain by {depth:F3} m");
                 UnityEngine.Object.DestroyImmediate(farObject);
                 UnityEngine.Object.DestroyImmediate(distant);
             }
@@ -284,7 +311,14 @@ public static class FarmGroundQA
                 go.transform.position = center;
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var owner = go.AddComponent<MeshRenderer>();
-                owner.sharedMaterials = materials.Select(Offset).ToArray();
+                owner.sharedMaterials = Offset(materials);
+                if (farm.crop || houses > 0)
+                {
+                    var soil = owner.sharedMaterial;
+                    Require(soil.shader == farmShader && soil.GetTexture("_GrassMap") != null &&
+                        (soil.GetFloat("_Yard") > .5f) == (houses > 0), $"{farm.name} {level}: grass and dirt");
+                    Require(mesh.uv2.Any(uv => uv.x > 2), farm.name + ": ground edge");
+                }
                 if (standing)
                 {
                     fieldRenderer = new GameObject("Crops").AddComponent(assembly.GetType("FarmCropRenderer"));
@@ -295,6 +329,15 @@ public static class FarmGroundQA
                 }
                 string tag = farm.name + (level == "Close" ? "-close" : "");
                 int far = Capture(tag, center, radius * .8f, 42f, inward + 25f);
+                if (farm.parcel == pointed && level == "Normal")
+                {
+                    grass.SetColor("_BaseColor", new Color(.52f, .58f, .37f));
+                    grass.SetTexture("_BaseMap", Resources.Load<Texture2D>("Textures/site-grass-albedo"));
+                    grass.SetTextureScale("_BaseMap", Vector2.one * (span / 10f));
+                    Capture(tag + "-grass", center, radius * .67f, 51f, inward + 154f);
+                    grass.SetTexture("_BaseMap", null);
+                    grass.SetColor("_BaseColor", new Color(.42f, .5f, .3f));
+                }
                 int middle = Capture(tag + "-low", center + new Vector3(u.x, 0, u.y) * 4f - new Vector3(v.x, 0, v.y) * (radius * .35f), Mathf.Min(radius * .35f, 14f), 13f, inward - 30f);
                 if (standing)
                 {
@@ -302,7 +345,7 @@ public static class FarmGroundQA
                     var target = new Vector3(edge.x, Ground(edge.x, edge.y) + .3f, edge.y);
                     int standard = Capture(tag + "-edge", target, 1.65f, 17f, inward + 42f);
                     Require(standard > 0, tag + ": no crop detail");
-                    CheckHover(owner, Offset(materials[0]), tag, standard, suffix => Capture(tag + suffix, target, 1.65f, 17f, inward + 42f));
+                    CheckHover(owner, grass, tag, standard, suffix => Capture(tag + suffix, target, 1.65f, 17f, inward + 42f));
                     if (farm.parcel == wedge) Require(far == 0 && middle > 0, tag + ": crop LOD at a distance");
                     if (level == "Close")
                     {
