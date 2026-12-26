@@ -401,9 +401,10 @@ public static class Constants
     public const float RUNWAY_NOISE_AIR_ATTENUATION_M = 550.0f;
     public const float RUNWAY_NOISE_CLIMB_ATTENUATION_M = 1400.0f;
     public const float RUNWAY_AIRSPACE_HEIGHT_M = 100.0f;
+    public const float RUNWAY_AIRSPACE_STRIP_HALF_M = 60.0f;
     public const float RUNWAY_AIRSPACE_APPROACH_LENGTH_M = 2000.0f;
     public const float RUNWAY_AIRSPACE_APPROACH_SPREAD = 0.15f;
-    public const float RUNWAY_AIRSPACE_SIDE_M = 500.0f;
+    public const float RUNWAY_AIRSPACE_SIDE_M = 700.0f;
     public const float RUNWAY_AIRSPACE_HORIZONTAL_RADIUS_M = 3000.0f;
     public const float RUNWAY_AIRSPACE_HORIZONTAL_HEIGHT_M = 60.0f;
     public const float RUNWAY_AIRSPACE_TERRAIN_CELL_M = 40.0f;

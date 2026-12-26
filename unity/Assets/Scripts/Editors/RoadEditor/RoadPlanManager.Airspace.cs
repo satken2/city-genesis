@@ -23,13 +23,14 @@ public partial class RoadPlanManager
     private const float AirspaceLineLift = 0.25f;
 
     /// <summary>
-    /// 地形の干渉は進入表面と転移表面だけで調べる。水平表面は建物にだけ適用する。
+    /// Terrain clearance checks use only the approach and transitional surfaces. The horizontal surface applies only to buildings.
     /// </summary>
     private static float RunwayAirspaceOffset(float along, float lateral, float length)
     {
         float beyond = Mathf.Max(0f, Mathf.Max(-along, along - length));
         float approach = beyond * (Constants.RUNWAY_AIRSPACE_HEIGHT_M / Constants.RUNWAY_AIRSPACE_APPROACH_LENGTH_M);
-        float transitional = Mathf.Max(0f, Mathf.Abs(lateral) - beyond * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD)
+        float stripHalf = Constants.RUNWAY_AIRSPACE_STRIP_HALF_M + beyond * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
+        float transitional = Mathf.Max(0f, Mathf.Abs(lateral) - stripHalf)
             * (Constants.RUNWAY_AIRSPACE_HEIGHT_M / Constants.RUNWAY_AIRSPACE_SIDE_M);
         return approach + transitional;
     }
@@ -110,11 +111,13 @@ public partial class RoadPlanManager
             new Vector3(start.x + along * ux - lateral * uz, y, start.z + along * uz + lateral * ux);
 
         float height = Constants.RUNWAY_AIRSPACE_HEIGHT_M;
+        float strip = Constants.RUNWAY_AIRSPACE_STRIP_HALF_M;
         float approach = Constants.RUNWAY_AIRSPACE_APPROACH_LENGTH_M;
-        float side = Constants.RUNWAY_AIRSPACE_SIDE_M;
-        float tip = approach * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
+        float sideSpan = Constants.RUNWAY_AIRSPACE_SIDE_M;
+        float side = strip + sideSpan;
+        float tip = strip + approach * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
 
-        var surfaceVerts = new List<Vector3>(30 + HorizontalSegments * 3);
+        var surfaceVerts = new List<Vector3>(36 + HorizontalSegments * 3);
         var surfaceColors = new List<Color>(surfaceVerts.Capacity);
 
         void AddTri(Vector3 v0, Color c0, Vector3 v1, Color c1, Vector3 v2, Color c2)
@@ -130,32 +133,34 @@ public partial class RoadPlanManager
             AddTri(v0, c0, v2, c2, v3, c3);
         }
 
-        // Start approach & transitional triangles (along <= 0)
-        Vector3 s0 = World(0f, 0f, startY);
+        // Start approach trapezoid and adjacent transitional triangles (along <= 0)
+        Vector3 s0L = World(0f, strip, startY);
+        Vector3 s0R = World(0f, -strip, startY);
         Vector3 sL = World(0f, side, startY + height);
         Vector3 sR = World(0f, -side, startY + height);
         Vector3 sTipL = World(-approach, tip, startY + height);
         Vector3 sTipR = World(-approach, -tip, startY + height);
-        AddTri(s0, AirspaceLowColor, sTipL, AirspaceHighColor, sTipR, AirspaceHighColor);
-        AddTri(s0, AirspaceLowColor, sL, AirspaceHighColor, sTipL, AirspaceHighColor);
-        AddTri(s0, AirspaceLowColor, sTipR, AirspaceHighColor, sR, AirspaceHighColor);
+        AddQuad(s0R, AirspaceLowColor, s0L, AirspaceLowColor, sTipL, AirspaceHighColor, sTipR, AirspaceHighColor);
+        AddTri(s0L, AirspaceLowColor, sL, AirspaceHighColor, sTipL, AirspaceHighColor);
+        AddTri(s0R, AirspaceLowColor, sTipR, AirspaceHighColor, sR, AirspaceHighColor);
 
-        // End approach & transitional triangles (along >= length)
-        Vector3 e0 = World(length, 0f, endY);
+        // End approach trapezoid and adjacent transitional triangles (along >= length)
+        Vector3 e0L = World(length, strip, endY);
+        Vector3 e0R = World(length, -strip, endY);
         Vector3 eL = World(length, side, endY + height);
         Vector3 eR = World(length, -side, endY + height);
         Vector3 eTipL = World(length + approach, tip, endY + height);
         Vector3 eTipR = World(length + approach, -tip, endY + height);
-        AddTri(e0, AirspaceLowColor, eTipR, AirspaceHighColor, eTipL, AirspaceHighColor);
-        AddTri(e0, AirspaceLowColor, eTipL, AirspaceHighColor, eL, AirspaceHighColor);
-        AddTri(e0, AirspaceLowColor, eR, AirspaceHighColor, eTipR, AirspaceHighColor);
+        AddQuad(e0L, AirspaceLowColor, e0R, AirspaceLowColor, eTipR, AirspaceHighColor, eTipL, AirspaceHighColor);
+        AddTri(e0L, AirspaceLowColor, eTipL, AirspaceHighColor, eL, AirspaceHighColor);
+        AddTri(e0R, AirspaceLowColor, eR, AirspaceHighColor, eTipR, AirspaceHighColor);
 
-        // Lateral transitional surfaces beside the runway (0 <= along <= length)
-        AddQuad(s0, AirspaceLowColor, e0, AirspaceLowColor, eL, AirspaceHighColor, sL, AirspaceHighColor);
-        AddQuad(s0, AirspaceLowColor, sR, AirspaceHighColor, eR, AirspaceHighColor, e0, AirspaceLowColor);
+        // Lateral transitional surfaces beside the landing strip (0 <= along <= length)
+        AddQuad(s0L, AirspaceLowColor, e0L, AirspaceLowColor, eL, AirspaceHighColor, sL, AirspaceHighColor);
+        AddQuad(s0R, AirspaceLowColor, sR, AirspaceHighColor, eR, AirspaceHighColor, e0R, AirspaceLowColor);
 
         // World-space border & slope lines so the 3D surface stays legible without per-frame camera rebuilds.
-        var lineVerts = new List<Vector3>(144 + HorizontalSegments * 6);
+        var lineVerts = new List<Vector3>(168 + HorizontalSegments * 6);
         var lineColors = new List<Color>(lineVerts.Capacity);
 
         void AddRibbon(Vector3 a, Vector3 b, float width, Color color)
@@ -177,7 +182,7 @@ public partial class RoadPlanManager
             lineVerts.Add(b0); lineColors.Add(color);
         }
 
-        // 建物の上限は重なる面の低い方。水平表面を薄く描き、下にある傾斜面も読めるようにする。
+        // Buildings obey the lowest overlapping surface; draw the horizontal disk lightly so the sloped surfaces beneath remain readable.
         float midpoint = length * 0.5f;
         Vector3 center = World(midpoint, 0f, EvalElev(midpoint) + Constants.RUNWAY_AIRSPACE_HORIZONTAL_HEIGHT_M);
         float radius = Constants.RUNWAY_AIRSPACE_HORIZONTAL_RADIUS_M;
@@ -196,18 +201,23 @@ public partial class RoadPlanManager
         for (int i = 0; i < outer.Length; i++)
             AddRibbon(outer[i], outer[(i + 1) % outer.Length], AirspaceEdgeWidth, AirspaceEdgeColor);
 
-        // Approach & end ridge lines from runway ends
-        AddRibbon(s0, sTipL, AirspaceMidWidth, AirspaceEdgeColor);
-        AddRibbon(s0, sTipR, AirspaceMidWidth, AirspaceEdgeColor);
-        AddRibbon(s0, sL, AirspaceMidWidth, AirspaceMidColor);
-        AddRibbon(s0, sR, AirspaceMidWidth, AirspaceMidColor);
-        AddRibbon(e0, eTipL, AirspaceMidWidth, AirspaceEdgeColor);
-        AddRibbon(e0, eTipR, AirspaceMidWidth, AirspaceEdgeColor);
-        AddRibbon(e0, eL, AirspaceMidWidth, AirspaceMidColor);
-        AddRibbon(e0, eR, AirspaceMidWidth, AirspaceMidColor);
+        // Landing strip outline and approach / transitional ridge lines
+        AddRibbon(s0L, e0L, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(s0R, e0R, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(s0L, s0R, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(e0L, e0R, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(s0L, sTipL, AirspaceMidWidth, AirspaceEdgeColor);
+        AddRibbon(s0R, sTipR, AirspaceMidWidth, AirspaceEdgeColor);
+        AddRibbon(s0L, sL, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(s0R, sR, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(e0L, eTipL, AirspaceMidWidth, AirspaceEdgeColor);
+        AddRibbon(e0R, eTipR, AirspaceMidWidth, AirspaceEdgeColor);
+        AddRibbon(e0L, eL, AirspaceMidWidth, AirspaceMidColor);
+        AddRibbon(e0R, eR, AirspaceMidWidth, AirspaceMidColor);
 
         // Mid-elevation contour at +50% height
-        float midH = height * 0.5f, midApp = approach * 0.5f, midSide = side * 0.5f, midTip = tip * 0.5f;
+        float midH = height * 0.5f, midApp = approach * 0.5f, midSide = strip + sideSpan * 0.5f;
+        float midTip = strip + midApp * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
         var mid = new[]
         {
             World(-midApp, midTip, startY + midH),
