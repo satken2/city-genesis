@@ -87,9 +87,10 @@ CPU で地面の高さを求めるときは `Utils.GetGroundHeight` に統一す
 
 | 描画対象 | シェーダー | 同じ深度での前後 |
 | --- | --- | --- |
-| 建物・道路などの物体 | `Custom/DepthOffsetLit` | 地形より手前 |
+| 建物・地上の道路など | `Custom/DepthOffsetLit`・`Custom/PathTriplanarLit` など | 地形より手前 |
+| トンネルの天井・側壁 | `Custom/PathTriplanarLit` | 地形と同じ補正を基準に、浅い区間でも側壁の縁が透けないよう面の傾きによる差を補う |
 | 海面・湖・川 | `Custom/WaterLit` | 地形より手前（水面が水底を覆う） |
-| 常駐セルの地形タイル | `Custom/DepthOffsetTerrainLit` | 物体・水面より奥 |
+| 常駐セルの地形タイル | `Custom/DepthOffsetTerrainLit` | 地上の物体・水面より奥 |
 | 超遠景の陸地 | `Custom/DepthOffsetSimpleLitFar` | 最も奥 |
 
 この順序により、海岸線は地形の標高0mの等高線に沿って現れる。物体や水面のマテリアルを深度オフセットの無いシェーダーに差し替えると、遠景で Z-fighting が起きる。

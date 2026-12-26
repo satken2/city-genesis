@@ -111,14 +111,15 @@ public static class UndergroundQA
                 // The default FBX material in the isolated project uses the built-in pipeline. Preserve its color and images when converting it to a URP verification material.
                 foreach (var material in model.GetComponentsInChildren<MeshRenderer>().SelectMany(renderer=>renderer.sharedMaterials).Distinct())
                 {
-                    if (material.shader.name!="Standard") continue;
+                    if (material==null || material.shader.name!="Standard") continue;
                     var color=material.color; var texture=material.mainTexture;
                     material.shader=Shader.Find("Universal Render Pipeline/Lit");
                     material.SetColor("_BaseColor",color); material.SetTexture("_BaseMap",texture);
                 }
                 modelCache[assetPath.Substring("Assets/".Length).Replace(".fbx","")]=model;
             }
-            master.GetType().GetProperty("IsInitialized").SetValue(master, true);
+            Set(master,"backendInitialized",true);
+            Set(master,"backendGeneralParams",Activator.CreateInstance(T("MasterDataStore+GeneralParamsItem")));
             var masters = (IDictionary)Field(master, "pathMasterById");
             foreach (int variant in new[] { 221, 405, 461, 1103 })
             {
@@ -198,6 +199,7 @@ public static class UndergroundQA
             var sun = new GameObject("Sun").AddComponent<Light>(); sun.type = LightType.Directional;
             sun.transform.rotation = Quaternion.Euler(55,-25,0); sun.intensity = 1.2f; sun.color=Color.white;
             RenderSettings.ambientMode=AmbientMode.Flat; RenderSettings.ambientLight=Color.gray;
+            CheckShallowCeiling(terrain, Build(road));
             var sea = GameObject.CreatePrimitive(PrimitiveType.Plane); sea.name="Sea"; sea.tag="SeaObject";
             sea.transform.localScale = new Vector3(20,1,20); sea.transform.position = new Vector3(0,.01f,0);
             var seaVisual = Add("VisualSeaObject",sea);
@@ -209,7 +211,7 @@ public static class UndergroundQA
             var farOriginal = farRenderer.sharedMaterial;
             var farId = far.AddComponent(T("ObjectIdInfo")); Set(farId,"id",42); Set(farId,"status",C("Constants","STATUS_ACTIVE"));
             var member = far.AddComponent(T("FarBuildingMember"));
-            Call(member,"Configure",farRenderer,far.GetComponent<MeshFilter>().sharedMesh);
+            Call(member,"Configure",farRenderer,far.GetComponent<MeshFilter>().sharedMesh,null);
             far.AddComponent(T("UndergroundGhostObject"));
             var forest = Activator.CreateInstance(T("ForestRenderer"));
             Call(modes,"SetMode",terrainType,transparent);
@@ -276,7 +278,15 @@ public static class UndergroundQA
             Check(roadMaterials.All(material=>material!=null && material.shader.name!="CityGenesis/UndergroundGhost"),"underground models retain opaque original materials");
             var setback=Activator.CreateInstance(T("SidewalkSetback"));
             Vector3 GroundPoint(float x) => new Vector3(x, terrain.SampleHeight(new Vector3(x, 0, -25)) + terrain.transform.position.y, -25);
-            var reference=Static("PathMeshFactory","GeneratePathMesh",road,new List<Vector3>{GroundPoint(-70),GroundPoint(70)},setback,setback);
+            // 地上側も地下側と同じ条件で左右の歩道をまとめ、材質の数と順序も比較する。
+            object reference;
+            Static("PathDrawContext","Begin",drawNormal,0d,1d);
+            try
+            {
+                Static("PathDrawContext","SetPath",road,false);
+                reference=Static("PathMeshFactory","GeneratePathMesh",road,new List<Vector3>{GroundPoint(-70),GroundPoint(70)},setback,setback);
+            }
+            finally { Static("PathDrawContext","End"); }
             var referenceGO=(GameObject)reference.GetType().GetProperty("GeneratedObject").GetValue(reference);
             var referenceMaterials=referenceGO.GetComponentsInChildren<MeshRenderer>().SelectMany(renderer=>renderer.sharedMaterials).ToArray();
             var undergroundSurfaceMaterials=proxyRenderers.Where(renderer=>!renderer.name.EndsWith("/wall_underground") && !renderer.name.EndsWith("/ceiling_underground")).SelectMany(renderer=>renderer.sharedMaterials).ToArray();
@@ -286,8 +296,8 @@ public static class UndergroundQA
             UnityEngine.Object.Destroy((Mesh)reference.GetType().GetProperty("Mesh").GetValue(reference));
             var proxyVisual=proxy.GetComponent(T("VisualModeObject"));
             Call(proxyVisual,"SetHover",true);
-            var blue=Resources.Load<Material>("HighlightMaterial");
-            Check(blue!=null && proxyRenderers.All(renderer=>renderer.sharedMaterials.All(material=>material==blue)),"hover replaces underground models with existing blue material");
+            Check(proxyRenderers.SelectMany(r=>r.sharedMaterials).SequenceEqual(roadMaterials.Select(m=>(Material)Static("HoverMaterials","Get",m))),
+                "hover preserves the individual underground materials");
             Check(markers[0].GetComponent<Renderer>().sharedMaterial==markerMaterial,"hover preserves depth marker colors and shared material");
             Call(proxyVisual,"SetHover",false);
             Check(proxyRenderers.SelectMany(renderer=>renderer.sharedMaterials).SequenceEqual(roadMaterials),"leaving hover restores original model materials");
@@ -308,6 +318,7 @@ public static class UndergroundQA
             var surfacePath = MakePath(7,221,C("Constants","PATH_STREET"),-25,0);
             Set(surfacePath,"follow_terrain",1);
             var surfaceGO = Build(surfacePath);
+            Call(modes,"SetMode",C("InputObjectType","PARCEL"),normal);
             CheckParcelSelection(input, proxy);
             Physics.SyncTransforms();
             hits = Physics.RaycastAll(new Ray(new Vector3(0,80,-25),Vector3.down),200).OrderBy(h=>h.distance).ToArray();
@@ -364,7 +375,7 @@ public static class UndergroundQA
             var exteriorJobs = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(exteriorJobType));
             exteriorJobs.Add(Delegate.CreateDelegate(exteriorJobType, typeof(UndergroundQA).GetMethod(nameof(BuildExterior), Flags)));
             Call(exterior,"Configure",exteriorJobs);
-            Drain((IEnumerator)Call(exterior,"Generate"));
+            Call(exterior,"BuildNext");
             Check(blocker.GetComponentsInChildren<MeshRenderer>().All(r=>r.sharedMaterials.All(m=>m.shader.name=="CityGenesis/UndergroundGhost")),
                 "asynchronous exterior generation preserves opacity of the whole building without hovering");
             Call(modes,"SetMode",buildingType,C("VisualModeBuilding","DURABILITY"));
@@ -474,7 +485,7 @@ public static class UndergroundQA
                 Check(Vector3.Distance(actualGO.GetComponent<MeshCollider>().bounds.center,(actualPoints[0]+actualPoints[actualPoints.Count-1])*.5f)<2f,"path 576 platform and collider preserve saved XZ and Y");
                 actualGO.SetActive(false);
             }
-            Static("CoastlineStore","SetFromGeoJson",Newtonsoft.Json.Linq.JArray.Parse("[[[20,-100],[100,-100],[100,100],[20,100],[20,-100]]]"));
+            Static("CoastlineStore","SetFromGeoJson",Newtonsoft.Json.Linq.JArray.Parse("[[[20,-100],[100,-100],[100,100],[20,100],[20,-100]]]"),null);
             var underground=UnityEngine.Object.FindAnyObjectByType(T("UndergroundView"));
             Call(underground,"LateUpdate");
             Check(((Mesh)Field(underground,"shoreMesh")).vertexCount>0,"waterline outline exists");
@@ -528,7 +539,8 @@ public static class UndergroundQA
 
     private static void CheckStaticOverlay(string root)
     {
-        var overlay=(Component)Static("OverlayMeshRenderer","CreateStatic","StaticOverlayQA",true,null);
+        var create = T("OverlayMeshRenderer").GetMethod("CreateStatic",new[]{typeof(string),typeof(bool),typeof(Transform)});
+        var overlay=(Component)create.Invoke(null,new object[]{"StaticOverlayQA",true,null});
         var camera=new GameObject("StaticOverlayCamera").AddComponent<Camera>();
         var target=new RenderTexture(128,128,24);
         var pixels=new Texture2D(128,128,TextureFormat.RGBA32,false);
@@ -578,9 +590,8 @@ public static class UndergroundQA
         var parts=pathGO.GetComponentsInChildren(T("SplinePartLod"),true);
         void Finish(Component part)
         {
-            Call(part,"OnDisable");
             T("SplinePartLod").GetField("tickFrame",Flags).SetValue(null,-1);
-            var worker=(IEnumerator)Call(part,"Worker");
+            var worker=(IEnumerator)Static("SplinePartLod","Worker");
             for(int i=0;i<100;i++)
             {
                 worker.MoveNext();
@@ -646,7 +657,8 @@ public static class UndergroundQA
         var above = new List<Vector3>{new Vector3(-40,5,-70),new Vector3(40,5,-70)};
         MeshFilter[] Walls(GameObject go) => go.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.EndsWith("/wall_underground")).ToArray();
         MeshFilter[] Ceilings(GameObject go) => go.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.EndsWith("/ceiling_underground")).ToArray();
-        bool Outdoor(GameObject go) => go.GetComponentsInChildren<Transform>().Any(t=>t.name.StartsWith("Equipment") || t.name.StartsWith("tree("));
+        bool Outdoor(GameObject go) => go.GetComponentsInChildren<Transform>().Any(t=>t.name.StartsWith("Equipment")
+            || t.name.StartsWith("tree") || t.name.StartsWith("streetlight") || t.name.StartsWith("utility_"));
 
         var road = MakePath(221,C("Constants","PATH_STREET"));
         var roadMaster = masters[221];
@@ -671,7 +683,12 @@ public static class UndergroundQA
             Check(ceilings.All(f=>Mathf.Abs(f.GetComponent<Renderer>().bounds.center.y-(-15+3))<.1f),"ceiling meets the clearance height");
             CheckCeilingCulling(ceilings[0]);
             Check(walls.All(f=>Mathf.Abs(f.GetComponent<Renderer>().bounds.max.y-(-15+3))<.1f),"default walls reach the clearance height");
-            Check(walls.All(f=>f.GetComponent<Renderer>().sharedMaterial.name=="PATH_CONCRETE"),"default walls use shared concrete");
+            var concrete = (Material)Static("RoadPath","GetOrCreateRoadMaterialByName","PATH_CONCRETE");
+            var lining = ceilings[0].GetComponent<Renderer>().sharedMaterial;
+            Check(walls.All(f=>f.GetComponent<Renderer>().sharedMaterial==lining) && lining.shader==concrete.shader
+                && lining.mainTexture==concrete.mainTexture,"default walls and ceiling share the tunnel concrete");
+            Check(lining.GetFloat("_PathDepthOffset")==1 && concrete.GetFloat("_PathDepthOffset")==-1,
+                "tunnel lining matches terrain depth bias without changing surface concrete");
             UnityEngine.Object.DestroyImmediate(underground);
             var ground = Generate(road,above);
             Check(Walls(ground).Length==0 && Ceilings(ground).Length==0 && Outdoor(ground),"ground keeps outdoor equipment and has no tunnel shell");
@@ -718,6 +735,81 @@ public static class UndergroundQA
         Check(edges.Length>0 && edges.All(f=>f.sharedMesh.triangles.All(i=>f.transform.TransformPoint(f.sharedMesh.vertices[i]).y<-15+3.31f)),"underground station keeps its platform without a canopy");
         Check(!station.GetComponentsInChildren<MeshFilter>().Any(f=>f.name.Contains("/shelter")),"underground station has no platform shelter");
         UnityEngine.Object.DestroyImmediate(station);
+    }
+
+    private static void CheckShallowCeiling(Terrain terrain, GameObject road)
+    {
+        // 天井の中央だけでなく、側壁の上端と部品の継ぎ目を含む範囲を地表だけの画像と比較する。
+        var camera = new GameObject("ShallowTunnelCamera").AddComponent<Camera>();
+        const int size = 256;
+        var target = new RenderTexture(size,size,24);
+        var pixels = new Texture2D(size,size,TextureFormat.RGBA32,false);
+        var previous = RenderTexture.active;
+        var ground = new Material(Resources.Load<Shader>("Shaders/DepthOffsetTerrainLit"));
+        var original = terrain.materialTemplate;
+        int terrainLayer = terrain.gameObject.layer;
+        var shell = road.GetComponentsInChildren<MeshRenderer>().Where(r => r.name.EndsWith("/ceiling_underground") || r.name.EndsWith("/wall_underground")).ToArray();
+        var ceiling = shell.Single(r => r.name.EndsWith("/ceiling_underground"));
+        var layers = shell.Select(r => r.gameObject.layer).ToArray();
+        var position = road.transform.position;
+        try
+        {
+            terrain.materialTemplate = ground;
+            terrain.gameObject.layer = 31;
+            foreach (var r in shell) r.gameObject.layer = 31;
+            camera.cullingMask = 1<<31;
+            camera.targetTexture = target;
+            var center = ceiling.bounds.center;
+            float ceilingY = center.y;
+            center.y = terrain.SampleHeight(center) + terrain.transform.position.y;
+            Color32[] Render(float height)
+            {
+                road.transform.position = position + Vector3.up * (center.y + height - ceilingY);
+                camera.Render();
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0,0,size,size),0,0);
+                return pixels.GetPixels32();
+            }
+            Check(shell.Length == 3, "shallow tunnel includes both side walls");
+            foreach (bool ortho in new[] { false, true })
+            foreach (float angle in new[] { 0f, 15f, 30f, 45f, 90f })
+            {
+                camera.orthographic = ortho;
+                camera.orthographicSize = 24;
+                camera.transform.position = center + Quaternion.Euler(0,angle,0)*new Vector3(50,20,0);
+                camera.transform.LookAt(center);
+                var buried = Render(-3f);
+                bool MatchesGround(float height)
+                {
+                    var sample = Render(height);
+                    for (int y = 80; y < 176; y++)
+                    for (int x = 64; x < 192; x++)
+                    {
+                        int i = y * size + x;
+                        Color actual = sample[i], expected = buried[i];
+                        if (((Vector4)(actual - expected)).magnitude > .05f) return false;
+                    }
+                    return true;
+                }
+                Check(MatchesGround(-.04f) && MatchesGround(-.01f), $"shallow cover hides ceiling and wall edges at {angle} degrees, ortho={ortho}");
+                Check(!MatchesGround(.5f), $"exposed concrete remains visible at {angle} degrees, ortho={ortho}");
+            }
+            Check(!ShaderUtil.ShaderHasError(ground.shader) && !ShaderUtil.ShaderHasError(ceiling.sharedMaterial.shader),
+                "terrain and tunnel shaders compile");
+        }
+        finally
+        {
+            road.transform.position = position;
+            terrain.materialTemplate = original;
+            terrain.gameObject.layer = terrainLayer;
+            for(int i = 0; i < shell.Length; i++) shell[i].gameObject.layer = layers[i];
+            RenderTexture.active = previous;
+            camera.targetTexture = null;
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+            UnityEngine.Object.DestroyImmediate(target);
+            UnityEngine.Object.DestroyImmediate(pixels);
+            UnityEngine.Object.DestroyImmediate(ground);
+        }
     }
 
     private static void CheckCeilingCulling(MeshFilter ceiling)

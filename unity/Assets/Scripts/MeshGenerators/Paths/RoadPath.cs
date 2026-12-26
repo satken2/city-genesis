@@ -501,10 +501,13 @@ public class RoadPath : IPathMeshGenerator
             {
                 Material[] originalMaterials = mr.sharedMaterials;
                 Material[] cachedMaterials = new Material[originalMaterials.Length];
+                bool lining = prefabName.EndsWith("/" + PathTunnelParts.CeilingPart, StringComparison.Ordinal)
+                    || prefabName.EndsWith("/" + PathTunnelParts.WallPart, StringComparison.Ordinal);
 
                 for (int i = 0; i < originalMaterials.Length; i++)
                 {
-                    cachedMaterials[i] = GetOrCreatePartMaterial(originalMaterials[i], PathDrawContext.PaintColor);
+                    var material = GetOrCreatePartMaterial(originalMaterials[i], PathDrawContext.PaintColor);
+                    cachedMaterials[i] = lining ? PathTunnelParts.LiningMaterial(material) : material;
                 }
                 targetMr.sharedMaterials = cachedMaterials;
                 if (prefabName.EndsWith("/track", StringComparison.Ordinal)
@@ -725,6 +728,7 @@ public class RoadPath : IPathMeshGenerator
         if (!singleSpan && !isDashed && (prefabName.EndsWith("/body", StringComparison.Ordinal)
             || prefabName.EndsWith("/body_elevated", StringComparison.Ordinal)
             || prefabName.EndsWith("/sidewalk", StringComparison.Ordinal) || prefabName.EndsWith("/lrt_track", StringComparison.Ordinal)
+            || prefabName.EndsWith("/" + PathTunnelParts.WallPart, StringComparison.Ordinal)
             || prefabName.EndsWith("/wall", StringComparison.Ordinal)))
             using (splineMeshCapsMarker.Auto())
                 RemoveInternalTileCaps(go.GetComponent<MeshFilter>()?.sharedMesh, channel);

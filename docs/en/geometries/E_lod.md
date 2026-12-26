@@ -87,9 +87,10 @@ The sea is a scene plane at absolute elevation zero. Lakes and rivers use the sa
 
 | Target | Shader | Equal-depth ordering |
 | --- | --- | --- |
-| Buildings, roads, and other objects | `Custom/DepthOffsetLit` | In front of terrain |
+| Buildings, surface roads, and similar objects | `Custom/DepthOffsetLit`, `Custom/PathTriplanarLit`, and others | In front of terrain |
+| Tunnel ceilings and walls | `Custom/PathTriplanarLit` | Start with the terrain offset and compensate for differences in surface slope so wall edges stay hidden even under shallow cover |
 | Sea, lakes, rivers | `Custom/WaterLit` | In front of terrain, covering the bed |
-| Resident terrain tiles | `Custom/DepthOffsetTerrainLit` | Behind objects and water |
+| Resident terrain tiles | `Custom/DepthOffsetTerrainLit` | Behind surface objects and water |
 | Overview land | `Custom/DepthOffsetSimpleLitFar` | Furthest behind |
 
 This exposes shores along the terrain's zero-elevation contour. Replacing object or water materials with shaders lacking depth offsets causes distant Z-fighting.

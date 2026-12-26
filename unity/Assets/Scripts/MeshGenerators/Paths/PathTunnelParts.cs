@@ -12,6 +12,8 @@ public static class PathTunnelParts
     public const float DefaultWallWidth = 0.3f;
     private static readonly Dictionary<int, GameObject> DefaultWalls = new();
     private static readonly Dictionary<bool, GameObject> DefaultCeilings = new();
+    private static readonly Dictionary<Material, Material> LiningMaterials = new();
+    private static readonly int DepthOffset = Shader.PropertyToID("_PathDepthOffset");
 
     // Default wall/ceiling materials resolve by name (from asset packs if present); rebuild on city switches.
     static PathTunnelParts() => AssetPackStore.CityChanging += ForgetDefaultParts;
@@ -22,6 +24,20 @@ public static class PathTunnelParts
         DefaultWalls.Clear();
         foreach (var ceiling in DefaultCeilings.Values) if (ceiling != null) UnityEngine.Object.Destroy(ceiling);
         DefaultCeilings.Clear();
+        foreach (var material in LiningMaterials.Values) UnityEngine.Object.Destroy(material);
+        LiningMaterials.Clear();
+    }
+
+    // 浅いトンネルで地表より手前に描かれないよう、天井と側壁だけ地形と同じ深度補正にする。
+    // 坑門や地上の構造物も同じ材質を使うため、共有元は変更しない。
+    internal static Material LiningMaterial(Material source)
+    {
+        if (source == null || !source.HasProperty(DepthOffset)) return source;
+        if (LiningMaterials.TryGetValue(source, out var lining)) return lining;
+        lining = new Material(source) { name = source.name + " (Tunnel)" };
+        lining.SetFloat(DepthOffset, 1f);
+        LiningMaterials.Add(source, lining);
+        return lining;
     }
 
     public static bool IsTunnel(PathSummary path, Vector3 position)

@@ -22,6 +22,7 @@ Shader "Custom/PathTriplanarLit"
         [HideInInspector] _GardenPattern("Garden surface", Float) = 0
         [HideInInspector] _SrcBlend("Source blend", Float) = 1
         [HideInInspector] _DstBlend("Destination blend", Float) = 0
+        [HideInInspector] _PathDepthOffset("Path depth offset", Float) = -1
     }
 
     SubShader
@@ -66,6 +67,7 @@ Shader "Custom/PathTriplanarLit"
             half _Cutoff;
             half _Surface;
             half _GardenPattern;
+            float _PathDepthOffset;
         CBUFFER_END
 
         half3 TriplanarWeights(half3 normalWS)
@@ -122,7 +124,7 @@ Shader "Custom/PathTriplanarLit"
             Blend [_SrcBlend] [_DstBlend], One OneMinusSrcAlpha
             ZWrite On
             Cull Back
-            Offset -1, -1
+            Offset [_PathDepthOffset], [_PathDepthOffset]
 
             HLSLPROGRAM
             #pragma target 3.0
@@ -179,6 +181,16 @@ Shader "Custom/PathTriplanarLit"
                 VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
                 VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
                 output.positionCS = posInputs.positionCS;
+                // Offset の傾斜項は面ごとに異なり、斜め上から見ると地形の方が側壁より奥にずれる。
+                // 垂直面には画面の縦1画素に相当する高さを視線に沿って補い、輪郭の位置は保つ。
+                if (_PathDepthOffset > 0 && abs(normInputs.normalWS.y) < .5)
+                {
+                    float3 view = GetWorldSpaceNormalizeViewDir(posInputs.positionWS);
+                    float pixel = 2 * output.positionCS.w / (_ScaledScreenParams.y * abs(UNITY_MATRIX_P._m11));
+                    float biasDistance = pixel * abs(UNITY_MATRIX_V._m11) / max(view.y, .05);
+                    float4 behind = TransformWorldToHClip(posInputs.positionWS - view * biasDistance);
+                    if (view.y > 0) output.positionCS.z = behind.z * output.positionCS.w / behind.w;
+                }
                 output.positionWS = posInputs.positionWS;
                 output.margin = saturate(input.margin.x);
                 output.normalWS = normInputs.normalWS;
