@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Kemudahan yang menggunakan 90% atau lebih kapasitinya",
     "alertAgentNonconforming": "Bangunan yang tidak mematuhi peraturan bangunan",
     "alertAgentRoadFar": "Bangunan yang jauh dari jalan",
+    "alertAgentPaused": "Kemudahan awam yang dijeda",
     "alertPathConstructionShortage": "Jalan yang pembinaannya tergendala kerana kekurangan dana",
     "alertPathAccident": "Jalan yang berlaku kemalangan",
     "alertDisplayRuin": "Bangunan dan jalan yang runtuh atau terbakar",

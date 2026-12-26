@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "已使用能力九成以上的設施",
     "alertAgentNonconforming": "不符合建築法規的建築",
     "alertAgentRoadFar": "距離道路過遠的建築",
+    "alertAgentPaused": "已停運的公共設施",
     "alertPathConstructionShortage": "因資金不足而停工的道路",
     "alertPathAccident": "發生交通事故的道路",
     "alertDisplayRuin": "倒塌·燒毀的建築與道路",

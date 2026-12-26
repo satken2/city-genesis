@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Kapasitelerinin %90'ı veya daha fazlasını kullanan tesisler",
     "alertAgentNonconforming": "Yapı yönetmeliklerine uymayan binalar",
     "alertAgentRoadFar": "Yoldan uzak binalar",
+    "alertAgentPaused": "Duraklatılmış kamu tesisleri",
     "alertPathConstructionShortage": "Finansman sıkıntısı nedeniyle durmuş yollar",
     "alertPathAccident": "Trafik kazası olan yollar",
     "alertDisplayRuin": "Çökmüş veya yanmış binalar ve yollar",

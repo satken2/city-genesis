@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Voorzieningen die 90% of meer van hun capaciteit gebruiken",
     "alertAgentNonconforming": "Gebouwen die niet aan de voorschriften voldoen",
     "alertAgentRoadFar": "Gebouwen ver van de weg",
+    "alertAgentPaused": "Gepauzeerde openbare voorzieningen",
     "alertPathConstructionShortage": "Wegen waarvan de aanleg stilligt door geldgebrek",
     "alertPathAccident": "Wegen met een verkeersongeval",
     "alertDisplayRuin": "Ingestorte en afgebrande gebouwen en wegen",

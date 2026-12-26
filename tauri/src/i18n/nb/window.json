@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Anlegg som bruker 90 % eller mer av kapasiteten",
     "alertAgentNonconforming": "Bygninger som ikke oppfyller reguleringen",
     "alertAgentRoadFar": "Bygninger langt fra vei",
+    "alertAgentPaused": "Offentlige anlegg på pause",
     "alertPathConstructionShortage": "Veier der byggingen har stanset av pengemangel",
     "alertPathAccident": "Veier med trafikkulykke",
     "alertDisplayRuin": "Sammenstyrtede og nedbrente bygninger og veier",

@@ -42,7 +42,7 @@ import {
 } from "../../constants";
 import { fetchApi } from "../../utils/api";
 import { isConstructionStopped } from "../../utils/constructionTags";
-import { sendSessionReload } from "../../utils/ipc";
+import { sendObjectsCommitted, sendSessionReload } from "../../utils/ipc";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { isGradingVariant } from "../grading/grading";
 import { confirmAgentAction, type ActionConfirmOptions, type AgentActionId } from "../../utils/operationConfirm";
@@ -138,8 +138,8 @@ export function PublicFacilityPanel({
 
   const agentUrl = `${base}/api/v1/agents/${agent.agent_id}`;
 
-  async function patchAgent(body: Record<string, unknown>) {
-    if (disabled) return;
+  async function patchAgent(body: Record<string, unknown>): Promise<boolean> {
+    if (disabled) return false;
     setLoading(true);
     try {
       await fetchApi<AgentResponse>(agentUrl, {
@@ -148,8 +148,10 @@ export function PublicFacilityPanel({
         body: JSON.stringify(body),
       });
       onActionPerformed();
+      return true;
     } catch (err) {
       console.error("Operation failed:", err);
+      return false;
     } finally {
       setLoading(false);
     }
@@ -159,9 +161,9 @@ export function PublicFacilityPanel({
     action: AgentActionId,
     body: Record<string, unknown>,
     options?: ActionConfirmOptions,
-  ) {
-    if (!(await confirmAgentAction(t, action, agent.name, options))) return;
-    await patchAgent(body);
+  ): Promise<boolean> {
+    if (!(await confirmAgentAction(t, action, agent.name, options))) return false;
+    return patchAgent(body);
   }
 
   // Delete a facility before construction, or one stopped during it. Its 3D object remains in Unity after
@@ -198,8 +200,12 @@ export function PublicFacilityPanel({
   }
 
   // Stop/start toggle. Stop if active; resume if stopped.
+  // Synchronize Unity immediately so the paused alert icon and closed building look update without waiting for an epoch.
   async function handleToggleActive() {
-    await patchAgent({ status: agent.status === STATUS_PAUSED ? STATUS_ACTIVE : STATUS_PAUSED });
+    const ok = await patchAgent({ status: agent.status === STATUS_PAUSED ? STATUS_ACTIVE : STATUS_PAUSED });
+    if (ok && agent.is_bd) {
+      await sendObjectsCommitted([], agent.agent_id).catch(console.error);
+    }
   }
 
   // Start/hold toggle. A waiting work (on hold, or stopped during construction) starts now; any other is held with
@@ -231,7 +237,10 @@ export function PublicFacilityPanel({
   // Toggle abandonment. Abandoning an active facility stops it (STATUS_PAUSED);
   // the backend performs the status transition.
   async function handleAbandonToggle(next: boolean) {
-    await confirmAndPatch(next ? "abandon" : "cancelAbandon", { abandoned: next });
+    const ok = await confirmAndPatch(next ? "abandon" : "cancelAbandon", { abandoned: next });
+    if (ok && next && agent.is_bd) {
+      await sendObjectsCommitted([], agent.agent_id).catch(console.error);
+    }
   }
 
   const status = agent.status;

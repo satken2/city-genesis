@@ -16,7 +16,7 @@ import {
   TYPE_HOUSEHOLD,
   TYPE_TRADE,
 } from "../../constants";
-import { sendBuildingExploded, sendSessionReload } from "../../utils/ipc";
+import { sendBuildingExploded, sendObjectsCommitted, sendSessionReload } from "../../utils/ipc";
 import { fetchApi } from "../../utils/api";
 import { requestConfirm } from "../../utils/confirmDialog";
 import { useMasterData } from "../../contexts/MasterDataContext";
@@ -166,11 +166,17 @@ export function AgentOperationPanel({
   }
 
   async function handlePause() {
-    await sendAction("PATCH", { status: STATUS_PAUSED });
+    const ok = await sendAction("PATCH", { status: STATUS_PAUSED });
+    if (ok && agent.is_bd) {
+      await sendObjectsCommitted([], agent.agent_id).catch(console.error);
+    }
   }
 
   async function handleResume() {
-    await sendAction("PATCH", { status: STATUS_ACTIVE });
+    const ok = await sendAction("PATCH", { status: STATUS_ACTIVE });
+    if (ok && agent.is_bd) {
+      await sendObjectsCommitted([], agent.agent_id).catch(console.error);
+    }
   }
 
   async function handleRepair() {

@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Laitokset, jotka käyttävät vähintään 90 % kapasiteetistaan",
     "alertAgentNonconforming": "Rakennukset, jotka eivät täytä rakentamismääräyksiä",
     "alertAgentRoadFar": "Rakennukset kaukana tiestä",
+    "alertAgentPaused": "Keskeytetyt julkiset laitokset",
     "alertPathConstructionShortage": "Tiet, joiden rakentaminen on pysähtynyt rahapulaan",
     "alertPathAccident": "Tiet, joilla on sattunut liikenneonnettomuus",
     "alertDisplayRuin": "Sortuneet ja palaneet rakennukset ja tiet",

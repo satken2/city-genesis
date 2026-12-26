@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Facilități care folosesc cel puțin 90% din capacitate",
     "alertAgentNonconforming": "Clădiri neconforme cu reglementările de construcție",
     "alertAgentRoadFar": "Clădiri departe de drum",
+    "alertAgentPaused": "Facilități publice oprite temporar",
     "alertPathConstructionShortage": "Drumuri cu construcția blocată din lipsă de fonduri",
     "alertPathAccident": "Drumuri cu accidente rutiere",
     "alertDisplayRuin": "Clădiri și drumuri prăbușite sau arse",

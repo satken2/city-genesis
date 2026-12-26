@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Εγκαταστάσεις που χρησιμοποιούν το 90% ή περισσότερο της δυναμικότητάς τους",
     "alertAgentNonconforming": "Κτίρια που δεν πληρούν τους όρους δόμησης",
     "alertAgentRoadFar": "Κτίρια μακριά από δρόμο",
+    "alertAgentPaused": "Δημόσιες εγκαταστάσεις σε παύση",
     "alertPathConstructionShortage": "Δρόμοι με κατασκευή σε στασιμότητα λόγω έλλειψης κεφαλαίων",
     "alertPathAccident": "Δρόμοι όπου σημειώθηκε τροχαίο",
     "alertDisplayRuin": "Κτίρια και δρόμοι που κατέρρευσαν ή κάηκαν",

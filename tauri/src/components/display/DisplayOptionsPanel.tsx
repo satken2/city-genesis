@@ -15,6 +15,7 @@ import {
   ALERT_AGENT_CAPACITY_TIGHT,
   ALERT_AGENT_NONCONFORMING,
   ALERT_AGENT_ROAD_FAR,
+  ALERT_AGENT_PAUSED,
   ALERT_AGENT_ICON_BITS,
   ALERT_PATH_CONSTRUCTION_SHORTAGE,
   ALERT_PATH_ACCIDENT,
@@ -308,6 +309,7 @@ const ALERT_CARDS: { bit: number; icon: string; labelKey: string; iconFilter?: s
     { bit: ALERT_AGENT_CAPACITY_TIGHT, icon: "alerts/capacity-tight.svg", labelKey: "display.alertAgentCapacityTight" },
     { bit: ALERT_AGENT_NONCONFORMING, icon: "alerts/nonconforming.svg", labelKey: "display.alertAgentNonconforming" },
     { bit: ALERT_AGENT_ROAD_FAR, icon: "alerts/road-far.svg", labelKey: "display.alertAgentRoadFar" },
+    { bit: ALERT_AGENT_PAUSED, icon: "alerts/paused.svg", labelKey: "display.alertAgentPaused" },
   ].filter((card) => ALERT_AGENT_ICON_BITS.includes(card.bit)),
   ...[
     { bit: ALERT_PATH_CONSTRUCTION_SHORTAGE, icon: "alerts/road.png", labelKey: "display.alertPathConstructionShortage" },

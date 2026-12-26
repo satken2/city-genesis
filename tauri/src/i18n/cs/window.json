@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Zařízení využívající 90 % kapacity a více",
     "alertAgentNonconforming": "Budovy v rozporu se stavebními regulacemi",
     "alertAgentRoadFar": "Budovy daleko od silnice",
+    "alertAgentPaused": "Pozastavená veřejná zařízení",
     "alertPathConstructionShortage": "Silnice, jejichž stavba vázne kvůli nedostatku peněz",
     "alertPathAccident": "Silnice s dopravní nehodou",
     "alertDisplayRuin": "Zřícené a vyhořelé budovy a silnice",

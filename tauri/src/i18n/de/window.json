@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "Einrichtungen, die 90% oder mehr ihrer Kapazität nutzen",
     "alertAgentNonconforming": "Gebäude, die nicht den Bauvorschriften entsprechen",
     "alertAgentRoadFar": "Gebäude weit entfernt von einer Straße",
+    "alertAgentPaused": "Pausierte öffentliche Einrichtungen",
     "alertPathConstructionShortage": "Straßen, deren Bau wegen Geldmangels stockt",
     "alertPathAccident": "Straßen mit Verkehrsunfall",
     "alertDisplayRuin": "Eingestürzte oder abgebrannte Gebäude und Straßen",

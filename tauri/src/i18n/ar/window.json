@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "منشآت تستخدم 90% أو أكثر من قدرتها",
     "alertAgentNonconforming": "مبانٍ غير مطابقة للوائح البناء",
     "alertAgentRoadFar": "مبانٍ بعيدة عن الطريق",
+    "alertAgentPaused": "منشآت عامة متوقفة مؤقتًا",
     "alertPathConstructionShortage": "طرق متعثر بناؤها لنقص التمويل",
     "alertPathAccident": "طرق وقع فيها حادث مرور",
     "alertDisplayRuin": "مبانٍ وطرق منهارة أو محترقة",

@@ -545,6 +545,7 @@ export const ALERT_AGENT_BUDGET_CAPPED: number = 512;
 export const ALERT_AGENT_CAPACITY_TIGHT: number = 1024;
 export const ALERT_AGENT_NONCONFORMING: number = 2048;
 export const ALERT_AGENT_ROAD_FAR: number = 4096;
+export const ALERT_AGENT_PAUSED: number = 8192;
 export const ALERT_PATH_CONSTRUCTION_SHORTAGE: number = 1;
 export const ALERT_PATH_ACCIDENT: number = 2;
 export const ALERT_PATH_MASK_SHIFT: number = 21;
@@ -663,7 +664,7 @@ export const TENANT_TYPES: number[] = [2, 4, 8, 16, 64];
 
 export const ALERT_WARNING_DISPLAY_BITS: number[] = [131072, 262144, 524288, 1048576];
 
-export const ALERT_AGENT_ICON_BITS: number[] = [1, 8, 32, 1024, 2048, 4096];
+export const ALERT_AGENT_ICON_BITS: number[] = [1, 8, 32, 1024, 2048, 4096, 8192];
 
 export const ALERT_AGENT_VFX_BITS: number[] = [2];
 

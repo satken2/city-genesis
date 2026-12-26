@@ -300,6 +300,7 @@
     "alertAgentCapacityTight": "能力の9割以上を使っている施設",
     "alertAgentNonconforming": "建築規制に合わない建物",
     "alertAgentRoadFar": "道路から離れている建物",
+    "alertAgentPaused": "停止中の公共施設",
     "alertPathConstructionShortage": "資金不足で建設が停滞している道路",
     "alertPathAccident": "交通事故が発生した道路",
     "alertDisplayRuin": "倒壊・焼失した建物や道路",
