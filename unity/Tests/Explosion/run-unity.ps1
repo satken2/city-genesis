@@ -5,9 +5,10 @@ $qaRoot = Join-Path $unityRoot 'Temp/ExplosionQA'
 foreach ($folder in @('Assets/Runtime', 'Assets/Editor', 'Assets/Resources/Shaders', 'Assets/Resources/Audio/Effects', 'Assets/Settings', 'Packages', 'ProjectSettings', 'Captures')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
-foreach ($name in @('FireEffectFactory', 'VisualEffectManager')) {
+foreach ($name in @('FireEffectFactory', 'FireEffectTextures', 'PauseableParticles', 'VisualEffectManager')) {
     Copy-Item "$unityRoot/Assets/Scripts/Utils/$name.cs" "$qaRoot/Assets/Runtime" -Force
 }
+Copy-Item "$unityRoot/Assets/Scripts/Vehicles/TrafficClock.cs" "$qaRoot/Assets/Runtime" -Force
 Copy-Item "$unityRoot/Assets/Resources/Shaders/FireParticle.shader" "$qaRoot/Assets/Resources/Shaders" -Force
 Copy-Item "$unityRoot/Assets/Resources/Audio/Effects/*.ogg*" "$qaRoot/Assets/Resources/Audio/Effects" -Force
 Copy-Item "$PSScriptRoot/ExplosionQaHost.cs" "$qaRoot/Assets/Runtime" -Force

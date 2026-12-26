@@ -2978,8 +2978,14 @@ public class BuildingManager : BaseApiDataManager
                         float radius = FireEffectManager.ResolveFootprintRadius(building);
                         var parcel = building.parcel_id > 0 ? GetParcelManager()?.GetParcelSummary(building.parcel_id) : null;
                         float baseHeight = ResolveBuildingBaseHeight(parcel, cp[0], cp[1]);
+                        // 瓦礫に埋もれず、接写の折れた柱の上にも浮かないよう、瓦礫の山の高さを持つ選択用メッシュを使う。
+                        float offset = 0.5f;
+                        var rubble = GetBuildingObject(agentId);
+                        if (GraphicsConfig.DetailModels && rubble != null && rubble.activeInHierarchy
+                            && rubble.TryGetComponent(out RenderCacheIdentity owner) && owner.colliderMesh != null)
+                            offset = Mathf.Max(offset, owner.colliderMesh.bounds.max.y);
                         // Do not parent to the building, preventing LOD regeneration from cutting off lingering smoke or sound.
-                        VisualEffectManager.Instance?.PlayExplosion(new Vector3(cp[0], baseHeight + 0.5f, cp[1]), radius);
+                        VisualEffectManager.Instance?.PlayExplosion(new Vector3(cp[0], baseHeight + offset, cp[1]), radius);
                     }
                 },
                 error => Debug.LogError($"FetchBuilding({agentId}) failed: {error}"));

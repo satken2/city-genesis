@@ -86,14 +86,15 @@ public static class FireEffectTextures
     /// Billowing puffs, each a cluster of rounded lumps melted into one mass like a head of cauliflower.
     /// lit: surface normal XY in RG (encoded 0..1, in the puff's own U and V axes), self-shading in B, alpha in A;
     /// read by the lit mode of Custom/FireParticle, so it must be a linear texture.
-    /// glow: the same puffs as plain brightness, for additive fireballs.
+    /// 爆破の火球と粉塵には、同じ凹凸に細かな濃淡を重ねた発光用と受光用の画像を使う。
     /// </summary>
-    public static void BuildPuffSheets(out Color32[] lit, out Color32[] glow)
+    public static void BuildPuffSheets(out Color32[] lit, out Color32[] glow, out Color32[] blastCloud)
     {
         int cell = PUFF_CELL;
         int side = cell * PUFF_GRID;
         lit = new Color32[side * side];
         glow = new Color32[side * side];
+        blastCloud = new Color32[side * side];
 
         var height = new float[cell * cell];
         var smooth = new float[cell * cell];
@@ -179,11 +180,17 @@ public static class FireEffectTextures
 
                     // The thin rim receives less light.
                     float shade = Mathf.Lerp(0.78f, 1f, SmoothStep01(0f, 0.6f, d)) * Mathf.Lerp(0.9f, 1f, wisp);
-                    float brightness = shade * Mathf.Lerp(0.6f, 1f, Mathf.Clamp01(smooth[y * cell + x] / 0.45f));
-
                     int index = (originY + y) * side + originX + x;
                     lit[index] = new Color(normal.x * 0.5f + 0.5f, normal.y * 0.5f + 0.5f, shade, alpha);
-                    glow[index] = new Color(brightness, brightness, brightness, alpha);
+
+                    // 薄い所から崩れる輪郭と、厚い所だけが黄白色に光る芯を同じ密度から作る。
+                    float grain = Fbm(u * 19f + variant * 5f, v * 19f, 3);
+                    float mass = smooth[y * cell + x] * 1.35f + 1.5f * (wisp - 0.5f) + 0.9f * (grain - 0.5f);
+                    float radiusSq = (u - 0.5f) * (u - 0.5f) + (v - 0.5f) * (v - 0.5f);
+                    float opacity = SmoothStep01(-0.12f, 0.88f, mass) * (1f - SmoothStep01(0.04f, 0.24f, radiusSq));
+                    float heat = SmoothStep01(0.25f, 0.95f, mass);
+                    glow[index] = new Color(0.68f + 0.32f * heat, 0.36f + 0.64f * heat, heat, opacity);
+                    blastCloud[index] = new Color(normal.x * 0.5f + 0.5f, normal.y * 0.5f + 0.5f, shade * (0.65f + 0.35f * heat), opacity);
                 }
             }
         }
