@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda epey eksiklik hissediyorum. Başkanım, bu açık baş sallamakla kapanmaz.",
-            "1": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda çok daha fazlasını isterim. İsteklerim ise dağ gibi birikti.",
-            "2": "Alışveriş yaptığım yer: {{shop}}. {{product}} miktarı tatmin edici olmaktan çok uzak. İsterseniz fazladan iç çekiş verebilirim.",
-            "3": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda “biraz daha” değil, çok daha fazlası lazım. Başkanım, bunu not edin.",
-            "4": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusundaki memnuniyetim daha ısınma turlarına bile başlamadı.",
-            "5": "Alışveriş yaptığım yer: {{shop}}. {{product}} epey az. Hayal ederek çoğaltabilsem hiç dert etmezdim.",
-            "6": "Alışveriş yaptığım yer: {{shop}}. {{product}} için “memnunum” demek zorlama olur. Başkanım, sizin konuşma metinleriniz bile bunu süsleyemez.",
-            "7": "Alışveriş yaptığım yer: {{shop}}. {{product}} eksikliği hakkında upuzun bir nutuk atabilirim. Dinlemek ister misiniz?",
-            "8": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda şimdiki miktardan hiç memnun değilim. Dilek formunda yeterince boş yer var mı?",
-            "9": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda hâlâ çok daha fazlasını istiyorum. Başkanım, duymuş gibi yapmak yok."
+            "0": "Sık gittiğim yer: {{shop}}. {{product}} konusunda epey eksiklik hissediyorum. Başkanım, bu açık baş sallamakla kapanmaz.",
+            "1": "Sık gittiğim yer: {{shop}}. {{product}} konusunda çok daha fazlasını isterim. İsteklerim ise dağ gibi birikti.",
+            "2": "Sık gittiğim yer: {{shop}}. {{product}} miktarı tatmin edici olmaktan çok uzak. İsterseniz fazladan iç çekiş verebilirim.",
+            "3": "Sık gittiğim yer: {{shop}}. {{product}} konusunda “biraz daha” değil, çok daha fazlası lazım. Başkanım, bunu not edin.",
+            "4": "Sık gittiğim yer: {{shop}}. {{product}} konusundaki memnuniyetim daha ısınma turlarına bile başlamadı.",
+            "5": "Sık gittiğim yer: {{shop}}. {{product}} epey az. Hayal ederek çoğaltabilsem hiç dert etmezdim.",
+            "6": "Sık gittiğim yer: {{shop}}. {{product}} için “memnunum” demek zorlama olur. Başkanım, sizin konuşma metinleriniz bile bunu süsleyemez.",
+            "7": "Sık gittiğim yer: {{shop}}. {{product}} eksikliği hakkında upuzun bir nutuk atabilirim. Dinlemek ister misiniz?",
+            "8": "Sık gittiğim yer: {{shop}}. {{product}} konusunda şimdiki miktardan hiç memnun değilim. Dilek formunda yeterince boş yer var mı?",
+            "9": "Sık gittiğim yer: {{shop}}. {{product}} konusunda hâlâ çok daha fazlasını istiyorum. Başkanım, duymuş gibi yapmak yok."
           },
           "1": {
-            "0": "Alışveriş yaptığım yer: {{shop}}. {{product}} şimdiki miktarıyla yetersiz. Heves eklemekle de çoğalmıyor maalesef.",
-            "1": "Alışveriş yaptığım yer: {{shop}}. {{product}} biraz daha fazla olsa sevinirim. Başkanım, onaylayan mırıldanmalarınızdan fazla olsun ama.",
-            "2": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusundaki memnuniyetimle henüz göğsümü kabartamam. Boş yere göğüs kabartmanın da anlamı yok.",
-            "3": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda daha fazlasını isterim. Kibarlık olsun diye fısıldadım, duydunuz mu?",
-            "4": "Alışveriş yaptığım yer: {{shop}}. {{product}} miktarı sevinçten dans ettirecek kadar değil. Koreografi üzerinde çalışırım ama.",
-            "5": "Alışveriş yaptığım yer: {{shop}}. {{product}} biraz az. “Memnunum” sözünü sonraya saklıyorum.",
-            "6": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda eksiklik olduğu kesin. Başkanım, şimdilik alkışım da biraz cılız.",
-            "7": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda memnuniyete daha epey yol var. Yürüyerek kapanacak bir mesafe de değil.",
-            "8": "Alışveriş yaptığım yer: {{shop}}. {{product}} biraz daha bol olsun isterim. Dileğimi açıkça söylemiş olayım.",
-            "9": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda hâlâ şikâyetim var. Başkanım, hemen gitmeyin."
+            "0": "Sık gittiğim yer: {{shop}}. {{product}} şimdiki miktarıyla yetersiz. Heves eklemekle de çoğalmıyor maalesef.",
+            "1": "Sık gittiğim yer: {{shop}}. {{product}} biraz daha fazla olsa sevinirim. Başkanım, onaylayan mırıldanmalarınızdan fazla olsun ama.",
+            "2": "Sık gittiğim yer: {{shop}}. {{product}} konusundaki memnuniyetimle henüz göğsümü kabartamam. Boş yere göğüs kabartmanın da anlamı yok.",
+            "3": "Sık gittiğim yer: {{shop}}. {{product}} konusunda daha fazlasını isterim. Kibarlık olsun diye fısıldadım, duydunuz mu?",
+            "4": "Sık gittiğim yer: {{shop}}. {{product}} miktarı sevinçten dans ettirecek kadar değil. Koreografi üzerinde çalışırım ama.",
+            "5": "Sık gittiğim yer: {{shop}}. {{product}} biraz az. “Memnunum” sözünü sonraya saklıyorum.",
+            "6": "Sık gittiğim yer: {{shop}}. {{product}} konusunda eksiklik olduğu kesin. Başkanım, şimdilik alkışım da biraz cılız.",
+            "7": "Sık gittiğim yer: {{shop}}. {{product}} konusunda memnuniyete daha epey yol var. Yürüyerek kapanacak bir mesafe de değil.",
+            "8": "Sık gittiğim yer: {{shop}}. {{product}} biraz daha bol olsun isterim. Dileğimi açıkça söylemiş olayım.",
+            "9": "Sık gittiğim yer: {{shop}}. {{product}} konusunda hâlâ şikâyetim var. Başkanım, hemen gitmeyin."
           },
           "2": {
-            "0": "Alışveriş yaptığım yer: {{shop}}. {{product}} idare eder. Başkanım, siz de idare eder bir yüz ifadesiyle dinleyin.",
-            "1": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda biraz daha olsa iyi olur. Sesimi yükseltmekle miktar yükselmiyor ama.",
-            "2": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusundaki memnuniyetim orta karar. Takdir belgesi hâlâ taslak aşamasında.",
-            "3": "Alışveriş yaptığım yer: {{shop}}. {{product}} fena değil sanırım. Göklere çıkarma provasını şimdilik erteliyorum.",
-            "4": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda çok memnun diyemem. Buna “gelişime açık” diyelim mi?",
-            "5": "Alışveriş yaptığım yer: {{shop}}. {{product}} makul düzeyde. Biraz açgözlülük edeyim: bir parça daha isterdim.",
-            "6": "Alışveriş yaptığım yer: {{shop}}. {{product}} memnuniyetle eksiklik arasında bir yerde. Başkanım, notunuz da şimdilik geçici.",
-            "7": "Alışveriş yaptığım yer: {{shop}}. {{product}} fena değil ama zafer dansı için biraz erken.",
-            "8": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda kısmen memnunum. Tam not damgası biraz beklesin.",
-            "9": "Alışveriş yaptığım yer: {{shop}}. {{product}} fena sayılmaz. Başkanım, “iş tamam” yüz ifadesi için erken."
+            "0": "Sık gittiğim yer: {{shop}}. {{product}} idare eder. Başkanım, siz de idare eder bir yüz ifadesiyle dinleyin.",
+            "1": "Sık gittiğim yer: {{shop}}. {{product}} konusunda biraz daha olsa iyi olur. Sesimi yükseltmekle miktar yükselmiyor ama.",
+            "2": "Sık gittiğim yer: {{shop}}. {{product}} konusundaki memnuniyetim orta karar. Takdir belgesi hâlâ taslak aşamasında.",
+            "3": "Sık gittiğim yer: {{shop}}. {{product}} fena değil sanırım. Göklere çıkarma provasını şimdilik erteliyorum.",
+            "4": "Sık gittiğim yer: {{shop}}. {{product}} konusunda çok memnun diyemem. Buna “gelişime açık” diyelim mi?",
+            "5": "Sık gittiğim yer: {{shop}}. {{product}} makul düzeyde. Biraz açgözlülük edeyim: bir parça daha isterdim.",
+            "6": "Sık gittiğim yer: {{shop}}. {{product}} memnuniyetle eksiklik arasında bir yerde. Başkanım, notunuz da şimdilik geçici.",
+            "7": "Sık gittiğim yer: {{shop}}. {{product}} fena değil ama zafer dansı için biraz erken.",
+            "8": "Sık gittiğim yer: {{shop}}. {{product}} konusunda kısmen memnunum. Tam not damgası biraz beklesin.",
+            "9": "Sık gittiğim yer: {{shop}}. {{product}} fena sayılmaz. Başkanım, “iş tamam” yüz ifadesi için erken."
           },
           "3": {
-            "0": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda epey memnunum. Başkanım, şimdi ufak bir sevinç yumruğu yapabilirsiniz.",
-            "1": "Alışveriş yaptığım yer: {{shop}}. {{product}} miktarı gayet iyi. Böyle şeylere açıkçası seviniyorum.",
-            "2": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda genel olarak memnunum. Övgümü esirgemeyeceğim.",
-            "3": "Alışveriş yaptığım yer: {{shop}}. {{product}} gayet iyi. Başkanım, övünme konuşmanızı kısa tutun lütfen.",
-            "4": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda epey memnunum. Bu sefer şikâyet kalemimi bırakıyorum.",
-            "5": "Alışveriş yaptığım yer: {{shop}}. {{product}} bence iyi sayılır. Başkanım, arada bir övülmeye de alışın.",
-            "6": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda şu anki durum fena değil. Buyurun, size onaylayan bir baş sallaması.",
-            "7": "Alışveriş yaptığım yer: {{shop}}. {{product}} oldukça bol. Arada bir güzel haber de veririm.",
-            "8": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda memnuniyete daha yakınım. Başkanım, o yüz ifadesini seçim afişine koymayın sakın.",
-            "9": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda şu an güzel şeyler söyleyebilirim. Dinliyor muydunuz?"
+            "0": "Sık gittiğim yer: {{shop}}. {{product}} konusunda epey memnunum. Başkanım, şimdi ufak bir sevinç yumruğu yapabilirsiniz.",
+            "1": "Sık gittiğim yer: {{shop}}. {{product}} miktarı gayet iyi. Böyle şeylere açıkçası seviniyorum.",
+            "2": "Sık gittiğim yer: {{shop}}. {{product}} konusunda genel olarak memnunum. Övgümü esirgemeyeceğim.",
+            "3": "Sık gittiğim yer: {{shop}}. {{product}} gayet iyi. Başkanım, övünme konuşmanızı kısa tutun lütfen.",
+            "4": "Sık gittiğim yer: {{shop}}. {{product}} konusunda epey memnunum. Bu sefer şikâyet kalemimi bırakıyorum.",
+            "5": "Sık gittiğim yer: {{shop}}. {{product}} bence iyi sayılır. Başkanım, arada bir övülmeye de alışın.",
+            "6": "Sık gittiğim yer: {{shop}}. {{product}} konusunda şu anki durum fena değil. Buyurun, size onaylayan bir baş sallaması.",
+            "7": "Sık gittiğim yer: {{shop}}. {{product}} oldukça bol. Arada bir güzel haber de veririm.",
+            "8": "Sık gittiğim yer: {{shop}}. {{product}} konusunda memnuniyete daha yakınım. Başkanım, o yüz ifadesini seçim afişine koymayın sakın.",
+            "9": "Sık gittiğim yer: {{shop}}. {{product}} konusunda şu an güzel şeyler söyleyebilirim. Dinliyor muydunuz?"
           },
           "4": {
-            "0": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda gayet memnunum. Başkanım, övüyorken iyi dinleyin.",
-            "1": "Alışveriş yaptığım yer: {{shop}}. {{product}} bol bol var, çok mutluyum. Elimde olmadan gülümsüyorum.",
-            "2": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusundaki memnuniyetim yüksek. Alkış provalarım boşa gitmedi.",
-            "3": "Alışveriş yaptığım yer: {{shop}}. {{product}} gerçekten çok iyi. Başkanım, şımarmak için üç saniyeniz var.",
-            "4": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda memnunum. Şikâyet nöbetindeki ben bile biraz mola verebilirim.",
-            "5": "Alışveriş yaptığım yer: {{shop}}. {{product}} bu kadar olunca seviniyorum. Başkanım, size de bir teşekkür edeyim bari.",
-            "6": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda memnuniyetim yüksek. Bugün şikâyetten çok ıslık çalasım var.",
-            "7": "Alışveriş yaptığım yer: {{shop}}. {{product}} harika. Başkanım, unutmadan teşekkür edeyim.",
-            "8": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda gayet doymuş hissediyorum. Övünecekseniz tam zamanı, Başkanım.",
-            "9": "Alışveriş yaptığım yer: {{shop}}. {{product}} konusunda memnunum. Başkanım, bugün o kendini beğenmiş yüz ifadenize bile biraz katlanabilirim."
+            "0": "Sık gittiğim yer: {{shop}}. {{product}} konusunda gayet memnunum. Başkanım, övüyorken iyi dinleyin.",
+            "1": "Sık gittiğim yer: {{shop}}. {{product}} bol bol var, çok mutluyum. Elimde olmadan gülümsüyorum.",
+            "2": "Sık gittiğim yer: {{shop}}. {{product}} konusundaki memnuniyetim yüksek. Alkış provalarım boşa gitmedi.",
+            "3": "Sık gittiğim yer: {{shop}}. {{product}} gerçekten çok iyi. Başkanım, şımarmak için üç saniyeniz var.",
+            "4": "Sık gittiğim yer: {{shop}}. {{product}} konusunda memnunum. Şikâyet nöbetindeki ben bile biraz mola verebilirim.",
+            "5": "Sık gittiğim yer: {{shop}}. {{product}} bu kadar olunca seviniyorum. Başkanım, size de bir teşekkür edeyim bari.",
+            "6": "Sık gittiğim yer: {{shop}}. {{product}} konusunda memnuniyetim yüksek. Bugün şikâyetten çok ıslık çalasım var.",
+            "7": "Sık gittiğim yer: {{shop}}. {{product}} harika. Başkanım, unutmadan teşekkür edeyim.",
+            "8": "Sık gittiğim yer: {{shop}}. {{product}} konusunda gayet doymuş hissediyorum. Övünecekseniz tam zamanı, Başkanım.",
+            "9": "Sık gittiğim yer: {{shop}}. {{product}} konusunda memnunum. Başkanım, bugün o kendini beğenmiş yüz ifadenize bile biraz katlanabilirim."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}} hiçbir yerde yok. Elimde parayla dükkân dükkân dolaşıyorum.",
-            "1": "{{product}} almak istiyorum ama satan yok. Başkanım, nerede bulunur biliyor musunuz?",
-            "2": "{{product}}: istediğimin ancak %{{percent}} kadarını bulabildim.",
-            "3": "{{product}} her seferinde tükenmiş oluyor. Hayat durma noktasına geldi."
+            "0": "{{product}} konusunda çok eksiğim var. Başkanım, bir çaresi yok mu?",
+            "1": "{{product}}: neredeyse hiç yok. Bu da kibar hâli, Başkanım.",
+            "2": "{{product}}: ihtiyacımın ancak %{{percent}} kadarı var.",
+            "3": "{{product}} o kadar yetersiz ki hayat durma noktasına geldi."
           },
           "2": {
-            "0": "{{product}}: ancak yarısını bulabiliyorum. Öbür yarısı nerede saklanıyor acaba?",
-            "1": "{{product}} için dükkân dükkân dolaştım. Elime geçen, ihtiyacımın yarısı kadar.",
+            "0": "{{product}}: ihtiyacımın ancak yarısı var. Öbür yarısı nerede saklanıyor acaba?",
+            "1": "{{product}}: yarısı tamam, yarısı eksik. Sevinsem mi bilemedim.",
             "2": "{{product}}: istediğimin yalnızca %{{percent}} kadarı. Eksiğine katlanıyorum.",
-            "3": "{{product}} bir türlü yeterince bulunmuyor. Başkanım, biraz ilgilenin şununla."
+            "3": "{{product}} bir türlü yeterli olmuyor. Başkanım, biraz ilgilenin şununla."
           },
           "4": {
-            "0": "{{product}} genelde bulunuyor ama ara sıra tükeniyor.",
+            "0": "{{product}} genelde yetiyor ama ara sıra eksik kalıyor.",
             "1": "{{product}} konusunda pek sıkıntım yok. Arada bir kaçırıyorum, o kadar.",
-            "2": "{{product}}: aşağı yukarı %{{percent}} kadarını bulabildim. Az kaldı.",
-            "3": "{{product}} arada bir tükeniyor. Eh, katlanılır."
+            "2": "{{product}}: ihtiyacımın aşağı yukarı %{{percent}} kadarı tamam. Az kaldı.",
+            "3": "{{product}} arada bir yetmiyor. Eh, katlanılır."
           }
         },
         "food_retail": {

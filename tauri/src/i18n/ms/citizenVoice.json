@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Saya membeli-belah di {{shop}}. {{product}} memang jauh daripada cukup. Anggukan Datuk Bandar tak boleh menampung kekurangan ni.",
-            "1": "Saya membeli-belah di {{shop}}. {{product}} ni, saya nak lebih banyak lagi. Kalau rayuan, saya ada bertimbun.",
-            "2": "Saya membeli-belah di {{shop}}. Bekalan {{product}} masih jauh daripada memuaskan. Keluhan saya boleh tambah, kalau perlu.",
-            "3": "Saya membeli-belah di {{shop}}. {{product}}: bukan sikit, saya nak banyak lagi. Datuk Bandar, tolong catat yang itu.",
-            "4": "Saya membeli-belah di {{shop}}. Kepuasan saya tentang {{product}} belum pun mula memanaskan badan.",
-            "5": "Saya membeli-belah di {{shop}}. {{product}} agak kurang. Kalau boleh tambah dengan berangan, senanglah hidup.",
-            "6": "Saya membeli-belah di {{shop}}. Nak kata {{product}} memuaskan, memang tak masuk akal. Ucapan Datuk Bandar pun tak mampu menyelamatkannya.",
-            "7": "Saya membeli-belah di {{shop}}. Pasal {{product}} yang tak cukup ni, saya boleh berucap panjang. Nak dengar?",
-            "8": "Saya membeli-belah di {{shop}}. Bekalan {{product}} sekarang langsung tak memuaskan. Cukup tak ruang dalam borang aduan?",
-            "9": "Saya membeli-belah di {{shop}}. {{product}}, saya masih nak lebih banyak. Datuk Bandar, jangan buat-buat dengar saja."
+            "0": "Saya kerap ke {{shop}}. {{product}} memang jauh daripada cukup. Anggukan Datuk Bandar tak boleh menampung kekurangan ni.",
+            "1": "Saya kerap ke {{shop}}. {{product}} ni, saya nak lebih banyak lagi. Kalau rayuan, saya ada bertimbun.",
+            "2": "Saya kerap ke {{shop}}. Bekalan {{product}} masih jauh daripada memuaskan. Keluhan saya boleh tambah, kalau perlu.",
+            "3": "Saya kerap ke {{shop}}. {{product}}: bukan sikit, saya nak banyak lagi. Datuk Bandar, tolong catat yang itu.",
+            "4": "Saya kerap ke {{shop}}. Kepuasan saya tentang {{product}} belum pun mula memanaskan badan.",
+            "5": "Saya kerap ke {{shop}}. {{product}} agak kurang. Kalau boleh tambah dengan berangan, senanglah hidup.",
+            "6": "Saya kerap ke {{shop}}. Nak kata {{product}} memuaskan, memang tak masuk akal. Ucapan Datuk Bandar pun tak mampu menyelamatkannya.",
+            "7": "Saya kerap ke {{shop}}. Pasal {{product}} yang tak cukup ni, saya boleh berucap panjang. Nak dengar?",
+            "8": "Saya kerap ke {{shop}}. Bekalan {{product}} sekarang langsung tak memuaskan. Cukup tak ruang dalam borang aduan?",
+            "9": "Saya kerap ke {{shop}}. {{product}}, saya masih nak lebih banyak. Datuk Bandar, jangan buat-buat dengar saja."
           },
           "1": {
-            "0": "Saya membeli-belah di {{shop}}. {{product}} sekarang ni tak mencukupi. Semangat saja tak boleh menambah jumlahnya.",
-            "1": "Saya membeli-belah di {{shop}}. {{product}}, kalau lebih sikit, saya lebih gembira. Lebih banyak daripada anggukan Datuk Bandar, ya.",
-            "2": "Saya membeli-belah di {{shop}}. {{product}} belum boleh dibanggakan. Busungkan dada saja pun tak guna.",
-            "3": "Saya membeli-belah di {{shop}}. {{product}}, saya nak lebih. Saya cakap perlahan sebab segan. Dengar tak?",
-            "4": "Saya membeli-belah di {{shop}}. {{product}} belum cukup untuk buat saya menari gembira. Langkah tariannya saya fikirkan dulu.",
-            "5": "Saya membeli-belah di {{shop}}. {{product}} agak kurang. Perkataan “puas” saya simpan untuk nanti.",
-            "6": "Saya membeli-belah di {{shop}}. {{product}} memang tak cukup. Tepukan untuk Datuk Bandar pun kecil saja buat masa ni.",
-            "7": "Saya membeli-belah di {{shop}}. {{product}} masih jauh daripada memuaskan. Bukan jarak yang boleh dicapai dengan bersiar-siar.",
-            "8": "Saya membeli-belah di {{shop}}. {{product}}, kalau lebih banyak lagi, bagus. Saya cuma nak permintaan saya jelas.",
-            "9": "Saya membeli-belah di {{shop}}. Pasal {{product}}, saya masih ada aduan. Datuk Bandar, jangan balik dulu."
+            "0": "Saya kerap ke {{shop}}. {{product}} sekarang ni tak mencukupi. Semangat saja tak boleh menambah jumlahnya.",
+            "1": "Saya kerap ke {{shop}}. {{product}}, kalau lebih sikit, saya lebih gembira. Lebih banyak daripada anggukan Datuk Bandar, ya.",
+            "2": "Saya kerap ke {{shop}}. {{product}} belum boleh dibanggakan. Busungkan dada saja pun tak guna.",
+            "3": "Saya kerap ke {{shop}}. {{product}}, saya nak lebih. Saya cakap perlahan sebab segan. Dengar tak?",
+            "4": "Saya kerap ke {{shop}}. {{product}} belum cukup untuk buat saya menari gembira. Langkah tariannya saya fikirkan dulu.",
+            "5": "Saya kerap ke {{shop}}. {{product}} agak kurang. Perkataan “puas” saya simpan untuk nanti.",
+            "6": "Saya kerap ke {{shop}}. {{product}} memang tak cukup. Tepukan untuk Datuk Bandar pun kecil saja buat masa ni.",
+            "7": "Saya kerap ke {{shop}}. {{product}} masih jauh daripada memuaskan. Bukan jarak yang boleh dicapai dengan bersiar-siar.",
+            "8": "Saya kerap ke {{shop}}. {{product}}, kalau lebih banyak lagi, bagus. Saya cuma nak permintaan saya jelas.",
+            "9": "Saya kerap ke {{shop}}. Pasal {{product}}, saya masih ada aduan. Datuk Bandar, jangan balik dulu."
           },
           "2": {
-            "0": "Saya membeli-belah di {{shop}}. {{product}} ni boleh tahan saja. Datuk Bandar dengar dengan muka boleh tahan juga, ya.",
-            "1": "Saya membeli-belah di {{shop}}. {{product}}, tambah sikit lagi baru elok. Kuatkan suara saja tak menambah jumlahnya.",
-            "2": "Saya membeli-belah di {{shop}}. Kepuasan tentang {{product}} di tengah-tengah. Sijil penghargaan masih dalam draf.",
-            "3": "Saya membeli-belah di {{shop}}. {{product}}, bolehlah. Latihan memuji melambung saya tangguhkan dulu.",
-            "4": "Saya membeli-belah di {{shop}}. {{product}} belum sampai tahap sangat puas. Kita panggil saja ruang untuk penambahbaikan?",
-            "5": "Saya membeli-belah di {{shop}}. {{product}} sederhana. Kalau nak cerewet, saya nak lebih sikit.",
-            "6": "Saya membeli-belah di {{shop}}. {{product}} antara puas dengan tak cukup. Markah Datuk Bandar pun sementara dulu.",
-            "7": "Saya membeli-belah di {{shop}}. {{product}} tak teruk, tapi awal lagi nak menari tanda menang.",
-            "8": "Saya membeli-belah di {{shop}}. {{product}} agak mencukupi. Cop markah penuh, tunggu dulu.",
-            "9": "Saya membeli-belah di {{shop}}. {{product}}, boleh tahan. Datuk Bandar, awal lagi nak buat muka “kerja dah siap”."
+            "0": "Saya kerap ke {{shop}}. {{product}} ni boleh tahan saja. Datuk Bandar dengar dengan muka boleh tahan juga, ya.",
+            "1": "Saya kerap ke {{shop}}. {{product}}, tambah sikit lagi baru elok. Kuatkan suara saja tak menambah jumlahnya.",
+            "2": "Saya kerap ke {{shop}}. Kepuasan tentang {{product}} di tengah-tengah. Sijil penghargaan masih dalam draf.",
+            "3": "Saya kerap ke {{shop}}. {{product}}, bolehlah. Latihan memuji melambung saya tangguhkan dulu.",
+            "4": "Saya kerap ke {{shop}}. {{product}} belum sampai tahap sangat puas. Kita panggil saja ruang untuk penambahbaikan?",
+            "5": "Saya kerap ke {{shop}}. {{product}} sederhana. Kalau nak cerewet, saya nak lebih sikit.",
+            "6": "Saya kerap ke {{shop}}. {{product}} antara puas dengan tak cukup. Markah Datuk Bandar pun sementara dulu.",
+            "7": "Saya kerap ke {{shop}}. {{product}} tak teruk, tapi awal lagi nak menari tanda menang.",
+            "8": "Saya kerap ke {{shop}}. {{product}} agak mencukupi. Cop markah penuh, tunggu dulu.",
+            "9": "Saya kerap ke {{shop}}. {{product}}, boleh tahan. Datuk Bandar, awal lagi nak buat muka “kerja dah siap”."
           },
           "3": {
-            "0": "Saya membeli-belah di {{shop}}. {{product}} agak memuaskan. Datuk Bandar, boleh angkat penumbuk tanda gembira, kecil-kecil saja.",
-            "1": "Saya membeli-belah di {{shop}}. {{product}}, jumlahnya baik. Yang macam ni, saya memang gembira.",
-            "2": "Saya membeli-belah di {{shop}}. {{product}} secara keseluruhannya memuaskan. Saya tak nak kedekut pujian.",
-            "3": "Saya membeli-belah di {{shop}}. {{product}} boleh tahan bagus. Cerita bangga Datuk Bandar pendek-pendek saja, ya.",
-            "4": "Saya membeli-belah di {{shop}}. Saya agak puas dengan {{product}}. Pen aduan saya letak dulu.",
-            "5": "Saya membeli-belah di {{shop}}. {{product}} tergolong baik. Datuk Bandar, sesekali biasakan diri dipuji.",
-            "6": "Saya membeli-belah di {{shop}}. {{product}} sekarang ni tak teruk. Saya beri satu anggukan puas hati.",
-            "7": "Saya membeli-belah di {{shop}}. {{product}} agak mencukupi. Sesekali saya bawa berita gembira juga.",
-            "8": "Saya membeli-belah di {{shop}}. {{product}}, saya lebih kepada puas. Datuk Bandar, jangan guna muka tu untuk poster kempen.",
-            "9": "Saya membeli-belah di {{shop}}. Pasal {{product}}, sekarang saya ada benda baik nak cakap. Dengar tak tadi?"
+            "0": "Saya kerap ke {{shop}}. {{product}} agak memuaskan. Datuk Bandar, boleh angkat penumbuk tanda gembira, kecil-kecil saja.",
+            "1": "Saya kerap ke {{shop}}. {{product}}, jumlahnya baik. Yang macam ni, saya memang gembira.",
+            "2": "Saya kerap ke {{shop}}. {{product}} secara keseluruhannya memuaskan. Saya tak nak kedekut pujian.",
+            "3": "Saya kerap ke {{shop}}. {{product}} boleh tahan bagus. Cerita bangga Datuk Bandar pendek-pendek saja, ya.",
+            "4": "Saya kerap ke {{shop}}. Saya agak puas dengan {{product}}. Pen aduan saya letak dulu.",
+            "5": "Saya kerap ke {{shop}}. {{product}} tergolong baik. Datuk Bandar, sesekali biasakan diri dipuji.",
+            "6": "Saya kerap ke {{shop}}. {{product}} sekarang ni tak teruk. Saya beri satu anggukan puas hati.",
+            "7": "Saya kerap ke {{shop}}. {{product}} agak mencukupi. Sesekali saya bawa berita gembira juga.",
+            "8": "Saya kerap ke {{shop}}. {{product}}, saya lebih kepada puas. Datuk Bandar, jangan guna muka tu untuk poster kempen.",
+            "9": "Saya kerap ke {{shop}}. Pasal {{product}}, sekarang saya ada benda baik nak cakap. Dengar tak tadi?"
           },
           "4": {
-            "0": "Saya membeli-belah di {{shop}}. Saya sangat puas dengan {{product}}. Datuk Bandar, dengar baik-baik selagi saya memuji.",
-            "1": "Saya membeli-belah di {{shop}}. {{product}} mencukupi, seronok saya. Tak boleh tahan senyum.",
-            "2": "Saya membeli-belah di {{shop}}. Kepuasan tentang {{product}} tinggi. Latihan bertepuk tangan saya tak sia-sia.",
-            "3": "Saya membeli-belah di {{shop}}. {{product}} memang bagus. Datuk Bandar, berlagak tiga saat saja, ya.",
-            "4": "Saya membeli-belah di {{shop}}. Saya puas dengan {{product}}. Saya yang tukang mengadu ni pun boleh rehat sekejap.",
-            "5": "Saya membeli-belah di {{shop}}. {{product}} sebanyak ni buat saya gembira. Terima kasih juga pada Datuk Bandar, sekadarnya.",
-            "6": "Saya membeli-belah di {{shop}}. Kepuasan tentang {{product}} tinggi. Hari ni saya lebih rasa nak bersiul daripada mengadu.",
-            "7": "Saya membeli-belah di {{shop}}. {{product}}, bagus betul. Terima kasih, Datuk Bandar, sebelum saya terlupa.",
-            "8": "Saya membeli-belah di {{shop}}. {{product}} memang mencukupi. Kalau nak berbangga, sekaranglah masanya, Datuk Bandar.",
-            "9": "Saya membeli-belah di {{shop}}. Saya puas dengan {{product}}. Muka bangga Datuk Bandar pun hari ni saya boleh tahan sikit."
+            "0": "Saya kerap ke {{shop}}. Saya sangat puas dengan {{product}}. Datuk Bandar, dengar baik-baik selagi saya memuji.",
+            "1": "Saya kerap ke {{shop}}. {{product}} mencukupi, seronok saya. Tak boleh tahan senyum.",
+            "2": "Saya kerap ke {{shop}}. Kepuasan tentang {{product}} tinggi. Latihan bertepuk tangan saya tak sia-sia.",
+            "3": "Saya kerap ke {{shop}}. {{product}} memang bagus. Datuk Bandar, berlagak tiga saat saja, ya.",
+            "4": "Saya kerap ke {{shop}}. Saya puas dengan {{product}}. Saya yang tukang mengadu ni pun boleh rehat sekejap.",
+            "5": "Saya kerap ke {{shop}}. {{product}} sebanyak ni buat saya gembira. Terima kasih juga pada Datuk Bandar, sekadarnya.",
+            "6": "Saya kerap ke {{shop}}. Kepuasan tentang {{product}} tinggi. Hari ni saya lebih rasa nak bersiul daripada mengadu.",
+            "7": "Saya kerap ke {{shop}}. {{product}}, bagus betul. Terima kasih, Datuk Bandar, sebelum saya terlupa.",
+            "8": "Saya kerap ke {{shop}}. {{product}} memang mencukupi. Kalau nak berbangga, sekaranglah masanya, Datuk Bandar.",
+            "9": "Saya kerap ke {{shop}}. Saya puas dengan {{product}}. Muka bangga Datuk Bandar pun hari ni saya boleh tahan sikit."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}} langsung tak dapat. Duit ada dalam genggaman, tapi puas saya pergi dari kedai ke kedai.",
-            "1": "Saya nak beli {{product}}, tapi tiada siapa yang jual. Datuk Bandar, tahu tak di mana ada?",
+            "0": "{{product}} memang tak cukup langsung. Datuk Bandar, tak boleh buat sesuatu ke?",
+            "1": "{{product}} hampir tiada langsung. Itu pun saya cakap dengan sopan, Datuk Bandar.",
             "2": "Untuk {{product}}, saya cuma dapat {{percent}}% daripada yang saya perlukan.",
-            "3": "{{product}} asyik habis stok. Hidup harian jadi tersekat."
+            "3": "{{product}} terlalu kurang sampai hidup harian jadi tersekat."
           },
           "2": {
             "0": "{{product}} dapat separuh saja. Separuh lagi entah ke mana.",
-            "1": "Saya pusing banyak kedai cari {{product}}. Hasilnya, dapat separuh saja.",
+            "1": "{{product}} separuh cukup, separuh kurang. Tak tahu nak gembira atau tidak.",
             "2": "Untuk {{product}}, dapat {{percent}}% saja daripada yang saya mahu. Selebihnya saya tahan diri.",
             "3": "{{product}} susah betul nak cukup. Datuk Bandar, tolong ambil perhatian sikit."
           },
           "4": {
-            "0": "{{product}} biasanya dapat, cuma sekali-sekala habis stok.",
-            "1": "{{product}}? Hampir tiada masalah. Kadang-kadang saja terlepas beli.",
+            "0": "{{product}} biasanya cukup, cuma sekali-sekala tak cukup.",
+            "1": "{{product}}? Hampir tiada masalah. Kadang-kadang saja kurang sikit.",
             "2": "Untuk {{product}}, saya dapat lebih kurang {{percent}}%. Sikit lagi cukup.",
-            "3": "{{product}} ada kalanya habis dijual. Masih boleh diterima."
+            "3": "{{product}} ada kalanya kurang. Masih boleh diterima."
           }
         },
         "food_retail": {

@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Onde faço compras: {{shop}}. {{product}}: falta muito para me contentar. Aceno de cabeça do Prefeito não resolve.",
-            "1": "Onde faço compras: {{shop}}. {{product}}: queria bem mais. Pedidos, pelo menos, tenho de sobra.",
-            "2": "Onde faço compras: {{shop}}. {{product}}: a quantidade está longe de satisfazer. Suspiros extras, isso eu posso fornecer.",
-            "3": "Onde faço compras: {{shop}}. {{product}}: quero bem mais que só um pouquinho. Prefeito, anote essa parte.",
-            "4": "Onde faço compras: {{shop}}. {{product}}: minha satisfação nem começou o aquecimento ainda.",
-            "5": "Onde faço compras: {{shop}}. {{product}}: a quantidade está bem baixa. Se desse para aumentar com a imaginação, seria fácil.",
-            "6": "Onde faço compras: {{shop}}. {{product}}: dizer que isso satisfaz seria forçar a barra. Nem nos seus discursos colaria, Prefeito.",
-            "7": "Onde faço compras: {{shop}}. {{product}}: sobre o quanto falta, dá para fazer um discurso bem longo. Quer ouvir?",
-            "8": "Onde faço compras: {{shop}}. {{product}}: essa quantidade não me satisfaz nem de longe. Vai ter espaço no formulário de pedidos?",
-            "9": "Onde faço compras: {{shop}}. {{product}}: ainda quero muito mais. Prefeito, nada de fingir que ouviu."
+            "0": "Lugar que frequento: {{shop}}. {{product}}: falta muito para me contentar. Aceno de cabeça do Prefeito não resolve.",
+            "1": "Lugar que frequento: {{shop}}. {{product}}: queria bem mais. Pedidos, pelo menos, tenho de sobra.",
+            "2": "Lugar que frequento: {{shop}}. {{product}}: a quantidade está longe de satisfazer. Suspiros extras, isso eu posso fornecer.",
+            "3": "Lugar que frequento: {{shop}}. {{product}}: quero bem mais que só um pouquinho. Prefeito, anote essa parte.",
+            "4": "Lugar que frequento: {{shop}}. {{product}}: minha satisfação nem começou o aquecimento ainda.",
+            "5": "Lugar que frequento: {{shop}}. {{product}}: a quantidade está bem baixa. Se desse para aumentar com a imaginação, seria fácil.",
+            "6": "Lugar que frequento: {{shop}}. {{product}}: dizer que isso satisfaz seria forçar a barra. Nem nos seus discursos colaria, Prefeito.",
+            "7": "Lugar que frequento: {{shop}}. {{product}}: sobre o quanto falta, dá para fazer um discurso bem longo. Quer ouvir?",
+            "8": "Lugar que frequento: {{shop}}. {{product}}: essa quantidade não me satisfaz nem de longe. Vai ter espaço no formulário de pedidos?",
+            "9": "Lugar que frequento: {{shop}}. {{product}}: ainda quero muito mais. Prefeito, nada de fingir que ouviu."
           },
           "1": {
-            "0": "Onde faço compras: {{shop}}. {{product}}: essa quantidade deixa a desejar. E não aumenta na base da força de vontade.",
-            "1": "Onde faço compras: {{shop}}. {{product}}: um pouco mais me deixaria feliz. Mais do que uns “aham” do Prefeito, de preferência.",
-            "2": "Onde faço compras: {{shop}}. {{product}}: ainda não dá para estufar o peito de satisfação. Estufar só o peito não adianta, né?",
-            "3": "Onde faço compras: {{shop}}. {{product}}: queria mais. Falei baixinho por educação. Deu para ouvir?",
-            "4": "Onde faço compras: {{shop}}. {{product}}: não é a ponto de dançar de alegria. Mas a coreografia eu vou bolando.",
-            "5": "Onde faço compras: {{shop}}. {{product}}: está meio pouco. A palavra “satisfação” fica guardada para mais tarde.",
-            "6": "Onde faço compras: {{shop}}. {{product}}: que falta, falta. Os aplausos para o Prefeito estão mais tímidos por enquanto.",
-            "7": "Onde faço compras: {{shop}}. {{product}}: ainda falta um bom caminho até a satisfação. E não é caminho que se faça a pé.",
-            "8": "Onde faço compras: {{shop}}. {{product}}: queria que tivesse um pouco mais. Fica registrado o pedido.",
-            "9": "Onde faço compras: {{shop}}. {{product}}: nesse assunto, ainda tenho queixas. Prefeito, não vá embora agora."
+            "0": "Lugar que frequento: {{shop}}. {{product}}: essa quantidade deixa a desejar. E não aumenta na base da força de vontade.",
+            "1": "Lugar que frequento: {{shop}}. {{product}}: um pouco mais me deixaria feliz. Mais do que uns “aham” do Prefeito, de preferência.",
+            "2": "Lugar que frequento: {{shop}}. {{product}}: ainda não dá para estufar o peito de satisfação. Estufar só o peito não adianta, né?",
+            "3": "Lugar que frequento: {{shop}}. {{product}}: queria mais. Falei baixinho por educação. Deu para ouvir?",
+            "4": "Lugar que frequento: {{shop}}. {{product}}: não é a ponto de dançar de alegria. Mas a coreografia eu vou bolando.",
+            "5": "Lugar que frequento: {{shop}}. {{product}}: está meio pouco. A palavra “satisfação” fica guardada para mais tarde.",
+            "6": "Lugar que frequento: {{shop}}. {{product}}: que falta, falta. Os aplausos para o Prefeito estão mais tímidos por enquanto.",
+            "7": "Lugar que frequento: {{shop}}. {{product}}: ainda falta um bom caminho até a satisfação. E não é caminho que se faça a pé.",
+            "8": "Lugar que frequento: {{shop}}. {{product}}: queria que tivesse um pouco mais. Fica registrado o pedido.",
+            "9": "Lugar que frequento: {{shop}}. {{product}}: nesse assunto, ainda tenho queixas. Prefeito, não vá embora agora."
           },
           "2": {
-            "0": "Onde faço compras: {{shop}}. {{product}}: mais ou menos. Pode ouvir com essa mesma cara de mais ou menos, Prefeito.",
-            "1": "Onde faço compras: {{shop}}. {{product}}: um pouquinho mais seria bom. Pena que aumentar a voz não aumenta a quantidade.",
-            "2": "Onde faço compras: {{shop}}. {{product}}: a satisfação está lá pelo meio. O diploma de honra ao mérito ainda é rascunho.",
-            "3": "Onde faço compras: {{shop}}. {{product}}: razoável, acho. O ensaio dos elogios rasgados fica para depois.",
-            "4": "Onde faço compras: {{shop}}. {{product}}: não chega a encantar. Vamos chamar de margem para melhorar?",
-            "5": "Onde faço compras: {{shop}}. {{product}}: na medida. Se for para pedir, queria um pouco mais.",
-            "6": "Onde faço compras: {{shop}}. {{product}}: meio-termo entre satisfação e falta. Sua nota fica provisória, Prefeito.",
-            "7": "Onde faço compras: {{shop}}. {{product}}: nada mal, mas ainda é cedo para a dança da vitória.",
-            "8": "Onde faço compras: {{shop}}. {{product}}: dá para o gasto. O carimbo de nota dez vai ter que esperar.",
-            "9": "Onde faço compras: {{shop}}. {{product}}: razoável. Prefeito, ainda é cedo para essa cara de “missão cumprida”."
+            "0": "Lugar que frequento: {{shop}}. {{product}}: mais ou menos. Pode ouvir com essa mesma cara de mais ou menos, Prefeito.",
+            "1": "Lugar que frequento: {{shop}}. {{product}}: um pouquinho mais seria bom. Pena que aumentar a voz não aumenta a quantidade.",
+            "2": "Lugar que frequento: {{shop}}. {{product}}: a satisfação está lá pelo meio. O diploma de honra ao mérito ainda é rascunho.",
+            "3": "Lugar que frequento: {{shop}}. {{product}}: razoável, acho. O ensaio dos elogios rasgados fica para depois.",
+            "4": "Lugar que frequento: {{shop}}. {{product}}: não chega a encantar. Vamos chamar de margem para melhorar?",
+            "5": "Lugar que frequento: {{shop}}. {{product}}: na medida. Se for para pedir, queria um pouco mais.",
+            "6": "Lugar que frequento: {{shop}}. {{product}}: meio-termo entre satisfação e falta. Sua nota fica provisória, Prefeito.",
+            "7": "Lugar que frequento: {{shop}}. {{product}}: nada mal, mas ainda é cedo para a dança da vitória.",
+            "8": "Lugar que frequento: {{shop}}. {{product}}: dá para o gasto. O carimbo de nota dez vai ter que esperar.",
+            "9": "Lugar que frequento: {{shop}}. {{product}}: razoável. Prefeito, ainda é cedo para essa cara de “missão cumprida”."
           },
           "3": {
-            "0": "Onde faço compras: {{shop}}. {{product}}: estou bem contente. Prefeito, agora pode comemorar com um soquinho no ar.",
-            "1": "Onde faço compras: {{shop}}. {{product}}: quantidade boa. Isso me deixa feliz, sinceramente.",
-            "2": "Onde faço compras: {{shop}}. {{product}}: no geral, satisfaz. Não vou economizar nos elogios.",
-            "3": "Onde faço compras: {{shop}}. {{product}}: bem bom. Prefeito, a autopromoção, curtinha, por favor.",
-            "4": "Onde faço compras: {{shop}}. {{product}}: me satisfaz bastante. Nesta parte, a caneta das reclamações fica na mesa.",
-            "5": "Onde faço compras: {{shop}}. {{product}}: diria que está bom. Prefeito, vá se acostumando a receber elogio de vez em quando.",
-            "6": "Onde faço compras: {{shop}}. {{product}}: do jeito que está, nada mal. Aqui vai um aceno de aprovação.",
-            "7": "Onde faço compras: {{shop}}. {{product}}: tem bastante. Notícia boa eu também dou, de vez em quando.",
-            "8": "Onde faço compras: {{shop}}. {{product}}: puxando para o lado da satisfação. Prefeito, não vá usar essa cara no cartaz de campanha.",
-            "9": "Onde faço compras: {{shop}}. {{product}}: nesse assunto, agora só tenho coisas boas a dizer. Ouviu direitinho?"
+            "0": "Lugar que frequento: {{shop}}. {{product}}: estou bem contente. Prefeito, agora pode comemorar com um soquinho no ar.",
+            "1": "Lugar que frequento: {{shop}}. {{product}}: quantidade boa. Isso me deixa feliz, sinceramente.",
+            "2": "Lugar que frequento: {{shop}}. {{product}}: no geral, satisfaz. Não vou economizar nos elogios.",
+            "3": "Lugar que frequento: {{shop}}. {{product}}: bem bom. Prefeito, a autopromoção, curtinha, por favor.",
+            "4": "Lugar que frequento: {{shop}}. {{product}}: me satisfaz bastante. Nesta parte, a caneta das reclamações fica na mesa.",
+            "5": "Lugar que frequento: {{shop}}. {{product}}: diria que está bom. Prefeito, vá se acostumando a receber elogio de vez em quando.",
+            "6": "Lugar que frequento: {{shop}}. {{product}}: do jeito que está, nada mal. Aqui vai um aceno de aprovação.",
+            "7": "Lugar que frequento: {{shop}}. {{product}}: tem bastante. Notícia boa eu também dou, de vez em quando.",
+            "8": "Lugar que frequento: {{shop}}. {{product}}: puxando para o lado da satisfação. Prefeito, não vá usar essa cara no cartaz de campanha.",
+            "9": "Lugar que frequento: {{shop}}. {{product}}: nesse assunto, agora só tenho coisas boas a dizer. Ouviu direitinho?"
           },
           "4": {
-            "0": "Onde faço compras: {{shop}}. {{product}}: estou muito contente. Prefeito, aproveite para ouvir enquanto estou elogiando.",
-            "1": "Onde faço compras: {{shop}}. {{product}}: tem de sobra, que alegria. Não consigo segurar o sorriso.",
-            "2": "Onde faço compras: {{shop}}. {{product}}: satisfação lá em cima. Ainda bem que treinei os aplausos.",
-            "3": "Onde faço compras: {{shop}}. {{product}}: muito bom mesmo. Prefeito, você tem três segundos para se gabar.",
-            "4": "Onde faço compras: {{shop}}. {{product}}: me satisfaz. Até eu, da seção de reclamações, posso tirar uma folga.",
-            "5": "Onde faço compras: {{shop}}. {{product}}: desse jeito, fico feliz. Vou até agradecer ao Prefeito, para constar.",
-            "6": "Onde faço compras: {{shop}}. {{product}}: satisfação alta. Hoje é mais cantarolar que reclamar.",
-            "7": "Onde faço compras: {{shop}}. {{product}}: que beleza. Deixa eu agradecer ao Prefeito antes que eu esqueça.",
-            "8": "Onde faço compras: {{shop}}. {{product}}: sensação de fartura total. Se for para se gabar, a hora é agora, Prefeito.",
-            "9": "Onde faço compras: {{shop}}. {{product}}: estou contente. Hoje até aguento um pouco da sua cara de quem se acha, Prefeito."
+            "0": "Lugar que frequento: {{shop}}. {{product}}: estou muito contente. Prefeito, aproveite para ouvir enquanto estou elogiando.",
+            "1": "Lugar que frequento: {{shop}}. {{product}}: tem de sobra, que alegria. Não consigo segurar o sorriso.",
+            "2": "Lugar que frequento: {{shop}}. {{product}}: satisfação lá em cima. Ainda bem que treinei os aplausos.",
+            "3": "Lugar que frequento: {{shop}}. {{product}}: muito bom mesmo. Prefeito, você tem três segundos para se gabar.",
+            "4": "Lugar que frequento: {{shop}}. {{product}}: me satisfaz. Até eu, da seção de reclamações, posso tirar uma folga.",
+            "5": "Lugar que frequento: {{shop}}. {{product}}: desse jeito, fico feliz. Vou até agradecer ao Prefeito, para constar.",
+            "6": "Lugar que frequento: {{shop}}. {{product}}: satisfação alta. Hoje é mais cantarolar que reclamar.",
+            "7": "Lugar que frequento: {{shop}}. {{product}}: que beleza. Deixa eu agradecer ao Prefeito antes que eu esqueça.",
+            "8": "Lugar que frequento: {{shop}}. {{product}}: sensação de fartura total. Se for para se gabar, a hora é agora, Prefeito.",
+            "9": "Lugar que frequento: {{shop}}. {{product}}: estou contente. Hoje até aguento um pouco da sua cara de quem se acha, Prefeito."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Não encontro de jeito nenhum. Rodo loja por loja com o dinheiro na mão.",
-            "1": "{{product}}: quero comprar, mas ninguém vende. Prefeito, sabe onde tem?",
+            "0": "{{product}}: está faltando demais. Prefeito, não dá para fazer alguma coisa?",
+            "1": "{{product}}: quase nada. E essa é a versão educada, prefeito.",
             "2": "{{product}}: só consegui {{percent}}% do que eu queria.",
-            "3": "{{product}}: sempre em falta. Assim a vida não anda."
+            "3": "{{product}}: falta tanto que assim a vida não anda."
           },
           "2": {
             "0": "{{product}}: só consigo mais ou menos metade. Onde será que está o resto?",
-            "1": "{{product}}: rodei várias lojas atrás. Resultado: metade do que eu queria.",
+            "1": "{{product}}: metade dá, metade falta. Não sei se comemoro.",
             "2": "{{product}}: só {{percent}}% do que eu queria. O resto, fico sem.",
             "3": "{{product}}: nunca consigo o suficiente. Prefeito, dá uma olhada nisso."
           },
           "4": {
-            "0": "{{product}}: em geral eu consigo, mas às vezes está em falta.",
-            "1": "{{product}}: quase sem problema. Só de vez em quando perco a chance de comprar.",
+            "0": "{{product}}: em geral é suficiente, mas às vezes falta um pouco.",
+            "1": "{{product}}: quase sem problema. Só de vez em quando fica um pouquinho abaixo.",
             "2": "{{product}}: consegui uns {{percent}}%. Falta pouco.",
-            "3": "{{product}}: às vezes acaba. Bom, dá pra tolerar."
+            "3": "{{product}}: às vezes fica devendo. Bom, dá pra tolerar."
           }
         },
         "food_retail": {

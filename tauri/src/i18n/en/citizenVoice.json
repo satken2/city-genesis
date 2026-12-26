@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "I shop at {{shop}}. {{product}}: I'm really not getting enough to feel satisfied. Nodding won't fix that, Mayor.",
-            "1": "I shop at {{shop}}. {{product}}: I'd like a lot more. I've got a mountain of requests, at least.",
-            "2": "I shop at {{shop}}. {{product}}: the amount falls well short of satisfying me. I can supply extra sighs, though.",
-            "3": "I shop at {{shop}}. {{product}}: I want more than just a little extra. Write that bit down, Mayor.",
-            "4": "I shop at {{shop}}. {{product}}: my satisfaction hasn't even started warming up yet.",
-            "5": "I shop at {{shop}}. {{product}}: the amount is pretty low. If only imagining more actually worked.",
-            "6": "I shop at {{shop}}. {{product}}: calling this satisfying would be a stretch. Even for your speeches, Mayor.",
-            "7": "I shop at {{shop}}. {{product}}: I could give a very long speech about wanting more. Got time?",
-            "8": "I shop at {{shop}}. {{product}}: I'm nowhere near happy with this amount. Is there enough room on the feedback form?",
-            "9": "I shop at {{shop}}. {{product}}: I'm still wishing for much more. Don't just pretend you heard me, Mayor."
+            "0": "I often go to {{shop}}. {{product}}: I'm really not getting enough to feel satisfied. Nodding won't fix that, Mayor.",
+            "1": "I often go to {{shop}}. {{product}}: I'd like a lot more. I've got a mountain of requests, at least.",
+            "2": "I often go to {{shop}}. {{product}}: the amount falls well short of satisfying me. I can supply extra sighs, though.",
+            "3": "I often go to {{shop}}. {{product}}: I want more than just a little extra. Write that bit down, Mayor.",
+            "4": "I often go to {{shop}}. {{product}}: my satisfaction hasn't even started warming up yet.",
+            "5": "I often go to {{shop}}. {{product}}: the amount is pretty low. If only imagining more actually worked.",
+            "6": "I often go to {{shop}}. {{product}}: calling this satisfying would be a stretch. Even for your speeches, Mayor.",
+            "7": "I often go to {{shop}}. {{product}}: I could give a very long speech about wanting more. Got time?",
+            "8": "I often go to {{shop}}. {{product}}: I'm nowhere near happy with this amount. Is there enough room on the feedback form?",
+            "9": "I often go to {{shop}}. {{product}}: I'm still wishing for much more. Don't just pretend you heard me, Mayor."
           },
           "1": {
-            "0": "I shop at {{shop}}. {{product}}: this amount leaves me wanting more. Enthusiasm doesn't increase it, sadly.",
-            "1": "I shop at {{shop}}. {{product}}: I'd be happier with more. More than a few reassuring noises, Mayor.",
-            "2": "I shop at {{shop}}. {{product}}: I can't proudly call this satisfying yet. Puffing out my chest won't help.",
-            "3": "I shop at {{shop}}. {{product}}: I'd like more. I said it quietly to be polite. Did you catch that?",
-            "4": "I shop at {{shop}}. {{product}}: not enough to make me dance for joy. I'll work on the choreography, though.",
-            "5": "I shop at {{shop}}. {{product}}: a bit on the low side. I'll save the word \"satisfied\" for later.",
-            "6": "I shop at {{shop}}. {{product}}: I definitely want more. My applause for you is on the quiet side for now, Mayor.",
-            "7": "I shop at {{shop}}. {{product}}: satisfaction is still some way off. Sadly, I can't just walk there.",
-            "8": "I shop at {{shop}}. {{product}}: I'd like things to be a bit more plentiful. Just making my wish clear.",
-            "9": "I shop at {{shop}}. {{product}}: I've still got complaints. Don't leave just yet, Mayor."
+            "0": "I often go to {{shop}}. {{product}}: this amount leaves me wanting more. Enthusiasm doesn't increase it, sadly.",
+            "1": "I often go to {{shop}}. {{product}}: I'd be happier with more. More than a few reassuring noises, Mayor.",
+            "2": "I often go to {{shop}}. {{product}}: I can't proudly call this satisfying yet. Puffing out my chest won't help.",
+            "3": "I often go to {{shop}}. {{product}}: I'd like more. I said it quietly to be polite. Did you catch that?",
+            "4": "I often go to {{shop}}. {{product}}: not enough to make me dance for joy. I'll work on the choreography, though.",
+            "5": "I often go to {{shop}}. {{product}}: a bit on the low side. I'll save the word \"satisfied\" for later.",
+            "6": "I often go to {{shop}}. {{product}}: I definitely want more. My applause for you is on the quiet side for now, Mayor.",
+            "7": "I often go to {{shop}}. {{product}}: satisfaction is still some way off. Sadly, I can't just walk there.",
+            "8": "I often go to {{shop}}. {{product}}: I'd like things to be a bit more plentiful. Just making my wish clear.",
+            "9": "I often go to {{shop}}. {{product}}: I've still got complaints. Don't leave just yet, Mayor."
           },
           "2": {
-            "0": "I shop at {{shop}}. {{product}}: it's so-so. A so-so expression will do, Mayor.",
-            "1": "I shop at {{shop}}. {{product}}: a little more would be nice. Raising my voice won't raise the amount, though.",
-            "2": "I shop at {{shop}}. {{product}}: satisfaction is somewhere in the middle. That award is still a rough draft.",
-            "3": "I shop at {{shop}}. {{product}}: okay, I suppose. I'll hold off on rehearsing the glowing praise.",
-            "4": "I shop at {{shop}}. {{product}}: not quite delighted. Shall we call it room for improvement?",
-            "5": "I shop at {{shop}}. {{product}}: a moderate amount. If I'm being picky, I'd still like more.",
-            "6": "I shop at {{shop}}. {{product}}: halfway between satisfied and wanting more. Your grade is provisional, Mayor.",
-            "7": "I shop at {{shop}}. {{product}}: not bad, but it's a little early for a victory dance.",
-            "8": "I shop at {{shop}}. {{product}}: I'm somewhat satisfied. Hold off on that perfect-score stamp.",
-            "9": "I shop at {{shop}}. {{product}}: fair enough. Too early for that \"job done\" face, Mayor."
+            "0": "I often go to {{shop}}. {{product}}: it's so-so. A so-so expression will do, Mayor.",
+            "1": "I often go to {{shop}}. {{product}}: a little more would be nice. Raising my voice won't raise the amount, though.",
+            "2": "I often go to {{shop}}. {{product}}: satisfaction is somewhere in the middle. That award is still a rough draft.",
+            "3": "I often go to {{shop}}. {{product}}: okay, I suppose. I'll hold off on rehearsing the glowing praise.",
+            "4": "I often go to {{shop}}. {{product}}: not quite delighted. Shall we call it room for improvement?",
+            "5": "I often go to {{shop}}. {{product}}: a moderate amount. If I'm being picky, I'd still like more.",
+            "6": "I often go to {{shop}}. {{product}}: halfway between satisfied and wanting more. Your grade is provisional, Mayor.",
+            "7": "I often go to {{shop}}. {{product}}: not bad, but it's a little early for a victory dance.",
+            "8": "I often go to {{shop}}. {{product}}: I'm somewhat satisfied. Hold off on that perfect-score stamp.",
+            "9": "I often go to {{shop}}. {{product}}: fair enough. Too early for that \"job done\" face, Mayor."
           },
           "3": {
-            "0": "I shop at {{shop}}. {{product}}: I'm pretty happy. You're allowed a small fist pump, Mayor.",
-            "1": "I shop at {{shop}}. {{product}}: a nice amount. I'm honestly happy about that.",
-            "2": "I shop at {{shop}}. {{product}}: mostly satisfying. I won't be stingy with the praise.",
-            "3": "I shop at {{shop}}. {{product}}: pretty good. Keep the victory speech short, Mayor.",
-            "4": "I shop at {{shop}}. {{product}}: I'm quite satisfied. I'll put down the complaint pen for this one.",
-            "5": "I shop at {{shop}}. {{product}}: I'd call it good. Get used to a compliment once in a while, Mayor.",
-            "6": "I shop at {{shop}}. {{product}}: things look good. Here's one approving nod.",
-            "7": "I shop at {{shop}}. {{product}}: fairly plentiful. I do bring happy reports sometimes.",
-            "8": "I shop at {{shop}}. {{product}}: I'm on the satisfied side. Don't put that face on a campaign poster, Mayor.",
-            "9": "I shop at {{shop}}. {{product}}: I've got good things to say right now. Were you listening?"
+            "0": "I often go to {{shop}}. {{product}}: I'm pretty happy. You're allowed a small fist pump, Mayor.",
+            "1": "I often go to {{shop}}. {{product}}: a nice amount. I'm honestly happy about that.",
+            "2": "I often go to {{shop}}. {{product}}: mostly satisfying. I won't be stingy with the praise.",
+            "3": "I often go to {{shop}}. {{product}}: pretty good. Keep the victory speech short, Mayor.",
+            "4": "I often go to {{shop}}. {{product}}: I'm quite satisfied. I'll put down the complaint pen for this one.",
+            "5": "I often go to {{shop}}. {{product}}: I'd call it good. Get used to a compliment once in a while, Mayor.",
+            "6": "I often go to {{shop}}. {{product}}: things look good. Here's one approving nod.",
+            "7": "I often go to {{shop}}. {{product}}: fairly plentiful. I do bring happy reports sometimes.",
+            "8": "I often go to {{shop}}. {{product}}: I'm on the satisfied side. Don't put that face on a campaign poster, Mayor.",
+            "9": "I often go to {{shop}}. {{product}}: I've got good things to say right now. Were you listening?"
           },
           "4": {
-            "0": "I shop at {{shop}}. {{product}}: I'm really satisfied. Listen while I'm actually praising something, Mayor.",
-            "1": "I shop at {{shop}}. {{product}}: I'm happy with how plentiful it is. Can't help smiling.",
-            "2": "I shop at {{shop}}. {{product}}: satisfaction is high. All that clapping practice wasn't wasted.",
-            "3": "I shop at {{shop}}. {{product}}: looking very good. You get three seconds to gloat, Mayor.",
-            "4": "I shop at {{shop}}. {{product}}: I'm satisfied. Even I can take a break from complaint duty.",
-            "5": "I shop at {{shop}}. {{product}}: this amount makes me happy. I'll even thank you, Mayor.",
-            "6": "I shop at {{shop}}. {{product}}: high satisfaction. I'm more likely to hum than complain today.",
-            "7": "I shop at {{shop}}. {{product}}: lovely. Let me thank you before I forget, Mayor.",
-            "8": "I shop at {{shop}}. {{product}}: I'm feeling well satisfied. Now's your chance to brag, Mayor.",
-            "9": "I shop at {{shop}}. {{product}}: I'm happy. I can even tolerate your smug face a little today, Mayor."
+            "0": "I often go to {{shop}}. {{product}}: I'm really satisfied. Listen while I'm actually praising something, Mayor.",
+            "1": "I often go to {{shop}}. {{product}}: I'm happy with how plentiful it is. Can't help smiling.",
+            "2": "I often go to {{shop}}. {{product}}: satisfaction is high. All that clapping practice wasn't wasted.",
+            "3": "I often go to {{shop}}. {{product}}: looking very good. You get three seconds to gloat, Mayor.",
+            "4": "I often go to {{shop}}. {{product}}: I'm satisfied. Even I can take a break from complaint duty.",
+            "5": "I often go to {{shop}}. {{product}}: this amount makes me happy. I'll even thank you, Mayor.",
+            "6": "I often go to {{shop}}. {{product}}: high satisfaction. I'm more likely to hum than complain today.",
+            "7": "I often go to {{shop}}. {{product}}: lovely. Let me thank you before I forget, Mayor.",
+            "8": "I often go to {{shop}}. {{product}}: I'm feeling well satisfied. Now's your chance to brag, Mayor.",
+            "9": "I often go to {{shop}}. {{product}}: I'm happy. I can even tolerate your smug face a little today, Mayor."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Can't get any. I'm running around with cash in hand and nowhere to spend it.",
-            "1": "{{product}}: I want some, but nobody's selling. Mayor, any idea where it's hiding?",
+            "0": "{{product}}: I'm badly short. Can't something be done, Mayor?",
+            "1": "{{product}}: hardly any at all. And that's the polite version, Mayor.",
             "2": "{{product}}: I only got {{percent}}% of what I needed.",
-            "3": "{{product}}: sold out every single time. Daily life is grinding to a halt."
+            "3": "{{product}}: so far short that daily life is grinding to a halt."
           },
           "2": {
             "0": "{{product}}: I can only get about half. Where's the other half hiding?",
-            "1": "{{product}}: I tried place after place and came home with about half.",
+            "1": "{{product}}: half enough, half not. Not sure whether to celebrate.",
             "2": "{{product}}: just {{percent}}% of what I wanted. I'm making do without the rest.",
             "3": "{{product}}: I can never get quite enough. Mayor, maybe give it a little thought?"
           },
           "4": {
-            "0": "{{product}}: I can usually get it, but now and then it's sold out.",
+            "0": "{{product}}: usually enough, but now and then I come up short.",
             "1": "{{product}}: hardly a problem. I just miss out once in a while.",
             "2": "{{product}}: I got about {{percent}}%. Almost there.",
-            "3": "{{product}}: sold out sometimes. I can live with it."
+            "3": "{{product}}: a bit short sometimes. I can live with it."
           }
         },
         "food_retail": {

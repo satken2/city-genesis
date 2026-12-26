@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik kom echt veel te kort. Met knikken alleen lost u dat niet op, burgemeester.",
-            "1": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: daar wil ik veel meer van. Aan verzoeken in elk geval geen gebrek.",
-            "2": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: het is nog lang niet genoeg. Extra zuchten kan ik wel leveren.",
-            "3": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: niet een beetje meer, maar véél meer graag. Schrijft u dat even op, burgemeester?",
-            "4": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: mijn tevredenheid is nog niet eens aan de warming-up begonnen.",
-            "5": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: het is maar weinig. Kon ik er maar meer bij fantaseren.",
-            "6": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: dit tevredenstellend noemen gaat te ver. Zelfs voor een van uw toespraken, burgemeester.",
-            "7": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: over hoe weinig het is, kan ik een hele toespraak houden. Heeft u even?",
-            "8": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: met deze hoeveelheid ben ik totaal niet tevreden. Is er wel genoeg ruimte op het klachtenformulier?",
-            "9": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik wil nog altijd een stuk meer. En niet alleen doen alsof u het gehoord hebt, burgemeester."
+            "0": "Ik kom vaak bij {{shop}}. {{product}}: ik kom echt veel te kort. Met knikken alleen lost u dat niet op, burgemeester.",
+            "1": "Ik kom vaak bij {{shop}}. {{product}}: daar wil ik veel meer van. Aan verzoeken in elk geval geen gebrek.",
+            "2": "Ik kom vaak bij {{shop}}. {{product}}: het is nog lang niet genoeg. Extra zuchten kan ik wel leveren.",
+            "3": "Ik kom vaak bij {{shop}}. {{product}}: niet een beetje meer, maar véél meer graag. Schrijft u dat even op, burgemeester?",
+            "4": "Ik kom vaak bij {{shop}}. {{product}}: mijn tevredenheid is nog niet eens aan de warming-up begonnen.",
+            "5": "Ik kom vaak bij {{shop}}. {{product}}: het is maar weinig. Kon ik er maar meer bij fantaseren.",
+            "6": "Ik kom vaak bij {{shop}}. {{product}}: dit tevredenstellend noemen gaat te ver. Zelfs voor een van uw toespraken, burgemeester.",
+            "7": "Ik kom vaak bij {{shop}}. {{product}}: over hoe weinig het is, kan ik een hele toespraak houden. Heeft u even?",
+            "8": "Ik kom vaak bij {{shop}}. {{product}}: met deze hoeveelheid ben ik totaal niet tevreden. Is er wel genoeg ruimte op het klachtenformulier?",
+            "9": "Ik kom vaak bij {{shop}}. {{product}}: ik wil nog altijd een stuk meer. En niet alleen doen alsof u het gehoord hebt, burgemeester."
           },
           "1": {
-            "0": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: zo is het te weinig. En met wilskracht alleen komt er niets bij.",
-            "1": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: iets meer zou fijn zijn. Meer dan een instemmend “hm-hm” van u, burgemeester.",
-            "2": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: trots tevreden ben ik nog niet. En borst vooruit helpt ook niet.",
-            "3": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik wil graag meer. Ik zei het zachtjes, uit beleefdheid. Heeft u het gehoord?",
-            "4": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: niet genoeg voor een vreugdedansje. Aan de pasjes werk ik nog.",
-            "5": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: aan de krappe kant. Het woord “tevreden” bewaar ik nog even.",
-            "6": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: te weinig, dat staat vast. Mijn applaus voor u blijft voorlopig bescheiden, burgemeester.",
-            "7": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: tevreden ben ik nog lang niet. En met een ommetje kom ik er ook niet.",
-            "8": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: dat mag wel wat ruimer. Ik zeg het maar even duidelijk.",
-            "9": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: daar heb ik nog klachten over. Loop nog niet weg, burgemeester."
+            "0": "Ik kom vaak bij {{shop}}. {{product}}: zo is het te weinig. En met wilskracht alleen komt er niets bij.",
+            "1": "Ik kom vaak bij {{shop}}. {{product}}: iets meer zou fijn zijn. Meer dan een instemmend “hm-hm” van u, burgemeester.",
+            "2": "Ik kom vaak bij {{shop}}. {{product}}: trots tevreden ben ik nog niet. En borst vooruit helpt ook niet.",
+            "3": "Ik kom vaak bij {{shop}}. {{product}}: ik wil graag meer. Ik zei het zachtjes, uit beleefdheid. Heeft u het gehoord?",
+            "4": "Ik kom vaak bij {{shop}}. {{product}}: niet genoeg voor een vreugdedansje. Aan de pasjes werk ik nog.",
+            "5": "Ik kom vaak bij {{shop}}. {{product}}: aan de krappe kant. Het woord “tevreden” bewaar ik nog even.",
+            "6": "Ik kom vaak bij {{shop}}. {{product}}: te weinig, dat staat vast. Mijn applaus voor u blijft voorlopig bescheiden, burgemeester.",
+            "7": "Ik kom vaak bij {{shop}}. {{product}}: tevreden ben ik nog lang niet. En met een ommetje kom ik er ook niet.",
+            "8": "Ik kom vaak bij {{shop}}. {{product}}: dat mag wel wat ruimer. Ik zeg het maar even duidelijk.",
+            "9": "Ik kom vaak bij {{shop}}. {{product}}: daar heb ik nog klachten over. Loop nog niet weg, burgemeester."
           },
           "2": {
-            "0": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: gaat wel. Kijkt u er dan ook maar zo-zo bij, burgemeester.",
-            "1": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: een tikje meer mag best. Al wordt het niet meer als ik harder praat.",
-            "2": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: mijn tevredenheid zit ergens in het midden. Die oorkonde is nog maar een kladversie.",
-            "3": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: het kan ermee door. Het lofzingen oefen ik later wel.",
-            "4": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: nog niet echt dolblij. Zullen we het groeipotentieel noemen?",
-            "5": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: redelijk. Al zou ik, als ik eerlijk ben, nog wel wat meer willen.",
-            "6": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: half tevreden, half niet. Uw cijfer is voorlopig, burgemeester.",
-            "7": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: niet slecht, maar voor een overwinningsdansje is het nog te vroeg.",
-            "8": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: redelijk tevreden. Met die tien wacht ik nog even.",
-            "9": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: valt mee. Maar kijk nog niet alsof het klaar is, burgemeester."
+            "0": "Ik kom vaak bij {{shop}}. {{product}}: gaat wel. Kijkt u er dan ook maar zo-zo bij, burgemeester.",
+            "1": "Ik kom vaak bij {{shop}}. {{product}}: een tikje meer mag best. Al wordt het niet meer als ik harder praat.",
+            "2": "Ik kom vaak bij {{shop}}. {{product}}: mijn tevredenheid zit ergens in het midden. Die oorkonde is nog maar een kladversie.",
+            "3": "Ik kom vaak bij {{shop}}. {{product}}: het kan ermee door. Het lofzingen oefen ik later wel.",
+            "4": "Ik kom vaak bij {{shop}}. {{product}}: nog niet echt dolblij. Zullen we het groeipotentieel noemen?",
+            "5": "Ik kom vaak bij {{shop}}. {{product}}: redelijk. Al zou ik, als ik eerlijk ben, nog wel wat meer willen.",
+            "6": "Ik kom vaak bij {{shop}}. {{product}}: half tevreden, half niet. Uw cijfer is voorlopig, burgemeester.",
+            "7": "Ik kom vaak bij {{shop}}. {{product}}: niet slecht, maar voor een overwinningsdansje is het nog te vroeg.",
+            "8": "Ik kom vaak bij {{shop}}. {{product}}: redelijk tevreden. Met die tien wacht ik nog even.",
+            "9": "Ik kom vaak bij {{shop}}. {{product}}: valt mee. Maar kijk nog niet alsof het klaar is, burgemeester."
           },
           "3": {
-            "0": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik ben best tevreden. Een klein vreugdevuistje mag nu wel, burgemeester.",
-            "1": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: een fijne hoeveelheid. Daar ben ik gewoon blij mee.",
-            "2": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: grotendeels tevreden. Ik zal niet zuinig zijn met complimenten.",
-            "3": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: best goed. Houdt u het opscheppen wel kort, burgemeester?",
-            "4": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: behoorlijk tevreden. De klachtenpen leg ik even neer.",
-            "5": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: dat zit wel goed, vind ik. Went u maar eens aan een compliment, burgemeester.",
-            "6": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: zoals het nu gaat, niet slecht. Hier, een goedkeurend knikje.",
-            "7": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: er is aardig wat van. Ik breng heus ook weleens goed nieuws.",
-            "8": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik neig naar tevreden. Gebruik dat gezicht niet voor uw verkiezingsposter, burgemeester.",
-            "9": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: daar kan ik nu iets positiefs over zeggen. Luisterde u wel?"
+            "0": "Ik kom vaak bij {{shop}}. {{product}}: ik ben best tevreden. Een klein vreugdevuistje mag nu wel, burgemeester.",
+            "1": "Ik kom vaak bij {{shop}}. {{product}}: een fijne hoeveelheid. Daar ben ik gewoon blij mee.",
+            "2": "Ik kom vaak bij {{shop}}. {{product}}: grotendeels tevreden. Ik zal niet zuinig zijn met complimenten.",
+            "3": "Ik kom vaak bij {{shop}}. {{product}}: best goed. Houdt u het opscheppen wel kort, burgemeester?",
+            "4": "Ik kom vaak bij {{shop}}. {{product}}: behoorlijk tevreden. De klachtenpen leg ik even neer.",
+            "5": "Ik kom vaak bij {{shop}}. {{product}}: dat zit wel goed, vind ik. Went u maar eens aan een compliment, burgemeester.",
+            "6": "Ik kom vaak bij {{shop}}. {{product}}: zoals het nu gaat, niet slecht. Hier, een goedkeurend knikje.",
+            "7": "Ik kom vaak bij {{shop}}. {{product}}: er is aardig wat van. Ik breng heus ook weleens goed nieuws.",
+            "8": "Ik kom vaak bij {{shop}}. {{product}}: ik neig naar tevreden. Gebruik dat gezicht niet voor uw verkiezingsposter, burgemeester.",
+            "9": "Ik kom vaak bij {{shop}}. {{product}}: daar kan ik nu iets positiefs over zeggen. Luisterde u wel?"
           },
           "4": {
-            "0": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik ben echt tevreden. Luister maar goed, nu ik eens iets prijs, burgemeester.",
-            "1": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: fijn dat er zoveel is. Ik moet er gewoon om glimlachen.",
-            "2": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: zeer tevreden. Al dat oefenen in applaudisseren was niet voor niets.",
-            "3": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: dat ziet er heel goed uit. U mag drie seconden naast uw schoenen lopen, burgemeester.",
-            "4": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik ben tevreden. Zelfs ik kan even pauze nemen van mijn klachtendienst.",
-            "5": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: zoveel, daar word ik blij van. Ik bedank u zelfs, burgemeester.",
-            "6": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: hoge tevredenheid. Vandaag neurie ik eerder dan dat ik klaag.",
-            "7": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: heerlijk. Laat ik u bedanken voor ik het vergeet, burgemeester.",
-            "8": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik voel me flink verwend. Wilt u opscheppen, dan is dit het moment, burgemeester.",
-            "9": "Ik doe mijn boodschappen bij {{shop}}. {{product}}: ik ben tevreden. Vandaag kan ik zelfs uw zelfvoldane gezicht een beetje hebben, burgemeester."
+            "0": "Ik kom vaak bij {{shop}}. {{product}}: ik ben echt tevreden. Luister maar goed, nu ik eens iets prijs, burgemeester.",
+            "1": "Ik kom vaak bij {{shop}}. {{product}}: fijn dat er zoveel is. Ik moet er gewoon om glimlachen.",
+            "2": "Ik kom vaak bij {{shop}}. {{product}}: zeer tevreden. Al dat oefenen in applaudisseren was niet voor niets.",
+            "3": "Ik kom vaak bij {{shop}}. {{product}}: dat ziet er heel goed uit. U mag drie seconden naast uw schoenen lopen, burgemeester.",
+            "4": "Ik kom vaak bij {{shop}}. {{product}}: ik ben tevreden. Zelfs ik kan even pauze nemen van mijn klachtendienst.",
+            "5": "Ik kom vaak bij {{shop}}. {{product}}: zoveel, daar word ik blij van. Ik bedank u zelfs, burgemeester.",
+            "6": "Ik kom vaak bij {{shop}}. {{product}}: hoge tevredenheid. Vandaag neurie ik eerder dan dat ik klaag.",
+            "7": "Ik kom vaak bij {{shop}}. {{product}}: heerlijk. Laat ik u bedanken voor ik het vergeet, burgemeester.",
+            "8": "Ik kom vaak bij {{shop}}. {{product}}: ik voel me flink verwend. Wilt u opscheppen, dan is dit het moment, burgemeester.",
+            "9": "Ik kom vaak bij {{shop}}. {{product}}: ik ben tevreden. Vandaag kan ik zelfs uw zelfvoldane gezicht een beetje hebben, burgemeester."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Nergens te krijgen. Ik loop met geld in mijn hand de ene winkel na de andere af.",
-            "1": "Ik wil {{product}} kopen, maar niemand verkoopt het. Burgemeester, weet u waar het te vinden is?",
+            "0": "{{product}}: ik kom enorm tekort. Burgemeester, kunt u daar niets aan doen?",
+            "1": "{{product}}: zo goed als niets. En dat is nog netjes gezegd, burgemeester.",
             "2": "{{product}}: ik kreeg maar {{percent}}% van wat ik nodig had.",
-            "3": "{{product}} is steeds uitverkocht. Zo loopt het dagelijks leven gewoon vast."
+            "3": "{{product}}: er is zo weinig dat het dagelijks leven gewoon vastloopt."
           },
           "2": {
             "0": "{{product}}: ik krijg maar ongeveer de helft. Waar blijft de rest toch?",
-            "1": "Ik ben voor {{product}} van winkel naar winkel gegaan. Opbrengst: zo'n beetje de helft.",
+            "1": "{{product}}: half genoeg, half te weinig. Geen idee of ik blij moet zijn.",
             "2": "{{product}}: maar {{percent}}% van wat ik wilde. Zonder de rest moet ik het maar doen.",
             "3": "{{product}}: ik krijg nooit genoeg bij elkaar. Burgemeester, let u er eens op?"
           },
           "4": {
-            "0": "{{product}} is meestal wel te krijgen, maar soms is het uitverkocht.",
+            "0": "{{product}}: meestal genoeg, maar soms kom ik wat tekort.",
             "1": "{{product}}? Weinig last van. Heel af en toe grijp ik mis.",
             "2": "{{product}}: ik kreeg ongeveer {{percent}}%. Bijna goed.",
-            "3": "{{product}}: soms uitverkocht. Valt mee, ik kan ermee leven."
+            "3": "{{product}}: soms wat weinig. Valt mee, ik kan ermee leven."
           }
         },
         "food_retail": {

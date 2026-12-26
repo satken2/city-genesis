@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Fac cumpărături la {{shop}}. {{product}}: stau foarte prost. Și nu se rezolvă cu o aprobare din cap, domnule primar.",
-            "1": "Fac cumpărături la {{shop}}. {{product}}: aș vrea mult mai mult. Cereri am cu grămada, măcar atât.",
-            "2": "Fac cumpărături la {{shop}}. {{product}}: cantitatea e departe de ce mi-ar trebui. Oftaturi pot să mai adaug, dacă vrei.",
-            "3": "Fac cumpărături la {{shop}}. {{product}}: nu-mi trebuie puțin mai mult, ci mult mai mult. Notează asta, domnule primar.",
-            "4": "Fac cumpărături la {{shop}}. {{product}}: mulțumirea mea nici n-a început încălzirea.",
-            "5": "Fac cumpărături la {{shop}}. {{product}}: e cam pe sponci. Dac-ar crește cu puterea imaginației, ar fi simplu.",
-            "6": "Fac cumpărături la {{shop}}. {{product}}: să zic că mă mulțumește ar fi cam mult. Nici într-un discurs de-al tău n-ar trece, domnule primar.",
-            "7": "Fac cumpărături la {{shop}}. {{product}}: despre cât de puțin e aș putea ține un discurs lung. Ai timp?",
-            "8": "Fac cumpărături la {{shop}}. {{product}}: cantitatea de acum nu mă mulțumește deloc. Mai e loc pe formularul de sugestii?",
-            "9": "Fac cumpărături la {{shop}}. {{product}}: tot îmi mai trebuie, și încă mult. Și nu te preface doar că m-ai auzit, domnule primar."
+            "0": "Merg des la {{shop}}. {{product}}: stau foarte prost. Și nu se rezolvă cu o aprobare din cap, domnule primar.",
+            "1": "Merg des la {{shop}}. {{product}}: aș vrea mult mai mult. Cereri am cu grămada, măcar atât.",
+            "2": "Merg des la {{shop}}. {{product}}: cantitatea e departe de ce mi-ar trebui. Oftaturi pot să mai adaug, dacă vrei.",
+            "3": "Merg des la {{shop}}. {{product}}: nu-mi trebuie puțin mai mult, ci mult mai mult. Notează asta, domnule primar.",
+            "4": "Merg des la {{shop}}. {{product}}: mulțumirea mea nici n-a început încălzirea.",
+            "5": "Merg des la {{shop}}. {{product}}: e cam pe sponci. Dac-ar crește cu puterea imaginației, ar fi simplu.",
+            "6": "Merg des la {{shop}}. {{product}}: să zic că mă mulțumește ar fi cam mult. Nici într-un discurs de-al tău n-ar trece, domnule primar.",
+            "7": "Merg des la {{shop}}. {{product}}: despre cât de puțin e aș putea ține un discurs lung. Ai timp?",
+            "8": "Merg des la {{shop}}. {{product}}: cantitatea de acum nu mă mulțumește deloc. Mai e loc pe formularul de sugestii?",
+            "9": "Merg des la {{shop}}. {{product}}: tot îmi mai trebuie, și încă mult. Și nu te preface doar că m-ai auzit, domnule primar."
           },
           "1": {
-            "0": "Fac cumpărături la {{shop}}. {{product}}: la nivelul ăsta, mă lasă cu poftă. Și entuziasmul nu ajută, din păcate.",
-            "1": "Fac cumpărături la {{shop}}. {{product}}: m-ar bucura ceva mai mult. Mai mult decât niște „da, da” liniștitoare, domnule primar.",
-            "2": "Fac cumpărături la {{shop}}. {{product}}: încă nu mă pot lăuda. Degeaba umflu pieptul.",
-            "3": "Fac cumpărături la {{shop}}. {{product}}: aș mai vrea. Am zis-o încet, din politețe. Ai auzit?",
-            "4": "Fac cumpărături la {{shop}}. {{product}}: nu-i chiar de dansat de bucurie. Coregrafia o pregătesc oricum.",
-            "5": "Fac cumpărături la {{shop}}. {{product}}: cam puțin. Cuvântul „mulțumire” îl păstrez pentru mai târziu.",
-            "6": "Fac cumpărături la {{shop}}. {{product}}: clar mai e loc de mai bine. Și aplauzele pentru tine sunt cam timide deocamdată, domnule primar.",
-            "7": "Fac cumpărături la {{shop}}. {{product}}: până la mulțumire mai e cale lungă. Și nu e una pe care s-o faci la plimbare.",
-            "8": "Fac cumpărături la {{shop}}. {{product}}: aș vrea să fie ceva mai din belșug. Doar să se știe ce-mi doresc.",
-            "9": "Fac cumpărături la {{shop}}. {{product}}: încă am nemulțumiri. Nu pleca încă, domnule primar."
+            "0": "Merg des la {{shop}}. {{product}}: la nivelul ăsta, mă lasă cu poftă. Și entuziasmul nu ajută, din păcate.",
+            "1": "Merg des la {{shop}}. {{product}}: m-ar bucura ceva mai mult. Mai mult decât niște „da, da” liniștitoare, domnule primar.",
+            "2": "Merg des la {{shop}}. {{product}}: încă nu mă pot lăuda. Degeaba umflu pieptul.",
+            "3": "Merg des la {{shop}}. {{product}}: aș mai vrea. Am zis-o încet, din politețe. Ai auzit?",
+            "4": "Merg des la {{shop}}. {{product}}: nu-i chiar de dansat de bucurie. Coregrafia o pregătesc oricum.",
+            "5": "Merg des la {{shop}}. {{product}}: cam puțin. Cuvântul „mulțumire” îl păstrez pentru mai târziu.",
+            "6": "Merg des la {{shop}}. {{product}}: clar mai e loc de mai bine. Și aplauzele pentru tine sunt cam timide deocamdată, domnule primar.",
+            "7": "Merg des la {{shop}}. {{product}}: până la mulțumire mai e cale lungă. Și nu e una pe care s-o faci la plimbare.",
+            "8": "Merg des la {{shop}}. {{product}}: aș vrea să fie ceva mai din belșug. Doar să se știe ce-mi doresc.",
+            "9": "Merg des la {{shop}}. {{product}}: încă am nemulțumiri. Nu pleca încă, domnule primar."
           },
           "2": {
-            "0": "Fac cumpărături la {{shop}}. {{product}}: așa și-așa. Poți s-asculți cu o mutră pe măsură, domnule primar.",
-            "1": "Fac cumpărături la {{shop}}. {{product}}: ar mai merge un pic. Și nu, dacă ridic vocea, nu crește cantitatea.",
-            "2": "Fac cumpărături la {{shop}}. {{product}}: mulțumirea e pe la mijloc. Diploma e încă în ciornă.",
-            "3": "Fac cumpărături la {{shop}}. {{product}}: merge, cât de cât. Repetiția pentru laude o mai amân.",
-            "4": "Fac cumpărături la {{shop}}. {{product}}: nu-i chiar de entuziasm. Să-i zicem potențial de creștere?",
-            "5": "Fac cumpărături la {{shop}}. {{product}}: cantitate potrivită. Dacă e să cer mult, aș mai vrea un pic.",
-            "6": "Fac cumpărături la {{shop}}. {{product}}: la jumătatea drumului între mulțumire și „mai vreau”. Nota ta e provizorie, domnule primar.",
-            "7": "Fac cumpărături la {{shop}}. {{product}}: nu-i rău, dar e cam devreme pentru dansul victoriei.",
-            "8": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește cât de cât. Ștampila cu nota zece mai așteaptă.",
-            "9": "Fac cumpărături la {{shop}}. {{product}}: acceptabil. E cam devreme pentru mutra de „gata, am rezolvat”, domnule primar."
+            "0": "Merg des la {{shop}}. {{product}}: așa și-așa. Poți s-asculți cu o mutră pe măsură, domnule primar.",
+            "1": "Merg des la {{shop}}. {{product}}: ar mai merge un pic. Și nu, dacă ridic vocea, nu crește cantitatea.",
+            "2": "Merg des la {{shop}}. {{product}}: mulțumirea e pe la mijloc. Diploma e încă în ciornă.",
+            "3": "Merg des la {{shop}}. {{product}}: merge, cât de cât. Repetiția pentru laude o mai amân.",
+            "4": "Merg des la {{shop}}. {{product}}: nu-i chiar de entuziasm. Să-i zicem potențial de creștere?",
+            "5": "Merg des la {{shop}}. {{product}}: cantitate potrivită. Dacă e să cer mult, aș mai vrea un pic.",
+            "6": "Merg des la {{shop}}. {{product}}: la jumătatea drumului între mulțumire și „mai vreau”. Nota ta e provizorie, domnule primar.",
+            "7": "Merg des la {{shop}}. {{product}}: nu-i rău, dar e cam devreme pentru dansul victoriei.",
+            "8": "Merg des la {{shop}}. {{product}}: mă mulțumește cât de cât. Ștampila cu nota zece mai așteaptă.",
+            "9": "Merg des la {{shop}}. {{product}}: acceptabil. E cam devreme pentru mutra de „gata, am rezolvat”, domnule primar."
           },
           "3": {
-            "0": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește destul de bine. Un pumn mic ridicat îți e permis, domnule primar.",
-            "1": "Fac cumpărături la {{shop}}. {{product}}: cantitate bună. Chestiile astea chiar mă bucură.",
-            "2": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește în mare parte. Nu mai drămuiesc laudele.",
-            "3": "Fac cumpărături la {{shop}}. {{product}}: merge chiar bine. Discursul de laudă de sine – scurt, te rog, domnule primar.",
-            "4": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește bine. Aici las jos pixul de reclamații.",
-            "5": "Fac cumpărături la {{shop}}. {{product}}: de partea bună, zic eu. Mai obișnuiește-te și cu complimentele, domnule primar.",
-            "6": "Fac cumpărături la {{shop}}. {{product}}: lucrurile arată bine. Uite, primești o aprobare din cap.",
-            "7": "Fac cumpărături la {{shop}}. {{product}}: destul de din belșug. Mai aduc și vești bune din când în când.",
-            "8": "Fac cumpărături la {{shop}}. {{product}}: înclin spre mulțumire. Doar nu pune mutra asta pe un afiș electoral, domnule primar.",
-            "9": "Fac cumpărături la {{shop}}. {{product}}: acum am numai vorbe bune. Ai ascultat?"
+            "0": "Merg des la {{shop}}. {{product}}: mă mulțumește destul de bine. Un pumn mic ridicat îți e permis, domnule primar.",
+            "1": "Merg des la {{shop}}. {{product}}: cantitate bună. Chestiile astea chiar mă bucură.",
+            "2": "Merg des la {{shop}}. {{product}}: mă mulțumește în mare parte. Nu mai drămuiesc laudele.",
+            "3": "Merg des la {{shop}}. {{product}}: merge chiar bine. Discursul de laudă de sine – scurt, te rog, domnule primar.",
+            "4": "Merg des la {{shop}}. {{product}}: mă mulțumește bine. Aici las jos pixul de reclamații.",
+            "5": "Merg des la {{shop}}. {{product}}: de partea bună, zic eu. Mai obișnuiește-te și cu complimentele, domnule primar.",
+            "6": "Merg des la {{shop}}. {{product}}: lucrurile arată bine. Uite, primești o aprobare din cap.",
+            "7": "Merg des la {{shop}}. {{product}}: destul de din belșug. Mai aduc și vești bune din când în când.",
+            "8": "Merg des la {{shop}}. {{product}}: înclin spre mulțumire. Doar nu pune mutra asta pe un afiș electoral, domnule primar.",
+            "9": "Merg des la {{shop}}. {{product}}: acum am numai vorbe bune. Ai ascultat?"
           },
           "4": {
-            "0": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește din plin. Ascultă cât timp chiar laud ceva, domnule primar.",
-            "1": "Fac cumpărături la {{shop}}. {{product}}: din belșug, și asta mă bucură. Nu-mi pot ascunde zâmbetul.",
-            "2": "Fac cumpărături la {{shop}}. {{product}}: mulțumirea e mare. Toate repetițiile de aplauze n-au fost degeaba.",
-            "3": "Fac cumpărături la {{shop}}. {{product}}: arată foarte bine. Ai trei secunde să te umfli în pene, domnule primar.",
-            "4": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește. Chiar și biroul meu de reclamații ia o pauză.",
-            "5": "Fac cumpărături la {{shop}}. {{product}}: așa, mă bucură. Îți mulțumesc și ție, de formă, domnule primar.",
-            "6": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește din plin. Azi îmi vine mai degrabă să fredonez decât să mă plâng.",
-            "7": "Fac cumpărături la {{shop}}. {{product}}: super! Îți mulțumesc până nu uit, domnule primar.",
-            "8": "Fac cumpărături la {{shop}}. {{product}}: stau foarte bine. Dacă vrei să te lauzi, acum e momentul, domnule primar.",
-            "9": "Fac cumpărături la {{shop}}. {{product}}: mă mulțumește. Azi îți suport chiar și mutra de învingător, domnule primar."
+            "0": "Merg des la {{shop}}. {{product}}: mă mulțumește din plin. Ascultă cât timp chiar laud ceva, domnule primar.",
+            "1": "Merg des la {{shop}}. {{product}}: din belșug, și asta mă bucură. Nu-mi pot ascunde zâmbetul.",
+            "2": "Merg des la {{shop}}. {{product}}: mulțumirea e mare. Toate repetițiile de aplauze n-au fost degeaba.",
+            "3": "Merg des la {{shop}}. {{product}}: arată foarte bine. Ai trei secunde să te umfli în pene, domnule primar.",
+            "4": "Merg des la {{shop}}. {{product}}: mă mulțumește. Chiar și biroul meu de reclamații ia o pauză.",
+            "5": "Merg des la {{shop}}. {{product}}: așa, mă bucură. Îți mulțumesc și ție, de formă, domnule primar.",
+            "6": "Merg des la {{shop}}. {{product}}: mă mulțumește din plin. Azi îmi vine mai degrabă să fredonez decât să mă plâng.",
+            "7": "Merg des la {{shop}}. {{product}}: super! Îți mulțumesc până nu uit, domnule primar.",
+            "8": "Merg des la {{shop}}. {{product}}: stau foarte bine. Dacă vrei să te lauzi, acum e momentul, domnule primar.",
+            "9": "Merg des la {{shop}}. {{product}}: mă mulțumește. Azi îți suport chiar și mutra de învingător, domnule primar."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Nu găsesc deloc. Umblu cu banii în mână din magazin în magazin.",
-            "1": "Vreau să cumpăr {{product}}, dar nu vinde nimeni. Domnule primar, știi unde se găsește?",
-            "2": "Produs: {{product}}. Am prins doar {{percent}}% din cât îmi trebuia.",
-            "3": "{{product}}: stoc epuizat de fiecare dată. Așa nu se mai poate trăi."
+            "0": "{{product}}: duc mare lipsă. Domnule primar, chiar nu se poate face nimic?",
+            "1": "{{product}}: aproape nimic. Și asta e varianta politicoasă, domnule primar.",
+            "2": "{{product}}: am doar {{percent}}% din cât îmi trebuie.",
+            "3": "{{product}}: lipsa e atât de mare, încât așa nu se mai poate trăi."
           },
           "2": {
-            "0": "{{product}}: găsesc cam jumătate. Oare unde-i restul?",
-            "1": "Am colindat o grămadă de magazine după {{product}}. Am prins cam jumătate.",
+            "0": "{{product}}: am cam jumătate din cât îmi trebuie. Oare unde-i restul?",
+            "1": "{{product}}: pe jumătate destul, pe jumătate prea puțin. Nu știu dacă să mă bucur.",
             "2": "{{product}}: doar {{percent}}% din cât voiam. Pentru rest, strâng din dinți.",
-            "3": "{{product}}: nu reușesc niciodată să iau cât trebuie. Domnule primar, mai uită-te și tu."
+            "3": "{{product}}: niciodată nu e cât trebuie. Domnule primar, mai uită-te și tu."
           },
           "4": {
-            "0": "{{product}}: de obicei găsesc, dar din când în când s-a terminat.",
+            "0": "{{product}}: de obicei ajunge, dar din când în când mai lipsește.",
             "1": "{{product}}: aproape nicio problemă. Doar că mai ratez câte o dată.",
-            "2": "{{product}}: am prins cam {{percent}}%. Mai e puțin.",
-            "3": "{{product}}: uneori se termină. Mă rog, se poate trăi și așa."
+            "2": "{{product}}: am cam {{percent}}%. Mai e puțin.",
+            "3": "{{product}}: uneori e cam puțin. Mă rog, se poate trăi și așa."
           }
         },
         "food_retail": {

@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Jeg handler hos {{shop}}. Men af {{product}} får jeg alt for lidt. Det hjælper ikke, at du nikker, borgmester.",
-            "1": "Jeg handler hos {{shop}}. Når det gælder {{product}}, skal der meget mere til. Klager har jeg til gengæld i stakkevis.",
-            "2": "Jeg handler hos {{shop}}. Men der er langtfra nok {{product}}. Suk kan jeg til gengæld levere i ekstra mængder.",
-            "3": "Jeg handler hos {{shop}}. Når det gælder {{product}}, skal der ikke bare en smule mere til – der skal meget mere til. Skriv det lige ned, borgmester.",
-            "4": "Jeg handler hos {{shop}}. Men min tilfredshed med udvalget af {{product}} er ikke engang begyndt at varme op endnu.",
-            "5": "Jeg handler hos {{shop}}. Men der er ret lidt {{product}}. Hvis bare man kunne tænke sig til mere.",
-            "6": "Jeg handler hos {{shop}}. At kalde udvalget af {{product}} tilfredsstillende ville være at strække den. Selv i en af dine taler, borgmester.",
-            "7": "Jeg handler hos {{shop}}. Jeg kunne holde en lang tale om, hvor lidt {{product}} der er. Har du tid?",
-            "8": "Jeg handler hos {{shop}}. Men med mængden af {{product}} er jeg slet ikke tilfreds. Er der plads nok på klageskemaet?",
-            "9": "Jeg handler hos {{shop}}. Men jeg drømmer stadig om meget mere {{product}}. Lad nu ikke bare, som om du hørte det, borgmester."
+            "0": "Jeg kommer tit her: {{shop}}. Men af {{product}} får jeg alt for lidt. Det hjælper ikke, at du nikker, borgmester.",
+            "1": "Jeg kommer tit her: {{shop}}. Når det gælder {{product}}, skal der meget mere til. Klager har jeg til gengæld i stakkevis.",
+            "2": "Jeg kommer tit her: {{shop}}. Men der er langtfra nok {{product}}. Suk kan jeg til gengæld levere i ekstra mængder.",
+            "3": "Jeg kommer tit her: {{shop}}. Når det gælder {{product}}, skal der ikke bare en smule mere til – der skal meget mere til. Skriv det lige ned, borgmester.",
+            "4": "Jeg kommer tit her: {{shop}}. Men min tilfredshed med udvalget af {{product}} er ikke engang begyndt at varme op endnu.",
+            "5": "Jeg kommer tit her: {{shop}}. Men der er ret lidt {{product}}. Hvis bare man kunne tænke sig til mere.",
+            "6": "Jeg kommer tit her: {{shop}}. At kalde udvalget af {{product}} tilfredsstillende ville være at strække den. Selv i en af dine taler, borgmester.",
+            "7": "Jeg kommer tit her: {{shop}}. Jeg kunne holde en lang tale om, hvor lidt {{product}} der er. Har du tid?",
+            "8": "Jeg kommer tit her: {{shop}}. Men med mængden af {{product}} er jeg slet ikke tilfreds. Er der plads nok på klageskemaet?",
+            "9": "Jeg kommer tit her: {{shop}}. Men jeg drømmer stadig om meget mere {{product}}. Lad nu ikke bare, som om du hørte det, borgmester."
           },
           "1": {
-            "0": "Jeg handler hos {{shop}}. Men der er ikke helt nok {{product}}, som det er nu. Gejst alene gør det desværre ikke.",
-            "1": "Jeg handler hos {{shop}}. Lidt mere {{product}} ville gøre mig gladere. Mere end et par beroligende nik, borgmester.",
-            "2": "Jeg handler hos {{shop}}. Men med {{product}} kan jeg ikke stolt kalde mig tilfreds endnu. Og at skyde brystet frem hjælper ikke.",
-            "3": "Jeg handler hos {{shop}}. Jeg kunne godt tænke mig mere {{product}}. Jeg sagde det stille for at være høflig. Hørte du det?",
-            "4": "Jeg handler hos {{shop}}. Men mængden af {{product}} får mig ikke ligefrem til at danse af glæde. Jeg øver dog på koreografien.",
-            "5": "Jeg handler hos {{shop}}. Der er lidt for lidt {{product}}. Ordet »tilfreds« gemmer jeg til senere.",
-            "6": "Jeg handler hos {{shop}}. Der kunne bestemt være mere {{product}}. Bifaldet til dig er også lidt spagt lige nu, borgmester.",
-            "7": "Jeg handler hos {{shop}}. Men der er stadig et stykke vej til tilfredshed, når det gælder {{product}}. Og den kan man ikke bare gå.",
-            "8": "Jeg handler hos {{shop}}. Lidt mere {{product}} ville være rart. Jeg siger det bare klart og tydeligt.",
-            "9": "Jeg handler hos {{shop}}. Og når det gælder {{product}}, har jeg stadig klager. Gå nu ikke endnu, borgmester."
+            "0": "Jeg kommer tit her: {{shop}}. Men der er ikke helt nok {{product}}, som det er nu. Gejst alene gør det desværre ikke.",
+            "1": "Jeg kommer tit her: {{shop}}. Lidt mere {{product}} ville gøre mig gladere. Mere end et par beroligende nik, borgmester.",
+            "2": "Jeg kommer tit her: {{shop}}. Men med {{product}} kan jeg ikke stolt kalde mig tilfreds endnu. Og at skyde brystet frem hjælper ikke.",
+            "3": "Jeg kommer tit her: {{shop}}. Jeg kunne godt tænke mig mere {{product}}. Jeg sagde det stille for at være høflig. Hørte du det?",
+            "4": "Jeg kommer tit her: {{shop}}. Men mængden af {{product}} får mig ikke ligefrem til at danse af glæde. Jeg øver dog på koreografien.",
+            "5": "Jeg kommer tit her: {{shop}}. Der er lidt for lidt {{product}}. Ordet »tilfreds« gemmer jeg til senere.",
+            "6": "Jeg kommer tit her: {{shop}}. Der kunne bestemt være mere {{product}}. Bifaldet til dig er også lidt spagt lige nu, borgmester.",
+            "7": "Jeg kommer tit her: {{shop}}. Men der er stadig et stykke vej til tilfredshed, når det gælder {{product}}. Og den kan man ikke bare gå.",
+            "8": "Jeg kommer tit her: {{shop}}. Lidt mere {{product}} ville være rart. Jeg siger det bare klart og tydeligt.",
+            "9": "Jeg kommer tit her: {{shop}}. Og når det gælder {{product}}, har jeg stadig klager. Gå nu ikke endnu, borgmester."
           },
           "2": {
-            "0": "Jeg handler hos {{shop}}. Udvalget af {{product}} er sådan middel. Du må gerne lytte med et middel ansigtsudtryk, borgmester.",
-            "1": "Jeg handler hos {{shop}}. Lidt mere {{product}} ville være rart. Det hjælper bare ikke at hæve stemmen.",
-            "2": "Jeg handler hos {{shop}}. Med {{product}} ligger min tilfredshed midt på skalaen. Diplomet er stadig kun en kladde.",
-            "3": "Jeg handler hos {{shop}}. Med {{product}} er det vel okay. Jeg venter lidt med at øve de store lovord.",
-            "4": "Jeg handler hos {{shop}}. Med {{product}} er det ikke helt i top. Skal vi kalde det plads til forbedring?",
-            "5": "Jeg handler hos {{shop}}. Der er en passende mængde {{product}}. Hvis jeg skal være kræsen, vil jeg stadig gerne have mere.",
-            "6": "Jeg handler hos {{shop}}. Med {{product}} ligger jeg midt mellem tilfreds og utilfreds. Din karakter er foreløbig, borgmester.",
-            "7": "Jeg handler hos {{shop}}. Med {{product}} er det ikke dårligt, men det er lidt tidligt for en sejrsdans.",
-            "8": "Jeg handler hos {{shop}}. Med {{product}} er jeg nogenlunde tilfreds. Vent lidt med topkarakteren.",
-            "9": "Jeg handler hos {{shop}}. Med {{product}} er det rimeligt. Men det er for tidligt at se ud, som om opgaven er løst, borgmester."
+            "0": "Jeg kommer tit her: {{shop}}. Udvalget af {{product}} er sådan middel. Du må gerne lytte med et middel ansigtsudtryk, borgmester.",
+            "1": "Jeg kommer tit her: {{shop}}. Lidt mere {{product}} ville være rart. Det hjælper bare ikke at hæve stemmen.",
+            "2": "Jeg kommer tit her: {{shop}}. Med {{product}} ligger min tilfredshed midt på skalaen. Diplomet er stadig kun en kladde.",
+            "3": "Jeg kommer tit her: {{shop}}. Med {{product}} er det vel okay. Jeg venter lidt med at øve de store lovord.",
+            "4": "Jeg kommer tit her: {{shop}}. Med {{product}} er det ikke helt i top. Skal vi kalde det plads til forbedring?",
+            "5": "Jeg kommer tit her: {{shop}}. Der er en passende mængde {{product}}. Hvis jeg skal være kræsen, vil jeg stadig gerne have mere.",
+            "6": "Jeg kommer tit her: {{shop}}. Med {{product}} ligger jeg midt mellem tilfreds og utilfreds. Din karakter er foreløbig, borgmester.",
+            "7": "Jeg kommer tit her: {{shop}}. Med {{product}} er det ikke dårligt, men det er lidt tidligt for en sejrsdans.",
+            "8": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg nogenlunde tilfreds. Vent lidt med topkarakteren.",
+            "9": "Jeg kommer tit her: {{shop}}. Med {{product}} er det rimeligt. Men det er for tidligt at se ud, som om opgaven er løst, borgmester."
           },
           "3": {
-            "0": "Jeg handler hos {{shop}}. Med {{product}} er jeg ret tilfreds. Du må gerne knytte næven en lille smule, borgmester.",
-            "1": "Jeg handler hos {{shop}}. Der er fint med {{product}}. Det gør mig helt ærligt glad.",
-            "2": "Jeg handler hos {{shop}}. Med {{product}} er jeg for det meste tilfreds. Jeg vil ikke være nærig med roserne.",
-            "3": "Jeg handler hos {{shop}}. Med {{product}} er det ret godt. Gør sejrstalen kort, borgmester.",
-            "4": "Jeg handler hos {{shop}}. Med {{product}} er jeg godt tilfreds. Klagepennen lægger jeg fra mig på det punkt.",
-            "5": "Jeg handler hos {{shop}}. Med {{product}} er det godt, synes jeg. Du må vænne dig til lidt ros en gang imellem, borgmester.",
-            "6": "Jeg handler hos {{shop}}. Med {{product}} ser det godt ud lige nu. Her er et anerkendende nik.",
-            "7": "Jeg handler hos {{shop}}. Der er rigeligt med {{product}}. Jeg kommer altså også med gode nyheder en gang imellem.",
-            "8": "Jeg handler hos {{shop}}. Med {{product}} er jeg mest tilfreds. Brug nu ikke det ansigt på en valgplakat, borgmester.",
-            "9": "Jeg handler hos {{shop}}. Når det gælder {{product}}, har jeg kun pæne ord lige nu. Hørte du efter?"
+            "0": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg ret tilfreds. Du må gerne knytte næven en lille smule, borgmester.",
+            "1": "Jeg kommer tit her: {{shop}}. Der er fint med {{product}}. Det gør mig helt ærligt glad.",
+            "2": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg for det meste tilfreds. Jeg vil ikke være nærig med roserne.",
+            "3": "Jeg kommer tit her: {{shop}}. Med {{product}} er det ret godt. Gør sejrstalen kort, borgmester.",
+            "4": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg godt tilfreds. Klagepennen lægger jeg fra mig på det punkt.",
+            "5": "Jeg kommer tit her: {{shop}}. Med {{product}} er det godt, synes jeg. Du må vænne dig til lidt ros en gang imellem, borgmester.",
+            "6": "Jeg kommer tit her: {{shop}}. Med {{product}} ser det godt ud lige nu. Her er et anerkendende nik.",
+            "7": "Jeg kommer tit her: {{shop}}. Der er rigeligt med {{product}}. Jeg kommer altså også med gode nyheder en gang imellem.",
+            "8": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg mest tilfreds. Brug nu ikke det ansigt på en valgplakat, borgmester.",
+            "9": "Jeg kommer tit her: {{shop}}. Når det gælder {{product}}, har jeg kun pæne ord lige nu. Hørte du efter?"
           },
           "4": {
-            "0": "Jeg handler hos {{shop}}. Med {{product}} er jeg meget tilfreds. Lyt nu, mens jeg roser dig, borgmester.",
-            "1": "Jeg handler hos {{shop}}. Der er masser af {{product}}. Jeg kan ikke lade være med at smile.",
-            "2": "Jeg handler hos {{shop}}. Med {{product}} er min tilfredshed høj. Al min klappetræning var ikke spildt.",
-            "3": "Jeg handler hos {{shop}}. Med {{product}} kører det rigtig godt. Du får tre sekunder til at prale, borgmester.",
-            "4": "Jeg handler hos {{shop}}. Med {{product}} er jeg tilfreds. Selv klageafdelingen, altså mig, kan holde pause.",
-            "5": "Jeg handler hos {{shop}}. Så meget {{product}} gør mig glad. Jeg siger endda tak, borgmester.",
-            "6": "Jeg handler hos {{shop}}. Med {{product}} er min tilfredshed høj. I dag nynner jeg hellere, end jeg klager.",
-            "7": "Jeg handler hos {{shop}}. Med {{product}} er det dejligt. Lad mig sige tak, før jeg glemmer det, borgmester.",
-            "8": "Jeg handler hos {{shop}}. Med {{product}} er jeg rigtig godt tilfreds. Hvis du vil prale, er det nu, borgmester.",
-            "9": "Jeg handler hos {{shop}}. Med {{product}} er jeg tilfreds. I dag kan jeg endda tåle dit selvtilfredse smil, borgmester."
+            "0": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg meget tilfreds. Lyt nu, mens jeg roser dig, borgmester.",
+            "1": "Jeg kommer tit her: {{shop}}. Der er masser af {{product}}. Jeg kan ikke lade være med at smile.",
+            "2": "Jeg kommer tit her: {{shop}}. Med {{product}} er min tilfredshed høj. Al min klappetræning var ikke spildt.",
+            "3": "Jeg kommer tit her: {{shop}}. Med {{product}} kører det rigtig godt. Du får tre sekunder til at prale, borgmester.",
+            "4": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg tilfreds. Selv klageafdelingen, altså mig, kan holde pause.",
+            "5": "Jeg kommer tit her: {{shop}}. Så meget {{product}} gør mig glad. Jeg siger endda tak, borgmester.",
+            "6": "Jeg kommer tit her: {{shop}}. Med {{product}} er min tilfredshed høj. I dag nynner jeg hellere, end jeg klager.",
+            "7": "Jeg kommer tit her: {{shop}}. Med {{product}} er det dejligt. Lad mig sige tak, før jeg glemmer det, borgmester.",
+            "8": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg rigtig godt tilfreds. Hvis du vil prale, er det nu, borgmester.",
+            "9": "Jeg kommer tit her: {{shop}}. Med {{product}} er jeg tilfreds. I dag kan jeg endda tåle dit selvtilfredse smil, borgmester."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Umuligt at få fat i. Jeg render fra butik til butik med pengene i hånden.",
-            "1": "Jeg vil gerne købe {{product}}, men ingen sælger det. Borgmester, har du et tip?",
+            "0": "{{product}}: Jeg mangler rigtig meget. Borgmester, kan der ikke gøres noget?",
+            "1": "{{product}}: næsten ingenting. Og det er endda den høflige udgave, borgmester.",
             "2": "{{product}}: Jeg fik kun {{percent}} % af det, jeg skulle bruge.",
-            "3": "{{product}} er altid udsolgt. Hverdagen hænger simpelthen ikke sammen."
+            "3": "{{product}}: Jeg mangler så meget, at hverdagen simpelthen ikke hænger sammen."
           },
           "2": {
             "0": "{{product}}: Jeg kan kun få omkring halvdelen. Hvor bliver resten af?",
-            "1": "Jeg har ledt efter {{product}} i den ene butik efter den anden. Høsten blev cirka det halve.",
+            "1": "{{product}}: halvt nok, halvt for lidt. Jeg ved ikke, om jeg skal juble.",
             "2": "{{product}}: kun {{percent}} % af det, jeg ville have. Resten må jeg undvære.",
             "3": "Jeg kan aldrig få nok {{product}}. Borgmester, tænk lige lidt over det."
           },
           "4": {
-            "0": "{{product}}: Som regel kan jeg få det, men en gang imellem er der udsolgt.",
-            "1": "{{product}}? Næsten ingen problemer. Jeg går bare forgæves en gang imellem.",
+            "0": "{{product}}: Som regel er der nok, men en gang imellem kommer jeg til at mangle.",
+            "1": "{{product}}? Næsten ingen problemer. Jeg mangler bare lidt en gang imellem.",
             "2": "{{product}}: Jeg fik omkring {{percent}} %. Vi er der næsten.",
-            "3": "{{product}}: udsolgt nu og da. Det kan jeg leve med."
+            "3": "{{product}}: lidt for lidt nu og da. Det kan jeg leve med."
           }
         },
         "food_retail": {

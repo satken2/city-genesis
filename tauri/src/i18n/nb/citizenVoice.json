@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Jeg handler på {{shop}}. {{product}}: Langt fra nok. Nikking fra ordføreren fyller ikke hyllene.",
-            "1": "Jeg handler på {{shop}}. {{product}}: Jeg skulle hatt mye mer. Ønsker har jeg i hvert fall en hel haug av.",
-            "2": "Jeg handler på {{shop}}. {{product}}: Mengden er langt unna å holde mål. Sukk kan jeg derimot levere i bøtter og spann.",
-            "3": "Jeg handler på {{shop}}. {{product}}: Jeg trenger ikke bare litt mer, jeg trenger mye mer. Skriv det ned, ordfører.",
-            "4": "Jeg handler på {{shop}}. {{product}}: Fornøydheten min har ikke engang begynt å varme opp.",
-            "5": "Jeg handler på {{shop}}. {{product}}: Det er ganske lite å få. Hadde det bare hjulpet å forestille seg mer.",
-            "6": "Jeg handler på {{shop}}. {{product}}: Å kalle dette tilfredsstillende er å strekke det langt. Selv i en av talene dine, ordfører.",
-            "7": "Jeg handler på {{shop}}. {{product}}: Om hvor lite jeg får, kunne jeg holdt en lang tale. Har du tid?",
-            "8": "Jeg handler på {{shop}}. {{product}}: Jeg er langt fra fornøyd med mengden. Er det nok plass på tilbakemeldingsskjemaet?",
-            "9": "Jeg handler på {{shop}}. {{product}}: Jeg ønsker meg fortsatt mye mer. Ikke bare lat som du hørte meg, ordfører."
+            "0": "Jeg er ofte her: {{shop}}. {{product}}: Langt fra nok. Nikking fra ordføreren tetter ikke hullet.",
+            "1": "Jeg er ofte her: {{shop}}. {{product}}: Jeg skulle hatt mye mer. Ønsker har jeg i hvert fall en hel haug av.",
+            "2": "Jeg er ofte her: {{shop}}. {{product}}: Mengden er langt unna å holde mål. Sukk kan jeg derimot levere i bøtter og spann.",
+            "3": "Jeg er ofte her: {{shop}}. {{product}}: Jeg trenger ikke bare litt mer, jeg trenger mye mer. Skriv det ned, ordfører.",
+            "4": "Jeg er ofte her: {{shop}}. {{product}}: Fornøydheten min har ikke engang begynt å varme opp.",
+            "5": "Jeg er ofte her: {{shop}}. {{product}}: Det er ganske lite å få. Hadde det bare hjulpet å forestille seg mer.",
+            "6": "Jeg er ofte her: {{shop}}. {{product}}: Å kalle dette tilfredsstillende er å strekke det langt. Selv i en av talene dine, ordfører.",
+            "7": "Jeg er ofte her: {{shop}}. {{product}}: Om hvor lite jeg får, kunne jeg holdt en lang tale. Har du tid?",
+            "8": "Jeg er ofte her: {{shop}}. {{product}}: Jeg er langt fra fornøyd med mengden. Er det nok plass på tilbakemeldingsskjemaet?",
+            "9": "Jeg er ofte her: {{shop}}. {{product}}: Jeg ønsker meg fortsatt mye mer. Ikke bare lat som du hørte meg, ordfører."
           },
           "1": {
-            "0": "Jeg handler på {{shop}}. {{product}}: Dagens mengde holder ikke helt. Pågangsmot gjør den dessverre ikke større.",
-            "1": "Jeg handler på {{shop}}. {{product}}: Litt mer hadde vært fint. Litt mer enn noen beroligende nikk, ordfører.",
-            "2": "Jeg handler på {{shop}}. {{product}}: Jeg kan ikke stolt si at det er godt nok ennå. Å skyte brystet frem hjelper visst ikke.",
-            "3": "Jeg handler på {{shop}}. {{product}}: Jeg vil gjerne ha mer. Jeg sa det lavt for å være høflig – hørte du det?",
-            "4": "Jeg handler på {{shop}}. {{product}}: Ikke nok til at jeg danser av glede. Men jeg jobber med koreografien.",
-            "5": "Jeg handler på {{shop}}. {{product}}: I snaueste laget. Ordet «fornøyd» sparer jeg til senere.",
-            "6": "Jeg handler på {{shop}}. {{product}}: Jeg savner helt klart mer. Applausen til deg er litt spak for tiden, ordfører.",
-            "7": "Jeg handler på {{shop}}. {{product}}: Det er fortsatt et stykke igjen til fornøyd. Og dit kommer jeg ikke til fots.",
-            "8": "Jeg handler på {{shop}}. {{product}}: Det kunne gjerne vært litt mer av det. Bare så det er sagt.",
-            "9": "Jeg handler på {{shop}}. {{product}}: Her har jeg fortsatt klager. Ikke gå ennå, ordfører."
+            "0": "Jeg er ofte her: {{shop}}. {{product}}: Dagens mengde holder ikke helt. Pågangsmot gjør den dessverre ikke større.",
+            "1": "Jeg er ofte her: {{shop}}. {{product}}: Litt mer hadde vært fint. Litt mer enn noen beroligende nikk, ordfører.",
+            "2": "Jeg er ofte her: {{shop}}. {{product}}: Jeg kan ikke stolt si at det er godt nok ennå. Å skyte brystet frem hjelper visst ikke.",
+            "3": "Jeg er ofte her: {{shop}}. {{product}}: Jeg vil gjerne ha mer. Jeg sa det lavt for å være høflig – hørte du det?",
+            "4": "Jeg er ofte her: {{shop}}. {{product}}: Ikke nok til at jeg danser av glede. Men jeg jobber med koreografien.",
+            "5": "Jeg er ofte her: {{shop}}. {{product}}: I snaueste laget. Ordet «fornøyd» sparer jeg til senere.",
+            "6": "Jeg er ofte her: {{shop}}. {{product}}: Jeg savner helt klart mer. Applausen til deg er litt spak for tiden, ordfører.",
+            "7": "Jeg er ofte her: {{shop}}. {{product}}: Det er fortsatt et stykke igjen til fornøyd. Og dit kommer jeg ikke til fots.",
+            "8": "Jeg er ofte her: {{shop}}. {{product}}: Det kunne gjerne vært litt mer av det. Bare så det er sagt.",
+            "9": "Jeg er ofte her: {{shop}}. {{product}}: Her har jeg fortsatt klager. Ikke gå ennå, ordfører."
           },
           "2": {
-            "0": "Jeg handler på {{shop}}. {{product}}: Sånn passe. Et sånn passe ansiktsuttrykk holder, ordfører.",
-            "1": "Jeg handler på {{shop}}. {{product}}: Litt mer hadde vært greit. Å heve stemmen hever dessverre ikke mengden.",
-            "2": "Jeg handler på {{shop}}. {{product}}: Tilfredsheten ligger et sted midt på treet. Diplomet er fortsatt bare et utkast.",
-            "3": "Jeg handler på {{shop}}. {{product}}: Grei nok, tror jeg. Jeg venter litt med å øve på lovtalen.",
-            "4": "Jeg handler på {{shop}}. {{product}}: Ikke akkurat begeistret. Skal vi kalle det forbedringspotensial?",
-            "5": "Jeg handler på {{shop}}. {{product}}: Middels. Skal jeg være kravstor, vil jeg ha litt mer.",
-            "6": "Jeg handler på {{shop}}. {{product}}: Midt mellom fornøyd og misfornøyd. Karakteren din er foreløpig, ordfører.",
-            "7": "Jeg handler på {{shop}}. {{product}}: Ikke dårlig, men det er litt tidlig for en seiersdans.",
-            "8": "Jeg handler på {{shop}}. {{product}}: Jeg er sånn passe fornøyd. Vent litt med toppkarakteren.",
-            "9": "Jeg handler på {{shop}}. {{product}}: Helt grei. For tidlig å se ut som om jobben er gjort, ordfører."
+            "0": "Jeg er ofte her: {{shop}}. {{product}}: Sånn passe. Et sånn passe ansiktsuttrykk holder, ordfører.",
+            "1": "Jeg er ofte her: {{shop}}. {{product}}: Litt mer hadde vært greit. Å heve stemmen hever dessverre ikke mengden.",
+            "2": "Jeg er ofte her: {{shop}}. {{product}}: Tilfredsheten ligger et sted midt på treet. Diplomet er fortsatt bare et utkast.",
+            "3": "Jeg er ofte her: {{shop}}. {{product}}: Grei nok, tror jeg. Jeg venter litt med å øve på lovtalen.",
+            "4": "Jeg er ofte her: {{shop}}. {{product}}: Ikke akkurat begeistret. Skal vi kalle det forbedringspotensial?",
+            "5": "Jeg er ofte her: {{shop}}. {{product}}: Middels. Skal jeg være kravstor, vil jeg ha litt mer.",
+            "6": "Jeg er ofte her: {{shop}}. {{product}}: Midt mellom fornøyd og misfornøyd. Karakteren din er foreløpig, ordfører.",
+            "7": "Jeg er ofte her: {{shop}}. {{product}}: Ikke dårlig, men det er litt tidlig for en seiersdans.",
+            "8": "Jeg er ofte her: {{shop}}. {{product}}: Jeg er sånn passe fornøyd. Vent litt med toppkarakteren.",
+            "9": "Jeg er ofte her: {{shop}}. {{product}}: Helt grei. For tidlig å se ut som om jobben er gjort, ordfører."
           },
           "3": {
-            "0": "Jeg handler på {{shop}}. {{product}}: Jeg er ganske fornøyd. Du får lov til en liten seiersgest, ordfører.",
-            "1": "Jeg handler på {{shop}}. {{product}}: Fin mengde. Det gjør meg oppriktig glad.",
-            "2": "Jeg handler på {{shop}}. {{product}}: Stort sett bra. Jeg skal ikke være gjerrig med rosen.",
-            "3": "Jeg handler på {{shop}}. {{product}}: Faktisk ganske bra. Men hold seierstalen kort, ordfører.",
-            "4": "Jeg handler på {{shop}}. {{product}}: Godt fornøyd. Klagepennen kan legges bort for denne gang.",
-            "5": "Jeg handler på {{shop}}. {{product}}: Jeg vil si det er bra. Venn deg til et kompliment av og til, ordfører.",
-            "6": "Jeg handler på {{shop}}. {{product}}: Ser bra ut nå. Her har du et anerkjennende nikk.",
-            "7": "Jeg handler på {{shop}}. {{product}}: Ganske god tilgang. Jeg kommer med gladnyheter også, av og til.",
-            "8": "Jeg handler på {{shop}}. {{product}}: Jeg heller mot fornøyd. Ikke bruk det fjeset på en valgplakat, ordfører.",
-            "9": "Jeg handler på {{shop}}. {{product}}: Her har jeg bare godt å si akkurat nå. Fikk du med deg det?"
+            "0": "Jeg er ofte her: {{shop}}. {{product}}: Jeg er ganske fornøyd. Du får lov til en liten seiersgest, ordfører.",
+            "1": "Jeg er ofte her: {{shop}}. {{product}}: Fin mengde. Det gjør meg oppriktig glad.",
+            "2": "Jeg er ofte her: {{shop}}. {{product}}: Stort sett bra. Jeg skal ikke være gjerrig med rosen.",
+            "3": "Jeg er ofte her: {{shop}}. {{product}}: Faktisk ganske bra. Men hold seierstalen kort, ordfører.",
+            "4": "Jeg er ofte her: {{shop}}. {{product}}: Godt fornøyd. Klagepennen kan legges bort for denne gang.",
+            "5": "Jeg er ofte her: {{shop}}. {{product}}: Jeg vil si det er bra. Venn deg til et kompliment av og til, ordfører.",
+            "6": "Jeg er ofte her: {{shop}}. {{product}}: Ser bra ut nå. Her har du et anerkjennende nikk.",
+            "7": "Jeg er ofte her: {{shop}}. {{product}}: Ganske god tilgang. Jeg kommer med gladnyheter også, av og til.",
+            "8": "Jeg er ofte her: {{shop}}. {{product}}: Jeg heller mot fornøyd. Ikke bruk det fjeset på en valgplakat, ordfører.",
+            "9": "Jeg er ofte her: {{shop}}. {{product}}: Her har jeg bare godt å si akkurat nå. Fikk du med deg det?"
           },
           "4": {
-            "0": "Jeg handler på {{shop}}. {{product}}: Svært fornøyd. Hør etter mens jeg faktisk roser noe, ordfører.",
-            "1": "Jeg handler på {{shop}}. {{product}}: Skikkelig god tilgang. Jeg klarer ikke la være å smile.",
-            "2": "Jeg handler på {{shop}}. {{product}}: Tilfredsheten er høy. All klappetreningen var ikke forgjeves.",
-            "3": "Jeg handler på {{shop}}. {{product}}: Kjempebra. Du får tre sekunder til å skryte, ordfører.",
-            "4": "Jeg handler på {{shop}}. {{product}}: Jeg er fornøyd. Selv jeg kan ta en pause fra klagetjenesten.",
-            "5": "Jeg handler på {{shop}}. {{product}}: Så mye gjør meg glad. Jeg skal til og med takke deg, ordfører.",
-            "6": "Jeg handler på {{shop}}. {{product}}: Høy tilfredshet. I dag blir det nynning i stedet for klaging.",
-            "7": "Jeg handler på {{shop}}. {{product}}: Herlig. La meg takke deg før jeg glemmer det, ordfører.",
-            "8": "Jeg handler på {{shop}}. {{product}}: Godt fornøyd. Vil du skryte, er det nå, ordfører.",
-            "9": "Jeg handler på {{shop}}. {{product}}: Fornøyd. I dag tåler jeg til og med det selvgode fjeset ditt, ordfører."
+            "0": "Jeg er ofte her: {{shop}}. {{product}}: Svært fornøyd. Hør etter mens jeg faktisk roser noe, ordfører.",
+            "1": "Jeg er ofte her: {{shop}}. {{product}}: Skikkelig god tilgang. Jeg klarer ikke la være å smile.",
+            "2": "Jeg er ofte her: {{shop}}. {{product}}: Tilfredsheten er høy. All klappetreningen var ikke forgjeves.",
+            "3": "Jeg er ofte her: {{shop}}. {{product}}: Kjempebra. Du får tre sekunder til å skryte, ordfører.",
+            "4": "Jeg er ofte her: {{shop}}. {{product}}: Jeg er fornøyd. Selv jeg kan ta en pause fra klagetjenesten.",
+            "5": "Jeg er ofte her: {{shop}}. {{product}}: Så mye gjør meg glad. Jeg skal til og med takke deg, ordfører.",
+            "6": "Jeg er ofte her: {{shop}}. {{product}}: Høy tilfredshet. I dag blir det nynning i stedet for klaging.",
+            "7": "Jeg er ofte her: {{shop}}. {{product}}: Herlig. La meg takke deg før jeg glemmer det, ordfører.",
+            "8": "Jeg er ofte her: {{shop}}. {{product}}: Godt fornøyd. Vil du skryte, er det nå, ordfører.",
+            "9": "Jeg er ofte her: {{shop}}. {{product}}: Fornøyd. I dag tåler jeg til og med det selvgode fjeset ditt, ordfører."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Får ikke tak i noe som helst. Jeg løper fra butikk til butikk med pengene i hånda.",
-            "1": "{{product}}: Jeg vil kjøpe, men ingen selger. Ordfører, vet du hvor det har gjemt seg?",
+            "0": "{{product}}: Jeg mangler veldig mye. Ordfører, går det ikke an å gjøre noe?",
+            "1": "{{product}}: nesten ingenting. Og det er den høflige versjonen, ordfører.",
             "2": "{{product}}: Jeg fikk bare {{percent}} % av det jeg trengte.",
-            "3": "{{product}}: utsolgt hver eneste gang. Hverdagen går rett og slett ikke rundt."
+            "3": "{{product}}: Det mangler så mye at hverdagen rett og slett ikke går rundt."
           },
           "2": {
-            "0": "{{product}}: Jeg får bare tak i omtrent halvparten. Hvor er resten, mon tro?",
-            "1": "{{product}}: Jeg har vært innom butikk etter butikk. Fangsten ble omtrent halvparten.",
+            "0": "{{product}}: Jeg får bare omtrent halvparten. Hvor er resten, mon tro?",
+            "1": "{{product}}: halvveis nok, halvveis for lite. Jeg vet ikke om jeg skal juble.",
             "2": "{{product}}: bare {{percent}} % av det jeg ville ha. Resten klarer jeg meg uten.",
             "3": "{{product}}: Det blir aldri helt nok. Ordfører, kan du ta en titt på det?"
           },
           "4": {
-            "0": "{{product}}: Jeg får stort sett tak i det, men av og til er det utsolgt.",
+            "0": "{{product}}: Som regel er det nok, men av og til kommer jeg til kort.",
             "1": "{{product}}: nesten ikke noe problem. Jeg går glipp av det en gang iblant, bare.",
             "2": "{{product}}: Jeg fikk rundt {{percent}} %. Nesten i mål.",
-            "3": "{{product}}: utsolgt innimellom. Det kan jeg leve med."
+            "3": "{{product}}: litt for lite innimellom. Det kan jeg leve med."
           }
         },
         "food_retail": {

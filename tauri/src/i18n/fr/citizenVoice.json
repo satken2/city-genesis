@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Pour mes courses, il y a {{shop}}. {{product}} : ça me laisse vraiment sur ma faim. Et ce ne sont pas vos hochements de tête qui vont combler le manque, monsieur le maire.",
-            "1": "Pour mes courses, il y a {{shop}}. {{product}} : j'en voudrais bien plus. Les demandes, elles, ne manquent pas.",
-            "2": "Pour mes courses, il y a {{shop}}. {{product}} : on est loin du compte. Des soupirs en plus, par contre, je peux en fournir.",
-            "3": "Pour mes courses, il y a {{shop}}. {{product}} : il m'en faudrait bien plus qu'un petit supplément. Notez-le bien, monsieur le maire.",
-            "4": "Pour mes courses, il y a {{shop}}. {{product}} : côté satisfaction, on n'a même pas commencé l'échauffement.",
-            "5": "Pour mes courses, il y a {{shop}}. {{product}} : c'est bien maigre. Si l'imagination suffisait à en rajouter, ce serait trop facile.",
-            "6": "Pour mes courses, il y a {{shop}}. {{product}} : dire que ça me satisfait, ce serait exagéré. Même vos discours n'iraient pas jusque-là, monsieur le maire.",
-            "7": "Pour mes courses, il y a {{shop}}. {{product}} : je pourrais faire un long discours sur tout ce qui me manque. Vous voulez l'entendre ?",
-            "8": "Pour mes courses, il y a {{shop}}. {{product}} : cette quantité ne me satisfait vraiment pas. Il reste de la place sur le formulaire ?",
-            "9": "Pour mes courses, il y a {{shop}}. {{product}} : j'en voudrais encore beaucoup plus. Et ne faites pas semblant d'avoir entendu, monsieur le maire."
+            "0": "Je vais souvent ici : {{shop}}. {{product}} : ça me laisse vraiment sur ma faim. Et ce ne sont pas vos hochements de tête qui vont combler le manque, monsieur le maire.",
+            "1": "Je vais souvent ici : {{shop}}. {{product}} : j'en voudrais bien plus. Les demandes, elles, ne manquent pas.",
+            "2": "Je vais souvent ici : {{shop}}. {{product}} : on est loin du compte. Des soupirs en plus, par contre, je peux en fournir.",
+            "3": "Je vais souvent ici : {{shop}}. {{product}} : il m'en faudrait bien plus qu'un petit supplément. Notez-le bien, monsieur le maire.",
+            "4": "Je vais souvent ici : {{shop}}. {{product}} : côté satisfaction, on n'a même pas commencé l'échauffement.",
+            "5": "Je vais souvent ici : {{shop}}. {{product}} : c'est bien maigre. Si l'imagination suffisait à en rajouter, ce serait trop facile.",
+            "6": "Je vais souvent ici : {{shop}}. {{product}} : dire que ça me satisfait, ce serait exagéré. Même vos discours n'iraient pas jusque-là, monsieur le maire.",
+            "7": "Je vais souvent ici : {{shop}}. {{product}} : je pourrais faire un long discours sur tout ce qui me manque. Vous voulez l'entendre ?",
+            "8": "Je vais souvent ici : {{shop}}. {{product}} : cette quantité ne me satisfait vraiment pas. Il reste de la place sur le formulaire ?",
+            "9": "Je vais souvent ici : {{shop}}. {{product}} : j'en voudrais encore beaucoup plus. Et ne faites pas semblant d'avoir entendu, monsieur le maire."
           },
           "1": {
-            "0": "Pour mes courses, il y a {{shop}}. {{product}} : en l'état, ça me laisse sur ma faim. Et ce n'est pas la bonne volonté qui va en rajouter.",
-            "1": "Pour mes courses, il y a {{shop}}. {{product}} : un peu plus, ça me ferait plaisir. Un peu plus que vos « oui, oui », monsieur le maire.",
-            "2": "Pour mes courses, il y a {{shop}}. {{product}} : pas encore de quoi bomber le torse. Et bomber le torse pour rien, à quoi bon ?",
-            "3": "Pour mes courses, il y a {{shop}}. {{product}} : j'en voudrais plus. Je l'ai dit tout bas par politesse. Vous avez entendu ?",
-            "4": "Pour mes courses, il y a {{shop}}. {{product}} : pas de quoi danser de joie. Je prépare quand même la chorégraphie, au cas où.",
-            "5": "Pour mes courses, il y a {{shop}}. {{product}} : ça fait un peu juste. Je garde le mot « satisfaction » pour plus tard.",
-            "6": "Pour mes courses, il y a {{shop}}. {{product}} : j'en voudrais clairement plus. Pour l'instant, je vous applaudis du bout des doigts, monsieur le maire.",
-            "7": "Pour mes courses, il y a {{shop}}. {{product}} : la satisfaction est encore loin. Et ce n'est pas le genre de distance qu'on couvre en se promenant.",
-            "8": "Pour mes courses, il y a {{shop}}. {{product}} : j'aimerais que ce soit un peu plus fourni. Voilà, ma demande est faite.",
-            "9": "Pour mes courses, il y a {{shop}}. {{product}} : j'ai encore des choses à redire. Ne partez pas tout de suite, monsieur le maire."
+            "0": "Je vais souvent ici : {{shop}}. {{product}} : en l'état, ça me laisse sur ma faim. Et ce n'est pas la bonne volonté qui va en rajouter.",
+            "1": "Je vais souvent ici : {{shop}}. {{product}} : un peu plus, ça me ferait plaisir. Un peu plus que vos « oui, oui », monsieur le maire.",
+            "2": "Je vais souvent ici : {{shop}}. {{product}} : pas encore de quoi bomber le torse. Et bomber le torse pour rien, à quoi bon ?",
+            "3": "Je vais souvent ici : {{shop}}. {{product}} : j'en voudrais plus. Je l'ai dit tout bas par politesse. Vous avez entendu ?",
+            "4": "Je vais souvent ici : {{shop}}. {{product}} : pas de quoi danser de joie. Je prépare quand même la chorégraphie, au cas où.",
+            "5": "Je vais souvent ici : {{shop}}. {{product}} : ça fait un peu juste. Je garde le mot « satisfaction » pour plus tard.",
+            "6": "Je vais souvent ici : {{shop}}. {{product}} : j'en voudrais clairement plus. Pour l'instant, je vous applaudis du bout des doigts, monsieur le maire.",
+            "7": "Je vais souvent ici : {{shop}}. {{product}} : la satisfaction est encore loin. Et ce n'est pas le genre de distance qu'on couvre en se promenant.",
+            "8": "Je vais souvent ici : {{shop}}. {{product}} : j'aimerais que ce soit un peu plus fourni. Voilà, ma demande est faite.",
+            "9": "Je vais souvent ici : {{shop}}. {{product}} : j'ai encore des choses à redire. Ne partez pas tout de suite, monsieur le maire."
           },
           "2": {
-            "0": "Pour mes courses, il y a {{shop}}. {{product}} : c'est moyen. Une tête moyennement ravie suffira, monsieur le maire.",
-            "1": "Pour mes courses, il y a {{shop}}. {{product}} : un petit supplément serait bienvenu. Hausser le ton n'augmentera pas la quantité.",
-            "2": "Pour mes courses, il y a {{shop}}. {{product}} : satisfaction moyenne. Le diplôme de félicitations est encore au brouillon.",
-            "3": "Pour mes courses, il y a {{shop}}. {{product}} : ça va, disons. Je mets de côté mes répétitions de compliments dithyrambiques.",
-            "4": "Pour mes courses, il y a {{shop}}. {{product}} : pas encore le grand bonheur. On va appeler ça une marge de progression.",
-            "5": "Pour mes courses, il y a {{shop}}. {{product}} : c'est raisonnable. Si je fais la fine bouche, j'en voudrais encore un peu.",
-            "6": "Pour mes courses, il y a {{shop}}. {{product}} : entre satisfaction et envie de plus. Votre note reste provisoire, monsieur le maire.",
-            "7": "Pour mes courses, il y a {{shop}}. {{product}} : pas mal, mais un peu tôt pour la danse de la victoire.",
-            "8": "Pour mes courses, il y a {{shop}}. {{product}} : ça me satisfait en partie. Attendez avant de tamponner « parfait ».",
-            "9": "Pour mes courses, il y a {{shop}}. {{product}} : c'est passable. Un peu tôt pour votre air de « mission accomplie », monsieur le maire."
+            "0": "Je vais souvent ici : {{shop}}. {{product}} : c'est moyen. Une tête moyennement ravie suffira, monsieur le maire.",
+            "1": "Je vais souvent ici : {{shop}}. {{product}} : un petit supplément serait bienvenu. Hausser le ton n'augmentera pas la quantité.",
+            "2": "Je vais souvent ici : {{shop}}. {{product}} : satisfaction moyenne. Le diplôme de félicitations est encore au brouillon.",
+            "3": "Je vais souvent ici : {{shop}}. {{product}} : ça va, disons. Je mets de côté mes répétitions de compliments dithyrambiques.",
+            "4": "Je vais souvent ici : {{shop}}. {{product}} : pas encore le grand bonheur. On va appeler ça une marge de progression.",
+            "5": "Je vais souvent ici : {{shop}}. {{product}} : c'est raisonnable. Si je fais la fine bouche, j'en voudrais encore un peu.",
+            "6": "Je vais souvent ici : {{shop}}. {{product}} : entre satisfaction et envie de plus. Votre note reste provisoire, monsieur le maire.",
+            "7": "Je vais souvent ici : {{shop}}. {{product}} : pas mal, mais un peu tôt pour la danse de la victoire.",
+            "8": "Je vais souvent ici : {{shop}}. {{product}} : ça me satisfait en partie. Attendez avant de tamponner « parfait ».",
+            "9": "Je vais souvent ici : {{shop}}. {{product}} : c'est passable. Un peu tôt pour votre air de « mission accomplie », monsieur le maire."
           },
           "3": {
-            "0": "Pour mes courses, il y a {{shop}}. {{product}} : ça me plaît bien. Vous pouvez vous permettre un petit « yes ! » discret, monsieur le maire.",
-            "1": "Pour mes courses, il y a {{shop}}. {{product}} : il y en a juste ce qu'il faut. Ça, ça fait plaisir, tout simplement.",
-            "2": "Pour mes courses, il y a {{shop}}. {{product}} : globalement, ça me va. Je ne vais pas être avare de compliments.",
-            "3": "Pour mes courses, il y a {{shop}}. {{product}} : pas mal du tout. Mais faites court quand vous vous en vanterez, monsieur le maire.",
-            "4": "Pour mes courses, il y a {{shop}}. {{product}} : ça me satisfait bien. Je pose mon stylo à réclamations pour cette fois.",
-            "5": "Pour mes courses, il y a {{shop}}. {{product}} : je trouve ça bien. Habituez-vous à recevoir des compliments de temps en temps, monsieur le maire.",
-            "6": "Pour mes courses, il y a {{shop}}. {{product}} : ça me va bien comme ça. Tenez, un hochement de tête satisfait, rien que pour vous.",
-            "7": "Pour mes courses, il y a {{shop}}. {{product}} : c'est plutôt bien fourni. Eh oui, il m'arrive aussi d'apporter de bonnes nouvelles.",
-            "8": "Pour mes courses, il y a {{shop}}. {{product}} : je penche côté satisfaction. Ne mettez pas cette tête sur une affiche électorale, monsieur le maire.",
-            "9": "Pour mes courses, il y a {{shop}}. {{product}} : là, j'ai des choses positives à dire. Vous écoutiez bien ?"
+            "0": "Je vais souvent ici : {{shop}}. {{product}} : ça me plaît bien. Vous pouvez vous permettre un petit « yes ! » discret, monsieur le maire.",
+            "1": "Je vais souvent ici : {{shop}}. {{product}} : il y en a juste ce qu'il faut. Ça, ça fait plaisir, tout simplement.",
+            "2": "Je vais souvent ici : {{shop}}. {{product}} : globalement, ça me va. Je ne vais pas être avare de compliments.",
+            "3": "Je vais souvent ici : {{shop}}. {{product}} : pas mal du tout. Mais faites court quand vous vous en vanterez, monsieur le maire.",
+            "4": "Je vais souvent ici : {{shop}}. {{product}} : ça me satisfait bien. Je pose mon stylo à réclamations pour cette fois.",
+            "5": "Je vais souvent ici : {{shop}}. {{product}} : je trouve ça bien. Habituez-vous à recevoir des compliments de temps en temps, monsieur le maire.",
+            "6": "Je vais souvent ici : {{shop}}. {{product}} : ça me va bien comme ça. Tenez, un hochement de tête satisfait, rien que pour vous.",
+            "7": "Je vais souvent ici : {{shop}}. {{product}} : c'est plutôt bien fourni. Eh oui, il m'arrive aussi d'apporter de bonnes nouvelles.",
+            "8": "Je vais souvent ici : {{shop}}. {{product}} : je penche côté satisfaction. Ne mettez pas cette tête sur une affiche électorale, monsieur le maire.",
+            "9": "Je vais souvent ici : {{shop}}. {{product}} : là, j'ai des choses positives à dire. Vous écoutiez bien ?"
           },
           "4": {
-            "0": "Pour mes courses, il y a {{shop}}. {{product}} : ça me plaît vraiment. Écoutez bien pendant que je fais des compliments, monsieur le maire.",
-            "1": "Pour mes courses, il y a {{shop}}. {{product}} : c'est bien fourni, ça fait plaisir. Difficile de retenir mon sourire.",
-            "2": "Pour mes courses, il y a {{shop}}. {{product}} : la satisfaction est au rendez-vous. Mes répétitions d'applaudissements ont servi.",
-            "3": "Pour mes courses, il y a {{shop}}. {{product}} : vraiment bien. Vous avez trois secondes pour frimer, monsieur le maire.",
-            "4": "Pour mes courses, il y a {{shop}}. {{product}} : ça me va. Moi qui suis toujours à râler, je m'accorde une petite pause.",
-            "5": "Pour mes courses, il y a {{shop}}. {{product}} : il y en a assez, ça fait plaisir. Je vais même vous dire merci, monsieur le maire. Pour la forme.",
-            "6": "Pour mes courses, il y a {{shop}}. {{product}} : ça me satisfait bien. Aujourd'hui, je vais plutôt fredonner que râler.",
-            "7": "Pour mes courses, il y a {{shop}}. {{product}} : chouette. Merci, monsieur le maire, avant que j'oublie.",
-            "8": "Pour mes courses, il y a {{shop}}. {{product}} : ça me satisfait vraiment bien. C'est le moment de frimer, monsieur le maire.",
-            "9": "Pour mes courses, il y a {{shop}}. {{product}} : ça me plaît. Aujourd'hui, je peux même supporter un peu votre air satisfait, monsieur le maire."
+            "0": "Je vais souvent ici : {{shop}}. {{product}} : ça me plaît vraiment. Écoutez bien pendant que je fais des compliments, monsieur le maire.",
+            "1": "Je vais souvent ici : {{shop}}. {{product}} : c'est bien fourni, ça fait plaisir. Difficile de retenir mon sourire.",
+            "2": "Je vais souvent ici : {{shop}}. {{product}} : la satisfaction est au rendez-vous. Mes répétitions d'applaudissements ont servi.",
+            "3": "Je vais souvent ici : {{shop}}. {{product}} : vraiment bien. Vous avez trois secondes pour frimer, monsieur le maire.",
+            "4": "Je vais souvent ici : {{shop}}. {{product}} : ça me va. Moi qui suis toujours à râler, je m'accorde une petite pause.",
+            "5": "Je vais souvent ici : {{shop}}. {{product}} : il y en a assez, ça fait plaisir. Je vais même vous dire merci, monsieur le maire. Pour la forme.",
+            "6": "Je vais souvent ici : {{shop}}. {{product}} : ça me satisfait bien. Aujourd'hui, je vais plutôt fredonner que râler.",
+            "7": "Je vais souvent ici : {{shop}}. {{product}} : chouette. Merci, monsieur le maire, avant que j'oublie.",
+            "8": "Je vais souvent ici : {{shop}}. {{product}} : ça me satisfait vraiment bien. C'est le moment de frimer, monsieur le maire.",
+            "9": "Je vais souvent ici : {{shop}}. {{product}} : ça me plaît. Aujourd'hui, je peux même supporter un peu votre air satisfait, monsieur le maire."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}} : impossible d'en trouver. Je fais tous les magasins, l'argent serré dans le poing.",
-            "1": "{{product}} : je voudrais en acheter, mais il n'y en a nulle part. Vous savez où en trouver, monsieur le maire ?",
+            "0": "{{product}} : il m'en manque énormément. On ne peut vraiment rien faire, monsieur le maire ?",
+            "1": "{{product}} : presque rien. Et ça, c'est la version polie, monsieur le maire.",
             "2": "{{product}} : je n'ai pu obtenir que {{percent}} % de ce qu'il me fallait.",
-            "3": "{{product}} : rupture de stock sur rupture de stock. Avec ça, la vie de tous les jours ne tourne plus rond."
+            "3": "{{product}} : il en manque tellement que la vie de tous les jours ne tourne plus rond."
           },
           "2": {
-            "0": "{{product}} : je n'en trouve qu'environ la moitié. Où est passé le reste ?",
-            "1": "{{product}} : j'ai écumé plusieurs boutiques. Bilan de la chasse : la moitié.",
+            "0": "{{product}} : je n'en ai qu'environ la moitié. Où est passé le reste ?",
+            "1": "{{product}} : à moitié assez, à moitié pas assez. Je ne sais pas si je dois m'en réjouir.",
             "2": "{{product}} : seulement {{percent}} % de ce qu'il me fallait. Pour le reste, je me serre la ceinture.",
             "3": "{{product}} : difficile d'avoir tout ce qu'il faut. Penchez-vous un peu sur la question, monsieur le maire."
           },
           "4": {
-            "0": "{{product}} : j'en trouve presque toujours, mais il y a des ruptures de temps en temps.",
-            "1": "{{product}} : pas vraiment de souci. Il m'arrive juste de rater un achat.",
+            "0": "{{product}} : en général j'en ai assez, mais il m'en manque de temps en temps.",
+            "1": "{{product}} : pas vraiment de souci. C'est juste un tout petit peu court, parfois.",
             "2": "{{product}} : j'en ai eu environ {{percent}} %. On y est presque.",
-            "3": "{{product}} : parfois plus rien en rayon. Bon, ça reste tolérable."
+            "3": "{{product}} : parfois un peu juste. Bon, ça reste tolérable."
           }
         },
         "food_retail": {

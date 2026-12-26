@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Ich kaufe bei {{shop}} ein. {{product}}: viel zu wenig. Ihr Nicken füllt die Regale leider nicht, Bürgermeister.",
-            "1": "Ich kaufe bei {{shop}} ein. {{product}}: Ich will viel mehr davon. Wenigstens an Wünschen herrscht bei mir kein Mangel.",
-            "2": "Ich kaufe bei {{shop}} ein. {{product}}: Von zufrieden bin ich meilenweit entfernt. Seufzer kann ich gern nachliefern.",
-            "3": "Ich kaufe bei {{shop}} ein. {{product}}: Nicht nur ein bisschen mehr, sondern viel mehr. Schreiben Sie sich das auf, Bürgermeister.",
-            "4": "Ich kaufe bei {{shop}} ein. {{product}}: Meine Zufriedenheit hat noch nicht mal mit dem Aufwärmen angefangen.",
-            "5": "Ich kaufe bei {{shop}} ein. {{product}}: ziemlich knapp. Wenn Wunschdenken reichen würde, hätten wir längst genug.",
-            "6": "Ich kaufe bei {{shop}} ein. {{product}}: Zufrieden? Das wäre stark übertrieben. Das kriegen nicht mal Ihre Redenschreiber schöngeredet, Bürgermeister.",
-            "7": "Ich kaufe bei {{shop}} ein. {{product}}: Über den Mangel könnte ich eine lange Rede halten. Haben Sie Zeit?",
-            "8": "Ich kaufe bei {{shop}} ein. {{product}}: Mit der Menge bin ich überhaupt nicht zufrieden. Ob der Platz im Feld „Anregungen“ dafür reicht?",
-            "9": "Ich kaufe bei {{shop}} ein. {{product}}: Da wünsche ich mir noch deutlich mehr. Und bitte nicht nur so tun, als hätten Sie's gehört, Bürgermeister."
+            "0": "Ich bin oft hier: {{shop}}. {{product}}: viel zu wenig. Ihr Nicken füllt die Lücke leider nicht, Bürgermeister.",
+            "1": "Ich bin oft hier: {{shop}}. {{product}}: Ich will viel mehr davon. Wenigstens an Wünschen herrscht bei mir kein Mangel.",
+            "2": "Ich bin oft hier: {{shop}}. {{product}}: Von zufrieden bin ich meilenweit entfernt. Seufzer kann ich gern nachliefern.",
+            "3": "Ich bin oft hier: {{shop}}. {{product}}: Nicht nur ein bisschen mehr, sondern viel mehr. Schreiben Sie sich das auf, Bürgermeister.",
+            "4": "Ich bin oft hier: {{shop}}. {{product}}: Meine Zufriedenheit hat noch nicht mal mit dem Aufwärmen angefangen.",
+            "5": "Ich bin oft hier: {{shop}}. {{product}}: ziemlich knapp. Wenn Wunschdenken reichen würde, hätten wir längst genug.",
+            "6": "Ich bin oft hier: {{shop}}. {{product}}: Zufrieden? Das wäre stark übertrieben. Das kriegen nicht mal Ihre Redenschreiber schöngeredet, Bürgermeister.",
+            "7": "Ich bin oft hier: {{shop}}. {{product}}: Über den Mangel könnte ich eine lange Rede halten. Haben Sie Zeit?",
+            "8": "Ich bin oft hier: {{shop}}. {{product}}: Mit der Menge bin ich überhaupt nicht zufrieden. Ob der Platz im Feld „Anregungen“ dafür reicht?",
+            "9": "Ich bin oft hier: {{shop}}. {{product}}: Da wünsche ich mir noch deutlich mehr. Und bitte nicht nur so tun, als hätten Sie's gehört, Bürgermeister."
           },
           "1": {
-            "0": "Ich kaufe bei {{shop}} ein. {{product}}: So, wie es jetzt ist, reicht es mir nicht. Und mit gutem Willen allein wird's auch nicht mehr.",
-            "1": "Ich kaufe bei {{shop}} ein. {{product}}: Etwas mehr davon wäre schön – mehr als Ihr höfliches „Mhm“ jedenfalls, Bürgermeister.",
-            "2": "Ich kaufe bei {{shop}} ein. {{product}}: Stolz bin ich darauf noch nicht. Und mich einfach so in die Brust werfen bringt ja auch nichts.",
-            "3": "Ich kaufe bei {{shop}} ein. {{product}}: Ich hätte gern mehr davon. Hab's extra leise gesagt, aus Höflichkeit. Haben Sie's gehört?",
-            "4": "Ich kaufe bei {{shop}} ein. {{product}}: Nicht genug, um vor Freude zu tanzen. An der Choreografie arbeite ich aber schon mal.",
-            "5": "Ich kaufe bei {{shop}} ein. {{product}}: eher knapp. Das Wort „zufrieden“ hebe ich mir noch etwas auf.",
-            "6": "Ich kaufe bei {{shop}} ein. {{product}}: Da fehlt eindeutig was. Mein Applaus für Sie fällt vorerst auch kleiner aus, Bürgermeister.",
-            "7": "Ich kaufe bei {{shop}} ein. {{product}}: Bis zur Zufriedenheit ist es noch ein Stück. Und zwar keins, das man mal eben zu Fuß schafft.",
-            "8": "Ich kaufe bei {{shop}} ein. {{product}}: Etwas reichlicher dürfte es schon sein. Ich sag's nur, damit es gesagt ist.",
-            "9": "Ich kaufe bei {{shop}} ein. {{product}}: Da hätte ich noch einiges zu meckern. Gehen Sie jetzt bloß nicht, Bürgermeister."
+            "0": "Ich bin oft hier: {{shop}}. {{product}}: So, wie es jetzt ist, reicht es mir nicht. Und mit gutem Willen allein wird's auch nicht mehr.",
+            "1": "Ich bin oft hier: {{shop}}. {{product}}: Etwas mehr davon wäre schön – mehr als Ihr höfliches „Mhm“ jedenfalls, Bürgermeister.",
+            "2": "Ich bin oft hier: {{shop}}. {{product}}: Stolz bin ich darauf noch nicht. Und mich einfach so in die Brust werfen bringt ja auch nichts.",
+            "3": "Ich bin oft hier: {{shop}}. {{product}}: Ich hätte gern mehr davon. Hab's extra leise gesagt, aus Höflichkeit. Haben Sie's gehört?",
+            "4": "Ich bin oft hier: {{shop}}. {{product}}: Nicht genug, um vor Freude zu tanzen. An der Choreografie arbeite ich aber schon mal.",
+            "5": "Ich bin oft hier: {{shop}}. {{product}}: eher knapp. Das Wort „zufrieden“ hebe ich mir noch etwas auf.",
+            "6": "Ich bin oft hier: {{shop}}. {{product}}: Da fehlt eindeutig was. Mein Applaus für Sie fällt vorerst auch kleiner aus, Bürgermeister.",
+            "7": "Ich bin oft hier: {{shop}}. {{product}}: Bis zur Zufriedenheit ist es noch ein Stück. Und zwar keins, das man mal eben zu Fuß schafft.",
+            "8": "Ich bin oft hier: {{shop}}. {{product}}: Etwas reichlicher dürfte es schon sein. Ich sag's nur, damit es gesagt ist.",
+            "9": "Ich bin oft hier: {{shop}}. {{product}}: Da hätte ich noch einiges zu meckern. Gehen Sie jetzt bloß nicht, Bürgermeister."
           },
           "2": {
-            "0": "Ich kaufe bei {{shop}} ein. {{product}}: so mittel. Schauen Sie beim Zuhören ruhig auch so mittel, Bürgermeister.",
-            "1": "Ich kaufe bei {{shop}} ein. {{product}}: Ein bisschen mehr darf's schon sein. Wobei lauter rufen allein auch nichts bringt.",
-            "2": "Ich kaufe bei {{shop}} ein. {{product}}: Zufriedenheit irgendwo in der Mitte. Die Ehrenurkunde ist noch im Entwurf.",
-            "3": "Ich kaufe bei {{shop}} ein. {{product}}: ganz okay, schätze ich. Das Lobhudeln übe ich vorerst noch nicht.",
-            "4": "Ich kaufe bei {{shop}} ein. {{product}}: Begeistert bin ich nicht gerade. Nennen wir es Luft nach oben.",
-            "5": "Ich kaufe bei {{shop}} ein. {{product}}: Es geht so. Wenn ich wählerisch sein darf: Ein bisschen mehr wäre schön.",
-            "6": "Ich kaufe bei {{shop}} ein. {{product}}: irgendwo zwischen zufrieden und „da fehlt was“. Ihre Note ist vorläufig, Bürgermeister.",
-            "7": "Ich kaufe bei {{shop}} ein. {{product}}: Nicht schlecht, aber für einen Freudentanz ist es noch zu früh.",
-            "8": "Ich kaufe bei {{shop}} ein. {{product}}: einigermaßen zufrieden. Mit dem Stempel „Sehr gut“ warten wir aber noch.",
-            "9": "Ich kaufe bei {{shop}} ein. {{product}}: ganz passabel. Für Ihr „Erledigt!“-Gesicht ist es noch zu früh, Bürgermeister."
+            "0": "Ich bin oft hier: {{shop}}. {{product}}: so mittel. Schauen Sie beim Zuhören ruhig auch so mittel, Bürgermeister.",
+            "1": "Ich bin oft hier: {{shop}}. {{product}}: Ein bisschen mehr darf's schon sein. Wobei lauter rufen allein auch nichts bringt.",
+            "2": "Ich bin oft hier: {{shop}}. {{product}}: Zufriedenheit irgendwo in der Mitte. Die Ehrenurkunde ist noch im Entwurf.",
+            "3": "Ich bin oft hier: {{shop}}. {{product}}: ganz okay, schätze ich. Das Lobhudeln übe ich vorerst noch nicht.",
+            "4": "Ich bin oft hier: {{shop}}. {{product}}: Begeistert bin ich nicht gerade. Nennen wir es Luft nach oben.",
+            "5": "Ich bin oft hier: {{shop}}. {{product}}: Es geht so. Wenn ich wählerisch sein darf: Ein bisschen mehr wäre schön.",
+            "6": "Ich bin oft hier: {{shop}}. {{product}}: irgendwo zwischen zufrieden und „da fehlt was“. Ihre Note ist vorläufig, Bürgermeister.",
+            "7": "Ich bin oft hier: {{shop}}. {{product}}: Nicht schlecht, aber für einen Freudentanz ist es noch zu früh.",
+            "8": "Ich bin oft hier: {{shop}}. {{product}}: einigermaßen zufrieden. Mit dem Stempel „Sehr gut“ warten wir aber noch.",
+            "9": "Ich bin oft hier: {{shop}}. {{product}}: ganz passabel. Für Ihr „Erledigt!“-Gesicht ist es noch zu früh, Bürgermeister."
           },
           "3": {
-            "0": "Ich kaufe bei {{shop}} ein. {{product}}: Da bin ich ziemlich zufrieden. Eine kleine Siegerfaust ist jetzt erlaubt, Bürgermeister.",
-            "1": "Ich kaufe bei {{shop}} ein. {{product}}: eine angenehme Menge. Darüber freue ich mich ganz ehrlich.",
-            "2": "Ich kaufe bei {{shop}} ein. {{product}}: im Großen und Ganzen zufrieden. Mit Lob will ich da nicht geizen.",
-            "3": "Ich kaufe bei {{shop}} ein. {{product}}: gar nicht schlecht. Aber halten Sie die Siegesrede bitte kurz, Bürgermeister.",
-            "4": "Ich kaufe bei {{shop}} ein. {{product}}: Da bin ich recht zufrieden. Den Beschwerdestift lege ich hier mal beiseite.",
-            "5": "Ich kaufe bei {{shop}} ein. {{product}}: Ich würde sagen, das ist gut. Gewöhnen Sie sich ruhig mal daran, gelobt zu werden, Bürgermeister.",
-            "6": "Ich kaufe bei {{shop}} ein. {{product}}: Sieht gerade nicht schlecht aus. Hier, ein zufriedenes Nicken für Sie.",
-            "7": "Ich kaufe bei {{shop}} ein. {{product}}: wirklich ordentlich. Ab und zu habe ich eben auch gute Nachrichten.",
-            "8": "Ich kaufe bei {{shop}} ein. {{product}}: eher zufrieden. Aber dieses Gesicht bitte nicht gleich aufs Wahlplakat, Bürgermeister.",
-            "9": "Ich kaufe bei {{shop}} ein. {{product}}: Da kann ich gerade nur Gutes sagen. Haben Sie auch zugehört?"
+            "0": "Ich bin oft hier: {{shop}}. {{product}}: Da bin ich ziemlich zufrieden. Eine kleine Siegerfaust ist jetzt erlaubt, Bürgermeister.",
+            "1": "Ich bin oft hier: {{shop}}. {{product}}: eine angenehme Menge. Darüber freue ich mich ganz ehrlich.",
+            "2": "Ich bin oft hier: {{shop}}. {{product}}: im Großen und Ganzen zufrieden. Mit Lob will ich da nicht geizen.",
+            "3": "Ich bin oft hier: {{shop}}. {{product}}: gar nicht schlecht. Aber halten Sie die Siegesrede bitte kurz, Bürgermeister.",
+            "4": "Ich bin oft hier: {{shop}}. {{product}}: Da bin ich recht zufrieden. Den Beschwerdestift lege ich hier mal beiseite.",
+            "5": "Ich bin oft hier: {{shop}}. {{product}}: Ich würde sagen, das ist gut. Gewöhnen Sie sich ruhig mal daran, gelobt zu werden, Bürgermeister.",
+            "6": "Ich bin oft hier: {{shop}}. {{product}}: Sieht gerade nicht schlecht aus. Hier, ein zufriedenes Nicken für Sie.",
+            "7": "Ich bin oft hier: {{shop}}. {{product}}: wirklich ordentlich. Ab und zu habe ich eben auch gute Nachrichten.",
+            "8": "Ich bin oft hier: {{shop}}. {{product}}: eher zufrieden. Aber dieses Gesicht bitte nicht gleich aufs Wahlplakat, Bürgermeister.",
+            "9": "Ich bin oft hier: {{shop}}. {{product}}: Da kann ich gerade nur Gutes sagen. Haben Sie auch zugehört?"
           },
           "4": {
-            "0": "Ich kaufe bei {{shop}} ein. {{product}}: sehr zufrieden. Hören Sie gut zu, solange ich noch lobe, Bürgermeister.",
-            "1": "Ich kaufe bei {{shop}} ein. {{product}}: schön reichlich, das freut mich. Da muss ich einfach grinsen.",
-            "2": "Ich kaufe bei {{shop}} ein. {{product}}: Ich bin sehr zufrieden. Gut, dass ich das Applaudieren geübt habe.",
-            "3": "Ich kaufe bei {{shop}} ein. {{product}}: richtig gut. Sie dürfen drei Sekunden lang angeben, Bürgermeister.",
-            "4": "Ich kaufe bei {{shop}} ein. {{product}}: Ich bin zufrieden. Sogar meine innere Beschwerdestelle macht mal Pause.",
-            "5": "Ich kaufe bei {{shop}} ein. {{product}}: So viel, das freut mich. Ich sag sogar mal danke, Bürgermeister.",
-            "6": "Ich kaufe bei {{shop}} ein. {{product}}: sehr zufrieden. Heute summe ich eher, als dass ich meckere.",
-            "7": "Ich kaufe bei {{shop}} ein. {{product}}: herrlich. Bevor ich's vergesse: danke, Bürgermeister.",
-            "8": "Ich kaufe bei {{shop}} ein. {{product}}: rundum gut versorgt. Wenn Sie angeben wollen, dann jetzt, Bürgermeister.",
-            "9": "Ich kaufe bei {{shop}} ein. {{product}}: Ich bin zufrieden. Heute ertrage ich sogar Ihr selbstzufriedenes Grinsen ein bisschen, Bürgermeister."
+            "0": "Ich bin oft hier: {{shop}}. {{product}}: sehr zufrieden. Hören Sie gut zu, solange ich noch lobe, Bürgermeister.",
+            "1": "Ich bin oft hier: {{shop}}. {{product}}: schön reichlich, das freut mich. Da muss ich einfach grinsen.",
+            "2": "Ich bin oft hier: {{shop}}. {{product}}: Ich bin sehr zufrieden. Gut, dass ich das Applaudieren geübt habe.",
+            "3": "Ich bin oft hier: {{shop}}. {{product}}: richtig gut. Sie dürfen drei Sekunden lang angeben, Bürgermeister.",
+            "4": "Ich bin oft hier: {{shop}}. {{product}}: Ich bin zufrieden. Sogar meine innere Beschwerdestelle macht mal Pause.",
+            "5": "Ich bin oft hier: {{shop}}. {{product}}: So viel, das freut mich. Ich sag sogar mal danke, Bürgermeister.",
+            "6": "Ich bin oft hier: {{shop}}. {{product}}: sehr zufrieden. Heute summe ich eher, als dass ich meckere.",
+            "7": "Ich bin oft hier: {{shop}}. {{product}}: herrlich. Bevor ich's vergesse: danke, Bürgermeister.",
+            "8": "Ich bin oft hier: {{shop}}. {{product}}: rundum gut versorgt. Wenn Sie angeben wollen, dann jetzt, Bürgermeister.",
+            "9": "Ich bin oft hier: {{shop}}. {{product}}: Ich bin zufrieden. Heute ertrage ich sogar Ihr selbstzufriedenes Grinsen ein bisschen, Bürgermeister."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}: Kriege ich einfach nicht. Ich klappere mit dem Geld in der Hand einen Laden nach dem anderen ab.",
-            "1": "{{product}}: Ich würde ja kaufen, aber nirgends gibt's was. Bürgermeister, wissen Sie, wo man da rankommt?",
+            "0": "{{product}}: Da fehlt mir richtig viel. Bürgermeister, lässt sich da nichts machen?",
+            "1": "{{product}}: so gut wie nichts. Und das ist noch höflich ausgedrückt, Bürgermeister.",
             "2": "{{product}}: Ich habe nur {{percent}}% von dem bekommen, was ich wollte.",
-            "3": "{{product}}: ständig ausverkauft. So funktioniert der Alltag nicht."
+            "3": "{{product}}: Mir fehlt so viel, dass der Alltag nicht mehr funktioniert."
           },
           "2": {
             "0": "{{product}}: Ich bekomme nur ungefähr die Hälfte. Wo steckt bloß der Rest?",
-            "1": "{{product}}: Ich habe Laden um Laden abgeklappert. Ausbeute: ungefähr die Hälfte.",
+            "1": "{{product}}: halb genug, halb zu wenig. Ob ich mich freuen soll, weiß ich noch nicht.",
             "2": "{{product}}: nur {{percent}}% von dem, was ich wollte. Auf den Rest verzichte ich eben.",
             "3": "{{product}}: Ich bekomme nie genug zusammen. Bürgermeister, kümmern Sie sich doch mal ein bisschen darum."
           },
           "4": {
-            "0": "{{product}}: Meistens bekomme ich etwas, aber ab und zu heißt es: ausverkauft.",
+            "0": "{{product}}: Meistens reicht es, aber ab und zu fehlt mir etwas.",
             "1": "{{product}}: kaum ein Problem. Nur ab und zu verpasse ich was.",
             "2": "{{product}}: Ich habe etwa {{percent}}% bekommen. Fast geschafft.",
-            "3": "{{product}}: manchmal ausverkauft. Damit kann ich leben."
+            "3": "{{product}}: manchmal etwas zu wenig. Damit kann ich leben."
           }
         },
         "food_retail": {

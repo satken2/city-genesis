@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Jag handlar på {{shop}}. Det finns alldeles för lite av {{product}}. Det hjälper inte att du nickar, borgmästarn.",
-            "1": "Jag handlar på {{shop}}. Jag behöver mer av {{product}}. Önskemål har jag däremot gott om.",
-            "2": "Jag handlar på {{shop}}. Tillgången på {{product}} är långt ifrån tillräcklig. Suckar kan jag däremot bidra med.",
-            "3": "Jag handlar på {{shop}}. Det behövs inte lite mer av {{product}}, det behövs mycket mer. Skriv upp det, borgmästarn.",
-            "4": "Jag handlar på {{shop}}. Min nöjdhet med tillgången på {{product}} har inte ens börjat värma upp.",
-            "5": "Jag handlar på {{shop}}. Det är väldigt knappt med {{product}}. Om man kunde fantisera fram mer vore allt enkelt.",
-            "6": "Jag handlar på {{shop}}. Att kalla tillgången på {{product}} tillräcklig vore att ta i. Inte ens ditt bästa tal skulle få det att låta så, borgmästarn.",
-            "7": "Jag handlar på {{shop}}. Om bristen på {{product}} kan jag hålla ett långt tal. Vill du höra?",
-            "8": "Jag handlar på {{shop}}. Jag är inte alls nöjd med tillgången på {{product}}. Räcker utrymmet på önskelistan?",
-            "9": "Jag handlar på {{shop}}. Jag vill fortfarande ha mycket mer av {{product}}. Och låtsas inte att du hörde, borgmästarn."
+            "0": "Jag är ofta här: {{shop}}. Det finns alldeles för lite av {{product}}. Det hjälper inte att du nickar, borgmästarn.",
+            "1": "Jag är ofta här: {{shop}}. Jag behöver mer av {{product}}. Önskemål har jag däremot gott om.",
+            "2": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är långt ifrån tillräcklig. Suckar kan jag däremot bidra med.",
+            "3": "Jag är ofta här: {{shop}}. Det behövs inte lite mer av {{product}}, det behövs mycket mer. Skriv upp det, borgmästarn.",
+            "4": "Jag är ofta här: {{shop}}. Min nöjdhet med tillgången på {{product}} har inte ens börjat värma upp.",
+            "5": "Jag är ofta här: {{shop}}. Det är väldigt knappt med {{product}}. Om man kunde fantisera fram mer vore allt enkelt.",
+            "6": "Jag är ofta här: {{shop}}. Att kalla tillgången på {{product}} tillräcklig vore att ta i. Inte ens ditt bästa tal skulle få det att låta så, borgmästarn.",
+            "7": "Jag är ofta här: {{shop}}. Om bristen på {{product}} kan jag hålla ett långt tal. Vill du höra?",
+            "8": "Jag är ofta här: {{shop}}. Jag är inte alls nöjd med tillgången på {{product}}. Räcker utrymmet på önskelistan?",
+            "9": "Jag är ofta här: {{shop}}. Jag vill fortfarande ha mycket mer av {{product}}. Och låtsas inte att du hörde, borgmästarn."
           },
           "1": {
-            "0": "Jag handlar på {{shop}}. Det finns för lite av {{product}} just nu. Och det hjälper inte att bita ihop.",
-            "1": "Jag handlar på {{shop}}. Lite mer av {{product}} vore fint. Mer än dina artiga nickar, i alla fall.",
-            "2": "Jag handlar på {{shop}}. Tillgången på {{product}} är inget jag kan skryta om än. Att bara sträcka på sig hjälper ju inte.",
-            "3": "Jag handlar på {{shop}}. Jag vill ha mer av {{product}}. Jag sa det lite tyst av artighet – hörde du?",
-            "4": "Jag handlar på {{shop}}. Tillgången på {{product}} är inget man dansar av glädje över. Koreografin får vänta.",
-            "5": "Jag handlar på {{shop}}. Det är i snålaste laget med {{product}}. Ordet ”nöjd” sparar jag till senare.",
-            "6": "Jag handlar på {{shop}}. Det finns för lite av {{product}}, så är det bara. Applåderna för dig är lite försiktiga just nu.",
-            "7": "Jag handlar på {{shop}}. Det är en bit kvar innan jag blir nöjd med tillgången på {{product}}. Och den går inte att promenera bort.",
-            "8": "Jag handlar på {{shop}}. Utbudet av {{product}} kunde gärna vara lite bättre. Jag säger till ordentligt.",
-            "9": "Jag handlar på {{shop}}. När det gäller {{product}} har jag fortfarande klagomål. Gå inte nu, borgmästarn."
+            "0": "Jag är ofta här: {{shop}}. Det finns för lite av {{product}} just nu. Och det hjälper inte att bita ihop.",
+            "1": "Jag är ofta här: {{shop}}. Lite mer av {{product}} vore fint. Mer än dina artiga nickar, i alla fall.",
+            "2": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är inget jag kan skryta om än. Att bara sträcka på sig hjälper ju inte.",
+            "3": "Jag är ofta här: {{shop}}. Jag vill ha mer av {{product}}. Jag sa det lite tyst av artighet – hörde du?",
+            "4": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är inget man dansar av glädje över. Koreografin får vänta.",
+            "5": "Jag är ofta här: {{shop}}. Det är i snålaste laget med {{product}}. Ordet ”nöjd” sparar jag till senare.",
+            "6": "Jag är ofta här: {{shop}}. Det finns för lite av {{product}}, så är det bara. Applåderna för dig är lite försiktiga just nu.",
+            "7": "Jag är ofta här: {{shop}}. Det är en bit kvar innan jag blir nöjd med tillgången på {{product}}. Och den går inte att promenera bort.",
+            "8": "Jag är ofta här: {{shop}}. Utbudet av {{product}} kunde gärna vara lite bättre. Jag säger till ordentligt.",
+            "9": "Jag är ofta här: {{shop}}. När det gäller {{product}} har jag fortfarande klagomål. Gå inte nu, borgmästarn."
           },
           "2": {
-            "0": "Jag handlar på {{shop}}. Tillgången på {{product}} är väl okej. Lyssna gärna med en lagom intresserad min, borgmästarn.",
-            "1": "Jag handlar på {{shop}}. Lite mer av {{product}}, tack. Att höja rösten räcker inte, dock.",
-            "2": "Jag handlar på {{shop}}. Nöjdheten med tillgången på {{product}} ligger någonstans mitt emellan. Diplomet är bara ett utkast än så länge.",
-            "3": "Jag handlar på {{shop}}. Tillgången på {{product}} är sådär. Jag skjuter upp lovsångerna ett tag.",
-            "4": "Jag handlar på {{shop}}. Jag är inte jättenöjd med tillgången på {{product}}. Vi kallar det utvecklingspotential.",
-            "5": "Jag handlar på {{shop}}. Det finns lagom med {{product}}. Fast om jag får önska skulle jag vilja ha lite mer.",
-            "6": "Jag handlar på {{shop}}. Tillgången på {{product}} ligger mittemellan nöjd och missnöjd. Ditt betyg är preliminärt, borgmästarn.",
-            "7": "Jag handlar på {{shop}}. Tillgången på {{product}} är inte dålig, men det är för tidigt för en glädjedans.",
-            "8": "Jag handlar på {{shop}}. Det finns någorlunda med {{product}}. Guldstjärnan får vänta lite.",
-            "9": "Jag handlar på {{shop}}. Tillgången på {{product}} är helt okej. Men se inte ut som att du är klar än, borgmästarn."
+            "0": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är väl okej. Lyssna gärna med en lagom intresserad min, borgmästarn.",
+            "1": "Jag är ofta här: {{shop}}. Lite mer av {{product}}, tack. Att höja rösten räcker inte, dock.",
+            "2": "Jag är ofta här: {{shop}}. Nöjdheten med tillgången på {{product}} ligger någonstans mitt emellan. Diplomet är bara ett utkast än så länge.",
+            "3": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är sådär. Jag skjuter upp lovsångerna ett tag.",
+            "4": "Jag är ofta här: {{shop}}. Jag är inte jättenöjd med tillgången på {{product}}. Vi kallar det utvecklingspotential.",
+            "5": "Jag är ofta här: {{shop}}. Det finns lagom med {{product}}. Fast om jag får önska skulle jag vilja ha lite mer.",
+            "6": "Jag är ofta här: {{shop}}. Tillgången på {{product}} ligger mittemellan nöjd och missnöjd. Ditt betyg är preliminärt, borgmästarn.",
+            "7": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är inte dålig, men det är för tidigt för en glädjedans.",
+            "8": "Jag är ofta här: {{shop}}. Det finns någorlunda med {{product}}. Guldstjärnan får vänta lite.",
+            "9": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är helt okej. Men se inte ut som att du är klar än, borgmästarn."
           },
           "3": {
-            "0": "Jag handlar på {{shop}}. Jag är rätt nöjd med tillgången på {{product}}. En liten segergest är tillåten, borgmästarn.",
-            "1": "Jag handlar på {{shop}}. Det finns lagom mycket av {{product}} nu. Sånt blir man helt enkelt glad av.",
-            "2": "Jag handlar på {{shop}}. Med tillgången på {{product}} är jag mest nöjd. Jag ska inte snåla med berömmet.",
-            "3": "Jag handlar på {{shop}}. Tillgången på {{product}} är riktigt bra. Men håll skrytet kort, borgmästarn.",
-            "4": "Jag handlar på {{shop}}. Jag är ganska nöjd med tillgången på {{product}}. Klagopennan får vila här.",
-            "5": "Jag handlar på {{shop}}. Tillgången på {{product}} är bra, tycker jag. Du får vänja dig vid beröm ibland, borgmästarn.",
-            "6": "Jag handlar på {{shop}}. Tillgången på {{product}} är inte dum just nu. Här får du en nöjd nick.",
-            "7": "Jag handlar på {{shop}}. Det finns gott om {{product}}. Lite glada nyheter ska du väl få ibland.",
-            "8": "Jag handlar på {{shop}}. Jag lutar åt att vara nöjd med tillgången på {{product}}. Använd inte den minen på valaffischerna, borgmästarn.",
-            "9": "Jag handlar på {{shop}}. Om {{product}} kan jag säga något positivt just nu. Lyssnade du?"
+            "0": "Jag är ofta här: {{shop}}. Jag är rätt nöjd med tillgången på {{product}}. En liten segergest är tillåten, borgmästarn.",
+            "1": "Jag är ofta här: {{shop}}. Det finns lagom mycket av {{product}} nu. Sånt blir man helt enkelt glad av.",
+            "2": "Jag är ofta här: {{shop}}. Med tillgången på {{product}} är jag mest nöjd. Jag ska inte snåla med berömmet.",
+            "3": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är riktigt bra. Men håll skrytet kort, borgmästarn.",
+            "4": "Jag är ofta här: {{shop}}. Jag är ganska nöjd med tillgången på {{product}}. Klagopennan får vila här.",
+            "5": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är bra, tycker jag. Du får vänja dig vid beröm ibland, borgmästarn.",
+            "6": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är inte dum just nu. Här får du en nöjd nick.",
+            "7": "Jag är ofta här: {{shop}}. Det finns gott om {{product}}. Lite glada nyheter ska du väl få ibland.",
+            "8": "Jag är ofta här: {{shop}}. Jag lutar åt att vara nöjd med tillgången på {{product}}. Använd inte den minen på valaffischerna, borgmästarn.",
+            "9": "Jag är ofta här: {{shop}}. Om {{product}} kan jag säga något positivt just nu. Lyssnade du?"
           },
           "4": {
-            "0": "Jag handlar på {{shop}}. Jag är mycket nöjd med tillgången på {{product}}. Passa på att lyssna medan jag berömmer dig, borgmästarn.",
-            "1": "Jag handlar på {{shop}}. Det finns gott om {{product}}, vad skönt. Jag kan inte låta bli att le.",
-            "2": "Jag handlar på {{shop}}. Jag är mycket nöjd med tillgången på {{product}}. Applådövningarna var inte förgäves.",
-            "3": "Jag handlar på {{shop}}. Tillgången på {{product}} är riktigt bra. Du får vara kaxig i tre sekunder, borgmästarn.",
-            "4": "Jag handlar på {{shop}}. Jag är nöjd med tillgången på {{product}}. Även en yrkesklagare som jag kan ta en paus.",
-            "5": "Jag handlar på {{shop}}. Så här mycket {{product}} gör mig glad. Jag tackar dig väl, borgmästarn.",
-            "6": "Jag handlar på {{shop}}. Tillgången på {{product}} gör mig nöjd. I dag blir det nynnande i stället för klagomål.",
-            "7": "Jag handlar på {{shop}}. Tillgången på {{product}} är toppen. Tack, borgmästarn – innan jag glömmer det.",
-            "8": "Jag handlar på {{shop}}. Det finns gott och väl med {{product}}. Vill du skryta är det nu, borgmästarn.",
-            "9": "Jag handlar på {{shop}}. Jag är nöjd med tillgången på {{product}}. I dag står jag till och med ut med din självgoda min, borgmästarn."
+            "0": "Jag är ofta här: {{shop}}. Jag är mycket nöjd med tillgången på {{product}}. Passa på att lyssna medan jag berömmer dig, borgmästarn.",
+            "1": "Jag är ofta här: {{shop}}. Det finns gott om {{product}}, vad skönt. Jag kan inte låta bli att le.",
+            "2": "Jag är ofta här: {{shop}}. Jag är mycket nöjd med tillgången på {{product}}. Applådövningarna var inte förgäves.",
+            "3": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är riktigt bra. Du får vara kaxig i tre sekunder, borgmästarn.",
+            "4": "Jag är ofta här: {{shop}}. Jag är nöjd med tillgången på {{product}}. Även en yrkesklagare som jag kan ta en paus.",
+            "5": "Jag är ofta här: {{shop}}. Så här mycket {{product}} gör mig glad. Jag tackar dig väl, borgmästarn.",
+            "6": "Jag är ofta här: {{shop}}. Tillgången på {{product}} gör mig nöjd. I dag blir det nynnande i stället för klagomål.",
+            "7": "Jag är ofta här: {{shop}}. Tillgången på {{product}} är toppen. Tack, borgmästarn – innan jag glömmer det.",
+            "8": "Jag är ofta här: {{shop}}. Det finns gott och väl med {{product}}. Vill du skryta är det nu, borgmästarn.",
+            "9": "Jag är ofta här: {{shop}}. Jag är nöjd med tillgången på {{product}}. I dag står jag till och med ut med din självgoda min, borgmästarn."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Går inte att få tag på. Jag springer mellan affärerna med pengarna i handen.",
-            "1": "Jag vill köpa {{product}}, men ingen säljer. Borgmästarn, vet du var det finns?",
+            "0": "{{product}}: det fattas jättemycket. Borgmästarn, går det inte att göra nåt?",
+            "1": "{{product}}: nästan ingenting. Och det är den artiga versionen, borgmästarn.",
             "2": "{{product}}: jag fick bara {{percent}} % av det jag behövde.",
-            "3": "{{product}}: slutsålt varenda gång. Vardagen går inte ihop."
+            "3": "{{product}}: det fattas så mycket att vardagen inte går ihop."
           },
           "2": {
-            "0": "{{product}}: jag får bara tag på ungefär hälften. Var har resten tagit vägen?",
-            "1": "Jag letade efter {{product}} i affär efter affär. Fångsten blev ungefär hälften.",
+            "0": "{{product}}: jag får bara ungefär hälften. Var har resten tagit vägen?",
+            "1": "{{product}}: hälften räcker, hälften fattas. Jag vet inte om jag ska jubla.",
             "2": "{{product}}: bara {{percent}} % av det jag ville ha. Resten får jag klara mig utan.",
             "3": "{{product}}: det räcker aldrig riktigt. Borgmästarn, kan du ta en titt på det?"
           },
           "4": {
-            "0": "{{product}}: oftast går det att köpa, men ibland är det slut.",
+            "0": "{{product}}: oftast räcker det, men ibland fattas det lite.",
             "1": "{{product}}: knappt nåt problem. Jag missar bara nån gång ibland.",
             "2": "{{product}}: jag fick ungefär {{percent}} %. Nästan i mål.",
-            "3": "{{product}}: slutsålt ibland. Det får jag väl leva med."
+            "3": "{{product}}: lite för lite ibland. Det får jag väl leva med."
           }
         },
         "food_retail": {

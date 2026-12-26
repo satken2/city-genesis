@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Tôi hay mua sắm ở {{shop}}. Mà {{product}} thì thiếu nhiều lắm. Thị trưởng gật gù cũng không bù được đâu.",
-            "1": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} ấy, tôi muốn nhiều hơn hẳn. Kiến nghị thì tôi có cả núi đây.",
-            "2": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì còn xa mới đủ. Thở dài thì tôi xin góp thêm được.",
-            "3": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} cần thêm, mà không phải thêm chút xíu đâu. Thị trưởng ghi lại giùm nhé.",
-            "4": "Tôi hay mua sắm ở {{shop}}. Về {{product}}, độ hài lòng của tôi còn chưa kịp khởi động nữa.",
-            "5": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} ít quá. Giá mà tưởng tượng là có thêm thì đã chẳng khổ.",
-            "6": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} mà bảo là đủ thì hơi quá. Bài phát biểu của thị trưởng cũng khó mà nói nổi.",
-            "7": "Tôi hay mua sắm ở {{shop}}. Về chuyện thiếu {{product}}, tôi diễn thuyết được cả buổi. Nghe không?",
-            "8": "Tôi hay mua sắm ở {{shop}}. Lượng {{product}} bây giờ chẳng làm tôi hài lòng chút nào. Ô kiến nghị có đủ chỗ viết không?",
-            "9": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì tôi vẫn còn muốn thêm nhiều lắm. Thị trưởng đừng giả vờ là đã nghe rồi nhé."
+            "0": "Tôi hay ghé {{shop}}. Mà {{product}} thì thiếu nhiều lắm. Thị trưởng gật gù cũng không bù được đâu.",
+            "1": "Tôi hay ghé {{shop}}. Khoản {{product}} ấy, tôi muốn nhiều hơn hẳn. Kiến nghị thì tôi có cả núi đây.",
+            "2": "Tôi hay ghé {{shop}}. Khoản {{product}} thì còn xa mới đủ. Thở dài thì tôi xin góp thêm được.",
+            "3": "Tôi hay ghé {{shop}}. Khoản {{product}} cần thêm, mà không phải thêm chút xíu đâu. Thị trưởng ghi lại giùm nhé.",
+            "4": "Tôi hay ghé {{shop}}. Về {{product}}, độ hài lòng của tôi còn chưa kịp khởi động nữa.",
+            "5": "Tôi hay ghé {{shop}}. Khoản {{product}} ít quá. Giá mà tưởng tượng là có thêm thì đã chẳng khổ.",
+            "6": "Tôi hay ghé {{shop}}. Khoản {{product}} mà bảo là đủ thì hơi quá. Bài phát biểu của thị trưởng cũng khó mà nói nổi.",
+            "7": "Tôi hay ghé {{shop}}. Về chuyện thiếu {{product}}, tôi diễn thuyết được cả buổi. Nghe không?",
+            "8": "Tôi hay ghé {{shop}}. Lượng {{product}} bây giờ chẳng làm tôi hài lòng chút nào. Ô kiến nghị có đủ chỗ viết không?",
+            "9": "Tôi hay ghé {{shop}}. Khoản {{product}} thì tôi vẫn còn muốn thêm nhiều lắm. Thị trưởng đừng giả vờ là đã nghe rồi nhé."
           },
           "1": {
-            "0": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} như bây giờ thì chưa đủ. Hăng hái mấy cũng không làm nó nhiều thêm.",
-            "1": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} mà nhiều hơn chút thì vui. Ít ra là nhiều hơn mấy câu “ừ, ừ” của thị trưởng.",
-            "2": "Tôi hay mua sắm ở {{shop}}. Về {{product}}, tôi chưa dám ưỡn ngực khoe. Mà ưỡn ngực suông cũng chẳng ích gì.",
-            "3": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}}, tôi muốn thêm nữa. Tôi nói nhỏ cho lịch sự, thị trưởng nghe thấy không?",
-            "4": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} chưa đủ để tôi vui đến mức nhảy múa. Nhưng tôi sẽ nghĩ trước vũ đạo.",
-            "5": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} hơi ít. Chữ “hài lòng” tôi để dành sau vậy.",
-            "6": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} còn thiếu, chắc chắn rồi. Tràng pháo tay cho thị trưởng giờ cũng nhỏ thôi.",
-            "7": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì còn cách mức hài lòng một quãng. Mà quãng này đi bộ không tới được.",
-            "8": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} mà dồi dào hơn chút thì tốt. Kiến nghị thì tôi cứ nói rõ ra.",
-            "9": "Tôi hay mua sắm ở {{shop}}. Chuyện {{product}} thì tôi vẫn còn phàn nàn. Thị trưởng đừng về vội."
+            "0": "Tôi hay ghé {{shop}}. Khoản {{product}} như bây giờ thì chưa đủ. Hăng hái mấy cũng không làm nó nhiều thêm.",
+            "1": "Tôi hay ghé {{shop}}. Khoản {{product}} mà nhiều hơn chút thì vui. Ít ra là nhiều hơn mấy câu “ừ, ừ” của thị trưởng.",
+            "2": "Tôi hay ghé {{shop}}. Về {{product}}, tôi chưa dám ưỡn ngực khoe. Mà ưỡn ngực suông cũng chẳng ích gì.",
+            "3": "Tôi hay ghé {{shop}}. Khoản {{product}}, tôi muốn thêm nữa. Tôi nói nhỏ cho lịch sự, thị trưởng nghe thấy không?",
+            "4": "Tôi hay ghé {{shop}}. Khoản {{product}} chưa đủ để tôi vui đến mức nhảy múa. Nhưng tôi sẽ nghĩ trước vũ đạo.",
+            "5": "Tôi hay ghé {{shop}}. Khoản {{product}} hơi ít. Chữ “hài lòng” tôi để dành sau vậy.",
+            "6": "Tôi hay ghé {{shop}}. Khoản {{product}} còn thiếu, chắc chắn rồi. Tràng pháo tay cho thị trưởng giờ cũng nhỏ thôi.",
+            "7": "Tôi hay ghé {{shop}}. Khoản {{product}} thì còn cách mức hài lòng một quãng. Mà quãng này đi bộ không tới được.",
+            "8": "Tôi hay ghé {{shop}}. Khoản {{product}} mà dồi dào hơn chút thì tốt. Kiến nghị thì tôi cứ nói rõ ra.",
+            "9": "Tôi hay ghé {{shop}}. Chuyện {{product}} thì tôi vẫn còn phàn nàn. Thị trưởng đừng về vội."
           },
           "2": {
-            "0": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì tàm tạm. Thị trưởng cứ nghe với vẻ mặt tàm tạm là được.",
-            "1": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thêm chút nữa thì hay. Mà nói to lên cũng không thêm được đâu.",
-            "2": "Tôi hay mua sắm ở {{shop}}. Về {{product}}, độ hài lòng ở mức giữa giữa. Bằng khen vẫn còn là bản nháp.",
-            "3": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} cũng tạm được. Màn khen nức nở tôi tạm hoãn tập dượt.",
-            "4": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} chưa tới mức rất hài lòng. Cứ gọi là còn dư địa phát triển nhé.",
-            "5": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} vừa phải. Nói thật lòng thì tôi vẫn muốn thêm chút nữa.",
-            "6": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} nằm giữa hài lòng và chưa đủ. Điểm của thị trưởng cũng tạm ghi bút chì.",
-            "7": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} không tệ, nhưng nhảy điệu mừng chiến thắng thì còn sớm.",
-            "8": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} cũng tạm đủ. Con dấu điểm tuyệt đối thì đợi thêm chút.",
-            "9": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} cũng được. Thị trưởng làm mặt “xong việc rồi” thì còn sớm."
+            "0": "Tôi hay ghé {{shop}}. Khoản {{product}} thì tàm tạm. Thị trưởng cứ nghe với vẻ mặt tàm tạm là được.",
+            "1": "Tôi hay ghé {{shop}}. Khoản {{product}} thêm chút nữa thì hay. Mà nói to lên cũng không thêm được đâu.",
+            "2": "Tôi hay ghé {{shop}}. Về {{product}}, độ hài lòng ở mức giữa giữa. Bằng khen vẫn còn là bản nháp.",
+            "3": "Tôi hay ghé {{shop}}. Khoản {{product}} cũng tạm được. Màn khen nức nở tôi tạm hoãn tập dượt.",
+            "4": "Tôi hay ghé {{shop}}. Khoản {{product}} chưa tới mức rất hài lòng. Cứ gọi là còn dư địa phát triển nhé.",
+            "5": "Tôi hay ghé {{shop}}. Khoản {{product}} vừa phải. Nói thật lòng thì tôi vẫn muốn thêm chút nữa.",
+            "6": "Tôi hay ghé {{shop}}. Khoản {{product}} nằm giữa hài lòng và chưa đủ. Điểm của thị trưởng cũng tạm ghi bút chì.",
+            "7": "Tôi hay ghé {{shop}}. Khoản {{product}} không tệ, nhưng nhảy điệu mừng chiến thắng thì còn sớm.",
+            "8": "Tôi hay ghé {{shop}}. Khoản {{product}} cũng tạm đủ. Con dấu điểm tuyệt đối thì đợi thêm chút.",
+            "9": "Tôi hay ghé {{shop}}. Khoản {{product}} cũng được. Thị trưởng làm mặt “xong việc rồi” thì còn sớm."
           },
           "3": {
-            "0": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi khá hài lòng. Thị trưởng được phép nắm tay ăn mừng nho nhỏ đấy.",
-            "1": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} vừa đẹp. Chuyện này thì tôi vui thật lòng.",
-            "2": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} nhìn chung là ổn. Lời khen tôi không tiếc nữa.",
-            "3": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} khá tốt đấy. Thị trưởng khoe thì khoe ngắn thôi nhé.",
-            "4": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi khá hài lòng. Khoản này tôi cất cây bút phàn nàn đi.",
-            "5": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thuộc loại tốt đấy. Thị trưởng thỉnh thoảng cũng nên tập quen với lời khen.",
-            "6": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} dạo này không tệ. Xin tặng một cái gật đầu hài lòng.",
-            "7": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} khá đầy đủ. Thỉnh thoảng tôi cũng báo tin vui chứ.",
-            "8": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì nghiêng về hài lòng. Thị trưởng đừng lấy vẻ mặt đó in lên áp phích tranh cử nhé.",
-            "9": "Tôi hay mua sắm ở {{shop}}. Chuyện {{product}} thì giờ tôi khen được. Thị trưởng có nghe không đấy?"
+            "0": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi khá hài lòng. Thị trưởng được phép nắm tay ăn mừng nho nhỏ đấy.",
+            "1": "Tôi hay ghé {{shop}}. Khoản {{product}} vừa đẹp. Chuyện này thì tôi vui thật lòng.",
+            "2": "Tôi hay ghé {{shop}}. Khoản {{product}} nhìn chung là ổn. Lời khen tôi không tiếc nữa.",
+            "3": "Tôi hay ghé {{shop}}. Khoản {{product}} khá tốt đấy. Thị trưởng khoe thì khoe ngắn thôi nhé.",
+            "4": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi khá hài lòng. Khoản này tôi cất cây bút phàn nàn đi.",
+            "5": "Tôi hay ghé {{shop}}. Khoản {{product}} thuộc loại tốt đấy. Thị trưởng thỉnh thoảng cũng nên tập quen với lời khen.",
+            "6": "Tôi hay ghé {{shop}}. Khoản {{product}} dạo này không tệ. Xin tặng một cái gật đầu hài lòng.",
+            "7": "Tôi hay ghé {{shop}}. Khoản {{product}} khá đầy đủ. Thỉnh thoảng tôi cũng báo tin vui chứ.",
+            "8": "Tôi hay ghé {{shop}}. Khoản {{product}} thì nghiêng về hài lòng. Thị trưởng đừng lấy vẻ mặt đó in lên áp phích tranh cử nhé.",
+            "9": "Tôi hay ghé {{shop}}. Chuyện {{product}} thì giờ tôi khen được. Thị trưởng có nghe không đấy?"
           },
           "4": {
-            "0": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi rất hài lòng. Thị trưởng tranh thủ nghe lúc tôi còn đang khen đi.",
-            "1": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} đầy đủ thế này vui ghê. Cứ bất giác mỉm cười.",
-            "2": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi rất hài lòng. Công tập vỗ tay không uổng.",
-            "3": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} rất ổn. Thị trưởng được vênh mặt ba giây thôi nhé.",
-            "4": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi hài lòng. Đến người chuyên đi phàn nàn như tôi cũng được nghỉ xả hơi.",
-            "5": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} được thế này là vui rồi. Tôi cũng cảm ơn thị trưởng một tiếng.",
-            "6": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi khá mãn nguyện. Hôm nay chắc ngân nga nhiều hơn phàn nàn.",
-            "7": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} tuyệt quá. Để tôi cảm ơn thị trưởng trước khi quên.",
-            "8": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} thì khá dư dả. Muốn khoe thì khoe ngay đi, thị trưởng.",
-            "9": "Tôi hay mua sắm ở {{shop}}. Mặt hàng {{product}} làm tôi hài lòng. Hôm nay vẻ mặt tự đắc của thị trưởng tôi cũng chịu được chút."
+            "0": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi rất hài lòng. Thị trưởng tranh thủ nghe lúc tôi còn đang khen đi.",
+            "1": "Tôi hay ghé {{shop}}. Khoản {{product}} đầy đủ thế này vui ghê. Cứ bất giác mỉm cười.",
+            "2": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi rất hài lòng. Công tập vỗ tay không uổng.",
+            "3": "Tôi hay ghé {{shop}}. Khoản {{product}} rất ổn. Thị trưởng được vênh mặt ba giây thôi nhé.",
+            "4": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi hài lòng. Đến người chuyên đi phàn nàn như tôi cũng được nghỉ xả hơi.",
+            "5": "Tôi hay ghé {{shop}}. Khoản {{product}} được thế này là vui rồi. Tôi cũng cảm ơn thị trưởng một tiếng.",
+            "6": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi khá mãn nguyện. Hôm nay chắc ngân nga nhiều hơn phàn nàn.",
+            "7": "Tôi hay ghé {{shop}}. Khoản {{product}} tuyệt quá. Để tôi cảm ơn thị trưởng trước khi quên.",
+            "8": "Tôi hay ghé {{shop}}. Khoản {{product}} thì khá dư dả. Muốn khoe thì khoe ngay đi, thị trưởng.",
+            "9": "Tôi hay ghé {{shop}}. Khoản {{product}} làm tôi hài lòng. Hôm nay vẻ mặt tự đắc của thị trưởng tôi cũng chịu được chút."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}} chẳng mua đâu ra. Tôi cầm tiền chạy hết cửa hàng này sang cửa hàng khác đây.",
-            "1": "Muốn mua {{product}} mà chẳng ai bán. Thị trưởng ơi, có biết chỗ nào còn không?",
-            "2": "{{product}}: tôi chỉ mua được {{percent}}% so với nhu cầu.",
-            "3": "{{product}} lúc nào cũng hết hàng, cuộc sống sắp đình trệ rồi."
+            "0": "{{product}} thiếu trầm trọng luôn. Thị trưởng ơi, có cách nào không?",
+            "1": "{{product}} gần như chẳng có gì. Thị trưởng ơi, nói thế là còn lịch sự lắm rồi đấy.",
+            "2": "{{product}}: tôi chỉ có được {{percent}}% so với nhu cầu.",
+            "3": "{{product}} thiếu đến mức cuộc sống sắp đình trệ rồi."
           },
           "2": {
-            "0": "{{product}}: chỉ mua được chừng một nửa. Nửa còn lại trốn đâu mất nhỉ?",
-            "1": "Đi mấy cửa hàng tìm {{product}}, về nhà được chừng một nửa.",
+            "0": "{{product}}: chỉ được chừng một nửa. Nửa còn lại trốn đâu mất nhỉ?",
+            "1": "{{product}}: một nửa thì đủ, một nửa thì thiếu. Chẳng biết có nên mừng không.",
             "2": "{{product}}: chỉ được {{percent}}% so với nhu cầu. Phần thiếu thì đành nhịn.",
-            "3": "{{product}} mãi chẳng mua đủ. Thị trưởng ơi, để tâm chút đi mà."
+            "3": "{{product}} mãi chẳng đủ. Thị trưởng ơi, để tâm chút đi mà."
           },
           "4": {
-            "0": "{{product}}: thường thì mua được, thỉnh thoảng mới hết hàng.",
-            "1": "{{product}}: gần như không có vấn đề gì. Chỉ thỉnh thoảng lỡ mua thôi.",
-            "2": "{{product}}: mua được khoảng {{percent}}%. Sắp đủ rồi.",
-            "3": "{{product}}: lâu lâu hết hàng. Thôi, cũng chấp nhận được."
+            "0": "{{product}}: thường thì đủ, thỉnh thoảng mới thiếu.",
+            "1": "{{product}}: gần như không có vấn đề gì. Chỉ thỉnh thoảng thiếu một chút thôi.",
+            "2": "{{product}}: được khoảng {{percent}}%. Sắp đủ rồi.",
+            "3": "{{product}}: lâu lâu hơi thiếu. Thôi, cũng chấp nhận được."
           }
         },
         "food_retail": {

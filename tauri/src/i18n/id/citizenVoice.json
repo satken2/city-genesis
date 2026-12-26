@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Aku belanja di {{shop}}. Soal {{product}}, masih kurang banget. Anggukan Wali Kota nggak bakal bisa menambalnya.",
-            "1": "Aku belanja di {{shop}}. Soal {{product}}, aku pengin jauh lebih banyak. Kalau permintaan sih, segunung.",
-            "2": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya masih jauh dari memuaskan. Kalau helaan napas sih, bisa kutambah.",
-            "3": "Aku belanja di {{shop}}. Soal {{product}}, bukan cuma sedikit lagi, aku butuh jauh lebih banyak. Wali Kota, bagian itu dicatat, ya.",
-            "4": "Aku belanja di {{shop}}. Soal {{product}}, rasa puasnya bahkan belum mulai pemanasan.",
-            "5": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya sedikit sekali. Kalau bisa ditambah pakai khayalan, aku nggak bakal repot.",
-            "6": "Aku belanja di {{shop}}. Soal {{product}}, bilang puas itu terlalu dipaksakan. Bahkan buat naskah pidato Wali Kota pun berat.",
-            "7": "Aku belanja di {{shop}}. Soal {{product}}, kurangnya bisa kujadikan pidato panjang lebar. Mau dengar?",
-            "8": "Aku belanja di {{shop}}. Soal {{product}}, dengan jumlah segini aku sama sekali nggak puas. Kolom sarannya muat, nggak?",
-            "9": "Aku belanja di {{shop}}. Soal {{product}}, aku masih pengin jauh lebih banyak. Wali Kota, jangan cuma pura-pura dengar, ya."
+            "0": "Aku sering ke {{shop}}. Soal {{product}}, masih kurang banget. Anggukan Wali Kota nggak bakal bisa menambalnya.",
+            "1": "Aku sering ke {{shop}}. Soal {{product}}, aku pengin jauh lebih banyak. Kalau permintaan sih, segunung.",
+            "2": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya masih jauh dari memuaskan. Kalau helaan napas sih, bisa kutambah.",
+            "3": "Aku sering ke {{shop}}. Soal {{product}}, bukan cuma sedikit lagi, aku butuh jauh lebih banyak. Wali Kota, bagian itu dicatat, ya.",
+            "4": "Aku sering ke {{shop}}. Soal {{product}}, rasa puasnya bahkan belum mulai pemanasan.",
+            "5": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya sedikit sekali. Kalau bisa ditambah pakai khayalan, aku nggak bakal repot.",
+            "6": "Aku sering ke {{shop}}. Soal {{product}}, bilang puas itu terlalu dipaksakan. Bahkan buat naskah pidato Wali Kota pun berat.",
+            "7": "Aku sering ke {{shop}}. Soal {{product}}, kurangnya bisa kujadikan pidato panjang lebar. Mau dengar?",
+            "8": "Aku sering ke {{shop}}. Soal {{product}}, dengan jumlah segini aku sama sekali nggak puas. Kolom sarannya muat, nggak?",
+            "9": "Aku sering ke {{shop}}. Soal {{product}}, aku masih pengin jauh lebih banyak. Wali Kota, jangan cuma pura-pura dengar, ya."
           },
           "1": {
-            "0": "Aku belanja di {{shop}}. Soal {{product}}, jumlah segini masih kurang. Ditambah semangat pun nggak bakal bertambah.",
-            "1": "Aku belanja di {{shop}}. Soal {{product}}, aku bakal senang kalau sedikit lebih banyak. Setidaknya lebih banyak dari “iya, iya”-nya Wali Kota.",
-            "2": "Aku belanja di {{shop}}. Soal {{product}}, rasa puasnya belum bisa dibanggakan. Membusungkan dada doang juga percuma.",
-            "3": "Aku belanja di {{shop}}. Soal {{product}}, aku pengin lebih banyak. Tadi kubilang pelan-pelan biar sopan, kedengaran nggak?",
-            "4": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya belum bikin aku menari kegirangan. Tapi koreografinya kusiapkan dulu.",
-            "5": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya agak sedikit, ya. Kata “puas” kusimpan dulu buat nanti.",
-            "6": "Aku belanja di {{shop}}. Soal {{product}}, jelas masih kurang. Tepuk tanganku buat Wali Kota juga masih pelan.",
-            "7": "Aku belanja di {{shop}}. Soal {{product}}, masih ada jarak sampai puas. Sayangnya, bukan jarak yang bisa ditempuh sambil jalan-jalan.",
-            "8": "Aku belanja di {{shop}}. Soal {{product}}, aku pengin sedikit lebih melimpah. Permintaan ini kusampaikan dengan jelas, ya.",
-            "9": "Aku belanja di {{shop}}. Soal {{product}}, aku masih punya keluhan. Wali Kota, jangan pulang dulu."
+            "0": "Aku sering ke {{shop}}. Soal {{product}}, jumlah segini masih kurang. Ditambah semangat pun nggak bakal bertambah.",
+            "1": "Aku sering ke {{shop}}. Soal {{product}}, aku bakal senang kalau sedikit lebih banyak. Setidaknya lebih banyak dari “iya, iya”-nya Wali Kota.",
+            "2": "Aku sering ke {{shop}}. Soal {{product}}, rasa puasnya belum bisa dibanggakan. Membusungkan dada doang juga percuma.",
+            "3": "Aku sering ke {{shop}}. Soal {{product}}, aku pengin lebih banyak. Tadi kubilang pelan-pelan biar sopan, kedengaran nggak?",
+            "4": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya belum bikin aku menari kegirangan. Tapi koreografinya kusiapkan dulu.",
+            "5": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya agak sedikit, ya. Kata “puas” kusimpan dulu buat nanti.",
+            "6": "Aku sering ke {{shop}}. Soal {{product}}, jelas masih kurang. Tepuk tanganku buat Wali Kota juga masih pelan.",
+            "7": "Aku sering ke {{shop}}. Soal {{product}}, masih ada jarak sampai puas. Sayangnya, bukan jarak yang bisa ditempuh sambil jalan-jalan.",
+            "8": "Aku sering ke {{shop}}. Soal {{product}}, aku pengin sedikit lebih melimpah. Permintaan ini kusampaikan dengan jelas, ya.",
+            "9": "Aku sering ke {{shop}}. Soal {{product}}, aku masih punya keluhan. Wali Kota, jangan pulang dulu."
           },
           "2": {
-            "0": "Aku belanja di {{shop}}. Soal {{product}}, lumayan lah. Wali Kota dengarnya pakai muka yang lumayan juga, ya.",
-            "1": "Aku belanja di {{shop}}. Soal {{product}}, kurang sedikit lagi. Tapi kalau cuma suaraku yang dikeraskan, jumlahnya ya nggak nambah.",
-            "2": "Aku belanja di {{shop}}. Soal {{product}}, rasa puasnya di tengah-tengah. Piagam penghargaannya masih berupa draf.",
-            "3": "Aku belanja di {{shop}}. Soal {{product}}, lumayan, mungkin. Latihan memuji setinggi langit kutunda dulu.",
-            "4": "Aku belanja di {{shop}}. Soal {{product}}, belum sampai puas banget. Anggap saja masih ada ruang untuk berkembang.",
-            "5": "Aku belanja di {{shop}}. Soal {{product}}, sedang-sedang saja. Kalau boleh serakah, aku pengin sedikit lebih banyak.",
-            "6": "Aku belanja di {{shop}}. Soal {{product}}, rasanya di antara puas dan kurang. Nilai buat Wali Kota juga masih sementara.",
-            "7": "Aku belanja di {{shop}}. Soal {{product}}, nggak jelek, tapi masih terlalu dini buat tarian kemenangan.",
-            "8": "Aku belanja di {{shop}}. Soal {{product}}, kebutuhanku cukup terpenuhi. Stempel nilai sempurna tunggu dulu.",
-            "9": "Aku belanja di {{shop}}. Soal {{product}}, lumayan juga. Wali Kota, pasang muka “beres” sekarang masih kecepatan."
+            "0": "Aku sering ke {{shop}}. Soal {{product}}, lumayan lah. Wali Kota dengarnya pakai muka yang lumayan juga, ya.",
+            "1": "Aku sering ke {{shop}}. Soal {{product}}, kurang sedikit lagi. Tapi kalau cuma suaraku yang dikeraskan, jumlahnya ya nggak nambah.",
+            "2": "Aku sering ke {{shop}}. Soal {{product}}, rasa puasnya di tengah-tengah. Piagam penghargaannya masih berupa draf.",
+            "3": "Aku sering ke {{shop}}. Soal {{product}}, lumayan, mungkin. Latihan memuji setinggi langit kutunda dulu.",
+            "4": "Aku sering ke {{shop}}. Soal {{product}}, belum sampai puas banget. Anggap saja masih ada ruang untuk berkembang.",
+            "5": "Aku sering ke {{shop}}. Soal {{product}}, sedang-sedang saja. Kalau boleh serakah, aku pengin sedikit lebih banyak.",
+            "6": "Aku sering ke {{shop}}. Soal {{product}}, rasanya di antara puas dan kurang. Nilai buat Wali Kota juga masih sementara.",
+            "7": "Aku sering ke {{shop}}. Soal {{product}}, nggak jelek, tapi masih terlalu dini buat tarian kemenangan.",
+            "8": "Aku sering ke {{shop}}. Soal {{product}}, kebutuhanku cukup terpenuhi. Stempel nilai sempurna tunggu dulu.",
+            "9": "Aku sering ke {{shop}}. Soal {{product}}, lumayan juga. Wali Kota, pasang muka “beres” sekarang masih kecepatan."
           },
           "3": {
-            "0": "Aku belanja di {{shop}}. Soal {{product}}, aku cukup puas. Wali Kota, sekarang boleh kepal tangan kecil-kecilan.",
-            "1": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya pas. Yang begini bikin senang, jujur saja.",
-            "2": "Aku belanja di {{shop}}. Soal {{product}}, secara umum aku puas. Aku nggak akan pelit pujian.",
-            "3": "Aku belanja di {{shop}}. Soal {{product}}, lumayan bagus. Wali Kota, cerita pamernya yang singkat saja, ya.",
-            "4": "Aku belanja di {{shop}}. Soal {{product}}, aku cukup puas. Untuk yang satu ini, pena keluhanku kuletakkan dulu.",
-            "5": "Aku belanja di {{shop}}. Soal {{product}}, menurutku termasuk bagus. Wali Kota juga sesekali perlu terbiasa dipuji.",
-            "6": "Aku belanja di {{shop}}. Soal {{product}}, keadaannya sekarang nggak buruk. Ini, satu anggukan puas untuk Wali Kota.",
-            "7": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya cukup melimpah. Sesekali aku juga bawa kabar gembira, kok.",
-            "8": "Aku belanja di {{shop}}. Soal {{product}}, aku condong ke puas. Wali Kota, muka senang itu jangan dipakai buat poster kampanye, ya.",
-            "9": "Aku belanja di {{shop}}. Soal {{product}}, sekarang aku bisa kasih komentar yang bagus. Tadi dengar, kan?"
+            "0": "Aku sering ke {{shop}}. Soal {{product}}, aku cukup puas. Wali Kota, sekarang boleh kepal tangan kecil-kecilan.",
+            "1": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya pas. Yang begini bikin senang, jujur saja.",
+            "2": "Aku sering ke {{shop}}. Soal {{product}}, secara umum aku puas. Aku nggak akan pelit pujian.",
+            "3": "Aku sering ke {{shop}}. Soal {{product}}, lumayan bagus. Wali Kota, cerita pamernya yang singkat saja, ya.",
+            "4": "Aku sering ke {{shop}}. Soal {{product}}, aku cukup puas. Untuk yang satu ini, pena keluhanku kuletakkan dulu.",
+            "5": "Aku sering ke {{shop}}. Soal {{product}}, menurutku termasuk bagus. Wali Kota juga sesekali perlu terbiasa dipuji.",
+            "6": "Aku sering ke {{shop}}. Soal {{product}}, keadaannya sekarang nggak buruk. Ini, satu anggukan puas untuk Wali Kota.",
+            "7": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya cukup melimpah. Sesekali aku juga bawa kabar gembira, kok.",
+            "8": "Aku sering ke {{shop}}. Soal {{product}}, aku condong ke puas. Wali Kota, muka senang itu jangan dipakai buat poster kampanye, ya.",
+            "9": "Aku sering ke {{shop}}. Soal {{product}}, sekarang aku bisa kasih komentar yang bagus. Tadi dengar, kan?"
           },
           "4": {
-            "0": "Aku belanja di {{shop}}. Soal {{product}}, aku puas banget. Wali Kota, dengarkan baik-baik selagi aku memuji.",
-            "1": "Aku belanja di {{shop}}. Soal {{product}}, jumlahnya melimpah, aku senang. Jadi senyum-senyum sendiri.",
-            "2": "Aku belanja di {{shop}}. Soal {{product}}, rasa puasnya tinggi. Latihan tepuk tanganku nggak sia-sia.",
-            "3": "Aku belanja di {{shop}}. Soal {{product}}, bagus banget. Wali Kota, besar kepalanya maksimal tiga detik, ya.",
-            "4": "Aku belanja di {{shop}}. Soal {{product}}, aku puas. Aku yang biasa bertugas mengeluh juga bisa istirahat sebentar.",
-            "5": "Aku belanja di {{shop}}. Soal {{product}}, kalau segini, aku senang. Ke Wali Kota juga, ya, terima kasih.",
-            "6": "Aku belanja di {{shop}}. Soal {{product}}, rasa puasnya tinggi. Hari ini yang keluar senandung, bukan keluhan.",
-            "7": "Aku belanja di {{shop}}. Soal {{product}}, mantap. Mumpung belum lupa, terima kasih, Wali Kota.",
-            "8": "Aku belanja di {{shop}}. Soal {{product}}, rasanya sudah sangat terpenuhi. Kalau mau pamer, sekaranglah saatnya, Wali Kota.",
-            "9": "Aku belanja di {{shop}}. Soal {{product}}, aku puas. Hari ini muka sombong Wali Kota pun masih bisa kutahan sedikit."
+            "0": "Aku sering ke {{shop}}. Soal {{product}}, aku puas banget. Wali Kota, dengarkan baik-baik selagi aku memuji.",
+            "1": "Aku sering ke {{shop}}. Soal {{product}}, jumlahnya melimpah, aku senang. Jadi senyum-senyum sendiri.",
+            "2": "Aku sering ke {{shop}}. Soal {{product}}, rasa puasnya tinggi. Latihan tepuk tanganku nggak sia-sia.",
+            "3": "Aku sering ke {{shop}}. Soal {{product}}, bagus banget. Wali Kota, besar kepalanya maksimal tiga detik, ya.",
+            "4": "Aku sering ke {{shop}}. Soal {{product}}, aku puas. Aku yang biasa bertugas mengeluh juga bisa istirahat sebentar.",
+            "5": "Aku sering ke {{shop}}. Soal {{product}}, kalau segini, aku senang. Ke Wali Kota juga, ya, terima kasih.",
+            "6": "Aku sering ke {{shop}}. Soal {{product}}, rasa puasnya tinggi. Hari ini yang keluar senandung, bukan keluhan.",
+            "7": "Aku sering ke {{shop}}. Soal {{product}}, mantap. Mumpung belum lupa, terima kasih, Wali Kota.",
+            "8": "Aku sering ke {{shop}}. Soal {{product}}, rasanya sudah sangat terpenuhi. Kalau mau pamer, sekaranglah saatnya, Wali Kota.",
+            "9": "Aku sering ke {{shop}}. Soal {{product}}, aku puas. Hari ini muka sombong Wali Kota pun masih bisa kutahan sedikit."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}: sama sekali nggak bisa didapat. Aku keliling dari toko ke toko sambil menggenggam uang.",
-            "1": "{{product}}: mau beli, tapi nggak ada yang jual. Wali Kota, tahu nggak, barangnya sembunyi di mana?",
+            "0": "{{product}}: kurang banget. Wali Kota, nggak ada yang bisa dilakukan, ya?",
+            "1": "{{product}}: hampir nggak ada sama sekali. Itu pun sudah versi sopannya, Wali Kota.",
             "2": "{{product}}: yang kudapat cuma {{percent}}% dari yang kubutuhkan.",
-            "3": "{{product}}: habis terus. Hidup sehari-hari jadi macet."
+            "3": "{{product}}: saking kurangnya, hidup sehari-hari jadi macet."
           },
           "2": {
             "0": "{{product}}: cuma dapat separuhnya. Separuhnya lagi ke mana, ya?",
-            "1": "{{product}}: aku keliling ke banyak toko, hasilnya cuma separuh.",
+            "1": "{{product}}: separuh cukup, separuh kurang. Bingung, harus senang atau nggak.",
             "2": "{{product}}: cuma {{percent}}% dari yang kuinginkan. Sisanya kutahan saja.",
             "3": "{{product}}: susah dapat yang cukup. Wali Kota, tolong diperhatikan sedikit, dong."
           },
           "4": {
-            "0": "{{product}}: biasanya bisa dapat, tapi sesekali habis.",
-            "1": "{{product}}: hampir nggak ada masalah. Cuma sesekali kehabisan.",
+            "0": "{{product}}: biasanya cukup, tapi sesekali kurang.",
+            "1": "{{product}}: hampir nggak ada masalah. Cuma sesekali kurang sedikit.",
             "2": "{{product}}: dapat sekitar {{percent}}%. Tinggal sedikit lagi.",
-            "3": "{{product}}: kadang habis. Yah, masih bisa diterima."
+            "3": "{{product}}: kadang agak kurang. Yah, masih bisa diterima."
           }
         },
         "food_retail": {

@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on aivan liian vähän. Pormestarin nyökkäily ei sitä korjaa.",
-            "1": "Kauppani: {{shop}}. Tuote: {{product}} – sitä saisi olla paljon enemmän. Toiveita minulla kyllä riittää kasoittain.",
-            "2": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on kaukana riittävästä. Huokauksia voin kyllä lisätä.",
-            "3": "Kauppani: {{shop}}. Tuote: {{product}} – sitä tarvitaan paljon, ei vain vähän lisää. Pormestari, kirjoita tämä muistiin.",
-            "4": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisyyteni ei ole vielä edes alkulämmittelyssä.",
-            "5": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on aika vähän. Kunpa sitä voisi lisätä pelkällä mielikuvituksella.",
-            "6": "Kauppani: {{shop}}. Tuote: {{product}} – tilannetta on vaikea kutsua tyydyttäväksi. Ei onnistuisi edes sinun puheissasi, pormestari.",
-            "7": "Kauppani: {{shop}}. Tuote: {{product}} – sen puutteesta voisin pitää pitkänkin puheen. Onko aikaa?",
-            "8": "Kauppani: {{shop}}. Tuote: {{product}} – sen määrään en ole lainkaan tyytyväinen. Riittääkö palautelomakkeessa tila?",
-            "9": "Kauppani: {{shop}}. Tuote: {{product}} – sitä toivoisin yhä paljon lisää. Älä vain esitä kuulevasi, pormestari."
+            "0": "Käyn usein täällä: {{shop}}. {{product}} – sitä on aivan liian vähän. Pormestarin nyökkäily ei sitä korjaa.",
+            "1": "Käyn usein täällä: {{shop}}. {{product}} – sitä saisi olla paljon enemmän. Toiveita minulla kyllä riittää kasoittain.",
+            "2": "Käyn usein täällä: {{shop}}. {{product}} – sitä on kaukana riittävästä. Huokauksia voin kyllä lisätä.",
+            "3": "Käyn usein täällä: {{shop}}. {{product}} – sitä tarvitaan paljon, ei vain vähän lisää. Pormestari, kirjoita tämä muistiin.",
+            "4": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisyyteni ei ole vielä edes alkulämmittelyssä.",
+            "5": "Käyn usein täällä: {{shop}}. {{product}} – sitä on aika vähän. Kunpa sitä voisi lisätä pelkällä mielikuvituksella.",
+            "6": "Käyn usein täällä: {{shop}}. {{product}} – tilannetta on vaikea kutsua tyydyttäväksi. Ei onnistuisi edes sinun puheissasi, pormestari.",
+            "7": "Käyn usein täällä: {{shop}}. {{product}} – sen puutteesta voisin pitää pitkänkin puheen. Onko aikaa?",
+            "8": "Käyn usein täällä: {{shop}}. {{product}} – sen määrään en ole lainkaan tyytyväinen. Riittääkö palautelomakkeessa tila?",
+            "9": "Käyn usein täällä: {{shop}}. {{product}} – sitä toivoisin yhä paljon lisää. Älä vain esitä kuulevasi, pormestari."
           },
           "1": {
-            "0": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on nykyisellään liian vähän. Eikä sitä saa lisää pelkällä tahdonvoimalla.",
-            "1": "Kauppani: {{shop}}. Tuote: {{product}} – sitä saisi olla vähän enemmän. Enemmän kuin pelkkää myötäilevää hymistelyä, pormestari.",
-            "2": "Kauppani: {{shop}}. Tuote: {{product}} – tilanteella ei voi vielä ylpeillä. Pelkkä rinnan röyhistely ei auta.",
-            "3": "Kauppani: {{shop}}. Tuote: {{product}} – sitä saisi olla enemmän. Sanoin sen kohteliaasti hiljaa – kuulitko?",
-            "4": "Kauppani: {{shop}}. Tuote: {{product}} – sitä ei ole niin paljon, että tanssisin ilosta. Koreografiaa voin silti jo miettiä.",
-            "5": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on vähänlaisesti. Säästän sanan ”tyytyväinen” myöhemmäksi.",
-            "6": "Kauppani: {{shop}}. Tuote: {{product}} – sitä saisi ehdottomasti olla enemmän. Aplodit jäävät toistaiseksi vaisuiksi, pormestari.",
-            "7": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisyyteen on vielä matkaa. Eikä sitä matkaa kävellä iltalenkillä.",
-            "8": "Kauppani: {{shop}}. Tuote: {{product}} – sitä saisi olla vähän runsaammin. Sanonpahan vain toiveeni selvästi.",
-            "9": "Kauppani: {{shop}}. Tuote: {{product}} – siitä minulla on yhä valitettavaa. Älä lähde vielä, pormestari."
+            "0": "Käyn usein täällä: {{shop}}. {{product}} – sitä on nykyisellään liian vähän. Eikä sitä saa lisää pelkällä tahdonvoimalla.",
+            "1": "Käyn usein täällä: {{shop}}. {{product}} – sitä saisi olla vähän enemmän. Enemmän kuin pelkkää myötäilevää hymistelyä, pormestari.",
+            "2": "Käyn usein täällä: {{shop}}. {{product}} – tilanteella ei voi vielä ylpeillä. Pelkkä rinnan röyhistely ei auta.",
+            "3": "Käyn usein täällä: {{shop}}. {{product}} – sitä saisi olla enemmän. Sanoin sen kohteliaasti hiljaa – kuulitko?",
+            "4": "Käyn usein täällä: {{shop}}. {{product}} – sitä ei ole niin paljon, että tanssisin ilosta. Koreografiaa voin silti jo miettiä.",
+            "5": "Käyn usein täällä: {{shop}}. {{product}} – sitä on vähänlaisesti. Säästän sanan ”tyytyväinen” myöhemmäksi.",
+            "6": "Käyn usein täällä: {{shop}}. {{product}} – sitä saisi ehdottomasti olla enemmän. Aplodit jäävät toistaiseksi vaisuiksi, pormestari.",
+            "7": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisyyteen on vielä matkaa. Eikä sitä matkaa kävellä iltalenkillä.",
+            "8": "Käyn usein täällä: {{shop}}. {{product}} – sitä saisi olla vähän runsaammin. Sanonpahan vain toiveeni selvästi.",
+            "9": "Käyn usein täällä: {{shop}}. {{product}} – siitä minulla on yhä valitettavaa. Älä lähde vielä, pormestari."
           },
           "2": {
-            "0": "Kauppani: {{shop}}. Tuote: {{product}} – ihan sitä ja tätä. Samanlainen ilme riittää sinullekin, pormestari.",
-            "1": "Kauppani: {{shop}}. Tuote: {{product}} – sitä voisi olla vielä vähän lisää. Äänen korottaminen ei tosin korota määrää.",
-            "2": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisyys on jossain puolivälissä. Kunniakirja on vielä luonnosvaiheessa.",
-            "3": "Kauppani: {{shop}}. Tuote: {{product}} – kai ihan ok. Ylistyspuheen harjoittelu saa vielä odottaa.",
-            "4": "Kauppani: {{shop}}. Tuote: {{product}} – en ole aivan haltioissani. Sanotaanko, että parantamisen varaa on.",
-            "5": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on kohtuullisesti. Jos nyt saa toivoa, vähän lisää kelpaisi.",
-            "6": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisen ja tyytymättömän puolivälissä. Arvosanasi on vielä alustava, pormestari.",
-            "7": "Kauppani: {{shop}}. Tuote: {{product}} – ei huono, mutta voitontanssin aika ei ole vielä.",
-            "8": "Kauppani: {{shop}}. Tuote: {{product}} – olen jokseenkin tyytyväinen. Täysien pisteiden leima saa vielä odottaa.",
-            "9": "Kauppani: {{shop}}. Tuote: {{product}} – ihan kohtuullisesti. Pormestari, ”homma hoidettu” -ilme on vielä ennenaikainen."
+            "0": "Käyn usein täällä: {{shop}}. {{product}} – ihan sitä ja tätä. Samanlainen ilme riittää sinullekin, pormestari.",
+            "1": "Käyn usein täällä: {{shop}}. {{product}} – sitä voisi olla vielä vähän lisää. Äänen korottaminen ei tosin korota määrää.",
+            "2": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisyys on jossain puolivälissä. Kunniakirja on vielä luonnosvaiheessa.",
+            "3": "Käyn usein täällä: {{shop}}. {{product}} – kai ihan ok. Ylistyspuheen harjoittelu saa vielä odottaa.",
+            "4": "Käyn usein täällä: {{shop}}. {{product}} – en ole aivan haltioissani. Sanotaanko, että parantamisen varaa on.",
+            "5": "Käyn usein täällä: {{shop}}. {{product}} – sitä on kohtuullisesti. Jos nyt saa toivoa, vähän lisää kelpaisi.",
+            "6": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisen ja tyytymättömän puolivälissä. Arvosanasi on vielä alustava, pormestari.",
+            "7": "Käyn usein täällä: {{shop}}. {{product}} – ei huono, mutta voitontanssin aika ei ole vielä.",
+            "8": "Käyn usein täällä: {{shop}}. {{product}} – olen jokseenkin tyytyväinen. Täysien pisteiden leima saa vielä odottaa.",
+            "9": "Käyn usein täällä: {{shop}}. {{product}} – ihan kohtuullisesti. Pormestari, ”homma hoidettu” -ilme on vielä ennenaikainen."
           },
           "3": {
-            "0": "Kauppani: {{shop}}. Tuote: {{product}} – olen aika tyytyväinen. Pienen tuuletuksen saat tehdä, pormestari.",
-            "1": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on mukavasti. Tästä olen ihan vilpittömästi iloinen.",
-            "2": "Kauppani: {{shop}}. Tuote: {{product}} – olen pääosin tyytyväinen. En aio pihistellä kehuissa.",
-            "3": "Kauppani: {{shop}}. Tuote: {{product}} – aika hyvä tilanne. Pidä voitonpuhe lyhyenä, pormestari.",
-            "4": "Kauppani: {{shop}}. Tuote: {{product}} – olen varsin tyytyväinen. Lasken valituskynän tältä osin pöydälle.",
-            "5": "Kauppani: {{shop}}. Tuote: {{product}} – mielestäni hyvällä mallilla. Totuttele välillä kehuihinkin, pormestari.",
-            "6": "Kauppani: {{shop}}. Tuote: {{product}} – näyttää nyt hyvältä. Tässä sinulle yksi hyväksyvä nyökkäys.",
-            "7": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on ihan runsaasti. Tuon minä välillä hyviäkin uutisia.",
-            "8": "Kauppani: {{shop}}. Tuote: {{product}} – olen enimmäkseen tyytyväinen. Älä laita tuota ilmettä vaalijulisteeseen, pormestari.",
-            "9": "Kauppani: {{shop}}. Tuote: {{product}} – siitä minulla on nyt hyvää sanottavaa. Kuuntelitko?"
+            "0": "Käyn usein täällä: {{shop}}. {{product}} – olen aika tyytyväinen. Pienen tuuletuksen saat tehdä, pormestari.",
+            "1": "Käyn usein täällä: {{shop}}. {{product}} – sitä on mukavasti. Tästä olen ihan vilpittömästi iloinen.",
+            "2": "Käyn usein täällä: {{shop}}. {{product}} – olen pääosin tyytyväinen. En aio pihistellä kehuissa.",
+            "3": "Käyn usein täällä: {{shop}}. {{product}} – aika hyvä tilanne. Pidä voitonpuhe lyhyenä, pormestari.",
+            "4": "Käyn usein täällä: {{shop}}. {{product}} – olen varsin tyytyväinen. Lasken valituskynän tältä osin pöydälle.",
+            "5": "Käyn usein täällä: {{shop}}. {{product}} – mielestäni hyvällä mallilla. Totuttele välillä kehuihinkin, pormestari.",
+            "6": "Käyn usein täällä: {{shop}}. {{product}} – näyttää nyt hyvältä. Tässä sinulle yksi hyväksyvä nyökkäys.",
+            "7": "Käyn usein täällä: {{shop}}. {{product}} – sitä on ihan runsaasti. Tuon minä välillä hyviäkin uutisia.",
+            "8": "Käyn usein täällä: {{shop}}. {{product}} – olen enimmäkseen tyytyväinen. Älä laita tuota ilmettä vaalijulisteeseen, pormestari.",
+            "9": "Käyn usein täällä: {{shop}}. {{product}} – siitä minulla on nyt hyvää sanottavaa. Kuuntelitko?"
           },
           "4": {
-            "0": "Kauppani: {{shop}}. Tuote: {{product}} – olen tosi tyytyväinen. Kuuntele nyt, kun kerrankin kehun, pormestari.",
-            "1": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on runsaasti, ja se ilahduttaa. Hymy pääsee ihan väkisin.",
-            "2": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisyys on korkealla. Taputusharjoitukset eivät menneet hukkaan.",
-            "3": "Kauppani: {{shop}}. Tuote: {{product}} – tosi hyvä tilanne. Pormestari, saat leijua kolme sekuntia.",
-            "4": "Kauppani: {{shop}}. Tuote: {{product}} – olen tyytyväinen. Jopa minä, valitusosaston vakiokasvo, voin pitää tauon.",
-            "5": "Kauppani: {{shop}}. Tuote: {{product}} – tällainen määrä ilahduttaa. Kiitän jopa sinua, pormestari.",
-            "6": "Kauppani: {{shop}}. Tuote: {{product}} – tyytyväisyys on korkealla. Tänään hyräilen ennemmin kuin valitan.",
-            "7": "Kauppani: {{shop}}. Tuote: {{product}} – mainiota. Kiitos, pormestari – sanon sen ennen kuin unohdan.",
-            "8": "Kauppani: {{shop}}. Tuote: {{product}} – sitä on mukavan riittävästi. Nyt on tilaisuutesi kehuskella, pormestari.",
-            "9": "Kauppani: {{shop}}. Tuote: {{product}} – olen tyytyväinen. Tänään kestän jopa vähän sinun omahyväistä ilmettäsi, pormestari."
+            "0": "Käyn usein täällä: {{shop}}. {{product}} – olen tosi tyytyväinen. Kuuntele nyt, kun kerrankin kehun, pormestari.",
+            "1": "Käyn usein täällä: {{shop}}. {{product}} – sitä on runsaasti, ja se ilahduttaa. Hymy pääsee ihan väkisin.",
+            "2": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisyys on korkealla. Taputusharjoitukset eivät menneet hukkaan.",
+            "3": "Käyn usein täällä: {{shop}}. {{product}} – tosi hyvä tilanne. Pormestari, saat leijua kolme sekuntia.",
+            "4": "Käyn usein täällä: {{shop}}. {{product}} – olen tyytyväinen. Jopa minä, valitusosaston vakiokasvo, voin pitää tauon.",
+            "5": "Käyn usein täällä: {{shop}}. {{product}} – tällainen määrä ilahduttaa. Kiitän jopa sinua, pormestari.",
+            "6": "Käyn usein täällä: {{shop}}. {{product}} – tyytyväisyys on korkealla. Tänään hyräilen ennemmin kuin valitan.",
+            "7": "Käyn usein täällä: {{shop}}. {{product}} – mainiota. Kiitos, pormestari – sanon sen ennen kuin unohdan.",
+            "8": "Käyn usein täällä: {{shop}}. {{product}} – sitä on mukavan riittävästi. Nyt on tilaisuutesi kehuskella, pormestari.",
+            "9": "Käyn usein täällä: {{shop}}. {{product}} – olen tyytyväinen. Tänään kestän jopa vähän sinun omahyväistä ilmettäsi, pormestari."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Ei saa mistään. Juoksen kaupasta toiseen rahat kourassa.",
-            "1": "{{product}}: haluaisin ostaa, mutta kukaan ei myy. Pormestari, tiedätkö, mistä sitä saisi?",
+            "0": "{{product}}: puutetta on pahasti. Pormestari, eikö asialle voi tehdä jotain?",
+            "1": "{{product}}: tuskin mitään. Ja tämä oli se kohtelias versio, pormestari.",
             "2": "{{product}}: sain vain {{percent}} % siitä, mitä tarvitsin.",
-            "3": "{{product}}: aina loppu. Arki ei pyöri tällä tavalla."
+            "3": "{{product}}: puute on niin kova, ettei arki pyöri tällä tavalla."
           },
           "2": {
             "0": "{{product}}: saan vain noin puolet. Missähän loput ovat?",
-            "1": "{{product}}: kiersin monta kauppaa ja sain ehkä puolet.",
+            "1": "{{product}}: puolet riittää, puolet puuttuu. En tiedä, pitäisikö juhlia.",
             "2": "{{product}}: vain {{percent}} % siitä, mitä halusin. Lopuista on pakko luopua.",
             "3": "{{product}}: ei riitä koskaan ihan tarpeeksi. Pormestari, voisitko vähän katsoa asiaa?"
           },
           "4": {
-            "0": "{{product}}: yleensä saa, mutta välillä on loppu.",
+            "0": "{{product}}: yleensä riittää, mutta välillä jää vajaaksi.",
             "1": "{{product}}: ei juuri ongelmia. Joskus vain jää saamatta.",
             "2": "{{product}}: sain noin {{percent}} %. Melkein riittää.",
-            "3": "{{product}}: välillä loppu. Kyllä sen kanssa elää."
+            "3": "{{product}}: välillä vähän vajausta. Kyllä sen kanssa elää."
           }
         },
         "food_retail": {

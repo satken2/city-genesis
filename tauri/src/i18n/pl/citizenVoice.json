@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Mój sklep to {{shop}}. {{product}}: wyraźnie za mało. Twoje kiwanie głową, Burmistrzu, tej luki nie zapełni.",
-            "1": "Mój sklep to {{shop}}. {{product}}: chcę dużo więcej. Próśb mam przynajmniej pod dostatkiem.",
-            "2": "Mój sklep to {{shop}}. {{product}}: do zadowalającej ilości daleko. Westchnień mogę dorzucić, ile trzeba.",
-            "3": "Mój sklep to {{shop}}. {{product}}: nie trochę więcej, a dużo więcej. Burmistrzu, zanotuj to.",
-            "4": "Mój sklep to {{shop}}. {{product}}: moje zadowolenie nawet nie zaczęło rozgrzewki.",
-            "5": "Mój sklep to {{shop}}. {{product}}: sporo za mało. Gdyby wyobraźnia coś tu dokładała, nie byłoby kłopotu.",
-            "6": "Mój sklep to {{shop}}. {{product}}: nazwać tę ilość zadowalającą to gruba przesada. Nawet w twoich przemówieniach, Burmistrzu, by to nie przeszło.",
-            "7": "Mój sklep to {{shop}}. {{product}}: o tym niedosycie mogę wygłosić długie przemówienie. Posłuchasz?",
-            "8": "Mój sklep to {{shop}}. {{product}}: obecna ilość zupełnie mi nie wystarcza. Starczy miejsca w rubryce na uwagi?",
-            "9": "Mój sklep to {{shop}}. {{product}}: wciąż chcę dużo więcej. Burmistrzu, tylko nie udawaj, że to do ciebie dotarło."
+            "0": "Często tu bywam: {{shop}}. {{product}}: wyraźnie za mało. Twoje kiwanie głową, Burmistrzu, tej luki nie zapełni.",
+            "1": "Często tu bywam: {{shop}}. {{product}}: chcę dużo więcej. Próśb mam przynajmniej pod dostatkiem.",
+            "2": "Często tu bywam: {{shop}}. {{product}}: do zadowalającej ilości daleko. Westchnień mogę dorzucić, ile trzeba.",
+            "3": "Często tu bywam: {{shop}}. {{product}}: nie trochę więcej, a dużo więcej. Burmistrzu, zanotuj to.",
+            "4": "Często tu bywam: {{shop}}. {{product}}: moje zadowolenie nawet nie zaczęło rozgrzewki.",
+            "5": "Często tu bywam: {{shop}}. {{product}}: sporo za mało. Gdyby wyobraźnia coś tu dokładała, nie byłoby kłopotu.",
+            "6": "Często tu bywam: {{shop}}. {{product}}: nazwać tę ilość zadowalającą to gruba przesada. Nawet w twoich przemówieniach, Burmistrzu, by to nie przeszło.",
+            "7": "Często tu bywam: {{shop}}. {{product}}: o tym niedosycie mogę wygłosić długie przemówienie. Posłuchasz?",
+            "8": "Często tu bywam: {{shop}}. {{product}}: obecna ilość zupełnie mi nie wystarcza. Starczy miejsca w rubryce na uwagi?",
+            "9": "Często tu bywam: {{shop}}. {{product}}: wciąż chcę dużo więcej. Burmistrzu, tylko nie udawaj, że to do ciebie dotarło."
           },
           "1": {
-            "0": "Mój sklep to {{shop}}. {{product}}: przy obecnej ilości czuję niedosyt. A samym zapałem nic tu nie przybędzie.",
-            "1": "Mój sklep to {{shop}}. {{product}}: trochę więcej by mnie ucieszyło. Więcej niż twoich potakiwań, Burmistrzu.",
-            "2": "Mój sklep to {{shop}}. {{product}}: jeszcze nie ma czym się chwalić. Samo wypinanie piersi nic nie da.",
-            "3": "Mój sklep to {{shop}}. {{product}}: przydałoby się więcej. Mówię to cicho, z grzeczności – dotarło?",
-            "4": "Mój sklep to {{shop}}. {{product}}: nie aż tyle, żeby tańczyć z radości. Ale choreografię już obmyślam.",
-            "5": "Mój sklep to {{shop}}. {{product}}: raczej mało. Słowo „zadowolenie” zachowam na później.",
-            "6": "Mój sklep to {{shop}}. {{product}}: na pewno za mało. Brawa dla burmistrza też na razie skromne.",
-            "7": "Mój sklep to {{shop}}. {{product}}: do zadowolenia jeszcze kawał drogi. I to nie takiej, którą da się przejść na spacerze.",
-            "8": "Mój sklep to {{shop}}. {{product}}: mogłoby być trochę więcej. Mówię to wprost, żeby było jasne.",
-            "9": "Mój sklep to {{shop}}. {{product}}: tu wciąż mam zastrzeżenia. Burmistrzu, nie wychodź jeszcze."
+            "0": "Często tu bywam: {{shop}}. {{product}}: przy obecnej ilości czuję niedosyt. A samym zapałem nic tu nie przybędzie.",
+            "1": "Często tu bywam: {{shop}}. {{product}}: trochę więcej by mnie ucieszyło. Więcej niż twoich potakiwań, Burmistrzu.",
+            "2": "Często tu bywam: {{shop}}. {{product}}: jeszcze nie ma czym się chwalić. Samo wypinanie piersi nic nie da.",
+            "3": "Często tu bywam: {{shop}}. {{product}}: przydałoby się więcej. Mówię to cicho, z grzeczności – dotarło?",
+            "4": "Często tu bywam: {{shop}}. {{product}}: nie aż tyle, żeby tańczyć z radości. Ale choreografię już obmyślam.",
+            "5": "Często tu bywam: {{shop}}. {{product}}: raczej mało. Słowo „zadowolenie” zachowam na później.",
+            "6": "Często tu bywam: {{shop}}. {{product}}: na pewno za mało. Brawa dla burmistrza też na razie skromne.",
+            "7": "Często tu bywam: {{shop}}. {{product}}: do zadowolenia jeszcze kawał drogi. I to nie takiej, którą da się przejść na spacerze.",
+            "8": "Często tu bywam: {{shop}}. {{product}}: mogłoby być trochę więcej. Mówię to wprost, żeby było jasne.",
+            "9": "Często tu bywam: {{shop}}. {{product}}: tu wciąż mam zastrzeżenia. Burmistrzu, nie wychodź jeszcze."
           },
           "2": {
-            "0": "Mój sklep to {{shop}}. {{product}}: tak sobie. Burmistrzu, zrób do tego minę w stylu „tak sobie”.",
-            "1": "Mój sklep to {{shop}}. {{product}}: przydałoby się jeszcze odrobinę. Choć podnoszenie głosu nic tu nie podniesie.",
-            "2": "Mój sklep to {{shop}}. {{product}}: zadowolenie gdzieś pośrodku. Dyplom uznania na razie w brudnopisie.",
-            "3": "Mój sklep to {{shop}}. {{product}}: w miarę. Z ćwiczeniem zachwytów jeszcze się wstrzymam.",
-            "4": "Mój sklep to {{shop}}. {{product}}: do pełni szczęścia jeszcze trochę brakuje. Nazwijmy to polem do poprawy.",
-            "5": "Mój sklep to {{shop}}. {{product}}: w sam raz. No, jak już mam wybrzydzać – przydałoby się trochę więcej.",
-            "6": "Mój sklep to {{shop}}. {{product}}: coś między zadowoleniem a niedosytem. Ocena burmistrza też na razie tymczasowa.",
-            "7": "Mój sklep to {{shop}}. {{product}}: nie jest źle, ale na taniec radości jeszcze za wcześnie.",
-            "8": "Mój sklep to {{shop}}. {{product}}: mniej więcej wystarczy. Z pieczątką „celujący” jeszcze poczekaj.",
-            "9": "Mój sklep to {{shop}}. {{product}}: nie najgorzej. Burmistrzu, na minę „robota skończona” jeszcze za wcześnie."
+            "0": "Często tu bywam: {{shop}}. {{product}}: tak sobie. Burmistrzu, zrób do tego minę w stylu „tak sobie”.",
+            "1": "Często tu bywam: {{shop}}. {{product}}: przydałoby się jeszcze odrobinę. Choć podnoszenie głosu nic tu nie podniesie.",
+            "2": "Często tu bywam: {{shop}}. {{product}}: zadowolenie gdzieś pośrodku. Dyplom uznania na razie w brudnopisie.",
+            "3": "Często tu bywam: {{shop}}. {{product}}: w miarę. Z ćwiczeniem zachwytów jeszcze się wstrzymam.",
+            "4": "Często tu bywam: {{shop}}. {{product}}: do pełni szczęścia jeszcze trochę brakuje. Nazwijmy to polem do poprawy.",
+            "5": "Często tu bywam: {{shop}}. {{product}}: w sam raz. No, jak już mam wybrzydzać – przydałoby się trochę więcej.",
+            "6": "Często tu bywam: {{shop}}. {{product}}: coś między zadowoleniem a niedosytem. Ocena burmistrza też na razie tymczasowa.",
+            "7": "Często tu bywam: {{shop}}. {{product}}: nie jest źle, ale na taniec radości jeszcze za wcześnie.",
+            "8": "Często tu bywam: {{shop}}. {{product}}: mniej więcej wystarczy. Z pieczątką „celujący” jeszcze poczekaj.",
+            "9": "Często tu bywam: {{shop}}. {{product}}: nie najgorzej. Burmistrzu, na minę „robota skończona” jeszcze za wcześnie."
           },
           "3": {
-            "0": "Mój sklep to {{shop}}. {{product}}: całkiem dobrze. Burmistrzu, możesz teraz dyskretnie zacisnąć pięść z radości.",
-            "1": "Mój sklep to {{shop}}. {{product}}: w sam raz. Takie rzeczy cieszą bez dwóch zdań.",
-            "2": "Mój sklep to {{shop}}. {{product}}: w zasadzie mi pasuje. Nie będę skąpić pochwał.",
-            "3": "Mój sklep to {{shop}}. {{product}}: całkiem nieźle. Burmistrzu, tylko krótko z przechwałkami.",
-            "4": "Mój sklep to {{shop}}. {{product}}: całkiem zadowalająco. Tu odkładam pióro do skarg.",
-            "5": "Mój sklep to {{shop}}. {{product}}: raczej dobrze. Burmistrzu, przyzwyczajaj się czasem do pochwał.",
-            "6": "Mój sklep to {{shop}}. {{product}}: na razie nieźle. Proszę, jedno pełne aprobaty skinienie głową.",
-            "7": "Mój sklep to {{shop}}. {{product}}: całkiem sporo. Czasem i dobre wieści przynoszę.",
-            "8": "Mój sklep to {{shop}}. {{product}}: bliżej zadowolenia niż narzekań. Burmistrzu, tylko nie wrzucaj tej miny na plakat wyborczy.",
-            "9": "Mój sklep to {{shop}}. {{product}}: dziś mogę powiedzieć coś dobrego. Słuchasz uważnie?"
+            "0": "Często tu bywam: {{shop}}. {{product}}: całkiem dobrze. Burmistrzu, możesz teraz dyskretnie zacisnąć pięść z radości.",
+            "1": "Często tu bywam: {{shop}}. {{product}}: w sam raz. Takie rzeczy cieszą bez dwóch zdań.",
+            "2": "Często tu bywam: {{shop}}. {{product}}: w zasadzie mi pasuje. Nie będę skąpić pochwał.",
+            "3": "Często tu bywam: {{shop}}. {{product}}: całkiem nieźle. Burmistrzu, tylko krótko z przechwałkami.",
+            "4": "Często tu bywam: {{shop}}. {{product}}: całkiem zadowalająco. Tu odkładam pióro do skarg.",
+            "5": "Często tu bywam: {{shop}}. {{product}}: raczej dobrze. Burmistrzu, przyzwyczajaj się czasem do pochwał.",
+            "6": "Często tu bywam: {{shop}}. {{product}}: na razie nieźle. Proszę, jedno pełne aprobaty skinienie głową.",
+            "7": "Często tu bywam: {{shop}}. {{product}}: całkiem sporo. Czasem i dobre wieści przynoszę.",
+            "8": "Często tu bywam: {{shop}}. {{product}}: bliżej zadowolenia niż narzekań. Burmistrzu, tylko nie wrzucaj tej miny na plakat wyborczy.",
+            "9": "Często tu bywam: {{shop}}. {{product}}: dziś mogę powiedzieć coś dobrego. Słuchasz uważnie?"
           },
           "4": {
-            "0": "Mój sklep to {{shop}}. {{product}}: naprawdę dobrze. Burmistrzu, słuchaj, póki chwalę.",
-            "1": "Mój sklep to {{shop}}. {{product}}: pod dostatkiem i to mnie cieszy. Uśmiech sam ciśnie się na usta.",
-            "2": "Mój sklep to {{shop}}. {{product}}: zadowolenie wysokie. Ćwiczenie oklasków nie poszło na marne.",
-            "3": "Mój sklep to {{shop}}. {{product}}: naprawdę dobrze. Burmistrzu, masz trzy sekundy na puszenie się.",
-            "4": "Mój sklep to {{shop}}. {{product}}: pasuje mi. Nawet mój prywatny dział skarg robi sobie przerwę.",
-            "5": "Mój sklep to {{shop}}. {{product}}: przy takiej ilości aż chce się żyć. Burmistrzowi też wypada podziękować.",
-            "6": "Mój sklep to {{shop}}. {{product}}: zadowolenie wysokie. Dziś raczej zanucę, niż ponarzekam.",
-            "7": "Mój sklep to {{shop}}. {{product}}: super. Burmistrzu, dziękuję, zanim zapomnę.",
-            "8": "Mój sklep to {{shop}}. {{product}}: naprawdę pod dostatkiem. Chcesz się pochwalić, Burmistrzu? To dobry moment.",
-            "9": "Mój sklep to {{shop}}. {{product}}: pasuje mi. Dziś nawet twoją triumfalną minę jakoś zniosę, Burmistrzu."
+            "0": "Często tu bywam: {{shop}}. {{product}}: naprawdę dobrze. Burmistrzu, słuchaj, póki chwalę.",
+            "1": "Często tu bywam: {{shop}}. {{product}}: pod dostatkiem i to mnie cieszy. Uśmiech sam ciśnie się na usta.",
+            "2": "Często tu bywam: {{shop}}. {{product}}: zadowolenie wysokie. Ćwiczenie oklasków nie poszło na marne.",
+            "3": "Często tu bywam: {{shop}}. {{product}}: naprawdę dobrze. Burmistrzu, masz trzy sekundy na puszenie się.",
+            "4": "Często tu bywam: {{shop}}. {{product}}: pasuje mi. Nawet mój prywatny dział skarg robi sobie przerwę.",
+            "5": "Często tu bywam: {{shop}}. {{product}}: przy takiej ilości aż chce się żyć. Burmistrzowi też wypada podziękować.",
+            "6": "Często tu bywam: {{shop}}. {{product}}: zadowolenie wysokie. Dziś raczej zanucę, niż ponarzekam.",
+            "7": "Często tu bywam: {{shop}}. {{product}}: super. Burmistrzu, dziękuję, zanim zapomnę.",
+            "8": "Często tu bywam: {{shop}}. {{product}}: naprawdę pod dostatkiem. Chcesz się pochwalić, Burmistrzu? To dobry moment.",
+            "9": "Często tu bywam: {{shop}}. {{product}}: pasuje mi. Dziś nawet twoją triumfalną minę jakoś zniosę, Burmistrzu."
           }
         }
       },
@@ -4218,21 +4218,21 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Nie do zdobycia. Chodzę od sklepu do sklepu z pieniędzmi w garści.",
-            "1": "{{product}}: chcę kupić, a nigdzie nie sprzedają. Burmistrzu, nie wiesz, gdzie to schowali?",
-            "2": "{{product}}: udało się zdobyć tylko {{percent}}% tego, czego potrzeba.",
-            "3": "{{product}}: ciągle wyprzedane. Codzienne życie staje w miejscu."
+            "0": "{{product}}: brakuje, i to bardzo. Burmistrzu, nie da się czegoś z tym zrobić?",
+            "1": "{{product}}: prawie nic. I to jest ta grzeczna wersja, Burmistrzu.",
+            "2": "{{product}}: jest tylko {{percent}}% tego, czego potrzeba.",
+            "3": "{{product}}: brakuje tak bardzo, że codzienne życie staje w miejscu."
           },
           "2": {
-            "0": "{{product}}: da się zdobyć mniej więcej połowę. Gdzie się podziała reszta?",
-            "1": "{{product}}: sklep za sklepem, a efekt – mniej więcej połowa.",
+            "0": "{{product}}: jest mniej więcej połowa. Gdzie się podziała reszta?",
+            "1": "{{product}}: w połowie dość, w połowie za mało. Nie wiadomo, czy się cieszyć.",
             "2": "{{product}}: tylko {{percent}}% tego, czego chcę. Bez reszty jakoś się obywam.",
             "3": "{{product}}: ciągle czegoś brakuje. Burmistrzu, zainteresuj się tym trochę."
           },
           "4": {
-            "0": "{{product}}: zwykle da się kupić, ale czasem półki świecą pustkami.",
-            "1": "{{product}}: prawie bez problemu. Tylko czasem nie zdążę kupić.",
-            "2": "{{product}}: udało się zdobyć jakieś {{percent}}%. Jeszcze trochę.",
+            "0": "{{product}}: zwykle wystarcza, ale czasem trochę brakuje.",
+            "1": "{{product}}: prawie bez problemu. Tylko czasem jest odrobinę za mało.",
+            "2": "{{product}}: jest jakieś {{percent}}%. Jeszcze trochę.",
             "3": "{{product}}: czasem brak. W granicach rozsądku."
           }
         },

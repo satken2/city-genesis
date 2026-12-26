@@ -5,7 +5,8 @@
  * `/api/v1/citizens/{id}/voice` for one citizen). `composeRemark` picks the remark once: a line for the topic at the
  * mood's tier, optionally wrapped in an opener and a closer for the mood. Only lines whose placeholders the voice can
  * fill are candidates; a topic without its own line at that tier uses the nearest tier, and a topic without its own
- * lines uses the group's `any` lines.
+ * lines uses the group's `any` lines. Those and `life.shopping` also speak of services such as exercise and medical
+ * care, so their wording does not assume a purchase.
  *
  * 2%の確率で、市民自身のどうでもいい日常報告を単独で出す。都市・天気・資産・気分に依存させないため、
  * 通常の話題より先に抽選し、差し込み値も気分に応じた前置き・締め言葉も使わない。

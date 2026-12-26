@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Compro en {{shop}}. {{product}}: me falta bastante para sentirme a gusto. Asentir no lo arregla, alcalde.",
-            "1": "Compro en {{shop}}. {{product}}: quisiera mucho más. Peticiones sí que tengo de sobra.",
-            "2": "Compro en {{shop}}. {{product}}: la cantidad no me deja conforme ni de cerca. Suspiros sí puedo aportar.",
-            "3": "Compro en {{shop}}. {{product}}: quiero bastante más, no solo un poquito. Anota esa parte, alcalde.",
-            "4": "Compro en {{shop}}. {{product}}: mi satisfacción ni siquiera ha empezado a calentar.",
-            "5": "Compro en {{shop}}. {{product}}: la cantidad es bastante baja. Ojalá imaginar más sirviera de algo.",
-            "6": "Compro en {{shop}}. {{product}}: decir que esto satisface sería exagerar. Hasta para tus discursos, alcalde.",
-            "7": "Compro en {{shop}}. {{product}}: podría dar un discurso larguísimo sobre lo que me falta. ¿Lo quieres oír?",
-            "8": "Compro en {{shop}}. {{product}}: esta cantidad no me deja nada conforme. ¿Hay espacio suficiente en el formulario de quejas?",
-            "9": "Compro en {{shop}}. {{product}}: sigo queriendo bastante más. No finjas que me has oído, alcalde."
+            "0": "Suelo ir a {{shop}}. {{product}}: me falta bastante para sentirme a gusto. Asentir no lo arregla, alcalde.",
+            "1": "Suelo ir a {{shop}}. {{product}}: quisiera mucho más. Peticiones sí que tengo de sobra.",
+            "2": "Suelo ir a {{shop}}. {{product}}: la cantidad no me deja conforme ni de cerca. Suspiros sí puedo aportar.",
+            "3": "Suelo ir a {{shop}}. {{product}}: quiero bastante más, no solo un poquito. Anota esa parte, alcalde.",
+            "4": "Suelo ir a {{shop}}. {{product}}: mi satisfacción ni siquiera ha empezado a calentar.",
+            "5": "Suelo ir a {{shop}}. {{product}}: la cantidad es bastante baja. Ojalá imaginar más sirviera de algo.",
+            "6": "Suelo ir a {{shop}}. {{product}}: decir que esto satisface sería exagerar. Hasta para tus discursos, alcalde.",
+            "7": "Suelo ir a {{shop}}. {{product}}: podría dar un discurso larguísimo sobre lo que me falta. ¿Lo quieres oír?",
+            "8": "Suelo ir a {{shop}}. {{product}}: esta cantidad no me deja nada conforme. ¿Hay espacio suficiente en el formulario de quejas?",
+            "9": "Suelo ir a {{shop}}. {{product}}: sigo queriendo bastante más. No finjas que me has oído, alcalde."
           },
           "1": {
-            "0": "Compro en {{shop}}. {{product}}: esta cantidad me deja con ganas de más. Las ganas no la multiplican.",
-            "1": "Compro en {{shop}}. {{product}}: un poco más me haría feliz. Más que unas palabras tranquilizadoras, alcalde.",
-            "2": "Compro en {{shop}}. {{product}}: todavía no puedo presumir de satisfacción. Sacar pecho no ayuda.",
-            "3": "Compro en {{shop}}. {{product}}: quisiera más. Lo he dicho bajito por educación. ¿Me has oído?",
-            "4": "Compro en {{shop}}. {{product}}: no es para bailar de alegría. Pero voy pensando la coreografía.",
-            "5": "Compro en {{shop}}. {{product}}: la cantidad queda corta. Guardo la palabra «satisfecho» para después.",
-            "6": "Compro en {{shop}}. {{product}}: sí me quedo con ganas de más. Tus aplausos también son poquitos por ahora, alcalde.",
-            "7": "Compro en {{shop}}. {{product}}: todavía falta camino para quedar a gusto. Y no se arregla caminando.",
-            "8": "Compro en {{shop}}. {{product}}: me gustaría tener un poco más. Dejo clara mi petición.",
-            "9": "Compro en {{shop}}. {{product}}: todavía tengo quejas. No te vayas justo ahora, alcalde."
+            "0": "Suelo ir a {{shop}}. {{product}}: esta cantidad me deja con ganas de más. Las ganas no la multiplican.",
+            "1": "Suelo ir a {{shop}}. {{product}}: un poco más me haría feliz. Más que unas palabras tranquilizadoras, alcalde.",
+            "2": "Suelo ir a {{shop}}. {{product}}: todavía no puedo presumir de satisfacción. Sacar pecho no ayuda.",
+            "3": "Suelo ir a {{shop}}. {{product}}: quisiera más. Lo he dicho bajito por educación. ¿Me has oído?",
+            "4": "Suelo ir a {{shop}}. {{product}}: no es para bailar de alegría. Pero voy pensando la coreografía.",
+            "5": "Suelo ir a {{shop}}. {{product}}: la cantidad queda corta. Guardo la palabra «satisfecho» para después.",
+            "6": "Suelo ir a {{shop}}. {{product}}: sí me quedo con ganas de más. Tus aplausos también son poquitos por ahora, alcalde.",
+            "7": "Suelo ir a {{shop}}. {{product}}: todavía falta camino para quedar a gusto. Y no se arregla caminando.",
+            "8": "Suelo ir a {{shop}}. {{product}}: me gustaría tener un poco más. Dejo clara mi petición.",
+            "9": "Suelo ir a {{shop}}. {{product}}: todavía tengo quejas. No te vayas justo ahora, alcalde."
           },
           "2": {
-            "0": "Compro en {{shop}}. {{product}}: está más o menos. Pon cara de más o menos, alcalde.",
-            "1": "Compro en {{shop}}. {{product}}: un poquito más vendría bien. Alzar la voz no aumenta la cantidad.",
-            "2": "Compro en {{shop}}. {{product}}: la satisfacción anda por la mitad. El diploma todavía está en borrador.",
-            "3": "Compro en {{shop}}. {{product}}: está aceptable, supongo. Ensayar elogios enormes puede esperar.",
-            "4": "Compro en {{shop}}. {{product}}: no es para estar encantado. ¿Lo llamamos margen de mejora?",
-            "5": "Compro en {{shop}}. {{product}}: la cantidad es regular. Si me pongo exigente, quisiera un poco más.",
-            "6": "Compro en {{shop}}. {{product}}: entre conforme y con ganas de más. Tu calificación es provisional, alcalde.",
-            "7": "Compro en {{shop}}. {{product}}: no está mal, pero todavía es pronto para el baile de celebración.",
-            "8": "Compro en {{shop}}. {{product}}: me deja algo conforme. Espera un poco antes de poner el sello de diez.",
-            "9": "Compro en {{shop}}. {{product}}: va más o menos bien. No pongas cara de «misión cumplida» todavía, alcalde."
+            "0": "Suelo ir a {{shop}}. {{product}}: está más o menos. Pon cara de más o menos, alcalde.",
+            "1": "Suelo ir a {{shop}}. {{product}}: un poquito más vendría bien. Alzar la voz no aumenta la cantidad.",
+            "2": "Suelo ir a {{shop}}. {{product}}: la satisfacción anda por la mitad. El diploma todavía está en borrador.",
+            "3": "Suelo ir a {{shop}}. {{product}}: está aceptable, supongo. Ensayar elogios enormes puede esperar.",
+            "4": "Suelo ir a {{shop}}. {{product}}: no es para estar encantado. ¿Lo llamamos margen de mejora?",
+            "5": "Suelo ir a {{shop}}. {{product}}: la cantidad es regular. Si me pongo exigente, quisiera un poco más.",
+            "6": "Suelo ir a {{shop}}. {{product}}: entre conforme y con ganas de más. Tu calificación es provisional, alcalde.",
+            "7": "Suelo ir a {{shop}}. {{product}}: no está mal, pero todavía es pronto para el baile de celebración.",
+            "8": "Suelo ir a {{shop}}. {{product}}: me deja algo conforme. Espera un poco antes de poner el sello de diez.",
+            "9": "Suelo ir a {{shop}}. {{product}}: va más o menos bien. No pongas cara de «misión cumplida» todavía, alcalde."
           },
           "3": {
-            "0": "Compro en {{shop}}. {{product}}: me deja bastante a gusto. Puedes celebrar un poquito, alcalde.",
-            "1": "Compro en {{shop}}. {{product}}: la cantidad está bien. Eso sí me alegra de verdad.",
-            "2": "Compro en {{shop}}. {{product}}: en general me deja conforme. No voy a escatimar elogios.",
-            "3": "Compro en {{shop}}. {{product}}: bastante bien. Que tu discurso de victoria sea cortito, alcalde.",
-            "4": "Compro en {{shop}}. {{product}}: me deja bastante conforme. Por esto guardo la pluma de las quejas.",
-            "5": "Compro en {{shop}}. {{product}}: diría que está bien. Acostúmbrate a algún elogio de vez en cuando, alcalde.",
-            "6": "Compro en {{shop}}. {{product}}: va bien la cosa. Ahí tienes un gesto de aprobación.",
-            "7": "Compro en {{shop}}. {{product}}: hay una cantidad bastante buena. A veces también traigo buenas noticias.",
-            "8": "Compro en {{shop}}. {{product}}: estoy más bien conforme. No pongas esa cara en tu cartel de campaña, alcalde.",
-            "9": "Compro en {{shop}}. {{product}}: ahora sí tengo cosas buenas que decir. ¿Estabas escuchando?"
+            "0": "Suelo ir a {{shop}}. {{product}}: me deja bastante a gusto. Puedes celebrar un poquito, alcalde.",
+            "1": "Suelo ir a {{shop}}. {{product}}: la cantidad está bien. Eso sí me alegra de verdad.",
+            "2": "Suelo ir a {{shop}}. {{product}}: en general me deja conforme. No voy a escatimar elogios.",
+            "3": "Suelo ir a {{shop}}. {{product}}: bastante bien. Que tu discurso de victoria sea cortito, alcalde.",
+            "4": "Suelo ir a {{shop}}. {{product}}: me deja bastante conforme. Por esto guardo la pluma de las quejas.",
+            "5": "Suelo ir a {{shop}}. {{product}}: diría que está bien. Acostúmbrate a algún elogio de vez en cuando, alcalde.",
+            "6": "Suelo ir a {{shop}}. {{product}}: va bien la cosa. Ahí tienes un gesto de aprobación.",
+            "7": "Suelo ir a {{shop}}. {{product}}: hay una cantidad bastante buena. A veces también traigo buenas noticias.",
+            "8": "Suelo ir a {{shop}}. {{product}}: estoy más bien conforme. No pongas esa cara en tu cartel de campaña, alcalde.",
+            "9": "Suelo ir a {{shop}}. {{product}}: ahora sí tengo cosas buenas que decir. ¿Estabas escuchando?"
           },
           "4": {
-            "0": "Compro en {{shop}}. {{product}}: me deja muy a gusto. Escucha mientras estoy elogiando algo, alcalde.",
-            "1": "Compro en {{shop}}. {{product}}: qué gusto tener una cantidad así. Se me escapa la sonrisa.",
-            "2": "Compro en {{shop}}. {{product}}: la satisfacción está alta. Practicar los aplausos no fue en vano.",
-            "3": "Compro en {{shop}}. {{product}}: está muy bien. Tienes tres segundos para presumir, alcalde.",
-            "4": "Compro en {{shop}}. {{product}}: me deja conforme. Hasta yo puedo descansar de presentar quejas.",
-            "5": "Compro en {{shop}}. {{product}}: con esta cantidad da gusto. Hasta te doy las gracias, alcalde.",
-            "6": "Compro en {{shop}}. {{product}}: la satisfacción está alta. Hoy me sale más tararear que quejarme.",
-            "7": "Compro en {{shop}}. {{product}}: qué bien. Te agradezco antes de que se me olvide, alcalde.",
-            "8": "Compro en {{shop}}. {{product}}: me deja muy conforme. Si vas a presumir, es ahora, alcalde.",
-            "9": "Compro en {{shop}}. {{product}}: me deja feliz. Hoy hasta aguanto un poco tu cara de presumido, alcalde."
+            "0": "Suelo ir a {{shop}}. {{product}}: me deja muy a gusto. Escucha mientras estoy elogiando algo, alcalde.",
+            "1": "Suelo ir a {{shop}}. {{product}}: qué gusto tener una cantidad así. Se me escapa la sonrisa.",
+            "2": "Suelo ir a {{shop}}. {{product}}: la satisfacción está alta. Practicar los aplausos no fue en vano.",
+            "3": "Suelo ir a {{shop}}. {{product}}: está muy bien. Tienes tres segundos para presumir, alcalde.",
+            "4": "Suelo ir a {{shop}}. {{product}}: me deja conforme. Hasta yo puedo descansar de presentar quejas.",
+            "5": "Suelo ir a {{shop}}. {{product}}: con esta cantidad da gusto. Hasta te doy las gracias, alcalde.",
+            "6": "Suelo ir a {{shop}}. {{product}}: la satisfacción está alta. Hoy me sale más tararear que quejarme.",
+            "7": "Suelo ir a {{shop}}. {{product}}: qué bien. Te agradezco antes de que se me olvide, alcalde.",
+            "8": "Suelo ir a {{shop}}. {{product}}: me deja muy conforme. Si vas a presumir, es ahora, alcalde.",
+            "9": "Suelo ir a {{shop}}. {{product}}: me deja feliz. Hoy hasta aguanto un poco tu cara de presumido, alcalde."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}: no consigo nada. Ando de tienda en tienda con el dinero en la mano.",
-            "1": "{{product}}: quiero comprar y nadie vende. ¿Sabes dónde hay, alcalde?",
+            "0": "{{product}}: me falta muchísimo. ¿No se puede hacer algo, alcalde?",
+            "1": "{{product}}: casi nada. Y eso dicho con educación, alcalde.",
             "2": "{{product}}: solo conseguí el {{percent}}% de lo que necesitaba.",
-            "3": "{{product}}: en todas partes dice «agotado». Así no hay quien viva."
+            "3": "{{product}}: falta tanto que así no hay quien viva."
           },
           "2": {
             "0": "{{product}}: consigo como la mitad. ¿Dónde se esconderá el resto?",
-            "1": "{{product}}: recorrí un montón de tiendas. Saldo final: la mitad.",
+            "1": "{{product}}: mitad suficiente, mitad insuficiente. No sé si celebrarlo.",
             "2": "{{product}}: apenas el {{percent}}% de lo que quería. Lo demás, a aguantarse.",
             "3": "{{product}}: nunca logro completar lo que necesito. Échale un ojo, alcalde."
           },
           "4": {
-            "0": "{{product}}: casi siempre hay, pero de vez en cuando se agota.",
-            "1": "{{product}}: casi no hay problema. Solo a veces llego tarde y ya no hay.",
+            "0": "{{product}}: casi siempre es suficiente, pero hay días en que me quedo con las ganas.",
+            "1": "{{product}}: casi no hay problema. Solo a veces me falta un poquito.",
             "2": "{{product}}: conseguí como el {{percent}}%. Ya casi.",
-            "3": "{{product}}: a veces se acaba. Dentro de lo tolerable, supongo."
+            "3": "{{product}}: a veces falta algo. Dentro de lo tolerable, supongo."
           }
         },
         "food_retail": {

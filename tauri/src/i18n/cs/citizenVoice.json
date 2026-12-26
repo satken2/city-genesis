@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je ale hodně málo. To tvoje přikyvování nedoplní, starosto.",
-            "1": "Nakupuju v obchodě {{shop}}. Zboží {{product}} by mohlo být víc. Přání máme zato plný košík.",
-            "2": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} nejsme ani zdaleka spokojení. Povzdechů ti můžu přidat, kolik chceš.",
-            "3": "Nakupuju v obchodě {{shop}}. Zboží {{product}} potřebujeme o dost víc, ne jen trošku. Starosto, poznamenej si to.",
-            "4": "Nakupuju v obchodě {{shop}}. Spokojenost se zbožím {{product}} se ještě ani nezačala rozcvičovat.",
-            "5": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je dost málo. Kdyby se dalo přidat představivostí, nebyl by problém.",
-            "6": "Nakupuju v obchodě {{shop}}. Říct, že jsme se zbožím {{product}} spokojení, by byla lež. To by neprošlo ani v tvém projevu, starosto.",
-            "7": "Nakupuju v obchodě {{shop}}. O nedostatku zboží {{product}} by se dal vést dlouhý proslov. Chceš ho slyšet?",
-            "8": "Nakupuju v obchodě {{shop}}. S tím, kolik je zboží {{product}}, se spokojit nedá. Vejde se to vůbec do kolonky na připomínky?",
-            "9": "Nakupuju v obchodě {{shop}}. Zboží {{product}} pořád hodně chybí. Starosto, jen nepřikyvuj naoko."
+            "0": "Často chodím sem: {{shop}}. {{product}}: tohle mi zdaleka nestačí. Přikyvováním to nespravíš, starosto.",
+            "1": "Často chodím sem: {{shop}}. {{product}}: chtělo by to mnohem víc. Přání mám aspoň na rozdávání.",
+            "2": "Často chodím sem: {{shop}}. {{product}}: ke spokojenosti to má hodně daleko. Povzdechů ale můžu dodat, kolik chceš.",
+            "3": "Často chodím sem: {{shop}}. {{product}}: nechci jen o trochu víc, chci mnohem víc. Tohle si zapiš, starosto.",
+            "4": "Často chodím sem: {{shop}}. {{product}}: moje spokojenost se ještě ani nezačala rozcvičovat.",
+            "5": "Často chodím sem: {{shop}}. {{product}}: je toho dost málo. Kdyby se to dalo přimyslet, bylo by po starostech.",
+            "6": "Často chodím sem: {{shop}}. {{product}}: tvrdit, že mi to stačí, by bylo silně přehnané. To by neprošlo ani v tvém projevu, starosto.",
+            "7": "Často chodím sem: {{shop}}. {{product}}: o tom, jak mi to chybí, by se dal vést dlouhý projev. Máš čas?",
+            "8": "Často chodím sem: {{shop}}. {{product}}: s tímhle množstvím se spokojit nedá. Vejde se to vůbec do kolonky na připomínky?",
+            "9": "Často chodím sem: {{shop}}. {{product}}: pořád mi toho hodně chybí. A žádné předstírání, že posloucháš, starosto."
           },
           "1": {
-            "0": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je teď málo. A odhodláním se regály nenaplní.",
-            "1": "Nakupuju v obchodě {{shop}}. Zboží {{product}} by mohlo být trochu víc. Aspoň víc než tvého přikyvování, starosto.",
-            "2": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} se zatím chlubit nedá. Vypínat hruď naprázdno nemá smysl.",
-            "3": "Nakupuju v obchodě {{shop}}. Zboží {{product}} by mohlo být víc. Říkám to skromně a potichu, slyšíš?",
-            "4": "Nakupuju v obchodě {{shop}}. Zboží {{product}} nás zatím k tanci radostí nedohání. Choreografii si ale promyslím.",
-            "5": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je spíš méně. Slovo „spokojenost“ si nechám na později.",
-            "6": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} to fakt není ono. I potlesk pro starostu je zatím slabší.",
-            "7": "Nakupuju v obchodě {{shop}}. Zboží {{product}} má ke spokojenosti ještě daleko. A procházkou se ta vzdálenost nezkrátí.",
-            "8": "Nakupuju v obchodě {{shop}}. Zboží {{product}} by mohlo být víc. Říkám to na rovinu.",
-            "9": "Nakupuju v obchodě {{shop}}. A ke zboží {{product}} mám pořád výhrady. Starosto, teď neodcházej."
+            "0": "Často chodím sem: {{shop}}. {{product}}: při současném množství mi to nestačí. Nadšením se to bohužel nerozmnoží.",
+            "1": "Často chodím sem: {{shop}}. {{product}}: o trochu víc by potěšilo. Víc než tvoje chápavé pokyvování, starosto.",
+            "2": "Často chodím sem: {{shop}}. {{product}}: tady se spokojeností chlubit nemůžu. A samotná vypnutá hruď nepomůže.",
+            "3": "Často chodím sem: {{shop}}. {{product}}: chtělo by to víc. Říkám to ze slušnosti potichu – slyšíš?",
+            "4": "Často chodím sem: {{shop}}. {{product}}: tanec radosti to zatím není. Choreografii ale promyslím.",
+            "5": "Často chodím sem: {{shop}}. {{product}}: je toho spíš málo. Slovo „spokojenost“ si nechám na později.",
+            "6": "Často chodím sem: {{shop}}. {{product}}: rozhodně by to chtělo víc. Potlesk pro starostu je zatím slabší.",
+            "7": "Často chodím sem: {{shop}}. {{product}}: ke spokojenosti je to ještě kus cesty. Procházkou se to bohužel neujde.",
+            "8": "Často chodím sem: {{shop}}. {{product}}: mohlo by toho být víc. Říkám to na rovinu.",
+            "9": "Často chodím sem: {{shop}}. {{product}}: pořád mám výhrady. Starosto, ještě neodcházej."
           },
           "2": {
-            "0": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je tak akorát průměrně. Tvař se taky průměrně, starosto.",
-            "1": "Nakupuju v obchodě {{shop}}. Zboží {{product}} by mohlo být ještě o kousek víc. Jen hlasitější slova nepomůžou.",
-            "2": "Nakupuju v obchodě {{shop}}. Spokojenost se zbožím {{product}} je někde uprostřed. Čestné uznání je zatím v konceptu.",
-            "3": "Nakupuju v obchodě {{shop}}. Zboží {{product}} ujde. S nadšenou chválou zatím počkám.",
-            "4": "Nakupuju v obchodě {{shop}}. Úplně nadšení ze zboží {{product}} nejsme. Říkejme tomu prostor pro zlepšení.",
-            "5": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je tak napůl. Ideálně by ho bylo ještě o trochu víc.",
-            "6": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je někde mezi spokojeností a nedostatkem. Hodnocení starosty je zatím provizorní.",
-            "7": "Nakupuju v obchodě {{shop}}. Zboží {{product}} není špatné, ale na tanec radosti je ještě brzo.",
-            "8": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je celkem dost. S razítkem „výborně“ ale ještě chvíli počkej.",
-            "9": "Nakupuju v obchodě {{shop}}. Zboží {{product}} celkem ujde. Starosto, tvářit se, že je hotovo, je ještě brzo."
+            "0": "Často chodím sem: {{shop}}. {{product}}: tak akorát. Stačí, když se budeš tvářit taky tak akorát, starosto.",
+            "1": "Často chodím sem: {{shop}}. {{product}}: ještě kousek by to chtělo. Když zvýším hlas, množství se nezvýší.",
+            "2": "Často chodím sem: {{shop}}. {{product}}: spokojenost někde uprostřed. Čestné uznání je zatím jen v konceptu.",
+            "3": "Často chodím sem: {{shop}}. {{product}}: ujde to. Nacvičování nadšené chvály zatím odkládám.",
+            "4": "Často chodím sem: {{shop}}. {{product}}: nadšení to není. Řekněme tomu prostor ke zlepšení.",
+            "5": "Často chodím sem: {{shop}}. {{product}}: přiměřeně. Ale trocha navíc by nikoho neurazila.",
+            "6": "Často chodím sem: {{shop}}. {{product}}: napůl cesty mezi spokojeností a nedostatkem. Tvoje hodnocení je zatím předběžné, starosto.",
+            "7": "Často chodím sem: {{shop}}. {{product}}: není to špatné, ale na vítězný tanec je brzo.",
+            "8": "Často chodím sem: {{shop}}. {{product}}: je toho celkem dost. S razítkem „výborně“ ale ještě chvíli počkej.",
+            "9": "Často chodím sem: {{shop}}. {{product}}: celkem to ujde. Starosto, tvářit se, že je hotovo, je ještě brzo."
           },
           "3": {
-            "0": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} jsme docela spokojení. Starosto, teď si můžeš decentně zatnout pěst.",
-            "1": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je tak akorát. Z toho mám upřímnou radost.",
-            "2": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je celkem v pohodě. Šetřit chválou nebudu.",
-            "3": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je fakt dobré. Ale vychloubání, starosto, prosím krátce.",
-            "4": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} je to docela dobré. Tady stížnostní pero odkládám.",
-            "5": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je spíš na dobré úrovni. Starosto, zvykej si občas i na pochvalu.",
-            "6": "Nakupuju v obchodě {{shop}}. Zboží {{product}} teď není vůbec špatné. Tady máš jedno spokojené kývnutí.",
-            "7": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je docela dost. I dobré zprávy občas přináším.",
-            "8": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} je to spíš spokojenost. Starosto, tenhle výraz si ale na volební plakát nedávej.",
-            "9": "Nakupuju v obchodě {{shop}}. Na zboží {{product}} si teď můžu jen pochvalovat. Posloucháš vůbec?"
+            "0": "Často chodím sem: {{shop}}. {{product}}: docela spokojenost. Starosto, teď si můžeš decentně zatnout pěst.",
+            "1": "Často chodím sem: {{shop}}. {{product}}: pěkné množství. Z toho mám upřímnou radost.",
+            "2": "Často chodím sem: {{shop}}. {{product}}: celkem spokojenost. S chválou nebudu šetřit.",
+            "3": "Často chodím sem: {{shop}}. {{product}}: docela dobré. Jen to vychloubání zkrať, starosto.",
+            "4": "Často chodím sem: {{shop}}. {{product}}: tady to docela sedí. Pero na stížnosti odkládám.",
+            "5": "Často chodím sem: {{shop}}. {{product}}: to je spíš dobré. Starosto, zvykej si občas na pochvalu.",
+            "6": "Často chodím sem: {{shop}}. {{product}}: momentálně to vypadá dobře. Tady máš jedno uznalé kývnutí.",
+            "7": "Často chodím sem: {{shop}}. {{product}}: celkem hojnost. Občas nosím i dobré zprávy.",
+            "8": "Často chodím sem: {{shop}}. {{product}}: spíš spokojenost. Starosto, tenhle výraz si ale na volební plakát nedávej.",
+            "9": "Často chodím sem: {{shop}}. {{product}}: teď si můžu jen pochvalovat. Posloucháš vůbec?"
           },
           "4": {
-            "0": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} jsme hodně spokojení. Starosto, poslouchej, dokud chválím.",
-            "1": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je dost, to potěší. Úsměv se sám dere na rty.",
-            "2": "Nakupuju v obchodě {{shop}}. Spokojenost se zbožím {{product}} je vysoká. Trénink potlesku nebyl zbytečný.",
-            "3": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je fakt skvělé. Starosto, chlubit se můžeš maximálně tři vteřiny.",
-            "4": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} je to výborné. I naše stížnostní oddělení má dneska pauzu.",
-            "5": "Nakupuju v obchodě {{shop}}. Takhle zboží {{product}} potěší. Starostovi pro jistotu taky poděkuju.",
-            "6": "Nakupuju v obchodě {{shop}}. Spokojenost se zbožím {{product}} je vysoká. Dneska mám spíš chuť si pobrukovat než stěžovat.",
-            "7": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je paráda. Poděkování starostovi říkám hned, dokud nezapomenu.",
-            "8": "Nakupuju v obchodě {{shop}}. Zboží {{product}} je opravdu dost. Jestli se chceš chlubit, starosto, teď je ta chvíle.",
-            "9": "Nakupuju v obchodě {{shop}}. Se zbožím {{product}} je to výborné. Dneska snesu i tvůj vítězný úsměv, starosto."
+            "0": "Často chodím sem: {{shop}}. {{product}}: velká spokojenost. Starosto, poslouchej, dokud chválím.",
+            "1": "Často chodím sem: {{shop}}. {{product}}: je toho dost a mám z toho radost. Koutky úst jdou samy nahoru.",
+            "2": "Často chodím sem: {{shop}}. {{product}}: spokojenost je vysoko. Nacvičený potlesk nepřišel nazmar.",
+            "3": "Často chodím sem: {{shop}}. {{product}}: vypadá to moc dobře. Starosto, na vychloubání máš tři vteřiny.",
+            "4": "Často chodím sem: {{shop}}. {{product}}: tady je spokojenost. I moje oddělení stížností si dává pauzu.",
+            "5": "Často chodím sem: {{shop}}. {{product}}: takové množství mě těší. Starostovi dokonce poděkuju.",
+            "6": "Často chodím sem: {{shop}}. {{product}}: vysoká spokojenost. Dneska spíš broukám, než si stěžuju.",
+            "7": "Často chodím sem: {{shop}}. {{product}}: paráda. Ať nezapomenu poděkovat, starosto.",
+            "8": "Často chodím sem: {{shop}}. {{product}}: je toho opravdu dost. Jestli se chceš chlubit, starosto, teď je ta chvíle.",
+            "9": "Často chodím sem: {{shop}}. {{product}}: výborné. Dneska snesu i tvůj vítězný úsměv, starosto."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Nikde se nedá sehnat. Obcházím s penězi v ruce jeden obchod za druhým.",
-            "1": "{{product}}: chci koupit, ale nikde to neprodávají. Starosto, nevíš, kde to schovávají?",
-            "2": "{{product}}: podařilo se mi sehnat jen {{percent}} % toho, co potřebuju.",
-            "3": "{{product}}: pořád vyprodáno. Takhle se nedá normálně žít."
+            "0": "{{product}}: zoufale málo. Starosto, nedá se s tím něco dělat?",
+            "1": "{{product}}: skoro nic. A to to říkám ještě slušně, starosto.",
+            "2": "{{product}}: mám jen {{percent}} % toho, co potřebuju.",
+            "3": "{{product}}: chybí toho tolik, že se takhle nedá normálně žít."
           },
           "2": {
-            "0": "{{product}}: seženu sotva polovinu. Kde je asi ta druhá?",
-            "1": "{{product}}: obejdu jeden obchod za druhým a domů nesu zhruba polovinu.",
+            "0": "{{product}}: mám sotva polovinu. Kde je asi ta druhá?",
+            "1": "{{product}}: napůl dost, napůl málo. Nevím, jestli mám slavit.",
             "2": "{{product}}: jen {{percent}} % toho, co chci. Bez zbytku se nějak obejdu.",
             "3": "{{product}}: pořád je toho málo. Starosto, podívej se na to, prosím."
           },
           "4": {
-            "0": "{{product}}: většinou se to sežene, jen občas je vyprodáno.",
-            "1": "{{product}}: skoro bez problémů. Jen se mi občas nepodaří koupit.",
+            "0": "{{product}}: většinou to stačí, jen občas něco chybí.",
+            "1": "{{product}}: skoro bez problémů. Jen občas je toho o něco míň.",
             "2": "{{product}}: mám asi {{percent}} %. Už chybí jen kousek.",
-            "3": "{{product}}: občas vyprodáno. No, dá se to přežít."
+            "3": "{{product}}: občas je toho málo. No, dá se to přežít."
           }
         },
         "food_retail": {

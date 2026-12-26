@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Itt vásárolok: {{shop}}. {{product}}: nagyon kevés. Ezt a te bólogatásod nem pótolja, polgármester.",
-            "1": "Itt vásárolok: {{shop}}. {{product}}: sokkal több kéne belőle. Kérésből viszont van egy egész hegynyi.",
-            "2": "Itt vásárolok: {{shop}}. {{product}}: messze nem elég. Sóhajból viszont tudok adni pluszban.",
-            "3": "Itt vásárolok: {{shop}}. {{product}}: nem egy kicsivel, hanem jóval több kéne belőle. Ezt írd fel, polgármester.",
-            "4": "Itt vásárolok: {{shop}}. {{product}}: az elégedettségem még be sem melegített.",
-            "5": "Itt vásárolok: {{shop}}. {{product}}: elég kevés jut belőle. Ha képzelettel lehetne növelni, nem panaszkodnék.",
-            "6": "Itt vásárolok: {{shop}}. {{product}}: azt mondani, hogy elég, erős túlzás. Még a te beszédeidbe se férne bele, polgármester.",
-            "7": "Itt vásárolok: {{shop}}. {{product}}: arról, hogy mennyire kevés, hosszú beszédet tudnék tartani. Meghallgatod?",
-            "8": "Itt vásárolok: {{shop}}. {{product}}: ennyivel egyáltalán nem vagyok elégedett. Lesz elég hely a panaszlapon?",
-            "9": "Itt vásárolok: {{shop}}. {{product}}: még mindig sokkal több kéne belőle. Polgármester, ne csak tégy úgy, mintha hallanád."
+            "0": "Gyakran járok ide: {{shop}}. {{product}}: nagyon kevés. Ezt a te bólogatásod nem pótolja, polgármester.",
+            "1": "Gyakran járok ide: {{shop}}. {{product}}: sokkal több kéne belőle. Kérésből viszont van egy egész hegynyi.",
+            "2": "Gyakran járok ide: {{shop}}. {{product}}: messze nem elég. Sóhajból viszont tudok adni pluszban.",
+            "3": "Gyakran járok ide: {{shop}}. {{product}}: nem egy kicsivel, hanem jóval több kéne belőle. Ezt írd fel, polgármester.",
+            "4": "Gyakran járok ide: {{shop}}. {{product}}: az elégedettségem még be sem melegített.",
+            "5": "Gyakran járok ide: {{shop}}. {{product}}: elég kevés jut belőle. Ha képzelettel lehetne növelni, nem panaszkodnék.",
+            "6": "Gyakran járok ide: {{shop}}. {{product}}: azt mondani, hogy elég, erős túlzás. Még a te beszédeidbe se férne bele, polgármester.",
+            "7": "Gyakran járok ide: {{shop}}. {{product}}: arról, hogy mennyire kevés, hosszú beszédet tudnék tartani. Meghallgatod?",
+            "8": "Gyakran járok ide: {{shop}}. {{product}}: ennyivel egyáltalán nem vagyok elégedett. Lesz elég hely a panaszlapon?",
+            "9": "Gyakran járok ide: {{shop}}. {{product}}: még mindig sokkal több kéne belőle. Polgármester, ne csak tégy úgy, mintha hallanád."
           },
           "1": {
-            "0": "Itt vásárolok: {{shop}}. {{product}}: ennyi kevés. Lelkesedéssel sajnos nem lehet pótolni.",
-            "1": "Itt vásárolok: {{shop}}. {{product}}: örülnék, ha egy kicsit több lenne. Több, mint a te helyeslő hümmögéseid, polgármester.",
-            "2": "Itt vásárolok: {{shop}}. {{product}}: ezzel még nem lehetek büszkén elégedett. Pusztán kidüllesztett mellel meg mire mennék.",
-            "3": "Itt vásárolok: {{shop}}. {{product}}: több kéne. Udvariasan, halkan mondtam. Hallottad?",
-            "4": "Itt vásárolok: {{shop}}. {{product}}: nincs annyi, hogy örömtáncot járjak. A koreográfián azért dolgozom.",
-            "5": "Itt vásárolok: {{shop}}. {{product}}: kissé szűkös. Az „elégedett” szót még tartogatom későbbre.",
-            "6": "Itt vásárolok: {{shop}}. {{product}}: biztosan kevés van belőle. A tapsom is visszafogott egyelőre, polgármester.",
-            "7": "Itt vásárolok: {{shop}}. {{product}}: még messze az elégedettség. És ezt a távot sajnos nem lehet lesétálni.",
-            "8": "Itt vásárolok: {{shop}}. {{product}}: jó lenne belőle egy kicsit több. Csak hogy világos legyen, mit kérek.",
-            "9": "Itt vásárolok: {{shop}}. {{product}}: ezzel kapcsolatban még van panaszom. Polgármester, ne menj még el."
+            "0": "Gyakran járok ide: {{shop}}. {{product}}: ennyi kevés. Lelkesedéssel sajnos nem lehet pótolni.",
+            "1": "Gyakran járok ide: {{shop}}. {{product}}: örülnék, ha egy kicsit több lenne. Több, mint a te helyeslő hümmögéseid, polgármester.",
+            "2": "Gyakran járok ide: {{shop}}. {{product}}: ezzel még nem lehetek büszkén elégedett. Pusztán kidüllesztett mellel meg mire mennék.",
+            "3": "Gyakran járok ide: {{shop}}. {{product}}: több kéne. Udvariasan, halkan mondtam. Hallottad?",
+            "4": "Gyakran járok ide: {{shop}}. {{product}}: nincs annyi, hogy örömtáncot járjak. A koreográfián azért dolgozom.",
+            "5": "Gyakran járok ide: {{shop}}. {{product}}: kissé szűkös. Az „elégedett” szót még tartogatom későbbre.",
+            "6": "Gyakran járok ide: {{shop}}. {{product}}: biztosan kevés van belőle. A tapsom is visszafogott egyelőre, polgármester.",
+            "7": "Gyakran járok ide: {{shop}}. {{product}}: még messze az elégedettség. És ezt a távot sajnos nem lehet lesétálni.",
+            "8": "Gyakran járok ide: {{shop}}. {{product}}: jó lenne belőle egy kicsit több. Csak hogy világos legyen, mit kérek.",
+            "9": "Gyakran járok ide: {{shop}}. {{product}}: ezzel kapcsolatban még van panaszom. Polgármester, ne menj még el."
           },
           "2": {
-            "0": "Itt vásárolok: {{shop}}. {{product}}: olyan elmegy. Te is ilyen elmegy-arccal hallgasd, polgármester.",
-            "1": "Itt vásárolok: {{shop}}. {{product}}: még egy kicsi elkelne. Attól, hogy hangosabban mondom, nem lesz több.",
-            "2": "Itt vásárolok: {{shop}}. {{product}}: nagyjából középen vagyok. Az oklevél még csak piszkozat.",
-            "3": "Itt vásárolok: {{shop}}. {{product}}: olyan közepes. Az áradozást egyelőre nem gyakorlom.",
-            "4": "Itt vásárolok: {{shop}}. {{product}}: nem vagyok maradéktalanul elégedett. Mondjuk rá, hogy van benne fejlődési lehetőség.",
-            "5": "Itt vásárolok: {{shop}}. {{product}}: mérsékelt mennyiség. Ha válogatós akarok lenni, azért több kéne.",
-            "6": "Itt vásárolok: {{shop}}. {{product}}: valahol az elégedett és a kevés között. A jegyed is csak ideiglenes, polgármester.",
-            "7": "Itt vásárolok: {{shop}}. {{product}}: nem rossz, de győzelmi táncra még korai.",
-            "8": "Itt vásárolok: {{shop}}. {{product}}: többé-kevésbé elégedett vagyok. A jeles pecséttel még várj.",
-            "9": "Itt vásárolok: {{shop}}. {{product}}: tűrhető. Polgármester, a „kész is vagyunk” arc még korai."
+            "0": "Gyakran járok ide: {{shop}}. {{product}}: olyan elmegy. Te is ilyen elmegy-arccal hallgasd, polgármester.",
+            "1": "Gyakran járok ide: {{shop}}. {{product}}: még egy kicsi elkelne. Attól, hogy hangosabban mondom, nem lesz több.",
+            "2": "Gyakran járok ide: {{shop}}. {{product}}: nagyjából középen vagyok. Az oklevél még csak piszkozat.",
+            "3": "Gyakran járok ide: {{shop}}. {{product}}: olyan közepes. Az áradozást egyelőre nem gyakorlom.",
+            "4": "Gyakran járok ide: {{shop}}. {{product}}: nem vagyok maradéktalanul elégedett. Mondjuk rá, hogy van benne fejlődési lehetőség.",
+            "5": "Gyakran járok ide: {{shop}}. {{product}}: mérsékelt mennyiség. Ha válogatós akarok lenni, azért több kéne.",
+            "6": "Gyakran járok ide: {{shop}}. {{product}}: valahol az elégedett és a kevés között. A jegyed is csak ideiglenes, polgármester.",
+            "7": "Gyakran járok ide: {{shop}}. {{product}}: nem rossz, de győzelmi táncra még korai.",
+            "8": "Gyakran járok ide: {{shop}}. {{product}}: többé-kevésbé elégedett vagyok. A jeles pecséttel még várj.",
+            "9": "Gyakran járok ide: {{shop}}. {{product}}: tűrhető. Polgármester, a „kész is vagyunk” arc még korai."
           },
           "3": {
-            "0": "Itt vásárolok: {{shop}}. {{product}}: elég elégedett vagyok. Most egy kis öklözés a levegőbe belefér, polgármester.",
-            "1": "Itt vásárolok: {{shop}}. {{product}}: jó mennyiség. Ennek őszintén örülök.",
-            "2": "Itt vásárolok: {{shop}}. {{product}}: nagyjából elégedett vagyok. Nem fukarkodom a dicsérettel.",
-            "3": "Itt vásárolok: {{shop}}. {{product}}: egész jó. A dicsekvést fogd rövidre, polgármester.",
-            "4": "Itt vásárolok: {{shop}}. {{product}}: elég elégedett vagyok. Itt most leteszem a panasztollat.",
-            "5": "Itt vásárolok: {{shop}}. {{product}}: szerintem jó. Néha szokj hozzá a dicsérethez, polgármester.",
-            "6": "Itt vásárolok: {{shop}}. {{product}}: most nem rossz. Tessék, egy elégedett bólintás.",
-            "7": "Itt vásárolok: {{shop}}. {{product}}: elég bőséges. Látod, néha jó hírt is hozok.",
-            "8": "Itt vásárolok: {{shop}}. {{product}}: inkább elégedett vagyok. Polgármester, ezt az arcot ne tedd fel a választási plakátra.",
-            "9": "Itt vásárolok: {{shop}}. {{product}}: most csak jót tudok mondani róla. Figyeltél?"
+            "0": "Gyakran járok ide: {{shop}}. {{product}}: elég elégedett vagyok. Most egy kis öklözés a levegőbe belefér, polgármester.",
+            "1": "Gyakran járok ide: {{shop}}. {{product}}: jó mennyiség. Ennek őszintén örülök.",
+            "2": "Gyakran járok ide: {{shop}}. {{product}}: nagyjából elégedett vagyok. Nem fukarkodom a dicsérettel.",
+            "3": "Gyakran járok ide: {{shop}}. {{product}}: egész jó. A dicsekvést fogd rövidre, polgármester.",
+            "4": "Gyakran járok ide: {{shop}}. {{product}}: elég elégedett vagyok. Itt most leteszem a panasztollat.",
+            "5": "Gyakran járok ide: {{shop}}. {{product}}: szerintem jó. Néha szokj hozzá a dicsérethez, polgármester.",
+            "6": "Gyakran járok ide: {{shop}}. {{product}}: most nem rossz. Tessék, egy elégedett bólintás.",
+            "7": "Gyakran járok ide: {{shop}}. {{product}}: elég bőséges. Látod, néha jó hírt is hozok.",
+            "8": "Gyakran járok ide: {{shop}}. {{product}}: inkább elégedett vagyok. Polgármester, ezt az arcot ne tedd fel a választási plakátra.",
+            "9": "Gyakran járok ide: {{shop}}. {{product}}: most csak jót tudok mondani róla. Figyeltél?"
           },
           "4": {
-            "0": "Itt vásárolok: {{shop}}. {{product}}: nagyon elégedett vagyok. Polgármester, hallgasd, amíg dicsérek valamit.",
-            "1": "Itt vásárolok: {{shop}}. {{product}}: bőséges, ennek örülök. Nem bírom ki mosolygás nélkül.",
-            "2": "Itt vásárolok: {{shop}}. {{product}}: nagyon elégedett vagyok. Nem volt hiába a sok tapsgyakorlás.",
-            "3": "Itt vásárolok: {{shop}}. {{product}}: nagyon jól áll. Három másodpercig elbízhatod magad, polgármester.",
-            "4": "Itt vásárolok: {{shop}}. {{product}}: elégedett vagyok. Még én, a panaszfelelős is pihenhetek egy kicsit.",
-            "5": "Itt vásárolok: {{shop}}. {{product}}: ennyinek örülök. A rend kedvéért neked is megköszönöm, polgármester.",
-            "6": "Itt vásárolok: {{shop}}. {{product}}: nagyon elégedett vagyok. Ma inkább dúdolok, mint panaszkodom.",
-            "7": "Itt vásárolok: {{shop}}. {{product}}: na, ez igen! Megköszönöm, polgármester, mielőtt elfelejtem.",
-            "8": "Itt vásárolok: {{shop}}. {{product}}: igazán elégedett vagyok. Ha dicsekedni akarsz, most itt az idő, polgármester.",
-            "9": "Itt vásárolok: {{shop}}. {{product}}: elégedett vagyok. Ma még az önelégült arcodat is elviselem egy kicsit, polgármester."
+            "0": "Gyakran járok ide: {{shop}}. {{product}}: nagyon elégedett vagyok. Polgármester, hallgasd, amíg dicsérek valamit.",
+            "1": "Gyakran járok ide: {{shop}}. {{product}}: bőséges, ennek örülök. Nem bírom ki mosolygás nélkül.",
+            "2": "Gyakran járok ide: {{shop}}. {{product}}: nagyon elégedett vagyok. Nem volt hiába a sok tapsgyakorlás.",
+            "3": "Gyakran járok ide: {{shop}}. {{product}}: nagyon jól áll. Három másodpercig elbízhatod magad, polgármester.",
+            "4": "Gyakran járok ide: {{shop}}. {{product}}: elégedett vagyok. Még én, a panaszfelelős is pihenhetek egy kicsit.",
+            "5": "Gyakran járok ide: {{shop}}. {{product}}: ennyinek örülök. A rend kedvéért neked is megköszönöm, polgármester.",
+            "6": "Gyakran járok ide: {{shop}}. {{product}}: nagyon elégedett vagyok. Ma inkább dúdolok, mint panaszkodom.",
+            "7": "Gyakran járok ide: {{shop}}. {{product}}: na, ez igen! Megköszönöm, polgármester, mielőtt elfelejtem.",
+            "8": "Gyakran járok ide: {{shop}}. {{product}}: igazán elégedett vagyok. Ha dicsekedni akarsz, most itt az idő, polgármester.",
+            "9": "Gyakran járok ide: {{shop}}. {{product}}: elégedett vagyok. Ma még az önelégült arcodat is elviselem egy kicsit, polgármester."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}: sehol nem kapni. Ott a pénz a kezemben, és boltról boltra járok vele.",
-            "1": "{{product}}: vennék, de senki nem árulja. Polgármester, nem tudod, hol lehet kapni?",
-            "2": "{{product}}: csak {{percent}}%-át sikerült beszereznem annak, ami kellett volna.",
-            "3": "{{product}}: mindig elfogy. Így nem lehet élni."
+            "0": "{{product}}: borzasztóan kevés. Polgármester, nem lehetne valamit tenni?",
+            "1": "{{product}}: szinte semmi. És ez még az udvarias változat, polgármester.",
+            "2": "{{product}}: csak {{percent}}%-a van meg annak, ami kellene.",
+            "3": "{{product}}: annyira hiányzik, hogy így nem lehet élni."
           },
           "2": {
-            "0": "{{product}}: nagyjából csak a felét tudom beszerezni. Hol lehet a másik fele?",
-            "1": "{{product}}: boltról boltra jártam, és nagyjából a felével jöttem haza.",
+            "0": "{{product}}: nagyjából csak a fele van meg. Hol lehet a másik fele?",
+            "1": "{{product}}: félig elég, félig kevés. Nem tudom, örüljek-e neki.",
             "2": "{{product}}: csak {{percent}}%-át kaptam meg annak, amit akartam. A többit kibírom nélküle.",
             "3": "{{product}}: sosem jön össze elég. Polgármester, foglalkozz vele egy kicsit!"
           },
           "4": {
-            "0": "{{product}}: általában kapni, de néha elfogy.",
+            "0": "{{product}}: általában elég, de néha kevésnek bizonyul.",
             "1": "{{product}}: nem nagyon panaszkodom. Csak néha maradok le róla.",
-            "2": "{{product}}: kb. {{percent}}%-ot sikerült beszereznem. Már nem sok hiányzik.",
-            "3": "{{product}}: néha elfogy. Hát, kibírható."
+            "2": "{{product}}: kb. {{percent}}% megvan. Már nem sok hiányzik.",
+            "3": "{{product}}: néha kicsit kevés. Hát, kibírható."
           }
         },
         "food_retail": {

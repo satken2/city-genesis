@@ -2941,64 +2941,64 @@
         },
         "shopping": {
           "0": {
-            "0": "Loja habitual: {{shop}}. {{product}}: nem por sombras chega. Os seus acenos de cabeça não resolvem, Presidente.",
-            "1": "Loja habitual: {{shop}}. {{product}}: queria muito mais. Pedidos, esses, tenho uma montanha.",
-            "2": "Loja habitual: {{shop}}. {{product}}: a quantidade está longe de me satisfazer. Suspiros, posso fornecer à vontade.",
-            "3": "Loja habitual: {{shop}}. {{product}}: preciso de bem mais do que um bocadinho. Tome nota, Presidente.",
-            "4": "Loja habitual: {{shop}}. {{product}}: a minha satisfação ainda nem começou o aquecimento.",
-            "5": "Loja habitual: {{shop}}. {{product}}: há bem pouco. Se desse para aumentar com a imaginação, era fácil.",
-            "6": "Loja habitual: {{shop}}. {{product}}: dizer que me satisfaz era forçar a nota. Nem num discurso seu, Presidente.",
-            "7": "Loja habitual: {{shop}}. {{product}}: sobre a falta que faz, dava-lhe um discurso bem comprido. Quer ouvir?",
-            "8": "Loja habitual: {{shop}}. {{product}}: com esta quantidade, não fico nada contente. O formulário de sugestões tem espaço que chegue?",
-            "9": "Loja habitual: {{shop}}. {{product}}: ainda queria muito mais. Presidente, nada de fingir que ouviu."
+            "0": "Sítio do costume: {{shop}}. {{product}}: nem por sombras chega. Os seus acenos de cabeça não resolvem, Presidente.",
+            "1": "Sítio do costume: {{shop}}. {{product}}: queria muito mais. Pedidos, esses, tenho uma montanha.",
+            "2": "Sítio do costume: {{shop}}. {{product}}: a quantidade está longe de me satisfazer. Suspiros, posso fornecer à vontade.",
+            "3": "Sítio do costume: {{shop}}. {{product}}: preciso de bem mais do que um bocadinho. Tome nota, Presidente.",
+            "4": "Sítio do costume: {{shop}}. {{product}}: a minha satisfação ainda nem começou o aquecimento.",
+            "5": "Sítio do costume: {{shop}}. {{product}}: há bem pouco. Se desse para aumentar com a imaginação, era fácil.",
+            "6": "Sítio do costume: {{shop}}. {{product}}: dizer que me satisfaz era forçar a nota. Nem num discurso seu, Presidente.",
+            "7": "Sítio do costume: {{shop}}. {{product}}: sobre a falta que faz, dava-lhe um discurso bem comprido. Quer ouvir?",
+            "8": "Sítio do costume: {{shop}}. {{product}}: com esta quantidade, não fico nada contente. O formulário de sugestões tem espaço que chegue?",
+            "9": "Sítio do costume: {{shop}}. {{product}}: ainda queria muito mais. Presidente, nada de fingir que ouviu."
           },
           "1": {
-            "0": "Loja habitual: {{shop}}. {{product}}: assim como está, sabe a pouco. E com força de vontade não aumenta.",
-            "1": "Loja habitual: {{shop}}. {{product}}: mais um bocadinho vinha a calhar. Mais do que os seus acenos de cabeça, Presidente.",
-            "2": "Loja habitual: {{shop}}. {{product}}: ainda não dá para andar de peito feito. E só peito feito não resolve.",
-            "3": "Loja habitual: {{shop}}. {{product}}: queria mais. Disse-o baixinho, por educação. Ouviu?",
-            "4": "Loja habitual: {{shop}}. {{product}}: não dá para dançar de alegria. Mas vou pensando na coreografia.",
-            "5": "Loja habitual: {{shop}}. {{product}}: há pouco. A palavra «satisfação» fica guardada para mais tarde.",
-            "6": "Loja habitual: {{shop}}. {{product}}: sabe a pouco, isso é certo. Os meus aplausos, Presidente, por agora também são tímidos.",
-            "7": "Loja habitual: {{shop}}. {{product}}: até à satisfação ainda vai uma distância. E não é das que se fazem a passear.",
-            "8": "Loja habitual: {{shop}}. {{product}}: gostava que houvesse um pouco mais. Fica o pedido feito.",
-            "9": "Loja habitual: {{shop}}. {{product}}: ainda tenho queixas. Presidente, não se vá já embora."
+            "0": "Sítio do costume: {{shop}}. {{product}}: assim como está, sabe a pouco. E com força de vontade não aumenta.",
+            "1": "Sítio do costume: {{shop}}. {{product}}: mais um bocadinho vinha a calhar. Mais do que os seus acenos de cabeça, Presidente.",
+            "2": "Sítio do costume: {{shop}}. {{product}}: ainda não dá para andar de peito feito. E só peito feito não resolve.",
+            "3": "Sítio do costume: {{shop}}. {{product}}: queria mais. Disse-o baixinho, por educação. Ouviu?",
+            "4": "Sítio do costume: {{shop}}. {{product}}: não dá para dançar de alegria. Mas vou pensando na coreografia.",
+            "5": "Sítio do costume: {{shop}}. {{product}}: há pouco. A palavra «satisfação» fica guardada para mais tarde.",
+            "6": "Sítio do costume: {{shop}}. {{product}}: sabe a pouco, isso é certo. Os meus aplausos, Presidente, por agora também são tímidos.",
+            "7": "Sítio do costume: {{shop}}. {{product}}: até à satisfação ainda vai uma distância. E não é das que se fazem a passear.",
+            "8": "Sítio do costume: {{shop}}. {{product}}: gostava que houvesse um pouco mais. Fica o pedido feito.",
+            "9": "Sítio do costume: {{shop}}. {{product}}: ainda tenho queixas. Presidente, não se vá já embora."
           },
           "2": {
-            "0": "Loja habitual: {{shop}}. {{product}}: assim-assim. Pode ouvir isto com uma cara assim-assim, Presidente.",
-            "1": "Loja habitual: {{shop}}. {{product}}: um esforçozinho mais era bom. Falar mais alto não chega, claro.",
-            "2": "Loja habitual: {{shop}}. {{product}}: satisfação a meio caminho. O diploma de honra ainda é um rascunho.",
-            "3": "Loja habitual: {{shop}}. {{product}}: razoável. Os ensaios de elogios rasgados ficam em espera.",
-            "4": "Loja habitual: {{shop}}. {{product}}: não chega a encantar. Chamemos-lhe margem de progressão.",
-            "5": "Loja habitual: {{shop}}. {{product}}: q.b. Se pudesse pedir, pedia mais um pouco.",
-            "6": "Loja habitual: {{shop}}. {{product}}: entre o «chega» e o «sabe a pouco». A sua nota, Presidente, é provisória.",
-            "7": "Loja habitual: {{shop}}. {{product}}: não está mal, mas ainda é cedo para a dança da vitória.",
-            "8": "Loja habitual: {{shop}}. {{product}}: vai chegando. O carimbo de nota máxima fica para depois.",
-            "9": "Loja habitual: {{shop}}. {{product}}: razoável. Presidente, ainda é cedo para essa cara de missão cumprida."
+            "0": "Sítio do costume: {{shop}}. {{product}}: assim-assim. Pode ouvir isto com uma cara assim-assim, Presidente.",
+            "1": "Sítio do costume: {{shop}}. {{product}}: um esforçozinho mais era bom. Falar mais alto não chega, claro.",
+            "2": "Sítio do costume: {{shop}}. {{product}}: satisfação a meio caminho. O diploma de honra ainda é um rascunho.",
+            "3": "Sítio do costume: {{shop}}. {{product}}: razoável. Os ensaios de elogios rasgados ficam em espera.",
+            "4": "Sítio do costume: {{shop}}. {{product}}: não chega a encantar. Chamemos-lhe margem de progressão.",
+            "5": "Sítio do costume: {{shop}}. {{product}}: q.b. Se pudesse pedir, pedia mais um pouco.",
+            "6": "Sítio do costume: {{shop}}. {{product}}: entre o «chega» e o «sabe a pouco». A sua nota, Presidente, é provisória.",
+            "7": "Sítio do costume: {{shop}}. {{product}}: não está mal, mas ainda é cedo para a dança da vitória.",
+            "8": "Sítio do costume: {{shop}}. {{product}}: vai chegando. O carimbo de nota máxima fica para depois.",
+            "9": "Sítio do costume: {{shop}}. {{product}}: razoável. Presidente, ainda é cedo para essa cara de missão cumprida."
           },
           "3": {
-            "0": "Loja habitual: {{shop}}. {{product}}: agrada-me bastante. Agora pode fazer um pequeno gesto de vitória, Presidente.",
-            "1": "Loja habitual: {{shop}}. {{product}}: na medida certa. Isto deixa-me mesmo contente.",
-            "2": "Loja habitual: {{shop}}. {{product}}: satisfaz, no geral. Não vou ser forreta nos elogios.",
-            "3": "Loja habitual: {{shop}}. {{product}}: está a correr bem. Mas o discurso de vitória que seja curto, Presidente.",
-            "4": "Loja habitual: {{shop}}. {{product}}: aqui, estou contente. Aqui pouso a caneta das queixas.",
-            "5": "Loja habitual: {{shop}}. {{product}}: está do lado bom, acho eu. Habitue-se a um elogio de vez em quando, Presidente.",
-            "6": "Loja habitual: {{shop}}. {{product}}: assim, não está nada mal. Aqui fica um aceno de aprovação.",
-            "7": "Loja habitual: {{shop}}. {{product}}: há com fartura. De vez em quando também trago boas notícias.",
-            "8": "Loja habitual: {{shop}}. {{product}}: já pende para o lado bom. Presidente, não ponha essa cara num cartaz eleitoral.",
-            "9": "Loja habitual: {{shop}}. {{product}}: agora só tenho coisas boas a dizer. Estava a ouvir?"
+            "0": "Sítio do costume: {{shop}}. {{product}}: agrada-me bastante. Agora pode fazer um pequeno gesto de vitória, Presidente.",
+            "1": "Sítio do costume: {{shop}}. {{product}}: na medida certa. Isto deixa-me mesmo contente.",
+            "2": "Sítio do costume: {{shop}}. {{product}}: satisfaz, no geral. Não vou ser forreta nos elogios.",
+            "3": "Sítio do costume: {{shop}}. {{product}}: está a correr bem. Mas o discurso de vitória que seja curto, Presidente.",
+            "4": "Sítio do costume: {{shop}}. {{product}}: aqui, estou contente. Aqui pouso a caneta das queixas.",
+            "5": "Sítio do costume: {{shop}}. {{product}}: está do lado bom, acho eu. Habitue-se a um elogio de vez em quando, Presidente.",
+            "6": "Sítio do costume: {{shop}}. {{product}}: assim, não está nada mal. Aqui fica um aceno de aprovação.",
+            "7": "Sítio do costume: {{shop}}. {{product}}: há com fartura. De vez em quando também trago boas notícias.",
+            "8": "Sítio do costume: {{shop}}. {{product}}: já pende para o lado bom. Presidente, não ponha essa cara num cartaz eleitoral.",
+            "9": "Sítio do costume: {{shop}}. {{product}}: agora só tenho coisas boas a dizer. Estava a ouvir?"
           },
           "4": {
-            "0": "Loja habitual: {{shop}}. {{product}}: aqui, estou mesmo contente. Presidente, aproveite para ouvir enquanto estou a elogiar.",
-            "1": "Loja habitual: {{shop}}. {{product}}: há com fartura e isso deixa-me feliz. Não consigo parar de sorrir.",
-            "2": "Loja habitual: {{shop}}. {{product}}: satisfação alta. Tanto treino de aplausos não foi em vão.",
-            "3": "Loja habitual: {{shop}}. {{product}}: está a correr muito bem. Presidente, tem três segundos para se gabar.",
-            "4": "Loja habitual: {{shop}}. {{product}}: aqui, estou contente. Até eu, da secção de queixas, posso fazer uma pausa.",
-            "5": "Loja habitual: {{shop}}. {{product}}: com esta quantidade, fico feliz. Vá, até lhe agradeço, Presidente.",
-            "6": "Loja habitual: {{shop}}. {{product}}: nota alta. Hoje sai-me mais depressa uma cantiga do que uma queixa.",
-            "7": "Loja habitual: {{shop}}. {{product}}: uma maravilha! Deixe-me agradecer antes que me esqueça, Presidente.",
-            "8": "Loja habitual: {{shop}}. {{product}}: não deixa nada a desejar. Se é para se gabar, é agora, Presidente.",
-            "9": "Loja habitual: {{shop}}. {{product}}: aqui, estou contente. Hoje até aguento um bocadinho a sua cara de vaidade, Presidente."
+            "0": "Sítio do costume: {{shop}}. {{product}}: aqui, estou mesmo contente. Presidente, aproveite para ouvir enquanto estou a elogiar.",
+            "1": "Sítio do costume: {{shop}}. {{product}}: há com fartura e isso deixa-me feliz. Não consigo parar de sorrir.",
+            "2": "Sítio do costume: {{shop}}. {{product}}: satisfação alta. Tanto treino de aplausos não foi em vão.",
+            "3": "Sítio do costume: {{shop}}. {{product}}: está a correr muito bem. Presidente, tem três segundos para se gabar.",
+            "4": "Sítio do costume: {{shop}}. {{product}}: aqui, estou contente. Até eu, da secção de queixas, posso fazer uma pausa.",
+            "5": "Sítio do costume: {{shop}}. {{product}}: com esta quantidade, fico feliz. Vá, até lhe agradeço, Presidente.",
+            "6": "Sítio do costume: {{shop}}. {{product}}: nota alta. Hoje sai-me mais depressa uma cantiga do que uma queixa.",
+            "7": "Sítio do costume: {{shop}}. {{product}}: uma maravilha! Deixe-me agradecer antes que me esqueça, Presidente.",
+            "8": "Sítio do costume: {{shop}}. {{product}}: não deixa nada a desejar. Se é para se gabar, é agora, Presidente.",
+            "9": "Sítio do costume: {{shop}}. {{product}}: aqui, estou contente. Hoje até aguento um bocadinho a sua cara de vaidade, Presidente."
           }
         }
       },
@@ -4218,22 +4218,22 @@
       "shortage": {
         "any": {
           "0": {
-            "0": "{{product}}? Nem vê-lo. Ando de loja em loja com o dinheiro na mão.",
-            "1": "Queria comprar {{product}}, mas ninguém vende. Presidente, sabe onde é que se arranja?",
+            "0": "{{product}}: falta-me imenso. Presidente, não se pode fazer alguma coisa?",
+            "1": "{{product}}: quase nada. E esta é a versão educada, Presidente.",
             "2": "{{product}}: só consegui {{percent}}% do que precisava.",
-            "3": "{{product}}: é só prateleiras vazias. Assim a vida não anda."
+            "3": "{{product}}: falta tanto que assim a vida não anda."
           },
           "2": {
-            "0": "{{product}}: só consigo arranjar metade. Onde é que estará o resto?",
-            "1": "Corri não sei quantas lojas à procura de {{product}}. Trouxe para casa mais ou menos metade.",
+            "0": "{{product}}: só consigo metade. Onde é que estará o resto?",
+            "1": "{{product}}: metade chega, metade falta. Não sei se hei de festejar.",
             "2": "{{product}}: só {{percent}}% do que queria. O resto fica para outra vez.",
             "3": "{{product}}: nunca consigo o suficiente. Presidente, dê lá uma olhadela a isso."
           },
           "4": {
-            "0": "{{product}}: normalmente arranja-se, mas de vez em quando esgota.",
+            "0": "{{product}}: normalmente chega, mas de vez em quando falta um pouco.",
             "1": "{{product}}: quase sem problemas. Só de vez em quando é que fico a ver navios.",
             "2": "{{product}}: consegui uns {{percent}}%. Já falta pouco.",
-            "3": "{{product}}: às vezes esgota. Enfim, dá para viver com isso."
+            "3": "{{product}}: às vezes sabe a pouco. Enfim, dá para viver com isso."
           }
         },
         "food_retail": {
