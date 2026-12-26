@@ -109,6 +109,18 @@
         "title": "Nettet ser ud til at være i orden",
         "description": "Både produktion og tilslutning er tilstrækkelig, så manglen kan have været midlertidig. Se resultatet af næste runde."
       },
+      "resource_missing": {
+        "title": "Ingen {{product_name}}-forekomst på denne grund",
+        "description": "Denne grund ligger ikke i et {{product_name}}-ressourceområde, så udvinding er ikke mulig."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} er opbrugt",
+        "description": "Reserverne af {{product_name}} på dette sted er opbrugt, så udvinding er ikke mulig."
+      },
+      "resource_insufficient": {
+        "title": "Kilden til {{product_name}} har nået sin grænse",
+        "description": "Der kan højst udvindes {{available}} pr. tur fra denne kilde mod en efterspørgsel på {{demand}} ({{extractors}} anlæg)."
+      },
       "market_no_supplier": {
         "title": "Byen har ingen leverandør af {{product_name}}",
         "description": "Der er ingen aktive indenlandske producenter og ingen import"

@@ -132,6 +132,10 @@
         "title": "Rohstoffmangel",
         "description": "Die Beschaffung von Rohstoffen reicht nicht aus, daher bleiben Produktion und Dienstleistungen hinter dem Plan zurück."
       },
+      "resourceShortage": {
+        "title": "Mangel an natürlichen Ressourcen",
+        "description": "Die natürliche Ressource an diesem Standort ist erschöpft oder am Abbaulimit, sodass die Produktion hinter dem Plan zurückbleibt."
+      },
       "highSkillShortage": {
         "title": "Fachkräftemangel",
         "description": "Es fehlen die nötigen hochqualifizierten Fachkräfte, daher wird die Produktion auf das reduziert, was das vorhandene Personal bewältigen kann."

@@ -140,6 +140,7 @@ public static class AlertsQA
             int crimeBit = bit("ALERT_AGENT_CRIME");
             int roadFarBit = bit("ALERT_AGENT_ROAD_FAR");
             int pausedBit = bit("ALERT_AGENT_PAUSED");
+            int resourceShortageBit = bit("ALERT_AGENT_RESOURCE_SHORTAGE");
 
             var factoryType = source.GetType("AlertIconFactory", true);
             var factoryGO = new GameObject("AlertIconFactoryQA");
@@ -154,6 +155,7 @@ public static class AlertsQA
                 ["agentCrimeIcon"] = "bribery",
                 ["agentRoadFarIcon"] = "road-far",
                 ["agentPausedIcon"] = "paused",
+                ["agentResourceShortageIcon"] = "resource-shortage",
                 ["agentCollapsedStatusIcon"] = "rubble",
             };
             string scene = File.ReadAllText(Path.Combine(root, "Assets/Scenes/GameScene.unity"));
@@ -162,7 +164,7 @@ public static class AlertsQA
                 Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Images/" + icon.Value + ".png");
                 Check(sprite != null, "アイコンのインポート: " + icon.Value);
                 factoryType.GetField(icon.Key, Flags).SetValue(factory, sprite);
-                if (icon.Key.EndsWith("WarningIcon", StringComparison.Ordinal) || icon.Key == "agentRoadFarIcon" || icon.Key == "agentPausedIcon")
+                if (icon.Key.EndsWith("WarningIcon", StringComparison.Ordinal) || icon.Key == "agentRoadFarIcon" || icon.Key == "agentPausedIcon" || icon.Key == "agentResourceShortageIcon")
                 {
                     string guid = AssetDatabase.AssetPathToGUID("Assets/Images/" + icon.Value + ".png");
                     Check(scene.Contains(icon.Key + ": {fileID: 21300000, guid: " + guid), "本編シーンのアイコン参照: " + icon.Key);
@@ -191,6 +193,7 @@ public static class AlertsQA
             Check((full & (resourceBit | facilityBit | sanitationBit | infraBit)) == (resourceBit | facilityBit | sanitationBit | infraBit), "新しい4種類は既定で表示");
             Check((full & roadFarBit) == roadFarBit, "道路から離れている建物のアラートは既定で表示");
             Check((full & pausedBit) == pausedBit, "停止中の公共施設のアラートは既定で表示");
+            Check((full & resourceShortageBit) == resourceShortageBit, "天然資源不足の施設アラートは既定で表示");
 
             var viewType = source.GetType("IpcViewCoordinator", true);
             var viewGO = new GameObject("ViewCoordinatorQA");
@@ -325,6 +328,12 @@ public static class AlertsQA
             setMask(full & ~pausedBit);
             applyResponse(Item(responseType, "agents", List(itemType, Item(itemType, "id", 3, "center_point", new List<float> { 90, 100 }, "status", bit("STATUS_PAUSED"), "alert", pausedBit)), "paths", List(itemType), "warnings", List(warningType)));
             Check(entries.Count == 0, "停止中の公共施設の表示フィルター");
+            setMask(full);
+            applyResponse(Item(responseType, "agents", List(itemType, Item(itemType, "id", 4, "center_point", new List<float> { 110, 120 }, "status", bit("STATUS_ACTIVE"), "alert", resourceShortageBit)), "paths", List(itemType), "warnings", List(warningType)));
+            Check(entries.Count == 1 && iconList("agent:4").Count == 1, "天然資源不足の施設アラートアイコンを表示");
+            setMask(full & ~resourceShortageBit);
+            applyResponse(Item(responseType, "agents", List(itemType, Item(itemType, "id", 4, "center_point", new List<float> { 110, 120 }, "status", bit("STATUS_ACTIVE"), "alert", resourceShortageBit)), "paths", List(itemType), "warnings", List(warningType)));
+            Check(entries.Count == 0, "天然資源不足の施設表示フィルター");
             setMask(full);
             applyResponse(Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", List(warningType)));
             Check(entries.Count == 0, "警告の解消でバブルを削除");

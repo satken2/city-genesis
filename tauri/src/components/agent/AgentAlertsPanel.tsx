@@ -25,6 +25,7 @@ import {
   ALERT_AGENT_INFRA_DISCONNECTED,
   ALERT_AGENT_LABOR_SHORTAGE,
   ALERT_AGENT_MATERIAL_SHORTAGE,
+  ALERT_AGENT_RESOURCE_SHORTAGE,
   ALERT_AGENT_HIGH_SKILL_SHORTAGE,
   ALERT_AGENT_BUDGET_CAPPED,
   ALERT_AGENT_CAPACITY_TIGHT,
@@ -37,6 +38,7 @@ import type { AgentData, MasterData } from "../../types";
 import shortageIcon from "../../assets/images/ui/agent_panel/bribery.png";
 import fireIcon from "../../assets/images/ui/agent_panel/fire.png";
 import materialShortageIcon from "../../assets/images/alerts/material-shortage.svg";
+import resourceShortageIcon from "../../assets/images/alerts/resource-shortage.svg";
 import facilityWarningIcon from "../../assets/images/alerts/facility-inoperative.svg";
 import sanitationWarningIcon from "../../assets/images/alerts/sanitation.png";
 import infraWarningIcon from "../../assets/images/alerts/electricity.png";
@@ -72,6 +74,7 @@ const ALERT_CARDS: AlertCardDef[] = [
   { bit: ALERT_AGENT_NONCONFORMING, icon: nonconformingIcon, key: "nonconforming" },
   { bit: ALERT_AGENT_LABOR_SHORTAGE, icon: shortageIcon, key: "laborShortage" },
   { bit: ALERT_AGENT_MATERIAL_SHORTAGE, icon: materialShortageIcon, key: "materialShortage" },
+  { bit: ALERT_AGENT_RESOURCE_SHORTAGE, icon: resourceShortageIcon, key: "resourceShortage" },
   { bit: ALERT_AGENT_HIGH_SKILL_SHORTAGE, icon: shortageIcon, key: "highSkillShortage" },
   { bit: ALERT_AGENT_BUDGET_CAPPED, icon: shortageIcon, key: "budgetCapped" },
 ];
@@ -86,6 +89,7 @@ const FACILITY_CAUSE_ALERTS =
   ALERT_AGENT_INFRA_DISCONNECTED |
   ALERT_AGENT_LABOR_SHORTAGE |
   ALERT_AGENT_MATERIAL_SHORTAGE |
+  ALERT_AGENT_RESOURCE_SHORTAGE |
   ALERT_AGENT_HIGH_SKILL_SHORTAGE |
   ALERT_AGENT_BUDGET_CAPPED;
 

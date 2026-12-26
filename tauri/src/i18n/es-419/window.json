@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Edificios que no cumplen las normativas",
     "alertAgentRoadFar": "Edificios lejos de la calle",
     "alertAgentPaused": "Instalaciones públicas pausadas",
+    "alertAgentResourceShortage": "Instalaciones con falta de recursos naturales",
     "alertPathConstructionShortage": "Calles con obras detenidas por falta de fondos",
     "alertPathAccident": "Calles con accidentes de tránsito",
     "alertDisplayRuin": "Edificios y calles derrumbados o incendiados",

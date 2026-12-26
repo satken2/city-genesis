@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "อาคารที่ไม่ตรงตามข้อกำหนดการก่อสร้าง",
     "alertAgentRoadFar": "อาคารที่อยู่ห่างจากถนน",
     "alertAgentPaused": "อาคารสาธารณะที่หยุดชั่วคราว",
+    "alertAgentResourceShortage": "สิ่งปลูกสร้างที่ขาดแคลนทรัพยากรธรรมชาติ",
     "alertPathConstructionShortage": "ถนนที่การก่อสร้างหยุดชะงักเพราะเงินไม่พอ",
     "alertPathAccident": "ถนนที่เกิดอุบัติเหตุจราจร",
     "alertDisplayRuin": "อาคารและถนนที่ถล่มหรือถูกไฟไหม้",

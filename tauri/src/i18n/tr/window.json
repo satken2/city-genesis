@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Yapı yönetmeliklerine uymayan binalar",
     "alertAgentRoadFar": "Yoldan uzak binalar",
     "alertAgentPaused": "Duraklatılmış kamu tesisleri",
+    "alertAgentResourceShortage": "Doğal kaynağı yetersiz tesisler",
     "alertPathConstructionShortage": "Finansman sıkıntısı nedeniyle durmuş yollar",
     "alertPathAccident": "Trafik kazası olan yollar",
     "alertDisplayRuin": "Çökmüş veya yanmış binalar ve yollar",

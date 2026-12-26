@@ -109,6 +109,18 @@
         "title": "Het net lijkt in orde",
         "description": "Productie en aansluitingen zijn voldoende, dus het tekort was mogelijk tijdelijk. Bekijk het resultaat van de volgende beurt."
       },
+      "resource_missing": {
+        "title": "Geen {{product_name}}-bron op dit perceel",
+        "description": "Dit perceel ligt niet in een {{product_name}}-brongebied en kan daarom niets winnen."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} is uitgeput",
+        "description": "De voorraad {{product_name}} op deze locatie is op, waardoor winning niet mogelijk is."
+      },
+      "resource_insufficient": {
+        "title": "De bron voor {{product_name}} heeft zijn limiet bereikt",
+        "description": "Uit deze bron kan per beurt maximaal {{available}} worden gewonnen tegenover een vraag van {{demand}} ({{extractors}} faciliteit(en))."
+      },
       "market_no_supplier": {
         "title": "Geen leverancier van {{product_name}} in de stad",
         "description": "Er is geen binnenlandse producent in bedrijf en er wordt ook niets geïmporteerd."

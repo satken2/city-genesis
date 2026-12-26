@@ -374,6 +374,7 @@ export function resolveAgentAlertAction(
       };
       break;
     case "materialShortage":
+    case "resourceShortage":
       if (agent.public_facility) {
         action = {
           kind: "window",

@@ -132,6 +132,10 @@
         "title": "Nedostatek surovin",
         "description": "Nedaří se zajistit dostatek surovin, proto výroba a poskytování služeb zaostávají za plánem."
       },
+      "resourceShortage": {
+        "title": "Nedostatek přírodních zdrojů",
+        "description": "Přírodní zdroj na tomto pozemku je vyčerpán nebo dosáhl limitu těžby, takže výroba zaostává za plánem."
+      },
       "highSkillShortage": {
         "title": "Nedostatek odborníků",
         "description": "Chybí potřební vysoce kvalifikovaní pracovníci, proto se výroba omezuje na objem, který zvládnou stávající pracovníci."

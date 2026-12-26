@@ -109,6 +109,18 @@
         "title": "Ağın durumu normal görünüyor",
         "description": "Üretim ve bağlantı yeterli olduğundan yetersizlik geçici olabilir. Bir sonraki turun sonucunu kontrol edin."
       },
+      "resource_missing": {
+        "title": "Bu arsada {{product_name}} kaynağı yok",
+        "description": "Bu parsel bir {{product_name}} kaynak alanı içinde olmadığından çıkarım yapılamıyor."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} tükendi",
+        "description": "Bu arsadaki {{product_name}} rezervleri tükendiğinden çıkarım yapılamıyor."
+      },
+      "resource_insufficient": {
+        "title": "{{product_name}} kaynağı sınırına ulaştı",
+        "description": "Bu kaynaktan tur başına en fazla {{available}} çıkarılabilirken talep {{demand}} ({{extractors}} tesis)."
+      },
       "market_no_supplier": {
         "title": "Şehirde {{product_name}} tedarikçisi yok",
         "description": "Yurt içinde faaliyette olan üretici yok ve ithalat da yapılmıyor"

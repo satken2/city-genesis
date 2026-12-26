@@ -132,6 +132,10 @@
         "title": "Grondstoffentekort",
         "description": "Er worden te weinig grondstoffen ingekocht, waardoor productie en dienstverlening achterblijven bij de planning."
       },
+      "resourceShortage": {
+        "title": "Tekort aan natuurlijke hulpbronnen",
+        "description": "De natuurlijke hulpbron op deze locatie is uitgeput of heeft zijn winningslimiet bereikt, waardoor de productie onder het plan blijft."
+      },
       "highSkillShortage": {
         "title": "Tekort aan vakkrachten",
         "description": "Er zijn niet genoeg hoogopgeleide krachten, dus de productie is teruggeschroefd tot wat het aanwezige personeel aankan."

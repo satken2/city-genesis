@@ -109,6 +109,18 @@
         "title": "Mạng lưới có vẻ bình thường",
         "description": "Sản lượng và kết nối đều đủ, có thể chỉ là thiếu hụt tạm thời. Hãy kiểm tra kết quả của lượt tiếp theo."
       },
+      "resource_missing": {
+        "title": "Không có nguồn tài nguyên {{product_name}} tại khu đất này",
+        "description": "Lô đất này không nằm trong vùng tài nguyên {{product_name}} nên không thể khai thác."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} đã cạn kiệt",
+        "description": "Trữ lượng {{product_name}} tại khu đất này đã hết nên không thể khai thác."
+      },
+      "resource_insufficient": {
+        "title": "Nguồn {{product_name}} đã đạt giới hạn khai thác",
+        "description": "Mỗi lượt chỉ có thể khai thác tối đa {{available}} từ nguồn này so với nhu cầu {{demand}} ({{extractors}} cơ sở)."
+      },
       "market_no_supplier": {
         "title": "Thành phố không có nhà cung cấp {{product_name}}",
         "description": "Không có nhà sản xuất trong nước nào đang hoạt động, cũng không có hàng nhập khẩu"

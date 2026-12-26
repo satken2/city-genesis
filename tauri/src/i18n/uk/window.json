@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Будівлі, що не відповідають регулюванню забудови",
     "alertAgentRoadFar": "Будівлі далеко від дороги",
     "alertAgentPaused": "Призупинені муніципальні об'єкти",
+    "alertAgentResourceShortage": "Об'єкти з нестачею природних ресурсів",
     "alertPathConstructionShortage": "Дороги, будівництво яких зупинилося через брак коштів",
     "alertPathAccident": "Дороги, де сталася ДТП",
     "alertDisplayRuin": "Обвалені й згорілі будівлі та дороги",

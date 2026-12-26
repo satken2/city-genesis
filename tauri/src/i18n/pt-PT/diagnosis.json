@@ -109,6 +109,18 @@
         "title": "A rede parece estar em bom estado",
         "description": "A produção e as ligações são suficientes, pelo que a falta pode ter sido temporária. Veja o resultado do próximo turno."
       },
+      "resource_missing": {
+        "title": "Não há depósito de {{product_name}} neste terreno",
+        "description": "Esta parcela não se encontra numa área de {{product_name}}, pelo que não é possível extrair."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} está esgotado",
+        "description": "As reservas de {{product_name}} neste local esgotaram-se, pelo que não é possível extrair."
+      },
+      "resource_insufficient": {
+        "title": "A fonte de {{product_name}} atingiu o limite",
+        "description": "É possível extrair até {{available}} por turno deste recurso face a uma procura de {{demand}} ({{extractors}} instalação(ões))."
+      },
       "market_no_supplier": {
         "title": "Não há fornecedores de {{product_name}} na cidade",
         "description": "Não há produtores locais em funcionamento nem importações."

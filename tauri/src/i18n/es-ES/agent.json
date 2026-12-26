@@ -132,6 +132,10 @@
         "title": "Falta de insumos",
         "description": "El abastecimiento de materia prima es insuficiente, por lo que la producción y los servicios quedan por debajo de lo planificado."
       },
+      "resourceShortage": {
+        "title": "Falta de recursos naturales",
+        "description": "El recurso natural de este terreno se ha agotado o ha alcanzado su límite de extracción, por lo que la producción es inferior al plan."
+      },
       "highSkillShortage": {
         "title": "Falta de personal especializado",
         "description": "No hay suficiente personal altamente cualificado, por lo que la producción se reduce a lo que puede atender el personal disponible."

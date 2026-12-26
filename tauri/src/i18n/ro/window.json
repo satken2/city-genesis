@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Clădiri neconforme cu reglementările de construcție",
     "alertAgentRoadFar": "Clădiri departe de drum",
     "alertAgentPaused": "Facilități publice oprite temporar",
+    "alertAgentResourceShortage": "Instalații cu lipsă de resurse naturale",
     "alertPathConstructionShortage": "Drumuri cu construcția blocată din lipsă de fonduri",
     "alertPathAccident": "Drumuri cu accidente rutiere",
     "alertDisplayRuin": "Clădiri și drumuri prăbușite sau arse",

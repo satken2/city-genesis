@@ -132,6 +132,10 @@
         "title": "Raaka-ainepula",
         "description": "Raaka-aineita ei saada hankittua tarpeeksi, joten tuotanto ja palvelut jäävät suunnitellusta."
       },
+      "resourceShortage": {
+        "title": "Luonnonvarojen puute",
+        "description": "Tämän paikan luonnonvara on ehtynyt tai saavuttanut ottorajansa, joten tuotanto jää suunnitellusta."
+      },
       "highSkillShortage": {
         "title": "Pula osaajista",
         "description": "Tarvittavia korkean osaamisen työntekijöitä ei ole tarpeeksi, joten tuotantoa on vähennetty siihen, mihin nykyinen henkilöstö riittää."

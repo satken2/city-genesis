@@ -132,6 +132,10 @@
         "title": "Material Shortage",
         "description": "Raw material procurement is insufficient, so production and services are falling short of the plan."
       },
+      "resourceShortage": {
+        "title": "Natural Resource Shortage",
+        "description": "The natural resource on this site is depleted or at its extraction limit, so production is falling short of the plan."
+      },
       "highSkillShortage": {
         "title": "Skilled Staff Shortage",
         "description": "There are not enough highly skilled staff, so output is reduced to what the available staff can handle."

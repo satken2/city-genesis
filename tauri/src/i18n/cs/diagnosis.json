@@ -109,6 +109,18 @@
         "title": "Síť vypadá v pořádku",
         "description": "Výroba i připojení jsou dostatečné, šlo tedy možná o přechodný nedostatek. Zkontrolujte výsledek příštího kola."
       },
+      "resource_missing": {
+        "title": "Na tomto pozemku není ložisko {{product_name}}",
+        "description": "Tato parcela neleží v oblasti zdroje {{product_name}}, proto nelze těžit."
+      },
+      "resource_depleted": {
+        "title": "Zdroj {{product_name}} je vyčerpán",
+        "description": "Zásoby {{product_name}} na tomto místě došly, proto nelze těžit."
+      },
+      "resource_insufficient": {
+        "title": "Zdroj {{product_name}} dosáhl svého limitu",
+        "description": "Z tohoto zdroje lze vytěžit nejvýše {{available}} za tah oproti poptávce {{demand}} ({{extractors}} zařízení)."
+      },
       "market_no_supplier": {
         "title": "Ve městě není dodavatel: {{product_name}}",
         "description": "Není tu žádný domácí výrobce v provozu ani dovoz"

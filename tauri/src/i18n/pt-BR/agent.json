@@ -132,6 +132,10 @@
         "title": "Falta de matérias-primas",
         "description": "A obtenção de matérias-primas é insuficiente, e a produção e a prestação de serviços estão abaixo do planejado."
       },
+      "resourceShortage": {
+        "title": "Escassez de recursos naturais",
+        "description": "O recurso natural neste terreno está esgotado ou atingiu o limite de extração, deixando a produção abaixo do planejado."
+      },
       "highSkillShortage": {
         "title": "Falta de profissionais especializados",
         "description": "Faltam profissionais de alta qualificação, por isso a produção foi reduzida ao que a equipe disponível consegue atender."

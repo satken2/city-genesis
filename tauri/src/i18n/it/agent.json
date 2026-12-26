@@ -132,6 +132,10 @@
         "title": "Carenza di materie prime",
         "description": "L'approvvigionamento di materie prime è insufficiente, quindi produzione e servizi sono inferiori al previsto."
       },
+      "resourceShortage": {
+        "title": "Carenza di risorse naturali",
+        "description": "La risorsa naturale su questo sito è esaurita o al limite di estrazione, quindi la produzione è inferiore al piano."
+      },
       "highSkillShortage": {
         "title": "Carenza di personale specializzato",
         "description": "Manca personale altamente qualificato, quindi la produzione è ridotta a quanto il personale disponibile riesce a gestire."

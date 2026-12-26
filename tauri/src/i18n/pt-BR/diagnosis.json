@@ -109,6 +109,18 @@
         "title": "A rede parece estar normal",
         "description": "A produção e as conexões são suficientes, então a falta pode ter sido temporária. Verifique o resultado do próximo turno."
       },
+      "resource_missing": {
+        "title": "Não há depósito de {{product_name}} neste terreno",
+        "description": "Este lote não está em uma área de {{product_name}}, portanto não é possível extrair."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} está esgotado",
+        "description": "As reservas de {{product_name}} neste local acabaram, portanto não é possível extrair."
+      },
+      "resource_insufficient": {
+        "title": "A fonte de {{product_name}} atingiu o limite",
+        "description": "É possível extrair até {{available}} por turno deste recurso frente a uma demanda de {{demand}} ({{extractors}} instalação(ões))."
+      },
       "market_no_supplier": {
         "title": "Não há fornecedor de {{product_name}} na cidade",
         "description": "Não há produtor local em operação, e o produto também não é importado"

@@ -132,6 +132,10 @@
         "title": "Manque de matières premières",
         "description": "L'approvisionnement en matières premières est insuffisant : la production et les services restent en deçà du plan."
       },
+      "resourceShortage": {
+        "title": "Manque de ressources naturelles",
+        "description": "La ressource naturelle de ce site est épuisée ou a atteint sa limite d'extraction, ce qui réduit la production par rapport au plan."
+      },
       "highSkillShortage": {
         "title": "Manque de personnel qualifié",
         "description": "Le personnel hautement qualifié est insuffisant : la production est réduite à ce que le personnel disponible peut assurer."

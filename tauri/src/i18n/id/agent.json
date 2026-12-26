@@ -132,6 +132,10 @@
         "title": "Kekurangan bahan baku",
         "description": "Pengadaan bahan baku tidak mencukupi sehingga produksi dan layanan berada di bawah rencana."
       },
+      "resourceShortage": {
+        "title": "Kekurangan Sumber Daya Alam",
+        "description": "Sumber daya alam di lokasi ini telah habis atau mencapai batas pengambilan, sehingga produksi berada di bawah rencana."
+      },
       "highSkillShortage": {
         "title": "Kekurangan tenaga ahli",
         "description": "Tenaga berkeahlian tinggi yang dibutuhkan tidak cukup, sehingga produksi dikurangi sebatas yang dapat ditangani tenaga yang ada."

@@ -109,6 +109,18 @@
         "title": "La rete sembra in buono stato",
         "description": "Produzione e collegamenti sono sufficienti, quindi la carenza potrebbe essere stata temporanea. Controlla il risultato del turno successivo."
       },
+      "resource_missing": {
+        "title": "Nessun giacimento di {{product_name}} su questo sito",
+        "description": "Questo lotto non rientra in un'area di {{product_name}}, quindi non è possibile estrarre."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} è esaurito",
+        "description": "Le riserve di {{product_name}} in questo sito sono esaurite, quindi non è possibile estrarre."
+      },
+      "resource_insufficient": {
+        "title": "La fonte di {{product_name}} ha raggiunto il limite",
+        "description": "Da questa risorsa è possibile estrarre fino a {{available}} per turno a fronte di una domanda di {{demand}} ({{extractors}} impianto/i)."
+      },
       "market_no_supplier": {
         "title": "Nessun fornitore di {{product_name}} in città",
         "description": "Non ci sono produttori locali attivi e non ci sono importazioni"

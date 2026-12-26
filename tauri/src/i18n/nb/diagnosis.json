@@ -109,6 +109,18 @@
         "title": "Nettet ser ut til å være i orden",
         "description": "Både produksjon og tilkobling er tilstrekkelig, så mangelen kan ha vært midlertidig. Se resultatet etter neste runde."
       },
+      "resource_missing": {
+        "title": "Ingen {{product_name}}-forekomst på denne tomten",
+        "description": "Denne tomten ligger ikke i et {{product_name}}-ressursområde, så utvinning er ikke mulig."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} er uttømt",
+        "description": "Reservene av {{product_name}} på denne tomten er oppbrukt, så utvinning er ikke mulig."
+      },
+      "resource_insufficient": {
+        "title": "Kilden for {{product_name}} har nådd grensen",
+        "description": "Opptil {{available}} kan utvinnes per tur fra denne kilden mot en etterspørsel på {{demand}} ({{extractors}} anlegg)."
+      },
       "market_no_supplier": {
         "title": "Byen har ingen leverandør av {{product_name}}",
         "description": "Det finnes ingen innenlandsk produsent i drift, og ingenting importeres."

@@ -109,6 +109,18 @@
         "title": "Nätet ser ut att fungera normalt",
         "description": "Både produktion och anslutningar räcker, så bristen kan ha varit tillfällig. Se resultatet för nästa omgång."
       },
+      "resource_missing": {
+        "title": "Ingen {{product_name}}-fyndighet på denna tomt",
+        "description": "Denna tomt ligger inte inom ett {{product_name}}-resursområde och kan därför inte utvinna."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} är uttömd",
+        "description": "Reserverna av {{product_name}} på den här platsen har tagit slut, så utvinning är inte möjlig."
+      },
+      "resource_insufficient": {
+        "title": "Källan för {{product_name}} har nått sin gräns",
+        "description": "Upp till {{available}} kan utvinnas per runda från denna källa mot en efterfrågan på {{demand}} ({{extractors}} anläggning(ar))."
+      },
       "market_no_supplier": {
         "title": "Det finns ingen leverantör av {{product_name}} i staden",
         "description": "Det finns ingen inhemsk producent i drift och ingen import."

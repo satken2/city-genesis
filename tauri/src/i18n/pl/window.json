@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Budynki niezgodne z przepisami budowlanymi",
     "alertAgentRoadFar": "Budynki daleko od drogi",
     "alertAgentPaused": "Wstrzymane obiekty publiczne",
+    "alertAgentResourceShortage": "Obiekty z niedoborem zasobów naturalnych",
     "alertPathConstructionShortage": "Drogi, których budowa stoi z braku środków",
     "alertPathAccident": "Drogi, na których doszło do wypadku",
     "alertDisplayRuin": "Zawalone lub spalone budynki i drogi",

@@ -132,6 +132,10 @@
         "title": "Hammadde sıkıntısı",
         "description": "Hammadde tedariki yetersiz olduğundan üretim ve hizmet sunumu planın gerisinde kalıyor."
       },
+      "resourceShortage": {
+        "title": "Doğal Kaynak Yetersizliği",
+        "description": "Bu arsadaki doğal kaynak tükendi veya çıkarım sınırına ulaştı; üretim planın gerisinde kalıyor."
+      },
       "highSkillShortage": {
         "title": "Uzman personel sıkıntısı",
         "description": "Gereken yüksek beceriye sahip personel yetersiz olduğundan üretim, mevcut personelin karşılayabileceği düzeye düşürüldü."

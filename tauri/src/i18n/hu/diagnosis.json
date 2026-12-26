@@ -109,6 +109,18 @@
         "title": "A hálózat állapota rendben lévőnek tűnik",
         "description": "A termelés és a kapcsolatok is elegendők, így a hiány átmeneti lehetett. Nézd meg a következő kör eredményét."
       },
+      "resource_missing": {
+        "title": "Nincs {{product_name}}-lelőhely ezen a telken",
+        "description": "Ez a telek nem tartozik {{product_name}}-erőforrásterülethez, ezért nem lehetséges a kitermelés."
+      },
+      "resource_depleted": {
+        "title": "A(z) {{product_name}} kimerült",
+        "description": "Ezen a helyen elfogytak a(z) {{product_name}} készletei, ezért nem lehetséges a kitermelés."
+      },
+      "resource_insufficient": {
+        "title": "A(z) {{product_name}} forrása elérte a korlátját",
+        "description": "Ebből a forrásból körönként legfeljebb {{available}} termelhető ki a(z) {{demand}} igényhez képest ({{extractors}} létesítmény)."
+      },
       "market_no_supplier": {
         "title": "Nincs beszállító a városban: {{product_name}}",
         "description": "Nincs üzemelő hazai termelő, és import sincs."

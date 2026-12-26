@@ -109,6 +109,18 @@
         "title": "La red parece en buen estado",
         "description": "Producción y conectividad son suficientes; la escasez pudo ser transitoria. Revisa el resultado del próximo turno."
       },
+      "resource_missing": {
+        "title": "No hay yacimiento de {{product_name}} en este terreno",
+        "description": "Esta parcela no está dentro de un área de {{product_name}}, por lo que no se puede extraer."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} se ha agotado",
+        "description": "Las reservas de {{product_name}} en este terreno se han agotado, por lo que no se puede extraer."
+      },
+      "resource_insufficient": {
+        "title": "La fuente de {{product_name}} ha alcanzado su límite",
+        "description": "Se puede extraer hasta {{available}} por turno de este recurso frente a una demanda de {{demand}} ({{extractors}} instalación/instalaciones)."
+      },
       "market_no_supplier": {
         "title": "No hay proveedores de {{product_name}} en la ciudad",
         "description": "No hay productor nacional activo ni importación."

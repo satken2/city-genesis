@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Κτίρια που δεν πληρούν τους όρους δόμησης",
     "alertAgentRoadFar": "Κτίρια μακριά από δρόμο",
     "alertAgentPaused": "Δημόσιες εγκαταστάσεις σε παύση",
+    "alertAgentResourceShortage": "Εγκαταστάσεις με έλλειψη φυσικών πόρων",
     "alertPathConstructionShortage": "Δρόμοι με κατασκευή σε στασιμότητα λόγω έλλειψης κεφαλαίων",
     "alertPathAccident": "Δρόμοι όπου σημειώθηκε τροχαίο",
     "alertDisplayRuin": "Κτίρια και δρόμοι που κατέρρευσαν ή κάηκαν",

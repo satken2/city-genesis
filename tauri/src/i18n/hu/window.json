@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Az építési szabályozásnak nem megfelelő épületek",
     "alertAgentRoadFar": "Az úttól messze lévő épületek",
     "alertAgentPaused": "Szüneteltetett közlétesítmények",
+    "alertAgentResourceShortage": "Természeti erőforrásban hiányt szenvedő létesítmények",
     "alertPathConstructionShortage": "Pénzhiány miatt elakadt építésű utak",
     "alertPathAccident": "Utak, ahol közlekedési baleset történt",
     "alertDisplayRuin": "Összeomlott és leégett épületek és utak",

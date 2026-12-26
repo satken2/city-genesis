@@ -132,6 +132,10 @@
         "title": "Brist på råvaror",
         "description": "Det går inte att skaffa tillräckligt med råvaror, så produktionen och tjänsterna ligger under plan."
       },
+      "resourceShortage": {
+        "title": "Brist på naturresurser",
+        "description": "Naturresursen på den här platsen är uttömd eller har nått sin utvinningsgräns, så produktionen ligger under planen."
+      },
       "highSkillShortage": {
         "title": "Brist på specialister",
         "description": "Det finns inte tillräckligt med högkvalificerad personal, så produktionen har dragits ner till vad den befintliga personalen klarar."

@@ -109,6 +109,18 @@
         "title": "Sieć wygląda na sprawną",
         "description": "Produkcja i połączenia są wystarczające, więc niedobór mógł być chwilowy. Sprawdź wyniki następnej tury."
       },
+      "resource_missing": {
+        "title": "Brak złoża {{product_name}} na tej działce",
+        "description": "Ta działka nie znajduje się w obszarze zasobu {{product_name}}, więc wydobycie jest niemożliwe."
+      },
+      "resource_depleted": {
+        "title": "Zasób {{product_name}} został wyczerpany",
+        "description": "Zasoby {{product_name}} w tym miejscu wyczerpały się, więc wydobycie jest niemożliwe."
+      },
+      "resource_insufficient": {
+        "title": "Źródło {{product_name}} osiągnęło limit",
+        "description": "Z tego źródła można pozyskać maksymalnie {{available}} na turę przy zapotrzebowaniu {{demand}} ({{extractors}} obiekt(ów))."
+      },
       "market_no_supplier": {
         "title": "Brak dostawców w mieście: {{product_name}}",
         "description": "Brak działających producentów krajowych i brak importu."

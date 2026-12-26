@@ -132,6 +132,10 @@
         "title": "Alapanyaghiány",
         "description": "Nem sikerül elég alapanyagot beszerezni, ezért a termelés és a szolgáltatás elmarad a tervtől."
       },
+      "resourceShortage": {
+        "title": "Természeti erőforrás hiánya",
+        "description": "Ezen a helyen a természeti erőforrás kimerült vagy elérte a kitermelési korlátot, így a termelés elmarad a tervtől."
+      },
       "highSkillShortage": {
         "title": "Szakemberhiány",
         "description": "Nincs elég magasan képzett munkaerő, ezért a termelést a meglévő létszám által ellátható szintre csökkentették."

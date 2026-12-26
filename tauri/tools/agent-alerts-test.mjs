@@ -104,6 +104,7 @@ for (const cause of [
   constants.ALERT_AGENT_INFRA_DISCONNECTED,
   constants.ALERT_AGENT_LABOR_SHORTAGE,
   constants.ALERT_AGENT_MATERIAL_SHORTAGE,
+  constants.ALERT_AGENT_RESOURCE_SHORTAGE,
   constants.ALERT_AGENT_HIGH_SKILL_SHORTAGE,
   constants.ALERT_AGENT_BUDGET_CAPPED,
 ]) {
@@ -126,9 +127,14 @@ assert.equal(multipleCauses.querySelectorAll(".agent-detail-alert-card").length,
 const icon = props => render(props).querySelector(".agent-detail-alert-icon").getAttribute("src");
 assert.equal(new Set([
   icon({ alert: constants.ALERT_AGENT_MATERIAL_SHORTAGE }),
+  icon({ alert: constants.ALERT_AGENT_RESOURCE_SHORTAGE }),
   icon({ alert: 0, warning: facility }),
   icon({ alert: constants.ALERT_AGENT_BUDGET_CAPPED }),
-]).size, 3, "原材料不足・運営不能・予算不足を異なるアイコンで区別する");
+]).size, 4, "原材料不足・天然資源不足・運営不能・予算不足を異なるアイコンで区別する");
+assert.ok(
+  constants.ALERT_AGENT_ICON_BITS.includes(constants.ALERT_AGENT_RESOURCE_SHORTAGE),
+  "天然資源不足アラートが3D表示対象ビットに含まれる",
+);
 assert.equal(render({ alert: 0, warning: 0 }).innerHTML, "");
 assert.equal(render({ alert: sanitation, warning: 0 }).innerHTML, "",
   "alertとwarningのビット領域を混同しない");
@@ -353,6 +359,15 @@ assert.deepEqual(resolveAgentAlertAction("materialShortage", powerPlant, mockMas
   params: { extra: { initialSelection: { kind: "facility", id: 10 } } },
 });
 assert.deepEqual(resolveAgentAlertAction("materialShortage", privateShop, mockMaster, editOpts), {
+  kind: "tab",
+  tab: "trade",
+});
+assert.deepEqual(resolveAgentAlertAction("resourceShortage", powerPlant, mockMaster, editOpts), {
+  kind: "window",
+  windowType: "city_notifications",
+  params: { extra: { initialSelection: { kind: "facility", id: 10 } } },
+});
+assert.deepEqual(resolveAgentAlertAction("resourceShortage", privateShop, mockMaster, editOpts), {
   kind: "tab",
   tab: "trade",
 });

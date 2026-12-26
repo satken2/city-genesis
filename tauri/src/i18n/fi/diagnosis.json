@@ -109,6 +109,18 @@
         "title": "Verkko näyttää olevan kunnossa",
         "description": "Tuotanto ja liitännät riittävät, joten puute saattoi olla tilapäinen. Tarkista seuraavan vuoron tulos."
       },
+      "resource_missing": {
+        "title": "Tällä tontilla ei ole {{product_name}}-esiintymää",
+        "description": "Tämä tontti ei kuulu {{product_name}}-resurssialueeseen, joten otto ei ole mahdollista."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} on ehtynyt",
+        "description": "Tämän paikan {{product_name}}-varannot ovat loppuneet, joten otto ei ole mahdollista."
+      },
+      "resource_insufficient": {
+        "title": "{{product_name}}-lähde on saavuttanut rajansa",
+        "description": "Tästä lähteestä voidaan ottaa enintään {{available}} vuorossa, kun kysyntä on {{demand}} ({{extractors}} laitosta)."
+      },
       "market_no_supplier": {
         "title": "Kaupungissa ei ole toimittajaa: {{product_name}}",
         "description": "Kotimaisia toimivia tuottajia ei ole, eikä tuontia ole."

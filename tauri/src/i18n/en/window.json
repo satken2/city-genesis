@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Buildings that do not meet regulations",
     "alertAgentRoadFar": "Buildings far from a road",
     "alertAgentPaused": "Paused public facilities",
+    "alertAgentResourceShortage": "Facilities short of natural resources",
     "alertPathConstructionShortage": "Roads stalled by funding shortage",
     "alertPathAccident": "Roads with a traffic accident",
     "alertDisplayRuin": "Collapsed and burnt-down buildings and roads",

@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Budovy v rozporu se stavebními regulacemi",
     "alertAgentRoadFar": "Budovy daleko od silnice",
     "alertAgentPaused": "Pozastavená veřejná zařízení",
+    "alertAgentResourceShortage": "Zařízení s nedostatkem přírodních zdrojů",
     "alertPathConstructionShortage": "Silnice, jejichž stavba vázne kvůli nedostatku peněz",
     "alertPathAccident": "Silnice s dopravní nehodou",
     "alertDisplayRuin": "Zřícené a vyhořelé budovy a silnice",

@@ -109,6 +109,18 @@
         "title": "تبدو حالة الشبكة سليمة",
         "description": "الإنتاج والاتصال كلاهما كافيان، لذا ربما كان النقص مؤقتًا. راجع نتائج الجولة التالية."
       },
+      "resource_missing": {
+        "title": "لا يوجد مورد {{product_name}} في هذا الموقع",
+        "description": "هذه القطعة لا تقع ضمن منطقة مورد {{product_name}}، لذا لا يمكن الاستخراج."
+      },
+      "resource_depleted": {
+        "title": "نفد مورد {{product_name}}",
+        "description": "نفدت احتياطيات {{product_name}} في هذا الموقع، لذا لا يمكن الاستخراج."
+      },
+      "resource_insufficient": {
+        "title": "بلغ مصدر {{product_name}} حده الأقصى",
+        "description": "يمكن استخراج ما يصل إلى {{available}} في الدور من هذا المورد مقابل طلب قدره {{demand}} ({{extractors}} منشأة)."
+      },
       "market_no_supplier": {
         "title": "لا يوجد في المدينة مورّد لـ{{product_name}}",
         "description": "لا يوجد منتج محلي عامل، ولا يجري استيراده"

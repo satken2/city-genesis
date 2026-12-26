@@ -132,6 +132,10 @@
         "title": "Kekurangan bahan mentah",
         "description": "Perolehan bahan mentah tidak mencukupi, jadi pengeluaran dan perkhidmatan di bawah paras yang dirancang."
       },
+      "resourceShortage": {
+        "title": "Kekurangan Sumber Asli",
+        "description": "Sumber asli di tapak ini telah habis atau mencapai had pengekstrakan, menyebabkan pengeluaran kurang daripada rancangan."
+      },
       "highSkillShortage": {
         "title": "Kekurangan tenaga pakar",
         "description": "Tenaga berkemahiran tinggi yang diperlukan tidak mencukupi, jadi pengeluaran dikurangkan setakat yang mampu dikendalikan oleh pekerja sedia ada."

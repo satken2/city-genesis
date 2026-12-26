@@ -132,6 +132,10 @@
         "title": "Mangel på råvarer",
         "description": "Der kan ikke skaffes nok råvarer, så produktionen og serviceydelserne ligger under planen."
       },
+      "resourceShortage": {
+        "title": "Mangel på naturressourcer",
+        "description": "Naturressourcen på denne grund er opbrugt eller har nået udvindingsgrænsen, så produktionen ligger under planen."
+      },
       "highSkillShortage": {
         "title": "Mangel på specialister",
         "description": "Der mangler højt kvalificerede medarbejdere, så produktionen er skåret ned til det, de nuværende medarbejdere kan klare."

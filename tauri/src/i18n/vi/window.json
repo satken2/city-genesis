@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Tòa nhà không phù hợp quy định xây dựng",
     "alertAgentRoadFar": "Tòa nhà cách xa đường",
     "alertAgentPaused": "Công trình công cộng đang tạm dừng",
+    "alertAgentResourceShortage": "Cơ sở thiếu tài nguyên thiên nhiên",
     "alertPathConstructionShortage": "Đường bị đình trệ thi công do thiếu vốn",
     "alertPathAccident": "Đường xảy ra tai nạn giao thông",
     "alertDisplayRuin": "Tòa nhà và đường bị sập hoặc cháy rụi",

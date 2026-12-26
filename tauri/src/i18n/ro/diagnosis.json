@@ -109,6 +109,18 @@
         "title": "Rețeaua pare să funcționeze normal",
         "description": "Producția și racordurile sunt suficiente, așa că lipsa a fost probabil temporară. Verifică rezultatul turei următoare."
       },
+      "resource_missing": {
+        "title": "Nu există zăcământ de {{product_name}} pe acest teren",
+        "description": "Această parcelă nu se află într-o zonă de resurse {{product_name}}, deci nu se poate extrage."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} este epuizat",
+        "description": "Rezervele de {{product_name}} de pe acest teren s-au epuizat, deci nu se poate extrage."
+      },
+      "resource_insufficient": {
+        "title": "Sursa de {{product_name}} a atins limita",
+        "description": "Se pot extrage cel mult {{available}} pe tură din această resursă față de o cerere de {{demand}} ({{extractors}} instalații)."
+      },
       "market_no_supplier": {
         "title": "Niciun furnizor de {{product_name}} în oraș",
         "description": "Nu există niciun producător local activ și nici importuri."

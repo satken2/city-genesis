@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Gebouwen die niet aan de voorschriften voldoen",
     "alertAgentRoadFar": "Gebouwen ver van de weg",
     "alertAgentPaused": "Gepauzeerde openbare voorzieningen",
+    "alertAgentResourceShortage": "Faciliteiten met tekort aan natuurlijke hulpbronnen",
     "alertPathConstructionShortage": "Wegen waarvan de aanleg stilligt door geldgebrek",
     "alertPathAccident": "Wegen met een verkeersongeval",
     "alertDisplayRuin": "Ingestorte en afgebrande gebouwen en wegen",

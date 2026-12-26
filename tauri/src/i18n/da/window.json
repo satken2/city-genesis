@@ -301,6 +301,7 @@
     "alertAgentNonconforming": "Bygninger, der ikke overholder byggebestemmelserne",
     "alertAgentRoadFar": "Bygninger langt fra vej",
     "alertAgentPaused": "Offentlige anlæg på pause",
+    "alertAgentResourceShortage": "Anlæg med mangel på naturressourcer",
     "alertPathConstructionShortage": "Veje, hvis byggeri står stille på grund af manglende midler",
     "alertPathAccident": "Veje med trafikulykker",
     "alertDisplayRuin": "Sammenstyrtede og nedbrændte bygninger og veje",

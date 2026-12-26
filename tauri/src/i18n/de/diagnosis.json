@@ -109,6 +109,18 @@
         "title": "Das Netz scheint in Ordnung zu sein",
         "description": "Erzeugung und Anschlüsse reichen aus, es handelte sich möglicherweise um einen vorübergehenden Mangel. Prüfen Sie das Ergebnis der nächsten Runde."
       },
+      "resource_missing": {
+        "title": "Kein {{product_name}}-Vorkommen auf diesem Grundstück",
+        "description": "Diese Parzelle liegt nicht in einem {{product_name}}-Ressourcengebiet und kann daher nicht abbauen."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} ist erschöpft",
+        "description": "Die {{product_name}}-Vorräte an diesem Standort sind aufgebraucht, sodass kein Abbau möglich ist."
+      },
+      "resource_insufficient": {
+        "title": "{{product_name}}-Quelle hat ihr Limit erreicht",
+        "description": "Aus dieser Quelle können pro Runde höchstens {{available}} gewonnen werden, bei einer Nachfrage von {{demand}} ({{extractors}} Anlage(n))."
+      },
       "market_no_supplier": {
         "title": "Kein Anbieter von {{product_name}} in der Stadt",
         "description": "Es gibt keinen aktiven inländischen Produzenten, und es wird auch nichts importiert."

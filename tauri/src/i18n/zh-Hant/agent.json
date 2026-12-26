@@ -132,6 +132,10 @@
         "title": "原物料不足",
         "description": "原物料採購不足，生產與服務供給低於計畫。"
       },
+      "resourceShortage": {
+        "title": "天然資源不足",
+        "description": "地塊的天然資源已枯竭或達到採集上限，導致產量低於計畫。"
+      },
       "highSkillShortage": {
         "title": "專業人才不足",
         "description": "所需的高技能人才不足，生產已減少到現有人才能承擔的程度。"

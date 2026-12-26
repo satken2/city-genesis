@@ -132,6 +132,10 @@
         "title": "Thiếu nguyên liệu",
         "description": "Không thu mua đủ nguyên liệu nên sản xuất và cung cấp dịch vụ đang thấp hơn kế hoạch."
       },
+      "resourceShortage": {
+        "title": "Thiếu tài nguyên thiên nhiên",
+        "description": "Tài nguyên thiên nhiên tại khu đất này đã cạn kiệt hoặc đạt giới hạn khai thác khiến sản lượng thấp hơn kế hoạch."
+      },
       "highSkillShortage": {
         "title": "Thiếu nhân lực chuyên môn",
         "description": "Không đủ nhân lực kỹ năng cao cần thiết nên sản lượng bị giảm xuống mức mà nhân lực hiện có đảm đương được."

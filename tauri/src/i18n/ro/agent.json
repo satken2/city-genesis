@@ -132,6 +132,10 @@
         "title": "Lipsă de materii prime",
         "description": "Aprovizionarea cu materii prime este insuficientă, așa că producția și serviciile sunt sub nivelul planificat."
       },
+      "resourceShortage": {
+        "title": "Lipsă de resurse naturale",
+        "description": "Resursa naturală de pe acest teren este epuizată sau a atins limita de extracție, astfel încât producția este sub plan."
+      },
       "highSkillShortage": {
         "title": "Lipsă de specialiști",
         "description": "Nu sunt destui angajați cu calificare înaltă, așa că producția a fost redusă la cât poate duce personalul existent."

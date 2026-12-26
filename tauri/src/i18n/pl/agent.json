@@ -132,6 +132,10 @@
         "title": "Niedobór surowców",
         "description": "Zaopatrzenie w surowce jest niewystarczające, więc produkcja i świadczenie usług nie osiągają planu."
       },
+      "resourceShortage": {
+        "title": "Niedobór zasobów naturalnych",
+        "description": "Zasób naturalny na tej działce wyczerpał się lub osiągnął limit wydobycia, przez co produkcja jest niższa od planu."
+      },
       "highSkillShortage": {
         "title": "Niedobór specjalistów",
         "description": "Brakuje potrzebnych wysoko wykwalifikowanych pracowników, więc produkcja została ograniczona do poziomu, z którym poradzi sobie obecny personel."

@@ -132,6 +132,10 @@
         "title": "原材料不足",
         "description": "原材料采购不足，生产与服务供给低于计划。"
       },
+      "resourceShortage": {
+        "title": "天然资源不足",
+        "description": "地块的天然资源已枯竭或达到采集上限，导致产量低于计划。"
+      },
       "highSkillShortage": {
         "title": "专业人才不足",
         "description": "所需的高技能人才不足，生产已减少到现有人才能承担的程度。"

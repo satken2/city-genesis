@@ -109,6 +109,18 @@
         "title": "Kondisi jaringan tampak normal",
         "description": "Produksi dan sambungan sudah mencukupi, jadi kekurangan ini mungkin hanya sementara. Periksa hasil giliran berikutnya."
       },
+      "resource_missing": {
+        "title": "Tidak ada sumber {{product_name}} di lokasi ini",
+        "description": "Kavling ini tidak berada di dalam area sumber daya {{product_name}}, sehingga tidak dapat diambil."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} telah habis",
+        "description": "Cadangan {{product_name}} di lokasi ini telah habis, sehingga tidak dapat diambil."
+      },
+      "resource_insufficient": {
+        "title": "Sumber {{product_name}} mencapai batasnya",
+        "description": "Maksimal {{available}} dapat diambil per giliran dari sumber ini dibandingkan permintaan sebesar {{demand}} ({{extractors}} fasilitas)."
+      },
       "market_no_supplier": {
         "title": "Tidak ada pemasok {{product_name}} di kota",
         "description": "Tidak ada produsen dalam negeri yang beroperasi dan tidak ada impor"

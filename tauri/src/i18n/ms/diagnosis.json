@@ -109,6 +109,18 @@
         "title": "Keadaan rangkaian kelihatan normal",
         "description": "Pengeluaran dan sambungan mencukupi, jadi kekurangan itu mungkin hanya sementara. Semak keputusan giliran seterusnya."
       },
+      "resource_missing": {
+        "title": "Tiada sumber {{product_name}} di tapak ini",
+        "description": "Lot ini tidak berada dalam kawasan sumber {{product_name}}, jadi ia tidak boleh diekstrak."
+      },
+      "resource_depleted": {
+        "title": "{{product_name}} telah habis",
+        "description": "Simpanan {{product_name}} di tapak ini telah kehabisan, jadi ia tidak boleh diekstrak."
+      },
+      "resource_insufficient": {
+        "title": "Sumber {{product_name}} mencapai hadnya",
+        "description": "Sehingga {{available}} boleh diekstrak setiap giliran daripada sumber ini berbanding permintaan {{demand}} ({{extractors}} kemudahan)."
+      },
       "market_no_supplier": {
         "title": "Tiada pembekal {{product_name}} di bandar",
         "description": "Tiada pengeluar tempatan yang beroperasi dan tiada import."
