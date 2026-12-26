@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Volum de extindere",
       "blocksUnit": "cvartale",
+      "avoidExisting": "Evită clădirile și parcelele existente",
       "scopeCity": "Nicio zonă marcată: alege automat unde să extindă în întregul oraș (Ctrl+tragere pentru a limita zona).",
       "scopeArea": "Alege automat unde să extindă în zona marcată (apăsați Șterge pentru întregul oraș).",
       "noCandidate": "Nu s-a găsit niciun loc potrivit pentru extindere în zona marcată.",

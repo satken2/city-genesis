@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Skala rozbudowy",
       "blocksUnit": "kwartały",
+      "avoidExisting": "Omijaj istniejące budynki i działki",
       "scopeCity": "Brak zaznaczonego obszaru: automatycznie wybiera miejsce rozbudowy w całym mieście (Ctrl+przeciągnięcie zawęża obszar).",
       "scopeArea": "Automatycznie wybiera miejsce rozbudowy w zaznaczonym obszarze (kliknij Wyczyść, aby wrócić do całego miasta).",
       "noCandidate": "Nie znaleziono odpowiedniego miejsca do rozbudowy w zaznaczonym obszarze.",

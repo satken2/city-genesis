@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Controlla popolazione e domanda/offerta di lotti del quartiere e cambiane nome, colore e norme edilizie. L'estensione si modifica in “Modifica quartieri”.",
     "cityDevelopmentArea": "Ctrl+trascina per dipingere l'area da urbanizzare, verifica strade e lotti in “Anteprima” e conferma. Trascina: sposta la mappa, rotellina: zoom.",
-    "cityDevelopmentAutoGrowth": "Imposta la dimensione dell'espansione, verifica il piano con Anteprima e conferma. Facoltativamente usa Ctrl+trascina sulle strade esistenti per limitare l'area. Trascina per spostare la mappa; usa la rotella per lo zoom.",
+    "cityDevelopmentAutoGrowth": "Imposta la dimensione dell'espansione, verifica il piano con Anteprima e conferma. Facoltativamente usa Ctrl+trascina sulla mappa per limitare l'area. Trascina per spostare la mappa; usa la rotella per lo zoom.",
     "dioramaBrush": "Ctrl+trascina per dipingere sui lotti i tipi di edificio e l'altezza scelti. Trascina: sposta la mappa, rotellina: zoom.",
     "cityMap": "Mappa dell'intera città. Trascina: sposta, rotellina: zoom. Cambia livelli e mappe di calore; a sinistra cerca luoghi e percorsi e aggiungi segnaposto.",
     "bulldozer": "Clicca per eliminare lotti vuoti, edifici, strade e binari pianificati ed elementi decorativi posizionati singolarmente. Premi di nuovo il pulsante per uscire.",

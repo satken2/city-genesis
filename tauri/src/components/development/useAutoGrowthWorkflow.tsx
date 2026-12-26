@@ -1,8 +1,8 @@
 /**
  * Workflow for the "Auto Expand" tab.
  * Uses the same incremental city-growth algorithm as end-of-epoch expansion proposals.
- * The only input is the number of blocks to add; painting an area on the map is optional
- * and restricts candidate sites to the painted region when present.
+ * Inputs are the number of blocks to add and whether to avoid existing parcels; painting an area
+ * on the map is optional and restricts candidate sites to the painted region when present.
  */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -59,6 +59,7 @@ export function useAutoGrowthWorkflow({
   const paintScratchRef = useRef<HTMLCanvasElement | null>(null);
 
   const [blocksInput, setBlocksInput] = useState(String(DEFAULT_BLOCKS));
+  const [avoidExisting, setAvoidExisting] = useState(true);
   const [running, setRunning] = useState<"preview" | "create" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -70,8 +71,9 @@ export function useAutoGrowthWorkflow({
     () => ({
       blocks,
       strokes: strokes.map((s) => ({ radius: s.radius, points: s.points.map((p) => [p.x, p.z]) })),
+      avoid_existing: avoidExisting,
     }),
-    [blocks, strokes],
+    [blocks, strokes, avoidExisting],
   );
 
   const [preview, setPreview] = useState<{ request: typeof request; plan: GrowthPlan } | null>(null);
@@ -105,6 +107,9 @@ export function useAutoGrowthWorkflow({
       .join(" / ");
     return text + (reasons ? ` (${reasons})` : "");
   };
+
+  const withAcquisitions = (text: string, count: number) =>
+    count > 0 ? `${text} ${t("cityDevelopment.facilityProposal.acquisitions", { count })}` : text;
 
   const canPreview = blocksValid && !busy;
   const canCreate = canPreview && plan !== null && (plan.roads.length > 0 || plan.parcels.length > 0);
@@ -155,7 +160,7 @@ export function useAutoGrowthWorkflow({
           parcels: result.parcels,
           rejected,
         });
-        setMessage(withReasons(summary, result.rejected));
+        setMessage(withReasons(withAcquisitions(summary, result.acquisitions ?? 0), result.rejected));
       }
       if (strokes.length > 0) clearArea();
       await reload();
@@ -188,16 +193,14 @@ export function useAutoGrowthWorkflow({
             cost,
           });
     } else {
-      previewSummary = withReasons(
-        t("cityDevelopment.autoGrowth.previewed", {
-          blocks: plan.blocks_added,
-          roads: plan.roads.length,
-          parcels: plan.parcels.length,
-          cost: formatExactAmount(Math.round(plan.estimated_cost), locale, true, { maximumFractionDigits: 0 }),
-          rejected: rejectedTotal(plan.rejected),
-        }),
-        plan.rejected,
-      );
+      const summary = t("cityDevelopment.autoGrowth.previewed", {
+        blocks: plan.blocks_added,
+        roads: plan.roads.length,
+        parcels: plan.parcels.length,
+        cost: formatExactAmount(Math.round(plan.estimated_cost), locale, true, { maximumFractionDigits: 0 }),
+        rejected: rejectedTotal(plan.rejected),
+      });
+      previewSummary = withReasons(withAcquisitions(summary, plan.acquisitions ?? 0), plan.rejected);
     }
   }
 
@@ -217,6 +220,16 @@ export function useAutoGrowthWorkflow({
           onChange={(e) => setBlocksInput(e.currentTarget.value)}
         />
         <span className="city-development__unit">{t("cityDevelopment.autoGrowth.blocksUnit")}</span>
+      </label>
+      <label className="city-development__check">
+        <input
+          type="checkbox"
+          checked={avoidExisting}
+          disabled={busy}
+          data-guide="city_development.avoid_existing"
+          onChange={(e) => setAvoidExisting(e.currentTarget.checked)}
+        />
+        {t("cityDevelopment.autoGrowth.avoidExisting")}
       </label>
 
       <p className="city-development__note">

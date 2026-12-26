@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Semak penduduk daerah serta permintaan dan penawaran lot, dan tukar nama, warna dan peraturan bangunannya. Kawasan daerah diubah dalam Suntingan daerah.",
     "cityDevelopmentArea": "Ctrl+seret untuk mewarnakan kawasan pembangunan, semak rancangan jalan dan lot dengan Pratonton, lalu sahkan. Seret untuk mengalih peta, tatal untuk zum.",
-    "cityDevelopmentAutoGrowth": "Tetapkan saiz pengembangan, semak pelan dengan Pratonton, kemudian sahkan. Secara pilihan, Ctrl+seret pada jalan sedia ada untuk mengehadkan kawasan. Seret untuk gerak peta; tatal untuk zum.",
+    "cityDevelopmentAutoGrowth": "Tetapkan saiz pengembangan, semak pelan dengan Pratonton, kemudian sahkan. Secara pilihan, Ctrl+seret pada peta untuk mengehadkan kawasan. Seret untuk gerak peta; tatal untuk zum.",
     "dioramaBrush": "Ctrl+seret untuk mewarnakan lot dengan jenis bangunan dan ketinggian yang dipilih. Seret untuk mengalih peta, tatal untuk zum.",
     "cityMap": "Peta seluruh bandar. Seret untuk mengalih peta, tatal untuk zum. Tukar lapisan dan peta haba; di panel sisi, cari tempat, dapatkan arah dan letakkan pin.",
     "bulldozer": "Klik untuk memadam lot kosong, bangunan, jalan dan landasan yang dirancang, serta objek hiasan yang diletakkan secara individu. Tekan butang lagi untuk berhenti.",

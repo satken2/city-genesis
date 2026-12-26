@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "擴展規模",
       "blocksUnit": "個街區",
+      "avoidExisting": "避開現有建築和地塊",
       "scopeCity": "未指定區域：自動從整座城市選擇擴展位置（按住 Ctrl+拖曳可限定範圍）。",
       "scopeArea": "自動從指定區域內選擇擴展位置（點擊「清除」恢復為整座城市）。",
       "noCandidate": "指定範圍內找不到適合擴展的位置",

@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Se stadsdelens befolkning och utbudet av tomter, och ändra namn, färg och byggregler. Gränserna ändrar du i ”Redigera stadsdelar”.",
     "cityDevelopmentArea": "Måla området med Ctrl+dra, granska planerade vägar och tomter med ”Förhandsgranska” och bekräfta. Dra för att panorera, scrolla för att zooma.",
-    "cityDevelopmentAutoGrowth": "Ange utvidgningens storlek, kontrollera planen med Förhandsvisa och bekräfta. Använd valfritt Ctrl+dra över befintliga vägar för att begränsa området. Dra för att panorera; rulla för att zooma.",
+    "cityDevelopmentAutoGrowth": "Ange utvidgningens storlek, kontrollera planen med Förhandsvisa och bekräfta. Använd valfritt Ctrl+dra på kartan för att begränsa området. Dra för att panorera; rulla för att zooma.",
     "dioramaBrush": "Måla valda byggnadstyper och höjd på tomterna med Ctrl+dra. Dra för att panorera, scrolla för att zooma.",
     "cityMap": "Karta över hela staden. Dra för att panorera, scrolla för att zooma. Växla lager och värmekartor, och sök platser, få vägbeskrivning och sätt ut nålar till vänster.",
     "bulldozer": "Klicka för att ta bort tomma tomter, planerade byggnader, vägar och spår samt enskilt utplacerade dekorobjekt. Tryck på knappen igen för att sluta.",

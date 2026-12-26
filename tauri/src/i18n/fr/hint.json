@@ -42,7 +42,7 @@
     },
     "zoneDetail": "Population et offre/demande de parcelles du quartier ; modifiez nom, couleur et réglementation de construction. Le périmètre se change dans « Modifier les quartiers ».",
     "cityDevelopmentArea": "Ctrl+glisser pour peindre la zone à aménager, vérifiez routes et parcelles prévues avec « Aperçu », puis validez. Glisser : déplacer la carte, molette : zoom.",
-    "cityDevelopmentAutoGrowth": "Choisissez l'ampleur de l'extension, vérifiez le plan avec Aperçu puis confirmez. Vous pouvez aussi faire Ctrl+glisser sur les routes existantes pour limiter la zone. Glissez pour déplacer la carte ; utilisez la molette pour zoomer.",
+    "cityDevelopmentAutoGrowth": "Choisissez l'ampleur de l'extension, vérifiez le plan avec Aperçu puis confirmez. Vous pouvez aussi faire Ctrl+glisser sur la carte pour limiter la zone. Glissez pour déplacer la carte ; utilisez la molette pour zoomer.",
     "dioramaBrush": "Ctrl+glisser pour peindre sur les parcelles les types de bâtiments et la hauteur choisis. Glisser : déplacer la carte, molette : zoom.",
     "cityMap": "Carte de la ville entière. Glisser : déplacer, molette : zoom. Changez calques et cartes thermiques ; à gauche, cherchez un lieu ou un itinéraire et posez des épingles.",
     "bulldozer": "Cliquez pour supprimer terrains vides, bâtiments, routes et voies ferrées en projet, et décors posés un à un. Rappuyez sur le bouton pour arrêter.",

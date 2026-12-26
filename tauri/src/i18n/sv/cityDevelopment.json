@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Utbyggnadsmängd",
       "blocksUnit": "kvarter",
+      "avoidExisting": "Undvik befintliga byggnader och tomter",
       "scopeCity": "Inget område målat: väljer automatiskt utvidgningsplats i hela staden (Ctrl+dra för att begränsa området).",
       "scopeArea": "Väljer automatiskt utvidgningsplats inom det målade området (klicka Rensa för hela staden).",
       "noCandidate": "Ingen lämplig plats att bygga ut hittades i det målade området.",

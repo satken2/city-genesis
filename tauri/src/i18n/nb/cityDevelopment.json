@@ -33,6 +33,7 @@
     "autoGrowth": {
       "blocks": "Utvidelsesmengde",
       "blocksUnit": "kvartaler",
+      "avoidExisting": "Unngå eksisterende bygninger og tomter",
       "scopeCity": "Ingen område malt: velger automatisk utvidelsessted i hele byen (Ctrl+dra for å begrense området).",
       "scopeArea": "Velger automatisk utvidelsessted innenfor det malte området (klikk Tøm for hele byen).",
       "noCandidate": "Fant ingen egnet plass å utvide i det malte området.",
