@@ -17,8 +17,20 @@ import type { AgentMasterEntry } from "../../types";
 import { TYPE_STANDARD } from "../../constants";
 import { Money } from "../common/Money";
 import { resolveLedgerIcon } from "../../utils/ledgerIcon";
+import { resolveIntlLocale } from "../../utils/locale";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import "../common/ConstructionInfoCard.css";
+
+/**
+ * Format an approximate resident count for display: integer below 1,000, rounded to three significant
+ * digits from 1,000 upward so rough capacity estimates stay easy to read without noisy trailing digits.
+ */
+export function formatApproxPeople(value: number, locale: string): string {
+  const formatter = new Intl.NumberFormat(locale);
+  if (!Number.isFinite(value) || value <= 0) return formatter.format(0);
+  if (value < 1000) return formatter.format(Math.round(value));
+  return formatter.format(Math.round(Number(value.toPrecision(3))));
+}
 
 /**
  * High-skill labor the facility needs at full utilization and the city's spare high-skill labor of that skill
@@ -37,6 +49,8 @@ type BuildingFacilityInfoCardProps = {
   variantData: AgentMasterEntry | null;
   /** Estimated maximum production for TYPE_STANDARD. */
   estimatedMaxProduction: number | null;
+  /** Approximate residents served for infrastructure facilities (annual average climate, residential demand only). */
+  estimatedServedPopulation: number | null;
   /** Estimated employment for TYPE_STANDARD. */
   estimatedEmployment: number | null;
   /** High-skill labor needed and available for TYPE_STANDARD facilities that need high-skill workers. */
@@ -56,6 +70,7 @@ type BuildingFacilityInfoCardProps = {
 export function BuildingFacilityInfoCard({
   variantData,
   estimatedMaxProduction,
+  estimatedServedPopulation,
   estimatedEmployment,
   highSkillLabor,
   estimatedOperatingCost,
@@ -69,6 +84,7 @@ export function BuildingFacilityInfoCard({
       return (
         <StandardFacilityInfo
           estimatedMaxProduction={estimatedMaxProduction}
+          estimatedServedPopulation={estimatedServedPopulation}
           estimatedEmployment={estimatedEmployment}
           highSkillLabor={highSkillLabor}
           estimatedOperatingCost={estimatedOperatingCost}
@@ -88,6 +104,7 @@ export function BuildingFacilityInfoCard({
 
 type StandardFacilityInfoProps = {
   estimatedMaxProduction: number | null;
+  estimatedServedPopulation: number | null;
   estimatedEmployment: number | null;
   highSkillLabor: HighSkillLabor | null;
   estimatedOperatingCost: number | null;
@@ -110,6 +127,7 @@ type StandardFacilityInfoProps = {
  */
 function StandardFacilityInfo({
   estimatedMaxProduction,
+  estimatedServedPopulation,
   estimatedEmployment,
   highSkillLabor,
   estimatedOperatingCost,
@@ -118,7 +136,8 @@ function StandardFacilityInfo({
   operatingCostCategory,
   isCostLoading,
 }: StandardFacilityInfoProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
 
   /** Shared loading text while fetching, "—" for null, otherwise Money. */
@@ -149,6 +168,26 @@ function StandardFacilityInfo({
             ? Math.round(estimatedMaxProduction).toLocaleString()
             : "—"}
         </span>
+
+        {/* Approximate residents served for infrastructure facilities (null for non-infrastructure facilities). */}
+        {!isCostLoading && estimatedServedPopulation != null && (
+          <>
+            <span
+              className="bc-info-label"
+              title={t("building_construction.estimatedServedPopulationHelp")}
+            >
+              {t("building_construction.estimatedServedPopulation")}
+            </span>
+            <span
+              className="bc-info-value"
+              title={t("building_construction.estimatedServedPopulationHelp")}
+            >
+              {t("building_construction.estimatedServedPopulationValue", {
+                value: formatApproxPeople(estimatedServedPopulation, locale),
+              })}
+            </span>
+          </>
+        )}
 
         <span className="bc-info-label">{t("building_construction.estimatedEmployment")}</span>
         <span className="bc-info-value">

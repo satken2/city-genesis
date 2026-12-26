@@ -319,6 +319,7 @@ export function BuildingConstructionPanel({
   const isAffordable = isConstructionAffordable(requiredTotal, availableFunds);
   // Returned only for TYPE_STANDARD (ordinary facilities): estimated production, employment, and operating costs at full operation, all per simulation_days.
   const [estimatedMaxProduction, setEstimatedMaxProduction] = useState<number | null>(null);
+  const [estimatedServedPopulation, setEstimatedServedPopulation] = useState<number | null>(null);
   const [estimatedEmployment, setEstimatedEmployment] = useState<number | null>(null);
   const [highSkillLabor, setHighSkillLabor] = useState<HighSkillLabor | null>(null);
   const [estimatedOperatingCost, setEstimatedOperatingCost] = useState<number | null>(null);
@@ -801,6 +802,7 @@ export function BuildingConstructionPanel({
       setAvailableFunds(null);
       setExpectedDurationDays(null);
       setEstimatedMaxProduction(null);
+      setEstimatedServedPopulation(null);
       setEstimatedEmployment(null);
       setHighSkillLabor(null);
       setEstimatedOperatingCost(null);
@@ -841,6 +843,7 @@ export function BuildingConstructionPanel({
           setExpectedDurationDays(data.expected_duration_days ?? null);
           // Production fields are returned only for TYPE_STANDARD; reset undefined values to null.
           setEstimatedMaxProduction(data.estimated_max_production ?? null);
+          setEstimatedServedPopulation(data.estimated_served_population ?? null);
           setEstimatedEmployment(data.estimated_employment ?? null);
           setHighSkillLabor(readHighSkillLabor(data));
           setEstimatedOperatingCost(data.estimated_operating_cost ?? null);
@@ -860,6 +863,7 @@ export function BuildingConstructionPanel({
           setAvailableFunds(null);
           setExpectedDurationDays(null);
           setEstimatedMaxProduction(null);
+          setEstimatedServedPopulation(null);
           setEstimatedEmployment(null);
           setHighSkillLabor(null);
           setEstimatedOperatingCost(null);
@@ -1134,6 +1138,7 @@ export function BuildingConstructionPanel({
         setAvailableFunds(data.available_funds ?? null);
         setExpectedDurationDays(data.expected_duration_days ?? null);
         setEstimatedMaxProduction(data.estimated_max_production ?? null);
+        setEstimatedServedPopulation(data.estimated_served_population ?? null);
         setEstimatedEmployment(data.estimated_employment ?? null);
         setHighSkillLabor(readHighSkillLabor(data));
         setEstimatedOperatingCost(data.estimated_operating_cost ?? null);
@@ -2412,6 +2417,7 @@ export function BuildingConstructionPanel({
         <BuildingFacilityInfoCard
           variantData={selectedVariantData}
           estimatedMaxProduction={estimatedMaxProduction}
+          estimatedServedPopulation={estimatedServedPopulation}
           estimatedEmployment={estimatedEmployment}
           highSkillLabor={highSkillLabor}
           estimatedOperatingCost={estimatedOperatingCost}
