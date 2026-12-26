@@ -92,10 +92,11 @@ public static class BuildingCornerQA
             var combines = new List<CombineInstance>();
             var materials = new List<Material>();
             var polygon = new[] { Vector2.zero, new Vector2(20, 0), new Vector2(20, 20), new Vector2(0, 20) };
-            builder.GetMethod("GenerateSiteDecorations").Invoke(null, new object[] {
+            void GenerateSite() => builder.GetMethod("GenerateSiteDecorations").Invoke(null, new object[] {
                 prefix, 0, polygon, null, null, null, Vector3.zero, false,
-                combines, materials, meshes, null, 0f, null, 0f, null, false
+                combines, materials, meshes, null, 0f, null, 0f, null, false, null, null
             });
+            GenerateSite();
             Require(combines.Count == 0, "A site without fence assets generated exterior walls");
             cache[path + "fence-w1"] = fence;
             Require(resolve("fence", "w", 3) == fence, "Fence position fallback missing");
@@ -108,6 +109,85 @@ public static class BuildingCornerQA
             cache[path + "fence-w1_close"] = closeFence;
             drawLod.SetValue(null, Enum.Parse(assembly.GetType("DrawLod"), "Close"));
             Require(resolve("fence", "w", 3) == closeFence, "Close fence position fallback missing");
+
+            var exterior = assembly.GetType("BuildingExteriorRenderer");
+            var capture = exterior.GetField("Capture", BindingFlags.Static | BindingFlags.NonPublic);
+            var defer = exterior.GetField("DeferSiteDecorations", BindingFlags.Static | BindingFlags.NonPublic);
+            var jobs = (IList)Activator.CreateInstance(exterior.GetNestedType("Jobs", BindingFlags.NonPublic));
+            jobs.GetType().GetField("SurfaceSlot", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(jobs, 7);
+            var previous = capture.GetValue(null);
+            var previousDefer = defer.GetValue(null);
+            try
+            {
+                capture.SetValue(null, jobs);
+                defer.SetValue(null, true);
+                GenerateSite();
+            }
+            finally
+            {
+                capture.SetValue(null, previous);
+                defer.SetValue(null, previousDefer);
+            }
+            Require(jobs.Count == 1 && combines.Count == 0, "Fence was not deferred");
+            ((Delegate)jobs[0]).DynamicInvoke(combines, materials, meshes);
+            Require(combines.Count > 0, "Deferred fence missing");
+            var uv = new List<Vector4>();
+            foreach (var part in combines)
+            {
+                part.mesh.GetUVs(4, uv);
+                Require(uv.Exists(v => v.z == 7 && v.w == -.2f && v.y > 3f), "Fence lost its building or graffiti height");
+                Require(uv.Exists(v => v.z == 7 && v.w == .4f), "Graffiti on fence cap");
+            }
+            closeFence.GetComponent<MeshFilter>().sharedMesh.GetUVs(4, uv);
+            Require(uv.Count == 0, "Shared fence mesh changed");
+
+            // 正面の門は x=10 を中心に幅3m。2つ目の開口で左半分を塞ぎ、右の直線区間だけを残す。
+            var front = new[] { new Vector2(5, 5), new Vector2(15, 5), new Vector2(15, 15), new Vector2(5, 15) };
+            var panel = UnityEngine.Object.Instantiate(closeFence.GetComponent<MeshFilter>().sharedMesh);
+            meshes.Add(panel);
+            var points = panel.vertices;
+            for (int i = 0; i < points.Length; i++) points[i] += new Vector3(0, .5f, -.5f);
+            panel.vertices = points;
+            panel.RecalculateBounds();
+            closeFence.GetComponent<MeshFilter>().sharedMesh = panel;
+            cache["Models/Props/fence_seated_0"] = wall;
+            cache["Models/Props/fence_seated_1"] = wall;
+            cache["Models/Props/fence_cart"] = wall;
+            var sink = assembly.GetType("InstancedPartRenderer").GetField("Sink", BindingFlags.NonPublic | BindingFlags.Static);
+            var previousSink = sink.GetValue(null);
+            try
+            {
+                capture.SetValue(null, jobs);
+                defer.SetValue(null, true);
+                var props = (IList)Activator.CreateInstance(sink.FieldType);
+                sink.SetValue(null, props);
+                foreach (int id in new[] { 45, 16, 8 })
+                {
+                    jobs.Clear();
+                    jobs.GetType().GetField("ParcelId", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(jobs, id);
+                    builder.GetMethod("GenerateSiteDecorations").Invoke(null, new object[] {
+                        prefix, 0, polygon, null, null, null, Vector3.zero, false, combines, materials, meshes,
+                        null, 0f, null, 0f, front, false, null, (new Vector2(4, .3f), 5f)
+                    });
+                    props.Clear();
+                    ((Delegate)jobs[0]).DynamicInvoke(combines, materials, meshes);
+                    Require(props.Count == (id == 8 ? 0 : 1), "Fence prop count " + id);
+                    if (props.Count == 0) continue;
+                    var item = props[0];
+                    string expected = id == 45 ? "fence_seated_0" : "fence_cart";
+                    Require((string)item.GetType().GetField("path").GetValue(item) == "Models/Props/" + expected, "Fence prop choice");
+                    var local = (Matrix4x4)item.GetType().GetField("local").GetValue(item);
+                    Vector3 at = local.GetColumn(3);
+                    Require(at.x > 12 && at.x < 19.2f && at.z < .3f, "Fence prop overlaps gate or corner");
+                    if (id == 45) Require(Vector3.Dot(local.GetColumn(2), Vector3.back) > .999f, "Person faces fence");
+                }
+            }
+            finally
+            {
+                sink.SetValue(null, previousSink);
+                capture.SetValue(null, previous);
+                defer.SetValue(null, previousDefer);
+            }
         }
         finally
         {

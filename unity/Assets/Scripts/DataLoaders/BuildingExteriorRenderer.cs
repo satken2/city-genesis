@@ -15,6 +15,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     {
         internal OpenSpaceBuildingMeshBuilder.DeferredLot Lot;
         internal (OpenSpaceLayout.Plan plan, Material material)? Crops;
+        internal int SurfaceSlot, ParcelId;
         internal int GroundCount;
     }
 

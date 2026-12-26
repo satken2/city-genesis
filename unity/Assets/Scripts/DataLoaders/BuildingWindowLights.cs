@@ -3,7 +3,7 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// 窓と外壁の位置は建物メッシュに、形状の版を進めずに変わる棟ごとの値(入居率・通電・傷み・治安)は全棟共通のテクスチャに持つ。
+/// 窓や外壁、敷地の柵の位置は各メッシュに、形状の版を進めずに変わる棟ごとの値(入居率・通電・傷み・治安)は全棟共通のテクスチャに持つ。
 /// 結合済みの遠景と退避中のメッシュも同じ画素を参照するので、これらの変化だけで作り直さない。
 /// 値と UV4 の並びは Assets/Shaders/BuildingWear.hlsl の冒頭に定める。
 /// </summary>
@@ -14,7 +14,7 @@ internal static class BuildingWindowLights
     private const int RowBytes = Width * Stride;
     private const int SportsPark = 3008;
     private const float GroundLight = 0.25f;
-    private const float WallCode = 0f, RoofCode = 0.2f, GroundCode = 0.4f, ShutterCode = 6f; // UV4.w の用途の番号。
+    private const float FenceCode = -0.2f, WallCode = 0f, RoofCode = 0.2f, GroundCode = 0.4f, ShutterCode = 6f; // UV4.w の用途の番号。
     private const float RoofMinHeight = 2f;   // これより低い上向きの面は敷地の地面とみなし、傷みを描かない(m)。
     private const float NewDurability = 0.8f, WornDurability = 0.3f; // 傷みが見え始める耐久度と、最も傷んで見える耐久度。
     private static readonly int StatesId = Shader.PropertyToID("_BuildingStates");
@@ -41,6 +41,10 @@ internal static class BuildingWindowLights
 
     internal static int FacilitySlot(BuildingSummary building) =>
         building.status == Constants.STATUS_ACTIVE ? Slot(building.agent_id, building) : 0;
+
+    internal static int SurfaceSlot(BuildingSummary building) =>
+        building.status is Constants.STATUS_ACTIVE or Constants.STATUS_SCHEDULED_DEMOLITION || ClosedBuildingLook.IsClosed(building)
+            ? Slot(building.agent_id, building) : 0;
 
     private static int Slot(int id, BuildingSummary fallback = null)
     {
@@ -137,8 +141,9 @@ internal static class BuildingWindowLights
             result.Scatter ??= new();
             result.Scatter.Add(TurbineFlash(building.variant, rotation, Vector3.zero));
         }
+        int slot = (result.ExteriorJobs as BuildingExteriorRenderer.Jobs)?.SurfaceSlot ?? SurfaceSlot(building);
+        if (slot == 0) return null;
         bool active = building.status == Constants.STATUS_ACTIVE, closed = ClosedBuildingLook.IsClosed(building);
-        if (!active && !closed && building.status != Constants.STATUS_SCHEDULED_DEMOLITION) return null;
         int pattern = Pattern(building.bd_type, building.variant);
         bool glass = false;
         if (result.Materials != null)
@@ -153,7 +158,6 @@ internal static class BuildingWindowLights
         if (roofHeight >= CityInfoStore.ObstructionLightHeight) AddRooftopBeacons(result, building, roofHeight.Value);
 
         float floorHeight = BuildingMeshUtils.GetFloorHeight(building);
-        int slot = Slot(building.agent_id, building);
         // カフェと屋上ラウンジの大窓は一室分。ホテルの遠景だけが複数の客室を一枚のガラスで表す。
         bool splitStrips = pattern != Resort || (far && building.variant == OpenSpaceLayout.ResortHotel);
         // 閉めた店や工場は1階のガラスにシャッターを下ろす。住宅は窓のまま残す。
@@ -162,8 +166,9 @@ internal static class BuildingWindowLights
         bool roofs = MasterDataStore.Instance == null
             || !MasterDataStore.Instance.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) || master.keep_terrain != true;
         var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
-        windows.Clear();
-        for (int i = 0; i < vertices.Count; i++) windows.Add(default);
+        // 本体と結合する柵には、地形に沿わせる前の高さで既に座標が入っている。
+        mesh.GetUVs(4, windows);
+        while (windows.Count < vertices.Count) windows.Add(default);
         for (int pass = 0; pass < 2; pass++)
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
@@ -182,7 +187,7 @@ internal static class BuildingWindowLights
                     SetFace(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, pattern, floorHeight, !glass, splitStrips, fire: fire);
                 continue;
             }
-            // 窓と照明の値を持つ頂点を残し、残りの面に傷みと落書きの位置を書く。
+            // 窓・照明・柵の値を持つ頂点を残し、残りの面に傷みと落書きの位置を書く。
             bool pane = NightLights.IsWindow(material);
             if (pane && shutterTop <= 0f) continue;
             mesh.GetTriangles(indices, sub);
@@ -193,18 +198,41 @@ internal static class BuildingWindowLights
         return fire?.Build();
     }
 
+    // 地面からの高さを基準に、低い柵では絵柄全体が収まるよう縦横を同じ比率で縮める。
+    internal static void PrepareFence(Mesh mesh, int slot)
+    {
+        const float paintTop = 3.05f; // BuildingWear.hlsl の落書きの下端と高さの最大値の和 (m)。
+        float scale = paintTop / Mathf.Clamp(mesh.bounds.max.y, .1f, paintTop);
+        mesh.GetVertices(vertices);
+        windows.Clear();
+        for (int i = 0; i < vertices.Count; i++)
+        {
+            vertices[i] *= scale;
+            windows.Add(default);
+        }
+        for (int sub = 0; sub < mesh.subMeshCount; sub++)
+        {
+            mesh.GetTriangles(indices, sub);
+            for (int i = 0; i < indices.Count; i += 3)
+                SetSurface(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, false, fence: true);
+        }
+        mesh.SetUVs(4, windows);
+    }
+
     /// <summary>
-    /// 壁・屋根・地面のどれかを頂点に書く。すでに値を持つ頂点は変えない。glass はガラスの面で、shutterTop より下の縦の面だけをシャッターにする。
+    /// 面の種類と座標を未設定の頂点に書く。ガラスは shutterTop より下の縦の面だけをシャッターにする。
     /// </summary>
     private static void SetSurface(List<Vector3> points, List<Vector4> data, int a, int b, int c, int slot, bool roofs,
-        float shutterTop = 0f, bool glass = false, Vector3 origin = default)
+        float shutterTop = 0f, bool glass = false, Vector3 origin = default, bool fence = false)
     {
+        if (data[a].z != 0f && data[b].z != 0f && data[c].z != 0f) return;
         Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
         Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
         bool wall = Mathf.Abs(normal.y) <= 0.3f;
         if (glass && (!wall || Mathf.Max(p.y, Mathf.Max(q.y, r.y)) > shutterTop + 0.3f)) return;
         Vector3 along = new Vector3(normal.z, 0f, -normal.x);
-        float code = glass ? ShutterCode : wall || normal.y < 0f ? WallCode
+        float code = fence ? (wall ? FenceCode : GroundCode)
+            : glass ? ShutterCode : wall || normal.y < 0f ? WallCode
             : roofs && Mathf.Max(p.y, Mathf.Max(q.y, r.y)) >= RoofMinHeight ? RoofCode : GroundCode;
         Vector4 Surface(Vector3 at) => wall ? new Vector4(Vector3.Dot(along, at), at.y, slot, code) : new Vector4(at.x, code == WallCode ? at.y : at.z, slot, code);
         if (data[a].z == 0f) data[a] = Surface(p);

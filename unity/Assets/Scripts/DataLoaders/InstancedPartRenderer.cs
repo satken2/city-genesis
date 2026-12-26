@@ -22,6 +22,9 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         public string path;
         public Matrix4x4 local;
         public float use;
+        // 柵際の演出は区画ごとの固定のしきい値を持つ。0 は治安と無関係な部品。
+        internal float minBlight;
+        internal bool seated;
         public bool shadows;
         internal float lotSize;
         internal bool parkedCar;
@@ -99,6 +102,7 @@ public sealed class InstancedPartRenderer : MonoBehaviour
     private readonly List<Matrix4x4> beaconPoses = new();
     private readonly RoadLightBatch beacons = new(RoadLightBatch.Kind.Crane);
     private static InstancedPartRenderer instance;
+    private (bool details, bool pedestrians) fenceSettings;
     public static int SubmittedBatchCount { get; private set; }
     public static int SubmittedInstanceCount { get; private set; }
     public static int RebuiltGroupCount { get; private set; }
@@ -372,6 +376,12 @@ public sealed class InstancedPartRenderer : MonoBehaviour
         RebuiltGroupCount = 0;
         var cam = Camera.main;
         if (cam == null) return;
+        var settings = (GraphicsConfig.DetailModels, GraphicsConfig.Pedestrians);
+        if (settings != fenceSettings)
+        {
+            fenceSettings = settings;
+            InstancedPartMember.RefreshFenceProps();
+        }
         foreach (var entry in groups)
             if (entry.Value.dirty) { Rebuild(entry.Key, entry.Value); RebuiltGroupCount++; }
         GeometryUtility.CalculateFrustumPlanes(cam, planes);
@@ -460,6 +470,9 @@ public sealed class InstancedPartMember : MonoBehaviour
     private Matrix4x4 matrix;
     /// <summary>Operation rate (0-1) of the owning building. Read only by members holding parts with a use threshold.</summary>
     private float rate = 1f;
+    // 玄関の前に置く演出は1棟につき最大1件。外構の仕事が後から部品を追加しても番号は変わらない。
+    private int fenceProp = -1;
+    private bool showFenceProp;
     // 完成した施設の灯具だけが受電を要する。道路と工事中の仮設灯は独立して点く。
     internal bool powered;
     private bool rated;
@@ -476,8 +489,10 @@ public sealed class InstancedPartMember : MonoBehaviour
             member.road = road;
             member.ownerLod = owner.GetComponent<DrawLodInfo>();
         }
+        int fence = items.FindIndex(item => item.minBlight > 0f);
+        if (fence >= 0) member.fenceProp = member.instances.Count + fence;
         member.instances.AddRange(items);
-        if (!member.rated && items.Exists(item => item.use > 0f || item.NeedsPower))
+        if (fence >= 0 || (!member.rated && items.Exists(item => item.use > 0f || item.NeedsPower)))
         {
             member.rated = true;
             if (member.isActiveAndEnabled) ratedMembers.Add(member);
@@ -496,10 +511,11 @@ public sealed class InstancedPartMember : MonoBehaviour
 
     /// <summary>Whether part i shows at the owner's current operation rate. Cars parked around emergency vehicles do not.</summary>
     internal bool Shows(int i) => (instances[i].use <= 0f || rate > instances[i].use)
+        && (i != fenceProp || showFenceProp)
         && !(instances[i].parkedCar && IncidentSceneManager.Clears(world[i].GetColumn(3)));
 
     /// <summary>
-    /// 稼働率と受電状態は形状の版に関係なく変わるため、都市データの同期後に該当する建物だけを再確認する。
+    /// 稼働率・受電状態・治安は形状の版に関係なく変わるため、都市データの同期後に該当する建物だけを再確認する。
     /// </summary>
     public static void RefreshRates()
     {
@@ -507,12 +523,27 @@ public sealed class InstancedPartMember : MonoBehaviour
             if (member.ReadRate() && member.registered) InstancedPartRenderer.MarkDirty(member);
     }
 
+    // 初回は建物を読み終えてから治安の値が届くことがあり、エポック後の一括更新だけでは反映できない。
+    internal static void RefreshFenceProps()
+    {
+        foreach (var member in ratedMembers)
+            if (member.fenceProp >= 0 && member.ReadRate() && member.registered) InstancedPartRenderer.MarkDirty(member);
+    }
+
     private bool ReadRate()
     {
         if (!TryGetComponent(out ObjectIdInfo info) || CityDataCache.Instance == null
             || !CityDataCache.Instance.TryGetBuilding(info.id, out var record)) return false;
         float next = BuildingMotion.OperationRate(record);
-        if (next == rate && powered == record.has_power) return false;
+        bool show = false;
+        if (fenceProp >= 0)
+        {
+            var item = instances[fenceProp];
+            show = GraphicsConfig.DetailModels && (!item.seated || GraphicsConfig.Pedestrians)
+                && CityDataCache.Instance.ParcelBlight(record.parcel_id) > item.minBlight;
+        }
+        if (next == rate && powered == record.has_power && show == showFenceProp) return false;
+        showFenceProp = show;
         rate = next;
         powered = record.has_power;
         return true;

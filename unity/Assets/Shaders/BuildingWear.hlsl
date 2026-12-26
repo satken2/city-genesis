@@ -2,13 +2,13 @@
 #define CITY_BUILDING_WEAR_INCLUDED
 
 // Per-building states that change without rebuilding meshes, and the wear they put on building surfaces: weathering that grows as
-// durability falls, graffiti on ground-floor walls in unsafe areas, and the shutters of closed buildings.
+// durability falls, graffiti on ground-floor walls and site fences in unsafe areas, and the shutters of closed buildings.
 //
 // BuildingWindowLights writes the states (one texel per building: R lit windows, G power, B weathering, A graffiti) and UV4:
 //   z  state texel of the building (0 = no building data, negative = lit sports ground, which reads its texel from w)
-//   w  0 wall, 0.2 roof, 0.4 ground (never worn), 1-5 window pattern (negative = distant wall with painted windows), 6 shutter
+//   w  -0.2 fence (graffiti only), 0 wall, 0.2 roof, 0.4 ground (never worn), 1-5 window pattern (negative = distant wall with painted windows), 6 shutter
 //   xy wall and shutter: distance along the wall and height above the building's origin (m); roof: local XZ (m);
-//      windows: distance along the wall and height in floors
+//      fence: wall coordinates scaled to the height of the fence before terrain deformation; windows: distance along the wall and height in floors
 // The fractional codes stay below 0.5, so a surface curving from wall to roof never interpolates through a window pattern.
 
 Texture2D<float4> _BuildingStates;
@@ -90,7 +90,8 @@ void BuildingSurface(float4 pane, inout half3 albedo, inout half smoothness, ino
     }
 
     float wear = state.b;
-    if (wear > 0)
+    bool fence = pane.w > -0.5 && pane.w < -0.1;
+    if (wear > 0 && !fence)
     {
         float dirt;
         if (pane.w > 0.1 && !shutter)
@@ -119,9 +120,11 @@ void BuildingSurface(float4 pane, inout half3 albedo, inout half smoothness, ino
 
     if (state.a > 0 && pane.w > -0.5 && (pane.w < 0.1 || shutter) && pane.y > 0.1 && pane.y < 3.2)
     {
-        Graffiti(pane.xy, dx, dy, slot, state.a * 0.85, albedo, smoothness);
+        // 正面の壁と手前の柵で、同じ列に同じ絵柄が並ばないようにする。
+        float seed = fence ? slot + 0.25 : slot;
+        Graffiti(pane.xy, dx, dy, seed, state.a * 0.85, albedo, smoothness);
         // The worst streets are painted over a second time.
-        Graffiti(pane.xy + float2(2.6, 0), dx, dy, slot + 0.5, saturate(state.a - 0.45) * 1.2, albedo, smoothness);
+        Graffiti(pane.xy + float2(2.6, 0), dx, dy, seed + 0.5, saturate(state.a - 0.45) * 1.2, albedo, smoothness);
     }
 }
 

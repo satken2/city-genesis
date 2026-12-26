@@ -448,18 +448,19 @@ public static class ModularBodyBuilder
         Vector2[] scatterFootprint = null, float scatterSeed = 0f, Vector2[] frontFootprint = null,
         bool scatterOverFootprint = false, Vector2[] fillFringe = null, (Vector2 center, float radius)? secondOpening = null)
     {
+        var site = BuildingExteriorRenderer.Capture as BuildingExteriorRenderer.Jobs;
         if (BuildingExteriorRenderer.Capture != null && BuildingExteriorRenderer.DeferSiteDecorations)
         {
             BuildingExteriorRenderer.Capture.Add((meshes, materials, temporary) => BuildSiteDecorations(
                 prefix, suffix, fenceFootprint, tilePolygon, floorPolygon, centerPointWorld,
                 deformToTerrain, meshes, materials, temporary, fenceOpeningCenter, fenceOpeningRadius,
-                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening));
+                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening, site, deferred: true));
         }
         else
         {
             BuildSiteDecorations(prefix, suffix, fenceFootprint, tilePolygon, floorPolygon, centerPointWorld,
                 deformToTerrain, combineInstances, allMaterials, temporaryMeshes, fenceOpeningCenter, fenceOpeningRadius,
-                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening);
+                scatterFootprint, scatterSeed, frontFootprint, scatterOverFootprint, fillFringe, secondOpening, site, deferred: false);
         }
         AppendGroundPanel(floorPolygon, floorMaterial, centerPointWorld, deformToTerrain, combineInstances, allMaterials, temporaryMeshes);
     }
@@ -516,9 +517,10 @@ public static class ModularBodyBuilder
         List<CombineInstance> combineInstances, List<Material> allMaterials, List<Mesh> temporaryMeshes,
         Vector2? fenceOpeningCenter, float fenceOpeningRadius,
         Vector2[] scatterFootprint, float scatterSeed, Vector2[] frontFootprint, bool scatterOverFootprint, Vector2[] fillFringe,
-        (Vector2 center, float radius)? secondOpening)
+        (Vector2 center, float radius)? secondOpening, BuildingExteriorRenderer.Jobs site, bool deferred)
     {
         using var scope = siteDecorationsMarker.Auto();
+        int slot = site?.SurfaceSlot ?? 0;
         Vector2[] fenceLine = BuildingMeshUtils.OffsetPolygonOutward(fenceFootprint, -FENCE_INSET);
 
         // --- Entry ---
@@ -535,8 +537,14 @@ public static class ModularBodyBuilder
         if (fenceOpeningCenter.HasValue && fenceOpeningRadius > 0f) openings.Add((fenceOpeningCenter.Value, fenceOpeningRadius));
         if (secondOpening.HasValue) openings.Add(secondOpening.Value);
 
-        // --- Fences (fence) ---
-        // Skip missing parts.
+        void AddFence(SegmentMeshData segment)
+        {
+            if (!segment.IsValid) return;
+            if (slot != 0) BuildingWindowLights.PrepareFence(segment.Mesh, slot);
+            if (deformToTerrain) DeformMeshToTerrain(segment.Mesh, centerPointWorld);
+            AddSegmentToCombineList(segment, combineInstances, allMaterials, temporaryMeshes);
+        }
+
         if (fenceLine != null)
         {
             int fn = fenceLine.Length;
@@ -549,6 +557,12 @@ public static class ModularBodyBuilder
 
                 GameObject wallModule = LoadPartWithFallback(prefix, "fence", "w", position, suffix, out Material[] wallMaterials);
                 GameObject cornerModule = LoadPartWithFallback(prefix, "fence", "c", position, suffix, out Material[] cornerMaterials);
+                // 本体と別に描く柵は、本体の材質を差し替える処理を通らない。
+                if (deferred && slot != 0)
+                {
+                    wallMaterials = BuildingManager.GetSharedDepthOffsetMaterials(wallMaterials);
+                    cornerMaterials = BuildingManager.GetSharedDepthOffsetMaterials(cornerMaterials);
+                }
 
                 if (wallModule != null)
                 {
@@ -576,37 +590,31 @@ public static class ModularBodyBuilder
                         gaps.Add((along-half,along+half));
                     }
                     gaps.Sort((a,b) => a.from.CompareTo(b.from));
-                    float standing = startOffset;
+                    float standing = startOffset, bestStart = 0f, bestLength = 0f;
+                    void AddRun(float inset)
+                    {
+                        int before = wallSegments.Count;
+                        wallSegments.AddRange(GenerateFenceSegments(p1, p2, wallModule, wallMaterials, standing, inset));
+                        float runLength = length - inset - standing;
+                        if (wallSegments.Count <= before || runLength <= bestLength) return;
+                        bestStart = standing;
+                        bestLength = runLength;
+                    }
                     foreach (var (from, to) in gaps)
                     {
-                        wallSegments.AddRange(GenerateFenceSegments(p1,p2,wallModule,wallMaterials,standing,Mathf.Max(endOffset,length-from)));
+                        AddRun(Mathf.Max(endOffset, length - from));
                         standing = Mathf.Max(standing,to);
                     }
-                    wallSegments.AddRange(GenerateFenceSegments(p1,p2,wallModule,wallMaterials,standing,endOffset));
-                    foreach (var wallSegment in wallSegments)
-                    {
-                        if (wallSegment.IsValid)
-                        {
-                            if (deformToTerrain)
-                            {
-                                DeformMeshToTerrain(wallSegment.Mesh, centerPointWorld);
-                            }
-                            AddSegmentToCombineList(wallSegment, combineInstances, allMaterials, temporaryMeshes);
-                        }
-                    }
+                    AddRun(endOffset);
+                    if (slot != 0 && hasEntry && entry.EdgeStart == p1 && entry.EdgeEnd == p2 && bestLength >= 1.6f)
+                        PlaceFenceProp(site.ParcelId, p1 + direction * bestStart, direction, bestLength,
+                            wallModule, wallMaterials, centerPointWorld, deformToTerrain);
+                    foreach (var wallSegment in wallSegments) AddFence(wallSegment);
                 }
 
                 if (cornerModule != null && !openings.Exists(opening => Vector2.Distance(p1,opening.center) < opening.radius))
                 {
-                    SegmentMeshData cornerSegment = GenerateFenceCorner(p0, p1, p2, cornerModule, cornerMaterials);
-                    if (cornerSegment.IsValid)
-                    {
-                        if (deformToTerrain)
-                        {
-                            DeformMeshToTerrain(cornerSegment.Mesh, centerPointWorld);
-                        }
-                        AddSegmentToCombineList(cornerSegment, combineInstances, allMaterials, temporaryMeshes);
-                    }
+                    AddFence(GenerateFenceCorner(p0, p1, p2, cornerModule, cornerMaterials));
                 }
             }
         }
@@ -659,6 +667,78 @@ public static class ModularBodyBuilder
         {
             GenerateFill(prefix, suffix, floorPolygon, fillFringe, centerPointWorld, deformToTerrain, combineInstances, allMaterials, temporaryMeshes);
         }
+    }
+
+    /// <summary>
+    /// 玄関が面する柵のうち、門と角を除いた最長の区間にだけ置く。区画ごとの抽選は固定し、
+    /// 治安の変化には建物を作り直さず InstancedPartMember の表示判定で追従する。
+    /// </summary>
+    private static void PlaceFenceProp(int parcelId, Vector2 start, Vector2 along, float length,
+        GameObject wall, Material[] materials, Vector3 center, bool followTerrain)
+    {
+        if (parcelId <= 0 || InstancedPartRenderer.Sink == null) return;
+        float Draw(uint n) => ParkedVehicleLayout.Unit((uint)parcelId, n);
+        const float frequency = .1f;
+        float rank = Draw(41) / frequency;
+        if (rank >= 1f || materials == null || System.Array.Exists(materials, BuildingManager.UsesFoliageShader)) return;
+        Bounds panel = GetWallSourceMesh(wall).bounds;
+        if (panel.max.y < .8f) return;
+
+        bool seated = Draw(42) < .5f;
+        string path = seated ? (Draw(43) < .5f ? "Models/Props/fence_seated_0" : "Models/Props/fence_seated_1")
+            : "Models/Props/fence_cart";
+        var model = InstancedPartRenderer.GetModel(path);
+        if (model?.render == null) return;
+        Vector3 outward = new(along.y, 0, -along.x);
+        float yaw = seated ? 0f : (Draw(43) < .5f ? -1 : 1) * Mathf.Lerp(62, 105, Draw(44));
+        Quaternion skew = Quaternion.Euler(0, yaw, 0);
+        Quaternion rotation = Quaternion.LookRotation(outward) * skew;
+        Bounds bounds = Utils.TransformBounds(model.layout, Matrix4x4.Rotate(skew));
+        float margin = bounds.extents.x + .25f;
+        if (length < 2 * margin) return;
+        Vector2 point = start + along * Mathf.Lerp(margin, length - margin, Draw(45));
+        Vector3 line = new(point.x, 0, point.y);
+        float offset = panel.max.z + (seated ? .01f : .08f) - bounds.min.z;
+        float pavedOffset = seated ? offset : Mathf.Max(offset, FENCE_INSET + .06f - bounds.min.z);
+        float lift = FencePavement(parcelId, center + line, outward, offset + bounds.max.z, pavedOffset + bounds.max.z);
+        if (lift < 0f || (seated && panel.max.y < lift + .65f)) return;
+        if (lift > 0f) offset = pavedOffset;
+        Vector3 position = line + outward * offset;
+        if (followTerrain)
+        {
+            float Ground(Vector3 p) => Utils.GetGroundHeight(new Vector3(center.x + p.x, 1000f, center.z + p.z)) - center.y;
+            Vector3 right = Vector3.Cross(Vector3.up, outward);
+            Vector3 normal = Vector3.up - outward * (Ground(position + outward*.5f) - Ground(position - outward*.5f))
+                - right * (Ground(position + right*.5f) - Ground(position - right*.5f));
+            // 勾配に合わせて傾けても、背中が柵を突き抜けないように肩の高さで合わせる。
+            Quaternion tilt = Quaternion.FromToRotation(Vector3.up, normal);
+            if (seated) position -= outward * Vector3.Dot(tilt * Vector3.up, outward) * .60f;
+            position.y = Ground(position);
+            rotation = tilt * rotation;
+        }
+        position.y += GROUND_OFFSET + lift;
+        InstancedPartRenderer.Sink.Add(new InstancedPartRenderer.Instance
+        {
+            path = path, local = Matrix4x4.TRS(position, rotation, Vector3.one), shadows = true,
+            lotSize = InstancedPartRenderer.LongestSide(model.layout, Vector3.one), minBlight = Mathf.Lerp(.2f, 1f, rank), seated = seated
+        });
+    }
+
+    // 区画に歩道が接するところは歩行者と同じ高さにする。車道にはみ出す場所や、
+    // 地面と歩道の段差をまたいで足や車輪が浮く場所は使わない。
+    private static float FencePavement(int parcelId, Vector3 line, Vector3 outward, float reach, float pavedReach)
+    {
+        var city = CityDataCache.Instance;
+        if (city == null || !city.TryGetParcel(parcelId, out var parcel) || !city.TryGetPath(parcel.front_path_id, out var road)
+            || road.status != Constants.STATUS_ACTIVE || road.path_type is not (Constants.PATH_STREET or Constants.PATH_WALKWAY)) return 0f;
+        var polygon = road.GetPolygonArray();
+        if (polygon == null || polygon.Length < 3) return 0f;
+        bool OverRoad(Vector3 p) => PolygonUtils.Contains(polygon, p.x, p.z);
+        if (!OverRoad(line + outward * reach)) return 0f;
+        if (!OverRoad(line + outward * (FENCE_INSET + .04f))) return -1f;
+        RoadPath.GetPathMasterParams(road, out float width, out float sidewalk, out _, out _, out _, out _, out _, out _, out _, out _, out _);
+        PedestrianManager.ResolveBand(road.path_type, road.path_variant, width, sidewalk, 0, 0, out float inner, out float outer, out float surface, out _);
+        return outer - inner >= pavedReach - FENCE_INSET ? RoadPartHeights.ROAD_SPLINE_OFFSET + surface : -1f;
     }
 
     /// <summary>

@@ -658,6 +658,7 @@ public sealed class CityDataCache : MonoBehaviour
         foreach (var (path, street) in streets)
             if (street.sum > 0f) streetBlight[path] = street.sum / street.count;
         BuildingWindowLights.RefreshAll();
+        InstancedPartMember.RefreshFenceProps();
         Revision++;
     }
 

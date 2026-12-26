@@ -81,7 +81,8 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         var previousSink = InstancedPartRenderer.Sink;
         var previousMotion = BuildingMotionParts.Sink;
         int modelType = GetModelType(buildingData);
-        var jobs = separateExterior && !far ? new BuildingExteriorRenderer.Jobs() : null;
+        var jobs = separateExterior && !far
+            ? new BuildingExteriorRenderer.Jobs { SurfaceSlot = BuildingWindowLights.SurfaceSlot(buildingData), ParcelId = buildingData.parcel_id } : null;
         var scatter = separateExterior ? new List<InstancedPartRenderer.Instance>() : null;
         var motion = animate ? new BuildingMotionParts() : null;
         BuildingMeshUtils.CurrentDrawLod = drawLod;
