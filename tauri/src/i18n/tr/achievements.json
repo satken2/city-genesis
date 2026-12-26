@@ -62,6 +62,7 @@
       "tourists": "Şehirdeki turist sayısı",
       "living_environment": "Yaşam çevresi memnuniyeti (0–100)",
       "noise": "Konutlardaki gürültü (0–100)",
+      "safety": "Konutlarda kamu güvenliği (0–100)",
       "commute_minutes": "Ortalama işe gidiş süresi (tek yön, dakika)",
       "facilities": "Çalışan tesis sayısı",
       "active": "Bu numaralı tesis çalışıyorsa 1, değilse 0",

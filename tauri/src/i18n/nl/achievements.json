@@ -62,6 +62,7 @@
       "tourists": "Aantal toeristen in de stad",
       "living_environment": "Tevredenheid over de woonomgeving (0–100)",
       "noise": "Geluidshinder bij woningen (0–100)",
+      "safety": "Openbare veiligheid bij woningen (0–100)",
       "commute_minutes": "Gemiddelde reistijd naar het werk (enkele reis, minuten)",
       "facilities": "Aantal voorzieningen in bedrijf",
       "active": "1 als de voorziening met dit nummer in bedrijf is, anders 0",

@@ -62,6 +62,7 @@
       "tourists": "滞在中の観光客の数",
       "living_environment": "住環境の満足度(0〜100)",
       "noise": "住宅の騒音(0〜100)",
+      "safety": "住宅地の治安(0〜100)",
       "commute_minutes": "平均通勤時間(片道、分)",
       "facilities": "稼働中の施設の数",
       "active": "その番号の施設が稼働中なら1、それ以外は0",

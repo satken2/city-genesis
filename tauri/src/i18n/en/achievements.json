@@ -62,6 +62,7 @@
       "tourists": "Number of tourists in the city",
       "living_environment": "Living environment satisfaction (0–100)",
       "noise": "Noise at homes (0–100)",
+      "safety": "Public safety at homes (0–100)",
       "commute_minutes": "Average commute time (one way, minutes)",
       "facilities": "Number of facilities in operation",
       "active": "1 if the facility with this number is in operation, otherwise 0",

@@ -62,6 +62,7 @@
       "tourists": "Jumlah wisatawan di kota",
       "living_environment": "Kepuasan lingkungan tempat tinggal (0–100)",
       "noise": "Kebisingan di rumah (0–100)",
+      "safety": "Keamanan umum di rumah (0–100)",
       "commute_minutes": "Rata-rata waktu berangkat kerja (sekali jalan, menit)",
       "facilities": "Jumlah fasilitas yang beroperasi",
       "active": "1 jika fasilitas bernomor ini beroperasi, selain itu 0",

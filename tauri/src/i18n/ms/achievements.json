@@ -62,6 +62,7 @@
       "tourists": "Bilangan pelancong di bandar",
       "living_environment": "Kepuasan persekitaran kediaman (0–100)",
       "noise": "Bunyi bising di kediaman (0–100)",
+      "safety": "Keselamatan awam di kediaman (0–100)",
       "commute_minutes": "Purata masa ke tempat kerja (sehala, minit)",
       "facilities": "Bilangan kemudahan yang beroperasi",
       "active": "1 jika kemudahan bernombor ini beroperasi, jika tidak 0",

@@ -62,6 +62,7 @@
       "tourists": "Número de turistas na cidade",
       "living_environment": "Satisfação com o ambiente residencial (0–100)",
       "noise": "Ruído nas moradias (0–100)",
+      "safety": "Segurança pública nas moradias (0–100)",
       "commute_minutes": "Tempo médio de deslocamento ao trabalho (ida, minutos)",
       "facilities": "Número de instalações em funcionamento",
       "active": "1 se a instalação com esse número estiver em funcionamento; caso contrário, 0",

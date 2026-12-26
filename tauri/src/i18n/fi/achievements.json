@@ -62,6 +62,7 @@
       "tourists": "Matkailijoiden määrä kaupungissa",
       "living_environment": "Tyytyväisyys asuinympäristöön (0–100)",
       "noise": "Melu asunnoissa (0–100)",
+      "safety": "Turvallisuus asunnoissa (0–100)",
       "commute_minutes": "Keskimääräinen työmatka-aika (yhteen suuntaan, min)",
       "facilities": "Toiminnassa olevien laitosten määrä",
       "active": "1, jos tällä numerolla oleva laitos on toiminnassa, muuten 0",

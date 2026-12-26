@@ -62,6 +62,7 @@
       "tourists": "체류 중인 관광객 수",
       "living_environment": "주거 환경 만족도(0~100)",
       "noise": "주택 소음(0~100)",
+      "safety": "주택가 치안(0~100)",
       "commute_minutes": "평균 통근 시간(편도, 분)",
       "facilities": "가동 중인 시설 수",
       "active": "해당 번호의 시설이 가동 중이면 1, 아니면 0",
