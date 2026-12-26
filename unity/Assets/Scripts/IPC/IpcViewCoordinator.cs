@@ -49,6 +49,14 @@ public class IpcViewCoordinator : MonoBehaviour
     private bool _resourceShownForPlacement;
 
     /// <summary>
+    /// Whether props were automatically hidden when showing the resource layer via view:change_view.
+    /// Track normal mode and temporary edit states separately so an edit-mode toggle neither un-hides
+    /// preset-hidden props nor discards the normal-mode restore state.
+    /// </summary>
+    private bool _propHiddenForResource;
+    private bool _propHiddenForResourceInEdit;
+
+    /// <summary>
     /// Remembers layer display changes made by the user in STATE_NORMAL.
     /// Restored on the next return to STATE_NORMAL.
     /// Changes in other states are not remembered.
@@ -129,6 +137,8 @@ public class IpcViewCoordinator : MonoBehaviour
         _normalStateMemory.Clear();
         _currentState = "STATE_NORMAL";
         _resourceShownForPlacement = false;
+        _propHiddenForResource = false;
+        _propHiddenForResourceInEdit = false;
         ApplyDefaultLayers();
         NotifyStateChanged();
     }
@@ -189,6 +199,8 @@ public class IpcViewCoordinator : MonoBehaviour
     {
         Debug.Log($"IpcViewCoordinator: view.change_view -> layer={layer}, mode={mode}, sub_mode={subMode}, flags={flags ?? "(keep)"}");
 
+        string previousMode = _layerModes.TryGetValue(layer, out var prev) ? prev : null;
+
         _layerModes[layer] = mode;
         if (subMode != null && subMode.Length > 0)
         {
@@ -222,6 +234,58 @@ public class IpcViewCoordinator : MonoBehaviour
         }
 
         ApplyLayerMode(layer, mode, subMode, effectiveFlags);
+
+        bool syncedOtherLayer = SyncPropWithResourceChange(layer, previousMode, mode);
+        if (syncedOtherLayer || layer == "prop" || layer == "resource")
+        {
+            NotifyStateChanged();
+        }
+    }
+
+    /// <summary>
+    /// Automatically hide props when the resource layer is shown via view:change_view so ground props and
+    /// forests do not obscure the resource overlay, and restore props when the resource layer is hidden again
+    /// unless the user explicitly changed the prop layer in between.
+    /// </summary>
+    private bool SyncPropWithResourceChange(string layer, string previousMode, string newMode)
+    {
+        bool isNormal = _currentState == "STATE_NORMAL";
+        if (layer == "prop")
+        {
+            if (isNormal) _propHiddenForResource = false;
+            else _propHiddenForResourceInEdit = false;
+            return false;
+        }
+        if (layer != "resource" || previousMode == newMode) return false;
+
+        if (newMode == "visible")
+        {
+            if (!_layerModes.TryGetValue("prop", out var propMode) || propMode != "visible") return false;
+            if (isNormal) _propHiddenForResource = true;
+            else _propHiddenForResourceInEdit = true;
+            SetPropModeFromResourceSync("hidden", isNormal);
+            return true;
+        }
+
+        bool shouldRestore = isNormal ? _propHiddenForResource : _propHiddenForResourceInEdit;
+        if (!shouldRestore) return false;
+
+        if (isNormal) _propHiddenForResource = false;
+        else _propHiddenForResourceInEdit = false;
+        SetPropModeFromResourceSync("visible", isNormal);
+        return true;
+    }
+
+    private void SetPropModeFromResourceSync(string mode, bool rememberInNormal)
+    {
+        _layerModes["prop"] = mode;
+        _layerSubModes.Remove("prop");
+        _layerFlags.Remove("prop");
+        if (rememberInNormal)
+        {
+            _normalStateMemory["prop"] = (mode, null, "");
+        }
+        ApplyLayerMode("prop", mode, null, "");
     }
 
     /// <summary>
@@ -243,6 +307,7 @@ public class IpcViewCoordinator : MonoBehaviour
     public void SyncFromState(string state, Dictionary<string, object> ipcParams = null)
     {
         _currentState = state;
+        _propHiddenForResourceInEdit = false;
 
         // During edit states, leave building colors to work displays and hide coverage (construction panels show their own).
         if (state != "STATE_NORMAL")
@@ -681,6 +746,8 @@ public class IpcViewCoordinator : MonoBehaviour
     public void ClearNormalStateMemory()
     {
         _normalStateMemory.Clear();
+        _propHiddenForResource = false;
+        _propHiddenForResourceInEdit = false;
     }
 
     /// <summary>

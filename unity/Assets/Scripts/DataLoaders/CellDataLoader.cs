@@ -720,6 +720,9 @@ public class CellDataLoader : MonoBehaviour
         interchangeManager?.RequestRefresh();
         // Refetch road-name labels too, since section completion, removal, and splitting change their positions and membership.
         roadManager?.RequestRefresh();
+        // Natural resources use a citywide snapshot (ResourceManager.LoadCells refetches only when unloaded or forced),
+        // so explicitly refresh here after edits such as scenario resource placement.
+        resourceManager?.RequestRefresh();
         // Update alert icons alongside data refetches after epoch completion or committed edits.
         // Cooldown throttles repeated calls in a short period.
         AlertManager.Instance?.Refresh();

@@ -37,9 +37,11 @@ public class ResourceManager : BaseApiDataManager
 
     private bool areResourcesLoaded = false;
     private bool isLoadInProgress = false;
+    private bool refreshQueued = false;
     private bool isVisible = false;
 
     private List<ResourceItem> resourceCache = new List<ResourceItem>();
+    private string appliedJson = null;
 
     // Baked map of the current resourceCache; null until the layer is first shown.
     private Texture2D resourceMap;
@@ -158,10 +160,25 @@ public class ResourceManager : BaseApiDataManager
 
     public override void LoadCells(List<Vector2Int> neededCells, bool isForce)
     {
-        if (!isLoadInProgress && (isForce || !areResourcesLoaded))
+        if (isForce || !areResourcesLoaded)
         {
-            StartCoroutine(LoadAllResources());
+            RequestRefresh();
         }
+    }
+
+    /// <summary>
+    /// Refetch the citywide resource list and rebuild labels and the baked map when geometry or labels changed.
+    /// Called by CellDataLoader.ReloadAllData after committed edits (such as placing a resource in scenario mode)
+    /// and epoch updates. Queues one follow-up fetch if a request is already in flight.
+    /// </summary>
+    public void RequestRefresh()
+    {
+        if (isLoadInProgress)
+        {
+            refreshQueued = true;
+            return;
+        }
+        StartCoroutine(LoadAllResources());
     }
 
     protected override void UnloadCell(Vector2Int cellIndex)
@@ -172,6 +189,9 @@ public class ResourceManager : BaseApiDataManager
     public override void ClearAllCells()
     {
         loadGeneration++;
+        isLoadInProgress = false;
+        refreshQueued = false;
+        appliedJson = null;
         resourceCache.Clear();
         areResourcesLoaded = false;
         DiscardMap();
@@ -191,38 +211,97 @@ public class ResourceManager : BaseApiDataManager
         isLoadInProgress = true;
         int requestGeneration = loadGeneration;
 
-        string url = "/resources"; // ApiClient adds BASE_URL
-        yield return ApiClient.Get<ResourcesListResponse>(
-            url,
-            response =>
-            {
-                if (requestGeneration != loadGeneration)
-                {
-                    isLoadInProgress = false;
-                    return;
-                }
-                if (response != null && response.resources != null)
-                {
-                    resourceCache = response.resources;
-                    areResourcesLoaded = true;
-                    RebuildResourceLabels();
-                    // Keep showing the previous map until the new one is baked.
-                    if (isVisible) RequestBake();
-                    else DiscardMap();
-                }
-                isLoadInProgress = false;
-            },
-            error =>
-            {
-                Debug.LogError($"ResourceManager: Failed to load resources: {error}");
-                if (requestGeneration == loadGeneration)
-                {
-                    areResourcesLoaded = false;
-                    StartCoroutine(RetryInitialLoad());
-                }
-                isLoadInProgress = false;
-            }
+        ResourcesListResponse response = null;
+        string json = null;
+        string error = null;
+        yield return ApiClient.GetIfChanged<ResourcesListResponse>(
+            "/resources",
+            () => appliedJson,
+            (res, text) => { response = res; json = text; },
+            err => error = err
         );
+
+        if (requestGeneration != loadGeneration) yield break;
+
+        if (!string.IsNullOrEmpty(error))
+        {
+            Debug.LogError($"ResourceManager: Failed to load resources: {error}");
+            areResourcesLoaded = false;
+            appliedJson = null;
+            StartCoroutine(RetryInitialLoad());
+        }
+        else if (json != null && response != null && response.resources != null)
+        {
+            bool visualChanged = !areResourcesLoaded || HasVisualChanges(resourceCache, response.resources);
+            appliedJson = json;
+            resourceCache = response.resources;
+            areResourcesLoaded = true;
+            if (visualChanged)
+            {
+                RebuildResourceLabels();
+                // Keep showing the previous map until the new one is baked.
+                if (isVisible) RequestBake();
+                else DiscardMap();
+            }
+        }
+
+        isLoadInProgress = false;
+        if (refreshQueued)
+        {
+            refreshQueued = false;
+            StartCoroutine(LoadAllResources());
+        }
+    }
+
+    /// <summary>
+    /// Whether any resource's displayed geometry or label changed, ignoring reserve amount updates
+    /// that do not affect the baked map or labels.
+    /// </summary>
+    internal static bool HasVisualChanges(List<ResourceItem> previous, List<ResourceItem> next)
+    {
+        if (previous == null || next == null) return previous != next;
+        if (previous.Count != next.Count) return true;
+        for (int i = 0; i < previous.Count; i++)
+        {
+            ResourceItem a = previous[i];
+            ResourceItem b = next[i];
+            if (a == null || b == null)
+            {
+                if (a != b) return true;
+                continue;
+            }
+            if (a.resource_id != b.resource_id
+                || a.product_id != b.product_id
+                || a.resource_type_label != b.resource_type_label
+                || !FloatListsEqual(a.center_point, b.center_point)
+                || !PolygonsEqual(a.polygon, b.polygon))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static bool FloatListsEqual(List<float> a, List<float> b)
+    {
+        if (ReferenceEquals(a, b)) return true;
+        if (a == null || b == null || a.Count != b.Count) return false;
+        for (int i = 0; i < a.Count; i++)
+        {
+            if (a[i] != b[i]) return false;
+        }
+        return true;
+    }
+
+    private static bool PolygonsEqual(List<List<float>> a, List<List<float>> b)
+    {
+        if (ReferenceEquals(a, b)) return true;
+        if (a == null || b == null || a.Count != b.Count) return false;
+        for (int i = 0; i < a.Count; i++)
+        {
+            if (!FloatListsEqual(a[i], b[i])) return false;
+        }
+        return true;
     }
 
     // ---- Resource name labels (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
