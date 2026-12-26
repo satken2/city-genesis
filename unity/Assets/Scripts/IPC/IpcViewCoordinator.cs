@@ -539,7 +539,8 @@ public class IpcViewCoordinator : MonoBehaviour
 
     /// <summary>
     /// Parcel editing display. Show parcels/districts
-    /// to identify district membership on the ground. Include planned roads/buildings.
+    /// to identify district membership on the ground. Include planned roads/buildings
+    /// and hide obstructing props.
     /// </summary>
     private void ApplyLandEditPreset()
     {
@@ -547,6 +548,7 @@ public class IpcViewCoordinator : MonoBehaviour
         ForceLayer("road", "default", null, "plan");
         ForceLayer("building", "default", null, "plan");
         ForceLayer("district", "border_icon");
+        ForceLayer("prop", "hidden");
     }
 
     /// <summary>
