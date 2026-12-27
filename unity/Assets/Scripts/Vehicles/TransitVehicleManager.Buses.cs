@@ -100,6 +100,7 @@ public sealed partial class TransitVehicleManager
             for (int i = 0; i < count; i++)
             {
                 if (i % stride != 0 && (line.data.line_agent_id != DrivenLineId || i != drivenTrain)) continue;
+                if (IsManualDriving(line.data.line_agent_id, i)) continue;
                 double previous = TrainTime(line,i,headway) - driveDelta;
                 var state = line.buses[i] ??= new BusMotion();
                 state.Body.Length = (float)line.ConsistLength;

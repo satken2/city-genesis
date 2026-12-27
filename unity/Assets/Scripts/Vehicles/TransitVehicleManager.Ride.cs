@@ -45,13 +45,7 @@ public sealed partial class TransitVehicleManager
         {
             if (!TryGetLine(out var line) || trains.paths == null) return false;
             // The train may have left the loaded area while the panel stayed open, so load the route around it before sampling its pose.
-            var step = line.motion.Steps[Locate(line, out _, out _)];
-            if (trains.paths.TryGetPathPolyline(step.path_id, out var points, false) && points.Count > 1)
-            {
-                var path = new VehiclePolyline(points);
-                path.Sample(path.Length * (step.from_fraction + step.to_fraction) * .5f, true, out var near, out _);
-                trains.RefreshGeometry(near);
-            }
+            trains.RefreshGeometryForTrain(line, train, out _);
             return trains.Watch(lineId, train);
         }
 

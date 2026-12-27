@@ -37,7 +37,7 @@ public abstract class RideTarget
     public virtual void Selected() { }
     public virtual void Deselected() { }
     public virtual bool Board() => true;
-    public virtual void Leave() { }
+    public virtual void Leave() { if (IsManual) SetManual(false); }
 
     /// <summary>Control family reported to the vehicle panel ("path" for cars/transit, "air" for aircraft, "sea" for ships).</summary>
     public virtual string ControlKind => "path";
@@ -102,7 +102,7 @@ public abstract class RideTarget
 
 /// <summary>
 /// Vehicle clicked in the 3D view: reports it to the vehicle panel (vehicle:state) and rides it with the camera on the panel's request.
-/// While riding, only the vehicle panel stays visible because it switches views; leaving returns to the view from before boarding.
+/// While riding, only the vehicle panel stays visible because it switches views; leaving hands over the camera at the current location.
 /// </summary>
 [DefaultExecutionOrder(100)]
 public sealed class VehicleRide : MonoBehaviour
@@ -127,8 +127,8 @@ public sealed class VehicleRide : MonoBehaviour
     private string lastCaption = "";
     private RideView view;
     private Camera cam;
-    private Vector3 position, savedPosition;
-    private Quaternion rotation = Quaternion.identity, smoothedRotation = Quaternion.identity, savedRotation;
+    private Vector3 position;
+    private Quaternion rotation = Quaternion.identity, smoothedRotation = Quaternion.identity;
     private float savedFov, savedNear;
     private float yawOffset, pitchOffset;
     private bool rotating;
@@ -183,14 +183,18 @@ public sealed class VehicleRide : MonoBehaviour
     /// <summary>Reply to a newly opened panel, or repeat the last state after the vehicle is gone.</summary>
     public void SendState() => EmitState(true);
 
-    /// <summary>The panel closed, or the city changed. Stop riding and return the vehicle to normal traffic.</summary>
-    public void Clear()
+    /// <summary>The panel closed, or another vehicle was selected. Stop riding at the current location and return the vehicle to normal traffic.</summary>
+    public void Clear() => Clear(true);
+
+    private void Clear(bool handOverView)
     {
-        Leave();
+        Leave(handOverView);
         target?.Deselected();
         target = null;
         state["alive"] = false;
     }
+
+    private void ResetSession() => Clear(false);
 
     private void EmitState(bool force)
     {
@@ -246,11 +250,30 @@ public sealed class VehicleRide : MonoBehaviour
         if (target == null || !target.Alive || !riding) return;
         if (target.IsManual == enabled) return;
         target.SetManual(enabled);
+        if (!target.Alive)
+        {
+            Leave();
+            Clear();
+            return;
+        }
         if (enabled && target.SteersWithLook && view == RideView.Driver)
         {
             // Fold any seat look-around offset into the vehicle heading so forward flight matches the current view.
             target.ApplyManualLookDelta(yawOffset);
             yawOffset = 0f;
+        }
+        else if (!enabled && target.TryGetPose(out var nextPos, out var nextRot))
+        {
+            bool relocated = (nextPos - position).sqrMagnitude > 25f;
+            position = nextPos; rotation = nextRot;
+            if (relocated)
+            {
+                // Returning to a scheduled route can move the vehicle across the map; snap the view and stream cells there.
+                placed = false;
+                chase.Reset();
+                ApplyCamera();
+                CameraCellChecker.Instance?.ResetViewState();
+            }
         }
         RefreshCaption(true);
         EmitState(false);
@@ -268,7 +291,6 @@ public sealed class VehicleRide : MonoBehaviour
         cam = Camera.main;
         if (cam == null || !target.Board()) return false;
         if (!target.TryGetPose(out position, out rotation)) { target.Leave(); return false; }
-        savedPosition = cam.transform.position; savedRotation = cam.transform.rotation;
         savedFov = cam.fieldOfView; savedNear = cam.nearClipPlane;
         cam.fieldOfView = 65; cam.nearClipPlane = .1f;
         riding = true;
@@ -282,19 +304,37 @@ public sealed class VehicleRide : MonoBehaviour
         return true;
     }
 
-    public void Leave()
+    public void Leave() => Leave(true);
+
+    private void Leave(bool handOverView)
     {
         if (!riding) return;
+        bool wasInCabin = cabin != null && cabin.Visible;
+        GameObject body = hiddenBody;
+        Vector3 exitPosition = cam != null ? cam.transform.position : position;
+        Quaternion exitRotation = cam != null ? cam.transform.rotation : rotation;
         riding = false;
         lastCaption = "";
         ResetLook();
         RemoveCabin();
-        if (target != null && target.IsManual) target.SetManual(false);
+        if (wasInCabin && body != null)
+        {
+            // Lift above the restored body so leaving a stationary train, bus, or ferry does not place the camera inside its hull.
+            float top = exitPosition.y;
+            foreach (var r in body.GetComponentsInChildren<Renderer>(true))
+                if (r.enabled) top = Mathf.Max(top, r.bounds.max.y);
+            exitPosition.y = Mathf.Max(exitPosition.y, top + 1.5f);
+        }
         target?.Leave();
         if (cam != null)
         {
             cam.fieldOfView = savedFov; cam.nearClipPlane = savedNear;
-            CameraController.Instance?.SetView(savedPosition, savedRotation);
+            if (handOverView && CameraController.Instance != null)
+            {
+                exitPosition = CameraController.Instance.ClampToCityBoundary(exitPosition);
+                exitPosition.y = Mathf.Max(exitPosition.y, Utils.GetPathSurfaceHeight(exitPosition) + 2f);
+                CameraController.Instance.SetView(exitPosition, exitRotation);
+            }
         }
         CameraController.Instance?.RefreshCameraModePresentation();
         CameraCellChecker.Instance?.ResetViewState();
@@ -305,7 +345,7 @@ public sealed class VehicleRide : MonoBehaviour
     {
         BindEvents();
         if (target == null) return;
-        if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { Clear(); return; }
+        if (GameStateManager.Instance == null || !GameStateManager.Instance.IsGameStarted()) { ResetSession(); return; }
         if (riding && (!target.Alive || CitizenFollow.IsFollowing
             || (Application.isFocused && InputUtil.KeyWasPressedThisFrame(Key.Escape)))) Leave();
         if (!target.Alive)
@@ -444,14 +484,14 @@ public sealed class VehicleRide : MonoBehaviour
         if (ipc == IpcClient.Instance) return;
         UnbindEvents(); ipc = IpcClient.Instance;
         if (ipc == null) return;
-        ipc.OnSessionReset += Clear; ipc.OnGameEnd += Clear; ipc.OnSessionForceReload += Clear;
+        ipc.OnSessionReset += ResetSession; ipc.OnGameEnd += ResetSession; ipc.OnSessionForceReload += ResetSession;
         ipc.OnWorldChangeState += ChangeState;
     }
 
     private void UnbindEvents()
     {
         if (ipc == null) return;
-        ipc.OnSessionReset -= Clear; ipc.OnGameEnd -= Clear; ipc.OnSessionForceReload -= Clear;
+        ipc.OnSessionReset -= ResetSession; ipc.OnGameEnd -= ResetSession; ipc.OnSessionForceReload -= ResetSession;
         ipc.OnWorldChangeState -= ChangeState;
         ipc = null;
     }

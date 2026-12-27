@@ -27,7 +27,15 @@ internal static class BuildingWindowLights
     // 頂点を組み立てるときだけ使う作業領域。共有メッシュやコライダーの形状は変更しない。
     private static readonly List<Vector3> vertices = new();
     private static readonly List<int> indices = new();
-    private static readonly List<Vector4> windows = new();
+    private static readonly List<Vector4> sourceUV = new();
+    private static Vector4[] windows = System.Array.Empty<Vector4>();
+
+    // 通常は空のUVから始まる。棟ごとに頂点数ぶんの追加や再確保をせず、今回の範囲だけ初期化する。
+    private static void ResetWindows(int count)
+    {
+        if (windows.Length < count) windows = new Vector4[Mathf.NextPowerOfTwo(count)];
+        else System.Array.Clear(windows, 0, count);
+    }
 
     public static void Clear()
     {
@@ -167,17 +175,21 @@ internal static class BuildingWindowLights
             || !MasterDataStore.Instance.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) || master.keep_terrain != true;
         var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
         // 本体と結合する柵には、地形に沿わせる前の高さで既に座標が入っている。
-        mesh.GetUVs(4, windows);
-        while (windows.Count < vertices.Count) windows.Add(default);
+        ResetWindows(vertices.Count);
+        if (mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord4))
+        {
+            mesh.GetUVs(4, sourceUV);
+            sourceUV.CopyTo(windows);
+        }
         for (int pass = 0; pass < 2; pass++)
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
             var material = result.Materials != null && sub < result.Materials.Length ? result.Materials[sub] : null;
-            // 空港の室内照明はカーテンウォールに限る。屋根の飾りガラスや作業車の窓には室内がない。
-            bool airport = building.variant == OpenSpaceLayout.AirportTerminal && material?.name != "MAT_GLASS_CURTAIN";
-            bool window = hasWindows && !airport && (!glass || NightLights.IsWindow(material));
             if (pass == 0)
             {
+                // 空港の室内照明はカーテンウォールに限る。屋根の飾りガラスや作業車の窓には室内がない。
+                bool airport = building.variant == OpenSpaceLayout.AirportTerminal && material?.name != "MAT_GLASS_CURTAIN";
+                bool window = hasWindows && !airport && (!glass || NightLights.IsWindow(material));
                 if (airport && active && material?.name == "BD_LABEL_ATLAS") LightSurface(mesh, sub, slot, 1.15f);
                 if (stadium) LightStadium(result, sub, material?.name, slot);
                 if (parkGround && material?.name == "BD_GRASS") LightSurface(mesh, sub, slot, GroundLight);
@@ -192,9 +204,9 @@ internal static class BuildingWindowLights
             if (pane && shutterTop <= 0f) continue;
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
-                SetSurface(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, roofs, pane ? shutterTop : 0f, pane);
+                SetSurface(indices[i], indices[i+1], indices[i+2], slot, roofs, pane ? shutterTop : 0f, pane);
         }
-        mesh.SetUVs(4, windows);
+        mesh.SetUVs(4, windows, 0, mesh.vertexCount);
         return fire?.Build();
     }
 
@@ -204,29 +216,29 @@ internal static class BuildingWindowLights
         const float paintTop = 3.05f; // BuildingWear.hlsl の落書きの下端と高さの最大値の和 (m)。
         float scale = paintTop / Mathf.Clamp(mesh.bounds.max.y, .1f, paintTop);
         mesh.GetVertices(vertices);
-        windows.Clear();
-        for (int i = 0; i < vertices.Count; i++)
-        {
-            vertices[i] *= scale;
-            windows.Add(default);
-        }
+        ResetWindows(mesh.vertexCount);
+        for (int i = 0; i < vertices.Count; i++) vertices[i] *= scale;
         for (int sub = 0; sub < mesh.subMeshCount; sub++)
         {
             mesh.GetTriangles(indices, sub);
             for (int i = 0; i < indices.Count; i += 3)
-                SetSurface(vertices, windows, indices[i], indices[i+1], indices[i+2], slot, false, fence: true);
+                SetSurface(indices[i], indices[i+1], indices[i+2], slot, false, fence: true);
         }
-        mesh.SetUVs(4, windows);
+        mesh.SetUVs(4, windows, 0, mesh.vertexCount);
     }
 
     /// <summary>
     /// 面の種類と座標を未設定の頂点に書く。ガラスは shutterTop より下の縦の面だけをシャッターにする。
     /// </summary>
-    private static void SetSurface(List<Vector3> points, List<Vector4> data, int a, int b, int c, int slot, bool roofs,
-        float shutterTop = 0f, bool glass = false, Vector3 origin = default, bool fence = false)
+    private static void SetSurface(int a, int b, int c, int slot, bool roofs, float shutterTop = 0f, bool glass = false, bool fence = false)
     {
-        if (data[a].z != 0f && data[b].z != 0f && data[c].z != 0f) return;
-        Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;
+        if (windows[a].z != 0f && windows[b].z != 0f && windows[c].z != 0f) return;
+        SetSurface(vertices[a], vertices[b], vertices[c], ref windows[a], ref windows[b], ref windows[c], slot, roofs, shutterTop, glass, fence);
+    }
+
+    private static void SetSurface(Vector3 p, Vector3 q, Vector3 r, ref Vector4 a, ref Vector4 b, ref Vector4 c, int slot,
+        bool roofs, float shutterTop = 0f, bool glass = false, bool fence = false)
+    {
         Vector3 normal = Vector3.Cross(q - p, r - p).normalized;
         bool wall = Mathf.Abs(normal.y) <= 0.3f;
         if (glass && (!wall || Mathf.Max(p.y, Mathf.Max(q.y, r.y)) > shutterTop + 0.3f)) return;
@@ -235,9 +247,9 @@ internal static class BuildingWindowLights
             : glass ? ShutterCode : wall || normal.y < 0f ? WallCode
             : roofs && Mathf.Max(p.y, Mathf.Max(q.y, r.y)) >= RoofMinHeight ? RoofCode : GroundCode;
         Vector4 Surface(Vector3 at) => wall ? new Vector4(Vector3.Dot(along, at), at.y, slot, code) : new Vector4(at.x, code == WallCode ? at.y : at.z, slot, code);
-        if (data[a].z == 0f) data[a] = Surface(p);
-        if (data[b].z == 0f) data[b] = Surface(q);
-        if (data[c].z == 0f) data[c] = Surface(r);
+        if (a.z == 0f) a = Surface(p);
+        if (b.z == 0f) b = Surface(q);
+        if (c.z == 0f) c = Surface(r);
     }
 
     /// <summary>
@@ -312,10 +324,10 @@ internal static class BuildingWindowLights
     public static void LightSportsGround(Mesh mesh, BuildingSummary building)
     {
         int slot = Slot(building.agent_id, building);
-        windows.Clear();
+        ResetWindows(mesh.vertexCount);
         var light = new Vector4(0, 0, -GroundLight, slot);
-        for (int i = 0; i < mesh.vertexCount; i++) windows.Add(light);
-        mesh.SetUVs(4, windows);
+        System.Array.Fill(windows, light, 0, mesh.vertexCount);
+        mesh.SetUVs(4, windows, 0, mesh.vertexCount);
     }
 
     private static void LightSurface(Mesh mesh, int sub, int slot, float strength, float radius = float.PositiveInfinity)
@@ -387,11 +399,17 @@ internal static class BuildingWindowLights
         {
             if (pattern != 4 && status == Constants.STATUS_ACTIVE)
                 SetFace(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, pattern, floorHeight, true, true, center);
-            SetSurface(points, data, triangles[i], triangles[i+1], triangles[i+2], slot, true, origin: center);
+            int a = triangles[i], b = triangles[i+1], c = triangles[i+2];
+            Vector4 u = data[a], v = data[b], w = data[c];
+            if (u.z != 0f && v.z != 0f && w.z != 0f) continue;
+            SetSurface(points[a] - center, points[b] - center, points[c] - center, ref u, ref v, ref w, slot, true);
+            data[a] = u;
+            data[b] = v;
+            data[c] = w;
         }
     }
 
-    private static void SetFace(List<Vector3> points, List<Vector4> data, int a, int b, int c,
+    private static void SetFace(List<Vector3> points, IList<Vector4> data, int a, int b, int c,
         int slot, int pattern, float floorHeight, bool wall, bool splitStrips, Vector3 origin = default, WindowFireMesh fire = null)
     {
         Vector3 p = points[a] - origin, q = points[b] - origin, r = points[c] - origin;

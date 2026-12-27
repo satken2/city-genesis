@@ -371,7 +371,7 @@ public partial class VehicleManager : MonoBehaviour
         for (int i = active.Count - 1; i >= 0; i--)
         {
             var v = active[i];
-            if (v != DrivenVehicle && v != FollowedVehicle && Utils.XZDistanceSquared(v.go.transform.position, center) > radius * radius)
+            if (!IsProtected(v) && Utils.XZDistanceSquared(v.go.transform.position, center) > radius * radius)
                 Despawn(i);
         }
         PrepareSeeds();
@@ -937,12 +937,16 @@ public partial class VehicleManager : MonoBehaviour
             {
                 bool stuck = !v.queue.Waiting && v.motionRemaining < 0 && Utils.XZDistanceSquared(before, v.go.transform.position) < 1e-6f;
                 v.stuckSeconds = stuck ? v.stuckSeconds + dt : 0;
-                if (v.stuckSeconds >= StuckSeconds && v != DrivenVehicle && v != FollowedVehicle) v.fading = true;
+                if (v.stuckSeconds >= StuckSeconds && !IsProtected(v)) v.fading = true;
             }
-            if (invalid || v.fadeElapsed >= Mathf.Max(.01f, fadeDuration) || (v != DrivenVehicle && v != FollowedVehicle && !v.ExitingRoad && Utils.XZDistanceSquared(v.go.transform.position, center) > radius * radius))
+            if (invalid || v.fadeElapsed >= Mathf.Max(.01f, fadeDuration) || (!IsProtected(v) && !v.ExitingRoad && Utils.XZDistanceSquared(v.go.transform.position, center) > radius * radius))
                 Despawn(i);
         }
     }
+
+    /// <summary>Keep a car exempt from stuck/range removal only while the camera is actively riding or following it.</summary>
+    private bool IsProtected(Vehicle v)
+        => v == DrivenVehicle || (v == FollowedVehicle && (CitizenFollow.IsFollowing || VehicleRide.IsRiding));
 
     private bool Transition(Vehicle v)
     {

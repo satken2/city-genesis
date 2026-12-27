@@ -39,9 +39,13 @@ public static class BuildingGenerationQA
     static Mesh Body(Vector2[] polygon, int floors, float variant, string lod, out int temporaryCount)
     {
         utils.GetProperty("CurrentDrawLod").SetValue(null, Enum.Parse(builder.Assembly.GetType("DrawLod"), lod));
-        object data = builder.GetMethod("GenerateBody").Invoke(null, new object[] {
-            polygon, floors, "a2001", 3f, variant, 2, 1, null, Vector3.zero, false, null, null, null, 0f
-        });
+        var generate = builder.GetMethod("GenerateBody");
+        var parameters = generate.GetParameters();
+        object[] args = new object[parameters.Length];
+        object[] required = { polygon, floors, "a2001", 3f, variant, 2, 1, null, Vector3.zero };
+        required.CopyTo(args, 0);
+        for (int i = required.Length; i < args.Length; i++) args[i] = parameters[i].DefaultValue;
+        object data = generate.Invoke(null, args);
         Type type = data.GetType();
         var instances = (List<CombineInstance>)type.GetField("CombineInstances").GetValue(data);
         var materials = (List<Material>)type.GetField("Materials").GetValue(data);
@@ -63,6 +67,10 @@ public static class BuildingGenerationQA
     }
     static void Snapshot(string name, Mesh mesh)
     {
+        // 部品の材質を分けたときに、どの三角形も参照しない頂点が階数分複製されていないかを調べる。
+        var used = new bool[mesh.vertexCount];
+        foreach (int index in mesh.triangles) used[index] = true;
+        Require(Array.IndexOf(used, false) < 0, name + ": unreferenced vertices");
         string file = Path.Combine(output, name + ".bin");
         string baseline = Arg("-baselineDir");
         if (baseline != null)

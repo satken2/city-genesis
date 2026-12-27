@@ -327,7 +327,7 @@ public static class ModularBodyBuilder
                                 wallSegments.AddRange(BuildWallRun(p1+direction*to,p2,floorY,wallModule,wallMaterials,targetHeight,0,endOffset,wallSources,temporaryMeshes));
                         }
                         else wallSegments = BuildWallRun(p1, p2, floorY, wallModule, wallMaterials, targetHeight, startOffset, endOffset, wallSources, temporaryMeshes);
-                        UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBB] F{floor} 壁 pos{position}: {wallSegments.Count}セグメント, materials={FormatMaterials(wallMaterials)}");
+                        UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, () => $"[MBB] F{floor} 壁 pos{position}: {wallSegments.Count}セグメント, materials={FormatMaterials(wallMaterials)}");
                         foreach (var wallSegment in wallSegments)
                         {
                             if (wallSegment.IsValid)
@@ -351,7 +351,7 @@ public static class ModularBodyBuilder
                         if (cornerSegment.IsValid)
                         {
                             AddSegmentToCombineList(cornerSegment, combineInstances, allMaterials, temporaryMeshes);
-                            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, $"[MBB] F{floor} 角 pos{position}: OK, materials={FormatMaterials(cornerMaterials)}");
+                            UnityLog.If(LocalConstants.UNITY_LOG_BUILDING, () => $"[MBB] F{floor} 角 pos{position}: OK, materials={FormatMaterials(cornerMaterials)}");
                         }
                     }
                 }
@@ -1690,24 +1690,25 @@ public static class ModularBodyBuilder
         float pivotShift = bounds.max.x * scaleX;
 
         UnityLog.If(LocalConstants.UNITY_LOG_BUILDING,
-            $"[MBB-WALL] p0=({p0.x:F3},{p0.y:F3}) p1=({p1.x:F3},{p1.y:F3}) baseY={baseY:F3} targetHeight={targetHeight:F3}\n" +
+            () => $"[MBB-WALL] p0=({p0.x:F3},{p0.y:F3}) p1=({p1.x:F3},{p1.y:F3}) baseY={baseY:F3} targetHeight={targetHeight:F3}\n" +
             $"[MBB-WALL]   totalLength={totalLength:F4} startOffset={clampedStart:F4} endOffset={clampedEnd:F4} effectiveLength={effectiveLength:F4}\n" +
             $"[MBB-WALL]   meshName={sourceMesh.name} boundsSize=({originalSize.x:F4},{originalSize.y:F4},{originalSize.z:F4}) boundsCenterX={bounds.center.x:F4}\n" +
             $"[MBB-WALL]   unitActualLength={unitActualLength:F4} numUnits={numUnits} slotLength={slotLength:F4} xStretchFactor={xStretchFactor:F4}\n" +
             $"[MBB-WALL]   finalScale=({scale.x:F4},{scale.y:F4},{scale.z:F4}) pivotShift={pivotShift:F4}"
         );
 
-        // Place body/scaffolding with combine matrices. Bake skinned walls once per part per building.
         Mesh sharedSource = sourceMesh;
-        if (sharedSources != null && smr != null)
+        if (sharedSources != null && !sharedSources.TryGetValue(wallModule, out sharedSource))
         {
-            if (!sharedSources.TryGetValue(wallModule, out sharedSource))
+            sharedSource = sourceMesh;
+            if (smr != null)
             {
                 sharedSource = new Mesh();
                 smr.BakeMesh(sharedSource);
-                sharedSources.Add(wallModule, sharedSource);
                 temporaryMeshes.Add(sharedSource);
             }
+            sharedSource = PackPart(sharedSource, temporaryMeshes);
+            sharedSources.Add(wallModule, sharedSource);
         }
         for (int i = 0; i < numUnits; i++)
         {
@@ -1864,11 +1865,11 @@ public static class ModularBodyBuilder
         Mesh source = GetPartSourceMesh(module);
         if (source == null) return default;
         var smr = module.GetComponentInChildren<SkinnedMeshRenderer>();
-        Mesh mesh = source;
-        if (smr != null)
+        var key = (module, smr != null ? angle : 0f);
+        if (!sources.TryGetValue(key, out Mesh mesh))
         {
-            var key = (module, angle);
-            if (!sources.TryGetValue(key, out mesh))
+            mesh = source;
+            if (smr != null)
             {
                 var instance = Object.Instantiate(module);
                 try
@@ -1876,16 +1877,26 @@ public static class ModularBodyBuilder
                     mesh = GenerateSkinnedCorner(Vector3.zero, Quaternion.identity, angle,
                         instance.GetComponentInChildren<SkinnedMeshRenderer>(), Vector3.one, materials);
                     if (mesh == null) return default;
-                    sources.Add(key, mesh);
                     temporary.Add(mesh);
                 }
                 finally { Object.Destroy(instance); }
             }
+            mesh = PackPart(mesh, temporary);
+            sources.Add(key, mesh);
         }
         return new SegmentMeshData {
             Mesh = mesh, Materials = materials, Shared = true,
             Transform = Matrix4x4.TRS(new Vector3(p1.x, floorY, p1.y), rotation, DetermineCornerScale(source, targetHeight))
         };
+    }
+
+    // 材質ごとの頂点範囲に隙間があると、結合時に全階・全区間でその分も複製される。
+    // 同じ棟の配置で使い回す前に詰め、共有元と異なるメッシュだけを解放対象にする。
+    private static Mesh PackPart(Mesh source, List<Mesh> temporary)
+    {
+        Mesh packed = BuildingMeshUtils.CompactSubMeshVertices(source);
+        if (packed != source) temporary.Add(packed);
+        return packed;
     }
 
     /// <summary>

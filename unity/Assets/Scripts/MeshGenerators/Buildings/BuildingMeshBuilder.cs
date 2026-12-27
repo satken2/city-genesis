@@ -420,30 +420,30 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
         int originalSubMeshCount = mesh.subMeshCount;
         Material[] materials = meshResult.Materials;
 
-        Dictionary<EntityId, int> materialKeyToIndex = new Dictionary<EntityId, int>();
-        List<Material> mergedMaterials = new List<Material>();
-        List<List<int>> mergedTriangles = new List<List<int>>();
-
-        for (int subMeshIndex = 0; subMeshIndex < originalSubMeshCount; subMeshIndex++)
+        // 同じ壁部品の材質は各階の各区間に現れる。名前とシェーダーの解決は元の材質ごとに一度でよい。
+        var materialKeyToIndex = new Dictionary<EntityId, int>();
+        var mergedMaterials = new List<Material>();
+        var mergedTriangles = new List<List<int>>();
+        var indices = new List<int>();
+        for (int sub = 0; sub < originalSubMeshCount; sub++)
         {
-            Material material = SharedMaterial((materials != null && subMeshIndex < materials.Length)
-                ? materials[subMeshIndex]
-                : null);
-
-            EntityId materialKey = material != null ? material.GetEntityId() : EntityId.None;
-            if (!materialKeyToIndex.TryGetValue(materialKey, out int mergedIndex))
+            Material source = materials != null && sub < materials.Length ? materials[sub] : null;
+            EntityId key = source != null ? source.GetEntityId() : EntityId.None;
+            if (!materialKeyToIndex.TryGetValue(key, out int group))
             {
-                mergedIndex = mergedMaterials.Count;
-                materialKeyToIndex.Add(materialKey, mergedIndex);
-                mergedMaterials.Add(material);
-                mergedTriangles.Add(new List<int>());
+                Material material = SharedMaterial(source);
+                EntityId sharedKey = material != null ? material.GetEntityId() : EntityId.None;
+                if (!materialKeyToIndex.TryGetValue(sharedKey, out group))
+                {
+                    group = mergedMaterials.Count;
+                    materialKeyToIndex.Add(sharedKey, group);
+                    mergedMaterials.Add(material);
+                    mergedTriangles.Add(new List<int>());
+                }
+                if (key != sharedKey) materialKeyToIndex.Add(key, group);
             }
-
-            int[] triangles = mesh.GetTriangles(subMeshIndex);
-            if (triangles != null && triangles.Length > 0)
-            {
-                mergedTriangles[mergedIndex].AddRange(triangles);
-            }
+            mesh.GetTriangles(indices, sub);
+            mergedTriangles[group].AddRange(indices);
         }
 
         List<Material> finalMaterials = new List<Material>();
@@ -464,10 +464,11 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             return meshResult;
         }
 
+        // 同じ三角形を並べ替えるので、メッシュ全体の境界を求めるのは最後の一度でよい。
         mesh.subMeshCount = finalTriangles.Count;
         for (int i = 0; i < finalTriangles.Count; i++)
         {
-            mesh.SetTriangles(finalTriangles[i], i);
+            mesh.SetTriangles(finalTriangles[i], i, calculateBounds: i == finalTriangles.Count - 1);
         }
 
         return new BuildingMeshResult(mesh, finalMaterials.ToArray(), meshResult.ColliderMesh)

@@ -72,7 +72,7 @@ public sealed partial class AmbientVehicleManager
         public override void Leave()
         {
             SetManual(false);
-            if (manager != null) manager.ridden = null;
+            if (manager != null && manager.ridden == vehicle) manager.ridden = null;
         }
 
         public override void SetManual(bool enabled)
@@ -86,10 +86,7 @@ public sealed partial class AmbientVehicleManager
                 {
                     vehicle.manualLift = vehicle.flight != null ? vehicle.flight.lift : Mathf.Max(0f, -vehicle.model.bounds.min.y);
                     if (vehicle.flight != null)
-                    {
                         VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, vehicle.flight.agentId);
-                        vehicle.flight = null;
-                    }
                     // Freeze immediately on ground or in the air so manual flight starts cleanly from a hover/stop.
                     vehicle.speed = 0f;
                     vehicle.climb = 0f;
@@ -97,7 +94,6 @@ public sealed partial class AmbientVehicleManager
                 }
                 else
                 {
-                    vehicle.call = null;
                     vehicle.manualVelocity = vehicle.speed;
                 }
                 vehicle.manual = true;
@@ -106,34 +102,57 @@ public sealed partial class AmbientVehicleManager
 
             vehicle.manual = false;
             vehicle.climb = 0f;
+            // Scheduled airport flights and port calls retain their route while manual, so hand them back to it on exit.
+            if (vehicle.flight != null)
+            {
+                vehicle.routeLength = float.PositiveInfinity;
+                vehicle.expiresAt = float.PositiveInfinity;
+                vehicle.speed = FlightSpeed(vehicle.flight, vehicle.flight.s);
+                vehicle.trail?.Clear();
+                PlaceFlight(vehicle, 0f, true);
+                return;
+            }
+            if (vehicle.call != null)
+            {
+                vehicle.routeLength = float.PositiveInfinity;
+                vehicle.expiresAt = float.PositiveInfinity;
+                vehicle.speed = vehicle.call.s < vehicle.call.total ? PortSpeed(vehicle.call, vehicle.call.s) : 0f;
+                vehicle.wake?.Dispose();
+                vehicle.wake = null;
+                manager.PrewarmWake(vehicle);
+                PlacePortShip(vehicle);
+                return;
+            }
             if (Aircraft)
             {
                 Vector3 world = vehicle.position + manager.Offset;
-                float ground = Utils.GetGroundHeight(world) + vehicle.manualLift;
-                if (world.y <= ground + 5f)
+                float surface = Utils.GetPathSurfaceHeight(world) + vehicle.manualLift;
+                if (world.y <= surface + 5f)
                 {
-                    // Stay parked where landed instead of flying through terrain.
-                    vehicle.speed = 0f;
-                    vehicle.routeLength = float.PositiveInfinity;
+                    // Ambient aircraft have no ground route; remove if grounded instead of leaving them stopped permanently.
+                    manager.RemoveVehicle(vehicle);
+                    return;
                 }
-                else
-                {
-                    float minSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 80f;
-                    float maxSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 120f;
-                    vehicle.speed = Mathf.Clamp(vehicle.speed, minSpd, maxSpd);
-                    vehicle.travelled = 0f;
-                    vehicle.routeLength = AirRouteHalfLength * 2f;
-                }
+                float minSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 80f;
+                float maxSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 120f;
+                vehicle.speed = Mathf.Clamp(vehicle.speed, minSpd, maxSpd);
+                vehicle.travelled = 0f;
+                vehicle.routeLength = AirRouteHalfLength;
+                return;
             }
-            else
+
+            if (Clearance(vehicle.position) < vehicle.spec.length * .3f)
             {
-                float minSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 3.5f;
-                float maxSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 6f;
-                vehicle.speed = Mathf.Clamp(Mathf.Abs(vehicle.manualVelocity), minSpd, maxSpd);
-                vehicle.targetHeading = vehicle.heading;
-                vehicle.decisionTimer = 0f;
-                vehicle.expiresAt = TrafficClock.Time + ShipLifetimeMin;
+                // Remove ambient ships left aground or boxed against shore rather than stranding them.
+                manager.RemoveVehicle(vehicle);
+                return;
             }
+            float minShipSpd = vehicle.spec.minSpeed > 0f ? vehicle.spec.minSpeed : 3.5f;
+            float maxShipSpd = vehicle.spec.maxSpeed > 0f ? vehicle.spec.maxSpeed : 6f;
+            vehicle.speed = Mathf.Clamp(Mathf.Abs(vehicle.manualVelocity), minShipSpd, maxShipSpd);
+            vehicle.targetHeading = vehicle.heading;
+            vehicle.decisionTimer = 0f;
+            vehicle.expiresAt = TrafficClock.Time + ShipLifetimeMin;
         }
 
         public override void ApplyManualLookDelta(float deltaYaw)
@@ -154,7 +173,7 @@ public sealed partial class AmbientVehicleManager
                 }
                 Vector3 world = vehicle.position + manager.Offset;
                 Vector3 nextWorld = CameraController.Instance.ComputeFlyMovement(world, viewCamera.transform, dt);
-                float minY = Utils.GetGroundHeight(nextWorld) + vehicle.manualLift;
+                float minY = Utils.GetPathSurfaceHeight(nextWorld) + vehicle.manualLift;
                 if (nextWorld.y < minY) nextWorld.y = minY;
                 vehicle.speed = (nextWorld - world).magnitude / Mathf.Max(.0001f, dt);
                 vehicle.position = nextWorld - manager.Offset;
@@ -219,8 +238,8 @@ public sealed partial class AmbientVehicleManager
             state["kind"] = "ambient";
             state["model"] = vehicle.spec.model;
             // Port and airport visits are the only ones with a place to go; the rest cross the scenery.
-            var flight = vehicle.flight;
-            var call = vehicle.call;
+            var flight = vehicle.manual ? null : vehicle.flight;
+            var call = vehicle.manual ? null : vehicle.call;
             state["facility_id"] = flight?.agentId ?? call?.agentId;
             state["phase"] = flight != null ? (flight.s < flight.along[flight.parkIndex] ? "arriving"
                     : TrafficClock.Time < flight.parkedUntil || flight.parkedUntil < 0 ? "stopped" : "departing")

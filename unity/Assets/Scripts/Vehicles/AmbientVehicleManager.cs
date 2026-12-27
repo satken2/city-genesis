@@ -166,9 +166,16 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
             if (match(vehicles[i])) RemoveVehicleAt(i);
     }
 
+    private void RemoveVehicle(Vehicle v)
+    {
+        int index = vehicles.IndexOf(v);
+        if (index >= 0) RemoveVehicleAt(index);
+    }
+
     private void RemoveVehicleAt(int i)
     {
         var v = vehicles[i];
+        if (ridden == v) ridden = null;
         if (v.flight != null) VehicleAmbience.Remove(VehicleAmbience.Kind.Jet, v.flight.agentId);
         v.trail?.Dispose();
         v.wake?.Dispose();
@@ -267,7 +274,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
                 };
                 Graphics.RenderMesh(rp, part.mesh, part.submesh, matrix * part.local);
             }
-            bool activeFlight = v.flight != null && TrafficClock.Time >= v.flight.parkedUntil;
+            bool activeFlight = !v.manual && v.flight != null && TrafficClock.Time >= v.flight.parkedUntil;
             if (activeFlight)
                 VehicleAmbience.ReportJet(v.flight.agentId, v.position + offset, v.flight.velocity, v.flight.thrust);
             // 空港の発着便も上空の機体も同じ翼端を使う。駐機中は消し、上昇・降下の傾きには機体と一緒に従わせる。
@@ -443,7 +450,7 @@ public sealed partial class AmbientVehicleManager : MonoBehaviour
         int ships = 0;
         foreach (var existing in vehicles)
         {
-            if (existing.spec.air || existing.call != null) continue;
+            if (IsAircraft(existing) || existing.call != null) continue;
             ships++;
             if (TrafficClock.Time > existing.expiresAt && (existing.position - camera).sqrMagnitude > DrawDistance * DrawDistance)
                 existing.dead = true;

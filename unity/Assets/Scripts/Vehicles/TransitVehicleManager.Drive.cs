@@ -123,9 +123,44 @@ public sealed partial class TransitVehicleManager
         return true;
     }
 
+    private void RefreshGeometryForTrain(Line line, int train, out Vector3? near)
+    {
+        near = null;
+        if (paths == null || line == null) return;
+        int count = Trains(line);
+        if (train < 0 || train >= count) return;
+        double headway = Headway(line, count), cycle = headway * count;
+        int stepIndex = line.motion.AtTime(line.motion.Schedule(TrainTime(line, train, headway), cycle), out _, out _);
+        if (stepIndex < 0 || stepIndex >= line.motion.Steps.Count) return;
+        var step = line.motion.Steps[stepIndex];
+        if (paths.TryGetPathPolyline(step.path_id, out var points, false) && points.Count > 1)
+        {
+            var path = new VehiclePolyline(points);
+            path.Sample(path.Length * (step.from_fraction + step.to_fraction) * .5f, true, out var point, out _);
+            near = point;
+            RefreshGeometry(point);
+        }
+    }
+
     public void EndManualDrive()
     {
+        if (manual == null) return;
+        int lineId = manual.lineId;
+        int train = manual.train;
         manual = null;
+        if (DrivenLineId != lineId || drivenTrain != train || !lineById.TryGetValue(lineId, out var line)) return;
+        // Returning from a far manual position needs route geometry reloaded around the timetable position, or DriveWaiting would stall.
+        driveOffset = 0;
+        RefreshGeometryForTrain(line, train, out var near);
+        int count = Trains(line);
+        if (train < 0 || train >= count) return;
+        double headway = Headway(line, count);
+        if (!PoseDrive(line, line.motion.Schedule(TrainTime(line, train, headway), headway * count)) && near.HasValue)
+        {
+            DrivePosition = near.Value;
+            DriveWaiting = true;
+            DriveBody = null;
+        }
     }
 
     /// <summary>Advance manual throttle/reverse (W/S) and branch selection (A/D) for the active consist.</summary>
@@ -457,7 +492,9 @@ public sealed partial class TransitVehicleManager
 
     public void StopDrive()
     {
+        bool wasManual = manual != null;
         manual = null;
         DrivenLineId = -1; drivenTrain = 0; driveOffset = 0; DriveWaiting = false; DriveBody = null;
+        if (wasManual) scanTimer = 0f;
     }
 }
