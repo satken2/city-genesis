@@ -5,6 +5,7 @@ using System.IO;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 
 public static class AlertsQA
 {
@@ -107,6 +108,147 @@ public static class AlertsQA
         UnityEngine.Object.DestroyImmediate(host);
         UnityEngine.Object.DestroyImmediate(mesh);
         UnityEngine.Object.DestroyImmediate(glass);
+    }
+
+    private static void CheckClustering(Assembly source, object manager, Type managerType, Type responseType, Type itemType, Type warningType, Func<string, int> bit)
+    {
+        var camGO = new GameObject("AlertClusterCameraQA") { tag = "MainCamera" };
+        var cam = camGO.AddComponent<Camera>();
+        cam.fieldOfView = 60f;
+        cam.nearClipPlane = 0.3f;
+        cam.farClipPlane = 5000f;
+
+        var apply = managerType.GetMethod("ApplyAlerts", Flags);
+        var lateUpdate = managerType.GetMethod("LateUpdate", Flags);
+        var entries = (IDictionary)managerType.GetField("_entries", Flags).GetValue(manager);
+        var badgePool = (IList)managerType.GetField("_badgePool", Flags).GetValue(manager);
+        var activeClusters = (IList)managerType.GetField("_activeClusters", Flags).GetValue(manager);
+        var screenDirtyField = managerType.GetField("_screenDirty", Flags);
+        var alertIconSizeField = managerType.GetField("alertIconSize", Flags);
+        var alertIconSpacingField = managerType.GetField("alertIconHorizontalSpacing", Flags);
+        var useBobbingField = managerType.GetField("useBobbing", Flags);
+        float origSize = (float)alertIconSizeField.GetValue(manager);
+        float origSpacing = (float)alertIconSpacingField.GetValue(manager);
+        bool origBobbing = (bool)useBobbingField.GetValue(manager);
+        alertIconSizeField.SetValue(manager, 65f);
+        alertIconSpacingField.SetValue(manager, 75f);
+        useBobbingField.SetValue(manager, false);
+
+        int sanitationBit = bit("ALERT_DISPLAY_SANITATION_WARNING");
+        int crimeBit = bit("ALERT_AGENT_CRIME");
+        int statusActive = bit("STATUS_ACTIVE");
+        int statusCollapsed = bit("STATUS_COLLAPSED");
+
+        void PlaceCamera(float height)
+        {
+            camGO.transform.position = new Vector3(0f, height, 0f);
+            camGO.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            screenDirtyField.SetValue(manager, true);
+            lateUpdate.Invoke(manager, null);
+        }
+
+        List<RectTransform> ActiveIcons()
+        {
+            var result = new List<RectTransform>();
+            foreach (DictionaryEntry de in entries)
+            {
+                var icons = (IList)de.Value.GetType().GetField("icons").GetValue(de.Value);
+                foreach (RectTransform rt in icons)
+                {
+                    if (rt != null && rt.gameObject.activeSelf) result.Add(rt);
+                }
+            }
+            return result;
+        }
+
+        List<(RectTransform rect, string label)> ActiveBadges()
+        {
+            var result = new List<(RectTransform, string)>();
+            foreach (object badge in badgePool)
+            {
+                var root = (GameObject)badge.GetType().GetField("root").GetValue(badge);
+                if (root == null || !root.activeSelf) continue;
+                var rect = (RectTransform)badge.GetType().GetField("rect").GetValue(badge);
+                var text = (Text)badge.GetType().GetField("text").GetValue(badge);
+                result.Add((rect, text.text));
+            }
+            return result;
+        }
+
+        // 1. Close camera shows each building/parcel separately with no badge; far camera merges nearby same-kind icons.
+        var threeWarnings = List(warningType,
+            Item(warningType, "entity_type", "parcel", "id", 10, "center_point", new List<float> { -10f, 0f }, "warning", sanitationBit),
+            Item(warningType, "entity_type", "parcel", "id", 11, "center_point", new List<float> { 0f, 0f }, "warning", sanitationBit),
+            Item(warningType, "entity_type", "parcel", "id", 12, "center_point", new List<float> { 10f, 0f }, "warning", sanitationBit));
+        apply.Invoke(manager, new[] { Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", threeWarnings) });
+
+        PlaceCamera(25f);
+        Check(ActiveIcons().Count == 3 && ActiveBadges().Count == 0, "近距離では同種アラートも個別表示され件数バッジは出ない");
+
+        PlaceCamera(800f);
+        var farIcons = ActiveIcons();
+        var farBadges = ActiveBadges();
+        Check(farIcons.Count == 1, "カメラを引くと重なる同種アラートが1つに統合される");
+        Check(farBadges.Count == 1 && farBadges[0].label == "3", "統合アイコンに件数バッジ(3)が表示される");
+        Vector3 expectedCenter = cam.WorldToScreenPoint(new Vector3(0f, 3f, 0f));
+        Check(Vector2.Distance(farIcons[0].anchoredPosition, new Vector2(expectedCenter.x, expectedCenter.y)) < 1f, "統合アイコンはメンバの重心に表示される");
+        Check(farBadges[0].rect.anchoredPosition.x > farIcons[0].anchoredPosition.x
+            && farBadges[0].rect.anchoredPosition.y < farIcons[0].anchoredPosition.y, "件数バッジは代表アイコンの右下に配置される");
+
+        // 2. Different alert kinds at the same spot stay separate; multi-bit entities keep their kinds fanned out when merged.
+        var twoAgents = List(itemType,
+            Item(itemType, "id", 101, "center_point", new List<float> { -5f, 0f }, "status", statusCollapsed, "alert", crimeBit),
+            Item(itemType, "id", 102, "center_point", new List<float> { 5f, 0f }, "status", statusCollapsed, "alert", crimeBit));
+        var twoSanitation = List(warningType,
+            Item(warningType, "entity_type", "parcel", "id", 201, "center_point", new List<float> { -5f, 0f }, "warning", sanitationBit),
+            Item(warningType, "entity_type", "parcel", "id", 202, "center_point", new List<float> { 5f, 0f }, "warning", sanitationBit));
+        apply.Invoke(manager, new[] { Item(responseType, "agents", twoAgents, "paths", List(itemType), "warnings", twoSanitation) });
+        PlaceCamera(800f);
+        var mixedIcons = ActiveIcons();
+        var mixedBadges = ActiveBadges();
+        Check(mixedIcons.Count == 3 && mixedBadges.Count == 3, "異なる種類(廃墟・犯罪・衛生)は統合されず種類ごとに表示される");
+        foreach (var b in mixedBadges) Check(b.label == "2", "各種類の件数バッジがそれぞれ2件になる");
+        RectTransform ruinRep = null, crimeRep = null;
+        foreach (var rt in mixedIcons)
+        {
+            if (rt.name.Contains("_collapsed")) ruinRep = rt;
+            else if (rt.name.Contains("_bit" + crimeBit)) crimeRep = rt;
+        }
+        Check(ruinRep != null && crimeRep != null && Mathf.Abs(ruinRep.anchoredPosition.x - crimeRep.anchoredPosition.x) > 10f,
+            "同一建物に複数種あるアラートは統合後も横並びオフセットで重ならない");
+
+        // 3. A wide dense strip splits into multiple non-overlapping local clusters without collapsing into one.
+        var strip = List(warningType);
+        const int stripCount = 37;
+        for (int i = 0; i < stripCount; i++)
+        {
+            float x = -360f + i * 20f;
+            strip.Add(Item(warningType, "entity_type", "parcel", "id", 300 + i, "center_point", new List<float> { x, 0f }, "warning", sanitationBit));
+        }
+        apply.Invoke(manager, new[] { Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", strip) });
+        PlaceCamera(800f);
+        var stripIcons = ActiveIcons();
+        var stripBadges = ActiveBadges();
+        Check(stripIcons.Count >= 2 && stripIcons.Count < stripCount, "広範囲の密集アラートは重ならない間隔で複数クラスタに分割される");
+        int totalRepresented = 0;
+        foreach (object c in activeClusters)
+        {
+            var badgeObj = c.GetType().GetField("badge").GetValue(c);
+            if (badgeObj == null) totalRepresented += 1;
+            else totalRepresented += (int)badgeObj.GetType().GetField("lastCount").GetValue(badgeObj);
+        }
+        Check(totalRepresented == stripCount, "分割されたクラスタの件数合計が元のアラート数と一致する");
+        Check(stripBadges.Count >= 1, "複数件を含むクラスタに件数バッジが表示される");
+
+        // 4. Clearing all alerts hides badges immediately.
+        apply.Invoke(manager, new[] { Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", List(warningType)) });
+        Check(ActiveBadges().Count == 0, "アラート全解消で件数バッジも消える");
+
+        // Restore manager settings and destroy QA camera.
+        alertIconSizeField.SetValue(manager, origSize);
+        alertIconSpacingField.SetValue(manager, origSpacing);
+        useBobbingField.SetValue(manager, origBobbing);
+        UnityEngine.Object.DestroyImmediate(camGO);
     }
 
     public static void Run()
@@ -337,11 +479,12 @@ public static class AlertsQA
             setMask(full);
             applyResponse(Item(responseType, "agents", List(itemType), "paths", List(itemType), "warnings", List(warningType)));
             Check(entries.Count == 0, "警告の解消でバブルを削除");
+            CheckClustering(source, manager, managerType, responseType, itemType, warningType, bit);
             TrafficAccidentsQA.Run(source, Check);
             CheckWindowFire(source, bit);
             UnityEngine.Object.DestroyImmediate(managerGO);
             UnityEngine.Object.DestroyImmediate(factoryGO);
-            File.WriteAllText("result.txt", "PASS: alerts, traffic accidents, placement, window fire, smoke, filters, lifecycle (" + checks + " checks)");
+            File.WriteAllText("result.txt", "PASS: alerts, clustering, traffic accidents, placement, window fire, smoke, filters, lifecycle (" + checks + " checks)");
             EditorApplication.Exit(0);
         }
         catch (Exception error)

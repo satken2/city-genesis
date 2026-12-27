@@ -31,6 +31,14 @@ using UnityEngine.UI;
 /// When several alert bits are set on one object, display the icons side by side.
 /// Center the fan-out with (i - (count-1)/2f) * spacing, as in ZoneManager.cs:763.
 ///
+/// Screen-space clustering
+/// -----------------------
+/// When the camera pulls back, nearby icons of the same visual kind (matching Sprite) merge into
+/// non-overlapping clusters on screen so dense districts remain legible. Each cluster displays one
+/// representative icon at the member centroid and, when count >= 2, a count badge at its bottom-right.
+/// Clustering uses each icon's fanned-out screen position, so distinct alert types on the same building
+/// stay side by side even when clustered with neighboring buildings.
+///
 /// Selecting icon Sprites
 /// --------------------
 /// AlertIconFactory holds the bit-to-Sprite mapping. This manager calls
@@ -169,6 +177,16 @@ public class AlertManager : MonoBehaviour
     [Tooltip("最大スケール倍率")]
     public float maxScale = 1.5f;
 
+    [Header("Clustering")]
+    [Tooltip("画面上で重なり合う同種アイコンを統合するか")]
+    public bool useClustering = true;
+
+    [Tooltip("表示アイコンサイズに対する統合距離の倍率")]
+    public float clusterDistanceMultiplier = 1.15f;
+
+    [Tooltip("遠景でもバッジ込みで重ならないための最小統合距離(px)")]
+    public float minClusterDistance = 60f;
+
     [Header("Bobbing Effect")]
     [Tooltip("ふわふわ上下エフェクトを有効にするか")]
     public bool useBobbing = true;
@@ -190,25 +208,89 @@ public class AlertManager : MonoBehaviour
     private GameObject _uiCanvasRoot;
     private Canvas _uiCanvas;
     private RectTransform _uiCanvasRect;
+    private RectTransform _iconLayer;
+    private RectTransform _badgeLayer;
+
+    // Render badge text at one fixed font size and scale the RectTransform to avoid dynamic font atlas churn.
+    private const int BadgeBaseFontSize = 24;
+    private const float BadgeBaseHeight = 32f;
+    private const float BadgeHorizontalPadding = 16f;
+    private const float BadgeHeightRatio = 0.42f;
+    private const float BadgeMinHeight = 16f;
+    private const float BadgeMaxHeight = 28f;
+    private const int BadgeMaxDisplayCount = 999;
+
+    private static Sprite _badgeSprite;
 
     /// <summary>Icons and cached screen layout for one alert target (key entityType:id).</summary>
     private sealed class AlertIcon
     {
         public readonly List<RectTransform> icons = new();
+        public readonly List<EntityId> iconTypes = new(); // Sprite entity ID per icon, parallel to icons
+        public string key;
         public int bits;         // Displayed alert bits after filtering. Reuse GameObjects when the set is unchanged.
         public int warningBits;  // L1 spatial warning, in a separate namespace from entity alerts.
         public bool ruin;        // Whether the ruin icon is displayed
         public Vector3 world;
         public Vector2 screen;
-        public float scale = 1f; // localScale already applied to icons
+        public float scale = 1f; // Distance scale computed from camera pose
         public float phase;      // Bobbing phase derived from the key hash to keep icons from moving in sync
         public bool shown = true;
     }
 
+    private struct IconSample
+    {
+        public RectTransform rect;
+        public Vector2 screen;
+        public float scale;
+        public float mergeRadius;
+        public float phase;
+    }
+
+    private struct SeedCluster
+    {
+        public int seedIndex;
+        public Vector2 seedScreen;
+        public float seedRadius;
+        public Vector2 sumScreen;
+        public float sumScale;
+        public int count;
+    }
+
+    private sealed class CountBadge
+    {
+        public GameObject root;
+        public RectTransform rect;
+        public Text text;
+        public int lastCount = -1;
+        public float baseWidth = BadgeBaseHeight;
+        public float appliedScale = -1f;
+        public Vector2 offsetFromIcon;
+    }
+
+    private struct ActiveCluster
+    {
+        public RectTransform icon;
+        public Vector2 screen;
+        public float phase;
+        public CountBadge badge;
+    }
+
     private readonly Dictionary<string, AlertIcon> _entries = new();
+    private readonly List<AlertIcon> _orderedEntries = new();
+    private bool _orderedEntriesDirty = true;
     private readonly HashSet<string> _seenKeys = new();
     private readonly Dictionary<string, int> _warningMasks = new();
     private readonly List<string> _staleKeys = new();
+
+    private readonly Dictionary<EntityId, List<IconSample>> _samplesByType = new();
+    private readonly List<EntityId> _activeTypes = new();
+    private readonly List<SeedCluster> _seeds = new();
+    private readonly Dictionary<long, List<int>> _seedGrid = new();
+    private readonly Stack<List<int>> _gridCellPool = new();
+    private readonly List<ActiveCluster> _activeClusters = new();
+    private readonly List<CountBadge> _badgePool = new();
+    private int _usedBadgeCount;
 
     private bool _isRefreshing;
     private float _lastRefreshTime = -1f;
@@ -314,6 +396,10 @@ public class AlertManager : MonoBehaviour
             DestroyIconObjects(entry);
         }
         _entries.Clear();
+        _orderedEntries.Clear();
+        _orderedEntriesDirty = true;
+        _activeClusters.Clear();
+        DestroyBadges();
     }
 
     private void StartRefresh()
@@ -450,6 +536,12 @@ public class AlertManager : MonoBehaviour
         _staleKeys.Clear();
         _seenKeys.Clear();
 
+        if (_entries.Count == 0)
+        {
+            _activeClusters.Clear();
+            DeactivateBadgesFrom(0);
+        }
+
         _screenDirty = true;
     }
 
@@ -459,6 +551,7 @@ public class AlertManager : MonoBehaviour
         if (!_entries.TryGetValue(key, out var entry)) return;
         DestroyIconObjects(entry);
         _entries.Remove(key);
+        _orderedEntriesDirty = true;
     }
 
     private static void DestroyIconObjects(AlertIcon entry)
@@ -468,6 +561,7 @@ public class AlertManager : MonoBehaviour
             if (rt != null) Destroy(rt.gameObject);
         }
         entry.icons.Clear();
+        entry.iconTypes.Clear();
     }
 
     private void UpdateIcons(string key, AlertItem item, string entityType, int warningMask = 0)
@@ -516,8 +610,13 @@ public class AlertManager : MonoBehaviour
         else
         {
             // Keep the phase shift within [0, 2π] to avoid jitter from loss of precision.
-            entry = new AlertIcon { phase = (Mathf.Abs(key.GetHashCode()) % 1000) / 1000f * Mathf.PI * 2f };
+            entry = new AlertIcon
+            {
+                key = key,
+                phase = (Mathf.Abs(key.GetHashCode()) % 1000) / 1000f * Mathf.PI * 2f,
+            };
             _entries[key] = entry;
+            _orderedEntriesDirty = true;
         }
 
         entry.bits = bits;
@@ -533,7 +632,7 @@ public class AlertManager : MonoBehaviour
             Sprite collapsedSprite = AlertIconFactory.Instance.GetIconForStatusCollapsed(entityType);
             if (collapsedSprite != null)
             {
-                entry.icons.Add(CreateIconObject($"Status_{entityType}_{item.id}_collapsed", collapsedSprite));
+                AddIcon(entry, $"Status_{entityType}_{item.id}_collapsed", collapsedSprite);
             }
         }
 
@@ -546,7 +645,7 @@ public class AlertManager : MonoBehaviour
                 : AlertIconFactory.Instance.GetIconForPath(bit);
             if (sprite == null) continue; // Skip if no Sprite is configured for the bit
 
-            entry.icons.Add(CreateIconObject($"Alert_{entityType}_{item.id}_bit{bit}", sprite));
+            AddIcon(entry, $"Alert_{entityType}_{item.id}_bit{bit}", sprite);
         }
 
         foreach (int bit in Constants.ALERT_WARNING_DISPLAY_BITS)
@@ -554,7 +653,7 @@ public class AlertManager : MonoBehaviour
             if ((warningBits & bit) == 0) continue;
             Sprite sprite = AlertIconFactory.Instance.GetIconForWarning(bit);
             if (sprite != null)
-                entry.icons.Add(CreateIconObject($"Warning_{entityType}_{item.id}_bit{bit}", sprite, isWarning: true));
+                AddIcon(entry, $"Warning_{entityType}_{item.id}_bit{bit}", sprite, isWarning: true);
         }
 
         if (entry.icons.Count == 0)
@@ -564,13 +663,19 @@ public class AlertManager : MonoBehaviour
         }
     }
 
+    private void AddIcon(AlertIcon entry, string name, Sprite sprite, bool isWarning = false)
+    {
+        entry.icons.Add(CreateIconObject(name, sprite, isWarning));
+        entry.iconTypes.Add(sprite.GetEntityId());
+    }
+
     /// <summary>
     /// Create an icon GameObject and attach it to the Canvas.
     /// </summary>
     private RectTransform CreateIconObject(string name, Sprite sprite, bool isWarning = false)
     {
         var iconGO = new GameObject(name);
-        iconGO.transform.SetParent(_uiCanvasRect, false);
+        iconGO.transform.SetParent(_iconLayer != null ? _iconLayer : _uiCanvasRect, false);
 
         var image = iconGO.AddComponent<Image>();
         image.sprite = sprite;
@@ -628,12 +733,20 @@ public class AlertManager : MonoBehaviour
         SyncIconCanvasVisibility();
 
         if (_uiCanvasRoot == null || !_uiCanvasRoot.activeSelf) return;
-        if (_entries.Count == 0) return;
+        if (_entries.Count == 0)
+        {
+            if (_activeClusters.Count > 0 || _usedBadgeCount > 0)
+            {
+                _activeClusters.Clear();
+                DeactivateBadgesFrom(0);
+            }
+            return;
+        }
 
         Camera cam = Camera.main;
         if (cam == null) return;
 
-        // 1. If the camera or screen size changes, update base screen coordinates, distance scale, and screen visibility.
+        // 1. If the camera or screen size changes, project onscreen icons and cluster overlapping same-kind alerts.
         Vector3 currentCamPos = cam.transform.position;
         Quaternion currentCamRot = cam.transform.rotation;
         float currentFov = cam.orthographic ? cam.orthographicSize : cam.fieldOfView;
@@ -655,65 +768,445 @@ public class AlertManager : MonoBehaviour
             _lastScreenWidth = screenWidth;
             _lastScreenHeight = screenHeight;
 
-            foreach (var entry in _entries.Values)
-            {
-                Vector3 screenPos = cam.WorldToScreenPoint(entry.world);
-                entry.screen = new Vector2(screenPos.x, screenPos.y);
-
-                float scale = 1f;
-                if (useDistanceScaling)
-                {
-                    float dist = Vector3.Distance(currentCamPos, entry.world);
-                    scale = Mathf.Clamp(scaleReferenceDistance / Mathf.Max(dist, 0.1f), minScale, maxScale);
-                }
-                if (scale != entry.scale)
-                {
-                    entry.scale = scale;
-                    Vector3 scaleVec = new Vector3(scale, scale, 1f);
-                    foreach (var rt in entry.icons)
-                    {
-                        if (rt != null) rt.localScale = scaleVec;
-                    }
-                }
-
-                // Include the row edges and bobbing amplitude so icons are displayed whenever any portion overlaps the screen.
-                float margin = (alertIconSize + alertIconHorizontalSpacing * entry.icons.Count) * Mathf.Max(1f, scale)
-                               + bobbingAmplitude;
-                bool visible = screenPos.z >= 0
-                               && screenPos.x >= -margin && screenPos.x <= screenWidth + margin
-                               && screenPos.y >= -margin && screenPos.y <= screenHeight + margin;
-                if (visible != entry.shown)
-                {
-                    entry.shown = visible;
-                    foreach (var rt in entry.icons)
-                    {
-                        if (rt != null) rt.gameObject.SetActive(visible);
-                    }
-                }
-            }
+            RebuildClusters(cam, currentCamPos, screenWidth, screenHeight);
         }
 
-        // 2. Update visible icon positions every frame when bobbing is enabled and not paused; otherwise only on camera changes.
+        // 2. Update visible representative icons and their count badges when bobbing is active or layout changed.
         if ((useBobbing && !TrafficClock.Paused) || camChanged)
         {
             float bobbingTime = TrafficClock.Time * bobbingSpeed;
-            foreach (var entry in _entries.Values)
+            for (int i = 0; i < _activeClusters.Count; i++)
             {
-                if (!entry.shown) continue;
+                ActiveCluster cluster = _activeClusters[i];
+                if (cluster.icon == null) continue;
 
-                float bobbingOffset = useBobbing ? Mathf.Sin(bobbingTime + entry.phase) * bobbingAmplitude : 0f;
-                int count = entry.icons.Count;
-                for (int i = 0; i < count; i++)
+                float bobbingOffset = useBobbing ? Mathf.Sin(bobbingTime + cluster.phase) * bobbingAmplitude : 0f;
+                Vector2 pos = new Vector2(cluster.screen.x, cluster.screen.y + bobbingOffset);
+                cluster.icon.anchoredPosition = pos;
+                if (cluster.badge != null && cluster.badge.rect != null)
                 {
-                    RectTransform rt = entry.icons[i];
-                    if (rt == null) continue;
-
-                    // Adjust icon spacing for the scale
-                    float offsetX = (i - (count - 1) / 2f) * alertIconHorizontalSpacing * entry.scale;
-                    rt.anchoredPosition = new Vector2(entry.screen.x + offsetX, entry.screen.y + bobbingOffset);
+                    cluster.badge.rect.anchoredPosition = pos + cluster.badge.offsetFromIcon;
                 }
             }
         }
+    }
+
+    private void RebuildClusters(Camera cam, Vector3 currentCamPos, int screenWidth, int screenHeight)
+    {
+        EnsureOrderedEntries();
+
+        for (int i = 0; i < _activeTypes.Count; i++)
+        {
+            _samplesByType[_activeTypes[i]].Clear();
+        }
+        _activeTypes.Clear();
+        _activeClusters.Clear();
+
+        int prevUsedBadges = _usedBadgeCount;
+        _usedBadgeCount = 0;
+
+        float mergeMultiplier = Mathf.Max(0f, clusterDistanceMultiplier);
+        float minMerge = Mathf.Max(0f, minClusterDistance);
+
+        for (int e = 0; e < _orderedEntries.Count; e++)
+        {
+            AlertIcon entry = _orderedEntries[e];
+            Vector3 screenPos = cam.WorldToScreenPoint(entry.world);
+            entry.screen = new Vector2(screenPos.x, screenPos.y);
+
+            float scale = 1f;
+            if (useDistanceScaling)
+            {
+                float dist = Vector3.Distance(currentCamPos, entry.world);
+                scale = Mathf.Clamp(scaleReferenceDistance / Mathf.Max(dist, 0.1f), minScale, maxScale);
+            }
+            entry.scale = scale;
+
+            // Include the row edges, bobbing amplitude, and cluster reach so icons near the viewport border stay stable.
+            float margin = Mathf.Max(
+                (alertIconSize + alertIconHorizontalSpacing * entry.icons.Count) * Mathf.Max(1f, scale) + bobbingAmplitude,
+                minMerge);
+            bool visible = screenPos.z >= 0f
+                           && screenPos.x >= -margin && screenPos.x <= screenWidth + margin
+                           && screenPos.y >= -margin && screenPos.y <= screenHeight + margin;
+            entry.shown = visible;
+
+            int count = entry.icons.Count;
+            if (!visible)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    RectTransform rt = entry.icons[i];
+                    if (rt != null && rt.gameObject.activeSelf) rt.gameObject.SetActive(false);
+                }
+                continue;
+            }
+
+            float mergeRadius = 0.5f * Mathf.Max(minMerge, alertIconSize * scale * mergeMultiplier);
+            for (int i = 0; i < count; i++)
+            {
+                RectTransform rt = entry.icons[i];
+                if (rt == null) continue;
+
+                float offsetX = (i - (count - 1) / 2f) * alertIconHorizontalSpacing * scale;
+                EntityId typeId = entry.iconTypes[i];
+                if (!_samplesByType.TryGetValue(typeId, out var list))
+                {
+                    list = new List<IconSample>();
+                    _samplesByType[typeId] = list;
+                }
+                if (list.Count == 0) _activeTypes.Add(typeId);
+                list.Add(new IconSample
+                {
+                    rect = rt,
+                    screen = new Vector2(entry.screen.x + offsetX, entry.screen.y),
+                    scale = scale,
+                    mergeRadius = mergeRadius,
+                    phase = entry.phase,
+                });
+            }
+        }
+
+        for (int t = 0; t < _activeTypes.Count; t++)
+        {
+            List<IconSample> samples = _samplesByType[_activeTypes[t]];
+            int n = samples.Count;
+            if (!useClustering || n <= 1)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    IconSample s = samples[i];
+                    AddActiveCluster(s.rect, s.screen, s.scale, s.phase, count: 1);
+                }
+                continue;
+            }
+
+            ClusterSamples(samples);
+        }
+
+        DeactivateBadgesFrom(_usedBadgeCount, prevUsedBadges);
+    }
+
+    /// <summary>
+    /// Group overlapping same-kind icons into non-chaining local clusters in two O(N) passes:
+    /// 1) Select deterministic seeds in key order so no two seeds lie within their combined merge radii.
+    /// 2) Assign every sample to its nearest covering seed and place the representative at the centroid.
+    /// </summary>
+    private void ClusterSamples(List<IconSample> samples)
+    {
+        int n = samples.Count;
+        float maxRadius = 0f;
+        for (int i = 0; i < n; i++)
+        {
+            if (samples[i].mergeRadius > maxRadius) maxRadius = samples[i].mergeRadius;
+        }
+        if (maxRadius <= 0f)
+        {
+            for (int i = 0; i < n; i++)
+            {
+                IconSample s = samples[i];
+                AddActiveCluster(s.rect, s.screen, s.scale, s.phase, count: 1);
+            }
+            return;
+        }
+
+        float invCellSize = 1f / (maxRadius * 2f);
+        _seeds.Clear();
+        ClearSeedGrid();
+
+        // Pass 1: select seeds using a 3x3 spatial hash neighborhood (cell width >= 2 * maxRadius guarantees no misses).
+        for (int i = 0; i < n; i++)
+        {
+            IconSample s = samples[i];
+            int cx = Mathf.FloorToInt(s.screen.x * invCellSize);
+            int cy = Mathf.FloorToInt(s.screen.y * invCellSize);
+            bool covered = false;
+            for (int dy = -1; dy <= 1 && !covered; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (!_seedGrid.TryGetValue(PackCell(cx + dx, cy + dy), out var cell)) continue;
+                    for (int j = 0; j < cell.Count; j++)
+                    {
+                        SeedCluster seed = _seeds[cell[j]];
+                        float threshold = s.mergeRadius + seed.seedRadius;
+                        if ((s.screen - seed.seedScreen).sqrMagnitude <= threshold * threshold)
+                        {
+                            covered = true;
+                            break;
+                        }
+                    }
+                    if (covered) break;
+                }
+            }
+            if (covered) continue;
+
+            int seedIdx = _seeds.Count;
+            _seeds.Add(new SeedCluster
+            {
+                seedIndex = i,
+                seedScreen = s.screen,
+                seedRadius = s.mergeRadius,
+            });
+            long cellKey = PackCell(cx, cy);
+            if (!_seedGrid.TryGetValue(cellKey, out var bucket))
+            {
+                bucket = _gridCellPool.Count > 0 ? _gridCellPool.Pop() : new List<int>(4);
+                _seedGrid[cellKey] = bucket;
+            }
+            bucket.Add(seedIdx);
+        }
+
+        // Pass 2: assign every sample to its nearest covering seed (Voronoi partition) and hide non-seed icons.
+        for (int i = 0; i < n; i++)
+        {
+            IconSample s = samples[i];
+            int cx = Mathf.FloorToInt(s.screen.x * invCellSize);
+            int cy = Mathf.FloorToInt(s.screen.y * invCellSize);
+            int bestSeed = -1;
+            float bestDistSqr = float.PositiveInfinity;
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (!_seedGrid.TryGetValue(PackCell(cx + dx, cy + dy), out var cell)) continue;
+                    for (int j = 0; j < cell.Count; j++)
+                    {
+                        int idx = cell[j];
+                        SeedCluster seed = _seeds[idx];
+                        float threshold = s.mergeRadius + seed.seedRadius;
+                        float distSqr = (s.screen - seed.seedScreen).sqrMagnitude;
+                        if (distSqr <= threshold * threshold && distSqr < bestDistSqr)
+                        {
+                            bestDistSqr = distSqr;
+                            bestSeed = idx;
+                        }
+                    }
+                }
+            }
+            if (bestSeed < 0) continue;
+
+            SeedCluster chosen = _seeds[bestSeed];
+            chosen.sumScreen += s.screen;
+            chosen.sumScale += s.scale;
+            chosen.count++;
+            _seeds[bestSeed] = chosen;
+
+            if (chosen.seedIndex != i && s.rect != null && s.rect.gameObject.activeSelf)
+            {
+                s.rect.gameObject.SetActive(false);
+            }
+        }
+
+        for (int j = 0; j < _seeds.Count; j++)
+        {
+            SeedCluster cluster = _seeds[j];
+            if (cluster.count <= 0) continue;
+            IconSample rep = samples[cluster.seedIndex];
+            float invCount = 1f / cluster.count;
+            AddActiveCluster(rep.rect, cluster.sumScreen * invCount, cluster.sumScale * invCount, rep.phase, cluster.count);
+        }
+    }
+
+    private void AddActiveCluster(RectTransform icon, Vector2 screen, float scale, float phase, int count)
+    {
+        if (icon == null) return;
+        if (!icon.gameObject.activeSelf) icon.gameObject.SetActive(true);
+        if (Mathf.Abs(icon.localScale.x - scale) > 1e-4f)
+        {
+            icon.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        CountBadge badge = null;
+        if (count > 1)
+        {
+            badge = AcquireBadge();
+            ConfigureBadge(badge, count, scale);
+        }
+
+        _activeClusters.Add(new ActiveCluster
+        {
+            icon = icon,
+            screen = screen,
+            phase = phase,
+            badge = badge,
+        });
+    }
+
+    private void EnsureOrderedEntries()
+    {
+        if (!_orderedEntriesDirty) return;
+        _orderedEntriesDirty = false;
+        _orderedEntries.Clear();
+        foreach (var entry in _entries.Values)
+        {
+            _orderedEntries.Add(entry);
+        }
+        _orderedEntries.Sort((a, b) => string.CompareOrdinal(a.key, b.key));
+    }
+
+    private void ClearSeedGrid()
+    {
+        foreach (var list in _seedGrid.Values)
+        {
+            list.Clear();
+            _gridCellPool.Push(list);
+        }
+        _seedGrid.Clear();
+    }
+
+    private static long PackCell(int cx, int cy)
+    {
+        return ((long)cx << 32) | (uint)cy;
+    }
+
+    private CountBadge AcquireBadge()
+    {
+        CountBadge badge;
+        if (_usedBadgeCount < _badgePool.Count)
+        {
+            badge = _badgePool[_usedBadgeCount];
+        }
+        else
+        {
+            badge = CreateBadgeObject();
+            _badgePool.Add(badge);
+        }
+        _usedBadgeCount++;
+        if (badge.root != null && !badge.root.activeSelf) badge.root.SetActive(true);
+        return badge;
+    }
+
+    private CountBadge CreateBadgeObject()
+    {
+        var root = new GameObject("AlertCountBadge");
+        root.transform.SetParent(_badgeLayer != null ? _badgeLayer : _uiCanvasRect, false);
+
+        var bg = root.AddComponent<Image>();
+        bg.sprite = GetOrCreateBadgeSprite();
+        bg.type = Image.Type.Sliced;
+        bg.color = Color.white;
+        bg.raycastTarget = false;
+
+        var rt = bg.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.zero;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(BadgeBaseHeight, BadgeBaseHeight);
+
+        var textGO = new GameObject("Count");
+        textGO.transform.SetParent(rt, false);
+        var text = textGO.AddComponent<Text>();
+        text.font = UiFontProvider.GetFont(BadgeBaseFontSize);
+        text.fontSize = BadgeBaseFontSize;
+        text.fontStyle = FontStyle.Bold;
+        text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.raycastTarget = false;
+
+        var textRt = text.rectTransform;
+        textRt.anchorMin = Vector2.zero;
+        textRt.anchorMax = Vector2.one;
+        textRt.offsetMin = Vector2.zero;
+        textRt.offsetMax = Vector2.zero;
+
+        return new CountBadge { root = root, rect = rt, text = text };
+    }
+
+    private void ConfigureBadge(CountBadge badge, int count, float iconScale)
+    {
+        if (badge.lastCount != count)
+        {
+            badge.lastCount = count;
+            badge.text.text = count > BadgeMaxDisplayCount ? $"{BadgeMaxDisplayCount}+" : count.ToString();
+            badge.baseWidth = Mathf.Max(BadgeBaseHeight, badge.text.preferredWidth + BadgeHorizontalPadding);
+            badge.rect.sizeDelta = new Vector2(badge.baseWidth, BadgeBaseHeight);
+        }
+
+        float displaySize = alertIconSize * iconScale;
+        float targetHeight = Mathf.Clamp(displaySize * BadgeHeightRatio, BadgeMinHeight, BadgeMaxHeight);
+        float badgeScale = targetHeight / BadgeBaseHeight;
+        if (Mathf.Abs(badge.appliedScale - badgeScale) > 1e-4f)
+        {
+            badge.appliedScale = badgeScale;
+            badge.rect.localScale = new Vector3(badgeScale, badgeScale, 1f);
+        }
+
+        // Anchor near the icon's bottom-right corner without obscuring the icon center at minScale.
+        float halfIcon = displaySize * 0.5f;
+        float actualWidth = badge.baseWidth * badgeScale;
+        badge.offsetFromIcon = new Vector2(
+            halfIcon * 0.55f + actualWidth * 0.35f,
+            -(halfIcon * 0.55f + targetHeight * 0.15f));
+    }
+
+    private void DeactivateBadgesFrom(int startIndex, int endIndex = -1)
+    {
+        int limit = endIndex >= 0 ? Mathf.Min(endIndex, _badgePool.Count) : _badgePool.Count;
+        for (int i = startIndex; i < limit; i++)
+        {
+            CountBadge badge = _badgePool[i];
+            if (badge.root != null && badge.root.activeSelf) badge.root.SetActive(false);
+        }
+        if (startIndex < _usedBadgeCount) _usedBadgeCount = startIndex;
+    }
+
+    private void DestroyBadges()
+    {
+        for (int i = 0; i < _badgePool.Count; i++)
+        {
+            if (_badgePool[i].root != null) Destroy(_badgePool[i].root);
+        }
+        _badgePool.Clear();
+        _usedBadgeCount = 0;
+    }
+
+    /// <summary>
+    /// Generate a 9-sliced pill badge Sprite with a dark fill and light border at runtime
+    /// so counts remain legible over both bright snow and dark night terrain without extra assets.
+    /// </summary>
+    private static Sprite GetOrCreateBadgeSprite()
+    {
+        if (_badgeSprite != null) return _badgeSprite;
+
+        const int size = 34;
+        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+
+        const float outerR = 15.5f;
+        const float innerR = 13.5f;
+        const float cy = (size - 1) * 0.5f;
+        Color fill = new Color(0.11f, 0.13f, 0.18f, 0.94f);
+        Color border = new Color(1f, 1f, 1f, 0.9f);
+
+        var pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float cx = Mathf.Clamp(x, 16f, 17f);
+                float d = Vector2.Distance(new Vector2(x, y), new Vector2(cx, cy));
+                float outerAlpha = Mathf.Clamp01(outerR - d + 0.5f);
+                float borderBlend = Mathf.Clamp01(d - innerR + 0.5f);
+                Color c = Color.Lerp(fill, border, borderBlend);
+                c.a *= outerAlpha;
+                pixels[y * size + x] = c;
+            }
+        }
+        tex.SetPixels32(pixels);
+        tex.Apply();
+
+        _badgeSprite = Sprite.Create(
+            tex,
+            new Rect(0f, 0f, size, size),
+            new Vector2(0.5f, 0.5f),
+            100f,
+            0u,
+            SpriteMeshType.FullRect,
+            new Vector4(16f, 16f, 16f, 16f));
+        return _badgeSprite;
     }
 
     /// <summary>
@@ -731,7 +1224,21 @@ public class AlertManager : MonoBehaviour
         _uiCanvas = Utils.CreateOverlayCanvas("AlertUICanvas", canvasSortingOrder, persistent: false); // In front of ZoneManager (60)
         _uiCanvasRoot = _uiCanvas.gameObject;
         _uiCanvasRect = _uiCanvasRoot.GetComponent<RectTransform>();
+        _iconLayer = CreateFullStretchLayer("AlertIconLayer", _uiCanvasRect);
+        _badgeLayer = CreateFullStretchLayer("AlertBadgeLayer", _uiCanvasRect);
         _uiCanvasRoot.SetActive(ShouldShowIcons);
+    }
+
+    private static RectTransform CreateFullStretchLayer(string name, RectTransform parent)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        return rt;
     }
 
     private static string MakeKey(string entityType, int id)
