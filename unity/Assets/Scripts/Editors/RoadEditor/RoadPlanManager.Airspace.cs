@@ -23,14 +23,15 @@ public partial class RoadPlanManager
     private const float AirspaceLineLift = 0.25f;
 
     /// <summary>
-    /// Terrain clearance checks use only the approach and transitional surfaces. The horizontal surface applies only to buildings.
+    /// Terrain clearance checks use only the approach and transitional surfaces with the terrain strip width.
+    /// The horizontal surface and wider building landing strip apply only to buildings.
     /// </summary>
-    private static float RunwayAirspaceOffset(float along, float lateral, float length)
+    private static float RunwayAirspaceOffset(float along, float lateral, float length, float stripHalf)
     {
         float beyond = Mathf.Max(0f, Mathf.Max(-along, along - length));
         float approach = beyond * (Constants.RUNWAY_AIRSPACE_HEIGHT_M / Constants.RUNWAY_AIRSPACE_APPROACH_LENGTH_M);
-        float stripHalf = Constants.RUNWAY_AIRSPACE_STRIP_HALF_M + beyond * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
-        float transitional = Mathf.Max(0f, Mathf.Abs(lateral) - stripHalf)
+        float half = stripHalf + beyond * Constants.RUNWAY_AIRSPACE_APPROACH_SPREAD;
+        float transitional = Mathf.Max(0f, Mathf.Abs(lateral) - half)
             * (Constants.RUNWAY_AIRSPACE_HEIGHT_M / Constants.RUNWAY_AIRSPACE_SIDE_M);
         return approach + transitional;
     }
@@ -261,7 +262,7 @@ public partial class RoadPlanManager
                     float along = px * ux + pz * uz;
                     float lateral = pz * ux - px * uz;
                     if (along >= 0f && along <= length && Mathf.Abs(lateral - axisRight) <= halfWidth) continue;
-                    float offset = RunwayAirspaceOffset(along, lateral, length);
+                    float offset = RunwayAirspaceOffset(along, lateral, length, Constants.RUNWAY_AIRSPACE_TERRAIN_STRIP_HALF_M);
                     if (offset >= height) continue;
                     if (!Utils.IsWithinCityMap(cx, cz)) continue;
                     float ceiling = EvalElev(along) + offset;
