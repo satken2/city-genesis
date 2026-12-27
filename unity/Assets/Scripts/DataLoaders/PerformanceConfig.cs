@@ -29,25 +29,26 @@ public static class PerformanceConfig
             return Mathf.Max(0.05f, Mathf.Min(maxSlice, FrameBudgetMs - (float)RenderWorkScheduler.UsedMs));
         }
     }
-    /// <summary>
-    /// Maximum per-frame processing time (milliseconds) for operations such as coroutine object generation.
-    /// During hidden initial loading, dedicate most of each frame (100ms) to building the scene while keeping
-    /// the window responsive. During interactive play, use a fixed share of the actual frame time, never less
-    /// than that share of the target frame time.
-    /// </summary>
+    /// <summary>操作中は通常の予算に戻し、黒画面でのロード中は生成を優先する。</summary>
     public static float FrameBudgetMs
     {
         get
         {
             if (IsInitialLoading) return 100f;
-            float targetFps = Application.targetFrameRate > 0
-                ? Application.targetFrameRate
-                : 60f;
-            // Fraction of frame time allocated to coroutine work.
-            // Remaining time is used for rendering, physics, input, etc.
-            const float budgetRatio = 0.25f;
-            float frameTime = Mathf.Max(1000f / targetFps, Time.smoothDeltaTime * 1000f);
-            return Mathf.Max(2f, frameTime * budgetRatio);
+            int fps = Application.targetFrameRate;
+            return InteractiveBudget(1000f / (fps > 0 ? fps : 60), Time.smoothDeltaTime * 1000f,
+                Time.unscaledDeltaTime * 1000f, (float)RenderWorkScheduler.LastFrameMs, LodCamera.Settled);
         }
+    }
+
+    internal static float InteractiveBudget(float targetMs, float smoothMs, float elapsedMs, float usedMs, bool settled)
+    {
+        float normal = Mathf.Max(2f, Mathf.Max(targetMs, smoothMs) * .25f);
+        if (!settled) return normal;
+
+        // FPS制限の待ち時間もフレーム時間に含まれる。静止中は前回の実費から少しずつ枠を広げ、
+        // 目標を超過した分はすぐに引く。生成が途切れた後に大きな枠を持ち越さない。
+        float next = Mathf.Min(targetMs * .6f, usedMs + .5f);
+        return Mathf.Max(normal, next - Mathf.Max(0f, elapsedMs - targetMs));
     }
 }

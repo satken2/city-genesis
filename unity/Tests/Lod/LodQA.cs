@@ -104,8 +104,19 @@ public static class LodQA
         yield return InterruptedPathResponse();
         yield return TerrainFollowReuse();
         yield return MeshBakeLifetime();
+        var cameraObject = new GameObject("SchedulerCamera");
+        var camera = cameraObject.AddComponent<Camera>();
+        camera.orthographic = true;
+        Static("LodCamera","Sample",camera,0d,.1f,false);
+        camera.transform.position += Vector3.right * .1f;
+        Static("LodCamera","Sample",camera,.1d,.1f,false);
         yield return Scheduler();
         yield return SchedulerThroughput();
+        Static("LodCamera","Sample",camera,.6d,.1f,false);
+        yield return SettledGeneration();
+        GenerationBudget();
+        Static("LodCamera","Reset");
+        Object.Destroy(cameraObject);
         yield return AtomicTerrain();
         yield return BuildingBatches();
         yield return BuildingExterior();
@@ -674,6 +685,10 @@ public static class LodQA
         var camera = new GameObject("BuildingReturnCamera").AddComponent<Camera>(); camera.tag = "MainCamera";
         camera.transform.position = new Vector3(250, 80, -200);
         var go = new GameObject("BuildingReturnQA"); go.SetActive(false);
+        var city = Static("CityDataCache", "Ensure");
+        var register = Type("CityDataCache").GetMethod("Register", new[] { Type("GeneratedModels.BuildingSummary") });
+        var fade = Type("GraphicsConfig").GetField("BuildingFade");
+        object previousFade = fade.GetValue(null);
         var manager = go.AddComponent(Type("BuildingManager"));
         var terrain = go.AddComponent(Type("TerrainManager"));
         Static("Utils", "RegisterTerrainManager", terrain);
@@ -703,10 +718,13 @@ public static class LodQA
         }
         try
         {
+            // 退避直後の再利用を検査するので、旧メッシュをフェード終了まで画面に残さない。
+            fade.SetValue(null, false);
             for (int i = 0; i < 128; i++)
             {
                 int id = 81000 + i;
                 var data = Summary(id); summaries.Add(data);
+                register.Invoke(city, new[] { data });
                 Call(manager, "RegisterBuildingDataToCache", data);
                 var detail = new GameObject("CachedDetail" + id); details.Add(detail);
                 var cp = (List<object>)Field(data, "center_point");
@@ -853,6 +871,7 @@ public static class LodQA
             Call(manager, "PrepareBuildingRepresentation", summaries[2], true, Lod(3));
             Check(ReferenceEquals(active[81002], visible) && pending.Count == 1, "Repeated close request replaced available normal detail with a box");
             var unrelated = Summary(81999);
+            register.Invoke(city, new[] { unrelated });
             Call(manager, "PrepareBuildingRepresentation", unrelated, true, Lod(2));
             Check(active.Contains(81999) && pending.Contains(81999), "First visit did not show a preview while detail was queued");
             Call(manager, "CreateFarBuildingObject", summaries[3]);
@@ -872,7 +891,9 @@ public static class LodQA
         }
         finally
         {
+            fade.SetValue(null, previousFade);
             Call(manager, "ClearAllCells");
+            Call(city, "Clear");
             Static("Utils", "RegisterTerrainManager", (object)null);
             var batcher = (Component)Type("FarBuildingBatcher").GetField("instance", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
             if (batcher != null) Object.Destroy(batcher.gameObject);
@@ -1383,6 +1404,66 @@ public static class LodQA
         meshes.Add(new CombineInstance { mesh = mesh, transform = Matrix4x4.identity });
         meshes.Add(new CombineInstance { mesh = mesh, transform = Matrix4x4.Translate(Vector3.right*2) });
         materials.Add(exteriorMaterial); materials.Add(exteriorMaterial);
+    }
+    static void GenerationBudget()
+    {
+        float Budget(float used, float elapsed, bool settled = true) =>
+            (float)Static("PerformanceConfig", "InteractiveBudget", 16f, 16f, elapsed, used, settled);
+        Check(Budget(4f, 16f) > 4f && Budget(10f, 16f) < 10f, "Settled budget growth or cap failed");
+        Check(Budget(9f, 19f) < 9f && Budget(35f, 40f) == 4f, "Slow frames kept extra work");
+        Check(Budget(9f, 16f, false) == 4f && Budget(0f, 16f) == 4f, "Motion or idle kept extra work");
+    }
+    static IEnumerator SettledGeneration()
+    {
+        int oldFps = Application.targetFrameRate;
+        Application.targetFrameRate = 60;
+        object resume = Type("RenderWorkScheduler").GetField("Continue").GetValue(null);
+        int firstGround = -1, lastGround = -1;
+        const int total = 600;
+        var root = new GameObject("DenseSiteQA");
+        var buildType = Type("BuildingExteriorRenderer").GetNestedType("Build");
+        var job = Delegate.CreateDelegate(buildType, typeof(LodQA).GetMethod("ExteriorJob", BindingFlags.Static | BindingFlags.NonPublic));
+        exteriorMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        var panels = new List<Component>();
+        IEnumerator Bodies()
+        {
+            // 本体は一定時間の模擬負荷にし、地面は実際の生成・表示経路を使う。
+            for (int i = 0; i < total; i++)
+            {
+                var timer = Stopwatch.StartNew();
+                var go = new GameObject();
+                go.transform.SetParent(root.transform, false);
+                var component = go.AddComponent(Type("BuildingExteriorRenderer"));
+                var jobs = (IList)Activator.CreateInstance(Type("BuildingExteriorRenderer+Jobs"));
+                jobs.Add(job);
+                Set(jobs, "GroundCount", 1);
+                Call(component, "Configure", jobs);
+                panels.Add(component);
+                while (timer.Elapsed.TotalMilliseconds < .5) { }
+                yield return resume;
+            }
+        }
+        var watch = Stopwatch.StartNew();
+        int startFrame = Time.frameCount;
+        Static("RenderWorkScheduler","Start",host,Bodies(),"QA.Bodies");
+        while (watch.Elapsed.TotalSeconds < 12)
+        {
+            yield return null;
+            if (panels.Count == 0) continue;
+            if (firstGround < 0 && panels[0].transform.childCount > 0) firstGround = panels.Count;
+            if (panels.Count == total && panels.TrueForAll(p => p.transform.childCount == 1))
+            {
+                lastGround = Time.frameCount - startFrame;
+                break;
+            }
+        }
+        results.Add($"Dense site: first panel at {firstGround}/{total} bodies, all panels in {lastGround} frames ({watch.ElapsedMilliseconds} ms)");
+        Application.targetFrameRate = oldFps;
+        Object.Destroy(root);
+        Object.Destroy(exteriorMaterial);
+        yield return null;
+        Check(lastGround > 0, "Ground panels did not finish");
+        Check(firstGround >= 0 && firstGround < total, "Ground panels starved behind generation");
     }
     static IEnumerator BuildingExterior()
     {

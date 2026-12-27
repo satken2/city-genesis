@@ -6,7 +6,7 @@ using LotPass = OpenSpaceBuildingMeshBuilder.LotPass;
 
 /// <summary>
 /// 本体の後に、準備が済んだ地面・舗装、大型の配置物、細部の順に作る。同じ段階ではカメラに近い建物を優先する。
-/// 通常の生成後に残った時間を全棟で共有し、退避中の建物は再表示時に未完了の仕事から再開する。
+/// 地面・舗装は本体と同じ優先度で進め、敷地装飾は余った時間で作る。退避した建物は再表示時に途中から再開する。
 /// </summary>
 public sealed class BuildingExteriorRenderer : MonoBehaviour
 {
@@ -34,9 +34,9 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     internal static bool HasCapturedWork => HasWork(Capture);
 
     private static readonly StageMarker jobMarker = new StageMarker("Building.Exterior");
-    private static readonly HashSet<BuildingExteriorRenderer> pending = new HashSet<BuildingExteriorRenderer>();
+    private static readonly WorkQueue ground = new WorkQueue(RenderWorkPriority.Normal);
+    private static readonly WorkQueue decorations = new WorkQueue(RenderWorkPriority.Low);
     private static ExteriorWorkHost host;
-    private static Coroutine worker;
     private List<Build> jobs;
     private OpenSpaceBuildingMeshBuilder.DeferredLot lot;
     private int completed;
@@ -45,6 +45,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     public bool IsComplete => jobs == null;
     private bool HasGround => jobs is Jobs queue && completed < queue.GroundCount;
     private LotPass Stage => HasGround ? LotPass.Paving : lot?.Pass ?? LotPass.Details;
+    private WorkQueue Queue => Stage == LotPass.Paving ? ground : decorations;
 
     /// <summary>Persistent host running site decoration jobs for all buildings. Recreated if destroyed.</summary>
     private static ExteriorWorkHost Host
@@ -73,42 +74,54 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         if (jobs == null || (lot == null && completed >= jobs.Count) || !isActiveAndEnabled) return;
         position = transform.position;
         if (BackgroundWork.SupportsThreads && !LodCamera.Fast) lot?.Entry.TryStart();
-        pending.Add(this);
-        // The worker stops together with a destroyed host, so a missing host means it must be restarted.
-        if (worker == null || host == null)
-            worker = RenderWorkScheduler.Start(Host, Work(), "BuildingExterior", () => pending.Count > 0,
-                RenderWorkPriority.Low, HasPendingGround);
+        Queue.Add(this);
     }
 
-    private static bool HasPendingGround()
+    private void OnDisable()
     {
-        foreach (var item in pending)
-            if (item.Stage == LotPass.Paving) return true;
-        return false;
+        ground.pending.Remove(this);
+        decorations.pending.Remove(this);
     }
 
-    private void OnDisable() => pending.Remove(this);
-
-    private static IEnumerator Work()
+    private sealed class WorkQueue
     {
-        try
+        internal readonly HashSet<BuildingExteriorRenderer> pending = new HashSet<BuildingExteriorRenderer>();
+        private readonly RenderWorkPriority priority;
+        private Coroutine worker;
+
+        internal WorkQueue(RenderWorkPriority priority) => this.priority = priority;
+
+        internal void Add(BuildingExteriorRenderer item)
         {
-            while (pending.Count > 0)
+            pending.Add(item);
+            if (worker == null || host == null)
+                worker = RenderWorkScheduler.Start(Host, Work(), "BuildingExterior", () => pending.Count > 0,
+                    priority, () => this == ground && pending.Count > 0);
+        }
+
+        private IEnumerator Work()
+        {
+            try
             {
-                if (LodCamera.Fast) { yield return null; continue; }
-                var next = Nearest();
-                if (next == null) { yield return null; continue; }
-                next.BuildNext();
-                yield return RenderWorkScheduler.Continue;
+                while (pending.Count > 0)
+                {
+                    var next = LodCamera.Fast ? null : Nearest(pending);
+                    if (next == null) { yield return null; continue; }
+                    next.BuildNext();
+                    // 舗装の生成中にも地面パネルが追加されるので、生成後の段階で振り分ける。
+                    if (next.IsComplete) pending.Remove(next);
+                    else if (next.Queue != this && pending.Remove(next)) next.Queue.Add(next);
+                    yield return RenderWorkScheduler.Continue;
+                }
+            }
+            finally
+            {
+                worker = null;
             }
         }
-        finally
-        {
-            worker = null;
-        }
     }
 
-    private static BuildingExteriorRenderer Nearest()
+    private static BuildingExteriorRenderer Nearest(HashSet<BuildingExteriorRenderer> pending)
     {
         Camera cam = Camera.main;
         Vector3 camPos = cam != null ? cam.transform.position : Vector3.zero;
@@ -227,7 +240,6 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         if (completed >= jobs.Count && lot == null)
         {
             jobs = null;
-            pending.Remove(this);
             BuildingPresentation.OnExteriorComplete(gameObject);
         }
     }
