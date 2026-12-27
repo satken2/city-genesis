@@ -1547,82 +1547,30 @@ public partial class CameraController : MonoBehaviour
         return null;
     }
 
-    /// <summary>
-    /// Check whether the mouse is over an edited parcel/earthworks/resource-area vertex or a road editing handle.
-    /// Used to prevent camera dragging from starting on editing handles.
-    /// </summary>
     private bool IsMouseOverEditHandle()
     {
+        var input = InputHandler.Instance;
+        if (input == null) return false;
+
+        // 編集開始時に生成されるため、未使用のモードまで調べると押下のたびにシーン全体を検索してしまう。
+        static T GetEditor<T>(ref T editor) where T : MonoBehaviour
+        {
+            if (editor == null) editor = FindAnyObjectByType<T>();
+            return editor;
+        }
+
         Vector2 mouseScreen = InputUtil.MousePosition;
-
-        // ParcelShapeEditManager vertex hit test.
-        if (parcelShapeEditManagerRef == null) parcelShapeEditManagerRef = FindAnyObjectByType<ParcelShapeEditManager>();
-        var parcelShapeEditManager = parcelShapeEditManagerRef;
-        if (parcelShapeEditManager != null && parcelShapeEditManager.IsEditMode)
+        return input.GetMode(InputObjectType.TERRAIN) switch
         {
-            if (parcelShapeEditManager.IsMouseOverVertex(mouseScreen, cam))
-            {
-                return true;
-            }
-        }
-
-        // GradingAreaEditManager vertex hit test for drawing earthworks areas. IsMouseOverVertex is true only during the Editing phase.
-        if (gradingAreaEditManagerRef == null) gradingAreaEditManagerRef = FindAnyObjectByType<GradingAreaEditManager>();
-        if (gradingAreaEditManagerRef != null && gradingAreaEditManagerRef.IsEditMode
-            && gradingAreaEditManagerRef.IsMouseOverVertex(mouseScreen, cam))
-        {
-            return true;
-        }
-
-        // SuburbBlockEditManager vertex hit test for drawing suburban block polygons.
-        if (suburbBlockEditManagerRef == null) suburbBlockEditManagerRef = FindAnyObjectByType<SuburbBlockEditManager>();
-        if (suburbBlockEditManagerRef != null && suburbBlockEditManagerRef.IsEditMode
-            && suburbBlockEditManagerRef.IsMouseOverVertex(mouseScreen, cam))
-        {
-            return true;
-        }
-
-        // ResourceAreaEditManager vertex hit test for drawing resource areas. IsMouseOverVertex is true only during the Editing phase.
-        if (resourceAreaEditManagerRef == null) resourceAreaEditManagerRef = FindAnyObjectByType<ResourceAreaEditManager>();
-        if (resourceAreaEditManagerRef != null && resourceAreaEditManagerRef.IsEditMode
-            && resourceAreaEditManagerRef.IsMouseOverVertex(mouseScreen, cam))
-        {
-            return true;
-        }
-
-        // RoadPlanManager editing-handle hit test.
-        if (roadPlanManagerRef == null) roadPlanManagerRef = FindAnyObjectByType<RoadPlanManager>();
-        var roadPlanManager = roadPlanManagerRef;
-        if (roadPlanManager != null && roadPlanManager.IsEditMode)
-        {
-            if (roadPlanManager.IsMouseOverEditHandle(mouseScreen, cam))
-            {
-                return true;
-            }
-        }
-
-        // TransitPlanManager circuit-point and section hit tests. Keep stop/waypoint movement and dragging a section to insert
-        // a waypoint from being captured by camera panning (IsMouseOverDraggable is true only during editing).
-        if (transitPlanManagerRef == null) transitPlanManagerRef = FindAnyObjectByType<TransitPlanManager>();
-        if (transitPlanManagerRef != null && transitPlanManagerRef.IsMouseOverDraggable(mouseScreen))
-        {
-            return true;
-        }
-
-        // ConnectorEditManager terminal-marker hit test.
-        // Suppress camera movement for drags starting on markers so terminal nodes can be dragged
-        // (otherwise CameraController, with its earlier DefaultExecutionOrder,
-        // would commit a camera drag and consume InputHandler's drag start).
-        var connectorEditManager = ConnectorEditManager.Instance;
-        if (connectorEditManager != null && connectorEditManager.IsEditMode)
-        {
-            if (connectorEditManager.IsMouseOverConnector(mouseScreen, cam))
-            {
-                return true;
-            }
-        }
-
-        return false;
+            InputMode.MODE_PARCEL_SHAPE_EDIT => GetEditor(ref parcelShapeEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
+            InputMode.MODE_EDIT_GRADING => GetEditor(ref gradingAreaEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
+            InputMode.MODE_EDIT_SUBURB => GetEditor(ref suburbBlockEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
+            InputMode.MODE_EDIT_RESOURCE => GetEditor(ref resourceAreaEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
+            InputMode.MODE_ROAD_CONSTRUCTION or InputMode.MODE_EDIT => GetEditor(ref roadPlanManagerRef)?.IsMouseOverEditHandle(mouseScreen, cam) == true,
+            InputMode.MODE_EDIT_TRANSIT => GetEditor(ref transitPlanManagerRef)?.IsMouseOverDraggable(mouseScreen) == true,
+            InputMode.MODE_EDIT_CONNECTOR => ConnectorEditManager.Instance != null && ConnectorEditManager.Instance.IsMouseOverConnector(mouseScreen, cam),
+            _ => false
+        };
     }
 
     /// <summary>
