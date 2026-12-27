@@ -64,6 +64,8 @@
     "startSettings": "開局設定",
     "startSettingsHint": "勾選了「可變更」的項目可以在開始遊戲時變更。",
     "changeableOption": "可變更",
+    "disabledAchievements": "無法解鎖的成就",
+    "disabledAchievementsHint": "勾選的成就無法在以此場景開始的城市中解鎖。",
     "englishRequired": "需要填寫英文。標題必須有英文，填寫其他項目時也需要英文。",
     "signing": {
       "button": "簽署",

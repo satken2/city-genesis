@@ -64,6 +64,8 @@
     "startSettings": "시작 설정",
     "startSettingsHint": "‘변경 가능’ 체크박스를 켠 항목은 게임을 시작할 때 바꿀 수 있습니다.",
     "changeableOption": "변경 가능",
+    "disabledAchievements": "해제할 수 없는 도전 과제",
+    "disabledAchievementsHint": "체크한 도전 과제는 이 시나리오에서 시작한 도시에서는 해제되지 않습니다.",
     "englishRequired": "영어 입력이 필요합니다. 제목은 영어가 필수이며, 다른 항목을 쓸 때도 영어를 함께 써 주세요.",
     "signing": {
       "button": "서명",

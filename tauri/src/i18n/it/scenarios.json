@@ -64,6 +64,8 @@
     "startSettings": "Impostazioni iniziali",
     "startSettingsHint": "Le voci con la casella “Modificabile” selezionata si potranno cambiare all'inizio della partita.",
     "changeableOption": "Modificabile",
+    "disabledAchievements": "Obiettivi disattivati",
+    "disabledAchievementsHint": "Gli obiettivi selezionati non possono essere sbloccati nelle città avviate da questo scenario.",
     "englishRequired": "Serve il testo in inglese. Il titolo in inglese è obbligatorio e, se compili altre voci, scrivile anche in inglese.",
     "signing": {
       "button": "Firma",

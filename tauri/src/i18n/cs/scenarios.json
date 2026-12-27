@@ -64,6 +64,8 @@
     "startSettings": "Počáteční nastavení",
     "startSettingsHint": "Položky se zaškrtnutou volbou „Lze změnit“ lze upravit při zahájení hry.",
     "changeableOption": "Lze změnit",
+    "disabledAchievements": "Zakázané úspěchy",
+    "disabledAchievementsHint": "Zaškrtnuté úspěchy nelze odemknout ve městech zahájených z tohoto scénáře.",
     "englishRequired": "Je nutný anglický text. Název musí mít anglickou verzi a každá další vyplněná položka také.",
     "signing": {
       "button": "Podepsat",

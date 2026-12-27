@@ -64,6 +64,8 @@
     "startSettings": "Startinställningar",
     "startSettingsHint": "Inställningar där ”Kan ändras” är ikryssat kan ändras när spelet startas.",
     "changeableOption": "Kan ändras",
+    "disabledAchievements": "Inaktiverade prestationer",
+    "disabledAchievementsHint": "Markerade prestationer kan inte låsas upp i städer som startats från det här scenariot.",
     "englishRequired": "Engelsk text krävs. Titeln måste finnas på engelska, och alla andra fält du fyller i behöver också engelska.",
     "signing": {
       "button": "Signera",

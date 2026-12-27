@@ -64,6 +64,8 @@
     "startSettings": "Kezdési beállítások",
     "startSettingsHint": "Azok az elemek, amelyeknél a „Módosítható” jelölőnégyzet be van jelölve, a játék indításakor módosíthatók.",
     "changeableOption": "Módosítható",
+    "disabledAchievements": "Letiltott teljesítmények",
+    "disabledAchievementsHint": "A bejelölt teljesítmények nem oldhatók fel az ebből a forgatókönyvből indított városokban.",
     "englishRequired": "Angol nyelvű szöveg megadása kötelező. A címet angolul is meg kell adni, és minden más kitöltött mezőhöz is kell angol szöveg.",
     "signing": {
       "button": "Aláírás",

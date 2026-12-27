@@ -64,6 +64,8 @@
     "startSettings": "Starteinstellungen",
     "startSettingsHint": "Einträge, bei denen das Kontrollkästchen „Änderbar“ aktiviert ist, können beim Spielstart geändert werden.",
     "changeableOption": "Änderbar",
+    "disabledAchievements": "Deaktivierte Errungenschaften",
+    "disabledAchievementsHint": "Ausgewählte Errungenschaften können in Städten, die aus diesem Szenario gestartet wurden, nicht freigeschaltet werden.",
     "englishRequired": "Englischer Text ist erforderlich. Der Titel muss auf Englisch angegeben werden, und wenn Sie weitere Felder ausfüllen, geben Sie auch diese auf Englisch an.",
     "signing": {
       "button": "Signieren",

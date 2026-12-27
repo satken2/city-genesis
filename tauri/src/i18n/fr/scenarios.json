@@ -64,6 +64,8 @@
     "startSettings": "Paramètres de départ",
     "startSettingsHint": "Les éléments dont la case « Modifiable » est cochée peuvent être modifiés au début de la partie.",
     "changeableOption": "Modifiable",
+    "disabledAchievements": "Succès désactivés",
+    "disabledAchievementsHint": "Les succès cochés ne peuvent pas être débloqués dans les villes commencées à partir de ce scénario.",
     "englishRequired": "Le texte en anglais est requis. Le titre doit avoir de l'anglais, et tout autre champ rempli en a aussi besoin.",
     "signing": {
       "button": "Signer",

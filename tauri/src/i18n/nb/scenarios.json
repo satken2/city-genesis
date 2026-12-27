@@ -64,6 +64,8 @@
     "startSettings": "Startinnstillinger",
     "startSettingsHint": "Innstillinger der «Kan endres» er krysset av, kan endres når et spill startes.",
     "changeableOption": "Kan endres",
+    "disabledAchievements": "Deaktiverte prestasjoner",
+    "disabledAchievementsHint": "Avkryssede prestasjoner kan ikke låses opp i byer som startes fra dette scenariet.",
     "englishRequired": "Engelsk tekst er påkrevd. Tittelen må ha engelsk, og andre felt du fyller ut, må også ha engelsk.",
     "signing": {
       "button": "Signer",

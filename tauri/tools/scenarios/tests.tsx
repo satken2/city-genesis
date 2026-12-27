@@ -32,7 +32,8 @@ Object.assign(globalThis, { window, document: window.document, HTMLElement: wind
   IS_REACT_ACT_ENVIRONMENT: true });
 const entry = { id: "local~mine", is_scenario: true, saved_at: "20261003_215934", scenario_title: { en: "My scenario" } as Record<string, string>, author: "Author",
   scenario_description: { en: "Description", ja: "説明" }, scenario_goals: [{ en: "First goal" }, { en: "Second goal" }], language: "ja",
-  scenario_city_name: { ja: "見本市", en: "Sample Town" }, scenario_fixed_options: ["simulation_days"], simulation_days: 30, asset_pack: "standard",
+  scenario_city_name: { ja: "見本市", en: "Sample Town" }, scenario_fixed_options: ["simulation_days"],
+  scenario_disabled_achievements: ["POPULATION_10K"], simulation_days: 30, asset_pack: "standard",
   map_width: 2000, map_height: 1000, ground_cover: 4 as number | undefined, climate: climate("島の気候"),
   saved_core_version: "1.0.0", created_core_version: "1.0.0", compatibility: { loadable: true }, origin: "local",
   read_only: false, encrypted: false, required_packs: [], pack_status: {}, official: false };
@@ -71,7 +72,8 @@ const saveEntry = { id: "", city_name: "港町", save_name: "", population: 1234
   saved_at: "20260930_120000", is_scenario: false, language: "ja", saved_core_version: "1.0.0", created_core_version: "1.0.0",
   compatibility: { loadable: true }, required_packs: [], pack_status: {} };
 const playingCity = { name: "港町", scenario_title: { en: "Port" }, scenario_description: {},
-  scenario_city_name: { en: "Port Town" }, scenario_fixed_options: ["ground_cover"], simulation_days: 30, climate: climate("港の気候"), ground_cover: 1, asset_pack: "standard" };
+  scenario_city_name: { en: "Port Town" }, scenario_fixed_options: ["ground_cover"],
+  scenario_disabled_achievements: ["BUS_LINES_1"], simulation_days: 30, climate: climate("港の気候"), ground_cover: 1, asset_pack: "standard" };
 /** 変更系の要求(保存・シナリオ作成・画像の保留)だけを拾う。一覧・詳細の取得はほかの分岐が返す */
 function saveMenuResponse(url: string, init?: RequestInit): Response | null {
   const method = init?.method ?? "GET";
@@ -550,12 +552,16 @@ const creditsBox = [...container.querySelectorAll<HTMLTextAreaElement>("textarea
   .find(box => !container.querySelector(".localized-text__panel")?.contains(box))!;
 assert.equal(creditsBox.value, "");
 await act(async () => { setText(creditsBox, "Source — https://example.com/dem"); });
+const achievementBox = (id: string) => container.querySelector<HTMLInputElement>(`.scenario-achievement-item[data-achievement=${id}] input[type=checkbox]`)!;
+assert.ok(achievementBox("POPULATION_10K").checked && !achievementBox("POPULATION_100K").checked, "disabled achievements reflect the scenario");
+await act(async () => { achievementBox("POPULATION_100K").click(); });
 await submit();
 assert.equal(metadataWritten.scenario_credits, "Source — https://example.com/dem");
 assert.deepEqual(metadataWritten.scenario_title, { en: "My scenario" });
 assert.deepEqual(metadataWritten.scenario_description, { ja: "説明", en: "Description" });
 assert.deepEqual(metadataWritten.scenario_city_name, { ja: "見本市", en: "Sample Town" });
 assert.deepEqual(metadataWritten.scenario_fixed_options, ["play_mode", "simulation_days", "ground_cover", "free_supply"]);
+assert.deepEqual(metadataWritten.scenario_disabled_achievements, ["POPULATION_10K", "POPULATION_100K"]);
 assert.equal(metadataWritten.play_mode, PLAY_MODE_DIORAMA);
 assert.deepEqual([metadataWritten.simulation_days, metadataWritten.ground_cover, metadataWritten.asset_pack], [7, 4, "standard"]);
 assert.equal(metadataWritten.author, entry.author);
@@ -991,8 +997,8 @@ await settle();
 const createdScenario = saveRequests.find(request => request.url.endsWith("/api/v1/scenario-tools"));
 assert.ok(createdScenario && createdScenario.method === "POST", "saving creates a new scenario");
 const createdBody = JSON.parse(String(createdScenario!.body));
-assert.deepEqual([createdBody.scenario_title, createdBody.scenario_city_name, createdBody.scenario_fixed_options],
-  [{ en: "Port" }, { en: "Port Town" }, ["ground_cover"]], "the playing city's introduction is the starting point");
+assert.deepEqual([createdBody.scenario_title, createdBody.scenario_city_name, createdBody.scenario_fixed_options, createdBody.scenario_disabled_achievements],
+  [{ en: "Port" }, { en: "Port Town" }, ["ground_cover"], ["BUS_LINES_1"]], "the playing city's introduction is the starting point");
 assert.ok(lastCall("request_thumbnail_capture"), "without a chosen image the 3D view is captured first");
 assert.ok(state.emitted.includes("scenarios:changed"));
 await act(async () => { root.unmount(); });

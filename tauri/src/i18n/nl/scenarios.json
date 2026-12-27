@@ -64,6 +64,8 @@
     "startSettings": "Startinstellingen",
     "startSettingsHint": "Onderdelen waarbij “Aanpasbaar” is aangevinkt, kunnen bij het starten van een spel worden gewijzigd.",
     "changeableOption": "Aanpasbaar",
+    "disabledAchievements": "Uitgeschakelde prestaties",
+    "disabledAchievementsHint": "Aangevinkte prestaties kunnen niet worden ontgrendeld in steden die vanuit dit scenario zijn gestart.",
     "englishRequired": "Engelse tekst is verplicht. De titel moet in het Engels, en elk ander veld dat je invult ook.",
     "signing": {
       "button": "Ondertekenen",

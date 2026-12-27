@@ -64,6 +64,8 @@
     "startSettings": "開始設定",
     "startSettingsHint": "「変更可能」のチェックボックスをオンにした項目は、ゲーム開始時に変更できます。",
     "changeableOption": "変更可能",
+    "disabledAchievements": "解除できない実績",
+    "disabledAchievementsHint": "チェックを入れた実績は、このシナリオから始めた都市では解除されません。",
     "englishRequired": "英語の入力が必要です。タイトルは英語が必須で、ほかの項目も書くなら英語も書いてください。",
     "signing": {
       "button": "署名",

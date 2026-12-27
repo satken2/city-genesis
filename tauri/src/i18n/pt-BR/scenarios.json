@@ -64,6 +64,8 @@
     "startSettings": "Configurações iniciais",
     "startSettingsHint": "Os itens com a caixa “Alterável” marcada podem ser alterados ao iniciar o jogo.",
     "changeableOption": "Alterável",
+    "disabledAchievements": "Conquistas desativadas",
+    "disabledAchievementsHint": "As conquistas marcadas não podem ser desbloqueadas em cidades iniciadas a partir deste cenário.",
     "englishRequired": "É necessário texto em inglês. O título deve estar em inglês, e qualquer outro campo preenchido também precisa de texto em inglês.",
     "signing": {
       "button": "Assinar",

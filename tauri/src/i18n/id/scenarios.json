@@ -64,6 +64,8 @@
     "startSettings": "Pengaturan awal",
     "startSettingsHint": "Item dengan kotak centang “Dapat diubah” yang aktif dapat diubah saat memulai permainan.",
     "changeableOption": "Dapat diubah",
+    "disabledAchievements": "Pencapaian dinonaktifkan",
+    "disabledAchievementsHint": "Pencapaian yang dicentang tidak dapat dibuka di kota yang dimulai dari skenario ini.",
     "englishRequired": "Teks bahasa Inggris wajib diisi. Judul wajib dalam bahasa Inggris, dan jika Anda mengisi kolom lain, sertakan juga bahasa Inggrisnya.",
     "signing": {
       "button": "Tandatangani",

@@ -64,6 +64,8 @@
     "startSettings": "Setări de început",
     "startSettingsHint": "Elementele cu caseta „Modificabil” bifată pot fi schimbate la începutul jocului.",
     "changeableOption": "Modificabil",
+    "disabledAchievements": "Realizări dezactivate",
+    "disabledAchievementsHint": "Realizările bifate nu pot fi deblocate în orașele începute din acest scenariu.",
     "englishRequired": "Este necesar textul în engleză. Titlul trebuie să aibă variantă în engleză, iar orice alt câmp completat trebuie să aibă și el text în engleză.",
     "signing": {
       "button": "Semnează",

@@ -64,6 +64,8 @@
     "startSettings": "Thiết lập khi bắt đầu",
     "startSettingsHint": "Các mục có đánh dấu ô “Có thể thay đổi” có thể được thay đổi khi bắt đầu trò chơi.",
     "changeableOption": "Có thể thay đổi",
+    "disabledAchievements": "Thành tựu bị vô hiệu hóa",
+    "disabledAchievementsHint": "Các thành tựu được đánh dấu không thể mở khóa trong các thành phố bắt đầu từ kịch bản này.",
     "englishRequired": "Cần nhập tiếng Anh. Tiêu đề bắt buộc phải có tiếng Anh, và các mục khác nếu điền cũng cần có tiếng Anh.",
     "signing": {
       "button": "Ký",

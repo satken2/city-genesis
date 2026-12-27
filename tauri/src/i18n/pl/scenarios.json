@@ -64,6 +64,8 @@
     "startSettings": "Ustawienia początkowe",
     "startSettingsHint": "Ustawienia z zaznaczonym polem „Można zmienić” da się dostosować na początku gry.",
     "changeableOption": "Można zmienić",
+    "disabledAchievements": "Wyłączone osiągnięcia",
+    "disabledAchievementsHint": "Zaznaczonych osiągnięć nie można odblokować w miastach rozpoczętych z tego scenariusza.",
     "englishRequired": "Wymagany jest tekst po angielsku. Tytuł musi mieć wersję angielską, a każde inne wypełnione pole również wymaga wersji angielskiej.",
     "signing": {
       "button": "Podpisz",

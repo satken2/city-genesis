@@ -64,6 +64,8 @@
     "startSettings": "Configuración inicial",
     "startSettingsHint": "Los elementos con la casilla «Modificable» marcada se pueden cambiar al iniciar la partida.",
     "changeableOption": "Modificable",
+    "disabledAchievements": "Logros desactivados",
+    "disabledAchievementsHint": "Los logros marcados no se pueden desbloquear en las ciudades iniciadas desde este escenario.",
     "englishRequired": "Se requiere el texto en inglés. El título debe estar en inglés, y cualquier otro campo que completes también lo necesita.",
     "signing": {
       "button": "Firmar",

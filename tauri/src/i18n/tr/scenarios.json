@@ -64,6 +64,8 @@
     "startSettings": "Başlangıç ayarları",
     "startSettingsHint": "“Değiştirilebilir” onay kutusu işaretlenen ayarlar, oyun başlatılırken değiştirilebilir.",
     "changeableOption": "Değiştirilebilir",
+    "disabledAchievements": "Devre dışı başarımlar",
+    "disabledAchievementsHint": "İşaretli başarımlar, bu senaryodan başlatılan şehirlerde açılamaz.",
     "englishRequired": "İngilizce metin gereklidir. Başlık İngilizce olmak zorundadır; diğer alanları doldurursanız onlara da İngilizce yazın.",
     "signing": {
       "button": "İmzala",

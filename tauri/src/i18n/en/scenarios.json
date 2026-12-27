@@ -64,6 +64,8 @@
     "startSettings": "Start settings",
     "startSettingsHint": "Items with the “Changeable” checkbox on can be changed when starting a game.",
     "changeableOption": "Changeable",
+    "disabledAchievements": "Disabled achievements",
+    "disabledAchievementsHint": "Checked achievements cannot be unlocked in cities started from this scenario.",
     "englishRequired": "English text is required. The title must have English, and any other item you fill in also needs English.",
     "signing": {
       "button": "Sign",

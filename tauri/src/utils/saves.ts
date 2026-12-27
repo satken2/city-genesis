@@ -56,6 +56,8 @@ export type ScenarioEntry = CommonSaveEntry & {
   scenario_city_name?: LocalizedText;
   /** Start settings locked by the author. Players choose unlocked settings when starting a game. */
   scenario_fixed_options?: ScenarioStartOption[];
+  /** Steam achievement API names that cannot be unlocked in cities started from this scenario. */
+  scenario_disabled_achievements?: string[];
   author?: string;
   /** Attribution for terrain and geographic data. Show verbatim: providers prescribe the wording, so it is never translated. */
   scenario_credits?: string;

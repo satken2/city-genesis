@@ -66,6 +66,9 @@
 .scenario-start-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .scenario-start-changeable { display: inline-flex; align-items: center; gap: 6px; color: var(--ui-text-label); }
 .scenario-start-value { padding: 0 8px; color: var(--ui-text); } /* Align text starts with the select in the row below. */
+.scenario-achievements { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 12px; }
+.scenario-achievement-item { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ui-text-body); min-width: 0; }
+.scenario-achievement-item span { overflow-wrap: anywhere; }
 
 .scenario-sign h3, .scenario-sign p { margin: 0; overflow-wrap: anywhere; }
 .scenario-sign-types { display: flex; flex-direction: column; gap: .5rem; margin: 0; padding: 0; border: 0; min-width: 0; }

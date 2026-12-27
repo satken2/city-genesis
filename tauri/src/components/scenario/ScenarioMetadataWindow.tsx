@@ -15,6 +15,8 @@
  * - Show the city's naming language first in starting options. It cannot be edited here: changing language
  *   without renaming would break name-regeneration decisions at game start. Players may always change it, so
  *   Editable stays checked and cannot be cleared.
+ * - Select achievements that cannot be unlocked in cities started from this scenario
+ *   (scenario_disabled_achievements). Checked achievements are disabled.
  * - Creation mode (create) starts from the current city's introduction/options. Save creates a new scenario
  *   without overwriting existing ones. Nothing is written before saving, so cancellation leaves nothing behind.
  *   Before creation, stage the chosen image with the core for the next save; if none was chosen, capture the 3D
@@ -26,7 +28,7 @@ import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { AssetPackEntry, ScenarioEntry, ScenarioStartOption, captureSaveThumbnail, fetchAssetPacks, saveError, uploadScenarioThumbnail } from "../../utils/saves";
 import { compactLocalizedText, missingEnglish, resolveLocalizedText, type LocalizedText } from "../../utils/locale";
-import { ASSET_PACK_STANDARD, CITY_PLAY_MODES, GROUND_COVER_TYPES, PLAY_MODE_NORMAL, SIMULATION_DAYS_CHOICES } from "../../constants";
+import { ACHIEVEMENT_IDS, ASSET_PACK_STANDARD, CITY_PLAY_MODES, GROUND_COVER_TYPES, PLAY_MODE_NORMAL, SIMULATION_DAYS_CHOICES } from "../../constants";
 import { normalizeGroundCover } from "../terrain/terrainData";
 import { LocalizedTextFields } from "../common/LocalizedTextFields";
 import { ScenarioThumbnail } from "../common/ScenarioThumbnail";
@@ -43,8 +45,8 @@ const START_OPTIONS: ValueOption[] = ["play_mode", "simulation_days", "ground_co
 const ASSIST_OPTIONS: ScenarioStartOption[] = ["skip_construction", "free_supply"];
 
 /** Initial form data: saved scenario when editing; current city (GET /api/v1/city/) and city language when creating. */
-type ScenarioSource = Pick<ScenarioEntry, (typeof TEXT_KEYS)[number] | "scenario_fixed_options" | "author" | "language"
-  | "scenario_credits" | "play_mode" | "simulation_days" | "ground_cover" | "asset_pack">;
+type ScenarioSource = Pick<ScenarioEntry, (typeof TEXT_KEYS)[number] | "scenario_fixed_options" | "scenario_disabled_achievements"
+  | "author" | "language" | "scenario_credits" | "play_mode" | "simulation_days" | "ground_cover" | "asset_pack">;
 
 function startOptionsOf(source: ScenarioSource): Options {
   return {
@@ -65,6 +67,7 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
   const [credits, setCredits] = useState("");
   const [options, setOptions] = useState<Options | null>(null);
   const [fixed, setFixed] = useState<ScenarioStartOption[]>([]);
+  const [disabledAchievements, setDisabledAchievements] = useState<string[]>([]);
   const [assetPack, setAssetPack] = useState(ASSET_PACK_STANDARD);
   const [assetPacks, setAssetPacks] = useState<AssetPackEntry[]>([]);
   const [thumbnail, setThumbnail] = useState<File | null>(null);
@@ -79,6 +82,7 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
       setCredits(source.scenario_credits ?? "");
       setOptions(startOptionsOf(source));
       setFixed(source.scenario_fixed_options ?? []);
+      setDisabledAchievements(source.scenario_disabled_achievements ?? []);
       setAssetPack(source.asset_pack ?? ASSET_PACK_STANDARD);
       setLanguage(source.language);
     };
@@ -120,6 +124,7 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
       ...Object.fromEntries(TEXT_KEYS.map(key => [key, compactLocalizedText(texts[key])])),
       author, scenario_credits: credits, ...options, asset_pack: assetPack,
       scenario_fixed_options: [...START_OPTIONS, ...ASSIST_OPTIONS].filter(option => fixed.includes(option)),
+      scenario_disabled_achievements: ACHIEVEMENT_IDS.filter(id => disabledAchievements.includes(id)),
     });
     try {
       if (create) {
@@ -198,6 +203,25 @@ export function ScenarioMetadataWindow({ apiBaseUrl, scenarioId, create = false,
             <input type="checkbox" checked disabled readOnly />
             {t("scenarios.changeableOption")}
           </label>
+        </div>
+      </section>
+      <section className="scenario-group">
+        <h3 className="scenario-group-title">{t("scenarios.disabledAchievements")}</h3>
+        <p className="scenario-hint">{t("scenarios.disabledAchievementsHint")}</p>
+        <div className="scenario-achievements">
+          {ACHIEVEMENT_IDS.map(id => (
+            <label className="scenario-achievement-item" key={id} data-achievement={id} title={t(`steamAchievements.items.${id}.description`)}>
+              <input
+                type="checkbox"
+                checked={disabledAchievements.includes(id)}
+                disabled={busy}
+                onChange={e => setDisabledAchievements(prev => e.target.checked
+                  ? (prev.includes(id) ? prev : [...prev, id])
+                  : prev.filter(value => value !== id))}
+              />
+              <span>{t(`steamAchievements.items.${id}.name`)}</span>
+            </label>
+          ))}
         </div>
       </section>
       <label className="scenario-info__field"><span>{t("achievements.scenarioImageLabel")}</span>

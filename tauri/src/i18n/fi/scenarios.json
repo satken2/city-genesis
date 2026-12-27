@@ -64,6 +64,8 @@
     "startSettings": "Aloitusasetukset",
     "startSettingsHint": "Kohtia, joiden ”Muutettavissa”-valintaruutu on valittuna, voi muuttaa pelin alussa.",
     "changeableOption": "Muutettavissa",
+    "disabledAchievements": "Pois käytöstä olevat saavutukset",
+    "disabledAchievementsHint": "Valittuja saavutuksia ei voi avata kaupungeissa, jotka on aloitettu tästä skenaariosta.",
     "englishRequired": "Englanninkielinen teksti vaaditaan. Nimen on oltava englanniksi, ja muihinkin täyttämiisi kohtiin tarvitaan myös englanninkielinen teksti.",
     "signing": {
       "button": "Allekirjoita",
