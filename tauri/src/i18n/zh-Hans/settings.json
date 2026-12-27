@@ -34,6 +34,11 @@
       "capsule": "样式 2",
       "console": "样式 3"
     },
+    "indicatorColors": {
+      "label": "色阶",
+      "redGreen": "红绿",
+      "redBlue": "红蓝"
+    },
     "uiColorMode": {
       "label": "窗口配色模式",
       "description": "窗口背景的明暗",

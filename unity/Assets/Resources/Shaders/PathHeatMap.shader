@@ -3,6 +3,7 @@ Shader "Hidden/CityGenesis/PathHeatMap"
     Properties
     {
         _BaseColor("Color", Color) = (1,1,1,1)
+        _Building("Building", Float) = 0
         _EntranceCount("Entrance count", Float) = 0
     }
     SubShader
@@ -11,17 +12,22 @@ Shader "Hidden/CityGenesis/PathHeatMap"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         half4 _BaseColor;
+        half _Building;
         float _EntranceCount;
         // PathManager.MAX_INTERSECTION_CONNECTED_PATHS と同じ上限。
         float4 _EntranceEdges[32];
         half4 _EntranceColors[32];
 
-        struct Varyings { float4 positionCS : SV_POSITION; float2 localXZ : TEXCOORD0; };
-        Varyings Vert(float3 positionOS : POSITION)
+        struct Varyings { float4 positionCS : SV_POSITION; float2 localXZ : TEXCOORD0; half shade : TEXCOORD1; };
+        Varyings Vert(float3 positionOS : POSITION, float3 normalOS : NORMAL)
         {
             Varyings o;
             o.positionCS = TransformObjectToHClip(positionOS);
             o.localXZ = positionOS.xz;
+            // 日照の影響を受けず、建物の屋根と壁面の向きが分かる程度の陰影を残す。
+            o.shade = 1;
+            if (_Building > 0)
+                o.shade = saturate(0.76h + dot(TransformObjectToWorldNormal(normalOS), half3(-0.12h, 0.24h, 0.1h)));
             return o;
         }
 
@@ -35,7 +41,7 @@ Shader "Hidden/CityGenesis/PathHeatMap"
 
         half4 Frag(Varyings input) : SV_Target
         {
-            if (_EntranceCount == 0) return half4(_BaseColor.rgb, 1);
+            if (_EntranceCount == 0) return half4(_BaseColor.rgb * input.shade, 1);
 
             // 入口ごとに中心までの距離を単位にすれば、切断距離が違っても中心では全色が等しく混ざる。
             // 距離の逆数の4乗で重み付けし、切り口付近には接続道路の色を残す。

@@ -4,7 +4,7 @@
  * Popup opened from settings in the system tray or top menu. App.tsx's titlebar component provides the title
  * bar, so omit title/close controls here.
  *
- * Seven groups:
+ * 設定の分類ごとにタブを切り替える。
  * - General: language (SUPPORTED_LANGUAGES in utils/locale.ts), font size (large/medium/small presets or 8–32px
  *   custom input), UI theme and color mode (utils/settings.ts UI_THEMES・UI_COLOR_MODES), hint bar and citizen voice visibility,
  *   autosave, and the sky during a turn (TURN_SKIES).
@@ -49,9 +49,13 @@ import {
   resolveSupportedLanguage,
 } from "../../utils/locale";
 import { SettingsRow } from "../common/SettingsRow";
+import { FlatTabs } from "../common/FlatTabs";
 import { defaultCurrencyUnit } from "../../utils/money";
 import "./SettingsWindow.css";
 import { useHintbarText } from "../../utils/hintbar";
+
+const SETTINGS_TABS = ["general", "display", "graphics", "sound", "system", "about", "developer"] as const;
+type SettingsTab = (typeof SETTINGS_TABS)[number];
 
 /**
  * Preset display order, matching i18n settings.fontSize.<key>.
@@ -107,6 +111,7 @@ const COMPUTE_SETTING_ENABLED: boolean = false;
 export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.settings"));
+  const [activeTab, setActiveTab] = useState<SettingsTab>("general");
   const { fontSize, setFontSize, presetKey } = useFontSize();
 
   /**
@@ -434,11 +439,24 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   // Normalize region-specific language codes so the dropdown always has a selected option.
   const currentLanguage = resolveSupportedLanguage(i18n.language);
+  const panelProps = (id: SettingsTab) => ({
+    className: "settings-body",
+    role: "tabpanel",
+    id: `settings-panel-${id}`,
+    "aria-labelledby": `settings-tab-${id}`,
+    hidden: activeTab !== id,
+  });
 
   return (
-    <div className="settings-body">
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.general")}</h3>
+    <div className="settings-window">
+      <FlatTabs
+        tabs={SETTINGS_TABS.map((id) => ({ id, label: t(`settings.groups.${id}`) }))}
+        active={activeTab}
+        onChange={setActiveTab}
+        label={t("settings.title")}
+        idPrefix="settings"
+      />
+      <section {...panelProps("general")}>
         <div className="settings-card">
           <SettingsRow
             label={t("settings.language.label")}
@@ -545,6 +563,23 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
             </div>
           </SettingsRow>
 
+          <SettingsRow label={t("settings.indicatorColors.label")}>
+            <div className="settings-seg settings-color-scale" role="group" aria-label={t("settings.indicatorColors.label")}>
+              {([false, true] as const).map((redBlue) => (
+                <button
+                  key={redBlue ? "redBlue" : "redGreen"}
+                  type="button"
+                  aria-pressed={graphics.red_blue_indicators === redBlue}
+                  className="settings-seg-btn"
+                  data-scale={redBlue ? "red-blue" : "red-green"}
+                  onClick={() => updateGraphics({ red_blue_indicators: redBlue })}
+                >
+                  {t(redBlue ? "settings.indicatorColors.redBlue" : "settings.indicatorColors.redGreen")}
+                </button>
+              ))}
+            </div>
+          </SettingsRow>
+
           <SettingsRow
             label={t("settings.hintbar.label")}
             description={t("settings.hintbar.description")}
@@ -619,8 +654,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.display")}</h3>
+      <section {...panelProps("display")}>
         <div className="settings-card">
           <SettingsRow label={t("settings.monitor.label")}>
             <button
@@ -711,8 +745,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.graphics")}</h3>
+      <section {...panelProps("graphics")}>
         <div className="settings-card">
           <SettingsRow
             label={t("settings.graphics.quality.label")}
@@ -802,8 +835,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.sound")}</h3>
+      <section {...panelProps("sound")}>
         <div className="settings-card">
           {VOLUME_KEYS.map((item) => {
             const value = volumes[item.key] ?? item.defaultValue;
@@ -825,8 +857,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.system")}</h3>
+      <section {...panelProps("system")}>
         <div className="settings-card">
           <SettingsRow
             label={t("settings.compute.label")}
@@ -876,8 +907,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.about")}</h3>
+      <section {...panelProps("about")}>
         <div className="settings-card">
           <SettingsRow
             label={t("settings.credits.label")}
@@ -894,8 +924,7 @@ export function SettingsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         </div>
       </section>
 
-      <section className="settings-group">
-        <h3 className="settings-group-title">{t("settings.groups.developer")}</h3>
+      <section {...panelProps("developer")}>
         <div className="settings-card">
           <SettingsRow
             label={t("settings.swagger.label")}

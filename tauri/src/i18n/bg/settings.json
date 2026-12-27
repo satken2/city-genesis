@@ -34,6 +34,11 @@
       "capsule": "Стил 2",
       "console": "Стил 3"
     },
+    "indicatorColors": {
+      "label": "Цветова скала",
+      "redGreen": "Червено / зелено",
+      "redBlue": "Червено / синьо"
+    },
     "uiColorMode": {
       "label": "Цветови режим на прозорците",
       "description": "Яркост на фона на прозорците",

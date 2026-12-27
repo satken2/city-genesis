@@ -21,6 +21,7 @@ const TRADITIONAL_CHINESE_REGIONS: [&str; 3] = ["tw", "hk", "mo"];
 pub struct GraphicsSettings {
     /// Quality preset ("low" | "standard" | "high").
     pub quality: String,
+    pub red_blue_indicators: bool,
     pub sun_shadows: bool,
     pub soft_shadows: bool,
     pub prop_shadows: bool,
@@ -44,6 +45,7 @@ impl Default for GraphicsSettings {
     fn default() -> Self {
         Self {
             quality: "standard".to_string(),
+            red_blue_indicators: false,
             sun_shadows: true,
             soft_shadows: true,
             prop_shadows: true,
@@ -252,6 +254,17 @@ mod tests {
         assert_eq!(settings.opening_presented_edition, 0);
         assert_eq!(settings.turn_sky, "noon");
         assert_eq!(settings.graphics, GraphicsSettings::default());
+    }
+
+    #[test]
+    fn indicator_palette_defaults_to_green_and_preserves_blue() {
+        let mut settings: AppSettings = serde_json::from_str(r#"{"graphics":{"quality":"low"}}"#).unwrap();
+        assert!(!settings.graphics.red_blue_indicators);
+        settings.graphics.red_blue_indicators = true;
+        let saved = serde_json::to_string(&settings).unwrap();
+        let restored: AppSettings = serde_json::from_str(&saved).unwrap();
+        assert!(restored.graphics.red_blue_indicators);
+        assert_eq!(restored.graphics.quality, "low");
     }
 
     #[test]

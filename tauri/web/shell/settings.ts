@@ -65,6 +65,7 @@ function normalizeGraphics(raw: unknown): GraphicsSettings {
     : base.quality;
   return {
     quality,
+    red_blue_indicators: flag("red_blue_indicators"),
     sun_shadows: flag("sun_shadows"),
     soft_shadows: flag("soft_shadows"),
     prop_shadows: flag("prop_shadows"),

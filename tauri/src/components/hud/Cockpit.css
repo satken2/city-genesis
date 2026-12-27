@@ -325,7 +325,7 @@
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  background: color-mix(in srgb, var(--ui-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--indicator-good, var(--ui-good)) 45%, transparent);
 }
 
 @keyframes cockpit-epoch-fill {

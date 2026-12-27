@@ -241,6 +241,7 @@ public sealed class FarBuildingMember : MonoBehaviour, IVisualModeHandler
     internal FarBuildingBatcher.Batch batch;
     private BuildingManager owner;
     private ObjectIdInfo idInfo;
+    private Material[] originalMaterials;
     internal bool PendingDetail => owner != null && idInfo != null && owner.HasPendingDetail(idInfo.id);
     private bool registered, wasEnabled, hadPropertyBlock;
     private Matrix4x4 matrix;
@@ -283,8 +284,42 @@ public sealed class FarBuildingMember : MonoBehaviour, IVisualModeHandler
         source.enabled = visible;
         var collider = GetComponent<Collider>();
         if (collider != null) collider.enabled = visible;
+        ApplyBuildingColor(mode);
         Refresh();
         InstancedPartMember.RefreshObject(gameObject);
+    }
+
+    private void ApplyBuildingColor(int mode)
+    {
+        Material overlay = null;
+        if (idInfo != null && idInfo.status is Constants.STATUS_ACTIVE or Constants.STATUS_PAUSED or Constants.STATUS_SCHEDULED_DEMOLITION)
+        {
+            if (VisualModeBuilding.FadeForRoads(mode)) overlay = VisualModeObject.BuildingFadeMaterial;
+            else if (VisualModeBuilding.IsColorMode(mode) && owner != null)
+            {
+                var data = owner.GetBuildingSummary(idInfo.id);
+                if (data != null)
+                    overlay = VisualBuildingObject.MaterialFor(mode, data.rent ?? 0f, data.durability ?? 0f, data.zone_id, data.space_types);
+            }
+        }
+
+        if (overlay == null && originalMaterials == null) return;
+        // 地下表示の透過材質を元の材質として保存しない。復帰時もその時点の地下表示を適用する。
+        var ghost = GetComponent<UndergroundGhostObject>();
+        ghost?.RestoreMaterials();
+        if (overlay != null)
+        {
+            originalMaterials ??= source.sharedMaterials;
+            var replacements = new Material[originalMaterials.Length];
+            System.Array.Fill(replacements, overlay);
+            source.sharedMaterials = replacements;
+        }
+        else
+        {
+            source.sharedMaterials = originalMaterials;
+            originalMaterials = null;
+        }
+        ghost?.Refresh();
     }
 
     /// <summary>

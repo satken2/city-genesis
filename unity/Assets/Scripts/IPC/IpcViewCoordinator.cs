@@ -25,7 +25,7 @@ public class IpcViewCoordinator : MonoBehaviour
     /// Forces parcel outlines visible and restores the original display on closure.
     /// </summary>
     public const string PRESET_PARCEL_DETAIL = "parcel_detail";
-    public const string PRESET_ROAD_COLORS = "road_colors";
+    public const string PRESET_DISPLAY_COLORS = "display_colors";
 
     /// <summary>
     /// Layer color modes. Awake/game:loading initialize from <see cref="LAYER_DEFAULTS"/>.
@@ -230,8 +230,8 @@ public class IpcViewCoordinator : MonoBehaviour
         // Remember only changes in STATE_NORMAL.
         if (_currentState == "STATE_NORMAL")
         {
-            // 道路の色分けはタブ内だけの表示。編集を終えた後も、独立した標識や計画の設定は維持する。
-            _normalStateMemory[layer] = layer == "road" && VisualModePath.IsColorMode(RoadMode(mode, subMode))
+            // 道路・建物の色分けはタブ内だけの表示。独立した標識や計画の設定は維持する。
+            _normalStateMemory[layer] = IsTemporaryColor(layer, mode)
                 ? ("default", null, effectiveFlags)
                 : (mode, subMode, effectiveFlags);
             Debug.Log($"HandleViewChange: STATE_NORMAL 中の変更を記憶 -> {layer}={mode}, sub={subMode ?? "(none)"}, flags={effectiveFlags}");
@@ -240,7 +240,7 @@ public class IpcViewCoordinator : MonoBehaviour
         ApplyLayerMode(layer, mode, subMode, effectiveFlags);
 
         bool syncedOtherLayer = SyncPropWithResourceChange(layer, previousMode, mode);
-        if (syncedOtherLayer || layer == "prop" || layer == "resource" || layer == "road")
+        if (syncedOtherLayer || layer is "prop" or "resource" or "road" or "building")
         {
             NotifyStateChanged();
         }
@@ -475,9 +475,10 @@ public class IpcViewCoordinator : MonoBehaviour
     {
         switch (preset)
         {
-            case PRESET_ROAD_COLORS:
-                if (!_layerModes.TryGetValue("road", out var mode) || !VisualModePath.IsColorMode(RoadMode(mode, null))) return;
-                ForceLayer("road", "default");
+            case PRESET_DISPLAY_COLORS:
+                bool roadReleased = ReleaseTemporaryColor("road");
+                bool buildingReleased = ReleaseTemporaryColor("building");
+                if (!roadReleased && !buildingReleased) return;
                 break;
             case PRESET_PARCEL_DETAIL:
                 RestoreParcelDetailPreset();
@@ -492,6 +493,20 @@ public class IpcViewCoordinator : MonoBehaviour
 
         Debug.Log($"IpcViewCoordinator: RestorePreset -> {preset}");
         NotifyStateChanged();
+    }
+
+    private static bool IsTemporaryColor(string layer, string mode) => layer switch
+    {
+        "road" => VisualModePath.IsColorMode(RoadMode(mode, null)),
+        "building" => VisualModeBuilding.IsColorMode(BuildingMode(mode, null)),
+        _ => false
+    };
+
+    private bool ReleaseTemporaryColor(string layer)
+    {
+        if (!_layerModes.TryGetValue(layer, out var mode) || !IsTemporaryColor(layer, mode)) return false;
+        ForceLayer(layer, "default");
+        return true;
     }
 
     private void RestoreParcelDetailPreset()
@@ -817,7 +832,7 @@ public class IpcViewCoordinator : MonoBehaviour
         "traffic_color" => subMode switch
         {
             "TRAFFIC_PEDESTRIAN" => VisualModePath.PEDESTRIAN,
-            "TRAFFIC_RAIL" => VisualModePath.SPEED,
+            "TRAFFIC_RAIL" => VisualModePath.RAIL_UTILIZATION,
             _ => VisualModePath.UTILIZATION
         },
         "speed_color" => VisualModePath.SPEED,
@@ -834,38 +849,27 @@ public class IpcViewCoordinator : MonoBehaviour
         VisualModeHandler.Instance.SetMode(InputObjectType.PATH, RoadMode(mode, subMode));
     }
 
+    private static int BuildingMode(string mode, string subMode) => mode switch
+    {
+        "floor_color" => subMode switch
+        {
+            "SPACE_OTHER" => VisualModeBuilding.SPACE_OTHER,
+            "SPACE_RETAIL" => VisualModeBuilding.SPACE_RETAIL,
+            "SPACE_FACTORY" => VisualModeBuilding.SPACE_FACTORY,
+            "SPACE_OFFICE" => VisualModeBuilding.SPACE_OFFICE,
+            "SPACE_LODGING" => VisualModeBuilding.SPACE_LODGING,
+            _ => VisualModeBuilding.SPACE_RESIDENCE
+        },
+        "durability_color" => VisualModeBuilding.DURABILITY,
+        "zone_color" => VisualModeBuilding.ZONE_COLOR,
+        "hidden" => VisualMode.MODE_HIDDEN,
+        _ => VisualMode.MODE_NORMAL
+    };
+
     private void ApplyBuildingMode(string mode, string subMode, string flags)
     {
-        // Apply planned visibility/public facility highlight flags independently of color modes.
         VisualModeHandler.Instance.SetFlags(InputObjectType.BUILDING, ParseFlags(flags));
-
-        switch (mode)
-        {
-            case "default":
-                VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, VisualMode.MODE_NORMAL);
-                break;
-            case "floor_color":
-                int floorMode = subMode switch
-                {
-                    "SPACE_OTHER" => VisualModeBuilding.SPACE_OTHER,
-                    "SPACE_RESIDENCE" => VisualModeBuilding.SPACE_RESIDENCE,
-                    "SPACE_RETAIL" => VisualModeBuilding.SPACE_RETAIL,
-                    "SPACE_FACTORY" => VisualModeBuilding.SPACE_FACTORY,
-                    "SPACE_OFFICE" => VisualModeBuilding.SPACE_OFFICE,
-                    _ => VisualModeBuilding.SPACE_OTHER
-                };
-                VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, floorMode);
-                break;
-            case "durability_color":
-                VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, VisualModeBuilding.DURABILITY);
-                break;
-            case "zone_color":
-                VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, VisualModeBuilding.ZONE_COLOR);
-                break;
-            case "hidden":
-                VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, VisualMode.MODE_HIDDEN);
-                break;
-        }
+        VisualModeHandler.Instance.SetMode(InputObjectType.BUILDING, BuildingMode(mode, subMode));
     }
 
     /// <summary>

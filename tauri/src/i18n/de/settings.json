@@ -34,6 +34,11 @@
       "capsule": "Stil 2",
       "console": "Stil 3"
     },
+    "indicatorColors": {
+      "label": "Farbskala",
+      "redGreen": "Rot / Grün",
+      "redBlue": "Rot / Blau"
+    },
     "uiColorMode": {
       "label": "Farbmodus der Fenster",
       "description": "Helligkeit des Fensterhintergrunds",

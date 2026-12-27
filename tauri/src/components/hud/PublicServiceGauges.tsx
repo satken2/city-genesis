@@ -1,6 +1,6 @@
 /**
  * Public service adequacy meter (persistent in the cockpit).
- * One bar each for electricity and water, filling service demand upward in green against the capacity from
+ * One bar each for electricity and water, filling service demand upward against the capacity from
  * `usePublicServiceGauges`. High-voltage goods are converted to service units there; do not use their actual
  * production or demand. Demand above capacity appears as a full bar, with the ratio in the tooltip.
  * The trade bar fills trade hub handling against hub capacity in the same way.

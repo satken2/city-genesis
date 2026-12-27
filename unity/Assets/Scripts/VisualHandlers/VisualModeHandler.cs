@@ -35,8 +35,15 @@ public static class VisualFlag
 public class VisualModeHandler : MonoBehaviour
 {
     public static VisualModeHandler Instance { get; private set; }
-    private PathConnectionPass pathColors;
-    internal Material PathColorMaterial => pathColors?.Surface;
+    private PathConnectionPass heatMap;
+    internal Material PathColorMaterial => heatMap?.Surface;
+    internal Material BuildingHeatMaterial(Color color) => heatMap?.BuildingMaterial(color);
+    internal bool RoadColorsActive => VisualModePath.IsColorMode(GetMode(InputObjectType.PATH));
+    internal bool HeatMapActive => RoadColorsActive
+        || VisualModeBuilding.IsColorMode(GetMode(InputObjectType.BUILDING));
+    // 通常材質への復帰は複数フレームにまたがる。未復帰の建物も透過パスで描き続ける。
+    internal bool DrawFadedBuildings => RoadColorsActive || VisualModeBuilding.SpaceBit(GetMode(InputObjectType.BUILDING)) != 0
+        || (activeUpdateCoroutines.TryGetValue(InputObjectType.BUILDING, out var update) && update != null);
 
     [Header("パフォーマンス設定")]
     [SerializeField] private int batchSize = 100;              // Objects processed per frame.
@@ -115,7 +122,7 @@ public class VisualModeHandler : MonoBehaviour
 
     private void OnDestroy()
     {
-        pathColors?.Dispose();
+        heatMap?.Dispose();
         if (Instance == this) Instance = null;
     }
 
@@ -185,11 +192,14 @@ public class VisualModeHandler : MonoBehaviour
         }
 
         // Update the mode.
+        bool wasRoadColor = RoadColorsActive;
         objectTypeModes[objectType] = mode;
         previousModes[objectType] = mode;
 
-        if (objectType == InputObjectType.PATH && VisualModePath.IsColorMode(mode))
-            pathColors ??= new PathConnectionPass();
+        if (HeatMapActive) heatMap ??= new PathConnectionPass();
+        // 道路の指標間の切り替えでは建物の結合メッシュを作り直さない。
+        if (wasRoadColor != RoadColorsActive && GetMode(InputObjectType.BUILDING) == VisualMode.MODE_NORMAL)
+            RefreshObjects(InputObjectType.BUILDING);
 
         // Notify objects across multiple frames.
         activeUpdateCoroutines[objectType] = StartCoroutine(NotifyObjectsBatched(objectType, mode));
@@ -208,6 +218,14 @@ public class VisualModeHandler : MonoBehaviour
     {
         if (activeUpdateCoroutines.TryGetValue(objectType, out var routine) && routine != null) StopCoroutine(routine);
         activeUpdateCoroutines[objectType] = StartCoroutine(NotifyObjectsBatched(objectType, GetMode(objectType)));
+    }
+
+    internal void RefreshIndicatorColors()
+    {
+        if (RoadColorsActive && GetMode(InputObjectType.PATH) != VisualModePath.ZONE_COLOR)
+            RefreshObjects(InputObjectType.PATH);
+        if (GetMode(InputObjectType.BUILDING) is VisualModeBuilding.DURABILITY or VisualModeBuilding.RENT)
+            RefreshObjects(InputObjectType.BUILDING);
     }
 
     public int GetMode(int objectType)
@@ -330,6 +348,7 @@ public class VisualModeHandler : MonoBehaviour
             case VisualMode.MODE_BOUNDARY: return "境界表示";
             case VisualMode.MODE_HIGHLIGHT_OWNER: return "ハイライト表示";
             case VisualModePath.UTILIZATION: return "交通量色分け";
+            case VisualModePath.RAIL_UTILIZATION: return "鉄道交通量色分け";
             case VisualModePath.SPEED: return "通過速度色分け";
             case VisualModePath.PEDESTRIAN: return "歩行者量色分け";
             case VisualModePath.DURABILITY: return "耐久度色分け";
@@ -342,6 +361,7 @@ public class VisualModeHandler : MonoBehaviour
             case VisualModeBuilding.SPACE_RETAIL: return "小売スペース色分け";
             case VisualModeBuilding.SPACE_FACTORY: return "工場スペース色分け";
             case VisualModeBuilding.SPACE_OFFICE: return "オフィススペース色分け";
+            case VisualModeBuilding.SPACE_LODGING: return "宿泊スペース色分け";
             default: return "不明";
         }
     }

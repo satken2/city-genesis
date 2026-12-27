@@ -1,7 +1,7 @@
 /**
  * Logarithmic meter of how many times the next epoch's spending the city's funds cover (0.1 to 100). Shared by the
- * cockpit, which shows only the bar notched at 1 and 10, and the budget window, which adds the scale. The bar is
- * green, turning orange below 10, and red below 1 with the alert icon's pulse.
+ * cockpit, which shows only the bar notched at 1 and 10, and the budget window, which adds the scale.
+ * 10 倍未満でオレンジ、1 倍未満で赤い点滅に切り替える。
  */
 
 import { useTranslation } from "react-i18next";

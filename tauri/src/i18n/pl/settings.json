@@ -34,6 +34,11 @@
       "capsule": "Styl 2",
       "console": "Styl 3"
     },
+    "indicatorColors": {
+      "label": "Skala kolorów",
+      "redGreen": "Czerwony / zielony",
+      "redBlue": "Czerwony / niebieski"
+    },
     "uiColorMode": {
       "label": "Tryb kolorów okien",
       "description": "Jasność tła okien",

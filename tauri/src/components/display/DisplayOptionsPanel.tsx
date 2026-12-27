@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { resolveDisplayIcon, DISPLAY_LAYERS } from "./displayConstants";
+import { resolveDisplayIcon, DISPLAY_LAYERS, FLOOR_TYPES } from "./displayConstants";
 import type { DisplayLayer, DisplayMode } from "./displayConstants";
 import type { DisplaySelection } from "./useDisplayOptions";
 import { useDisplayOptions } from "./useDisplayOptions";
 import { resourceColor } from "./resourceColors";
+import { INDICATOR_COLORS } from "../../utils/indicatorScale";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import type { MasterData } from "../../types";
 import {
@@ -39,7 +40,7 @@ import { playSound } from "../../utils/playSound";
 import clickSrc from "../../assets/sounds/click.opus";
 import "./DisplayOptionsPanel.css";
 import { useHintbarText } from "../../utils/hintbar";
-import { sendViewRestorePreset, VIEW_PRESET_ROAD_COLORS } from "../../utils/ipc";
+import { sendViewRestorePreset, VIEW_PRESET_DISPLAY_COLORS } from "../../utils/ipc";
 
 type DisplayOptionsPanelProps = {
   apiBaseUrl: string;
@@ -76,10 +77,8 @@ type LegendInfo = {
   description?: string;
   /** Color legend entries, used when type is "color". */
   items?: { color: string; label: string }[];
-  /** Left endpoint color of the meter legend, used when type is "meter". */
-  meterStartColor?: string;
-  /** Right endpoint color of the meter legend, used when type is "meter". */
-  meterEndColor?: string;
+  /** 左から右へ等間隔に配置する色。交通量は右ほど混雑するため良好度の順を反転する。 */
+  meterColors?: readonly string[];
   /**
    * Meter legend label, used when type is "meter".
    * The bar is not mirrored in right-to-left languages, so their translations order the arrows and end values
@@ -113,24 +112,21 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "meter",
           description: t("display.descRoadTraffic"),
-          meterStartColor: "#ffffff",
-          meterEndColor: "#ff4444",
+          meterColors: [...INDICATOR_COLORS].reverse(),
           meterLabel: t("display.meterTraffic"),
         };
       case "speed_color":
         return {
           type: "meter",
           description: t("display.descRoadSpeed"),
-          meterStartColor: "#ff0000",
-          meterEndColor: "#00ff00",
+          meterColors: INDICATOR_COLORS,
           meterLabel: t("display.meterSpeed"),
         };
       case "durability_color":
         return {
           type: "meter",
           description: t("display.descRoadDurability"),
-          meterStartColor: "#ff4444",
-          meterEndColor: "#ffffff",
+          meterColors: INDICATOR_COLORS,
           meterLabel: t("display.meterDurability"),
         };
       case "zone_color":
@@ -154,20 +150,13 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "color",
           description: t("display.descBuildingFloor"),
-          items: [
-            { color: "#4caf50", label: t("display.subSpaceResidence") },
-            { color: "#2196f3", label: t("display.subSpaceRetail") },
-            { color: "#fbc02d", label: t("display.subSpaceFactory") },
-            { color: "#9c27b0", label: t("display.subSpaceOffice") },
-            { color: "#9e9e9e", label: t("display.subSpaceOther") },
-          ],
+          items: FLOOR_TYPES.map(({ color, tooltipKey }) => ({ color, label: t(tooltipKey) })),
         };
       case "durability_color":
         return {
           type: "meter",
           description: t("display.descBuildingDurability"),
-          meterStartColor: "#ff4444",
-          meterEndColor: "#ffffff",
+          meterColors: INDICATOR_COLORS,
           meterLabel: t("display.meterDurability"),
         };
       case "zone_color":
@@ -188,8 +177,7 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "meter",
           description: `${t("display.descParcelLandPrice")} (/m²)`,
-          meterStartColor: "#ffffff",
-          meterEndColor: "#4caf50",
+          meterColors: ["#ffffff", "#4caf50"],
           meterLabel: t("display.meterLandPrice"),
         };
       case "zone_color":
@@ -219,32 +207,28 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "meter",
           description: t("display.descParcelNoise"),
-          meterStartColor: "#fde68a",
-          meterEndColor: "#e65100",
+          meterColors: ["#fde68a", "#e65100"],
           meterLabel: t("display.meterNoise"),
         };
       case "air_pollution_color":
         return {
           type: "meter",
           description: t("display.descParcelAirPollution"),
-          meterStartColor: "#d1e7dd",
-          meterEndColor: "#4a148c",
+          meterColors: ["#d1e7dd", "#4a148c"],
           meterLabel: t("display.meterAirPollution"),
         };
       case "crime_color":
         return {
           type: "meter",
           description: t("display.descParcelCrime"),
-          meterStartColor: "#ffcdd2",
-          meterEndColor: "#b71c1c",
+          meterColors: ["#ffcdd2", "#b71c1c"],
           meterLabel: t("display.meterCrime"),
         };
       case "sunshine_color":
         return {
           type: "meter",
           description: t("display.descParcelSunshine"),
-          meterStartColor: "#fff59d",
-          meterEndColor: "#37474f",
+          meterColors: ["#fff59d", "#37474f"],
           meterLabel: t("display.meterSunshine"),
         };
       // Nature is the only score where higher is better, so the legend runs from scarce to plentiful.
@@ -252,8 +236,7 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "meter",
           description: t("display.descParcelNature"),
-          meterStartColor: "#e8f5e9",
-          meterEndColor: "#1b5e20",
+          meterColors: ["#e8f5e9", "#1b5e20"],
           meterLabel: t("display.meterNature"),
         };
       case "hidden":
@@ -555,8 +538,8 @@ export function DisplayOptionsPanel({ apiBaseUrl }: DisplayOptionsPanelProps) {
                 type="button"
                 onClick={() => {
                   playSound(clickSrc);
-                  if (activeTabId === "road" && layer.id !== activeTabId) {
-                    void sendViewRestorePreset(VIEW_PRESET_ROAD_COLORS, "display_options").catch(console.error);
+                  if ((activeTabId === "road" || activeTabId === "building") && layer.id !== activeTabId) {
+                    void sendViewRestorePreset(VIEW_PRESET_DISPLAY_COLORS, "display_options").catch(console.error);
                   }
                   setActiveTabId(layer.id);
                 }}
@@ -639,7 +622,10 @@ function LayerSection({
             selected={selection.mode === mode.id}
             onClick={() => {
               playSound(clickSrc);
-              onSelect(layer.id, mode.id, selection.subMode || undefined);
+              const subMode = mode.id !== selection.mode && mode.defaultSubMode
+                ? mode.defaultSubMode
+                : selection.subMode ?? mode.defaultSubMode;
+              onSelect(layer.id, mode.id, subMode);
             }}
           />
         ))}
@@ -651,7 +637,7 @@ function LayerSection({
               key={sub.id}
               iconPath={sub.icon}
               tooltip={t(sub.tooltipKey)}
-              selected={selection.subMode === sub.id}
+              selected={(selection.subMode ?? selectedModeDef.defaultSubMode) === sub.id}
               onClick={() => {
                 playSound(clickSrc);
                 onSelect(layer.id, selection.mode, sub.id);
@@ -822,7 +808,7 @@ function LegendArea({
               <div
                 className="do-legend-meter-bar"
                 style={{
-                  background: `linear-gradient(to right, ${info.meterStartColor}, ${info.meterEndColor})`,
+                  background: `linear-gradient(to right in srgb, ${info.meterColors?.join(", ")})`,
                 }}
               />
               <span className="do-legend-meter-label">{info.meterLabel}</span>

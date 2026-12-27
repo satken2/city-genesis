@@ -48,13 +48,13 @@
   overflow: hidden;
 }
 
-/* Fill demand upward from the bottom in green (orange or red by load level). */
+/* 余裕がある間は設定した配色を使い、負荷の警告色は共通にする。 */
 .psg-fill {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  background: var(--ui-good);
+  background: var(--indicator-good, var(--ui-good));
   transition: height 0.2s;
 }
 

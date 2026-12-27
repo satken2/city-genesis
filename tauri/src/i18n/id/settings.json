@@ -34,6 +34,11 @@
       "capsule": "Gaya 2",
       "console": "Gaya 3"
     },
+    "indicatorColors": {
+      "label": "Skala warna",
+      "redGreen": "Merah / hijau",
+      "redBlue": "Merah / biru"
+    },
     "uiColorMode": {
       "label": "Mode warna jendela",
       "description": "Kecerahan latar jendela",

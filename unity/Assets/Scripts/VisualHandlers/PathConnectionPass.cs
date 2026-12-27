@@ -5,12 +5,15 @@ using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.RendererUtils;
 using UnityEngine.Rendering.Universal;
 
-/// <summary>半透明の水面や計画まで含めて街の彩度を落とし、敷設の案内または指標別の路面色を重ねる。</summary>
+/// <summary>半透明の水面や計画まで含めて街の彩度を落とし、敷設の案内または道路・建物の指標色を重ねる。</summary>
 internal sealed class PathConnectionPass : ScriptableRenderPass
 {
     private readonly Material material;
     internal Material Surface { get; }
+    private readonly Dictionary<Color32, Material> buildingMaterials = new();
     private static readonly ShaderTagId surfaceTag = new ShaderTagId("PathHeatMap");
+    private static readonly ShaderTagId fadeDepthTag = new ShaderTagId("BuildingHeatDepth");
+    private static readonly ShaderTagId fadeColorTag = new ShaderTagId("BuildingHeatFade");
     private readonly PathConnectionView view;
     private readonly OverlayMeshRenderer background, controls;
     internal Camera Camera { private get; set; }
@@ -21,6 +24,11 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         public TextureHandle source;
         public RendererListHandle surfaces;
         public PathConnectionPass pass;
+    }
+
+    private sealed class FadeData
+    {
+        public RendererListHandle depth, color;
     }
 
     public PathConnectionPass() : this(null, null, null)
@@ -46,6 +54,18 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         RenderPipelineManager.endCameraRendering += EndCamera;
     }
 
+    // 遠景の結合は同じ材質の棟をまとめる。個別のプロパティブロックを持たせず、表示色ごとに共有する。
+    internal Material BuildingMaterial(Color32 color)
+    {
+        if (Surface == null) return null;
+        if (buildingMaterials.TryGetValue(color, out var shared)) return shared;
+        shared = CoreUtils.CreateEngineMaterial(Surface.shader);
+        shared.SetColor("_BaseColor", color);
+        shared.SetFloat("_Building", 1f);
+        buildingMaterials.Add(color, shared);
+        return shared;
+    }
+
     public void Dispose()
     {
         RenderPipelineManager.beginCameraRendering -= BeginCamera;
@@ -53,6 +73,8 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         if (drawing) SetManualDraw(false);
         CoreUtils.Destroy(material);
         CoreUtils.Destroy(Surface);
+        foreach (var shared in buildingMaterials.Values) CoreUtils.Destroy(shared);
+        buildingMaterials.Clear();
     }
 
     private void BeginCamera(ScriptableRenderContext context, Camera target)
@@ -60,7 +82,8 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         if (material == null || CameraCaptureUtil.IsCapturing) return;
         if (view == null)
         {
-            if (Surface == null || !VisualModePath.IsColorMode(VisualModeHandler.Instance.GetMode(InputObjectType.PATH))
+            var modes = VisualModeHandler.Instance;
+            if (Surface == null || modes == null || !(modes.HeatMapActive || modes.DrawFadedBuildings)
                 || target != UnityEngine.Camera.main) return;
         }
         else
@@ -87,6 +110,38 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
 
     public override void RecordRenderGraph(RenderGraph graph, ContextContainer frameData)
     {
+        var modes = VisualModeHandler.Instance;
+        if (view != null || modes.HeatMapActive) RecordColors(graph, frameData);
+        if (view == null && modes.DrawFadedBuildings) RecordFadedBuildings(graph, frameData);
+    }
+
+    // 指標色を元の深度で描き終えてから、透過対象の建物の中で一番手前の面だけを重ねる。
+    private static void RecordFadedBuildings(RenderGraph graph, ContextContainer frameData)
+    {
+        var resources = frameData.Get<UniversalResourceData>();
+        var culling = frameData.Get<UniversalRenderingData>().cullResults;
+        var camera = frameData.Get<UniversalCameraData>().camera;
+        RendererListHandle Buildings(ShaderTagId tag) => graph.CreateRendererList(new RendererListDesc(tag, culling, camera)
+        {
+            renderQueueRange = RenderQueueRange.transparent,
+            sortingCriteria = SortingCriteria.CommonOpaque
+        });
+        using var builder = graph.AddRasterRenderPass<FadeData>("Faded buildings", out var data);
+        data.depth = Buildings(fadeDepthTag);
+        data.color = Buildings(fadeColorTag);
+        builder.UseRendererList(data.depth);
+        builder.UseRendererList(data.color);
+        builder.SetRenderAttachment(resources.cameraColor, 0, AccessFlags.ReadWrite);
+        builder.SetRenderAttachmentDepth(resources.activeDepthTexture, AccessFlags.ReadWrite);
+        builder.SetRenderFunc(static (FadeData d, RasterGraphContext ctx) =>
+        {
+            ctx.cmd.DrawRendererList(d.depth);
+            ctx.cmd.DrawRendererList(d.color);
+        });
+    }
+
+    private void RecordColors(RenderGraph graph, ContextContainer frameData)
+    {
         var resources = frameData.Get<UniversalResourceData>();
         var source = resources.cameraColor;
         var desc = graph.GetTextureDesc(source);
@@ -99,7 +154,7 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
             data.pass = this;
             if (view == null)
             {
-                // カメラのカリング結果と不透明描画の深度を使い、建物や高架に隠れた道を透かさない。
+                // 地形や高架など、不透明な物体で隠れた面には色を重ねない。
                 var list = new RendererListDesc(surfaceTag, frameData.Get<UniversalRenderingData>().cullResults,
                     frameData.Get<UniversalCameraData>().camera)
                 {

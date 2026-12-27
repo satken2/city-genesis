@@ -34,6 +34,11 @@
       "capsule": "Style 2",
       "console": "Style 3"
     },
+    "indicatorColors": {
+      "label": "Échelle de couleurs",
+      "redGreen": "Rouge / vert",
+      "redBlue": "Rouge / bleu"
+    },
     "uiColorMode": {
       "label": "Mode de couleur des fenêtres",
       "description": "Luminosité du fond des fenêtres",

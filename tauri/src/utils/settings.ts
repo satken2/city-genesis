@@ -7,6 +7,7 @@ export type GraphicsQuality = (typeof GRAPHICS_QUALITIES)[number];
 /** 3D 描画設定。Unity の GraphicsConfig と項目・既定値を揃え、IPC (`graphics:set`) で同期する。 */
 export type GraphicsSettings = {
   quality: GraphicsQuality;
+  red_blue_indicators: boolean;
   sun_shadows: boolean;
   soft_shadows: boolean;
   prop_shadows: boolean;
@@ -28,6 +29,7 @@ export type GraphicsSettings = {
 
 export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
   quality: "standard",
+  red_blue_indicators: false,
   sun_shadows: true,
   soft_shadows: true,
   prop_shadows: true,

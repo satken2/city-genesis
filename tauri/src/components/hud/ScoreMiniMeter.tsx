@@ -9,7 +9,7 @@
  * governance quality. A per-household value reflects residents' prosperity independently of population.
  *
  * - Full width = maximum per household (2.0); filled width = current score per household.
- * - >= 0.7: green / >= 0.4: yellow / < 0.4: red (Meter's default colors).
+ * - 配色は共通の Meter に従い、設定の「色の変更」を反映する。
  * - Refresh through backend REST polling every 10 seconds, matching BudgetMiniMeter.
  */
 

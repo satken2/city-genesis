@@ -12,10 +12,10 @@ import "./BalanceMeter.css";
 /** Balance ratio corresponding to either endpoint. */
 const RANGE = 0.2;
 
-/** Border colors by balance ratio: above +5% blue / within ±5% green / at least -15% yellow / below -15% red. */
+/** 黒字と収支均衡は選択した配色の濃淡で区別する。 */
 function getBorderColor(value: number): string {
-  if (value > 0.05) return "#3b82f6";
-  if (value >= -0.05) return "#22c55e";
+  if (value > 0.05) return "var(--indicator-good, #22c55e)";
+  if (value >= -0.05) return "var(--indicator-high, #a4ea24)";
   if (value >= -0.15) return "#eab308";
   return "#ef4444";
 }

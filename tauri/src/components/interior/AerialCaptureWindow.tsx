@@ -64,7 +64,7 @@ export function AerialCaptureWindow({ saveId, onClose }: AerialCaptureWindowProp
   return (
     <div className="mayor-name-dialog">
       <span className="mayor-name-dialog__label">{t("aerialPhoto.progress", { percent: Math.floor(ratio * 100) })}</span>
-      <Meter value={ratio} color="var(--ui-accent)" />
+      <Meter value={ratio} polarity="neutral" />
       <div className="mayor-name-dialog__actions">
         <button type="button" className="mayor-name-dialog__btn" onClick={onClose}>
           {t("aerialPhoto.cancel")}

@@ -11,12 +11,12 @@ public static class LocalConstants
 {
     public static readonly Dictionary<int, Color> SPACE_TYPE_COLOR_MAP = new Dictionary<int, Color>
     {
-        { Constants.SPACE_RESIDENCE, new Color(0.25f, 0.8f, 0.25f) },
-        { Constants.SPACE_RETAIL, new Color(0.25f, 0.5f, 0.95f) },
-        { Constants.SPACE_FACTORY, new Color(0.95f, 0.85f, 0.2f) },
-        { Constants.SPACE_OFFICE, new Color(0.6f, 0.4f, 0.9f) },
-        { Constants.SPACE_OTHER, new Color(0.7f, 0.7f, 0.7f) },
-        { Constants.SPACE_LODGING, new Color(0.91f, 0.12f, 0.39f) },
+        { Constants.SPACE_RESIDENCE, new Color32(0x4c, 0xaf, 0x50, 255) },
+        { Constants.SPACE_RETAIL, new Color32(0x21, 0x96, 0xf3, 255) },
+        { Constants.SPACE_FACTORY, new Color32(0xfb, 0xc0, 0x2d, 255) },
+        { Constants.SPACE_OFFICE, new Color32(0x9c, 0x27, 0xb0, 255) },
+        { Constants.SPACE_LODGING, new Color32(0xe9, 0x1e, 0x63, 255) },
+        { Constants.SPACE_OTHER, new Color32(0x9e, 0x9e, 0x9e, 255) },
     };
     /// <summary>
     /// Fallback height per floor (m).

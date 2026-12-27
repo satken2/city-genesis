@@ -1912,13 +1912,18 @@ public class BuildingManager : BaseApiDataManager
             DrawLodStats.OnDrawLodChanged(DrawLodStats.Category.Building,
                 old != null ? DrawLodInfo.GetDrawLod(old, DrawLod.Normal) : (DrawLod?)null, lod);
         }
+        // 形状を再利用できても、耐久度などの表示値は新しいサマリーに合わせる。
+        RegisterBuildingDataToCache(data);
+        if (ready.TryGetComponent<VisualBuildingStats>(out var stats)) stats.InitFrom(data);
         ready.SetActive(true);
         if (ready != old) BuildingPresentation.Replace(ready, old, lodCache);
         // The hidden set may change while parked or before reuse; resolve the filter again as during generation.
         ObjectVisibilityFilter.ApplyToObject(ready, InputObjectType.BUILDING, data.agent_id);
+        int mode = VisualModeHandler.Instance?.GetMode(InputObjectType.BUILDING) ?? VisualMode.MODE_NORMAL;
+        if (VisualModeBuilding.IsColorMode(mode) || VisualModeBuilding.FadeForRoads(mode))
+            ready.GetComponent<IVisualModeHandler>()?.ApplyVisualMode(mode);
         FarBuildingMember.RefreshObject(ready);
         buildingObjectsCache[data.agent_id] = ready;
-        RegisterBuildingDataToCache(data);
         // Retain the completed grounding position instead of moving to coarse overview heights before terrain returns.
         var terrain = Utils.CachedTerrainManager;
         if (terrain == null || terrain.HasSurfaceTile(TerrainManager.WorldToCell(ready.transform.position))) UpdateBuildingHeight(ready);
@@ -2921,6 +2926,8 @@ public class BuildingManager : BaseApiDataManager
 
         using (visualModeMarker.Auto())
         {
+            buildingGO.AddComponent<VisualBuildingStats>().InitFrom(buildingData);
+            buildingGO.AddComponent<VisualBuildingObject>();
             VisualModeObject visualModeObject = buildingGO.AddComponent<VisualModeObject>();
             visualModeObject.objectType = InputObjectType.BUILDING;
             visualModeObject.useChildRenderers = true;
@@ -2931,14 +2938,10 @@ public class BuildingManager : BaseApiDataManager
             // so resolve its initial state here immediately after generation.
             visualModeObject.SetFilterHidden(
                 ObjectVisibilityFilter.IsHidden(InputObjectType.BUILDING, buildingData.agent_id));
-            buildingGO.AddComponent<VisualBuildingObject>();
         }
 
         if (BuildingExteriorRenderer.HasWork(meshResult?.ExteriorJobs))
             buildingGO.AddComponent<BuildingExteriorRenderer>().Configure(meshResult.ExteriorJobs);
-
-        var stats = buildingGO.AddComponent<VisualBuildingStats>();
-        stats.InitFrom(buildingData);
 
         if (mr != null && (buildingData.status == Constants.STATUS_SCHEDULED_CONSTRUCTION || buildingData.status == Constants.STATUS_PENDING))
         {

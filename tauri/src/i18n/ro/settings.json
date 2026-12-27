@@ -34,6 +34,11 @@
       "capsule": "Stilul 2",
       "console": "Stilul 3"
     },
+    "indicatorColors": {
+      "label": "Scală de culori",
+      "redGreen": "Roșu / verde",
+      "redBlue": "Roșu / albastru"
+    },
     "uiColorMode": {
       "label": "Modul de culoare al ferestrelor",
       "description": "Luminozitatea fundalului ferestrelor",

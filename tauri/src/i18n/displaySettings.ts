@@ -2,6 +2,7 @@ import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { DEFAULT_LANGUAGE, isSupportedLanguage } from "../utils/locale";
 import { setCurrencyUnit } from "../utils/money";
+import { applyIndicatorPalette } from "../utils/indicatorScale";
 import { UI_THEMES, loadAppSettings, type AppSettings } from "../utils/settings";
 import i18n, { initializeTranslations } from "./index";
 
@@ -22,6 +23,7 @@ function resolveUiTheme(theme: string | undefined): string {
 }
 
 function applyUiTheme(settings?: AppSettings) {
+  applyIndicatorPalette(settings?.graphics?.red_blue_indicators === true);
   const label = getCurrentWindow().label;
   if (FIXED_SIGNAGE_WINDOW_LABELS.has(label)) {
     document.documentElement.dataset.uiTheme = "signage";

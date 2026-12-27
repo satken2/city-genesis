@@ -2,10 +2,7 @@ using GeneratedModels;
 using UnityEngine;
 
 /// <summary>
-/// Stores building statistics for visualization.
-/// Contains scalar values such as durability/rent and a capacity dictionary by floor type.
-/// capacity keys are space type IDs as strings ("1"=residential, "2"=retail, etc.);
-/// values are floor-area capacities for that type.
+/// 詳細表示の建物を色分けするための統計。
 /// </summary>
 public class VisualBuildingStats : MonoBehaviour
 {
@@ -15,9 +12,7 @@ public class VisualBuildingStats : MonoBehaviour
     public int zone_id;
 
     /// <summary>
-    /// Bitmask of the building's space types.
-    /// Bit positions match space type IDs (0=OTHER, 1=RESIDENCE, ...).
-    /// Test presence with (space_types &amp; (1 &lt;&lt; spaceTypeId)) != 0.
+    /// 建物に含まれる用途のビットマスク。SPACE_* 定数はそのままビット値として使う。
     /// </summary>
     public int spaceTypes;
 

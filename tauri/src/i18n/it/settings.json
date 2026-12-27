@@ -34,6 +34,11 @@
       "capsule": "Stile 2",
       "console": "Stile 3"
     },
+    "indicatorColors": {
+      "label": "Scala cromatica",
+      "redGreen": "Rosso / verde",
+      "redBlue": "Rosso / blu"
+    },
     "uiColorMode": {
       "label": "Modalità colore delle finestre",
       "description": "Luminosità dello sfondo delle finestre",

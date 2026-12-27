@@ -29,9 +29,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     [Tooltip("建物の数値ベース色分けに使用する白色ベースマテリアル。未設定の場合はResourcesから読み込む。")]
     [SerializeField] private Material buildingColorMaterial;
 
-    [Tooltip("建物のフロア色分けモードで、対象フロアを持たない建物の半透明表示に使用するマテリアル。未設定の場合はResourcesから読み込む。")]
-    [SerializeField] private Material buildingColorFadeMaterial;
-
     [Tooltip("このオブジェクトのマテリアルを一切変更しない（表示/非表示のみ制御する）")]
     public bool preventMaterialChange = false;
 
@@ -175,6 +172,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     /// Cache missing names as real nulls without retrying. Reload only destroyed references detected by Unity null semantics.
     /// </summary>
     private static readonly Dictionary<string, Material> defaultMaterials = new Dictionary<string, Material>();
+    internal static Material BuildingFadeMaterial => LoadDefault("BuildingColorFadeMaterial");
 
     private static Material LoadDefault(string name)
     {
@@ -215,12 +213,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         if (buildingColorMaterial == null)
         {
             buildingColorMaterial = LoadDefault("BuildingMaterial");
-        }
-
-        // Translucent material for buildings lacking the target floor type in building floor-color modes.
-        if (buildingColorFadeMaterial == null)
-        {
-            buildingColorFadeMaterial = LoadDefault("BuildingColorFadeMaterial");
         }
     }
 
@@ -464,135 +456,21 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
                 if (!preventMaterialChange) ApplyMaterialToAllSubmeshes(highlightMaterial);
                 break;
 
-            case VisualModeBuilding.ZONE_COLOR:
+            case int buildingMode when objectType == InputObjectType.BUILDING &&
+                (VisualModeBuilding.IsColorMode(buildingMode) || VisualModeBuilding.FadeForRoads(buildingMode)):
                 SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.BUILDING)
+                if (preventMaterialChange) break;
+                if (isHovered)
                 {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        int zid = GetComponent<VisualBuildingStats>()?.zone_id ?? 0;
-                        if (zid > 0 && ZoneManager.Instance != null)
-                        {
-                            // Fill with the building district's identifying color.
-                            ApplyBuildingColorOverlay(ZoneManager.Instance.GetZoneColor(zid));
-                        }
-                        else
-                        {
-                            RestoreOriginalMaterials();
-                        }
-                    }
+                    ApplyHoverMaterials();
+                    break;
                 }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            // --- Numeric building color modes ---
-            // Read values from VisualBuildingObject and use Lerp to determine fill colors.
-            // ホバー中は通常の材質を明るく表示する。
-
-            case VisualModeBuilding.RENT:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.BUILDING)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var buildingStatsRent = GetComponent<VisualBuildingObject>();
-                        Color? rentColor = buildingStatsRent != null ? buildingStatsRent.GetOverlayColor(currentMode) : null;
-                        if (rentColor.HasValue)
-                        {
-                            ApplyBuildingColorOverlay(rentColor.Value);
-                        }
-                        else
-                        {
-                            RestoreOriginalMaterials();
-                        }
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            case VisualModeBuilding.DURABILITY:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.BUILDING)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var buildingStatsDur = GetComponent<VisualBuildingObject>();
-                        Color? durColor = buildingStatsDur != null ? buildingStatsDur.GetOverlayColor(currentMode) : null;
-                        if (durColor.HasValue)
-                        {
-                            ApplyBuildingColorOverlay(durColor.Value);
-                        }
-                        else
-                        {
-                            RestoreOriginalMaterials();
-                        }
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            // --- Building floor-type color modes ---
-            // Fill buildings with capacity for the specified space type using that type's color;
-            // show buildings without it translucently.
-            // ホバー中は通常の材質を明るく表示する。
-
-            case VisualModeBuilding.SPACE_OTHER:
-            case VisualModeBuilding.SPACE_RESIDENCE:
-            case VisualModeBuilding.SPACE_RETAIL:
-            case VisualModeBuilding.SPACE_FACTORY:
-            case VisualModeBuilding.SPACE_OFFICE:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.BUILDING)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        int spaceType = VisualModeToSpaceType(currentMode);
-                        var buildingStats = GetComponent<VisualBuildingObject>();
-                        bool hasSpace = buildingStats != null && buildingStats.HasSpaceType(spaceType);
-
-                        if (hasSpace)
-                        {
-                            // Buildings with the target space: fill with the type color.
-                            Color spaceColor = GetSpaceTypeColor(spaceType);
-                            ApplyBuildingColorOverlay(spaceColor);
-                        }
-                        else
-                        {
-                            // Buildings without the target space: display translucently.
-                            Color fadedColor = new Color(0.7f, 0.7f, 0.7f, 0.4f);
-                            ApplyBuildingColorOverlay(fadedColor, isSemiTransparent: true);
-                        }
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
+                var material = VisualModeBuilding.FadeForRoads(buildingMode)
+                    ? BuildingFadeMaterial : GetComponent<VisualBuildingObject>()?.GetOverlayMaterial(buildingMode);
+                ApplyMaterialToAllSubmeshes(material, useOriginalIfNull: true);
+                // 直前の施設カバー範囲や干渉色が共有材質の指標色を上書きしないようにする。
+                foreach (var info in targetRenderers)
+                    if (info.renderer != null && !info.preventMaterialChange) info.renderer.SetPropertyBlock(null);
                 break;
 
             case VisualMode.MODE_NORMAL:
@@ -701,19 +579,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     /// </summary>
     private void ApplyBuildingColorOverlay(Color color)
     {
-        ApplyBuildingColorOverlay(color, isSemiTransparent: false);
-    }
-
-    /// <summary>
-    /// Apply a building-color overlay.
-    /// Use buildingColorMaterial (opaque white) when isSemiTransparent is false,
-    /// or buildingColorFadeMaterial (translucent) when true.
-    /// Both set per-object _BaseColor and _Color through MaterialPropertyBlock,
-    /// rendering correct colors without material instantiation.
-    /// </summary>
-    private void ApplyBuildingColorOverlay(Color color, bool isSemiTransparent)
-    {
-        Material baseMat = isSemiTransparent ? buildingColorFadeMaterial : buildingColorMaterial;
+        Material baseMat = buildingColorMaterial;
 
         if (baseMat != null)
         {
@@ -835,30 +701,4 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         }
     }
 
-    /// <summary>
-    /// Convert VisualModeBuilding floor-type mode constants
-    /// to Constants SPACE_* values.
-    /// VisualModeBuilding.SPACE_* is sequential, 303..307.
-    /// Constants.SPACE_* uses powers of two: 1, 2, 4, 8, 16.
-    /// Derive the bit position from the offset and shift 1 to obtain the constant.
-    /// </summary>
-    private static int VisualModeToSpaceType(int mode)
-    {
-        int bitPosition = mode - VisualModeBuilding.SPACE_OTHER;
-        if (bitPosition < 0 || bitPosition > 4) return Constants.SPACE_OTHER;
-        return 1 << bitPosition;
-    }
-
-    /// <summary>
-    /// Get the color for a space type ID from LocalConstants.SPACE_TYPE_COLOR_MAP.
-    /// Return gray for types absent from the map.
-    /// </summary>
-    private static Color GetSpaceTypeColor(int spaceType)
-    {
-        if (LocalConstants.SPACE_TYPE_COLOR_MAP.ContainsKey(spaceType))
-        {
-            return LocalConstants.SPACE_TYPE_COLOR_MAP[spaceType];
-        }
-        return new Color(0.7f, 0.7f, 0.7f);
-    }
 }

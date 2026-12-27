@@ -5,7 +5,7 @@
  * (label, bar, value). Bar colors show the level of each value.
  * - Utilization: use relative to capacity, colored by congestionColor like the on-street parking donut. Only for
  *   PATH_TYPES_WITH_UTILIZATION; other types always have zero utilization.
- * - Durability: 0–1, colored over five 20% steps. Display the value as a percentage.
+ * - 耐久度は 0〜1 を地図と同じ配色で示し、数値は百分率で表示する。
  * - Noise/air pollution: unbounded values determined by traffic. The bar is the fraction of the saturation level
  *   above which living environment evaluation considers the condition worst (NOISE_SATURATION_LEVEL /
  *   POLLUTION_SATURATION_LEVEL), colored over four levels. Display raw values.
@@ -20,19 +20,12 @@ import { NOISE_SATURATION_LEVEL, POLLUTION_SATURATION_LEVEL } from "../../consta
 import { resolveIntlLocale } from "../../utils/locale";
 import { PATH_TYPES_WITH_UTILIZATION } from "../../local-constants";
 import { congestionColor } from "./PathTrafficPanel";
+import { indicatorColor } from "../../utils/indicatorScale";
 // Meter rows reuse the traffic-by-vehicle row styles.
 import "./PathTrafficPanel.css";
 import "./PathConditionPanel.css";
 
-/** Durability thresholds for levels 0, 1, 2, 3. Below all thresholds is the worst level. */
-const DURABILITY_THRESHOLDS = [0.8, 0.6, 0.4, 0.2];
-const DURABILITY_COLORS = ["#22c55e", "#84cc16", "#eab308", "#f97316", "#ef4444"];
-const EMISSION_COLORS = ["#22c55e", "#84cc16", "#f59e0b", "#ef4444"];
-
-function durabilityColor(durability: number): string {
-  const index = DURABILITY_THRESHOLDS.findIndex((threshold) => durability >= threshold);
-  return DURABILITY_COLORS[index === -1 ? DURABILITY_THRESHOLDS.length : index];
-}
+const EMISSION_COLORS = ["var(--indicator-good, #22c55e)", "var(--indicator-high, #84cc16)", "#f59e0b", "#ef4444"];
 
 /** Noise/air pollution level from saturation fractions. Near zero is level 0. */
 function emissionLevel(ratio: number): number {
@@ -125,7 +118,7 @@ export function PathConditionPanel({ path }: PathConditionPanelProps) {
           <MeterRow
             label={t("path.durability")}
             ratio={path.durability}
-            color={durabilityColor(path.durability)}
+            color={indicatorColor(path.durability)}
             value={formatPercent(path.durability)}
           />
         )}

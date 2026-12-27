@@ -20,7 +20,15 @@ Distinguish the user's ordinary display choices from temporary views for editing
 
 Ordinary changes use `view:change_view`; temporary views from screens without editing states use presets. Bypassing common management can make the UI and actual rendering disagree. See [IPC](ipc.md) for synchronization.
 
-Road coloring is temporary and ends when the player leaves the Roads tab in Display Options. Road visibility and speed limit signs retain their own settings. After desaturating the city, the renderer overlays the selected colors on visible road surfaces. Each segment retains its color at the entrance to an intersection. The colors blend smoothly toward the center. The intermediate colors are a visual interpolation and do not represent a separate value for the intersection.
+When the player selects a color mode on the Roads or Buildings tab in Display Options, the renderer desaturates the city and overlays colors only on visible surfaces of the selected layer. Switching tabs or closing the panel ends the color mode. Visibility, plans, and speed limit signs retain their own settings.
+
+On the **General** tab in Settings, **Color scale** offers **Red / green** and **Red / blue**. Map indicators, their legends, and standard meters such as the score meter blend smoothly between five colors. As conditions improve, red shifts to orange at the low end, and yellow-green shifts to green or light blue to blue at the high end. The cockpit bars for electricity, water, trade, and funds use the selected color when capacity or funds are ample. Their warning thresholds and flashing behavior stay the same. The setting persists across cities. It leaves floor use, district, and infrastructure network path utilization colors unchanged.
+
+Lighter traffic is more favorable. Road and rail traffic use the utilization of roads and tracks respectively, while pedestrian traffic uses the number of pedestrians. Higher traversal speeds and higher road and building durability are more favorable.
+
+Building colors follow the same rules at close range and at a distance. The floor view starts with residential space selected. Players can also select retail, factory, office, lodging, or other space. Buildings containing the selected use appear in color. Other buildings appear in translucent light gray. Road color modes also make buildings translucent so the road colors remain visible behind them. Both views draw the indicator colors first and blend only the nearest translucent building surface once, so overlapping walls and buildings do not increase opacity.
+
+Each road segment retains its color at the entrance to an intersection. The colors blend smoothly toward the center. The intermediate colors are a visual interpolation and do not represent a separate value for the intersection.
 
 During placement, the same process desaturates the city before drawing connection candidates, editing guides, and interference warnings to preserve their colors. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
 

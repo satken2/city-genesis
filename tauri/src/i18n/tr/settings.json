@@ -34,6 +34,11 @@
       "capsule": "Stil 2",
       "console": "Stil 3"
     },
+    "indicatorColors": {
+      "label": "Renk ölçeği",
+      "redGreen": "Kırmızı / yeşil",
+      "redBlue": "Kırmızı / mavi"
+    },
     "uiColorMode": {
       "label": "Pencere renk modu",
       "description": "Pencerelerin arka planının parlaklığıdır",

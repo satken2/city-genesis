@@ -1,5 +1,73 @@
 /** Settings-specific volume/state display. Shared form styles come from SettingsForm.css. */
 
+.settings-window {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.settings-window .flat-tabs {
+  flex-wrap: wrap;
+  max-height: 40%;
+  overflow-y: auto;
+}
+
+.settings-window .flat-tabs .flat-tab {
+  flex: 1 0 auto;
+  justify-content: center;
+  padding: 10px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@container (width < 52rem) {
+  .settings-window .flat-tabs .flat-tab {
+    flex-basis: 22%;
+    padding-inline: 6px;
+  }
+}
+
+/* タブを固定し、各パネルのスクロール位置を独立して保つ。 */
+.settings-window > .settings-body {
+  flex: 1;
+  min-height: 0;
+  padding-block-start: 12px;
+}
+
+.settings-window > .settings-body[hidden] {
+  display: none;
+}
+
+.settings-window .settings-row-control:has(.settings-color-scale) {
+  max-width: 100%;
+}
+
+.settings-window .settings-color-scale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 背景画像の切り替えと文字色の切り替えを同時に行う。 */
+.settings-color-scale .settings-seg-btn {
+  transition-property: background-color;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.settings-color-scale .settings-seg-btn[aria-pressed="true"] {
+  --scale-end: #087441;
+  background-image: linear-gradient(calc(120deg * var(--inline-sign)), #bc3039 50%, var(--scale-end) 50%);
+  color: #fff;
+  text-shadow: 0 1px 2px #0006;
+}
+
+.settings-color-scale .settings-seg-btn[data-scale="red-blue"][aria-pressed="true"] {
+  --scale-end: #1e61ba;
+}
+
 .settings-currency-unit {
   width: 8rem;
   text-align: start;

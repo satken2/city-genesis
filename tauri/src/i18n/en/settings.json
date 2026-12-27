@@ -34,6 +34,11 @@
       "capsule": "Style 2",
       "console": "Style 3"
     },
+    "indicatorColors": {
+      "label": "Color scale",
+      "redGreen": "Red / green",
+      "redBlue": "Red / blue"
+    },
     "uiColorMode": {
       "label": "Window Color Mode",
       "description": "Brightness of the window background",

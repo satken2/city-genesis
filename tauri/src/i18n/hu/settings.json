@@ -34,6 +34,11 @@
       "capsule": "2. stílus",
       "console": "3. stílus"
     },
+    "indicatorColors": {
+      "label": "Színskála",
+      "redGreen": "Piros / zöld",
+      "redBlue": "Piros / kék"
+    },
     "uiColorMode": {
       "label": "Az ablakok színmódja",
       "description": "Az ablakok hátterének világossága",

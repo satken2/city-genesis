@@ -34,6 +34,11 @@
       "capsule": "Стиль 2",
       "console": "Стиль 3"
     },
+    "indicatorColors": {
+      "label": "Колірна шкала",
+      "redGreen": "Червоний / зелений",
+      "redBlue": "Червоний / синій"
+    },
     "uiColorMode": {
       "label": "Колірний режим вікон",
       "description": "Яскравість тла вікон",

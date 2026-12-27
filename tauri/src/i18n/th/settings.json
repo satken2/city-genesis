@@ -34,6 +34,11 @@
       "capsule": "รูปแบบ 2",
       "console": "รูปแบบ 3"
     },
+    "indicatorColors": {
+      "label": "สเกลสี",
+      "redGreen": "แดงและเขียว",
+      "redBlue": "แดงและน้ำเงิน"
+    },
     "uiColorMode": {
       "label": "โหมดสีของหน้าต่าง",
       "description": "ความสว่างของพื้นหลังหน้าต่าง",

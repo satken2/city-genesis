@@ -63,13 +63,13 @@ type ZoneCard = {
   comfort: Record<string, number | null>;
 };
 
-function ZoneMetric({ label, value, max, detail, capacity, color }: {
+function ZoneMetric({ label, value, max, detail, capacity, neutral }: {
   label: string;
   value: number | null;
   max: number;
   detail: string;
   capacity?: number;
-  color?: string;
+  neutral?: boolean;
 }) {
   return (
     <div className="zone-list-card__row">
@@ -80,11 +80,11 @@ function ZoneMetric({ label, value, max, detail, capacity, color }: {
             <div className="zone-list-card__track" aria-hidden="true">
               {capacity != null && (
                 <div className="zone-list-card__capacity">
-                  <Meter value={max > 0 ? capacity / max : 0} color="var(--ui-accent)" />
+                  <Meter value={max > 0 ? capacity / max : 0} polarity="neutral" />
                 </div>
               )}
               <div className={capacity == null ? "zone-list-card__fill" : "zone-list-card__occupied"}>
-                <Meter value={max > 0 ? value / max : 0} color={color} />
+                <Meter value={max > 0 ? value / max : 0} polarity={neutral ? "neutral" : "positive"} />
               </div>
             </div>
           )}
@@ -180,24 +180,24 @@ export function ZoneListTab({ apiBaseUrl }: { apiBaseUrl: string }) {
               <ZoneMetric
                 label={t("zone.zonePopulation")} value={card.population} max={populationMax}
                 detail={detail(t("zone.zonePopulation"), people(card.population), people(populationMax))}
-                color="var(--ui-accent)"
+                neutral
               />
               <ZoneMetric
                 label={t("zone.daytimePopulation")} value={card.daytimePopulation} max={populationMax}
                 detail={detail(t("zone.daytimePopulation"), people(card.daytimePopulation), people(populationMax))}
-                color="var(--ui-accent)"
+                neutral
               />
               <ZoneMetric
                 label={t("statistics.carOwnershipTitle")} value={card.carOwnershipRate} max={1}
                 detail={detail(t("statistics.carOwnershipTitle"), formatRate(card.carOwnershipRate), formatRate(1))}
-                color="var(--ui-accent)"
+                neutral
               />
               <ZoneMetric
                 label={t("statistics.incomeLegend")} value={card.averageIncome} max={incomeMax}
                 detail={detail(t("statistics.incomeLegend"),
                   card.averageIncome == null ? "—" : formatExactAmount(card.averageIncome, locale, false, { maximumFractionDigits: 0 }),
                   formatExactAmount(incomeMax, locale, false, { maximumFractionDigits: 0 }))}
-                color="var(--ui-accent)"
+                neutral
               />
             </dl>
             <dl className="zone-list-card__list">
@@ -206,7 +206,7 @@ export function ZoneListTab({ apiBaseUrl }: { apiBaseUrl: string }) {
                 const label = t(spaceTypeLabelKey(name));
                 return (
                   <ZoneMetric key={type} label={label} value={floor?.occupied ?? null} max={floorMax}
-                    capacity={floor?.capacity} color="var(--ui-accent)"
+                    capacity={floor?.capacity} neutral
                     detail={`${label}\n${t("statistics.floorCapacity")}: ${floor ? sqm(floor.capacity) : "—"}\n${t("statistics.floorOccupied")}: ${floor ? sqm(floor.occupied) : "—"}\n${t("statistics.zoneComparisonRange", { max: sqm(floorMax) })}`}
                   />
                 );

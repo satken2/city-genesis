@@ -200,7 +200,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               <div className="resident-score-summary__meter" role="meter" aria-label={t("achievements.perHouseholdScore")}
                 aria-valuemin={0} aria-valuemax={MAX_SCORE_PER_HOUSEHOLD} aria-valuenow={latest.city_score_per_household}
                 aria-valuetext={`${fmt(latest.city_score_per_household, 2)} / ${fmt(MAX_SCORE_PER_HOUSEHOLD)} ${t("achievements.points")}`}>
-                <Meter value={overall.fraction} color={overall.color} />
+                <Meter value={overall.fraction} />
               </div>
             )}
           </div>
@@ -216,7 +216,7 @@ export function AchievementsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
                       {t(`achievements.${item.key}`)}<span>{t(`achievements.${item.hint}`)}</span>
                     </div>
                     <div role="meter" aria-label={t(`achievements.${item.key}`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={appearance.fraction * 100}>
-                      <Meter value={appearance.fraction} color={appearance.color} />
+                      <Meter value={appearance.fraction} />
                     </div>
                     <strong>{fmt(appearance.fraction * 100, 0)}%</strong>
                   </div>

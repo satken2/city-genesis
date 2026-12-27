@@ -34,6 +34,11 @@
       "capsule": "Stijl 2",
       "console": "Stijl 3"
     },
+    "indicatorColors": {
+      "label": "Kleurenschaal",
+      "redGreen": "Rood / groen",
+      "redBlue": "Rood / blauw"
+    },
     "uiColorMode": {
       "label": "Kleurmodus van vensters",
       "description": "Helderheid van de vensterachtergrond",

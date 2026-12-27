@@ -20,7 +20,7 @@ const pathModules = import.meta.glob<{ default: string }>(
 );
 
 const spaceModules = import.meta.glob<{ default: string }>(
-  "../../assets/images/spaces/*.png",
+  "../../assets/images/spaces/*.{png,svg}",
   { eager: true },
 );
 
@@ -68,7 +68,17 @@ export type DisplayMode = {
   tooltipKey: string;
   icon: string;
   subModes?: DisplaySubMode[];
+  defaultSubMode?: string;
 };
+
+export const FLOOR_TYPES = [
+  { id: "SPACE_RESIDENCE", tooltipKey: "display.subSpaceResidence", icon: "spaces/space_1.png", color: "#4caf50" },
+  { id: "SPACE_RETAIL", tooltipKey: "display.subSpaceRetail", icon: "spaces/space_2.png", color: "#2196f3" },
+  { id: "SPACE_FACTORY", tooltipKey: "display.subSpaceFactory", icon: "spaces/space_3.png", color: "#fbc02d" },
+  { id: "SPACE_OFFICE", tooltipKey: "display.subSpaceOffice", icon: "spaces/space_4.png", color: "#9c27b0" },
+  { id: "SPACE_LODGING", tooltipKey: "display.subSpaceLodging", icon: "spaces/lodging.svg", color: "#e91e63" },
+  { id: "SPACE_OTHER", tooltipKey: "display.subSpaceOther", icon: "spaces/space_0.png", color: "#9e9e9e" },
+];
 
 /**
  * Visibility toggles independent of color modes (modes).
@@ -152,13 +162,8 @@ export const DISPLAY_LAYERS: DisplayLayer[] = [
         id: "floor_color",
         tooltipKey: "display.modeBuildingFloor",
         icon: "visual/spaces.png",
-        subModes: [
-          { id: "SPACE_OTHER", tooltipKey: "display.subSpaceOther", icon: "spaces/space_0.png" },
-          { id: "SPACE_RESIDENCE", tooltipKey: "display.subSpaceResidence", icon: "spaces/space_1.png" },
-          { id: "SPACE_RETAIL", tooltipKey: "display.subSpaceRetail", icon: "spaces/space_2.png" },
-          { id: "SPACE_FACTORY", tooltipKey: "display.subSpaceFactory", icon: "spaces/space_3.png" },
-          { id: "SPACE_OFFICE", tooltipKey: "display.subSpaceOffice", icon: "spaces/space_4.png" },
-        ],
+        defaultSubMode: FLOOR_TYPES[0].id,
+        subModes: FLOOR_TYPES,
       },
       { id: "zone_color", tooltipKey: "display.modeBuildingZone", icon: "visual/region.png" },
       { id: "durability_color", tooltipKey: "display.modeBuildingDurability", icon: "visual/durability.png" },

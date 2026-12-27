@@ -34,6 +34,11 @@
       "capsule": "Estilo 2",
       "console": "Estilo 3"
     },
+    "indicatorColors": {
+      "label": "Escala de cores",
+      "redGreen": "Vermelho e verde",
+      "redBlue": "Vermelho e azul"
+    },
     "uiColorMode": {
       "label": "Modo de cor das janelas",
       "description": "Brilho do fundo das janelas",

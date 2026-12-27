@@ -34,6 +34,11 @@
       "capsule": "Styl 2",
       "console": "Styl 3"
     },
+    "indicatorColors": {
+      "label": "Barevná škála",
+      "redGreen": "Červená / zelená",
+      "redBlue": "Červená / modrá"
+    },
     "uiColorMode": {
       "label": "Barevný režim oken",
       "description": "Jas pozadí oken",

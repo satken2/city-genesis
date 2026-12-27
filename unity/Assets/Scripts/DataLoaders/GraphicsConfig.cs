@@ -15,6 +15,7 @@ public enum GraphicsQuality { Low, Standard, High }
 public static class GraphicsConfig
 {
     public static GraphicsQuality Quality = GraphicsQuality.Standard;
+    public static bool RedBlueIndicators { get; private set; }
 
     // 木の詳細距離(m)、太陽の影の解像度(px)、窓の反射の解像度(px)・更新間隔(秒)・複数フレームへの分散。
     private static (float trees, int shadows, (int resolution, float interval, bool spreadFaces) windows) Profile => Quality switch
@@ -92,6 +93,7 @@ public static class GraphicsConfig
         public bool Vehicles = GraphicsConfig.Vehicles;
         public bool Pedestrians = GraphicsConfig.Pedestrians;
         public bool SignText = GraphicsConfig.SignText;
+        public bool RedBlueIndicators = GraphicsConfig.RedBlueIndicators;
     }
 
     /// <summary>
@@ -124,6 +126,7 @@ public static class GraphicsConfig
             Vehicles = saved.Vehicles;
             Pedestrians = saved.Pedestrians;
             SignText = saved.SignText;
+            RedBlueIndicators = saved.RedBlueIndicators;
         }
         catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException)
         {
@@ -173,6 +176,12 @@ public static class GraphicsConfig
         Vehicles = ReadBool(payload, "vehicles", Vehicles);
         Pedestrians = ReadBool(payload, "pedestrians", Pedestrians);
         SignText = ReadBool(payload, "sign_text", SignText);
+        bool redBlue = ReadBool(payload, "red_blue_indicators", RedBlueIndicators);
+        if (RedBlueIndicators != redBlue)
+        {
+            RedBlueIndicators = redBlue;
+            VisualModeHandler.Instance?.RefreshIndicatorColors();
+        }
         PropDistanceScale = Mathf.Clamp(ReadFloat(payload, "prop_distance_scale", PropDistanceScale), 0.25f, 2f);
         FarDistanceScale = Mathf.Clamp(ReadFloat(payload, "far_distance_scale", FarDistanceScale), 0.25f, 2f);
 

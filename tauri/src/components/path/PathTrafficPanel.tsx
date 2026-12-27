@@ -83,7 +83,7 @@ function listedVehicleKeys(pathType: number): number[] {
 export function congestionColor(ratio: number): string {
   if (ratio > 0.8) return "#ef4444";
   if (ratio > 0.5) return "#f59e0b";
-  return "#10b981";
+  return "var(--indicator-good, #10b981)";
 }
 
 /** Icons and bar colors by traffic category (walking/road/rail). */

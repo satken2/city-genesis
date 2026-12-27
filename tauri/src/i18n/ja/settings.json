@@ -34,6 +34,11 @@
       "capsule": "スタイル2",
       "console": "スタイル3"
     },
+    "indicatorColors": {
+      "label": "カラースケール",
+      "redGreen": "赤・緑",
+      "redBlue": "赤・青"
+    },
     "uiColorMode": {
       "label": "ウィンドウの明るさ",
       "description": "ウィンドウの地の明るさです",

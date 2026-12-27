@@ -6,7 +6,6 @@ using UnityEngine;
 public class VisualPathStats : MonoBehaviour
 {
     private static readonly string PedestrianKey = Constants.VEHICLE_PEDESTRIAN.ToString();
-    private static readonly Color MeterRed = new Color32(0xff, 0x44, 0x44, 0xff);
     private PathSummary path;
     private PathManager paths;
     private (int id, Vector4 edge)[] entrances;
@@ -32,20 +31,23 @@ public class VisualPathStats : MonoBehaviour
 
     internal static Color? ColorFor(PathSummary data, int mode)
     {
-        if (data == null || !(InfraNetworkUtil.IsRoadType(data.path_type)
-            || TrackIntersectionMeshGenerator.IsTrackType(data.path_type))) return null;
+        if (data == null) return null;
+        bool rail = TrackIntersectionMeshGenerator.IsTrackType(data.path_type);
+        if (!rail && !InfraNetworkUtil.IsRoadType(data.path_type)) return null;
 
         switch (mode)
         {
-            case VisualModePath.UTILIZATION:
-                return Color.Lerp(Color.white, MeterRed, data.utilization);
+            // 道路と線路の利用率は各経路の容量を基準に計算済み。選択した種別だけを強調する。
+            case VisualModePath.UTILIZATION when !rail:
+            case VisualModePath.RAIL_UTILIZATION when rail:
+                return HeatMapColors.FromGoodness(1f - data.utilization);
             case VisualModePath.SPEED:
-                return Color.Lerp(Color.red, Color.green, data.base_speed / 100f);
-            case VisualModePath.PEDESTRIAN:
+                return HeatMapColors.FromGoodness(data.base_speed / 100f);
+            case VisualModePath.PEDESTRIAN when !rail:
                 float walkers = data.path_traffic != null && data.path_traffic.TryGetValue(PedestrianKey, out float n) ? n : 0f;
-                return Color.Lerp(Color.gray, Color.blue, walkers / 100f);
+                return HeatMapColors.FromGoodness(1f - walkers / 100f);
             case VisualModePath.DURABILITY:
-                return Color.Lerp(MeterRed, Color.white, data.durability);
+                return HeatMapColors.FromGoodness(data.durability);
             case VisualModePath.ZONE_COLOR when data.zone_id > 0 && ZoneManager.Instance != null:
                 return ZoneManager.Instance.GetZoneColor(data.zone_id);
             default:

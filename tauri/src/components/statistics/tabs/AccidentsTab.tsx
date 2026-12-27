@@ -135,13 +135,13 @@ function paleShade(color: string): string {
  * Meter component showing workload pressure.
  */
 // goodHigh: true for metrics where higher is better (e.g. vehicle procurement rate). The default (false) is pressure
-// (such as congestion), where higher is red. With goodHigh=true, reverse the colors: 100% = green, 0% = red.
+// (such as congestion), where higher is red. With goodHigh=true, reverse the colors.
 export function UsageMeter({ usage_ratio, goodHigh = false }: { usage_ratio: number; goodHigh?: boolean }) {
   const pct = Math.min(Math.max(usage_ratio * 100, 0), 100);
 
   // For pressure metrics, color by pct itself; for positive metrics, use the shortfall (100-pct) as the severity.
   const badness = goodHigh ? 100 - pct : pct;
-  let fillColor = "var(--ui-good)";
+  let fillColor = "var(--indicator-good, var(--ui-good))";
   if (badness > 80) {
     fillColor = "var(--ui-danger)";
   } else if (badness > 50) {

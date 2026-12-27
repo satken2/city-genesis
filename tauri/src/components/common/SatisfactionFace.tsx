@@ -1,21 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-/**
- * 顔とメーターは20%ずつの5段階を共有し、100%は最上段に入る。
- * メーターは1色で、ふつうより下の段だけ赤にして足りない項目に目が行くようにする。
- */
-const SATISFACTION_LEVELS = [
-  { key: "exhausted", color: "var(--ui-danger)" },
-  { key: "unhappy", color: "var(--ui-danger)" },
-  { key: "neutral", color: "var(--ui-accent)" },
-  { key: "happy", color: "var(--ui-accent)" },
-  { key: "delighted", color: "var(--ui-accent)" },
-] as const;
+/** 表情は20%ずつの5段階。メーターには段階に丸める前の値を渡す。 */
+const SATISFACTION_LEVELS = ["exhausted", "unhappy", "neutral", "happy", "delighted"] as const;
 
 export function getSatisfactionAppearance(value: number) {
   const fraction = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
   const level = Math.min(4, Math.floor(fraction * 5));
-  return { fraction, level, ...SATISFACTION_LEVELS[level] };
+  return { fraction, level, key: SATISFACTION_LEVELS[level] };
 }
 
 /** 段階ごとの目と口(32単位の顔)。字の色の1色の線で描く。 */

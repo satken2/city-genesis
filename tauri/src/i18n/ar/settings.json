@@ -34,6 +34,11 @@
       "capsule": "النمط 2",
       "console": "النمط 3"
     },
+    "indicatorColors": {
+      "label": "مقياس الألوان",
+      "redGreen": "أحمر وأخضر",
+      "redBlue": "أحمر وأزرق"
+    },
     "uiColorMode": {
       "label": "وضع ألوان النوافذ",
       "description": "سطوع خلفية النوافذ",

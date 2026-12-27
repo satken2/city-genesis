@@ -34,6 +34,11 @@
       "capsule": "Stil 2",
       "console": "Stil 3"
     },
+    "indicatorColors": {
+      "label": "Fargeskala",
+      "redGreen": "Rødt / grønt",
+      "redBlue": "Rødt / blått"
+    },
     "uiColorMode": {
       "label": "Fargemodus for vinduer",
       "description": "Lysstyrken på vinduenes bakgrunn",

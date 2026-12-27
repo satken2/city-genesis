@@ -34,6 +34,11 @@
       "capsule": "Стиль 2",
       "console": "Стиль 3"
     },
+    "indicatorColors": {
+      "label": "Цветовая шкала",
+      "redGreen": "Красный / зелёный",
+      "redBlue": "Красный / синий"
+    },
     "uiColorMode": {
       "label": "Цветовой режим окон",
       "description": "Яркость фона окон",

@@ -34,6 +34,11 @@
       "capsule": "Kiểu 2",
       "console": "Kiểu 3"
     },
+    "indicatorColors": {
+      "label": "Thang màu",
+      "redGreen": "Đỏ / xanh lá",
+      "redBlue": "Đỏ / xanh dương"
+    },
     "uiColorMode": {
       "label": "Chế độ màu cửa sổ",
       "description": "Độ sáng của nền cửa sổ",

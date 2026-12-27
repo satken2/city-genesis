@@ -34,6 +34,11 @@
       "capsule": "Estilo 2",
       "console": "Estilo 3"
     },
+    "indicatorColors": {
+      "label": "Escala de colores",
+      "redGreen": "Rojo y verde",
+      "redBlue": "Rojo y azul"
+    },
     "uiColorMode": {
       "label": "Modo de color de ventanas",
       "description": "Brillo del fondo de las ventanas",

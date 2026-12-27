@@ -4,9 +4,7 @@
  * One row below the description on construction panel description cards.
  *
  * Floor types use icons without text; names appear in tooltips. Sources are space_limits keys:
- * - Generic floors (bit values such as SPACE_RESIDENCE): same order/colors as the five floor-coloring
- *   categories in the display panel (residential=green, retail=blue, factory=yellow, office=purple,
- *   other=gray). Add hotel lodging floors (SPACE_LODGING) with a pink bed.
+ * - 汎用フロアは表示オプションの用途順・配色に合わせる。宿泊はピンクのベッドで示す。
  * - Dedicated floors (key = agent variant ID): floors accepting only specific business types.
  *   Use a lock icon with allowed business names in its tooltip.
  *

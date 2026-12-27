@@ -39,7 +39,7 @@ export function GoalList({ goals, detailed = false }: { goals: Goal[]; detailed?
             <span className="goal-list__title">{resolveLocalizedText(goal.title, i18n.language)}</span>
             {progress && <span className="goal-list__progress">{progress}</span>}
             {fraction !== null && (
-              <span className="goal-list__detail"><Meter value={fraction} color="var(--ui-accent)" /></span>
+              <span className="goal-list__detail"><Meter value={fraction} /></span>
             )}
             {detailed && (goal.reward > 0 || goal.completed_epoch !== null) && (
               <span className="goal-list__detail goal-list__meta">
