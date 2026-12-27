@@ -343,7 +343,7 @@
     "legendNone": "Keine Legende",
     "descRoadDefault": "Zeigt Straßen normal an. Mit den Schaltern unten werden geplante Straßen ein- oder ausgeblendet.",
     "descRoadTraffic": "Färbt Straßen und Gleise nach Verkehrsaufkommen ein.",
-    "descRoadSpeed": "Färbt Straßen und Gleise nach Durchfahrtsgeschwindigkeit ein (bestimmt durch das Tempolimit und die Form einschließlich Kurven und Steigungen; Abbremsen und Halten an Kreuzungen sind nicht berücksichtigt). 0 km/h ist rot, ab 100 km/h grün.",
+    "descRoadSpeed": "Färbt Straßen und Gleise nach Durchfahrtsgeschwindigkeit ein. Die Durchfahrtsgeschwindigkeit wird durch die Form (wie Kurven und Steigungen), den Auslastungsgrad und das vom Bürgermeister festgelegte Tempolimit bestimmt.",
     "descRoadDurability": "Färbt Straßen und Gleise nach Haltbarkeit ein.",
     "descRoadZone": "Färbt Straßen nach ihrem Stadtbezirk ein.",
     "descRoadHidden": "Blendet Straßen aus.",

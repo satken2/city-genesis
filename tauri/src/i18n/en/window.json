@@ -343,7 +343,7 @@
     "legendNone": "No legend",
     "descRoadDefault": "Shows roads normally. Use the switches below to show or hide planned roads.",
     "descRoadTraffic": "Colors roads and tracks by traffic volume.",
-    "descRoadSpeed": "Colors roads and tracks by travel speed (set by the speed limit and by the shape, including curves and gradients; slowing down and stopping at intersections are not included). 0 km/h is red, and 100 km/h or more is green.",
+    "descRoadSpeed": "Colors roads and tracks by travel speed. Travel speed is determined by the shape (such as curves and gradients), congestion level, and the speed limit set by the mayor.",
     "descRoadDurability": "Colors roads and tracks by durability.",
     "descRoadZone": "Colors roads by the district they belong to.",
     "descRoadHidden": "Hides roads.",

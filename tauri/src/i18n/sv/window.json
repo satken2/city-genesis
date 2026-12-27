@@ -343,7 +343,7 @@
     "legendNone": "Ingen teckenförklaring",
     "descRoadDefault": "Visar vägarna normalt. Med reglagen nedan visar eller döljer du planerade vägar.",
     "descRoadTraffic": "Färgar vägar och spår efter trafikmängd.",
-    "descRoadSpeed": "Färgar vägar och spår efter hastighet (som bestäms av hastighetsgränsen och formen, inklusive kurvor och lutning, men inte inbromsning och stopp i korsningar). 0 km/h är rött och 100 km/h eller mer är grönt.",
+    "descRoadSpeed": "Färgar vägar och spår efter hastighet. Hastigheten bestäms av formen (såsom kurvor och lutning), graden av trängsel och den hastighetsgräns som borgmästaren har ställt in.",
     "descRoadDurability": "Färgar vägar och spår efter skick.",
     "descRoadZone": "Färgar vägar efter vilken stadsdel de hör till.",
     "descRoadHidden": "Döljer vägarna.",

@@ -343,7 +343,7 @@
     "legendNone": "Brak legendy",
     "descRoadDefault": "Wyświetla drogi normalnie. Przełącznikami poniżej można pokazać lub ukryć planowane drogi.",
     "descRoadTraffic": "Koloruje drogi i tory według natężenia ruchu.",
-    "descRoadSpeed": "Koloruje drogi i tory według prędkości przejazdu (wynikającej z ograniczenia prędkości i kształtu, w tym łuków i nachyleń; bez hamowania i zatrzymywania się na skrzyżowaniach). 0 km/h to kolor czerwony, a 100 km/h i więcej — zielony.",
+    "descRoadSpeed": "Koloruje drogi i tory według prędkości przejazdu. Prędkość przejazdu zależy od kształtu (np. łuków i nachyleń), stopnia zatłoczenia oraz ograniczenia prędkości ustalonego przez burmistrza.",
     "descRoadDurability": "Koloruje drogi i tory według trwałości.",
     "descRoadZone": "Koloruje drogi według dzielnicy, do której należą.",
     "descRoadHidden": "Ukrywa drogi.",

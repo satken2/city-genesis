@@ -343,7 +343,7 @@
     "legendNone": "Tidak ada legenda",
     "descRoadDefault": "Menampilkan jalan seperti biasa. Gunakan sakelar di bawah untuk menampilkan atau menyembunyikan jalan yang direncanakan.",
     "descRoadTraffic": "Mewarnai jalan dan rel berdasarkan volume lalu lintas.",
-    "descRoadSpeed": "Mewarnai jalan dan rel berdasarkan kecepatan lintas (ditentukan oleh batas kecepatan dan bentuknya, termasuk tikungan dan tanjakan; tidak termasuk perlambatan dan berhenti di persimpangan). 0 km/jam berwarna merah, 100 km/jam atau lebih berwarna hijau.",
+    "descRoadSpeed": "Mewarnai jalan dan rel berdasarkan kecepatan lintas. Kecepatan lintas adalah kecepatan yang ditentukan oleh bentuk jalur seperti tikungan dan tanjakan, tingkat kepadatan, serta batas kecepatan yang ditetapkan oleh wali kota.",
     "descRoadDurability": "Mewarnai jalan dan rel berdasarkan daya tahan.",
     "descRoadZone": "Mewarnai jalan berdasarkan distrik tempatnya berada.",
     "descRoadHidden": "Menyembunyikan jalan.",

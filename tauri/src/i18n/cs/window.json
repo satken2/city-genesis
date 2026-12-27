@@ -343,7 +343,7 @@
     "legendNone": "Bez legendy",
     "descRoadDefault": "Zobrazí silnice běžným způsobem. Zobrazení plánovaných silnic přepnete přepínači níže",
     "descRoadTraffic": "Obarví silnice a koleje podle intenzity dopravy",
-    "descRoadSpeed": "Obarví silnice a koleje podle rychlosti průjezdu (dané omezením rychlosti a tvarem trasy včetně oblouků a stoupání; zpomalení a zastavení na křižovatkách se nezapočítává). 0 km/h je červeně, 100 km/h a více zeleně",
+    "descRoadSpeed": "Obarví silnice a koleje podle rychlosti průjezdu. Rychlost průjezdu je určena tvarem trasy (například oblouky a stoupáním), mírou vytížení a rychlostním limitem nastaveným starostou.",
     "descRoadDurability": "Obarví silnice a koleje podle životnosti",
     "descRoadZone": "Obarví silnice podle čtvrti, ke které patří",
     "descRoadHidden": "Skryje silnice",

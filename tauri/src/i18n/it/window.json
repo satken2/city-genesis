@@ -343,7 +343,7 @@
     "legendNone": "Nessuna legenda",
     "descRoadDefault": "Mostra le strade normalmente. Usa gli interruttori qui sotto per mostrare o nascondere le strade pianificate.",
     "descRoadTraffic": "Colora strade e binari in base al volume di traffico.",
-    "descRoadSpeed": "Colora strade e binari in base alla velocità di transito (determinata dal limite di velocità e dalla forma, comprese curve e pendenze; esclusi rallentamenti e fermate agli incroci). 0 km/h è rosso, 100 km/h o più è verde.",
+    "descRoadSpeed": "Colora strade e binari in base alla velocità di transito. La velocità di transito è determinata dalla forma (come curve e pendenze), dal livello di congestione e dal limite di velocità impostato dal sindaco.",
     "descRoadDurability": "Colora strade e binari in base alla durabilità.",
     "descRoadZone": "Colora le strade in base al quartiere di appartenenza.",
     "descRoadHidden": "Nasconde le strade.",

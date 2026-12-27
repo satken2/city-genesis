@@ -343,7 +343,7 @@
     "legendNone": "Sin leyenda",
     "descRoadDefault": "Muestra las calles de forma normal. Usa los interruptores de abajo para mostrar u ocultar las calles planeadas.",
     "descRoadTraffic": "Colorea calles y vías férreas según el volumen de tránsito.",
-    "descRoadSpeed": "Colorea calles y vías férreas según la velocidad de paso (la que determinan el límite de velocidad y la forma, incluidas curvas y pendientes; no incluye frenar ni detenerse en intersecciones). 0 km/h es rojo y 100 km/h o más es verde.",
+    "descRoadSpeed": "Colorea calles y vías férreas según la velocidad de paso. La velocidad de paso se determina por la forma (como curvas y pendientes), el nivel de congestión y el límite de velocidad establecido por el alcalde.",
     "descRoadDurability": "Colorea calles y vías férreas según su durabilidad.",
     "descRoadZone": "Colorea las calles según el distrito al que pertenecen.",
     "descRoadHidden": "Oculta las calles.",

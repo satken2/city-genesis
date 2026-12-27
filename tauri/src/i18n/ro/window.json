@@ -343,7 +343,7 @@
     "legendNone": "Nu există legendă",
     "descRoadDefault": "Afișează drumurile normal. Drumurile planificate se afișează sau se ascund cu comutatoarele de mai jos",
     "descRoadTraffic": "Colorează drumurile și căile ferate după volumul de trafic",
-    "descRoadSpeed": "Colorează drumurile și căile ferate după viteza de circulație (determinată de limita de viteză și de formă, inclusiv curbe și pante; nu include încetinirile și opririle din intersecții). 0 km/h este roșu, iar 100 km/h sau mai mult este verde",
+    "descRoadSpeed": "Colorează drumurile și căile ferate după viteza de circulație. Viteza de circulație este determinată de formă (precum curbe și pante), de gradul de aglomerație și de limita de viteză stabilită de primar.",
     "descRoadDurability": "Colorează drumurile și căile ferate după durabilitate",
     "descRoadZone": "Colorează drumurile după cartierul căruia îi aparțin",
     "descRoadHidden": "Ascunde drumurile",

@@ -343,7 +343,7 @@
     "legendNone": "Tiada petunjuk",
     "descRoadDefault": "Memaparkan jalan seperti biasa. Gunakan suis di bawah untuk memaparkan atau menyembunyikan jalan yang dirancang",
     "descRoadTraffic": "Mewarnakan jalan dan landasan mengikut jumlah trafik",
-    "descRoadSpeed": "Mewarnakan jalan dan landasan mengikut kelajuan laluan (ditentukan oleh had laju dan bentuk, termasuk selekoh dan kecerunan; perlahan dan berhenti di persimpangan tidak diambil kira). 0km/h berwarna merah dan 100km/h atau lebih berwarna hijau",
+    "descRoadSpeed": "Mewarnakan jalan dan landasan mengikut kelajuan laluan. Kelajuan laluan ialah kelajuan yang ditentukan oleh bentuk seperti selekoh dan kecerunan, tahap kesesakan serta had laju yang ditetapkan oleh datuk bandar.",
     "descRoadDurability": "Mewarnakan jalan dan landasan mengikut ketahanan",
     "descRoadZone": "Mewarnakan jalan mengikut daerah masing-masing",
     "descRoadHidden": "Menyembunyikan jalan",

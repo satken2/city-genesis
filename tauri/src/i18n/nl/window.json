@@ -343,7 +343,7 @@
     "legendNone": "Geen legenda",
     "descRoadDefault": "Toont wegen normaal. Met de schakelaars hieronder toon of verberg je geplande wegen.",
     "descRoadTraffic": "Kleurt wegen en sporen naar verkeersdrukte.",
-    "descRoadSpeed": "Kleurt wegen en sporen naar rijsnelheid (bepaald door de maximumsnelheid en de vorm, inclusief bochten en hellingen; afremmen en stoppen bij kruispunten telt niet mee). 0 km/h is rood, 100 km/h of meer is groen.",
+    "descRoadSpeed": "Kleurt wegen en sporen naar rijsnelheid. De rijsnelheid wordt bepaald door de vorm (zoals bochten en hellingen), de mate van drukte en de maximumsnelheid die de burgemeester heeft ingesteld.",
     "descRoadDurability": "Kleurt wegen en sporen naar duurzaamheid.",
     "descRoadZone": "Kleurt wegen naar de wijk waartoe ze behoren.",
     "descRoadHidden": "Verbergt wegen.",

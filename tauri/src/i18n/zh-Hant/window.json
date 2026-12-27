@@ -343,7 +343,7 @@
     "legendNone": "無圖例",
     "descRoadDefault": "正常顯示道路。規劃中道路的顯示可用下方的開關切換",
     "descRoadTraffic": "依交通量為道路和軌道配色",
-    "descRoadSpeed": "依通行速度為道路和軌道配色（在速限之外，由包含彎道、坡度在內的形狀決定的速度；不含在路口的減速與停車）。0km/h 為紅色，100km/h 以上為綠色",
+    "descRoadSpeed": "依通行速度為道路和軌道配色。通行速度是由彎道與坡度等形狀、壅塞程度，以及市長設定的速限決定的速度。",
     "descRoadDurability": "依耐久度為道路和軌道配色",
     "descRoadZone": "依所屬地區為道路配色",
     "descRoadHidden": "隱藏道路",

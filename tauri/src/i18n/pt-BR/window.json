@@ -343,7 +343,7 @@
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as vias normalmente. Use as chaves abaixo para mostrar ou ocultar as vias planejadas.",
     "descRoadTraffic": "Colore vias e vias férreas pelo volume de tráfego.",
-    "descRoadSpeed": "Colore vias e vias férreas pela velocidade de passagem (definida pelo limite de velocidade e pelo formato, incluindo curvas e rampas; não inclui reduções e paradas em cruzamentos). 0 km/h é vermelho e 100 km/h ou mais é verde.",
+    "descRoadSpeed": "Colore vias e vias férreas pela velocidade de passagem. A velocidade de passagem depende do formato (como curvas e rampas), do nível de congestionamento e do limite de velocidade definido pelo prefeito.",
     "descRoadDurability": "Colore vias e vias férreas pela durabilidade.",
     "descRoadZone": "Colore as vias pelo bairro a que pertencem.",
     "descRoadHidden": "Oculta as vias.",

@@ -343,7 +343,7 @@
     "legendNone": "Aucune légende",
     "descRoadDefault": "Affiche les routes normalement. Les interrupteurs ci-dessous affichent ou masquent les routes planifiées.",
     "descRoadTraffic": "Colore les routes et les voies ferrées selon le volume de trafic.",
-    "descRoadSpeed": "Colore les routes et les voies ferrées selon la vitesse de passage (déterminée par la limitation de vitesse et par le tracé, virages et pentes compris ; les ralentissements et arrêts aux intersections ne sont pas pris en compte). 0 km/h correspond au rouge et 100 km/h ou plus au vert.",
+    "descRoadSpeed": "Colore les routes et les voies ferrées selon la vitesse de passage. La vitesse de passage est déterminée par le tracé (comme les virages et les pentes), le niveau d'encombrement et la limitation de vitesse fixée par le maire.",
     "descRoadDurability": "Colore les routes et les voies ferrées selon leur durabilité.",
     "descRoadZone": "Colore les routes selon leur quartier.",
     "descRoadHidden": "Masque les routes.",

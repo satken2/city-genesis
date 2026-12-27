@@ -343,7 +343,7 @@
     "legendNone": "Ingen signaturforklaring",
     "descRoadDefault": "Viser veje normalt. Brug kontakterne nedenfor til at vise eller skjule planlagte veje.",
     "descRoadTraffic": "Farver veje og spor efter trafikmængde.",
-    "descRoadSpeed": "Farver veje og spor efter hastighed (bestemt af hastighedsgrænsen og formen, herunder kurver og stigninger; opbremsning og stop i kryds tælles ikke med). 0 km/h er rød, og 100 km/h eller mere er grøn.",
+    "descRoadSpeed": "Farver veje og spor efter hastighed. Hastigheden bestemmes af formen (såsom kurver og stigninger), graden af trængsel og den hastighedsgrænse, borgmesteren har fastsat.",
     "descRoadDurability": "Farver veje og spor efter holdbarhed.",
     "descRoadZone": "Farver veje efter den bydel, de hører til.",
     "descRoadHidden": "Skjuler veje.",

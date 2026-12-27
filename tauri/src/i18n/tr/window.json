@@ -343,7 +343,7 @@
     "legendNone": "Gösterge yok",
     "descRoadDefault": "Yolları normal gösterir. Planlanan yolları göstermek veya gizlemek için aşağıdaki anahtarları kullanın.",
     "descRoadTraffic": "Yolları ve hatları trafik hacmine göre renklendirir.",
-    "descRoadSpeed": "Yolları ve hatları geçiş hızına göre renklendirir (hız sınırı ile virajlar ve eğimler dahil biçimden belirlenen hız; kavşaklarda yavaşlama ve durma dahil değildir). 0 km/sa kırmızı, 100 km/sa ve üzeri yeşildir.",
+    "descRoadSpeed": "Yolları ve hatları geçiş hızına göre renklendirir. Geçiş hızı; virajlar ve eğimler gibi biçim özelliklerine, sıkışıklık düzeyine ve belediye başkanının ayarladığı hız sınırına göre belirlenir.",
     "descRoadDurability": "Yolları ve hatları dayanıklılığa göre renklendirir.",
     "descRoadZone": "Yolları bağlı oldukları mahalleye göre renklendirir.",
     "descRoadHidden": "Yolları gizler.",

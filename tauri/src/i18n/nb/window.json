@@ -343,7 +343,7 @@
     "legendNone": "Ingen tegnforklaring",
     "descRoadDefault": "Viser veiene på vanlig måte. Bryterne nedenfor viser eller skjuler planlagte veier.",
     "descRoadTraffic": "Fargelegger veier og spor etter trafikkmengde.",
-    "descRoadSpeed": "Fargelegger veier og spor etter fart (bestemt av fartsgrensen og formen, inkludert kurver og stigning; nedbremsing og stopp i kryss er ikke tatt med). 0 km/h er rødt, og 100 km/h eller mer er grønt.",
+    "descRoadSpeed": "Fargelegger veier og spor etter fart. Farten bestemmes av formen (som kurver og stigning), graden av belastning og fartsgrensen som ordføreren har satt.",
     "descRoadDurability": "Fargelegger veier og spor etter slitestyrke.",
     "descRoadZone": "Fargelegger veier etter bydelen de tilhører.",
     "descRoadHidden": "Skjuler veiene.",

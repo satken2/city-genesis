@@ -343,7 +343,7 @@
     "legendNone": "Sem legenda",
     "descRoadDefault": "Mostra as estradas normalmente. Use os interruptores abaixo para mostrar ou ocultar as estradas planeadas",
     "descRoadTraffic": "Colore estradas e vias férreas segundo o volume de tráfego",
-    "descRoadSpeed": "Colore estradas e vias férreas segundo a velocidade de circulação (determinada pelo limite de velocidade e pela forma, incluindo curvas e inclinações; não inclui abrandamentos e paragens nos cruzamentos). 0 km/h é vermelho e 100 km/h ou mais é verde",
+    "descRoadSpeed": "Colore estradas e vias férreas segundo a velocidade de circulação. A velocidade de circulação depende da forma (como curvas e inclinações), do nível de congestionamento e do limite de velocidade definido pelo presidente da câmara.",
     "descRoadDurability": "Colore estradas e vias férreas segundo a durabilidade",
     "descRoadZone": "Colore as estradas segundo o bairro a que pertencem",
     "descRoadHidden": "Oculta as estradas",

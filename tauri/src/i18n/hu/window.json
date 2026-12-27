@@ -343,7 +343,7 @@
     "legendNone": "Nincs jelmagyarázat",
     "descRoadDefault": "Az utak normál megjelenítése. A tervezett utak megjelenítése az alábbi kapcsolóval állítható.",
     "descRoadTraffic": "Az utakat és vágányokat a forgalom nagysága szerint színezi.",
-    "descRoadSpeed": "Az utakat és vágányokat a haladási sebesség szerint színezi (ezt a sebességkorlátozás és a nyomvonal alakja – a kanyarok és az emelkedők – határozza meg; a csomópontokban való lassítás és megállás nem számít bele). A 0 km/h piros, a legalább 100 km/h zöld.",
+    "descRoadSpeed": "Az utakat és vágányokat a haladási sebesség szerint színezi. A haladási sebességet a nyomvonal alakja (például a kanyarok és az emelkedők), a zsúfoltság mértéke és a polgármester által beállított sebességkorlát határozza meg.",
     "descRoadDurability": "Az utakat és vágányokat az állapotuk szerint színezi.",
     "descRoadZone": "Az utakat aszerint színezi, melyik kerülethez tartoznak.",
     "descRoadHidden": "Elrejti az utakat.",

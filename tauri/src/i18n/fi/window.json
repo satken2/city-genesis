@@ -343,7 +343,7 @@
     "legendNone": "Ei selitettä",
     "descRoadDefault": "Näyttää tiet tavalliseen tapaan. Vaihda suunniteltujen teiden näkyvyyttä alla olevilla kytkimillä.",
     "descRoadTraffic": "Värittää tiet ja raiteet liikennemäärän mukaan.",
-    "descRoadSpeed": "Värittää tiet ja raiteet ajonopeuden mukaan (nopeuden määräävät nopeusrajoitus ja väylän muoto, kuten kaarteet ja kaltevuus; hidastamista ja pysähtymistä risteyksissä ei lasketa mukaan). 0 km/h on punainen ja vähintään 100 km/h vihreä.",
+    "descRoadSpeed": "Värittää tiet ja raiteet ajonopeuden mukaan. Ajonopeus määräytyy väylän muodon (kuten kaarteiden ja kaltevuuden), ruuhkaisuuden ja pormestarin asettaman nopeusrajoituksen perusteella.",
     "descRoadDurability": "Värittää tiet ja raiteet kunnon mukaan.",
     "descRoadZone": "Värittää tiet kaupunginosan mukaan.",
     "descRoadHidden": "Piilottaa tiet.",
