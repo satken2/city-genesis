@@ -4477,16 +4477,58 @@ public partial class PathManager : BaseApiDataManager
         return true;
     }
 
-    /// <summary>Node snapping position without rendering offsets, prioritizing connected paths' design elevations.</summary>
+    /// <summary>Node position without rendering offsets, using connected paths' physical design elevation when present.</summary>
     public Vector3 GetNodeSnapPosition(NodeData node)
     {
+        return GetNodeSnapPosition(node, out _, out _);
+    }
+
+    /// <summary>
+    /// Node position (physical design Y) together with the relative height and grounded flag to inherit when snapping.
+    /// Grounded connected paths keep base_height for snapRelHeight instead of leaking station_grade_profile grading offsets.
+    /// </summary>
+    public Vector3 GetNodeSnapPosition(NodeData node, out float snapRelHeight, out bool isGrounded)
+    {
         Vector3 position = node.GetAbsolutePosition();
-        position.y = Utils.GetPathSurfaceHeight(position) + node.GetRelativeHeight();
+        float surfaceY = Utils.GetPathSurfaceHeight(position);
+        float nodeRel = node.GetRelativeHeight();
+        position.y = surfaceY + nodeRel;
+        snapRelHeight = nodeRel;
+        isGrounded = Mathf.Abs(nodeRel) <= RoadShapeGeometry.GroundSpanTolerance;
+
+        bool foundDesign = false;
+        bool foundGrounded = false;
+        float groundedRel = 0f;
+        float fallbackRel = nodeRel;
+        bool hasFallbackRel = false;
         foreach (var path in GetPathsConnectedToNode(node.node_id))
         {
-            if (path.station_grade_profile == null || path.station_grade_profile.Count < 2) continue;
-            position.y = Utils.GetPathSurfaceHeight(position) + path.GetRelativeHeightAtPoint(position.x, position.z);
-            return position;
+            if (path == null) continue;
+            if (!foundDesign && path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
+            {
+                position.y = path.GetDesignElevationAtPoint(position.x, position.z);
+                foundDesign = true;
+            }
+            if (!foundGrounded && path.IsGroundedAtPoint(position.x, position.z))
+            {
+                foundGrounded = true;
+                groundedRel = GetPathBaseHeight(path.path_variant);
+            }
+            else if (!hasFallbackRel && path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
+            {
+                fallbackRel = path.GetRelativeHeightAtPoint(position.x, position.z);
+                hasFallbackRel = true;
+            }
+        }
+        if (foundGrounded)
+        {
+            snapRelHeight = groundedRel;
+            isGrounded = true;
+        }
+        else if (hasFallbackRel)
+        {
+            snapRelHeight = fallbackRel;
+            isGrounded = false;
         }
         return position;
     }
@@ -4508,24 +4550,32 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Snapping position for a node endpoint on a connected path (without rendering offsets).
+    /// Snapping position and relative height for a node endpoint on a connected path (without rendering offsets).
     /// Uses the path's own anchor XZ so roads widened on one side snap at their roadway end rather than the unshifted node.
     /// </summary>
-    private Vector3 GetConnectedPathEndSnapPosition(NodeData node, PathSummary path, bool atStart)
+    private Vector3 GetConnectedPathEndSnapPosition(NodeData node, PathSummary path, bool atStart, out float snapRelHeight, out bool isGrounded)
     {
         var anchor = atStart ? path.GetStartPointList() : path.GetEndPointList();
-        if (anchor == null || anchor.Count < 2) return GetNodeSnapPosition(node);
+        if (anchor == null || anchor.Count < 2) return GetNodeSnapPosition(node, out snapRelHeight, out isGrounded);
         float x = anchor[0];
         float z = anchor[anchor.Count - 1];
         Vector3 position = new Vector3(x, 0f, z);
         float surfaceY = Utils.GetPathSurfaceHeight(position);
-        if (path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
+        isGrounded = path.IsGroundedAtPoint(x, z);
+        if (isGrounded)
         {
-            position.y = surfaceY + path.GetRelativeHeightAtPoint(x, z);
+            snapRelHeight = GetPathBaseHeight(path.path_variant);
+            position.y = surfaceY + snapRelHeight;
             return position;
         }
-        float relY = anchor.Count >= 3 ? anchor[1] : node.GetRelativeHeight();
-        position.y = surfaceY + relY;
+        if (path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
+        {
+            snapRelHeight = path.GetRelativeHeightAtPoint(x, z);
+            position.y = path.GetDesignElevationAtPoint(x, z);
+            return position;
+        }
+        snapRelHeight = anchor.Count >= 3 ? anchor[1] : node.GetRelativeHeight();
+        position.y = surfaceY + snapRelHeight;
         return position;
     }
 
@@ -4536,7 +4586,14 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     public bool TryGetNearestNodeSnapPosition(NodeData node, Vector3 basePos, float threshold, int drawingPathVariant, out Vector3 snappedPos, out float distance)
     {
+        return TryGetNearestNodeSnapPosition(node, basePos, threshold, drawingPathVariant, out snappedPos, out _, out distance);
+    }
+
+    public bool TryGetNearestNodeSnapPosition(NodeData node, Vector3 basePos, float threshold, int drawingPathVariant, out Vector3 snappedPos, out float snapRelHeight, out float distance)
+    {
         Vector3 bestPos = basePos;
+        float bestRel = 0f;
+        bool bestGrounded = false;
         float bestDist = float.MaxValue;
         var connected = GetPathsConnectedToNode(node.node_id);
         Vector2 baseXZ = new Vector2(basePos.x, basePos.z);
@@ -4551,16 +4608,22 @@ public partial class PathManager : BaseApiDataManager
                 if (path.start_node_id == node.node_id)
                 {
                     sawCandidate = true;
-                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, true);
+                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, true, out float rel, out bool grounded);
                     float d = Vector2.Distance(baseXZ, new Vector2(candidate.x, candidate.z));
-                    if (d <= threshold && d < bestDist) { bestDist = d; bestPos = candidate; }
+                    if (d <= threshold && (d < bestDist - 1e-4f || (Mathf.Abs(d - bestDist) <= 1e-4f && grounded && !bestGrounded)))
+                    {
+                        bestDist = d; bestPos = candidate; bestRel = rel; bestGrounded = grounded;
+                    }
                 }
                 if (path.end_node_id == node.node_id)
                 {
                     sawCandidate = true;
-                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, false);
+                    Vector3 candidate = GetConnectedPathEndSnapPosition(node, path, false, out float rel, out bool grounded);
                     float d = Vector2.Distance(baseXZ, new Vector2(candidate.x, candidate.z));
-                    if (d <= threshold && d < bestDist) { bestDist = d; bestPos = candidate; }
+                    if (d <= threshold && (d < bestDist - 1e-4f || (Mathf.Abs(d - bestDist) <= 1e-4f && grounded && !bestGrounded)))
+                    {
+                        bestDist = d; bestPos = candidate; bestRel = rel; bestGrounded = grounded;
+                    }
                 }
             }
             return sawCandidate;
@@ -4570,11 +4633,12 @@ public partial class PathManager : BaseApiDataManager
         if (!sawAny) sawAny = TryScan(false);
         if (!sawAny)
         {
-            Vector3 nodePos = GetNodeSnapPosition(node);
+            Vector3 nodePos = GetNodeSnapPosition(node, out float nodeRel, out _);
             float d = Vector2.Distance(baseXZ, new Vector2(nodePos.x, nodePos.z));
-            if (d <= threshold) { bestDist = d; bestPos = nodePos; }
+            if (d <= threshold) { bestDist = d; bestPos = nodePos; bestRel = nodeRel; }
         }
         snappedPos = bestPos;
+        snapRelHeight = bestRel;
         distance = bestDist;
         return bestDist <= threshold;
     }

@@ -25,6 +25,7 @@ internal static class Program
         CheckSegmentProjection();
         CheckRailProjection();
         CheckRailSnapTargets();
+        CheckSnapHeightSeparation();
         CheckConnectionColors();
         // Verify that lateral spacing and height remain unchanged and both ends align after translation, rotation, or direction reversal.
         foreach (float degrees in new[] { 0f, 17f, 45f, 90f, 179f, 270f })
@@ -197,6 +198,80 @@ internal static class Program
             Check(InfraNetworkUtil.IsPathSnappable(411, 221), "road can still snap for a crossing");
             Check(InfraNetworkUtil.IsNodeSnappable(terminal, -1, manager), "generic node snapping remains unrestricted");
             Check(InfraNetworkUtil.IsPathSnappable(1101, -1), "generic path snapping remains unrestricted");
+        }
+        finally
+        {
+            instance.SetValue(null, previousStore);
+        }
+    }
+
+    private static void CheckSnapHeightSeparation()
+    {
+        var store = ManagedFixture<MasterDataStore>();
+        var instance = typeof(MasterDataStore).GetField("<Instance>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic);
+        var previousStore = instance.GetValue(null);
+        instance.SetValue(null, store);
+        try
+        {
+            var masters = new Dictionary<int, PathMasterItem> {
+                [221] = new PathMasterItem { type = Constants.PATH_STREET, follow_terrain = true, base_height = 0f },
+                [1101] = new PathMasterItem { type = Constants.PATH_ELECTRICITY, follow_terrain = true, base_height = 20f },
+            };
+            SetField(store, "pathMasterById", masters);
+
+            static List<object> Pt(float x, float y, float z) => new List<object> { x, y, z };
+            static List<object> Grade(params (float x, float y, float z)[] pts)
+            {
+                var list = new List<object>(pts.Length);
+                foreach (var p in pts) list.Add(new List<object> { p.x, p.y, p.z });
+                return list;
+            }
+
+            // Grounded paved road carrying a -0.17m pavement-cut / +0.11m connection-grade profile.
+            var street = new PathSummary {
+                path_id = 1091, path_variant = 221, path_type = Constants.PATH_STREET, follow_terrain = Constants.VALUE_NONE,
+                start_point = Pt(0f, 0f, 0f), end_point = Pt(100f, 0f, 0f),
+                station_grade_profile = Grade((0f, 13.83f, 0f), (100f, 14.11f, 0f)),
+            };
+            foreach (float x in new[] { 0f, 50f, 100f })
+            {
+                Check(street.IsGroundedAtPoint(x, 0f), $"grounded street should be grounded at x={x}");
+                Check(MathF.Abs(street.GetRelativeHeightAtPoint(x, 0f)) < 1e-6f,
+                    $"grounded street must inherit relY=0 (not station_grade_profile offset) at x={x}");
+            }
+            Check(MathF.Abs(street.GetDesignElevationAtPoint(0f, 0f) - 13.83f) < 1e-4f, "design elevation reads start grade");
+            Check(MathF.Abs(street.GetDesignElevationAtPoint(100f, 0f) - 14.11f) < 1e-4f, "design elevation reads end grade");
+
+            // Ground-to-elevated ramp with a connection grade profile: grounded start stays relY=0, mid/end are non-grounded.
+            var ramp = new PathSummary {
+                path_id = 1092, path_variant = 221, path_type = Constants.PATH_STREET, follow_terrain = Constants.VALUE_NONE,
+                start_point = Pt(0f, 0f, 0f), end_point = Pt(100f, 8f, 0f),
+                station_grade_profile = Grade((0f, 13.83f, 0f), (100f, 22f, 0f)),
+            };
+            Check(ramp.IsGroundedAtPoint(0f, 0f), "ramp grounded start anchor stays grounded");
+            Check(MathF.Abs(ramp.GetRelativeHeightAtPoint(0f, 0f)) < 1e-6f, "ramp grounded start anchor keeps relY=0");
+            Check(!ramp.IsGroundedAtPoint(50f, 0f), "ramp midpoint is not grounded");
+            Check(!ramp.IsGroundedAtPoint(100f, 0f), "ramp elevated end is not grounded");
+            Check(MathF.Abs(ramp.GetDesignElevationAtPoint(100f, 0f) - 22f) < 1e-4f, "ramp elevated end design elevation");
+
+            // Non-following bridge (follow_terrain=0) with relY=0 anchors is never treated as grounded.
+            var bridge = new PathSummary {
+                path_id = 1093, path_variant = 221, path_type = Constants.PATH_STREET, follow_terrain = 0,
+                start_point = Pt(0f, 0f, 0f), end_point = Pt(100f, 0f, 0f),
+                station_grade_profile = Grade((0f, 25f, 0f), (100f, 25f, 0f)),
+            };
+            Check(!bridge.IsGroundedAtPoint(0f, 0f) && !bridge.IsGroundedAtPoint(50f, 0f),
+                "non-following bridge is never grounded");
+            Check(MathF.Abs(bridge.GetDesignElevationAtPoint(50f, 0f) - 25f) < 1e-4f, "bridge design elevation reads grade");
+
+            // Overhead power line keeps its variant base_height (20m) on grounded spans.
+            var powerLine = new PathSummary {
+                path_id = 1094, path_variant = 1101, path_type = Constants.PATH_ELECTRICITY, follow_terrain = Constants.VALUE_NONE,
+                start_point = Pt(0f, 20f, 0f), end_point = Pt(100f, 20f, 0f),
+                station_grade_profile = Grade((0f, 30f, 0f), (100f, 30f, 0f)),
+            };
+            Check(powerLine.IsGroundedAtPoint(50f, 0f), "power line at base_height is grounded");
+            Check(MathF.Abs(powerLine.GetRelativeHeightAtPoint(50f, 0f) - 20f) < 1e-6f, "power line inherits base_height");
         }
         finally
         {

@@ -283,27 +283,23 @@ public static class PathSummaryExtensions
         return GeneratedModelUtils.ToWaypointList(p.waypoints);
     }
 
-    /// <summary>
-    /// Return the height of the path centerline above the reference surface at the specified XZ position,
-    /// using the nearest XZ anchor segment (start -> waypoints -> end). This is the same physical height the core compares
-    /// for connections and collisions (geo_paths._get_path_elevation_at_point_absolute):
-    /// a span following terrain (both anchors at base_height) keeps the interpolated relative Y, and any other span
-    /// interpolates the anchors' absolute elevations, so snapping to the middle of an elevated span on uneven terrain
-    /// lands on the span itself. Curved spans ignore control-point Y.
-    /// If saved design elevations exist, prefer that reference line and return its difference from Utils terrain elevation.
-    /// Always use this method when inheriting path elevation through snapping.
-    /// Do not reconstruct it as rendered-polyline absolute Y minus a terrain sample: terrain variation within polyline chords,
-    /// render offsets, and differing height sources (CPU array / Terrain.SampleHeight) all introduce elevation noise,
-    /// which can classify endpoints as underground or elevated merely by snapping to a ground-level path (relative Y=0).
-    /// Even variants with base_height, such as power lines, return the backend's relative Y instead of rendered Y.
-    /// </summary>
-    public static float GetRelativeHeightAtPoint(this GeneratedModels.PathSummary p, float x, float z)
+    private static bool TrySampleAnchorSpan(
+        GeneratedModels.PathSummary p,
+        float x,
+        float z,
+        out float relA,
+        out float relB,
+        out float t,
+        out Vector2 a,
+        out Vector2 b,
+        out bool single)
     {
-        if (p.station_grade_profile != null && p.station_grade_profile.Count >= 2)
-        {
-            var profile = p.GetStationGradeProfile();
-            return PathManager.EvaluateStationGrade(profile, new Vector3(x, 0f, z)) - Utils.GetPathSurfaceHeight(new Vector3(x, 0f, z));
-        }
+        relA = 0f;
+        relB = 0f;
+        t = 0f;
+        a = Vector2.zero;
+        b = Vector2.zero;
+        single = false;
 
         var anchorX = new List<float>();
         var anchorZ = new List<float>();
@@ -331,8 +327,14 @@ public static class PathSummaryExtensions
         }
         AddAnchor(p.GetEndPointList());
 
-        if (anchorRel.Count == 0) return 0f;
-        if (anchorRel.Count == 1) return anchorRel[0];
+        if (anchorRel.Count == 0) return false;
+        if (anchorRel.Count == 1)
+        {
+            relA = anchorRel[0];
+            a = new Vector2(anchorX[0], anchorZ[0]);
+            single = true;
+            return true;
+        }
 
         var pXZ = new Vector2(x, z);
         float bestDistSqr = float.MaxValue;
@@ -340,28 +342,104 @@ public static class PathSummaryExtensions
         float bestT = 0f;
         for (int i = 0; i < anchorRel.Count - 1; i++)
         {
-            var a = new Vector2(anchorX[i], anchorZ[i]);
-            var b = new Vector2(anchorX[i + 1], anchorZ[i + 1]);
-            float t = PolylineUtils.ProjectOnSegment(pXZ, a, b);
-            Vector2 closest = Vector2.Lerp(a, b, t);
+            var sa = new Vector2(anchorX[i], anchorZ[i]);
+            var sb = new Vector2(anchorX[i + 1], anchorZ[i + 1]);
+            float proj = PolylineUtils.ProjectOnSegment(pXZ, sa, sb);
+            Vector2 closest = Vector2.Lerp(sa, sb, proj);
             float distSqr = (pXZ - closest).sqrMagnitude;
             if (distSqr < bestDistSqr)
             {
                 bestDistSqr = distSqr;
                 bestSpan = i;
-                bestT = t;
+                bestT = proj;
             }
         }
 
-        float relA = anchorRel[bestSpan], relB = anchorRel[bestSpan + 1];
+        relA = anchorRel[bestSpan];
+        relB = anchorRel[bestSpan + 1];
+        t = bestT;
+        a = new Vector2(anchorX[bestSpan], anchorZ[bestSpan]);
+        b = new Vector2(anchorX[bestSpan + 1], anchorZ[bestSpan + 1]);
+        return true;
+    }
+
+    /// <summary>
+    /// Whether the path at (x, z) is on a terrain-following grounded span or at a grounded anchor of a
+    /// terrain-following path. Grading/connection-grade offsets on such sections belong to terrain earthwork
+    /// and station_grade_profile, never to anchor relative Y.
+    /// </summary>
+    public static bool IsGroundedAtPoint(this GeneratedModels.PathSummary p, float x, float z)
+    {
+        if (!PathManager.GetPathFollowTerrain(p)) return false;
+        if (!TrySampleAnchorSpan(p, x, z, out float relA, out float relB, out float t, out _, out _, out bool single))
+        {
+            return false;
+        }
+        float baseHeight = PathManager.GetPathBaseHeight(p.path_variant);
+        bool aGrounded = Mathf.Abs(relA - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
+        if (single) return aGrounded;
+        bool bGrounded = Mathf.Abs(relB - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
+        if (aGrounded && bGrounded) return true;
+        return (aGrounded && t <= 1e-3f) || (bGrounded && t >= 1f - 1e-3f);
+    }
+
+    /// <summary>
+    /// Return the physical design elevation (absolute Y) of the path centerline at (x, z),
+    /// matching core geo_paths._get_path_elevation_at_point_absolute.
+    /// Prefers saved station_grade_profile when present; otherwise uses reference surface + base_height
+    /// on terrain-following spans and linearly interpolated anchor absolute elevations on non-following spans.
+    /// Use this for elevation collision checks, rail junction height/grade matching, and underground visibility.
+    /// </summary>
+    public static float GetDesignElevationAtPoint(this GeneratedModels.PathSummary p, float x, float z)
+    {
+        Vector3 pos = new Vector3(x, 0f, z);
+        if (p.station_grade_profile != null && p.station_grade_profile.Count >= 2)
+        {
+            return PathManager.EvaluateStationGrade(p.GetStationGradeProfile(), pos);
+        }
+        if (!TrySampleAnchorSpan(p, x, z, out float relA, out float relB, out float t, out Vector2 a, out Vector2 b, out bool single))
+        {
+            return Utils.GetPathSurfaceHeight(pos);
+        }
+        if (single) return Utils.GetPathSurfaceHeight(pos) + relA;
         float baseHeight = PathManager.GetPathBaseHeight(p.path_variant);
         bool follows = PathManager.GetPathFollowTerrain(p)
             && Mathf.Abs(relA - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance
             && Mathf.Abs(relB - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
-        if (follows) return Mathf.Lerp(relA, relB, bestT);
-        float absA = Utils.GetPathSurfaceHeight(new Vector3(anchorX[bestSpan], 0f, anchorZ[bestSpan])) + relA;
-        float absB = Utils.GetPathSurfaceHeight(new Vector3(anchorX[bestSpan + 1], 0f, anchorZ[bestSpan + 1])) + relB;
-        return Mathf.Lerp(absA, absB, bestT) - Utils.GetPathSurfaceHeight(new Vector3(x, 0f, z));
+        if (follows) return Utils.GetPathSurfaceHeight(pos) + Mathf.Lerp(relA, relB, t);
+        float absA = Utils.GetPathSurfaceHeight(new Vector3(a.x, 0f, a.y)) + relA;
+        float absB = Utils.GetPathSurfaceHeight(new Vector3(b.x, 0f, b.y)) + relB;
+        return Mathf.Lerp(absA, absB, t);
+    }
+
+    /// <summary>
+    /// Return the authored relative height above the reference surface to inherit when snapping at (x, z)
+    /// or classifying elevated construction.
+    /// Terrain-following spans and grounded anchors of terrain-following paths always return base_height
+    /// even when station_grade_profile is present, so pavement cut (17cm) or connection-grade offsets are
+    /// never written into anchor relative Y. Non-following spans (elevated, underground, bridges, ramps)
+    /// return design elevation minus reference surface height.
+    /// Even variants with base_height, such as power lines, return the backend's relative Y instead of rendered Y.
+    /// </summary>
+    public static float GetRelativeHeightAtPoint(this GeneratedModels.PathSummary p, float x, float z)
+    {
+        if (!TrySampleAnchorSpan(p, x, z, out float relA, out float relB, out float t, out _, out _, out bool single))
+        {
+            return 0f;
+        }
+        float baseHeight = PathManager.GetPathBaseHeight(p.path_variant);
+        bool followTerrain = PathManager.GetPathFollowTerrain(p);
+        bool aGrounded = Mathf.Abs(relA - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
+        if (single)
+        {
+            if (followTerrain && aGrounded) return baseHeight;
+            return p.GetDesignElevationAtPoint(x, z) - Utils.GetPathSurfaceHeight(new Vector3(x, 0f, z));
+        }
+
+        bool bGrounded = Mathf.Abs(relB - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
+        if (followTerrain && aGrounded && bGrounded) return baseHeight;
+        if (followTerrain && ((aGrounded && t <= 1e-3f) || (bGrounded && t >= 1f - 1e-3f))) return baseHeight;
+        return p.GetDesignElevationAtPoint(x, z) - Utils.GetPathSurfaceHeight(new Vector3(x, 0f, z));
     }
 
     /// <summary>

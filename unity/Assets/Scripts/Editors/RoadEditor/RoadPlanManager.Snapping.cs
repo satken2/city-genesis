@@ -454,7 +454,8 @@ public partial class RoadPlanManager
                 {
                     if (!InfraNetworkUtil.IsNodeSnappable(node, PathSubtype, pathManager)) continue;
                     if (!TerrainInputHandler.IsNodeSnapVisible(node, pathManager)) continue;
-                    EvaluatePointTargetOffsetCandidates(basePos, pathManager.GetNodeSnapPosition(node), ref bestDist, ref snapped, ref snapRelHeight, ref found);
+                    Vector3 nodePos = pathManager.GetNodeSnapPosition(node, out float nodeRelHeight, out bool nodeGrounded);
+                    EvaluatePointTargetOffsetCandidates(basePos, nodePos, nodeRelHeight, nodeGrounded, ref bestDist, ref snapped, ref snapRelHeight, ref found);
                 }
             }
 
@@ -481,9 +482,13 @@ public partial class RoadPlanManager
                         && RailJunctionGeometry.TryProject(seg.path, basePos, out Vector3 railPosition, out Vector3 railTangent))
                     {
                         if (!IsRailSnapPointVisible(seg.path, railPosition)) continue;
-                        // Analytic projections have Y=0, so assign surface elevation before building candidates.
+                        // Analytic projections have Y=0, so assign design elevation before building candidates.
                         railPosition.y = RailSurfaceHeight(seg.path, railPosition);
-                        EvaluateTangentOffsetCandidates(basePos, railPosition, railTangent,
+                        bool railGrounded = seg.path.IsGroundedAtPoint(railPosition.x, railPosition.z);
+                        float railRelHeight = railGrounded
+                            ? PathManager.GetPathBaseHeight(seg.path.path_variant)
+                            : seg.path.GetRelativeHeightAtPoint(railPosition.x, railPosition.z);
+                        EvaluateTangentOffsetCandidates(basePos, railPosition, railTangent, railRelHeight, railGrounded,
                             ref bestDist, ref snapped, ref snapRelHeight, ref found);
                         continue;
                     }
@@ -503,12 +508,11 @@ public partial class RoadPlanManager
                             {
                                 bestDist = dist;
                                 snapped = candidate;
-                                // Inherit the path height at the corresponding original centerline point (candidate + shift;
-                                // GetRelativeHeightAtPoint), avoiding noisy inversion of rendered Y minus terrain samples.
-                                snapRelHeight = seg.path != null
-                                    ? seg.path.GetRelativeHeightAtPoint(candidate.x + shift.x, candidate.z + shift.z)
-                                        + Utils.GetPathSurfaceHeight(candidate + shift) - Utils.GetPathSurfaceHeight(candidate)
-                                    : 0f;
+                                // Keep grounded targets at base_height instead of transferring cross-slope or grading offsets into relative Y.
+                                bool targetGrounded = seg.path != null && seg.path.IsGroundedAtPoint(candidate.x + shift.x, candidate.z + shift.z);
+                                snapRelHeight = seg.path == null ? 0f
+                                    : targetGrounded ? PathManager.GetPathBaseHeight(seg.path.path_variant)
+                                    : seg.path.GetDesignElevationAtPoint(candidate.x + shift.x, candidate.z + shift.z) - Utils.GetPathSurfaceHeight(candidate);
                                 found = true;
                             }
                         }
@@ -526,7 +530,7 @@ public partial class RoadPlanManager
     /// and update the best result with the candidate nearest the raw cursor. Use nearby segments whose endpoints
     /// match the target (try all intersection arms), falling back to the nearest segment if none match.
     /// </summary>
-    private void EvaluatePointTargetOffsetCandidates(Vector3 basePos, Vector3 targetPos, ref float bestDist, ref Vector3 bestPos, ref float bestRelHeight, ref bool found)
+    private void EvaluatePointTargetOffsetCandidates(Vector3 basePos, Vector3 targetPos, float targetRelHeight, bool targetGrounded, ref float bestDist, ref Vector3 bestPos, ref float bestRelHeight, ref bool found)
     {
         var segs = TerrainInputHandler.GetVisiblePathSnapSegments(pathManager.QueryNearbySegments(targetPos, OFFSET_SNAP_TANGENT_SEARCH_RADIUS));
 
@@ -550,7 +554,7 @@ public partial class RoadPlanManager
             if (Mathf.Min(distA, distB) <= OFFSET_SNAP_TOUCH_TOLERANCE)
             {
                 anyTouching = true;
-                EvaluateTangentOffsetCandidates(basePos, targetPos, dir, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
+                EvaluateTangentOffsetCandidates(basePos, targetPos, dir, targetRelHeight, targetGrounded, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
             }
             else if (!anyTouching)
             {
@@ -565,15 +569,15 @@ public partial class RoadPlanManager
         }
         if (!anyTouching && fallbackDir.sqrMagnitude > 1e-6f)
         {
-            EvaluateTangentOffsetCandidates(basePos, targetPos, fallbackDir, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
+            EvaluateTangentOffsetCandidates(basePos, targetPos, fallbackDir, targetRelHeight, targetGrounded, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
         }
     }
 
     /// <summary>
     /// Enumerates C = target ± perp·offset for one point target/tangent and updates the best result.
-    /// Preserve absolute target elevation (targetPos.y) during lateral movement; calculate relative height from destination terrain.
+    /// Grounded targets stay at their base relative height; non-grounded targets preserve absolute elevation (targetPos.y).
     /// </summary>
-    private void EvaluateTangentOffsetCandidates(Vector3 basePos, Vector3 targetPos, Vector3 tangent, ref float bestDist, ref Vector3 bestPos, ref float bestRelHeight, ref bool found)
+    private void EvaluateTangentOffsetCandidates(Vector3 basePos, Vector3 targetPos, Vector3 tangent, float targetRelHeight, bool targetGrounded, ref float bestDist, ref Vector3 bestPos, ref float bestRelHeight, ref bool found)
     {
         Vector3 dir = tangent.normalized;
         Vector3 perp = new Vector3(-dir.z, 0f, dir.x);
@@ -586,9 +590,18 @@ public partial class RoadPlanManager
                 if (dist < bestDist)
                 {
                     bestDist = dist;
-                    candidate.y = targetPos.y;
-                    bestPos = candidate;
-                    bestRelHeight = candidate.y - Utils.GetPathSurfaceHeight(candidate);
+                    if (targetGrounded)
+                    {
+                        candidate.y = Utils.GetPathSurfaceHeight(candidate) + targetRelHeight;
+                        bestPos = candidate;
+                        bestRelHeight = targetRelHeight;
+                    }
+                    else
+                    {
+                        candidate.y = targetPos.y;
+                        bestPos = candidate;
+                        bestRelHeight = candidate.y - Utils.GetPathSurfaceHeight(candidate);
+                    }
                     found = true;
                 }
             }
@@ -621,11 +634,12 @@ public partial class RoadPlanManager
         if (pointList == null || pointList.Count < 2) return;
         float x = pointList[0];
         float z = pointList[pointList.Count - 1];
-        float rel = path.GetRelativeHeightAtPoint(x, z);
         if (Vector2.Distance(new Vector2(basePos.x, basePos.z), new Vector2(x, z)) > searchRadius) return;
-        Vector3 endpoint = new Vector3(x, Utils.GetPathSurfaceHeight(new Vector3(x, 0f, z)) + rel, z);
+        Vector3 endpoint = new Vector3(x, path.GetDesignElevationAtPoint(x, z), z);
         if (!TerrainInputHandler.IsPathSnapPointVisible(path, endpoint)) return;
-        EvaluatePointTargetOffsetCandidates(basePos, endpoint, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
+        bool grounded = path.IsGroundedAtPoint(x, z);
+        float rel = path.GetRelativeHeightAtPoint(x, z);
+        EvaluatePointTargetOffsetCandidates(basePos, endpoint, rel, grounded, ref bestDist, ref bestPos, ref bestRelHeight, ref found);
     }
 
     /// <summary>

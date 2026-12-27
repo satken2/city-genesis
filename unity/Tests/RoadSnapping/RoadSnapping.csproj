@@ -6,5 +6,6 @@
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>../../Temp/bin/Debug/Assembly-CSharp.dll</HintPath></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityCorePath)</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(NewtonsoftPath)</HintPath></Reference>
   </ItemGroup>
 </Project>

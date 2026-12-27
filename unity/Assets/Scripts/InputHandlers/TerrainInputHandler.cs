@@ -693,12 +693,13 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         if (EnableNodeSnapping)
         {
             Vector3 snappedPos;
-            NodeData snappedNode = FindNearestNode(basePosition, actualThreshold, pathManager, out snappedPos, drawingPathVariant);
+            float nodeRelHeight;
+            NodeData snappedNode = FindNearestNode(basePosition, actualThreshold, pathManager, out snappedPos, out nodeRelHeight, drawingPathVariant);
             if (snappedNode != null)
             {
-                // Build snap positions from design elevation or node relative Y, excluding render Y.
+                // Inherit the node/path's authored relative height directly without inverting absolute Y against terrain.
                 snappedToElevatable = true;
-                snapRelHeight = snappedPos.y - Utils.GetPathSurfaceHeight(snappedPos);
+                snapRelHeight = nodeRelHeight;
                 return snappedPos;
             }
 
@@ -778,6 +779,12 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
 
     public static NodeData FindNearestNode(Vector3 basePos, float threshold, PathManager pathManager, out Vector3 snappedPos, int drawingPathVariant = -1)
     {
+        return FindNearestNode(basePos, threshold, pathManager, out snappedPos, out _, drawingPathVariant);
+    }
+
+    public static NodeData FindNearestNode(Vector3 basePos, float threshold, PathManager pathManager, out Vector3 snappedPos, out float snapRelHeight, int drawingPathVariant = -1)
+    {
+        snapRelHeight = 0f;
         if (pathManager == null)
         {
             snappedPos = basePos;
@@ -800,12 +807,13 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
             if (!InfraNetworkUtil.IsNodeSnappable(node, drawingPathVariant, pathManager)) continue;
             if (drawingPathVariant >= 0 && !IsNodeSnapVisible(node, pathManager)) continue;
 
-            if (pathManager.TryGetNearestNodeSnapPosition(node, basePos, threshold, drawingPathVariant, out Vector3 nodePos, out float dist)
+            if (pathManager.TryGetNearestNodeSnapPosition(node, basePos, threshold, drawingPathVariant, out Vector3 nodePos, out float nodeRel, out float dist)
                 && dist < minDist)
             {
                 minDist = dist;
                 resultNode = node;
                 snappedPos = nodePos;
+                snapRelHeight = nodeRel;
             }
         }
         return resultNode;
@@ -926,14 +934,13 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 float sx = startList[0];
                 float sz = startList[startList.Count - 1];
                 float sRel = path.GetRelativeHeightAtPoint(sx, sz);
-                float sy = Utils.GetPathSurfaceHeight(new Vector3(sx, 0f, sz)) + sRel;
-                Vector3 startPos = new Vector3(sx, sy, sz);
+                Vector3 startVisibilityPos = new Vector3(sx, path.GetDesignElevationAtPoint(sx, sz), sz);
                 float dist = Vector2.Distance(new Vector2(basePos.x, basePos.z), new Vector2(sx, sz));
                 if (dist < minDist && dist <= threshold
-                    && (drawingPathVariant < 0 || IsPathSnapPointVisible(path, startPos)))
+                    && (drawingPathVariant < 0 || IsPathSnapPointVisible(path, startVisibilityPos)))
                 {
                     minDist = dist;
-                    snappedPos = startPos;
+                    snappedPos = new Vector3(sx, Utils.GetPathSurfaceHeight(new Vector3(sx, 0f, sz)) + sRel, sz);
                     snapRelHeight = sRel;
                     found = true;
                 }
@@ -945,14 +952,13 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 float ex = endList[0];
                 float ez = endList[endList.Count - 1];
                 float eRel = path.GetRelativeHeightAtPoint(ex, ez);
-                float ey = Utils.GetPathSurfaceHeight(new Vector3(ex, 0f, ez)) + eRel;
-                Vector3 endPos = new Vector3(ex, ey, ez);
+                Vector3 endVisibilityPos = new Vector3(ex, path.GetDesignElevationAtPoint(ex, ez), ez);
                 float dist = Vector2.Distance(new Vector2(basePos.x, basePos.z), new Vector2(ex, ez));
                 if (dist < minDist && dist <= threshold
-                    && (drawingPathVariant < 0 || IsPathSnapPointVisible(path, endPos)))
+                    && (drawingPathVariant < 0 || IsPathSnapPointVisible(path, endVisibilityPos)))
                 {
                     minDist = dist;
-                    snappedPos = endPos;
+                    snappedPos = new Vector3(ex, Utils.GetPathSurfaceHeight(new Vector3(ex, 0f, ez)) + eRel, ez);
                     snapRelHeight = eRel;
                     found = true;
                 }

@@ -161,8 +161,8 @@ public partial class RoadPlanManager
             for (int i = 0; i < result.Count; i++)
             {
                 var seg = result[i];
-                seg.absYA = Utils.GetPathSurfaceHeight(seg.a) + path.GetRelativeHeightAtPoint(seg.a.x, seg.a.z);
-                seg.absYB = Utils.GetPathSurfaceHeight(seg.b) + path.GetRelativeHeightAtPoint(seg.b.x, seg.b.z);
+                seg.absYA = path.GetDesignElevationAtPoint(seg.a.x, seg.a.z);
+                seg.absYB = path.GetDesignElevationAtPoint(seg.b.x, seg.b.z);
                 seg.follows = false;
                 result[i] = seg;
             }
