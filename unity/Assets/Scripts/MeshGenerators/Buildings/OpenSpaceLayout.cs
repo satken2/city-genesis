@@ -128,6 +128,7 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_TANKER_TERMINAL) { ShorePlant(plan, TankerTerminalRecipe, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_NUCLEAR_PLANT) { NuclearPlant(plan, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
+        if (modelType == Constants.MODEL_INLAND_OIL_TERMINAL) { InlandOilTerminal(plan, seed, partSizes, partHeights); return plan; }
         var grid = MakeGrid(polygon);
         if (grid.Entry < 0) return plan;
         if (modelType == Constants.MODEL_PARKING) Parking(plan, grid);

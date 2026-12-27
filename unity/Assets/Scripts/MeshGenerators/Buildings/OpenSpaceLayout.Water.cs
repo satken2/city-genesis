@@ -14,7 +14,8 @@ using UnityEngine;
 /// </summary>
 public static partial class OpenSpaceLayout
 {
-    public static bool IsWaterSourceModel(int modelType) => IsWatersideModel(modelType) || modelType == Constants.MODEL_WELL_FIELD;
+    public static bool IsWaterSourceModel(int modelType) => IsWatersideModel(modelType)
+        || modelType == Constants.MODEL_WELL_FIELD || modelType == Constants.MODEL_INLAND_OIL_TERMINAL;
 
     /// <summary>Whether a model type's plan is laid out from the shore its site lies on (<see cref="Shore"/>).</summary>
     public static bool IsWatersideModel(int modelType) => modelType == Constants.MODEL_WATER_INTAKE || modelType == Constants.MODEL_DESALINATION
@@ -514,5 +515,210 @@ public static partial class OpenSpaceLayout
         }
         Lawn(y, seed, 3);
         return house && tank && headers.Count > 0;
+    }
+
+    const double InlandTankerLaneOffset = 1.6;  // site_loading: drive-through lane center from origin toward front (-Y in Blender) (m).
+    const float InlandTankerLift = .15f;        // site_loading: concrete pad top height where the parked tanker rests (m).
+
+    static readonly (string part, double portX)[] InlandOilFront = { ("site_loading", 0.0), ("site_office", double.NaN), ("site_transformer", double.NaN) };
+    static readonly (string part, double portX)[] InlandOilProcess = { ("site_main", 0.0), ("site_shed", 0.0), ("site_filter", 0.0), ("site_flare", 0.0) };
+
+    /// <summary>
+    /// Inland oil pipeline terminal (MODEL_INLAND_OIL_TERMINAL). Uses the land yard (gate, fence, spine road, gravel floor).
+    /// Behind the gate stands the front row facing the street (tank-truck loading rack with a parked tanker, control building,
+    /// power yard), with the loading rack piped to the first pipe corridor. Behind that corridor stand rows of crude oil tanks
+    /// (scaling with site area up to 8 like OilTerminalRecipe) and the process units (separator, pump shed, metering, flare),
+    /// each turning its rear port to a pipe corridor. A trunk pipe along the far side of the site collects the corridors and
+    /// ends at the rear underground riser (site_riser), keeping the spine-road side clear for tank trucks. Open ground becomes
+    /// lawn (no trees for fire safety).
+    /// </summary>
+    static void InlandOilTerminal(Plan p, uint seed, IReadOnlyDictionary<string, Vector2> sizes, IReadOnlyDictionary<string, float> heights)
+    {
+        // A site too narrow for units beside the spine road goes without service roads.
+        foreach (bool roads in new[] { true, false })
+        {
+            var y = OpenYard(p, seed, sizes, false, double.NaN, roads);
+            if (y == null) return;
+            y.Heights = heights;
+            y.CarsFollowUse = true;
+            if (LayInlandOilTerminal(y, seed) || !y.Roads) { y.Close(); return; }
+            p.Props.Clear(); p.Surfaces.Clear(); p.Spans.Clear();
+        }
+    }
+
+    static bool LayInlandOilTerminal(FacilityYard y, uint seed)
+    {
+        var sizes = y.Sizes;
+        double lo = y.Roads ? y.GateS + FacilityRoad * .5 + 1.5 : y.Env.MinX, hi = y.Env.MaxX;
+        double front = WorksFront(y);
+        bool piped = y.Has("site_pipe");
+        // Keep the trunk pipe on the far side so tank trucks can enter the loading rack directly from the spine road.
+        bool trunked = piped && hi - lo >= 18.0;
+        double trunkS = hi - ShoreTrunk * .5, unitHi = trunked ? hi - ShoreTrunk : hi;
+        if (trunked) y.Take(Rect(unitHi, y.Env.MinY - 1, hi + 1, y.Env.MaxY + 1));
+
+        double tankDepth = sizes.TryGetValue("site_tank", out var tankSize) ? tankSize.y : 0;
+        double loadDepth = sizes.TryGetValue("site_loading", out var loadSize) ? loadSize.y : 0;
+        bool hasFrontRoom = y.Env.MaxY - front >= loadDepth + 2 * ShoreAisle + tankDepth - 1e-6;
+
+        var corridors = new List<(double t, double lo, double hi)>();
+        var placedFront = new HashSet<string>();
+        double frontDepth = 0;
+        (double s, double t)? loadingPort = null;
+
+        void ParkTanker(double s, double t, int face)
+        {
+            if (!y.Has("site_tanker")) return;
+            y.Add("site_tanker", s, t + face * InlandTankerLaneOffset, 1, 0, false);
+            var truck = y.Plan.Props[y.Plan.Props.Count - 1];
+            truck.Use = TankerLoading;
+            truck.Lift = InlandTankerLift;
+        }
+
+        if (hasFrontRoom)
+        {
+            double cursor = lo;
+            foreach (var (part, portX) in InlandOilFront)
+            {
+                if (!sizes.TryGetValue(part, out var size)) continue;
+                for (double from = cursor; from + size.x <= unitHi + 1e-6; from += 1.0)
+                {
+                    double s = from + size.x * .5, t = front + size.y * .5;
+                    if (!y.Put(part, s, t, 0, -1)) continue;
+                    placedFront.Add(part);
+                    frontDepth = Math.Max(frontDepth, size.y);
+                    cursor = from + size.x + ShoreUnitGap;
+                    if (part == "site_loading")
+                    {
+                        ParkTanker(s, t, -1);
+                        if (!double.IsNaN(portX)) loadingPort = Port(y, s, t, 0, -1, portX, size.y * .5);
+                    }
+                    break;
+                }
+            }
+        }
+
+        double corridor0 = frontDepth > 0 ? front + frontDepth + ShoreAisle : front + ShoreAisle;
+        corridors.Add((corridor0, double.PositiveInfinity, double.NegativeInfinity));
+        if (loadingPort.HasValue && piped)
+        {
+            Run(y, "site_pipe", loadingPort.Value.s, loadingPort.Value.t, loadingPort.Value.s, corridor0);
+            y.Add("site_valve", loadingPort.Value.s, corridor0, 1, 0, false);
+            corridors[0] = (corridor0, loadingPort.Value.s, loadingPort.Value.s);
+        }
+
+        // Stand a unit on one side of a corridor (-1 street side, +1 rear side) and connect its rear port to the corridor.
+        bool Stand(string part, int index, int side, ref double cursor, double portX, out double farT)
+        {
+            farT = 0;
+            if (!sizes.TryGetValue(part, out var size)) return false;
+            bool ported = !double.IsNaN(portX);
+            double line = corridors[index].t, t = line + side * (ShoreAisle + size.y * .5);
+            int face = ported ? side : -1;
+            for (double from = Math.Max(cursor, lo); from + size.x <= unitHi + 1e-6; from += 1.0)
+            {
+                double s = from + size.x * .5;
+                if (!y.Put(part, s, t, 0, face)) continue;
+                cursor = from + size.x + ShoreUnitGap;
+                farT = t + size.y * .5;
+                if (part == "site_loading") ParkTanker(s, t, face);
+                if (!ported || !piped) return true;
+                var port = Port(y, s, t, 0, face, portX, size.y * .5);
+                Run(y, "site_pipe", port.s, port.t, port.s, line);
+                y.Add("site_valve", port.s, line, 1, 0, false);
+                var c = corridors[index];
+                corridors[index] = (line, Math.Min(c.lo, port.s), Math.Max(c.hi, port.s));
+                return true;
+            }
+            return false;
+        }
+
+        int targetTanks = Math.Max(1, Math.Min(OilTerminalRecipe.TrainsMost, (int)Math.Floor(y.Site.Area / OilTerminalRecipe.TrainArea)));
+        double backCursor = lo, innerCursor = lo, maxTankT = corridor0;
+        int placedTanks = 0;
+        for (int i = 0; i < targetTanks; i++)
+        {
+            int last = corridors.Count - 1;
+            bool stood = Stand("site_tank", last, 1, ref backCursor, 0.0, out double farT)
+                || (last > 0 && Stand("site_tank", last, -1, ref innerCursor, 0.0, out farT));
+            if (!stood && tankDepth > 0)
+            {
+                double doubleNext = corridors[last].t + 2 * (ShoreAisle + tankDepth) + ShoreUnitGap;
+                double singleNext = corridors[last].t + ShoreAisle + tankDepth + ShoreUnitGap + ShoreAisle;
+                double next = doubleNext + ShoreAisle + tankDepth <= y.Env.MaxY + 1e-6 ? doubleNext
+                    : singleNext + ShoreAisle + tankDepth <= y.Env.MaxY + 1e-6 ? singleNext : double.NaN;
+                if (!double.IsNaN(next))
+                {
+                    corridors.Add((next, double.PositiveInfinity, double.NegativeInfinity));
+                    backCursor = innerCursor = lo;
+                    stood = Stand("site_tank", last + 1, 1, ref backCursor, 0.0, out farT)
+                        || Stand("site_tank", last + 1, -1, ref innerCursor, 0.0, out farT);
+                    if (!stood) corridors.RemoveAt(last + 1);
+                }
+            }
+            if (stood) { placedTanks++; maxTankT = Math.Max(maxTankT, farT); }
+        }
+
+        // Open a dedicated rear corridor for the shallower process units when depth remains behind the tank rows.
+        double procDepth = 0;
+        foreach (var (part, _) in InlandOilProcess)
+            if (sizes.TryGetValue(part, out var s)) procDepth = Math.Max(procDepth, s.y);
+        int procCorridor = -1;
+        double procCursor = lo;
+        if (procDepth > 0 && maxTankT + 2 * ShoreAisle + procDepth <= y.Env.MaxY + 1e-6)
+        {
+            procCorridor = corridors.Count;
+            corridors.Add((maxTankT + ShoreAisle, double.PositiveInfinity, double.NegativeInfinity));
+        }
+
+        var remaining = new List<(string part, double portX)>(InlandOilProcess);
+        foreach (var item in InlandOilFront)
+            if (!placedFront.Contains(item.part)) remaining.Add(item);
+
+        double frontGap = lo;
+        foreach (var (part, portX) in remaining)
+        {
+            if (procCorridor >= 0 && Stand(part, procCorridor, 1, ref procCursor, portX, out _)) continue;
+            int lastTank = procCorridor >= 0 ? procCorridor - 1 : corridors.Count - 1;
+            if (Stand(part, lastTank, 1, ref backCursor, portX, out _)) continue;
+            if (lastTank > 0 && Stand(part, lastTank, -1, ref innerCursor, portX, out _)) continue;
+            if (frontDepth == 0) Stand(part, 0, -1, ref frontGap, portX, out _);
+        }
+
+        corridors.RemoveAll(c => double.IsInfinity(c.lo));
+        if (piped && corridors.Count > 0)
+        {
+            if (trunked)
+            {
+                foreach (var c in corridors)
+                {
+                    if (c.lo < trunkS - .1) Run(y, "site_pipe", c.lo, c.t, trunkS, c.t);
+                    y.Add("site_valve", trunkS, c.t, 0, 1, false);
+                }
+                if (corridors.Count > 1)
+                    Run(y, "site_pipe", trunkS, corridors[0].t, trunkS, corridors[corridors.Count - 1].t);
+                double lastT = corridors[corridors.Count - 1].t;
+                double riserHalf = sizes.TryGetValue("site_riser", out var riser) ? riser.y * .5 : .8;
+                double riserT = Longest(y.Site, trunkS, out _, out double siteTo) ? siteTo - y.Edge - riserHalf : y.Env.MaxY - riserHalf;
+                if (riserT - riserHalf > lastT + .2 && y.Site.Covers(Nts.CreatePoint(new Coordinate(trunkS, riserT))))
+                {
+                    Run(y, "site_pipe", trunkS, lastT, trunkS, riserT - riserHalf);
+                    y.Add("site_riser", trunkS, riserT, 0, 1, false);
+                }
+            }
+            else
+            {
+                foreach (var c in corridors)
+                    if (c.hi > c.lo + .1) Run(y, "site_pipe", c.lo, c.t, c.hi, c.t);
+            }
+        }
+
+        if (y.Plan.Props.Count == 0 && !y.Roads)
+            y.Lone(new[] { "site_tank", "site_shed", "site_main", "site_office" });
+
+        double spineReach = corridors.Count > 0 ? corridors[corridors.Count - 1].t : front + frontDepth;
+        if (spineReach > front) y.SpineTo(spineReach);
+        Lawn(y, seed, 3);
+        return placedTanks > 0;
     }
 }
