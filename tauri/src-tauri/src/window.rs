@@ -1631,6 +1631,17 @@ pub fn close_window_by_label(app: &AppHandle, state: &SharedState, label: &str) 
     if let Some(ref wt) = window_type {
         if EDIT_MODE_WINDOW_TYPES.contains(&wt.as_str()) {
             cleanup_edit_window(app, state, wt);
+        } else if wt == "display_options" {
+            // 非表示で再利用する場合も、道路タブの一時的な色分けを終了する。
+            if let Err(error) = ipc::send_ui_action(
+                state,
+                wt.clone(),
+                None,
+                "view:restore_preset".to_string(),
+                json!({ "preset": "road_colors" }),
+            ) {
+                eprintln!("道路の色分けの解除に失敗しました: {error}");
+            }
         } else if wt == "agent_detail" {
             // When the agent detail panel closes, clear terminal highlights. Unity
             // returns to normal only in connector editing mode (STATE_EDIT_CONNECTOR).

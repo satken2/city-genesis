@@ -10,8 +10,10 @@ public static class VisualModePath
     public const int UTILIZATION = 100;   // Utilization 0..1: white -> red.
     public const int SPEED = 101;         // Traversal speed (PathSummary.base_speed, including curves/grades but excluding intersection slowing/stops) 0..100km/h: red -> green.
     public const int PEDESTRIAN = 102;    // Pedestrian flow 0..100: gray -> blue.
-    public const int DURABILITY = 103;    // Durability 0..1: red -> green.
+    public const int DURABILITY = 103;    // 耐久度 0〜1 に対して赤から白。
     public const int ZONE_COLOR = 104;    // District colors for roads, using backend zone.color.
+
+    public static bool IsColorMode(int mode) => mode is UTILIZATION or SPEED or PEDESTRIAN or DURABILITY or ZONE_COLOR;
 }
 
 public static class VisualModeParcel

@@ -8,11 +8,6 @@ using TMPro;
 
 public class VisualModeObject : MonoBehaviour, IVisualModeHandler
 {
-    /// <summary>
-    /// Color at durability 0.0 (#ff4444), matching meterStartColor in the UI legend.
-    /// </summary>
-    private static readonly Color DurabilityMinColor = new Color(1f, 0.267f, 0.267f);
-
     [Tooltip("このオブジェクトの種類(InputObjectType)を指定します")]
     public int objectType;
 
@@ -28,7 +23,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     [Tooltip("constructionステータス用の黄色いマテリアル")]
     [SerializeField] private Material constructionMaterial;
 
-    [Tooltip("道路の交通量・耐久度など数値ベース色分けに使用する白色ベースマテリアル")]
+    [Tooltip("道路などの干渉警告に使用する白色ベースマテリアル")]
     [SerializeField] private Material pathColorMaterial;
 
     [Tooltip("建物の数値ベース色分けに使用する白色ベースマテリアル。未設定の場合はResourcesから読み込む。")]
@@ -68,6 +63,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     }
 
     private List<RendererInfo> targetRenderers = new List<RendererInfo>();
+    private RendererInfo coloredSlab;
     private UndergroundGhostObject undergroundGhost;
     /// <summary>Visibility resolved from display mode and status. Associated screen icons follow the same conditions.</summary>
     public bool IsVisualVisible { get; private set; }
@@ -117,6 +113,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     /// </summary>
     public void InitializeMaterials()
     {
+        coloredSlab = null;
         CollectMaterials(false);
         undergroundGhost?.Refresh();
     }
@@ -301,6 +298,12 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     {
         if (targetRenderers == null || targetRenderers.Count == 0) return;
 
+        if (coloredSlab != null)
+        {
+            RestoreRenderer(coloredSlab);
+            coloredSlab = null;
+        }
+
         // Get mode and flags.
         // currentMode is one exclusive color mode; flags is an independent set of visibility toggles.
         int currentMode = modeOverride ?? (VisualModeHandler.Instance != null ? VisualModeHandler.Instance.GetMode(objectType) : VisualMode.MODE_NORMAL);
@@ -430,6 +433,13 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
             return;
         }
 
+        if (objectType == InputObjectType.PATH && VisualModePath.IsColorMode(currentMode))
+        {
+            SetRenderersEnabled(true);
+            ApplyPathColors(currentMode);
+            return;
+        }
+
         switch (currentMode)
         {
             case VisualMode.MODE_HIDDEN:
@@ -454,18 +464,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
                 if (!preventMaterialChange) ApplyMaterialToAllSubmeshes(highlightMaterial);
                 break;
 
-            case VisualModePath.ZONE_COLOR:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.PATH)
-                {
-                    ApplyZoneColorToPath();
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
             case VisualModeBuilding.ZONE_COLOR:
                 SetRenderersEnabled(true);
                 if (!preventMaterialChange && objectType == InputObjectType.BUILDING)
@@ -476,7 +474,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
                     }
                     else
                     {
-                        int zid = ResolveEffectiveZoneId();
+                        int zid = GetComponent<VisualBuildingStats>()?.zone_id ?? 0;
                         if (zid > 0 && ZoneManager.Instance != null)
                         {
                             // Fill with the building district's identifying color.
@@ -486,95 +484,6 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
                         {
                             RestoreOriginalMaterials();
                         }
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            // --- Numeric road color modes ---
-            // Read values from VisualPathStats and use Lerp to determine fill colors.
-            // ホバー中は通常の材質を明るく表示する。
-
-            case VisualModePath.UTILIZATION:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.PATH)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var stats = GetComponent<VisualPathStats>();
-                        float value = stats != null ? Mathf.Clamp01(stats.utilization) : 0f;
-                        ApplyColorToRenderers(Color.Lerp(Color.white, Color.red, value));
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            case VisualModePath.SPEED:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.PATH)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var stats = GetComponent<VisualPathStats>();
-                        float value = stats != null ? Mathf.Clamp01(stats.effective_speed / 100f) : 0f;
-                        ApplyColorToRenderers(Color.Lerp(Color.red, Color.green, value));
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            case VisualModePath.PEDESTRIAN:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.PATH)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var stats = GetComponent<VisualPathStats>();
-                        float value = stats != null ? Mathf.Clamp01(stats.pedestrian_traffic / 100f) : 0f;
-                        ApplyColorToRenderers(Color.Lerp(Color.gray, Color.blue, value));
-                    }
-                }
-                else if (!preventMaterialChange)
-                {
-                    RestoreOriginalMaterials();
-                }
-                break;
-
-            case VisualModePath.DURABILITY:
-                SetRenderersEnabled(true);
-                if (!preventMaterialChange && objectType == InputObjectType.PATH)
-                {
-                    if (isHovered)
-                    {
-                        ApplyHoverMaterials();
-                    }
-                    else
-                    {
-                        var stats = GetComponent<VisualPathStats>();
-                        float value = stats != null ? Mathf.Clamp01(stats.durability) : 0f;
-                        // Durability: 0=red (#ff4444), 1=white (#ffffff).
-                        ApplyColorToRenderers(Color.Lerp(DurabilityMinColor, Color.white, value));
                     }
                 }
                 else if (!preventMaterialChange)
@@ -774,15 +683,15 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     /// </summary>
     private void RestoreOriginalMaterials()
     {
-        foreach (var info in targetRenderers)
-        {
-            if (info.renderer != null && info.originalMaterials != null)
-            {
-                info.renderer.sharedMaterials = info.originalMaterials;
-                info.renderer.SetPropertyBlock(null);
-                RoadMarkingSurface.Restore(info.renderer);
-            }
-        }
+        foreach (var info in targetRenderers) RestoreRenderer(info);
+    }
+
+    private static void RestoreRenderer(RendererInfo info)
+    {
+        if (info.renderer == null || info.originalMaterials == null) return;
+        info.renderer.sharedMaterials = info.originalMaterials;
+        info.renderer.SetPropertyBlock(null);
+        RoadMarkingSurface.Restore(info.renderer);
     }
 
     /// <summary>
@@ -843,7 +752,7 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
     }
 
     /// <summary>
-    /// Rendering for numeric road color modes.
+    /// 干渉警告は道路の指標色より優先する。
     /// Apply pathColorMaterial to all submeshes,
     /// then set per-object colors through MaterialPropertyBlock.
     /// URP shaders render with _BaseColor instead of _Color,
@@ -886,40 +795,35 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         }
     }
 
-    /// <summary>
-    /// Read the district ID for district-color mode from road VisualPathStats or building VisualBuildingStats zone_id.
-    /// </summary>
-    private int ResolveEffectiveZoneId()
+    private void ApplyPathColors(int mode)
     {
-        int zid = 0;
-        var pathStats = GetComponent<VisualPathStats>();
-        if (pathStats != null) zid = pathStats.zone_id;
-        if (zid == 0)
+        var stats = GetComponent<VisualPathStats>();
+        if (preventMaterialChange && (stats == null || !stats.IsIntersection)) return;
+        if (isHovered && !preventMaterialChange)
         {
-            var bldStats = GetComponent<VisualBuildingStats>();
-            if (bldStats != null) zid = bldStats.zone_id;
+            ApplyHoverMaterials();
+            return;
         }
-        return zid;
-    }
 
-    /// <summary>
-    /// Apply district identification colors to roads.
-    /// Use backend zone.color with the road's white base material and PropertyBlock.
-    /// Restore original materials for roads without a district.
-    /// </summary>
-    private void ApplyZoneColorToPath()
-    {
-        int effectiveZoneId = ResolveEffectiveZoneId();
+        var material = VisualModeHandler.Instance?.PathColorMaterial;
+        var block = new MaterialPropertyBlock();
+        if (stats == null || material == null || !stats.SetColors(block, mode))
+        {
+            if (!preventMaterialChange) RestoreOriginalMaterials();
+            return;
+        }
 
-        if (effectiveZoneId > 0 && ZoneManager.Instance != null)
+        if (stats.IsIntersection)
         {
-            Color zoneColor = ZoneManager.Instance.GetZoneColor(effectiveZoneId);
-            ApplyColorToRenderers(zoneColor);
+            // 交差点は親の路面だけを対象とし、信号・踏切・歩道などの子には材質変更の禁止を保つ。
+            coloredSlab = targetRenderers[0];
+            coloredSlab.renderer.sharedMaterial = material;
+            coloredSlab.renderer.SetPropertyBlock(block);
+            return;
         }
-        else
-        {
-            RestoreOriginalMaterials();
-        }
+        ApplyMaterialToAllSubmeshes(material);
+        foreach (var info in targetRenderers)
+            if (info.renderer != null && !info.preventMaterialChange) info.renderer.SetPropertyBlock(block);
     }
 
     private void EnableCollider(bool enabled)

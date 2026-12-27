@@ -1695,6 +1695,8 @@ export async function sendViewQueryState(): Promise<void> {
  */
 export const VIEW_PRESET_TRANSIT = "transit";
 export const VIEW_PRESET_PARCEL_DETAIL = "parcel_detail";
+// 道路タブの色分けは view:change_view で選び、タブを離れるときと画面を閉じるときに解除する。
+export const VIEW_PRESET_ROAD_COLORS = "road_colors";
 
 /**
  * `view.apply_preset`

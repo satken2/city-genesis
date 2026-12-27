@@ -307,6 +307,7 @@ public class NodeMeshResult
     public List<RailConnectorSpec> RailConnectors { get; }
 
     public Dictionary<int, Vector3> ConnectionPoints { get; }
+    internal Dictionary<int, PathEndSection> SurfaceSections { get; set; }
     public MotorwayMergeLayout MotorwayMerge { get; set; }
 
     /// <summary>Straight connection of same-type/same-width roads. No plate; draw both paths to the node.</summary>

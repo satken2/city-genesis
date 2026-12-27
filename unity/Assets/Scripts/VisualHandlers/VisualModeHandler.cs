@@ -35,6 +35,8 @@ public static class VisualFlag
 public class VisualModeHandler : MonoBehaviour
 {
     public static VisualModeHandler Instance { get; private set; }
+    private PathConnectionPass pathColors;
+    internal Material PathColorMaterial => pathColors?.Surface;
 
     [Header("パフォーマンス設定")]
     [SerializeField] private int batchSize = 100;              // Objects processed per frame.
@@ -111,6 +113,12 @@ public class VisualModeHandler : MonoBehaviour
         UndergroundView.Ensure();
     }
 
+    private void OnDestroy()
+    {
+        pathColors?.Dispose();
+        if (Instance == this) Instance = null;
+    }
+
     private void Start()
     {
         // Start periodic invalid-object cleanup.
@@ -179,6 +187,9 @@ public class VisualModeHandler : MonoBehaviour
         // Update the mode.
         objectTypeModes[objectType] = mode;
         previousModes[objectType] = mode;
+
+        if (objectType == InputObjectType.PATH && VisualModePath.IsColorMode(mode))
+            pathColors ??= new PathConnectionPass();
 
         // Notify objects across multiple frames.
         activeUpdateCoroutines[objectType] = StartCoroutine(NotifyObjectsBatched(objectType, mode));

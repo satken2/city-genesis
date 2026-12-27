@@ -2,12 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
+using UnityEngine.Rendering.RendererUtils;
 using UnityEngine.Rendering.Universal;
 
-/// <summary>水面や計画の半透明描画まで含めて街を無彩色に近づけ、敷設の案内だけをカラーで描く。</summary>
+/// <summary>半透明の水面や計画まで含めて街の彩度を落とし、敷設の案内または指標別の路面色を重ねる。</summary>
 internal sealed class PathConnectionPass : ScriptableRenderPass
 {
     private readonly Material material;
+    internal Material Surface { get; }
+    private static readonly ShaderTagId surfaceTag = new ShaderTagId("PathHeatMap");
     private readonly PathConnectionView view;
     private readonly OverlayMeshRenderer background, controls;
     internal Camera Camera { private get; set; }
@@ -16,7 +19,14 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
     private sealed class PassData
     {
         public TextureHandle source;
+        public RendererListHandle surfaces;
         public PathConnectionPass pass;
+    }
+
+    public PathConnectionPass() : this(null, null, null)
+    {
+        var shader = Resources.Load<Shader>("Shaders/PathHeatMap");
+        if (shader != null && shader.isSupported) Surface = CoreUtils.CreateEngineMaterial(shader);
     }
 
     public PathConnectionPass(PathConnectionView view, OverlayMeshRenderer background, OverlayMeshRenderer controls)
@@ -24,13 +34,13 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         this.view = view;
         this.background = background;
         this.controls = controls;
-        renderPassEvent = RenderPassEvent.BeforeRenderingPostProcessing - 1;
+        renderPassEvent = RenderPassEvent.BeforeRenderingPostProcessing - (view == null ? 2 : 1);
         requiresIntermediateTexture = true;
         var shader = Resources.Load<Shader>("Shaders/PathConnections");
         if (shader != null && shader.isSupported)
         {
             material = CoreUtils.CreateEngineMaterial(shader);
-            material.SetColor("_NetworkColor", view.Color);
+            if (view != null) material.SetColor("_NetworkColor", view.Color);
         }
         RenderPipelineManager.beginCameraRendering += BeginCamera;
         RenderPipelineManager.endCameraRendering += EndCamera;
@@ -42,12 +52,22 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         RenderPipelineManager.endCameraRendering -= EndCamera;
         if (drawing) SetManualDraw(false);
         CoreUtils.Destroy(material);
+        CoreUtils.Destroy(Surface);
     }
 
     private void BeginCamera(ScriptableRenderContext context, Camera target)
     {
-        if (target != Camera || material == null || CameraCaptureUtil.IsCapturing) return;
-        SetManualDraw(true);
+        if (material == null || CameraCaptureUtil.IsCapturing) return;
+        if (view == null)
+        {
+            if (Surface == null || !VisualModePath.IsColorMode(VisualModeHandler.Instance.GetMode(InputObjectType.PATH))
+                || target != UnityEngine.Camera.main) return;
+        }
+        else
+        {
+            if (target != Camera) return;
+            SetManualDraw(true);
+        }
         target.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(this);
     }
 
@@ -77,13 +97,27 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         {
             data.source = source;
             data.pass = this;
+            if (view == null)
+            {
+                // カメラのカリング結果と不透明描画の深度を使い、建物や高架に隠れた道を透かさない。
+                var list = new RendererListDesc(surfaceTag, frameData.Get<UniversalRenderingData>().cullResults,
+                    frameData.Get<UniversalCameraData>().camera)
+                {
+                    renderQueueRange = RenderQueueRange.opaque,
+                    sortingCriteria = SortingCriteria.CommonOpaque
+                };
+                data.surfaces = graph.CreateRendererList(list);
+                builder.UseRendererList(data.surfaces);
+                builder.AllowPassCulling(false);
+            }
             builder.UseTexture(source, AccessFlags.Read);
             builder.SetRenderAttachment(destination, 0);
             builder.SetRenderAttachmentDepth(resources.activeDepthTexture, AccessFlags.Read);
             builder.SetRenderFunc(static (PassData d, RasterGraphContext ctx) =>
             {
                 Blitter.BlitTexture(ctx.cmd, d.source, new Vector4(1, 1, 0, 0), d.pass.material, 0);
-                d.pass.DrawGuides(ctx.cmd);
+                if (d.pass.view == null) ctx.cmd.DrawRendererList(d.surfaces);
+                else d.pass.DrawGuides(ctx.cmd);
             });
         }
         resources.cameraColor = destination;

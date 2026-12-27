@@ -394,7 +394,7 @@ public partial class PathManager : BaseApiDataManager
     /// monopolize the main thread and freeze the editor. Valid intersections have at most a dozen or so paths,
     /// so treat larger counts as invalid data and skip intersection mesh generation.
     /// </summary>
-    private const int MAX_INTERSECTION_CONNECTED_PATHS = 32;
+    internal const int MAX_INTERSECTION_CONNECTED_PATHS = 32;
 
     /// <summary>
     /// Node IDs already warned about excessive connected paths. Prevent repeated warnings for the same node.
@@ -2782,11 +2782,12 @@ public partial class PathManager : BaseApiDataManager
         visual.useChildRenderers = true;
         visual.navigationGuideOnly = IsNavigationGuide(path);
         visual.isSuburbMember = path.suburb_block_id > 0;
+        // トンネルなど遠景でも子に分かれる区間を、現在の色を適用する前にまとめて登録する。
+        visual.InitializeMaterials();
         visual.SetStatus(status);
         visual.SetFilterHidden(ObjectVisibilityFilter.IsHidden(InputObjectType.PATH, path.path_id));
         if (ReferenceEquals(path, rebuildPreviewStandIn))
         {
-            visual.InitializeMaterials();
             visual.SetRebuildPreview();
         }
 
@@ -2988,6 +2989,8 @@ public partial class PathManager : BaseApiDataManager
         {
             ObjectVisibilityFilter.ApplyToObject(pair.Value, InputObjectType.PATH, pair.Key);
         }
+        if (VisualModeHandler.Instance != null && VisualModePath.IsColorMode(VisualModeHandler.Instance.GetMode(InputObjectType.PATH)))
+            VisualModeHandler.Instance.RefreshObjects(InputObjectType.PATH);
     }
 
     public bool TryGetPathPolyline(int pathId, out List<Vector3> points, bool trimIntersection = true)
@@ -5767,6 +5770,20 @@ public partial class PathManager : BaseApiDataManager
             pointsEntry.source = path;
         pathDataCache[path.path_id] = path;
         AddPathToNodeIndex(path);
+        // 交通量などは形状の版が同じでも変わる。再生成を省く道路と両端の交差点を同じ値で塗る。
+        if (oldPath != null && !ReferenceEquals(oldPath, path))
+        {
+            pathObjectsCache.TryGetValue(path.path_id, out var road);
+            if (road != null) road.GetComponent<VisualPathStats>()?.InitFrom(path);
+            int mode = VisualModeHandler.Instance?.GetMode(InputObjectType.PATH) ?? VisualMode.MODE_NORMAL;
+            if (VisualModePath.IsColorMode(mode) && (oldPath.status != path.status ||
+                VisualPathStats.ColorFor(oldPath, mode) != VisualPathStats.ColorFor(path, mode)))
+            {
+                if (road != null) road.GetComponent<VisualModeObject>()?.ApplyVisualMode(mode);
+                RefreshIntersectionColor(path.start_node_id, mode);
+                RefreshIntersectionColor(path.end_node_id, mode);
+            }
+        }
         IndexProvisionalTrackEnds(path);
         // Construction sound points use terrain signatures from new crossed cells; synchronize after cell registration.
         if (changed) RegisterPathCells(path);
@@ -5779,6 +5796,12 @@ public partial class PathManager : BaseApiDataManager
             EnqueueStationHouse(path);
             EnqueuePillarNeighborRebuilds(path, GetPathCoveredCellsCached(path));
         }
+    }
+
+    private void RefreshIntersectionColor(int nodeId, int mode)
+    {
+        if (nodeIntersectionMeshes.TryGetValue(nodeId, out var slab) && slab != null)
+            slab.GetComponent<VisualModeObject>().ApplyVisualMode(mode);
     }
 
     private void RemovePathFromCache(int pathId)
@@ -6236,6 +6259,7 @@ public partial class PathManager : BaseApiDataManager
         mf.sharedMesh = meshResult.Mesh;
 
         MeshRenderer mr = meshGO.GetComponent<MeshRenderer>();
+        mr.SetPropertyBlock(null);
         if (meshResult.Material != null)
         {
             mr.material = meshResult.Material;
@@ -6256,6 +6280,11 @@ public partial class PathManager : BaseApiDataManager
         TrafficSignalBuilder.Apply(meshGO, meshResult.TrafficSignals);
         LevelCrossingBuilder.Apply(meshGO, meshResult.LevelCrossing);
         var visual = meshGO.GetComponent<VisualModeObject>();
+        if (meshResult.SurfaceSections != null && meshResult.Mesh != null)
+        {
+            var stats = meshGO.GetComponent<VisualPathStats>() ?? meshGO.AddComponent<VisualPathStats>();
+            stats.InitIntersection(this, meshResult.SurfaceSections);
+        }
         var connectedPaths = GetPathsConnectedToNode(nodeId);
         bool allPlanned = connectedPaths != null && connectedPaths.Count > 0;
         bool allSuburb = allPlanned;
@@ -6275,7 +6304,6 @@ public partial class PathManager : BaseApiDataManager
         visual.isSuburbMember = allPlanned && allSuburb;
         visual.InitializeMaterials();
         visual.SetStatus(allPlanned ? Constants.STATUS_SCHEDULED_CONSTRUCTION : Constants.STATUS_ACTIVE);
-        visual.ApplyVisualMode(VisualModeHandler.Instance != null ? VisualModeHandler.Instance.GetMode(InputObjectType.PATH) : VisualMode.MODE_NORMAL);
     }
 
     /// <summary>

@@ -25,6 +25,7 @@ public class IpcViewCoordinator : MonoBehaviour
     /// Forces parcel outlines visible and restores the original display on closure.
     /// </summary>
     public const string PRESET_PARCEL_DETAIL = "parcel_detail";
+    public const string PRESET_ROAD_COLORS = "road_colors";
 
     /// <summary>
     /// Layer color modes. Awake/game:loading initialize from <see cref="LAYER_DEFAULTS"/>.
@@ -229,14 +230,17 @@ public class IpcViewCoordinator : MonoBehaviour
         // Remember only changes in STATE_NORMAL.
         if (_currentState == "STATE_NORMAL")
         {
-            _normalStateMemory[layer] = (mode, subMode, effectiveFlags);
+            // 道路の色分けはタブ内だけの表示。編集を終えた後も、独立した標識や計画の設定は維持する。
+            _normalStateMemory[layer] = layer == "road" && VisualModePath.IsColorMode(RoadMode(mode, subMode))
+                ? ("default", null, effectiveFlags)
+                : (mode, subMode, effectiveFlags);
             Debug.Log($"HandleViewChange: STATE_NORMAL 中の変更を記憶 -> {layer}={mode}, sub={subMode ?? "(none)"}, flags={effectiveFlags}");
         }
 
         ApplyLayerMode(layer, mode, subMode, effectiveFlags);
 
         bool syncedOtherLayer = SyncPropWithResourceChange(layer, previousMode, mode);
-        if (syncedOtherLayer || layer == "prop" || layer == "resource")
+        if (syncedOtherLayer || layer == "prop" || layer == "resource" || layer == "road")
         {
             NotifyStateChanged();
         }
@@ -471,6 +475,10 @@ public class IpcViewCoordinator : MonoBehaviour
     {
         switch (preset)
         {
+            case PRESET_ROAD_COLORS:
+                if (!_layerModes.TryGetValue("road", out var mode) || !VisualModePath.IsColorMode(RoadMode(mode, null))) return;
+                ForceLayer("road", "default");
+                break;
             case PRESET_PARCEL_DETAIL:
                 RestoreParcelDetailPreset();
                 break;
@@ -804,39 +812,26 @@ public class IpcViewCoordinator : MonoBehaviour
         Debug.Log($"IpcViewCoordinator: Grid mode -> {mode}");
     }
 
+    private static int RoadMode(string mode, string subMode) => mode switch
+    {
+        "traffic_color" => subMode switch
+        {
+            "TRAFFIC_PEDESTRIAN" => VisualModePath.PEDESTRIAN,
+            "TRAFFIC_RAIL" => VisualModePath.SPEED,
+            _ => VisualModePath.UTILIZATION
+        },
+        "speed_color" => VisualModePath.SPEED,
+        "durability_color" => VisualModePath.DURABILITY,
+        "zone_color" => VisualModePath.ZONE_COLOR,
+        "hidden" => VisualMode.MODE_HIDDEN,
+        _ => VisualMode.MODE_NORMAL
+    };
+
     private void ApplyRoadMode(string mode, string subMode, string flags)
     {
         // Apply flags such as planned visibility independently of color modes.
         VisualModeHandler.Instance.SetFlags(InputObjectType.PATH, ParseFlags(flags));
-
-        switch (mode)
-        {
-            case "default":
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, VisualMode.MODE_NORMAL);
-                break;
-            case "traffic_color":
-                int trafficMode = subMode switch
-                {
-                    "TRAFFIC_PEDESTRIAN" => VisualModePath.PEDESTRIAN,
-                    "TRAFFIC_ROAD" => VisualModePath.UTILIZATION,
-                    "TRAFFIC_RAIL" => VisualModePath.SPEED,
-                    _ => VisualModePath.UTILIZATION
-                };
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, trafficMode);
-                break;
-            case "speed_color":
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, VisualModePath.SPEED);
-                break;
-            case "durability_color":
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, VisualModePath.DURABILITY);
-                break;
-            case "zone_color":
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, VisualModePath.ZONE_COLOR);
-                break;
-            case "hidden":
-                VisualModeHandler.Instance.SetMode(InputObjectType.PATH, VisualMode.MODE_HIDDEN);
-                break;
-        }
+        VisualModeHandler.Instance.SetMode(InputObjectType.PATH, RoadMode(mode, subMode));
     }
 
     private void ApplyBuildingMode(string mode, string subMode, string flags)

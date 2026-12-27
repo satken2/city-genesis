@@ -20,7 +20,9 @@ Distinguish the user's ordinary display choices from temporary views for editing
 
 Ordinary changes use `view:change_view`; temporary views from screens without editing states use presets. Bypassing common management can make the UI and actual rendering disagree. See [IPC](ipc.md) for synchronization.
 
-When editing temporarily desaturates the city, draw connection candidates, editing guides, and interference warnings over the city to preserve their colors. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
+Road coloring is temporary and ends when the player leaves the Roads tab in Display Options. Road visibility and speed limit signs retain their own settings. After desaturating the city, the renderer overlays the selected colors on visible road surfaces. Each segment retains its color at the entrance to an intersection. The colors blend smoothly toward the center. The intermediate colors are a visual interpolation and do not represent a separate value for the intersection.
+
+During placement, the same process desaturates the city before drawing connection candidates, editing guides, and interference warnings to preserve their colors. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
 
 When laying roads, motorways, or walkways, highlight only candidates near the ground at the center of the screen. The highlighted area moves with the view. For power lines, water pipes, oil pipelines, railways, monorails, ropeways, and ferry routes, the entire city is in scope. Generate guides as areas come into view so players can trace connections over long distances.
 

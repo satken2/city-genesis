@@ -196,7 +196,11 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
             }
             var trafficSignals = TrafficSignalLayout.Build(nodeId, horizontalPlane, paths, roadResult.Sections, roadResult.Corners,
                 sidewalkSetbacks, mainLine, TrafficSignalStyle.Current.MinReach);
-            return new NodeMeshResult(roadMesh, roadMaterial, connectionPoints, sidewalkConnectors, railConnectors, sidewalkSetbacks) { MotorwayMerge = merge, Markings = markings, TrafficSignals = trafficSignals, LevelCrossing = crossing, RailsOnly = railsOnly };
+            return new NodeMeshResult(roadMesh, roadMaterial, connectionPoints, sidewalkConnectors, railConnectors, sidewalkSetbacks)
+            {
+                SurfaceSections = roadResult.Sections, MotorwayMerge = merge, Markings = markings,
+                TrafficSignals = trafficSignals, LevelCrossing = crossing, RailsOnly = railsOnly
+            };
         }
         catch (Exception ex)
         {

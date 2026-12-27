@@ -39,6 +39,7 @@ import { playSound } from "../../utils/playSound";
 import clickSrc from "../../assets/sounds/click.opus";
 import "./DisplayOptionsPanel.css";
 import { useHintbarText } from "../../utils/hintbar";
+import { sendViewRestorePreset, VIEW_PRESET_ROAD_COLORS } from "../../utils/ipc";
 
 type DisplayOptionsPanelProps = {
   apiBaseUrl: string;
@@ -554,6 +555,9 @@ export function DisplayOptionsPanel({ apiBaseUrl }: DisplayOptionsPanelProps) {
                 type="button"
                 onClick={() => {
                   playSound(clickSrc);
+                  if (activeTabId === "road" && layer.id !== activeTabId) {
+                    void sendViewRestorePreset(VIEW_PRESET_ROAD_COLORS, "display_options").catch(console.error);
+                  }
                   setActiveTabId(layer.id);
                 }}
               >

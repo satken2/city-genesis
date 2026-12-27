@@ -279,7 +279,8 @@ export function DisplayTray() {
     // Preserve submodes (e.g. target type for buildability coloring) across hiding and showing.
     const subMode = selection.subMode ?? undefined;
     if (isOn(item)) {
-      lastVisibleModeRef.current[item.layerId] = selection.mode;
+      // 道路タブを離れた後に一時的な色分けを復活させない。
+      if (item.layerId !== "road") lastVisibleModeRef.current[item.layerId] = selection.mode;
       selectMode(item.layerId, "hidden", subMode);
     } else {
       selectMode(item.layerId, lastVisibleModeRef.current[item.layerId] ?? item.visibleMode, subMode);

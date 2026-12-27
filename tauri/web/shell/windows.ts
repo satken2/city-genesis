@@ -690,6 +690,8 @@ export function closeWindowByLabel(label: string): void {
 
   if (EDIT_MODE_WINDOW_TYPES.includes(windowType)) {
     cleanupEditWindow(windowType);
+  } else if (windowType === "display_options") {
+    sendQuietly(windowType, "view:restore_preset", { preset: "road_colors" });
   } else if (windowType === "agent_detail") {
     sendQuietly(windowType, "edit_connector:hide", {});
   } else if (windowType === "parcel_detail") {
