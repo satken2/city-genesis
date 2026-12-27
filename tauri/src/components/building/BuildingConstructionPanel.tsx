@@ -557,12 +557,23 @@ export function BuildingConstructionPanel({
  */
   const buildingVariants = useMemo(() => {
     if (!masterData) return [];
+    // Hide non-representative members of switchable_variants in normal new-building placement;
+    // players place the representative once and switch direction from AgentDetailPanel.
+    const hiddenSwitchable = new Set<number>();
+    if (!scenarioMode && editAgentId == null) {
+      for (const group of Object.values(masterData.switchable_variants ?? {})) {
+        for (const variantId of (group.variants ?? []).slice(1)) {
+          if (variantId !== initialVariant) hiddenSwitchable.add(variantId);
+        }
+      }
+    }
     return Object.entries(masterData.agents).filter(
       ([id, entry]) => entry.building && (scenarioMode || !entry.template_only) && !entry.slum
         && !isGradingVariant(Number(id))
+        && !hiddenSwitchable.has(Number(id))
         && !(Number(id) === VARIANT_CITY && cityHallPlaced && !relocateCityHall)
     ) as [string, AgentMasterEntry][];
-  }, [masterData, scenarioMode, cityHallPlaced, relocateCityHall]);
+  }, [masterData, scenarioMode, cityHallPlaced, relocateCityHall, editAgentId, initialVariant]);
 
   /** 建設可能な建物が存在するカテゴリだけをセクション別に並べる。空のセクションは省く。 */
   const categoryGroups = useMemo(

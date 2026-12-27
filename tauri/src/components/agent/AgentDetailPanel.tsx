@@ -28,6 +28,7 @@ import {
   sendChangeState,
   sendEditConnectorShow,
   sendEditConnectorHide,
+  sendObjectsCommitted,
 } from "../../utils/ipc";
 import {
   PRODUCT_EDUCATION,
@@ -40,6 +41,9 @@ import {
   BUILDING_APARTMENT,
   TYPE_TRADE,
   TYPE_STANDARD,
+  STATUS_TEMPORARY,
+  STATUS_ACTIVE,
+  STATUS_PAUSED,
   STATUS_SCHEDULED_CONSTRUCTION,
   STATUS_CONSTRUCTING,
   STATUS_PENDING,
@@ -122,6 +126,15 @@ function EnterRoomIcon() {
   );
 }
 
+const SWITCHABLE_VARIANT_STATUSES = new Set([
+  STATUS_TEMPORARY,
+  STATUS_PENDING,
+  STATUS_SCHEDULED_CONSTRUCTION,
+  STATUS_CONSTRUCTING,
+  STATUS_ACTIVE,
+  STATUS_PAUSED,
+]);
+
 type AgentDetailPanelProps = {
   apiBaseUrl: string;
   pathTemplate: string;
@@ -158,6 +171,7 @@ export function AgentDetailPanel({
   const [activeTab, setActiveTab] = useState<string>("basic");
   const [utilizationTarget, setUtilizationTarget] = useState<number>(100);
   const [statusSaving, setStatusSaving] = useState(false);
+  const [variantSaving, setVariantSaving] = useState(false);
   const [enteringRoom, setEnteringRoom] = useState(false);
   const [homeId, setHomeId] = useState<number | null>(null);
   const mountedRef = useRef(true);
@@ -275,6 +289,34 @@ export function AgentDetailPanel({
   const focusCamera = async (parcelId: number) => {
     const parcel = await fetchApi<{ polygon: number[][] }>(buildApiUrl(apiBaseUrl, `/api/v1/parcels/${parcelId}`));
     await sendCameraFocus("agent_detail", parcel.polygon);
+  };
+
+  /** Switch between paired variants (e.g. loading/unloading freight stations) in place. */
+  const handleVariantSwitch = async (targetVariant: number) => {
+    if (!agentData || variantSaving || !canEdit || targetVariant === agentData.variant) return;
+    if (!scenarioMode && !SWITCHABLE_VARIANT_STATUSES.has(agentData.status)) return;
+    setVariantSaving(true);
+    const url = buildApiUrl(apiBaseUrl, pathTemplate, currentEntityId);
+    try {
+      const updated = await fetchApi<AgentResponse>(url, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ variant: targetVariant }),
+      });
+      if (!mountedRef.current) return;
+      playSound(okSound);
+      setAgentData(updated.economic_agent);
+      setRefreshKey((k) => k + 1);
+      if (updated.economic_agent.is_bd) {
+        void sendObjectsCommitted([], updated.economic_agent.agent_id).catch(console.error);
+      }
+    } catch (err) {
+      console.error("Failed to switch agent variant:", err);
+    } finally {
+      if (mountedRef.current) setVariantSaving(false);
+    }
   };
 
   /** Start (or resume) the work now, or hold it with an undetermined start date. */
@@ -487,6 +529,17 @@ export function AgentDetailPanel({
  * window (building_appearance), regardless of status.
  */
   const hasBuildingBody = agentData.is_bd && (agentData.parcel_id ?? 0) > 0;
+
+  // Variants belonging to the same switchable_variants group as this building.
+  const switchableVariants = agentData.is_bd
+    ? (Object.values(masterData?.switchable_variants ?? {}).find(
+        (group) => group.variants.includes(agentData.variant),
+      )?.variants ?? [])
+    : [];
+  const canSwitchVariant =
+    canEdit &&
+    !variantSaving &&
+    (scenarioMode || SWITCHABLE_VARIANT_STATUSES.has(agentData.status));
 
   /** Whether City Hall can be relocated. Show the relocation button only when it has a site. */
   const isRelocatableCityHall = agentData.type === TYPE_CITY && hasBuildingBody;
@@ -752,6 +805,37 @@ export function AgentDetailPanel({
           disabled={!canEdit}
           purchasable={!diorama}
         />
+      )}
+
+      {/* Large direction toggle for switchable variant pairs (e.g. loading/unloading stations). */}
+      {switchableVariants.length >= 2 && (
+        <div
+          className="agent-detail-variant-switch"
+          role="group"
+          aria-label={t("agentList.colVariant")}
+        >
+          {switchableVariants.map((vid) => {
+            const isCurrent = vid === agentData.variant;
+            const label = masterData?.agents[vid]?.display_name ?? String(vid);
+            return (
+              <button
+                key={vid}
+                type="button"
+                className={[
+                  "agent-detail-variant-switch__btn",
+                  isCurrent && "agent-detail-variant-switch__btn--active",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-pressed={isCurrent}
+                disabled={!canSwitchVariant}
+                onClick={() => void handleVariantSwitch(vid)}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
       )}
 
       {(isRelocatableCityHall || canVisitHome) && (

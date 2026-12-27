@@ -59,6 +59,7 @@ const MASTER_KINDS: { key: keyof MasterData; name: string; numericKeys?: boolean
   { key: "paths", name: "paths" },
   { key: "transit", name: "transit" },
   { key: "combined_paths", name: "combined_paths" },
+  { key: "switchable_variants", name: "switchable_variants" },
   { key: "budget_categories", name: "budgets" },
   { key: "resource_types", name: "resource_types" },
   { key: "prop_types", name: "prop_types" },
@@ -123,7 +124,7 @@ export function MasterDataProvider({
     void fetchApi<MasterResponse>(url, { cache: "reload", signal: controller.signal }).then(response => {
       if (controller.signal.aborted) return;
       const results = MASTER_KINDS.map(({ key, name, numericKeys = true }) => {
-        const entries = response[name] as Record<string, unknown>;
+        const entries = (response[name] ?? {}) as Record<string, unknown>;
         return [key, numericKeys ? toNumericKeys(entries) : entries] as const;
       });
       setSnapshot({

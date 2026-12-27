@@ -968,6 +968,15 @@ export type PathData = {
 };
 
 /**
+ * Group of building variants that share physical form and can switch between one another while
+ * planned, under construction, active, or paused (e.g. loading/unloading freight stations).
+ * The first entry is the representative shown in the normal-play construction menu.
+ */
+export type SwitchableVariantsEntry = {
+  variants: number[];
+};
+
+/**
  * All master data fetched in bulk from the backend. Property keys are numeric backend IDs. JSON serializes keys
  * as strings; convert to numbers on fetch.
  */
@@ -989,6 +998,7 @@ export type MasterData = {
   paths: Record<number, PathMasterEntry>;
   transit: Record<number, TransitMasterEntry>;
   combined_paths: Record<number, CombinedPathEntry>;
+  switchable_variants?: Record<number, SwitchableVariantsEntry>;
   budget_categories: Record<number, BudgetCategoryEntry>;
   resource_types: Record<number, ResourceTypeEntry>;
   prop_types: Record<number, PropMasterEntry>;
