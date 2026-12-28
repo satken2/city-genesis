@@ -837,6 +837,7 @@ public class IpcViewCoordinator : MonoBehaviour
         },
         "speed_color" => VisualModePath.SPEED,
         "durability_color" => VisualModePath.DURABILITY,
+        "accident_risk_color" => VisualModePath.ACCIDENT_RISK,
         "zone_color" => VisualModePath.ZONE_COLOR,
         "hidden" => VisualMode.MODE_HIDDEN,
         _ => VisualMode.MODE_NORMAL

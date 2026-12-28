@@ -1508,6 +1508,7 @@ public class IpcStateCoordinator : MonoBehaviour
         RoadMemberEditManager.Instance?.End();
         RoadFocusOverlay.Instance?.ClearAll();
         ServiceCoverageOverlay.Instance?.Clear();
+        AccidentRiskOverlay.Instance?.Clear();
 
         // Stop sending camera state to the backend. Patching the previous viewpoint while a new city loads
         // would overwrite its saved viewpoint before restoration (resume on game:start).
@@ -1539,6 +1540,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
         // Reflect completed/new facilities and building count changes in coverage displays.
         ServiceCoverageOverlay.Instance?.Refresh();
+        AccidentRiskOverlay.Instance?.Refresh();
     }
 
     /// <summary>
@@ -1551,6 +1553,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
         // Reflect the new facility in coverage displays.
         ServiceCoverageOverlay.Instance?.Refresh();
+        AccidentRiskOverlay.Instance?.Refresh();
     }
 
     /// <summary>
@@ -1561,6 +1564,7 @@ public class IpcStateCoordinator : MonoBehaviour
     {
         StartCoroutine(PrepareCityThenReload(FindAnyObjectByType<TerrainManager>()));
         ServiceCoverageOverlay.Instance?.Refresh();
+        AccidentRiskOverlay.Instance?.Refresh();
     }
 
     /// <summary>
@@ -1591,6 +1595,7 @@ public class IpcStateCoordinator : MonoBehaviour
         }
         CellDataLoader.Instance?.ReloadAfterCommit(parcelIds, agentId, pathIds, id);
         if (agentId > 0) ServiceCoverageOverlay.Instance?.Refresh();
+        if (agentId > 0 || pathIds.Length > 0) AccidentRiskOverlay.Instance?.Refresh();
     }
 
     /// <summary>
@@ -1670,6 +1675,7 @@ public class IpcStateCoordinator : MonoBehaviour
         {
             CellDataLoader.Instance.ForceReloadAllData();
         }
+        AccidentRiskOverlay.Instance?.Refresh();
     }
 
     /// <summary>

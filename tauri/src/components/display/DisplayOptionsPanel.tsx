@@ -129,6 +129,13 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
           meterColors: INDICATOR_COLORS,
           meterLabel: t("display.meterDurability"),
         };
+      case "accident_risk_color":
+        return {
+          type: "meter",
+          description: t("display.descRoadAccidentRisk"),
+          meterColors: [...INDICATOR_COLORS].reverse(),
+          meterLabel: t("display.meterAccidentRisk"),
+        };
       case "zone_color":
         return {
           type: "none",

@@ -10,7 +10,7 @@ Fires are prevented where firefighting services supplied by fire stations reach 
 
 ## 14.2. Road accidents
 
-Speed limits unsuitable for road geometry, concentrated traffic, and street parking beyond dedicated spaces increase accident risk. Accidents can cause casualties and reduce the city's evaluation ([paths and nodes](03_paths-and-nodes.md), [scores and achievements](16_scores-and-achievements.md)).
+Road traffic volume, travel distance, and higher speed limits increase accident frequency. Speed limits unsuitable for road geometry, congestion, and street parking beyond dedicated spaces further raise the risk. Accidents can cause casualties and reduce the city's evaluation ([paths and nodes](03_paths-and-nodes.md), [scores and achievements](16_scores-and-achievements.md)).
 
 ## 14.3. Crime and public safety
 

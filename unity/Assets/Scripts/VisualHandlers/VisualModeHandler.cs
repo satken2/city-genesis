@@ -196,6 +196,13 @@ public class VisualModeHandler : MonoBehaviour
         objectTypeModes[objectType] = mode;
         previousModes[objectType] = mode;
 
+        if (objectType == InputObjectType.PATH)
+        {
+            bool accidentRisk = mode == VisualModePath.ACCIDENT_RISK;
+            if (accidentRisk) AccidentRiskOverlay.Ensure();
+            AccidentRiskOverlay.Instance?.SetActive(accidentRisk);
+        }
+
         if (HeatMapActive) heatMap ??= new PathConnectionPass();
         // 道路の指標間の切り替えでは建物の結合メッシュを作り直さない。
         if (wasRoadColor != RoadColorsActive && GetMode(InputObjectType.BUILDING) == VisualMode.MODE_NORMAL)
@@ -352,6 +359,7 @@ public class VisualModeHandler : MonoBehaviour
             case VisualModePath.SPEED: return "通過速度色分け";
             case VisualModePath.PEDESTRIAN: return "歩行者量色分け";
             case VisualModePath.DURABILITY: return "耐久度色分け";
+            case VisualModePath.ACCIDENT_RISK: return "事故リスク色分け";
             case VisualModePath.ZONE_COLOR: return "所属地区色分け";
             case VisualModeBuilding.POPULATION: return "人口色分け";
             case VisualModeBuilding.RENT: return "家賃色分け";

@@ -48,6 +48,10 @@ public class VisualPathStats : MonoBehaviour
                 return HeatMapColors.FromGoodness(1f - walkers / 100f);
             case VisualModePath.DURABILITY:
                 return HeatMapColors.FromGoodness(data.durability);
+            case VisualModePath.ACCIDENT_RISK when data.path_type is Constants.PATH_STREET or Constants.PATH_MOTORWAY:
+                return AccidentRiskOverlay.TryGetRisk(data.path_id, out float risk)
+                    ? HeatMapColors.FromGoodness(1f - risk)
+                    : (Color?)null;
             case VisualModePath.ZONE_COLOR when data.zone_id > 0 && ZoneManager.Instance != null:
                 return ZoneManager.Instance.GetZoneColor(data.zone_id);
             default:

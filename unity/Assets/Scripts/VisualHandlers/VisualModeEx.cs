@@ -36,8 +36,9 @@ public static class VisualModePath
     public const int DURABILITY = 103;    // 耐久度 0〜1
     public const int ZONE_COLOR = 104;    // District colors for roads, using backend zone.color.
     public const int RAIL_UTILIZATION = 105; // 線路の利用率 0〜1
+    public const int ACCIDENT_RISK = 106; // 事故リスク 0〜1（GET /paths/accident-risk の単位延長あたり正規化リスク）
 
-    public static bool IsColorMode(int mode) => mode is UTILIZATION or RAIL_UTILIZATION or SPEED or PEDESTRIAN or DURABILITY or ZONE_COLOR;
+    public static bool IsColorMode(int mode) => mode is UTILIZATION or RAIL_UTILIZATION or SPEED or PEDESTRIAN or DURABILITY or ZONE_COLOR or ACCIDENT_RISK;
 }
 
 public static class VisualModeParcel

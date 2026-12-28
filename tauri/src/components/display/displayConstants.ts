@@ -142,6 +142,7 @@ export const DISPLAY_LAYERS: DisplayLayer[] = [
       },
       { id: "speed_color", tooltipKey: "display.modeRoadSpeed", icon: "visual/speed.png" },
       { id: "durability_color", tooltipKey: "display.modeRoadDurability", icon: "visual/durability.png" },
+      { id: "accident_risk_color", tooltipKey: "display.modeRoadAccidentRisk", icon: "alerts/car-accident.png" },
       { id: "zone_color", tooltipKey: "display.modeRoadZone", icon: "visual/region.png" },
       { id: "hidden", tooltipKey: "display.modeHidden", icon: "visual/invisible.png" },
     ],
