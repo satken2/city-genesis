@@ -14,6 +14,7 @@ foreach ($part in 'Buildings/a1081/0','Buildings/a3002/0','Paths/p221','Paths/p1
     Copy-Item "$unityRoot/Assets/Models/$part/*" "$qaRoot/Assets/Models/$part" -Force
 }
 Copy-Item -LiteralPath "$unityRoot/Assets/Resources/Config/model_weights.json" -Destination "$qaRoot/Assets/Resources/Config" -Force
+Copy-Item -LiteralPath "$unityRoot/Assets/Resources/RETAINING_WALL.mat" -Destination "$qaRoot/Assets/Resources" -Force
 Set-Content -LiteralPath "$qaRoot/Assets/Resources/Config/agent_model_config.yaml" -Value "agents:`n  1081:`n    model: true`n    variants: [0]`n  3002:`n    model: true`n    variants: [0]"
 Set-Content -LiteralPath "$qaRoot/Packages/manifest.json" -Value '{"dependencies":{}}'
 Set-Content -LiteralPath "$qaRoot/result.txt" -Value 'RUNNING'

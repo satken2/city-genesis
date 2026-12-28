@@ -11,7 +11,7 @@ using UnityEngine;
 /// </summary>
 public static class RetainingWallBuilder
 {
-    const float MinSlope = 0.5f;   // 擁壁を立てる勾配(高さの差÷水平距離)の下限
+    internal const float MinSlope = 0.5f;   // 建物と道路の擁壁を立てる勾配(高さの差÷水平距離)の下限
     const float PanelLength = 4f;  // 面1枚の、縁に沿う長さの上限(m)
     const int PanelSamples = 4;    // 面1枚あたり、縁の地面の高さを読む点と、地形を測る断面の数
     const int EdgeWindow = 2;      // 縁の高さを決めるのに見る、前後の点の数
@@ -20,6 +20,8 @@ public static class RetainingWallBuilder
     const float Sink = 1f;         // 裾と背面を地面の下へ伸ばす深さ(m)。縁の外の地形は縁の読みより低い所がある
 
     static Material material;
+    static RetainingWallBuilder() => AssetPackStore.CityChanging += () => material = null;
+    internal static Material WallMaterial => material != null ? material : material = AssetPackStore.LoadNamedMaterial("RETAINING_WALL");
 
     /// <summary>整地する敷地の建物なら、擁壁を作る仕事を jobs へ足す。</summary>
     public static void Capture(BuildingSummary data, List<BuildingExteriorRenderer.Build> jobs)
@@ -39,8 +41,7 @@ public static class RetainingWallBuilder
     static void Append(Vector2[] parcel, bool[] banked, float strip, Vector3 center,
         List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
     {
-        if (material == null) material = AssetPackStore.LoadNamedMaterial("RETAINING_WALL");
-        if (material == null || !Utils.TryGetTerrainGrid(center, out _, out Vector2 grid)) return;
+        if (WallMaterial == null || !Utils.TryGetTerrainGrid(center, out _, out Vector2 grid)) return;
         int count = parcel.Length;
         float Ground(Vector2 point) => Utils.GetGroundHeight(new Vector3(center.x + point.x, 1000f, center.z + point.y)) - center.y;
         Vector2 Inward(Vector2 from, Vector2 to) => new Vector2(from.y - to.y, to.x - from.x).normalized;

@@ -1340,10 +1340,37 @@ public class RoadPath : IPathMeshGenerator
         // 索の出ない端の入口棟。索・乗り場の本体・橋脚はその手前まで。
         var halls = ropeway ? RopewayStation.Generate(container, spline, pathData, startApproach, endApproach)
             : new RopewayStation.Halls { From = 0, To = 1 };
+        var tunnels = PathTunnelParts.Ranges(spline, pathData);
+        // 歩道・出入口の切り口に加え、合流側と坑口より奥も擁壁の対象から外す。
+        List<Vector2> RetainingRanges(bool left, List<Vector2> walk)
+        {
+            var edges = walk ?? access.Remaining(left ? -1 : 1, startEnd.WalkTrim, 1 - finishEnd.WalkTrim);
+            var result = new List<Vector2>();
+            foreach (var wall in WallRanges(corridor, left))
+                foreach (var outside in PathTunnelParts.Outside(wall.From, wall.To, tunnels))
+                    foreach (var edge in edges)
+                    {
+                        float a = Mathf.Max(edge.x, (float)outside.From), b = Mathf.Min(edge.y, (float)outside.To);
+                        if (a < b) result.Add(new Vector2(a, b));
+                    }
+            return result;
+        }
+        bool retaining = PathDrawContext.BatchedDrawing && pathData.status == Constants.STATUS_ACTIVE &&
+            !singleSpan && baseHeight <= 0f &&
+            (pathData.path_type == Constants.PATH_STREET || pathData.path_type == Constants.PATH_MOTORWAY);
+        var leftBank = retaining ? RetainingRanges(true, leftWalk) : null;
+        var rightBank = retaining ? RetainingRanges(false, rightWalk) : null;
+
         // 長い街路は親が通常表示のまま、路面の部品だけが区間単位で接写に切り替わる。
         GameObject GroundBody(double from, double to)
         {
             var previous = PathDrawContext.PartCreated;
+            if (retaining)
+                PathDrawContext.PartCreated += (part, source, _, a, b) =>
+                {
+                    if (PathDrawContext.CurrentDrawLod >= DrawLod.Normal)
+                        RoadRetainingWall.Attach(part, source, width * .5f, leftBank, rightBank, a, b);
+                };
             if (pathData.path_type == Constants.PATH_STREET && pathData.status == Constants.STATUS_ACTIVE &&
                 PathDrawContext.BatchedDrawing && (PathDrawContext.CurrentDrawLod == DrawLod.Close || spline.CalculateLength() >= SECTION_LOD_MIN_LENGTH))
             {
@@ -1529,7 +1556,6 @@ public class RoadPath : IPathMeshGenerator
         }
 
         // Wall (sound barriers/guardrails/elevated parapets).
-        var tunnels = PathTunnelParts.Ranges(spline, pathData);
         if (wallWidth > 0f && (!hasElevatedBody || elevatedRanges.Count > 0))
         {
             // Walls stand outside roads at [width/2, width/2 + wallWidth].

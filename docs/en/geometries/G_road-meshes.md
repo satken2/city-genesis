@@ -19,6 +19,8 @@ For paths shown in the city, copies of the same part split between left and righ
 
 In close-up views of streets at ground level, Unity fills narrow gaps between the road edge and building sites, leaving entrances clear. It extends the sidewalk paving where present and uses concrete on paved roads without sidewalks or soil on unpaved roads. This surface leaves [parcel](B_land-geometry.md) boundaries and the road's selection area unchanged.
 
+At normal and close-up LOD, Unity measures the terrain slope outward from each shoulder of active streets and motorways. It covers cuts and fills with slopes of 50% or more with retaining walls made of the same material as those around buildings. The walls face the road on cuts and downhill on fills. They leave intersections, merges, and entrances clear and stop at elevated sections, bridges, and tunnel portals.
+
 Unpaved roads keep the driving surface at its designed width and height. Only the outer shoulder edge follows the ground. Wheel ruts use the position across the road and distance along the spline. Soil grains and variations in shoulder color use the same world coordinates as the terrain.
 
 For runways, the site centerline determines the positions of the runway axis and taxiways. The terrain remains visible outside the pavement. Pavement markings and touchdown tire marks follow the runway and taxiway geometry even at far LOD. Near views add signs. At night, rows of lights on active runways and their taxiways also follow the pavement at far LOD. Both pavement markings and signs use runway numbers derived from the approach heading on the map.

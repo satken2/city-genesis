@@ -184,6 +184,7 @@ public static class RoadAccessQA
                 Check(!left.Any(r=>lo<r.y-.05f&&hi>r.x+.05f),"Actual sidewalk spans opening");
             }
             Check(oppositeTrees>0&&sidewalks>0,"Actual opposite trees and clipped sidewalks exist");
+            if (variant == 1081) RetainingWalls(p, left);
             var result=T(variant==3002?"OpenSpaceBuildingMeshBuilder":"PreBuiltBuildingMeshBuilder").GetMethod("Generate").Invoke(New(variant==3002?"OpenSpaceBuildingMeshBuilder":"PreBuiltBuildingMeshBuilder"),new[]{building,(object)true});
             var facility=new GameObject("Facility");facility.transform.position=new Vector3(0,0,variant==1081?30:0);facility.AddComponent<MeshFilter>().sharedMesh=(Mesh)Get(result,"Mesh");facility.AddComponent<MeshRenderer>().sharedMaterials=(Material[])Get(result,"Materials");
             Render(new[]{road,facility},output+"/a"+variant+".png",variant==1081?100:62);
@@ -202,6 +203,60 @@ public static class RoadAccessQA
             foreach(var go in new[]{container,elevated,far,curved,reversed,road,facility})UnityEngine.Object.DestroyImmediate(go);
         }
     }
+    static void RetainingWalls(object path, List<Vector2> openings)
+    {
+        // 東向きの道路の左は切土。出入口が路面と接続するよう、建物中心では元の高さに戻す。
+        // 右は西半分だけ盛土、東半分は緩斜面にする。両端では地面を上下させてトンネルと高架にする。
+        var data = new TerrainData { heightmapResolution = 257, size = new Vector3(256,16,256) };
+        var heights = new float[257,257];
+        for (int z = 0; z <= 256; z++)
+            for (int x = 0; x <= 256; x++)
+                heights[z,x] = .5f + ((x <= 42 ? 4 : x >= 214 ? -4 : 0) + .75f * Mathf.Max(0, 4-Mathf.Abs(z-133)) -
+                    (x < 128 ? .75f : .25f) * Mathf.Clamp(111-z,0,4)) / 16f;
+        data.SetHeights(0,0,heights);
+        var terrain = Terrain.CreateTerrainGameObject(data);
+        terrain.transform.position = new Vector3(-128,-8,-128);
+        Call("Utils","InvalidateHeightCache");
+        foreach (var lod in new[] { "Normal", "Close", "Far" })
+        {
+            Call("PathDrawContext","Begin",Enum.Parse(T("DrawLod"),lod));
+            Call("PathDrawContext","SetPath",path);
+            var setback = New("SidewalkSetback");
+            var result = T("RoadPath").GetMethod("Generate").Invoke(New("RoadPath"),new[]{path,RoadPoints(),setback,setback});
+            Call("PathDrawContext","End");
+            var road = (GameObject)Get(result,"GeneratedObject");
+            Check(road.transform.Find("BuildingAccessSurface") != null, "Entrance connects on test terrain");
+            var walls = road.GetComponentsInChildren<MeshFilter>().Where(f=>f.name=="RoadRetainingWall").ToArray();
+            Check(walls.Length == (lod=="Far" ? 0 : 1), "Retaining wall LOD " + lod);
+            foreach (var wall in walls)
+            {
+                var mesh = wall.sharedMesh;
+                var vertices = mesh.vertices.Select(wall.transform.TransformPoint).ToArray();
+                var normals = mesh.normals.Select(wall.transform.TransformDirection).ToArray();
+                float start = vertices.Min(v=>v.x), end = vertices.Max(v=>v.x);
+                Check(start >= -87 && start <= -84, "Cut stops at tunnel portal " + start);
+                Check(end >= 82 && end <= 86, "Wall stops before elevated section " + end);
+                Check(vertices.Where((v,i)=>v.z>0 && normals[i].z<-.9f).Any(v=>v.y>1), "Cut faces the road");
+                Check(vertices.Where((v,i)=>v.z<-16 && normals[i].z<-.9f).Any(v=>v.y<-1), "Fill faces downhill");
+                var stray = vertices.Where(v=>v.z<-.001f && (v.z>-15.999f || v.x>.01f)).ToArray();
+                Check(stray.Length == 0, "Wall on pavement or gentle slope at " + stray.FirstOrDefault().ToString("F6"));
+                var indices = mesh.triangles;
+                for (int i = 0; i < indices.Length; i+=3)
+                {
+                    var a = vertices[indices[i]];
+                    if (a.z < 0) continue;
+                    float b = vertices[indices[i+1]].x, c = vertices[indices[i+2]].x;
+                    float lo = Mathf.Min(a.x,b,c)+100, hi = Mathf.Max(a.x,b,c)+100;
+                    Check(!openings.Any(r=>lo < r.y-.05f && hi > r.x+.05f), "Retaining wall spans entrance");
+                }
+            }
+            UnityEngine.Object.DestroyImmediate(road);
+        }
+        UnityEngine.Object.DestroyImmediate(terrain);
+        UnityEngine.Object.DestroyImmediate(data);
+        Call("Utils","InvalidateHeightCache");
+    }
+
     static void Lifecycle()
     {
         var manager=new GameObject("Paths").AddComponent(T("PathManager"));
