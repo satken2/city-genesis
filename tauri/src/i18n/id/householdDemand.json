@@ -34,7 +34,19 @@
     "covered": "Terpenuhi oleh kunjungan dokter",
     "limited": "Dana atau waktu terbatas",
     "inactive": "Tidak berlaku",
-    "missing": "Belum dipesan",
+    "missing": "Kekurangan",
+    "leisure": "Hiburan",
+    "status": "Belanja gengsi",
+    "forage": "Mengumpulkan tumbuhan dan serangga",
+    "mend": "Menambal pakaian",
+    "fetchWater": "Mengambil air sungai dan genangan",
+    "ownWaste": "Diolah di rumah",
+    "mealFun": "Kenikmatan makan",
+    "exerciseFun": "Kesenangan berolahraga",
+    "benefit": "Dihitung pada kebutuhan lain",
+    "assisted": "Pasokan gratis",
+    "previous": "Periode lalu",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

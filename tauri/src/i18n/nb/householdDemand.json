@@ -34,7 +34,19 @@
     "covered": "Dekket av legebesøk",
     "limited": "Lite tid eller penger",
     "inactive": "Ikke aktuelt",
-    "missing": "Ikke bestilt",
+    "missing": "Mangel",
+    "leisure": "Underholdning",
+    "status": "Statusforbruk",
+    "forage": "Samle planter og insekter",
+    "mend": "Lappe klær",
+    "fetchWater": "Hente vann fra elver og sølepytter",
+    "ownWaste": "Håndteres hjemme",
+    "mealFun": "Matglede",
+    "exerciseFun": "Treningsglede",
+    "benefit": "Medregnet under et annet behov",
+    "assisted": "Gratis forsyning",
+    "previous": "Forrige periode",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

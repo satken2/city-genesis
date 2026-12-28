@@ -34,7 +34,19 @@
     "covered": "진료로 충족",
     "limited": "예산 또는 시간 부족",
     "inactive": "해당 없음",
-    "missing": "미주문",
+    "missing": "부족",
+    "leisure": "오락",
+    "status": "과시 소비",
+    "forage": "들풀과 곤충 채집",
+    "mend": "옷 수선",
+    "fetchWater": "강이나 웅덩이에서 물 긷기",
+    "ownWaste": "가정에서 처리",
+    "mealFun": "식사의 즐거움",
+    "exerciseFun": "운동의 즐거움",
+    "benefit": "다른 수요에 포함",
+    "assisted": "무료 공급",
+    "previous": "지난 기간 실적",
+    "minimum": "최소량",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

@@ -34,7 +34,19 @@
     "covered": "Muayeneler yeterli",
     "limited": "Bütçe veya zaman kısıtlı",
     "inactive": "Geçerli değil",
-    "missing": "Sipariş edilmedi",
+    "missing": "Eksik",
+    "leisure": "Eğlence",
+    "status": "Statü tüketimi",
+    "forage": "Bitki ve böcek toplama",
+    "mend": "Giysi onarımı",
+    "fetchWater": "Akarsu ve birikintilerden su toplama",
+    "ownWaste": "Evde işleme",
+    "mealFun": "Yemek keyfi",
+    "exerciseFun": "Egzersiz keyfi",
+    "benefit": "Başka bir ihtiyaçta sayıldı",
+    "assisted": "Ücretsiz tedarik",
+    "previous": "Geçen dönem",
+    "minimum": "Asgari",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

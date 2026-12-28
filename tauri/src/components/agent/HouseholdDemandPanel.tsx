@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { PRODUCT_MEDICAL_SERVICES } from "../../constants";
+import { PRODUCT_EXERCISE, PRODUCT_MEDICAL_SERVICES } from "../../constants";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { buildApiUrl, fetchApi } from "../../utils/api";
@@ -11,19 +11,32 @@ import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
 import "./HouseholdDemandPanel.css";
 
-type Kind = "meals" | "chores" | "care" | "clothes";
+type Kind = "meals" | "chores" | "care" | "clothes" | "exercise" | "leisure" | "status" | "product";
 type Choice = {
   product_id: number | null;
   order: number;
   amount: number;
-  reason: "base" | "chosen" | "free" | "cost" | "covered" | "limited" | "inactive" | "missing";
+  reason: string;
+  source_id: number | null;
+  price: number | null;
+  hours: number | null;
   cost: number | null;
   saved: number | null;
   time: number | null;
   value: number | null;
   net: number | null;
 };
-type Need = { kind: Kind; required: number; total: number; choices: Choice[] };
+type Need = {
+  kind: Kind;
+  product_id: number | null;
+  required: number;
+  minimum: number;
+  total: number;
+  choices: Choice[];
+  previous: number;
+  previous_hours: number;
+  previous_reason: string | null;
+};
 type Plan = {
   name: string;
   members: number;
@@ -79,24 +92,77 @@ function useDemandLabels() {
   const duration = (n: number, unit: "hour" | "day" | "minute" = "hour") =>
     n.toLocaleString(locale, { style: "unit", unit, maximumFractionDigits: 2 });
   const money = (n: number) => formatExactAmount(n, locale, true, { maximumFractionDigits: 2 });
-  const amount = (kind: Kind, n: number) => kind === "chores" ? duration(n)
-    : t("householdDemand." + kind + "Unit", { amount: number(n) });
   const product = (c: Choice) => c.product_id === null ? null : master?.products[c.product_id];
-  function name(kind: Kind, c: Choice) {
-    if (c.reason === "missing") return label("missing");
-    if (c.reason === "base" && kind !== "clothes") return label(kind + "Base");
-    return product(c)?.display_name ?? String(c.product_id);
+  const unitProduct = (n: Need) => n.kind === "exercise" ? PRODUCT_EXERCISE : n.product_id;
+  const title = (n: Need) => {
+    const id = unitProduct(n);
+    return id == null ? label(n.kind) : master?.products[id]?.display_name ?? String(id);
+  };
+  const percent = (n: number) => n.toLocaleString(locale, { style: "percent", maximumFractionDigits: 1 });
+  function amount(need: Need, n: number) {
+    if (need.kind === "chores") return duration(n);
+    if (need.kind === "leisure" || need.kind === "status") return percent(n);
+    const id = unitProduct(need);
+    if (id != null) return number(n) + " " + (master?.products[id]?.unit ?? "");
+    return t("householdDemand." + need.kind + "Unit", { amount: number(n) });
   }
-  return { t, label, number, duration, money, amount, name, product, locale };
+  function name(kind: Kind, c: Choice) {
+    if (c.reason === "base" && kind !== "clothes") return label(kind + "Base");
+    if (c.source_id != null) return master?.products[c.source_id]?.display_name ?? String(c.source_id);
+    if (c.reason === "walk") return t("citizenTracking.legs.walk");
+    return c.product_id == null ? label(c.reason) : product(c)?.display_name ?? String(c.product_id);
+  }
+  return { t, label, number, duration, money, amount, name, product, title, percent };
 }
 
 function color(c: Choice, i: number) {
-  return c.reason === "missing" ? "var(--ui-text-muted)" : "var(--flat-series-" + (i + 1) + ")";
+  if (c.reason === "unused") return "transparent";
+  return c.reason === "missing" ? "var(--ui-danger)" : "var(--flat-series-" + (i + 1) + ")";
+}
+
+function keyOf(n: Need) {
+  return n.product_id == null ? n.kind : "product-" + n.product_id;
+}
+
+type Labels = ReturnType<typeof useDemandLabels>;
+
+function Meter({ need, labels }: { need: Need; labels: Labels }) {
+  const { t, label, title, duration, name, amount } = labels;
+  const planned = need.choices.reduce((v, c) => v + (["unused", "missing"].includes(c.reason) ? 0 : c.amount), 0);
+  const value = !need.total ? label("inactive") : planned < need.total * .999999
+    ? amount(need, planned) + " / " + amount(need, need.total) : amount(need, need.total);
+  return (
+    <div className="hd-summary-item">
+      <div className="hd-row">
+        <strong>{t("householdDemand.summaryTitle", { need: title(need), amount: value })}</strong>
+        {need.minimum > 0 && need.minimum < need.total && <span>{label("minimum")} <bdi>{amount(need, need.minimum)}</bdi></span>}
+      </div>
+      <div className="hd-bar" aria-hidden="true">
+        {need.choices.map((c, i) => c.amount > 0 &&
+          <span key={i} style={{ flex: c.amount, background: color(c, i) }} />)}
+        {need.minimum > 0 && need.minimum < need.total &&
+          <i className="hd-minimum" style={{ insetInlineStart: need.minimum / need.total * 100 + "%" }} />}
+      </div>
+      <div className="hd-legend">
+        {need.choices.map((c, i) => c.reason !== "unused" && (c.amount > 0 || c.product_id != null || c.source_id != null) && (
+          <span key={i}><i style={{ background: color(c, i) }} />
+            {need.kind === "product" && c.product_id != null ? label("order") : name(need.kind, c)}{" "}
+            <bdi>{amount(need, c.amount)}</bdi>
+            {c.hours != null && c.hours > 0 && c.product_id == null && <> · {duration(c.hours)}</>}
+          </span>
+        ))}
+      </div>
+      {need.previous_reason && <div className="hd-previous">
+        {label("previous")} · {label(need.previous_reason)} <bdi>{amount(need, need.previous)}</bdi>
+        {need.previous_hours > 0 && <> · {duration(need.previous_hours)}</>}
+      </div>}
+    </div>
+  );
 }
 
 function DemandView({ plan, agentId, detailed }: { plan: Plan; agentId: string; detailed?: boolean }) {
   const labels = useDemandLabels();
-  const { t, label, duration, amount, name } = labels;
+  const { label, duration } = labels;
   const [openError, setOpenError] = useState("");
   function openDetails() {
     setOpenError("");
@@ -117,21 +183,7 @@ function DemandView({ plan, agentId, detailed }: { plan: Plan; agentId: string; 
         <button className="agent-detail-back" data-guide="household-demand.open" onClick={openDetails}>{label("details")}</button>
       </header>
       {openError && <div className="agent-detail-error">{openError}</div>}
-      {plan.needs.map(need => (
-        <div className="hd-summary-item" key={need.kind}>
-          <strong>{t("householdDemand.summaryTitle", { need: label(need.kind), amount: amount(need.kind, need.total) })}</strong>
-          <div className="hd-bar" aria-hidden="true">
-            {need.choices.map((c, i) => c.amount > 0 &&
-              <span key={i} style={{ flex: c.amount, background: color(c, i) }} />)}
-          </div>
-          <div className="hd-legend">
-            {need.choices.map((c, i) => c.amount > 0 && (
-              <span key={i}><i style={{ background: color(c, i) }} />{name(need.kind, c)} <bdi>{amount(need.kind, c.amount)}</bdi></span>
-            ))}
-            {!need.total && <span>{label("inactive")}</span>}
-          </div>
-        </div>
-      ))}
+      {plan.needs.map(need => <Meter key={keyOf(need)} need={need} labels={labels} />)}
     </section>
   );
 }
@@ -154,18 +206,20 @@ function Links({ count, center, active, reverse = false, zero }: {
   );
 }
 
-function DemandGraph({ plan, labels }: { plan: Plan; labels: ReturnType<typeof useDemandLabels> }) {
-  const { t, label, number, duration, money, amount, name, product, locale } = labels;
+function DemandGraph({ plan, labels }: { plan: Plan; labels: Labels }) {
+  const { t, label, number, duration, money, amount, name, product, title, percent } = labels;
   const { needs } = plan;
-  const [selectedNeed, setNeed] = useState(0);
+  const [selected, setNeed] = useState("meals");
+  const selectedNeed = Math.max(0, needs.findIndex(n => keyOf(n) === selected));
   const [factor, setFactor] = useState<number | null>(null);
   const [method, setMethod] = useState<number | null>(null);
   const need = needs[selectedNeed];
-  const { kind, choices } = need;
+  const { kind } = need;
+  const choices = need.choices.filter(c => c.reason !== "unused");
   // 開いたときは置き換え量の一番大きな手段を示す。全てゼロなら最初の候補で理由を説明する。
   const alternatives = choices.filter(c => c.reason !== "missing" && c.reason !== "base");
   const suggested = alternatives.reduce((best, c) => c.amount > best.amount ? c : best, alternatives[0] ?? choices[0]);
-  const choice = method === null ? suggested : choices[method];
+  const choice = method === null ? suggested : choices[method] ?? suggested;
   const factors = [
     { title: t("household.partySize"), value: number(plan.members), applies: () => true },
     { title: label("surplus"), value: money(plan.surplus), applies: () => true },
@@ -173,7 +227,8 @@ function DemandGraph({ plan, labels }: { plan: Plan; labels: ReturnType<typeof u
     { title: label("illness"), value: duration(plan.recovery_hours), applies: (n: Need) => n.kind === "care" },
   ];
   function select(i: number, source: number | null = null) {
-    setNeed(i);
+    if (!needs[i]) return;
+    setNeed(keyOf(needs[i]));
     setFactor(source);
     setMethod(null);
   }
@@ -201,11 +256,11 @@ function DemandGraph({ plan, labels }: { plan: Plan; labels: ReturnType<typeof u
         </div>
         <Links count={sourceCount} center={factor === null ? (selectedNeed + .5) * 100 / needs.length : (factor + .5) * 100 / factors.length}
           reverse={factor !== null} active={linked} />
-        <div className="hd-column">
+        <div className="hd-column hd-needs">
           {needs.map((n, i) => (
-            <button key={n.kind} aria-pressed={selectedNeed === i} data-linked={factor !== null && connected(i)}
-              data-guide={"household-demand." + n.kind} onClick={() => select(i)}>
-              <span>{label(n.kind)}</span><strong>{amount(n.kind, n.total)}</strong>
+            <button key={keyOf(n)} aria-pressed={selectedNeed === i} data-linked={factor !== null && connected(i)}
+              data-guide={"household-demand." + keyOf(n)} title={title(n)} onClick={() => select(i)}>
+              <span>{title(n)}</span>
             </button>
           ))}
         </div>
@@ -217,10 +272,10 @@ function DemandGraph({ plan, labels }: { plan: Plan; labels: ReturnType<typeof u
             const p = product(c);
             return (
               <button key={i} aria-pressed={choice === c} onClick={() => setMethod(i)}>
-                <span className="hd-row"><strong>{name(kind, c)}</strong><bdi>{amount(kind, c.amount)}</bdi></span>
+                <span className="hd-row"><strong>{name(kind, c)}</strong><bdi>{amount(need, c.amount)}</bdi></span>
                 <span className="hd-row">
                   <span>{p && <>{kind === "meals" && !i ? p.display_name : label("order")} <bdi>{number(c.order)} {p.unit}</bdi></>}</span>
-                  <bdi>{share.toLocaleString(locale, { style: "percent", maximumFractionDigits: 1 })}</bdi>
+                  {kind !== "leisure" && kind !== "status" && <bdi>{percent(share)}</bdi>}
                 </span>
                 <span className="hd-bar"><span style={{ width: share * 100 + "%", background: color(c, i) }} /></span>
               </button>
@@ -228,21 +283,24 @@ function DemandGraph({ plan, labels }: { plan: Plan; labels: ReturnType<typeof u
           })}
         </div>
       </div>
-      <div className="hd-equation">
+      <Meter need={need} labels={labels} />
+      {["meals", "clothes", "care", "chores"].includes(kind) && <div className="hd-equation">
         <strong>{label(kind)}</strong>{" "}
         {kind === "care" ? <>
           {duration(plan.recovery_hours)}
           {need.required > 0 && <> ÷ {duration(plan.recovery_hours / need.required)}</>}
         </> : <>
-          {t("household.partySize")} {number(plan.members)} × {duration(plan.days, "day")} × {amount(kind, need.required / (plan.days * plan.members))}
+          {t("household.partySize")} {number(plan.members)} × {duration(plan.days, "day")} × {amount(need, need.required / (plan.days * plan.members))}
         </>}
-        {need.total - need.required > 0.00001 && <> + {amount(kind, need.total - need.required)}</>}
-        {" = "}{amount(kind, need.total)}
-      </div>
+        {need.total - need.required > 0.00001 && <> + {amount(need, need.total - need.required)}</>}
+        {" = "}{amount(need, need.total)}
+      </div>}
       <section className="hd-reason panel" aria-live="polite">
-        <div className="hd-row"><strong>{name(kind, choice)} · {label(choice.reason)}</strong>
-          {choice.cost != null && <span>{label(kind)} / {amount(kind, 1)}</span>}
+        <div className="hd-row"><strong>{name(kind, choice)}{(choice.product_id != null || choice.source_id != null || choice.reason === "base") && <> · {label(choice.reason)}</>}</strong>
+          {choice.cost != null && <span>{label(kind)} / {amount(need, 1)}</span>}
         </div>
+        {choice.price != null && <span>{money(choice.price)} / {product(choice)?.unit} × {number(choice.order)} = {money(choice.price * choice.order)}</span>}
+        {choice.hours != null && choice.hours > 0 && <span>{duration(choice.hours)}</span>}
         {choice.net != null && <>
           <div className="hd-metrics">
             {metrics.map(([sign, title, value]) => (

@@ -34,7 +34,19 @@
     "covered": "已由就诊满足",
     "limited": "预算或时间有限",
     "inactive": "不适用",
-    "missing": "未订购",
+    "missing": "不足",
+    "leisure": "娱乐",
+    "status": "彰显地位的消费",
+    "forage": "采集野菜和昆虫",
+    "mend": "缝补衣物",
+    "fetchWater": "从河流和水坑取水",
+    "ownWaste": "自行处理",
+    "mealFun": "饮食乐趣",
+    "exerciseFun": "运动乐趣",
+    "benefit": "已计入其他需求",
+    "assisted": "免费供应",
+    "previous": "上期实际",
+    "minimum": "最低量",
     "summaryTitle": "{{need}}（{{amount}}）"
   }
 }

@@ -34,7 +34,19 @@
     "covered": "Covered by doctor visits",
     "limited": "Budget or time limit",
     "inactive": "Not applicable",
-    "missing": "Unordered",
+    "missing": "Shortfall",
+    "leisure": "Entertainment",
+    "status": "Status spending",
+    "forage": "Foraging for plants and insects",
+    "mend": "Mending",
+    "fetchWater": "Collecting water from streams or puddles",
+    "ownWaste": "Handled at home",
+    "mealFun": "Enjoyment of meals",
+    "exerciseFun": "Enjoyment of exercise",
+    "benefit": "Counted under another need",
+    "assisted": "Free supply",
+    "previous": "Last period",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

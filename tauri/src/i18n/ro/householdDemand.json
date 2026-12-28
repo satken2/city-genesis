@@ -34,7 +34,19 @@
     "covered": "Acoperit de consultații",
     "limited": "Timp sau bani insuficienți",
     "inactive": "Nu se aplică",
-    "missing": "Necomandat",
+    "missing": "Deficit",
+    "leisure": "Divertisment",
+    "status": "Consum de prestigiu",
+    "forage": "Cules de plante și insecte",
+    "mend": "Cârpit",
+    "fetchWater": "Apă din râuri și bălți",
+    "ownWaste": "Gestionare acasă",
+    "mealFun": "Plăcerea mesei",
+    "exerciseFun": "Bucuria mișcării",
+    "benefit": "Inclus la altă nevoie",
+    "assisted": "Furnizare gratuită",
+    "previous": "Perioada trecută",
+    "minimum": "Minim",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

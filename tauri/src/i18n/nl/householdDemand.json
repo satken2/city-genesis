@@ -34,7 +34,19 @@
     "covered": "Gedekt door artsbezoek",
     "limited": "Te weinig tijd of geld",
     "inactive": "Niet van toepassing",
-    "missing": "Niet besteld",
+    "missing": "Tekort",
+    "leisure": "Vermaak",
+    "status": "Statusuitgaven",
+    "forage": "Planten en insecten verzamelen",
+    "mend": "Kleding herstellen",
+    "fetchWater": "Water uit rivieren en plassen halen",
+    "ownWaste": "Thuis verwerken",
+    "mealFun": "Eetplezier",
+    "exerciseFun": "Sportplezier",
+    "benefit": "Meegeteld bij een andere behoefte",
+    "assisted": "Gratis levering",
+    "previous": "Vorige periode",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

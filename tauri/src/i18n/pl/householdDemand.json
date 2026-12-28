@@ -34,7 +34,19 @@
     "covered": "Wystarczą wizyty lekarskie",
     "limited": "Brak czasu lub pieniędzy",
     "inactive": "Nie dotyczy",
-    "missing": "Nie zamówiono",
+    "missing": "Niedobór",
+    "leisure": "Rozrywka",
+    "status": "Wydatki na prestiż",
+    "forage": "Zbieranie roślin i owadów",
+    "mend": "Cerowanie",
+    "fetchWater": "Woda z rzek i kałuż",
+    "ownWaste": "Przetwarzanie w domu",
+    "mealFun": "Przyjemność z jedzenia",
+    "exerciseFun": "Radość z ruchu",
+    "benefit": "Ujęto w innej potrzebie",
+    "assisted": "Bezpłatne dostawy",
+    "previous": "Poprzedni okres",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

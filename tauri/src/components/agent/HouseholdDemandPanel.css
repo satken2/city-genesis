@@ -43,7 +43,13 @@
   gap: 5px;
 }
 
+.hd-previous {
+  color: var(--ui-text-label);
+  font-size: .9rem;
+}
+
 .hd-bar {
+  position: relative;
   display: flex;
   inline-size: 100%;
   block-size: 0.85rem;
@@ -53,8 +59,10 @@
   overflow: hidden;
 }
 
-.hd-bar span + span {
-  margin-inline-start: 2px;
+.hd-minimum {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 2px solid var(--ui-text);
 }
 
 .hd-legend {
@@ -114,6 +122,17 @@
   background: var(--ui-key-bg);
   color: var(--ui-key-fg);
   min-width: 0;
+}
+
+.hd-needs button {
+  margin-block: .1rem;
+  padding: .16rem .5rem;
+}
+
+.hd-needs button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hd-column button[data-linked="true"] {

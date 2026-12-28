@@ -34,7 +34,19 @@
     "covered": "受診で全量をカバー",
     "limited": "予算や時間の制約",
     "inactive": "対象なし",
-    "missing": "未注文",
+    "missing": "不足",
+    "leisure": "娯楽",
+    "status": "ステータス消費",
+    "forage": "野草や虫の採集",
+    "mend": "繕い",
+    "fetchWater": "水汲み（川・水たまり）",
+    "ownWaste": "家庭で処理",
+    "mealFun": "食事の楽しみ",
+    "exerciseFun": "運動の楽しみ",
+    "benefit": "他の需要で注文済み",
+    "assisted": "無料供給",
+    "previous": "前期の実績",
+    "minimum": "最低量",
     "summaryTitle": "{{need}}（{{amount}}）"
   }
 }

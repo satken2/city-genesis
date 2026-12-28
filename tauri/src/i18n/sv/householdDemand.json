@@ -34,7 +34,19 @@
     "covered": "Täcks av läkarbesök",
     "limited": "För lite tid eller pengar",
     "inactive": "Ej aktuellt",
-    "missing": "Ej beställt",
+    "missing": "Brist",
+    "leisure": "Nöjen",
+    "status": "Statuskonsumtion",
+    "forage": "Samla växter och insekter",
+    "mend": "Laga kläder",
+    "fetchWater": "Hämta vatten ur åar och pölar",
+    "ownWaste": "Hantering hemma",
+    "mealFun": "Matglädje",
+    "exerciseFun": "Träningsglädje",
+    "benefit": "Räknas under ett annat behov",
+    "assisted": "Gratis försörjning",
+    "previous": "Föregående period",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

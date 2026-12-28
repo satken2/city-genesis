@@ -34,7 +34,19 @@
     "covered": "Dipenuhi oleh lawatan doktor",
     "limited": "Wang atau masa terhad",
     "inactive": "Tidak berkenaan",
-    "missing": "Belum dipesan",
+    "missing": "Kekurangan",
+    "leisure": "Hiburan",
+    "status": "Perbelanjaan status",
+    "forage": "Mengutip tumbuhan dan serangga",
+    "mend": "Menampal pakaian",
+    "fetchWater": "Mengambil air sungai dan lopak",
+    "ownWaste": "Diurus di rumah",
+    "mealFun": "Nikmat makan",
+    "exerciseFun": "Keseronokan bersenam",
+    "benefit": "Dikira dalam keperluan lain",
+    "assisted": "Bekalan percuma",
+    "previous": "Tempoh lalu",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

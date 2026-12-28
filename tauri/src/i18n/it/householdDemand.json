@@ -34,7 +34,19 @@
     "covered": "Coperto dalle visite",
     "limited": "Tempo o fondi limitati",
     "inactive": "Non applicabile",
-    "missing": "Non ordinato",
+    "missing": "Carenza",
+    "leisure": "Svago",
+    "status": "Spese di prestigio",
+    "forage": "Raccolta di erbe e insetti",
+    "mend": "Rammendo",
+    "fetchWater": "Acqua da fiumi e pozzanghere",
+    "ownWaste": "Trattamento domestico",
+    "mealFun": "Piacere dei pasti",
+    "exerciseFun": "Piacere dello sport",
+    "benefit": "Conteggiato in un altro bisogno",
+    "assisted": "Fornitura gratuita",
+    "previous": "Periodo precedente",
+    "minimum": "Minimo",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

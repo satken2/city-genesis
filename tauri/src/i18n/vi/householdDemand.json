@@ -34,7 +34,19 @@
     "covered": "Đã đủ lượt khám",
     "limited": "Thiếu tiền hoặc thời gian",
     "inactive": "Không áp dụng",
-    "missing": "Chưa đặt",
+    "missing": "Thiếu",
+    "leisure": "Giải trí",
+    "status": "Tiêu dùng thể hiện địa vị",
+    "forage": "Hái rau dại và bắt côn trùng",
+    "mend": "Vá quần áo",
+    "fetchWater": "Lấy nước sông và vũng nước",
+    "ownWaste": "Xử lý tại nhà",
+    "mealFun": "Niềm vui ăn uống",
+    "exerciseFun": "Niềm vui vận động",
+    "benefit": "Đã tính ở nhu cầu khác",
+    "assisted": "Cung cấp miễn phí",
+    "previous": "Kỳ trước",
+    "minimum": "Tối thiểu",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

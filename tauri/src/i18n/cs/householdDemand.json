@@ -34,7 +34,19 @@
     "covered": "Pokryto návštěvami lékaře",
     "limited": "Málo času nebo peněz",
     "inactive": "Není třeba",
-    "missing": "Neobjednáno",
+    "missing": "Nedostatek",
+    "leisure": "Zábava",
+    "status": "Výdaje na prestiž",
+    "forage": "Sběr rostlin a hmyzu",
+    "mend": "Spravování oděvů",
+    "fetchWater": "Voda z řek a kaluží",
+    "ownWaste": "Zpracování doma",
+    "mealFun": "Požitek z jídla",
+    "exerciseFun": "Radost z pohybu",
+    "benefit": "Započteno u jiné potřeby",
+    "assisted": "Dodávky zdarma",
+    "previous": "Minulé období",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

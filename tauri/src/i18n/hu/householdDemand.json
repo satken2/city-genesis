@@ -34,7 +34,19 @@
     "covered": "Az orvosi vizitek fedezik",
     "limited": "Kevés pénz vagy idő",
     "inactive": "Nem alkalmazható",
-    "missing": "Nincs megrendelve",
+    "missing": "Hiány",
+    "leisure": "Szórakozás",
+    "status": "Presztízsfogyasztás",
+    "forage": "Növények és rovarok gyűjtése",
+    "mend": "Foltozás",
+    "fetchWater": "Vízgyűjtés folyókból és pocsolyákból",
+    "ownWaste": "Otthoni kezelés",
+    "mealFun": "Étkezés öröme",
+    "exerciseFun": "Mozgás öröme",
+    "benefit": "Más szükségletnél elszámolva",
+    "assisted": "Ingyenes ellátás",
+    "previous": "Előző időszak",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

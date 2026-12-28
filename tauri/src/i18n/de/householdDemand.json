@@ -34,7 +34,19 @@
     "covered": "Durch Arztbesuche gedeckt",
     "limited": "Zeit oder Geld fehlt",
     "inactive": "Entfällt",
-    "missing": "Nicht bestellt",
+    "missing": "Fehlmenge",
+    "leisure": "Unterhaltung",
+    "status": "Statuskonsum",
+    "forage": "Pflanzen und Insekten sammeln",
+    "mend": "Kleidung flicken",
+    "fetchWater": "Wasser aus Flüssen und Pfützen holen",
+    "ownWaste": "Zu Hause entsorgen",
+    "mealFun": "Genuss beim Essen",
+    "exerciseFun": "Freude an Bewegung",
+    "benefit": "Bei anderem Bedarf erfasst",
+    "assisted": "Kostenlose Versorgung",
+    "previous": "Letzte Periode",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

@@ -34,7 +34,19 @@
     "covered": "Couvert par les consultations",
     "limited": "Temps ou budget limité",
     "inactive": "Sans objet",
-    "missing": "Non commandé",
+    "missing": "Manque",
+    "leisure": "Loisirs",
+    "status": "Dépenses de prestige",
+    "forage": "Collecte de plantes et d’insectes",
+    "mend": "Raccommodage",
+    "fetchWater": "Eau des rivières et des flaques",
+    "ownWaste": "Traitement à domicile",
+    "mealFun": "Plaisir des repas",
+    "exerciseFun": "Plaisir du sport",
+    "benefit": "Compté dans un autre besoin",
+    "assisted": "Approvisionnement gratuit",
+    "previous": "Période précédente",
+    "minimum": "Minimum",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

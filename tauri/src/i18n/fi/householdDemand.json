@@ -34,7 +34,19 @@
     "covered": "Lääkärikäynnit riittävät",
     "limited": "Raha tai aika ei riitä",
     "inactive": "Ei tarvetta",
-    "missing": "Ei tilattu",
+    "missing": "Vajaus",
+    "leisure": "Viihde",
+    "status": "Statuskulutus",
+    "forage": "Kasvien ja hyönteisten keräily",
+    "mend": "Vaatteiden paikkaus",
+    "fetchWater": "Vedenhaku joista ja lätäköistä",
+    "ownWaste": "Käsittely kotona",
+    "mealFun": "Ruoasta nauttiminen",
+    "exerciseFun": "Liikunnan ilo",
+    "benefit": "Huomioitu toisessa tarpeessa",
+    "assisted": "Ilmainen toimitus",
+    "previous": "Edellinen jakso",
+    "minimum": "Vähintään",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }

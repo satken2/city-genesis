@@ -34,7 +34,19 @@
     "covered": "Coberto pelas consultas",
     "limited": "Tempo ou dinheiro limitado",
     "inactive": "Não se aplica",
-    "missing": "Sem pedido",
+    "missing": "Falta",
+    "leisure": "Lazer",
+    "status": "Consumo de status",
+    "forage": "Coleta de plantas e insetos",
+    "mend": "Remendo de roupas",
+    "fetchWater": "Coleta de água de rios e poças",
+    "ownWaste": "Tratamento doméstico",
+    "mealFun": "Prazer das refeições",
+    "exerciseFun": "Prazer de se exercitar",
+    "benefit": "Incluído em outra necessidade",
+    "assisted": "Fornecimento gratuito",
+    "previous": "Período anterior",
+    "minimum": "Mínimo",
     "summaryTitle": "{{need}} ({{amount}})"
   }
 }
