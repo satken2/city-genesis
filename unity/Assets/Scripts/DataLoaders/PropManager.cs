@@ -327,6 +327,12 @@ public class PropManager : BaseApiDataManager
             var obstacleArea = Rect.MinMaxRect(x0 - ObstacleMargin, z0 - ObstacleMargin, x1 + ObstacleMargin, z1 + ObstacleMargin);
             yield return cache.EnsureRect(CityDataCache.Kind.Props, obstacleArea, () => Canceled(serial, batch), ok => available = ok);
             if (Canceled(serial, batch) || !available) yield break;
+            if (batch is { TerrainDone: false } && Utils.CachedTerrainManager is TerrainManager terrain
+                && cache.PendingTunnelTerrain(obstacleArea, terrain))
+            {
+                while (!batch.TerrainDone && !Canceled(serial, batch)) yield return null;
+                if (Canceled(serial, batch)) yield break;
+            }
             PropListResponse response = cache.PropsIn(area, ObstacleMargin);
             // Obstacles serve only existing-prop exclusion and scatter previews. If no props exist
             // and no preview is requested, skip building exclusions from every parcel/road polygon.

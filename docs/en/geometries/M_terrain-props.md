@@ -14,7 +14,9 @@ Unity hides scattered candidates that overlap parcels or surface or elevated pat
 
 Temporary use parcels (`PARCEL_TEMPORARY`) keep their forest while vacant (`usage_id` equals `VALUE_NONE`). Suburban residential blocks keep their forest until annexation, when the individual lots and streets become exclusion areas. The block's administrative perimeter parcel stays out of the exclusion areas even after annexation. The same rules apply to nearby trees and distant forests.
 
-Unity builds parcel and path obstacles from the [whole-city copy](H_data-loading.md), skipping fully underground paths using `is_underground`. It requests water areas with `include_water` on the prop request. Exclusion areas update when obstacles are added or removed or their shape-based `signature` changes.
+Unity builds parcel and path obstacles from the [whole-city copy](H_data-loading.md), skipping fully underground paths using `is_underground`. For paths with both exposed and buried sections, Unity locates portals using the same depth test as [road rendering](G_road-meshes.md). Only surface, elevated, and open-cut sections count as obstacles. Forests and grass remain above a tunnel through a mountain even when both ends of the path are at ground level.
+
+Unity requests water areas with `include_water` on the prop request. Exclusion areas update when obstacles are added or removed or their shape-based `signature` changes.
 
 Reflect added, changed, and removed placements using reloaded prop data. Distinguish updates to saved data from temporary hiding caused by obstacles. Adding, editing, and removing area scattering is limited to scenario editing mode; normal play allows placing and removing individual placements only.
 

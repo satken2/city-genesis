@@ -4195,16 +4195,32 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private static bool UsesTunnelMesh(PathSummary path, List<Vector3> points)
     {
+        if (!MayHaveTunnel(path, out bool undergroundAnchor)) return false;
+        if (undergroundAnchor) return true;
+        float clearance = TunnelSectionUtil.GetClearanceHeight(path.path_variant);
+        return TunnelSectionUtil.HasTunnelSection(points, clearance, pathFollowsTerrain: false);
+    }
+
+    internal static bool MayHaveTunnel(PathSummary path, out bool undergroundAnchor)
+    {
         // Station building path walkways always have splines on the ground; their models provide the elevated shape,
         // so depth checks on ground-based points are meaningless. Section splitting would duplicate bridges and buildings
         // once per section, so exclude them. Piers lie level at the water surface and their landward part is simply buried,
         // with facilities laid out once along the whole quay.
-        string modelType = PathMeshFactory.GetModelType(path);
-        if (modelType == "station_house" || modelType == "pier") return false;
-        if (TunnelSectionUtil.IsUndergroundPath(path)) return true;
-        if (GradesBaseSpans(path)) return false;
-        float clearance = TunnelSectionUtil.GetClearanceHeight(path.path_variant);
-        return TunnelSectionUtil.HasTunnelSection(points, clearance, pathFollowsTerrain: false);
+        undergroundAnchor = TunnelSectionUtil.IsUndergroundPath(path);
+        if (!undergroundAnchor && GradesBaseSpans(path)) return false;
+        return PathMeshFactory.GetModelType(path) is not ("station_house" or "pier");
+    }
+
+    // 遠景の森には未ロードの道路も含む。交差点で切る前の設計中心線を使い、端の用地も覆う。
+    // 坑口がなく全線が露出する場合は元の占有範囲を使う。全線が埋まる場合は空のリストを返す。
+    internal static List<List<Vector3>> SurfaceRunsForProps(PathSummary path)
+    {
+        var points = CalculateSectionCenterline(path, ComputeDesignedPathPoints(path));
+        if (points.Count < 2) return null;
+        var portals = new List<TunnelSectionUtil.PortalInfo>();
+        var runs = TunnelSectionUtil.SplitDrawableRuns(points, TunnelSectionUtil.GetClearanceHeight(path.path_variant), portals);
+        return portals.Count == 0 && runs.Count > 0 ? null : runs;
     }
 
     /// <summary>
@@ -5027,7 +5043,7 @@ public partial class PathManager : BaseApiDataManager
     }
 
     /// <summary>Uncut points matching stored vertical alignment (anchors, controls, and station/connection design profiles).</summary>
-    private List<Vector3> ComputeDesignedPathPoints(PathSummary path)
+    private static List<Vector3> ComputeDesignedPathPoints(PathSummary path)
     {
         List<Vector3> points = new List<Vector3>();
         var startPointList = path.GetStartPointList();
@@ -6744,7 +6760,7 @@ public partial class PathManager : BaseApiDataManager
         return segmentGrid?.Query(pos, radius) ?? new List<PathSegment>();
     }
     
-    private Vector3 GetPathPointPosition(List<float> point)
+    private static Vector3 GetPathPointPosition(List<float> point)
     {
         if (point == null || point.Count < 2)
         {

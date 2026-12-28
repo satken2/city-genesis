@@ -515,10 +515,70 @@ public static class UndergroundQA
             Check((Material)Static("UndergroundMaterials","ForSurface",farOriginal)==farOriginal,"instanced props return to original material");
             Call(forest,"Dispose");
             CheckRoadSnapping(camera);
+            CheckTunnelForests(terrainManager, data);
             File.WriteAllText(report,"PASS\n"+checks+" checks\nScreenshot: underground.png");
             EditorApplication.Exit(0);
         }
         catch(Exception error) { File.WriteAllText(report,"FAIL\n"+checks+" checks\n"+error); EditorApplication.Exit(1); }
+    }
+
+    private static void CheckTunnelForests(Component terrainManager, TerrainData data)
+    {
+        var cache = Static("CityDataCache","Ensure");
+        var register = T("CityDataCache").GetMethod("Register", new[] { T("ConstructionPathSummary") });
+        var area = new Rect(-80,-10,160,20);
+        const int id = 10001;
+        void SetHills(float height)
+        {
+            var heights = new float[65,65];
+            for (int z=0; z<65; z++)
+                for (int x=0; x<65; x++)
+                    heights[z,x] = .3f + height * Mathf.Clamp01(1 - Mathf.Abs(Mathf.Abs(x-32)-10)/6f);
+            data.SetHeights(0,0,heights);
+            Static("Utils","InvalidateHeightCache");
+            Set(terrainManager,"surfaceRevision",(int)Field(terrainManager,"surfaceRevision")+1);
+        }
+        void Place(int variant, int status, float y, bool follow)
+        {
+            object path = Activator.CreateInstance(T("ConstructionPathSummary"));
+            Set(path,"path_id",id); Set(path,"path_variant",variant); TakeVariantWidth(path);
+            Set(path,"path_type",C("Constants",variant == 221 ? "PATH_STREET" : "PATH_TRACK"));
+            Set(path,"status",status); Set(path,"follow_terrain",follow ? 1 : 0);
+            Set(path,"start_point",new List<object>{-70f,y,0f});
+            Set(path,"end_point",new List<object>{70f,y,0f});
+            Set(path,"polygon",new List<object>{new List<object>{-70,-4},new List<object>{70,-4},
+                new List<object>{70,4},new List<object>{-70,4}});
+            register.Invoke(cache,new[]{path});
+        }
+        void Verify(IEnumerable obstacles, int count, bool tunnel)
+        {
+            var items = obstacles.Cast<object>().Where(o => ((string)Field(o,"key")).StartsWith("path:"+id)).ToList();
+            Check(items.Count == count && items.Select(o=>Field(o,"key")).Distinct().Count()==count,
+                $"surface runs for forest and grass: expected {count}, got {items.Count}");
+            bool Blocked(float x, float z=0) => items.Any(o => (bool)Static("PropGeometry","InRing",new Vector2(x,z),
+                ((List<List<float>>)Field(o,"polygon")).Select(p=>new Vector2(p[0],p[1])).ToArray()));
+            Check(Blocked(-60) && Blocked(0,3.9f) && Blocked(60) && !Blocked(0,4.1f),"surface width and valley");
+            Check(Blocked(-31) == !tunnel && Blocked(31) == !tunnel,"both hilltops");
+            if (tunnel) Check(Blocked(46) && !Blocked(43),"open cut up to the portal");
+        }
+        SetHills(.1f);
+        int active = C("Constants","STATUS_ACTIVE");
+        foreach (int variant in new[]{221,405})
+            foreach (int status in new[]{C("Constants","STATUS_PENDING"),C("Constants","STATUS_CONSTRUCTING"),active})
+            {
+                Place(variant,status,0,false);
+                Verify(Field(Call(cache,"PropsIn",area,0f),"obstacles") as IEnumerable,3,true);
+                Verify((IEnumerable)Call(cache,"DevelopedObstacles"),3,true);
+                Verify((IEnumerable)Call(cache,"ObstaclesIn",area,true),3,true);
+            }
+        SetHills(0);
+        Verify((IEnumerable)Call(cache,"DevelopedObstacles"),1,false);
+        SetHills(.1f);
+        Place(221,active,0,true);
+        Verify((IEnumerable)Call(cache,"DevelopedObstacles"),1,false);
+        Place(221,active,15,false);
+        Verify((IEnumerable)Call(cache,"DevelopedObstacles"),1,false);
+        Call(cache,"RemovePlacement",id);
     }
 
     private static float MeshHeightAt(MeshFilter filter, Vector3 point)
@@ -932,7 +992,9 @@ public static class UndergroundQA
         object NearestNode(Vector3 position, int variant = 221)
         {
             object[] args = {position,5f,manager,default(Vector3),variant};
-            return Static("TerrainInputHandler","FindNearestNode",args);
+            return T("TerrainInputHandler").GetMethod("FindNearestNode",new[]{
+                typeof(Vector3),typeof(float),T("PathManager"),typeof(Vector3).MakeByRefType(),typeof(int)
+            }).Invoke(null,args);
         }
         object NearestEdge(Vector3 position, int variant = 221)
         {

@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using GeneratedModels;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Operation.Buffer;
 using UnityEngine;
 
 /// <summary>
@@ -68,7 +70,8 @@ public sealed class CityDataCache : MonoBehaviour
     private readonly SpatialTable<PropInstanceItem> instances = new(i => i.prop_instance_id, i => i.version, i => new Rect(i.x, i.z, 0, 0));
     private readonly List<(PropObstacleItem item, Rect bounds)> water = new();
     /// <summary>Obstacles made from parcel and path records, by ID. Dropped when the record is refetched or removed (its shape may differ).</summary>
-    private readonly Dictionary<int, PropObstacleItem> parcelObstacles = new(), pathObstacles = new();
+    private readonly Dictionary<int, PropObstacleItem> parcelObstacles = new();
+    private readonly Dictionary<int, (long? terrainRevision, PropObstacleItem[] items)> pathObstacles = new();
     private readonly Dictionary<int, (int revision, List<PropObstacleItem> strips)> runwayPavement = new();
     private readonly Dictionary<int, RoadMotionData> motion = new();
     /// <summary>
@@ -221,13 +224,22 @@ public sealed class CityDataCache : MonoBehaviour
     public List<ParcelSummary> ParcelsIn(Rect rect) => parcels.Query(rect);
 
     /// <summary>
-    /// Props in the rectangle and the obstacles within margin of it: developed land (parcels, and paths on or above the
-    /// ground, the same shapes the core treats as developed) and water.
+    /// 範囲内のプロップと、周囲の区画・トンネルを除くパス・水域による描画の除外範囲。
     /// </summary>
     public PropListResponse PropsIn(Rect rect, float obstacleMargin)
     {
         var expanded = Rect.MinMaxRect(rect.xMin - obstacleMargin, rect.yMin - obstacleMargin, rect.xMax + obstacleMargin, rect.yMax + obstacleMargin);
         return new PropListResponse { scatters = scatters.Query(rect), instances = instances.Query(rect), obstacles = ObstaclesIn(expanded, forGrass: false) };
+    }
+
+    // タイル公開後の接地補正では、すでに隠した木の判定は変わらない。坑口を決める地形が未確定なら待つ。
+    internal bool PendingTunnelTerrain(Rect area, TerrainManager terrain)
+    {
+        foreach (var path in paths.Query(area))
+            if (path.is_underground == 0 && path.path_type != Constants.PATH_TRANSPORT
+                && paths.TryGetBounds(path.path_id, out var bounds) && !terrain.IsDetailTerrainReady(bounds)
+                && PathManager.MayHaveTunnel(path, out _)) return true;
+        return false;
     }
 
     // 未舗装の区画と滑走路の余白には地表の草を残す。樹木は用地全体から除外する。
@@ -297,9 +309,43 @@ public sealed class CityDataCache : MonoBehaviour
             result.AddRange(cached.strips);
             return;
         }
-        if (!pathObstacles.TryGetValue(path.path_id, out PropObstacleItem item))
-            pathObstacles[path.path_id] = item = DevelopedObstacle($"path:{path.path_id}", GeneratedModelUtils.ToFloatJaggedArray(path.polygon));
-        if (item.polygon != null) result.Add(item);
+        if (path.polygon == null || path.polygon.Count < 3) return;
+        var terrain = Utils.CachedTerrainManager;
+        if (pathObstacles.TryGetValue(path.path_id, out var entry)
+            && (!entry.terrainRevision.HasValue || terrain != null && entry.terrainRevision == terrain.SignatureRevision))
+        {
+            result.AddRange(entry.items);
+            return;
+        }
+
+        // 地形に追従しないパスは、両端が地上でも造成によって途中の坑口が増減する。
+        bool checkDepth = path.width > 0 && PathManager.MayHaveTunnel(path, out _);
+        var runs = checkDepth ? PathManager.SurfaceRunsForProps(path) : null;
+        var items = runs == null
+            ? new[] { DevelopedObstacle($"path:{path.path_id}", GeneratedModelUtils.ToFloatJaggedArray(path.polygon)) }
+            : SurfaceObstacles(path, runs);
+        if (terrain != null && MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized)
+            pathObstacles[path.path_id] = (checkDepth ? terrain.SignatureRevision : null, items);
+        result.AddRange(items);
+    }
+
+    private static PropObstacleItem[] SurfaceObstacles(ConstructionPathSummary path, List<List<Vector3>> runs)
+    {
+        // 丸い端を付けると坑口より奥の木まで消えるので、道路の占有形状と同じく端を直角に切る。
+        var parameters = new BufferParameters { EndCapStyle = EndCapStyle.Flat, JoinStyle = JoinStyle.Mitre };
+        var items = new List<PropObstacleItem>(runs.Count);
+        foreach (var run in runs)
+        {
+            var line = new LineString(run.ConvertAll(p => new Coordinate(p.x, p.z)).ToArray());
+            var strip = line.Buffer(path.width * .5, parameters);
+            for (int i = 0; i < strip.NumGeometries; i++)
+            {
+                if (strip.GetGeometryN(i) is not Polygon polygon || polygon.IsEmpty) continue;
+                var ring = Array.ConvertAll(polygon.ExteriorRing.Coordinates, p => new[] { (float)p.X, (float)p.Y });
+                items.Add(DevelopedObstacle($"path:{path.path_id}:{items.Count}", ring));
+            }
+        }
+        return items.ToArray();
     }
 
     private static List<PropObstacleItem> RunwayPavement(ConstructionPathSummary path)
