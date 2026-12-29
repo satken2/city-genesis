@@ -4,7 +4,7 @@ Households obtain goods and services for daily life through the product market. 
 
 ## 11.1. Consumption budget
 
-Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. Households set rent aside and give priority to basic needs. The budget comes from income and a small share of savings above an emergency reserve. Households can also draw on that reserve to pay for essentials. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
+Discretionary income (`discretionary_income`) represents the budget a household can spend in the market. Households set rent aside and give priority to basic needs. The budget comes from average income after rent and a small share of savings above an emergency reserve. Households can also draw on that reserve to pay for essentials. Self-provision covers some minimum needs that cannot be purchased ([product market](09_product-market.md)).
 
 ## 11.2. Demand categories
 
@@ -24,7 +24,7 @@ Households weigh the extra cost against the time they can save and the enjoyment
 
 When a chosen means cannot be obtained because it is sold out or the hospital cannot take more patients, the household chooses again without it partway through the same epoch's market. For example, visits it could not get are weighed again between taking medicine and waiting to recover naturally.
 
-Demand for entertainment and luxuries grows gradually as households have more money to spare. They keep any money left after buying what they want. Products fall into three tiers. Households can choose products in a higher tier before buying everything in a lower tier.
+The entertainment target combines the usual amounts of the different activities. Households can switch unfilled orders to other forms of entertainment that still have supply. They can start with small amounts of marine leisure. They keep any money left after buying what they want. Products fall into three tiers. Households can choose products in a higher tier before buying everything in a lower tier.
 
 | Tier | Meaning |
 | --- | --- |
@@ -33,6 +33,8 @@ Demand for entertainment and luxuries grows gradually as households have more mo
 | `DEMAND_TIER3` | Entertainment and luxuries |
 
 A household's standard of living (income tier) shows how far its income reaches along the cost of living. A household whose income falls short of the minimum cost of living is 0, one that reaches it is 1, one that can fully meet its necessities is 2, and one that can also fully meet ordinary consumer goods is 3.
+
+Households pay for status spending out of average income left after rent and everyday purchases. Households in income tiers 0 and 1 never order luxuries, even if they have substantial savings. Tier 2 households buy them on special occasions. In tier 3, opportunities to buy them become more frequent as households have more income to spare. Fine dining and luxury clothing replace some ordinary meals and clothes.
 
 The **Household plan** tab shows requirements or purchase targets for the next epoch and the contribution of each option. Entertainment and status spending show how much of a shared need each product covers, even when units differ. Fine dining contributes to meals, entertainment, and status spending. Its order counts once under meals. Independent needs such as water, electricity, and household goods appear separately. Cars and gasoline also appear in their own units.
 
