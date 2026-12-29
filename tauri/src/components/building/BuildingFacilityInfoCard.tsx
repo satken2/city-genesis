@@ -49,7 +49,7 @@ type BuildingFacilityInfoCardProps = {
   variantData: AgentMasterEntry | null;
   /** Estimated maximum production for TYPE_STANDARD. */
   estimatedMaxProduction: number | null;
-  /** Approximate residents served for infrastructure facilities (annual average climate, residential demand only). */
+  /** Approximate city population served for infrastructure facilities (annual average climate, including commercial/industrial demand). */
   estimatedServedPopulation: number | null;
   /** Estimated employment for TYPE_STANDARD. */
   estimatedEmployment: number | null;
