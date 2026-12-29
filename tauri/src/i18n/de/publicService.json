@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Bevorzugte Bezirke",
+    "priorityHelp": "Bei Engpässen bedient jede Einrichtung zuerst die ausgewählten Bezirke.",
+    "noDistricts": "Es stehen keine Bezirke zur Auswahl.",
     "freeSupplyEnabled": "Die unbegrenzte kostenlose Versorgung ist aktiviert.",
     "productionCapacity": "Produktionskapazität",
     "balance": "Bilanz",

@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "우선 공급 지구",
+    "priorityHelp": "공급이 부족하면 각 시설은 선택한 지구의 주문을 먼저 처리합니다.",
+    "noDistricts": "선택할 수 있는 지구가 없습니다.",
     "freeSupplyEnabled": "무한·무료 공급이 켜져 있습니다.",
     "productionCapacity": "생산 용량",
     "balance": "수지",

@@ -1031,7 +1031,7 @@ export function pathCenterline(item: ApiPathItem): [number, number][] {
  * With localPolygon=true, treat polygon as local to center_point and add center_point as the offset
  * (the format used by buildings).
  */
-function buildPolygonPath(items: Pick<ApiPolygonItem, "polygon" | "center_point">[], localPolygon: boolean): Path2D {
+export function buildPolygonPath(items: Pick<ApiPolygonItem, "polygon" | "center_point">[], localPolygon: boolean): Path2D {
   const path = new Path2D();
   for (const item of items) {
     const poly = item.polygon;

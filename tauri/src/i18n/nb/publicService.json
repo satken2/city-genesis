@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Prioriterte distrikter",
+    "priorityHelp": "Ved knapphet behandler hvert anlegg bestillinger fra de valgte distriktene først.",
+    "noDistricts": "Det finnes ingen distrikter å velge.",
     "freeSupplyEnabled": "Ubegrenset gratis forsyning er slått på.",
     "productionCapacity": "Produksjonskapasitet",
     "balance": "Resultat",

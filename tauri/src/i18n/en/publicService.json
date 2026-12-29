@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Priority districts",
+    "priorityHelp": "When supply runs short, each facility fills orders from selected districts first.",
+    "noDistricts": "No districts are available to select.",
     "freeSupplyEnabled": "Unlimited free supply is enabled.",
     "productionCapacity": "Production capacity",
     "balance": "Balance",

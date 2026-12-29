@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Quận ưu tiên",
+    "priorityHelp": "Khi thiếu nguồn cung, mỗi cơ sở sẽ đáp ứng đơn hàng từ các quận đã chọn trước.",
+    "noDistricts": "Không có quận nào để chọn.",
     "freeSupplyEnabled": "Đã bật chế độ cung cấp miễn phí không giới hạn.",
     "productionCapacity": "Công suất sản xuất",
     "balance": "Thu chi",

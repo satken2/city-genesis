@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Dzielnice priorytetowe",
+    "priorityHelp": "W razie niedoboru każdy obiekt najpierw realizuje zamówienia z wybranych dzielnic.",
+    "noDistricts": "Brak dzielnic do wyboru.",
     "freeSupplyEnabled": "Nieograniczone darmowe dostawy są włączone.",
     "productionCapacity": "Zdolność produkcyjna",
     "balance": "Bilans",

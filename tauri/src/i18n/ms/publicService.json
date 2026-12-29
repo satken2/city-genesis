@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Daerah keutamaan",
+    "priorityHelp": "Apabila bekalan tidak mencukupi, setiap kemudahan mengutamakan pesanan daripada daerah yang dipilih.",
+    "noDistricts": "Tiada daerah yang boleh dipilih.",
     "freeSupplyEnabled": "Bekalan percuma tanpa had diaktifkan.",
     "productionCapacity": "Kapasiti pengeluaran",
     "balance": "Imbangan",

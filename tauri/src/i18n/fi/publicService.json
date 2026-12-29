@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Etusijalla olevat alueet",
+    "priorityHelp": "Kun tarjonta ei riitä, kukin laitos täyttää ensin valittujen alueiden tilaukset.",
+    "noDistricts": "Valittavia alueita ei ole.",
     "freeSupplyEnabled": "Rajaton ilmainen jakelu on käytössä.",
     "productionCapacity": "Tuotantokapasiteetti",
     "balance": "Tulos",

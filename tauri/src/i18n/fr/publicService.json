@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Quartiers prioritaires",
+    "priorityHelp": "En cas de pénurie, chaque établissement traite en priorité les commandes des quartiers sélectionnés.",
+    "noDistricts": "Aucun quartier à sélectionner.",
     "freeSupplyEnabled": "L’approvisionnement gratuit et illimité est activé.",
     "productionCapacity": "Capacité de production",
     "balance": "Solde",

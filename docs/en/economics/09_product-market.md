@@ -37,6 +37,8 @@ Industrial materials mainly move as freight; retail buyers travel to shops. Thes
 
 Some services reach the entire city; others reach only nearby areas. Arrival time matters for services such as firefighting, while distance from the facility or terrain determines other service areas. Even within reach, insufficient capacity can leave demand unmet.
 
+You can designate priority districts separately for water, electricity, communications, sewage treatment, and waste disposal. When a facility cannot fill all the orders it receives at the same time, it fills orders from priority districts first and distributes the remaining supply to other districts. Priority does not extend a facility’s service area.
+
 ## 9.4. Prices and taxes
 
 Selling prices reflect production costs and supply and demand. The mayor sets some public service prices ([production](10_production.md)). When healthcare is free, household budgets count its price as zero even in districts where nobody visited a hospital. Travel time and hospital capacity still affect access to care. Retail transactions incur consumption tax, and imports incur tariffs, providing city revenue.

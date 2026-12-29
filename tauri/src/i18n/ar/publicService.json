@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "المناطق ذات الأولوية",
+    "priorityHelp": "عند نقص الإمدادات، تلبي كل منشأة طلبات المناطق المحددة أولًا.",
+    "noDistricts": "لا توجد مناطق متاحة للاختيار.",
     "freeSupplyEnabled": "الإمداد المجاني غير المحدود مفعّل.",
     "productionCapacity": "الطاقة الإنتاجية",
     "balance": "الإيرادات والنفقات",

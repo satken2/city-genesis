@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Prioriterade distrikt",
+    "priorityHelp": "Vid brist hanterar varje anläggning beställningar från de valda distrikten först.",
+    "noDistricts": "Det finns inga distrikt att välja.",
     "freeSupplyEnabled": "Obegränsad gratis försörjning är aktiverad.",
     "productionCapacity": "Produktionskapacitet",
     "balance": "Resultat",

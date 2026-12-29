@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Prioritní čtvrti",
+    "priorityHelp": "Při nedostatku vyřizuje každé zařízení nejprve objednávky z vybraných čtvrtí.",
+    "noDistricts": "K výběru nejsou žádné čtvrti.",
     "freeSupplyEnabled": "Neomezené bezplatné zásobování je zapnuté.",
     "productionCapacity": "Výrobní kapacita",
     "balance": "Bilance",

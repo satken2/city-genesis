@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "優先供應地區",
+    "priorityHelp": "供應不足時，各設施會優先滿足所選地區的訂單。",
+    "noDistricts": "沒有可供選擇的地區。",
     "freeSupplyEnabled": "已開啟無限免費供應。",
     "productionCapacity": "生產容量",
     "balance": "收支",

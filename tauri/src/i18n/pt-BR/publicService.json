@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Distritos prioritários",
+    "priorityHelp": "Em caso de escassez, cada instalação atende primeiro aos pedidos dos distritos selecionados.",
+    "noDistricts": "Não há distritos disponíveis para seleção.",
     "freeSupplyEnabled": "O fornecimento gratuito e ilimitado está ativado.",
     "productionCapacity": "Capacidade de produção",
     "balance": "Saldo",

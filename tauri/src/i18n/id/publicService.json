@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Distrik prioritas",
+    "priorityHelp": "Saat pasokan terbatas, setiap fasilitas mendahulukan pesanan dari distrik yang dipilih.",
+    "noDistricts": "Tidak ada distrik yang dapat dipilih.",
     "freeSupplyEnabled": "Pasokan gratis tanpa batas diaktifkan.",
     "productionCapacity": "Kapasitas produksi",
     "balance": "Neraca",

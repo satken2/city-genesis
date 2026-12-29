@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Öncelikli bölgeler",
+    "priorityHelp": "Arz yetersiz olduğunda her tesis önce seçilen bölgelerin siparişlerini karşılar.",
+    "noDistricts": "Seçilebilecek bölge yok.",
     "freeSupplyEnabled": "Sınırsız ücretsiz tedarik etkin.",
     "productionCapacity": "Üretim kapasitesi",
     "balance": "Gelir-gider",

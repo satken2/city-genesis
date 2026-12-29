@@ -19,19 +19,20 @@ import { describeError } from "../../utils/errors";
  * - Top right: the same map as the city map infrastructure display. Supply facilities have workload
  *   pressure pie charts. Goods with service areas show those areas and building colors;
  *   goods whose suppliers receive infrastructure goods (electricity/water) also overlay the network.
- * - Bottom left: on the electricity tab, stacked bar chart of historical power generation mix;
- *   left blank on other tabs.
+ * - 左下は対象品目の優先地区。電力では電源構成の推移と切り替える。
  * - Bottom right: table of facilities supplying the service and related high-pressure goods.
  */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PLAY_MODE_DIORAMA, PRODUCT_ELECTRICITY } from "../../constants";
+import { PLAY_MODE_DIORAMA, PLAY_MODE_READ_ONLY, PRODUCT_ELECTRICITY } from "../../constants";
 import { COCKPIT_PUBLIC_SERVICE_PRODUCTS } from "../../local-constants";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { EpochLockedFields } from "../common/EpochLockedFields";
+import { FlatTabs } from "../common/FlatTabs";
+import { PriorityZonesCard, usePriorityZones } from "./PriorityZonesCard";
 import { StatusBadge } from "../common/StatusBadge";
 import { SortableAgentTable, type SortableAgentColumn } from "../common/SortableAgentTable";
 import type {
@@ -292,7 +293,9 @@ export function PublicFacilitiesWindow({
   const masterData = useMasterData();
   const marketHistory = useEpochCachedStats<PublicServiceHistoryData>(apiBaseUrl, "/api/v1/stats/market_price");
   const infraProducts = useInfraProducts(apiBaseUrl);
-  const diorama = usePlayMode(apiBaseUrl) === PLAY_MODE_DIORAMA;
+  const playMode = usePlayMode(apiBaseUrl);
+  const diorama = playMode === PLAY_MODE_DIORAMA;
+  const [powerTab, setPowerTab] = useState<"generation" | "priority">("generation");
   const [simulationDays, setSimulationDays] = useState(30);
 
   const [activeTab, setActiveTab] = useState<string | null>(null);
@@ -479,6 +482,8 @@ export function PublicFacilitiesWindow({
     [activeProduct, feedProductId],
   );
   const hasCoverage = coverageOption !== undefined;
+  const priority = usePriorityZones(apiBaseUrl, activeProduct?.id, refreshKey, playMode !== null && !diorama);
+  const electricity = activeProduct?.id === PRODUCT_ELECTRICITY;
 
   if (loading || marketHistory.loading) {
     return <div className="pf-window__loading">{t("common.loading")}</div>;
@@ -552,6 +557,8 @@ export function PublicFacilitiesWindow({
                 interactive
                 layers={MAP_LAYERS}
                 infraSelection={mapSelection}
+                overlayDraw={priority.draw}
+                overlayVersion={priority.overlayVersion}
               />
             </div>
             {hasCoverage && mapSelection && (
@@ -562,7 +569,22 @@ export function PublicFacilitiesWindow({
           </div>
 
           <div className="pf-window__subchart">
-            {activeProduct?.id === PRODUCT_ELECTRICITY && (
+            {priority.error && <div className="psp-priority__error" role="alert">{priority.error}</div>}
+            {electricity && priority.available && (
+              <FlatTabs<"generation" | "priority">
+                active={powerTab}
+                onChange={setPowerTab}
+                tabs={[
+                  { id: "generation", label: t("powerGeneration.title") },
+                  { id: "priority", label: t("publicFacilities.priorityZones"),
+                    badge: priority.ids.size ? String(priority.ids.size) : undefined },
+                ]}
+              />
+            )}
+            {priority.available && (!electricity || powerTab === "priority") && (
+              <PriorityZonesCard priority={priority} readOnly={playMode === PLAY_MODE_READ_ONLY} />
+            )}
+            {electricity && (!priority.available || powerTab === "generation") && (
               <PowerGenerationChart
                 apiBaseUrl={apiBaseUrl}
                 simulationDays={simulationDays}

@@ -4,7 +4,7 @@
  * Looks use the App.css UI theme role tokens: tabs use the tab roles, cards are plates, and inputs and the map
  * are sunken.
  * Public service tabs use a 2x2 grid: rates and supply/demand at top-left, map and legend at top-right,
- * power generation mix (electricity tab only; blank otherwise) at bottom-left, and facilities at bottom-right.
+ * district priorities or power generation mix at bottom-left, and facilities at bottom-right.
  * The logistics tab uses the two-column .pf-window__left / .pf-window__map-column layout.
  */
 
@@ -314,6 +314,69 @@
   min-width: 0;
 }
 
+.pf-window__subchart .flat-tabs {
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.pf-window__subchart .flat-tab {
+  padding: 0.4rem 0.65rem;
+}
+
+.psp-priority {
+  overflow: auto;
+  gap: 0.5rem;
+  color: var(--ui-text-body);
+}
+
+.psp-priority__error {
+  color: var(--ui-danger);
+}
+
+.psp-priority__zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.psp-priority__zones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: var(--ui-tab-radius);
+  background: var(--ui-tab-bg);
+  box-shadow: var(--ui-tab-edge);
+  color: var(--ui-tab-fg);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.psp-priority__zones button:hover:enabled {
+  background: var(--ui-tab-hover);
+}
+
+.psp-priority__zones button[aria-pressed="true"] {
+  background: var(--ui-tab-on-bg);
+  box-shadow: var(--ui-tab-on-edge);
+  color: var(--ui-tab-on-fg);
+}
+
+.psp-priority__zones button:disabled {
+  cursor: default;
+}
+
+.psp-priority__zones button > span {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: var(--ui-well-edge);
+}
+
 /* ========== Power generation mix (electricity tab bottom-left) ========== */
 
 .psp-power {
@@ -438,6 +501,10 @@
   .pf-window__subchart,
   .pf-window__facilities {
     flex: 0 0 auto;
+  }
+
+  .psp-priority {
+    max-height: 20rem;
   }
 
   .pf-window__subchart:empty {

@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Kiemelt városrészek",
+    "priorityHelp": "Hiány esetén minden létesítmény először a kijelölt városrészek megrendeléseit teljesíti.",
+    "noDistricts": "Nincs választható városrész.",
     "freeSupplyEnabled": "A korlátlan ingyenes ellátás be van kapcsolva.",
     "productionCapacity": "Termelési kapacitás",
     "balance": "Egyenleg",

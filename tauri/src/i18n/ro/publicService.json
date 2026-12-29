@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Cartiere prioritare",
+    "priorityHelp": "În caz de deficit, fiecare unitate onorează mai întâi comenzile din cartierele selectate.",
+    "noDistricts": "Nu există cartiere disponibile pentru selecție.",
     "freeSupplyEnabled": "Aprovizionarea gratuită nelimitată este activată.",
     "productionCapacity": "Capacitate de producție",
     "balance": "Sold",

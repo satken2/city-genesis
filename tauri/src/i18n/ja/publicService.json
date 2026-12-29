@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "優先配分地区",
+    "priorityHelp": "供給が不足すると、各施設は選択した地区からの注文を優先します。",
+    "noDistricts": "選択できる地区がありません。",
     "freeSupplyEnabled": "無限・無料供給がオンになっています。",
     "productionCapacity": "生産キャパシティ",
     "balance": "収支",

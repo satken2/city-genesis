@@ -1,5 +1,8 @@
 {
   "publicFacilities": {
+    "priorityZones": "Voorrangsdistricten",
+    "priorityHelp": "Bij een tekort verwerkt elke voorziening eerst de bestellingen uit de geselecteerde districten.",
+    "noDistricts": "Er zijn geen districten om te selecteren.",
     "freeSupplyEnabled": "Onbeperkte gratis levering is ingeschakeld.",
     "productionCapacity": "Productiecapaciteit",
     "balance": "Saldo",
