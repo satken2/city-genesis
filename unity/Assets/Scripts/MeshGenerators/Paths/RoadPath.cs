@@ -1355,9 +1355,10 @@ public class RoadPath : IPathMeshGenerator
                     }
             return result;
         }
+        // 未舗装路と極小路地は路肩の土をそのまま見せる。
         bool retaining = PathDrawContext.BatchedDrawing && pathData.status == Constants.STATUS_ACTIVE &&
-            !singleSpan && baseHeight <= 0f &&
-            (pathData.path_type == Constants.PATH_STREET || pathData.path_type == Constants.PATH_MOTORWAY);
+            !singleSpan && baseHeight <= 0f && RoadMarkingRules.IsRoad(pathData) &&
+            pathData.path_variant != 211 && MasterDataStore.Instance?.GetPathMaster(pathData.path_variant)?.body_material != "PATH_SAND";
         var leftBank = retaining ? RetainingRanges(true, leftWalk) : null;
         var rightBank = retaining ? RetainingRanges(false, rightWalk) : null;
 

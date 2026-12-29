@@ -213,12 +213,27 @@ public static class RoadAccessQA
             for (int x = 0; x <= 256; x++)
                 heights[z,x] = .5f + ((x <= 42 ? 4 : x >= 214 ? -4 : 0) + .75f * Mathf.Max(0, 4-Mathf.Abs(z-133)) -
                     (x < 128 ? .75f : .25f) * Mathf.Clamp(111-z,0,4)) / 16f;
+        // 切土の最後の1mだけ勾配が閾値を行き来する。検出した幅の跳びがそのまま外縁に出ないことを調べる。
+        for (int x = 96; x <= 120; x++)
+            heights[132,x] = .5f + (2f + .12f * Mathf.Sin(x * .6f)) / 16f;
         data.SetHeights(0,0,heights);
         var terrain = Terrain.CreateTerrainGameObject(data);
         terrain.transform.position = new Vector3(-128,-8,-128);
         Call("Utils","InvalidateHeightCache");
-        foreach (var lod in new[] { "Normal", "Close", "Far" })
+        // 同じ幅・同じ法面でも路面の種類と道路規格によって擁壁を省く。
+        foreach (int variant in new[] { 201, 211, 212 })
         {
+            var master = New("PathMasterItem");
+            Set(master,"width",16f);
+            Set(master,"body_material",variant == 201 ? "PATH_SAND" : "PATH_ASPHALT");
+            pathMasters[variant] = master;
+        }
+        foreach (var (variant,lod,expected) in new[] {
+            (221,"Normal",1), (221,"Close",1), (221,"Far",0),
+            (201,"Close",0), (211,"Close",0), (212,"Close",1)
+        })
+        {
+            Set(path,"path_variant",variant);
             Call("PathDrawContext","Begin",Enum.Parse(T("DrawLod"),lod));
             Call("PathDrawContext","SetPath",path);
             var setback = New("SidewalkSetback");
@@ -227,7 +242,7 @@ public static class RoadAccessQA
             var road = (GameObject)Get(result,"GeneratedObject");
             Check(road.transform.Find("BuildingAccessSurface") != null, "Entrance connects on test terrain");
             var walls = road.GetComponentsInChildren<MeshFilter>().Where(f=>f.name=="RoadRetainingWall").ToArray();
-            Check(walls.Length == (lod=="Far" ? 0 : 1), "Retaining wall LOD " + lod);
+            Check(walls.Length == expected, $"Retaining wall {variant} {lod}");
             foreach (var wall in walls)
             {
                 var mesh = wall.sharedMesh;
@@ -236,8 +251,26 @@ public static class RoadAccessQA
                 float start = vertices.Min(v=>v.x), end = vertices.Max(v=>v.x);
                 Check(start >= -87 && start <= -84, "Cut stops at tunnel portal " + start);
                 Check(end >= 82 && end <= 86, "Wall stops before elevated section " + end);
-                Check(vertices.Where((v,i)=>v.z>0 && normals[i].z<-.9f).Any(v=>v.y>1), "Cut faces the road");
-                Check(vertices.Where((v,i)=>v.z<-16 && normals[i].z<-.9f).Any(v=>v.y<-1), "Fill faces downhill");
+                Check(vertices.Where((v,i)=>v.z>0 && normals[i].z<-.45f && normals[i].y>.6f).Any(v=>v.y>1), "Cut slopes toward road");
+                Check(vertices.Where((v,i)=>v.z<-16 && normals[i].z<-.45f && normals[i].y>.6f).Any(v=>v.y<-1), "Fill slopes downhill");
+                var ground = terrain.GetComponent<Terrain>();
+                float Clearance(Vector3 v) => v.y - ground.SampleHeight(v) - terrain.transform.position.y;
+                var face = vertices.Where((v,i)=>normals[i].z<-.45f && normals[i].y>.5f).ToArray();
+                Check(face.Length > 0 && face.All(v=>Clearance(v)>.48f), "Inclined faces stand clear of the ground");
+                Check(vertices.Any(v=>Clearance(v)<-.2f), "Wall base extends underground");
+                Check(normals.Any(n=>n.x>.99f) && normals.Any(n=>n.x<-.99f), "Both ends are closed");
+                foreach (bool cut in new[] { true, false })
+                {
+                    var crest = vertices.Where((v,i)=>(v.z>0)==cut && normals[i].y>.99f && v.x>-75 && v.x<-60).ToArray();
+                    Check(crest.Length > 0 && crest.Max(v=>v.y)-crest.Min(v=>v.y)<.01f, "Level crest");
+                    float width = crest.Max(v=>v.z)-crest.Min(v=>v.z);
+                    Check(width>.4f && width<.5f, "Narrow crest above slope");
+                }
+                var edge = vertices.Where(v=>v.z>0 && v.x>=-30 && v.x<=-10)
+                    .GroupBy(v=>Mathf.RoundToInt(v.x*100)).OrderBy(g=>g.Key).Select(g=>g.Max(v=>v.z)).ToArray();
+                Check(edge.Length >= 18 && edge.Max()-edge.Min()<.3f, "Width stays stable near slope threshold");
+                for (int i = 1; i < edge.Length; i++)
+                    Check(Mathf.Abs(edge[i]-edge[i-1])<.15f, "Abrupt step in outer wall edge");
                 var stray = vertices.Where(v=>v.z<-.001f && (v.z>-15.999f || v.x>.01f)).ToArray();
                 Check(stray.Length == 0, "Wall on pavement or gentle slope at " + stray.FirstOrDefault().ToString("F6"));
                 var indices = mesh.triangles;
@@ -252,6 +285,8 @@ public static class RoadAccessQA
             }
             UnityEngine.Object.DestroyImmediate(road);
         }
+        Set(path,"path_variant",221);
+        foreach (int variant in new[] { 201, 211, 212 }) pathMasters.Remove(variant);
         UnityEngine.Object.DestroyImmediate(terrain);
         UnityEngine.Object.DestroyImmediate(data);
         Call("Utils","InvalidateHeightCache");
