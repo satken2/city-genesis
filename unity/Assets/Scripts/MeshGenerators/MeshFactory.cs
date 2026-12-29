@@ -110,7 +110,7 @@ public interface IPathMeshGenerator
 ///
 /// Select generators by path_master model_type:
 ///   "default" → RoadPath, "track" → TrackPath, "station_house" → StationHousePath, "pier" → PierPath,
-///   "outline" → OutlinePath, "power_line" → PowerLinePath, "runway" → RunwayPath, "none" → no mesh generation.
+///   "outline" → OutlinePath, "power_line" → PowerLinePath, "pipe" → PipePath, "runway" → RunwayPath, "none" → no mesh generation.
 /// </summary>
 public static class PathMeshFactory
 {
@@ -121,6 +121,7 @@ public static class PathMeshFactory
     private static readonly PierPath pierGenerator = new PierPath();
     private static readonly OutlinePath outlineGenerator = new OutlinePath();
     private static readonly PowerLinePath powerLineGenerator = new PowerLinePath();
+    private static readonly PipePath pipeGenerator = new PipePath();
     private static readonly RunwayPath runwayGenerator = new RunwayPath();
 
     public static PathMeshResult GeneratePathMesh(GeneratedModels.PathSummary pathData, List<Vector3> points, SidewalkSetback startSidewalkSetback = default, SidewalkSetback endSidewalkSetback = default)
@@ -147,6 +148,8 @@ public static class PathMeshFactory
                 return outlineGenerator.Generate(pathData, points, startSidewalkSetback, endSidewalkSetback);
             case "runway":
                 return runwayGenerator.Generate(pathData, points, startSidewalkSetback, endSidewalkSetback);
+            case "pipe":
+                return pipeGenerator.Generate(pathData, points);
             case "power_line":
                 // Per-span sag and towers shared at nodes, separate from repeated road-part placement.
                 return powerLineGenerator.Generate(pathData, points, startSidewalkSetback, endSidewalkSetback);
@@ -156,9 +159,7 @@ public static class PathMeshFactory
                 return null;
             case "default":
             default:
-                var result = roadGenerator.Generate(pathData, points, startSidewalkSetback, endSidewalkSetback);
-                WaterPipeTerminal.Generate(result?.GeneratedObject, pathData, points);
-                return result;
+                return roadGenerator.Generate(pathData, points, startSidewalkSetback, endSidewalkSetback);
         }
     }
 

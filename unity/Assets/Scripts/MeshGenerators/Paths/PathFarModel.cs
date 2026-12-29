@@ -61,6 +61,9 @@ public static class PathFarModel
         {
             return null;
         }
+        var master = MasterDataStore.Instance?.GetPathMaster(variant);
+        if (master?.model_type == "pipe")
+            return PipePath.BuildFar(variant, master.type, width, points, out materials);
         var builder = new Builder();
         double cursor = 0.0;
         if (elevated != null)

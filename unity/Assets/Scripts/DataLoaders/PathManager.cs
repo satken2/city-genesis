@@ -2849,6 +2849,9 @@ public partial class PathManager : BaseApiDataManager
         ApplyStationGrade(path, points);
         // For curves or paths with waypoints, preserve shape by thinning rendering points instead of using a straight endpoint line.
         bool hasWaypoints = (path.GetWaypointList()?.Count ?? 0) > 0;
+        // 直線でも海岸をまたぐ。折れ線の角を残し、遠景に必要な間隔でだけ地表と水面を拾う。
+        if (!path.curved && PathMeshFactory.GetModelType(path) == "pipe" && LiesOnTerrain(path))
+            return SubdividePointsWithTerrain(hasWaypoints ? CalculatePathPoints(path) : points, FAR_SAMPLE_INTERVAL);
         if (path.curved || hasWaypoints)
         {
             List<Vector3> curvePoints = CalculatePathPoints(path);
@@ -4233,7 +4236,7 @@ public partial class PathManager : BaseApiDataManager
     /// so pass points with terrain-following spans above ground. Polyline path points contain only anchors (RoadPath handles corners),
     /// so subdivide spans using RoadPath polyline rules. Other point sequences are already sampled by span rules.
     /// </summary>
-    private static List<Vector3> CalculateSectionCenterline(PathSummary path, List<Vector3> points)
+    internal static List<Vector3> CalculateSectionCenterline(PathSummary path, List<Vector3> points)
     {
         if (!IsAnchorPolyline(path, points, out int firstSpan)) return points;
         var result = new List<Vector3>();
@@ -4385,7 +4388,8 @@ public partial class PathManager : BaseApiDataManager
     private PathMeshResult GenerateConstructingPathMesh(PathSummary path, List<Vector3> points)
     {
         bool underground = UsesTunnelMesh(path, points);
-        var result = ConstructionPathBuilder.Generate(path, underground ? CalculateSectionCenterline(path, points) : points, underground, out var portals);
+        bool sampleSpans = underground || PathMeshFactory.GetModelType(path) == "pipe";
+        var result = ConstructionPathBuilder.Generate(path, sampleSpans ? CalculateSectionCenterline(path, points) : points, underground, out var portals);
         TunnelPortalBuilder.Build(result.GeneratedObject, path, portals);
         return result;
     }
@@ -7327,6 +7331,7 @@ public class PathMasterItem
     ///   "pier"    → PierPath
     ///   "outline" → OutlinePath
     ///   "power_line" → PowerLinePath
+    ///   "pipe"    → PipePath
     ///   "runway"  → RunwayPath
     ///   "none"    → no mesh generation (such as routing-only paths)
     /// Null or empty means "default".

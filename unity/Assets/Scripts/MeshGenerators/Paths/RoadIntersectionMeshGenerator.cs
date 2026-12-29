@@ -16,13 +16,11 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
 
     public NodeMeshResult GenerateWithSections(int nodeId, Vector3 nodePosition, List<PathSummary> paths, float nodeRelativeY = 0f, Func<PathSummary, List<Vector3>> pointResolver = null, Func<PathSummary, float> cutLimitResolver = null)
     {
-        // Exclude logical public-transport paths from underlying road/track junction geometry. Aerial cables/pipelines also
-        // have no surface filling connections; draw to anchors. Water conduits (PATH_WATER) create intersections as surface pipes.
+        // インフラは路面を持たないので、交差点の外周で切らずに端点まで描く。
         paths = paths?.FindAll(p => p.path_type != Constants.PATH_CONVEYOR
             && p.path_type != Constants.PATH_TRANSPORT
             && p.path_type != Constants.PATH_FERRY
-            && p.path_type != Constants.PATH_ELECTRICITY
-            && p.path_type != Constants.PATH_PIPELINE);
+            && !InfraNetworkUtil.IsInfraPathType(p.path_type));
         if (paths == null || paths.Count < 2)
         {
             return null;

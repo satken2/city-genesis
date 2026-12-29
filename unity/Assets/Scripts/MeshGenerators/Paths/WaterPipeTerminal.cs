@@ -8,21 +8,12 @@ public static class WaterPipeTerminal
 {
     public static Func<int, Vector3?> FacilityTerminalPosition;
 
-    public static void Generate(GameObject root, PathSummary path, List<Vector3> points)
+    public static void Generate(GameObject root, PathSummary path, List<Vector3> points, float centerY, float radius, Material metal)
     {
         if (root == null || path.path_type != Constants.PATH_WATER || points == null || points.Count < 2
             || PathDrawContext.CurrentDrawLod == DrawLod.Far) return;
 
-        RoadPath.GetPathMasterParams(path, out float width, out _, out _, out _, out _, out _, out _, out _, out _, out _, out _);
-        var body = PathDrawContext.ResolvePrefab($"{PathParts.Folder(path)}/body", $"Models/Paths/p{path.path_type}/body", out _);
-        var source = body != null ? body.GetComponent<MeshFilter>()?.sharedMesh : null;
-        if (source == null) return;
-        var metal = body.GetComponent<MeshRenderer>()?.sharedMaterial;
-        metal = RoadPath.GetOrCreateRoadMaterial(metal) ?? RoadPath.GetOrCreateRoadMaterialByName("BuildingMaterial");
         var concrete = RoadPath.GetOrCreateRoadMaterialByName("COMMON_CONCRETE") ?? metal;
-
-        // 管はモデルの原点からの高さを保ち、全幅をマスターの幅に合わせて配置される。
-        float centerY = RoadPartHeights.BODY_ABOVE_SPLINE + source.bounds.center.y;
         for (int end = 0; end < 2; end++)
         {
             bool start = end == 0;
@@ -38,7 +29,7 @@ public static class WaterPipeTerminal
             Vector3 forward = point - points[start ? 1 : points.Count - 2];
             forward.y = 0f;
             if (forward.sqrMagnitude < .0001f) continue;
-            Build(root, point + Vector3.up * centerY, forward.normalized, width, source.bounds.extents.y, metal, concrete);
+            Build(root, point + Vector3.up * centerY, forward.normalized, radius * 2, radius, metal, concrete);
         }
     }
 

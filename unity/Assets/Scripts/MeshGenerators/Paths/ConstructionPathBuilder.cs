@@ -13,6 +13,9 @@ public static class ConstructionPathBuilder
         return float.IsNaN(value) || float.IsInfinity(value) ? 0f : Mathf.Clamp01(value / 100f);
     }
 
+    private static bool UsesGirders(PathSummary path, List<Vector3> points, bool underground)
+        => PathMeshFactory.GetModelType(path) != "pipe" && IsElevated(path, points, underground);
+
     public static float PierProgress(float progress) => Mathf.Clamp01(progress / .25f);
     public static float DeckProgress(float progress) => Mathf.Clamp01((progress - .25f) / .65f);
 
@@ -24,7 +27,7 @@ public static class ConstructionPathBuilder
     public static float BuiltFraction(PathSummary path, List<Vector3> points)
     {
         float progress = Progress(path);
-        if (points == null || points.Count < 2 || !IsElevated(path, points, false)) return progress;
+        if (points == null || points.Count < 2 || !UsesGirders(path, points, false)) return progress;
         RoadPath.GetPathMasterParams(path, out _, out _, out _, out _, out _, out _, out _, out float? spacing, out _, out _, out _);
         float total = 0f;
         for (int i = 1; i < points.Count; i++) total += Vector3.Distance(points[i - 1], points[i]);
@@ -53,7 +56,7 @@ public static class ConstructionPathBuilder
     /// </summary>
     public static Vector3 FrontPoint(PathSummary path, List<Vector3> points, bool underground)
     {
-        float front = FrontFraction(Progress(path), IsElevated(path, points, underground));
+        float front = FrontFraction(Progress(path), UsesGirders(path, points, underground));
         float total = 0f;
         for (int i = 1; i < points.Count; i++) total += Vector3.Distance(points[i - 1], points[i]);
         float target = front * total, walked = 0f;
@@ -82,11 +85,14 @@ public static class ConstructionPathBuilder
             out float wallWidth, out _, out float? spacing, out bool heightEditable, out float baseHeight, out bool singleSpan);
         float progress = Progress(path);
         bool elevated = IsElevated(path, points, underground);
+        string model = PathMeshFactory.GetModelType(path);
+        // 管路は施工済みの管に支持台が付くため、橋脚と桁の施工単位には分けない。
+        bool girder = elevated && model != "pipe";
         var spline = RoadPath.BuildSpline(root, points, path.curved);
         PathDrawContext.SetAdaptiveTileLength(PathDrawContext.ComputeAdaptiveTileLength(spline, RoadPath.MAX_EXTRUDE_TILE_LENGTH));
         string variant = PathParts.Folder(path), type = $"Models/Paths/p{path.path_type}";
         var supports = new List<(GameObject obj, double percent)>();
-        if (elevated)
+        if (girder)
         {
             RoadPath.GenerateConstructionPillars(root, spline, spacing.Value, baseHeight, path, variant, type,
                 (obj, percent) => supports.Add((obj, percent)));
@@ -99,10 +105,10 @@ public static class ConstructionPathBuilder
             }
         }
 
-        float built = elevated ? DeckProgress(progress) : progress;
+        float built = girder ? DeckProgress(progress) : progress;
         List<float> deckBoundaries = null;
         // Place girders in pier-to-pier construction units. Retain unsupported endpoints as abutment-side boundaries.
-        if (elevated)
+        if (girder)
         {
             var boundaries = new List<float> { 0f };
             float total = spline.CalculateLength();
@@ -119,7 +125,7 @@ public static class ConstructionPathBuilder
         float clearance = TunnelSectionUtil.GetClearanceHeight(path.path_variant);
         if (underground) TunnelSectionUtil.SplitDrawableRuns(points, clearance, portals);
         var completeRuns = DrawSections(PathDrawContext.SlicePolylineByFraction(points, 0, built), path, underground);
-        if (elevated && singleSpan)
+        if (girder && singleSpan)
         {
             // Stretching one continuous girder across spans would cross bends at intermediate anchors.
             completeRuns.Clear();
@@ -150,8 +156,11 @@ public static class ConstructionPathBuilder
             complete.transform.SetParent(root.transform, false);
             complete.AddComponent<PathSection>().IsUnderground = section.IsUnderground;
             var roadSpline = RoadPath.BuildSpline(complete, run, false);
-            string model = PathMeshFactory.GetModelType(path);
-            if (model == "runway")
+            if (model == "pipe")
+            {
+                PipePath.GenerateInto(complete, path, run);
+            }
+            else if (model == "runway")
             {
                 RunwayPath.AddGround(complete, roadSpline, path, run);
             }
@@ -222,7 +231,7 @@ public static class ConstructionPathBuilder
             if (collision != null) colliderParts.Add(collision);
         }
         if (elevated ? progress > 0f : progress < 1f)
-            PlaceVehicles(root, points, width, elevated && progress >= .25f ? built : FrontFraction(progress, elevated), elevated, PathMeshFactory.GetModelType(path) == "track", underground ? clearance : float.PositiveInfinity, progress >= .25f);
+            PlaceVehicles(root, points, width, girder && progress >= .25f ? built : FrontFraction(progress, girder), elevated, model == "track", underground ? clearance : float.PositiveInfinity, progress >= .25f);
 
         Mesh collider = null;
         if (colliderParts.Count > 0)
