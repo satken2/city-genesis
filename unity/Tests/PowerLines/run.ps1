@@ -10,6 +10,7 @@ Set-Content "$qaRoot/Packages/manifest.json" '{"dependencies":{"com.unity.render
 foreach($id in 1101,1102) {
     $dest="$qaRoot/Assets/Models/Paths/p$id"
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
+    Copy-Item "$unityRoot/Assets/Models/Paths/p$id/far.fbx*" $dest -Force
     foreach($suffix in @('','_close','_far')) {
         $file="$unityRoot/Assets/Models/Paths/p$id/pillar_cap$suffix.fbx"
         Copy-Item $file $dest -Force

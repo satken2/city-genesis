@@ -40,6 +40,15 @@ public static class PathFarModel
     /// <summary>Whether elevated spans of the variant draw differently from ground spans.</summary>
     public static bool HasElevatedLook(int variant, int appearance, float width) => GetTile(variant, appearance, width, true) != GetTile(variant, appearance, width, false);
 
+    public static Mesh BuildPowerLine(GeneratedModels.PathSummary path, List<Vector3> points, out Material[] materials)
+    {
+        var builder = new Builder();
+        var supports = PowerLinePath.Plan(path, points);
+        if (supports.Count >= 2)
+            builder.Append(path.path_variant, path.appearance, path.width, false, points, 0, 1, supports);
+        return builder.ToMesh(out materials);
+    }
+
     /// <summary>
     /// Mesh tiled along points. Null if nothing to draw. Caller releases returned meshes.
     /// elevated holds sorted, nonoverlapping length-fraction ranges drawn with the elevated tile; null for none.
@@ -75,7 +84,8 @@ public static class PathFarModel
         private readonly List<List<int>> triangles = new List<List<int>>();
         private bool hasUv;
 
-        public void Append(int variant, int appearance, float width, bool elevated, List<Vector3> points, double from, double to)
+        public void Append(int variant, int appearance, float width, bool elevated, List<Vector3> points, double from, double to,
+            List<PowerLinePath.Support> supports = null)
         {
             if (to - from <= 1e-6)
             {
@@ -117,15 +127,20 @@ public static class PathFarModel
             }
             hasUv |= tile.uv != null;
             Vector2[] tileUv = tile.uv ?? new Vector2[tile.vertices.Length];
-            int count = Mathf.Max(1, Mathf.RoundToInt(total / tile.length));
+            int count = supports != null ? supports.Count - 1 : Mathf.Max(1, Mathf.RoundToInt(total / tile.length));
             float step = total / count;
             for (int i = 0; i < count; i++)
             {
                 int first = vertices.Count;
-                foreach (Vector3 v in tile.vertices)
+                if (supports != null)
+                    AppendPowerSpan(tile, supports[i], supports[i + 1]);
+                else
                 {
-                    Sample(span, cumulative, (i + (v.z - tile.minZ) / tile.length) * step, out Vector3 position, out Vector3 right);
-                    vertices.Add(position + right * v.x + Vector3.up * v.y);
+                    foreach (Vector3 v in tile.vertices)
+                    {
+                        Sample(span, cumulative, (i + (v.z - tile.minZ) / tile.length) * step, out Vector3 position, out Vector3 right);
+                        vertices.Add(position + right * v.x + Vector3.up * v.y);
+                    }
                 }
                 uv.AddRange(tileUv);
                 for (int s = 0; s < slots.Length; s++)
@@ -135,6 +150,24 @@ public static class PathFarModel
                         slots[s].Add(first + index);
                     }
                 }
+            }
+        }
+
+        // 遠景部品は原点の鉄塔と次の鉄塔までの電線で一組。脚の奥行きを径間に含めない。
+        void AppendPowerSpan(Tile tile, PowerLinePath.Support a, PowerLinePath.Support b)
+        {
+            var right = Vector3.Cross(Vector3.up, b.position - a.position).normalized;
+            var forward = Vector3.Cross(right, Vector3.up);
+            // FBX の座標変換で電線が -Z 側へ延びる場合も、原点から遠い端を次の支柱に合わせる。
+            float maxZ = tile.minZ + tile.length;
+            float sign = -tile.minZ > maxZ ? -1 : 1;
+            float length = Mathf.Max(-tile.minZ, maxZ);
+            float halfDepth = Mathf.Min(-tile.minZ, maxZ);
+            foreach (var v in tile.vertices)
+            {
+                float z = sign * v.z;
+                var p = z <= halfDepth + .01f ? a.position + forward * z : Vector3.Lerp(a.position, b.position, z / length);
+                vertices.Add(p + right * v.x + Vector3.up * v.y);
             }
         }
 

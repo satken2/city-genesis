@@ -134,6 +134,7 @@ public static class PowerLinesQA
                     UnityEngine.Object.DestroyImmediate(line);
                 }
                 VerifyDetailedModelSetting(variant);
+                VerifyGrounding(variant,cache);
             }
             var a=Generate(PathData(1101,10),"Normal");
             var b=Generate(PathData(1101,20),"Close");
@@ -167,6 +168,61 @@ public static class PowerLinesQA
             EditorApplication.Exit(0);
         }
         catch(Exception e){File.WriteAllText("result.txt","FAIL\n"+e); Debug.LogException(e);EditorApplication.Exit(1);}
+    }
+
+    static void VerifyGrounding(int variant, IDictionary cache)
+    {
+        var path = PathData(variant);
+        float standard = variant == 1101 ? 20 : 10;
+        Set(path,"start_point",new List<object>{0f,standard+10,0f});
+        Set(path,"waypoints",new List<object>{new Dictionary<string,object>{{"position",new List<object>{0f,standard+10,240f}}}});
+        Set(path,"end_point",new List<object>{0f,standard,480f});
+        var points = new List<Vector3>{new Vector3(0,40,0),new Vector3(0,70,240),new Vector3(0,15,480)};
+        string key = $"Models/Paths/p{variant}/far";
+        cache[key] = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/"+key+".fbx");
+        Check(cache[key]!=null,"Far span imported");
+        // 谷、丘、支柱間だけにある起伏を同一フレームの地形サンプルで再現する。
+        Call("Utils","InvalidateHeightCache");
+        Call("Utils","GetGroundHeight",Vector3.zero);
+        var heights = (Dictionary<Vector2,float>)T("Utils").GetField("heightCache",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
+        float[] terrain = {30,12,60,65,15};
+        float towerHeight = variant==1101 ? 38 : 17;
+        for(int i=0;i<terrain.Length;i++) heights[new Vector2(0,120*i)] = terrain[i];
+        heights[new Vector2(0,60)] = 90;
+        foreach(int follow in new[]{0,1})
+        {
+            Set(path,"follow_terrain",follow);
+            var plan = (IList)Call("PowerLinePath","Plan",path,points);
+            Check(plan.Count==terrain.Length,"Tower spacing uses horizontal distance");
+            var line = Generate(path,"Normal",points);
+            var towers = line.GetComponentsInChildren<Transform>().Where(t=>t.name=="pillar_cap(Clone)").OrderBy(t=>t.position.z).ToArray();
+            Check(towers.Length==plan.Count,"Every support has a tower");
+            var wire = line.GetComponentsInChildren<MeshFilter>().Where(f=>f.name=="PowerConductors").SelectMany(f=>f.sharedMesh.vertices).ToArray();
+            for(int i=0;i<terrain.Length;i++)
+            {
+                Vector3 foot = new Vector3(0,terrain[i],120*i);
+                Check(Vector3.Distance(towers[i].position,foot)<.01f,$"Tower {i} at {towers[i].position} should stand at {foot}");
+                var attachment = (Vector3)Call("PowerLinePath","SupportAttachment",plan[i],0,0);
+                float y = variant==1101 ? 23 : 12.8f;
+                Check(Mathf.Abs(attachment.y-foot.y-y)<.01f,"Conductor stays at the authored attachment height");
+                Check(Mathf.Abs(towers[i].lossyScale.y-1)<.001f,"Tower retains its original height");
+                var shield = (Vector3)Call("PowerLinePath","ShieldAttachment",plan[i]);
+                Check(Mathf.Abs(shield.y-foot.y-towerHeight)<.01f,"Shield wire stays at the original tower top");
+                Check(wire.Any(v=>Vector3.Distance(v,attachment)<.06f),"Conductor reaches the insulator");
+            }
+            Check(wire.Where(v=>v.z>50 && v.z<70).Max(v=>v.y)<90,"Wire ignores terrain between towers");
+            UnityEngine.Object.DestroyImmediate(line);
+            var mesh = (Mesh)Call("PathFarModel","BuildPowerLine",path,points,null);
+            var vertices = mesh.vertices;
+            for(int i=0;i<terrain.Length-1;i++)
+            {
+                Check(vertices.Any(v=>Mathf.Abs(v.z-i*120)<5 && Mathf.Abs(v.y-terrain[i])<.3f),"Far tower stands on local terrain");
+                float top = vertices.Where(v=>Mathf.Abs(v.z-i*120)<5).Max(v=>v.y);
+                Check(Mathf.Abs(top-terrain[i]-towerHeight)<.3f,$"Far tower {variant} at {i}, height {top-terrain[i]}");
+            }
+            UnityEngine.Object.DestroyImmediate(mesh);
+        }
+        Call("Utils","InvalidateHeightCache");
     }
 
     static void VerifyDetailedModelSetting(int variant)

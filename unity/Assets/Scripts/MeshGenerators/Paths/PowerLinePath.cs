@@ -27,13 +27,8 @@ public sealed class PowerLinePath : IPathMeshGenerator
         return new Vector3((circuit % 2 == 0 ? -1 : 1) * (6.8f - .7f * level) + (bundle == 0 ? -.22f : .22f), 23 + 5 * level, 0);
     }
 
-    static float BaseHeight(int variant) => MasterDataStore.Instance?.GetPathMaster(variant)?.base_height ?? (variant == Constants.PATH_VARIANT_GRID ? 20 : 10);
-    static Vector3 Point(List<float> p, float baseHeight)
-    {
-        var v = new Vector3(p[0], 0, p[p.Count - 1]);
-        v.y = Utils.GetPathSurfaceHeight(v) + (p.Count > 2 ? p[1] : baseHeight) - baseHeight;
-        return v;
-    }
+    // 鉄塔は地表に原寸で立てるため、設計上の相対高さは配置にも寸法にも使わない。
+    static Vector3 Anchor(IReadOnlyList<float> p) => new Vector3(p[0], 0, p[p.Count - 1]);
     static Vector3 Direction(Vector3 v)
     {
         v.y = 0;
@@ -53,11 +48,11 @@ public sealed class PowerLinePath : IPathMeshGenerator
         if (node > 0 && a != null && b != null && a.Count >= 2 && b.Count >= 2)
         {
             bool start = chosen.start_node_id == node;
-            position = Point(start ? a : b, BaseHeight(chosen.path_variant));
+            position = Anchor(start ? a : b);
             var waypoints = chosen.GetWaypointList();
-            Vector3 next = Point(start ? b : a, BaseHeight(chosen.path_variant));
+            Vector3 next = Anchor(start ? b : a);
             if (waypoints != null && waypoints.Count > 0)
-                next = waypoints[start ? 0 : waypoints.Count - 1].GetAbsolutePosition();
+                next = Anchor(waypoints[start ? 0 : waypoints.Count - 1].position);
             forward = Direction(next - position);
         }
         PathSummary rail = null;
@@ -69,6 +64,7 @@ public sealed class PowerLinePath : IPathMeshGenerator
         Vector3 incoming = forward;
         forward = Direction(forward);
         if (forward.z < -.0001f || Mathf.Abs(forward.z) < .0001f && forward.x < 0) forward = -forward;
+        position.y = Utils.GetPathSurfaceHeight(position);
         var support = new Support { position = position, rotation = Quaternion.LookRotation(forward), variant = chosen.path_variant, node = node, folder = PathParts.Folder(chosen) };
         if (node > 0 && FacilityTerminalPosition?.Invoke(node) is Vector3 terminal)
         {
@@ -81,44 +77,31 @@ public sealed class PowerLinePath : IPathMeshGenerator
     }
 
     /// <summary>
-    /// Place towers at the anchors and every pillar_spacing between them. A span at the standard height (both anchors at
-    /// base_height on a terrain-following path) stands its towers on the ground; any other span keeps the wire straight
-    /// between its anchors and extends the towers down to the ground (the height the core compares; geo_path_depth).
+    /// アンカー間を水平距離で等分し、各鉄塔の直下で接地する。支柱間の電線は途中の起伏に沿わせない。
     /// </summary>
     public static List<Support> Plan(PathSummary path, List<Vector3> points)
     {
         var result = new List<Support>();
         if (points == null || points.Count < 2) return result;
-        float baseHeight = BaseHeight(path.path_variant);
-        var anchors = new List<Vector3> { points[0] };
         var start = path.GetStartPointList();
-        var anchorRel = new List<float> { start != null && start.Count >= 3 ? start[1] : baseHeight };
+        var anchors = new List<Vector3> { start?.Count >= 2 ? Anchor(start) : Vector3.ProjectOnPlane(points[0], Vector3.up) };
         var waypoints = path.GetWaypointList();
         if (waypoints != null) foreach (var wp in waypoints)
-        {
-            anchors.Add(wp.GetAbsolutePosition() - Vector3.up * baseHeight);
-            anchorRel.Add(wp.GetRelativeHeight());
-        }
-        anchors.Add(points[points.Count - 1]);
+            anchors.Add(Anchor(wp.position));
         var end = path.GetEndPointList();
-        anchorRel.Add(end != null && end.Count >= 3 ? end[1] : baseHeight);
-        bool follows = PathManager.GetPathFollowTerrain(path);
+        anchors.Add(end?.Count >= 2 ? Anchor(end) : Vector3.ProjectOnPlane(points[points.Count - 1], Vector3.up));
         float spacing = Mathf.Max(10, MasterDataStore.Instance?.GetPathMaster(path.path_variant)?.pillar_spacing ?? 120);
         for (int span = 0; span < anchors.Count - 1; span++)
         {
             var a = anchors[span]; var b = anchors[span + 1];
-            bool spanOnGround = follows
-                && Mathf.Abs(anchorRel[span] - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance
-                && Mathf.Abs(anchorRel[span + 1] - baseHeight) <= RoadShapeGeometry.GroundSpanTolerance;
-            int count = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(a,b) / spacing));
+            var direction = b - a;
+            int count = Mathf.Max(1, Mathf.CeilToInt(direction.magnitude / spacing));
             for (int j = span == 0 ? 0 : 1; j <= count; j++)
             {
                 float t = (float)j / count;
                 Vector3 p = Vector3.Lerp(a,b,t);
-                if (j > 0 && j < count && spanOnGround)
-                    p.y = Utils.GetPathSurfaceHeight(p) + Mathf.Lerp(a.y-Utils.GetPathSurfaceHeight(a), b.y-Utils.GetPathSurfaceHeight(b),t);
                 int node = span == 0 && j == 0 ? path.start_node_id : span == anchors.Count-2 && j == count ? path.end_node_id : 0;
-                result.Add(Endpoint(path,node,p,b-a));
+                result.Add(Endpoint(path,node,p,direction));
             }
         }
         return result;
@@ -128,13 +111,22 @@ public sealed class PowerLinePath : IPathMeshGenerator
     {
         var root = new GameObject($"PowerLine_{path.path_id}");
         PathDrawContext.SuppressDetailRange = true;
-        GenerateInto(root,path,points,PathDrawContext.CurrentDrawLod);
+        var supports = GenerateInto(root,path,points,PathDrawContext.CurrentDrawLod);
         var elevated = new List<Vector3>();
-        foreach (var p in points) elevated.Add(p + Vector3.up * (path.path_variant == Constants.PATH_VARIANT_GRID ? 26 : 13));
+        foreach (var s in supports)
+        {
+            var center = (SupportAttachment(s,0) + SupportAttachment(s,1)) * .5f;
+            if (elevated.Count > 0)
+            {
+                var previous = elevated[elevated.Count - 1];
+                elevated.Add((previous + center) * .5f - Vector3.up * Sag(Vector3.Distance(previous, center)));
+            }
+            elevated.Add(center);
+        }
         return new PathMeshResult(PathMeshFactory.BuildStripMesh(elevated,path.path_variant == Constants.PATH_VARIANT_GRID ? 14 : 6),true,root);
     }
 
-    public static void GenerateInto(GameObject root, PathSummary path, List<Vector3> points, DrawLod lod)
+    public static List<Support> GenerateInto(GameObject root, PathSummary path, List<Vector3> points, DrawLod lod)
     {
         // 支柱の配置と架線の接続を共有し、描画する形状だけを軽くする。
         DrawLod visualLod = DrawLodEvaluator.LimitDetail(lod);
@@ -173,6 +165,7 @@ public sealed class PowerLinePath : IPathMeshGenerator
             Cable(wires, ShieldAttachment(previous), ShieldAttachment(s), .025f, far);
         }
         wires.Finish();
+        return supports;
     }
 
     public static Vector3 SupportAttachment(Support support, int circuit, int bundle = 0)

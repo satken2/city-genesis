@@ -498,7 +498,9 @@ public class CityOverviewManager : MonoBehaviour
                 List<TrackCorridorInfo.PercentRange> elevated = null;
                 int appearance = Constants.PATH_APPEARANCE_STANDARD; // The overview list carries no appearance or width; only the city copy does.
                 float width = known ? path.width : master?.width ?? 0f;
-                if (known && !PathManager.LiesOnTerrain(path) && pathManager != null)
+                bool powerLine = known && PowerLinePath.Handles(path);
+                if (powerLine) chunk.readsCityData = true;
+                else if (known && !PathManager.LiesOnTerrain(path) && pathManager != null)
                 {
                     chunk.readsCityData = true;
                     List<Vector3> farPoints = pathManager.CalculateFarPoints(path);
@@ -512,9 +514,14 @@ public class CityOverviewManager : MonoBehaviour
                         SuspensionBridgeGenerator.GenerateFar(structures, points, path);
                     }
                 }
-                Mesh mesh = known && path.path_type == Constants.PATH_RUNWAY
-                    ? RunwayGround.Build(path, points, true, out Material[] materials)
-                    : PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
+                Material[] materials;
+                Mesh mesh;
+                if (powerLine)
+                    mesh = PathFarModel.BuildPowerLine(path, points, out materials);
+                else if (known && path.path_type == Constants.PATH_RUNWAY)
+                    mesh = RunwayGround.Build(path, points, true, out materials);
+                else
+                    mesh = PathFarModel.Build(variant, appearance, width, points, elevated, out materials);
                 if (mesh == null) continue;
                 if (master?.type is Constants.PATH_STREET or Constants.PATH_MOTORWAY)
                     RoadCondition.Stamp(mesh, RoadCondition.SlotForId(id, path));

@@ -2734,9 +2734,10 @@ public partial class PathManager : BaseApiDataManager
             Destroy(pathGO);
             return;
         }
-        // Repeat the variant's Far model along points (PathFarModel), consistently across types and statuses.
+        // 送電線は基準線が丘に埋まっても、鉄塔の間をトンネル区間に分割しない。
         Mesh mesh = null;
-        if (UsesTunnelMesh(path, points))
+        bool powerLine = PowerLinePath.Handles(path);
+        if (!powerLine && UsesTunnelMesh(path, points))
         {
             // Linear interpolation between thinned points deviates from terrain; split using the original centerline before thinning each section.
             List<Vector3> centerline = CalculateSectionCenterline(path, CalculatePathPoints(path));
@@ -2757,9 +2758,13 @@ public partial class PathManager : BaseApiDataManager
         }
         else
         {
-            mesh = path.path_type == Constants.PATH_RUNWAY
-                ? RunwayPath.GenerateFar(pathGO, points, path, out Material[] farMaterials)
-                : PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out farMaterials);
+            Material[] farMaterials;
+            if (powerLine)
+                mesh = PathFarModel.BuildPowerLine(path, points, out farMaterials);
+            else if (path.path_type == Constants.PATH_RUNWAY)
+                mesh = RunwayPath.GenerateFar(pathGO, points, path, out farMaterials);
+            else
+                mesh = PathFarModel.Build(path.path_variant, path.appearance, path.width, points, GetFarElevatedRanges(path), out farMaterials);
             RoadCondition.Stamp(mesh, RoadCondition.Slot(path));
             if (mesh != null)
             {
@@ -4713,8 +4718,7 @@ public partial class PathManager : BaseApiDataManager
     ///
     /// base_height: for 3D rendering, subtract base_height from the path relative height (relY)
     /// without affecting backend logic/intersection checks, which retain the original relY.
-    /// Example: a power line with base_height=20 and relY=20 renders at 0m (ground) in 3D;
-    /// the prefab itself is 20m tall, preventing the line from appearing to lie on the ground.
+    /// 送電線の鉄塔はこの点列の標高にかかわらず、各支柱の位置で接地させる。
     ///
     /// Each return value is a new caller-owned list and may be modified.
     /// GetUntrimmedPoints caches uncut points with terrain signatures.
@@ -7301,9 +7305,7 @@ public class PathMasterItem
     /// Height offset (m) for 3D rendering. Render meshes at path relative height (relY) minus base_height.
     /// Backend logic/intersection checks use unchanged relY and are unaffected by base_height.
     ///
-    /// Example: with base_height=20 for high-voltage power lines, a path placed at relY=20 renders at 0m (ground),
-    /// while the prefab itself provides 20m height, keeping lines visibly above ground.
-    /// At relY=25, rendering height is 5m and poles extend by 5m.
+    /// 送電線では基準線の高さと鉄塔の寸法を分け、鉄塔と電線の取付位置にはモデルの原寸を使う。
     /// Null means 0m (no shift, preserving existing behavior).
     /// </summary>
     public float? base_height;
