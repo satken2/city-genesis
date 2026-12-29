@@ -2,10 +2,10 @@
  * City government window
  *
  * Popup with window_type="city_government", opened by clicking the city name in the cockpit.
- * Show city overview (name, population, unemployment rate, average wage, average rent, city score) on the left,
- * and public agents grouped in category tabs on the right. Facilities supplying public services belong to the
- * public services window and are omitted here.
- * 左側の概要の下に /city/records の記録を表示する。再表示時は親の open_seq による再生成で取得し直す。
+ * Shows city overview (name, population, unemployment rate, average wage, average rent, city score) and
+ * `/city/records` on the left, and all public agents grouped by building category (`bd_category`) on the
+ * right. Categories with at least one facility appear as tabs in `BD_CATEGORY_*` order, reusing construction
+ * panel labels. Columns display metrics present in the active category's rows.
  *
  * Change the city name through `name` in `PATCH /api/v1/city/`, then emit the global `city:renamed` event.
  * Rust's session polling updates the HUD name every few seconds; this notification applies it immediately.
@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { emit } from "@tauri-apps/api/event";
 
 import { PLAY_MODE_READ_ONLY } from "../../constants";
+import { useMasterData } from "../../contexts/MasterDataContext";
 import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { buildApiUrl, fetchApi } from "../../utils/api";
@@ -46,24 +47,24 @@ type CityOverview = {
   city_score: number;
 };
 
-type MetricKey = Exclude<keyof GovernmentAgent, "agent_id" | "name" | "status">;
+type MetricKey = Exclude<keyof GovernmentAgent, "agent_id" | "name" | "variant" | "status">;
 
-type GroupKey = "real_estate" | "public_standard" | "open_space" | "education" | "port" | "intercity";
-
-const STANDARD_METRICS: MetricKey[] = ["production", "sold_amount", "price", "balance", "utilization_rate"];
-
-// Match key to the category keys returned by `GET /api/v1/city/government-agents`.
-const GROUPS: { key: GroupKey; labelKey: string; metrics: MetricKey[] }[] = [
-  { key: "public_standard", labelKey: "cityGovernment.tabPublicStandard", metrics: STANDARD_METRICS },
-  {
-    key: "education",
-    labelKey: "cityGovernment.tabEducation",
-    metrics: ["enrolled", "max_students", "enrollment_rate", "balance", "utilization_rate"],
-  },
-  { key: "port", labelKey: "cityGovernment.tabPort", metrics: ["capacity", "import_handling", "export_handling", "utilization_rate"] },
-  { key: "intercity", labelKey: "cityGovernment.tabIntercity", metrics: STANDARD_METRICS },
-  { key: "real_estate", labelKey: "cityGovernment.tabRealEstate", metrics: ["supply_floor", "occupancy_rate", "rent", "balance", "utilization_rate"] },
-  { key: "open_space", labelKey: "cityGovernment.tabOpenSpace", metrics: [] },
+// Canonical metric column order; each category tab displays only the metrics present in its rows.
+const METRIC_ORDER: MetricKey[] = [
+  "enrolled",
+  "max_students",
+  "enrollment_rate",
+  "supply_floor",
+  "occupancy_rate",
+  "rent",
+  "capacity",
+  "import_handling",
+  "export_handling",
+  "production",
+  "sold_amount",
+  "price",
+  "balance",
+  "utilization_rate",
 ];
 
 type Format = "integer" | "decimal" | "percent" | "tons" | "money" | "price";
@@ -102,11 +103,16 @@ function formatMetric(value: number, format: Format, locale: string): string {
   }
 }
 
-/** List columns: status and name shared across categories, followed by category-specific metrics. */
+function variantName(masterData: ReturnType<typeof useMasterData>, variant: number): string {
+  return masterData?.agents?.[variant]?.display_name ?? String(variant);
+}
+
+/** List columns: status, name, and variant shared across categories, followed by metrics present in the active tab. */
 function buildColumns(
   metrics: MetricKey[],
   t: ReturnType<typeof useTranslation>["t"],
   locale: string,
+  masterData: ReturnType<typeof useMasterData>,
 ): SortableAgentColumn<GovernmentAgent>[] {
   return [
     {
@@ -121,6 +127,12 @@ function buildColumns(
       label: t("agentList.colName"),
       render: (a) => a.name,
       sortValue: (a) => a.name,
+    },
+    {
+      key: "variant",
+      label: t("agentList.colVariant"),
+      render: (a) => variantName(masterData, a.variant),
+      sortValue: (a) => variantName(masterData, a.variant),
     },
     ...metrics.map((key) => ({
       key,
@@ -139,6 +151,7 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
   useHintbarText(t("hint.cityGovernment"));
   useCurrencyUnit();
+  const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);
   const [refreshKey, setRefreshKey] = useState(0);
   const epochExecuting = useEpochExecuting(() => setRefreshKey((key) => key + 1));
@@ -147,7 +160,7 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [overview, setOverview] = useState<CityOverview | null>(null);
   const [records, setRecords] = useState<CityRecordsData | null>(null);
   const [groups, setGroups] = useState<Record<string, GovernmentAgent[]>>({});
-  const [activeGroup, setActiveGroup] = useState<GroupKey>(GROUPS[0].key);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -192,9 +205,34 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     [apiBaseUrl],
   );
 
-  const group = GROUPS.find((g) => g.key === activeGroup) ?? GROUPS[0];
-  const columns = useMemo(() => buildColumns(group.metrics, t, locale), [group, t, locale]);
-  const tabs = useMemo(() => GROUPS.map((g) => ({ id: g.key, label: t(g.labelKey) })), [t]);
+  const categoryKeys = useMemo(
+    () =>
+      Object.entries(groups)
+        .filter(([, rows]) => rows.length > 0)
+        .map(([key]) => key)
+        .sort((a, b) => Number(a) - Number(b)),
+    [groups],
+  );
+  const selectedCategory =
+    activeCategory !== null && categoryKeys.includes(activeCategory)
+      ? activeCategory
+      : (categoryKeys[0] ?? null);
+  const activeRows = useMemo(
+    () => (selectedCategory !== null ? (groups[selectedCategory] ?? []) : []),
+    [groups, selectedCategory],
+  );
+  const visibleMetrics = useMemo(
+    () => METRIC_ORDER.filter((key) => activeRows.some((row) => row[key] != null)),
+    [activeRows],
+  );
+  const columns = useMemo(
+    () => buildColumns(visibleMetrics, t, locale, masterData),
+    [visibleMetrics, t, locale, masterData],
+  );
+  const tabs = useMemo(
+    () => categoryKeys.map((key) => ({ id: key, label: t(`building_construction.category.${key}`) })),
+    [categoryKeys, t],
+  );
 
   if (error) {
     return <div className="city-gov__message city-gov__message--error">{error}</div>;
@@ -263,16 +301,18 @@ export function CityGovernmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       </section>
 
       <section className="city-gov__agents">
-        <FlatTabs<GroupKey>
-          tabs={tabs}
-          active={activeGroup}
-          onChange={setActiveGroup}
-          label={t("cityGovernment.categories")}
-        />
+        {tabs.length > 0 && selectedCategory !== null && (
+          <FlatTabs<string>
+            tabs={tabs}
+            active={selectedCategory}
+            onChange={setActiveCategory}
+            label={t("cityGovernment.categories")}
+          />
+        )}
         <SortableAgentTable
-          key={activeGroup}
+          key={selectedCategory ?? "empty"}
           columns={columns}
-          rows={groups[activeGroup] ?? []}
+          rows={activeRows}
           emptyText={t("cityGovernment.empty")}
         />
       </section>
