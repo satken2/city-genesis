@@ -800,9 +800,13 @@ public sealed class WeatherQaHost : MonoBehaviour
         controller.Clock.Paused = true;
         Check(!UnityEditor.ShaderUtil.ShaderHasError(Resources.Load<Shader>("Weather/RainStreak")), "rain shader compilation");
         Check(!UnityEditor.ShaderUtil.ShaderHasError(Resources.Load<Shader>("Weather/Snowflake")), "snow shader compilation");
+        var noonLight = new Dictionary<string, float>();
+        var shadowStrength = new Dictionary<string, float>();
         for (int i=0; i<presetCount; i++)
         {
             controller.SelectWeather(i, true, true);
+            noonLight[WeatherPreset.All[i].Id] = sun.intensity;
+            shadowStrength[WeatherPreset.All[i].Id] = sun.shadowStrength;
             if (i == Index("clear"))
                 Check(Mathf.Approximately(sun.intensity, 2.8f), "clear midday sunlight");
             Vector3 expectedSun = new Vector3(Mathf.Sin(controller.Clock.Azimuth * Mathf.Deg2Rad), 0, Mathf.Cos(controller.Clock.Azimuth * Mathf.Deg2Rad));
@@ -820,6 +824,11 @@ public sealed class WeatherQaHost : MonoBehaviour
             Check(!UnityEditor.ShaderUtil.ShaderHasError(RenderSettings.skybox.shader), "sky shader compilation");
             Capture(camera, $"{i:00}");
         }
+        Check(noonLight["fair"] < noonLight["clear"] && noonLight["fair"] > 0.9f * noonLight["clear"]
+            && shadowStrength["fair"] > 0.9f, "晴れは快晴に近い日差しで影がくっきり出る");
+        Check(noonLight["fair"] > noonLight["high_clouds"] && noonLight["high_clouds"] > noonLight["broken_clouds"],
+            "晴れ、薄雲、晴れ間の順に日差しが弱くなる");
+        Check(shadowStrength["overcast"] > shadowStrength["fog"], "曇りは霧よりも影が見える");
         controller.SelectWeather(Index("clear"), true, true);
         // 本体の画質設定を順に読み、プローブの設定値だけでなく窓が実際に受け取る画像の大きさを確かめる。
         var config = runtime.GetType("GraphicsConfig");

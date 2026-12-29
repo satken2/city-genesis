@@ -540,7 +540,7 @@ public sealed class WeatherController : MonoBehaviour
         sun.color = Color.Lerp(sunlight, MoonLight, moon);
         // Exposure is fixed, so lift light falling on the city under cloud like the eye adapts; the sky keeps its own colors.
         float adaptation = Mathf.Pow(ClearIntensity / look.Intensity, AdaptationExponent);
-        // 快晴の高い太陽だけを強める。順応と照り返しには元の光量を使い、日陰と曇天の色を保つ。
+        // 太陽が高く直射光の割合が大きいほど日向を強める。順応と照り返しには元の光量を使う。
         float clearNoon = Mathf.InverseLerp(0.8f, 1f, look.Shadow) * daylight *
             Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(8f, 30f, elevation));
         float direct = Mathf.Lerp(look.Intensity * adaptation, 2.8f, clearNoon);
