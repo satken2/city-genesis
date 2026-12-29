@@ -761,6 +761,7 @@ public sealed class OpenSpaceBuildingMeshBuilder : IBuildingMeshGenerator
                     {
                         path = path, local = matrix, use = prop.Use, lamp = lamp,
                         lotSize = size,
+                        shadows = prop.Part.StartsWith("site_tree", System.StringComparison.Ordinal),
                         parkedCar = prop.Part.StartsWith("site_car", System.StringComparison.Ordinal)
                     });
                 }
