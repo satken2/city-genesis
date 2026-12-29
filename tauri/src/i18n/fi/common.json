@@ -27,7 +27,8 @@
     "colorPresets": "Värimallit",
     "colorHex": "Värikoodi",
     "selectAll": "Valitse kaikki",
-    "deselectAll": "Poista valinnat"
+    "deselectAll": "Poista valinnat",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Suunniteltu",

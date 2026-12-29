@@ -27,7 +27,8 @@
     "colorPresets": "ตัวอย่างสี",
     "colorHex": "รหัสสี",
     "selectAll": "เลือกทั้งหมด",
-    "deselectAll": "ยกเลิกทั้งหมด"
+    "deselectAll": "ยกเลิกทั้งหมด",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "กำลังวางแผน",

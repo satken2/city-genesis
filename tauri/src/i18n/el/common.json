@@ -27,7 +27,8 @@
     "colorPresets": "Δείγματα χρωμάτων",
     "colorHex": "Κωδικός χρώματος",
     "selectAll": "Επιλογή όλων",
-    "deselectAll": "Αποεπιλογή όλων"
+    "deselectAll": "Αποεπιλογή όλων",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Σε σχεδιασμό",

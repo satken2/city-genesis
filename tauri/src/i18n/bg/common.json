@@ -27,7 +27,8 @@
     "colorPresets": "Цветови мостри",
     "colorHex": "Код на цвета",
     "selectAll": "Избери всички",
-    "deselectAll": "Премахни избора"
+    "deselectAll": "Премахни избора",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Планирано",

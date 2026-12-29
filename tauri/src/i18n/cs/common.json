@@ -27,7 +27,8 @@
     "colorPresets": "Vzorník barev",
     "colorHex": "Kód barvy",
     "selectAll": "Vybrat vše",
-    "deselectAll": "Zrušit výběr"
+    "deselectAll": "Zrušit výběr",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Plánováno",

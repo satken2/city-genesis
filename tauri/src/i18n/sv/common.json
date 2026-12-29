@@ -27,7 +27,8 @@
     "colorPresets": "Färgmallar",
     "colorHex": "Färgkod",
     "selectAll": "Markera alla",
-    "deselectAll": "Avmarkera alla"
+    "deselectAll": "Avmarkera alla",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Planerad",

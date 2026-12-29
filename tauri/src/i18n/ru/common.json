@@ -27,7 +27,8 @@
     "colorPresets": "Образцы цветов",
     "colorHex": "Код цвета",
     "selectAll": "Выбрать все",
-    "deselectAll": "Снять выбор"
+    "deselectAll": "Снять выбор",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Запланировано",

@@ -27,7 +27,8 @@
     "colorPresets": "Színminták",
     "colorHex": "Színkód",
     "selectAll": "Összes kijelölése",
-    "deselectAll": "Kijelölés törlése"
+    "deselectAll": "Kijelölés törlése",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Tervezett",

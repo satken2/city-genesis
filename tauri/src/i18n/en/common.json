@@ -27,7 +27,8 @@
     "colorPresets": "Color presets",
     "colorHex": "Color code",
     "selectAll": "Select all",
-    "deselectAll": "Deselect all"
+    "deselectAll": "Deselect all",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Planned",

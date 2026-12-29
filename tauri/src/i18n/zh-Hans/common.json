@@ -27,7 +27,8 @@
     "colorPresets": "预设颜色",
     "colorHex": "颜色代码",
     "selectAll": "全选",
-    "deselectAll": "取消全选"
+    "deselectAll": "取消全选",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "规划中",

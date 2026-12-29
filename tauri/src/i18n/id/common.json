@@ -27,7 +27,8 @@
     "colorPresets": "Contoh warna",
     "colorHex": "Kode warna",
     "selectAll": "Pilih semua",
-    "deselectAll": "Batalkan semua"
+    "deselectAll": "Batalkan semua",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Direncanakan",

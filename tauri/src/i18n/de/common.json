@@ -27,7 +27,8 @@
     "colorPresets": "Farbvorlagen",
     "colorHex": "Farbcode",
     "selectAll": "Alle auswählen",
-    "deselectAll": "Auswahl aufheben"
+    "deselectAll": "Auswahl aufheben",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Geplant",

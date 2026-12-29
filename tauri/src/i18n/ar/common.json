@@ -27,7 +27,8 @@
     "colorPresets": "عينات الألوان",
     "colorHex": "رمز اللون",
     "selectAll": "تحديد الكل",
-    "deselectAll": "إلغاء تحديد الكل"
+    "deselectAll": "إلغاء تحديد الكل",
+    "entityId": "المعرّف: {{id}}"
   },
   "status": {
     "0": "مخطط",

@@ -27,7 +27,8 @@
     "colorPresets": "Colores predefinidos",
     "colorHex": "Código de color",
     "selectAll": "Seleccionar todo",
-    "deselectAll": "Deseleccionar todo"
+    "deselectAll": "Deseleccionar todo",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "En planeación",

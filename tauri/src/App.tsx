@@ -388,6 +388,19 @@ function App() {
   const ExtraWindow = extraWindow(appWindow.label);
   const connectionBlocked = !backendConnected && windowKind !== "topmenu" && windowKind !== "opening-caption" && windowKind !== "system-tray"
     && !["settings", "credits"].includes(context?.window_type ?? "");
+  // Show the displayed entity ID in the bottom-end footer for single-entity detail panels
+  // (single_per_entity windows with a fetch definition). Prefer displayedEntityId because
+  // AgentDetailPanel can navigate between agents inside the same window.
+  const detailEntityId =
+    windowKind === "popup" &&
+    context &&
+    context.definition.policy === "single_per_entity" &&
+    Boolean(context.definition.fetch) &&
+    !context.definition.chromeless &&
+    !context.definition.empty_shell &&
+    !context.definition.html_path
+      ? (displayedEntityId ?? context.entity?.id) || undefined
+      : undefined;
 
   return (
     <MasterDataProvider apiBaseUrl={apiBaseUrl} connected={backendConnected}>
@@ -439,7 +452,15 @@ function App() {
           />
         </Suspense>
       ) : windowKind === "popup" && context ? (
-        <main className={context.definition.chromeless ? "popup-shell popup-shell--chromeless" : "popup-shell"}>
+        <main
+          className={[
+            "popup-shell",
+            context.definition.chromeless && "popup-shell--chromeless",
+            detailEntityId && "popup-shell--with-footer",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           {!context.definition.chromeless && <header className="titlebar">
             <div
               className="titlebar-drag-region"
@@ -806,6 +827,11 @@ function App() {
             )}
             </Suspense>
           </section>
+          {detailEntityId && (
+            <footer className="popup-entity-id">
+              {t("common.entityId", { id: detailEntityId })}
+            </footer>
+          )}
         </main>
       ) : (
         <main className="host-shell">

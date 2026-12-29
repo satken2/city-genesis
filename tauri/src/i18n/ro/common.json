@@ -27,7 +27,8 @@
     "colorPresets": "Culori predefinite",
     "colorHex": "Cod de culoare",
     "selectAll": "Selectează tot",
-    "deselectAll": "Deselectează tot"
+    "deselectAll": "Deselectează tot",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Planificat",

@@ -27,7 +27,8 @@
     "colorPresets": "Kleurstalen",
     "colorHex": "Kleurcode",
     "selectAll": "Alles selecteren",
-    "deselectAll": "Alles deselecteren"
+    "deselectAll": "Alles deselecteren",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Gepland",

@@ -27,7 +27,8 @@
     "colorPresets": "Màu mẫu",
     "colorHex": "Mã màu",
     "selectAll": "Chọn tất cả",
-    "deselectAll": "Bỏ chọn tất cả"
+    "deselectAll": "Bỏ chọn tất cả",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Đang lên kế hoạch",

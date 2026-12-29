@@ -673,6 +673,26 @@ td {
   grid-template-rows: 1fr;
 }
 
+.popup-shell--with-footer {
+  grid-template-rows: 32px minmax(0, 1fr) auto;
+}
+
+.popup-shell--with-footer > .content {
+  padding-block-end: 4px;
+}
+
+/* Entity ID footer placed at the bottom-end corner of single-entity detail panels. */
+.popup-entity-id {
+  padding-block: 0 6px;
+  padding-inline: 10px;
+  text-align: end;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--ui-text-muted);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
 .host-shell {
   height: 100%;
   display: grid;

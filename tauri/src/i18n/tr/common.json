@@ -27,7 +27,8 @@
     "colorPresets": "Renk örnekleri",
     "colorHex": "Renk kodu",
     "selectAll": "Tümünü seç",
-    "deselectAll": "Tüm seçimi kaldır"
+    "deselectAll": "Tüm seçimi kaldır",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Planlandı",

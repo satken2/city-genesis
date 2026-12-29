@@ -27,7 +27,8 @@
     "colorPresets": "Fargeprøver",
     "colorHex": "Fargekode",
     "selectAll": "Velg alle",
-    "deselectAll": "Fjern alle valg"
+    "deselectAll": "Fjern alle valg",
+    "entityId": "ID: {{id}}"
   },
   "status": {
     "0": "Planlagt",
