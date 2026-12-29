@@ -208,8 +208,20 @@
         "evidence": "Experiências turísticas recebidas: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Os turistas não têm lazer suficiente",
-        "evidence": "Lazer recebido: {{percent}}%"
+        "title": "Os turistas não desfrutam o suficiente de restauração, compras e lazer",
+        "evidence": "Consumo durante a estadia satisfeito: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "O ambiente dos alojamentos é fraco",
+        "evidence": "Conforto do alojamento: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "A segurança pública é fraca onde os turistas se alojam e visitam",
+        "evidence": "Segurança durante a estadia: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "O saneamento é fraco onde os turistas se alojam e visitam",
+        "evidence": "Saneamento durante a estadia: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Investigar as causas da falta de manutenção",
       "high_water": "Investigar as causas da falta de água em alta",
       "high_electricity": "Investigar as causas da falta de energia em alta tensão",
-      "facility": "Investigar este equipamento"
+      "facility": "Investigar este equipamento",
+      "sanitation": "Investigar causas do saneamento deficiente"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicadores",

@@ -208,8 +208,20 @@
         "evidence": "Tourism experiences received: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Tourists are not getting enough leisure",
-        "evidence": "Leisure received: {{percent}}%"
+        "title": "Tourists are not getting enough dining, shopping, and leisure",
+        "evidence": "Stay consumption fulfilled: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "Lodging living conditions are poor",
+        "evidence": "Lodging comfort: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "Public safety is poor where tourists stay and visit",
+        "evidence": "Safety during stay: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "Sanitation is poor where tourists stay and visit",
+        "evidence": "Sanitation during stay: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Investigate causes of the upkeep shortage",
       "high_water": "Investigate causes of the bulk water shortage",
       "high_electricity": "Investigate causes of the high-voltage power shortage",
-      "facility": "Investigate this facility"
+      "facility": "Investigate this facility",
+      "sanitation": "Investigate causes of poor sanitation"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicators",

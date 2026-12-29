@@ -208,8 +208,20 @@
         "evidence": "Turisztikai élmények teljesülése: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "A turisták nem kapnak elég szórakozást és szabadidős lehetőséget",
-        "evidence": "Szórakozás és szabadidő teljesülése: {{percent}}%"
+        "title": "A turisták nem jutnak elég vendéglátáshoz, vásárláshoz és kikapcsolódáshoz",
+        "evidence": "Tartózkodási fogyasztás teljesítése: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "A szálláshelyek lakókörnyezete rossz",
+        "evidence": "Szálláshely kényelme: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "A közbiztonság gyenge a turisták szállás- és látogatási helyein",
+        "evidence": "Biztonság a tartózkodás alatt: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "A higiénia rossz a turisták szállás- és látogatási helyein",
+        "evidence": "Higiénia a tartózkodás alatt: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "A fenntartási hiány okainak vizsgálata",
       "high_water": "A nagynyomású víz hiányának vizsgálata",
       "high_electricity": "A nagyfeszültségű áram hiányának vizsgálata",
-      "facility": "A létesítmény problémáinak vizsgálata"
+      "facility": "A létesítmény problémáinak vizsgálata",
+      "sanitation": "A rossz higiénia okainak vizsgálata"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Mutatók",

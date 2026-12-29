@@ -208,8 +208,20 @@
         "evidence": "Toeristische belevingen ontvangen: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Toeristen krijgen te weinig ontspanning en vrije tijd",
-        "evidence": "Ontspanning en vrije tijd ontvangen: {{percent}}%"
+        "title": "Toeristen krijgen niet genoeg horeca, winkels en vrijetijdsbesteding",
+        "evidence": "Vervulde verblijfsconsumptie: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "De woonomgeving van de accommodaties is slecht",
+        "evidence": "Comfort van de accommodatie: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "De openbare veiligheid is slecht waar toeristen verblijven en komen",
+        "evidence": "Veiligheid tijdens verblijf: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "De hygiëne is slecht waar toeristen verblijven en komen",
+        "evidence": "Hygiëne tijdens verblijf: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Oorzaken van het onderhoudstekort onderzoeken",
       "high_water": "Oorzaken van het tekort aan hogedrukwater onderzoeken",
       "high_electricity": "Oorzaken van het tekort aan hoogspanningsstroom onderzoeken",
-      "facility": "Deze voorziening onderzoeken"
+      "facility": "Deze voorziening onderzoeken",
+      "sanitation": "Oorzaken van slechte hygiëne onderzoeken"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicatoren",

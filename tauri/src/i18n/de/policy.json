@@ -208,8 +208,20 @@
         "evidence": "Erfüllung bei Tourismuserlebnissen: {{percent}} %"
       },
       "tourism_leisure_short": {
-        "title": "Touristen erhalten nicht genug Unterhaltung und Freizeit",
-        "evidence": "Erfüllung bei Unterhaltung und Freizeit: {{percent}} %"
+        "title": "Touristen erhalten nicht genug Gastronomie, Einkaufsmöglichkeiten und Freizeit",
+        "evidence": "Deckung des Aufenthaltskonsums: {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Das Wohnumfeld der Unterkünfte ist schlecht",
+        "evidence": "Komfort der Unterkunft: {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "Die öffentliche Sicherheit an Unterkünften und Besuchsorten ist schlecht",
+        "evidence": "Sicherheit während des Aufenthalts: {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "Die Hygiene an Unterkünften und Besuchsorten ist schlecht",
+        "evidence": "Hygiene während des Aufenthalts: {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Ursachen des mangelnden Unterhalts untersuchen",
       "high_water": "Ursachen des Hochdruckwassermangels untersuchen",
       "high_electricity": "Ursachen des Hochspannungsmangels untersuchen",
-      "facility": "Ursachen bei dieser Einrichtung untersuchen"
+      "facility": "Ursachen bei dieser Einrichtung untersuchen",
+      "sanitation": "Ursachen für schlechte Hygiene untersuchen"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Kennzahlen",

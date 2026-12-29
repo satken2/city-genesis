@@ -208,8 +208,20 @@
         "evidence": "观光体验满足 {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "游客未能获得足够的娱乐休闲",
-        "evidence": "娱乐休闲满足 {{percent}}%"
+        "title": "游客未能充分享受餐饮、购物与娱乐",
+        "evidence": "停留期间消费满足：{{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "住宿设施的居住环境不佳",
+        "evidence": "住宿舒适度：{{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "游客住宿地或到访地的治安不佳",
+        "evidence": "停留期间安全度：{{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "游客住宿地或到访地的卫生不佳",
+        "evidence": "停留期间卫生状况：{{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "调查设施养护不足的原因",
       "high_water": "调查高压供水不足的原因",
       "high_electricity": "调查高压电力不足的原因",
-      "facility": "调查此设施的原因"
+      "facility": "调查此设施的原因",
+      "sanitation": "调查卫生恶化的原因"
     },
     "facilityFinding": "{{facility}}：{{title}}",
     "indicatorsTitle": "指标",

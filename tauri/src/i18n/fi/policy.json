@@ -208,8 +208,20 @@
         "evidence": "Matkailuelämyksiä saatu: {{percent}} %"
       },
       "tourism_leisure_short": {
-        "title": "Matkailijat eivät saa tarpeeksi viihdettä ja vapaa-ajan palveluja",
-        "evidence": "Viihdettä ja vapaa-aikaa saatu: {{percent}} %"
+        "title": "Matkailijat eivät saa riittävästi ravintoloita, ostoksia ja vapaa-aikaa",
+        "evidence": "Oleskelun kulutuksen toteuma: {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Majoituspaikkojen asuinympäristö on huono",
+        "evidence": "Majoituksen mukavuus: {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "Yleinen turvallisuus on heikko matkailijoiden majoitus- ja käyntipaikoissa",
+        "evidence": "Turvallisuus oleskelun aikana: {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "Hygienia on huono matkailijoiden majoitus- ja käyntipaikoissa",
+        "evidence": "Hygienia oleskelun aikana: {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Tutki ylläpitovajeen syitä",
       "high_water": "Tutki runkovesipulan syitä",
       "high_electricity": "Tutki suurjännitesähkön pulan syitä",
-      "facility": "Tutki tätä laitosta"
+      "facility": "Tutki tätä laitosta",
+      "sanitation": "Tutki heikon hygienian syitä"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Mittarit",

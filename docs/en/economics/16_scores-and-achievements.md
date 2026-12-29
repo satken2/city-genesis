@@ -11,7 +11,7 @@ Household quality of life (`qol_score`) describes residents' lives along four di
 | Health | Healthy lives supported by nutrition, sanitation, and medical care |
 | Comfort | Home size and quality, quiet, sunlight, public safety, and nearby nature |
 
-Satisfaction depends on income, available products and services, and living conditions ([consumption](11_consumption.md), [environment](13_environment.md)). Longer working hours increase labor but reduce leisure and burden health. Both economic output and daily life matter.
+Satisfaction depends on income, available products and services, and living conditions ([consumption](11_consumption.md), [environment](13_environment.md)). Poor public safety or sanitation at home or at places visited for work, school, and shopping also lowers overall satisfaction. Longer working hours increase labor but reduce leisure and burden health. Both economic output and daily life matter.
 
 ## 16.2. Governance score
 

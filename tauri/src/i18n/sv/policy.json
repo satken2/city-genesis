@@ -208,8 +208,20 @@
         "evidence": "Turistupplevelser: {{percent}} % av behovet"
       },
       "tourism_leisure_short": {
-        "title": "Turisterna får inte tillräckligt med nöje och fritid",
-        "evidence": "Nöje och fritid: {{percent}} % av behovet"
+        "title": "Turister får inte tillräckligt med restauranger, shopping och nöjen",
+        "evidence": "Uppfylld vistelsekonsumtion: {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Boendemiljön vid boendena är dålig",
+        "evidence": "Boendekomfort: {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "Tryggheten är låg där turister bor och besöker",
+        "evidence": "Trygghet under vistelsen: {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "Hygienen är dålig där turister bor och besöker",
+        "evidence": "Hygien under vistelsen: {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Undersök orsakerna till det bristande underhållet",
       "high_water": "Undersök orsakerna till bristen på högtrycksvatten",
       "high_electricity": "Undersök orsakerna till bristen på högspänningsel",
-      "facility": "Undersök den här anläggningen"
+      "facility": "Undersök den här anläggningen",
+      "sanitation": "Undersök orsaker till dålig hygien"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indikatorer",

@@ -208,8 +208,20 @@
         "evidence": "Expériences touristiques reçues : {{percent}} %"
       },
       "tourism_leisure_short": {
-        "title": "Les touristes ne reçoivent pas assez de loisirs",
-        "evidence": "Loisirs reçus : {{percent}} %"
+        "title": "Les touristes manquent de restauration, de commerces et de loisirs",
+        "evidence": "Consommation durant le séjour satisfaite : {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Le cadre de vie de l'hébergement est médiocre",
+        "evidence": "Confort de l'hébergement : {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "La sécurité est mauvaise là où les touristes séjournent et se rendent",
+        "evidence": "Sécurité durant le séjour : {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "La salubrité est mauvaise là où les touristes séjournent et se rendent",
+        "evidence": "Salubrité durant le séjour : {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Examiner les causes du manque d’entretien courant",
       "high_water": "Examiner les causes du manque d’eau brute",
       "high_electricity": "Examiner les causes du manque de haute tension",
-      "facility": "Examiner cette installation"
+      "facility": "Examiner cette installation",
+      "sanitation": "Examiner les causes de l'insalubrité"
     },
     "facilityFinding": "{{facility}} : {{title}}",
     "indicatorsTitle": "Indicateurs",

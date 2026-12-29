@@ -208,8 +208,20 @@
         "evidence": "観光体験の充足 {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "娯楽・余暇を十分に受け取れていない",
-        "evidence": "娯楽・余暇の充足 {{percent}}%"
+        "title": "飲食・買い物・娯楽を十分に楽しめていない",
+        "evidence": "滞在中の消費充足 {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "宿泊先の住環境が良くない",
+        "evidence": "宿泊先の快適さ {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "滞在先や訪問先の治安が悪い",
+        "evidence": "滞在中の安全度 {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "滞在先や訪問先の衛生が悪い",
+        "evidence": "滞在中の衛生状態 {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "施設の維持の不足の原因を調査",
       "high_water": "高圧水道の不足の原因を調査",
       "high_electricity": "高圧電力の不足の原因を調査",
-      "facility": "この施設の原因を調査"
+      "facility": "この施設の原因を調査",
+      "sanitation": "衛生悪化の原因を調査"
     },
     "facilityFinding": "{{facility}}：{{title}}",
     "indicatorsTitle": "指標",

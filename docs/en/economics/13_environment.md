@@ -10,7 +10,7 @@ The living environment describes how suitable land is for households. A parcel's
 | --- | --- |
 | Noise | Sound from traffic, facility activity, and airport flights |
 | Air pollution | Exhaust, odors, dust, and other contamination from traffic and facilities |
-| Public safety | Local safety, also related to the likelihood of crime |
+| Public safety | Local safety; operating police stations mitigate deterioration within their coverage area up to a cap |
 | Sunlight | Exposure affected by shadows from surrounding buildings and crowding within dwellings |
 | Nature | How much forest remains nearby, and how many parks with green space there are |
 
@@ -19,11 +19,11 @@ Forest is lost when land is developed. Nature counts the parts of scattered tree
 
 ## 13.3. Sanitation
 
-Insufficient sewage treatment or waste collection worsens sanitation and harms residents' health. Effects accumulate over time, and recovery takes time even after supply is restored. Medical care supports recovery but cannot replace sewage treatment or waste management.
+Insufficient sewage treatment or waste collection worsens sanitation and harms residents' health and satisfaction as well as tourists' satisfaction. Effects accumulate over time, and recovery takes time even after supply is restored. Medical care supports recovery but cannot replace sewage treatment or waste management.
 
 At a landfill, the garbage taken in piles up and the terrain itself becomes a gentle hill. The hill remains after the facility disappears, affecting the landscape and future land use.
 
 ## 13.4. Effects on daily life
 
-Noise, public safety, sunlight, and nature affect comfort; air pollution and sanitation affect health. The living environment influences housing choices, satisfaction, and mortality risk ([scores and achievements](16_scores-and-achievements.md), [households](07_households.md)).
+Noise, public safety, sunlight, and nature affect comfort; air pollution and sanitation affect health. In addition, public safety and sanitation not only at homes and hotels but also at places visited for commuting, school, shopping, and sightseeing affect resident health and both resident and tourist satisfaction. The living environment influences housing choices, quality of life, and mortality risk ([scores and achievements](16_scores-and-achievements.md), [households](07_households.md), [tourism](20_tourism.md)).
 

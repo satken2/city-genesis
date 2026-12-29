@@ -208,8 +208,20 @@
         "evidence": "Turizm deneyiminin karşılanma oranı: %{{percent}}"
       },
       "tourism_leisure_short": {
-        "title": "Turistlerin eğlence ve boş zaman ihtiyacı karşılanmıyor",
-        "evidence": "Eğlence ve boş zamanın karşılanma oranı: %{{percent}}"
+        "title": "Turistler yeme-içme, alışveriş ve eğlenceden yeterince yararlanamıyor",
+        "evidence": "Konaklama tüketimi karşılama: %{{percent}}"
+      },
+      "tourism_comfort_short": {
+        "title": "Konaklama yerlerinin yaşam çevresi kötü",
+        "evidence": "Konaklama konforu: %{{percent}}"
+      },
+      "tourism_safety_low": {
+        "title": "Turistlerin kaldığı ve gezdiği yerlerde kamu güvenliği düşük",
+        "evidence": "Konaklama sırasında güvenlik: %{{percent}}"
+      },
+      "tourism_sanitation_low": {
+        "title": "Turistlerin kaldığı ve gezdiği yerlerde hijyen kötü",
+        "evidence": "Konaklama sırasında hijyen: %{{percent}}"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Tesis bakımı eksikliğinin nedenlerini incele",
       "high_water": "Yüksek basınçlı su sıkıntısının nedenlerini incele",
       "high_electricity": "Yüksek gerilim elektrik sıkıntısının nedenlerini incele",
-      "facility": "Bu tesisi incele"
+      "facility": "Bu tesisi incele",
+      "sanitation": "Hijyen sorunlarının nedenlerini incele"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Göstergeler",

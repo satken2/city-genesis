@@ -208,8 +208,20 @@
         "evidence": "Modtagne turistoplevelser: {{percent}} %"
       },
       "tourism_leisure_short": {
-        "title": "Turisterne får ikke nok underholdning og fritid",
-        "evidence": "Modtaget underholdning og fritid: {{percent}} %"
+        "title": "Turister får ikke nok spisesteder, indkøb og fritid",
+        "evidence": "Opfyldt opholdsforbrug: {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Bomiljøet ved overnatningsstederne er dårligt",
+        "evidence": "Overnatningskomfort: {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "Trygheden er lav, hvor turister bor og færdes",
+        "evidence": "Tryghed under opholdet: {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "Hygiejnen er dårlig, hvor turister bor og færdes",
+        "evidence": "Hygiejne under opholdet: {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Undersøg årsager til manglende drift",
       "high_water": "Undersøg årsager til mangel på råvand",
       "high_electricity": "Undersøg årsager til mangel på højspændingsstrøm",
-      "facility": "Undersøg dette anlæg"
+      "facility": "Undersøg dette anlæg",
+      "sanitation": "Undersøg årsager til dårlig hygiejne"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indikatorer",

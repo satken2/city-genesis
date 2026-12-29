@@ -208,8 +208,20 @@
         "evidence": "Zaspokojenie wrażeń turystycznych: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Turyści nie otrzymują dość rozrywki i wypoczynku",
-        "evidence": "Zaspokojenie rozrywki i wypoczynku: {{percent}}%"
+        "title": "Turyści nie mają wystarczającego dostępu do gastronomii, zakupów i rozrywki",
+        "evidence": "Zaspokojenie konsumpcji podczas pobytu: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "Warunki wokół miejsc noclegowych są złe",
+        "evidence": "Komfort noclegu: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "Bezpieczeństwo publiczne w miejscach pobytu i zwiedzania jest niskie",
+        "evidence": "Bezpieczeństwo podczas pobytu: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "Stan sanitarny w miejscach pobytu i zwiedzania jest zły",
+        "evidence": "Stan sanitarny podczas pobytu: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Zbadaj przyczyny niedostatecznego utrzymania obiektów",
       "high_water": "Zbadaj przyczyny niedoboru wody magistralnej",
       "high_electricity": "Zbadaj przyczyny niedoboru energii wysokiego napięcia",
-      "facility": "Zbadaj przyczyny problemów tego obiektu"
+      "facility": "Zbadaj przyczyny problemów tego obiektu",
+      "sanitation": "Zbadaj przyczyny złego stanu sanitarnego"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Wskaźniki",

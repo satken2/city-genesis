@@ -208,8 +208,20 @@
         "evidence": "관광 체험 충족 {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "오락·여가를 충분히 받지 못함",
-        "evidence": "오락·여가 충족 {{percent}}%"
+        "title": "관광객이 외식·쇼핑·여가를 충분히 즐기지 못하고 있음",
+        "evidence": "체류 중 소비 충족 {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "숙박 시설의 주거 환경이 좋지 않음",
+        "evidence": "숙박 쾌적도 {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "숙박지나 방문지의 치안이 좋지 않음",
+        "evidence": "체류 중 안전도 {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "숙박지나 방문지의 위생이 좋지 않음",
+        "evidence": "체류 중 위생 상태 {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "시설 유지관리 부족 원인 조사",
       "high_water": "고압 수도 부족 원인 조사",
       "high_electricity": "고압 전력 부족 원인 조사",
-      "facility": "이 시설의 원인 조사"
+      "facility": "이 시설의 원인 조사",
+      "sanitation": "위생 악화의 원인을 조사"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "지표",

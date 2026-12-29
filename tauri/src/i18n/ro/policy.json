@@ -208,8 +208,20 @@
         "evidence": "Experiențe turistice primite: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Turiștii nu au destule activități de divertisment și timp liber",
-        "evidence": "Divertisment și timp liber primite: {{percent}}%"
+        "title": "Turiștii nu beneficiază suficient de restaurante, cumpărături și divertisment",
+        "evidence": "Consumul pe durata șederii acoperit: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "Condițiile de locuire ale cazărilor sunt slabe",
+        "evidence": "Confortul cazării: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "Siguranța publică este scăzută în locurile unde turiștii stau și vizitează",
+        "evidence": "Siguranța pe durata șederii: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "Salubritatea este slabă în locurile unde turiștii stau și vizitează",
+        "evidence": "Salubritatea pe durata șederii: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Investighează cauzele întreținerii insuficiente",
       "high_water": "Investighează cauzele lipsei de apă de înaltă presiune",
       "high_electricity": "Investighează cauzele lipsei de electricitate de înaltă tensiune",
-      "facility": "Investighează această facilitate"
+      "facility": "Investighează această facilitate",
+      "sanitation": "Investighează cauzele salubrității precare"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Indicatori",

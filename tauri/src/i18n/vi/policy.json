@@ -208,8 +208,20 @@
         "evidence": "Mức đáp ứng trải nghiệm du lịch: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Khách du lịch chưa nhận đủ vui chơi giải trí",
-        "evidence": "Mức đáp ứng vui chơi giải trí: {{percent}}%"
+        "title": "Khách du lịch chưa được đáp ứng đủ ăn uống, mua sắm và giải trí",
+        "evidence": "Mức đáp ứng tiêu dùng khi lưu trú: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "Môi trường lưu trú không tốt",
+        "evidence": "Độ thoải mái của nơi lưu trú: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "An ninh kém tại nơi khách du lịch lưu trú và ghé thăm",
+        "evidence": "Mức độ an toàn khi lưu trú: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "Vệ sinh kém tại nơi khách du lịch lưu trú và ghé thăm",
+        "evidence": "Tình trạng vệ sinh khi lưu trú: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Điều tra nguyên nhân thiếu duy tu công trình",
       "high_water": "Điều tra nguyên nhân thiếu nước cao áp",
       "high_electricity": "Điều tra nguyên nhân thiếu điện cao thế",
-      "facility": "Điều tra nguyên nhân tại công trình này"
+      "facility": "Điều tra nguyên nhân tại công trình này",
+      "sanitation": "Điều tra nguyên nhân vệ sinh kém"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Chỉ số",

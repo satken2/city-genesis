@@ -208,8 +208,20 @@
         "evidence": "Naplnění turistických zážitků: {{percent}} %"
       },
       "tourism_leisure_short": {
-        "title": "Turisté nedostávají dost zábavy a volného času",
-        "evidence": "Naplnění zábavy a volného času: {{percent}} %"
+        "title": "Turisté nemají dostatek stravování, nákupů a zábavy",
+        "evidence": "Pokrytí spotřeby během pobytu: {{percent}} %"
+      },
+      "tourism_comfort_short": {
+        "title": "Obytné prostředí ubytování je špatné",
+        "evidence": "Komfort ubytování: {{percent}} %"
+      },
+      "tourism_safety_low": {
+        "title": "Bezpečnost v místech pobytu a návštěv turistů je nízká",
+        "evidence": "Bezpečnost během pobytu: {{percent}} %"
+      },
+      "tourism_sanitation_low": {
+        "title": "Hygiena v místech pobytu a návštěv turistů je špatná",
+        "evidence": "Hygiena během pobytu: {{percent}} %"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Prošetřit příčiny nedostatečné údržby",
       "high_water": "Prošetřit příčiny nedostatku vysokotlaké vody",
       "high_electricity": "Prošetřit příčiny nedostatku vysokého napětí",
-      "facility": "Prošetřit toto zařízení"
+      "facility": "Prošetřit toto zařízení",
+      "sanitation": "Prozkoumat příčiny špatné hygieny"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Ukazatele",

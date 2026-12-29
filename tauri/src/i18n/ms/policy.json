@@ -208,8 +208,20 @@
         "evidence": "Pengalaman pelancongan yang dipenuhi: {{percent}}%"
       },
       "tourism_leisure_short": {
-        "title": "Pelancong tidak mendapat hiburan dan riadah yang mencukupi",
-        "evidence": "Hiburan dan riadah yang dipenuhi: {{percent}}%"
+        "title": "Pelancong tidak cukup menikmati makanan, beli-belah dan hiburan",
+        "evidence": "Pemenuhan penggunaan semasa menginap: {{percent}}%"
+      },
+      "tourism_comfort_short": {
+        "title": "Persekitaran penginapan tidak baik",
+        "evidence": "Keselesaan penginapan: {{percent}}%"
+      },
+      "tourism_safety_low": {
+        "title": "Keselamatan awam rendah di tempat pelancong menginap dan melawat",
+        "evidence": "Keselamatan semasa menginap: {{percent}}%"
+      },
+      "tourism_sanitation_low": {
+        "title": "Sanitasi buruk di tempat pelancong menginap dan melawat",
+        "evidence": "Sanitasi semasa menginap: {{percent}}%"
       }
     },
     "actions": {
@@ -286,7 +298,8 @@
       "upkeep": "Siasat punca kekurangan penyelenggaraan",
       "high_water": "Siasat punca kekurangan air tekanan tinggi",
       "high_electricity": "Siasat punca kekurangan elektrik voltan tinggi",
-      "facility": "Siasat punca masalah kemudahan ini"
+      "facility": "Siasat punca masalah kemudahan ini",
+      "sanitation": "Siasat punca sanitasi yang buruk"
     },
     "facilityFinding": "{{facility}}: {{title}}",
     "indicatorsTitle": "Penunjuk",

@@ -118,29 +118,31 @@ const VIEW_HAS_INDICATOR: Record<View, boolean> = {
 type CompositionPart = {
   /** dataKey within the chart. */
   id: string;
-  /** Key for the value read from history. */
+  /** Key for the precomputed contribution read from history. */
   source: string;
   /** Series key in VIEW_KEYS. Decides the color and is matched against the metric selection. */
   series: string;
   /** Display-name i18n key. Defaults to series (specified only for bands whose values differ from the original metric). */
   labelKey?: string;
-  /** When specified, multiply by weights[axis]. For metrics whose actual contributions are absent from history. */
+  /** Fallback key and weight axis for history points recorded before `source` existed. */
+  fallbackSource?: string;
   weightAxis?: string;
 };
 
 /**
  * Composition charts by view. Include only combinations whose stacked height equals the view's overall metric.
  *
- * Satisfaction is a weighted sum of four axes, so multiply historical axis values by weights
- * to obtain contributions. Living environment is "average of its elements × housing fulfillment",
- * a product that cannot be decomposed into a sum. The backend therefore records contributions
- * after applying the multiplier (comfort_*), and the UI does no multiplication, avoiding
- * a duplicate implementation of the simulation formula.
+ * Both satisfaction (four axes scaled by the public-safety/sanitation multiplier) and living environment
+ * (average of five factors multiplied by housing adequacy) are products that cannot be decomposed from
+ * axis averages alone. The backend therefore records post-multiplier contributions (`contrib_*` and
+ * `comfort_*`) so the UI never duplicates the simulation formula. Satisfaction falls back to
+ * `satis_* * weights[axis]` only for older history points that predate `contrib_*`.
  */
 const VIEW_COMPOSITION: Partial<Record<View, CompositionPart[]>> = {
   satisfaction: AXES.map((axis) => ({
     id: axis,
-    source: `satis_${axis}`,
+    source: `contrib_${axis}`,
+    fallbackSource: `satis_${axis}`,
     series: `satis_${axis}`,
     weightAxis: axis,
   })),
@@ -391,8 +393,8 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
     }));
   }, [history, chartKeys, i18n.language]);
 
-  // Contributions for the composition chart (100-point scale). Apply the API weights only to satisfaction's four axes
-  // (do not hardcode equal 25% weights in the UI). For Living environment, use recorded contributions directly.
+  // Contributions for the composition chart (100-point scale). Prefer backend-recorded post-multiplier
+  // contributions directly; fall back to `fallbackSource * weights[axis]` only for older save history.
   const weights = data?.weights;
   const compositionData = useMemo(() => {
     if (!composition) return [];
@@ -402,9 +404,16 @@ export function WellbeingTab({ apiBaseUrl, view }: { apiBaseUrl: string; view: V
         label: formatEpochDate(p.date, locale),
       };
       for (const part of composition) {
-        const value = p[part.source];
-        const weight = part.weightAxis ? weights?.[part.weightAxis] ?? 0 : 1;
-        row[part.id] = value == null ? null : value * weight * 100;
+        const recorded = p[part.source];
+        if (recorded != null) {
+          row[part.id] = recorded * 100;
+        } else if (part.fallbackSource != null) {
+          const value = p[part.fallbackSource];
+          const weight = part.weightAxis ? weights?.[part.weightAxis] ?? 0 : 1;
+          row[part.id] = value == null ? null : value * weight * 100;
+        } else {
+          row[part.id] = null;
+        }
       }
       return row;
     });
