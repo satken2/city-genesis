@@ -64,6 +64,8 @@ Travel is described at three levels:
 
 Traffic volume counts passages per day. Roads and tracks have capacities; congestion increases with traffic relative to capacity. Road congestion increases travel times and affects accident risk ([accidents and disasters](14_accidents-and-disasters.md)).
 
+Streets and motorways deteriorate with age and vehicle traffic. Among roads that open at the same time, sections with more vehicle traffic relative to their capacity need repairs sooner.
+
 Street parking beyond the dedicated spaces obstructs automobile traffic. `street_parking_capacity` is a reference capacity for comparing parking quantities, not a set of spaces that vehicles can use without affecting traffic. `path_master.parking_capacity_ratio` expresses dedicated capacity relative to that reference, while `parking_ratio` includes all street parking, including vehicles in dedicated spaces. Road displays and vehicle animation use the adjusted times returned by the core; the frontend must not apply the delay again.
 
 ### Interchanges and junctions
