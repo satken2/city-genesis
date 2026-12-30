@@ -195,7 +195,7 @@ public partial class RoadPlanManager
         if (active)
         {
             connections ??= new PathConnectionView(this, backgroundRenderer, overlayRenderer, color.Value, type);
-            bgDirty |= connections.Refresh(cam, cameraChanged);
+            bgDirty |= connections.Refresh(cam, cameraChanged, earthworkPreview?.Overlay);
         }
         // Also rebuild on actual node cache changes (asynchronous arrivals/deletions).
         bool nodeDataChanged = pathManager != null && pathManager.NodeDataVersion != lastBgNodeDataVersion;

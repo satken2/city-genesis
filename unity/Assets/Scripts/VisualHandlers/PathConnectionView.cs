@@ -101,9 +101,10 @@ internal sealed class PathConnectionView
         Lines.Clear();
     }
 
-    internal bool Refresh(Camera cam, bool cameraChanged)
+    internal bool Refresh(Camera cam, bool cameraChanged, OverlayMeshRenderer earthwork)
     {
         pass.Camera = cam;
+        pass.Earthwork = earthwork;
         var modes = VisualModeHandler.Instance;
         var terrain = Utils.CachedTerrainManager;
         var current = (city.Revision, terrain != null ? terrain.OverviewDataRevision : -1,

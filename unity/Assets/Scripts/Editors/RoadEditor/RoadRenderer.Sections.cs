@@ -47,6 +47,7 @@ public partial class RoadRenderer
                 section.isSection = true;
                 section.previewMeshFilter = go.AddComponent<MeshFilter>();
                 section.previewMeshRenderer = go.AddComponent<MeshRenderer>();
+                PreviewLook.MarkPreview(section.previewMeshRenderer);
                 section.previewMaterial = previewMaterial;
                 sections[index] = section;
             }

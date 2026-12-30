@@ -12,17 +12,22 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
     internal Material Surface { get; }
     private readonly Dictionary<Color32, Material> buildingMaterials = new();
     private static readonly ShaderTagId surfaceTag = new ShaderTagId("PathHeatMap");
+    private static readonly ShaderTagId[] previewTags = {
+        new("UniversalForward"), new("UniversalForwardOnly"), new("SRPDefaultUnlit")
+    };
+    private static readonly int previewSource = Shader.PropertyToID("_PreviewSource");
     private static readonly ShaderTagId fadeDepthTag = new ShaderTagId("BuildingHeatDepth");
     private static readonly ShaderTagId fadeColorTag = new ShaderTagId("BuildingHeatFade");
     private readonly PathConnectionView view;
     private readonly OverlayMeshRenderer background, controls;
     internal Camera Camera { private get; set; }
+    internal OverlayMeshRenderer Earthwork { private get; set; }
     private bool drawing;
 
     private sealed class PassData
     {
         public TextureHandle source;
-        public RendererListHandle surfaces;
+        public RendererListHandle surfaces, previews;
         public PathConnectionPass pass;
     }
 
@@ -103,6 +108,7 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
     private void SetManualDraw(bool manual)
     {
         drawing = manual;
+        if (Earthwork != null) Earthwork.SetManualDraw(manual);
         background.SetManualDraw(manual);
         controls.SetManualDraw(manual);
         foreach (var warning in OverlayMeshRenderer.PlacementWarnings) warning.SetManualDraw(manual);
@@ -152,18 +158,29 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
         {
             data.source = source;
             data.pass = this;
+            var culling = frameData.Get<UniversalRenderingData>().cullResults;
+            var camera = frameData.Get<UniversalCameraData>().camera;
+            // プレビューが画面外でも、街の減彩と案内の描画は必要。
+            builder.AllowPassCulling(false);
+            data.previews = graph.CreateRendererList(new RendererListDesc(previewTags, culling, camera)
+            {
+                renderQueueRange = RenderQueueRange.opaque,
+                renderingLayerMask = PreviewLook.PreviewLayer,
+                sortingCriteria = SortingCriteria.CommonOpaque,
+                overrideMaterial = material,
+                overrideMaterialPassIndex = 2
+            });
+            builder.UseRendererList(data.previews);
             if (view == null)
             {
                 // 地形や高架など、不透明な物体で隠れた面には色を重ねない。
-                var list = new RendererListDesc(surfaceTag, frameData.Get<UniversalRenderingData>().cullResults,
-                    frameData.Get<UniversalCameraData>().camera)
+                var list = new RendererListDesc(surfaceTag, culling, camera)
                 {
                     renderQueueRange = RenderQueueRange.opaque,
                     sortingCriteria = SortingCriteria.CommonOpaque
                 };
                 data.surfaces = graph.CreateRendererList(list);
                 builder.UseRendererList(data.surfaces);
-                builder.AllowPassCulling(false);
             }
             builder.UseTexture(source, AccessFlags.Read);
             builder.SetRenderAttachment(destination, 0);
@@ -172,7 +189,10 @@ internal sealed class PathConnectionPass : ScriptableRenderPass
             {
                 Blitter.BlitTexture(ctx.cmd, d.source, new Vector4(1, 1, 0, 0), d.pass.material, 0);
                 if (d.pass.view == null) ctx.cmd.DrawRendererList(d.surfaces);
-                else d.pass.DrawGuides(ctx.cmd);
+                else DrawOverlay(ctx.cmd, d.pass.Earthwork);
+                d.pass.material.SetTexture(previewSource, d.source);
+                ctx.cmd.DrawRendererList(d.previews);
+                if (d.pass.view != null) d.pass.DrawGuides(ctx.cmd);
             });
         }
         resources.cameraColor = destination;

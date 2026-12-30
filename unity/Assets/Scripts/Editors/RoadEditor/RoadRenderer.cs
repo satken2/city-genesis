@@ -78,6 +78,7 @@ public partial class RoadRenderer : MonoBehaviour
 
         previewMeshRenderer = previewObj.GetComponent<MeshRenderer>();
         if (previewMeshRenderer == null) previewMeshRenderer = previewObj.AddComponent<MeshRenderer>();
+        PreviewLook.MarkPreview(previewMeshRenderer);
 
         // Ensure the existing preview mesh is cleared.
         // Prevent the previous mesh from remaining when reusing the same GameObject.
@@ -237,6 +238,7 @@ public partial class RoadRenderer : MonoBehaviour
                 fallbackObj.transform.SetParent(parent.transform, false);
                 MeshFilter mf = fallbackObj.AddComponent<MeshFilter>();
                 MeshRenderer mr = fallbackObj.AddComponent<MeshRenderer>();
+                PreviewLook.MarkPreview(mr);
                 mf.mesh = meshResult.Mesh;
                 if (previewMaterial != null)
                 {

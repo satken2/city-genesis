@@ -8,6 +8,10 @@ using UnityEngine;
 /// </summary>
 public class PreviewLook : MonoBehaviour
 {
+    // 照明用のビットは残し、街の減彩後に元の色を戻すプレビューだけを識別する。
+    internal const uint PreviewLayer = 1u << 2;
+    internal static void MarkPreview(Renderer renderer) => renderer.renderingLayerMask |= PreviewLayer;
+
     private const float PulsePeriod = 1.6f;
     private const float MinGlow = 0.35f;
 
@@ -40,6 +44,7 @@ public class PreviewLook : MonoBehaviour
     /// <summary>Replaces every material slot of the renderer with the copy of its own material.</summary>
     public static void ApplyTo(Renderer renderer)
     {
+        MarkPreview(renderer);
         Material[] materials = renderer.sharedMaterials;
         for (int i = 0; i < materials.Length; i++) materials[i] = GetTint(materials[i]);
         renderer.sharedMaterials = materials;

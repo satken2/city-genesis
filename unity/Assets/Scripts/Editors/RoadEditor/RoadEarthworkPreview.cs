@@ -29,6 +29,7 @@ public sealed class RoadEarthworkPreview : MonoBehaviour
     float changedAt;
     bool busy;
     OverlayMeshRenderer earthworkOverlay;
+    internal OverlayMeshRenderer Overlay => earthworkOverlay;
     readonly List<Vector3> meshVerts = new List<Vector3>();
     readonly List<Color> meshColors = new List<Color>();
 
@@ -142,7 +143,7 @@ public sealed class RoadEarthworkPreview : MonoBehaviour
         if (earthworkOverlay == null)
         {
             earthworkOverlay = OverlayMeshRenderer.Create("RoadEarthworkPreviewOverlay", alwaysOnTop: false, parent: transform);
-            // 道路プレビュー本体(Transparent=3000)や編集ガイド(Transparent+100)より奥に描いて重なりを見やすくする。
+            // 接続案内を使わない通常描画でも、ほかの半透明の案内より先に合成する。
             if (earthworkOverlay.Material != null)
                 earthworkOverlay.Material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent - 10;
         }

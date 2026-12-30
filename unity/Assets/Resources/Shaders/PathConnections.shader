@@ -55,5 +55,29 @@ Shader "Hidden/CityGenesis/PathConnections"
             }
             ENDHLSL
         }
+
+        // 元の深度に一致する面だけ、照明・テクスチャ・発光を含む減彩前の色に戻す。
+        Pass
+        {
+            Name "Preview"
+            ZTest Equal Cull Off
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            TEXTURE2D_X(_PreviewSource);
+
+            float4 Vert(float3 position : POSITION) : SV_POSITION
+            {
+                return TransformObjectToHClip(position);
+            }
+
+            half4 Frag(float4 position : SV_POSITION) : SV_Target
+            {
+                return LOAD_TEXTURE2D_X(_PreviewSource, uint2(position.xy));
+            }
+            ENDHLSL
+        }
     }
 }
