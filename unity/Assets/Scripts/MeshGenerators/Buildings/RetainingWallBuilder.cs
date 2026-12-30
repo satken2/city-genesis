@@ -30,8 +30,10 @@ public static class RetainingWallBuilder
         if (parcel == null || parcel.Length < 3 || !SiteGrading.Grades(data, summary)) return;
         float strip = SiteGrading.StripWidth(summary);
         if (strip <= 0f) return;
+        // 外構の生成時には建物本体の描画LODが解除されている。
+        bool close = BuildingMeshUtils.CurrentDrawLod == DrawLod.Close;
         jobs.Add((meshes, materials, temporary) =>
-            Append(parcel, SiteGrading.Banked(summary, parcel, center), strip, center, meshes, materials, temporary));
+            Append(parcel, SiteGrading.Banked(summary, parcel, center), strip, center, meshes, materials, temporary, close));
     }
 
     /// <summary>
@@ -39,7 +41,7 @@ public static class RetainingWallBuilder
     /// 頂点の高さは平らな地盤(建物の中心の地面)を 0 とする。
     /// </summary>
     static void Append(Vector2[] parcel, bool[] banked, float strip, Vector3 center,
-        List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary)
+        List<CombineInstance> meshes, List<Material> materials, List<Mesh> temporary, bool close)
     {
         if (WallMaterial == null || !Utils.TryGetTerrainGrid(center, out _, out Vector2 grid)) return;
         int count = parcel.Length;
@@ -178,6 +180,7 @@ public static class RetainingWallBuilder
         var normals = new List<Vector3>();
         var uvs = new List<Vector2>();
         var faces = new List<int>();
+        var finish = close ? new RetainingWallFinish(vertices, uvs, faces, Matrix4x4.identity) : null;
         // 凸な面を1枚足す。facing の側が表。UV は uAxis・vAxis へのワールド座標の射影(1m=1)。
         void Face(Vector3 facing, Vector3 uAxis, Vector3 vAxis, params Vector3[] ring)
         {
@@ -218,25 +221,167 @@ public static class RetainingWallBuilder
             Vector3[] p = Section(a), q = Section(b);
             Vector2 heading = (origin[b] - origin[a]).normalized;
             Vector3 along = new Vector3(heading.x, 0f, heading.y), toLow = new Vector3(-heading.y, 0f, heading.x) * s;
+            bool start = side[(a - PanelSamples + total) % total] != s, end = side[b] != s;
+            if (close)
+            {
+                finish.Panel(p, q, start, end, s > 0f, 0, 0, along, center);
+                continue;
+            }
             // 面と裾・背面は V を高さに取り、ブロックの段が水平に並ぶ。
             Face(Vector3.up, along, toLow, p[0], q[0], q[1], p[1]);
             Face(Vector3.up + toLow, along, Vector3.up, p[1], q[1], q[2], p[2]);
             Face(toLow, along, Vector3.up, p[2], q[2], q[3], p[3]);
             Face(-toLow, along, Vector3.up, p[4], q[4], q[0], p[0]);
             // 隣に同じ向きの擁壁が続かない端は断面でふさぐ。
-            if (side[(a - PanelSamples + total) % total] != s) Face(-along, toLow, Vector3.up, p);
-            if (side[b] != s) Face(along, toLow, Vector3.up, q);
+            if (start) Face(-along, toLow, Vector3.up, p);
+            if (end) Face(along, toLow, Vector3.up, q);
         }
         if (faces.Count == 0) return;
 
         var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
         mesh.SetVertices(vertices);
-        mesh.SetNormals(normals);
         mesh.SetUVs(0, uvs);
         mesh.SetTriangles(faces, 0);
+        if (close) finish.Apply(mesh);
+        else mesh.SetNormals(normals);
         mesh.RecalculateBounds();
         meshes.Add(new CombineInstance { mesh = mesh, subMeshIndex = 0, transform = Matrix4x4.identity });
         materials.Add(material);
         temporary.Add(mesh);
+    }
+}
+
+// 接写用の天端と小口。UV2 に角を落とす前の位置への差分を残し、軽量では面取りの帯を
+// 幅ゼロに戻す。画質変更時に地形を再計測せず、影と深度も同じ輪郭にする。
+internal sealed class RetainingWallFinish
+{
+    const float Chamfer = .022f;
+    readonly List<Vector3> vertices;
+    readonly List<Vector2> uv;
+    readonly List<int> faces;
+    readonly Matrix4x4 local;
+    readonly List<Vector4> corners = new();
+
+    internal RetainingWallFinish(List<Vector3> vertices, List<Vector2> uv, List<int> faces, Matrix4x4 local)
+    {
+        this.vertices = vertices;
+        this.uv = uv;
+        this.faces = faces;
+        this.local = local;
+    }
+
+    internal void Apply(Mesh mesh)
+    {
+        mesh.SetUVs(2, corners);
+        mesh.RecalculateNormals();
+    }
+
+    readonly struct Point
+    {
+        public readonly Vector3 sharp, cut;
+        public Point(Vector3 sharp, Vector3 cut) { this.sharp = sharp; this.cut = cut; }
+    }
+
+    // 断面は背面上端、天端の前縁、斜面の裾、前後の底の順。道路の断面は背面の底から始まる。
+    internal void Panel(Vector3[] a, Vector3[] b, bool start, bool end, bool flip, float from, float to,
+        Vector3 along = default, Vector3 center = default, bool bevelStart = true, bool bevelEnd = true)
+    {
+        bool road = along == Vector3.zero;
+        int offset = road ? 1 : 0;
+        float length = Vector3.Distance(a[offset], b[offset]);
+        float trim = Mathf.Min(Chamfer, length * .1f);
+        float fraction = trim / Mathf.Max(.001f, length);
+
+        void Vertex(Point p, Vector2 tex, bool plain)
+        {
+            vertices.Add(local.MultiplyPoint3x4(p.cut));
+            uv.Add(tex);
+            Vector3 delta = local.MultiplyVector(p.sharp - p.cut);
+            corners.Add(new Vector4(delta.x, delta.y, delta.z, plain ? -1f : 0f));
+        }
+
+        void Triangle(int i, int j, int k, bool reverse)
+        {
+            faces.Add(i);
+            faces.Add(reverse ? k : j);
+            faces.Add(reverse ? j : k);
+        }
+
+        Point[] Profile(Vector3[] ring, Vector3[] other, bool cap, bool bevel, bool reverse)
+        {
+            Vector3 At(int i) => ring[(i + offset) % 5];
+            Vector3 back = At(0), lip = At(1), foot = At(2);
+            Vector3 axis = (lip - back).normalized;
+            // 短い天端や高さがゼロにすぼまる端では、面取り同士が交差しない幅に収める。
+            float width = Vector3.Distance(back, lip);
+            float size = Mathf.Min(Chamfer, width * .18f);
+            float inset = cap && bevel ? Mathf.Min(trim, width * .18f) : 0f;
+            Point Corner(int i, Vector3 shift)
+            {
+                Vector3 v = At(i);
+                if (inset > 0f) shift += (other[(i + offset) % 5] - v) * fraction;
+                return new Point(v, v + shift);
+            }
+            var edge = new[]
+            {
+                Corner(0, Vector3.down * size), Corner(0, axis * size),
+                Corner(1, -axis * size), Corner(1, Vector3.ClampMagnitude((foot - lip) * .2f, size * 2)),
+                Corner(2, default), Corner(3, default), Corner(4, default)
+            };
+            if (!cap) return edge;
+
+            Vector2 CapUV(Point p) => new Vector2(Vector3.Dot(p.sharp - back, axis), p.sharp.y + center.y);
+            Point[] face = edge;
+            if (inset > 0f)
+            {
+                // 外周を一周する斜めの帯で壁面と小口をつなぐ。開口の内側へは伸ばさない。
+                face = new Point[edge.Length];
+                for (int i = 0; i < face.Length; i++)
+                {
+                    Vector3 v = edge[i].sharp;
+                    Vector3 side = i < 2 || i == 6 ? axis : -axis;
+                    face[i] = new Point(v, v + inset * (side + (i < 4 ? Vector3.down : Vector3.zero)));
+                }
+                for (int i = 0; i < face.Length; i++)
+                {
+                    int j = (i + 1) % face.Length, n = vertices.Count;
+                    Vertex(edge[i], CapUV(edge[i]), true);
+                    Vertex(edge[j], CapUV(edge[j]), true);
+                    Vertex(face[i], CapUV(face[i]), true);
+                    Vertex(face[j], CapUV(face[j]), true);
+                    Triangle(n, n + 1, n + 2, reverse);
+                    if (i != 0 && i != 2) Triangle(n + 2, n + 1, n + 3, reverse);
+                }
+                // 天端両側の面取りは小口で一点に集まる。
+                face = new[] { face[0], face[2], face[4], face[5], face[6] };
+            }
+            int first = vertices.Count;
+            foreach (Point p in face) Vertex(p, CapUV(p), true);
+            for (int i = 1; i + 1 < face.Length; i++) Triangle(first, first + i, first + i + 1, reverse);
+            return edge;
+        }
+
+        Point[] left = Profile(a, b, start, bevelStart, flip);
+        Point[] right = Profile(b, a, end, bevelEnd, !flip);
+        for (int j = 0; j < left.Length; j++)
+        {
+            int k = (j + 1) % left.Length, n = vertices.Count;
+            void Side(Point[] edge, float u)
+            {
+                Vector2 UV(Point p)
+                {
+                    if (road) return new Vector2(u, Vector3.Distance(edge[j].sharp, p.sharp));
+                    Vector3 world = p.sharp + center;
+                    return new Vector2(Vector3.Dot(world, along), j == 1 ? Vector3.Dot(world,
+                        Vector3.Cross(along, Vector3.up) * (flip ? 1f : -1f)) : world.y);
+                }
+                Vertex(edge[j], UV(edge[j]), j <= 2);
+                Vertex(edge[k], UV(edge[k]), j <= 2);
+            }
+            Side(left, from);
+            Side(right, to);
+            Triangle(n, n + 2, n + 1, flip);
+            Triangle(n + 1, n + 2, n + 3, flip);
+        }
     }
 }

@@ -372,7 +372,8 @@ Shader "Custom/DepthOffsetLit"
 
             // -------------------------------------
             // Shader Stages
-            #pragma vertex ShadowPassVertex
+            #pragma vertex CityShadowVertex
+            #pragma shader_feature_local_vertex _RETAINING_WALL
             #pragma fragment CityShadowFragment
 
             // -------------------------------------
@@ -400,6 +401,15 @@ Shader "Custom/DepthOffsetLit"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
+
+            float _RetainingWallQuality;
+            Varyings CityShadowVertex(Attributes input, float3 corner : TEXCOORD2)
+            {
+                #if defined(_RETAINING_WALL)
+                    if (_RetainingWallQuality < .5) input.positionOS.xyz += corner;
+                #endif
+                return ShadowPassVertex(input);
+            }
 
             half4 CityShadowFragment(Varyings input) : SV_TARGET
             {
@@ -544,7 +554,8 @@ Shader "Custom/DepthOffsetLit"
 
             // -------------------------------------
             // Shader Stages
-            #pragma vertex DepthOnlyVertex
+            #pragma vertex CityDepthOnlyVertex
+            #pragma shader_feature_local_vertex _RETAINING_WALL
             #pragma fragment CityDepthOnlyFragment
 
             // -------------------------------------
@@ -566,6 +577,15 @@ Shader "Custom/DepthOffsetLit"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
             #include "Assets/Shaders/RendererFade.hlsl"
+
+            float _RetainingWallQuality;
+            Varyings CityDepthOnlyVertex(Attributes input, float3 corner : TEXCOORD2)
+            {
+                #if defined(_RETAINING_WALL)
+                    if (_RetainingWallQuality < .5) input.positionOS.xyz += corner;
+                #endif
+                return DepthOnlyVertex(input);
+            }
 
             half CityDepthOnlyFragment(Varyings input) : SV_TARGET
             {

@@ -9,6 +9,7 @@ Shader "Custom/PathTriplanarLit"
         [Normal] _BumpMap("Normal", 2D) = "bump" {}
         _BumpScale("Normal Strength", Float) = 0.75
         [Toggle(_ORE_GROUND)] _OreGround("Ore yard and exposed rock", Float) = 0
+        [Toggle(_RETAINING_WALL)] _RetainingWall("Retaining wall", Float) = 0
         _MacroMap("Ground color (tiling per metre)", 2D) = "white" {}
         [NoScaleOffset] _RockMap("Rock albedo", 2D) = "white" {}
         [NoScaleOffset][Normal] _RockNormal("Rock normal", 2D) = "bump" {}
@@ -56,6 +57,7 @@ Shader "Custom/PathTriplanarLit"
         #include "Assets/Shaders/BuildingWear.hlsl"
 
         float _NightLightLevel;
+        float _RetainingWallQuality;
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST;
             float4 _MacroMap_ST;
@@ -132,7 +134,7 @@ Shader "Custom/PathTriplanarLit"
             #pragma fragment TriplanarFrag
             #pragma multi_compile_instancing
             #pragma multi_compile_local_fragment _ _EMISSION
-            #pragma shader_feature_local_fragment _ORE_GROUND
+            #pragma shader_feature_local _ _ORE_GROUND _RETAINING_WALL
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -154,6 +156,10 @@ Shader "Custom/PathTriplanarLit"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 margin : TEXCOORD1;
+                #if defined(_RETAINING_WALL)
+                    float2 wallUV : TEXCOORD0;
+                    float4 corner : TEXCOORD2;
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -167,6 +173,9 @@ Shader "Custom/PathTriplanarLit"
                 half fieldLight : TEXCOORD4;
                 float4 pane : TEXCOORD8;
                 half margin : TEXCOORD5;
+                #if defined(_RETAINING_WALL)
+                    float3 wallUV : TEXCOORD6;
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -178,6 +187,9 @@ Shader "Custom/PathTriplanarLit"
                 UNITY_TRANSFER_INSTANCE_ID(input, output);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
 
+                #if defined(_RETAINING_WALL)
+                    if (_RetainingWallQuality < .5) input.positionOS.xyz += input.corner.xyz;
+                #endif
                 VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
                 VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
                 output.positionCS = posInputs.positionCS;
@@ -193,6 +205,16 @@ Shader "Custom/PathTriplanarLit"
                 }
                 output.positionWS = posInputs.positionWS;
                 output.margin = saturate(input.margin.x);
+                #if defined(_RETAINING_WALL)
+                    output.wallUV = float3(input.wallUV, 0);
+                    // 面取り前は幅のない帯なので、接写の小口と天端には実際の面の向きからUVを取る。
+                    if (_RetainingWallQuality > .5 && input.corner.w < 0)
+                    {
+                        float3 n = abs(normInputs.normalWS);
+                        float3 p = posInputs.positionWS;
+                        output.wallUV = float3(n.y >= max(n.x, n.z) ? p.xz : (n.x > n.z ? p.zy : p.xy), 1);
+                    }
+                #endif
                 output.normalWS = normInputs.normalWS;
                 output.fogFactor = ComputeFogFactor(posInputs.positionCS.z);
                 output.vertexSH = SampleSHVertex(normInputs.normalWS);
@@ -266,6 +288,35 @@ Shader "Custom/PathTriplanarLit"
                 return coverage;
             }
 
+            #if defined(_RETAINING_WALL)
+            // 擁壁には壁に沿う実寸UVがある。三方向から投影せず、目地と色むらの周期をずらして重ねる。
+            half3 WallConcrete(float3 pos, float2 uv, half plain, inout half3 normal)
+            {
+                half3 color = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, TRANSFORM_TEX(uv, _BaseMap)).rgb;
+                // 断面と天端は一体の打ち放し。正面の目地や水抜き穴は回り込ませない。
+                if (plain > .5) color = half3(.55, .54, .51);
+                half patches = SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, TRANSFORM_TEX(uv, _MacroMap)).b - .5h;
+                color *= 1 + patches * .58h;
+                [branch] if (_RetainingWallQuality > .5)
+                {
+                    half2 bump = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uv * .28), _BumpScale).xy;
+                    [branch] if (_RetainingWallQuality > 1.5)
+                    {
+                        half3 grit = SAMPLE_TEXTURE2D(_MacroMap, sampler_MacroMap, uv * .65).rgb - .5h;
+                        color *= 1 + grit.b * .52h;
+                        bump += grit.rg * 1.4h;
+                    }
+                    // 接線を頂点に持たせず、画面上の位置とUVの変化から斜面・端面ごとの勾配を復元する。
+                    float3 dx = ddx(pos), dy = ddy(pos);
+                    float3 u = cross(dy, normal), v = cross(normal, dx);
+                    float det = dot(dx, u);
+                    float3 gradient = u * dot(ddx(uv), bump) + v * dot(ddy(uv), bump);
+                    normal = normalize(normal + gradient * (sign(det) / max(abs(det), 1e-10)));
+                }
+                return color;
+            }
+            #endif
+
             half4 TriplanarFrag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
@@ -273,11 +324,16 @@ Shader "Custom/PathTriplanarLit"
                 RendererFadeClip(input.positionCS);
 
                 half3 geomNormalWS = normalize(input.normalWS);
-                half3 weights = TriplanarWeights(geomNormalWS);
-                half3 albedo = SampleTriplanarAlbedo(input.positionWS, weights);
-                half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
                 half coverage = 1;
-                [branch] if (_GardenPattern > 0) coverage = Garden(input.positionWS.xz,input.margin,albedo,normalWS);
+                #if defined(_RETAINING_WALL)
+                    half3 normalWS = geomNormalWS;
+                    half3 albedo = WallConcrete(input.positionWS, input.wallUV.xy, input.wallUV.z, normalWS);
+                #else
+                    half3 weights = TriplanarWeights(geomNormalWS);
+                    half3 albedo = SampleTriplanarAlbedo(input.positionWS, weights);
+                    half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
+                    [branch] if (_GardenPattern > 0) coverage = Garden(input.positionWS.xz,input.margin,albedo,normalWS);
+                #endif
 
                 SurfaceData surfaceData = (SurfaceData)0;
                 // 接写の芝は別の縮尺でもう一度サンプルするため、模様を混ぜた後に材質の色を掛ける。
@@ -328,7 +384,7 @@ Shader "Custom/PathTriplanarLit"
             #pragma target 3.0
             #pragma vertex TriplanarDepthNormalsVert
             #pragma fragment TriplanarDepthNormalsFrag
-            #pragma shader_feature_local_fragment _ORE_GROUND
+            #pragma shader_feature_local _ _ORE_GROUND _RETAINING_WALL
             #pragma multi_compile_instancing
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
 
@@ -336,6 +392,9 @@ Shader "Custom/PathTriplanarLit"
             {
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
+                #if defined(_RETAINING_WALL)
+                    float4 corner : TEXCOORD2;
+                #endif
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -355,6 +414,9 @@ Shader "Custom/PathTriplanarLit"
                 UNITY_TRANSFER_INSTANCE_ID(input, output);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
 
+                #if defined(_RETAINING_WALL)
+                    if (_RetainingWallQuality < .5) input.positionOS.xyz += input.corner.xyz;
+                #endif
                 VertexPositionInputs posInputs = GetVertexPositionInputs(input.positionOS.xyz);
                 VertexNormalInputs normInputs = GetVertexNormalInputs(input.normalOS);
                 output.positionCS = posInputs.positionCS;
@@ -370,8 +432,13 @@ Shader "Custom/PathTriplanarLit"
                 RendererFadeClip(input.positionCS);
 
                 half3 geomNormalWS = normalize(input.normalWS);
-                half3 weights = TriplanarWeights(geomNormalWS);
-                half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
+                #if defined(_RETAINING_WALL)
+                    // 遮蔽用の法線にはコンクリートの粒を含めない。
+                    half3 normalWS = geomNormalWS;
+                #else
+                    half3 weights = TriplanarWeights(geomNormalWS);
+                    half3 normalWS = SampleTriplanarNormalWS(input.positionWS, geomNormalWS, weights);
+                #endif
 
                 #if defined(_GBUFFER_NORMALS_OCT)
                     float2 octNormalWS = PackNormalOctQuadEncode(normalWS);

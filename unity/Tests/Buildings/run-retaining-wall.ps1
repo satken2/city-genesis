@@ -10,11 +10,13 @@ if (!$UnityExe) {
 if (!(Test-Path -LiteralPath $UnityExe)) { throw "Unity.exe not found: $UnityExe" }
 $qaRoot = Join-Path $unityRoot 'Temp/RetainingWallQA'
 $textures = 'Assets/Models/Buildings/Textures'
-foreach ($folder in @('Assets/Editor', 'Assets/Resources', $textures, 'Assets/Settings', 'Assets/Shaders', 'Packages', 'ProjectSettings')) {
+foreach ($folder in @('Assets/Editor', 'Assets/Resources/Textures', $textures, 'Assets/Settings', 'Assets/Shaders', 'Packages', 'ProjectSettings')) {
     New-Item -ItemType Directory -Path (Join-Path $qaRoot $folder) -Force | Out-Null
 }
 Copy-Item "$PSScriptRoot/RetainingWallQA.cs" "$qaRoot/Assets/Editor" -Force
 Copy-Item "$unityRoot/Assets/Resources/RETAINING_WALL.mat*" "$qaRoot/Assets/Resources" -Force
+Copy-Item "$unityRoot/Assets/Resources/Shaders/PathTriplanarLit.shader*", "$unityRoot/Assets/Resources/Shaders/DepthOffsetLit.shader*" "$qaRoot/Assets/Shaders" -Force
+Copy-Item "$unityRoot/Assets/Resources/Textures/path-concrete-normal.png*", "$unityRoot/Assets/Resources/Textures/path-dirt-detail.png*" "$qaRoot/Assets/Resources/Textures" -Force
 Copy-Item "$unityRoot/$textures/BD_RETAINING_WALL.png*" "$qaRoot/$textures" -Force
 foreach ($name in @('PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset')) {
     Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force

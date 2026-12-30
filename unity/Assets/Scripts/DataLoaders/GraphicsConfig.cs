@@ -208,6 +208,7 @@ public static class GraphicsConfig
     // パイプラインごとの上限を守り、エディターの再生終了時にアセットの値を戻す。
     public static void ApplyQuality()
     {
+        Shader.SetGlobalFloat("_RetainingWallQuality", (int)Quality);
         var asset = UniversalRenderPipeline.asset;
         if (asset != null)
         {

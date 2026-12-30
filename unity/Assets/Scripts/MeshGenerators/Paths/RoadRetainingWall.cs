@@ -186,6 +186,8 @@ internal static class RoadRetainingWall
         var uv = new List<Vector2>();
         var triangles = new List<int>();
         Matrix4x4 local = part.transform.worldToLocalMatrix;
+        var finish = PathDrawContext.CurrentDrawLod == DrawLod.Close
+            ? new RetainingWallFinish(vertices, uv, triangles, local) : null;
 
         void Triangle(int a, int b, int c, bool flip)
         {
@@ -207,7 +209,7 @@ internal static class RoadRetainingWall
             for (int i = 1; i < ring.Length - 1; i++) Triangle(start, start + i, start + i + 1, flip);
         }
 
-        void Strip(Section[] sections, int first, int last, bool leftSide)
+        void Strip(Section[] sections, int first, int last, bool leftSide, bool startCap, bool endCap)
         {
             var joints = new List<Vector3[]> { Profile(sections, first, last, first) };
             int span = Mathf.RoundToInt(PanelLength / Step);
@@ -238,12 +240,19 @@ internal static class RoadRetainingWall
             }
 
             bool flip = leftSide != (sections[first].sign > 0);
-            EndFace(joints[0], flip);
+            if (finish == null) EndFace(joints[0], flip);
             float along = 0f;
             for (int i = 1; i < joints.Count; i++)
             {
                 Vector3[] a = joints[i-1], b = joints[i];
                 float next = along + Vector3.Distance(a[1], b[1]);
+                if (finish != null)
+                {
+                    finish.Panel(a, b, i == 1, i == joints.Count - 1, flip, along, next,
+                        bevelStart: startCap, bevelEnd: endCap);
+                    along = next;
+                    continue;
+                }
                 // 目地は続け、法線は区間ごとに分けて折れ目を残す。
                 for (int j = 0; j < a.Length; j++)
                 {
@@ -262,7 +271,7 @@ internal static class RoadRetainingWall
                 }
                 along = next;
             }
-            EndFace(joints[^1], !flip);
+            if (finish == null) EndFace(joints[^1], !flip);
         }
 
         void Side(float offset, List<Vector2> ranges)
@@ -276,6 +285,9 @@ internal static class RoadRetainingWall
                 for (int i = 0; i <= count; i++)
                     sections[i] = Sample(spline, a + (b - a) * i / count, offset);
                 FillShortGaps(sections);
+                // 描画用に分割しただけの境界は切り口を引っ込めず、隣の区間に突き合わせる。
+                void AddStrip(int begin, int end) => Strip(sections, begin, end, offset < 0f,
+                    begin > 0 || a <= range.x, end < count || b >= range.y);
                 int first = 0;
                 for (int i = 1; i <= count; i++)
                 {
@@ -284,10 +296,10 @@ internal static class RoadRetainingWall
                     Vector3 delta = q.edge - p.edge;
                     if (p.sign == q.sign && Vector3.Dot(delta, delta + (q.outward - p.outward) *
                         Mathf.Max(p.limits.y, q.limits.y)) > 0f) continue;
-                    if (p.sign != 0 && i - first >= 3) Strip(sections, first, i - 1, offset < 0f);
+                    if (p.sign != 0 && i - first >= 3) AddStrip(first, i - 1);
                     first = i;
                 }
-                if (sections[count].sign != 0 && count - first >= 2) Strip(sections, first, count, offset < 0f);
+                if (sections[count].sign != 0 && count - first >= 2) AddStrip(first, count);
             }
         }
 
@@ -300,7 +312,8 @@ internal static class RoadRetainingWall
         mesh.SetVertices(vertices);
         mesh.SetTriangles(triangles, 0);
         mesh.SetUVs(0, uv);
-        mesh.RecalculateNormals();
+        if (finish != null) finish.Apply(mesh);
+        else mesh.RecalculateNormals();
         var wall = new GameObject(mesh.name);
         wall.transform.SetParent(part.transform, false);
         wall.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;

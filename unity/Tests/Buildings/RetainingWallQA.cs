@@ -90,6 +90,8 @@ public static class RetainingWallQA
         var terrainShader = Shader.Find("Tests/DepthOffsetTerrainQA");
         var wall = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/RETAINING_WALL.mat");
         Require(terrainShader != null && wall != null && wall.GetTexture("_BaseMap") != null, "Missing terrain shader or wall material");
+        Require(wall.IsKeywordEnabled("_RETAINING_WALL") && wall.GetTexture("_BumpMap") && wall.GetTexture("_MacroMap"),
+            "Missing wall shader variant or concrete textures");
         Type builder = assembly.GetType("RetainingWallBuilder");
         builder.GetField("material", BindingFlags.NonPublic | BindingFlags.Static).SetValue(null, wall);
 
@@ -126,8 +128,60 @@ public static class RetainingWallQA
             } },
         };
         Capture("warmup", Vector3.zero, 10f, 30f, 0f);
+        RoadConcrete(terrainShader, wall);
+        Require(wall.shader.isSupported && !ShaderUtil.ShaderHasError(wall.shader), "Wall shader failed to compile");
         foreach (int resolution in new[] { 513, 257 })
             foreach (Scene scene in scenes) Build(scene, resolution, builder, terrainShader, wall);
+    }
+
+    // 同じ切土面を同じ位置から撮り、画質変更時にメッシュの作り直しが要らないことを確認する。
+    static void RoadConcrete(Shader terrainShader, Material wall)
+    {
+        var data = new TerrainData { heightmapResolution = 65, size = new Vector3(64, 16, 64) };
+        var heights = new float[65, 65];
+        for (int z = 0; z <= 64; z++)
+            for (int x = 0; x <= 64; x++)
+                heights[z, x] = (4 + Mathf.Clamp(z - 35, 0, 3)) / 16f;
+        data.SetHeights(0, 0, heights);
+        var ground = Terrain.CreateTerrainGameObject(data);
+        ground.transform.position = new Vector3(-32, 0, -32);
+        var grass = new Material(terrainShader);
+        grass.SetColor("_BaseColor", new Color(.36f, .5f, .26f));
+        ground.GetComponent<Terrain>().materialTemplate = grass;
+        var road = new GameObject("Road");
+        var points = new List<Vector3> { new Vector3(-12, 4, 0), new Vector3(12, 4, 0) };
+        var spline = assembly.GetType("RoadPath").GetMethod("BuildSpline").Invoke(null, new object[] { road, points, false, null, null });
+        var range = new List<Vector2> { new Vector2(0, 1) };
+        var context = assembly.GetType("PathDrawContext");
+        context.GetMethod("Begin").Invoke(null, new object[] { Enum.Parse(assembly.GetType("DrawLod"), "Close"), 0d, 1d });
+        assembly.GetType("RoadRetainingWall").GetMethod("Attach", BindingFlags.NonPublic | BindingFlags.Static)
+            .Invoke(null, new object[] { road, spline, 3f, range, range, 0d, 1d });
+        context.GetMethod("End").Invoke(null, null);
+        var renderer = road.GetComponentInChildren<MeshRenderer>();
+        Require(renderer && renderer.sharedMaterial == wall, "Road wall material mismatch");
+        var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
+        var corners = new List<Vector4>();
+        mesh.GetUVs(2, corners);
+        Require(corners.Count == mesh.vertexCount && corners.Any(c => c.w < 0f), "Missing close-up wall finish");
+        var normals = mesh.normals;
+        Require(normals.Any(n => n.y > .8f && n.y < .99f && n.z < -.1f), "Missing crest chamfer");
+        Require(normals.Any(n => n.x > .3f && n.x < .99f) && normals.Any(n => n.x < -.3f && n.x > -.99f),
+            "Missing chamfer at a wall end");
+        var vertices = mesh.vertices;
+        Require(vertices.Select((p, i) => p + (Vector3)corners[i]).Where(p => Mathf.Abs(p.x) > 11f)
+            .All(p => Mathf.Abs(Mathf.Abs(p.x) - 12f) < .001f), "Low quality must restore the square ends");
+        var config = assembly.GetType("GraphicsConfig");
+        var quality = config.GetField("Quality");
+        foreach (string level in new[] { "Low", "High", "Standard" })
+        {
+            object value = Enum.Parse(quality.FieldType, level);
+            quality.SetValue(null, value);
+            config.GetMethod("ApplyQuality").Invoke(null, null);
+            Require(Shader.GetGlobalFloat("_RetainingWallQuality") == (int)value, "Wall quality mismatch");
+            Capture("road-" + level, new Vector3(-9, 5.7f, 4.5f), 2.1f, 27f, 36f);
+            Capture("edge-" + level, new Vector3(-11.45f, 7f, 5.45f), 1.24f, 29f, 42f);
+        }
+        foreach (var o in new UnityEngine.Object[] { road, ground, data, grass }) UnityEngine.Object.DestroyImmediate(o);
     }
 
     static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
@@ -258,7 +312,7 @@ public static class RetainingWallQA
             var materials = new List<Material>();
             var temporary = new List<Mesh>();
             timer.Start();
-            append.Invoke(null, new object[] { local, banked, strips[i], center, meshes, materials, temporary });
+            append.Invoke(null, new object[] { local, banked, strips[i], center, meshes, materials, temporary, resolution == 513 });
             timer.Stop();
             objects.AddRange(temporary);
 
@@ -272,6 +326,7 @@ public static class RetainingWallQA
             if (meshes.Count == 0) { stats.Add($"{name} lot {i}: no wall"); continue; }
             Mesh mesh = meshes[0].mesh;
             Require(materials[0] == wall && mesh.uv.Length == mesh.vertexCount && mesh.normals.Length == mesh.vertexCount, $"{name} lot {i}: wall mesh incomplete");
+            Require(mesh.HasVertexAttribute(VertexAttribute.TexCoord2) == (resolution == 513), $"{name} lot {i}: wrong wall LOD");
             var go = new GameObject("Wall");
             go.transform.position = center;
             go.AddComponent<MeshFilter>().sharedMesh = mesh;

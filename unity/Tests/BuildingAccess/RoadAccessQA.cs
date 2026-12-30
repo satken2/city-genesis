@@ -251,6 +251,8 @@ public static class RoadAccessQA
             foreach (var wall in walls)
             {
                 var mesh = wall.sharedMesh;
+                Check(mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord2) == (lod == "Close"),
+                    "Only close walls carry chamfer data");
                 var vertices = mesh.vertices.Select(wall.transform.TransformPoint).ToArray();
                 var normals = mesh.normals.Select(wall.transform.TransformDirection).ToArray();
                 float start = vertices.Min(v=>v.x), end = vertices.Max(v=>v.x);

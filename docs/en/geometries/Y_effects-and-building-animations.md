@@ -14,6 +14,8 @@ Quality and per-feature toggles are changed from the UI Settings window and sync
 | Standard | 100 m | 256 px every 1.5 seconds | 2048 px |
 | High | 200 m | 512 px every 0.5 seconds | 4096 px |
 
+Road and building retaining walls share a concrete material. All quality levels show joints and subtle variations in color on the wall face. Standard and High use a normal map to shade small surface irregularities. High adds a finer layer of grain to both color and relief. In close-up views on Standard and High, the top and ends have chamfered edges. The joints and weep holes on the front face stop at these edges.
+
 The `Far model distance` multiplier scales the tree distance. With `Detailed models` off, trees use Far models and windows omit daytime reflections, curtains and blinds. The active render pipeline sets the upper limit on shadow resolution.
 
 A new effect either follows one of the existing settings or adds one. Operations such as selecting and building must work the same with effects switched off. What the player asked to see (the car being ridden, the citizen being followed) is drawn even when its setting is off.
