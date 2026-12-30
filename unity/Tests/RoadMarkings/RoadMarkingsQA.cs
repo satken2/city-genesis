@@ -464,6 +464,12 @@ public static class RoadMarkingsQA
         camera.transform.position = new Vector3(6,11,11); camera.transform.LookAt(new Vector3(0,0,21));
         camera.orthographicSize = 7.5f;
         Capture("end-walk.png");
+        var materials = street.GetComponentsInChildren<MeshRenderer>().SelectMany(r=>r.sharedMaterials).Distinct().ToArray();
+        var paving = materials.Single(m=>m.name=="PATH_ASPHALT.LIGHT");
+        var asphalt = materials.Single(m=>m.name=="PATH_ASPHALT (road surface)");
+        Require(paving.shader==asphalt.shader && paving.GetFloat("_RoadAsphalt")==1 && paving.GetFloat("_RoadPaintEnabled")==0 &&
+            new[]{"_BaseMap","_BumpMap","_RoadGrain"}.All(k=>paving.GetTexture(k)!=null && paving.GetTexture(k)==asphalt.GetTexture(k)),
+            "歩道は車道と同じ粒度のアスファルトを使い、路面標示を描かない");
         var wraps = street.GetComponentsInChildren<MeshFilter>().Where(f=>f.name.StartsWith("sidewalk_")).ToList();
         Require(wraps.Count==2 && wraps.All(f=>f.sharedMesh.vertices.All(v=>Mathf.Abs(v.x)<=6.001f && Mathf.Abs(v.z)<=25.001f)), "両端に歩道が収まる");
         camera.transform.position = new Vector3(2,10,-6); camera.transform.LookAt(Vector3.zero);

@@ -268,14 +268,17 @@ public static class RoadAccessQA
                 Check(normals.Any(n=>n.x>.99f) && normals.Any(n=>n.x<-.99f), "Both ends are closed");
                 foreach (bool cut in new[] { true, false })
                 {
-                    var crest = vertices.Where((v,i)=>(v.z>0)==cut && normals[i].y>.99f && v.x>-75 && v.x<-60).ToArray();
+                    var crest = vertices.Where((v,i)=>(v.z>-8)==cut && normals[i].y>.99f && v.x>-75 && v.x<-60).ToArray();
                     Check(crest.Length > 0 && crest.Max(v=>v.y)-crest.Min(v=>v.y)<.01f, "Level crest");
                     float width = crest.Max(v=>v.z)-crest.Min(v=>v.z);
                     Check(width>.4f && width<.5f, "Narrow crest above slope");
                 }
-                var joints = vertices.Where(v=>v.z>0 && v.x>=-32 && v.x<=-8)
+                var joints = vertices.Where(v=>v.z>-8 && v.x>=-32 && v.x<=-8)
                     .GroupBy(v=>Mathf.RoundToInt(v.x*100)).OrderBy(g=>g.Key).ToArray();
                 Check(joints.Length >= 2 && joints.Length <= 4, "Broad panels over undulating ground");
+                Check(joints.All(g=>g.Any(v=>Mathf.Abs(v.z)<.001f && v.y>.3f)), "Cut foot meets the road edge at each joint");
+                var fill = vertices.Where(v=>v.z<-8 && v.x>-78 && v.x<-38).GroupBy(v=>Mathf.RoundToInt(v.x*100)).ToArray();
+                Check(fill.Length>=3 && fill.All(g=>g.Any(v=>Mathf.Abs(v.z+16)<.001f && v.y>.3f)), "Fill crest meets the road edge at each joint");
                 Check(joints.Max(g=>g.Max(v=>v.z))-joints.Min(g=>g.Max(v=>v.z))<.3f, "Stable wall width");
                 for (int i = 1; i < joints.Length; i++)
                     Check(joints[i].Key-joints[i-1].Key >= 700, "No short facets on straight road");

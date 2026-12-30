@@ -9,7 +9,7 @@ internal static class RoadRetainingWall
     const float Step = 1f;
     const float MaxGap = 4f;
     const float PanelLength = 12f;
-    const float MaxChordError = .15f;
+    const float MaxChordError = .01f;
     const int ProbeMetres = 4;
     const float MinThickness = .5f;
     const float CrestWidth = .45f;
@@ -19,17 +19,17 @@ internal static class RoadRetainingWall
     {
         public readonly Vector3 edge, outward;
         public readonly int sign;
-        public readonly Vector2 limits, heights;
+        public readonly float width;
+        public readonly Vector2 heights;
 
-        public Section(Vector3 edge, Vector3 outward, int sign, Vector2 limits)
+        public Section(Vector3 edge, Vector3 outward, int sign, float width, float edgeHeight)
         {
             this.edge = edge;
             this.outward = outward;
             this.sign = sign;
-            this.limits = limits;
+            this.width = width;
             heights = sign == 0 ? default : new Vector2(
-                Utils.GetGroundHeight(edge + outward * limits.x),
-                Utils.GetGroundHeight(edge + outward * limits.y));
+                edgeHeight, Utils.GetGroundHeight(edge + outward * width));
         }
 
         public Section(Section sample, Section a, Section b, float t)
@@ -37,7 +37,7 @@ internal static class RoadRetainingWall
             edge = sample.edge;
             outward = sample.outward;
             sign = a.sign;
-            limits = Vector2.Lerp(a.limits, b.limits, t);
+            width = Mathf.Lerp(a.width, b.width, t);
             // 路肩からの高低差を補間し、縦断勾配の変わる所でも壁の断面を保つ。
             heights = Vector2.Lerp(a.heights, b.heights, t) +
                 Vector2.one * (edge.y - Mathf.Lerp(a.edge.y, b.edge.y, t));
@@ -52,11 +52,11 @@ internal static class RoadRetainingWall
         Vector3 outward = Vector3.Cross(Vector3.up, sample.forward).normalized * Mathf.Sign(offset);
         Vector3 edge = center + outward * Mathf.Abs(offset);
 
-        // 路肩の平坦な部分を除き、外側で最初に出会う急斜面の始点と終点を取る。
-        float previous = Utils.GetGroundHeight(edge);
-        float previousSlope = 0f;
+        // 切土も盛土も道路の外縁から始め、斜面の手前の平地も壁の幅に含める。
+        float edgeHeight = Utils.GetGroundHeight(edge);
+        float previous = edgeHeight;
         int sign = 0;
-        Vector2 limits = default;
+        float width = 0f;
         for (int i = 1; i <= ProbeMetres; i++)
         {
             float height = Utils.GetGroundHeight(edge + outward * i);
@@ -64,22 +64,17 @@ internal static class RoadRetainingWall
             float slope = (height - previous) / RetainingWallBuilder.MinSlope;
             if (sign != 0 && slope * sign < 1f)
             {
-                limits.y += Mathf.Clamp01(slope * sign);
+                width += Mathf.Clamp01(slope * sign);
                 break;
             }
             if (Mathf.Abs(slope) >= 1f)
             {
-                if (sign == 0)
-                {
-                    sign = Math.Sign(slope);
-                    limits.x = i - 1 - Mathf.Clamp01(previousSlope * sign);
-                }
-                limits.y = i;
+                sign = Math.Sign(slope);
+                width = i;
             }
             previous = height;
-            previousSlope = slope;
         }
-        return new Section(edge, outward, sign, limits);
+        return new Section(edge, outward, sign, width, edgeHeight);
     }
 
     // 出入口や坑口で区切った範囲内で、勾配が一時的に緩む所だけをつなぐ。
@@ -128,22 +123,22 @@ internal static class RoadRetainingWall
     static Vector3[] Profile(Section[] sections, int first, int last, int index)
     {
         Section section = sections[index];
-        Vector2 limits = default, heights = default;
+        float width = 0f;
+        Vector2 heights = default;
         int radius = Mathf.RoundToInt(PanelLength * .5f / Step);
         int from = Math.Max(first, index - radius), to = Math.Min(last, index + radius);
         for (int i = from; i <= to; i++)
         {
-            limits += sections[i].limits;
+            width += sections[i].width;
             heights += sections[i].heights - Vector2.one * sections[i].edge.y;
         }
-        limits /= to - from + 1;
+        width /= to - from + 1;
         heights = heights / (to - from + 1) + Vector2.one * section.edge.y;
-        limits.x = Mathf.Max(limits.x, MaxChordError);
         Vector3 downhill = -section.sign * section.outward;
-        float width = limits.y - limits.x;
         float crest = Mathf.Min(CrestWidth, width * .35f);
-        Vector3 high = section.edge + section.outward * (section.sign > 0 ? limits.y : limits.x);
-        Vector3 low = high + downhill * width;
+        Vector3 outer = section.edge + section.outward * width;
+        Vector3 high = section.sign > 0 ? outer : section.edge;
+        Vector3 low = section.sign > 0 ? section.edge : outer;
         high.y = section.sign > 0 ? heights.y : heights.x;
         low.y = section.sign > 0 ? heights.x : heights.y;
 
@@ -211,7 +206,9 @@ internal static class RoadRetainingWall
 
         void Strip(Section[] sections, int first, int last, bool leftSide, bool startCap, bool endCap)
         {
-            var joints = new List<Vector3[]> { Profile(sections, first, last, first) };
+            var joints = new List<(Vector3[] ring, float roadY)>();
+            void Joint(int index) => joints.Add((Profile(sections, first, last, index), sections[index].edge.y));
+            Joint(first);
             int span = Mathf.RoundToInt(PanelLength / Step);
             for (int i = first; i < last;)
             {
@@ -220,7 +217,7 @@ internal static class RoadRetainingWall
                 int panels = Mathf.CeilToInt((float)remaining / span);
                 int end = i + Mathf.CeilToInt((float)remaining / panels);
                 while (end > i + 1 && !FitsRoad(sections, i, end)) end--;
-                joints.Add(Profile(sections, first, last, end));
+                Joint(end);
                 i = end;
             }
 
@@ -228,23 +225,30 @@ internal static class RoadRetainingWall
             var lifts = new Vector2[joints.Count];
             for (int i = 1; i < joints.Count; i++)
             {
-                Vector2 lift = PanelLift(joints[i-1], joints[i]);
+                Vector2 lift = PanelLift(joints[i-1].ring, joints[i].ring);
                 lifts[i-1] = Vector2.Max(lifts[i-1], lift);
                 lifts[i] = lift;
             }
+            bool cut = sections[first].sign > 0;
+            float crestHeight = float.NegativeInfinity;
             for (int i = 0; i < joints.Count; i++)
             {
-                var ring = joints[i];
+                var (ring, roadY) = joints[i];
                 ring[3].y += lifts[i].y;
                 ring[1].y = ring[2].y = Mathf.Max(ring[1].y + lifts[i].x, ring[3].y);
+                crestHeight = Mathf.Max(crestHeight, ring[1].y - roadY);
             }
+            // 盛土の天端は道路に接するため、斜面の張り出しで上下しないよう、道路からの高さをそろえる。
+            if (!cut)
+                foreach (var (ring, roadY) in joints)
+                    ring[1].y = ring[2].y = roadY + crestHeight;
 
-            bool flip = leftSide != (sections[first].sign > 0);
-            if (finish == null) EndFace(joints[0], flip);
+            bool flip = leftSide != cut;
+            if (finish == null) EndFace(joints[0].ring, flip);
             float along = 0f;
             for (int i = 1; i < joints.Count; i++)
             {
-                Vector3[] a = joints[i-1], b = joints[i];
+                Vector3[] a = joints[i-1].ring, b = joints[i].ring;
                 float next = along + Vector3.Distance(a[1], b[1]);
                 if (finish != null)
                 {
@@ -271,7 +275,7 @@ internal static class RoadRetainingWall
                 }
                 along = next;
             }
-            if (finish == null) EndFace(joints[^1], !flip);
+            if (finish == null) EndFace(joints[^1].ring, !flip);
         }
 
         void Side(float offset, List<Vector2> ranges)
@@ -295,7 +299,7 @@ internal static class RoadRetainingWall
                     // 外縁が折り返す急カーブでは、内側を横切る三角形を作らない。
                     Vector3 delta = q.edge - p.edge;
                     if (p.sign == q.sign && Vector3.Dot(delta, delta + (q.outward - p.outward) *
-                        Mathf.Max(p.limits.y, q.limits.y)) > 0f) continue;
+                        Mathf.Max(p.width, q.width)) > 0f) continue;
                     if (p.sign != 0 && i - first >= 3) AddStrip(first, i - 1);
                     first = i;
                 }

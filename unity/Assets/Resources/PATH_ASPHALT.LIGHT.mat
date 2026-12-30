@@ -8,10 +8,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PATH_ASPHALT.LIGHT
-  m_Shader: {fileID: 4800000, guid: 7b4f9c2e8a134560b9d1e4f2c7a83015, type: 3}
+  m_Shader: {fileID: 4800000, guid: 56797abc23ae4dbb8c18ccbffa2f148e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _NORMALMAP
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -33,12 +34,18 @@ Material:
         m_Texture: {fileID: 2800000, guid: 7b4f9c2e8a134560b9d1e4f2c7a83017, type: 3}
         m_Scale: {x: 0.5, y: 0.5}
         m_Offset: {x: 0, y: 0}
+    - _RoadGrain:
+        m_Texture: {fileID: 2800000, guid: 4cab7aa30cd44b8487cd49407ba6fe8c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BumpScale: 0.85
     - _Cull: 2
     - _Cutoff: 0.5
     - _Metallic: 0
+    - _RoadAsphalt: 1
+    - _RoadPaintEnabled: 0
     - _Smoothness: 0.22
     - _Surface: 0
     - _ZWrite: 1
