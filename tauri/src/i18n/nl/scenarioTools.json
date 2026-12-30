@@ -85,7 +85,14 @@
       "reloadParameters": "Parameters opnieuw laden",
       "parametersReloaded": "Parameters opnieuw geladen en de stad opnieuw geopend",
       "masterTab": "Stamgegevens",
-      "createSuburb": "Buitenwijk maken"
+      "createSuburb": "Buitenwijk maken",
+      "dateTitle": "Datum wijzigen",
+      "dateHelp": "Stel de datum van de stad in op de 1e van de gekozen maand en het gekozen jaar, en verschuif alle datums in de stad (bouw, opening, geschiedenis en geplande startdatums) met hetzelfde aantal dagen.",
+      "currentDate": "Huidige datum: {{date}}",
+      "dateRange": "Toegestaan bereik: {{min}} – {{max}}",
+      "year": "Jaar",
+      "month": "Maand",
+      "dateApplied": "Datum gewijzigd naar {{date}}"
     },
     "masterOverride": {
       "help": "Bewerk de overschrijving van de stamgegevens in het geopende scenario. Waarden schrijf je in YAML. Een opgeslagen overschrijving werkt pas nadat je het scenario opslaat en opnieuw opent (gebouwen, wegen en dergelijke nemen de stamwaarden over op het moment dat ze worden gemaakt, dus stel de overschrijving in voordat je ze maakt).",

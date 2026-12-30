@@ -85,7 +85,14 @@
       "reloadParameters": "重新读取参数",
       "parametersReloaded": "已重新读取参数并重新打开城市",
       "masterTab": "主数据",
-      "createSuburb": "创建郊区住宅区"
+      "createSuburb": "创建郊区住宅区",
+      "dateTitle": "更改日期",
+      "dateHelp": "将城市日期设为所选年月的1日，并将城市内所有日期要素（建造日、开业日、历史记录、计划开工日等）一并平移相同的天数。",
+      "currentDate": "当前日期：{{date}}",
+      "dateRange": "可设置范围：{{min}} ～ {{max}}",
+      "year": "年",
+      "month": "月",
+      "dateApplied": "已将日期更改为 {{date}}"
     },
     "masterOverride": {
       "help": "编辑当前打开的场景所带的主数据覆盖。值以 YAML 书写。保存的覆盖会在保存并重新打开场景后生效（建筑、道路等在创建时会复制主数据的值，请先确定覆盖再创建）。",

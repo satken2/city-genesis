@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "第{{line}}行的编号 {{name}} 不存在。",
     "GOAL_SCRIPT_ARGUMENT": "第{{line}}行 {{name}} 的参数不正确。",
     "GOAL_SCRIPT_DUPLICATE": "第{{line}}行的目标名称“{{name}}”已被使用。",
-    "GOAL_SCRIPT_TOO_LONG": "脚本过长。"
+    "GOAL_SCRIPT_TOO_LONG": "脚本过长。",
+    "SCENARIO_DATE_OUT_OF_RANGE": "请指定可设置范围（{{min_year}}年{{min_month}}月 ～ {{max_year}}年{{max_month}}月）内的年月。"
   },
   "localizedText": {
     "languages": "输入语言",

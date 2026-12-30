@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "ไม่มีหมายเลข {{name}} ในบรรทัดที่ {{line}}",
     "GOAL_SCRIPT_ARGUMENT": "อาร์กิวเมนต์ของ {{name}} ในบรรทัดที่ {{line}} ไม่ถูกต้อง",
     "GOAL_SCRIPT_DUPLICATE": "ชื่อเป้าหมาย “{{name}}” ในบรรทัดที่ {{line}} ถูกใช้แล้ว",
-    "GOAL_SCRIPT_TOO_LONG": "สคริปต์ยาวเกินไป"
+    "GOAL_SCRIPT_TOO_LONG": "สคริปต์ยาวเกินไป",
+    "SCENARIO_DATE_OUT_OF_RANGE": "กรุณาระบุปีและเดือนให้อยู่ในช่วงที่กำหนดได้ ({{min_year}}-{{min_month}} ถึง {{max_year}}-{{max_month}})"
   },
   "localizedText": {
     "languages": "ภาษาที่จะป้อน",

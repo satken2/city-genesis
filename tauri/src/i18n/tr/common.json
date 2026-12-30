@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "{{line}}. satırdaki {{name}} numarası yok.",
     "GOAL_SCRIPT_ARGUMENT": "{{line}}. satırda {{name}} için verilen bağımsız değişkenler hatalı.",
     "GOAL_SCRIPT_DUPLICATE": "{{line}}. satırdaki “{{name}}” hedef adı zaten kullanılıyor.",
-    "GOAL_SCRIPT_TOO_LONG": "Betik çok uzun."
+    "GOAL_SCRIPT_TOO_LONG": "Betik çok uzun.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "İzin verilen aralıkta ({{min_year}}-{{min_month}} – {{max_year}}-{{max_month}}) bir yıl ve ay seçin."
   },
   "localizedText": {
     "languages": "Giriş dili",

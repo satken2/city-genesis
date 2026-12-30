@@ -85,7 +85,14 @@
       "reloadParameters": "파라미터 다시 읽기",
       "parametersReloaded": "파라미터를 다시 읽고 도시를 다시 열었습니다",
       "masterTab": "마스터",
-      "createSuburb": "교외 주거지 생성"
+      "createSuburb": "교외 주거지 생성",
+      "dateTitle": "날짜 변경",
+      "dateHelp": "지정한 연월의 1일로 변경하며, 도시 내 모든 날짜 요소(건설일, 개업일, 기록, 착공 예정일 등)를 같은 일수만큼 일괄 이동합니다.",
+      "currentDate": "현재 날짜: {{date}}",
+      "dateRange": "설정 가능 범위: {{min}} ~ {{max}}",
+      "year": "연",
+      "month": "월",
+      "dateApplied": "날짜를 {{date}}(으)로 변경했습니다"
     },
     "masterOverride": {
       "help": "열려 있는 시나리오가 가진 마스터 덮어쓰기를 편집합니다. 값은 YAML로 작성합니다. 저장한 덮어쓰기는 시나리오를 저장하고 다시 열면 적용됩니다(건물·도로 등은 만들 때 마스터 값을 복사하므로, 덮어쓰기를 정한 뒤에 만드세요).",

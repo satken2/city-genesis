@@ -14,6 +14,11 @@ const snapshot = () => ({ eligible_citizens: population, high_skill_citizens: 0,
 globalThis.fetch = async (input, init) => {
   const url = String(input);
   if (url.endsWith("/api/v1/sessions")) return new Response(JSON.stringify({ play_mode: PLAY_MODE_SCENARIO, debug_execution: false }));
+  if (url.endsWith("/api/v1/scenario-tools/date")) {
+    return new Response(JSON.stringify({
+      current_date: 82530, year: 2029, month: 4, min_year: 1800, min_month: 2, max_year: 9998, max_month: 12,
+    }));
+  }
   if (url.endsWith("/api/v1/scenario-tools/citizen-skills")) {
     if (init?.method === "POST") {
       writes.push(JSON.parse(String(init.body)));

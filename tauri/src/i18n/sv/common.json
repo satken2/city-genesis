@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Nummer {{name}} på rad {{line}} finns inte.",
     "GOAL_SCRIPT_ARGUMENT": "Argumenten till {{name}} på rad {{line}} är felaktiga.",
     "GOAL_SCRIPT_DUPLICATE": "Målnamnet ”{{name}}” på rad {{line}} används redan.",
-    "GOAL_SCRIPT_TOO_LONG": "Skriptet är för långt."
+    "GOAL_SCRIPT_TOO_LONG": "Skriptet är för långt.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Välj år och månad inom det tillåtna intervallet ({{min_year}}-{{min_month}} till {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Inmatningsspråk",

@@ -85,7 +85,14 @@
       "reloadParameters": "Znovu načíst parametry",
       "parametersReloaded": "Parametry byly znovu načteny a město znovu otevřeno",
       "masterTab": "Kmenová data",
-      "createSuburb": "Vytvořit příměstskou oblast"
+      "createSuburb": "Vytvořit příměstskou oblast",
+      "dateTitle": "Změnit datum",
+      "dateHelp": "Nastavte datum města na 1. den zvoleného roku a měsíce a posuňte všechna data ve městě (stavbu, otevření, historii i plánovaná zahájení staveb) o stejný počet dní.",
+      "currentDate": "Aktuální datum: {{date}}",
+      "dateRange": "Povolený rozsah: {{min}} – {{max}}",
+      "year": "Rok",
+      "month": "Měsíc",
+      "dateApplied": "Datum bylo změněno na {{date}}"
     },
     "masterOverride": {
       "help": "Upravte přepsání kmenových dat uložené v otevřeném scénáři. Hodnoty se zapisují v YAML. Uložené přepsání se projeví, když scénář uložíte a znovu otevřete (budovy, silnice apod. si při vytvoření kopírují hodnoty z kmenových dat, proto přepsání nastavte dřív, než je vytvoříte).",

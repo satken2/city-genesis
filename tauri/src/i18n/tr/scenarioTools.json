@@ -85,7 +85,14 @@
       "reloadParameters": "Parametreleri yeniden yükle",
       "parametersReloaded": "Parametreler yeniden okundu ve şehir yeniden açıldı",
       "masterTab": "Ana veri",
-      "createSuburb": "Banliyö bölgesi oluştur"
+      "createSuburb": "Banliyö bölgesi oluştur",
+      "dateTitle": "Tarihi değiştir",
+      "dateHelp": "Şehir tarihini seçilen yıl ve ayın 1'ine ayarlar ve şehirdeki tüm tarihleri (inşaat, açılış, geçmiş ve planlanan başlangıç tarihleri) aynı gün sayısı kadar topluca kaydırır.",
+      "currentDate": "Mevcut tarih: {{date}}",
+      "dateRange": "İzin verilen aralık: {{min}} – {{max}}",
+      "year": "Yıl",
+      "month": "Ay",
+      "dateApplied": "Tarih {{date}} olarak değiştirildi"
     },
     "masterOverride": {
       "help": "Açık senaryonun ana veri geçersiz kılmalarını düzenler. Değerler YAML ile yazılır. Kaydedilen geçersiz kılmalar, senaryoyu kaydedip yeniden açtığınızda yürürlüğe girer (binalar, yollar vb. oluşturulurken ana verideki değerleri kopyaladığından, geçersiz kılmaları önce belirleyip sonra oluşturun).",

@@ -85,7 +85,14 @@
       "reloadParameters": "Reîncarcă parametrii",
       "parametersReloaded": "Parametrii au fost reîncărcați și orașul a fost redeschis",
       "masterTab": "Date de bază",
-      "createSuburb": "Creează o zonă suburbană"
+      "createSuburb": "Creează o zonă suburbană",
+      "dateTitle": "Schimbă data",
+      "dateHelp": "Setează data orașului la ziua 1 a anului și lunii alese, deplasând toate datele din oraș (construcție, deschidere, istoric și datele de începere programate) cu același număr de zile.",
+      "currentDate": "Data curentă: {{date}}",
+      "dateRange": "Interval permis: {{min}} – {{max}}",
+      "year": "An",
+      "month": "Lună",
+      "dateApplied": "Data a fost schimbată la {{date}}"
     },
     "masterOverride": {
       "help": "Editează suprascrierile datelor de bază din scenariul deschis. Valorile se scriu în YAML. O suprascriere salvată intră în vigoare după ce salvezi și redeschizi scenariul (clădirile, drumurile și altele copiază valorile din datele de bază la creare, așa că stabilește suprascrierea înainte să le creezi).",

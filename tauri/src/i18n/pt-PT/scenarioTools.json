@@ -85,7 +85,14 @@
       "reloadParameters": "Recarregar parâmetros",
       "parametersReloaded": "Os parâmetros foram recarregados e a cidade foi reaberta",
       "masterTab": "Dados mestre",
-      "createSuburb": "Criar subúrbio"
+      "createSuburb": "Criar subúrbio",
+      "dateTitle": "Alterar data",
+      "dateHelp": "Define a data da cidade para o dia 1 do ano e mês escolhidos, deslocando todas as datas da cidade (construção, abertura, histórico e datas de início agendadas) pelo mesmo número de dias.",
+      "currentDate": "Data atual: {{date}}",
+      "dateRange": "Intervalo permitido: {{min}} – {{max}}",
+      "year": "Ano",
+      "month": "Mês",
+      "dateApplied": "Data alterada para {{date}}"
     },
     "masterOverride": {
       "help": "Edita a substituição dos dados mestre guardada no cenário aberto. Os valores escrevem-se em YAML. A substituição guardada entra em vigor quando guardar e reabrir o cenário (edifícios, estradas e afins copiam os valores dos dados mestre ao serem criados, por isso defina a substituição antes de os criar).",

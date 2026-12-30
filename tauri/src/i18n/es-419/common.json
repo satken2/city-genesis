@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "El número {{name}} de la línea {{line}} no existe.",
     "GOAL_SCRIPT_ARGUMENT": "Los argumentos de {{name}} en la línea {{line}} no son correctos.",
     "GOAL_SCRIPT_DUPLICATE": "El nombre de objetivo «{{name}}» de la línea {{line}} ya está en uso.",
-    "GOAL_SCRIPT_TOO_LONG": "El script es demasiado largo."
+    "GOAL_SCRIPT_TOO_LONG": "El script es demasiado largo.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Elige un año y un mes dentro del rango permitido ({{min_year}}-{{min_month}} a {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Idioma de escritura",

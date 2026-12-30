@@ -85,7 +85,14 @@
       "reloadParameters": "Parameter neu laden",
       "parametersReloaded": "Parameter neu geladen und Stadt erneut geöffnet",
       "masterTab": "Stammdaten",
-      "createSuburb": "Vorort erstellen"
+      "createSuburb": "Vorort erstellen",
+      "dateTitle": "Datum ändern",
+      "dateHelp": "Setzt das Stadtdatum auf den 1. des gewählten Monats und Jahres und verschiebt alle Datumsangaben in der Stadt (Bau-, Eröffnungs-, Verlaufs- und geplante Startdaten) um dieselbe Anzahl Tage.",
+      "currentDate": "Aktuelles Datum: {{date}}",
+      "dateRange": "Zulässiger Bereich: {{min}} – {{max}}",
+      "year": "Jahr",
+      "month": "Monat",
+      "dateApplied": "Datum auf {{date}} geändert"
     },
     "masterOverride": {
       "help": "Bearbeitet die Stammdatenüberschreibung des geöffneten Szenarios. Werte werden in YAML geschrieben. Eine gespeicherte Überschreibung wird wirksam, wenn Sie das Szenario speichern und erneut öffnen (Gebäude, Straßen usw. übernehmen die Stammdatenwerte bei ihrer Erstellung – legen Sie die Überschreibung also fest, bevor Sie sie erstellen).",

@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Ο αριθμός {{name}} στη γραμμή {{line}} δεν υπάρχει.",
     "GOAL_SCRIPT_ARGUMENT": "Τα ορίσματα της {{name}} στη γραμμή {{line}} δεν είναι σωστά.",
     "GOAL_SCRIPT_DUPLICATE": "Το όνομα στόχου «{{name}}» στη γραμμή {{line}} χρησιμοποιείται ήδη.",
-    "GOAL_SCRIPT_TOO_LONG": "Το σενάριο εντολών είναι πολύ μεγάλο."
+    "GOAL_SCRIPT_TOO_LONG": "Το σενάριο εντολών είναι πολύ μεγάλο.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Επιλέξτε έτος και μήνα εντός του επιτρεπόμενου εύρους ({{min_year}}-{{min_month}} έως {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Γλώσσα εισαγωγής",

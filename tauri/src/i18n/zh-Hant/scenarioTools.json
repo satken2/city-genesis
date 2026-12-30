@@ -85,7 +85,14 @@
       "reloadParameters": "重新讀取參數",
       "parametersReloaded": "已重新讀取參數並重新開啟城市",
       "masterTab": "主資料",
-      "createSuburb": "建立郊區住宅區"
+      "createSuburb": "建立郊區住宅區",
+      "dateTitle": "變更日期",
+      "dateHelp": "將城市日期設為所選年月的1日，並將城市內所有日期要素（建造日、開業日、歷史紀錄、預定開工日等）一併平移相同的天數。",
+      "currentDate": "目前日期：{{date}}",
+      "dateRange": "可設定範圍：{{min}} ～ {{max}}",
+      "year": "年",
+      "month": "月",
+      "dateApplied": "已將日期變更為 {{date}}"
     },
     "masterOverride": {
       "help": "編輯目前開啟的場景所帶的主資料覆寫。值以 YAML 撰寫。儲存的覆寫會在儲存並重新開啟場景後生效（建築、道路等在建立時會複製主資料的值，請先確定覆寫再建立）。",

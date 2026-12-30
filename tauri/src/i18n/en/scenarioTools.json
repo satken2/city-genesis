@@ -85,7 +85,14 @@
       "reloadParameters": "Reload parameters",
       "parametersReloaded": "Reloaded the parameters and reopened the city",
       "masterTab": "Master",
-      "createSuburb": "Create Suburban Area"
+      "createSuburb": "Create Suburban Area",
+      "dateTitle": "Change date",
+      "dateHelp": "Set the city date to the 1st of the chosen year and month, shifting all in-city dates (construction, opening, history, and scheduled start dates) by the same number of days.",
+      "currentDate": "Current date: {{date}}",
+      "dateRange": "Allowed range: {{min}} – {{max}}",
+      "year": "Year",
+      "month": "Month",
+      "dateApplied": "Changed the date to {{date}}"
     },
     "masterOverride": {
       "help": "Edit the master data override held by the open scenario. Values are written in YAML. A saved override takes effect when you save and reopen the scenario (buildings, roads and the like copy master values when they are created, so set the override before creating them).",

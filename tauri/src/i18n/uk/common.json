@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Номера {{name}} у рядку {{line}} не існує.",
     "GOAL_SCRIPT_ARGUMENT": "Аргументи {{name}} у рядку {{line}} неправильні.",
     "GOAL_SCRIPT_DUPLICATE": "Ім'я цілі «{{name}}» у рядку {{line}} уже використовується.",
-    "GOAL_SCRIPT_TOO_LONG": "Скрипт задовгий."
+    "GOAL_SCRIPT_TOO_LONG": "Скрипт задовгий.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Укажіть рік і місяць у допустимому діапазоні ({{min_year}}-{{min_month}} — {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Мова введення",

@@ -85,7 +85,14 @@
       "reloadParameters": "Recharger les paramètres",
       "parametersReloaded": "Paramètres rechargés et ville rouverte",
       "masterTab": "Données maîtres",
-      "createSuburb": "Créer une banlieue"
+      "createSuburb": "Créer une banlieue",
+      "dateTitle": "Modifier la date",
+      "dateHelp": "Fixe la date de la ville au 1er du mois et de l’année choisis et décale toutes les dates de la ville (construction, ouverture, historique et dates de début prévues) du même nombre de jours.",
+      "currentDate": "Date actuelle : {{date}}",
+      "dateRange": "Plage autorisée : {{min}} – {{max}}",
+      "year": "Année",
+      "month": "Mois",
+      "dateApplied": "Date modifiée au {{date}}"
     },
     "masterOverride": {
       "help": "Modifie la surcharge des données maîtres que contient le scénario ouvert. Les valeurs s’écrivent en YAML. Une surcharge enregistrée s’applique après avoir enregistré puis rouvert le scénario (bâtiments, voies, etc. copient les valeurs maîtres à leur création : définissez la surcharge avant de les créer).",

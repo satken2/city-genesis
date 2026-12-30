@@ -92,6 +92,7 @@ export function useHudSession(): HudSession {
     let lastSessionId: string | null = null;
     let unlistenSession: (() => void) | undefined;
     let unlistenRename: (() => void) | undefined;
+    let unlistenDateChange: (() => void) | undefined;
     let unlistenEpoch: (() => void) | undefined;
     let unlistenResult: (() => void) | undefined;
     let unlistenLoading: (() => void) | undefined;
@@ -160,6 +161,18 @@ export function useHudSession(): HudSession {
       })
       .catch(console.error);
 
+    // Apply scenario date shifts immediately without waiting for the next session poll.
+    // (Sent by the scenario_tools window, ScenarioToolsWindow.tsx.)
+    listen<{ current_date: number }>("city:date-changed", (event) => {
+      if (disposed) return;
+      setCurrentDate(event.payload.current_date);
+    })
+      .then((fn) => {
+        if (disposed) fn();
+        else unlistenDateChange = fn;
+      })
+      .catch(console.error);
+
     // Epoch execution start/end, sent by epoch_confirm (EpochConfirmWindow.tsx).
     appWindow
       .listen<{ executing: boolean }>("epoch:executing", (event) => {
@@ -206,6 +219,7 @@ export function useHudSession(): HudSession {
       disposed = true;
       unlistenSession?.();
       unlistenRename?.();
+      unlistenDateChange?.();
       unlistenEpoch?.();
       unlistenResult?.();
       unlistenLoading?.();

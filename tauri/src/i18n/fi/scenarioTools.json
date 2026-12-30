@@ -85,7 +85,14 @@
       "reloadParameters": "Lataa parametrit uudelleen",
       "parametersReloaded": "Parametrit ladattiin uudelleen ja kaupunki avattiin uudelleen",
       "masterTab": "Perustiedot",
-      "createSuburb": "Luo esikaupunkialue"
+      "createSuburb": "Luo esikaupunkialue",
+      "dateTitle": "Vaihda päivämäärää",
+      "dateHelp": "Aseta kaupungin päivämääräksi valitun vuoden ja kuukauden 1. päivä ja siirrä kaikkia kaupungin päivämääriä (rakentaminen, avaaminen, historia ja ajoitetut aloituspäivät) saman verran päiviä.",
+      "currentDate": "Nykyinen päivämäärä: {{date}}",
+      "dateRange": "Sallittu väli: {{min}} – {{max}}",
+      "year": "Vuosi",
+      "month": "Kuukausi",
+      "dateApplied": "Päivämäärä vaihdettiin: {{date}}"
     },
     "masterOverride": {
       "help": "Muokkaa avoimen skenaarion perustietojen ohituksia. Arvot kirjoitetaan YAML-muodossa. Tallennettu ohitus tulee voimaan, kun tallennat skenaarion ja avaat sen uudelleen (rakennukset, tiet ja muut kohteet kopioivat perustietojen arvot luontihetkellä, joten aseta ohitus ennen niiden luomista).",

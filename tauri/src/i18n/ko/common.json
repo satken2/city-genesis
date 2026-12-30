@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "{{line}}행의 번호 {{name}}은(는) 존재하지 않습니다.",
     "GOAL_SCRIPT_ARGUMENT": "{{line}}행의 {{name}} 인수가 올바르지 않습니다.",
     "GOAL_SCRIPT_DUPLICATE": "{{line}}행의 목표 이름 ‘{{name}}’은(는) 이미 사용 중입니다.",
-    "GOAL_SCRIPT_TOO_LONG": "스크립트가 너무 깁니다."
+    "GOAL_SCRIPT_TOO_LONG": "스크립트가 너무 깁니다.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "설정할 수 있는 범위({{min_year}}년 {{min_month}}월 ~ {{max_year}}년 {{max_month}}월)의 연월을 지정해 주세요."
   },
   "localizedText": {
     "languages": "입력 언어",

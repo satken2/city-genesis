@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Nummer {{name}} på linje {{line}} findes ikke.",
     "GOAL_SCRIPT_ARGUMENT": "Argumenterne til {{name}} på linje {{line}} er forkerte.",
     "GOAL_SCRIPT_DUPLICATE": "Målnavnet “{{name}}” på linje {{line}} er allerede i brug.",
-    "GOAL_SCRIPT_TOO_LONG": "Scriptet er for langt."
+    "GOAL_SCRIPT_TOO_LONG": "Scriptet er for langt.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Vælg et år og en måned inden for det tilladte interval ({{min_year}}-{{min_month}} til {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Sprog for indtastning",

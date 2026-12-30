@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "الرقم {{name}} في السطر {{line}} غير موجود.",
     "GOAL_SCRIPT_ARGUMENT": "وسائط {{name}} في السطر {{line}} غير صحيحة.",
     "GOAL_SCRIPT_DUPLICATE": "اسم الهدف \"{{name}}\" في السطر {{line}} مستخدم بالفعل.",
-    "GOAL_SCRIPT_TOO_LONG": "النص البرمجي طويل جدًا."
+    "GOAL_SCRIPT_TOO_LONG": "النص البرمجي طويل جدًا.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "اختر سنة وشهراً ضمن النطاق المسموح به ({{min_year}}-{{min_month}} إلى {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "لغة الإدخال",

@@ -85,7 +85,14 @@
       "reloadParameters": "Paraméterek újratöltése",
       "parametersReloaded": "A paraméterek újratöltődtek, a város újra megnyílt",
       "masterTab": "Törzsadatok",
-      "createSuburb": "Elővárosi övezet létrehozása"
+      "createSuburb": "Elővárosi övezet létrehozása",
+      "dateTitle": "Dátum módosítása",
+      "dateHelp": "Állítsa a város dátumát a kiválasztott év és hónap 1. napjára, és tolja el a város összes dátumát (építés, nyitás, előzmények és ütemezett kezdések) ugyanannyi nappal.",
+      "currentDate": "Jelenlegi dátum: {{date}}",
+      "dateRange": "Engedélyezett tartomány: {{min}} – {{max}}",
+      "year": "Év",
+      "month": "Hónap",
+      "dateApplied": "A dátum módosítva erre: {{date}}"
     },
     "masterOverride": {
       "help": "A megnyitott forgatókönyvhöz tartozó törzsadat-felülírások szerkesztése. Az értékeket YAML formátumban kell megadni. A mentett felülírás akkor lép életbe, ha a forgatókönyvet mentés után újra megnyitod (az épületek, utak és hasonlók létrehozáskor átmásolják a törzsadatok értékeit, ezért előbb állítsd be a felülírást, és csak utána hozd létre őket).",

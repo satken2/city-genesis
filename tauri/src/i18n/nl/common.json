@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Nummer {{name}} op regel {{line}} bestaat niet.",
     "GOAL_SCRIPT_ARGUMENT": "De argumenten van {{name}} op regel {{line}} kloppen niet.",
     "GOAL_SCRIPT_DUPLICATE": "De doelnaam “{{name}}” op regel {{line}} is al in gebruik.",
-    "GOAL_SCRIPT_TOO_LONG": "Het script is te lang."
+    "GOAL_SCRIPT_TOO_LONG": "Het script is te lang.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Kies een jaar en maand binnen het toegestane bereik ({{min_year}}-{{min_month}} tot {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Invoertaal",

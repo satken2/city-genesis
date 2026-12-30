@@ -9,6 +9,8 @@ import { useMasterData } from "../../contexts/MasterDataContext";
 import { FlatTabs } from "../common/FlatTabs";
 import { MasterOverrideEditor } from "./MasterOverrideEditor";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { formatEpochDate, formatEpochMonth, monthName } from "../../utils/date";
+import { EPOCH_FINISHED_EVENT } from "../../utils/epochExecution";
 import { sendSessionReload } from "../../utils/ipc";
 import { apportionSkillCounts, type ScenarioSkillDistribution } from "../../utils/scenarioSkills";
 import { resolveIntlLocale } from "../../utils/locale";
@@ -18,6 +20,24 @@ import { useHintbarText } from "../../utils/hintbar";
 type CompleteConstructionResult = {
   completed_paths: number; completed_buildings: number; remaining_paths: number; remaining_buildings: number;
 };
+
+type ScenarioDateInfo = {
+  current_date: number;
+  year: number;
+  month: number;
+  min_year: number;
+  min_month: number;
+  max_year: number;
+  max_month: number;
+};
+
+type ScenarioDateShiftResult = ScenarioDateInfo & { delta_days: number };
+
+const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+
+function yearMonthToDays(year: number, month: number): number {
+  return (year - 1800) * 360 + (month - 1) * 30;
+}
 
 export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const { t, i18n } = useTranslation();
@@ -32,6 +52,10 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [distribution, setDistribution] = useState<ScenarioSkillDistribution | null>(null);
   const [highRatio, setHighRatio] = useState(0);
   const [majorRatios, setMajorRatios] = useState<number[]>([]);
+  const [dateInfo, setDateInfo] = useState<ScenarioDateInfo | null>(null);
+  const [dateRefreshKey, setDateRefreshKey] = useState(0);
+  const [targetYear, setTargetYear] = useState("");
+  const [targetMonth, setTargetMonth] = useState(1);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const enabled = playMode === PLAY_MODE_SCENARIO && !busy && !epochExecuting;
 
@@ -46,6 +70,12 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     setMajorRatios(value.high_skill_citizens > 0 ? value.majors.map(major => major.ratio) : value.majors.map(() => 100 / value.majors.length));
   }, []);
 
+  const acceptDateInfo = useCallback((value: ScenarioDateInfo) => {
+    setDateInfo(value);
+    setTargetYear(String(value.year));
+    setTargetMonth(value.month);
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     void fetchApi<{ debug_execution: boolean }>(buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { signal: controller.signal })
@@ -55,11 +85,27 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   useEffect(() => {
     let disposed = false;
-    const subscription = listen<{ executing: boolean }>("epoch:executing", event => {
+    const execSub = listen<{ executing: boolean }>("epoch:executing", event => {
       if (!disposed) setEpochExecuting(event.payload.executing);
     });
-    return () => { disposed = true; void subscription.then(unlisten => unlisten()); };
+    const finishedSub = listen(EPOCH_FINISHED_EVENT, () => {
+      if (!disposed) setDateRefreshKey(count => count + 1);
+    });
+    return () => {
+      disposed = true;
+      void execSub.then(unlisten => unlisten());
+      void finishedSub.then(unlisten => unlisten());
+    };
   }, []);
+
+  useEffect(() => {
+    if (playMode !== PLAY_MODE_SCENARIO || tab !== "city") return;
+    const controller = new AbortController();
+    void fetchApi<ScenarioDateInfo>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/date"), { signal: controller.signal })
+      .then(value => { if (!controller.signal.aborted) acceptDateInfo(value); })
+      .catch(error => { if (!controller.signal.aborted) setMessage({ text: errorMessage(error), error: true }); });
+    return () => controller.abort();
+  }, [apiBaseUrl, playMode, tab, dateRefreshKey, acceptDateInfo, errorMessage]);
 
   useEffect(() => {
     if (playMode !== PLAY_MODE_SCENARIO || tab !== "skills") return;
@@ -109,6 +155,14 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const targetCounts = validRatios ? apportionSkillCounts(highCount, majorRatios) : majorRatios.map(() => 0);
   const locale = resolveIntlLocale(i18n.language);
   const formatRatio = (value: number) => Number.isFinite(value) ? value.toLocaleString(locale, { maximumFractionDigits: 2 }) : "—";
+  const parsedYear = /^\d+$/.test(targetYear.trim()) ? Number.parseInt(targetYear.trim(), 10) : Number.NaN;
+  const minDateDays = dateInfo ? yearMonthToDays(dateInfo.min_year, dateInfo.min_month) : 0;
+  const maxDateDays = dateInfo ? yearMonthToDays(dateInfo.max_year, dateInfo.max_month) : 0;
+  const selectedDateDays = Number.isInteger(parsedYear) ? yearMonthToDays(parsedYear, targetMonth) : Number.NaN;
+  const validTargetDate = dateInfo !== null
+    && Number.isInteger(parsedYear)
+    && selectedDateDays >= minDateDays
+    && selectedDateDays <= maxDateDays;
 
   return <div className="scenario-tools">
     {/* Master override editing is only for DLC development (core in debug mode), under the same condition as official signing. */}
@@ -116,24 +170,79 @@ export function ScenarioToolsWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       .map(id => ({ id, label: t(`scenarioTools.editor.${id}Tab`), disabled: busy }))}
       active={tab} onChange={value => { setTab(value); setMessage(null); }} idPrefix="scenario-tools" />
     {playMode !== null && playMode !== PLAY_MODE_SCENARIO && <p>{t("scenarioTools.editor.scenarioOnly")}</p>}
-    {tab === "city" ? <div className="scenario-tools__actions" role="tabpanel" id="scenario-tools-panel-city" aria-labelledby="scenario-tools-tab-city">
-      <button type="button" disabled={!enabled} onClick={() => void runOperation(async () => {
-        const result = await fetchApi<CompleteConstructionResult>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/complete-construction"), { method: "POST" });
-        const remaining = result.remaining_paths + result.remaining_buildings;
-        return t(remaining > 0 ? "scenarioTools.completedWithRemaining" : "scenarioTools.completed", {
-          paths: result.completed_paths, buildings: result.completed_buildings, remaining,
-        });
-      })}>{t("scenarioTools.editor.complete")}</button>
-      <button type="button" disabled={!enabled} onClick={() => void runOperation(async () => {
-        const result = await fetchApi<{ privatized_agents: number }>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/privatize-facilities"), { method: "POST" });
-        return t("scenarioTools.privatized", { count: result.privatized_agents });
-      })}>{t("scenarioTools.editor.privatize")}</button>
-      <button type="button" disabled={!enabled} onClick={() => void openTool("resource_edit")}>{t("taskbar.menuResourceEdit")}</button>
-      <button type="button" disabled={!enabled} onClick={() => void openTool("agent_creation")}>{t("taskbar.menuAgentCreation")}</button>
-      <button type="button" disabled={!enabled} onClick={() => void openTool("suburb_edit")}>{t("scenarioTools.editor.createSuburb")}</button>
-      <button type="button" disabled={!enabled} onClick={() => {
-        void invoke("open_parameter_edit_window").catch(error => setMessage({ text: errorMessage(error), error: true }));
-      }}>{t("taskbar.menuParameterEdit")}</button>
+    {tab === "city" ? <div className="scenario-tools__city" role="tabpanel" id="scenario-tools-panel-city" aria-labelledby="scenario-tools-tab-city">
+      <div className="scenario-tools__actions">
+        <button type="button" disabled={!enabled} onClick={() => void runOperation(async () => {
+          const result = await fetchApi<CompleteConstructionResult>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/complete-construction"), { method: "POST" });
+          const remaining = result.remaining_paths + result.remaining_buildings;
+          return t(remaining > 0 ? "scenarioTools.completedWithRemaining" : "scenarioTools.completed", {
+            paths: result.completed_paths, buildings: result.completed_buildings, remaining,
+          });
+        })}>{t("scenarioTools.editor.complete")}</button>
+        <button type="button" disabled={!enabled} onClick={() => void runOperation(async () => {
+          const result = await fetchApi<{ privatized_agents: number }>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/privatize-facilities"), { method: "POST" });
+          return t("scenarioTools.privatized", { count: result.privatized_agents });
+        })}>{t("scenarioTools.editor.privatize")}</button>
+        <button type="button" disabled={!enabled} onClick={() => void openTool("resource_edit")}>{t("taskbar.menuResourceEdit")}</button>
+        <button type="button" disabled={!enabled} onClick={() => void openTool("agent_creation")}>{t("taskbar.menuAgentCreation")}</button>
+        <button type="button" disabled={!enabled} onClick={() => void openTool("suburb_edit")}>{t("scenarioTools.editor.createSuburb")}</button>
+        <button type="button" disabled={!enabled} onClick={() => {
+          void invoke("open_parameter_edit_window").catch(error => setMessage({ text: errorMessage(error), error: true }));
+        }}>{t("taskbar.menuParameterEdit")}</button>
+      </div>
+      <section className="scenario-tools__date" aria-labelledby="scenario-tools-date-heading">
+        <h3 id="scenario-tools-date-heading">{t("scenarioTools.editor.dateTitle")}</h3>
+        <p>{t("scenarioTools.editor.dateHelp")}</p>
+        {dateInfo && <>
+          <p>{t("scenarioTools.editor.currentDate", { date: formatEpochDate(dateInfo.current_date, locale) })}</p>
+          <div className="scenario-tools__date-controls">
+            <label>
+              <span>{t("scenarioTools.editor.year")}</span>
+              <input
+                type="number"
+                min={dateInfo.min_year}
+                max={dateInfo.max_year}
+                step={1}
+                disabled={!enabled}
+                value={targetYear}
+                onChange={event => setTargetYear(event.currentTarget.value)}
+              />
+            </label>
+            <label>
+              <span>{t("scenarioTools.editor.month")}</span>
+              <select
+                disabled={!enabled}
+                value={targetMonth}
+                onChange={event => setTargetMonth(Number(event.currentTarget.value))}
+              >
+                {MONTHS.map(month => (
+                  <option key={month} value={month}>{monthName(month, locale)}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              type="button"
+              disabled={!enabled || !validTargetDate}
+              onClick={() => void runOperation(async () => {
+                const result = await fetchApi<ScenarioDateShiftResult>(buildApiUrl(apiBaseUrl, "/api/v1/scenario-tools/date"), {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ year: parsedYear, month: targetMonth }),
+                });
+                acceptDateInfo(result);
+                await emit("city:date-changed", { current_date: result.current_date });
+                return t("scenarioTools.editor.dateApplied", { date: formatEpochDate(result.current_date, locale) });
+              })}
+            >{t("scenarioTools.editor.apply")}</button>
+          </div>
+          <p className={validTargetDate ? "" : "scenario-tools__error"}>
+            {t("scenarioTools.editor.dateRange", {
+              min: formatEpochMonth(minDateDays, locale),
+              max: formatEpochMonth(maxDateDays, locale),
+            })}
+          </p>
+        </>}
+      </section>
     </div> : tab === "master" ? <div role="tabpanel" id="scenario-tools-panel-master" aria-labelledby="scenario-tools-tab-master">
       <MasterOverrideEditor apiBaseUrl={apiBaseUrl} enabled={enabled} onError={showError} />
     </div> : <div className="scenario-tools__skills" role="tabpanel" id="scenario-tools-panel-skills" aria-labelledby="scenario-tools-tab-skills">

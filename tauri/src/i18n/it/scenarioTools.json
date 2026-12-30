@@ -85,7 +85,14 @@
       "reloadParameters": "Ricarica i parametri",
       "parametersReloaded": "Parametri ricaricati e città riaperta",
       "masterTab": "Master",
-      "createSuburb": "Crea zona suburbana"
+      "createSuburb": "Crea zona suburbana",
+      "dateTitle": "Cambia data",
+      "dateHelp": "Imposta la data della città al 1° del mese e dell’anno scelti, spostando tutte le date nella città (costruzione, apertura, cronologia e date di inizio programmate) dello stesso numero di giorni.",
+      "currentDate": "Data attuale: {{date}}",
+      "dateRange": "Intervallo consentito: {{min}} – {{max}}",
+      "year": "Anno",
+      "month": "Mese",
+      "dateApplied": "Data modificata in {{date}}"
     },
     "masterOverride": {
       "help": "Modifica la sovrascrittura dei dati master contenuta nello scenario aperto. I valori si scrivono in YAML. La sovrascrittura salvata ha effetto quando salvi e riapri lo scenario (edifici, strade e simili copiano i valori master al momento della creazione, quindi definisci la sovrascrittura prima di crearli).",

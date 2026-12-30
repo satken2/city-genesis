@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "第{{line}}行的編號 {{name}} 不存在。",
     "GOAL_SCRIPT_ARGUMENT": "第{{line}}行 {{name}} 的引數不正確。",
     "GOAL_SCRIPT_DUPLICATE": "第{{line}}行的目標名稱「{{name}}」已被使用。",
-    "GOAL_SCRIPT_TOO_LONG": "指令碼過長。"
+    "GOAL_SCRIPT_TOO_LONG": "指令碼過長。",
+    "SCENARIO_DATE_OUT_OF_RANGE": "請指定可設定範圍（{{min_year}}年{{min_month}}月 ～ {{max_year}}年{{max_month}}月）內的年月。"
   },
   "localizedText": {
     "languages": "輸入語言",

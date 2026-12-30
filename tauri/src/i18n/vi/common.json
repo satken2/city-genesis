@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Số {{name}} ở dòng {{line}} không tồn tại.",
     "GOAL_SCRIPT_ARGUMENT": "Đối số của {{name}} ở dòng {{line}} không đúng.",
     "GOAL_SCRIPT_DUPLICATE": "Tên mục tiêu “{{name}}” ở dòng {{line}} đã được dùng.",
-    "GOAL_SCRIPT_TOO_LONG": "Kịch bản lệnh quá dài."
+    "GOAL_SCRIPT_TOO_LONG": "Kịch bản lệnh quá dài.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Hãy chọn năm và tháng trong phạm vi cho phép ({{min_year}}-{{min_month}} đến {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Ngôn ngữ nhập",

@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Numeroa {{name}} rivillä {{line}} ei ole olemassa.",
     "GOAL_SCRIPT_ARGUMENT": "Funktion {{name}} argumentit rivillä {{line}} ovat virheelliset.",
     "GOAL_SCRIPT_DUPLICATE": "Tavoitteen nimi ”{{name}}” rivillä {{line}} on jo käytössä.",
-    "GOAL_SCRIPT_TOO_LONG": "Skripti on liian pitkä."
+    "GOAL_SCRIPT_TOO_LONG": "Skripti on liian pitkä.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Valitse vuosi ja kuukausi sallitulta väliltä ({{min_year}}-{{min_month}} – {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Syöttökieli",

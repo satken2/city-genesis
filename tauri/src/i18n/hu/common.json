@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "A(z) {{line}}. sorban szereplő {{name}} szám nem létezik.",
     "GOAL_SCRIPT_ARGUMENT": "A(z) {{name}} argumentumai a(z) {{line}}. sorban hibásak.",
     "GOAL_SCRIPT_DUPLICATE": "A(z) {{line}}. sorban szereplő „{{name}}” célnév már foglalt.",
-    "GOAL_SCRIPT_TOO_LONG": "A szkript túl hosszú."
+    "GOAL_SCRIPT_TOO_LONG": "A szkript túl hosszú.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Válasszon évet és hónapot az engedélyezett tartományból ({{min_year}}-{{min_month}} – {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Beviteli nyelv",

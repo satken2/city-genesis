@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Nombor {{name}} pada baris {{line}} tidak wujud.",
     "GOAL_SCRIPT_ARGUMENT": "Argumen {{name}} pada baris {{line}} tidak betul.",
     "GOAL_SCRIPT_DUPLICATE": "Nama matlamat “{{name}}” pada baris {{line}} sudah digunakan.",
-    "GOAL_SCRIPT_TOO_LONG": "Skrip terlalu panjang."
+    "GOAL_SCRIPT_TOO_LONG": "Skrip terlalu panjang.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Pilih tahun dan bulan dalam julat yang dibenarkan ({{min_year}}-{{min_month}} hingga {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Bahasa input",

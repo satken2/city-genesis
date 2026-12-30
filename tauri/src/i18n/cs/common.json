@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Číslo {{name}} na řádku {{line}} neexistuje.",
     "GOAL_SCRIPT_ARGUMENT": "Argumenty {{name}} na řádku {{line}} nejsou správné.",
     "GOAL_SCRIPT_DUPLICATE": "Jméno cíle „{{name}}“ na řádku {{line}} se už používá.",
-    "GOAL_SCRIPT_TOO_LONG": "Skript je příliš dlouhý."
+    "GOAL_SCRIPT_TOO_LONG": "Skript je příliš dlouhý.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Zvolte rok a měsíc v povoleném rozsahu ({{min_year}}-{{min_month}} až {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Jazyk zadávání",

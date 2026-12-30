@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "{{line}}行目の番号 {{name}} は存在しません。",
     "GOAL_SCRIPT_ARGUMENT": "{{line}}行目の {{name}} の引数が正しくありません。",
     "GOAL_SCRIPT_DUPLICATE": "{{line}}行目の目標名「{{name}}」は、すでに使われています。",
-    "GOAL_SCRIPT_TOO_LONG": "スクリプトが長すぎます。"
+    "GOAL_SCRIPT_TOO_LONG": "スクリプトが長すぎます。",
+    "SCENARIO_DATE_OUT_OF_RANGE": "設定できる範囲（{{min_year}}年{{min_month}}月 ～ {{max_year}}年{{max_month}}月）の年月を指定してください。"
   },
   "localizedText": {
     "languages": "入力する言語",

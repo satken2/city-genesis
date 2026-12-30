@@ -262,7 +262,8 @@
     "GOAL_SCRIPT_ID": "Номер {{name}} на ред {{line}} не съществува.",
     "GOAL_SCRIPT_ARGUMENT": "Аргументите на {{name}} на ред {{line}} са неправилни.",
     "GOAL_SCRIPT_DUPLICATE": "Името на цел „{{name}}“ на ред {{line}} вече се използва.",
-    "GOAL_SCRIPT_TOO_LONG": "Скриптът е твърде дълъг."
+    "GOAL_SCRIPT_TOO_LONG": "Скриптът е твърде дълъг.",
+    "SCENARIO_DATE_OUT_OF_RANGE": "Изберете година и месец в позволения диапазон ({{min_year}}-{{min_month}} до {{max_year}}-{{max_month}})."
   },
   "localizedText": {
     "languages": "Език на въвеждане",

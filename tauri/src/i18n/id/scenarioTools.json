@@ -85,7 +85,14 @@
       "reloadParameters": "Muat ulang parameter",
       "parametersReloaded": "Parameter telah dimuat ulang dan kota dibuka kembali",
       "masterTab": "Master",
-      "createSuburb": "Buat kawasan pinggiran kota"
+      "createSuburb": "Buat kawasan pinggiran kota",
+      "dateTitle": "Ubah tanggal",
+      "dateHelp": "Atur tanggal kota ke tanggal 1 pada tahun dan bulan yang dipilih, serta geser semua tanggal di dalam kota (pembangunan, pembukaan, riwayat, dan jadwal mulai) dengan jumlah hari yang sama.",
+      "currentDate": "Tanggal saat ini: {{date}}",
+      "dateRange": "Rentang yang diizinkan: {{min}} – {{max}}",
+      "year": "Tahun",
+      "month": "Bulan",
+      "dateApplied": "Tanggal diubah menjadi {{date}}"
     },
     "masterOverride": {
       "help": "Edit penimpaan data master yang dimiliki skenario yang sedang dibuka. Nilai ditulis dalam YAML. Penimpaan yang disimpan akan berlaku setelah skenario disimpan dan dibuka kembali (bangunan, jalan, dan sejenisnya menyalin nilai master saat dibuat, jadi tentukan penimpaan sebelum membuatnya).",

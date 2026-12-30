@@ -32,7 +32,7 @@ function primarySubtag(locale: string): string {
  * Return month names (1–12) for the locale. Virtual month numbers correspond to real ones, so Intl can retrieve
  * names from real dates.
  */
-function monthName(month: number, locale: string): string {
+export function monthName(month: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { month: "long" }).format(
     new Date(Date.UTC(2000, month - 1, 15))
   );
