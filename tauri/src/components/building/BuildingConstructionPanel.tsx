@@ -110,6 +110,12 @@ import {
   BD_CATEGORY_WATER,
   PARCEL_LAND,
   PARCEL_TEMPORARY,
+  TYPE_BUILDING,
+  TYPE_CITY,
+  TYPE_HOUSEHOLD,
+  TYPE_OPEN_SPACE,
+  TYPE_STANDARD,
+  TYPE_TRADE,
   VARIANT_CITY,
   DIRECT_SITE_MARGIN_MAP,
 } from "../../constants";
@@ -612,14 +618,16 @@ export function BuildingConstructionPanel({
   }, [editAgentId, cityHallOnly, initialVariant, masterData, buildingVariants]);
 
   /**
- * Variants in the selected category. Existing-building edits do not reselect a site and thus bypass
- * allowed_bd_mask checks, so allow only the same bd_type as the edited building, since that is
- * the unit used by building regulations.
+ * Variants in the selected category, ordered by agent type priority then ascending ID.
+ * Existing-building edits do not reselect a site and thus bypass allowed_bd_mask checks,
+ * so allow only the same bd_type as the edited building, since that is the unit used by building regulations.
  */
   const variantsForCategory = useMemo(() => {
     if (selectedCategory === null) return [];
-    return buildingVariants.filter(([, entry]) =>
-      categoryOf(entry) === selectedCategory && (editBdType === null || entry.bd_type === editBdType));
+    return buildingVariants
+      .filter(([, entry]) =>
+        categoryOf(entry) === selectedCategory && (editBdType === null || entry.bd_type === editBdType))
+      .sort(compareBuildingVariants);
   }, [buildingVariants, selectedCategory, editBdType]);
 
   /** Master data for the selected variant. */
@@ -2600,6 +2608,29 @@ function buildCategoryGroups(categories: number[]): { group: BuildingCategoryGro
 /** Construction panel categories. Buildings with blank bd_category in master data appear under "Other". */
 function categoryOf(entry: AgentMasterEntry): number {
   return entry.bd_category ?? BD_CATEGORY_OTHER;
+}
+
+/** Display priority of agent types within a category; unlisted types trail at the end, and ties sort by ascending ID. */
+const BUILDING_VARIANT_TYPE_ORDER: readonly number[] = [
+  TYPE_BUILDING,
+  TYPE_TRADE,
+  TYPE_STANDARD,
+  TYPE_OPEN_SPACE,
+  TYPE_CITY,
+  TYPE_HOUSEHOLD,
+];
+
+function buildingTypeRank(agentType: number): number {
+  const index = BUILDING_VARIANT_TYPE_ORDER.indexOf(agentType);
+  return index === -1 ? BUILDING_VARIANT_TYPE_ORDER.length : index;
+}
+
+function compareBuildingVariants(
+  [idA, entryA]: [string, AgentMasterEntry],
+  [idB, entryB]: [string, AgentMasterEntry],
+): number {
+  const rankDiff = buildingTypeRank(entryA.type) - buildingTypeRank(entryB.type);
+  return rankDiff !== 0 ? rankDiff : Number(idA) - Number(idB);
 }
 
 /**
