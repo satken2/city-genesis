@@ -158,12 +158,11 @@ public partial class RoadPlanManager
         var result = SampleElevationSegments(relPoints, relControlOut, relControlIn, path.curved, PathManager.GetPathFollowTerrain(path), PathManager.GetPathBaseHeight(path.path_variant));
         if (path.station_grade_profile != null && path.station_grade_profile.Count >= 2)
         {
+            var profile = path.GetStationGradeProfile();
             for (int i = 0; i < result.Count; i++)
             {
                 var seg = result[i];
-                seg.absYA = path.GetDesignElevationAtPoint(seg.a.x, seg.a.z);
-                seg.absYB = path.GetDesignElevationAtPoint(seg.b.x, seg.b.z);
-                seg.follows = false;
+                seg.SetDesignGrade(profile);
                 result[i] = seg;
             }
         }

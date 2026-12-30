@@ -26,6 +26,7 @@ internal static class Program
         CheckRailProjection();
         CheckRailSnapTargets();
         CheckSnapHeightSeparation();
+        CheckBranchElevation();
         CheckConnectionColors();
         // Verify that lateral spacing and height remain unchanged and both ends align after translation, rotation, or direction reversal.
         foreach (float degrees in new[] { 0f, 17f, 45f, 90f, 179f, 270f })
@@ -276,6 +277,23 @@ internal static class Program
         finally
         {
             instance.SetValue(null, previousStore);
+        }
+    }
+
+    private static void CheckBranchElevation()
+    {
+        var road = new RoadShapeGeometry.ElevationSegment { a = Vector3.zero, b = new Vector3(72, 0, 0), follows = true };
+        road.SetDesignGrade(new List<List<float>> {
+            new() { 0, 18.09f, 0 }, new() { 60, 15.21f, 0 }, new() { 72, 15.63f, 0 },
+        });
+        foreach (float length in new[] { 30f, 290f })
+        {
+            var branch = new RoadShapeGeometry.ElevationSegment {
+                a = new Vector3(60, 0, 0), b = new Vector3(60, 0, length), absYA = 15.36f, absYB = 15.36f,
+            };
+            Check(!RoadShapeGeometry.ElevationOverlaps(branch, 5, road, 5, true), "Branch meets the dip in the design grade");
+            branch.absYA = branch.absYB = 16.04f;
+            Check(RoadShapeGeometry.ElevationOverlaps(branch, 5, road, 5, true), "Branch above the dip overlaps the road clearance");
         }
     }
 

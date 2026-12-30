@@ -37,10 +37,22 @@ public static class RoadShapeGeometry
         public Vector3 a, b;
         public float relYA, relYB, absYA, absYB;
         public bool follows;
+        private StationGradeSampler designGrade;
 
-        /// <summary>Absolute elevation at t. Following spans use the reference surface at the point, not the interpolated polyline.</summary>
+        public void SetDesignGrade(List<List<float>> profile)
+        {
+            designGrade = StationGradeSampler.Get(profile);
+            absYA = designGrade.Evaluate(a);
+            absYB = designGrade.Evaluate(b);
+            follows = false;
+        }
+
+        // A straight span can rise or dip between its anchors. Keep endpoint heights for the overlay and sample the grade at the crossing.
         public float HeightAt(float t, float groundAtCrossing)
-            => follows ? groundAtCrossing + Mathf.Lerp(relYA, relYB, t) : Mathf.Lerp(absYA, absYB, t);
+        {
+            if (designGrade != null) return designGrade.Evaluate(Vector3.Lerp(a, b, t));
+            return follows ? groundAtCrossing + Mathf.Lerp(relYA, relYB, t) : Mathf.Lerp(absYA, absYB, t);
+        }
     }
 
     public static Span CreateSpan(PathBuildPoint a, PathBuildPoint b, bool curved, bool followsTerrain, float groundRelativeHeight)
