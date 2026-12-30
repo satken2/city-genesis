@@ -37,6 +37,7 @@ public partial class VehicleManager : MonoBehaviour
     private readonly List<Vehicle> active = new List<Vehicle>();
     private readonly Dictionary<long, Queue<GameObject>> pool = new Dictionary<long, Queue<GameObject>>();
     private readonly HashSet<GameObject> pooled = new HashSet<GameObject>();
+    private readonly List<VehicleModelResolver.RoadLods> roadLods = new();
     private readonly List<GameObject> pendingDeactivation = new List<GameObject>();
     private readonly List<long> substituteKeys = new List<long>();
     private readonly Dictionary<int, Road> roads = new Dictionary<int, Road>();
@@ -127,6 +128,7 @@ public partial class VehicleManager : MonoBehaviour
         parcelManager = FindAnyObjectByType<ParcelManager>();
         buildingManager = FindAnyObjectByType<BuildingManager>();
         AssetPackStore.CityChanging += ForgetModels;
+        GraphicsConfig.DistancesChanged += RefreshRoadLods;
     }
 
     private readonly VehicleHeadlights headlights = new();
@@ -136,6 +138,7 @@ public partial class VehicleManager : MonoBehaviour
     {
         if (Instance == this) Instance = null;
         AssetPackStore.CityChanging -= ForgetModels;
+        GraphicsConfig.DistancesChanged -= RefreshRoadLods;
         headlights.Dispose();
     }
 
@@ -145,6 +148,7 @@ public partial class VehicleManager : MonoBehaviour
         ClearVehicles();
         foreach (var go in pooled) if (go != null) Destroy(go);
         pooled.Clear();
+        roadLods.Clear();
         pool.Clear();
         VehiclePaint.Reset();
         headlights.Clear();
@@ -1026,6 +1030,18 @@ public partial class VehicleManager : MonoBehaviour
     private static long PoolKey(int type, int variant) => ((long)type << 32) | (uint)variant;
     private static long AmbienceId(GameObject go) => unchecked((long)EntityId.ToULong(go.GetEntityId()));
 
+    private GameObject CreateBody(int type, int variant)
+    {
+        var go = VehicleModelResolver.CreateInstance(type, variant, container);
+        if (go.TryGetComponent<LODGroup>(out var group)) roadLods.Add(new VehicleModelResolver.RoadLods(group));
+        return go;
+    }
+
+    private void RefreshRoadLods()
+    {
+        foreach (var lod in roadLods) lod.Apply();
+    }
+
     /// <summary>
     /// Acquire a pooled body. If the requested appearance is unavailable, substitute another pooled appearance of the same type and update variant
     /// because Instantiate costs several ms per car. Create only if no appearances are available.
@@ -1047,7 +1063,7 @@ public partial class VehicleManager : MonoBehaviour
                 else substituteKeys.RemoveAt(pick);
             }
         }
-        if (go == null) go = VehicleModelResolver.CreateInstance(type, variant, container);
+        if (go == null) go = CreateBody(type, variant);
         pooled.Remove(go);
         go.transform.localScale = Vector3.one;
         if (!go.activeSelf) go.SetActive(true);
@@ -1127,7 +1143,7 @@ public partial class VehicleManager : MonoBehaviour
                     int variant = variants.Count > 0 ? variants[i] : 0;
                     long key = PoolKey(type, variant);
                     if (pool.TryGetValue(key, out var queue) && queue.Count > 0) continue;
-                    Enqueue(key, VehicleModelResolver.CreateInstance(type, variant, container));
+                    Enqueue(key, CreateBody(type, variant));
                     yield return RenderWorkScheduler.Continue;
                 }
             }

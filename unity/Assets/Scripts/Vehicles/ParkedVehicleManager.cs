@@ -252,7 +252,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                     if (Utils.XZDistanceSquared(p.position, center) > Radius * Radius || IncidentSceneManager.Clears(p.position)) continue;
                     var rotation = wreck ? p.rotation * Quaternion.Euler(0f, (ParkedVehicleLayout.Unit(p.priority, 3) - .5f) * 2f * WreckSkew, 0f) : p.rotation;
                     var matrix = Matrix4x4.TRS(p.position, rotation, Vector3.one);
-                    var lod = road.repair ? DrawLod.Normal : view.Select(renderModels[standing].bounds, matrix);
+                    var lod = road.repair ? DrawLod.Normal : view.SelectRoad(renderModels[standing].bounds, matrix);
                     if (!placements.TryGetValue((standing, lod), out var group))
                         placements[(standing, lod)] = group = new List<Matrix4x4>[rows];
                     (group[0] ??= new List<Matrix4x4>()).Add(matrix);

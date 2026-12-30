@@ -33,11 +33,57 @@ public static class VehicleModelResolver
     /// <summary>Projected ratio below which a body shows its `_far` model.</summary>
     public const float FarScreenRatio = .035f;
 
-    // 個別の LODGroup を持たない車両も、通常モデルの最大辺を基準に走行車と同じ画面比率で切り替える。
+    // 通常の縦画角60度での距離。ローでは車体が画面を占めても接写を使わない。
+    static float RoadCloseDistance => GraphicsConfig.Quality switch
+    {
+        GraphicsQuality.Low => 0f,
+        GraphicsQuality.High => 50f,
+        _ => 40f,
+    };
+    static float RoadCloseHalfHeight => GraphicsConfig.CloseModels && GraphicsConfig.DetailModels
+        ? RoadCloseDistance * Mathf.Tan(30f * Mathf.Deg2Rad) : 0f;
+
+    // 走行車は Unity に選択を任せる。プールへの登録時と設定変更時だけ境界を更新する。
+    // 路上駐車用のひな型には全段階が必要なので、描画する一般車だけに適用する。
+    internal sealed class RoadLods
+    {
+        readonly LODGroup group;
+        readonly LOD[] levels;
+        readonly float size;
+        readonly bool hasClose;
+
+        public RoadLods(LODGroup group)
+        {
+            this.group = group;
+            levels = group.GetLODs();
+            size = group.size;
+            hasClose = levels[0].screenRelativeTransitionHeight == CloseScreenRatio;
+            Apply();
+        }
+
+        public void Apply()
+        {
+            if (group == null) return;
+            if (hasClose)
+            {
+                float height = RoadCloseHalfHeight;
+                bool close = height > 0f;
+                foreach (var renderer in levels[0].renderers) renderer.enabled = close;
+                // 接写境界だけを画質で決め、遠景の境界には元の車長と遠景倍率を残す。
+                float targetSize = close ? 2f * height * CloseScreenRatio / QualitySettings.lodBias : size;
+                if (levels.Length == 3) levels[1].screenRelativeTransitionHeight =
+                    Mathf.Min(CloseScreenRatio - .001f, FarScreenRatio * targetSize / size);
+                group.SetLODs(close ? levels : levels[1..]);
+                group.size = targetSize;
+            }
+            group.ForceLOD(GraphicsConfig.DetailModels ? -1 : group.lodCount - 1);
+        }
+    }
+
     internal readonly struct InstanceView
     {
         readonly Vector3 eye;
-        readonly float projection;
+        readonly float projection, roadCloseHeight;
         readonly bool orthographic, detail, close;
 
         public InstanceView(Camera camera)
@@ -47,20 +93,26 @@ public static class VehicleModelResolver
             projection = DrawLodEvaluator.GetTanHalfFov(camera);
             detail = GraphicsConfig.DetailModels;
             close = GraphicsConfig.CloseModels;
+            roadCloseHeight = RoadCloseHalfHeight;
         }
 
         public bool Changed(InstanceView other) =>
             (eye - other.eye).sqrMagnitude > 1f || !Mathf.Approximately(projection, other.projection)
-            || orthographic != other.orthographic || detail != other.detail || close != other.close;
+            || orthographic != other.orthographic || detail != other.detail || close != other.close
+            || roadCloseHeight != other.roadCloseHeight;
 
-        public DrawLod Select(Bounds bounds, Matrix4x4 matrix)
+        public DrawLod Select(Bounds bounds, Matrix4x4 matrix) => SelectLevel(bounds, matrix, false);
+        public DrawLod SelectRoad(Bounds bounds, Matrix4x4 matrix) => SelectLevel(bounds, matrix, true);
+
+        DrawLod SelectLevel(Bounds bounds, Matrix4x4 matrix, bool road)
         {
             if (projection == 0) return DrawLod.Normal;
             if (!detail) return DrawLod.Far;
             var r = bounds.extents;
             float distance = orthographic ? 1f : Vector3.Distance(eye, matrix.MultiplyPoint3x4(bounds.center));
             float ratio = DrawLodEvaluator.ProjectedRatio(Mathf.Max(r.x, Mathf.Max(r.y, r.z)), distance, projection);
-            if (close && ratio >= CloseScreenRatio) return DrawLod.Close;
+            if (road ? roadCloseHeight > 0f && distance * projection <= roadCloseHeight : close && ratio >= CloseScreenRatio)
+                return DrawLod.Close;
             return ratio < FarScreenRatio ? DrawLod.Far : DrawLod.Normal;
         }
     }

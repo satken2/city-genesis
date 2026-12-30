@@ -575,6 +575,71 @@ public static partial class VehicleQA
         var far=levels[2].renderers[0].bounds;
         Check((normal.min-close.min).magnitude<.09f && (normal.max-close.max).magnitude<.09f,"Road LOD placement bounds differ: "+type+"/"+variant);
         Check(Mathf.Abs(far.min.y-normal.min.y)<.05f && far.max.y<=normal.max.y+.05f,"Road far height range: "+type+"/"+variant);
+        if (type == 10 && variant == 0) CheckRoadQuality(lod, normal);
+    }
+
+    static void CheckRoadQuality(LODGroup lod, Bounds bounds)
+    {
+        var config = game.GetType("GraphicsConfig");
+        var quality = config.GetField("Quality");
+        var saved = quality.GetValue(null);
+        var close = config.GetField("CloseModels");
+        var detail = config.GetField("DetailModels");
+        var savedClose = close.GetValue(null);
+        var savedDetail = detail.GetValue(null);
+        var camera = new GameObject("RoadQualityQA").AddComponent<Camera>();
+        camera.fieldOfView = 60;
+        var bias = QualitySettings.lodBias;
+        var policy = New("VehicleModelResolver+RoadLods", lod);
+        object last = null;
+        string Parked(object view, float distance) => Call(view, "SelectRoad", bounds,
+            Matrix4x4.Translate(Vector3.forward * distance - bounds.center)).ToString();
+        try
+        {
+            var first = lod.GetLODs()[0].renderers[0];
+            quality.SetValue(null, Enum.Parse(quality.FieldType, "Low"));
+            Call(policy, "Apply");
+            last = New("VehicleModelResolver+InstanceView", camera);
+            Check(lod.lodCount == 2 && !first.enabled && lod.GetLODs()[0].screenRelativeTransitionHeight == .035f,
+                "Low quality must retain only normal and far road models");
+            Check(Parked(last, 0) == "Normal" && Parked(last, 5) == "Normal" && Parked(last, 500) == "Far",
+                "Low quality parked car LOD");
+            foreach (var (name, range) in new[] { ("Standard", 40f), ("High", 50f) })
+            {
+                quality.SetValue(null, Enum.Parse(quality.FieldType, name));
+                foreach (float scale in new[] { .5f, 2f })
+                {
+                    QualitySettings.lodBias = scale;
+                    Call(policy, "Apply");
+                    var levels = lod.GetLODs();
+                    Check(levels.Length == 3 && first.enabled, "Close model not restored after Low");
+                    Near(lod.size * scale / (2 * Mathf.Tan(30 * Mathf.Deg2Rad) * levels[0].screenRelativeTransitionHeight),
+                        range, .01f, "Moving car close range " + name);
+                }
+                var view = New("VehicleModelResolver+InstanceView", camera);
+                Check((bool)Call(view, "Changed", last), "Parked car quality refresh");
+                Check(Parked(view, range - .1f) == "Close" && Parked(view, range + .1f) == "Normal", "Parked car range " + name);
+                last = view;
+            }
+            foreach (var setting in new[] { close, detail })
+            {
+                setting.SetValue(null, false);
+                Call(policy, "Apply");
+                Check(lod.lodCount == 2 && !first.enabled, "Close body still enabled");
+                Check(Parked(New("VehicleModelResolver+InstanceView", camera), 5) == (setting == close ? "Normal" : "Far"), "Parked detail switch");
+                setting.SetValue(null, true);
+                Call(policy, "Apply");
+                Check(lod.lodCount == 3 && first.enabled, "Close body not restored");
+            }
+        }
+        finally
+        {
+            quality.SetValue(null, saved);
+            close.SetValue(null, savedClose);
+            detail.SetValue(null, savedDetail);
+            QualitySettings.lodBias = bias;
+            UnityEngine.Object.DestroyImmediate(camera.gameObject);
+        }
     }
 
     static void TransitModels()
