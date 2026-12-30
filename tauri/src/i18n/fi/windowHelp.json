@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Kaupungin automaattinen kehitys",
-      "body": "Luo teiden ja tonttien suunnitelmat yhdellä kertaa automaattisesti. Toiminnossa ”Automaattilaajennus” valitset vain laajennettavien korttelien määrän, jolloin nykyiseen kaupunkialueeseen liittyvistä kohdista valitaan paikat uusille teille ja tonteille. Toiminnossa ”Aluekehitys” maalaamasi alue jaetaan mallin mukaan, kuten ruutukaavaan tai esikaupunkialueeksi.\nVahvistetut tiet saavat tilan ”Rakentaminen suunniteltu”, ja niiden valmistuttua tien varteen syntyy tontteja. Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa samanlaista laajennusta päivämäärän edettyä."
+      "body": "Luo teiden ja tonttien suunnitelmat yhdellä kertaa automaattisesti. Automaattilaajennus — Pidä Ctrl painettuna ja maalaa laajennusalue vetämällä. Jokainen napsautus lisää esikatseluun yhden korttelin. Vahvista lopuksi koko suunnitelma. Toiminnossa ”Aluekehitys” maalaamasi alue jaetaan mallin mukaan, kuten ruutukaavaan tai esikaupunkialueeksi.\nVahvistetut tiet saavat tilan ”Rakentaminen suunniteltu”, ja niiden valmistuttua tien varteen syntyy tontteja. Kun vapaat tontit käyvät vähiin, kaupunki ehdottaa samanlaista laajennusta päivämäärän edettyä."
     },
     "construction_projects": {
       "title": "Rakennushankkeet",

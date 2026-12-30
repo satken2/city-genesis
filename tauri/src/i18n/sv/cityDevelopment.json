@@ -31,13 +31,11 @@
       "areaFill": "Områdesutveckling"
     },
     "autoGrowth": {
-      "blocks": "Utbyggnadsmängd",
-      "blocksUnit": "kvarter",
+      "addBlock": "+1 kvarter",
       "avoidExisting": "Undvik befintliga byggnader och tomter",
-      "scopeCity": "Inget område målat: väljer automatiskt utvidgningsplats i hela staden (Ctrl+dra för att begränsa området).",
-      "scopeArea": "Väljer automatiskt utvidgningsplats inom det målade området (klicka Rensa för hela staden).",
-      "noCandidate": "Ingen lämplig plats att bygga ut hittades i det målade området.",
-      "noCandidateCity": "Ingen lämplig plats att utvidga hittades i staden.",
+      "paintArea": "Håll ned Ctrl och dra för att måla utbyggnadsområdet.",
+      "scopeArea": "Varje klick lägger till ett kvarter i förhandsvisningen. Bekräfta hela planen när du är klar.",
+      "noCandidate": "Det finns inte plats för fler utbyggnader i det målade området.",
       "previewed": "Kan bygga ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, ca {{cost}}, {{rejected}} avvisade)",
       "created": "Byggde ut med {{blocks}} kvarter ({{roads}} vägavsnitt, {{parcels}} tomter, {{rejected}} avvisade)",
       "reliefPreviewed": "Förlänger {{roads}} huvudgata för att öppna ny yta (uppsk. {{cost}})",

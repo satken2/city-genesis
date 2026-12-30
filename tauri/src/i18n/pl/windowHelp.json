@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatyczna rozbudowa miasta",
-      "body": "Automatycznie tworzy gotowe plany dróg i działek jednocześnie. W trybie „Auto-rozbudowa” wystarczy wybrać liczbę kwartałów do dobudowania, a system sam wskaże miejsca przylegające do obecnej zabudowy i doda drogi wraz z działkami. W trybie „Zabudowa obszaru” zamalowany teren dzielony jest według wybranego wzoru, np. siatki lub przedmieścia.\nZatwierdzone drogi otrzymują status „Budowa w planach”, a po ukończeniu wzdłuż nich powstają działki. Gdy wolnych działek zaczyna brakować, miasto samo proponuje podobną rozbudowę po przesunięciu daty."
+      "body": "Automatycznie tworzy gotowe plany dróg i działek jednocześnie. Auto-rozbudowa — Przytrzymaj Ctrl i przeciągnij, aby zamalować obszar rozbudowy. Każde kliknięcie dodaje jeden kwartał do podglądu. Na koniec zatwierdź cały plan. W trybie „Zabudowa obszaru” zamalowany teren dzielony jest według wybranego wzoru, np. siatki lub przedmieścia.\nZatwierdzone drogi otrzymują status „Budowa w planach”, a po ukończeniu wzdłuż nich powstają działki. Gdy wolnych działek zaczyna brakować, miasto samo proponuje podobną rozbudowę po przesunięciu daty."
     },
     "construction_projects": {
       "title": "Projekty budowlane",

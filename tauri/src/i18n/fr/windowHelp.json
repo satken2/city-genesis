@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Développement urbain automatique",
-      "body": "Crée automatiquement et en une fois des plans de routes et de parcelles. Avec « Extension auto », il suffit de choisir le nombre d'îlots à ajouter pour que des routes et des parcelles soient créées aux endroits reliés à la zone urbaine actuelle. Avec « Développement de zone », la zone peinte est découpée selon des modèles comme le quadrillage ou la banlieue résidentielle.\nLes routes confirmées passent en « Construction planifiée » et génèrent des parcelles en bordure une fois achevées. Quand les parcelles vacantes se font rares, la ville propose elle aussi des extensions similaires une fois que la date a avancé."
+      "body": "Crée automatiquement et en une fois des plans de routes et de parcelles. Extension auto — Maintenez Ctrl et faites glisser la souris pour peindre la zone d’expansion. Chaque clic ajoute un îlot à l’aperçu. Confirmez le plan complet à la fin. Avec « Développement de zone », la zone peinte est découpée selon des modèles comme le quadrillage ou la banlieue résidentielle.\nLes routes confirmées passent en « Construction planifiée » et génèrent des parcelles en bordure une fois achevées. Quand les parcelles vacantes se font rares, la ville propose elle aussi des extensions similaires une fois que la date a avancé."
     },
     "construction_projects": {
       "title": "Projets de construction",

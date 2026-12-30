@@ -31,13 +31,11 @@
       "areaFill": "Zabudowa obszaru"
     },
     "autoGrowth": {
-      "blocks": "Skala rozbudowy",
-      "blocksUnit": "kwartały",
+      "addBlock": "+1 kwartał",
       "avoidExisting": "Omijaj istniejące budynki i działki",
-      "scopeCity": "Brak zaznaczonego obszaru: automatycznie wybiera miejsce rozbudowy w całym mieście (Ctrl+przeciągnięcie zawęża obszar).",
-      "scopeArea": "Automatycznie wybiera miejsce rozbudowy w zaznaczonym obszarze (kliknij Wyczyść, aby wrócić do całego miasta).",
-      "noCandidate": "Nie znaleziono odpowiedniego miejsca do rozbudowy w zaznaczonym obszarze.",
-      "noCandidateCity": "Nie znaleziono odpowiedniego miejsca na rozbudowę w mieście.",
+      "paintArea": "Przytrzymaj Ctrl i przeciągnij, aby zamalować obszar rozbudowy.",
+      "scopeArea": "Każde kliknięcie dodaje jeden kwartał do podglądu. Na koniec zatwierdź cały plan.",
+      "noCandidate": "W zamalowanym obszarze nie ma miejsca na dalszą rozbudowę.",
       "previewed": "Można rozbudować o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, szac. {{cost}}, {{rejected}} odrzuconych)",
       "created": "Rozbudowano o {{blocks}} kwartałów ({{roads}} odcinków dróg, {{parcels}} działek, {{rejected}} odrzuconych)",
       "reliefPreviewed": "Przedłuży {{roads}} drogę główną, aby otworzyć nową przestrzeń (szac. {{cost}})",

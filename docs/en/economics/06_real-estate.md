@@ -18,7 +18,7 @@ Households and facilities without premises temporarily occupy a virtual building
 
 ## 6.4. Slums
 
-When households remain unable to secure formal housing, a slum can form on vacant land that has no parcels or paths. Slums usually form in districts where shops and services make sales. In a city with no formal housing and no retail or service sales, a slum can provide the first residents with a place to settle.
+When households remain unable to secure formal housing, a slum can form on vacant land that has no parcels or paths. Slums cannot form on or spread into land reserved for parcels along roads that are planned or under construction. Slums usually form in districts where shops and services make sales. In a city with no formal housing and no retail or service sales, a slum can provide the first residents with a place to settle.
 
 A slum is one building paired with the single parcel it occupies. The shapes of its parcel and building footprint change from epoch to epoch as residents come and go, and the slum disappears together with its parcel when no residents remain.
 

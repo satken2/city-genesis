@@ -31,13 +31,11 @@
       "areaFill": "Desarrollo de área"
     },
     "autoGrowth": {
-      "blocks": "Cantidad de expansión",
-      "blocksUnit": "manzanas",
+      "addBlock": "+1 manzana",
       "avoidExisting": "Evitar edificios y parcelas existentes",
-      "scopeCity": "Sin área pintada: elige automáticamente dónde expandir en toda la ciudad (Ctrl+arrastrar para limitar el área).",
-      "scopeArea": "Elige automáticamente dónde expandir dentro del área pintada (pulsa Limpiar para buscar en toda la ciudad).",
-      "noCandidate": "No se encontró un lugar adecuado para expandir dentro del área pintada.",
-      "noCandidateCity": "No se encontró un lugar adecuado para expandir en la ciudad.",
+      "paintArea": "Mantén presionada la tecla Ctrl y arrastra para pintar el área de expansión.",
+      "scopeArea": "Cada clic añade una manzana a la vista previa. Confirma todo el plan al terminar.",
+      "noCandidate": "No hay espacio para seguir expandiendo en el área pintada.",
       "previewed": "Se pueden expandir {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, est. {{cost}}, {{rejected}} rechazados)",
       "created": "Se expandieron {{blocks}} manzanas ({{roads}} tramos de vía, {{parcels}} parcelas, {{rejected}} rechazados)",
       "reliefPreviewed": "Se extenderá {{roads}} vía arterial para abrir nuevo espacio (est. {{cost}})",

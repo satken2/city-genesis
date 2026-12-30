@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatikus városfejlesztés",
-      "body": "Egyszerre, automatikusan készít el út- és telekterveket. Az „Auto-bővítés” lapon elég megadnod, hány tömbbel bővüljön a város, és a rendszer a jelenlegi beépített területhez csatlakozó helyeken ad hozzá utakat és telkeket. A „Területfejlesztés” lapon a befestett területet osztja fel választott minta, például sakktáblás vagy külvárosi elrendezés szerint.\nA jóváhagyott utak „Építés tervezve” állapotba kerülnek, és elkészülésükkor út menti telkek jönnek létre mellettük. Ha megfogyatkoznak az üres telkek, a város a dátum előrelépése után magától is javasol hasonló bővítést."
+      "body": "Egyszerre, automatikusan készít el út- és telekterveket. Auto-bővítés — A Ctrl nyomva tartásával és húzással fesd be a bővítési területet. Minden kattintás egy tömböt ad az előnézethez. Végül erősítsd meg a teljes tervet. A „Területfejlesztés” lapon a befestett területet osztja fel választott minta, például sakktáblás vagy külvárosi elrendezés szerint.\nA jóváhagyott utak „Építés tervezve” állapotba kerülnek, és elkészülésükkor út menti telkek jönnek létre mellettük. Ha megfogyatkoznak az üres telkek, a város a dátum előrelépése után magától is javasol hasonló bővítést."
     },
     "construction_projects": {
       "title": "Építési projektek",

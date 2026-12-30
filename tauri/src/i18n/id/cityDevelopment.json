@@ -31,13 +31,11 @@
       "areaFill": "Pengembangan Area"
     },
     "autoGrowth": {
-      "blocks": "Ukuran perluasan",
-      "blocksUnit": "blok",
+      "addBlock": "+1 blok",
       "avoidExisting": "Hindari bangunan dan kavling yang ada",
-      "scopeCity": "Tanpa area yang ditandai: memilih lokasi perluasan otomatis di seluruh kota (Ctrl+seret untuk membatasi area).",
-      "scopeArea": "Memilih lokasi perluasan otomatis di dalam area yang ditandai (klik Hapus untuk seluruh kota).",
-      "noCandidate": "Tidak ditemukan lokasi yang cocok untuk diperluas di area tersebut.",
-      "noCandidateCity": "Tidak ditemukan lokasi yang cocok untuk diperluas di kota.",
+      "paintArea": "Tahan Ctrl dan seret untuk mewarnai area perluasan.",
+      "scopeArea": "Setiap klik menambahkan satu blok ke pratinjau. Konfirmasikan seluruh rencana setelah selesai.",
+      "noCandidate": "Tidak ada ruang untuk perluasan lagi di area yang diwarnai.",
       "previewed": "Dapat memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, perk. {{cost}}, {{rejected}} ditolak)",
       "created": "Memperluas {{blocks}} blok ({{roads}} ruas jalan, {{parcels}} kavling, {{rejected}} ditolak)",
       "reliefPreviewed": "Akan memperpanjang {{roads}} jalan arteri untuk membuka ruang baru (est. {{cost}})",

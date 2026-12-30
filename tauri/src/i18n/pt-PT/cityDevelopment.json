@@ -31,13 +31,11 @@
       "areaFill": "Desenvolvimento de área"
     },
     "autoGrowth": {
-      "blocks": "Dimensão da expansão",
-      "blocksUnit": "quarteirões",
+      "addBlock": "+1 quarteirão",
       "avoidExisting": "Evitar edifícios e lotes existentes",
-      "scopeCity": "Sem área pintada: escolhe automaticamente onde expandir em toda a cidade (Ctrl+arrastar para limitar a área).",
-      "scopeArea": "Escolhe automaticamente onde expandir dentro da área pintada (clique em Limpar para toda a cidade).",
-      "noCandidate": "Não foi encontrado um local adequado para expandir na área pintada.",
-      "noCandidateCity": "Não foi encontrado nenhum local adequado para expandir na cidade.",
+      "paintArea": "Mantenha Ctrl premido e arraste para pintar a área de expansão.",
+      "scopeArea": "Cada clique adiciona um quarteirão à pré-visualização. No fim, confirme o plano completo.",
+      "noCandidate": "Não há mais espaço para expandir na área pintada.",
       "previewed": "Pode expandir {{blocks}} quarteirões ({{roads}} troços, {{parcels}} lotes, est. {{cost}}, {{rejected}} rejeitados)",
       "created": "Expandido em {{blocks}} quarteirões ({{roads}} troços, {{parcels}} lotes, {{rejected}} rejeitados)",
       "reliefPreviewed": "Prolongará {{roads}} via arterial para abrir novo espaço (est. {{cost}})",

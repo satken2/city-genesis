@@ -31,13 +31,11 @@
       "areaFill": "Développement de zone"
     },
     "autoGrowth": {
-      "blocks": "Ampleur de l'extension",
-      "blocksUnit": "îlots",
+      "addBlock": "+1 îlot",
       "avoidExisting": "Éviter les bâtiments et parcelles existants",
-      "scopeCity": "Aucune zone peinte : choisit automatiquement où étendre la ville entière (Ctrl+glisser pour limiter la zone).",
-      "scopeArea": "Choisit automatiquement où étendre dans la zone peinte (cliquez sur Effacer pour toute la ville).",
-      "noCandidate": "Aucun emplacement adapté à l'extension n'a été trouvé dans la zone peinte.",
-      "noCandidateCity": "Aucun emplacement adapté à l'extension n'a été trouvé dans la ville.",
+      "paintArea": "Maintenez Ctrl et faites glisser la souris pour peindre la zone d’expansion.",
+      "scopeArea": "Chaque clic ajoute un îlot à l’aperçu. Confirmez le plan complet à la fin.",
+      "noCandidate": "Il n’y a plus de place pour agrandir la ville dans la zone peinte.",
       "previewed": "Extension possible de {{blocks}} îlots ({{roads}} tronçons, {{parcels}} parcelles, est. {{cost}}, {{rejected}} rejetés)",
       "created": "Extension de {{blocks}} îlots planifiée ({{roads}} tronçons, {{parcels}} parcelles, {{rejected}} rejetés)",
       "reliefPreviewed": "Prolongera {{roads}} artère pour ouvrir un nouvel espace (est. {{cost}})",

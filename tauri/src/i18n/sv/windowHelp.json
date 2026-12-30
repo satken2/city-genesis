@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatisk stadsutveckling",
-      "body": "Skapar planer för vägar och tomter samlat och automatiskt. I ”Auto-utbyggnad” väljer du bara hur många kvarter du vill utöka med, så väljs platser som ansluter till den befintliga staden och fylls på med vägar och tomter. I ”Områdesutveckling” delas det målade området in efter ett mönster som rutnät eller förort.\nBekräftade vägar får statusen ”Bygge planerat” och skapar tomter längs vägen när de är klara. När det blir ont om lediga tomter föreslår staden också liknande utbyggnader när datumet har gått framåt."
+      "body": "Skapar planer för vägar och tomter samlat och automatiskt. Auto-utbyggnad — Håll ned Ctrl och dra för att måla utbyggnadsområdet. Varje klick lägger till ett kvarter i förhandsvisningen. Bekräfta hela planen när du är klar. I ”Områdesutveckling” delas det målade området in efter ett mönster som rutnät eller förort.\nBekräftade vägar får statusen ”Bygge planerat” och skapar tomter längs vägen när de är klara. När det blir ont om lediga tomter föreslår staden också liknande utbyggnader när datumet har gått framåt."
     },
     "construction_projects": {
       "title": "Byggprojekt",

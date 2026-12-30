@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Otomatik şehir geliştirme",
-      "body": "Yol ve parsel planlarını topluca ve otomatik olarak oluşturur. “Otomatik Genişlet” sekmesinde yalnızca genişletilecek blok sayısını belirlemeniz yeterlidir; mevcut kentsel alana bağlanan yerler seçilerek yollar ve parseller eklenir. “Alan Geliştirme” ise boyadığınız alanı ızgara veya banliyö konut alanı gibi düzenlerle böler.\nOnaylanan yollar “İnşaat planlandı” durumuna geçer ve tamamlandığında yol kenarında parseller oluşur. Boş parseller azaldığında şehir de tarih ilerledikten sonra benzer genişleme önerileri sunar."
+      "body": "Yol ve parsel planlarını topluca ve otomatik olarak oluşturur. Otomatik Genişlet — Ctrl tuşunu basılı tutup sürükleyerek genişleme alanını boyayın. Her tıklama önizlemeye bir ada ekler. İşiniz bittiğinde tüm planı onaylayın. “Alan Geliştirme” ise boyadığınız alanı ızgara veya banliyö konut alanı gibi düzenlerle böler.\nOnaylanan yollar “İnşaat planlandı” durumuna geçer ve tamamlandığında yol kenarında parseller oluşur. Boş parseller azaldığında şehir de tarih ilerledikten sonra benzer genişleme önerileri sunar."
     },
     "construction_projects": {
       "title": "İnşaat projeleri",

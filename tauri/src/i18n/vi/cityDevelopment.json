@@ -31,13 +31,11 @@
       "areaFill": "Phát triển vùng"
     },
     "autoGrowth": {
-      "blocks": "Quy mô mở rộng",
-      "blocksUnit": "khối",
+      "addBlock": "+1 ô phố",
       "avoidExisting": "Tránh các tòa nhà và lô đất hiện có",
-      "scopeCity": "Chưa tô vùng: tự động chọn vị trí mở rộng trên toàn thành phố (Ctrl+kéo để giới hạn vùng).",
-      "scopeArea": "Tự động chọn vị trí mở rộng trong vùng đã tô (nhấn Xóa để quay lại toàn thành phố).",
-      "noCandidate": "Không tìm thấy vị trí phù hợp để mở rộng trong vùng đã tô.",
-      "noCandidateCity": "Không tìm thấy vị trí phù hợp để mở rộng trong thành phố.",
+      "paintArea": "Giữ Ctrl và kéo để tô vùng cần mở rộng.",
+      "scopeArea": "Mỗi lần nhấp sẽ thêm một ô phố vào bản xem trước. Khi xong, hãy xác nhận toàn bộ kế hoạch.",
+      "noCandidate": "Không còn chỗ để mở rộng trong vùng đã tô.",
       "previewed": "Có thể mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, ước tính {{cost}}, bỏ qua {{rejected}})",
       "created": "Đã mở rộng {{blocks}} khối ({{roads}} đoạn đường, {{parcels}} lô đất, bỏ qua {{rejected}})",
       "reliefPreviewed": "Sẽ kéo dài {{roads}} đường trục chính để mở không gian mới (ước tính {{cost}})",

@@ -1,32 +1,27 @@
 /**
- * Workflow for the "Auto Expand" tab.
- * Uses the same incremental city-growth algorithm as end-of-epoch expansion proposals.
- * Inputs are the number of blocks to add and whether to avoid existing parcels; painting an area
- * on the map is optional and restricts candidate sites to the painted region when present.
+ * Each click requests one more block inside the painted area. Only confirmation places orders.
  */
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { buildApiUrl, fetchApi } from "../../utils/api";
-import { describeError } from "../../utils/errors";
+import { describeError, errorInfo } from "../../utils/errors";
 import { resolveIntlLocale } from "../../utils/locale";
 import { formatExactAmount } from "../../utils/money";
-import type { CityMapBounds, CityMapViewState } from "../map/CityMapCanvas";
-import { drawDevelopmentOverlay, paddedBounds, type PreviewRoad, type Stroke } from "./developmentMapOverlay";
+import type { CityMapViewState } from "../map/CityMapCanvas";
+import { drawDevelopmentOverlay, type PreviewRoad, type Stroke } from "./developmentMapOverlay";
 
-const DEFAULT_BLOCKS = 6;
-const BLOCKS_MIN = 1;
 const BLOCKS_MAX = 64;
 
 type GrowthPlan = {
+  preview_id: string;
   roads: PreviewRoad[];
   parcels: [number, number][][];
   rejected: Record<string, number>;
   blocks_added: number;
   area_m2: number;
   estimated_cost: number;
-  bounds: [number, number, number, number] | null;
   is_relief?: boolean;
   acquisitions?: number;
 };
@@ -45,39 +40,42 @@ export function useAutoGrowthWorkflow({
   strokes,
   clearArea,
   reload,
-  fitBounds,
 }: {
   apiBaseUrl: string;
   strokes: Stroke[];
   clearArea: () => void;
   reload: () => Promise<void>;
-  fitBounds: (bounds: CityMapBounds) => void;
 }) {
   const { t, i18n } = useTranslation();
   const masterData = useMasterData();
   const locale = resolveIntlLocale(i18n.language);
   const paintScratchRef = useRef<HTMLCanvasElement | null>(null);
 
-  const [blocksInput, setBlocksInput] = useState(String(DEFAULT_BLOCKS));
   const [avoidExisting, setAvoidExisting] = useState(true);
-  const [running, setRunning] = useState<"preview" | "create" | null>(null);
+  const queue = useRef<{ target: number } | null>(null);
+  const [target, setTarget] = useState(0);
+  const [creating, setCreating] = useState(false);
+  const running = creating ? "create" : target > 0 ? "preview" : null;
   const [message, setMessage] = useState<string | null>(null);
 
   const busy = running !== null;
-  const blocks = Number(blocksInput);
-  const blocksValid = Number.isInteger(blocks) && blocks >= BLOCKS_MIN && blocks <= BLOCKS_MAX;
 
   const request = useMemo(
     () => ({
-      blocks,
       strokes: strokes.map((s) => ({ radius: s.radius, points: s.points.map((p) => [p.x, p.z]) })),
       avoid_existing: avoidExisting,
     }),
-    [blocks, strokes, avoidExisting],
+    [strokes, avoidExisting, apiBaseUrl],
   );
 
-  const [preview, setPreview] = useState<{ request: typeof request; plan: GrowthPlan } | null>(null);
-  const plan = preview?.request === request ? preview.plan : null;
+  type Preview = { request: typeof request; blocks: number; plan: GrowthPlan; exhausted: boolean };
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const current = preview?.request === request ? preview : null;
+  const plan = current?.plan;
+  useEffect(() => {
+    setTarget(0);
+    return () => { queue.current = null; };
+  }, [request]);
 
   const overlayDraw = useCallback(
     (ctx: CanvasRenderingContext2D, view: CityMapViewState) => {
@@ -92,11 +90,11 @@ export function useAutoGrowthWorkflow({
     [strokes, plan, masterData],
   );
 
-  const postGrowth = <T,>(path: string) =>
+  const postGrowth = <T,>(path: string, blocks: number, previewId?: string) =>
     fetchApi<T>(buildApiUrl(apiBaseUrl, path), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(request),
+      body: JSON.stringify({ ...request, blocks, preview_id: previewId }),
     });
 
   const rejectedTotal = (rejected: Record<string, number>) => Object.values(rejected).reduce((a, b) => a + b, 0);
@@ -111,35 +109,59 @@ export function useAutoGrowthWorkflow({
   const withAcquisitions = (text: string, count: number) =>
     count > 0 ? `${text} ${t("cityDevelopment.facilityProposal.acquisitions", { count })}` : text;
 
-  const canPreview = blocksValid && !busy;
-  const canCreate = canPreview && plan !== null && (plan.roads.length > 0 || plan.parcels.length > 0);
+  const blocks = current?.blocks ?? 0;
+  const canPreview = strokes.length > 0 && !creating && !current?.exhausted && (target || blocks) < BLOCKS_MAX;
+  const canCreate = strokes.length > 0 && !busy && !!plan?.roads.length;
+
+  function handleError(err: unknown) {
+    if (errorInfo(err).code === "CONFLICT") setPreview(null);
+    setMessage(describeError(err, t));
+  }
 
   async function runPreview() {
     if (!canPreview) return;
-    setRunning("preview");
+    // One request at a time. Clicks during the calculation share the next cumulative target.
+    if (queue.current) {
+      queue.current.target = Math.min(BLOCKS_MAX, queue.current.target + 1);
+      setTarget(queue.current.target);
+      return;
+    }
+    const pending = { target: blocks + 1 };
+    queue.current = pending;
+    setTarget(pending.target);
     setMessage(null);
-    setPreview(null);
+    let last = current;
     try {
-      const result = await postGrowth<GrowthPlan>("/api/v1/city-development/auto-growth/preview");
-      setPreview({ request, plan: result });
-      // Focus the map on the planned site when searching citywide so off-screen sites are immediately visible.
-      if (strokes.length === 0 && result.bounds) {
-        fitBounds(paddedBounds(result.bounds));
+      while (queue.current === pending) {
+        const requested = pending.target;
+        const result = await postGrowth<GrowthPlan>(
+          "/api/v1/city-development/auto-growth/preview", requested, last?.plan.preview_id,
+        );
+        if (queue.current !== pending) return;
+        if (last && result.preview_id === last.plan.preview_id) {
+          setPreview({ ...last, exhausted: true });
+          break;
+        }
+        last = { request, blocks: requested, plan: result, exhausted: !result.roads.length };
+        setPreview(last);
+        if (last.exhausted || requested === pending.target) break;
       }
     } catch (err) {
-      setMessage(describeError(err, t));
+      if (queue.current === pending) handleError(err);
     } finally {
-      setRunning(null);
+      if (queue.current === pending) {
+        queue.current = null;
+        setTarget(0);
+      }
     }
   }
 
   async function runCreate() {
-    if (!canCreate) return;
-    setRunning("create");
+    if (!canCreate || !plan || queue.current) return;
+    setCreating(true);
     setMessage(null);
     try {
-      const result = await postGrowth<GrowthResult>("/api/v1/city-development/auto-growth");
-      // Clear preview explicitly because strokes may already be empty (so clearArea won't invalidate request).
+      const result = await postGrowth<GrowthResult>("/api/v1/city-development/auto-growth", blocks, plan.preview_id);
       setPreview(null);
       if (result.is_relief) {
         const acquisitions = result.acquisitions ?? 0;
@@ -162,24 +184,20 @@ export function useAutoGrowthWorkflow({
         });
         setMessage(withReasons(withAcquisitions(summary, result.acquisitions ?? 0), result.rejected));
       }
-      if (strokes.length > 0) clearArea();
+      clearArea();
       await reload();
     } catch (err) {
-      setMessage(describeError(err, t));
+      handleError(err);
     } finally {
-      setRunning(null);
+      setCreating(false);
     }
   }
 
   const clearMessage = useCallback(() => setMessage(null), []);
 
   let previewSummary: string | null = null;
-  if (plan) {
-    if (plan.roads.length === 0 && plan.parcels.length === 0) {
-      previewSummary = strokes.length > 0
-        ? t("cityDevelopment.autoGrowth.noCandidate")
-        : t("cityDevelopment.autoGrowth.noCandidateCity");
-    } else if (plan.is_relief) {
+  if (plan?.roads.length) {
+    if (plan.is_relief) {
       const cost = formatExactAmount(Math.round(plan.estimated_cost), locale, true, { maximumFractionDigits: 0 });
       const acquisitions = plan.acquisitions ?? 0;
       previewSummary = acquisitions > 0
@@ -206,36 +224,24 @@ export function useAutoGrowthWorkflow({
 
   const settings = (
     <>
-      <label className="city-development__field">
-        <span>{t("cityDevelopment.autoGrowth.blocks")}</span>
-        <input
-          type="number"
-          min={BLOCKS_MIN}
-          max={BLOCKS_MAX}
-          step={1}
-          value={blocksInput}
-          aria-invalid={!blocksValid}
-          disabled={busy}
-          data-guide="city_development.blocks"
-          onChange={(e) => setBlocksInput(e.currentTarget.value)}
-        />
-        <span className="city-development__unit">{t("cityDevelopment.autoGrowth.blocksUnit")}</span>
-      </label>
       <label className="city-development__check">
         <input
           type="checkbox"
           checked={avoidExisting}
           disabled={busy}
           data-guide="city_development.avoid_existing"
-          onChange={(e) => setAvoidExisting(e.currentTarget.checked)}
+          onChange={(e) => {
+            setMessage(null);
+            setAvoidExisting(e.currentTarget.checked);
+          }}
         />
         {t("cityDevelopment.autoGrowth.avoidExisting")}
       </label>
 
-      <p className="city-development__note">
-        {strokes.length > 0
-          ? t("cityDevelopment.autoGrowth.scopeArea")
-          : t("cityDevelopment.autoGrowth.scopeCity")}
+      <p className="city-development__note" role="status">
+        {target > 0 ? `${t("cityDevelopment.previewing")} (${target})`
+          : current?.exhausted ? t("cityDevelopment.autoGrowth.noCandidate")
+          : strokes.length ? t("cityDevelopment.autoGrowth.scopeArea") : t("cityDevelopment.autoGrowth.paintArea")}
       </p>
     </>
   );

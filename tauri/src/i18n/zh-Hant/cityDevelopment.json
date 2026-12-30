@@ -31,13 +31,11 @@
       "areaFill": "區域開發"
     },
     "autoGrowth": {
-      "blocks": "擴展規模",
-      "blocksUnit": "個街區",
+      "addBlock": "＋1個街區",
       "avoidExisting": "避開現有建築和地塊",
-      "scopeCity": "未指定區域：自動從整座城市選擇擴展位置（按住 Ctrl+拖曳可限定範圍）。",
-      "scopeArea": "自動從指定區域內選擇擴展位置（點擊「清除」恢復為整座城市）。",
-      "noCandidate": "指定範圍內找不到適合擴展的位置",
-      "noCandidateCity": "城市內未找到適合擴展的位置。",
+      "paintArea": "按住 Ctrl 並拖曳，塗出要擴展的範圍。",
+      "scopeArea": "每次點擊都會在預覽中新增一個街區，最後可一次確認整份計畫。",
+      "noCandidate": "塗選範圍內無法繼續擴展。",
       "previewed": "可擴展 {{blocks}} 個街區（道路 {{roads}} 段、地塊 {{parcels}} 塊、預估費用 {{cost}}、略過 {{rejected}} 段）",
       "created": "已擴展 {{blocks}} 個街區（道路 {{roads}} 段、地塊 {{parcels}} 塊、略過 {{rejected}} 段）",
       "reliefPreviewed": "將延伸 {{roads}} 條主幹道以開闢新空間（預估費用 {{cost}}）",

@@ -31,13 +31,11 @@
       "areaFill": "Rozvoj oblasti"
     },
     "autoGrowth": {
-      "blocks": "Rozsah rozšíření",
-      "blocksUnit": "bloků",
+      "addBlock": "+1 blok",
       "avoidExisting": "Vyhnout se stávajícím budovám a parcelám",
-      "scopeCity": "Bez vyznačené oblasti: místo rozšíření se vybere automaticky z celého města (Ctrl+tažením oblast omezíte).",
-      "scopeArea": "Místo rozšíření se vybere automaticky ve vyznačené oblasti (tlačítkem Vymazat se vrátíte k celému městu).",
-      "noCandidate": "V označené oblasti nebylo nalezeno vhodné místo pro rozšíření.",
-      "noCandidateCity": "Ve městě nebylo nalezeno vhodné místo k rozšíření.",
+      "paintArea": "Podržte Ctrl a tažením vyznačte oblast rozšíření.",
+      "scopeArea": "Každé kliknutí přidá do náhledu jeden blok. Nakonec potvrďte celý plán.",
+      "noCandidate": "Ve vyznačené oblasti už není místo pro další rozšíření.",
       "previewed": "Lze rozšířit o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, odhad {{cost}}, {{rejected}} zamítnuto)",
       "created": "Rozšířeno o {{blocks}} bloků ({{roads}} úseků, {{parcels}} parcel, {{rejected}} zamítnuto)",
       "reliefPreviewed": "Prodlouží {{roads}} hlavní silnici pro uvolnění nového prostoru (odhad {{cost}})",

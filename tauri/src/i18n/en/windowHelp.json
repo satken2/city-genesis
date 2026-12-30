@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatic City Development",
-      "body": "Automatically generate road and land parcel plans all at once. In “Auto Expand,” simply choose how many blocks to expand by, and roads and parcels will be added in spots connected to the existing city. In “Area Fill,” the area you paint is laid out using patterns such as grid or suburban layouts.\nConfirmed roads start as “Construction Planned” and generate roadside parcels once completed. When vacant parcels run low, the city will also propose similar expansions after the date moves forward."
+      "body": "Automatically generate road and land parcel plans all at once. In “Auto Expand,” hold Ctrl and drag to paint the expansion area. Each click on “+1 block” adds a block connected to the road network to the preview. You can click repeatedly. Construction is only scheduled when you confirm the plan. In “Area Fill,” the area you paint is laid out using patterns such as grid or suburban layouts.\nConfirmed roads start as “Construction Planned” and generate roadside parcels once completed. When vacant parcels run low, the city will also propose similar expansions after the date moves forward."
     },
     "construction_projects": {
       "title": "Construction Projects",

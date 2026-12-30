@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatische Stadtentwicklung",
-      "body": "Erstellt Straßen- und Grundstückspläne gemeinsam und automatisch. Bei „Auto-Erweiterung“ legen Sie lediglich fest, um wie viele Blöcke erweitert werden soll; daraufhin werden an das bestehende Stadtgebiet angrenzende Stellen gewählt und dort Straßen und Grundstücke ergänzt. Bei „Flächenentwicklung“ wird der übermalte Bereich nach einem Muster wie Schachbrett oder Vorort aufgeteilt.\nBestätigte Straßen erhalten den Status „Bau geplant“; nach ihrer Fertigstellung entstehen Grundstücke entlang der Straße. Wenn freie Grundstücke knapp werden, schlägt die Stadt nach dem Vorrücken des Datums auf ähnliche Weise Erweiterungen vor."
+      "body": "Erstellt Straßen- und Grundstückspläne gemeinsam und automatisch. Auto-Erweiterung — Halte Strg gedrückt und ziehe, um den Erweiterungsbereich zu markieren. Jeder Klick fügt der Vorschau einen Häuserblock hinzu. Bestätige zum Schluss den gesamten Plan. Bei „Flächenentwicklung“ wird der übermalte Bereich nach einem Muster wie Schachbrett oder Vorort aufgeteilt.\nBestätigte Straßen erhalten den Status „Bau geplant“; nach ihrer Fertigstellung entstehen Grundstücke entlang der Straße. Wenn freie Grundstücke knapp werden, schlägt die Stadt nach dem Vorrücken des Datums auf ähnliche Weise Erweiterungen vor."
     },
     "construction_projects": {
       "title": "Bauprojekte",

@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Pengembangan kota otomatis",
-      "body": "Membuat rencana jalan dan kavling secara otomatis sekaligus. Pada “Perluasan Otomatis”, Anda cukup menentukan jumlah blok yang ingin diperluas, lalu sistem akan memilih lokasi yang terhubung dengan kawasan perkotaan saat ini untuk menambahkan jalan dan kavling. Pada “Pengembangan Area”, area yang Anda warnai akan dibagi dengan pola seperti kisi atau permukiman pinggiran kota.\nJalan yang sudah dikonfirmasi akan berstatus “Pembangunan direncanakan” dan membentuk kavling di tepi jalan setelah selesai. Ketika kavling kosong menipis, pemerintah kota juga akan mengajukan usulan perluasan serupa setelah tanggal maju."
+      "body": "Membuat rencana jalan dan kavling secara otomatis sekaligus. Perluasan Otomatis — Tahan Ctrl dan seret untuk mewarnai area perluasan. Setiap klik menambahkan satu blok ke pratinjau. Konfirmasikan seluruh rencana setelah selesai. Pada “Pengembangan Area”, area yang Anda warnai akan dibagi dengan pola seperti kisi atau permukiman pinggiran kota.\nJalan yang sudah dikonfirmasi akan berstatus “Pembangunan direncanakan” dan membentuk kavling di tepi jalan setelah selesai. Ketika kavling kosong menipis, pemerintah kota juga akan mengajukan usulan perluasan serupa setelah tanggal maju."
     },
     "construction_projects": {
       "title": "Proyek konstruksi",

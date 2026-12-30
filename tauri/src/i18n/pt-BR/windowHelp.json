@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desenvolvimento automático da cidade",
-      "body": "Cria automaticamente planos de vias e lotes de uma só vez. Em “Expansão automática”, basta definir quantos quarteirões expandir para que vias e lotes sejam adicionados em locais ligados à área urbana atual. Em “Desenvolvimento de área”, a região pintada é dividida em padrões como quadriculado ou subúrbio residencial.\nAs vias confirmadas entram como “Construção planejada” e geram lotes ao longo delas quando concluídas. Quando restam poucos lotes vagos, a cidade também propõe expansões semelhantes depois que a data avança."
+      "body": "Cria automaticamente planos de vias e lotes de uma só vez. Expansão automática — Segure Ctrl e arraste para pintar a área de expansão. Cada clique adiciona uma quadra à prévia. Ao terminar, confirme o plano inteiro. Em “Desenvolvimento de área”, a região pintada é dividida em padrões como quadriculado ou subúrbio residencial.\nAs vias confirmadas entram como “Construção planejada” e geram lotes ao longo delas quando concluídas. Quando restam poucos lotes vagos, a cidade também propõe expansões semelhantes depois que a data avança."
     },
     "construction_projects": {
       "title": "Projetos de construção",

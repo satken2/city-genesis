@@ -31,13 +31,11 @@
       "areaFill": "Flächenentwicklung"
     },
     "autoGrowth": {
-      "blocks": "Erweiterungsumfang",
-      "blocksUnit": "Blöcke",
+      "addBlock": "+1 Block",
       "avoidExisting": "Bestehende Gebäude und Grundstücke meiden",
-      "scopeCity": "Kein Bereich markiert: wählt den Erweiterungsort automatisch in der gesamten Stadt (Strg+Ziehen zum Eingrenzen).",
-      "scopeArea": "Wählt den Erweiterungsort automatisch im markierten Bereich (mit Leeren wieder gesamte Stadt).",
-      "noCandidate": "Im markierten Bereich wurde kein geeigneter Platz zum Erweitern gefunden.",
-      "noCandidateCity": "In der Stadt wurde kein geeigneter Platz zum Erweitern gefunden.",
+      "paintArea": "Halte Strg gedrückt und ziehe, um den Erweiterungsbereich zu markieren.",
+      "scopeArea": "Jeder Klick fügt der Vorschau einen Häuserblock hinzu. Bestätige zum Schluss den gesamten Plan.",
+      "noCandidate": "Im markierten Bereich ist keine weitere Erweiterung möglich.",
       "previewed": "Kann um {{blocks}} Blöcke erweitern ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, ca. {{cost}}, {{rejected}} verworfen)",
       "created": "Um {{blocks}} Blöcke erweitert ({{roads}} Straßenabschnitte, {{parcels}} Parzellen, {{rejected}} verworfen)",
       "reliefPreviewed": "Verlängert {{roads}} Hauptstraße, um neuen Raum zu öffnen (ca. {{cost}})",

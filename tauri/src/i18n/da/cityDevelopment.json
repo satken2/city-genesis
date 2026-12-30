@@ -31,13 +31,11 @@
       "areaFill": "Områdeudvikling"
     },
     "autoGrowth": {
-      "blocks": "Udvidelsesomfang",
-      "blocksUnit": "kvarterer",
+      "addBlock": "+1 karré",
       "avoidExisting": "Undgå eksisterende bygninger og grunde",
-      "scopeCity": "Intet område malet: vælger automatisk udvidelsessted i hele byen (Ctrl+træk for at begrænse området).",
-      "scopeArea": "Vælger automatisk udvidelsessted inden for det malede område (klik Ryd for hele byen).",
-      "noCandidate": "Der blev ikke fundet noget egnet sted at udvide i det malede område.",
-      "noCandidateCity": "Der blev ikke fundet et egnet sted at udvide i byen.",
+      "paintArea": "Hold Ctrl nede, og træk for at male udvidelsesområdet.",
+      "scopeArea": "Hvert klik føjer én karré til forhåndsvisningen. Bekræft hele planen til sidst.",
+      "noCandidate": "Der er ikke plads til yderligere udvidelse i det malede område.",
       "previewed": "Kan udvide med {{blocks}} kvarterer ({{roads}} vejstrækninger, {{parcels}} grunde, ca. {{cost}}, {{rejected}} afvist)",
       "created": "Udvidede med {{blocks}} kvarterer ({{roads}} vejstrækninger, {{parcels}} grunde, {{rejected}} afvist)",
       "reliefPreviewed": "Forlænger {{roads}} hovedvej for at åbne ny plads (ansl. {{cost}})",

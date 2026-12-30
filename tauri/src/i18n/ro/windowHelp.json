@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Dezvoltare automată a orașului",
-      "body": "Generează automat planuri de drumuri și parcele toate odată. În fila „Extindere auto”, este suficient să alegi numărul de cvartale cu care vrei să extinzi orașul, iar sistemul alege locuri legate de zona urbană actuală și adaugă drumuri și parcele. În fila „Dezvoltare zonă”, suprafața colorată este împărțită după modele precum grilă sau suburbie rezidențială.\nDrumurile confirmate primesc starea „Construcție planificată”, iar la finalizare generează parcele de-a lungul lor. Când rămân puține parcele libere, orașul îți propune în mod similar extinderi după ce data avansează."
+      "body": "Generează automat planuri de drumuri și parcele toate odată. Extindere auto — Ține apăsat Ctrl și trage pentru a colora zona de extindere. Fiecare clic adaugă un cvartal în previzualizare. La final, confirmă întregul plan. În fila „Dezvoltare zonă”, suprafața colorată este împărțită după modele precum grilă sau suburbie rezidențială.\nDrumurile confirmate primesc starea „Construcție planificată”, iar la finalizare generează parcele de-a lungul lor. Când rămân puține parcele libere, orașul îți propune în mod similar extinderi după ce data avansează."
     },
     "construction_projects": {
       "title": "Proiecte de construcție",

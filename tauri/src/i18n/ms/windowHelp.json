@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Pembangunan bandar automatik",
-      "body": "Menjana pelan jalan dan lot tanah secara automatik serentak. Dalam “Peluasan Auto”, anda hanya perlu menentukan bilangan blok untuk diluaskan, lalu sistem akan memilih lokasi yang bersambung dengan kawasan bandar sedia ada untuk menambah jalan dan lot. Dalam “Pembangunan Kawasan”, kawasan yang dilorek akan dibahagikan mengikut corak seperti grid atau perumahan pinggir bandar.\nJalan yang disahkan akan menjadi “Pembinaan dirancang”, dan apabila siap, lot akan tercipta di tepi jalan. Apabila lot kosong semakin berkurangan, pihak bandar juga akan mencadangkan peluasan serupa selepas tarikh bergerak ke hadapan."
+      "body": "Menjana pelan jalan dan lot tanah secara automatik serentak. Peluasan Auto — Tekan dan tahan Ctrl sambil menyeret untuk mewarnakan kawasan peluasan. Setiap klik menambah satu blok pada pratonton. Sahkan keseluruhan pelan apabila selesai. Dalam “Pembangunan Kawasan”, kawasan yang dilorek akan dibahagikan mengikut corak seperti grid atau perumahan pinggir bandar.\nJalan yang disahkan akan menjadi “Pembinaan dirancang”, dan apabila siap, lot akan tercipta di tepi jalan. Apabila lot kosong semakin berkurangan, pihak bandar juga akan mencadangkan peluasan serupa selepas tarikh bergerak ke hadapan."
     },
     "construction_projects": {
       "title": "Projek pembinaan",

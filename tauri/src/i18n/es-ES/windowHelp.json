@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desarrollo urbano automático",
-      "body": "Crea automáticamente planes de vías y parcelas de una sola vez. En «Expansión automática», basta con elegir cuántas manzanas ampliar para que se añadan vías y parcelas en puntos conectados al casco urbano actual. En «Desarrollo de área», la zona que pintes se divide siguiendo patrones como cuadrícula o barrio residencial suburbano.\nLas vías confirmadas pasan a «Construcción planificada» y, al terminarse, generan parcelas a sus lados. Cuando quedan pocas parcelas vacías, la ciudad también propondrá ampliaciones similares después de que avance la fecha."
+      "body": "Crea automáticamente planes de vías y parcelas de una sola vez. Expansión automática — Mantén pulsada la tecla Ctrl y arrastra para pintar el área de expansión. Cada clic añade una manzana a la vista previa. Confirma todo el plan al terminar. En «Desarrollo de área», la zona que pintes se divide siguiendo patrones como cuadrícula o barrio residencial suburbano.\nLas vías confirmadas pasan a «Construcción planificada» y, al terminarse, generan parcelas a sus lados. Cuando quedan pocas parcelas vacías, la ciudad también propondrá ampliaciones similares después de que avance la fecha."
     },
     "construction_projects": {
       "title": "Proyectos de construcción",

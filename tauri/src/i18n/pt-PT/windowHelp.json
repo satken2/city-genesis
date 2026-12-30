@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Desenvolvimento urbano automático",
-      "body": "Cria automaticamente planos de estradas e lotes de uma só vez. Em «Expansão automática», basta escolher quantos quarteirões ampliar para que sejam acrescentadas estradas e lotes em locais ligados à malha urbana atual. Em «Desenvolvimento de área», a área pintada é dividida segundo modelos como quadrícula ou subúrbio residencial.\nAs estradas confirmadas ficam como «Construção planeada» e, ao serem concluídas, geram lotes junto a elas. Quando restam poucos lotes vagos, a cidade propõe também ampliações semelhantes depois de a data avançar."
+      "body": "Cria automaticamente planos de estradas e lotes de uma só vez. Expansão automática — Mantenha Ctrl premido e arraste para pintar a área de expansão. Cada clique adiciona um quarteirão à pré-visualização. No fim, confirme o plano completo. Em «Desenvolvimento de área», a área pintada é dividida segundo modelos como quadrícula ou subúrbio residencial.\nAs estradas confirmadas ficam como «Construção planeada» e, ao serem concluídas, geram lotes junto a elas. Quando restam poucos lotes vagos, a cidade propõe também ampliações semelhantes depois de a data avançar."
     },
     "construction_projects": {
       "title": "Projetos de construção",

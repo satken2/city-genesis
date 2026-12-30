@@ -31,13 +31,11 @@
       "areaFill": "구역 개발"
     },
     "autoGrowth": {
-      "blocks": "확장 규모",
-      "blocksUnit": "블록",
+      "addBlock": "+1블록",
       "avoidExisting": "기존 건물과 구획 피하기",
-      "scopeCity": "범위 미지정: 도시 전체에서 확장할 위치를 자동으로 선택합니다 (Ctrl+드래그로 범위 제한 가능).",
-      "scopeArea": "지정한 범위 안에서 확장할 위치를 자동으로 선택합니다 ('지우기'로 도시 전체로 복귀).",
-      "noCandidate": "지정한 범위에서 확장할 수 있는 위치를 찾지 못했습니다",
-      "noCandidateCity": "도시 내에서 확장할 수 있는 위치를 찾지 못했습니다.",
+      "paintArea": "Ctrl을 누른 채 드래그해 확장할 범위를 칠하세요.",
+      "scopeArea": "버튼을 누를 때마다 미리보기에 한 블록씩 추가됩니다. 마지막에 전체 계획을 한 번에 확정하세요.",
+      "noCandidate": "칠한 범위에서는 더 이상 확장할 수 없습니다.",
       "previewed": "{{blocks}}개 블록 확장 가능 (도로 {{roads}}구간, 필지 {{parcels}}개, 예상 비용 {{cost}}, 제외 {{rejected}}구간)",
       "created": "{{blocks}}개 블록을 확장했습니다 (도로 {{roads}}구간, 필지 {{parcels}}개, 제외 {{rejected}}구간)",
       "reliefPreviewed": "막힌 구간을 열기 위해 간선 도로 {{roads}}구간을 연장합니다 (예상 비용 {{cost}})",

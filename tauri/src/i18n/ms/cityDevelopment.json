@@ -31,13 +31,11 @@
       "areaFill": "Pembangunan Kawasan"
     },
     "autoGrowth": {
-      "blocks": "Saiz peluasan",
-      "blocksUnit": "blok",
+      "addBlock": "+1 blok",
       "avoidExisting": "Elakkan bangunan dan lot sedia ada",
-      "scopeCity": "Tiada kawasan diwarnakan: memilih lokasi pengembangan secara automatik di seluruh bandar (Ctrl+seret untuk hadkan kawasan).",
-      "scopeArea": "Memilih lokasi pengembangan secara automatik dalam kawasan yang diwarnakan (klik Kosongkan untuk seluruh bandar).",
-      "noCandidate": "Tiada lokasi sesuai ditemui untuk peluasan di kawasan bertanda.",
-      "noCandidateCity": "Tiada lokasi yang sesuai untuk pengembangan ditemui di bandar.",
+      "paintArea": "Tekan dan tahan Ctrl sambil menyeret untuk mewarnakan kawasan peluasan.",
+      "scopeArea": "Setiap klik menambah satu blok pada pratonton. Sahkan keseluruhan pelan apabila selesai.",
+      "noCandidate": "Tiada ruang lagi untuk peluasan di kawasan yang diwarnakan.",
       "previewed": "Boleh meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, angg. {{cost}}, {{rejected}} ditolak)",
       "created": "Meluaskan {{blocks}} blok ({{roads}} segmen jalan, {{parcels}} petak, {{rejected}} ditolak)",
       "reliefPreviewed": "Akan memanjangkan {{roads}} jalan arteri untuk membuka ruang baharu (angg. {{cost}})",

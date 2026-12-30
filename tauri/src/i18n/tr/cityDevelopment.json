@@ -31,13 +31,11 @@
       "areaFill": "Alan Geliştirme"
     },
     "autoGrowth": {
-      "blocks": "Genişletme miktarı",
-      "blocksUnit": "blok",
+      "addBlock": "+1 ada",
       "avoidExisting": "Mevcut binalardan ve parsellerden kaçın",
-      "scopeCity": "Alan boyanmadı: genişleme konumu tüm şehirden otomatik seçilir (alanı sınırlamak için Ctrl+sürükle).",
-      "scopeArea": "Genişleme konumu boyanan alan içinden otomatik seçilir (tüm şehir için Temizle'ye tıklayın).",
-      "noCandidate": "Boyanan alanda genişletmeye uygun yer bulunamadı.",
-      "noCandidateCity": "Şehirde genişletmeye uygun bir yer bulunamadı.",
+      "paintArea": "Ctrl tuşunu basılı tutup sürükleyerek genişleme alanını boyayın.",
+      "scopeArea": "Her tıklama önizlemeye bir ada ekler. İşiniz bittiğinde tüm planı onaylayın.",
+      "noCandidate": "Boyalı alanda daha fazla genişleme için yer yok.",
       "previewed": "{{blocks}} blok genişletilebilir ({{roads}} yol parçası, {{parcels}} parsel, tahm. {{cost}}, {{rejected}} reddedildi)",
       "created": "{{blocks}} blok genişletildi ({{roads}} yol parçası, {{parcels}} parsel, {{rejected}} reddedildi)",
       "reliefPreviewed": "Yeni alan açmak için {{roads}} ana cadde uzatılacak (tahmini {{cost}})",

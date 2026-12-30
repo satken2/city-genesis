@@ -13,7 +13,7 @@ import { useHintbarText } from "../../utils/hintbar";
 import { useReportEditing } from "../../hooks/useWindowEditing";
 import { sendSessionReload } from "../../utils/ipc";
 import { FlatTabs, type FlatTab } from "../common/FlatTabs";
-import { CityMapCanvas, type CityMapBounds, type CityMapCanvasHandle } from "../map/CityMapCanvas";
+import { CityMapCanvas, type CityMapCanvasHandle } from "../map/CityMapCanvas";
 import { useFitToCamera } from "../map/useFitToCamera";
 import { useBrushStrokes } from "./developmentMapOverlay";
 import { useAutoGrowthWorkflow } from "./useAutoGrowthWorkflow";
@@ -42,7 +42,7 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const masterData = useMasterData();
   const scenarioMode = usePlayMode(apiBaseUrl) === PLAY_MODE_SCENARIO;
   const mapRef = useRef<CityMapCanvasHandle>(null);
-  const fittedRef = useFitToCamera(mapRef);
+  useFitToCamera(mapRef);
   const [activeTab, setActiveTab] = useState<DevelopmentTab>("auto_growth");
   const [pattern, setPattern] = useState<DevelopmentPattern>("planned_city_1");
   const [overlayVersion, setOverlayVersion] = useState(0);
@@ -74,11 +74,6 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     mapRef.current?.reload();
   }, []);
 
-  const fitBounds = useCallback((bounds: CityMapBounds) => {
-    fittedRef.current = true;
-    mapRef.current?.fitBounds(bounds);
-  }, [fittedRef]);
-
   const clearMessagesRef = useRef<() => void>(() => {});
   const brush = useBrushStrokes(isBusy, () => clearMessagesRef.current());
 
@@ -87,7 +82,6 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     strokes: brush.strokes,
     clearArea: brush.clearArea,
     reload,
-    fitBounds,
   });
 
   const areaFill = useDevelopmentBrush(pattern, {
@@ -188,7 +182,8 @@ export function CityDevelopmentWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
               data-guide="city_development.preview"
               onClick={() => void activeWorkflow.preview()}
             >
-              {running === "preview" ? t("cityDevelopment.previewing") : t("cityDevelopment.preview")}
+              {activeTab === "auto_growth" ? t("cityDevelopment.autoGrowth.addBlock")
+                : running === "preview" ? t("cityDevelopment.previewing") : t("cityDevelopment.preview")}
             </button>
             <button
               type="button"

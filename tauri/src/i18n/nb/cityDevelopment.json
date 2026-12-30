@@ -31,13 +31,11 @@
       "areaFill": "Områdeutvikling"
     },
     "autoGrowth": {
-      "blocks": "Utvidelsesmengde",
-      "blocksUnit": "kvartaler",
+      "addBlock": "+1 kvartal",
       "avoidExisting": "Unngå eksisterende bygninger og tomter",
-      "scopeCity": "Ingen område malt: velger automatisk utvidelsessted i hele byen (Ctrl+dra for å begrense området).",
-      "scopeArea": "Velger automatisk utvidelsessted innenfor det malte området (klikk Tøm for hele byen).",
-      "noCandidate": "Fant ingen egnet plass å utvide i det malte området.",
-      "noCandidateCity": "Fant ikke noe egnet sted å utvide i byen.",
+      "paintArea": "Hold Ctrl inne og dra for å male området du vil utvide i.",
+      "scopeArea": "Hvert klikk legger til ett kvartal i forhåndsvisningen. Bekreft hele planen til slutt.",
+      "noCandidate": "Det er ikke plass til flere utvidelser i det malte området.",
       "previewed": "Kan utvide med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, ca. {{cost}}, {{rejected}} avvist)",
       "created": "Utvidet med {{blocks}} kvartaler ({{roads}} veistrekninger, {{parcels}} tomter, {{rejected}} avvist)",
       "reliefPreviewed": "Forlenger {{roads}} hovedvei for å åpne ny plass (ca. {{cost}})",

@@ -31,13 +31,11 @@
       "areaFill": "Területfejlesztés"
     },
     "autoGrowth": {
-      "blocks": "Bővítés mértéke",
-      "blocksUnit": "tömb",
+      "addBlock": "+1 tömb",
       "avoidExisting": "Meglévő épületek és telkek elkerülése",
-      "scopeCity": "Nincs kijelölt terület: automatikusan az egész városból választ bővítési helyet (Ctrl+húzással szűkíthető).",
-      "scopeArea": "Automatikusan a kijelölt területen belül választ bővítési helyet (Törlés gombbal visszaáll az egész városra).",
-      "noCandidate": "Nem található megfelelő bővítési hely a kijelölt területen.",
-      "noCandidateCity": "Nem található megfelelő hely a bővítéshez a városban.",
+      "paintArea": "A Ctrl nyomva tartásával és húzással fesd be a bővítési területet.",
+      "scopeArea": "Minden kattintás egy tömböt ad az előnézethez. Végül erősítsd meg a teljes tervet.",
+      "noCandidate": "A festett területen nincs hely további bővítésre.",
       "previewed": "{{blocks}} tömb bővíthető ({{roads}} útszakasz, {{parcels}} telek, becs. {{cost}}, {{rejected}} elutasítva)",
       "created": "{{blocks}} tömb bővítve ({{roads}} útszakasz, {{parcels}} telek, {{rejected}} elutasítva)",
       "reliefPreviewed": "{{roads}} főút meghosszabbítása új terület megnyitásához (becsült költség: {{cost}})",

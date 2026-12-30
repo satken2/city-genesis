@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Automatisk byudvikling",
-      "body": "Laver automatisk planer for veje og parceller samlet. I »Auto-udvidelse« vælger du blot, hvor mange kvarterer der skal udvides med, hvorefter der udvælges steder i tilknytning til den eksisterende by og tilføjes veje og parceller. I »Områdeudvikling« opdeles det malede område efter et mønster som gitter eller forstad.\nBekræftede veje får statussen »Byggeri planlagt« og danner parceller langs vejen, når de står færdige. Når der er få ledige parceller tilbage, foreslår byen også lignende udvidelser, efter at datoen er rykket frem."
+      "body": "Laver automatisk planer for veje og parceller samlet. Auto-udvidelse — Hold Ctrl nede, og træk for at male udvidelsesområdet. Hvert klik føjer én karré til forhåndsvisningen. Bekræft hele planen til sidst. I »Områdeudvikling« opdeles det malede område efter et mønster som gitter eller forstad.\nBekræftede veje får statussen »Byggeri planlagt« og danner parceller langs vejen, når de står færdige. Når der er få ledige parceller tilbage, foreslår byen også lignende udvidelser, efter at datoen er rykket frem."
     },
     "construction_projects": {
       "title": "Byggeprojekter",

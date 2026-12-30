@@ -30,7 +30,7 @@
     },
     "city_development": {
       "title": "Sviluppo automatico della città",
-      "body": "Crea automaticamente in un colpo solo piani di strade e lotti. In “Espansione auto” basta decidere di quanti isolati espandersi per aggiungere strade e lotti in punti collegati all'area urbana attuale. In “Sviluppo area” la zona tracciata viene suddivisa secondo schemi come la griglia o il sobborgo residenziale.\nLe strade confermate passano in “Costruzione pianificata” e, una volta ultimate, creano lotti lungo i lati. Quando i lotti liberi scarseggiano, è la città stessa a proporre espansioni simili dopo l'avanzamento della data."
+      "body": "Crea automaticamente in un colpo solo piani di strade e lotti. Espansione auto — Tieni premuto Ctrl e trascina per colorare l’area di espansione. Ogni clic aggiunge un isolato all’anteprima. Alla fine conferma l’intero piano. In “Sviluppo area” la zona tracciata viene suddivisa secondo schemi come la griglia o il sobborgo residenziale.\nLe strade confermate passano in “Costruzione pianificata” e, una volta ultimate, creano lotti lungo i lati. Quando i lotti liberi scarseggiano, è la città stessa a proporre espansioni simili dopo l'avanzamento della data."
     },
     "construction_projects": {
       "title": "Progetti di costruzione",
