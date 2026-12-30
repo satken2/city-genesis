@@ -223,10 +223,10 @@
     "zoneComparisonRange": "显示范围：0–{{max}}",
     "tourism": {
       "title": "观光统计",
-      "chartCountHistory": "在住游客与可接待人数走势",
+      "chartCountHistory": "停留中的游客与可接待人数走势",
       "chartRevenueHistory": "观光收入走势",
-      "chartSatisfactionHistory": "在住游客满意度走势",
-      "seriesCount": "在住游客",
+      "chartSatisfactionHistory": "停留中的游客满意度走势",
+      "seriesCount": "停留中的游客",
       "seriesCapacity": "可接待人数",
       "seriesRevenue": "观光收入",
       "seriesSatisfaction": "观光满意度",

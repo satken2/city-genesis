@@ -20,7 +20,7 @@
         "tab": "觀光",
         "issue": "遊客偏少",
         "clear": "未發現觀光問題",
-        "evidence": "在住遊客 {{value}}人·可接待 {{capacity}}人"
+        "evidence": "停留中的遊客 {{value}}人·可接待 {{capacity}}人"
       },
       "crime": {
         "tab": "犯罪損害",

@@ -20,7 +20,7 @@
         "tab": "观光",
         "issue": "游客偏少",
         "clear": "未发现观光问题",
-        "evidence": "在住游客 {{value}}人·可接待 {{capacity}}人"
+        "evidence": "停留中的游客 {{value}}人·可接待 {{capacity}}人"
       },
       "crime": {
         "tab": "犯罪损害",

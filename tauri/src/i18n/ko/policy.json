@@ -179,8 +179,8 @@
         "title": "{{facility}}이(가) {{product_name}} 망에 연결되어 있지 않음"
       },
       "slum_sanitation": {
-        "title": "슬럼에 거주하는 가구가 있음",
-        "evidence": "슬럼에 거주하는 가구: {{count}}가구"
+        "title": "판자촌에 거주하는 가구가 있음",
+        "evidence": "판자촌에 거주하는 가구: {{count}}가구"
       },
       "service_shortage": {
         "title": "가구가 {{product_name}}을(를) 충분히 공급받지 못하고 있다",
