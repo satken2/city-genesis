@@ -11,7 +11,6 @@ public class ResourceItem
     public int resource_id;
     public int resource_type;
     public int product_id;
-    public string resource_type_label;
     public float resource_amount;
     public float recovery_rate;
     public List<List<float>> polygon;
@@ -55,24 +54,36 @@ public class ResourceManager : BaseApiDataManager
     private static readonly int ResourceMapSizeId = Shader.PropertyToID("_ResourceMapSize");
     private static readonly int ResourceInksId = Shader.PropertyToID("_ResourceInks");
 
-    // ---- Resource name labels (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
+    // ---- Resource icons (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
 
-    // Resource label Canvas, separate from ZoneManager's UI Canvas
+    // Resource icon Canvas, separate from ZoneManager's UI Canvas
     // to control resource visibility independently.
     private GameObject uiCanvasRoot;
     private Canvas uiCanvas;
     private RectTransform uiCanvasRect;
     private GraphicRaycaster uiRaycaster;
 
-    // Label GameObject per resource ID.
-    private Dictionary<int, GameObject> resourceLabelUIs = new Dictionary<int, GameObject>();
+    // Icon GameObject per resource ID.
+    private Dictionary<int, GameObject> resourceIconUIs = new Dictionary<int, GameObject>();
 
     // Cached center_point (XZ plane) per resource ID, populated during loading
-    // to avoid linear resourceCache searches during label position updates.
+    // to avoid linear resourceCache searches during icon position updates.
     private Dictionary<int, Vector2> resourceCentersById = new Dictionary<int, Vector2>();
 
+    // Runtime-generated circular badge sprites owned by this manager, and shared icon sprites from Resources/UIIcons.
+    private Texture2D badgeFillTexture;
+    private Sprite badgeFillSprite;
+    private Texture2D badgeRingTexture;
+    private Sprite badgeRingSprite;
+    private readonly Dictionary<int, Sprite> resourceIconSprites = new Dictionary<int, Sprite>();
+
+    private const float ICON_BADGE_SIZE = 56f;
+    private const float ICON_IMAGE_SIZE = 42f;
+    private const int BADGE_TEXTURE_SIZE = 64;
+    private const float BADGE_RING_THICKNESS = 4f;
+
     // Skip WorldToScreenPoint recalculation for small camera position/rotation changes,
-    // reducing CPU cost of label updates. Same thresholds as ZoneManager.
+    // reducing CPU cost of icon updates. Same thresholds as ZoneManager.
     private Vector3 lastCamPos = Vector3.negativeInfinity;
     private Quaternion lastCamRot = Quaternion.identity;
     private const float CAMERA_POS_THRESHOLD = 1.0f;
@@ -118,10 +129,15 @@ public class ResourceManager : BaseApiDataManager
         Instance = null;
         DiscardMap();
         if (uiCanvasRoot != null) Destroy(uiCanvasRoot);
+        if (badgeFillSprite != null) Destroy(badgeFillSprite);
+        if (badgeFillTexture != null) Destroy(badgeFillTexture);
+        if (badgeRingSprite != null) Destroy(badgeRingSprite);
+        if (badgeRingTexture != null) Destroy(badgeRingTexture);
+        resourceIconSprites.Clear();
     }
 
     /// <summary>
-    /// Toggle resource visibility: the label Canvas, and the map the ground and water shaders read.
+    /// Toggle resource visibility: the icon Canvas, and the map the ground and water shaders read.
     /// The map is baked on first display and reused until resources are reloaded.
     /// </summary>
     public void SetVisible(bool visible)
@@ -129,13 +145,13 @@ public class ResourceManager : BaseApiDataManager
         if (isVisible == visible) return;
         isVisible = visible;
 
-        // SetActive on the entire Canvas controls every label together
+        // SetActive on the entire Canvas controls every icon together
         if (uiCanvasRoot != null)
         {
             uiCanvasRoot.SetActive(visible);
         }
 
-        // Reset camera tracking on visibility enable to guarantee label position updates next frame
+        // Reset camera tracking on visibility enable to guarantee icon position updates next frame
         if (visible) lastCamPos = Vector3.negativeInfinity;
 
         if (visible && areResourcesLoaded && resourceMap == null) RequestBake();
@@ -167,7 +183,7 @@ public class ResourceManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Refetch the citywide resource list and rebuild labels and the baked map when geometry or labels changed.
+    /// Refetch the citywide resource list and rebuild icons and the baked map when geometry or products changed.
     /// Called by CellDataLoader.ReloadAllData after committed edits (such as placing a resource in scenario mode)
     /// and epoch updates. Queues one follow-up fetch if a request is already in flight.
     /// </summary>
@@ -195,7 +211,7 @@ public class ResourceManager : BaseApiDataManager
         resourceCache.Clear();
         areResourcesLoaded = false;
         DiscardMap();
-        ClearAllResourceLabels();
+        ClearAllResourceIcons();
     }
 
     private IEnumerator RetryInitialLoad()
@@ -238,7 +254,7 @@ public class ResourceManager : BaseApiDataManager
             areResourcesLoaded = true;
             if (visualChanged)
             {
-                RebuildResourceLabels();
+                RebuildResourceIcons();
                 // Keep showing the previous map until the new one is baked.
                 if (isVisible) RequestBake();
                 else DiscardMap();
@@ -254,8 +270,8 @@ public class ResourceManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Whether any resource's displayed geometry or label changed, ignoring reserve amount updates
-    /// that do not affect the baked map or labels.
+    /// Whether any resource's displayed geometry or product changed, ignoring reserve amount updates
+    /// that do not affect the baked map or icons.
     /// </summary>
     internal static bool HasVisualChanges(List<ResourceItem> previous, List<ResourceItem> next)
     {
@@ -272,7 +288,6 @@ public class ResourceManager : BaseApiDataManager
             }
             if (a.resource_id != b.resource_id
                 || a.product_id != b.product_id
-                || a.resource_type_label != b.resource_type_label
                 || !FloatListsEqual(a.center_point, b.center_point)
                 || !PolygonsEqual(a.polygon, b.polygon))
             {
@@ -304,16 +319,16 @@ public class ResourceManager : BaseApiDataManager
         return true;
     }
 
-    // ---- Resource name labels (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
+    // ---- Resource icons (ScreenSpaceOverlay Canvas, as in ZoneManager) ----
 
     private void Update()
     {
         Utils.SyncOverlayCanvasClickable(uiRaycaster);
 
-        // Labels project to screen coordinates and need updated positions on camera movement.
+        // Icons project to screen coordinates and need updated positions on camera movement.
         if (!isVisible || !areResourcesLoaded) return;
         if (uiCanvasRoot == null || !uiCanvasRoot.activeSelf) return;
-        if (resourceLabelUIs.Count == 0) return;
+        if (resourceIconUIs.Count == 0) return;
 
         Camera cam = Camera.main;
         if (cam == null) return;
@@ -329,21 +344,21 @@ public class ResourceManager : BaseApiDataManager
         lastCamPos = currentCamPos;
         lastCamRot = currentCamRot;
 
-        UpdateResourceLabelPositions(cam);
+        UpdateResourceIconPositions(cam);
     }
 
     /// <summary>
-    /// Recalculate screen coordinates for all resource labels and update RectTransform.anchoredPosition.
+    /// Recalculate screen coordinates for all resource icons and update RectTransform.anchoredPosition.
     /// Project resource center_point world positions at terrain height +2m.
-    /// Hide labels behind the camera.
+    /// Hide icons behind the camera.
     /// </summary>
-    private void UpdateResourceLabelPositions(Camera cam)
+    private void UpdateResourceIconPositions(Camera cam)
     {
-        foreach (var kvp in resourceLabelUIs)
+        foreach (var kvp in resourceIconUIs)
         {
             int resourceId = kvp.Key;
-            GameObject labelObj = kvp.Value;
-            if (labelObj == null) continue;
+            GameObject iconObj = kvp.Value;
+            if (iconObj == null) continue;
             if (!resourceCentersById.TryGetValue(resourceId, out Vector2 center)) continue;
 
             float groundY = Utils.GetGroundHeight(new Vector3(center.x, 1000f, center.y));
@@ -351,17 +366,17 @@ public class ResourceManager : BaseApiDataManager
             Vector3 screenPos = cam.WorldToScreenPoint(worldPos);
             bool isBehind = screenPos.z < 0;
 
-            labelObj.SetActive(!isBehind);
+            iconObj.SetActive(!isBehind);
             if (!isBehind)
             {
-                RectTransform rt = labelObj.GetComponent<RectTransform>();
+                RectTransform rt = iconObj.GetComponent<RectTransform>();
                 rt.anchoredPosition = new Vector2(screenPos.x, screenPos.y);
             }
         }
     }
 
     /// <summary>
-    /// Create a ScreenSpaceOverlay Canvas for resource names as needed.
+    /// Create a ScreenSpaceOverlay Canvas for resource icons as needed.
     /// Separate from ZoneManager's Canvas (sortingOrder=60) to control resource
     /// visibility independently. Resources are display options with lower priority than districts,
     /// so use sortingOrder 55 (district labels appear in front).
@@ -379,53 +394,128 @@ public class ResourceManager : BaseApiDataManager
         uiCanvasRoot.SetActive(isVisible);
     }
 
-    /// <summary>
-    /// Create one resource name label in 2D UI.
-    /// Update positions each frame in Update.
-    /// Clicks use Rect bounds, so fit the Rect around text to avoid stealing clicks from buildings/roads underneath.
-    /// </summary>
-    private void CreateResourceLabelUI(ResourceItem resource)
+    private void EnsureBadgeSprites()
     {
-        EnsureUICanvas();
-        if (uiCanvasRect == null) return;
+        if (badgeFillSprite != null && badgeRingSprite != null) return;
+        badgeFillSprite = CreateCircleSprite(BADGE_TEXTURE_SIZE, filled: true, thickness: 0f, out badgeFillTexture);
+        badgeRingSprite = CreateCircleSprite(BADGE_TEXTURE_SIZE, filled: false, thickness: BADGE_RING_THICKNESS, out badgeRingTexture);
+    }
 
-        GameObject labelGO = new GameObject($"ResourceLabelUI_{resource.resource_id}");
-        labelGO.transform.SetParent(uiCanvasRect, false);
+    private static Sprite CreateCircleSprite(int size, bool filled, float thickness, out Texture2D texture)
+    {
+        texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp,
+        };
+        float center = (size - 1) * 0.5f;
+        float outerR = size * 0.5f - 1f;
+        float innerR = filled ? -1f : outerR - thickness;
 
-        Text text = labelGO.AddComponent<Text>();
-        text.text = resource.resource_type_label ?? "";
-        text.fontSize = 35;
-        text.font = UiFontProvider.GetFont(text.fontSize);
-        text.color = Color.white;
-        text.alignment = TextAnchor.MiddleCenter;
-        text.horizontalOverflow = HorizontalWrapMode.Overflow;
-        text.verticalOverflow = VerticalWrapMode.Overflow;
-
-        // Add a black text outline for readability.
-        // Keep labels legible regardless of area colors (oil=black, water=cyan, etc.).
-        Outline outline = labelGO.AddComponent<Outline>();
-        outline.effectColor = Color.black;
-        outline.effectDistance = new Vector2(2.5f, 2.5f);
-
-        RectTransform rt = text.rectTransform;
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.zero;
-        rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.sizeDelta = new Vector2(text.preferredWidth, text.preferredHeight);
-
-        // Make clickable to open natural resource details
-        Button button = labelGO.AddComponent<Button>();
-        int capturedResourceId = resource.resource_id;
-        button.onClick.AddListener(() => OnResourceLabelClicked(capturedResourceId));
-
-        resourceLabelUIs[resource.resource_id] = labelGO;
+        var pixels = new Color32[size * size];
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float dist = Vector2.Distance(new Vector2(x, y), new Vector2(center, center));
+                // Antialias edges with a 1px gradient.
+                float outerA = Mathf.Clamp01(outerR - dist + 0.5f);
+                float innerA = filled ? 1f : Mathf.Clamp01(dist - innerR + 0.5f);
+                byte a = (byte)(255f * outerA * innerA);
+                pixels[y * size + x] = new Color32(255, 255, 255, a);
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
     }
 
     /// <summary>
-    /// Handle natural resource label clicks.
+    /// Resolve the shared resource icon Sprite by product_id from Resources/UIIcons,
+    /// falling back to RESOURCE_OIL (matching Tauri's resolveResourceIcon).
+    /// </summary>
+    private Sprite GetResourceIconSprite(int productId)
+    {
+        if (resourceIconSprites.TryGetValue(productId, out Sprite cached)) return cached;
+        Sprite sprite = Utils.LoadUIIcon($"resource_{productId}")
+            ?? Utils.LoadUIIcon($"resource_{Constants.RESOURCE_OIL}");
+        resourceIconSprites[productId] = sprite;
+        return sprite;
+    }
+
+    /// <summary>
+    /// Create one clickable circular resource icon badge in 2D UI.
+    /// A light circular backdrop with a product-colored ring keeps dark illustrations (oil, nonmetallic ore)
+    /// legible over dark resource fills and water, without depending on localized text.
+    /// </summary>
+    private void CreateResourceIconUI(ResourceItem resource)
+    {
+        EnsureUICanvas();
+        if (uiCanvasRect == null) return;
+        EnsureBadgeSprites();
+
+        var style = resourceStyles.TryGetValue(resource.product_id, out var found) ? found : defaultStyle;
+
+        GameObject iconRoot = new GameObject($"ResourceIconUI_{resource.resource_id}");
+        iconRoot.transform.SetParent(uiCanvasRect, false);
+
+        Image bgImage = iconRoot.AddComponent<Image>();
+        bgImage.sprite = badgeFillSprite;
+        bgImage.color = Color.white;
+
+        RectTransform rt = bgImage.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.zero;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(ICON_BADGE_SIZE, ICON_BADGE_SIZE);
+
+        GameObject ringGO = new GameObject("Ring");
+        ringGO.transform.SetParent(rt, false);
+        Image ringImage = ringGO.AddComponent<Image>();
+        ringImage.sprite = badgeRingSprite;
+        ringImage.color = style.color;
+        ringImage.raycastTarget = false;
+        RectTransform ringRT = ringImage.rectTransform;
+        ringRT.anchorMin = Vector2.zero;
+        ringRT.anchorMax = Vector2.one;
+        ringRT.offsetMin = Vector2.zero;
+        ringRT.offsetMax = Vector2.zero;
+
+        Sprite iconSprite = GetResourceIconSprite(resource.product_id);
+        if (iconSprite != null)
+        {
+            GameObject glyphGO = new GameObject("Icon");
+            glyphGO.transform.SetParent(rt, false);
+            Image glyphImage = glyphGO.AddComponent<Image>();
+            glyphImage.sprite = iconSprite;
+            glyphImage.preserveAspect = true;
+            glyphImage.raycastTarget = false;
+            RectTransform glyphRT = glyphImage.rectTransform;
+            glyphRT.anchorMin = new Vector2(0.5f, 0.5f);
+            glyphRT.anchorMax = new Vector2(0.5f, 0.5f);
+            glyphRT.pivot = new Vector2(0.5f, 0.5f);
+            glyphRT.sizeDelta = new Vector2(ICON_IMAGE_SIZE, ICON_IMAGE_SIZE);
+        }
+
+        // Make clickable to open natural resource details
+        Button button = iconRoot.AddComponent<Button>();
+        button.targetGraphic = bgImage;
+        var colors = button.colors;
+        colors.normalColor = new Color(0.96f, 0.96f, 0.96f, 0.92f);
+        colors.highlightedColor = Color.white;
+        colors.pressedColor = new Color(0.84f, 0.84f, 0.84f, 0.96f);
+        button.colors = colors;
+        int capturedResourceId = resource.resource_id;
+        button.onClick.AddListener(() => OnResourceIconClicked(capturedResourceId));
+
+        resourceIconUIs[resource.resource_id] = iconRoot;
+    }
+
+    /// <summary>
+    /// Handle natural resource icon clicks.
     /// Send an IPC event asking Tauri UI to open resource_detail.
     /// </summary>
-    private void OnResourceLabelClicked(int resourceId)
+    private void OnResourceIconClicked(int resourceId)
     {
         if (IpcClient.Instance != null)
         {
@@ -434,12 +524,12 @@ public class ResourceManager : BaseApiDataManager
     }
 
     /// <summary>
-    /// Rebuild resource name labels from current resourceCache.
-    /// Destroy existing labels before creating replacements. Called when LoadAllResources completes.
+    /// Rebuild resource icons from current resourceCache.
+    /// Destroy existing icons before creating replacements. Called when LoadAllResources completes.
     /// </summary>
-    private void RebuildResourceLabels()
+    private void RebuildResourceIcons()
     {
-        ClearAllResourceLabels();
+        ClearAllResourceIcons();
         EnsureUICanvas();
 
         resourceCentersById.Clear();
@@ -447,23 +537,23 @@ public class ResourceManager : BaseApiDataManager
         {
             if (resource.center_point == null || resource.center_point.Count < 2) continue;
             resourceCentersById[resource.resource_id] = new Vector2(resource.center_point[0], resource.center_point[1]);
-            CreateResourceLabelUI(resource);
+            CreateResourceIconUI(resource);
         }
 
-        // Reset tracking to guarantee label positions update next frame
+        // Reset tracking to guarantee icon positions update next frame
         lastCamPos = Vector3.negativeInfinity;
     }
 
     /// <summary>
-    /// Destroy every resource label. Called by ClearAllCells / RebuildResourceLabels.
+    /// Destroy every resource icon. Called by ClearAllCells / RebuildResourceIcons.
     /// </summary>
-    private void ClearAllResourceLabels()
+    private void ClearAllResourceIcons()
     {
-        foreach (var kvp in resourceLabelUIs)
+        foreach (var kvp in resourceIconUIs)
         {
             if (kvp.Value != null) Destroy(kvp.Value);
         }
-        resourceLabelUIs.Clear();
+        resourceIconUIs.Clear();
         resourceCentersById.Clear();
     }
 

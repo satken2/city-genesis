@@ -374,7 +374,7 @@ public static class Utils
     /// <summary>
     /// Create a ScreenSpaceOverlay Canvas for labels/icons following 3D objects at a fixed size
     /// independent of camera distance. Add CanvasScaler and GraphicRaycaster.
-    /// sortingOrder defines layering between managers: resource labels 55 &lt; district labels 60 &lt; alerts 70.
+    /// sortingOrder defines layering between managers: resource icons 55 &lt; district labels 60 &lt; alerts 70.
     /// persistent=true survives scene transitions through DontDestroyOnLoad.
     /// </summary>
     public static Canvas CreateOverlayCanvas(string name, int sortingOrder, bool persistent)
