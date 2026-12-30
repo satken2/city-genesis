@@ -741,7 +741,7 @@ export function AgentDetailPanel({
       <AgentAlertsPanel
         alert={agentData.alert}
         warning={buildingWarningMask(agentData, spatialWarnings)}
-        roadAccessWarning={evaluateRoadAccessWarning(agentData)}
+        roadAccessWarning={evaluateRoadAccessWarning(agentData, masterData)}
         agent={agentData}
         masterData={masterData}
         canEdit={canEdit}

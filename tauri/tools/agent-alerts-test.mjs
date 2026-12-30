@@ -199,6 +199,14 @@ assert.equal(
   "造成工事は対象外",
 );
 assert.equal(
+  evaluateRoadAccessWarning(
+    { ...landBuilding, variant: 2014, front_path_distance: 50 },
+    { agents: { 2014: { slum: true } } },
+  ),
+  null,
+  "スラムは道路から離れていても対象外",
+);
+assert.equal(
   evaluateRoadAccessWarning({ ...landBuilding, is_bd: false, front_path_distance: 50 }),
   null,
   "建物以外の経済主体は対象外",
