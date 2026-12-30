@@ -53,7 +53,7 @@ export type HudSession = {
   epochPrecipitation: number | null;
   /** m/s */
   epochWindSpeed: number | null;
-  /** Epoch execution in progress, until its result is on screen. Only viewing and placing new roads and buildings are available. */
+  /** Epoch execution in progress, until its result is on screen. Only viewing and placing new roads, buildings, and earthworks are available. */
   epochExecuting: boolean;
   /** エポック結果の受信ごとに増える単調増加カウンタ。実行後の日付更新と同じバッチで進める。 */
   epochSeq: number;

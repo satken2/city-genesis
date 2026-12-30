@@ -55,7 +55,7 @@ export type HudIconDef = {
   disabledInInterior?: boolean;
   /**
    * Usable during epoch execution; omit for icons that stay disabled until it ends. The window only shows the city and disables
-   * its own inputs, or places new roads and buildings, which the core accepts at any time.
+   * its own inputs, or places new roads, buildings, and earthworks, which the core accepts at any time.
    */
   enabledDuringEpoch?: boolean;
 };
@@ -69,7 +69,7 @@ export type HudIconDef = {
  * duplicate entry points.
  */
 export const MENU_ICONS: HudIconDef[] = [
-  { id: "grading", src: "menu_grading.png", tooltipKey: "taskbar.menuGrading", windowType: "grading", hiddenWhenReadOnly: true, disabledInInterior: true },
+  { id: "grading", src: "menu_grading.png", tooltipKey: "taskbar.menuGrading", windowType: "grading", hiddenWhenReadOnly: true, disabledInInterior: true, enabledDuringEpoch: true },
   { id: "road", src: "menu_road.png", tooltipKey: "taskbar.menuRoad", windowType: "path_build", hiddenWhenReadOnly: true, disabledInInterior: true, enabledDuringEpoch: true }, // Place road, railway, and infrastructure paths together.
   { id: "land", src: "menu_land.png", tooltipKey: "taskbar.menuLand", windowType: "parcel_creation", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "district", src: "menu_district.png", tooltipKey: "taskbar.menuDistrict", windowType: "zone_edit", hiddenWhenReadOnly: true },

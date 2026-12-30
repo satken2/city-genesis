@@ -34,6 +34,7 @@ import { ConstructionInfoCard } from "../common/ConstructionInfoCard";
 import { CityFundsCard } from "../common/CityFundsCard";
 import { NumberStepper } from "../common/NumberStepper";
 import { buildApiUrl, fetchApi } from "../../utils/api";
+import { useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useHintbarText } from "../../utils/hintbar";
 import { showNotification } from "../../utils/notification";
 import { constructionFundsShortfall } from "../../utils/constructionFunding";
@@ -93,6 +94,9 @@ export function GradingPanel({ apiBaseUrl, onClose }: GradingPanelProps) {
   }, []);
 
   useHintbarText(t("hint.grading"));
+
+  // Refresh the estimate when an epoch finishes while the panel stays open, since terrain, parcels, and funds may change.
+  useEpochExecuting(() => setPreviewNonce((n) => n + 1));
 
   useEffect(() => {
     let unlisten: (() => void) | undefined;
