@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlaps a parcel with an existing building.",
     "SUBURB_OVERLAPS_EXISTING": "Overlaps an existing suburban residential area.",
     "SUBURB_PARCEL_FAILED": "Failed to create the boundary parcel for the suburban area.",
+    "SUBURB_PROVISIONAL": "Provisional suburban areas cannot be annexed. Grade and finalize them in Scenario mode first.",
     "SUBURB_SCENARIO_ONLY": "This action is only available in scenario editing mode.",
     "GOAL_SCRIPT_SYNTAX": "Line {{line}} is not written correctly.",
     "GOAL_SCRIPT_UNSUPPORTED": "Line {{line}} uses something that goal scripts do not support.",

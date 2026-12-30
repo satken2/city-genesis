@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Átfedésben van egy telekkel, amelyen már áll épület.",
     "SUBURB_OVERLAPS_EXISTING": "Átfedésben van egy meglévő elővárosi lakóövezettel.",
     "SUBURB_PARCEL_FAILED": "Az elővárosi lakóövezet határtelkét nem sikerült létrehozni.",
+    "SUBURB_PROVISIONAL": "Ideiglenes elővárosi lakóövezet nem csatolható be. Előbb rendezze és rögzítse forgatókönyv módban.",
     "SUBURB_SCENARIO_ONLY": "Ez a művelet csak forgatókönyv-szerkesztő módban végezhető el.",
     "GOAL_SCRIPT_SYNTAX": "A(z) {{line}}. sor hibásan van megírva.",
     "GOAL_SCRIPT_UNSUPPORTED": "A(z) {{line}}. sor olyasmit használ, amit a célszkriptek nem támogatnak.",

@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Bertindih dengan lot yang sudah ada bangunan.",
     "SUBURB_OVERLAPS_EXISTING": "Bertindih dengan kawasan pinggir bandar yang sedia ada.",
     "SUBURB_PARCEL_FAILED": "Lot sempadan kawasan pinggir bandar tidak dapat dicipta.",
+    "SUBURB_PROVISIONAL": "Kawasan pinggir bandar sementara tidak boleh digabungkan. Ratakan dan kunci dahulu dalam mod senario.",
     "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya boleh dilakukan dalam mod penyuntingan senario.",
     "GOAL_SCRIPT_SYNTAX": "Baris {{line}} tidak ditulis dengan betul.",
     "GOAL_SCRIPT_UNSUPPORTED": "Baris {{line}} menggunakan sesuatu yang tidak disokong oleh skrip matlamat.",

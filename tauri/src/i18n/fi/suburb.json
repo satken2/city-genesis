@@ -3,6 +3,9 @@
     "defaultName": "Esikaupunkiasuinalue",
     "statusAnnexed": "Liitetty",
     "statusUnannexed": "Ei liitetty",
+    "statusProvisional": "Alustava (muokkaamaton)",
+    "statusUnannexedGraded": "Ei liitetty (tasoita ja lukitse)",
+    "statusAnnexedGraded": "Liitetty (tasoita ja lukitse)",
     "sectionOverview": "Yleiskatsaus",
     "sectionAnnexation": "Alueliitos",
     "sectionSkills": "Asukkaiden osaamisprofiili",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simulaatioyksiköt",
     "recordSummary": "{{households}} kotitaloutta · {{citizens}} kaupunkilaistietuetta",
     "needRoadConnection": "Alueen voi liittää kaupunkiin, kun tavallinen tie on yhdistetty johonkin sen reunalla olevaan sisäänkäyntisolmuun.",
+    "provisionalNote": "Maastoa ei ole vielä tasoitettu. Voit poistaa alueen muuttamatta maastoa ja tasoittaa sekä lukita sen, kun sijainti on varma.",
+    "provisionalCannotAnnex": "Alustavia esikaupunkialueita ei voi liittää. Tasoita ja lukitse ne ensin skenaariotilassa.",
     "annexButton": "Liitä esikaupunki",
     "annexConfirmTitle": "Esikaupunkiasuinalueen liittäminen",
     "annexConfirmMessage": "Liitetäänkö ”{{name}}” kaupunkiin?\nKaupunki saa noin {{population}} uutta asukasta. Liittämisen jälkeen aluetta ei voi hylätä eikä purkaa.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Anna tavoiteväkiluvuksi 10–50 000.",
     "saveButton": "Tallenna muutokset",
     "scenarioSaved": "Esikaupunkiasuinalueen asetukset on tallennettu.",
+    "finalizeButton": "Tasoita ja lukitse",
+    "finalizeConfirmTitle": "Lukitse esikaupunkialue",
+    "finalizeConfirmMessage": "Tasoita maasto ja lukitse \"{{name}}\"?\nLukitsemisen jälkeen alueen poistaminen ei palauta muokattua maastoa.",
+    "finalizeSuccess": "Maasto tasoitettu ja esikaupunkialue lukittu.",
     "deleteButton": "Poista alue",
     "deleteConfirmTitle": "Esikaupunkiasuinalueen poistaminen",
     "deleteConfirmMessage": "Poistetaanko ”{{name}}”? Myös asukkaat, ulkoasu ja tontti poistetaan.",
@@ -74,6 +83,7 @@
       "open": "piirretään",
       "entrances": "Sisäänkäyntisolmut",
       "sectionSettings": "Luontiasetukset",
+      "statusProvisionalOption": "Alustava (älä muokkaa maastoa)",
       "name": "Nimi",
       "namePlaceholder": "Automaattinen nimi",
       "pattern": "Katukuvio",
@@ -84,8 +94,10 @@
       "previewPrompt": "Esikatselu lasketaan, kun reuna on suljettu ja siinä on vähintään yksi sisäänkäynti.",
       "resetButton": "Piirrä uudelleen",
       "createButton": "Luo ja lukitse",
+      "placeProvisionalButton": "Aseta alustavasti",
       "creating": "Luodaan…",
-      "created": "Esikaupunkiasuinalue ”{{name}}” on luotu."
+      "created": "Esikaupunkiasuinalue ”{{name}}” on luotu.",
+      "createdProvisional": "Esikaupunkialue \"{{name}}\" asetettu alustavasti."
     }
   }
 }

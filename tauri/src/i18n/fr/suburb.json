@@ -3,6 +3,9 @@
     "defaultName": "Zone résidentielle de banlieue",
     "statusAnnexed": "Annexée",
     "statusUnannexed": "Non annexée",
+    "statusProvisional": "Provisoire (non nivelée)",
+    "statusUnannexedGraded": "Non annexée (niveler et figer)",
+    "statusAnnexedGraded": "Annexée (niveler et figer)",
     "sectionOverview": "Vue d'ensemble",
     "sectionAnnexation": "Annexion",
     "sectionSkills": "Profil de compétences des habitants",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unités de simulation",
     "recordSummary": "{{households}} ménages · {{citizens}} fiches de citoyens",
     "needRoadConnection": "Raccordez une route ordinaire à un nœud d'accès du périmètre pour pouvoir annexer la zone.",
+    "provisionalNote": "Le terrain n'est pas encore nivelé. Vous pouvez supprimer ce bloc sans modifier le relief, puis niveler et figer une fois l'emplacement validé.",
+    "provisionalCannotAnnex": "Impossible d'annexer une zone suburbaine provisoire. Nivelez-la et figez-la d'abord en mode scénario.",
     "annexButton": "Annexer la banlieue",
     "annexConfirmTitle": "Annexion de la zone résidentielle de banlieue",
     "annexConfirmMessage": "Annexer « {{name}} » ?\nEnviron {{population}} habitants rejoindront la ville. Une fois annexée, la zone ne pourra être ni abandonnée ni démolie.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Indiquez une population cible comprise entre 10 et 50 000.",
     "saveButton": "Enregistrer",
     "scenarioSaved": "Les réglages de la zone résidentielle de banlieue ont été enregistrés.",
+    "finalizeButton": "Niveler et figer",
+    "finalizeConfirmTitle": "Figer la zone suburbaine",
+    "finalizeConfirmMessage": "Niveler le terrain et figer « {{name}} » ?\nUne fois figée, supprimer le bloc ne restaurera pas le terrain modifié.",
+    "finalizeSuccess": "Terrain nivelé et zone suburbaine figée.",
     "deleteButton": "Supprimer le bloc",
     "deleteConfirmTitle": "Suppression de la zone résidentielle de banlieue",
     "deleteConfirmMessage": "Supprimer « {{name}} » ? Les habitants, l'apparence et la parcelle seront aussi supprimés.",
@@ -74,6 +83,7 @@
       "open": "tracé en cours",
       "entrances": "Nœuds d'accès",
       "sectionSettings": "Réglages de création",
+      "statusProvisionalOption": "Provisoire (ne pas creuser)",
       "name": "Nom",
       "namePlaceholder": "Nom automatique",
       "pattern": "Tracé des rues",
@@ -84,8 +94,10 @@
       "previewPrompt": "Fermez le périmètre et placez au moins un accès pour calculer l'aperçu.",
       "resetButton": "Redessiner",
       "createButton": "Créer et figer",
+      "placeProvisionalButton": "Placer provisoirement",
       "creating": "Création…",
-      "created": "La zone résidentielle de banlieue « {{name}} » a été créée."
+      "created": "La zone résidentielle de banlieue « {{name}} » a été créée.",
+      "createdProvisional": "Zone suburbaine « {{name}} » placée provisoirement."
     }
   }
 }

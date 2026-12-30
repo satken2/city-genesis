@@ -3,6 +3,9 @@
     "defaultName": "Vorort-Wohngebiet",
     "statusAnnexed": "Eingemeindet",
     "statusUnannexed": "Nicht eingemeindet",
+    "statusProvisional": "Provisorisch (unplaniert)",
+    "statusUnannexedGraded": "Nicht eingemeindet (planieren & fixieren)",
+    "statusAnnexedGraded": "Eingemeindet (planieren & fixieren)",
     "sectionOverview": "Übersicht",
     "sectionAnnexation": "Eingemeindung",
     "sectionSkills": "Qualifikationsprofil der Einwohner",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simulationseinheiten",
     "recordSummary": "{{households}} Haushalte · {{citizens}} Bürgerdatensätze",
     "needRoadConnection": "Verbinden Sie eine normale Straße mit einem Zufahrtsknoten am Rand, um den Vorort eingemeinden zu können.",
+    "provisionalNote": "Das Gelände wurde noch nicht planiert. Sie können diesen Block löschen, ohne das Gelände zu verändern, und ihn nach endgültiger Platzierung planieren und fixieren.",
+    "provisionalCannotAnnex": "Provisorische Vororte können nicht eingemeindet werden. Planieren und fixieren Sie sie zuerst im Szenario-Modus.",
     "annexButton": "Vorort eingemeinden",
     "annexConfirmTitle": "Vorort-Wohngebiet eingemeinden",
     "annexConfirmMessage": "„{{name}}“ eingemeinden?\nEtwa {{population}} Einwohner kommen zur Stadt hinzu. Nach der Eingemeindung kann das Gebiet weder aufgegeben noch abgerissen werden.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Geben Sie eine Ziel-Einwohnerzahl zwischen 10 und 50.000 an.",
     "saveButton": "Änderungen speichern",
     "scenarioSaved": "Die Einstellungen des Vorort-Wohngebiets wurden gespeichert.",
+    "finalizeButton": "Planieren & fixieren",
+    "finalizeConfirmTitle": "Vorort fixieren",
+    "finalizeConfirmMessage": "Gelände für „{{name}}“ planieren und fixieren?\nNach dem Fixieren stellt das Löschen des Blocks das ursprüngliche Gelände nicht wieder her.",
+    "finalizeSuccess": "Gelände planiert und Vorort fixiert.",
     "deleteButton": "Block löschen",
     "deleteConfirmTitle": "Vorort-Wohngebiet löschen",
     "deleteConfirmMessage": "„{{name}}“ löschen? Einwohner, Erscheinungsbild und Grundstück werden ebenfalls entfernt.",
@@ -74,6 +83,7 @@
       "open": "wird gezeichnet",
       "entrances": "Zufahrtsknoten",
       "sectionSettings": "Einstellungen zur Erstellung",
+      "statusProvisionalOption": "Provisorisch (Gelände behalten)",
       "name": "Name",
       "namePlaceholder": "Automatischer Name",
       "pattern": "Straßenmuster",
@@ -84,8 +94,10 @@
       "previewPrompt": "Schließen Sie den Umriss und setzen Sie mindestens eine Zufahrt, um die Vorschau zu berechnen.",
       "resetButton": "Neu zeichnen",
       "createButton": "Erstellen und fixieren",
+      "placeProvisionalButton": "Provisorisch platzieren",
       "creating": "Wird erstellt…",
-      "created": "Vorort-Wohngebiet „{{name}}“ wurde erstellt."
+      "created": "Vorort-Wohngebiet „{{name}}“ wurde erstellt.",
+      "createdProvisional": "Vorort „{{name}}“ provisorisch platziert."
     }
   }
 }

@@ -3,6 +3,9 @@
     "defaultName": "Podmiejskie osiedle",
     "statusAnnexed": "Przyłączone",
     "statusUnannexed": "Nieprzyłączone",
+    "statusProvisional": "Tymczasowe (bez wyrównania)",
+    "statusUnannexedGraded": "Nieprzyłączone (wyrównaj i utrwal)",
+    "statusAnnexedGraded": "Przyłączone (wyrównaj i utrwal)",
     "sectionOverview": "Przegląd",
     "sectionAnnexation": "Przyłączenie",
     "sectionSkills": "Profil umiejętności mieszkańców",
@@ -20,6 +23,8 @@
     "simulationRecords": "Jednostki symulacji",
     "recordSummary": "gospodarstwa domowe: {{households}} · rekordy obywateli: {{citizens}}",
     "needRoadConnection": "Aby przyłączyć osiedle, podłącz zwykłą drogę do któregoś z węzłów wjazdowych na jego obrzeżu.",
+    "provisionalNote": "Teren nie został jeszcze wyrównany. Możesz usunąć ten blok bez naruszania terenu, a po ustaleniu położenia wyrównać go i utrwalić.",
+    "provisionalCannotAnnex": "Nie można przyłączyć tymczasowego osiedla podmiejskiego. Najpierw wyrównaj je i utrwal w trybie scenariusza.",
     "annexButton": "Przyłącz osiedle",
     "annexConfirmTitle": "Przyłączenie podmiejskiego osiedla",
     "annexConfirmMessage": "Przyłączyć „{{name}}”?\nDo miasta dołączy około {{population}} mieszkańców. Po przyłączeniu osiedla nie można porzucić ani wyburzyć.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Podaj docelową liczbę mieszkańców od 10 do 50 000.",
     "saveButton": "Zapisz zmiany",
     "scenarioSaved": "Zapisano ustawienia podmiejskiego osiedla.",
+    "finalizeButton": "Wyrównaj i utrwal",
+    "finalizeConfirmTitle": "Utrwalenie osiedla podmiejskiego",
+    "finalizeConfirmMessage": "Wyrównać teren i utrwalić „{{name}}”?\nPo utrwaleniu usunięcie bloku nie przywróci pierwotnego terenu.",
+    "finalizeSuccess": "Wyrównano teren i utrwalono osiedle podmiejskie.",
     "deleteButton": "Usuń osiedle",
     "deleteConfirmTitle": "Usuwanie podmiejskiego osiedla",
     "deleteConfirmMessage": "Usunąć „{{name}}”? Znikną też mieszkańcy, wygląd i działka.",
@@ -74,6 +83,7 @@
       "open": "rysowanie",
       "entrances": "Węzły wjazdowe",
       "sectionSettings": "Ustawienia tworzenia",
+      "statusProvisionalOption": "Tymczasowo (nie ruszaj terenu)",
       "name": "Nazwa",
       "namePlaceholder": "Nazwa automatyczna",
       "pattern": "Układ ulic",
@@ -84,8 +94,10 @@
       "previewPrompt": "Zamknij granicę i umieść co najmniej jeden wjazd, aby obliczyć podgląd.",
       "resetButton": "Narysuj od nowa",
       "createButton": "Utwórz i utrwal",
+      "placeProvisionalButton": "Umieść tymczasowo",
       "creating": "Tworzenie…",
-      "created": "Utworzono podmiejskie osiedle „{{name}}”."
+      "created": "Utworzono podmiejskie osiedle „{{name}}”.",
+      "createdProvisional": "Tymczasowo umieszczono osiedle podmiejskie „{{name}}”."
     }
   }
 }

@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Nakłada się na działkę, na której stoi budynek.",
     "SUBURB_OVERLAPS_EXISTING": "Nakłada się na istniejące podmiejskie osiedle.",
     "SUBURB_PARCEL_FAILED": "Nie udało się utworzyć działki granicznej podmiejskiego osiedla.",
+    "SUBURB_PROVISIONAL": "Nie można przyłączyć tymczasowego osiedla podmiejskiego. Najpierw wyrównaj je i utrwal w trybie scenariusza.",
     "SUBURB_SCENARIO_ONLY": "Tę operację można wykonać tylko w trybie tworzenia scenariusza.",
     "GOAL_SCRIPT_SYNTAX": "Wiersz {{line}} jest zapisany niepoprawnie.",
     "GOAL_SCRIPT_UNSUPPORTED": "Wiersz {{line}} używa zapisu, którego skrypty celów nie obsługują.",

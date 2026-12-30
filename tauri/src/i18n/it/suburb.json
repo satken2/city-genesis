@@ -3,6 +3,9 @@
     "defaultName": "Zona residenziale suburbana",
     "statusAnnexed": "Annessa",
     "statusUnannexed": "Non annessa",
+    "statusProvisional": "Provvisoria (non livellata)",
+    "statusUnannexedGraded": "Non annessa (livella e blocca)",
+    "statusAnnexedGraded": "Annessa (livella e blocca)",
     "sectionOverview": "Panoramica",
     "sectionAnnexation": "Annessione",
     "sectionSkills": "Profilo delle competenze dei residenti",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unità di simulazione",
     "recordSummary": "{{households}} nuclei familiari · {{citizens}} record di cittadini",
     "needRoadConnection": "Per annettere la zona, collega una strada normale a uno dei nodi di accesso sul perimetro.",
+    "provisionalNote": "Il terreno non è ancora stato livellato. Puoi eliminare il blocco senza alterare il suolo, oppure livellarlo e bloccarlo quando la posizione è definitiva.",
+    "provisionalCannotAnnex": "Le aree suburbane provvisorie non possono essere annesse. Livellale e bloccale prima in modalità scenario.",
     "annexButton": "Annetti il sobborgo",
     "annexConfirmTitle": "Annessione della zona residenziale suburbana",
     "annexConfirmMessage": "Annettere “{{name}}”?\nCirca {{population}} residenti si uniranno alla città. Dopo l'annessione la zona non potrà essere abbandonata né demolita.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Indica una popolazione obiettivo tra 10 e 50.000.",
     "saveButton": "Salva modifiche",
     "scenarioSaved": "Impostazioni della zona residenziale suburbana salvate.",
+    "finalizeButton": "Livella e blocca",
+    "finalizeConfirmTitle": "Blocca area suburbana",
+    "finalizeConfirmMessage": "Livellare il terreno e bloccare «{{name}}»?\nUna volta bloccata, eliminare il blocco non ripristinerà il terreno modificato.",
+    "finalizeSuccess": "Terreno livellato e area suburbana bloccata.",
     "deleteButton": "Elimina la zona",
     "deleteConfirmTitle": "Eliminazione della zona residenziale suburbana",
     "deleteConfirmMessage": "Eliminare “{{name}}”? Verranno rimossi anche i residenti, l'aspetto e il lotto.",
@@ -74,6 +83,7 @@
       "open": "in corso",
       "entrances": "Nodi di accesso",
       "sectionSettings": "Impostazioni di creazione",
+      "statusProvisionalOption": "Provvisoria (mantieni terreno)",
       "name": "Nome",
       "namePlaceholder": "Nome automatico",
       "pattern": "Schema stradale",
@@ -84,8 +94,10 @@
       "previewPrompt": "Chiudi il perimetro e posiziona almeno un accesso per calcolare l'anteprima.",
       "resetButton": "Ridisegna",
       "createButton": "Crea e blocca",
+      "placeProvisionalButton": "Posiziona provvisoriamente",
       "creating": "Creazione…",
-      "created": "Zona residenziale suburbana “{{name}}” creata."
+      "created": "Zona residenziale suburbana “{{name}}” creata.",
+      "createdProvisional": "Area suburbana «{{name}}» posizionata provvisoriamente."
     }
   }
 }

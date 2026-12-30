@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Se suprapune cu o parcelă pe care există o clădire.",
     "SUBURB_OVERLAPS_EXISTING": "Se suprapune cu o zonă rezidențială suburbană existentă.",
     "SUBURB_PARCEL_FAILED": "Nu s-a putut crea parcela de hotar a zonei rezidențiale suburbane.",
+    "SUBURB_PROVISIONAL": "Zonele suburbane provizorii nu pot fi anexate. Nivelează-le și fixează-le mai întâi în modul scenariu.",
     "SUBURB_SCENARIO_ONLY": "Această operație se poate face doar în modul de creare a scenariilor.",
     "GOAL_SCRIPT_SYNTAX": "Rândul {{line}} nu este scris corect.",
     "GOAL_SCRIPT_UNSUPPORTED": "Rândul {{line}} folosește ceva ce scripturile de obiective nu acceptă.",

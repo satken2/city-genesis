@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlapper en parsell med en eksisterende bygning.",
     "SUBURB_OVERLAPS_EXISTING": "Overlapper et eksisterende forstadsboligområde.",
     "SUBURB_PARCEL_FAILED": "Kunne ikke opprette grenseparsellen for forstadsboligområdet.",
+    "SUBURB_PROVISIONAL": "Foreløpige forstadsområder kan ikke innlemmes. Planer og lås dem først i scenariomodus.",
     "SUBURB_SCENARIO_ONLY": "Denne handlingen kan bare utføres i modus for scenarioredigering.",
     "GOAL_SCRIPT_SYNTAX": "Linje {{line}} er ikke skrevet riktig.",
     "GOAL_SCRIPT_UNSUPPORTED": "Linje {{line}} bruker noe målskript ikke støtter.",

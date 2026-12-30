@@ -35,6 +35,8 @@ import "./SuburbCreationPanel.css";
 const PREVIEW_DEBOUNCE_MS = 350;
 const STREET_PATTERNS = ["rings", "terraces", "branches"] as const;
 
+type CreationPlacementMode = "provisional" | "unannexed" | "annexed";
+
 type SuburbShape = {
   polygon: number[][];
   entrances: number[][];
@@ -82,7 +84,7 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
   const [profile, setProfile] = useState<string>("standard");
   const [streetPattern, setStreetPattern] = useState<(typeof STREET_PATTERNS)[number]>("rings");
   const [targetPopText, setTargetPopText] = useState("");
-  const [initialStatus, setInitialStatus] = useState<number>(STATUS_PAUSED);
+  const [placementMode, setPlacementMode] = useState<CreationPlacementMode>("provisional");
   const [seed, setSeed] = useState<number>(42);
 
   const [previewState, setPreviewState] = useState<PreviewState | null>(null);
@@ -211,13 +213,16 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
     if (!canCreate) return;
     setIsCreating(true);
     setCreateError(null);
+    const isProvisional = placementMode === "provisional";
+    const status = placementMode === "annexed" ? STATUS_ACTIVE : STATUS_PAUSED;
     try {
       const payload: Record<string, unknown> = {
         polygon: shape.polygon,
         entrances: shape.entrances,
         profile,
         street_pattern: streetPattern,
-        status: initialStatus,
+        status,
+        provisional: isProvisional,
         seed,
       };
       if (name.trim()) {
@@ -233,7 +238,9 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
       });
       await sendEditSuburbFinish();
       await showNotification({
-        message: t("suburb.create.created", { name: created.name || t("suburb.defaultName") }),
+        message: t(isProvisional ? "suburb.create.createdProvisional" : "suburb.create.created", {
+          name: created.name || t("suburb.defaultName"),
+        }),
       });
       onClose();
     } catch (err: unknown) {
@@ -243,10 +250,10 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
   }, [
     apiBaseUrl,
     canCreate,
-    initialStatus,
     name,
     onClose,
     parsedTargetPop,
+    placementMode,
     profile,
     seed,
     shape.entrances,
@@ -367,11 +374,12 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
               <select
                 id="suburb-create-status"
                 className="settings-select suburb-create__select"
-                value={initialStatus}
-                onChange={(e) => setInitialStatus(Number(e.currentTarget.value))}
+                value={placementMode}
+                onChange={(e) => setPlacementMode(e.currentTarget.value as CreationPlacementMode)}
               >
-                <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
-                <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
+                <option value="provisional">{t("suburb.create.statusProvisionalOption")}</option>
+                <option value="unannexed">{t("suburb.statusUnannexedGraded")}</option>
+                <option value="annexed">{t("suburb.statusAnnexedGraded")}</option>
               </select>
             </div>
           </div>
@@ -453,7 +461,11 @@ export function SuburbCreationPanel({ apiBaseUrl, onClose }: SuburbCreationPanel
           data-enter-confirm={canCreate ? "" : undefined}
           onClick={() => void handleCreate()}
         >
-          {isCreating ? t("suburb.create.creating") : t("suburb.create.createButton")}
+          {isCreating
+            ? t("suburb.create.creating")
+            : placementMode === "provisional"
+              ? t("suburb.create.placeProvisionalButton")
+              : t("suburb.create.createButton")}
         </button>
       </footer>
     </div>

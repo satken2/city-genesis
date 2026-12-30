@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Překrývá se s parcelou, na které stojí budova.",
     "SUBURB_OVERLAPS_EXISTING": "Překrývá se s existující příměstskou obytnou oblastí.",
     "SUBURB_PARCEL_FAILED": "Hraniční parcelu příměstské obytné oblasti se nepodařilo vytvořit.",
+    "SUBURB_PROVISIONAL": "Předběžné příměstské oblasti nelze připojit. Nejprve je v režimu scénáře upravte a zafixujte.",
     "SUBURB_SCENARIO_ONLY": "Tuto akci lze provést jen v režimu tvorby scénáře.",
     "GOAL_SCRIPT_SYNTAX": "Řádek {{line}} není zapsán správně.",
     "GOAL_SCRIPT_UNSUPPORTED": "Řádek {{line}} používá něco, co skripty cílů nepodporují.",

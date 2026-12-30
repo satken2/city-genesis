@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "与已有建筑的地块重叠。",
     "SUBURB_OVERLAPS_EXISTING": "与现有的郊区住宅区重叠。",
     "SUBURB_PARCEL_FAILED": "无法创建郊区住宅区的边界地块。",
+    "SUBURB_PROVISIONAL": "暂放中的郊区住宅区无法并入。请先在剧本编辑模式中平整并固定。",
     "SUBURB_SCENARIO_ONLY": "此操作只能在场景编辑模式下执行。",
     "GOAL_SCRIPT_SYNTAX": "第{{line}}行的写法不正确。",
     "GOAL_SCRIPT_UNSUPPORTED": "第{{line}}行使用了目标脚本不支持的写法。",

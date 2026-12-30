@@ -3,6 +3,9 @@
     "defaultName": "Área residencial suburbana",
     "statusAnnexed": "Anexado",
     "statusUnannexed": "Não anexado",
+    "statusProvisional": "Provisório (sem terraplenagem)",
+    "statusUnannexedGraded": "Não anexado (nivelar e fixar)",
+    "statusAnnexedGraded": "Anexado (nivelar e fixar)",
     "sectionOverview": "Visão geral",
     "sectionAnnexation": "Anexação",
     "sectionSkills": "Perfil de qualificações dos moradores",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unidades de simulação",
     "recordSummary": "{{households}} domicílios · {{citizens}} registros de cidadãos",
     "needRoadConnection": "Conecte uma via comum a um dos nós de acesso do perímetro para poder anexar a área.",
+    "provisionalNote": "O terreno ainda não foi nivelado. Você pode excluir este bloco sem alterar o relevo ou nivelar e fixar quando definir o local.",
+    "provisionalCannotAnnex": "Não é possível anexar áreas suburbanas provisórias. Nivele e fixe-as primeiro no modo cenário.",
     "annexButton": "Anexar subúrbio",
     "annexConfirmTitle": "Anexar a área residencial suburbana",
     "annexConfirmMessage": "Anexar “{{name}}”?\nCerca de {{population}} moradores passarão a fazer parte da cidade. Depois de anexada, a área não pode ser abandonada nem demolida.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Informe uma população-alvo entre 10 e 50.000.",
     "saveButton": "Salvar alterações",
     "scenarioSaved": "As configurações da área residencial suburbana foram salvas.",
+    "finalizeButton": "Nivelar e fixar",
+    "finalizeConfirmTitle": "Fixar área suburbana",
+    "finalizeConfirmMessage": "Nivelar o terreno e fixar \"{{name}}\"?\nApós fixar, excluir o bloco não restaurará o terreno modificado.",
+    "finalizeSuccess": "Terreno nivelado e área suburbana fixada.",
     "deleteButton": "Excluir bloco",
     "deleteConfirmTitle": "Excluir a área residencial suburbana",
     "deleteConfirmMessage": "Excluir “{{name}}”? Os moradores, a aparência e o lote também serão removidos.",
@@ -74,6 +83,7 @@
       "open": "em desenho",
       "entrances": "Nós de acesso",
       "sectionSettings": "Configurações de criação",
+      "statusProvisionalOption": "Provisório (manter terreno)",
       "name": "Nome",
       "namePlaceholder": "Nome automático",
       "pattern": "Traçado das ruas",
@@ -84,8 +94,10 @@
       "previewPrompt": "Feche o perímetro e posicione pelo menos um acesso para calcular a prévia.",
       "resetButton": "Redesenhar",
       "createButton": "Criar e fixar",
+      "placeProvisionalButton": "Colocar provisoriamente",
       "creating": "Criando…",
-      "created": "A área residencial suburbana “{{name}}” foi criada."
+      "created": "A área residencial suburbana “{{name}}” foi criada.",
+      "createdProvisional": "Área suburbana \"{{name}}\" colocada provisoriamente."
     }
   }
 }

@@ -3,6 +3,9 @@
     "defaultName": "교외 주거지",
     "statusAnnexed": "편입됨",
     "statusUnannexed": "미편입",
+    "statusProvisional": "임시 배치 (미정지)",
+    "statusUnannexedGraded": "미편입 (정지 후 고정)",
+    "statusAnnexedGraded": "편입됨 (정지 후 고정)",
     "sectionOverview": "개요",
     "sectionAnnexation": "교외 편입",
     "sectionSkills": "주민 스킬 성향",
@@ -20,6 +23,8 @@
     "simulationRecords": "시뮬레이션 단위",
     "recordSummary": "{{households}}가구 · 시민 레코드 {{citizens}}건",
     "needRoadConnection": "외곽의 출입구 노드에 일반 도로를 연결하면 편입할 수 있습니다.",
+    "provisionalNote": "지형이 아직 정지되지 않았습니다. 위치를 바꿀 때는 그대로 삭제해도 지형이 남지 않으며, 확정 시 정지 후 고정합니다.",
+    "provisionalCannotAnnex": "임시 배치된 교외 주거지는 편입할 수 없습니다. 시나리오 편집 모드에서 먼저 정지 후 고정하세요.",
     "annexButton": "교외 편입",
     "annexConfirmTitle": "교외 주거지 편입",
     "annexConfirmMessage": "'{{name}}'을(를) 편입할까요?\n약 {{population}}명의 주민이 도시에 합류합니다. 편입한 뒤에는 포기하거나 철거할 수 없습니다.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "목표 인구는 10~50,000 범위로 지정하세요.",
     "saveButton": "변경 사항 저장",
     "scenarioSaved": "교외 주거지 설정을 저장했습니다.",
+    "finalizeButton": "정지 후 고정",
+    "finalizeConfirmTitle": "교외 주거지 정지 및 고정",
+    "finalizeConfirmMessage": "\"{{name}}\"의 지형을 정지하고 고정하시겠습니까?\n고정 후에는 블록을 삭제해도 변경된 지형이 원래대로 돌아오지 않습니다.",
+    "finalizeSuccess": "지형을 정지하고 교외 주거지를 고정했습니다.",
     "deleteButton": "블록 삭제",
     "deleteConfirmTitle": "교외 주거지 삭제",
     "deleteConfirmMessage": "'{{name}}'을(를) 삭제할까요? 주민·외관·구획도 함께 삭제됩니다.",
@@ -74,6 +83,7 @@
       "open": "그리는 중",
       "entrances": "출입구 노드",
       "sectionSettings": "생성 설정",
+      "statusProvisionalOption": "임시 배치 (지형 유지)",
       "name": "이름",
       "namePlaceholder": "자동 이름",
       "pattern": "가로 패턴",
@@ -84,8 +94,10 @@
       "previewPrompt": "외곽을 닫고 출입구를 하나 이상 놓으면 미리보기를 계산합니다.",
       "resetButton": "다시 그리기",
       "createButton": "생성 후 고정",
+      "placeProvisionalButton": "임시 배치",
       "creating": "생성 중…",
-      "created": "교외 주거지 '{{name}}'을(를) 생성했습니다."
+      "created": "교외 주거지 '{{name}}'을(를) 생성했습니다.",
+      "createdProvisional": "교외 주거지 \"{{name}}\"을(를) 임시 배치했습니다."
     }
   }
 }

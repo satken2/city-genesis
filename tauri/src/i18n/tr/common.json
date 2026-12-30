@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Üzerinde bina bulunan bir parselle çakışıyor.",
     "SUBURB_OVERLAPS_EXISTING": "Mevcut bir banliyö konut bölgesiyle çakışıyor.",
     "SUBURB_PARCEL_FAILED": "Banliyö konut bölgesinin sınır parseli oluşturulamadı.",
+    "SUBURB_PROVISIONAL": "Geçici banliyö alanları şehre katılamaz. Önce senaryo modunda düzleyip sabitleyin.",
     "SUBURB_SCENARIO_ONLY": "Bu işlem yalnızca senaryo düzenleme modunda yapılabilir.",
     "GOAL_SCRIPT_SYNTAX": "{{line}}. satır doğru yazılmamış.",
     "GOAL_SCRIPT_UNSUPPORTED": "{{line}}. satırda hedef betiklerinin desteklemediği bir yazım var.",

@@ -3,6 +3,9 @@
     "defaultName": "Příměstská obytná oblast",
     "statusAnnexed": "Připojeno",
     "statusUnannexed": "Nepřipojeno",
+    "statusProvisional": "Předběžně (bez terénních úprav)",
+    "statusUnannexedGraded": "Nepřipojeno (upravit terén a zafixovat)",
+    "statusAnnexedGraded": "Připojeno (upravit terén a zafixovat)",
     "sectionOverview": "Přehled",
     "sectionAnnexation": "Připojení k městu",
     "sectionSkills": "Kvalifikace obyvatel",
@@ -20,6 +23,8 @@
     "simulationRecords": "Jednotky simulace",
     "recordSummary": "domácnosti: {{households}} · záznamy občanů: {{citizens}}",
     "needRoadConnection": "Oblast lze připojit, jakmile k některému vstupnímu uzlu na jejím obvodu přivedete běžnou silnici.",
+    "provisionalNote": "Terén zatím nebyl upraven. Blok můžete smazat bez poškození terénu a zafixovat jej až po konečném umístění.",
+    "provisionalCannotAnnex": "Předběžné příměstské oblasti nelze připojit. Nejprve je v režimu scénáře upravte a zafixujte.",
     "annexButton": "Připojit předměstí",
     "annexConfirmTitle": "Připojení příměstské obytné oblasti",
     "annexConfirmMessage": "Připojit k městu „{{name}}“?\nPřibude asi {{population}} obyvatel. Po připojení nelze oblast opustit ani zbourat.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Zadejte cílový počet obyvatel od 10 do 50 000.",
     "saveButton": "Uložit změny",
     "scenarioSaved": "Nastavení příměstské obytné oblasti bylo uloženo.",
+    "finalizeButton": "Upravit terén a zafixovat",
+    "finalizeConfirmTitle": "Zafixovat příměstskou oblast",
+    "finalizeConfirmMessage": "Upravit terén a zafixovat „{{name}}“?\nPo zafixování smazání bloku neobnoví původní terén.",
+    "finalizeSuccess": "Terén byl upraven a příměstská oblast zafixována.",
     "deleteButton": "Smazat oblast",
     "deleteConfirmTitle": "Smazání příměstské obytné oblasti",
     "deleteConfirmMessage": "Smazat „{{name}}“? Zmizí i obyvatelé, vzhled a parcela.",
@@ -74,6 +83,7 @@
       "open": "kreslí se",
       "entrances": "Vstupní uzly",
       "sectionSettings": "Nastavení vytvoření",
+      "statusProvisionalOption": "Předběžně (neměnit terén)",
       "name": "Název",
       "namePlaceholder": "Automatický název",
       "pattern": "Uspořádání ulic",
@@ -84,8 +94,10 @@
       "previewPrompt": "Uzavřete obvod a umístěte alespoň jeden vstup, aby se vypočítal náhled.",
       "resetButton": "Nakreslit znovu",
       "createButton": "Vytvořit a zafixovat",
+      "placeProvisionalButton": "Umístit předběžně",
       "creating": "Vytváření…",
-      "created": "Příměstská obytná oblast „{{name}}“ byla vytvořena."
+      "created": "Příměstská obytná oblast „{{name}}“ byla vytvořena.",
+      "createdProvisional": "Příměstská oblast „{{name}}“ byla umístěna předběžně."
     }
   }
 }

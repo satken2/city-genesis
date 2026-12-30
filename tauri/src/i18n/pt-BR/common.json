@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Sobrepõe-se a um lote que já tem um edifício.",
     "SUBURB_OVERLAPS_EXISTING": "Sobrepõe-se a uma área residencial suburbana existente.",
     "SUBURB_PARCEL_FAILED": "Não foi possível criar o lote de limite da área residencial suburbana.",
+    "SUBURB_PROVISIONAL": "Não é possível anexar áreas suburbanas provisórias. Nivele e fixe-as primeiro no modo cenário.",
     "SUBURB_SCENARIO_ONLY": "Esta ação só pode ser executada no modo de criação de cenários.",
     "GOAL_SCRIPT_SYNTAX": "A linha {{line}} não está escrita corretamente.",
     "GOAL_SCRIPT_UNSUPPORTED": "A linha {{line}} usa algo que os scripts de metas não aceitam.",

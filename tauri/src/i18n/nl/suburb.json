@@ -3,6 +3,9 @@
     "defaultName": "Buitenwijk",
     "statusAnnexed": "Ingelijfd",
     "statusUnannexed": "Niet ingelijfd",
+    "statusProvisional": "Voorlopig (niet geëgaliseerd)",
+    "statusUnannexedGraded": "Niet ingelijfd (egaliseren & vastzetten)",
+    "statusAnnexedGraded": "Ingelijfd (egaliseren & vastzetten)",
     "sectionOverview": "Overzicht",
     "sectionAnnexation": "Inlijving",
     "sectionSkills": "Vaardigheidsprofiel van inwoners",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simulatie-eenheden",
     "recordSummary": "{{households}} huishoudens · {{citizens}} burgerrecords",
     "needRoadConnection": "Sluit een gewone weg aan op een toegangsknooppunt aan de rand om de buitenwijk te kunnen inlijven.",
+    "provisionalNote": "Het terrein is nog niet geëgaliseerd. U kunt dit blok vrij verwijderen zonder het terrein aan te tasten, en het pas egaliseren en vastzetten zodra de ligging vaststaat.",
+    "provisionalCannotAnnex": "Voorlopige buitenwijken kunnen niet worden ingelijfd. Egaliseer en zet ze eerst vast in de scenariomodus.",
     "annexButton": "Buitenwijk inlijven",
     "annexConfirmTitle": "Buitenwijk inlijven",
     "annexConfirmMessage": "“{{name}}” inlijven?\nOngeveer {{population}} inwoners komen bij de stad. Na de inlijving kan de buitenwijk niet worden opgegeven of gesloopt.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Geef een gewenst aantal inwoners op tussen 10 en 50.000.",
     "saveButton": "Wijzigingen opslaan",
     "scenarioSaved": "De instellingen van de buitenwijk zijn opgeslagen.",
+    "finalizeButton": "Egaliseren & vastzetten",
+    "finalizeConfirmTitle": "Buitenwijk vastzetten",
+    "finalizeConfirmMessage": "Terrein egaliseren en \"{{name}}\" vastzetten?\nNa het vastzetten herstelt het verwijderen van het blok het gewijzigde terrein niet.",
+    "finalizeSuccess": "Terrein geëgaliseerd en buitenwijk vastgezet.",
     "deleteButton": "Buitenwijk verwijderen",
     "deleteConfirmTitle": "Buitenwijk verwijderen",
     "deleteConfirmMessage": "“{{name}}” verwijderen? Ook de inwoners, het uiterlijk en het perceel worden verwijderd.",
@@ -74,6 +83,7 @@
       "open": "wordt getekend",
       "entrances": "Toegangsknooppunten",
       "sectionSettings": "Instellingen voor aanmaken",
+      "statusProvisionalOption": "Voorlopig (terrein behouden)",
       "name": "Naam",
       "namePlaceholder": "Automatische naam",
       "pattern": "Stratenpatroon",
@@ -84,8 +94,10 @@
       "previewPrompt": "Sluit de rand en plaats minstens één toegang om het voorbeeld te berekenen.",
       "resetButton": "Opnieuw tekenen",
       "createButton": "Maken en vastzetten",
+      "placeProvisionalButton": "Voorlopig plaatsen",
       "creating": "Bezig met maken…",
-      "created": "Buitenwijk “{{name}}” is gemaakt."
+      "created": "Buitenwijk “{{name}}” is gemaakt.",
+      "createdProvisional": "Buitenwijk \"{{name}}\" voorlopig geplaatst."
     }
   }
 }

@@ -3,6 +3,9 @@
     "defaultName": "Förortsbostadsområde",
     "statusAnnexed": "Införlivat",
     "statusUnannexed": "Ej införlivat",
+    "statusProvisional": "Preliminärt (ej planerat)",
+    "statusUnannexedGraded": "Ej införlivat (plana & lås)",
+    "statusAnnexedGraded": "Införlivat (plana & lås)",
     "sectionOverview": "Översikt",
     "sectionAnnexation": "Införlivande",
     "sectionSkills": "Invånarnas kompetensprofil",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simuleringsenheter",
     "recordSummary": "{{households}} hushåll · {{citizens}} medborgarposter",
     "needRoadConnection": "Anslut en vanlig väg till en infartsnod på områdets gräns för att kunna införliva det.",
+    "provisionalNote": "Terrängen har inte planats ut ännu. Du kan ta bort blocket utan att påverka terrängen, och plana och låsa det när placeringen är klar.",
+    "provisionalCannotAnnex": "Preliminära förortsområden kan inte införlivas. Plana och lås dem först i scenarioläge.",
     "annexButton": "Införliva förorten",
     "annexConfirmTitle": "Införliva förortsbostadsområde",
     "annexConfirmMessage": "Vill du införliva ”{{name}}”?\nOmkring {{population}} invånare tillkommer i staden. Efter införlivandet kan området inte överges eller rivas.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Ange en önskad folkmängd mellan 10 och 50 000.",
     "saveButton": "Spara ändringar",
     "scenarioSaved": "Förortsbostadsområdets inställningar har sparats.",
+    "finalizeButton": "Plana & lås",
+    "finalizeConfirmTitle": "Lås förortsområde",
+    "finalizeConfirmMessage": "Plana terrängen och låsa \"{{name}}\"?\nNär blocket är låst återställs inte terrängen om det tas bort.",
+    "finalizeSuccess": "Terrängen planades och förortsområdet låstes.",
     "deleteButton": "Ta bort området",
     "deleteConfirmTitle": "Ta bort förortsbostadsområde",
     "deleteConfirmMessage": "Vill du ta bort ”{{name}}”? Invånarna, utseendet och tomten tas också bort.",
@@ -74,6 +83,7 @@
       "open": "ritas",
       "entrances": "Infartsnoder",
       "sectionSettings": "Inställningar för skapande",
+      "statusProvisionalOption": "Preliminärt (behåll terräng)",
       "name": "Namn",
       "namePlaceholder": "Automatiskt namn",
       "pattern": "Gatumönster",
@@ -84,8 +94,10 @@
       "previewPrompt": "Stäng gränsen och placera minst en infart för att beräkna förhandsvisningen.",
       "resetButton": "Rita om",
       "createButton": "Skapa och lås",
+      "placeProvisionalButton": "Placera preliminärt",
       "creating": "Skapar…",
-      "created": "Förortsbostadsområdet ”{{name}}” har skapats."
+      "created": "Förortsbostadsområdet ”{{name}}” har skapats.",
+      "createdProvisional": "Placerade förortsområdet \"{{name}}\" preliminärt."
     }
   }
 }

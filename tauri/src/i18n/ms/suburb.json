@@ -3,6 +3,9 @@
     "defaultName": "Kawasan pinggir bandar",
     "statusAnnexed": "Telah bergabung",
     "statusUnannexed": "Belum bergabung",
+    "statusProvisional": "Sementara (belum diratakan)",
+    "statusUnannexedGraded": "Belum bergabung (ratakan & kunci)",
+    "statusAnnexedGraded": "Telah bergabung (ratakan & kunci)",
     "sectionOverview": "Gambaran keseluruhan",
     "sectionAnnexation": "Penggabungan",
     "sectionSkills": "Profil kemahiran penduduk",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unit simulasi",
     "recordSummary": "{{households}} isi rumah · {{citizens}} rekod warga kota",
     "needRoadConnection": "Kawasan ini boleh digabungkan setelah jalan biasa disambungkan ke nod pintu masuk di sempadannya.",
+    "provisionalNote": "Rupa bumi belum diratakan. Anda boleh memadam blok ini tanpa mengubah rupa bumi, kemudian ratakan dan kunci apabila kedudukan muktamad.",
+    "provisionalCannotAnnex": "Kawasan pinggir bandar sementara tidak boleh digabungkan. Ratakan dan kunci dahulu dalam mod senario.",
     "annexButton": "Gabungkan kawasan ini",
     "annexConfirmTitle": "Penggabungan kawasan pinggir bandar",
     "annexConfirmMessage": "Gabungkan “{{name}}”?\nKira-kira {{population}} penduduk akan menyertai bandar. Selepas digabungkan, kawasan ini tidak boleh ditinggalkan atau dirobohkan.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Tetapkan sasaran populasi antara 10 hingga 50,000.",
     "saveButton": "Simpan perubahan",
     "scenarioSaved": "Tetapan kawasan pinggir bandar telah disimpan.",
+    "finalizeButton": "Ratakan & kunci",
+    "finalizeConfirmTitle": "Kunci kawasan pinggir bandar",
+    "finalizeConfirmMessage": "Ratakan rupa bumi dan kunci \"{{name}}\"?\nSelepas dikunci, memadam blok tidak akan memulihkan rupa bumi asal.",
+    "finalizeSuccess": "Rupa bumi diratakan dan kawasan pinggir bandar dikunci.",
     "deleteButton": "Padam kawasan",
     "deleteConfirmTitle": "Pemadaman kawasan pinggir bandar",
     "deleteConfirmMessage": "Padam “{{name}}”? Penduduk, rupa dan lotnya juga akan dipadamkan.",
@@ -74,6 +83,7 @@
       "open": "sedang dilukis",
       "entrances": "Nod pintu masuk",
       "sectionSettings": "Tetapan penciptaan",
+      "statusProvisionalOption": "Sementara (kekalkan rupa bumi)",
       "name": "Nama",
       "namePlaceholder": "Nama automatik",
       "pattern": "Corak jalan",
@@ -84,8 +94,10 @@
       "previewPrompt": "Tutup sempadan dan letakkan sekurang-kurangnya satu pintu masuk untuk mengira pratonton.",
       "resetButton": "Lukis semula",
       "createButton": "Cipta dan kunci",
+      "placeProvisionalButton": "Letak sementara",
       "creating": "Mencipta…",
-      "created": "Kawasan pinggir bandar “{{name}}” telah dicipta."
+      "created": "Kawasan pinggir bandar “{{name}}” telah dicipta.",
+      "createdProvisional": "Kawasan pinggir bandar \"{{name}}\" diletakkan sementara."
     }
   }
 }

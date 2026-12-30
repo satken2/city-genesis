@@ -3,6 +3,9 @@
     "defaultName": "Kawasan pinggiran kota",
     "statusAnnexed": "Sudah bergabung",
     "statusUnannexed": "Belum bergabung",
+    "statusProvisional": "Sementara (belum diratakan)",
+    "statusUnannexedGraded": "Belum bergabung (ratakan & kunci)",
+    "statusAnnexedGraded": "Sudah bergabung (ratakan & kunci)",
     "sectionOverview": "Ikhtisar",
     "sectionAnnexation": "Penggabungan",
     "sectionSkills": "Profil keahlian penduduk",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unit simulasi",
     "recordSummary": "{{households}} rumah tangga · {{citizens}} catatan warga",
     "needRoadConnection": "Kawasan bisa digabungkan setelah jalan biasa dihubungkan ke simpul pintu masuk di batas luarnya.",
+    "provisionalNote": "Medan belum diratakan. Anda dapat menghapus blok ini tanpa mengubah medan, lalu ratakan dan kunci setelah lokasinya pasti.",
+    "provisionalCannotAnnex": "Kawasan pinggiran kota sementara tidak dapat digabungkan. Ratakan dan kunci terlebih dahulu di mode skenario.",
     "annexButton": "Gabungkan kawasan ini",
     "annexConfirmTitle": "Penggabungan kawasan pinggiran kota",
     "annexConfirmMessage": "Gabungkan “{{name}}”?\nSekitar {{population}} penduduk akan bergabung dengan kota. Setelah digabungkan, kawasan ini tidak bisa ditelantarkan atau dibongkar.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Tentukan target populasi antara 10 dan 50.000.",
     "saveButton": "Simpan perubahan",
     "scenarioSaved": "Pengaturan kawasan pinggiran kota telah disimpan.",
+    "finalizeButton": "Ratakan & kunci",
+    "finalizeConfirmTitle": "Kunci kawasan pinggiran kota",
+    "finalizeConfirmMessage": "Ratakan medan dan kunci \"{{name}}\"?\nSetelah dikunci, menghapus blok tidak akan mengembalikan medan semula.",
+    "finalizeSuccess": "Medan telah diratakan dan kawasan pinggiran kota dikunci.",
     "deleteButton": "Hapus kawasan",
     "deleteConfirmTitle": "Penghapusan kawasan pinggiran kota",
     "deleteConfirmMessage": "Hapus “{{name}}”? Penduduk, tampilan, dan kavlingnya juga akan dihapus.",
@@ -74,6 +83,7 @@
       "open": "sedang digambar",
       "entrances": "Simpul pintu masuk",
       "sectionSettings": "Pengaturan pembuatan",
+      "statusProvisionalOption": "Sementara (jangan ubah medan)",
       "name": "Nama",
       "namePlaceholder": "Nama otomatis",
       "pattern": "Pola jalan",
@@ -84,8 +94,10 @@
       "previewPrompt": "Tutup batas dan pasang setidaknya satu pintu masuk untuk menghitung pratinjau.",
       "resetButton": "Gambar ulang",
       "createButton": "Buat dan kunci",
+      "placeProvisionalButton": "Tempatkan sementara",
       "creating": "Membuat…",
-      "created": "Kawasan pinggiran kota “{{name}}” telah dibuat."
+      "created": "Kawasan pinggiran kota “{{name}}” telah dibuat.",
+      "createdProvisional": "Kawasan pinggiran kota \"{{name}}\" ditempatkan sementara."
     }
   }
 }

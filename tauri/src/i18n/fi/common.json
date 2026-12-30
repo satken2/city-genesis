@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Päällekkäin tontin kanssa, jolla on rakennus.",
     "SUBURB_OVERLAPS_EXISTING": "Päällekkäin olemassa olevan esikaupunkiasuinalueen kanssa.",
     "SUBURB_PARCEL_FAILED": "Esikaupunkiasuinalueen rajatonttia ei voitu luoda.",
+    "SUBURB_PROVISIONAL": "Alustavia esikaupunkialueita ei voi liittää. Tasoita ja lukitse ne ensin skenaariotilassa.",
     "SUBURB_SCENARIO_ONLY": "Tämän toiminnon voi suorittaa vain skenaarioeditorissa.",
     "GOAL_SCRIPT_SYNTAX": "Rivi {{line}} on kirjoitettu väärin.",
     "GOAL_SCRIPT_UNSUPPORTED": "Rivillä {{line}} on jotain, mitä tavoiteskriptit eivät tue.",

@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Überschneidet sich mit einem Grundstück, auf dem bereits ein Gebäude steht.",
     "SUBURB_OVERLAPS_EXISTING": "Überschneidet sich mit einem bestehenden Vorort-Wohngebiet.",
     "SUBURB_PARCEL_FAILED": "Das Randgrundstück des Vorort-Wohngebiets konnte nicht erstellt werden.",
+    "SUBURB_PROVISIONAL": "Provisorische Vororte können nicht eingemeindet werden. Planieren und fixieren Sie sie zuerst im Szenario-Modus.",
     "SUBURB_SCENARIO_ONLY": "Dieser Vorgang ist nur im Szenario-Editor-Modus möglich.",
     "GOAL_SCRIPT_SYNTAX": "Zeile {{line}} ist nicht korrekt geschrieben.",
     "GOAL_SCRIPT_UNSUPPORTED": "Zeile {{line}} verwendet etwas, das Zielskripte nicht unterstützen.",

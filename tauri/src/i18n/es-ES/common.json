@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Se superpone a una parcela que ya tiene un edificio.",
     "SUBURB_OVERLAPS_EXISTING": "Se superpone a una zona residencial suburbana existente.",
     "SUBURB_PARCEL_FAILED": "No se ha podido crear la parcela del perímetro de la zona residencial suburbana.",
+    "SUBURB_PROVISIONAL": "No se pueden anexar zonas suburbanas provisionales. Nivélalas y fíjalas primero en el modo escenario.",
     "SUBURB_SCENARIO_ONLY": "Esta operación solo se puede realizar en el modo de edición de escenarios.",
     "GOAL_SCRIPT_SYNTAX": "La línea {{line}} no está escrita correctamente.",
     "GOAL_SCRIPT_UNSUPPORTED": "La línea {{line}} usa algo que los scripts de objetivos no admiten.",

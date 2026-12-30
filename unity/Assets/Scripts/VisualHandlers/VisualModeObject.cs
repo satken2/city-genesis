@@ -182,12 +182,14 @@ public class VisualModeObject : MonoBehaviour, IVisualModeHandler
         return material;
     }
 
-    // 計画中の建物・道路・交差点は同じ透過処理を使う。未編入の郊外住宅地は白、着工日未定の建物は赤、通常の計画は青で描き、遠景の一括描画でも色を揃える。
+    // Planned buildings, roads, and intersections share the same translucent shader.
+    // Provisional (ungraded) suburbs and deferred buildings use red, finalized unannexed suburbs use white,
+    // and regular plans use blue so near and far rendering stay consistent.
     internal static Material BuildingPlanMaterial(int status, bool suburbMember = false) =>
         PlanMaterial(InputObjectType.BUILDING, status, suburbMember);
 
     internal static Material PlanMaterial(int objectType, int status, bool suburbMember = false) =>
-        LoadDefault(suburbMember ? "SuburbPlanMaterial"
+        LoadDefault(suburbMember ? (status == Constants.STATUS_PENDING ? "DeferredBuildingMaterial" : "SuburbPlanMaterial")
             : objectType == InputObjectType.BUILDING && status == Constants.STATUS_PENDING ? "DeferredBuildingMaterial"
             : "PlannedMaterial");
 

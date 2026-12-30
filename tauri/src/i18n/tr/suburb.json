@@ -3,6 +3,9 @@
     "defaultName": "Banliyö konut bölgesi",
     "statusAnnexed": "Şehre katıldı",
     "statusUnannexed": "Şehre katılmadı",
+    "statusProvisional": "Geçici (arazi düzlenmedi)",
+    "statusUnannexedGraded": "Şehre katılmadı (düzle ve sabitle)",
+    "statusAnnexedGraded": "Şehre katıldı (düzle ve sabitle)",
     "sectionOverview": "Genel bakış",
     "sectionAnnexation": "Şehre katma",
     "sectionSkills": "Sakinlerin beceri profili",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simülasyon birimleri",
     "recordSummary": "{{households}} hane · {{citizens}} vatandaş kaydı",
     "needRoadConnection": "Bölgeyi şehre katabilmek için sınırındaki giriş düğümlerinden birine normal bir yol bağlayın.",
+    "provisionalNote": "Arazi henüz düzlenmedi. Yeri değiştirmeniz gerekirse arazi bozulmadan silebilir, kesinleşince düzleyip sabitleyebilirsiniz.",
+    "provisionalCannotAnnex": "Geçici banliyö alanları şehre katılamaz. Önce senaryo modunda düzleyip sabitleyin.",
     "annexButton": "Banliyöyü şehre kat",
     "annexConfirmTitle": "Banliyö konut bölgesini şehre katma",
     "annexConfirmMessage": "“{{name}}” şehre katılsın mı?\nYaklaşık {{population}} sakin şehre katılacak. Bölge şehre katıldıktan sonra terk edilemez veya yıkılamaz.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Hedef nüfusu 10 ile 50.000 arasında belirleyin.",
     "saveButton": "Değişiklikleri kaydet",
     "scenarioSaved": "Banliyö konut bölgesinin ayarları kaydedildi.",
+    "finalizeButton": "Düzle ve sabitle",
+    "finalizeConfirmTitle": "Banliyö alanını sabitle",
+    "finalizeConfirmMessage": "\"{{name}}\" arazisi düzlenip sabitlensin mi?\nSabitlendikten sonra bloğu silmek değişen araziyi geri getirmez.",
+    "finalizeSuccess": "Arazi düzlendi ve banliyö alanı sabitlendi.",
     "deleteButton": "Bölgeyi sil",
     "deleteConfirmTitle": "Banliyö konut bölgesini silme",
     "deleteConfirmMessage": "“{{name}}” silinsin mi? Sakinleri, görünümü ve parseli de silinecek.",
@@ -74,6 +83,7 @@
       "open": "çiziliyor",
       "entrances": "Giriş düğümleri",
       "sectionSettings": "Oluşturma ayarları",
+      "statusProvisionalOption": "Geçici (araziyi kazma)",
       "name": "Ad",
       "namePlaceholder": "Otomatik ad",
       "pattern": "Sokak düzeni",
@@ -84,8 +94,10 @@
       "previewPrompt": "Önizlemenin hesaplanması için sınırı kapatın ve en az bir giriş yerleştirin.",
       "resetButton": "Yeniden çiz",
       "createButton": "Oluştur ve sabitle",
+      "placeProvisionalButton": "Geçici yerleştir",
       "creating": "Oluşturuluyor…",
-      "created": "“{{name}}” banliyö konut bölgesi oluşturuldu."
+      "created": "“{{name}}” banliyö konut bölgesi oluşturuldu.",
+      "createdProvisional": "\"{{name}}\" banliyö alanı geçici olarak yerleştirildi."
     }
   }
 }

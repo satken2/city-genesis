@@ -3,6 +3,9 @@
     "defaultName": "Forstadsboligområde",
     "statusAnnexed": "Innlemmet",
     "statusUnannexed": "Ikke innlemmet",
+    "statusProvisional": "Foreløpig (ikke planert)",
+    "statusUnannexedGraded": "Ikke innlemmet (planer & lås)",
+    "statusAnnexedGraded": "Innlemmet (planer & lås)",
     "sectionOverview": "Oversikt",
     "sectionAnnexation": "Innlemming",
     "sectionSkills": "Beboernes kompetanseprofil",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simuleringsenheter",
     "recordSummary": "{{households}} husholdninger · {{citizens}} innbyggerposter",
     "needRoadConnection": "Koble en vanlig vei til et innkjørselsknutepunkt på grensen for å kunne innlemme området.",
+    "provisionalNote": "Terrenget er ennå ikke planert. Du kan slette blokken uten å endre terrenget, og planere og låse den når plasseringen er klar.",
+    "provisionalCannotAnnex": "Foreløpige forstadsområder kan ikke innlemmes. Planer og lås dem først i scenariomodus.",
     "annexButton": "Innlem forstaden",
     "annexConfirmTitle": "Innlemming av forstadsboligområde",
     "annexConfirmMessage": "Vil du innlemme «{{name}}»?\nOmtrent {{population}} beboere blir med i byen. Etter innlemmingen kan området ikke gis opp eller rives.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Angi en ønsket befolkning mellom 10 og 50 000.",
     "saveButton": "Lagre endringer",
     "scenarioSaved": "Innstillingene for forstadsboligområdet er lagret.",
+    "finalizeButton": "Planer & lås",
+    "finalizeConfirmTitle": "Lås forstadsområde",
+    "finalizeConfirmMessage": "Planere terrenget og låse «{{name}}»?\nNår blokken er låst, gjenoppretter ikke sletting det endrede terrenget.",
+    "finalizeSuccess": "Terrenget ble planert og forstadsområdet låst.",
     "deleteButton": "Slett området",
     "deleteConfirmTitle": "Sletting av forstadsboligområde",
     "deleteConfirmMessage": "Vil du slette «{{name}}»? Beboerne, utseendet og parsellen fjernes også.",
@@ -74,6 +83,7 @@
       "open": "tegnes",
       "entrances": "Innkjørselsknutepunkter",
       "sectionSettings": "Innstillinger for oppretting",
+      "statusProvisionalOption": "Foreløpig (behold terreng)",
       "name": "Navn",
       "namePlaceholder": "Får navn automatisk",
       "pattern": "Gatemønster",
@@ -84,8 +94,10 @@
       "previewPrompt": "Lukk grensen og plasser minst én innkjørsel for å beregne forhåndsvisningen.",
       "resetButton": "Tegn på nytt",
       "createButton": "Opprett og lås",
+      "placeProvisionalButton": "Plasser foreløpig",
       "creating": "Oppretter…",
-      "created": "Forstadsboligområdet «{{name}}» er opprettet."
+      "created": "Forstadsboligområdet «{{name}}» er opprettet.",
+      "createdProvisional": "Plasserte forstadsområdet «{{name}}» foreløpig."
     }
   }
 }

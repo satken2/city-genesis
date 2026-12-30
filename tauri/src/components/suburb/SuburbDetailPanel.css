@@ -53,6 +53,12 @@
   border-color: var(--ui-warn-edge);
 }
 
+.suburb-detail__badge--provisional {
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger-fg);
+  border-color: var(--ui-danger-edge);
+}
+
 .suburb-detail__card {
   background: var(--ui-plate-bg);
   border: 1px solid var(--ui-plate-edge);

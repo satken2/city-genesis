@@ -3142,6 +3142,9 @@ public partial class PathManager : BaseApiDataManager
     /// </summary>
     private void UpdatePlannedIcon(GameObject pathGO, PathSummary path, bool isPlanned)
     {
+        // Provisional suburb streets use STATUS_PENDING for red translucent rendering; do not show per-segment icons.
+        if (path != null && path.suburb_block_id > 0)
+            isPlanned = false;
         Transform iconTrans = pathGO.transform.Find("PlannedIcon");
         if (!isPlanned)
         {
@@ -6312,6 +6315,7 @@ public partial class PathManager : BaseApiDataManager
         var connectedPaths = GetPathsConnectedToNode(nodeId);
         bool allPlanned = connectedPaths != null && connectedPaths.Count > 0;
         bool allSuburb = allPlanned;
+        bool allPending = allPlanned;
         if (allPlanned)
         {
             foreach (var cp in connectedPaths)
@@ -6322,12 +6326,16 @@ public partial class PathManager : BaseApiDataManager
                     break;
                 }
                 if (cp.suburb_block_id <= 0) allSuburb = false;
+                if (cp.status != Constants.STATUS_PENDING) allPending = false;
             }
         }
         visual.preventMaterialChange = !allPlanned;
         visual.isSuburbMember = allPlanned && allSuburb;
         visual.InitializeMaterials();
-        visual.SetStatus(allPlanned ? Constants.STATUS_SCHEDULED_CONSTRUCTION : Constants.STATUS_ACTIVE);
+        int intersectionStatus = allPlanned
+            ? (allPending ? Constants.STATUS_PENDING : Constants.STATUS_SCHEDULED_CONSTRUCTION)
+            : Constants.STATUS_ACTIVE;
+        visual.SetStatus(intersectionStatus);
     }
 
     /// <summary>

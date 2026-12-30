@@ -51,12 +51,15 @@ const SKILL_ITEMS: { key: SkillKey; skillId: number }[] = [
   { key: "medical", skillId: SKILL_MEDICAL },
 ];
 
+type SuburbScenarioState = "provisional" | "unannexed" | "annexed";
+
 type SuburbDetail = {
   agent_id: number;
   parcel_id: number;
   zone_id: number;
   name: string;
   status: number;
+  is_provisional: boolean;
   is_annexed: boolean;
   profile: string;
   target_population: number;
@@ -104,7 +107,7 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
   const [busy, setBusy] = useState(false);
 
   // Scenario editor form fields synchronized from fetched detail.
-  const [editStatus, setEditStatus] = useState<number>(STATUS_PAUSED);
+  const [editState, setEditState] = useState<SuburbScenarioState>("unannexed");
   const [editProfile, setEditProfile] = useState<string>("standard");
   const [editTargetPop, setEditTargetPop] = useState<string>("1000");
 
@@ -112,7 +115,7 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
   const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
 
   const syncForm = useCallback((d: SuburbDetail) => {
-    setEditStatus(d.status);
+    setEditState(d.is_provisional ? "provisional" : d.is_annexed ? "annexed" : "unannexed");
     setEditProfile(d.profile);
     setEditTargetPop(String(d.target_population));
   }, []);
@@ -190,35 +193,60 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
     }
   }, [apiBaseUrl, busy, canEdit, detail, locale, syncForm, t]);
 
-  const handleScenarioSave = useCallback(async () => {
-    if (!detail || !scenarioMode || !canEdit || busy) return;
-    const parsedPop = Number.parseInt(editTargetPop, 10);
-    if (!Number.isFinite(parsedPop) || parsedPop < 10 || parsedPop > 50000) {
-      setActionError(t("suburb.invalidTargetPopulation"));
-      return;
-    }
-    setBusy(true);
-    setActionError(null);
-    try {
-      const updated = await fetchApi<SuburbDetail>(buildApiUrl(apiBaseUrl, `/api/v1/suburbs/${detail.agent_id}`), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: editStatus,
+  const submitScenarioUpdate = useCallback(
+    async (targetState: SuburbScenarioState) => {
+      if (!detail || !scenarioMode || !canEdit || busy) return;
+      const parsedPop = Number.parseInt(editTargetPop, 10);
+      if (!Number.isFinite(parsedPop) || parsedPop < 10 || parsedPop > 50000) {
+        setActionError(t("suburb.invalidTargetPopulation"));
+        return;
+      }
+      const finalizing = detail.is_provisional && targetState !== "provisional";
+      if (finalizing) {
+        const confirmed = await requestConfirm({
+          titleKey: "suburb.finalizeConfirmTitle",
+          message: t("suburb.finalizeConfirmMessage", {
+            name: detail.name || t("suburb.defaultName"),
+          }),
+          confirmLabel: t("suburb.finalizeButton"),
+        });
+        if (!confirmed) return;
+      }
+      setBusy(true);
+      setActionError(null);
+      try {
+        const payload: Record<string, unknown> = {
+          status: targetState === "annexed" ? STATUS_ACTIVE : STATUS_PAUSED,
           profile: editProfile,
           target_population: parsedPop,
-        }),
-      });
-      setDetail(updated);
-      syncForm(updated);
-      await sendSessionReload();
-      await showNotification({ message: t("suburb.scenarioSaved") });
-    } catch (err: unknown) {
-      setActionError(describeError(err, t));
-    } finally {
-      setBusy(false);
-    }
-  }, [apiBaseUrl, busy, canEdit, detail, editProfile, editStatus, editTargetPop, scenarioMode, syncForm, t]);
+        };
+        if (finalizing) {
+          payload.provisional = false;
+        }
+        const updated = await fetchApi<SuburbDetail>(buildApiUrl(apiBaseUrl, `/api/v1/suburbs/${detail.agent_id}`), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        setDetail(updated);
+        syncForm(updated);
+        await sendSessionReload();
+        await showNotification({ message: t(finalizing ? "suburb.finalizeSuccess" : "suburb.scenarioSaved") });
+      } catch (err: unknown) {
+        setActionError(describeError(err, t));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [apiBaseUrl, busy, canEdit, detail, editProfile, editTargetPop, scenarioMode, syncForm, t],
+  );
+
+  const handleScenarioSave = useCallback(() => submitScenarioUpdate(editState), [editState, submitScenarioUpdate]);
+
+  const handleFinalize = useCallback(
+    () => submitScenarioUpdate(editState === "annexed" ? "annexed" : "unannexed"),
+    [editState, submitScenarioUpdate],
+  );
 
   const handleDelete = useCallback(async () => {
     if (!detail || !scenarioMode || !canEdit || busy) return;
@@ -251,8 +279,14 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
     return <div className="suburb-detail__message suburb-detail__message--error">{error ?? t("common.fetchError")}</div>;
   }
 
+  const currentScenarioState: SuburbScenarioState = detail.is_provisional
+    ? "provisional"
+    : detail.is_annexed
+      ? "annexed"
+      : "unannexed";
+
   const scenarioDirty =
-    editStatus !== detail.status ||
+    editState !== currentScenarioState ||
     editProfile !== detail.profile ||
     Number.parseInt(editTargetPop, 10) !== detail.target_population;
 
@@ -263,9 +297,19 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
     <div className="suburb-detail">
       <header className="suburb-detail__header">
         <span
-          className={`suburb-detail__badge ${detail.is_annexed ? "suburb-detail__badge--annexed" : "suburb-detail__badge--locked"}`}
+          className={`suburb-detail__badge ${
+            detail.is_provisional
+              ? "suburb-detail__badge--provisional"
+              : detail.is_annexed
+                ? "suburb-detail__badge--annexed"
+                : "suburb-detail__badge--locked"
+          }`}
         >
-          {detail.is_annexed ? t("suburb.statusAnnexed") : t("suburb.statusUnannexed")}
+          {detail.is_provisional
+            ? t("suburb.statusProvisional")
+            : detail.is_annexed
+              ? t("suburb.statusAnnexed")
+              : t("suburb.statusUnannexed")}
         </span>
         {canEdit ? (
           <EditableLabel
@@ -333,8 +377,12 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
       {!detail.is_annexed && !scenarioMode && (
         <section className="suburb-detail__card suburb-detail__annex-card">
           <h3 className="suburb-detail__heading">{t("suburb.sectionAnnexation")}</h3>
-          {!detail.road_connected && (
-            <p className="suburb-detail__note suburb-detail__note--warn">{t("suburb.needRoadConnection")}</p>
+          {detail.is_provisional ? (
+            <p className="suburb-detail__note suburb-detail__note--warn">{t("suburb.provisionalCannotAnnex")}</p>
+          ) : (
+            !detail.road_connected && (
+              <p className="suburb-detail__note suburb-detail__note--warn">{t("suburb.needRoadConnection")}</p>
+            )
           )}
           <button
             type="button"
@@ -398,6 +446,9 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
       {scenarioMode && (
         <section className="suburb-detail__card suburb-detail__scenario">
           <h3 className="suburb-detail__heading">{t("suburb.sectionScenario")}</h3>
+          {detail.is_provisional && (
+            <p className="suburb-detail__note suburb-detail__note--warn">{t("suburb.provisionalNote")}</p>
+          )}
           <div className="suburb-detail__field">
             <label htmlFor="suburb-edit-status">{t("suburb.fieldStatus")}</label>
             <div className="settings-select-wrap suburb-detail__select-wrap">
@@ -405,11 +456,16 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
                 id="suburb-edit-status"
                 className="settings-select suburb-detail__select"
                 disabled={!canEdit || busy}
-                value={editStatus}
-                onChange={(e) => setEditStatus(Number(e.currentTarget.value))}
+                value={editState}
+                onChange={(e) => setEditState(e.currentTarget.value as SuburbScenarioState)}
               >
-                <option value={STATUS_PAUSED}>{t("suburb.statusUnannexed")}</option>
-                <option value={STATUS_ACTIVE}>{t("suburb.statusAnnexed")}</option>
+                {detail.is_provisional && <option value="provisional">{t("suburb.statusProvisional")}</option>}
+                <option value="unannexed">
+                  {detail.is_provisional ? t("suburb.statusUnannexedGraded") : t("suburb.statusUnannexed")}
+                </option>
+                <option value="annexed">
+                  {detail.is_provisional ? t("suburb.statusAnnexedGraded") : t("suburb.statusAnnexed")}
+                </option>
               </select>
             </div>
           </div>
@@ -444,10 +500,20 @@ export function SuburbDetailPanel({ apiBaseUrl, initialEntityId, onClose }: Subu
               onChange={(e) => setEditTargetPop(e.currentTarget.value)}
             />
           </div>
-          <div className="suburb-detail__actions">
+          {detail.is_provisional && (
             <button
               type="button"
               className="suburb-detail__btn suburb-detail__btn--primary"
+              disabled={!canEdit || busy}
+              onClick={() => void handleFinalize()}
+            >
+              {t("suburb.finalizeButton")}
+            </button>
+          )}
+          <div className="suburb-detail__actions">
+            <button
+              type="button"
+              className={`suburb-detail__btn ${detail.is_provisional ? "" : "suburb-detail__btn--primary"}`}
               disabled={!canEdit || busy || !scenarioDirty}
               onClick={() => void handleScenarioSave()}
             >

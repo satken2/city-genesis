@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Chồng lên lô đất đã có công trình.",
     "SUBURB_OVERLAPS_EXISTING": "Chồng lên khu dân cư ngoại ô hiện có.",
     "SUBURB_PARCEL_FAILED": "Không thể tạo lô đất ranh giới của khu dân cư ngoại ô.",
+    "SUBURB_PROVISIONAL": "Không thể sáp nhập khu dân cư ngoại ô đặt tạm. Hãy san nền và cố định trước trong chế độ kịch bản.",
     "SUBURB_SCENARIO_ONLY": "Chỉ có thể thực hiện thao tác này trong chế độ tạo kịch bản.",
     "GOAL_SCRIPT_SYNTAX": "Dòng {{line}} viết chưa đúng.",
     "GOAL_SCRIPT_UNSUPPORTED": "Dòng {{line}} dùng cách viết mà kịch bản lệnh mục tiêu không hỗ trợ.",

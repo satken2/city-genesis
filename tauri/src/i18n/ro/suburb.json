@@ -3,6 +3,9 @@
     "defaultName": "Zonă rezidențială suburbană",
     "statusAnnexed": "Anexată",
     "statusUnannexed": "Neanexată",
+    "statusProvisional": "Provizorie (nenivelată)",
+    "statusUnannexedGraded": "Neanexată (nivelează și fixează)",
+    "statusAnnexedGraded": "Anexată (nivelează și fixează)",
     "sectionOverview": "Prezentare generală",
     "sectionAnnexation": "Anexare",
     "sectionSkills": "Profilul de calificare al locuitorilor",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unități de simulare",
     "recordSummary": "gospodării: {{households}} · înregistrări de cetățeni: {{citizens}}",
     "needRoadConnection": "Zona poate fi anexată după ce conectezi un drum obișnuit la unul dintre nodurile de acces de pe perimetru.",
+    "provisionalNote": "Terenul nu a fost încă nivelat. Poți șterge acest bloc fără a modifica terenul și îl poți nivela și fixa după ce stabilești amplasarea.",
+    "provisionalCannotAnnex": "Zonele suburbane provizorii nu pot fi anexate. Nivelează-le și fixează-le mai întâi în modul scenariu.",
     "annexButton": "Anexează suburbia",
     "annexConfirmTitle": "Anexarea zonei rezidențiale suburbane",
     "annexConfirmMessage": "Anexezi „{{name}}”?\nAproximativ {{population}} de locuitori se vor alătura orașului. După anexare, zona nu mai poate fi abandonată sau demolată.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Populația țintă trebuie să fie între 10 și 50.000.",
     "saveButton": "Salvează modificările",
     "scenarioSaved": "Setările zonei rezidențiale suburbane au fost salvate.",
+    "finalizeButton": "Nivelează și fixează",
+    "finalizeConfirmTitle": "Fixează zona suburbană",
+    "finalizeConfirmMessage": "Nivelezi terenul și fixezi «{{name}}»?\nDupă fixare, ștergerea blocului nu va restabili terenul modificat.",
+    "finalizeSuccess": "Terenul a fost nivelat și zona suburbană a fost fixată.",
     "deleteButton": "Șterge zona",
     "deleteConfirmTitle": "Ștergerea zonei rezidențiale suburbane",
     "deleteConfirmMessage": "Ștergi „{{name}}”? Vor fi eliminați și locuitorii, aspectul și parcela.",
@@ -74,6 +83,7 @@
       "open": "în desenare",
       "entrances": "Noduri de acces",
       "sectionSettings": "Setări de creare",
+      "statusProvisionalOption": "Provizorie (păstrează terenul)",
       "name": "Nume",
       "namePlaceholder": "Nume automat",
       "pattern": "Modelul străzilor",
@@ -84,8 +94,10 @@
       "previewPrompt": "Închide perimetrul și plasează cel puțin un acces ca să se calculeze previzualizarea.",
       "resetButton": "Redesenează",
       "createButton": "Creează și fixează",
+      "placeProvisionalButton": "Plasează provizoriu",
       "creating": "Se creează…",
-      "created": "Zona rezidențială suburbană „{{name}}” a fost creată."
+      "created": "Zona rezidențială suburbană „{{name}}” a fost creată.",
+      "createdProvisional": "Zona suburbană «{{name}}» a fost plasată provizoriu."
     }
   }
 }

@@ -3,6 +3,9 @@
     "defaultName": "郊區住宅區",
     "statusAnnexed": "已併入",
     "statusUnannexed": "未併入",
+    "statusProvisional": "暫放（未整地）",
+    "statusUnannexedGraded": "未併入（整地並固定）",
+    "statusAnnexedGraded": "已併入（整地並固定）",
     "sectionOverview": "概覽",
     "sectionAnnexation": "郊區併入",
     "sectionSkills": "居民技能傾向",
@@ -20,6 +23,8 @@
     "simulationRecords": "模擬單位",
     "recordSummary": "{{households}} 戶家庭 · {{citizens}} 筆市民紀錄",
     "needRoadConnection": "將普通道路連接到外圍的出入口節點後，即可併入。",
+    "provisionalNote": "地形尚未整地。若需重新調整位置，可直接刪除而不影響地形；決定後再整地並固定。",
+    "provisionalCannotAnnex": "暫放中的郊區住宅區無法併入。請先在劇本編輯模式中整地並固定。",
     "annexButton": "併入此郊區",
     "annexConfirmTitle": "併入郊區住宅區",
     "annexConfirmMessage": "要併入「{{name}}」嗎？\n約 {{population}} 名居民將加入城市。併入後無法放棄或拆除。",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "目標人口請設在 10～50,000 之間。",
     "saveButton": "儲存變更",
     "scenarioSaved": "已儲存郊區住宅區的設定。",
+    "finalizeButton": "整地並固定",
+    "finalizeConfirmTitle": "固定郊區住宅區",
+    "finalizeConfirmMessage": "要整平「{{name}}」的地形並固定嗎？\n固定後即使刪除該區塊，已開挖與整平的地形也無法復原。",
+    "finalizeSuccess": "已整平地形並固定郊區住宅區。",
     "deleteButton": "刪除區塊",
     "deleteConfirmTitle": "刪除郊區住宅區",
     "deleteConfirmMessage": "要刪除「{{name}}」嗎？居民、外觀和地塊也會一併刪除。",
@@ -74,6 +83,7 @@
       "open": "繪製中",
       "entrances": "出入口節點",
       "sectionSettings": "生成設定",
+      "statusProvisionalOption": "暫放（不修改地形）",
       "name": "名稱",
       "namePlaceholder": "自動命名",
       "pattern": "街道配置",
@@ -84,8 +94,10 @@
       "previewPrompt": "閉合外圍並放置至少一個出入口後，將計算預覽。",
       "resetButton": "重新繪製",
       "createButton": "生成並固定",
+      "placeProvisionalButton": "暫放",
       "creating": "生成中…",
-      "created": "已生成郊區住宅區「{{name}}」。"
+      "created": "已生成郊區住宅區「{{name}}」。",
+      "createdProvisional": "已暫放郊區住宅區「{{name}}」。"
     }
   }
 }

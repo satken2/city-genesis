@@ -3,6 +3,9 @@
     "defaultName": "ضاحية سكنية",
     "statusAnnexed": "مضمومة",
     "statusUnannexed": "غير مضمومة",
+    "statusProvisional": "مؤقتة (دون تسوية)",
+    "statusUnannexedGraded": "غير مضمومة (تسوية وتثبيت)",
+    "statusAnnexedGraded": "مضمومة (تسوية وتثبيت)",
     "sectionOverview": "نظرة عامة",
     "sectionAnnexation": "ضم الضاحية",
     "sectionSkills": "طبيعة مهارات السكان",
@@ -20,6 +23,8 @@
     "simulationRecords": "وحدات المحاكاة",
     "recordSummary": "الأسر: {{households}} · سجلات المواطنين: {{citizens}}",
     "needRoadConnection": "يمكنك ضم الضاحية بعد وصل طريق عادي بإحدى عقد المداخل على حدودها.",
+    "provisionalNote": "لم تتم تسوية التضاريس بعد. يمكنك حذف هذه الكتلة دون التأثير على التضاريس، ثم تسويتها وتثبيتها بعد الاستقرار على الموقع.",
+    "provisionalCannotAnnex": "لا يمكن ضم الضواحي السكنية المؤقتة. قم بتسويتها وتثبيتها أولاً في وضع السيناريو.",
     "annexButton": "ضم هذه الضاحية",
     "annexConfirmTitle": "ضم الضاحية السكنية",
     "annexConfirmMessage": "هل تريد ضم «{{name}}»؟\nسينضم إلى المدينة نحو {{population}} من السكان. لا يمكن التخلي عن الضاحية أو هدمها بعد ضمها.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "حدّد عدد السكان المستهدف بين 10 و50,000.",
     "saveButton": "حفظ التغييرات",
     "scenarioSaved": "تم حفظ إعدادات الضاحية السكنية.",
+    "finalizeButton": "تسوية وتثبيت",
+    "finalizeConfirmTitle": "تثبيت الضاحية السكنية",
+    "finalizeConfirmMessage": "هل تريد تسوية التضاريس وتثبيت «{{name}}»؟\nبعد التثبيت، لن يؤدي حذف الكتلة إلى استعادة التضاريس الأصلية.",
+    "finalizeSuccess": "تمت تسوية التضاريس وتثبيت الضاحية السكنية.",
     "deleteButton": "حذف الضاحية",
     "deleteConfirmTitle": "حذف الضاحية السكنية",
     "deleteConfirmMessage": "هل تريد حذف «{{name}}»؟ سيُحذف معها السكان والمظهر وقطعة الأرض.",
@@ -74,6 +83,7 @@
       "open": "قيد الرسم",
       "entrances": "عقد المداخل",
       "sectionSettings": "إعدادات الإنشاء",
+      "statusProvisionalOption": "مؤقتة (دون حفر التضاريس)",
       "name": "الاسم",
       "namePlaceholder": "تسمية تلقائية",
       "pattern": "نمط الشوارع",
@@ -84,8 +94,10 @@
       "previewPrompt": "أغلق الحدود وضع مدخلًا واحدًا على الأقل لحساب المعاينة.",
       "resetButton": "إعادة الرسم",
       "createButton": "إنشاء وتثبيت",
+      "placeProvisionalButton": "وضع مؤقت",
       "creating": "جارٍ الإنشاء…",
-      "created": "تم إنشاء الضاحية السكنية «{{name}}»."
+      "created": "تم إنشاء الضاحية السكنية «{{name}}».",
+      "createdProvisional": "تم وضع الضاحية السكنية «{{name}}» مؤقتاً."
     }
   }
 }

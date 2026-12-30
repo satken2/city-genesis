@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Tumpang tindih dengan kavling yang sudah ada bangunannya.",
     "SUBURB_OVERLAPS_EXISTING": "Tumpang tindih dengan kawasan pinggiran kota yang sudah ada.",
     "SUBURB_PARCEL_FAILED": "Kavling batas kawasan pinggiran kota tidak bisa dibuat.",
+    "SUBURB_PROVISIONAL": "Kawasan pinggiran kota sementara tidak dapat digabungkan. Ratakan dan kunci terlebih dahulu di mode skenario.",
     "SUBURB_SCENARIO_ONLY": "Tindakan ini hanya bisa dilakukan dalam mode pembuatan skenario.",
     "GOAL_SCRIPT_SYNTAX": "Baris {{line}} tidak ditulis dengan benar.",
     "GOAL_SCRIPT_UNSUPPORTED": "Baris {{line}} memakai sesuatu yang tidak didukung skrip target.",

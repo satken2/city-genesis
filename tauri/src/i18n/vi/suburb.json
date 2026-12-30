@@ -3,6 +3,9 @@
     "defaultName": "Khu dân cư ngoại ô",
     "statusAnnexed": "Đã sáp nhập",
     "statusUnannexed": "Chưa sáp nhập",
+    "statusProvisional": "Đặt tạm (chưa san nền)",
+    "statusUnannexedGraded": "Chưa sáp nhập (san nền & cố định)",
+    "statusAnnexedGraded": "Đã sáp nhập (san nền & cố định)",
     "sectionOverview": "Tổng quan",
     "sectionAnnexation": "Sáp nhập ngoại ô",
     "sectionSkills": "Xu hướng kỹ năng của cư dân",
@@ -20,6 +23,8 @@
     "simulationRecords": "Đơn vị mô phỏng",
     "recordSummary": "{{households}} hộ gia đình · {{citizens}} bản ghi công dân",
     "needRoadConnection": "Nối một con đường thông thường vào nút ra vào trên ranh giới là có thể sáp nhập khu này.",
+    "provisionalNote": "Địa hình chưa được san nền. Bạn có thể xóa khối này mà không làm hỏng địa hình, rồi san nền và cố định khi chốt vị trí.",
+    "provisionalCannotAnnex": "Không thể sáp nhập khu dân cư ngoại ô đặt tạm. Hãy san nền và cố định trước trong chế độ kịch bản.",
     "annexButton": "Sáp nhập khu ngoại ô này",
     "annexConfirmTitle": "Sáp nhập khu dân cư ngoại ô",
     "annexConfirmMessage": "Sáp nhập “{{name}}”?\nKhoảng {{population}} cư dân sẽ gia nhập thành phố. Sau khi sáp nhập, không thể bỏ mặc hoặc phá dỡ khu này.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Hãy đặt dân số mục tiêu trong khoảng 10 đến 50.000.",
     "saveButton": "Lưu thay đổi",
     "scenarioSaved": "Đã lưu thiết lập của khu dân cư ngoại ô.",
+    "finalizeButton": "San nền & cố định",
+    "finalizeConfirmTitle": "Cố định khu dân cư ngoại ô",
+    "finalizeConfirmMessage": "San nền địa hình và cố định \"{{name}}\"?\nSau khi cố định, xóa khối sẽ không khôi phục địa hình ban đầu.",
+    "finalizeSuccess": "Đã san nền địa hình và cố định khu dân cư ngoại ô.",
     "deleteButton": "Xóa khu này",
     "deleteConfirmTitle": "Xóa khu dân cư ngoại ô",
     "deleteConfirmMessage": "Xóa “{{name}}”? Cư dân, diện mạo và lô đất cũng sẽ bị xóa.",
@@ -74,6 +83,7 @@
       "open": "đang vẽ",
       "entrances": "Nút ra vào",
       "sectionSettings": "Thiết lập tạo khu",
+      "statusProvisionalOption": "Đặt tạm (giữ nguyên địa hình)",
       "name": "Tên",
       "namePlaceholder": "Tự động đặt tên",
       "pattern": "Kiểu mạng đường",
@@ -84,8 +94,10 @@
       "previewPrompt": "Khép ranh giới và đặt ít nhất một lối ra vào để tính bản xem trước.",
       "resetButton": "Vẽ lại",
       "createButton": "Tạo và cố định",
+      "placeProvisionalButton": "Đặt tạm",
       "creating": "Đang tạo…",
-      "created": "Đã tạo khu dân cư ngoại ô “{{name}}”."
+      "created": "Đã tạo khu dân cư ngoại ô “{{name}}”.",
+      "createdProvisional": "Đã đặt tạm khu dân cư ngoại ô \"{{name}}\"."
     }
   }
 }

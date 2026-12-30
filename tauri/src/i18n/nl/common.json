@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Overlapt met een perceel waarop al een gebouw staat.",
     "SUBURB_OVERLAPS_EXISTING": "Overlapt met een bestaande buitenwijk.",
     "SUBURB_PARCEL_FAILED": "Het grensperceel van de buitenwijk kon niet worden gemaakt.",
+    "SUBURB_PROVISIONAL": "Voorlopige buitenwijken kunnen niet worden ingelijfd. Egaliseer en zet ze eerst vast in de scenariomodus.",
     "SUBURB_SCENARIO_ONLY": "Deze handeling is alleen mogelijk in de scenario-editormodus.",
     "GOAL_SCRIPT_SYNTAX": "Regel {{line}} is niet goed geschreven.",
     "GOAL_SCRIPT_UNSUPPORTED": "Regel {{line}} gebruikt iets wat doelenscripts niet ondersteunen.",

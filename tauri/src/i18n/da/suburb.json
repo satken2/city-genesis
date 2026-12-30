@@ -3,6 +3,9 @@
     "defaultName": "Forstadsboligområde",
     "statusAnnexed": "Indlemmet",
     "statusUnannexed": "Ikke indlemmet",
+    "statusProvisional": "Foreløbig (ikke planeret)",
+    "statusUnannexedGraded": "Ikke indlemmet (planer & fastlås)",
+    "statusAnnexedGraded": "Indlemmet (planer & fastlås)",
     "sectionOverview": "Oversigt",
     "sectionAnnexation": "Indlemmelse",
     "sectionSkills": "Indbyggernes kvalifikationsprofil",
@@ -20,6 +23,8 @@
     "simulationRecords": "Simuleringsenheder",
     "recordSummary": "{{households}} husstande · {{citizens}} borgerposter",
     "needRoadConnection": "Forbind en almindelig vej med et indkørselsknudepunkt på områdets grænse for at kunne indlemme det.",
+    "provisionalNote": "Terrænet er endnu ikke planeret. Du kan slette blokken uden at ændre terrænet, og planere og fastlåse den, når placeringen ligger fast.",
+    "provisionalCannotAnnex": "Foreløbige forstadsområder kan ikke indlemmes. Planer og fastlås dem først i scenarietilstand.",
     "annexButton": "Indlem forstaden",
     "annexConfirmTitle": "Indlemmelse af forstadsboligområde",
     "annexConfirmMessage": "Vil du indlemme »{{name}}«?\nCa. {{population}} indbyggere kommer med i byen. Efter indlemmelsen kan området ikke opgives eller rives ned.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Angiv et mål for indbyggertallet mellem 10 og 50.000.",
     "saveButton": "Gem ændringer",
     "scenarioSaved": "Forstadsboligområdets indstillinger er gemt.",
+    "finalizeButton": "Planer & fastlås",
+    "finalizeConfirmTitle": "Fastlås forstadsområde",
+    "finalizeConfirmMessage": "Planer terrænet og fastlås \"{{name}}\"?\nNår blokken er fastlåst, gendanner sletning ikke det ændrede terræn.",
+    "finalizeSuccess": "Terrænet blev planeret, og forstadsområdet blev fastlåst.",
     "deleteButton": "Slet området",
     "deleteConfirmTitle": "Sletning af forstadsboligområde",
     "deleteConfirmMessage": "Vil du slette »{{name}}«? Indbyggere, udseende og parcel fjernes også.",
@@ -74,6 +83,7 @@
       "open": "tegnes",
       "entrances": "Indkørselsknudepunkter",
       "sectionSettings": "Indstillinger for oprettelse",
+      "statusProvisionalOption": "Foreløbig (bevar terræn)",
       "name": "Navn",
       "namePlaceholder": "Automatisk navn",
       "pattern": "Gademønster",
@@ -84,8 +94,10 @@
       "previewPrompt": "Luk grænsen, og placer mindst én indkørsel for at beregne forhåndsvisningen.",
       "resetButton": "Tegn igen",
       "createButton": "Opret og fastlås",
+      "placeProvisionalButton": "Placer foreløbigt",
       "creating": "Opretter…",
-      "created": "Forstadsboligområdet »{{name}}« er oprettet."
+      "created": "Forstadsboligområdet »{{name}}« er oprettet.",
+      "createdProvisional": "Placerede forstadsområdet \"{{name}}\" foreløbigt."
     }
   }
 }

@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "Överlappar en tomt med en befintlig byggnad.",
     "SUBURB_OVERLAPS_EXISTING": "Överlappar ett befintligt förortsbostadsområde.",
     "SUBURB_PARCEL_FAILED": "Det gick inte att skapa förortsbostadsområdets gränstomt.",
+    "SUBURB_PROVISIONAL": "Preliminära förortsområden kan inte införlivas. Plana och lås dem först i scenarioläge.",
     "SUBURB_SCENARIO_ONLY": "Den här åtgärden kan bara utföras i läget för scenarioskapande.",
     "GOAL_SCRIPT_SYNTAX": "Rad {{line}} är inte korrekt skriven.",
     "GOAL_SCRIPT_UNSUPPORTED": "Rad {{line}} använder något som målskript inte stöder.",

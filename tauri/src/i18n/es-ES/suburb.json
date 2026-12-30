@@ -3,6 +3,9 @@
     "defaultName": "Zona residencial suburbana",
     "statusAnnexed": "Anexado",
     "statusUnannexed": "Sin anexar",
+    "statusProvisional": "Provisional (sin nivelar)",
+    "statusUnannexedGraded": "Sin anexar (nivelar y fijar)",
+    "statusAnnexedGraded": "Anexado (nivelar y fijar)",
     "sectionOverview": "Resumen",
     "sectionAnnexation": "Anexión",
     "sectionSkills": "Perfil de habilidades de los residentes",
@@ -20,6 +23,8 @@
     "simulationRecords": "Unidades de simulación",
     "recordSummary": "{{households}} hogares · {{citizens}} registros de ciudadanos",
     "needRoadConnection": "Conecta una vía normal a uno de los nodos de acceso del perímetro para poder anexar la zona.",
+    "provisionalNote": "El terreno aún no se ha nivelado. Puedes eliminar este bloque sin alterar el terreno, o nivelarlo y fijarlo cuando decidas su ubicación.",
+    "provisionalCannotAnnex": "No se pueden anexar zonas suburbanas provisionales. Nivélalas y fíjalas primero en el modo escenario.",
     "annexButton": "Anexar suburbio",
     "annexConfirmTitle": "Anexar la zona residencial suburbana",
     "annexConfirmMessage": "¿Anexar «{{name}}»?\nUnos {{population}} residentes se incorporarán a la ciudad. Después de anexarla, la zona no se puede abandonar ni demoler.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "Indica una población objetivo entre 10 y 50.000.",
     "saveButton": "Guardar cambios",
     "scenarioSaved": "Se ha guardado la configuración de la zona residencial suburbana.",
+    "finalizeButton": "Nivelar y fijar",
+    "finalizeConfirmTitle": "Fijar zona suburbana",
+    "finalizeConfirmMessage": "¿Nivelar el terreno y fijar «{{name}}»?\nUna vez fijado, eliminar el bloque no restaurará el terreno modificado.",
+    "finalizeSuccess": "Se ha nivelado el terreno y se ha fijado la zona suburbana.",
     "deleteButton": "Eliminar bloque",
     "deleteConfirmTitle": "Eliminar la zona residencial suburbana",
     "deleteConfirmMessage": "¿Eliminar «{{name}}»? También se eliminarán los residentes, la apariencia y la parcela.",
@@ -74,6 +83,7 @@
       "open": "en curso",
       "entrances": "Nodos de acceso",
       "sectionSettings": "Configuración de creación",
+      "statusProvisionalOption": "Provisional (sin modificar terreno)",
       "name": "Nombre",
       "namePlaceholder": "Nombre automático",
       "pattern": "Trazado de calles",
@@ -84,8 +94,10 @@
       "previewPrompt": "Cierra el perímetro y coloca al menos un acceso para calcular la vista previa.",
       "resetButton": "Volver a dibujar",
       "createButton": "Crear y fijar",
+      "placeProvisionalButton": "Colocar provisionalmente",
       "creating": "Creando…",
-      "created": "Se ha creado la zona residencial suburbana «{{name}}»."
+      "created": "Se ha creado la zona residencial suburbana «{{name}}».",
+      "createdProvisional": "Se ha colocado provisionalmente la zona suburbana «{{name}}»."
     }
   }
 }

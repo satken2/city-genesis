@@ -3,6 +3,9 @@
     "defaultName": "Elővárosi lakóövezet",
     "statusAnnexed": "Becsatolva",
     "statusUnannexed": "Nincs becsatolva",
+    "statusProvisional": "Ideiglenes (tereprendezés nélkül)",
+    "statusUnannexedGraded": "Nincs becsatolva (tereprendezés és rögzítés)",
+    "statusAnnexedGraded": "Becsatolva (tereprendezés és rögzítés)",
     "sectionOverview": "Áttekintés",
     "sectionAnnexation": "Becsatolás",
     "sectionSkills": "A lakók képzettségi profilja",
@@ -20,6 +23,8 @@
     "simulationRecords": "Szimulációs egységek",
     "recordSummary": "{{households}} háztartás · {{citizens}} polgárrekord",
     "needRoadConnection": "Az övezet akkor csatolható be, ha a határán lévő valamelyik bejárati csomóponthoz normál út csatlakozik.",
+    "provisionalNote": "A terep még nincs elrendezve. A blokkot a terep megváltoztatása nélkül törölheti, majd a véglegesítéskor rendezheti és rögzítheti.",
+    "provisionalCannotAnnex": "Ideiglenes elővárosi lakóövezet nem csatolható be. Előbb rendezze és rögzítse forgatókönyv módban.",
     "annexButton": "Előváros becsatolása",
     "annexConfirmTitle": "Elővárosi lakóövezet becsatolása",
     "annexConfirmMessage": "Becsatolod ezt: „{{name}}”?\nKörülbelül {{population}} lakó csatlakozik a városhoz. Becsatolás után az övezet nem adható fel és nem bontható le.",
@@ -35,6 +40,10 @@
     "invalidTargetPopulation": "A célnépesség 10 és 50 000 között lehet.",
     "saveButton": "Módosítások mentése",
     "scenarioSaved": "Az elővárosi lakóövezet beállításai elmentve.",
+    "finalizeButton": "Tereprendezés és rögzítés",
+    "finalizeConfirmTitle": "Elővárosi lakóövezet rögzítése",
+    "finalizeConfirmMessage": "Elrendezi a terepet és rögzíti a(z) „{{name}}” övezetet?\nRögzítés után a blokk törlése nem állítja vissza az eredeti terepet.",
+    "finalizeSuccess": "A terep elrendezve és az elővárosi lakóövezet rögzítve.",
     "deleteButton": "Övezet törlése",
     "deleteConfirmTitle": "Elővárosi lakóövezet törlése",
     "deleteConfirmMessage": "Törlöd ezt: „{{name}}”? A lakók, a megjelenés és a telek is törlődik.",
@@ -74,6 +83,7 @@
       "open": "rajzolás alatt",
       "entrances": "Bejárati csomópontok",
       "sectionSettings": "Létrehozási beállítások",
+      "statusProvisionalOption": "Ideiglenes (terep megtartása)",
       "name": "Név",
       "namePlaceholder": "Automatikus név",
       "pattern": "Utcaminta",
@@ -84,8 +94,10 @@
       "previewPrompt": "Az előnézethez zárd le a határvonalat, és helyezz el legalább egy bejáratot.",
       "resetButton": "Újrarajzolás",
       "createButton": "Létrehozás és rögzítés",
+      "placeProvisionalButton": "Ideiglenes elhelyezés",
       "creating": "Létrehozás…",
-      "created": "A(z) „{{name}}” elővárosi lakóövezet létrejött."
+      "created": "A(z) „{{name}}” elővárosi lakóövezet létrejött.",
+      "createdProvisional": "A(z) „{{name}}” elővárosi lakóövezet ideiglenesen elhelyezve."
     }
   }
 }

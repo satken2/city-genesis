@@ -255,6 +255,7 @@
     "SUBURB_OVERLAPS_BUILDING": "既存の建物がある区画と重なっています。",
     "SUBURB_OVERLAPS_EXISTING": "既存の郊外住宅地と重なっています。",
     "SUBURB_PARCEL_FAILED": "郊外住宅地の境界区画を作成できませんでした。",
+    "SUBURB_PROVISIONAL": "仮置き中の郊外住宅地は編入できません。シナリオ制作モードで造成して確定してください。",
     "SUBURB_SCENARIO_ONLY": "この操作はシナリオ制作モードでのみ実行できます。",
     "GOAL_SCRIPT_SYNTAX": "{{line}}行目の書き方が正しくありません。",
     "GOAL_SCRIPT_UNSUPPORTED": "{{line}}行目に、目標スクリプトでは使えない書き方があります。",
