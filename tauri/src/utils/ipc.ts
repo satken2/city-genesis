@@ -1944,9 +1944,20 @@ export const IPC_EVENT_EDIT_PROP_PLACEMENT_SETTINGS = "edit_prop:placement_setti
  */
 export const IPC_EVENT_REMOVE_OBJECT_REQUEST_CONFIRM = "remove_object:request_confirm";
 
+export type TipsState = {
+  visible: boolean;
+  showSeq: number;
+  ready: boolean;
+};
+
 /** Rust retains Unity's initial rendering completion, independent of Tips subscription order. */
 export function getInitialLoadingReady(): Promise<boolean> {
   return invoke<boolean>("get_initial_loading_ready");
+}
+
+/** Catch up with the persistent Tips window visibility and generation after mount. */
+export function getTipsState(): Promise<TipsState> {
+  return invoke<TipsState>("get_tips_state");
 }
 
 export function startGameFromTips(): Promise<void> {

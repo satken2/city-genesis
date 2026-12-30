@@ -8,7 +8,7 @@ import { OpeningCaption } from "../../src/components/topmenu/OpeningCaption";
 import { ConfirmDialogWindow } from "../../src/components/common/ConfirmDialogWindow";
 import { installGraphicBridge, makeEnvelope } from "../../web/shell/ipc";
 import * as host from "../../web/shell/host";
-import { closeWindowByLabel, createStartupWindows, layoutHudWindows, openWindow } from "../../web/shell/windows";
+import { closeWindowByLabel, createStartupWindows, layoutHudWindows, openWindow, popupRendered, prewarmPopups } from "../../web/shell/windows";
 import { loadSettings } from "../../web/shell/settings";
 import { emit } from "../../web/shell/events";
 import { getOpeningStage, showMenu, startWithoutOpening } from "../../web/shell/opening";
@@ -383,6 +383,46 @@ if (mode === "first") {
   layoutHudWindows(null, null);
   assert.equal(host.rect("citizen-voice")?.y, monitor.y + 8);
   assert.equal(host.rect("epoch-result-card")?.y, monitor.y + 8);
+
+  // Session load skips duplicate /validation, keeps Tips reusable (hidden) on failure, and restores the caller popup.
+  prewarmPopups();
+  assert.ok(host.hasWindow("tips") && !host.isVisible("tips"), "tips window is prewarmed hidden");
+  state.registry.save_list = { title: "Load", width: 800, height: 600, resizable: false, policy: "single", entity_type: null, layout: "default", width_ratio: null, height_ratio: null, maximized: false, chromeless: true, empty_shell: false, headless: false, html_path: null, fetch: null, actions: [] };
+  await openWindow({ window_type: "save_list", entity: null, params: null });
+  const saveList = [...state.openWindows.values()].find((w) => w.windowType === "save_list")!;
+  popupRendered(saveList.label, saveList.openSeq);
+  assert.ok(host.isVisible(saveList.label));
+  markGraphicLoaded();
+  const loadRequests: [string, string][] = [];
+  let failLoad = true;
+  const origLoadFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const u = new URL(String(input));
+    loadRequests.push([init?.method ?? "GET", u.pathname]);
+    if (u.pathname === "/api/v1/system/version") return Response.json({ core_version: "1.0.0" });
+    if (u.pathname === "/api/v1/sessions" && init?.method === "POST") {
+      return failLoad
+        ? Response.json({ code: "SAVE_CORRUPT", params: {} }, { status: 422 })
+        : Response.json({ success: true });
+    }
+    return Response.json({});
+  };
+  try {
+    await assert.rejects(() => Promise.resolve(runCommand(saveList.label, "start_load_game", { saveId: "bad-save", acceptBalanceChange: true })));
+    assert.ok(!loadRequests.some(([, path]) => path.includes("/validation")), "start_load_game must not call /validation again");
+    assert.ok(host.hasWindow("tips") && !host.isVisible("tips"), "failed load hides Tips without destroying it");
+    assert.equal(state.tipsVisible, false);
+    assert.ok(!saveList.hidden && host.isVisible(saveList.label), "caller popup is restored on load failure");
+    const seqAfterFailure = state.tipsShowSeq;
+
+    failLoad = false;
+    await runCommand(saveList.label, "start_load_game", { saveId: "good-save", acceptBalanceChange: true });
+    assert.ok(host.isVisible("tips") && state.tipsVisible, "subsequent load reuses and shows Tips");
+    assert.equal(state.tipsShowSeq, seqAfterFailure + 1);
+    assert.ok(saveList.hidden && !host.isVisible(saveList.label));
+  } finally {
+    globalThis.fetch = origLoadFetch;
+  }
 }
 bgm.destroy();
 layer.remove();

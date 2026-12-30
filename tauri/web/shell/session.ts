@@ -12,7 +12,7 @@ import { apiBase, fetchWithTimeout, sleep } from "./net";
 import { hideOpeningForCity, showMenu } from "./opening";
 import { requestAppExit } from "./process";
 import { state } from "./state";
-import { cachedCoreVersion, checkFrontendVersion, coreInfo, coreInfoReady, prepareGraphic, validateLoad, verifyCore } from "./version";
+import { cachedCoreVersion, checkFrontendVersion, coreInfo, coreInfoReady, prepareGraphic, verifyCore } from "./version";
 import {
   cancelEpochPresentation,
   closeAllPopupWindows,
@@ -24,6 +24,7 @@ import {
   openTipsWindow,
   openWindow,
   reapplyUiCloak,
+  reopenHiddenPopup,
   setHudVisible,
   showHintbarIfEnabled,
 } from "./windows";
@@ -484,17 +485,21 @@ interface CreateSessionArgs {
 }
 
 /** 新規ゲームのセッションを作る(`create_session`)。追加の指定はクエリパラメータでコアへ渡す。 */
-export async function createSession(args: CreateSessionArgs): Promise<void> {
+export async function createSession(args: CreateSessionArgs, caller?: string): Promise<void> {
   const playMode = args.playMode ?? PLAY_MODE_NORMAL;
   if (![PLAY_MODE_NORMAL, PLAY_MODE_SCENARIO, PLAY_MODE_TUTORIAL, PLAY_MODE_DIORAMA].includes(playMode)) throw "PLAY_MODE_FORBIDDEN";
   const scenarioId = args.scenarioId ?? null;
   await verifyCore();
-  if (scenarioId !== null) await validateLoad(scenarioId, true, args.acceptBalanceChange ?? false);
   await prepareGraphic();
   requireBackend();
   host.hide("topmenu");
-  closeAllPopupWindows();
-  beginInitialLoading(scenarioId === null && playMode === PLAY_MODE_NORMAL);
+  closeAllPopupWindows(caller);
+  try {
+    beginInitialLoading(scenarioId === null && playMode === PLAY_MODE_NORMAL);
+  } catch (error) {
+    if (caller) reopenHiddenPopup(caller);
+    throw error;
+  }
   state.isLoading = true;
   state.tutorialId = playMode === PLAY_MODE_TUTORIAL ? (args.tutorialId ?? "controls") : null;
   state.scenarioIntro = args.scenarioIntro ?? null;
@@ -514,22 +519,27 @@ export async function createSession(args: CreateSessionArgs): Promise<void> {
     ["asset_pack", args.assetPack],
   ];
   for (const [key, value] of optional) if (value !== null && value !== undefined) query.set(key, String(value));
-  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "create_session");
+  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "create_session", caller);
 }
 
 /** セーブデータを読み込んでゲームを始める(`start_load_game`)。 */
-export async function startLoadGame(args: { saveId: string; acceptBalanceChange?: boolean | null }): Promise<void> {
+export async function startLoadGame(args: { saveId: string; acceptBalanceChange?: boolean | null }, caller?: string): Promise<void> {
   const accepted = args.acceptBalanceChange ?? false;
-  await validateLoad(args.saveId, false, accepted);
+  await verifyCore();
   await prepareGraphic();
   requireBackend();
   host.hide("topmenu");
   // ロードを確定したら、前の都市に結び付いた詳細パネルなどを一掃する。
-  closeAllPopupWindows();
-  beginInitialLoading(false);
+  closeAllPopupWindows(caller);
+  try {
+    beginInitialLoading(false);
+  } catch (error) {
+    if (caller) reopenHiddenPopup(caller);
+    throw error;
+  }
   state.pendingLoadReveal = true;
   const query = new URLSearchParams({ save_id: args.saveId, accept_balance_change: String(accepted) });
-  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "start_load_game");
+  await postSessionStart(`${apiBase()}/api/v1/sessions?${query}`, "start_load_game", caller);
 }
 
 /** End the active game session (`end_session`) and return to the top menu immediately. */
@@ -553,18 +563,20 @@ export async function endSession(): Promise<void> {
   returnToTopmenu();
 }
 
-/** 開始の要求を送る。成功したら完了の判定をセッション監視に任せ、失敗したらトップメニューへ戻す。 */
-async function postSessionStart(url: string, what: string): Promise<void> {
+/** 開始の要求を送る。成功したら完了の判定をセッション監視に任せ、失敗したらトップメニューと呼び出し元へ戻す。 */
+async function postSessionStart(url: string, what: string, caller?: string): Promise<void> {
   let response: Response;
   try {
     response = await fetchWithTimeout(url, 60000, { method: "POST" });
   } catch (error) {
     abortInitialLoading();
+    if (caller) reopenHiddenPopup(caller);
     throw `[${what}] request failed: ${String(error)}`;
   }
   if (!response.ok) {
     console.error(`[${what}] failed: ${response.status}`);
     abortInitialLoading();
+    if (caller) reopenHiddenPopup(caller);
     await requireApiSuccess(response);
   }
   state.backendLoadComplete = true;

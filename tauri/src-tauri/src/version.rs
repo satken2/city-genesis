@@ -1,4 +1,3 @@
-use crate::errors::ApiFailure;
 use crate::state::SharedState;
 use serde_json::{json, Value};
 use std::path::PathBuf;
@@ -112,21 +111,6 @@ pub async fn prepare_graphic(state: &SharedState) -> Result<(), String> {
         tokio::time::sleep(Duration::from_millis(100)).await;
     }
     Err("IPC_CONTRACT_MISMATCH".into())
-}
-
-pub async fn validate_load(state: &SharedState, id: &str, scenario: bool, accepted: bool) -> Result<(), ApiFailure> {
-    verify_core(state).await?;
-    let base = state.lock().api_base_url.clone();
-    let mut url = reqwest::Url::parse(&format!("{}/api/v1/saves/", base.trim_end_matches('/'))).map_err(|e| e.to_string())?;
-    url.path_segments_mut().map_err(|_| "invalid API URL")?.pop_if_empty().push(id).push("validation");
-    let response = reqwest::Client::new().get(url).query(&[("scenario", scenario)]).timeout(Duration::from_secs(120))
-        .send().await.map_err(|e| e.to_string())?;
-    if !response.status().is_success() { return Err(ApiFailure::response(response).await); }
-    let data: Value = response.json().await.map_err(|e| e.to_string())?;
-    if data["compatibility"]["balance_changed"] == true && !accepted {
-        return Err("SAVE_BALANCE_CONFIRMATION_REQUIRED".into());
-    }
-    Ok(())
 }
 
 #[tauri::command]

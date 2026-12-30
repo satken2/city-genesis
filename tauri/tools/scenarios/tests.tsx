@@ -93,7 +93,7 @@ function saveMenuResponse(url: string, init?: RequestInit): Response | null {
     return new Response(JSON.stringify({ success: true, id: decodeURIComponent(scenarioSaveId) }));
   }
   if (url.endsWith("/api/v1/saves") && method === "GET") return new Response(JSON.stringify({ success: true, saves: savedGames }));
-  if (url.includes("/validation?scenario=false")) return new Response(JSON.stringify({ compatibility: { balance_changed: false } }));
+  if (url.includes("/validation?scenario=false&full=false")) return new Response(JSON.stringify({ compatibility: { balance_changed: false } }));
   if (saveId && method === "GET") {
     const found = savedGames[decodeURIComponent(saveId)];
     return found ? new Response(JSON.stringify({ save: found })) : new Response(JSON.stringify({ success: false }), { status: 404 });
@@ -117,7 +117,7 @@ globalThis.fetch = async (input, init) => {
   const saveMenu = saveMenuResponse(url, init);
   if (saveMenu) return saveMenu;
   if (url.endsWith("/api/v1/profile")) return new Response(JSON.stringify(profile));
-  if (url.includes("/validation?scenario=true")) return new Response(JSON.stringify(rejectLoad
+  if (url.includes("/validation?scenario=true&full=false")) return new Response(JSON.stringify(rejectLoad
     ? { code: "SAVE_CORRUPT", message: "corrupt" } : { compatibility: validation }), { status: rejectLoad ? 422 : 200 });
   if (url.includes("/thumbnail") && init?.method === "PUT") {
     thumbnailUploads.push({ url, contentType: headers.get("Content-Type"), body: init.body });

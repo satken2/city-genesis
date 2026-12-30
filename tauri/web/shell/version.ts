@@ -1,6 +1,5 @@
 /** 版情報と接続前の確認。`src-tauri/src/version.rs` の移植。 */
 import versionJson from "../../../version.json";
-import { requireApiSuccess } from "../../src/utils/api";
 import { DEVELOPMENT } from "./config";
 import { sendUiAction } from "./ipc";
 import { apiBase, fetchWithTimeout, sleep } from "./net";
@@ -74,16 +73,6 @@ export async function prepareGraphic(): Promise<void> {
     await sleep(100);
   }
   throw "IPC_CONTRACT_MISMATCH";
-}
-
-export async function validateLoad(id: string, scenario: boolean, accepted: boolean): Promise<void> {
-  await verifyCore();
-  const url = `${apiBase()}/api/v1/saves/${encodeURIComponent(id)}/validation?scenario=${scenario}`;
-  const response = await fetchWithTimeout(url, 120000);
-  await requireApiSuccess(response);
-  const data = (await response.json()) as Record<string, unknown>;
-  const compatibility = data.compatibility as Record<string, unknown> | undefined;
-  if (compatibility?.balance_changed === true && !accepted) throw "SAVE_BALANCE_CONFIRMATION_REQUIRED";
 }
 
 export function getFrontendStatus() {

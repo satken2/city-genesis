@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type AnimationEvent } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useTranslation } from "react-i18next";
-import { getInitialLoadingReady, startGameFromTips } from "../../utils/ipc";
+import { getInitialLoadingReady, getTipsState, startGameFromTips, type TipsState } from "../../utils/ipc";
 import { iconUrl } from "../hud/hudCommon";
 import "./TipsWindow.css";
 
@@ -140,13 +141,57 @@ function pickTip(currentIndex: number | null): ShownTip {
 
 export function TipsWindow() {
   const { t } = useTranslation();
-  const [shown, setShown] = useState(() => pickTip(null));
+  const [visible, setVisible] = useState(false);
+  const [shown, setShown] = useState<ShownTip | null>(null);
   const [fadePhase, setFadePhase] = useState<"visible" | "out" | "loading" | "in">("visible");
   const [ready, setReady] = useState(false);
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState(false);
   const [autoSwitchResetKey, setAutoSwitchResetKey] = useState(0);
   const startButtonRef = useRef<HTMLButtonElement>(null);
+  const lastShowSeqRef = useRef(0);
+  const currentIndexRef = useRef<number | null>(null);
+
+  const applyTipsState = useCallback((next: TipsState) => {
+    if (!next.visible) {
+      setVisible(false);
+      setReady(false);
+      setStarting(false);
+      setError(false);
+      return;
+    }
+    setVisible(true);
+    setReady(next.ready);
+    if (next.showSeq !== lastShowSeqRef.current) {
+      lastShowSeqRef.current = next.showSeq;
+      const picked = pickTip(currentIndexRef.current);
+      currentIndexRef.current = picked.index;
+      setShown(picked);
+      setFadePhase("visible");
+      setStarting(false);
+      setError(false);
+      setAutoSwitchResetKey((key) => key + 1);
+    }
+  }, []);
+
+  // Subscribe to persistent window visibility updates and catch up if opened before mount finished.
+  useEffect(() => {
+    let disposed = false;
+    let received = false;
+    const listener = getCurrentWindow().listen<TipsState>("tips:state", ({ payload }) => {
+      received = true;
+      if (!disposed) applyTipsState(payload);
+    });
+    void listener.then(() => getTipsState()).then((current) => {
+      if (!disposed && !received) applyTipsState(current);
+    }).catch((e) => {
+      console.error("Failed to read tips state:", e);
+    });
+    return () => {
+      disposed = true;
+      void listener.then((unlisten) => unlisten());
+    };
+  }, [applyTipsState]);
 
   const handleReload = useCallback(() => {
     if (TIPS_LIST.length <= 1 || document.hidden) return;
@@ -155,12 +200,13 @@ export function TipsWindow() {
   }, []);
 
   useEffect(() => {
+    if (!visible) return;
     const timer = setInterval(handleReload, 30_000);
     return () => clearInterval(timer);
-  }, [handleReload, autoSwitchResetKey]);
+  }, [visible, handleReload, autoSwitchResetKey]);
 
   useEffect(() => {
-    if (shown.introPos !== null) localStorage.setItem(INTRO_SHOWN_KEY, String(shown.introPos + 1));
+    if (shown && shown.introPos !== null) localStorage.setItem(INTRO_SHOWN_KEY, String(shown.introPos + 1));
   }, [shown]);
 
   const handleReloadClick = () => {
@@ -169,9 +215,10 @@ export function TipsWindow() {
   };
 
   const handleFadeEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target !== event.currentTarget) return;
+    if (event.target !== event.currentTarget || !shown) return;
     if (fadePhase === "out") {
       const next = pickTip(shown.index);
+      currentIndexRef.current = next.index;
       setShown(next);
       setFadePhase(TIPS_LIST[next.index].image ? "loading" : "in");
     } else if (fadePhase === "in") {
@@ -184,8 +231,9 @@ export function TipsWindow() {
     setFadePhase((phase) => phase === "loading" ? "in" : phase);
   };
 
-  // Keep checking whether rendering is ready so the Start button appears.
+  // Keep checking whether rendering is ready while visible so the Start button appears.
   useEffect(() => {
+    if (!visible) return;
     let disposed = false;
     let timer: ReturnType<typeof setTimeout>;
     const refresh = async () => {
@@ -200,7 +248,7 @@ export function TipsWindow() {
     };
     void refresh();
     return () => { disposed = true; clearTimeout(timer); };
-  }, []);
+  }, [visible]);
 
   const handleStart = async () => {
     if (!ready || starting) return;
@@ -215,8 +263,9 @@ export function TipsWindow() {
     }
   };
 
-  // Start on Enter or Space once ready, capturing so a previously focused reload button does not fire instead.
+  // Start on Enter or Space once ready while visible, capturing so a previously focused reload button does not fire instead.
   useEffect(() => {
+    if (!visible) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.key !== "Enter" && event.key !== " ") || event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
       const button = startButtonRef.current;
@@ -226,7 +275,9 @@ export function TipsWindow() {
     };
     window.addEventListener("keydown", onKeyDown, true);
     return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, []);
+  }, [visible]);
+
+  if (!visible || !shown) return null;
 
   const currentTip = TIPS_LIST[shown.index];
 

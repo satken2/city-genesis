@@ -378,6 +378,9 @@ fn switch_monitor(app: tauri::AppHandle, state: tauri::State<'_, SharedState>, d
     if let Some(topmenu) = app.get_webview_window("topmenu") {
         topmenu_placement(Some(monitor)).apply(&topmenu);
     }
+    if let Some(tips) = app.get_webview_window("tips") {
+        window::tips_placement(Some(monitor)).apply(&tips);
+    }
 
     let mut settings = settings::load_settings(&app);
     settings.monitor_index = new_index;
@@ -486,6 +489,7 @@ fn close_registered_window(
 #[tauri::command]
 async fn create_session(
     app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
     state: tauri::State<'_, SharedState>,
     scenario_id: Option<String>,
     language: Option<String>,
@@ -509,10 +513,6 @@ async fn create_session(
     );
 
     version::verify_core(state.inner()).await?;
-    if let Some(id) = &scenario_id {
-        version::validate_load(state.inner(), id, true, accept_balance_change.unwrap_or(false)).await?;
-    }
-
     version::prepare_graphic(state.inner()).await?;
     require_backend(state.inner())?;
 
@@ -520,10 +520,15 @@ async fn create_session(
         let _ = topmenu.hide();
     }
 
-    // Close all open popups (such as NewGameWindow).
-    window::close_all_popup_windows(&app, state.inner());
+    // Close all open popups (such as NewGameWindow), keeping the caller newest in hidden_lru
+    // so it can be restored if POST /api/v1/sessions fails with a validation or load error.
+    let caller_label = window.label();
+    window::close_all_popup_windows_ordered(&app, state.inner(), Some(caller_label));
 
-    begin_initial_loading(&app, state.inner(), scenario_id.is_none() && play_mode == PLAY_MODE_NORMAL)?;
+    if let Err(err) = begin_initial_loading(&app, state.inner(), scenario_id.is_none() && play_mode == PLAY_MODE_NORMAL) {
+        window::reopen_hidden_popup(&app, state.inner(), caller_label);
+        return Err(err.into());
+    }
 
     {
         let mut guard = state.lock();
@@ -579,16 +584,15 @@ async fn create_session(
         .timeout(Duration::from_secs(60))
         .send()
         .await
-        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("Session creation request failed: {e}") })?;
+        .map_err(|e| {
+            abort_session_start(&app, state.inner(), caller_label);
+            format!("Session creation request failed: {e}")
+        })?;
 
     if !res.status().is_success() {
         let error = ApiFailure::response(res).await;
         log::error!("[create_session] Failed to create session: {} {}", error.code, error.params);
-        abort_initial_loading(&app, state.inner());
-        {
-            let mut guard = state.lock();
-            guard.is_loading = false;
-        }
+        abort_session_start(&app, state.inner(), caller_label);
         return Err(error);
     }
     // Drain the response body before dropping so Windows/asyncio does not log ConnectionResetError (WinError 10054).
@@ -608,13 +612,14 @@ async fn create_session(
 #[tauri::command]
 async fn start_load_game(
     app: tauri::AppHandle,
+    window: tauri::WebviewWindow,
     state: tauri::State<'_, SharedState>,
     save_id: String,
     accept_balance_change: Option<bool>,
 ) -> Result<(), ApiFailure> {
     log::info!("[start_load_game] Starting load for save_id={}", save_id);
 
-    version::validate_load(state.inner(), &save_id, false, accept_balance_change.unwrap_or(false)).await?;
+    version::verify_core(state.inner()).await?;
     version::prepare_graphic(state.inner()).await?;
     require_backend(state.inner())?;
 
@@ -625,9 +630,13 @@ async fn start_load_game(
     // Close all open popups when loading is confirmed. Clear the load
     // screen itself and any previous session's detail panels, which become
     // unrelated to the loaded data when loading another save during a game.
-    window::close_all_popup_windows(&app, state.inner());
+    let caller_label = window.label();
+    window::close_all_popup_windows_ordered(&app, state.inner(), Some(caller_label));
 
-    begin_initial_loading(&app, state.inner(), false)?;
+    if let Err(err) = begin_initial_loading(&app, state.inner(), false) {
+        window::reopen_hidden_popup(&app, state.inner(), caller_label);
+        return Err(err.into());
+    }
     state.lock().pending_load_reveal = true;
 
 
@@ -644,16 +653,15 @@ async fn start_load_game(
         .timeout(Duration::from_secs(60))
         .send()
         .await
-        .map_err(|e| { abort_initial_loading(&app, state.inner()); format!("Load request failed: {e}") })?;
+        .map_err(|e| {
+            abort_session_start(&app, state.inner(), caller_label);
+            format!("Load request failed: {e}")
+        })?;
 
     if !res.status().is_success() {
         let error = ApiFailure::response(res).await;
         log::error!("[start_load_game] Failed to load save: {} {}", error.code, error.params);
-        abort_initial_loading(&app, state.inner());
-        {
-            let mut guard = state.lock();
-            guard.is_loading = false;
-        }
+        abort_session_start(&app, state.inner(), caller_label);
         return Err(error);
     }
     // Drain the response body before dropping so Windows/asyncio does not log ConnectionResetError (WinError 10054).
@@ -1494,8 +1502,14 @@ fn abort_initial_loading(app: &tauri::AppHandle, state: &SharedState) {
         let session = cleared_session_payload(guard.session_state.as_ref(), connected);
         emit_session_state_locked(app, &guard, None, &session, &Value::Null, connected);
     }
-    window::close_tips_window(app);
+    window::close_tips_window(app, state);
     opening::show_menu(app, state);
+}
+
+/// Abort a failed session creation/load and restore the caller popup so its inline error remains visible.
+fn abort_session_start(app: &tauri::AppHandle, state: &SharedState, caller_label: &str) {
+    abort_initial_loading(app, state);
+    window::reopen_hidden_popup(app, state, caller_label);
 }
 
 /// game:start only starts rendering preparation. game:reveal allows the display to become visible.
@@ -1683,6 +1697,16 @@ fn get_initial_loading_ready(state: tauri::State<'_, SharedState>) -> bool {
 }
 
 #[tauri::command]
+fn get_tips_state(state: tauri::State<'_, SharedState>) -> Value {
+    let guard = state.lock();
+    serde_json::json!({
+        "visible": guard.tips_visible,
+        "showSeq": guard.tips_show_seq,
+        "ready": guard.graphic_load_ready,
+    })
+}
+
+#[tauri::command]
 async fn close_tips_window(app: tauri::AppHandle, state: tauri::State<'_, SharedState>) -> Result<(), String> {
     let (needs_setup, loading_id) = {
         let guard = state.lock();
@@ -1699,7 +1723,7 @@ async fn close_tips_window(app: tauri::AppHandle, state: tauri::State<'_, Shared
         guard.awaiting_parameter_setup = needs_setup;
         guard.is_loading = needs_setup;
     }
-    window::close_tips_window(&app);
+    window::close_tips_window(&app, state.inner());
     if !needs_setup { show_game_controls(&app, state.inner()); }
     Ok(())
 }
@@ -1738,7 +1762,7 @@ fn return_to_topmenu(app: &tauri::AppHandle, state: &SharedState) -> u64 {
     window::cancel_epoch_presentation(app, state);
     window::close_all_popup_windows(app, state);
     let _ = window::dismiss_notification(app, state);
-    window::close_tips_window(app);
+    window::close_tips_window(app, state);
     window::close_parameter_setup_window(app);
     window::set_hud_visible(app, false);
     if let Some(hintbar) = app.get_webview_window("hintbar") { let _ = hintbar.hide(); }
@@ -2448,6 +2472,7 @@ pub fn run() {
             close_parameter_setup_window,
             close_tips_window,
             get_initial_loading_ready,
+            get_tips_state,
             hud_guide::hud_guide_active,
             hud_guide::finish_hud_guide,
             hud_guide::report_hud_guide_target,

@@ -3,6 +3,7 @@ use crate::messages::{EntityRef, NotificationPayload, OpenWindowPayload, WindowC
 use crate::state::{AppState, OpenWindowState, SharedState, WindowGeometry, MAX_HIDDEN_WINDOWS};
 use serde_json::{json, Value};
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::Mutex;
 use std::time::Duration;
 use tauri::{
     AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, Monitor, PhysicalPosition, PhysicalSize, Runtime, WebviewUrl,
@@ -1270,6 +1271,11 @@ fn popup_builder<'a>(app: &'a AppHandle, label: &str) -> WebviewWindowBuilder<'a
 /// 起動や子プロセスの準備を待たせず、先に生成したものから使えるようにする。
 pub fn prewarm_popups(app: AppHandle, state: SharedState) {
     std::thread::spawn(move || {
+        if !state.lock().shutdown.load(Ordering::Relaxed) {
+            if let Err(error) = ensure_tips_window(&app, &state) {
+                log::warn!("[tips] Prewarm failed: {error}");
+            }
+        }
         for _ in 0..3 {
             if state.lock().shutdown.load(Ordering::Relaxed) { break; }
             let label = next_popup_label();
@@ -1981,13 +1987,58 @@ pub fn discard_hidden_popup(app: &AppHandle, state: &SharedState, label: &str) -
 /// close_window_by_label for each open_windows entry so editing
 /// cleanup, such as returning to STATE_NORMAL, runs correctly.
 pub fn close_all_popup_windows(app: &AppHandle, state: &SharedState) {
-    let labels: Vec<String> = {
+    close_all_popup_windows_ordered(app, state, None);
+}
+
+/// Close all currently open popup windows, closing `prefer_last` last so it stays at the newest
+/// end of `hidden_lru` and can be restored via `reopen_hidden_popup` if session start fails.
+pub fn close_all_popup_windows_ordered(app: &AppHandle, state: &SharedState, prefer_last: Option<&str>) {
+    let mut labels: Vec<String> = {
         let guard = state.lock();
         guard.open_windows.keys().cloned().collect()
     };
+    if let Some(last) = prefer_last {
+        if let Some(pos) = labels.iter().position(|l| l == last) {
+            let item = labels.remove(pos);
+            labels.push(item);
+        }
+    }
     for label in labels {
         let _ = close_window_by_label(app, state, &label);
     }
+}
+
+/// Restore a hidden popup window (e.g., the caller of a failed session start) so inline errors
+/// rendered by that window remain visible to the player. Does nothing for non-popup or visible labels.
+pub fn reopen_hidden_popup(app: &AppHandle, state: &SharedState, label: &str) {
+    let meta = {
+        let mut guard = state.lock();
+        let Some(window) = guard.open_windows.get_mut(label) else {
+            return;
+        };
+        if !window.hidden {
+            return;
+        }
+        window.hidden = false;
+        let window_type = window.window_type.clone();
+        let entity_id = window
+            .entity
+            .as_ref()
+            .and_then(|e| e.id.as_ref())
+            .and_then(|id| id.parse::<i64>().ok());
+        guard.hidden_lru.retain(|l| l != label);
+        (window_type, entity_id)
+    };
+    reapply_ui_cloak(app, state);
+    if let Some(win) = app.get_webview_window(label) {
+        let _ = show_window(&win);
+        focus_window(&win);
+        reassert_topmost(app);
+    }
+    sync_system_menu_state(state, false);
+    let _ = app.emit_to("tutorial", "tutorial:window_visibility", serde_json::json!({
+        "label": label, "window": meta.0, "entity": meta.1, "visible": true
+    }));
 }
 
 /// Close visible non-headless popups when entering a gameplay interior visit so leftover outdoor windows
@@ -2097,11 +2148,21 @@ pub fn close_parameter_setup_window(app: &AppHandle) {
     }
 }
 
-/// Show the Tips of the Day window during initial loading; it waits for the Start button. Do nothing if already
-/// visible. Display a small 680x380 window at screen center. Create windows from an async command or worker thread.
-pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), String> {
-    if app.get_webview_window("tips").is_some() {
-        return Ok(());
+const TIPS_WIDTH: f64 = 680.0;
+const TIPS_HEIGHT: f64 = 380.0;
+
+/// Serialize lazy/prewarm creation of the persistent `tips` WebView window.
+static TIPS_INIT: Mutex<()> = Mutex::new(());
+
+pub fn tips_placement(monitor: Option<&Monitor>) -> Placement {
+    centered_on_monitor(monitor, TIPS_WIDTH, TIPS_HEIGHT)
+}
+
+/// Create the persistent hidden `tips` window once so session start can show it without WebView2 startup lag.
+fn ensure_tips_window(app: &AppHandle, state: &SharedState) -> Result<WebviewWindow, String> {
+    let _init_guard = TIPS_INIT.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(window) = app.get_webview_window("tips") {
+        return Ok(window);
     }
 
     let monitor_index = state.lock().current_monitor_index;
@@ -2110,9 +2171,6 @@ pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), Stri
         .unwrap_or_default()
         .into_iter()
         .collect();
-
-    let width = 680.0_f64;
-    let height = 380.0_f64;
 
     let builder = WebviewWindowBuilder::new(
         app,
@@ -2126,15 +2184,54 @@ pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), Stri
     .skip_taskbar(true)
     .resizable(false);
 
-    let window = build_placed(builder, centered_on_monitor(monitors.get(monitor_index), width, height), true)?;
+    let window = build_placed(builder, tips_placement(monitors.get(monitor_index)), false)?;
     log::info!("[tips] Window created: label={}", window.label());
+    Ok(window)
+}
+
+/// Show the persistent Tips of the Day window during initial loading; it waits for the Start button.
+/// Display a 680x380 window at screen center. Create on demand from an async command or worker thread
+/// if startup prewarm has not finished yet.
+pub fn open_tips_window(app: &AppHandle, state: &SharedState) -> Result<(), String> {
+    let (monitor_index, show_seq, ready) = {
+        let mut guard = state.lock();
+        guard.tips_visible = true;
+        guard.tips_show_seq += 1;
+        (guard.current_monitor_index, guard.tips_show_seq, guard.graphic_load_ready)
+    };
+    let window = ensure_tips_window(app, state)?;
+    let monitors: Vec<_> = app
+        .available_monitors()
+        .unwrap_or_default()
+        .into_iter()
+        .collect();
+    tips_placement(monitors.get(monitor_index)).apply(&window);
+    let _ = app.emit_to("tips", "tips:state", json!({
+        "visible": true,
+        "showSeq": show_seq,
+        "ready": ready,
+    }));
+    reapply_ui_cloak(app, state);
+    show_window(&window)?;
+    reassert_topmost(app);
+    log::info!("[tips] Window shown: label={} show_seq={}", window.label(), show_seq);
     Ok(())
 }
 
-/// Close Tips of the Day. Do nothing if absent.
-pub fn close_tips_window(app: &AppHandle) {
+/// Hide Tips of the Day for reuse across sessions. Do nothing if absent.
+pub fn close_tips_window(app: &AppHandle, state: &SharedState) {
+    let show_seq = {
+        let mut guard = state.lock();
+        guard.tips_visible = false;
+        guard.tips_show_seq
+    };
     if let Some(window) = app.get_webview_window("tips") {
-        dispose_window(&window, true);
+        let _ = app.emit_to("tips", "tips:state", json!({
+            "visible": false,
+            "showSeq": show_seq,
+            "ready": false,
+        }));
+        let _ = window.hide();
     }
 }
 

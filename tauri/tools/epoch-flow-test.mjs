@@ -7,44 +7,58 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
-// 初期ロードの準備完了は手動開始を保つ。
+// 初期ロードの準備完了は手動開始を保ち、非表示の待機中はポーリングしない。
 {
   const require = createRequire(import.meta.url);
   const tipsSource = await readFile(new URL("../src/components/tips/TipsWindow.tsx", import.meta.url), "utf8");
   const code = ts.transpileModule(tipsSource, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
-  let stateIndex = 0, queries = 0, starts = 0;
-  const effects = [], exports = {};
-  vm.runInNewContext(code, {
-    exports, console, setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
-    localStorage: { getItem: () => null, setItem: () => {} },
-    window: { addEventListener: () => {}, removeEventListener: () => {} },
-    require: (name) => {
-      // TipsWindow の3番目の useState(ready)だけを true にして、準備完了の画面を描く。
-      if (name === "react") return {
-        useState: (initial) => [stateIndex++ === 2 ? true : typeof initial === "function" ? initial() : initial, () => {}],
-        useEffect: (effect) => effects.push(effect),
-        useCallback: (callback) => callback,
-        useRef: (current) => ({ current }),
-      };
-      if (name === "react/jsx-runtime") return require(name);
-      if (name === "react-i18next") return { useTranslation: () => ({ t: (key) => key }) };
-      if (name.endsWith("/ipc")) return {
-        getInitialLoadingReady: async () => { queries++; return true; },
-        startGameFromTips: async () => { starts++; },
-      };
-      if (name.endsWith("/hudCommon")) return { iconUrl: () => "test-image" };
-      return { default: "test-image" };
-    },
-  });
-  const html = renderToStaticMarkup(exports.TipsWindow());
-  const cleanup = effects.map((effect) => effect());
-  await flush();
-  assert.equal(html.includes("tips.startGame"), true);
-  assert.equal(queries, 1);
-  assert.equal(starts, 0);
-  cleanup.forEach((fn) => fn?.());
+  for (const visible of [false, true]) {
+    let stateIndex = 0, queries = 0, starts = 0, tipsStateQueries = 0;
+    const effects = [], exports = {};
+    const presets = visible
+      ? [true, { index: 0, introPos: null }, "visible", true]
+      : [false, null, "visible", false];
+    vm.runInNewContext(code, {
+      exports, console, setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
+      localStorage: { getItem: () => null, setItem: () => {} },
+      window: { addEventListener: () => {}, removeEventListener: () => {} },
+      require: (name) => {
+        if (name === "react") return {
+          useState: (initial) => {
+            const idx = stateIndex++;
+            return [idx < presets.length ? presets[idx] : (typeof initial === "function" ? initial() : initial), () => {}];
+          },
+          useEffect: (effect) => effects.push(effect),
+          useCallback: (callback) => callback,
+          useRef: (current) => ({ current }),
+        };
+        if (name === "react/jsx-runtime") return require(name);
+        if (name === "react-i18next") return { useTranslation: () => ({ t: (key) => key }) };
+        if (name === "@tauri-apps/api/window") return {
+          getCurrentWindow: () => ({ listen: async () => () => {} }),
+        };
+        if (name.endsWith("/ipc")) return {
+          getInitialLoadingReady: async () => { queries++; return true; },
+          getTipsState: async () => { tipsStateQueries++; return { visible, showSeq: visible ? 1 : 0, ready: visible }; },
+          startGameFromTips: async () => { starts++; },
+        };
+        if (name.endsWith("/hudCommon")) return { iconUrl: () => "test-image" };
+        return { default: "test-image" };
+      },
+    });
+    const rendered = exports.TipsWindow();
+    const html = rendered ? renderToStaticMarkup(rendered) : "";
+    const cleanup = effects.map((effect) => effect());
+    await flush();
+    await flush();
+    assert.equal(html.includes("tips.startGame"), visible);
+    assert.equal(tipsStateQueries, 1);
+    assert.equal(queries, visible ? 1 : 0);
+    assert.equal(starts, 0);
+    cleanup.forEach((fn) => fn?.());
+  }
 }
 
 // 計算前の同期と花火の打ち終わりを別々に待ち、実行IDの照合・通信失敗時の解放を両方で検査する。

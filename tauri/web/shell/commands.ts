@@ -143,12 +143,12 @@ const commands: Record<string, Command> = {
     });
   },
   close_registered_window: (_caller, args) => closeWindowsByType(stringArg(args, "windowType", "close_registered_window")),
-  start_load_game: (_caller, args) =>
-    startLoadGame({ saveId: stringArg(args, "saveId", "start_load_game"), acceptBalanceChange: args.acceptBalanceChange as boolean | null }),
+  start_load_game: (caller, args) =>
+    startLoadGame({ saveId: stringArg(args, "saveId", "start_load_game"), acceptBalanceChange: args.acceptBalanceChange as boolean | null }, caller),
   get_frontend_status: () => getFrontendStatus(),
   get_core_version: () => coreInfo(),
   get_steam_persona_name: () => null,
-  create_session: (_caller, args) => createSession(args),
+  create_session: (caller, args) => createSession(args, caller),
   end_session: () => endSession(),
   exit_app: () => {
     setTimeout(requestAppExit, 0);
@@ -174,6 +174,7 @@ const commands: Record<string, Command> = {
   close_parameter_setup_window: () => closeParameterSetupWindow(),
   close_tips_window: () => closeTipsAndReveal(),
   get_initial_loading_ready: () => state.graphicLoadReady,
+  get_tips_state: () => ({ visible: state.tipsVisible, showSeq: state.tipsShowSeq, ready: state.graphicLoadReady }),
   reset_window_geometries: () => resetWindowGeometries(),
   prepare_scenario_terrain_editor: (_caller, args) =>
     prepareScenarioTerrainEditor({ scenarioId: stringArg(args, "scenarioId", "prepare_scenario_terrain_editor") }),

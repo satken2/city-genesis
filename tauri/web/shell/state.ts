@@ -130,6 +130,8 @@ export const state = {
   loadingId: 0,
   backendLoadComplete: false,
   graphicLoadReady: false,
+  tipsVisible: false,
+  tipsShowSeq: 0,
   needsParameterSetup: false,
   awaitingParameterSetup: false,
   loadingStarted: false,

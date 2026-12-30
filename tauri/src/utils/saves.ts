@@ -188,10 +188,10 @@ export async function uploadScenarioThumbnail(apiBaseUrl: string, scenarioId: st
   });
 }
 
-/** Complete validation/confirmation before switching cities/windows. The core rechecks immediately before loading too. */
+/** Complete metadata/compatibility validation and balance confirmation before switching cities/windows. The core runs full archive validation during POST /api/v1/sessions. */
 export async function prepareSaveLoad(apiBaseUrl: string, id: string, scenario: boolean, t: TFunction): Promise<boolean> {
   const result = await fetchApi<{ compatibility: SaveCompatibility }>(
-    buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(id)}/validation?scenario=${scenario}`),
+    buildApiUrl(apiBaseUrl, `/api/v1/saves/${encodeURIComponent(id)}/validation?scenario=${scenario}&full=false`),
     { cache: "no-store" },
   );
   if (!result.compatibility.balance_changed) return true;

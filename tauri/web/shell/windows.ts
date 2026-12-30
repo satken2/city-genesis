@@ -586,8 +586,9 @@ export async function openWindow(payload: OpenWindowPayload): Promise<void> {
   syncSystemMenuState(false);
 }
 
-/** 常駐画面に続けて読み込む。用途を割り当てるまではコンテキストを持たない。 */
+/** 常駐画面に続けて読み込む。Tips と汎用ポップアップは非表示で用意し、表示時の iframe 起動待ちを省く。 */
 export function prewarmPopups(): void {
+  ensureTipsWindow();
   for (let i = 0; i < 3 && state.hiddenLru.length < MAX_HIDDEN_WINDOWS; i++) {
     const label = `popup-${nextWindowId++}`;
     host.createWindow(label, { url: appUrl(), placement: centeredOnMonitor(800, 600), visible: false });
@@ -776,8 +777,35 @@ export function onWindowDestroyed(label: string): void {
   emit("popup-count-changed", {});
 }
 
-export function closeAllPopupWindows(): void {
-  for (const label of [...state.openWindows.keys()]) closeWindowByLabel(label);
+export function closeAllPopupWindows(preferLast?: string): void {
+  const labels = [...state.openWindows.keys()];
+  if (preferLast) {
+    const index = labels.indexOf(preferLast);
+    if (index >= 0) {
+      labels.splice(index, 1);
+      labels.push(preferLast);
+    }
+  }
+  for (const label of labels) closeWindowByLabel(label);
+}
+
+/** セッション開始が失敗したとき、直前に隠した呼び出し元ポップアップを戻してエラー表示を見せる。 */
+export function reopenHiddenPopup(label: string): void {
+  const window = state.openWindows.get(label);
+  if (!window || !window.hidden) return;
+  window.hidden = false;
+  state.hiddenLru = state.hiddenLru.filter((hidden) => hidden !== label);
+  reapplyUiCloak();
+  host.show(label);
+  host.focus(label);
+  syncSystemMenuState(false);
+  const entityId = window.entity?.id ? Number.parseInt(window.entity.id, 10) : null;
+  emitTo("tutorial", "tutorial:window_visibility", {
+    label,
+    window: window.windowType,
+    entity: Number.isNaN(entityId) ? null : entityId,
+    visible: true,
+  });
 }
 
 /** プレイ中の室内訪問に入ったとき、ヘッドレス制御以外の表示中ポップアップを閉じる(`close_non_headless_popup_windows`)。 */
@@ -816,19 +844,32 @@ export function closeParameterSetupWindow(): void {
   host.destroy("parameter-setup");
 }
 
-/** 初期ロードの Tips のウィンドウ。開始ボタンを待つ。 */
-export function openTipsWindow(): void {
+function ensureTipsWindow(): void {
   if (host.hasWindow("tips")) return;
   host.createWindow("tips", {
     url: appUrl(""),
     placement: centeredOnMonitor(TIPS_WIDTH, TIPS_HEIGHT),
-    visible: true,
+    visible: false,
     title: "Today's Tips",
   });
 }
 
+/** 初期ロードの Tips のウィンドウ。開始ボタンを待つ。常駐させて非表示から再利用する。 */
+export function openTipsWindow(): void {
+  state.tipsVisible = true;
+  state.tipsShowSeq += 1;
+  ensureTipsWindow();
+  host.place("tips", centeredOnMonitor(TIPS_WIDTH, TIPS_HEIGHT));
+  emitTo("tips", "tips:state", { visible: true, showSeq: state.tipsShowSeq, ready: state.graphicLoadReady });
+  host.show("tips");
+  reapplyUiCloak();
+}
+
 export function closeTipsWindow(): void {
-  host.destroy("tips");
+  state.tipsVisible = false;
+  if (!host.hasWindow("tips")) return;
+  emitTo("tips", "tips:state", { visible: false, showSeq: state.tipsShowSeq, ready: false });
+  host.hide("tips");
 }
 
 /** 通知を待ち行列に積み、表示中でなければ表示を始める(`enqueue_notification`)。 */

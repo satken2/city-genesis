@@ -67,6 +67,8 @@ pub struct AppState {
     pub loading_id: u64,
     pub backend_load_complete: bool,
     pub graphic_load_ready: bool,
+    pub tips_visible: bool,
+    pub tips_show_seq: u64,
     pub needs_parameter_setup: bool,
     /// Suppress the HUD during initial setup; enable normal interaction after setup completes.
     pub awaiting_parameter_setup: bool,
@@ -178,6 +180,8 @@ impl SharedState {
             loading_id: 0,
             backend_load_complete: false,
             graphic_load_ready: false,
+            tips_visible: false,
+            tips_show_seq: 0,
             needs_parameter_setup: false,
             awaiting_parameter_setup: false,
             loading_started: false,
