@@ -272,7 +272,12 @@ public static partial class OpenSpaceLayout
         {
             Waterfront w = OpenWaterfront(p, sizes, heights, shore);
             if (w == null || w.Land.IsEmpty) return;
-            if (LayShorePlant(w, recipe, seed, intake) || !intake) return;
+            if (LayShorePlant(w, recipe, seed, intake) || !intake)
+            {
+                if (!p.Props.Exists(prop => prop.Unit) && SingleUnit(p, w.Y.F, w.Land, recipe.Train[0].part, sizes))
+                    Emit(p, w.Y.F, w.Land, "floor", .012f);
+                return;
+            }
             p.Props.Clear(); p.Surfaces.Clear(); p.Spans.Clear();
         }
     }

@@ -466,6 +466,12 @@ public static partial class OpenSpaceLayout
         /// <summary>Emit the roads, the gate, and the yard lights along the cross roads.</summary>
         public void Close()
         {
+            // 門も設備として描画するため、門を追加する前に主設備の有無を判定する。
+            if (!Plan.Props.Exists(p => p.Unit))
+            {
+                string part = Array.Find(StandaloneUnits, Sizes.ContainsKey);
+                if (part != null && SingleUnit(Plan, F, Site, part, Sizes)) return;
+            }
             double gateT = F.FrontAt(GateS) + FacilityFenceInset;
             Plan.Gate = F.World(GateS, gateT);
             Add("gate", GateS, gateT, 0, -1, true);
@@ -580,6 +586,9 @@ public static partial class OpenSpaceLayout
 
     /// <summary>What a utility plant falls back to on a site none of its rows fit. A model folder holds only its own plant's.</summary>
     static readonly string[] SmallUnits = { "site_regulator", "site_switchgear", "site_booster", "site_digester" };
+
+    // その施設が持つ部品のうち、単独でも用途が分かるものを優先順に一つだけ選ぶ。
+    static readonly string[] StandaloneUnits = { "site_genset", "site_furnace", "site_plant", "site_pump", "site_tank" };
 
     static void UtilityPlant(Plan p, int modelType, uint seed, IReadOnlyDictionary<string, Vector2> sizes)
     {

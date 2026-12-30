@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Use the main DLL and actual FBXs in an isolated Unity project to verify placement invariants and rendering.
 public static class OpenSpaceQA
@@ -54,6 +55,43 @@ public static class OpenSpaceQA
         =>layout.GetMethod("Create").Invoke(null,new object[]{polygon,model,seed,density,model==12?Sizes(parts):null,null,null});
     static object Build(object plan,Dictionary<string,GameObject> parts,Vector3 center,bool terrain)
         =>builder.GetMethod("Build").Invoke(null,new object[]{plan,parts,center,terrain,null,null,null,null,null});
+
+    static void CheckSmallSites()
+    {
+        Vector2[] Lot(float front, float depth, float left, float right) =>
+            new[] { Vector2.zero, new Vector2(front, 0), new Vector2(right, depth), new Vector2(left, depth) };
+        object Create(Vector2[] site, int model, Dictionary<string,Vector2> sizes) =>
+            layout.GetMethod("Create").Invoke(null, new object[] { site, model, .2f, .5f, sizes, new Dictionary<string,float>(), null });
+
+        // 門や植栽だけでは合格にしない。モデルの四隅も縮尺を反映して敷地内にあるか検査する。
+        void Check(Vector2[] site, int model, string part, float width, float depth, bool shrink = false)
+        {
+            var plan = Create(site, model, new Dictionary<string,Vector2> { [part] = new Vector2(width, depth) });
+            var prop = ((IEnumerable)Field(plan,"Props")).Cast<object>().FirstOrDefault(p => (string)Field(p,"Part") == part);
+            Require(prop != null && (bool)Field(prop,"Unit"), "Missing unit " + part);
+            var scale = (Vector3)Field(prop,"Scale");
+            Require(scale == Vector3.one * scale.x && (shrink ? scale.x > 0 && scale.x < 1 : scale.x == 1), "Scale " + part);
+            var center = (Vector2)Field(prop,"Position");
+            var forward = (Vector2)Field(prop,"Forward");
+            var u = new Vector2(forward.y, -forward.x) * (width * scale.x * .5f);
+            var v = forward * (depth * scale.z * .5f);
+            var corners = new[] { center-u-v, center+u-v, center+u+v, center-u+v };
+            Require((bool)layout.GetMethod("ContainsPolygon").Invoke(null, new object[] { site, corners }), "Outside " + part);
+        }
+
+        Check(new[] { new Vector2(-3.506f,8.202f), new Vector2(-4.156f,-6.528f), new Vector2(4.697f,-6.918f),
+            new Vector2(5.017f,.318f), new Vector2(2.307f,.438f), new Vector2(2.641f,7.930f) }, 20, "site_hut1", 6.9f, 6.7f);
+        Check(Lot(6,6,0,6), 19, "site_canopy", 8, 8, true);
+        Check(Lot(14,40,4,10), 22, "site_genset", 6, 9.12f);
+        Check(Lot(94,376,17,111), 24, "site_furnace", 34, 24.04f);
+        Check(Lot(80,14,22.5f,57.5f), 26, "site_plant", 8.46f, 9);
+        Check(Lot(84,15,24,60), 32, "site_pump", 9, 6.5f);
+        Check(Lot(6,6,0,6), 37, "site_tank", 15.2f, 15.24f, true);
+        var parking = Create(Lot(10,6,0,10), 10, null);
+        Require(((ICollection)Field(parking,"ParkingBays")).Count > 0, "Missing small parking bay");
+        var rotary = Create(Lot(11,46,0,11), 11, null);
+        Require(((IEnumerable)Field(rotary,"Props")).Cast<object>().Any(p => (string)Field(p,"Part") == "site_shelter"), "Missing boarding shelter");
+    }
 
     static void CheckStadium(Dictionary<string,GameObject> sports, string output)
     {
@@ -163,7 +201,11 @@ public static class OpenSpaceQA
                 foreach(string dir in new[]{"Temp/bin/Debug","Library/ScriptAssemblies","Assets/Plugins"})
                 {string file=Path.Combine(root,dir,new AssemblyName(e.Name).Name+".dll");if(File.Exists(file))return Assembly.LoadFrom(file);}return null;};
             var assembly=Assembly.LoadFrom(root+"/Temp/bin/Debug/Assembly-CSharp.dll");
+            GraphicsSettings.defaultRenderPipeline = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
+            Require(GraphicsSettings.defaultRenderPipeline != null, "Missing render pipeline");
+            QualitySettings.renderPipeline = GraphicsSettings.defaultRenderPipeline;
             layout=assembly.GetType("OpenSpaceLayout");builder=assembly.GetType("OpenSpaceBuildingMeshBuilder");polygonUtils=assembly.GetType("PolygonUtils");
+            CheckSmallSites();
             var cases=new Dictionary<string,Vector2[]> {
                 {"rectangle",new[]{new Vector2(-25,-20),new Vector2(25,-20),new Vector2(25,20),new Vector2(-25,20)}},
                 {"trapezoid",new[]{new Vector2(-25,-20),new Vector2(25,-20),new Vector2(15,20),new Vector2(-12,20)}},
@@ -366,15 +408,28 @@ public static class OpenSpaceQA
             if(!importer.isReadable){importer.isReadable=true;importer.SaveAndReimport();}
             parts[Path.GetFileNameWithoutExtension(f)]=AssetDatabase.LoadAssetAtPath<GameObject>(path);
         }
-        // The station-front roundabout tree keeps its budget; park trees are instanced and follow the validator's budget.
-        if(variant==3002 && parts.TryGetValue("site_tree",out var tree))
-        {
-            var treeMesh=tree.GetComponentInChildren<MeshFilter>().sharedMesh;
-            Require(treeMesh.triangles.Length/3==158,"Tree triangle budget changed");
-            var foliage=Array.Find(tree.GetComponentInChildren<MeshRenderer>().sharedMaterials,m=>m.name=="PROP_LEAF_GREEN");
-            Require(foliage!=null && foliage.mainTexture!=null,"Tree foliage texture missing");
-        }
+        if (variant == 3002) CheckRotaryTree(parts);
         return parts;
+    }
+
+    static void CheckRotaryTree(Dictionary<string,GameObject> parts)
+    {
+        // FBX内の葉の名前は取り込み時に共有材質に置き換わる。通常・接写では頂点色Aが0の面に小枝の抜き画像を使う。
+        var leaves = AssetDatabase.LoadAssetAtPath<Material>("Assets/Models/Materials/PROP_BROADLEAF_TWIGS.mat");
+        Require(leaves != null && leaves.shader.name == "CityGenesis/Foliage" && !ShaderUtil.ShaderHasError(leaves.shader), "Invalid broadleaf shader");
+        Require(leaves.mainTexture != null && leaves.GetTexture("_LeafMap") != null, "Missing broadleaf color or twig texture");
+        foreach (var (name, budget) in new[] { ("site_tree", 280), ("site_tree_close", 1546), ("site_tree_far", 120) })
+        {
+            Require(parts.TryGetValue(name, out var tree) && tree != null, "Missing " + name);
+            var mesh = tree.GetComponentInChildren<MeshFilter>().sharedMesh;
+            int triangles = mesh.triangles.Length / 3;
+            Require(triangles > 0 && triangles <= budget, $"{name} triangles {triangles}, budget {budget}");
+            var materials = tree.GetComponentInChildren<MeshRenderer>().sharedMaterials;
+            Require(materials.Contains(leaves), name + " is missing the shared broadleaf material");
+            Require(materials.All(m => m != null && m.shader.name != "Hidden/InternalErrorShader"), name + " has an unresolved material");
+            var colors = mesh.colors32;
+            Require(colors.Length == mesh.vertexCount && colors.Any(c => c.a == 0) == (name != "site_tree_far"), name + " leaf cards");
+        }
     }
     // size is the half height of the view in meters, and scale multiplies the image resolution (large sites need both to show court lines).
     static void Render(Mesh mesh,Material[] materials,string file,float size=34,int scale=1)
@@ -383,10 +438,12 @@ public static class OpenSpaceQA
         var renderer=go.AddComponent<MeshRenderer>();var mats=new Material[materials.Length];
         for(int i=0;i<mats.Length;i++)
         {
-            mats[i]=new Material(Shader.Find("Standard"));mats[i].color=materials[i].HasProperty("_Color")?materials[i].color:Color.gray;
+            // 葉を汎用シェーダーに置き換えると小枝の透明部分まで板として描かれる。
+            if (materials[i].shader.name == "CityGenesis/Foliage") { mats[i] = new Material(materials[i]); continue; }
+            mats[i]=new Material(Shader.Find("Universal Render Pipeline/Lit"));mats[i].color=materials[i].HasProperty("_Color") || materials[i].HasProperty("_BaseColor") ? materials[i].color : Color.gray;
             mats[i].mainTexture=materials[i].mainTexture;
             mats[i].mainTextureScale=materials[i].mainTextureScale;mats[i].mainTextureOffset=materials[i].mainTextureOffset;
-            mats[i].SetFloat("_Glossiness",.1f);
+            mats[i].SetFloat("_Smoothness",.1f);
         }
         renderer.sharedMaterials=mats;
         var light=new GameObject("Sun").AddComponent<Light>();light.type=LightType.Directional;light.intensity=1.1f;light.transform.rotation=Quaternion.Euler(48,-30,0);

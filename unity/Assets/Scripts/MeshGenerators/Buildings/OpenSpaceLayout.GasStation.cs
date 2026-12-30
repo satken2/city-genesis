@@ -57,9 +57,14 @@ public static partial class OpenSpaceLayout
             if (GasForecourt(y, seed, building, parking, bays)) break;
             p.Props.RemoveRange(props, p.Props.Count - props);
             p.Surfaces.RemoveRange(surfaces, p.Surfaces.Count - surfaces);
-            y = null;
+            if (building != null) continue;
+
+            // 実寸なら通常の屋根と車を使える。縮小時は車や縁の帯がはみ出さないよう給油場だけを残す。
+            if (!sizes.TryGetValue("site_canopy", out var bay) || !FitSingle(lot, bay, out var at, out float scale)) return;
+            if (scale == 1 && GasCanopy(y, seed, bay, at.X - bay.x * .5, at.Y - bay.y * .5, 1, 1)) break;
+            p.Props.Add(SingleProp(f, "site_canopy", at, scale));
+            return;
         }
-        if (y == null) return;
         // Nothing stands or parks in the mouth of a driveway.
         foreach (var driveway in driveways) y.Take(Rect(driveway.EnvelopeInternal.MinX, edge - .5, driveway.EnvelopeInternal.MaxX, edge + LotAisle));
         GasService(y, seed);
@@ -102,6 +107,13 @@ public static partial class OpenSpaceLayout
         int rows = (int)Math.Ceiling(room / (double)maxCols), cols = (int)Math.Ceiling(room / (double)rows);
         double left = (env.MinX + (beside ? sideEnd : env.MaxX) - cols * bay.x) * .5;
         double top = env.MinY + Math.Min(LotAisle, (beside ? env.MaxY : frontEnd) - env.MinY - rows * bay.y);
+        if (!GasCanopy(y, seed, bay, left, top, rows, cols)) return false;
+        if (building == "site_store") LotFront(y, seed, shopS, shopFront, shop.x);
+        return true;
+    }
+
+    static bool GasCanopy(FacilityYard y, uint seed, Vector2 bay, double left, double top, int rows, int cols)
+    {
         var roofed = new List<Geometry>();
         var stands = new bool[rows, cols];
         bool turned = rows > cols;
@@ -134,7 +146,6 @@ public static partial class OpenSpaceLayout
                     }
         // The fueling pad: newer concrete under the canopy and a little beyond its drip line.
         Emit(y.Plan, y.F, And(OverlayNGRobust.Union(roofed).Buffer(.6, new BufferParameters { JoinStyle = JoinStyle.Mitre }), y.Field), "site_pad", .012f);
-        if (building == "site_store") LotFront(y, seed, shopS, shopFront, shop.x);
         return true;
     }
 

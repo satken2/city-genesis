@@ -9,6 +9,14 @@ if (!$UnityExe) {
 }
 $qaRoot = Join-Path $unityRoot 'Temp/OpenSpaceQA'
 New-Item -ItemType Directory -Path "$qaRoot/Assets/Editor", "$qaRoot/ProjectSettings" -Force | Out-Null
+New-Item -ItemType Directory -Path "$qaRoot/Packages", "$qaRoot/Assets/Settings" -Force | Out-Null
+$manifest = Get-Content "$unityRoot/Packages/manifest.json" -Raw | ConvertFrom-Json
+$manifest.dependencies.PSObject.Properties.Remove('com.rlabrecque.steamworks.net')
+$manifest.dependencies.PSObject.Properties.Remove('com.siccity.gltfutility')
+$manifest | ConvertTo-Json -Depth 10 | Set-Content "$qaRoot/Packages/manifest.json"
+foreach ($name in 'PC_RPAsset.asset', 'PC_Renderer.asset', 'DefaultVolumeProfile.asset', 'UniversalRenderPipelineGlobalSettings.asset') {
+    Copy-Item "$unityRoot/Assets/Settings/$name*" "$qaRoot/Assets/Settings" -Force
+}
 Copy-Item "$unityRoot/ProjectSettings/ProjectVersion.txt" "$qaRoot/ProjectSettings/ProjectVersion.txt" -Force
 Copy-Item "$PSScriptRoot/OpenSpaceQA.cs" "$qaRoot/Assets/Editor/OpenSpaceQA.cs" -Force
 Copy-Item "$unityRoot/Assets/Editor/ModelPrefabGenerator.cs" "$qaRoot/Assets/Editor/ModelPrefabGenerator.cs" -Force

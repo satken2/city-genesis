@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NetTopologySuite.Geometries;
+using NetTopologySuite.Geometries.Prepared;
 using NetTopologySuite.Operation.Buffer;
 using NetTopologySuite.Operation.Overlay;
 using NetTopologySuite.Operation.OverlayNG;
@@ -129,11 +130,70 @@ public static partial class OpenSpaceLayout
         if (modelType == Constants.MODEL_NUCLEAR_PLANT) { NuclearPlant(plan, seed, partSizes, partHeights, shore); return plan; }
         if (modelType == Constants.MODEL_WELL_FIELD) { WellField(plan, seed, partSizes, partHeights); return plan; }
         if (modelType == Constants.MODEL_INLAND_OIL_TERMINAL) { InlandOilTerminal(plan, seed, partSizes, partHeights); return plan; }
-        var grid = MakeGrid(polygon);
-        if (grid.Entry < 0) return plan;
-        if (modelType == Constants.MODEL_PARKING) Parking(plan, grid);
-        else if (modelType == Constants.MODEL_ROTARY) Rotary(plan, grid, seed);
+        if (modelType == Constants.MODEL_PARKING)
+        {
+            var grid = MakeGrid(polygon);
+            if (grid.Entry >= 0) Parking(plan, grid);
+            if (plan.ParkingBays.Count == 0) SingleParkingBay(plan, grid);
+        }
+        else if (modelType == Constants.MODEL_ROTARY) Rotary(plan, seed);
         return plan;
+    }
+
+    // 通常配置が空のときだけ、接道辺に沿う外接矩形の中央と周囲の計9点を実寸で試す。
+    // どこにも入らなければ、凹形でも敷地内にある点に固定し、縮尺だけを6回の二分探索で求める。
+    static bool FitSingle(Geometry site, Vector2 size, out Coordinate center, out float scale)
+    {
+        center = null;
+        scale = 1;
+        if (site == null || site.IsEmpty || size.x <= 0 || size.y <= 0) return false;
+        var region = PreparedGeometryFactory.Prepare(site);
+        var env = site.EnvelopeInternal;
+        bool FitsAt(Coordinate at, float ratio)
+        {
+            double w = size.x * ratio * .5, h = size.y * ratio * .5;
+            return region.Covers(Rect(at.X - w, at.Y - h, at.X + w, at.Y + h));
+        }
+        float upper = (float)Math.Min(1, Math.Min(env.Width / size.x, env.Height / size.y));
+        if (upper >= 1)
+        {
+            // 奥行きの浅い台形でも、手前の候補の端が接道辺を越えないよう移動量を抑える。
+            double Offset(double span, float length) =>
+                Math.Min(span * .25, Math.Max(0, (span - length) * .5 - BOUNDARY_TOLERANCE));
+            double dx = Offset(env.Width, size.x), dy = Offset(env.Height, size.y);
+            var offsets = new[] { 0, -1, 1 };
+            foreach (int row in offsets)
+                foreach (int col in offsets)
+                {
+                    center = new Coordinate(env.MinX + env.Width * .5 + col * dx, env.MinY + env.Height * .5 + row * dy);
+                    if (FitsAt(center, 1)) return true;
+                }
+        }
+        center = site.InteriorPoint.Coordinate;
+        scale = 0;
+        for (int i = 0; i < 6; i++)
+        {
+            float mid = (scale + upper) * .5f;
+            if (FitsAt(center, mid)) scale = mid;
+            else upper = mid;
+        }
+        return scale > 0;
+    }
+
+    static Prop SingleProp(Frame frame, string part, Coordinate at, float scale, bool unit = true) =>
+        new Prop { Part = part, Position = frame.World(at.X, at.Y), Forward = -frame.V,
+            Unit = unit, Fitted = true, Scale = Vector3.one * scale };
+
+    // 付帯物だけ残ると主設備の置き場と重なるため、単独配置には元の配置の車路や小物を引き継がない。
+    static bool SingleUnit(Plan plan, Frame frame, Geometry site, string part, IReadOnlyDictionary<string, Vector2> sizes)
+    {
+        if (!sizes.TryGetValue(part, out var size)
+            || !FitSingle(site, size, out var center, out float scale)) return false;
+        plan.Props.Clear();
+        plan.Spans.Clear();
+        plan.Surfaces.Clear();
+        plan.Props.Add(SingleProp(frame, part, center, scale));
+        return true;
     }
     static Grid MakeGrid(Vector2[] polygon)
     {
@@ -204,13 +264,28 @@ public static partial class OpenSpaceLayout
                 if(!g.Inside[y*g.Width+x] || !g.Inside[(y+1)*g.Width+x]) continue;
                 var q=g.Box(x+.06f,y+.06f,.88f,1.88f);
                 if(!ContainsPolygon(p.Polygon,q)) continue;
-                p.ParkingBays.Add(q);
-                Line(p,q[0],q[3],.10f); Line(p,q[1],q[2],.10f);
                 bool forward=y%6==2;
-                Line(p,forward?q[3]:q[0],forward?q[2]:q[1],.10f);
-                p.Props.Add(new Prop {Part="site_stop",Position=g.Point(x+.5f,forward?y+1.7f:y+.3f),Forward=forward?g.V:-g.V});
+                AddParkingBay(p, q, forward, g.V, 1);
             }
         }
+    }
+    static void AddParkingBay(Plan p, Vector2[] q, bool forward, Vector2 inward, float scale)
+    {
+        p.ParkingBays.Add(q);
+        Line(p,q[0],q[3],.10f * scale); Line(p,q[1],q[2],.10f * scale);
+        Vector2 a = forward ? q[3] : q[0], b = forward ? q[2] : q[1];
+        Line(p,a,b,.10f * scale);
+        Vector2 nose = forward ? inward : -inward;
+        p.Props.Add(new Prop { Part = "site_stop", Position = (a + b) * .5f - nose * (.24f * CellSize * scale),
+            Forward = nose, Scale = Vector3.one * scale });
+    }
+
+    static void SingleParkingBay(Plan p, Grid g)
+    {
+        var frame = new Frame { O = g.Origin, U = g.U, V = g.V };
+        if (!FitSingle(LocalSite(p, frame), new Vector2(CellSize, 2 * CellSize), out var at, out float scale)) return;
+        var q = g.Box((float)at.X / CellSize - .44f * scale, (float)at.Y / CellSize - .94f * scale, .88f * scale, 1.88f * scale);
+        AddParkingBay(p, q, true, g.V, scale);
     }
     static uint Hash(uint x) {unchecked {x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^(x>>16);}}
     // ------------------------------------------------------------------ Station forecourt roundabout
@@ -391,13 +466,20 @@ public static partial class OpenSpaceLayout
         }
     }
 
-    static void Rotary(Plan p, Grid g, uint seed)
+    static void Rotary(Plan p, uint seed)
     {
-        var f = new Frame {O = (p.Polygon[0] + p.Polygon[1]) * .5f, U = g.U, V = g.V};
+        Vector2 u = (p.Polygon[1] - p.Polygon[0]).normalized;
+        var f = new Frame { O = (p.Polygon[0] + p.Polygon[1]) * .5f, U = u, V = new Vector2(-u.y, u.x) };
         Geometry site = LocalSite(p, f);
-        if (site == null || site.Area < 60) return;
+        if (site == null) return;
         var env = site.EnvelopeInternal;
         double halfFront = Vector2.Distance(p.Polygon[0], p.Polygon[1]) * .5;
+        // 車道の幅だけ内側に寄せても島が残る寸法がなければ、周回路の形状計算を省く。
+        if (Math.Min(env.Width, env.Height) <= 2 * (LaneWidth + 1.6))
+        {
+            RotaryFallback(p, f, site, halfFront);
+            return;
+        }
         // Shape variation comes from visual_variant2: left/right sidewalk widths, front/station-side plaza depths, four outer corner radii, and access positions.
         double[][] tries = {
             new[]{3.5 + 1.5 * Rand(seed, 1), 4.5 + 1.5 * Rand(seed, 2), 7.5 + 2.5 * Rand(seed, 3), 6 + 7 * Rand(seed, 4), 2.5 * Rand(seed, 8), 2.5 * Rand(seed, 9)},
@@ -654,8 +736,13 @@ public static partial class OpenSpaceLayout
     static void RotaryFallback(Plan p, Frame f, Geometry site, double halfFront)
     {
         var env = site.EnvelopeInternal;
-        if (halfFront < 7 || env.Height < 9) return;
-        double half = Math.Min(halfFront - 3, 12);
+        if (halfFront < AccessWidth * .5 || env.Height < 9)
+        {
+            if (FitSingle(site, new Vector2(6.2f, 2.6f), out var at, out float scale))
+                p.Props.Add(SingleProp(f, "site_shelter", at, scale, unit: false));
+            return;
+        }
+        double half = Math.Min(Math.Max(AccessWidth * .5, halfFront - 3), 12);
         var bay = And(site, Rect(-half, -1, half, 5));
         foreach (int side in new[]{-1, 1})
         {

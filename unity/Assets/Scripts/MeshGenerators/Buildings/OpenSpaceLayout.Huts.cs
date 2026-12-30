@@ -124,6 +124,15 @@ public static partial class OpenSpaceLayout
         }
         for (int i = 0; i < lanes.Count; i++) occupied[i] = HutStrip(lanes[i].a, lanes[i].b, halfLane);
         Frontage(site[0], site[1], Vector2.down, 0f, homes);
+        if (plan.Props.Count == 0)
+        {
+            string smallest = homes[0];
+            foreach (var part in homes)
+                if (sizes[part].sqrMagnitude < sizes[smallest].sqrMagnitude) smallest = part;
+            var frame = new Frame { O = origin, U = axis, V = inward };
+            SingleUnit(plan, frame, LocalSite(plan, frame), smallest, sizes);
+            return;
+        }
 
         // Storage sheds stand only where no home fits, so they come after every home is placed.
         var sheds = ParkSeries(sizes, "site_storage");

@@ -97,7 +97,7 @@ public static class GasStationQA
             s.surfaces.Add(surface);
         }
         foreach (var item in (IEnumerable)Field(plan, "Props"))
-            s.props.Add(new Prop { part = (string)Field(item, "Part"), position = (Vector2)Field(item, "Position"), forward = (Vector2)Field(item, "Forward"), scale = (float)Field(item, "Scale") });
+            s.props.Add(new Prop { part = (string)Field(item, "Part"), position = (Vector2)Field(item, "Position"), forward = (Vector2)Field(item, "Forward"), scale = ((Vector3)Field(item, "Scale")).x });
         return JsonUtility.ToJson(s);
     }
 
@@ -204,6 +204,13 @@ public static class GasStationQA
         // (name, lot with the road-facing edge first, seed, terrain, shop expected, least bays expected)
         var cases = new (string name, Vector2[] polygon, float seed, Func<float, float, float> natural, string shop, int bays)[]
         {
+            ("skewed-rear", new[] {
+                new Vector2(-10.4005f, .9271f), new Vector2(.0618f, -10.7828f), new Vector2(10.3400f, .0321f),
+                new Vector2(8.9145f, 1.3869f), new Vector2(7.4890f, 2.7416f), new Vector2(7.0361f, 3.1721f),
+                new Vector2(6.6566f, 3.5728f), new Vector2(5.3043f, 5.0007f), new Vector2(3.9521f, 6.4286f),
+                new Vector2(2.9253f, 7.5128f), new Vector2(1.6569f, 8.9495f), new Vector2(.3553f, 10.4237f)
+            }, .58608394f, Rolling, null, 1),
+            ("tapered", new[] { new Vector2(-10, -7), new Vector2(10, -7), new Vector2(2, 7), new Vector2(-2, 7) }, .2f, Rolling, null, 1),
             ("smallest", Box(10, 10), .2f, Rolling, null, 1),
             ("small", Box(15, 20), .2f, Rolling, "site_office", 1),
             ("corner-shop", Box(20, 25), .2f, Rolling, "site_store", 2),
@@ -224,12 +231,13 @@ public static class GasStationQA
         {
             if (item.natural != shaped) Shape(shaped = item.natural);
             var watch = Stopwatch.StartNew();
-            object plan = layout.GetMethod("Create").Invoke(null, new object[] { item.polygon, MODEL_GAS_STATION, item.seed, .5f, sizes });
+            object CreatePlan() => layout.GetMethod("Create").Invoke(null, new object[] { item.polygon, MODEL_GAS_STATION, item.seed, .5f, sizes, null, null });
+            object plan = CreatePlan();
             double planMs = watch.Elapsed.TotalMilliseconds;
             for (int i = 0; i < 2; i++)
             {
                 watch.Restart();
-                layout.GetMethod("Create").Invoke(null, new object[] { item.polygon, MODEL_GAS_STATION, item.seed, .5f, sizes });
+                CreatePlan();
                 planMs = Math.Min(planMs, watch.Elapsed.TotalMilliseconds);
             }
             string name = Folder + "-" + item.name;
@@ -269,7 +277,8 @@ public static class GasStationQA
                 Require(Mathf.Abs(along - Mathf.Round(along)) < .01f && Mathf.Abs(across - Mathf.Round(across)) < .01f, name + ": a bay is off the canopy's grid");
             }
 
-            object Rebuild() => builder.GetMethod("Build").Invoke(null, new object[] { plan, parts, center, true, floorSource, null, null });
+            object Build(Dictionary<string, GameObject> models) => builder.GetMethod("Build").Invoke(null, new object[] { plan, models, center, true, floorSource, null, null, null, null });
+            object Rebuild() => Build(parts);
             object result = Rebuild();
             var mesh = (Mesh)Field(result, "Mesh");
             var materials = (Material[])Field(result, "Materials");
@@ -310,7 +319,7 @@ public static class GasStationQA
             double fullMs = Best(Rebuild);
             // The game draws the loose props by instancing instead of combining them; without them, only the ground, the surfaces, and the units remain.
             var unitParts = parts.Where(pair => loose.All(prop => Part(prop) != pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value);
-            double unitsMs = Best(() => builder.GetMethod("Build").Invoke(null, new object[] { plan, unitParts, center, true, floorSource, null, null }));
+            double unitsMs = Best(() => Build(unitParts));
             // A shown building defers the ground (the panel and the flat surfaces on it) to low-priority work: what is generated at once, and what later.
             var capture = assembly.GetType("BuildingExteriorRenderer").GetField("Capture", BindingFlags.Static | BindingFlags.NonPublic);
             Type listType = typeof(List<>).MakeGenericType(assembly.GetType("BuildingExteriorRenderer+Build"));

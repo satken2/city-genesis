@@ -83,6 +83,12 @@ Layout depends on the parcel shape relative to its frontage edge and `visual_var
 
 At Close, parks, sports parks, and beach resorts use a narrow strip along the outer edges and holes of lawns and paths. The second UV set stores a value based on distance from the edge. The ground materials blend across the strip with variations on the scale of grass tufts and grains of sand. World coordinates keep grass tones, paving joints, and deck boards continuous across mesh boundaries.
 
+### Small or irregular sites
+
+If the layout cannot place a single home in a hut settlement or a unit at a factory, power plant, water facility or oil terminal, it omits gates, planting and other accessories and places one representative part. A gas station prioritizes one fueling bay and omits cars and the canopy fascia if the bay is scaled down. A parking lot with no stalls left after allowing for drive aisles gets one marked space and a wheel stop. A station rotary without room for a loop gets a roadside boarding bay. If even the bay cannot fit, only the shelter is placed.
+
+For a single part or parking space, the layout tests the authored size at up to nine points around the center of the site's bounding box, including the center itself. If none fits, it fixes the position at an interior point and scales down uniformly along all three axes. It tests at most six scales, regardless of site area.
+
 ## Utility plants
 
 Substations (`MODEL_SUBSTATION`), water distribution stations (`MODEL_WATER_STATION`), sewage treatment plants (`MODEL_SEWAGE_PLANT`), and waste treatment plants (`MODEL_WASTE_PLANT`) build a placement plan from the parcel shape, as open spaces do. The core does not send the placement of their equipment, and the player cannot edit it.
