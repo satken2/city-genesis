@@ -213,9 +213,14 @@ public static class RoadAccessQA
             for (int x = 0; x <= 256; x++)
                 heights[z,x] = .5f + ((x <= 42 ? 4 : x >= 214 ? -4 : 0) + .75f * Mathf.Max(0, 4-Mathf.Abs(z-133)) -
                     (x < 128 ? .75f : .25f) * Mathf.Clamp(111-z,0,4)) / 16f;
-        // 切土の最後の1mだけ勾配が閾値を行き来する。検出した幅の跳びがそのまま外縁に出ないことを調べる。
+        // 切土の最後の1mだけ勾配が閾値を行き来する。細かい起伏で天端や裾が折れ曲がらないことを調べる。
         for (int x = 96; x <= 120; x++)
             heights[132,x] = .5f + (2f + .12f * Mathf.Sin(x * .6f)) / 16f;
+        // 盛土の勾配が短く緩む箇所を二つと、長く緩む区間を一つ作る。
+        for (int x = 0; x <= 256; x++)
+            if (x is >= 74 and <= 76 or >= 79 and <= 80 or >= 98 and <= 105)
+                for (int z = 0; z < 111; z++)
+                    heights[z,x] = .5f - .45f * Mathf.Clamp(111-z,0,4) / 16f;
         data.SetHeights(0,0,heights);
         var terrain = Terrain.CreateTerrainGameObject(data);
         terrain.transform.position = new Vector3(-128,-8,-128);
@@ -266,14 +271,28 @@ public static class RoadAccessQA
                     float width = crest.Max(v=>v.z)-crest.Min(v=>v.z);
                     Check(width>.4f && width<.5f, "Narrow crest above slope");
                 }
-                var edge = vertices.Where(v=>v.z>0 && v.x>=-30 && v.x<=-10)
-                    .GroupBy(v=>Mathf.RoundToInt(v.x*100)).OrderBy(g=>g.Key).Select(g=>g.Max(v=>v.z)).ToArray();
-                Check(edge.Length >= 18 && edge.Max()-edge.Min()<.3f, "Width stays stable near slope threshold");
-                for (int i = 1; i < edge.Length; i++)
-                    Check(Mathf.Abs(edge[i]-edge[i-1])<.15f, "Abrupt step in outer wall edge");
+                var joints = vertices.Where(v=>v.z>0 && v.x>=-32 && v.x<=-8)
+                    .GroupBy(v=>Mathf.RoundToInt(v.x*100)).OrderBy(g=>g.Key).ToArray();
+                Check(joints.Length >= 2 && joints.Length <= 4, "Broad panels over undulating ground");
+                Check(joints.Max(g=>g.Max(v=>v.z))-joints.Min(g=>g.Max(v=>v.z))<.3f, "Stable wall width");
+                for (int i = 1; i < joints.Length; i++)
+                    Check(joints[i].Key-joints[i-1].Key >= 700, "No short facets on straight road");
                 var stray = vertices.Where(v=>v.z<-.001f && (v.z>-15.999f || v.x>.01f)).ToArray();
                 Check(stray.Length == 0, "Wall on pavement or gentle slope at " + stray.FirstOrDefault().ToString("F6"));
                 var indices = mesh.triangles;
+                bool CoversFill(float x)
+                {
+                    for (int i = 0; i < indices.Length; i+=3)
+                    {
+                        var a = vertices[indices[i]];
+                        if (a.z > -16 || normals[indices[i]].y < .5f) continue;
+                        float b = vertices[indices[i+1]].x, c = vertices[indices[i+2]].x;
+                        if (Mathf.Min(a.x,b,c) <= x && Mathf.Max(a.x,b,c) >= x) return true;
+                    }
+                    return false;
+                }
+                Check(CoversFill(-53) && CoversFill(-48.5f), "Connect short interruptions in fill");
+                Check(CoversFill(-35) && !CoversFill(-26) && CoversFill(-18), "Leave long gentle stretch open");
                 for (int i = 0; i < indices.Length; i+=3)
                 {
                     var a = vertices[indices[i]];
@@ -281,6 +300,8 @@ public static class RoadAccessQA
                     float b = vertices[indices[i+1]].x, c = vertices[indices[i+2]].x;
                     float lo = Mathf.Min(a.x,b,c)+100, hi = Mathf.Max(a.x,b,c)+100;
                     Check(!openings.Any(r=>lo < r.y-.05f && hi > r.x+.05f), "Retaining wall spans entrance");
+                    if (hi > 68 && lo < 92 && hi-lo > .01f)
+                        Check(hi-lo >= 7 && hi-lo <= 12.01f, "Straight segment spans the terrain ripples");
                 }
             }
             UnityEngine.Object.DestroyImmediate(road);

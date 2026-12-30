@@ -7,6 +7,9 @@ using UnityEngine;
 internal static class RoadRetainingWall
 {
     const float Step = 1f;
+    const float MaxGap = 4f;
+    const float PanelLength = 12f;
+    const float MaxChordError = .15f;
     const int ProbeMetres = 4;
     const float MinThickness = .5f;
     const float CrestWidth = .45f;
@@ -27,6 +30,17 @@ internal static class RoadRetainingWall
             heights = sign == 0 ? default : new Vector2(
                 Utils.GetGroundHeight(edge + outward * limits.x),
                 Utils.GetGroundHeight(edge + outward * limits.y));
+        }
+
+        public Section(Section sample, Section a, Section b, float t)
+        {
+            edge = sample.edge;
+            outward = sample.outward;
+            sign = a.sign;
+            limits = Vector2.Lerp(a.limits, b.limits, t);
+            // 路肩からの高低差を補間し、縦断勾配の変わる所でも壁の断面を保つ。
+            heights = Vector2.Lerp(a.heights, b.heights, t) +
+                Vector2.one * (edge.y - Mathf.Lerp(a.edge.y, b.edge.y, t));
         }
     }
 
@@ -68,9 +82,63 @@ internal static class RoadRetainingWall
         return new Section(edge, outward, sign, limits);
     }
 
-    // 高い側から背面・天端・斜めの壁面・裾の順に一周する。切土と盛土は同じ断面を反転して使う。
-    static void Profile(Section section, Vector2 limits, Vector2 heights, Vector3[] ring)
+    // 出入口や坑口で区切った範囲内で、勾配が一時的に緩む所だけをつなぐ。
+    // 曲がった道路では両端の直線距離ではなく、路肩に沿った長さで判定する。
+    static void FillShortGaps(Section[] sections)
     {
+        int start = -1;
+        for (int end = 0; end < sections.Length; end++)
+        {
+            Section b = sections[end];
+            if (b.outward == Vector3.zero) { start = -1; continue; } // 高架は補間しない。
+            if (b.sign == 0) continue;
+            int previous = start;
+            start = end;
+            if (previous < 0 || end == previous + 1 || sections[previous].sign != b.sign) continue;
+
+            float length = 0f;
+            for (int i = previous + 1; i <= end && length <= MaxGap; i++)
+                length += Vector3.Distance(sections[i - 1].edge, sections[i].edge);
+            if (length <= 0f || length > MaxGap) continue;
+            float distance = 0f;
+            for (int i = previous + 1; i < end; i++)
+            {
+                distance += Vector3.Distance(sections[i - 1].edge, sections[i].edge);
+                sections[i] = new Section(sections[i], sections[previous], b, distance / length);
+            }
+        }
+    }
+
+    // 地形の凹凸では分割しない。路肩の曲がりや縦断の変化で弦が道路から離れるときだけ区間を短くする。
+    static bool FitsRoad(Section[] sections, int start, int end)
+    {
+        Vector3 origin = sections[start].edge;
+        Vector3 chord = sections[end].edge - origin;
+        if (chord.sqrMagnitude > PanelLength * PanelLength) return false;
+        for (int i = start + 1; i < end; i++)
+        {
+            Vector3 delta = sections[i].edge - origin;
+            if ((delta - Vector3.Project(delta, chord)).sqrMagnitude > MaxChordError * MaxChordError)
+                return false;
+        }
+        return true;
+    }
+
+    // 継ぎ目の断面だけを作る。道路の縦断勾配を保つため、天端と裾の高さは路肩からの高低差で平均する。
+    static Vector3[] Profile(Section[] sections, int first, int last, int index)
+    {
+        Section section = sections[index];
+        Vector2 limits = default, heights = default;
+        int radius = Mathf.RoundToInt(PanelLength * .5f / Step);
+        int from = Math.Max(first, index - radius), to = Math.Min(last, index + radius);
+        for (int i = from; i <= to; i++)
+        {
+            limits += sections[i].limits;
+            heights += sections[i].heights - Vector2.one * sections[i].edge.y;
+        }
+        limits /= to - from + 1;
+        heights = heights / (to - from + 1) + Vector2.one * section.edge.y;
+        limits.x = Mathf.Max(limits.x, MaxChordError);
         Vector3 downhill = -section.sign * section.outward;
         float width = limits.y - limits.x;
         float crest = Mathf.Min(CrestWidth, width * .35f);
@@ -79,22 +147,35 @@ internal static class RoadRetainingWall
         high.y = section.sign > 0 ? heights.y : heights.x;
         low.y = section.sign > 0 ? heights.x : heights.y;
 
-        // 天端と裾を直線で結ぶ。小さな起伏は厚みで吸収し、斜面が大きく膨らむ所だけ断面全体を持ち上げる。
-        float lift = MinThickness + .1f;
-        int steps = Mathf.CeilToInt((width - crest) / .5f);
+        // 背面の底から天端・斜面・裾の順に一周する。切土と盛土では高い側が逆になる。
+        float baseY = Mathf.Min(high.y, low.y) - Embed;
+        return new[] { new Vector3(high.x, baseY, high.z), high, high + downhill * crest,
+            low, new Vector3(low.x, baseY, low.z) };
+    }
+
+    // 緩斜面をまたぐときに裾の地形が天端まで押し上げないよう、必要な高さを上下別々に求める。
+    // 断面の途中が張り出す場合だけ両方を持ち上げ、区間内では直線を保つ。
+    static Vector2 PanelLift(Vector3[] a, Vector3[] b)
+    {
+        float Required(Vector3 p) => Utils.GetGroundHeight(p) - p.y + MinThickness;
+        int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(a[1], b[1]) / Step));
+        Vector2 minimum = Vector2.one * (MinThickness + .1f);
+        Vector2 lift = minimum;
         for (int i = 0; i <= steps; i++)
         {
             float t = (float)i / steps;
-            float d = Mathf.Lerp(crest, width, t);
-            float face = Mathf.Lerp(high.y, low.y, t);
-            lift = Mathf.Max(lift, Utils.GetGroundHeight(high + downhill * d) - face + MinThickness);
+            Vector3 top = Vector3.Lerp(a[2], b[2], t), foot = Vector3.Lerp(a[3], b[3], t);
+            Vector2 ends = Vector2.Max(minimum, new Vector2(Required(top), Required(foot)));
+            int count = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(top, foot) / .5f));
+            float extra = 0f;
+            for (int j = 1; j < count; j++)
+            {
+                float u = (float)j / count;
+                extra = Mathf.Max(extra, Required(Vector3.Lerp(top, foot, u)) - Mathf.Lerp(ends.x, ends.y, u));
+            }
+            lift = Vector2.Max(lift, ends + Vector2.one * extra);
         }
-        float baseY = Mathf.Min(high.y, low.y) - Embed;
-        ring[0] = new Vector3(high.x, baseY, high.z);
-        ring[1] = high + Vector3.up * lift;
-        ring[2] = ring[1] + downhill * crest;
-        ring[3] = low + Vector3.up * lift;
-        ring[4] = new Vector3(low.x, baseY, low.z);
+        return lift;
     }
 
     internal static void Attach(GameObject part, SplineComputer spline, float halfWidth,
@@ -106,7 +187,6 @@ internal static class RoadRetainingWall
         var triangles = new List<int>();
         Matrix4x4 local = part.transform.worldToLocalMatrix;
 
-        var ring = new Vector3[5];
         void Triangle(int a, int b, int c, bool flip)
         {
             triangles.Add(a);
@@ -115,7 +195,7 @@ internal static class RoadRetainingWall
         }
 
         // 道路側から見える切り口も背面まで塞ぐ。出入口を越えて隣の擁壁とはつながない。
-        void EndFace(bool flip)
+        void EndFace(Vector3[] ring, bool flip)
         {
             int start = vertices.Count;
             Vector3 axis = (ring[2] - ring[1]).normalized;
@@ -129,42 +209,60 @@ internal static class RoadRetainingWall
 
         void Strip(Section[] sections, int first, int last, bool leftSide)
         {
-            bool flip = leftSide != (sections[first].sign > 0);
-            float along = 0f;
-            for (int i = first; i <= last; i++)
+            var joints = new List<Vector3[]> { Profile(sections, first, last, first) };
+            int span = Mathf.RoundToInt(PanelLength / Step);
+            for (int i = first; i < last;)
             {
-                Section section = sections[i];
-                // 幅と高さを同じ重みでならし、地形の格子ごとに天端や裾が折れ曲がるのを抑える。
-                Vector2 limits = default, heights = default;
-                float total = 0f;
-                for (int k = Math.Max(first, i - 2); k <= Math.Min(last, i + 2); k++)
-                {
-                    float weight = 3 - Math.Abs(k - i);
-                    limits += sections[k].limits * weight;
-                    heights += sections[k].heights * weight;
-                    total += weight;
-                }
-                if (i > first) along += Vector3.Distance(sections[i - 1].edge, section.edge);
-
-                Profile(section, limits / total, heights / total, ring);
-                if (i == first) EndFace(flip);
-
-                // 天端と斜面の角は法線を分け、道路に沿う方向だけ隣の断面と頂点を共有する。
-                for (int j = 0; j < ring.Length; j++)
-                {
-                    Vector3 p = ring[j], q = ring[(j + 1) % ring.Length];
-                    int next = vertices.Count;
-                    vertices.Add(local.MultiplyPoint3x4(p));
-                    vertices.Add(local.MultiplyPoint3x4(q));
-                    uv.Add(new Vector2(along, 0f));
-                    uv.Add(new Vector2(along, Vector3.Distance(p, q)));
-                    if (i == first) continue;
-                    int prev = next - 2 * ring.Length;
-                    Triangle(prev, next, prev + 1, flip);
-                    Triangle(prev + 1, next, next + 1, flip);
-                }
+                // 端に短い切れ端が残らないよう、残りの長さを等分する。
+                int remaining = last - i;
+                int panels = Mathf.CeilToInt((float)remaining / span);
+                int end = i + Mathf.CeilToInt((float)remaining / panels);
+                while (end > i + 1 && !FitsRoad(sections, i, end)) end--;
+                joints.Add(Profile(sections, first, last, end));
+                i = end;
             }
-            EndFace(!flip);
+
+            // 両隣が必要とする高さの大きい方で継ぎ目を共有し、角で壁が割れるのを防ぐ。
+            var lifts = new Vector2[joints.Count];
+            for (int i = 1; i < joints.Count; i++)
+            {
+                Vector2 lift = PanelLift(joints[i-1], joints[i]);
+                lifts[i-1] = Vector2.Max(lifts[i-1], lift);
+                lifts[i] = lift;
+            }
+            for (int i = 0; i < joints.Count; i++)
+            {
+                var ring = joints[i];
+                ring[3].y += lifts[i].y;
+                ring[1].y = ring[2].y = Mathf.Max(ring[1].y + lifts[i].x, ring[3].y);
+            }
+
+            bool flip = leftSide != (sections[first].sign > 0);
+            EndFace(joints[0], flip);
+            float along = 0f;
+            for (int i = 1; i < joints.Count; i++)
+            {
+                Vector3[] a = joints[i-1], b = joints[i];
+                float next = along + Vector3.Distance(a[1], b[1]);
+                // 目地は続け、法線は区間ごとに分けて折れ目を残す。
+                for (int j = 0; j < a.Length; j++)
+                {
+                    int k = (j + 1) % a.Length;
+                    int v = vertices.Count;
+                    vertices.Add(local.MultiplyPoint3x4(a[j]));
+                    vertices.Add(local.MultiplyPoint3x4(a[k]));
+                    vertices.Add(local.MultiplyPoint3x4(b[j]));
+                    vertices.Add(local.MultiplyPoint3x4(b[k]));
+                    uv.Add(new Vector2(along, 0f));
+                    uv.Add(new Vector2(along, Vector3.Distance(a[j], a[k])));
+                    uv.Add(new Vector2(next, 0f));
+                    uv.Add(new Vector2(next, Vector3.Distance(b[j], b[k])));
+                    Triangle(v, v + 2, v + 1, flip);
+                    Triangle(v + 1, v + 2, v + 3, flip);
+                }
+                along = next;
+            }
+            EndFace(joints[^1], !flip);
         }
 
         void Side(float offset, List<Vector2> ranges)
@@ -175,12 +273,13 @@ internal static class RoadRetainingWall
                 if (a >= b) continue;
                 int count = Mathf.Max(2, Mathf.CeilToInt(spline.CalculateLength(a, b) / Step));
                 var sections = new Section[count + 1];
-                int first = 0;
                 for (int i = 0; i <= count; i++)
+                    sections[i] = Sample(spline, a + (b - a) * i / count, offset);
+                FillShortGaps(sections);
+                int first = 0;
+                for (int i = 1; i <= count; i++)
                 {
-                    var q = sections[i] = Sample(spline, a + (b - a) * i / count, offset);
-                    if (i == 0) continue;
-                    var p = sections[i - 1];
+                    Section p = sections[i - 1], q = sections[i];
                     // 外縁が折り返す急カーブでは、内側を横切る三角形を作らない。
                     Vector3 delta = q.edge - p.edge;
                     if (p.sign == q.sign && Vector3.Dot(delta, delta + (q.outward - p.outward) *
