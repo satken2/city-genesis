@@ -39,6 +39,7 @@ public class MasterDataStore : MonoBehaviour
 		public float? default_height;
 		public bool? resizable;
 		public bool? shared_building;
+		public bool? template_only;
 		// Slum. The city cannot acquire it and can only explode it, so path interference shows it as blocking (OccupancyVolumeUtil).
 		public bool? slum;
 		// 敷地の地形をそのまま使う建物。着工しても区画を整地しない(SiteGrading)。
@@ -589,6 +590,11 @@ public class MasterDataStore : MonoBehaviour
 	{
 		return ActiveAgentMaster;
 	}
+
+	// 通常プレイで市が撤去できない建物。郊外住宅地の外周は都市別マスターの設定によらず保護される。
+	internal static bool IsProtectedBuilding(int variant) =>
+		variant == Constants.VARIANT_SUBURB_BLOCK ||
+		(Instance != null && Instance.ActiveAgentMaster.TryGetValue(variant, out var master) && master.template_only == true);
 
 	/// <summary>
 	/// Return (subbuilding_id, definition) entries for the specified variant, or an empty list if undefined.

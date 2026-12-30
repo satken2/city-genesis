@@ -30,7 +30,9 @@ Building colors follow the same rules at close range and at a distance. The floo
 
 Each road segment retains its color at the entrance to an intersection. The colors blend smoothly toward the center. The intermediate colors are a visual interpolation and do not represent a separate value for the intersection.
 
-During placement, Unity desaturates the city in the background while preserving the original colors of the visible surfaces of the path being edited and the cut and fill previews. It draws connection candidates, editing guides, and interference warnings on top. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
+When placing a path or building, Unity shows sites that cannot be cleared in normal play, such as suburban residential blocks and tourist attractions, in translucent red even before the preview overlaps them. The highlight covers the entire outer parcel of each suburban block, whether annexed or not. Roads can still connect to its entrances from outside.
+
+During path placement, Unity desaturates the city in the background while preserving the original colors of the visible surfaces of the path being edited and the cut and fill previews. It draws connection candidates, editing guides, and interference warnings on top. Path candidates follow the same network compatibility rules as snapping in [input handling](unity-input.md). Highlighting alone does not establish whether the proposed shape and elevation allow construction.
 
 When laying roads, motorways, or walkways, highlight only candidates near the ground at the center of the screen. The highlighted area moves with the view. For power lines, water pipes, oil pipelines, railways, monorails, ropeways, and ferry routes, the entire city is in scope. Generate guides as areas come into view so players can trace connections over long distances.
 

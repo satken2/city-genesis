@@ -13,8 +13,7 @@ public static class OccupancyVolumeUtil
 
     /// <summary>
     /// Collect interfering-building occupancy boxes, colored by demolition handling.
-    /// Buildings excluded from automatic acquisition block construction (red): public facilities stand on city-owned land and wait for
-    /// player demolition, and slums (master slum) are removed only by explosion. The city demolishes other private buildings when automatic land acquisition succeeds (orange).
+    /// 公共施設・スラム・保護対象の建物は自動買収で撤去できないため、干渉時の占有範囲も赤で示す。
     /// </summary>
     public sealed class BuildingVolumes
     {
@@ -26,7 +25,8 @@ public static class OccupancyVolumeUtil
         public void Add(BuildingSummary building)
         {
             if (building == null) return;
-            AddBuilding(building.public_facility || IsSlum(building.variant) ? blockingBuildings : acquiredBuildings, building);
+            bool blocking = building.public_facility || IsSlum(building.variant) || MasterDataStore.IsProtectedBuilding(building.variant);
+            AddBuilding(blocking ? blockingBuildings : acquiredBuildings, building);
         }
 
         /// <summary>Always mark as a blocking obstacle in red (e.g. buildings protruding above runway airspace).</summary>

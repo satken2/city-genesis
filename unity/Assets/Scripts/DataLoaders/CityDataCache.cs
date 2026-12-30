@@ -55,6 +55,8 @@ public sealed class CityDataCache : MonoBehaviour
     // 描画物がまだない遠景でも、端子のある施設だけを全建物の走査なしに引く。
     private readonly Dictionary<int, BuildingSummary> connectionFacilities = new();
     internal IEnumerable<BuildingSummary> ConnectionFacilities => connectionFacilities.Values;
+    private readonly Dictionary<int, int> protectedSites = new();
+    internal IEnumerable<int> ProtectedParcelIds => protectedSites.Values;
     // 広域表示用には普通の道路を含めず、位置や形状は元の空間索引を共有する。
     private readonly HashSet<int> networkPathIds = new();
     internal IEnumerable<(ConstructionPathSummary path, Rect bounds)> NetworkPaths
@@ -116,8 +118,13 @@ public sealed class CityDataCache : MonoBehaviour
         {
             if (b.infra_node_id > 0 || b.depot_node_id > 0) connectionFacilities[b.agent_id] = b;
             else connectionFacilities.Remove(b.agent_id);
+            // 郊外住宅地はブロックの敷地だけを塗り、内部の住居と二重に重ねない。
+            if (b.parcel_id > 0 && b.suburb_block_id <= 0 && MasterDataStore.IsProtectedBuilding(b.variant))
+                protectedSites[b.agent_id] = b.parcel_id;
+            else protectedSites.Remove(b.agent_id);
         };
         buildings.Removed += id => connectionFacilities.Remove(id);
+        buildings.Removed += id => protectedSites.Remove(id);
         paths.Updated += FacilityNameplate.RefreshStation;
         paths.Updated += RoadCondition.Refresh;
         paths.Updated += p =>
@@ -195,6 +202,7 @@ public sealed class CityDataCache : MonoBehaviour
         RoadCondition.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
         connectionFacilities.Clear();
+        protectedSites.Clear();
         networkPathIds.Clear();
         water.Clear(); parcelObstacles.Clear(); pathObstacles.Clear(); runwayPavement.Clear(); motion.Clear(); motionPending.Clear();
         parcelBlight.Clear(); streetBlight.Clear();

@@ -224,6 +224,9 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
     /// Independent of the single hover highlight layer; both may be rendered simultaneously.
     /// </summary>
     private Dictionary<int, Color> interferenceParcelColors = new Dictionary<int, Color>();
+    private readonly Dictionary<int, Color> placementFills = new();
+    private bool showProtectedSites;
+    private int placementRevision = -1;
 
     // Throttle outline updates by detecting camera changes
     private Vector3 lastCamPos = Vector3.negativeInfinity;
@@ -318,6 +321,15 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
     private void Awake()
     {
         RegisterWithVisualModeHandler();
+        IpcStateCoordinator.OnStateApplied += OnStateApplied;
+    }
+
+    private void OnStateApplied(string state)
+    {
+        bool show = state is "STATE_EDIT_PATH" or "STATE_EDIT_BUILDING";
+        if (showProtectedSites == show) return;
+        showProtectedSites = show;
+        ForceOutlineRedraw();
     }
 
     private void Start()
@@ -681,6 +693,9 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         }
 
         outlines.Clear();
+        showProtectedSites = false;
+        placementRevision = -1;
+        placementFills.Clear();
         parcelIdToOutlineIndex.Clear();
         foreach (OutlineChunk chunk in outlineChunks.Values)
         {
@@ -1154,6 +1169,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
 
     private void OnDestroy()
     {
+        IpcStateCoordinator.OnStateApplied -= OnStateApplied;
         TerrainManager.OnTerrainTileReady -= OnTerrainTileReady;
         if (VisualModeHandler.Instance != null)
         {
@@ -1480,11 +1496,13 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         Quaternion currentCamRot = cam.transform.rotation;
         bool posChanged = Vector3.Distance(currentCamPos, lastCamPos) > CAMERA_POS_THRESHOLD;
         bool rotChanged = Quaternion.Angle(currentCamRot, lastCamRot) > CAMERA_ROT_THRESHOLD;
-        if (!posChanged && !rotChanged)
+        int revision = showProtectedSites ? CityDataCache.Instance?.Revision ?? -1 : -1;
+        if (!posChanged && !rotChanged && revision == placementRevision)
         {
             return;
         }
 
+        placementRevision = revision;
         lastCamPos = currentCamPos;
         lastCamRot = currentCamRot;
 
@@ -1528,17 +1546,15 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
             DrawHighlightPolygon(cam, outlines[hlIdx], HighlightColor);
         }
 
-        // Fill path-interference parcels using category colors (independent of hover)
-        if (interferenceParcelColors.Count > 0)
-        {
-            foreach (var kv in interferenceParcelColors)
-            {
-                if (parcelIdToOutlineIndex.TryGetValue(kv.Key, out int ifIdx))
-                {
-                    DrawHighlightPolygon(cam, outlines[ifIdx], kv.Value);
-                }
-            }
-        }
+        // 保護された敷地は干渉する前から示す。同じ区画に干渉結果が届いても赤を一度だけ重ねる。
+        placementFills.Clear();
+        foreach (var kv in interferenceParcelColors) placementFills[kv.Key] = kv.Value;
+        var city = CityDataCache.Instance;
+        if (showProtectedSites && city != null)
+            foreach (int id in city.ProtectedParcelIds) placementFills[id] = HighlightManager.BlockingParcelColor;
+        foreach (var kv in placementFills)
+            if (parcelIdToOutlineIndex.TryGetValue(kv.Key, out int index))
+                DrawHighlightPolygon(cam, outlines[index], kv.Value);
 
         // Data visualization modes (200 and above) draw colored polygons
         if (currentParcelVisualMode >= 200)

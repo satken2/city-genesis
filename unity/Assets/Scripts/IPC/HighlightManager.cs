@@ -7,7 +7,7 @@ using UnityEngine;
 ///
 /// - Parcels: ParcelManager 2D overlay fills by classification (blocking=red/removable=orange/shavable=yellow,
 ///   exempt=none).
-/// - Buildings: translucent occupied boxes (OccupancyVolumeUtil.BuildingVolumes), red for buildings excluded from acquisition (public facilities, slums) and orange for other private buildings.
+/// - 建物の占有範囲は自動買収による撤去の可否に応じて OccupancyVolumeUtil.BuildingVolumes が色分けする。
 /// - Existing paths: translucent occupied tubes (OccupancyVolumeUtil.AddTube).
 /// - Rivers: occupied boxes in the same warning color for rivers crossed at ground level (RiverStore.AddOccupancyBox).
 ///
@@ -21,7 +21,7 @@ using UnityEngine;
 public class HighlightManager
 {
     // Parcel classification colors (translucent fills)
-    private static readonly Color BlockingParcelColor = new Color(1.0f, 0.20f, 0.20f, 0.55f); // Red: cannot start construction (land acquisition required)
+    internal static readonly Color BlockingParcelColor = new Color(1.0f, 0.20f, 0.20f, 0.55f);
     private static readonly Color RemovableParcelColor = new Color(1.0f, 0.55f, 0.10f, 0.50f); // Orange: construction possible after deletion
     private static readonly Color ShavableParcelColor = new Color(1.0f, 0.85f, 0.20f, 0.50f); // Yellow: survives partial expropriation
     // Do not highlight exempt parcels (construction needs no changes).
