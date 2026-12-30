@@ -28,7 +28,9 @@
     "colorHex": "Код на цвета",
     "selectAll": "Избери всички",
     "deselectAll": "Премахни избора",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Преглед на подробностите",
+    "openGuideInBrowser": "Виж ръководството на официалния сайт"
   },
   "status": {
     "0": "Планирано",

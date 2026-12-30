@@ -83,6 +83,12 @@
   margin-top: 12px;
 }
 
+.hud-guide-actions--split {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
 .hud-guide-skip {
   position: absolute;
   top: 16px;

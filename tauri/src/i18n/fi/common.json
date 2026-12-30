@@ -28,7 +28,9 @@
     "colorHex": "Värikoodi",
     "selectAll": "Valitse kaikki",
     "deselectAll": "Poista valinnat",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Näytä tiedot",
+    "openGuideInBrowser": "Katso opas viralliselta sivustolta"
   },
   "status": {
     "0": "Suunniteltu",

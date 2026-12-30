@@ -167,6 +167,24 @@
   outline-offset: 1px;
 }
 
+.bc-variant-card-wrap {
+  position: relative;
+}
+
+.bc-variant-card--with-guide {
+  position: relative;
+}
+
+.bc-variant-card--with-guide .bc-description-name {
+  padding-inline-end: 2rem;
+}
+
+.bc-variant-card-guide {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+
 .bc-variant-card-btn:disabled {
   opacity: 0.5;
   cursor: default;

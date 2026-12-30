@@ -228,7 +228,10 @@
     "quit": "종료",
     "confirmQuit": "게임을 종료하시겠습니까?",
     "quitting": "종료 중...",
-    "assetManager": "에셋 관리자"
+    "assetManager": "에셋 관리자",
+    "guide": "가이드",
+    "confirmOpenGuide": "외부 사이트(city-genesis.com)를 브라우저에서 여시겠습니까?",
+    "openExternal": "열기"
   },
   "display": {
     "layerTerrain": "지형",

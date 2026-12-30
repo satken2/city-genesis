@@ -28,7 +28,9 @@
     "colorHex": "색상 코드",
     "selectAll": "모두 선택",
     "deselectAll": "모두 선택 해제",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "자세히 보기",
+    "openGuideInBrowser": "공식 사이트에서 해설 보기"
   },
   "status": {
     "0": "계획 중",

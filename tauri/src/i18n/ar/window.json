@@ -228,7 +228,10 @@
     "quit": "خروج",
     "confirmQuit": "هل تريد إنهاء اللعبة؟",
     "quitting": "جارٍ الخروج...",
-    "assetManager": "مدير الأصول"
+    "assetManager": "مدير الأصول",
+    "guide": "الدليل",
+    "confirmOpenGuide": "هل تريد فتح الموقع الخارجي (city-genesis.com) في المتصفح؟",
+    "openExternal": "فتح"
   },
   "display": {
     "layerTerrain": "التضاريس",

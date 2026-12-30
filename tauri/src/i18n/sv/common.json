@@ -28,7 +28,9 @@
     "colorHex": "Färgkod",
     "selectAll": "Markera alla",
     "deselectAll": "Avmarkera alla",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Visa detaljer",
+    "openGuideInBrowser": "Visa guide på den officiella webbplatsen"
   },
   "status": {
     "0": "Planerad",

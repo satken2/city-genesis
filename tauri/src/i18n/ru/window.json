@@ -228,7 +228,10 @@
     "quit": "Выход",
     "confirmQuit": "Выйти из игры?",
     "quitting": "Выход...",
-    "assetManager": "Менеджер ассетов"
+    "assetManager": "Менеджер ассетов",
+    "guide": "Справочник",
+    "confirmOpenGuide": "Открыть внешний сайт (city-genesis.com) в браузере?",
+    "openExternal": "Открыть"
   },
   "display": {
     "layerTerrain": "Рельеф",

@@ -28,7 +28,9 @@
     "colorHex": "Kleurcode",
     "selectAll": "Alles selecteren",
     "deselectAll": "Alles deselecteren",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Details bekijken",
+    "openGuideInBrowser": "Gids bekijken op de officiële website"
   },
   "status": {
     "0": "Gepland",

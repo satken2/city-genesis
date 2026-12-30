@@ -18,8 +18,8 @@ internal sealed class MayorOfficeTrophies : IDisposable
     {
         OnDesk("POPULATION_10K", -.43f, .13f, new Vector3(.16f, .135f, .15f)),
         OnDesk("FLOORS_5", .215f, .145f, new Vector3(.12f, .18f, .12f)),
-        OnDesk("FIRST_BUILDING", 1.08f, .17f, new Vector3(.18f, .14f, .18f)),
-        OnDesk("FIRST_OFFSHORE", 1.43f, .16f, new Vector3(.14f, .12f, .14f)),
+        OnDesk("FIRST_BUILDING", -.30f, .86f, new Vector3(.18f, .14f, .18f)),
+        OnDesk("FIRST_OFFSHORE", 1.54f, .16f, new Vector3(.14f, .12f, .14f)),
 
         OnShelf("POPULATION_1M", row: 3, column: 0, height: .31f),
         OnShelf("RAIL_LINES_20", row: 3, column: 1, height: .21f),

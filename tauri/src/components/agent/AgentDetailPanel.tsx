@@ -61,6 +61,7 @@ import { usePlayMode } from "../../hooks/usePlayMode";
 import { isCurrentWindowVisible, useEpochExecuting } from "../../hooks/useEpochExecuting";
 import { useConstructionBudgetRow } from "../../hooks/useConstructionBudgetRow";
 import { resolveAgentIcon } from "../../utils/agentIcon";
+import { buildingGuideUrl } from "../../utils/guideSite";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { InfoHeader } from "../common/InfoHeader";
 import { TagRow } from "../common/TagRow";
@@ -736,6 +737,7 @@ export function AgentDetailPanel({
         iconFrameDotted={underAcquisition}
         onNameSave={agentData.public_facility && canEdit ? handleNameSave : undefined}
         onFocusCamera={parcelId > 0 ? () => void focusCamera(parcelId).catch(console.error) : undefined}
+        guideUrl={buildingGuideUrl(agentData.variant, masterData?.agents[agentData.variant], i18n.language)}
       />
 
       <AgentAlertsPanel

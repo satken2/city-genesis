@@ -28,7 +28,9 @@
     "colorHex": "รหัสสี",
     "selectAll": "เลือกทั้งหมด",
     "deselectAll": "ยกเลิกทั้งหมด",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "ดูรายละเอียด",
+    "openGuideInBrowser": "ดูคู่มือบนเว็บไซต์ทางการ"
   },
   "status": {
     "0": "กำลังวางแผน",

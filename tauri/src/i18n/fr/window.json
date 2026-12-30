@@ -228,7 +228,10 @@
     "quit": "Quitter",
     "confirmQuit": "Quitter le jeu ?",
     "quitting": "Fermeture...",
-    "assetManager": "Gestionnaire de ressources"
+    "assetManager": "Gestionnaire de ressources",
+    "guide": "Guide",
+    "confirmOpenGuide": "Ouvrir le site externe (city-genesis.com) dans votre navigateur ?",
+    "openExternal": "Ouvrir"
   },
   "display": {
     "layerTerrain": "Terrain",

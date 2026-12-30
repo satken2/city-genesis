@@ -28,7 +28,9 @@
     "colorHex": "Kod koloru",
     "selectAll": "Zaznacz wszystko",
     "deselectAll": "Odznacz wszystko",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Zobacz szczegóły",
+    "openGuideInBrowser": "Zobacz poradnik na oficjalnej stronie"
   },
   "status": {
     "0": "W planach",

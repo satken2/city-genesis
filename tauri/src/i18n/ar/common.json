@@ -28,7 +28,9 @@
     "colorHex": "رمز اللون",
     "selectAll": "تحديد الكل",
     "deselectAll": "إلغاء تحديد الكل",
-    "entityId": "المعرّف: {{id}}"
+    "entityId": "المعرّف: {{id}}",
+    "openGuideDetails": "عرض التفاصيل",
+    "openGuideInBrowser": "عرض الدليل على الموقع الرسمي"
   },
   "status": {
     "0": "مخطط",

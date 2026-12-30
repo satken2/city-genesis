@@ -28,7 +28,9 @@
     "colorHex": "Код кольору",
     "selectAll": "Вибрати все",
     "deselectAll": "Зняти вибір",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Детальніше",
+    "openGuideInBrowser": "Переглянути посібник на офіційному сайті"
   },
   "status": {
     "0": "Заплановано",

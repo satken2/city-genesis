@@ -228,7 +228,10 @@
     "quit": "Çıkış",
     "confirmQuit": "Oyundan çıkmak istiyor musunuz?",
     "quitting": "Çıkılıyor...",
-    "assetManager": "Varlık yöneticisi"
+    "assetManager": "Varlık yöneticisi",
+    "guide": "Rehber",
+    "confirmOpenGuide": "Harici web sitesi (city-genesis.com) tarayıcınızda açılsın mı?",
+    "openExternal": "Aç"
   },
   "display": {
     "layerTerrain": "Arazi",

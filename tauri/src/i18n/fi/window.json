@@ -228,7 +228,10 @@
     "quit": "Lopeta",
     "confirmQuit": "Haluatko lopettaa pelin?",
     "quitting": "Lopetetaan…",
-    "assetManager": "Sisällönhallinta"
+    "assetManager": "Sisällönhallinta",
+    "guide": "Opas",
+    "confirmOpenGuide": "Avataanko ulkoinen sivusto (city-genesis.com) selaimessa?",
+    "openExternal": "Avaa"
   },
   "display": {
     "layerTerrain": "Maasto",

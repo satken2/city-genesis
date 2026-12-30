@@ -228,7 +228,10 @@
     "quit": "Ukončit",
     "confirmQuit": "Ukončit hru?",
     "quitting": "Ukončuje se…",
-    "assetManager": "Správce assetů"
+    "assetManager": "Správce assetů",
+    "guide": "Příručka",
+    "confirmOpenGuide": "Otevřít externí web (city-genesis.com) v prohlížeči?",
+    "openExternal": "Otevřít"
   },
   "display": {
     "layerTerrain": "Terén",

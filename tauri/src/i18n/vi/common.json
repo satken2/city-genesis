@@ -28,7 +28,9 @@
     "colorHex": "Mã màu",
     "selectAll": "Chọn tất cả",
     "deselectAll": "Bỏ chọn tất cả",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Xem chi tiết",
+    "openGuideInBrowser": "Xem hướng dẫn trên trang web chính thức"
   },
   "status": {
     "0": "Đang lên kế hoạch",

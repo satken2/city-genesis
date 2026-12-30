@@ -9,8 +9,11 @@
  * 2. Detailed settings after building selection (no onClick): reuse as a static summary card.
  */
 
+import { useTranslation } from "react-i18next";
 import type { AgentMasterEntry } from "../../types";
 import { resolveAgentIcon } from "../../utils/agentIcon";
+import { buildingGuideUrl } from "../../utils/guideSite";
+import { GuideIconButton } from "../common/GuideLink";
 import { BuildingFloorSpecs } from "./BuildingFloorSpecs";
 
 export type BuildingVariantCardProps = {
@@ -31,6 +34,8 @@ export function BuildingVariantCard({
   disabled = false,
   onClick,
 }: BuildingVariantCardProps) {
+  const { i18n } = useTranslation();
+  const guideUrl = buildingGuideUrl(variantId, entry, i18n.language);
   const icon = resolveAgentIcon(
     variantId,
     entry.type,
@@ -56,18 +61,26 @@ export function BuildingVariantCard({
 
   if (onClick) {
     return (
-      <button
-        type="button"
-        data-guide="building.variant"
-        data-guide-value={variantId}
-        className="bc-description-frame bc-variant-card bc-variant-card-btn"
-        disabled={disabled}
-        onClick={onClick}
-      >
-        {cardBody}
-      </button>
+      <div className="bc-variant-card-wrap">
+        <button
+          type="button"
+          data-guide="building.variant"
+          data-guide-value={variantId}
+          className={`bc-description-frame bc-variant-card bc-variant-card-btn${guideUrl ? " bc-variant-card--with-guide" : ""}`}
+          disabled={disabled}
+          onClick={onClick}
+        >
+          {cardBody}
+        </button>
+        {guideUrl && <GuideIconButton url={guideUrl} className="bc-variant-card-guide" />}
+      </div>
     );
   }
 
-  return <div className="bc-description-frame bc-variant-card">{cardBody}</div>;
+  return (
+    <div className={`bc-description-frame bc-variant-card${guideUrl ? " bc-variant-card--with-guide" : ""}`}>
+      {cardBody}
+      {guideUrl && <GuideIconButton url={guideUrl} className="bc-variant-card-guide" />}
+    </div>
+  );
 }

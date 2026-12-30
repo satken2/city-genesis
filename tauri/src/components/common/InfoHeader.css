@@ -70,6 +70,13 @@
   flex: 1;
 }
 
+.info-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .info-header-body {
   display: flex;
   flex-direction: column;

@@ -28,7 +28,9 @@
     "colorHex": "Код цвета",
     "selectAll": "Выбрать все",
     "deselectAll": "Снять выбор",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Подробнее",
+    "openGuideInBrowser": "Открыть руководство на официальном сайте"
   },
   "status": {
     "0": "Запланировано",

@@ -28,7 +28,9 @@
     "colorHex": "Kód barvy",
     "selectAll": "Vybrat vše",
     "deselectAll": "Zrušit výběr",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Zobrazit podrobnosti",
+    "openGuideInBrowser": "Zobrazit příručku na oficiálním webu"
   },
   "status": {
     "0": "Plánováno",

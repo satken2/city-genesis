@@ -28,7 +28,9 @@
     "colorHex": "Kod warna",
     "selectAll": "Pilih semua",
     "deselectAll": "Nyahpilih semua",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Lihat butiran",
+    "openGuideInBrowser": "Lihat panduan di laman rasmi"
   },
   "status": {
     "0": "Dirancang",

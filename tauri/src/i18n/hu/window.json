@@ -228,7 +228,10 @@
     "quit": "Kilépés",
     "confirmQuit": "Kilépsz a játékból?",
     "quitting": "Kilépés…",
-    "assetManager": "Eszközkezelő"
+    "assetManager": "Eszközkezelő",
+    "guide": "Útmutató",
+    "confirmOpenGuide": "Megnyitod a külső weboldalt (city-genesis.com) a böngésződben?",
+    "openExternal": "Megnyitás"
   },
   "display": {
     "layerTerrain": "Terep",

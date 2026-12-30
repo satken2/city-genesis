@@ -228,7 +228,10 @@
     "quit": "終了",
     "confirmQuit": "ゲームを終了しますか？",
     "quitting": "終了中...",
-    "assetManager": "アセットマネージャー"
+    "assetManager": "アセットマネージャー",
+    "guide": "ガイド",
+    "confirmOpenGuide": "外部サイト（city-genesis.com）をブラウザで開きます。よろしいですか？",
+    "openExternal": "開く"
   },
   "display": {
     "layerTerrain": "地形",

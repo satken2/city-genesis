@@ -28,7 +28,9 @@
     "colorHex": "Code couleur",
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner",
-    "entityId": "ID : {{id}}"
+    "entityId": "ID : {{id}}",
+    "openGuideDetails": "Voir les détails",
+    "openGuideInBrowser": "Consulter le guide sur le site officiel"
   },
   "status": {
     "0": "En projet",

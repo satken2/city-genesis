@@ -28,7 +28,9 @@
     "colorHex": "カラーコード",
     "selectAll": "全選択",
     "deselectAll": "全選択解除",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "詳細を確認",
+    "openGuideInBrowser": "公式サイトで解説を見る"
   },
   "status": {
     "0": "計画中",

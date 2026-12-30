@@ -28,7 +28,9 @@
     "colorHex": "顏色代碼",
     "selectAll": "全選",
     "deselectAll": "取消全選",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "查看詳情",
+    "openGuideInBrowser": "在官方網站查看說明"
   },
   "status": {
     "0": "規劃中",

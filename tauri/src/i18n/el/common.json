@@ -28,7 +28,9 @@
     "colorHex": "Κωδικός χρώματος",
     "selectAll": "Επιλογή όλων",
     "deselectAll": "Αποεπιλογή όλων",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Προβολή λεπτομερειών",
+    "openGuideInBrowser": "Δείτε τον οδηγό στον επίσημο ιστότοπο"
   },
   "status": {
     "0": "Σε σχεδιασμό",

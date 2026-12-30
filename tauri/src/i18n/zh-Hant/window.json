@@ -228,7 +228,10 @@
     "quit": "結束",
     "confirmQuit": "要結束遊戲嗎？",
     "quitting": "結束中...",
-    "assetManager": "素材管理器"
+    "assetManager": "素材管理器",
+    "guide": "指南",
+    "confirmOpenGuide": "要在瀏覽器中開啟外部網站（city-genesis.com）嗎？",
+    "openExternal": "開啟"
   },
   "display": {
     "layerTerrain": "地形",

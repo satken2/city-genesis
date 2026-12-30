@@ -228,7 +228,10 @@
     "quit": "Afsluiten",
     "confirmQuit": "Wil je het spel afsluiten?",
     "quitting": "Afsluiten…",
-    "assetManager": "Assetbeheer"
+    "assetManager": "Assetbeheer",
+    "guide": "Gids",
+    "confirmOpenGuide": "De externe website (city-genesis.com) openen in je browser?",
+    "openExternal": "Openen"
   },
   "display": {
     "layerTerrain": "Terrein",

@@ -228,7 +228,10 @@
     "quit": "Avslutt",
     "confirmQuit": "Vil du avslutte spillet?",
     "quitting": "Avslutter …",
-    "assetManager": "Ressursbehandler"
+    "assetManager": "Ressursbehandler",
+    "guide": "Veiledning",
+    "confirmOpenGuide": "Åpne det eksterne nettstedet (city-genesis.com) i nettleseren?",
+    "openExternal": "Åpne"
   },
   "display": {
     "layerTerrain": "Terreng",

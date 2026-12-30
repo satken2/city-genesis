@@ -228,7 +228,10 @@
     "quit": "Ieșire",
     "confirmQuit": "Vrei să ieși din joc?",
     "quitting": "Se închide…",
-    "assetManager": "Manager de conținut"
+    "assetManager": "Manager de conținut",
+    "guide": "Ghid",
+    "confirmOpenGuide": "Deschizi site-ul extern (city-genesis.com) în browser?",
+    "openExternal": "Deschide"
   },
   "display": {
     "layerTerrain": "Teren",

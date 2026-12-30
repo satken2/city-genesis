@@ -28,7 +28,9 @@
     "colorHex": "Farvekode",
     "selectAll": "Vælg alle",
     "deselectAll": "Fravælg alle",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Se detaljer",
+    "openGuideInBrowser": "Se vejledning på det officielle websted"
   },
   "status": {
     "0": "Planlagt",

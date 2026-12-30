@@ -228,7 +228,10 @@
     "quit": "Έξοδος",
     "confirmQuit": "Έξοδος από το παιχνίδι;",
     "quitting": "Έξοδος...",
-    "assetManager": "Διαχείριση στοιχείων"
+    "assetManager": "Διαχείριση στοιχείων",
+    "guide": "Οδηγός",
+    "confirmOpenGuide": "Άνοιγμα του εξωτερικού ιστότοπου (city-genesis.com) στο πρόγραμμα περιήγησης;",
+    "openExternal": "Άνοιγμα"
   },
   "display": {
     "layerTerrain": "Έδαφος",

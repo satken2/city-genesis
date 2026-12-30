@@ -1,0 +1,64 @@
+/* Underlined accent text link with an external-link arrow (WindowHelp card bottom-start). */
+.guide-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.25rem 0.35rem;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: transparent;
+  color: var(--ui-accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.guide-text-link:hover {
+  opacity: 0.85;
+}
+
+.guide-text-link:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.guide-external-icon {
+  flex-shrink: 0;
+  width: 0.95em;
+  height: 0.95em;
+}
+
+/* Compact help-mark button matching CameraFocusButton dimensions and UI theme key role. */
+.guide-icon-btn {
+  flex-shrink: 0;
+  width: 1.65rem;
+  height: 1.65rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--ui-key-radius);
+  background: var(--ui-key-bg);
+  color: var(--ui-key-fg);
+  cursor: pointer;
+  box-shadow: var(--ui-key-edge);
+}
+
+.guide-icon-btn:hover,
+.guide-icon-btn:active {
+  background: var(--ui-key-hover);
+}
+
+.guide-icon-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+.guide-help-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}

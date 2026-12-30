@@ -23,6 +23,7 @@ import { useTranslation } from "react-i18next";
 import { STATUS_STYLE_MAP } from "../../local-constants";
 import { CameraFocusButton } from "./CameraFocusButton";
 import { EditableLabel } from "./EditableLabel";
+import { GuideIconButton } from "./GuideLink";
 import "./InfoHeader.css";
 
 type InfoHeaderProps = {
@@ -50,6 +51,8 @@ type InfoHeaderProps = {
   nameValue?: string;
   /** Handler moving the 3D camera to the target. Supplying it displays the button. */
   onFocusCamera?: () => void;
+  /** Official guide URL for this entity. Supplying it displays a help-mark button beside the camera button. */
+  guideUrl?: string | null;
 };
 
 export function InfoHeader({
@@ -65,6 +68,7 @@ export function InfoHeader({
   onNameSave,
   nameValue,
   onFocusCamera,
+  guideUrl,
 }: InfoHeaderProps) {
   const { t } = useTranslation();
   const style = status !== undefined ? STATUS_STYLE_MAP[status] ?? { bg: "#6b7280", text: "#ffffff" } : { bg: "#6b7280", text: "#ffffff" };
@@ -135,7 +139,12 @@ export function InfoHeader({
             <span className="info-header-name">{name}</span>
           )}
         </div>
-        {onFocusCamera && <CameraFocusButton onClick={onFocusCamera} />}
+        {(guideUrl || onFocusCamera) && (
+          <div className="info-header-actions">
+            {guideUrl && <GuideIconButton url={guideUrl} />}
+            {onFocusCamera && <CameraFocusButton onClick={onFocusCamera} />}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -15,6 +15,8 @@ import { useTranslation } from "react-i18next";
 import { MENU_ICONS } from "./hudCommon";
 import { HUD_GUIDE_ACTIVE, HUD_GUIDE_LOCATE, HUD_GUIDE_TARGET, type HudGuideRect } from "./useHudGuide";
 import { WindowHelp, closeWindowHelp, useWindowHelp, type WindowHelpState } from "../help/WindowHelp";
+import { GuideTextLink } from "../common/GuideLink";
+import { windowHelpGuideUrl } from "../../utils/guideSite";
 import { IPC_EVENT_WORLD_CONFIRM_KEY } from "../../utils/ipc";
 import "../common/InfoDialogWindow.css";
 import "./HudGuide.css";
@@ -113,7 +115,7 @@ function move(from: number, step: 1 | -1, setIndex: (index: number) => void) {
 }
 
 export function HudGuide() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [index, setIndex] = useState<number | null>(null);
   const [hole, setHole] = useState<Hole | null>(null);
   const [bubble, setBubble] = useState<{ x: number; y: number; side: Side } | null>(null);
@@ -171,7 +173,7 @@ export function HudGuide() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.isComposing || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
       if (event.key === "Enter" || event.key === " ") {
-        if (event.target instanceof Element && event.target.closest(".hud-guide-skip")) return;
+        if (event.target instanceof Element && event.target.closest(".hud-guide-skip, .guide-text-link")) return;
         const button = nextButtonRef.current;
         if (!button) return;
         event.preventDefault();
@@ -206,11 +208,13 @@ export function HudGuide() {
 
   if (index === null || !page) {
     if (help === null) return null;
+    const guideUrl = windowHelpGuideUrl(help.target, i18n.language);
     return (
       <div className="hud-guide" style={holeStyle(windowHelpHole(help))}>
         <div className="hud-guide-bubble hud-guide-bubble--center hud-guide-bubble--wide">
           <WindowHelp target={help.target} />
-          <div className="hud-guide-actions">
+          <div className={guideUrl ? "hud-guide-actions hud-guide-actions--split" : "hud-guide-actions"}>
+            {guideUrl && <GuideTextLink url={guideUrl} />}
             <button ref={nextButtonRef} className="info-dialog-button" type="button" onClick={() => void closeWindowHelp().catch(console.error)}>
               {t("common.ok")}
             </button>

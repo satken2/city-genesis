@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTranslation } from "react-i18next";
 
 import exitIcon from "../../assets/images/exit.png";
@@ -10,6 +11,7 @@ import settingIcon from "../../assets/images/setting.png";
 import "./TopMenu.css";
 import { achievementNameLabels } from "../../utils/achievements";
 import { requestConfirm } from "../../utils/confirmDialog";
+import { guideTopUrl } from "../../utils/guideSite";
 import {
   IPC_EVENT_INTERIOR_HOTSPOT_CLICKED,
   IPC_EVENT_INTERIOR_STATE,
@@ -68,14 +70,17 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
   const enterGenerationRef = useRef(0);
   const dir = textDirection(i18n.language);
   const dirRef = useRef(dir);
+  const langRef = useRef(i18n.language);
   const tRef = useRef(t);
   dirRef.current = dir;
+  langRef.current = i18n.language;
   tRef.current = t;
 
   const buildMenuLabels = useCallback(() => ({
     ...achievementNameLabels(tRef.current),
     new_game: tRef.current("topmenu.newGame"),
     load_game: tRef.current("topmenu.load"),
+    guide_site: tRef.current("topmenu.guide"),
     scenario_manager: tRef.current("scenarios.manage"),
     quit_game: tRef.current("saveLoad.quitGame"),
   }), []);
@@ -88,6 +93,7 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
     ),
     new_game_label_png_base64: renderHotspotBillboardPngBase64(tRef.current("topmenu.newGame"), dirRef.current),
     load_game_label_png_base64: renderHotspotBillboardPngBase64(tRef.current("topmenu.load"), dirRef.current),
+    guide_site_label_png_base64: renderHotspotBillboardPngBase64(tRef.current("topmenu.guide"), dirRef.current),
     curtain_closed: true,
     menu_mode: true,
   }), []);
@@ -155,6 +161,17 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
         await handleQuit();
     };
 
+    const confirmOpenGuide = async () => {
+      const generation = enterGenerationRef.current;
+      const confirmed = await requestConfirm({
+        titleKey: "topmenu.guide",
+        message: tRef.current("topmenu.confirmOpenGuide"),
+        confirmLabel: tRef.current("topmenu.openExternal"),
+      });
+      if (confirmed && !disposed && menuActiveRef.current && generation === enterGenerationRef.current)
+        await openUrl(guideTopUrl(langRef.current));
+    };
+
     const bind = async () => {
       const uConn = await appWindow.listen<{ connected: boolean }>("backend-connection", (event) => {
         if (!disposed) setBackendConnected(event.payload.connected);
@@ -209,6 +226,10 @@ export function TopMenu({ apiBaseUrl }: { apiBaseUrl: string }) {
         if (disposed || !menuActiveRef.current || payload.kind !== "mayor_office") return;
         if (payload.hotspot === "quit_game") {
           void confirmDoorExit().catch(console.error);
+          return;
+        }
+        if (payload.hotspot === "guide_site") {
+          void confirmOpenGuide().catch(console.error);
           return;
         }
         if (!coreAvailableRef.current) return;

@@ -28,7 +28,9 @@
     "colorHex": "Cod de culoare",
     "selectAll": "Selectează tot",
     "deselectAll": "Deselectează tot",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Vezi detalii",
+    "openGuideInBrowser": "Vezi ghidul pe site-ul oficial"
   },
   "status": {
     "0": "Planificat",

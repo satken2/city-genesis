@@ -228,7 +228,10 @@
     "quit": "ออก",
     "confirmQuit": "ต้องการออกจากเกมหรือไม่",
     "quitting": "กำลังออก...",
-    "assetManager": "ตัวจัดการแอสเซ็ต"
+    "assetManager": "ตัวจัดการแอสเซ็ต",
+    "guide": "คู่มือ",
+    "confirmOpenGuide": "เปิดเว็บไซต์ภายนอก (city-genesis.com) ในเบราว์เซอร์ของคุณหรือไม่?",
+    "openExternal": "เปิด"
   },
   "display": {
     "layerTerrain": "ภูมิประเทศ",

@@ -228,7 +228,10 @@
     "quit": "退出",
     "confirmQuit": "要退出游戏吗？",
     "quitting": "正在退出...",
-    "assetManager": "素材管理器"
+    "assetManager": "素材管理器",
+    "guide": "指南",
+    "confirmOpenGuide": "要在浏览器中打开外部网站（city-genesis.com）吗？",
+    "openExternal": "打开"
   },
   "display": {
     "layerTerrain": "地形",

@@ -228,7 +228,10 @@
     "quit": "Thoát",
     "confirmQuit": "Thoát trò chơi?",
     "quitting": "Đang thoát…",
-    "assetManager": "Trình quản lý tài nguyên"
+    "assetManager": "Trình quản lý tài nguyên",
+    "guide": "Hướng dẫn",
+    "confirmOpenGuide": "Mở trang web bên ngoài (city-genesis.com) trong trình duyệt của bạn?",
+    "openExternal": "Mở"
   },
   "display": {
     "layerTerrain": "Địa hình",

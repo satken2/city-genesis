@@ -30,6 +30,8 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
 
     private static readonly Vector3 MayorNameplateLocalPos = new Vector3(0.58f, 0.76f, 0.16f);
     private static readonly Vector3 MayorNameplateLocalEuler = new Vector3(0f, 14f, 0f);
+    private static readonly Vector3 GuideBookLocalPos = new Vector3(1.16f, 0.76f, 0.28f);
+    private static readonly Vector3 GuideBookLocalEuler = new Vector3(0f, 22f, 0f);
     // トップの市長写真とニューゲームの市章は、右壁の同じ位置に掛ける。
     private static readonly Vector3 WallFrameLocalPos = new Vector3(3.748f, 2.28f, 1.70f);
     private static readonly Vector3 CityNamePlaqueLocalPos = new Vector3(WallFrameLocalPos.x, 1.42f, WallFrameLocalPos.z);
@@ -43,9 +45,10 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private static readonly Vector3 MenuLogoLocalPos = new Vector3(0f, 3.257f, 2.43f);
     // 脇机の天板右端を市長机の左端（X=-0.595）、手前の縁を Z=0.015 に揃える。
     private static readonly Vector3 DioramaLocalPos = new Vector3(-1.13f, 0f, 0.72f);
-    // メインメニュー時の常時表示ビルボードを、脇机と市長机左袖の手前の縁(Z=0.015)の中央へ揃える。
+    // メインメニュー時の常時表示ビルボードを、脇机と市長机の手前の縁(Z=0.015)の中央へ揃える。
     private static readonly Vector3 NewGameBillboardLocalPos = new Vector3(-1.13f, 0.71f, 0.015f);
     private static readonly Vector3 LoadGameBillboardLocalPos = new Vector3(-0.20f, 0.71f, 0.015f);
+    private static readonly Vector3 GuideBillboardLocalPos = new Vector3(1.16f, 0.71f, 0.015f);
     private static readonly Vector3 WhiteboardLocalPos = new Vector3(-1.47f, 0f, 0.38f);
     private static readonly Vector3 WhiteboardLocalEuler = new Vector3(0f, -10f, 0f);
     private static readonly Vector3 WhiteboardLocalScale = new Vector3(1.10f, 1.046f, 1.0f);
@@ -87,6 +90,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
     private MayorOfficeShadows shadows;
 
     private GameObject deskBooksGo;
+    private GameObject guideBookGo;
     private GameObject bookshelfGo;
     private GameObject dioramaDisplayGo;
     private GameObject pottedPlantGo;
@@ -160,6 +164,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         InstantiatePart(useWindowlessShell ? "shell_windowless" : "shell_windowed", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("furniture", root, Vector3.zero, Quaternion.identity);
         deskBooksGo = InstantiatePart("desk_books", root, Vector3.zero, Quaternion.identity);
+        guideBookGo = InstantiatePart("guide_book", root, GuideBookLocalPos, Quaternion.Euler(GuideBookLocalEuler));
         bookshelfGo = InstantiatePart("bookshelf", root, Vector3.zero, Quaternion.identity);
         InstantiatePart("trophy_shelf", root, Vector3.zero, Quaternion.identity);
         trophies = new MayorOfficeTrophies(root, request, hotspots, ResolveTransitionShader());
@@ -223,6 +228,14 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
                         LoadGameBillboardLocalPos,
                         "load_game_label_png_base64",
                         request.GetPayloadString("load_game_label_png_base64"));
+                }
+                if (guideBookGo != null)
+                {
+                    InteriorHotspot spot = AddHotspot(guideBookGo, "guide_site", request.GetLabel("guide_site", "Guide"), true, hotspots, showIdleCue: true);
+                    spot.ConfigureBillboard(
+                        GuideBillboardLocalPos,
+                        "guide_site_label_png_base64",
+                        request.GetPayloadString("guide_site_label_png_base64"));
                 }
                 if (bookshelfGo != null)
                     AddHotspot(bookshelfGo, "scenario_manager", request.GetLabel("scenario_manager", "Scenario Manager"), true, hotspots);
@@ -453,6 +466,7 @@ public sealed class MayorOfficeBuilder : IInteriorRoomBuilder
         windowFrontLight = null;
         interiorBounceFill = null;
         deskBooksGo = null;
+        guideBookGo = null;
         bookshelfGo = null;
         whiteboardGo = null;
         frameLight = null;

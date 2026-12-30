@@ -28,7 +28,9 @@
     "colorHex": "Színkód",
     "selectAll": "Összes kijelölése",
     "deselectAll": "Kijelölés törlése",
-    "entityId": "ID: {{id}}"
+    "entityId": "ID: {{id}}",
+    "openGuideDetails": "Részletek megtekintése",
+    "openGuideInBrowser": "Útmutató megtekintése a hivatalos oldalon"
   },
   "status": {
     "0": "Tervezett",

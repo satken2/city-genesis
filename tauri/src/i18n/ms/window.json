@@ -228,7 +228,10 @@
     "quit": "Keluar",
     "confirmQuit": "Keluar daripada permainan?",
     "quitting": "Sedang keluar...",
-    "assetManager": "Pengurus aset"
+    "assetManager": "Pengurus aset",
+    "guide": "Panduan",
+    "confirmOpenGuide": "Buka laman web luaran (city-genesis.com) dalam pelayar anda?",
+    "openExternal": "Buka"
   },
   "display": {
     "layerTerrain": "Rupa bumi",

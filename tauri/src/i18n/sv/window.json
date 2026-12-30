@@ -228,7 +228,10 @@
     "quit": "Avsluta",
     "confirmQuit": "Vill du avsluta spelet?",
     "quitting": "Avslutar…",
-    "assetManager": "Resurshanterare"
+    "assetManager": "Resurshanterare",
+    "guide": "Guide",
+    "confirmOpenGuide": "Öppna den externa webbplatsen (city-genesis.com) i webbläsaren?",
+    "openExternal": "Öppna"
   },
   "display": {
     "layerTerrain": "Terräng",
