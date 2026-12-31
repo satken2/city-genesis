@@ -203,6 +203,7 @@ export const DISPLAY_LAYERS: DisplayLayer[] = [
       { id: "crime_color", tooltipKey: "display.modeParcelCrime", icon: "visual/heatmap.png" },
       { id: "sunshine_color", tooltipKey: "display.modeParcelSunshine", icon: "visual/heatmap.png" },
       { id: "nature_color", tooltipKey: "display.modeParcelNature", icon: "visual/heatmap.png" },
+      { id: "area_image_color", tooltipKey: "display.modeParcelAreaImage", icon: "visual/heatmap.png" },
       {
         id: "buildable_color",
         tooltipKey: "display.modeParcelBuildable",

@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Bestimmt sich durch die genutzte Menge an Dienstleistungen wie Gastronomie, Unterhaltung, Schönheitspflege und Telekommunikation. Lange Pendel- und Arbeitszeiten verringern die freie Zeit und damit auch die Ausgaben.",
     "desc_satis_health": "Durchschnittliche Gesundheit der Bürger im Haushalt. Schlechte Ernährung, mangelnde Hygiene zu Hause oder an besuchten Orten, Luftverschmutzung und Überarbeitung senken sie; medizinische Dienste stellen sie wieder her.",
     "desc_satis_comfort": "Durchschnitt aus Wohnfläche, Ruhe, Besonnung, Sicherheit und Natur, multipliziert mit der Wohnraumversorgung. Ist die Wohnung zu klein, steigt der Wert nicht, auch wenn alles andere gut ist.",
-    "desc_satisfaction": "Durchschnitt der vier Achsen, angepasst um öffentliche Sicherheit und Hygiene zu Hause und an besuchten Orten. Abzüge bei der Verwaltungswertung durch Unfalltote sind nicht enthalten.",
+    "desc_satisfaction": "Durchschnitt der vier Achsen, angepasst um öffentliche Sicherheit und Hygiene zu Hause und an besuchten Orten sowie um einen schlechten Ruf der Wohngegend. Abzüge bei der Verwaltungswertung durch Unfalltote sind nicht enthalten.",
     "desc_satis_residential": "Wohnfläche der bewohnten Wohnung geteilt durch den Bedarf des Haushalts. Ist der Bedarf gedeckt, beträgt der Wert 100 %; das ist auch die Anzeigeobergrenze.",
     "desc_quiet": "Kehrwert des Lärms auf dem Wohngrundstück. Sinkt, je näher Hauptverkehrsstraßen, Bahnstrecken und Fabriken liegen.",
     "desc_sunlight": "Besonnung des Wohngrundstücks. Sinkt, je länger es im Schatten liegt.",

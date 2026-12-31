@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Depinde de cât au putut folosi serviciile: restaurante, divertisment, înfrumusețare, comunicații etc. O navetă sau un program lung reduc timpul disponibil și, odată cu el, cheltuielile.",
     "desc_satis_health": "Media sănătății cetățenilor din gospodărie. Nutriția precară, salubritatea slabă acasă sau în locurile vizitate, poluarea aerului și suprasolicitarea o scad; serviciile medicale o refac.",
     "desc_satis_comfort": "Media dintre suprafața locuinței, liniște, lumină naturală, siguranță și natură, înmulțită cu suficiența locuinței. Dacă locuința e strâmtă, valoarea nu crește, oricât de bune ar fi restul.",
-    "desc_satisfaction": "Media celor patru axe ajustată cu siguranța publică și salubritatea de acasă și din locurile vizitate. Nu include penalizările scorului de guvernare pentru decesele accidentale.",
+    "desc_satisfaction": "Media celor patru axe ajustată cu siguranța publică și salubritatea de acasă și din locurile vizitate și cu reputația proastă a zonei de acasă. Nu include penalizările scorului de guvernare pentru decesele accidentale.",
     "desc_satis_residential": "Suprafața locuinței ocupate împărțită la necesarul gospodăriei. Când necesarul e acoperit, valoarea este 100%, care este și maximul afișat.",
     "desc_quiet": "Inversul zgomotului de pe parcela locuinței. Scade cu cât drumurile principale, căile ferate și fabricile sunt mai aproape.",
     "desc_sunlight": "Lumina naturală de pe parcela locuinței. Scade cu cât parcela stă mai mult în umbră.",

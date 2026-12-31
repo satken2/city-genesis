@@ -1,11 +1,12 @@
 /**
  * Parcel environment section
  *
- * Displays parcel-specific environmental scores (sunlight, air pollution, noise, crime, nature) as meters.
+ * Displays parcel-specific environmental scores (sunlight, air pollution, noise, crime, nature, area image) as meters.
  * GET /api/v1/parcels/{id}/environment returns raw scores before living-environment multiplier
  * composition: each is a [0,1] measure of badness (0=ideal, 1=worst).
  * Sunlight is the proportion of time in shade and nature is the scarcity of forests and parks nearby,
  * so invert them to display sunlight availability and how much nature is nearby.
+ * The area image alone runs from -1 (disliked) to 1 (liked); a half-filled meter means neutral.
  *
  * Scores are calculated together during epochs; cities with no epoch run return null.
  */
@@ -23,6 +24,7 @@ type ParcelEnvironment = {
   noise: number | null;
   crime: number | null;
   nature: number | null;
+  area_image: number | null;
 };
 
 type ParcelEnvironmentSectionProps = {
@@ -63,7 +65,8 @@ export function ParcelEnvironmentSection({
       environment.air_pollution != null ||
       environment.noise != null ||
       environment.crime != null ||
-      environment.nature != null);
+      environment.nature != null ||
+      environment.area_image != null);
 
   return (
     <section className="agent-detail-section">
@@ -103,6 +106,12 @@ export function ParcelEnvironmentSection({
             <Meter
               label={t("parcel.envNature")}
               value={1 - environment.nature}
+            />
+          )}
+          {environment.area_image != null && (
+            <Meter
+              label={t("parcel.envAreaImage")}
+              value={(environment.area_image + 1) / 2}
             />
           )}
         </div>

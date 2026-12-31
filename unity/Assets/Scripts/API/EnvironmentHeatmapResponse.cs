@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GeneratedModels
 {
     /// <summary>
-    /// Environmental heatmap response (GET /api/v1/city/noise, /pollution, /crime, /sunshine, /nature).
+    /// Environmental heatmap response (GET /api/v1/city/noise, /pollution, /crime, /sunshine, /nature, /area-image).
     /// The backend returns plain JSON without get_schema_object(endpoints.yaml),
     /// so these types are defined manually here rather than generated in GeneratedModels.cs.
     ///
@@ -12,7 +12,8 @@ namespace GeneratedModels
     /// from 0 to 65535, sampled at parcel centers. noise/pollution/crime are relative values scaled from the current min to max;
     /// sunshine is absolute (fixed min=0, max=1 scale based on the fraction of time in shadow).
     /// nature is also absolute, but higher is better (0 = no forests or parks nearby, 1 = plenty).
-    /// Recover either actual score with min + values[i] / 65535 * (max - min).
+    /// area-image is absolute and signed: min=-1 (disliked), max=1 (liked), so the middle value means neutral.
+    /// Recover the actual score with min + values[i] / 65535 * (max - min).
     /// If no epoch has run and heatmaps have not been calculated, both arrays are empty and min/max are omitted.
     /// </summary>
     [Serializable]

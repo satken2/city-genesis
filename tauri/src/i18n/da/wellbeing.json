@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Bestemmes af, hvor meget husstanden har kunnet bruge af service som restaurantbesøg, underholdning, skønhedspleje og kommunikation. Lang transporttid og lange arbejdsdage giver mindre disponibel tid og dermed mindre forbrug.",
     "desc_satis_health": "Husstandens gennemsnitlige sundhed blandt borgerne. Dårlig ernæring, dårlig hygiejne hjemme eller på besøgte steder, luftforurening og overarbejde sænker den; sundhedstjenester genopretter den.",
     "desc_satis_comfort": "Gennemsnittet af boligens størrelse, ro, sollys, sikkerhed og natur ganget med boligdækningen. Er boligen for lille, hjælper det ikke, at resten er godt.",
-    "desc_satisfaction": "Gennemsnittet af de fire akser justeret for tryghed og hygiejne hjemme og på besøgte steder. Fradrag i forvaltningsscoren for ulykkesdødsfald er ikke inkluderet.",
+    "desc_satisfaction": "Gennemsnittet af de fire akser justeret for tryghed og hygiejne hjemme og på besøgte steder samt for dårligt omdømme i hjemområdet. Fradrag i forvaltningsscoren for ulykkesdødsfald er ikke inkluderet.",
     "desc_satis_residential": "Boligens areal divideret med husstandens behov. Er behovet dækket, er værdien 100 %, og højere vises ikke.",
     "desc_quiet": "Det modsatte af støjen på boligens parcel. Falder, jo tættere der er til hovedveje, jernbaner og fabrikker.",
     "desc_sunlight": "Sollyset på boligens parcel. Falder, jo længere tid den ligger i skygge.",

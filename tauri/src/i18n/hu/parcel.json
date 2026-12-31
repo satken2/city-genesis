@@ -9,6 +9,7 @@
     "envNoise": "Zaj",
     "envCrime": "Bűnözés",
     "envNature": "Természet",
+    "envAreaImage": "Környék hírneve",
     "envNoData": "A környezeti értékek még nincsenek kiszámítva. A dátum előrelépése után jelennek meg.",
     "restrictions": "Építési szabályozás",
     "zoneName": "Kerület",

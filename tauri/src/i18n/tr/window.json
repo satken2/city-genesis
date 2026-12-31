@@ -122,6 +122,7 @@
       "crime": "Kamu güvenliği",
       "sunshine": "Güneş alma",
       "nature": "Doğa",
+      "area_image": "Bölgenin itibarı",
       "noData": "Isı haritası henüz hesaplanmadı (tarih ilerlediğinde görünür)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Kamu güvenliğine göre renklendirme",
     "modeParcelSunshine": "Güneş almaya göre renklendirme",
     "modeParcelNature": "Doğaya göre renklendirme",
+    "modeParcelAreaImage": "Bölge itibarına göre renklendirme",
     "modeDistrictBorderIcon": "Sınırlar + simgeler",
     "subPedestrian": "Yaya",
     "subRoad": "Karayolu trafiği",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Parselleri kamu güvenliğinin ne kadar zayıf olduğuna göre renklendirir. Tarih ilerlediğinde güncellenir.",
     "descParcelSunshine": "Parselleri ne kadar az güneş aldıklarına göre (çevredeki binaların gölgesinde kaldıkları sürenin oranı) renklendirir. Tarih ilerlediğinde güncellenir.",
     "descParcelNature": "Parselleri çevrelerindeki orman ve park miktarına göre renklendirir. Tarih ilerlediğinde güncellenir.",
+    "descParcelAreaImage": "Parselleri, yakında yalnızca orada bulunmasıyla sevilen veya sevilmeyen bir şey olup olmadığına göre renklendirir. Kırmızı parseller sevilmez, nötr parseller boyanmaz. Tarih ilerlediğinde güncellenir.",
     "descResourceVisible": "Doğal kaynakların dağılımını gösterir.",
     "descResourceHidden": "Doğal kaynakları gizler.",
     "descDistrict": "Mahalle sınırlarını, adlarını ve simgelerini gösterir. Mahalleye göre renklendirmek için binalar, parseller veya yollardaki “{{mode}}” modunu kullanın.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Hava kirliliği →",
     "meterCrime": "← Güvensizlik →",
     "meterSunshine": "← Güneş eksikliği →",
-    "meterNature": "← Doğa zenginliği →"
+    "meterNature": "← Doğa zenginliği →",
+    "meterAreaImage": "Kötü ← Bölgenin itibarı → İyi"
   },
   "grid_settings": {
     "title": "Izgara",

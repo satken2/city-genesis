@@ -122,6 +122,7 @@
       "crime": "Keamanan umum",
       "sunshine": "Sinar matahari",
       "nature": "Alam",
+      "area_image": "Reputasi kawasan",
       "noData": "Peta panas belum dihitung (muncul setelah tanggal maju)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Pewarnaan keamanan umum",
     "modeParcelSunshine": "Pewarnaan sinar matahari",
     "modeParcelNature": "Pewarnaan alam",
+    "modeParcelAreaImage": "Pewarnaan reputasi kawasan",
     "modeDistrictBorderIcon": "Batas + ikon",
     "subPedestrian": "Arus pejalan kaki",
     "subRoad": "Lalu lintas jalan",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Mewarnai kavling berdasarkan buruknya keamanan umum. Diperbarui saat tanggal maju.",
     "descParcelSunshine": "Mewarnai kavling berdasarkan kurangnya sinar matahari (porsi waktu kavling berada dalam bayangan bangunan di sekitarnya). Diperbarui saat tanggal maju.",
     "descParcelNature": "Mewarnai kavling berdasarkan banyaknya hutan dan taman di sekitarnya. Diperbarui saat tanggal maju.",
+    "descParcelAreaImage": "Mewarnai kavling berdasarkan ada tidaknya sesuatu di dekatnya yang disukai atau tidak disukai hanya karena berada di sana. Kavling merah tidak disukai, dan kavling netral tidak diwarnai. Diperbarui saat tanggal maju.",
     "descResourceVisible": "Menampilkan sebaran sumber daya alam.",
     "descResourceHidden": "Menyembunyikan sumber daya alam.",
     "descDistrict": "Menampilkan batas, nama, dan ikon distrik. Untuk mewarnai per distrik, gunakan mode “{{mode}}” pada bangunan, kavling, atau jalan.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Polusi udara →",
     "meterCrime": "← Kerawanan →",
     "meterSunshine": "← Kurang sinar matahari →",
-    "meterNature": "← Kekayaan alam →"
+    "meterNature": "← Kekayaan alam →",
+    "meterAreaImage": "Buruk ← Reputasi kawasan → Baik"
   },
   "grid_settings": {
     "title": "Grid",

@@ -122,6 +122,7 @@
       "crime": "治安",
       "sunshine": "日照",
       "nature": "自然",
+      "area_image": "地域イメージ",
       "noData": "ヒートマップ未計算(日付が進むと表示されます)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "治安色分け",
     "modeParcelSunshine": "日照色分け",
     "modeParcelNature": "自然色分け",
+    "modeParcelAreaImage": "地域イメージ色分け",
     "modeDistrictBorderIcon": "枠線+アイコン",
     "subPedestrian": "人流",
     "subRoad": "道路交通",
@@ -376,6 +378,7 @@
     "descParcelCrime": "区画の治安の悪さで色分けします。日付が進むと反映されます",
     "descParcelSunshine": "区画の日当たりの悪さ(周辺の建物の影になっている時間の割合)で色分けします。日付が進むと反映されます",
     "descParcelNature": "区画の周辺にある森と公園の多さで色分けします。日付が進むと反映されます",
+    "descParcelAreaImage": "そこにあるだけで好かれるものや嫌われるものが近くにあるかで色分けします。赤は嫌われている区画で、どちらでもない区画は塗りません。日付が進むと反映されます",
     "descResourceVisible": "天然資源の分布を表示します",
     "descResourceHidden": "天然資源の表示を非表示にします",
     "descDistrict": "地区の枠線と名称・アイコンを表示します。地区ごとの色分けは建物/区画/道路の「{{mode}}」モードを使います。",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← 大気汚染 →",
     "meterCrime": "← 治安の悪さ →",
     "meterSunshine": "← 日照の悪さ →",
-    "meterNature": "← 自然の豊かさ →"
+    "meterNature": "← 自然の豊かさ →",
+    "meterAreaImage": "悪い ← 地域イメージ → 良い"
   },
   "grid_settings": {
     "title": "グリッド",

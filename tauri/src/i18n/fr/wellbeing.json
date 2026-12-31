@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Dépend des services consommés : restauration, divertissement, beauté, télécoms. Trajets et travail longs réduisent le temps libre, donc les dépenses.",
     "desc_satis_health": "Moyenne de la santé des citoyens du ménage. Une mauvaise nutrition, l'insalubrité du logement ou des lieux visités, la pollution de l'air et le surmenage la réduisent ; les services médicaux la restaurent.",
     "desc_satis_comfort": "Moyenne de l’espace, du calme, du soleil, de la sécurité et de la nature, multipliée par l’adéquation du logement. Un logement exigu plafonne le reste.",
-    "desc_satisfaction": "Moyenne des quatre axes ajustée selon la sécurité et la salubrité du logement et des lieux visités. Les pénalités du score de gouvernance liées aux décès accidentels ne sont pas incluses.",
+    "desc_satisfaction": "Moyenne des quatre axes ajustée selon la sécurité et la salubrité du logement et des lieux visités, ainsi que la mauvaise réputation du secteur du logement. Les pénalités du score de gouvernance liées aux décès accidentels ne sont pas incluses.",
     "desc_satis_residential": "La surface du logement divisée par le besoin du ménage. Le besoin couvert vaut 100 %, qui est aussi le plafond affiché.",
     "desc_quiet": "L’inverse du bruit sur la parcelle du logement. Routes principales, voies ferrées et usines proches le réduisent.",
     "desc_sunlight": "L’ensoleillement de la parcelle du logement. Plus l’ombre dure, plus il baisse.",

@@ -122,6 +122,7 @@
       "crime": "Delincuencia",
       "sunshine": "Asoleamiento",
       "nature": "Naturaleza",
+      "area_image": "Reputación de la zona",
       "noData": "Mapa de calor sin calcular (aparecerá cuando avance la fecha)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Color por seguridad",
     "modeParcelSunshine": "Color por asoleamiento",
     "modeParcelNature": "Color por naturaleza",
+    "modeParcelAreaImage": "Color por reputación de la zona",
     "modeDistrictBorderIcon": "Bordes + iconos",
     "subPedestrian": "Flujo peatonal",
     "subRoad": "Tránsito vial",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Colorea las parcelas según cuán baja es la seguridad. Se actualiza cuando avanza la fecha.",
     "descParcelSunshine": "Colorea las parcelas según cuán escaso es el asoleamiento (la proporción del tiempo que pasan a la sombra de los edificios cercanos). Se actualiza cuando avanza la fecha.",
     "descParcelNature": "Colorea las parcelas según la cantidad de bosques y parques a su alrededor. Se actualiza cuando avanza la fecha.",
+    "descParcelAreaImage": "Colorea las parcelas según si hay cerca algo que gusta o disgusta por el solo hecho de estar ahí. Las parcelas en rojo son mal vistas y las neutras quedan sin color. Se actualiza cuando avanza la fecha.",
     "descResourceVisible": "Muestra la distribución de los recursos naturales.",
     "descResourceHidden": "Oculta los recursos naturales.",
     "descDistrict": "Muestra los bordes, nombres e iconos de los distritos. Para colorear por distrito, usa el modo «{{mode}}» de edificios, parcelas o calles.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Contaminación del aire →",
     "meterCrime": "← Inseguridad →",
     "meterSunshine": "← Falta de sol →",
-    "meterNature": "← Abundancia de naturaleza →"
+    "meterNature": "← Abundancia de naturaleza →",
+    "meterAreaImage": "Mala ← Reputación de la zona → Buena"
   },
   "grid_settings": {
     "title": "Cuadrícula",

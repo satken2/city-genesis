@@ -235,6 +235,14 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
           meterColors: ["#e8f5e9", "#1b5e20"],
           meterLabel: t("display.meterNature"),
         };
+      // Runs from disliked to liked, and Unity leaves neutral parcels unfilled.
+      case "area_image_color":
+        return {
+          type: "meter",
+          description: t("display.descParcelAreaImage"),
+          meterColors: [INDICATOR_COLORS[0], "transparent", INDICATOR_COLORS[INDICATOR_COLORS.length - 1]],
+          meterLabel: t("display.meterAreaImage"),
+        };
       case "hidden":
         return { type: "none", description: t("display.descParcelHidden") };
       case "border":

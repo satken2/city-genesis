@@ -9,6 +9,7 @@
     "envNoise": "噪音",
     "envCrime": "犯罪",
     "envNature": "自然",
+    "envAreaImage": "地段形象",
     "envNoData": "環境值尚未計算。日期推進後就會顯示。",
     "restrictions": "建築法規",
     "zoneName": "所屬地區",

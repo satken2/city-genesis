@@ -9,6 +9,7 @@
     "envNoise": "Ruído",
     "envCrime": "Crime",
     "envNature": "Natureza",
+    "envAreaImage": "Reputação da região",
     "envNoData": "O meio ambiente ainda não foi calculado. Ele aparecerá quando a data avançar.",
     "restrictions": "Normas de construção",
     "zoneName": "Bairro",

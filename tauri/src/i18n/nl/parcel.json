@@ -9,6 +9,7 @@
     "envNoise": "Geluid",
     "envCrime": "Criminaliteit",
     "envNature": "Natuur",
+    "envAreaImage": "Reputatie van de omgeving",
     "envNoData": "De omgevingsscores zijn nog niet berekend. Ze verschijnen zodra de datum vooruitgaat.",
     "restrictions": "Bouwvoorschriften",
     "zoneName": "Wijk",

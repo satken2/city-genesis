@@ -122,6 +122,7 @@
       "crime": "Segurança pública",
       "sunshine": "Exposição solar",
       "nature": "Natureza",
+      "area_image": "Reputação da zona",
       "noData": "Mapa de calor por calcular (aparecerá quando a data avançar)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Cores por segurança pública",
     "modeParcelSunshine": "Cores por exposição solar",
     "modeParcelNature": "Cores por natureza",
+    "modeParcelAreaImage": "Cores por reputação da zona",
     "modeDistrictBorderIcon": "Limites + ícones",
     "subPedestrian": "Peões",
     "subRoad": "Tráfego rodoviário",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Colore os lotes segundo a falta de segurança pública. É atualizado quando a data avança",
     "descParcelSunshine": "Colore os lotes segundo a falta de sol (percentagem de tempo à sombra dos edifícios vizinhos). É atualizado quando a data avança",
     "descParcelNature": "Colore os lotes segundo a quantidade de florestas e parques à sua volta. É atualizado quando a data avança",
+    "descParcelAreaImage": "Colore os lotes consoante haja por perto algo apreciado ou malvisto só por estar ali. Os lotes a vermelho são malvistos e os neutros ficam sem cor. É atualizado quando a data avança",
     "descResourceVisible": "Mostra a distribuição dos recursos naturais",
     "descResourceHidden": "Oculta os recursos naturais",
     "descDistrict": "Mostra os limites, os nomes e os ícones dos bairros. Para colorir por bairro, use o modo «{{mode}}» dos edifícios, lotes ou estradas.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Poluição atmosférica →",
     "meterCrime": "← Falta de segurança →",
     "meterSunshine": "← Falta de sol →",
-    "meterNature": "← Abundância de natureza →"
+    "meterNature": "← Abundância de natureza →",
+    "meterAreaImage": "Má ← Reputação da zona → Boa"
   },
   "grid_settings": {
     "title": "Grelha",

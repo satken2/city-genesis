@@ -122,6 +122,7 @@
       "crime": "Trygghet",
       "sunshine": "Sollys",
       "nature": "Natur",
+      "area_image": "Områdets omdømme",
       "noData": "Varmekartet er ikke beregnet ennå (vises når datoen går fremover)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Farger etter trygghet",
     "modeParcelSunshine": "Farger etter sollys",
     "modeParcelNature": "Farger etter natur",
+    "modeParcelAreaImage": "Farger etter områdets omdømme",
     "modeDistrictBorderIcon": "Grenser og ikoner",
     "subPedestrian": "Gående",
     "subRoad": "Veitrafikk",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Fargelegger parseller etter hvor dårlig tryggheten er. Oppdateres når datoen går fremover.",
     "descParcelSunshine": "Fargelegger parseller etter hvor dårlig sollyset er (andelen av tiden de ligger i skyggen av bygninger rundt). Oppdateres når datoen går fremover.",
     "descParcelNature": "Fargelegger parseller etter hvor mye skog og park det er rundt dem. Oppdateres når datoen går fremover.",
+    "descParcelAreaImage": "Fargelegger parseller etter om det i nærheten er noe som er likt eller mislikt bare ved å være der. Røde parseller er mislikt, og nøytrale parseller får ingen farge. Oppdateres når datoen går fremover.",
     "descResourceVisible": "Viser hvor naturressursene finnes.",
     "descResourceHidden": "Skjuler naturressursene.",
     "descDistrict": "Viser bydelsgrenser, navn og ikoner. For å fargelegge etter bydel bruker du modusen «{{mode}}» for bygninger, parseller eller veier.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Luftforurensning →",
     "meterCrime": "← Utrygghet →",
     "meterSunshine": "← Dårlig sollys →",
-    "meterNature": "← Mye natur →"
+    "meterNature": "← Mye natur →",
+    "meterAreaImage": "Dårlig ← Områdets omdømme → Godt"
   },
   "grid_settings": {
     "title": "Rutenett",

@@ -122,6 +122,7 @@
       "crime": "治安",
       "sunshine": "日照",
       "nature": "自然",
+      "area_image": "地段形象",
       "noData": "热力图未计算（日期推进后显示）"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "治安配色",
     "modeParcelSunshine": "日照配色",
     "modeParcelNature": "自然配色",
+    "modeParcelAreaImage": "地段形象配色",
     "modeDistrictBorderIcon": "边界线+图标",
     "subPedestrian": "人流",
     "subRoad": "道路交通",
@@ -376,6 +378,7 @@
     "descParcelCrime": "按地块治安的恶劣程度配色。日期推进后更新",
     "descParcelSunshine": "按地块日照的不足程度（处于周边建筑阴影中的时间比例）配色。日期推进后更新",
     "descParcelNature": "按地块周边森林与公园的多少配色。日期推进后更新",
+    "descParcelAreaImage": "按附近是否有仅因存在就受人喜爱或令人反感的事物配色。红色为令人反感的地块，中性的地块不上色。日期推进后更新",
     "descResourceVisible": "显示天然资源的分布",
     "descResourceHidden": "隐藏天然资源",
     "descDistrict": "显示地区的边界线、名称和图标。按地区配色请使用建筑/地块/道路的“{{mode}}”模式。",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← 大气污染 →",
     "meterCrime": "← 治安恶劣 →",
     "meterSunshine": "← 日照不足 →",
-    "meterNature": "← 自然丰富度 →"
+    "meterNature": "← 自然丰富度 →",
+    "meterAreaImage": "差 ← 地段形象 → 好"
   },
   "grid_settings": {
     "title": "网格",

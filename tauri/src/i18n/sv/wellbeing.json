@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Bestäms av hur mycket hushållen kunde använda tjänster som restauranger, nöjen, skönhetsvård och kommunikation. Lång pendling och lång arbetstid minskar den fria tiden, och därmed också utgifterna.",
     "desc_satis_health": "Hushållets genomsnittliga hälsa bland medborgarna. Bristande näring, dålig hygien i hemmet eller på besökta platser, luftföroreningar och överarbete sänker den; sjukvård återställer den.",
     "desc_satis_comfort": "Medelvärdet av bostadens yta, lugn, solljus, trygghet och natur, multiplicerat med bostadsstandarden. Om bostaden är trång blir värdet inte högt, hur bra resten än är.",
-    "desc_satisfaction": "Genomsnittet av de fyra axlarna justerat för trygghet och hygien i hemmet och på besökta platser. Avdrag på förvaltningspoängen för olycksfall ingår inte.",
+    "desc_satisfaction": "Genomsnittet av de fyra axlarna justerat för trygghet och hygien i hemmet och på besökta platser samt för dåligt rykte i hemområdet. Avdrag på förvaltningspoängen för olycksfall ingår inte.",
     "desc_satis_residential": "Bostadens yta delad med hushållets behov. När behovet är uppfyllt blir värdet 100 %, vilket också är taket för visningen.",
     "desc_quiet": "Motsatsen till bullret på tomten där bostaden ligger. Sjunker ju närmare huvudleder, järnvägar och fabriker är.",
     "desc_sunlight": "Solljuset på tomten där bostaden ligger. Sjunker ju längre tid tomten ligger i skugga.",

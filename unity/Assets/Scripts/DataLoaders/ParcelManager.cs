@@ -1408,6 +1408,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
             case VisualModeParcel.CRIME: return "/city/crime";
             case VisualModeParcel.SUNSHINE: return "/city/sunshine";
             case VisualModeParcel.NATURE: return "/city/nature";
+            case VisualModeParcel.AREA_IMAGE: return "/city/area-image";
             default: return null;
         }
     }
@@ -1730,7 +1731,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         if (!colorNullable.HasValue) return;
 
         Color color = colorNullable.Value;
-        color.a = DataVisAlpha * alpha;
+        color.a *= DataVisAlpha * alpha;
 
         if (outline.fillTriangles == null)
         {
@@ -1829,6 +1830,8 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
             case VisualModeParcel.NATURE:
                 // UI legend: pale green (#e8f5e9 no nature nearby) to dark green (#1b5e20 plenty)
                 return ResolveEnvironmentColor(mode, parcelId, HexToColor(0xe8, 0xf5, 0xe9), HexToColor(0x1b, 0x5e, 0x20));
+            case VisualModeParcel.AREA_IMAGE:
+                return ResolveAreaImageColor(parcelId);
             default:
                 return null;
         }
@@ -1846,6 +1849,21 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         if (loadedEnvironmentMode != mode) return null;
         if (!environmentScores.TryGetValue(parcelId, out float score)) return null;
         return Color.Lerp(low, high, Mathf.Clamp01(score));
+    }
+
+    /// <summary>
+    /// Color for the area image, whose neutral value is the middle of the 0–1 range. The hue is one end of the indicator
+    /// palette and the opacity is the distance from neutral, so neutral parcels stay clear.
+    /// </summary>
+    private Color? ResolveAreaImageColor(int parcelId)
+    {
+        if (loadedEnvironmentMode != VisualModeParcel.AREA_IMAGE) return null;
+        if (!environmentScores.TryGetValue(parcelId, out float value)) return null;
+        float score = value * 2f - 1f;
+        if (Mathf.Abs(score) < 0.01f) return null;
+        Color color = HeatMapColors.FromGoodness(score < 0f ? 0f : 1f);
+        color.a = Mathf.Abs(score);
+        return color;
     }
 
     /// <summary>

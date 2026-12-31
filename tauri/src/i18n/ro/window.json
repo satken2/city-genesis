@@ -122,6 +122,7 @@
       "crime": "Siguranță publică",
       "sunshine": "Însorire",
       "nature": "Natură",
+      "area_image": "Reputația zonei",
       "noData": "Harta termică nu a fost calculată (apare după ce data avansează)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Colorare după siguranța publică",
     "modeParcelSunshine": "Colorare după însorire",
     "modeParcelNature": "Colorare după natură",
+    "modeParcelAreaImage": "Colorare după reputația zonei",
     "modeDistrictBorderIcon": "Contur + pictograme",
     "subPedestrian": "Flux de pietoni",
     "subRoad": "Trafic rutier",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Colorează parcelele după cât de slabă e siguranța publică. Se actualizează când data avansează",
     "descParcelSunshine": "Colorează parcelele după cât de slabă e însorirea (proporția din timp petrecută în umbra clădirilor din jur). Se actualizează când data avansează",
     "descParcelNature": "Colorează parcelele după câte păduri și parcuri au în jur. Se actualizează când data avansează",
+    "descParcelAreaImage": "Colorează parcelele după cum există în apropiere ceva apreciat sau rău văzut doar pentru că se află acolo. Parcelele roșii sunt rău văzute, iar cele neutre rămân necolorate. Se actualizează când data avansează",
     "descResourceVisible": "Afișează distribuția resurselor naturale",
     "descResourceHidden": "Ascunde resursele naturale",
     "descDistrict": "Afișează limitele, numele și pictogramele cartierelor. Pentru colorare pe cartiere, folosește modul „{{mode}}” la clădiri, parcele sau drumuri.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Poluarea aerului →",
     "meterCrime": "← Siguranță publică slabă →",
     "meterSunshine": "← Însorire slabă →",
-    "meterNature": "← Bogăția naturii →"
+    "meterNature": "← Bogăția naturii →",
+    "meterAreaImage": "Proastă ← Reputația zonei → Bună"
   },
   "grid_settings": {
     "title": "Grilă",

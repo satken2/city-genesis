@@ -126,7 +126,7 @@ function buildResourceAreas(resources: ApiResourceArea[], resourceTypes?: Master
 const BASE_MAP_MODES: BaseMapMode[] = ["flat", "terrain", "aerial"];
 
 /** Display order of heatmap types. */
-const HEATMAP_KINDS: CityMapHeatmapActiveKind[] = ["noise", "pollution", "crime", "sunshine", "nature"];
+const HEATMAP_KINDS: CityMapHeatmapActiveKind[] = ["noise", "pollution", "crime", "sunshine", "nature", "area_image"];
 
 export type CityMapControls = {
   layers: CityMapLayerVisibility;

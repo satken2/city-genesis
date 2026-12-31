@@ -122,6 +122,7 @@
       "crime": "Criminalité",
       "sunshine": "Ensoleillement",
       "nature": "Nature",
+      "area_image": "Réputation du secteur",
       "noData": "Carte thermique non calculée (s'affichera dès que la date avancera)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Coloration par sécurité",
     "modeParcelSunshine": "Coloration par ensoleillement",
     "modeParcelNature": "Coloration par nature",
+    "modeParcelAreaImage": "Coloration par réputation du secteur",
     "modeDistrictBorderIcon": "Contours + icônes",
     "subPedestrian": "Flux piéton",
     "subRoad": "Trafic routier",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Colore les parcelles selon le manque de sécurité. Mis à jour quand la date avance.",
     "descParcelSunshine": "Colore les parcelles selon le manque d'ensoleillement (la part du temps passée à l'ombre des bâtiments voisins). Mis à jour quand la date avance.",
     "descParcelNature": "Colore les parcelles selon l'abondance de forêts et de parcs alentour. Mis à jour quand la date avance.",
+    "descParcelAreaImage": "Colore les parcelles selon la présence à proximité de choses appréciées ou mal vues du seul fait d'être là. Les parcelles en rouge sont mal vues et les parcelles neutres restent sans couleur. Mis à jour quand la date avance.",
     "descResourceVisible": "Affiche la répartition des ressources naturelles.",
     "descResourceHidden": "Masque les ressources naturelles.",
     "descDistrict": "Affiche les limites, les noms et les icônes des quartiers. Pour colorer par quartier, utilisez le mode « {{mode}} » des bâtiments, des parcelles ou des routes.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Pollution de l'air →",
     "meterCrime": "← Insécurité →",
     "meterSunshine": "← Manque d'ensoleillement →",
-    "meterNature": "← Abondance de nature →"
+    "meterNature": "← Abondance de nature →",
+    "meterAreaImage": "Mauvaise ← Réputation du secteur → Bonne"
   },
   "grid_settings": {
     "title": "Grille",

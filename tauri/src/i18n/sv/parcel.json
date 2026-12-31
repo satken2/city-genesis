@@ -9,6 +9,7 @@
     "envNoise": "Buller",
     "envCrime": "Brottslighet",
     "envNature": "Natur",
+    "envAreaImage": "Områdets rykte",
     "envNoData": "Miljövärdena har inte beräknats ännu. De visas när datumet går framåt.",
     "restrictions": "Byggregler",
     "zoneName": "Stadsdel",

@@ -233,6 +233,8 @@ public class VisualModeHandler : MonoBehaviour
             RefreshObjects(InputObjectType.PATH);
         if (GetMode(InputObjectType.BUILDING) is VisualModeBuilding.DURABILITY or VisualModeBuilding.RENT)
             RefreshObjects(InputObjectType.BUILDING);
+        if (GetMode(InputObjectType.PARCEL) == VisualModeParcel.AREA_IMAGE)
+            RefreshObjects(InputObjectType.PARCEL);
     }
 
     public int GetMode(int objectType)

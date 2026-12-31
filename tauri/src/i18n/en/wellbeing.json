@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Driven by the services households used: dining, entertainment, beauty, telecom. Long commutes and work hours cut free time, and spending with it.",
     "desc_satis_health": "The household average of citizen health. Poor nutrition, bad sanitation at home or visited places, air pollution and overwork lower it; medical services restore it.",
     "desc_satis_comfort": "The average of housing space, quietness, sunlight, safety and nature, multiplied by housing adequacy. Cramped housing caps the rest.",
-    "desc_satisfaction": "The four-axis average adjusted by public safety and sanitation at home and visited places. Governance score deductions for accidental deaths are excluded.",
+    "desc_satisfaction": "The four-axis average adjusted by public safety and sanitation at home and visited places, and by a bad area reputation at home. Governance score deductions for accidental deaths are excluded.",
     "desc_satis_residential": "The floor area of the household's home divided by what it needs. Meeting the need is 100%, which is also the display ceiling.",
     "desc_quiet": "The inverse of noise on the home's parcel. Nearby trunk roads, railways and factories lower it.",
     "desc_sunlight": "Sunlight on the home's parcel. The longer it sits in shadow, the lower it gets.",

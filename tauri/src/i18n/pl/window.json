@@ -122,6 +122,7 @@
       "crime": "Bezpieczeństwo publiczne",
       "sunshine": "Nasłonecznienie",
       "nature": "Przyroda",
+      "area_image": "Reputacja okolicy",
       "noData": "Mapa cieplna nie została obliczona (pojawi się, gdy data przesunie się do przodu)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Kolorowanie według bezpieczeństwa publicznego",
     "modeParcelSunshine": "Kolorowanie według nasłonecznienia",
     "modeParcelNature": "Kolorowanie według przyrody",
+    "modeParcelAreaImage": "Kolorowanie według reputacji okolicy",
     "modeDistrictBorderIcon": "Granice + ikony",
     "subPedestrian": "Ruch pieszy",
     "subRoad": "Ruch drogowy",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Koloruje działki według tego, jak niskie jest bezpieczeństwo publiczne. Aktualizuje się, gdy data przesunie się do przodu.",
     "descParcelSunshine": "Koloruje działki według niedoboru nasłonecznienia (odsetka czasu w cieniu okolicznych budynków). Aktualizuje się, gdy data przesunie się do przodu.",
     "descParcelNature": "Koloruje działki według liczby lasów i parków w okolicy. Aktualizuje się, gdy data przesunie się do przodu.",
+    "descParcelAreaImage": "Koloruje działki według tego, czy w pobliżu jest coś lubianego lub nielubianego przez samą swoją obecność. Czerwone działki są nielubiane, a neutralne pozostają bez koloru. Aktualizuje się, gdy data przesunie się do przodu.",
     "descResourceVisible": "Wyświetla rozmieszczenie zasobów naturalnych.",
     "descResourceHidden": "Ukrywa zasoby naturalne.",
     "descDistrict": "Wyświetla granice, nazwy i ikony dzielnic. Aby kolorować według dzielnic, użyj trybu „{{mode}}” dla budynków, działek lub dróg.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Zanieczyszczenie powietrza →",
     "meterCrime": "← Brak bezpieczeństwa →",
     "meterSunshine": "← Brak nasłonecznienia →",
-    "meterNature": "← Bogactwo przyrody →"
+    "meterNature": "← Bogactwo przyrody →",
+    "meterAreaImage": "Zła ← Reputacja okolicy → Dobra"
   },
   "grid_settings": {
     "title": "Siatka",

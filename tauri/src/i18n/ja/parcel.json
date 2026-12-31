@@ -9,6 +9,7 @@
     "envNoise": "騒音",
     "envCrime": "犯罪",
     "envNature": "自然",
+    "envAreaImage": "地域イメージ",
     "envNoData": "環境はまだ計算されていません。日付が進むと表示されます。",
     "restrictions": "建築規制",
     "zoneName": "所属地区",

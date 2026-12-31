@@ -122,6 +122,7 @@
       "crime": "Yleinen turvallisuus",
       "sunshine": "Auringonvalo",
       "nature": "Luonto",
+      "area_image": "Alueen maine",
       "noData": "Lämpökarttaa ei ole vielä laskettu (näkyy, kun päivämäärä on edennyt)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Yleinen turvallisuus",
     "modeParcelSunshine": "Auringonvalo",
     "modeParcelNature": "Luonto",
+    "modeParcelAreaImage": "Alueen maine",
     "modeDistrictBorderIcon": "Rajat + kuvakkeet",
     "subPedestrian": "Jalankulku",
     "subRoad": "Tieliikenne",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Värittää tontit yleisen turvallisuuden heikkouden mukaan. Päivittyy, kun päivämäärä etenee.",
     "descParcelSunshine": "Värittää tontit auringonvalon puutteen mukaan (osuus ajasta, jonka tontti on lähirakennusten varjossa). Päivittyy, kun päivämäärä etenee.",
     "descParcelNature": "Värittää tontit ympäröivien metsien ja puistojen määrän mukaan. Päivittyy, kun päivämäärä etenee.",
+    "descParcelAreaImage": "Värittää tontit sen mukaan, onko lähellä jotain, mistä pidetään tai mitä vieroksutaan pelkän olemassaolon vuoksi. Punaisia tontteja vieroksutaan, ja neutraalit tontit jäävät värittämättä. Päivittyy, kun päivämäärä etenee.",
     "descResourceVisible": "Näyttää luonnonvarojen sijainnit.",
     "descResourceHidden": "Piilottaa luonnonvarat.",
     "descDistrict": "Näyttää kaupunginosien rajat, nimet ja kuvakkeet. Jos haluat värittää kaupunginosittain, käytä rakennusten, tonttien tai teiden tilaa ”{{mode}}”.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Ilmansaasteet →",
     "meterCrime": "← Turvattomuus →",
     "meterSunshine": "← Varjoisuus →",
-    "meterNature": "← Luonnon runsaus →"
+    "meterNature": "← Luonnon runsaus →",
+    "meterAreaImage": "Huono ← Alueen maine → Hyvä"
   },
   "grid_settings": {
     "title": "Ruudukko",

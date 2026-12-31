@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Depende da quantidade de serviços que os agregados conseguiram usar, como restauração, entretenimento, beleza e telecomunicações. Deslocações e horários de trabalho longos reduzem o tempo livre e, com ele, a despesa.",
     "desc_satis_health": "Média de saúde dos cidadãos do agregado familiar. Má nutrição, mau saneamento em casa ou nos locais visitados, poluição do ar e excesso de trabalho diminuem-na; os serviços médicos recuperam-na.",
     "desc_satis_comfort": "Média do espaço da habitação, sossego, exposição solar, segurança e natureza, multiplicada pela adequação da habitação. Se a casa for pequena, o valor não sobe, mesmo que o resto seja bom.",
-    "desc_satisfaction": "Média dos quatro eixos ajustada pela segurança pública e saneamento em casa e nos locais visitados. Não inclui deduções na pontuação de governação por mortes acidentais.",
+    "desc_satisfaction": "Média dos quatro eixos ajustada pela segurança pública e saneamento em casa e nos locais visitados, e pela má reputação da zona de casa. Não inclui deduções na pontuação de governação por mortes acidentais.",
     "desc_satis_residential": "Área da habitação ocupada dividida pela necessidade do agregado. Satisfazer a necessidade corresponde a 100%, que é também o limite apresentado.",
     "desc_quiet": "Inverso do ruído no lote da habitação. Desce com a proximidade de estradas principais, vias férreas e fábricas.",
     "desc_sunlight": "Exposição solar no lote da habitação. Quanto mais tempo estiver à sombra, mais baixa é.",

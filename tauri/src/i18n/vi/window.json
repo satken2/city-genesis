@@ -122,6 +122,7 @@
       "crime": "An ninh",
       "sunshine": "Ánh nắng",
       "nature": "Thiên nhiên",
+      "area_image": "Tiếng tăm khu vực",
       "noData": "Chưa tính bản đồ nhiệt (sẽ hiển thị sau khi chuyển ngày)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Tô màu theo an ninh",
     "modeParcelSunshine": "Tô màu theo ánh nắng",
     "modeParcelNature": "Tô màu theo thiên nhiên",
+    "modeParcelAreaImage": "Tô màu theo tiếng tăm khu vực",
     "modeDistrictBorderIcon": "Đường viền + biểu tượng",
     "subPedestrian": "Dòng người đi bộ",
     "subRoad": "Giao thông đường bộ",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Tô màu lô đất theo mức độ mất an ninh. Được cập nhật sau khi chuyển ngày.",
     "descParcelSunshine": "Tô màu lô đất theo mức độ thiếu nắng (tỷ lệ thời gian nằm trong bóng của các tòa nhà xung quanh). Được cập nhật sau khi chuyển ngày.",
     "descParcelNature": "Tô màu lô đất theo mức độ rừng và công viên xung quanh. Được cập nhật sau khi chuyển ngày.",
+    "descParcelAreaImage": "Tô màu lô đất theo việc gần đó có thứ được ưa thích hay bị ghét chỉ vì nó ở đó hay không. Lô đất màu đỏ bị ghét, lô đất trung tính không được tô màu. Được cập nhật sau khi chuyển ngày.",
     "descResourceVisible": "Hiện vị trí phân bố tài nguyên thiên nhiên.",
     "descResourceHidden": "Ẩn tài nguyên thiên nhiên.",
     "descDistrict": "Hiện ranh giới, tên và biểu tượng của khu vực. Để tô màu theo khu vực, hãy dùng chế độ “{{mode}}” của tòa nhà, lô đất hoặc đường.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Ô nhiễm không khí →",
     "meterCrime": "← Mức mất an ninh →",
     "meterSunshine": "← Mức thiếu nắng →",
-    "meterNature": "← Mức độ thiên nhiên →"
+    "meterNature": "← Mức độ thiên nhiên →",
+    "meterAreaImage": "Xấu ← Tiếng tăm khu vực → Tốt"
   },
   "grid_settings": {
     "title": "Lưới",

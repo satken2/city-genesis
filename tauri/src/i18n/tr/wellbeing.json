@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Dışarıda yemek, eğlence, güzellik ve iletişim gibi hizmetlerden ne kadar yararlanılabildiğine göre belirlenir. İşe gidiş ve çalışma süresi uzun olursa serbest zaman, dolayısıyla harcamalar da azalır.",
     "desc_satis_health": "Hanedeki vatandaşların ortalama sağlığı. Yetersiz beslenme, evde veya gidilen yerlerde kötü hijyen, hava kirliliği ve aşırı çalışma bunu düşürür; sağlık hizmetleri iyileştirir.",
     "desc_satis_comfort": "Konutun genişliği, sessizlik, güneş alma, güvenlik ve doğanın ortalamasının konut yeterliliğiyle çarpılmasıyla bulunur. Konut darsa diğerleri iyi olsa bile yükselmez.",
-    "desc_satisfaction": "Dört eksenin ortalamasının evdeki ve gidilen yerlerdeki kamu güvenliği ile hijyen etkisine göre düzeltilmiş halidir. Kaza ölümlerinin yönetim puanına kesintileri dahil değildir.",
+    "desc_satisfaction": "Dört eksenin ortalamasının evdeki ve gidilen yerlerdeki kamu güvenliği ile hijyen etkisine ve evin bulunduğu bölgenin kötü itibarına göre düzeltilmiş halidir. Kaza ölümlerinin yönetim puanına kesintileri dahil değildir.",
     "desc_satis_residential": "Oturulan konutun alanının, hanenin ihtiyaç duyduğu alana bölünmesiyle bulunur. İhtiyaç karşılandığında %100 olur; gösterimin üst sınırı da budur.",
     "desc_quiet": "Konutun bulunduğu parseldeki gürültünün tersidir. Ana yollara, demiryollarına ve fabrikalara ne kadar yakınsa o kadar düşer.",
     "desc_sunlight": "Konutun bulunduğu parselin güneş almasıdır. Gölgede kaldığı süre uzadıkça düşer.",

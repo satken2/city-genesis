@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Wordt bepaald door hoeveel diensten huishoudens konden gebruiken, zoals uit eten gaan, ontspanning, schoonheidsverzorging en telecom. Lange reistijden en werkdagen kosten beschikbare tijd, en daarmee ook uitgaven.",
     "desc_satis_health": "Het gemiddelde van de gezondheid van de burgers in het huishouden. Slechte voeding, slechte hygiëne thuis of op bezochte plekken, luchtvervuiling en overwerk verlagen deze; medische diensten herstellen deze.",
     "desc_satis_comfort": "Het gemiddelde van woonruimte, rust, zonlicht, veiligheid en natuur, vermenigvuldigd met de toereikendheid van de woning. Is de woning te klein, dan helpt de rest weinig.",
-    "desc_satisfaction": "Het gemiddelde van de vier assen, gecorrigeerd voor openbare veiligheid en hygiëne thuis en op bezochte plekken. Aftrek op de bestuursscore door dodelijke ongevallen is uitgesloten.",
+    "desc_satisfaction": "Het gemiddelde van de vier assen, gecorrigeerd voor openbare veiligheid en hygiëne thuis en op bezochte plekken, en voor een slechte reputatie van de woonomgeving. Aftrek op de bestuursscore door dodelijke ongevallen is uitgesloten.",
     "desc_satis_residential": "Het vloeroppervlak van de woning gedeeld door wat het huishouden nodig heeft. Wordt aan de behoefte voldaan, dan is dat 100%; hoger wordt het niet weergegeven.",
     "desc_quiet": "Het omgekeerde van het geluid op het perceel van de woning. Daalt naarmate hoofdwegen, spoorlijnen en fabrieken dichterbij liggen.",
     "desc_sunlight": "De bezonning op het perceel van de woning. Daalt naarmate het langer in de schaduw ligt.",

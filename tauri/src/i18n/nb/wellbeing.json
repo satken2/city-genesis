@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Avhenger av hvor mye husholdningene fikk brukt av tjenester som restaurant, underholdning, skjønnhetspleie og telekommunikasjon. Lang pendlertid og arbeidstid gir mindre disponibel tid, og dermed mindre forbruk.",
     "desc_satis_health": "Husholdningens gjennomsnittlige helse blant innbyggerne. Dårlig ernæring, dårlig hygiene hjemme eller på besøkte steder, luftforurensning og overarbeid senker den; helsetjenester gjenoppretter den.",
     "desc_satis_comfort": "Gjennomsnittet av boligareal, stillhet, sollys, trygghet og natur, multiplisert med boligdekningen. Er boligen for trang, hjelper det lite at resten er bra.",
-    "desc_satisfaction": "Gjennomsnittet av de fire aksene justert for trygghet og hygiene hjemme og på besøkte steder. Trekk i styringspoeng for ulykkesdødsfall er ikke inkludert.",
+    "desc_satisfaction": "Gjennomsnittet av de fire aksene justert for trygghet og hygiene hjemme og på besøkte steder, og for dårlig omdømme i hjemområdet. Trekk i styringspoeng for ulykkesdødsfall er ikke inkludert.",
     "desc_satis_residential": "Arealet i boligen husholdningen bor i, delt på det husholdningen trenger. Er behovet dekket, er verdien 100 %, og høyere enn det vises den ikke.",
     "desc_quiet": "Det motsatte av støyen på parsellen der boligen ligger. Synker jo nærmere hovedveier, jernbane og fabrikker er.",
     "desc_sunlight": "Sollyset på parsellen der boligen ligger. Synker jo lenger den ligger i skygge.",

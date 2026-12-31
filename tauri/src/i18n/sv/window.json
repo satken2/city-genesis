@@ -122,6 +122,7 @@
       "crime": "Trygghet",
       "sunshine": "Solljus",
       "nature": "Natur",
+      "area_image": "Områdets rykte",
       "noData": "Värmekartan är inte beräknad ännu (visas när datumet går framåt)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Färg efter trygghet",
     "modeParcelSunshine": "Färg efter solljus",
     "modeParcelNature": "Färg efter natur",
+    "modeParcelAreaImage": "Färg efter områdets rykte",
     "modeDistrictBorderIcon": "Gränser + ikoner",
     "subPedestrian": "Gångtrafik",
     "subRoad": "Vägtrafik",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Färgar tomter efter hur dålig tryggheten är. Uppdateras när datumet går framåt.",
     "descParcelSunshine": "Färgar tomter efter hur dåligt solljuset är (andelen av tiden de ligger i skuggan av närliggande byggnader). Uppdateras när datumet går framåt.",
     "descParcelNature": "Färgar tomter efter hur mycket skog och parker som finns runt dem. Uppdateras när datumet går framåt.",
+    "descParcelAreaImage": "Färgar tomter efter om det i närheten finns något som är omtyckt eller ogillat bara genom att finnas där. Röda tomter är ogillade och neutrala tomter lämnas ofärgade. Uppdateras när datumet går framåt.",
     "descResourceVisible": "Visar var naturresurserna finns.",
     "descResourceHidden": "Döljer naturresurserna.",
     "descDistrict": "Visar stadsdelarnas gränser, namn och ikoner. Använd läget ”{{mode}}” för byggnader, tomter eller vägar om du vill färga efter stadsdel.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Luftföroreningar →",
     "meterCrime": "← Otrygghet →",
     "meterSunshine": "← Dåligt solljus →",
-    "meterNature": "← Rik natur →"
+    "meterNature": "← Rik natur →",
+    "meterAreaImage": "Dåligt ← Områdets rykte → Bra"
   },
   "grid_settings": {
     "title": "Rutnät",

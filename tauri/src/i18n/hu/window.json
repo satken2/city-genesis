@@ -122,6 +122,7 @@
       "crime": "Közbiztonság",
       "sunshine": "Napfény",
       "nature": "Természet",
+      "area_image": "Környék hírneve",
       "noData": "A hőtérkép még nincs kiszámítva (a dátum előrelépése után jelenik meg)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Színezés közbiztonság szerint",
     "modeParcelSunshine": "Színezés napfény szerint",
     "modeParcelNature": "Színezés természet szerint",
+    "modeParcelAreaImage": "Színezés a környék hírneve szerint",
     "modeDistrictBorderIcon": "Határvonal + ikonok",
     "subPedestrian": "Gyalogosforgalom",
     "subRoad": "Közúti forgalom",
@@ -376,6 +378,7 @@
     "descParcelCrime": "A telkeket a közbiztonság hiánya szerint színezi. A dátum előrelépésekor frissül.",
     "descParcelSunshine": "A telkeket a napfény hiánya szerint színezi (a környező épületek árnyékában töltött idő aránya alapján). A dátum előrelépésekor frissül.",
     "descParcelNature": "A telkeket a környező erdők és parkok mennyisége szerint színezi. A dátum előrelépésekor frissül.",
+    "descParcelAreaImage": "A telkeket aszerint színezi, hogy van-e a közelben olyasmi, amit pusztán a jelenléte miatt szeretnek vagy nem szeretnek. A piros telkek népszerűtlenek, a semlegesek színezetlenek maradnak. A dátum előrelépésekor frissül.",
     "descResourceVisible": "Megjeleníti a természeti erőforrások elhelyezkedését.",
     "descResourceHidden": "Elrejti a természeti erőforrásokat.",
     "descDistrict": "Megjeleníti a kerületek határát, nevét és ikonját. A kerületenkénti színezéshez használd az épületek, telkek vagy utak „{{mode}}” módját.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Légszennyezés →",
     "meterCrime": "← Közbiztonság hiánya →",
     "meterSunshine": "← Napfény hiánya →",
-    "meterNature": "← Természet gazdagsága →"
+    "meterNature": "← Természet gazdagsága →",
+    "meterAreaImage": "Rossz ← Környék hírneve → Jó"
   },
   "grid_settings": {
     "title": "Rács",

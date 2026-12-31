@@ -122,6 +122,7 @@
       "crime": "治安",
       "sunshine": "日照",
       "nature": "自然",
+      "area_image": "地段形象",
       "noData": "熱力圖尚未計算（日期推進後顯示）"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "治安配色",
     "modeParcelSunshine": "日照配色",
     "modeParcelNature": "自然配色",
+    "modeParcelAreaImage": "地段形象配色",
     "modeDistrictBorderIcon": "邊界線+圖示",
     "subPedestrian": "人流",
     "subRoad": "道路交通",
@@ -376,6 +378,7 @@
     "descParcelCrime": "依地塊治安的惡劣程度配色。日期推進後更新",
     "descParcelSunshine": "依地塊日照的不足程度（位於周邊建築陰影中的時間比例）配色。日期推進後更新",
     "descParcelNature": "依地塊周邊森林與公園的多寡配色。日期推進後更新",
+    "descParcelAreaImage": "依附近是否有僅因存在就受人喜愛或令人反感的事物配色。紅色為令人反感的地塊，中性的地塊不上色。日期推進後更新",
     "descResourceVisible": "顯示天然資源的分布",
     "descResourceHidden": "隱藏天然資源",
     "descDistrict": "顯示地區的邊界線、名稱和圖示。依地區配色請使用建築/地塊/道路的「{{mode}}」模式。",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← 空氣污染 →",
     "meterCrime": "← 治安惡劣 →",
     "meterSunshine": "← 日照不足 →",
-    "meterNature": "← 自然豐富度 →"
+    "meterNature": "← 自然豐富度 →",
+    "meterAreaImage": "差 ← 地段形象 → 好"
   },
   "grid_settings": {
     "title": "格線",

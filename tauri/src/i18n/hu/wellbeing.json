@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Az határozza meg, hogy a háztartás mennyit tudott igénybe venni az olyan szolgáltatásokból, mint a vendéglátás, a szórakozás, a szépségápolás és a távközlés. A hosszú ingázás és munkaidő csökkenti a szabad időt, és vele a költést is.",
     "desc_satis_health": "A háztartás polgárainak átlagos egészségi állapota. A rossz táplálkozás, az otthoni vagy a látogatott helyeken tapasztalt rossz higiénia, a légszennyezés és a túlmunka csökkenti; az egészségügyi szolgáltatások helyreállítják.",
     "desc_satis_comfort": "A lakás mérete, a csend, a napfény, a biztonság és a természet átlaga, megszorozva a lakásellátottsággal. Ha szűkös a lakás, a többi tényező hiába jó, az érték nem nő.",
-    "desc_satisfaction": "A négy tengely átlaga az otthoni és a látogatott helyek közbiztonságának és higiéniájának hatásával korrigálva. A baleseti halálesetek miatti városvezetési pontszám-levonásokat nem tartalmazza.",
+    "desc_satisfaction": "A négy tengely átlaga az otthoni és a látogatott helyek közbiztonságának és higiéniájának, valamint a lakókörnyék rossz hírnevének hatásával korrigálva. A baleseti halálesetek miatti városvezetési pontszám-levonásokat nem tartalmazza.",
     "desc_satis_residential": "A lakott lakás alapterülete osztva a háztartás szükségletével. A szükséglet teljesülése 100%-nak felel meg, ez egyben a megjelenítés felső határa.",
     "desc_quiet": "A lakás telkét érő zaj fordítottja. Minél közelebb van főút, vasút vagy gyár, annál alacsonyabb.",
     "desc_sunlight": "A lakás telkének napfényellátottsága. Minél hosszabb ideig van árnyékban, annál alacsonyabb.",

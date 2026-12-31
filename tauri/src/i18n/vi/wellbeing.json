@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Dựa vào lượng dịch vụ đã sử dụng được, như ăn uống bên ngoài, giải trí, làm đẹp, viễn thông. Đi làm xa và làm việc nhiều giờ làm giảm thời gian tự do, kéo theo chi tiêu giảm.",
     "desc_satis_health": "Mức sức khỏe trung bình của công dân trong hộ gia đình. Suy dinh dưỡng, vệ sinh kém tại nhà hoặc nơi ghé thăm, ô nhiễm không khí và làm việc quá sức làm giảm chỉ số này; dịch vụ y tế giúp phục hồi.",
     "desc_satis_comfort": "Trung bình của diện tích nhà ở, độ yên tĩnh, ánh nắng, an toàn và thiên nhiên, nhân với mức đáp ứng nhà ở. Nhà chật thì các yếu tố khác tốt đến đâu cũng không tăng được.",
-    "desc_satisfaction": "Trung bình bốn trục được điều chỉnh theo an ninh và vệ sinh tại nhà cũng như các nơi ghé thăm. Không bao gồm điểm trừ điểm quản trị do tử vong vì tai nạn.",
+    "desc_satisfaction": "Trung bình bốn trục được điều chỉnh theo an ninh và vệ sinh tại nhà cũng như các nơi ghé thăm, và theo tiếng tăm xấu của khu vực quanh nhà. Không bao gồm điểm trừ điểm quản trị do tử vong vì tai nạn.",
     "desc_satis_residential": "Diện tích nhà đang ở chia cho nhu cầu của hộ gia đình. Đáp ứng đủ nhu cầu là 100%, và đó cũng là mức hiển thị tối đa.",
     "desc_quiet": "Nghịch đảo của tiếng ồn tại lô đất có nhà ở. Càng gần đường trục chính, đường sắt, nhà máy thì càng thấp.",
     "desc_sunlight": "Ánh nắng tại lô đất có nhà ở. Bị che bóng càng lâu thì càng thấp.",

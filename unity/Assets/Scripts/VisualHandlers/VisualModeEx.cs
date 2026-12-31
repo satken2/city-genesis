@@ -59,6 +59,7 @@ public static class VisualModeParcel
     public const int CRIME = 213;           // Poor public safety 0..1: pale red -> dark red.
     public const int SUNSHINE = 214;        // Poor sunshine (fraction of time in shadow) 0..1: pale yellow -> dark blue-gray.
     public const int NATURE = 215;          // Nature nearby (forests and parks) 0..1: pale green -> dark green. Higher is better, unlike the other scores.
+    public const int AREA_IMAGE = 216;      // How much people like or dislike having the surroundings nearby, -1..1: red -> not filled -> good end of HeatMapColors.
 }
 
 public static class VisualModeBuilding

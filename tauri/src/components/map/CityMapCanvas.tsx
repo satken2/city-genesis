@@ -829,7 +829,7 @@ function rampColor(stops: [number, number, number][], t: number): string {
 }
 
 /** Precompute the fill color for each bin, using the color at the bin's midpoint. */
-function buildHeatmapBinColors(kind: CityMapHeatmapActiveKind): string[] {
+function buildHeatmapBinColors(kind: keyof typeof HEATMAP_RAMPS): string[] {
   const stops = HEATMAP_RAMPS[kind];
   return Array.from({ length: HEATMAP_BIN_COUNT }, (_, i) =>
     rampColor(stops, (i + 0.5) / HEATMAP_BIN_COUNT)
@@ -1520,6 +1520,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       ensureVectors: () => void;
       ensureTerrain: () => void;
       ensureHeatmap: () => void;
+      discardHeatmapImages: () => void;
       ensureInfra: () => void;
       ensureParcelMetric: () => void;
       ensureAccidentRisk: () => void;
@@ -1604,6 +1605,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
     useEffect(() => {
       const recolor = () => {
+        engineRef.current?.discardHeatmapImages();
         engineRef.current?.rebuildPathClassification();
         engineRef.current?.draw();
       };
@@ -2529,7 +2531,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             heat.count = data.levels.length > 0 ? data.levels[0].rows * data.levels[0].cols : 0;
           }
           heat.loadedKind = kind;
-          heat.binColors = buildHeatmapBinColors(kind);
+          heat.binColors = kind === "area_image" ? [] : buildHeatmapBinColors(kind); // It has no sources view.
           rebuildPathClassification();
           notifyHeatmapStats();
           draw();
@@ -2540,6 +2542,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       };
 
       const ensureHeatmap = () => { void loadHeatmap(heatmapRef.current); };
+
+      /** The next draw loads the visible LOD again and colors it with the current indicator palette. */
+      const discardHeatmapImages = () => { heat.images.clear(); };
 
       const loadParcelMetric = async (kind: ParcelMetricKind) => {
         if (parcelMetricState.requestKey === kind) return;
@@ -3392,6 +3397,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         ensureTerrain,
         ensureVectors,
         ensureHeatmap,
+        discardHeatmapImages,
         ensureInfra: () => { void loadInfra(); },
         ensureParcelMetric: () => { void loadParcelMetric(parcelMetricRef.current); },
         ensureAccidentRisk: () => { void loadAccidentRisk(); },

@@ -122,6 +122,7 @@
       "crime": "Keselamatan awam",
       "sunshine": "Cahaya matahari",
       "nature": "Alam semula jadi",
+      "area_image": "Reputasi kawasan",
       "noData": "Peta haba belum dikira (dipaparkan selepas tarikh bergerak ke hadapan)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Warna mengikut keselamatan awam",
     "modeParcelSunshine": "Warna mengikut cahaya matahari",
     "modeParcelNature": "Warna mengikut alam semula jadi",
+    "modeParcelAreaImage": "Warna mengikut reputasi kawasan",
     "modeDistrictBorderIcon": "Sempadan + ikon",
     "subPedestrian": "Aliran pejalan kaki",
     "subRoad": "Trafik jalan raya",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Mewarnakan lot mengikut tahap keselamatan awam yang buruk. Dikemas kini apabila tarikh bergerak ke hadapan",
     "descParcelSunshine": "Mewarnakan lot mengikut kurangnya cahaya matahari (peratusan masa lot berada dalam bayang bangunan sekitar). Dikemas kini apabila tarikh bergerak ke hadapan",
     "descParcelNature": "Mewarnakan lot mengikut banyaknya hutan dan taman di sekitarnya. Dikemas kini apabila tarikh bergerak ke hadapan",
+    "descParcelAreaImage": "Mewarnakan lot mengikut sama ada terdapat sesuatu berdekatan yang disukai atau tidak disukai semata-mata kerana berada di situ. Lot merah tidak disukai, dan lot neutral tidak diwarnakan. Dikemas kini apabila tarikh bergerak ke hadapan",
     "descResourceVisible": "Memaparkan taburan sumber asli",
     "descResourceHidden": "Menyembunyikan sumber asli",
     "descDistrict": "Memaparkan sempadan, nama dan ikon daerah. Untuk mewarnakan mengikut daerah, gunakan mod “{{mode}}” bagi bangunan, lot atau jalan.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Pencemaran udara →",
     "meterCrime": "← Keselamatan awam yang buruk →",
     "meterSunshine": "← Kurang cahaya matahari →",
-    "meterNature": "← Kekayaan alam semula jadi →"
+    "meterNature": "← Kekayaan alam semula jadi →",
+    "meterAreaImage": "Buruk ← Reputasi kawasan → Baik"
   },
   "grid_settings": {
     "title": "Grid",

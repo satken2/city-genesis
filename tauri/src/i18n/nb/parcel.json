@@ -9,6 +9,7 @@
     "envNoise": "Støy",
     "envCrime": "Kriminalitet",
     "envNature": "Natur",
+    "envAreaImage": "Områdets omdømme",
     "envNoData": "Miljøet er ikke beregnet ennå. Det vises når datoen går fremover.",
     "restrictions": "Byggeregulering",
     "zoneName": "Bydel",

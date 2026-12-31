@@ -122,6 +122,7 @@
       "crime": "치안",
       "sunshine": "일조",
       "nature": "자연",
+      "area_image": "지역 이미지",
       "noData": "히트맵 미계산(날짜가 진행되면 표시됩니다)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "치안 색상 구분",
     "modeParcelSunshine": "일조 색상 구분",
     "modeParcelNature": "자연 색상 구분",
+    "modeParcelAreaImage": "지역 이미지 색상 구분",
     "modeDistrictBorderIcon": "경계선+아이콘",
     "subPedestrian": "보행 흐름",
     "subRoad": "도로 교통",
@@ -376,6 +378,7 @@
     "descParcelCrime": "구획의 치안이 나쁜 정도로 색상 구분합니다. 날짜가 진행되면 반영됩니다",
     "descParcelSunshine": "구획의 일조 부족 정도(주변 건물의 그림자에 가려진 시간의 비율)로 색상 구분합니다. 날짜가 진행되면 반영됩니다",
     "descParcelNature": "구획 주변에 있는 숲과 공원의 많고 적음으로 색상 구분합니다. 날짜가 진행되면 반영됩니다",
+    "descParcelAreaImage": "그곳에 있는 것만으로 사랑받거나 미움받는 것이 가까이 있는지에 따라 색상 구분합니다. 빨간색은 꺼려지는 구획이며, 어느 쪽도 아닌 구획은 칠하지 않습니다. 날짜가 진행되면 반영됩니다",
     "descResourceVisible": "천연자원의 분포를 표시합니다",
     "descResourceHidden": "천연자원을 숨깁니다",
     "descDistrict": "지구의 경계선과 이름·아이콘을 표시합니다. 지구별 색상 구분은 건물/구획/도로의 「{{mode}}」 모드를 사용합니다.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← 대기 오염 →",
     "meterCrime": "← 치안 악화 →",
     "meterSunshine": "← 일조 부족 →",
-    "meterNature": "← 자연의 풍부함 →"
+    "meterNature": "← 자연의 풍부함 →",
+    "meterAreaImage": "나쁨 ← 지역 이미지 → 좋음"
   },
   "grid_settings": {
     "title": "그리드",

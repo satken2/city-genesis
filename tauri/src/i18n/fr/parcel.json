@@ -9,6 +9,7 @@
     "envNoise": "Bruit",
     "envCrime": "Délinquance",
     "envNature": "Nature",
+    "envAreaImage": "Réputation du secteur",
     "envNoData": "Les indicateurs d'environnement ne sont pas encore calculés. Ils s'afficheront dès que la date avancera.",
     "restrictions": "Réglementation de construction",
     "zoneName": "Quartier",

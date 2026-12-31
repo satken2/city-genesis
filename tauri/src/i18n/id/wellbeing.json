@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Ditentukan oleh jumlah layanan yang dapat digunakan, seperti makan di luar, hiburan, kecantikan, dan telekomunikasi. Perjalanan kerja dan jam kerja yang panjang mengurangi waktu bebas, sehingga pengeluaran juga berkurang.",
     "desc_satis_health": "Rata-rata kesehatan warga dalam rumah tangga. Gizi buruk, sanitasi buruk di rumah atau tempat yang dikunjungi, polusi udara, dan kerja berlebihan menurunkannya; layanan medis memulihkannya.",
     "desc_satis_comfort": "Rata-rata dari luas hunian, ketenangan, paparan sinar matahari, keamanan, dan alam, dikalikan dengan kecukupan hunian. Jika hunian sempit, nilainya tidak akan naik meski faktor lain baik.",
-    "desc_satisfaction": "Rata-rata empat sumbu yang disesuaikan dengan keamanan umum dan sanitasi di rumah serta tempat yang dikunjungi. Pengurangan skor tata kelola akibat kematian kecelakaan tidak termasuk.",
+    "desc_satisfaction": "Rata-rata empat sumbu yang disesuaikan dengan keamanan umum dan sanitasi di rumah serta tempat yang dikunjungi, dan reputasi buruk kawasan rumah. Pengurangan skor tata kelola akibat kematian kecelakaan tidak termasuk.",
     "desc_satis_residential": "Luas hunian yang ditempati dibagi kebutuhan rumah tangga. Jika kebutuhan terpenuhi, nilainya 100%, dan itulah batas atas yang ditampilkan.",
     "desc_quiet": "Kebalikan dari kebisingan di kavling tempat hunian berada. Makin dekat dengan jalan arteri, rel kereta, atau pabrik, makin rendah nilainya.",
     "desc_sunlight": "Paparan sinar matahari di kavling tempat hunian berada. Makin lama tertutup bayangan, makin rendah nilainya.",

@@ -9,6 +9,7 @@
     "envNoise": "Melu",
     "envCrime": "Rikollisuus",
     "envNature": "Luonto",
+    "envAreaImage": "Alueen maine",
     "envNoData": "Ympäristöarvoja ei ole vielä laskettu. Ne tulevat näkyviin, kun päivämäärä on edennyt.",
     "restrictions": "Rakentamismääräykset",
     "zoneName": "Kaupunginosa",

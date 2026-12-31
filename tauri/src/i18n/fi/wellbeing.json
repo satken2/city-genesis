@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Määräytyy sen mukaan, kuinka paljon kotitaloudet pystyivät käyttämään palveluita, kuten ravintoloita, viihdettä, kauneudenhoitoa ja tietoliikennettä. Pitkät työmatkat ja työpäivät vähentävät vapaa-aikaa ja samalla kulutusta.",
     "desc_satis_health": "Kotitalouden kaupunkilaisten keskimääräinen terveys. Huono ravinto, heikko hygienia kotona tai käyntipaikoissa, ilmansaasteet ja ylityöt laskevat sitä; terveyspalvelut palauttavat sen.",
     "desc_satis_comfort": "Asunnon koon, hiljaisuuden, auringonvalon, turvallisuuden ja luonnon keskiarvo kerrottuna asumisväljyydellä. Ahdas asunto rajoittaa tulosta, vaikka muut tekijät olisivat hyviä.",
-    "desc_satisfaction": "Neljän osa-alueen keskiarvo, jota on mukautettu kodin ja käyntipaikkojen yleisen turvallisuuden ja hygienian mukaan. Tapaturmakuolemien vähennykset hallintopisteistä eivät sisälly siihen.",
+    "desc_satisfaction": "Neljän osa-alueen keskiarvo, jota on mukautettu kodin ja käyntipaikkojen yleisen turvallisuuden ja hygienian sekä kotialueen huonon maineen mukaan. Tapaturmakuolemien vähennykset hallintopisteistä eivät sisälly siihen.",
     "desc_satis_residential": "Kotitalouden asunnon kerrosala jaettuna sen tarvitsemalla alalla. Kun tarve täyttyy, arvo on 100 %, joka on myös näytön yläraja.",
     "desc_quiet": "Asunnon tontin melun käänteisarvo. Lähellä olevat päätiet, rautatiet ja tehtaat laskevat sitä.",
     "desc_sunlight": "Asunnon tontin auringonvalo. Mitä kauemmin tontti on varjossa, sitä alempi arvo on.",

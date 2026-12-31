@@ -9,6 +9,7 @@
     "envNoise": "Lärm",
     "envCrime": "Kriminalität",
     "envNature": "Natur",
+    "envAreaImage": "Ruf der Gegend",
     "envNoData": "Die Umweltwerte wurden noch nicht berechnet. Sie erscheinen, sobald das Datum vorrückt.",
     "restrictions": "Bauvorschriften",
     "zoneName": "Stadtbezirk",

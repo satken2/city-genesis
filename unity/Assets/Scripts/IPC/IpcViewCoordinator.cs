@@ -937,6 +937,9 @@ public class IpcViewCoordinator : MonoBehaviour
             case "nature_color":
                 VisualModeHandler.Instance.SetMode(InputObjectType.PARCEL, VisualModeParcel.NATURE);
                 break;
+            case "area_image_color":
+                VisualModeHandler.Instance.SetMode(InputObjectType.PARCEL, VisualModeParcel.AREA_IMAGE);
+                break;
             case "buildable_color":
                 int filterMode = subMode switch
                 {

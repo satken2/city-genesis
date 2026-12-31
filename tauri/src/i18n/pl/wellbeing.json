@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Zależy od tego, z ilu usług udało się skorzystać: gastronomii, rozrywki, usług kosmetycznych, łączności itp. Długie dojazdy i praca zmniejszają czas wolny, a wraz z nim wydatki.",
     "desc_satis_health": "Średnie zdrowie obywateli w gospodarstwie domowym. Niedobory żywieniowe, zły stan sanitarny w domu lub odwiedzanych miejscach, zanieczyszczenie powietrza i przepracowanie obniżają je, a usługi medyczne je poprawiają.",
     "desc_satis_comfort": "Średnia z wielkości mieszkania, ciszy, nasłonecznienia, bezpieczeństwa i przyrody pomnożona przez zaspokojenie potrzeb mieszkaniowych. W ciasnym mieszkaniu wartość nie wzrośnie, nawet jeśli reszta jest dobra.",
-    "desc_satisfaction": "Średnia czterech osi skorygowana o bezpieczeństwo publiczne i stan sanitarny w domu oraz odwiedzanych miejscach. Nie obejmuje kar do oceny zarządzania za ofiary wypadków.",
+    "desc_satisfaction": "Średnia czterech osi skorygowana o bezpieczeństwo publiczne i stan sanitarny w domu oraz odwiedzanych miejscach, a także o złą reputację okolicy domu. Nie obejmuje kar do oceny zarządzania za ofiary wypadków.",
     "desc_satis_residential": "Powierzchnia zajmowanego mieszkania podzielona przez potrzeby gospodarstwa domowego. Zaspokojenie potrzeb to 100% i jest to zarazem górna granica wyświetlanej wartości.",
     "desc_quiet": "Odwrotność hałasu na działce z mieszkaniem. Spada w pobliżu dróg głównych, kolei i fabryk.",
     "desc_sunlight": "Nasłonecznienie działki z mieszkaniem. Im dłużej działka pozostaje w cieniu, tym niższa wartość.",

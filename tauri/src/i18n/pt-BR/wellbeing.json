@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Depende da quantidade de serviços que o domicílio conseguiu usar, como restaurantes, entretenimento, beleza e telecomunicações. Deslocamentos e jornadas longas reduzem o tempo livre e, com ele, os gastos.",
     "desc_satis_health": "Média de saúde dos cidadãos do domicílio. Má nutrição, saneamento ruim em casa ou nos locais visitados, poluição do ar e excesso de trabalho a reduzem; serviços médicos a recuperam.",
     "desc_satis_comfort": "Média do espaço da moradia, tranquilidade, insolação, segurança e natureza, multiplicada pela adequação da moradia. Se a moradia for apertada, o valor não sobe mesmo que o resto seja bom.",
-    "desc_satisfaction": "Média dos quatro eixos ajustada pela segurança pública e saneamento em casa e nos locais visitados. Não inclui deduções na pontuação de gestão por mortes acidentais.",
+    "desc_satisfaction": "Média dos quatro eixos ajustada pela segurança pública e saneamento em casa e nos locais visitados, e pela má reputação da região de casa. Não inclui deduções na pontuação de gestão por mortes acidentais.",
     "desc_satis_residential": "Área da moradia ocupada dividida pela necessidade do domicílio. Atender à necessidade equivale a 100%, que é também o máximo exibido.",
     "desc_quiet": "O inverso do ruído no lote da moradia. Cai quanto mais perto estiverem vias principais, ferrovias e fábricas.",
     "desc_sunlight": "Insolação no lote da moradia. Quanto mais tempo na sombra, menor o valor.",

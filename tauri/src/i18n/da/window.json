@@ -122,6 +122,7 @@
       "crime": "Tryghed",
       "sunshine": "Solskin",
       "nature": "Natur",
+      "area_image": "Områdets omdømme",
       "noData": "Varmekortet er ikke beregnet endnu (vises, når datoen rykker frem)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Farver efter tryghed",
     "modeParcelSunshine": "Farver efter solskin",
     "modeParcelNature": "Farver efter natur",
+    "modeParcelAreaImage": "Farver efter områdets omdømme",
     "modeDistrictBorderIcon": "Grænser + ikoner",
     "subPedestrian": "Fodgængere",
     "subRoad": "Vejtrafik",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Farver parceller efter, hvor ringe trygheden er. Opdateres, når datoen rykker frem.",
     "descParcelSunshine": "Farver parceller efter, hvor dårligt solskinnet er (den andel af tiden, de ligger i skygge fra nærliggende bygninger). Opdateres, når datoen rykker frem.",
     "descParcelNature": "Farver parceller efter, hvor meget skov og park der er omkring dem. Opdateres, når datoen rykker frem.",
+    "descParcelAreaImage": "Farver parceller efter, om der i nærheden er noget, som er vellidt eller ildeset, blot fordi det er der. Røde parceller er ildesete, og neutrale parceller farves ikke. Opdateres, når datoen rykker frem.",
     "descResourceVisible": "Viser, hvor naturressourcerne findes.",
     "descResourceHidden": "Skjuler naturressourcerne.",
     "descDistrict": "Viser bydelenes grænser, navne og ikoner. Vil du farve efter bydel, så brug tilstanden »{{mode}}« for bygninger, parceller eller veje.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Luftforurening →",
     "meterCrime": "← Utryghed →",
     "meterSunshine": "← Dårligt solskin →",
-    "meterNature": "← Naturrigdom →"
+    "meterNature": "← Naturrigdom →",
+    "meterAreaImage": "Dårligt ← Områdets omdømme → Godt"
   },
   "grid_settings": {
     "title": "Gitter",

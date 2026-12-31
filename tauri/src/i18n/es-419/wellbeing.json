@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Depende de los servicios consumidos: restaurantes, entretenimiento, belleza, telecomunicaciones. Los trayectos largos al trabajo y las jornadas largas reducen el tiempo libre y el gasto.",
     "desc_satis_health": "Promedio de salud de los ciudadanos del hogar. Disminuye por mala nutrición, mala salubridad en casa o en los lugares visitados, contaminación del aire y exceso de trabajo; los servicios médicos la recuperan.",
     "desc_satis_comfort": "Promedio de espacio, tranquilidad, luz solar, seguridad y naturaleza, multiplicado por la adecuación de la vivienda. Una vivienda estrecha limita al resto.",
-    "desc_satisfaction": "Promedio de los cuatro ejes ajustado por la seguridad y salubridad del hogar y los lugares visitados. No incluye las deducciones al puntaje de gestión por muertes accidentales.",
+    "desc_satisfaction": "Promedio de los cuatro ejes ajustado por la seguridad y salubridad del hogar y los lugares visitados, y por la mala reputación de la zona del hogar. No incluye las deducciones al puntaje de gestión por muertes accidentales.",
     "desc_satis_residential": "La superficie de la vivienda dividida por lo que el hogar necesita. Cubrir la necesidad es 100 %, que también es el techo mostrado.",
     "desc_quiet": "Lo inverso del ruido en la parcela de la vivienda. Vías principales, ferrocarriles y fábricas cercanas lo reducen.",
     "desc_sunlight": "La luz solar en la parcela de la vivienda. Cuanto más tiempo en sombra, más baja.",

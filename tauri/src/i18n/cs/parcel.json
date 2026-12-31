@@ -9,6 +9,7 @@
     "envNoise": "Hluk",
     "envCrime": "Kriminalita",
     "envNature": "Příroda",
+    "envAreaImage": "Pověst okolí",
     "envNoData": "Prostředí zatím nebylo vypočítáno. Zobrazí se, jakmile se datum posune.",
     "restrictions": "Stavební regulace",
     "zoneName": "Čtvrť",

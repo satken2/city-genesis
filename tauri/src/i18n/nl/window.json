@@ -122,6 +122,7 @@
       "crime": "Openbare veiligheid",
       "sunshine": "Zonlicht",
       "nature": "Natuur",
+      "area_image": "Reputatie van de omgeving",
       "noData": "Hittekaart nog niet berekend (verschijnt zodra de datum vooruitgaat)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Kleur naar openbare veiligheid",
     "modeParcelSunshine": "Kleur naar zonlicht",
     "modeParcelNature": "Kleur naar natuur",
+    "modeParcelAreaImage": "Kleur naar reputatie van de omgeving",
     "modeDistrictBorderIcon": "Grenzen + pictogrammen",
     "subPedestrian": "Voetgangers",
     "subRoad": "Wegverkeer",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Kleurt percelen naar hoe slecht de openbare veiligheid is. Wordt bijgewerkt zodra de datum vooruitgaat.",
     "descParcelSunshine": "Kleurt percelen naar hoe weinig zon ze krijgen (het deel van de tijd dat ze in de schaduw van omliggende gebouwen liggen). Wordt bijgewerkt zodra de datum vooruitgaat.",
     "descParcelNature": "Kleurt percelen naar hoeveel bos en parken er in de omgeving zijn. Wordt bijgewerkt zodra de datum vooruitgaat.",
+    "descParcelAreaImage": "Kleurt percelen naar of er iets in de buurt is dat alleen al door zijn aanwezigheid geliefd of ongeliefd is. Rode percelen zijn ongeliefd en neutrale percelen blijven ongekleurd. Wordt bijgewerkt zodra de datum vooruitgaat.",
     "descResourceVisible": "Toont waar natuurlijke hulpbronnen liggen.",
     "descResourceHidden": "Verbergt natuurlijke hulpbronnen.",
     "descDistrict": "Toont wijkgrenzen, namen en pictogrammen. Om naar wijk te kleuren gebruik je de modus “{{mode}}” bij gebouwen, percelen of wegen.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Luchtvervuiling →",
     "meterCrime": "← Slechte openbare veiligheid →",
     "meterSunshine": "← Weinig zonlicht →",
-    "meterNature": "← Rijkdom aan natuur →"
+    "meterNature": "← Rijkdom aan natuur →",
+    "meterAreaImage": "Slecht ← Reputatie van de omgeving → Goed"
   },
   "grid_settings": {
     "title": "Raster",

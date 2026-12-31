@@ -32,7 +32,7 @@
     "desc_satis_leisure": "Dipende dalla quantità di servizi utilizzati, come ristorazione, intrattenimento, cura della persona e telecomunicazioni. Spostamenti casa-lavoro e orari di lavoro lunghi riducono il tempo disponibile e quindi anche la spesa.",
     "desc_satis_health": "Media della salute dei cittadini del nucleo familiare. Scarsa nutrizione, cattiva igiene in casa o nei luoghi visitati, inquinamento atmosferico e superlavoro la abbassano; i servizi medici la ripristinano.",
     "desc_satis_comfort": "Media di spaziosità dell'abitazione, quiete, soleggiamento, sicurezza e natura, moltiplicata per l'adeguatezza dell'abitazione. Se l'abitazione è piccola, il valore non cresce anche se il resto è buono.",
-    "desc_satisfaction": "Media dei quattro assi corretta in base alla sicurezza pubblica e all'igiene di casa e dei luoghi visitati. Non include le penalità al punteggio di governo per decessi accidentali.",
+    "desc_satisfaction": "Media dei quattro assi corretta in base alla sicurezza pubblica e all'igiene di casa e dei luoghi visitati, e alla cattiva reputazione della zona di casa. Non include le penalità al punteggio di governo per decessi accidentali.",
     "desc_satis_residential": "Superficie dell'abitazione occupata divisa per il fabbisogno del nucleo familiare. Coprire il fabbisogno equivale al 100%, che è anche il massimo mostrato.",
     "desc_quiet": "L'inverso del rumore sul lotto dell'abitazione. Cala se vicino ci sono strade principali, ferrovie e fabbriche.",
     "desc_sunlight": "Il soleggiamento sul lotto dell'abitazione. Più a lungo resta in ombra, più cala.",

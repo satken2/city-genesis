@@ -122,6 +122,7 @@
       "crime": "Öffentliche Sicherheit",
       "sunshine": "Besonnung",
       "nature": "Natur",
+      "area_image": "Ruf der Gegend",
       "noData": "Heatmap noch nicht berechnet (erscheint, sobald das Datum vorrückt)"
     },
     "infra": {
@@ -286,6 +287,7 @@
     "modeParcelCrime": "Färbung nach öffentlicher Sicherheit",
     "modeParcelSunshine": "Färbung nach Besonnung",
     "modeParcelNature": "Färbung nach Natur",
+    "modeParcelAreaImage": "Färbung nach Ruf der Gegend",
     "modeDistrictBorderIcon": "Grenzen + Symbole",
     "subPedestrian": "Fußgängerstrom",
     "subRoad": "Straßenverkehr",
@@ -376,6 +378,7 @@
     "descParcelCrime": "Färbt Grundstücke danach ein, wie schlecht die öffentliche Sicherheit ist. Wird aktualisiert, sobald das Datum vorrückt.",
     "descParcelSunshine": "Färbt Grundstücke nach mangelnder Besonnung ein (Anteil der Zeit im Schatten umliegender Gebäude). Wird aktualisiert, sobald das Datum vorrückt.",
     "descParcelNature": "Färbt Grundstücke danach ein, wie viele Wälder und Parks sie umgeben. Wird aktualisiert, sobald das Datum vorrückt.",
+    "descParcelAreaImage": "Färbt Grundstücke danach ein, ob in der Nähe etwas liegt, das allein durch sein Dasein beliebt oder unbeliebt ist. Rote Grundstücke sind unbeliebt, neutrale bleiben ungefärbt. Wird aktualisiert, sobald das Datum vorrückt.",
     "descResourceVisible": "Zeigt die Verteilung der natürlichen Ressourcen an.",
     "descResourceHidden": "Blendet die natürlichen Ressourcen aus.",
     "descDistrict": "Zeigt Grenzen, Namen und Symbole der Stadtbezirke an. Zum Einfärben nach Stadtbezirk den Modus „{{mode}}“ bei Gebäuden, Grundstücken oder Straßen verwenden.",
@@ -392,7 +395,8 @@
     "meterAirPollution": "← Luftverschmutzung →",
     "meterCrime": "← Mangelnde Sicherheit →",
     "meterSunshine": "← Mangelnde Besonnung →",
-    "meterNature": "← Naturreichtum →"
+    "meterNature": "← Naturreichtum →",
+    "meterAreaImage": "Schlecht ← Ruf der Gegend → Gut"
   },
   "grid_settings": {
     "title": "Raster",

@@ -9,6 +9,7 @@
     "envNoise": "소음",
     "envCrime": "범죄",
     "envNature": "자연",
+    "envAreaImage": "지역 이미지",
     "envNoData": "환경은 아직 계산되지 않았습니다. 날짜가 진행되면 표시됩니다.",
     "restrictions": "건축 규제",
     "zoneName": "소속 지구",
