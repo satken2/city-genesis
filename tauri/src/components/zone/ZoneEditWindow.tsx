@@ -435,7 +435,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       }
       // Retain the stroke result until map refresh, when handleVectorsLoaded clears it.
       stroke.committed = true;
-      mapRef.current?.reloadVectors();
+      mapRef.current?.reloadVectors("districts");
       void sendSessionReload().catch(console.error);
     } catch (err) {
       strokeRef.current = null;

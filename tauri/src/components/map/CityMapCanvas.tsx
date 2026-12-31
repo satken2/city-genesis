@@ -281,10 +281,9 @@ export type CityMapCanvasHandle = {
   fitBounds: (bounds: CityMapBounds) => void;
   /**
  * Refetch only vectors (paths, parcels, buildings, districts, etc.) within the already fetched bounds.
- * Unlike reload, this does not refetch terrain/coastlines. Use to track data whose membership changes after
- * each operation, such as district editing.
+ * District edits only change outlines and membership. Reuse the existing street and parcel geometry.
  */
-  reloadVectors: () => void;
+  reloadVectors: (scope?: "districts") => void;
 };
 
 /** Fetched vectors passed to onVectorsLoaded. Limited to the display bbox, except districts, which are fetched in full. */
@@ -553,6 +552,13 @@ type VectorState = {
 };
 
 type VectorKind = "paths" | "parcels" | "buildings" | "zones" | "transit" | "interchanges" | "roads";
+type RefreshKind = VectorKind | "districts";
+
+type ZoneList = {
+  zones: ApiPolygonItem[];
+  street_zones?: Record<number, [number, number]>;
+  suburb_zones?: Record<number, number>;
+};
 
 /** Selected environmental image or source intensity. Images are cached per LOD. */
 type HeatmapState = {
@@ -588,8 +594,9 @@ type ContourLine = { path: Path2D; major: boolean };
  * and for rebuilding contours when zoom changes.
  */
 type TerrainState = {
-  canvas: HTMLCanvasElement;
-  baseCanvas: HTMLCanvasElement;
+  canvas?: HTMLCanvasElement;
+  baseCanvas?: HTMLCanvasElement;
+  contours?: { interval: number; lines: ContourLine[] };
   elev: Float32Array;
   rows: number;
   cols: number;
@@ -599,6 +606,42 @@ type TerrainState = {
   /** Lowest land elevation color (used to fill reclaimed land when the elevation layer is on). */
   lowestLandColor: string;
 };
+
+// The near grid is immutable within a session. Keep only the last city's data in this WebView.
+// Reclamation changes the coastline and fill overlays independently of this grid.
+let cachedTerrain: { key: string; data: TerrainState } | undefined;
+
+async function getMapTerrain(apiBaseUrl: string, settings: TerrainSettings, signal: AbortSignal): Promise<TerrainState> {
+  const { map_width, map_height, near_map_spacing: spacing } = settings;
+  if (!(spacing > 0)) throw new Error("Missing near map spacing");
+  const session = await fetchApi<{ session_id?: string }>(buildApiUrl(apiBaseUrl, "/api/v1/sessions"), { signal });
+  const key = session.session_id && JSON.stringify([apiBaseUrl, session.session_id, map_width, map_height, spacing]);
+  if (key && cachedTerrain?.key === key) return cachedTerrain.data;
+
+  const res = await fetch(buildApiUrl(apiBaseUrl, "/api/v1/terrain/near"), { signal });
+  if (!res.ok) throw new Error(`near map: HTTP ${res.status}`);
+  const buf = new Uint8Array(await res.arrayBuffer());
+  const rows = Math.floor(map_height / spacing) + 1;
+  const cols = Math.floor(map_width / spacing) + 1;
+  if (buf.byteLength !== rows * cols * 2) throw new Error("Unexpected near map size");
+  const elev = decodeFloat16Array(buf, rows * cols);
+  let minLand = Infinity;
+  let maxLand = -Infinity;
+  for (const e of elev) {
+    if (e > 0) {
+      if (e < minLand) minLand = e;
+      if (e > maxLand) maxLand = e;
+    }
+  }
+  if (!isFinite(minLand) || !isFinite(maxLand)) {
+    minLand = 0;
+    maxLand = 1;
+  }
+  if (maxLand - minLand < 1) maxLand = minLand + 1;
+  const data = { elev, rows, cols, spacing, minLand, maxLand, lowestLandColor: rampColor(ELEVATION_RAMP, 0) };
+  if (key && !signal.aborted) cachedTerrain = { key, data };
+  return data;
+}
 
 /** Water background color. Rivers and lakes in coastline holes use the same blue. */
 const BG_COLOR = "#a8d7ed";
@@ -1407,8 +1450,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       resetView: () => void;
       reload: () => void;
       fitBounds: (bounds: CityMapBounds) => void;
-      reloadVectors: () => void;
+      reloadVectors: CityMapCanvasHandle["reloadVectors"];
       ensureVectors: () => void;
+      ensureTerrain: () => void;
       ensureHeatmap: () => void;
       ensureInfra: () => void;
       ensureParcelMetric: () => void;
@@ -1427,6 +1471,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     /* ---- Layer changes: update refs, fetch missing data, and redraw. ---- */
     useEffect(() => {
       layersRef.current = { ...DEFAULT_CITY_MAP_LAYERS, ...layers };
+      engineRef.current?.ensureTerrain();
       engineRef.current?.ensureVectors();
       engineRef.current?.draw();
     }, [layers]);
@@ -1568,6 +1613,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
       let settings: TerrainSettings | null = null;
       let terrain: TerrainState | null = null;
+      let loadingTerrain: TerrainSettings | null = null;
       let contours: ContourLine[] = [];
       let gridMinor: Path2D | null = null;
       let gridCell: Path2D | null = null;
@@ -1578,10 +1624,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       // Adapt contour intervals to zoom, as in the terrain editor.
       // contourBaseInterval/contourBaseZoom are the interval and zoom at full-map fit;
       // refine the interval along the 1-2-5 sequence as zoom increases from there.
-      // Keep contours built at contourInterval at all times.
       let contourBaseInterval = 100;
       let contourBaseZoom = 1;
-      let contourInterval = 100;
+      let contourInterval = 0;
 
       const vec: VectorState = {
         paths: [],
@@ -1824,8 +1869,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           ctx.save();
           if (coastPath) ctx.clip(coastPath, "evenodd");
           ctx.imageSmoothingEnabled = true;
+          const image = terrain[L.elevation ? "canvas" : "baseCanvas"] ??= buildTerrainCanvas(
+            terrain.elev, terrain.rows, terrain.cols, terrain.minLand, terrain.maxLand, terrain.spacing, L.elevation
+          );
           ctx.drawImage(
-            L.elevation ? terrain.canvas : terrain.baseCanvas,
+            image,
             -settings.map_width / 2,
             -settings.map_height / 2,
             settings.map_width,
@@ -1839,7 +1887,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Fill the land outline together with river/lake holes to preserve water regardless of elevation display.
-        if (!isAerialView && coastPath && !L.elevation) {
+        if (!isAerialView && coastPath && (!L.elevation || !terrain)) {
           ctx.fillStyle = COLOR_LAND;
           ctx.fill(coastPath, "evenodd");
         }
@@ -2156,98 +2204,62 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
       /* ---- Terrain (elevation colors, contours, grid) ---- */
 
-      /**
- * Fetch the entire near-field elevation map (float16 LE raw) at once and build colored imagery and contours at
- * full resolution, as in the terrain editor. No LOD switches between near and distant views; all later drawing
- * scales this single offscreen canvas.
- */
-      const loadTerrain = async () => {
+      const loadSettings = async () => {
+        settings = null;
+        terrain = null;
+        contours = [];
+        contourInterval = 0;
         try {
           settings = await fetchApi<TerrainSettings>(
             buildApiUrl(apiBaseUrl, "/api/v1/terrain/settings"),
             { signal: abort.signal }
           );
-
-          // Build grid Path2D (100 m intervals plus cell boundaries).
           gridMinor = buildGridPath(settings.map_width, settings.map_height, GRID_MINOR_INTERVAL);
           const cellSize = settings.cell_size && settings.cell_size > 0 ? settings.cell_size : 500;
           gridCell = buildGridPath(settings.map_width, settings.map_height, cellSize);
-
-          const spacing = settings.near_map_spacing;
-          if (!spacing || spacing <= 0) {
-            console.warn("[CityMapCanvas] near_map_spacing is not available");
-            return;
-          }
-
-          // Use plain fetch rather than fetchApi for the binary response.
-          const res = await fetch(buildApiUrl(apiBaseUrl, "/api/v1/terrain/near"), {
-            signal: abort.signal,
-          });
-          if (!res.ok) throw new Error(`near map: HTTP ${res.status}`);
-          const buf = new Uint8Array(await res.arrayBuffer());
-
-          const rows = Math.floor(settings.map_height / spacing) + 1;
-          const cols = Math.floor(settings.map_width / spacing) + 1;
-          if (buf.byteLength < rows * cols * 2) {
-            console.warn("[CityMapCanvas] near map data too short");
-            return;
-          }
-          const elev = decodeFloat16Array(buf, rows * cols);
-
-          // Use min/max for land only (elevation > 0) as the reference range for colors/contours, as in the terrain editor.
-          let minLand = Infinity;
-          let maxLand = -Infinity;
-          for (let i = 0; i < elev.length; i++) {
-            const e = elev[i];
-            if (e > 0) {
-              if (e < minLand) minLand = e;
-              if (e > maxLand) maxLand = e;
-            }
-          }
-          if (!isFinite(minLand) || !isFinite(maxLand)) {
-            minLand = 0;
-            maxLand = 1;
-          }
-          if (maxLand - minLand < 1) maxLand = minLand + 1;
-
-          terrain = {
-            canvas: buildTerrainCanvas(elev, rows, cols, minLand, maxLand, spacing, true),
-            baseCanvas: buildTerrainCanvas(elev, rows, cols, minLand, maxLand, spacing, false),
-            elev,
-            rows,
-            cols,
-            spacing,
-            minLand,
-            maxLand,
-            lowestLandColor: rampColor(ELEVATION_RAMP, 0),
-          };
-
-          // Build contours at the base interval. Set the reference zoom after the initial view is established;
-          // scheduleContourZoomRefresh subsequently refines the interval according to zoom.
-          contourBaseInterval = pickContourInterval(maxLand - minLand);
-          contourInterval = contourBaseInterval;
-          contours = buildContours(
-            elev, rows, cols, spacing,
-            settings.map_width, settings.map_height, minLand, maxLand, contourBaseInterval
-          );
         } catch (err) {
-          if (!abort.signal.aborted) console.warn("[CityMapCanvas] failed to load terrain:", err);
+          if (!abort.signal.aborted) console.warn("[CityMapCanvas] failed to load terrain settings:", err);
         }
       };
 
-      /**
- * Rebuild contours at the interval appropriate to the current zoom.
- * Marching Squares is costly in proportion to cell count, so call only through scheduleContourZoomRefresh
- * after zooming settles.
- */
       const rebuildContoursAtCurrentZoom = () => {
-        if (!settings || !terrain) return;
-        contourInterval = pickContourIntervalForZoom(contourBaseInterval, contourBaseZoom, view.zoom);
-        contours = buildContours(
-          terrain.elev, terrain.rows, terrain.cols, terrain.spacing,
-          settings.map_width, settings.map_height, terrain.minLand, terrain.maxLand, contourInterval
-        );
-        draw();
+        if (!settings || !terrain || !layersRef.current.contours) return;
+        const interval = pickContourIntervalForZoom(contourBaseInterval, contourBaseZoom, view.zoom);
+        if (interval === contourInterval) return;
+        if (terrain.contours?.interval !== interval) {
+          const lines = buildContours(
+            terrain.elev, terrain.rows, terrain.cols, terrain.spacing,
+            settings.map_width, settings.map_height, terrain.minLand, terrain.maxLand, interval
+          );
+          terrain.contours = { interval, lines };
+        }
+        contours = terrain.contours.lines;
+        contourInterval = interval;
+      };
+
+      // A flat map only needs the coastline. Do not delay street and building requests for optional relief.
+      const ensureTerrain = async () => {
+        if (!viewReady || !settings || loadingTerrain === settings) return;
+        const { elevation, contours: showContours } = layersRef.current;
+        if (coastPath && !elevation && !showContours) return;
+        if (terrain) {
+          rebuildContoursAtCurrentZoom();
+          return;
+        }
+        const current = settings;
+        loadingTerrain = current;
+        try {
+          const data = await getMapTerrain(apiBaseUrl, current, abort.signal);
+          if (disposed || current !== settings) return;
+          terrain = data;
+          contourBaseInterval = pickContourInterval(data.maxLand - data.minLand);
+          rebuildContoursAtCurrentZoom();
+          draw();
+        } catch (err) {
+          if (!abort.signal.aborted) console.warn("[CityMapCanvas] failed to load terrain:", err);
+        } finally {
+          if (loadingTerrain === current) loadingTerrain = null;
+        }
       };
 
       /**
@@ -2262,7 +2274,10 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         if (contourTimer !== null) window.clearTimeout(contourTimer);
         contourTimer = window.setTimeout(() => {
           contourTimer = null;
-          if (!disposed) rebuildContoursAtCurrentZoom();
+          if (!disposed) {
+            rebuildContoursAtCurrentZoom();
+            draw();
+          }
         }, CONTOUR_DEBOUNCE_MS);
       };
 
@@ -2724,7 +2739,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         rebuildRoadFocus();
       };
 
-      const loadVectors = async (kinds: VectorKind[], bounds: CityMapBounds) => {
+      const loadVectors = async (kinds: RefreshKind[], bounds: CityMapBounds) => {
         if (kinds.length === 0) return;
         // Retain requests received during fetching and refetch using the currently required types after completion.
         // Dropping them would lose requests immediately after enabling layers/zoneFill, leaving them permanently undrawn.
@@ -2779,13 +2794,33 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
                 }
                 return;
               }
-              if (kind === "zones") {
+              if (kind === "zones" || kind === "districts") {
                 // Fetch all districts because there are few (also avoids losing large polygons whose center_point
                 // falls outside the bbox used for filtering).
-                const data = await fetchApi<{ zones: ApiPolygonItem[] }>(
-                  buildApiUrl(apiBaseUrl, "/api/v1/zones"),
+                const data = await fetchApi<ZoneList>(
+                  buildApiUrl(apiBaseUrl, kind === "districts" ? "/api/v1/zones/?include_memberships=true" : "/api/v1/zones/"),
                   { signal: abort.signal }
                 );
+                if (kind === "districts") {
+                  // Splits can reassign streets outside the brush. Use the core's result for all visible IDs.
+                  const { street_zones, suburb_zones } = data;
+                  if (street_zones && suburb_zones) {
+                    for (const path of vec.paths) {
+                      const sides = street_zones[path.path_id];
+                      if (!sides) continue;
+                      [path.left_zone_id, path.right_zone_id] = sides;
+                      path.zone_id = sides[0] > 0 && sides[0] === sides[1] ? sides[0] : 0;
+                    }
+                    for (const parcel of vec.parcels) {
+                      const id = parcel.parcel_id;
+                      if (id !== undefined && suburb_zones[id] !== undefined) parcel.zone_id = suburb_zones[id];
+                    }
+                  } else {
+                    // Older cores ignore the optional query parameter.
+                    pendingRefreshKinds.add("paths");
+                    pendingRefreshKinds.add("parcels");
+                  }
+                }
                 vec.zones = data.zones ?? [];
                 vec.zonePath = buildPolygonPath(vec.zones, false);
                 // Value fills use district polygons directly, so update them whenever districts are replaced.
@@ -2799,7 +2834,6 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
               if (kind === "paths") {
                 const data = await fetchApi<{ paths: ApiPathItem[] }>(url, { signal: abort.signal });
                 vec.paths = data.paths ?? [];
-                rebuildPathClassification();
               } else if (kind === "parcels") {
                 const data = await fetchApi<{ parcels: ApiPolygonItem[] }>(url, { signal: abort.signal });
                 vec.parcels = data.parcels ?? [];
@@ -2808,19 +2842,20 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
                   vec.parcels.filter((p) => p.parcel_type !== PARCEL_TEMPORARY),
                   false,
                 );
-
               } else {
                 const data = await fetchApi<{ buildings: ApiPolygonItem[] }>(url, { signal: abort.signal });
                 vec.buildings = data.buildings ?? [];
-                // Building polygons are local to center_point.
-                rebuildPathClassification();
               }
             })
           );
-          for (const k of kinds) vec.fetchedKinds.add(k);
+          if (disposed) return;
+          // Classification builds both street and building geometry. Run it once with the complete batch.
+          if (kinds.includes("paths") || kinds.includes("buildings")) rebuildPathClassification();
+          for (const k of kinds) vec.fetchedKinds.add(k === "districts" ? "zones" : k);
           vec.fetchedBounds = bounds;
-          if (!disposed) {
-            draw();
+          draw();
+          // A viewport fetch started before a brush commit must not clear its preview with stale membership.
+          if (pendingRefreshKinds.size === 0) {
             vectorsCbRef.current?.({ paths: vec.paths, zones: vec.zones, parcels: vec.parcels, buildings: vec.buildings });
           }
         } catch (err) {
@@ -2845,12 +2880,12 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
  * Keep the fetched markers and overwrite data. Clearing them would make scheduleVectorLoad detect missing types and
  * refetch everything. During an active fetch, record only the types and refetch the same bounds after it finishes.
  */
-      const pendingRefreshKinds = new Set<VectorKind>();
-      const refreshKinds = (requested: VectorKind[]) => {
+      const pendingRefreshKinds = new Set<RefreshKind>();
+      const refreshKinds = (requested: RefreshKind[]) => {
         // Do nothing before the initial fetch completes (it will supply all types).
         if (!vec.fetchedBounds) return;
         const needed = neededKinds();
-        const kinds = requested.filter((k) => needed.includes(k));
+        const kinds = requested.filter((k) => k === "districts" || needed.includes(k));
         if (kinds.length === 0) return;
         if (vec.loading) {
           for (const k of kinds) pendingRefreshKinds.add(k);
@@ -2932,6 +2967,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           pendingInitialView = false;
           resetView();
           contourBaseZoom = view.zoom;
+          void ensureTerrain();
           fetchVectorsForViewport();
         }
         draw();
@@ -3101,8 +3137,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         parcelMetricState.requestKey = "none";
         parcelMetricState.generation++;
         void (async () => {
-          await Promise.all([loadTerrain(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
+          await Promise.all([loadSettings(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
           if (disposed) return;
+          void ensureTerrain();
           fetchVectorsForViewport();
           void loadHeatmap(heatmapRef.current);
           void loadInfra();
@@ -3173,13 +3210,14 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
       resizeCanvas();
       void (async () => {
-        await Promise.all([loadTerrain(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
+        await Promise.all([loadSettings(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
         if (disposed) return;
         if (canvasW > 0 && canvasH > 0) {
           resetView();
           // The reference zoom for contour refinement is the zoom when the initial view is established
           // (full-map fit or fit to the specified initialBounds).
           contourBaseZoom = view.zoom;
+          void ensureTerrain();
           fetchVectorsForViewport();
         } else {
           pendingInitialView = true;
@@ -3202,7 +3240,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           setViewToBounds(bounds);
           draw();
         },
-        reloadVectors: () => refreshKinds(neededKinds()),
+        reloadVectors: (scope) => refreshKinds(scope === "districts" ? ["districts"] : neededKinds()),
+        ensureTerrain,
         ensureVectors,
         ensureHeatmap,
         ensureInfra: () => { void loadInfra(); },
@@ -3263,7 +3302,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       resetView: () => engineRef.current?.resetView(),
       reload: () => engineRef.current?.reload(),
       fitBounds: (bounds: CityMapBounds) => engineRef.current?.fitBounds(bounds),
-      reloadVectors: () => engineRef.current?.reloadVectors(),
+      reloadVectors: (scope) => engineRef.current?.reloadVectors(scope),
     }));
 
     return (

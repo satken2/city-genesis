@@ -15,6 +15,11 @@ const texts = [];
 const paints = [];
 let pathsResponse = { paths: [] };
 let buildingsResponse = { buildings: [] };
+let zonesResponse = { zones: [] };
+let parcelsResponse = { parcels: [] };
+let sessionId = "city-a";
+let nearRequests = 0;
+const requests = [];
 const heatmapRequests = [];
 const images = [];
 const grid = { origin_x: -500, origin_z: -500, width_m: 1000, height_m: 1000, min: 0, max: 1,
@@ -72,15 +77,21 @@ const imports = {
   "../../contexts/MasterDataContext": { useMasterData: () => null },
   "../../utils/api": {
     buildApiUrl: (_, path) => path,
-    fetchApi: async (url) => url.startsWith("/api/v1/city/")
+    fetchApi: async (url) => {
+      requests.push(url);
+      return url.endsWith("/sessions") ? { session_id: sessionId }
+      : url.startsWith("/api/v1/city/")
       ? (heatmapRequests.push(url), url.includes("environment-sources")
         ? { path_ids: [1, 2], path_values: [0, 65535], building_ids: [10], building_values: [32768], min: 0, max: 100 }
         : grid)
       : url.endsWith("settings")
       ? { map_width: 100, map_height: 200, near_map_spacing: 100, cell_size: 100 }
       : url.startsWith("/api/v1/paths") ? pathsResponse
+      : url.startsWith("/api/v1/zones") ? zonesResponse
+      : url.startsWith("/api/v1/parcels") ? parcelsResponse
       : url.startsWith("/api/v1/buildings") ? buildingsResponse
-      : { type: "Polygon", coordinates: [] },
+      : { type: "Polygon", coordinates: [] };
+    },
   },
   "../terrain/terrainData": { computePixelRGB: () => [0, 0, 0], decodeFloat16Array: () => new Float32Array(6), normalizeGroundCover: () => 1 },
   "../../constants": { PATH_MOTORWAY: 1, PATH_STREET: 2, PATH_WALKWAY: 3, PATH_TRACK: 4, ROAD_COLOR_PALETTE: ["#7F77DD"],
@@ -99,6 +110,7 @@ function load(path) {
     ResizeObserver: class { observe() {} disconnect() {} },
     Path2D: class { rect() {} moveTo() {} lineTo() {} closePath() {} addPath() {} bezierCurveTo() {} },
     fetch: async (url) => {
+      if (url.endsWith("/terrain/near")) nearRequests++;
       if (url.startsWith("/api/v1/city/heatmaps/")) {
         heatmapRequests.push(url);
         const level = grid.levels[Number(url.split("/").at(-1))];
@@ -129,6 +141,8 @@ imports["./aerialPhoto"] = { AerialTiles: class { draw() {} dispose() {} } };
 imports["../intersection/interchangeName"] = load("../src/components/intersection/interchangeName.ts");
 imports["../constants"] = { MASHUP_CELL_SIZE: 8 };
 imports["../../utils/subBuilding"] = load("../src/utils/subBuilding.ts");
+imports["./parcelMetricOverlay"] = load("../src/components/map/parcelMetricOverlay.ts");
+imports["./industryOverlay"] = { drawIndustryOverlay() {} };
 const { CityMapCanvas, DEFAULT_CITY_MAP_LAYERS } = load("../src/components/map/CityMapCanvas.tsx");
 assert.deepEqual(Object.keys(DEFAULT_CITY_MAP_LAYERS).filter((key) => DEFAULT_CITY_MAP_LAYERS[key]).sort(),
   ["allRoads", "buildings", "interchanges", "labels", "railways", "stations", "trunkRoads"]);
@@ -181,16 +195,54 @@ for (const cleanup of cleanups.reverse()) cleanup?.();
 const street = (id, x, roadId, type = 2) => ({ path_id: id, path_type: type, path_variant: 0, road_id: roadId,
   start_point: [x, 0, 0], end_point: [x, 0, 50], curved: 0 });
 pathsResponse = { paths: [street(1, 0, -1), street(2, 10, 3), street(3, 20, -1, 1), street(4, 30, 0)] };
-const renderMap = async (props, layerOverrides = {}) => {
+const renderMap = async (props, layerOverrides = {}, onReady) => {
   const effectStart = effects.length;
+  const map = {};
   CityMapCanvas({ apiBaseUrl: "test", showCompass: false,
     layers: { ...Object.fromEntries(Object.keys(DEFAULT_CITY_MAP_LAYERS).map((key) => [key, false])), trunkRoads: true,
       ...layerOverrides },
-    ...props }, {});
+    ...props }, map);
   const disposers = effects.slice(effectStart).map((fn) => fn());
   for (let i = 0; i < 10; i++) await new Promise((resolve) => setImmediate(resolve));
+  await onReady?.(map);
   for (const dispose of disposers.reverse()) dispose?.();
 };
+assert.equal(nearRequests, 0);
+await renderMap({}, { contours: true });
+assert.equal(nearRequests, 1);
+await renderMap({}, { elevation: true });
+const terrainImage = images.at(-1).image;
+await renderMap({}, { elevation: true }, async (map) => {
+  requests.length = 0;
+  map.reload();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.ok(requests.includes("/api/v1/terrain/coastline"));
+  assert.ok(requests.includes("/api/v1/terrain/reclaimed-lands"));
+});
+assert.equal(nearRequests, 1);
+assert.equal(images.at(-1).image, terrainImage);
+sessionId = "city-b";
+await renderMap({}, { elevation: true });
+assert.equal(nearRequests, 2);
+assert.notEqual(images.at(-1).image, terrainImage);
+
+let latest;
+parcelsResponse = { parcels: [{ parcel_id: 21, zone_id: 2, suburb_entrance_node_ids: [1] }] };
+await renderMap({ onVectorsLoaded: (value) => { latest = value; } }, { parcels: true, buildings: true }, async (map) => {
+  requests.length = 0;
+  zonesResponse = { zones: [{ zone_id: 7 }], street_zones: { 1: [2, 7], 2: [7, 7] }, suburb_zones: { 21: 7 } };
+  map.reloadVectors("districts");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(requests, ["/api/v1/zones/?include_memberships=true"]);
+  assert.equal(latest.zones[0].zone_id, 7);
+  assert.equal(latest.paths[0].right_zone_id, 7);
+  assert.equal(latest.paths[0].zone_id, 0);
+  assert.equal(latest.paths[1].zone_id, 7);
+  assert.equal(latest.parcels[0].zone_id, 7);
+});
+parcelsResponse = { parcels: [] };
+zonesResponse = { zones: [] };
+console.log("PASS: lazy per-session terrain, fresh shoreline and district-only updates");
 paints.length = 0;
 await renderMap({});
 const fills = paints.filter((p) => p.op === "fill").map((p) => p.style);
