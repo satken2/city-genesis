@@ -44,7 +44,8 @@
     "8": "Cancelado",
     "9": "Desocupado",
     "10": "Derrumbado",
-    "11": "Inicio de obra pendiente"
+    "11": "Inicio de obra pendiente",
+    "12": "Activación pendiente"
   },
   "reason": {
     "1": "Derrumbe por incendio",

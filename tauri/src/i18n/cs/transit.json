@@ -15,6 +15,8 @@
     "colHeadway": "Interval (min)",
     "running": "V provozu",
     "suspended": "Mimo provoz",
+    "cancelCreation": "Zrušit novou linku",
+    "pendingNotice": "Na konci epochy se rozhodne, zda bude možné linku provozovat.",
     "save": "Uložit",
     "delete": "Smazat",
     "selectMode": "Typ linky",

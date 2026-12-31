@@ -44,7 +44,8 @@
     "8": "Cancelado",
     "9": "Devoluto",
     "10": "Derrocada",
-    "11": "Início da obra pendente"
+    "11": "Início da obra pendente",
+    "12": "A aguardar ativação"
   },
   "reason": {
     "1": "Derrocada por incêndio",

@@ -44,7 +44,8 @@
     "8": "Annullato",
     "9": "Sfitto",
     "10": "Crollato",
-    "11": "In attesa di avvio costruzione"
+    "11": "In attesa di avvio costruzione",
+    "12": "In attesa di attivazione"
   },
   "reason": {
     "1": "Crollo per incendio",

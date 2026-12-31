@@ -14,7 +14,7 @@ import { buildApiUrl, fetchApi } from "../../utils/api";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { EditableLabel } from "../common/EditableLabel";
 import { PathLink } from "../common/PathLink";
-import { STATUS_ACTIVE } from "../../constants";
+import { STATUS_ACTIVE, STATUS_PENDING_ACTIVATION } from "../../constants";
 import "./StationInfoSection.css";
 import { StationPassageModeSelect } from "./StationPassageModeSelect";
 import { sendSessionReload } from "../../utils/ipc";
@@ -197,9 +197,9 @@ export function StationInfoSection({
                 label={line.name && line.name !== "" ? line.name : `#${line.line_agent_id}`}
               />
               <span className="station-info__meta">
-                {line.status === STATUS_ACTIVE
-                  ? t("station.lineRunning")
-                  : t("station.lineSuspended")}
+                {line.status === STATUS_PENDING_ACTIVATION
+                  ? t(`status.${line.status}`)
+                  : t(line.status === STATUS_ACTIVE ? "station.lineRunning" : "station.lineSuspended")}
               </span>
             </div>
           ))}

@@ -15,6 +15,8 @@
     "colHeadway": "Intervallo (min)",
     "running": "In servizio",
     "suspended": "Sospesa",
+    "cancelCreation": "Annulla nuova linea",
+    "pendingNotice": "Alla fine dell’epoca verrà verificato se la linea può entrare in servizio.",
     "save": "Salva",
     "delete": "Elimina",
     "selectMode": "Tipo di linea",

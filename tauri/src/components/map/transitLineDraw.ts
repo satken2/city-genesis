@@ -20,7 +20,7 @@
  * Divide stroke widths, radii, and arrow dimensions by view.zoom for a consistent screen appearance.
  */
 
-import { STATUS_ACTIVE } from "../../constants";
+import { STATUS_ACTIVE, STATUS_PENDING_ACTIVATION } from "../../constants";
 import { resolveTransitColor } from "../../local-constants";
 import type { CityMapViewState } from "./CityMapCanvas";
 
@@ -203,7 +203,7 @@ export function drawTransitLines(
         ctx.stroke();
       } else {
         tracePolyline(ctx, j.points);
-        ctx.strokeStyle = COLOR_INACTIVE;
+        ctx.strokeStyle = line.status === STATUS_PENDING_ACTIVATION ? color : COLOR_INACTIVE;
         ctx.lineWidth = px(4);
         ctx.setLineDash([px(5), px(4)]);
         ctx.stroke();

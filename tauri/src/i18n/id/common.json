@@ -44,7 +44,8 @@
     "8": "Dibatalkan",
     "9": "Kosong",
     "10": "Runtuh",
-    "11": "Menunggu mulai pembangunan"
+    "11": "Menunggu mulai pembangunan",
+    "12": "Menunggu aktivasi"
   },
   "reason": {
     "1": "Runtuh akibat kebakaran",

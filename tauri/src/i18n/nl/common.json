@@ -44,7 +44,8 @@
     "8": "Geannuleerd",
     "9": "Leegstaand",
     "10": "Ingestort",
-    "11": "Bouwstart uitgesteld"
+    "11": "Bouwstart uitgesteld",
+    "12": "Wacht op ingebruikname"
   },
   "reason": {
     "1": "Ingestort door brand",

@@ -55,7 +55,7 @@ export type HudIconDef = {
   disabledInInterior?: boolean;
   /**
    * Usable during epoch execution; omit for icons that stay disabled until it ends. The window only shows the city and disables
-   * its own inputs, or places new roads, buildings, and earthworks, which the core accepts at any time.
+   * its own inputs, or places new roads, buildings, earthworks, and transit lines, which the core accepts at any time.
    */
   enabledDuringEpoch?: boolean;
 };
@@ -74,7 +74,7 @@ export const MENU_ICONS: HudIconDef[] = [
   { id: "land", src: "menu_land.png", tooltipKey: "taskbar.menuLand", windowType: "parcel_creation", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "district", src: "menu_district.png", tooltipKey: "taskbar.menuDistrict", windowType: "zone_edit", hiddenWhenReadOnly: true },
   { id: "construction", src: "menu_construction.png", tooltipKey: "taskbar.menuConstruction", windowType: "building_construction", enabledWhenLocked: true, hiddenWhenReadOnly: true, disabledInInterior: true, enabledDuringEpoch: true },
-  { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management", disabledInInterior: true },
+  { id: "transport", src: "menu_transport.png", tooltipKey: "taskbar.menuTransport", windowType: "transit_management", disabledInInterior: true, enabledDuringEpoch: true },
   { id: "prop_placement", src: "menu_prop.png", tooltipKey: "taskbar.menuPropPlacement", windowType: "prop_placement", hiddenWhenReadOnly: true, disabledInInterior: true },
   { id: "city_development", src: "menu_city_development.png", tooltipKey: "taskbar.menuCityDevelopment", windowType: "city_development", hiddenWhenReadOnly: true },
   { id: "diorama_brush", src: "menu_diorama_brush.png", tooltipKey: "taskbar.menuDioramaBrush", windowType: "diorama_brush", dioramaOnly: true },

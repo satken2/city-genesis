@@ -15,6 +15,8 @@
     "colHeadway": "Vuoroväli (min)",
     "running": "Liikenteessä",
     "suspended": "Keskeytetty",
+    "cancelCreation": "Peru uusi linja",
+    "pendingNotice": "Kauden lopussa tarkistetaan, voiko linja liikennöidä.",
     "save": "Tallenna",
     "delete": "Poista",
     "selectMode": "Linjatyyppi",

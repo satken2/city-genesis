@@ -27,7 +27,7 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { emit, listen } from "@tauri-apps/api/event";
+import { emit } from "@tauri-apps/api/event";
 import { buildApiUrl } from "../../utils/api";
 import { sendTransitLinesChanged } from "../../utils/ipc";
 import { InfoHeader } from "../common/InfoHeader";
@@ -35,9 +35,10 @@ import { NumberStepper } from "../common/NumberStepper";
 import { ColorSwatchPicker } from "../common/ColorSwatchPicker";
 import { Meter } from "../common/Meter";
 import { resolveTransitIcon } from "../../utils/pathIcon";
-import { PLAY_MODE_READ_ONLY, STATUS_ACTIVE } from "../../constants";
+import { StatusBadge } from "../common/StatusBadge";
+import { PLAY_MODE_READ_ONLY, STATUS_ACTIVE, STATUS_PENDING_ACTIVATION } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
-import { useEpochExecuting } from "../../hooks/useEpochExecuting";
+import { useTransitRefresh } from "./useTransitRefresh";
 import { useMasterData } from "../../contexts/MasterDataContext";
 import { TRANSIT_LINE_COLOR_PRESETS, resolveTransitColor } from "../../local-constants";
 import { TransitLineMap } from "./TransitLineMap";
@@ -170,8 +171,11 @@ export function TransitDetailPanel({
   const [refreshKey, setRefreshKey] = useState(0);
   const [activeTab, setActiveTab] = useState<TabId>("basic");
   const playMode = usePlayMode(apiBaseUrl);
-  const epochExecuting = useEpochExecuting(() => setRefreshKey((k) => k + 1));
-  const canEdit = playMode !== PLAY_MODE_READ_ONLY && !epochExecuting;
+  const pending = line?.status === STATUS_PENDING_ACTIVATION;
+  const epochExecuting = useTransitRefresh(() => setRefreshKey((k) => k + 1), pending);
+  const writable = playMode != null && playMode !== PLAY_MODE_READ_ONLY;
+  const canEdit = writable && !epochExecuting && !pending;
+  const canDelete = writable && (pending || !epochExecuting);
   const supplyGraph = useSupplyGraph(apiBaseUrl, initialEntityId, true, refreshKey);
 
   // Draft fare, headway, cars per train, line color, and vehicle appearance.
@@ -187,8 +191,8 @@ export function TransitDetailPanel({
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
-    if (!canEdit) setConfirmDelete(false);
-  }, [canEdit]);
+    setConfirmDelete(false);
+  }, [canEdit, line?.line_agent_id, pending]);
 
   const url = buildApiUrl(apiBaseUrl, pathTemplate, initialEntityId);
 
@@ -219,19 +223,6 @@ export function TransitDetailPanel({
       });
     return () => controller.abort();
   }, [url, refreshKey]);
-
-  // Refetch when other windows (route editing panel, etc.) change the line.
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    listen("transit:lines_changed", () => setRefreshKey((k) => k + 1))
-      .then((fn) => {
-        unlisten = fn;
-      })
-      .catch(console.error);
-    return () => {
-      unlisten?.();
-    };
-  }, []);
 
   /** Open the creation panel in route-edit mode to edit this line's stops/waypoints on the 3D map. */
   const openRouteEditor = useCallback(() => {
@@ -291,11 +282,12 @@ export function TransitDetailPanel({
   }, [apiBaseUrl, canEdit, line, fare, headway, carsPerTrain, lineColor, vehicleModel]);
 
   const handleDelete = useCallback(async () => {
-    if (!line || !canEdit) return;
+    if (!line || !canDelete) return;
     setDeleting(true);
+    setSaveError(null);
     try {
       const res = await fetch(
-        buildApiUrl(apiBaseUrl, `/api/v1/transit/lines/${line.line_agent_id}`),
+        buildApiUrl(apiBaseUrl, `/api/v1/transit/lines/${line.line_agent_id}${pending ? "?pending_only=true" : ""}`),
         { method: "DELETE" },
       );
       await requireApiSuccess(res);
@@ -304,15 +296,16 @@ export function TransitDetailPanel({
       await invoke("close_current_window");
     } catch (err) {
       setSaveError(describeError(err));
+      if (pending) setRefreshKey((k) => k + 1);
       setDeleting(false);
       setConfirmDelete(false);
     }
-  }, [apiBaseUrl, canEdit, line]);
+  }, [apiBaseUrl, canDelete, line, pending]);
 
   // Only while the settings tab is open, refetch profitability with draft values before saving to avoid discovering poor results afterward.
   const { estimate, loading: estimateLoading, error: estimateError } = useTransitEstimate(
     apiBaseUrl,
-    line != null && activeTab === "settings"
+    line != null && !epochExecuting && activeTab === "settings"
       ? {
           kind: "line",
           lineAgentId: line.line_agent_id,
@@ -343,7 +336,7 @@ export function TransitDetailPanel({
   // Show vehicle shortages through basic information's procured/required counts and the operating-result procurement meter.
   const running = line.status === STATUS_ACTIVE;
   // Display suspension reasons. Missing/unknown reason codes (e.g. vehicle shortage) use generic text.
-  const pauseReasonText = running ? null : t(pauseReasonKey(line.pause_reason));
+  const pauseReasonText = running || pending ? null : t(pauseReasonKey(line.pause_reason));
   const procurementRatio =
     line.required_vehicle_count > 0
       ? line.vehicle_count / line.required_vehicle_count
@@ -366,6 +359,47 @@ export function TransitDetailPanel({
   const freeFare = (transitEntry?.car_capacity ?? 0) > 0;
   const maxCars = transitEntry?.max_cars_per_train ?? 1;
 
+  const deleteSection = (
+    <section className={pending ? "transit-detail__pending" : "agent-detail-section transit-detail__danger"}>
+      <div className="transit-detail__danger-row">
+        <div className="transit-detail__danger-text">
+          {pending ? t("transit.pendingNotice") : (
+            <span className="transit-detail__danger-title">{t("transit.deleteTitle")}</span>
+          )}
+        </div>
+        {confirmDelete ? (
+          <div className="transit-detail__actions">
+            <button
+              type="button"
+              className="transit-detail__btn transit-detail__btn--ghost"
+              disabled={deleting || !canDelete}
+              onClick={() => setConfirmDelete(false)}
+            >
+              {t("transit.cancel")}
+            </button>
+            <button
+              type="button"
+              className="transit-detail__btn transit-detail__btn--danger-solid"
+              disabled={deleting || !canDelete}
+              onClick={() => void handleDelete()}
+            >
+              {deleting ? t("common.processing") : t(pending ? "transit.cancelCreation" : "transit.deleteConfirm")}
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="transit-detail__btn transit-detail__btn--danger"
+            disabled={deleting || !canDelete}
+            onClick={() => setConfirmDelete(true)}
+          >
+            {t(pending ? "transit.cancelCreation" : "transit.delete")}
+          </button>
+        )}
+      </div>
+    </section>
+  );
+
   const tabs: { id: TabId; label: string }[] = [
     { id: "basic", label: t("transit.tabBasicInfo") },
     { id: "settings", label: t("transit.tabSettings") },
@@ -386,11 +420,13 @@ export function TransitDetailPanel({
  * Fade it while suspended to reinforce status.
  */}
       <div
-        className={`transit-detail__stripe${running ? "" : " transit-detail__stripe--suspended"}`}
+        className={`transit-detail__stripe${running || pending ? "" : " transit-detail__stripe--suspended"}`}
         style={{ background: savedColor }}
         aria-hidden="true"
       />
 
+      {pending && deleteSection}
+      {pending && saveError && <p className="transit-detail__error">{saveError}</p>}
       {(pauseReasonText || vehicleShortage) && <div className="transit-detail__notice" role="status">
         <span className="transit-detail__notice-text">{pauseReasonText ?? t("transit.vehicleShortage")}</span>
       </div>}
@@ -434,9 +470,11 @@ export function TransitDetailPanel({
                 )}
                 <span className="agent-detail-label">{t("transit.status")}</span>
                 <span className="agent-detail-value">
-                  <span className={`transit-badge ui-status ${running ? "transit-badge--running" : "transit-badge--suspended"}`}>
-                    {running ? t("transit.running") : t("transit.suspended")}
-                  </span>
+                  {pending ? <StatusBadge status={line.status} /> : (
+                    <span className={`transit-badge ui-status ${running ? "transit-badge--running" : "transit-badge--suspended"}`}>
+                      {running ? t("transit.running") : t("transit.suspended")}
+                    </span>
+                  )}
                 </span>
                 <span className="agent-detail-label">{t("transit.colVehicles")}</span>
                 <span className="agent-detail-value">
@@ -542,7 +580,7 @@ export function TransitDetailPanel({
                   </>
                 )}
                 {/* Only the fields above affect profitability; re-estimate directly below them on every change. */}
-                <div className="transit-detail__estimate">
+                {!epochExecuting && <div className="transit-detail__estimate">
                   <div className="transit-detail__estimate-title">
                     {t("transit.estimate.title")}
                     {estimateEdited && (
@@ -550,7 +588,7 @@ export function TransitDetailPanel({
                     )}
                   </div>
                   <TransitEstimateCard estimate={estimate} loading={estimateLoading} error={estimateError} />
-                </div>
+                </div>}
                 <span className="agent-detail-label">{t("transit.lineColor")}</span>
                 <span className="agent-detail-value transit-detail__color-value">
                   <ColorSwatchPicker value={lineColor} onChange={setLineColor} presets={TRANSIT_LINE_COLOR_PRESETS} disabled={saving || !canEdit} />
@@ -597,7 +635,7 @@ export function TransitDetailPanel({
                   </button>
                 </div>
               </div>
-              {saveError && <p className="transit-detail__error">{saveError}</p>}
+              {!pending && saveError && <p className="transit-detail__error">{saveError}</p>}
             </section>
 
             {/* Route editing (stop/waypoint traversal order) happens on the 3D map, so provide only a button opening the edit panel. */}
@@ -610,43 +648,7 @@ export function TransitDetailPanel({
               </div>
             </section>
 
-            {/* Line closure. Place subtly at the end of settings and confirm in two steps to avoid accidental actions. */}
-            <section className="agent-detail-section transit-detail__danger">
-              <div className="transit-detail__danger-row">
-                <div className="transit-detail__danger-text">
-                  <span className="transit-detail__danger-title">{t("transit.deleteTitle")}</span>
-                </div>
-                {confirmDelete ? (
-                  <div className="transit-detail__actions">
-                    <button
-                      type="button"
-                      className="transit-detail__btn transit-detail__btn--ghost"
-                      disabled={deleting || !canEdit}
-                      onClick={() => setConfirmDelete(false)}
-                    >
-                      {t("transit.cancel")}
-                    </button>
-                    <button
-                      type="button"
-                      className="transit-detail__btn transit-detail__btn--danger-solid"
-                      disabled={deleting || !canEdit}
-                      onClick={() => void handleDelete()}
-                    >
-                      {deleting ? t("common.processing") : t("transit.deleteConfirm")}
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className="transit-detail__btn transit-detail__btn--danger"
-                    disabled={deleting || !canEdit}
-                    onClick={() => setConfirmDelete(true)}
-                  >
-                    {t("transit.delete")}
-                  </button>
-                )}
-              </div>
-            </section>
+            {!pending && deleteSection}
           </>
         )}
 

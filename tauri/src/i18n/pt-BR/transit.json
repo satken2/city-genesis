@@ -15,6 +15,8 @@
     "colHeadway": "Intervalo entre partidas (min)",
     "running": "Em operação",
     "suspended": "Suspensa",
+    "cancelCreation": "Cancelar nova linha",
+    "pendingNotice": "Ao final da época, será verificado se esta linha pode operar.",
     "save": "Salvar",
     "delete": "Excluir",
     "selectMode": "Tipo de linha",

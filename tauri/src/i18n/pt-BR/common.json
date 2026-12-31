@@ -44,7 +44,8 @@
     "8": "Cancelado",
     "9": "Desocupado",
     "10": "Desabado",
-    "11": "Início da obra suspenso"
+    "11": "Início da obra suspenso",
+    "12": "Aguardando ativação"
   },
   "reason": {
     "1": "Desabamento por incêndio",

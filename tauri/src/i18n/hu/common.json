@@ -44,7 +44,8 @@
     "8": "Törölve",
     "9": "Üres",
     "10": "Összeomlott",
-    "11": "Építés függőben"
+    "11": "Építés függőben",
+    "12": "Aktiválásra vár"
   },
   "reason": {
     "1": "Tűz miatti összeomlás",

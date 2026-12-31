@@ -44,7 +44,8 @@
     "8": "Đã hủy",
     "9": "Bỏ trống",
     "10": "Đã sập",
-    "11": "Đang chờ khởi công"
+    "11": "Đang chờ khởi công",
+    "12": "Chờ kích hoạt"
   },
   "reason": {
     "1": "Sập do hỏa hoạn",

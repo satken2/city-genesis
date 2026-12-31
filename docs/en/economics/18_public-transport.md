@@ -22,6 +22,8 @@ Lines follow ordered stops and waypoints. Even out-and-back service is represent
 
 A line's operating sections are distinct from the underlying roads or tracks. Losing infrastructure permits a detour if another route exists; losing connectivity between stops suspends the entire line. Rail also has direction and reversal constraints.
 
+Lines registered while an epoch is running are pending activation. They appear in lists and on maps and count toward track capacity checks for subsequent lines. They do not procure vehicles or run during that epoch. Players can cancel them while activation is pending. At the end of each epoch, even in a multi-epoch run, the network at that point determines whether the line opens or is suspended.
+
 Stations consist of platforms; a station building, where present, groups platforms and exits. See [stations](19_stations.md).
 
 ## 18.3. Vehicles and capacity

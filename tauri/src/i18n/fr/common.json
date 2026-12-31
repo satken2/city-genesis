@@ -44,7 +44,8 @@
     "8": "Annulé",
     "9": "Vacant",
     "10": "Effondré",
-    "11": "Démarrage en attente"
+    "11": "Démarrage en attente",
+    "12": "En attente de mise en service"
   },
   "reason": {
     "1": "Effondrement dû à un incendie",

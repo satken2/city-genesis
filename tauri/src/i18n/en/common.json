@@ -44,7 +44,8 @@
     "8": "Canceled",
     "9": "Vacant",
     "10": "Collapsed",
-    "11": "Pending Construction"
+    "11": "Pending Construction",
+    "12": "Pending activation"
   },
   "reason": {
     "1": "Fire",

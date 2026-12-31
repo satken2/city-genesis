@@ -44,7 +44,8 @@
     "8": "Abgebrochen",
     "9": "Leerstehend",
     "10": "Eingestürzt",
-    "11": "Baubeginn zurückgestellt"
+    "11": "Baubeginn zurückgestellt",
+    "12": "Aktivierung ausstehend"
   },
   "reason": {
     "1": "Einsturz durch Brand",

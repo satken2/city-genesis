@@ -44,7 +44,8 @@
     "8": "Annulleret",
     "9": "Ledig",
     "10": "Kollapset",
-    "11": "Byggestart afventer"
+    "11": "Byggestart afventer",
+    "12": "Afventer aktivering"
   },
   "reason": {
     "1": "Kollapset efter brand",

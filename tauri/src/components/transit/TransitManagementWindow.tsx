@@ -19,7 +19,6 @@ import { describeError } from "../../utils/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { playSound } from "../../utils/playSound";
 import tabSound from "../../assets/sounds/object-5.opus";
@@ -32,7 +31,9 @@ import { Money } from "../common/Money";
 // Reuse the same crowding/utilization meter component as fire/police workload pressure
 // in the statistics window. Its import also loads AccidentsTab.css (.usage-meter).
 import { UsageMeter } from "../statistics/tabs/AccidentsTab";
-import { STATUS_ACTIVE } from "../../constants";
+import { useTransitRefresh } from "./useTransitRefresh";
+import { StatusBadge } from "../common/StatusBadge";
+import { STATUS_PAUSED, STATUS_PENDING_ACTIVATION } from "../../constants";
 import { resolveTransitColor } from "../../local-constants";
 import { pauseReasonKey } from "./transitPauseReason";
 import "./TransitManagementWindow.css";
@@ -117,20 +118,7 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
     return () => controller.abort();
   }, [load]);
 
-  // Refetch the list when creation/detail windows change lines.
-  useEffect(() => {
-    let unlisten: (() => void) | undefined;
-    listen("transit:lines_changed", () => {
-      void load();
-    })
-      .then((fn) => {
-        unlisten = fn;
-      })
-      .catch(console.error);
-    return () => {
-      unlisten?.();
-    };
-  }, [load]);
+  useTransitRefresh(() => void load(), lines?.some((line) => line.status === STATUS_PENDING_ACTIVATION) ?? false);
 
   // The management window closes through an exclusive group; line creation may open in its reusable WebView.
   // Closing ourselves here could hit the new creation window and immediately hide it, so leave closing to Rust.
@@ -235,9 +223,7 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
             <tbody>
               {visibleLines.map((line) => {
                 const balance = line.revenues - line.expenses;
-                // Determine operation state from the line agent status (STATUS_ACTIVE = operating).
-                // Vehicle shortages are shown separately in procurement fulfillment; zero vehicles alone does not mean suspended.
-                const running = line.status === STATUS_ACTIVE;
+                const suspended = line.status === STATUS_PAUSED;
                 const procurementRatio =
                   line.required_vehicle_count > 0
                     ? line.vehicle_count / line.required_vehicle_count
@@ -246,7 +232,7 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
                 return (
                   <tr key={line.line_agent_id} onClick={() => openDetail(line.line_agent_id)}>
                     <td>
-                      <div className={`transit-line${running ? "" : " transit-line--suspended"}`}>
+                      <div className={`transit-line${suspended ? " transit-line--suspended" : ""}`}>
                         {/* Vertical line-color band. Matches 3D bands/detail panel colors to distinguish lines. */}
                         <span
                           className="transit-line__stripe"
@@ -266,11 +252,8 @@ export function TransitManagementWindow({ apiBaseUrl }: { apiBaseUrl: string }) 
                         >
                           {displayName}
                         </button>
-                        {/*
- * Operating is normal, so mark only suspended lines. Explain the reason in a tooltip
- * so players can see the cause without opening details.
- */}
-                        {!running && (
+                        {line.status === STATUS_PENDING_ACTIVATION && <StatusBadge status={line.status} />}
+                        {suspended && (
                           <span
                             className="transit-badge ui-status transit-badge--suspended"
                             title={t(pauseReasonKey(line.pause_reason))}

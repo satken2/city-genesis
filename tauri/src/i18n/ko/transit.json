@@ -15,6 +15,8 @@
     "colHeadway": "배차 간격(분)",
     "running": "운행 중",
     "suspended": "운휴",
+    "cancelCreation": "노선 신설 취소",
+    "pendingNotice": "에포크가 끝날 때 이 노선의 운행 가능 여부가 결정됩니다.",
     "save": "저장",
     "delete": "삭제",
     "selectMode": "노선 종류",

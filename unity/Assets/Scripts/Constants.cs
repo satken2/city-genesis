@@ -35,6 +35,7 @@ public static class Constants
     public const int STATUS_EMPTY = 9;
     public const int STATUS_COLLAPSED = 10;
     public const int STATUS_PENDING = 11;
+    public const int STATUS_PENDING_ACTIVATION = 12;
     public const int REASON_NONE = 0;
     public const int REASON_FIRE = 1;
     public const int REASON_AGING = 2;
@@ -612,7 +613,8 @@ public static class Constants
         { STATUS_CANCELED, "中止" },
         { STATUS_EMPTY, "取り壊し済" },
         { STATUS_COLLAPSED, "倒壊" },
-        { STATUS_PENDING, "着工保留中" }
+        { STATUS_PENDING, "着工保留中" },
+        { STATUS_PENDING_ACTIVATION, "稼働待ち" }
     };
 
     public static readonly Dictionary<string, int> ALERT_WARNING_FILTER_MAP = new Dictionary<string, int>

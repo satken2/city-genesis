@@ -44,7 +44,8 @@
     "8": "İptal edildi",
     "9": "Boş",
     "10": "Çöktü",
-    "11": "İnşaat bekletiliyor"
+    "11": "İnşaat bekletiliyor",
+    "12": "Etkinleştirme bekleniyor"
   },
   "reason": {
     "1": "Yangın nedeniyle çökme",

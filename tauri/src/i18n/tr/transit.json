@@ -15,6 +15,8 @@
     "colHeadway": "Sefer aralığı (dk)",
     "running": "Seferde",
     "suspended": "Askıda",
+    "cancelCreation": "Yeni hattı iptal et",
+    "pendingNotice": "Bu hattın çalışıp çalışamayacağı dönem sonunda belirlenecek.",
     "save": "Kaydet",
     "delete": "Sil",
     "selectMode": "Hat türü",

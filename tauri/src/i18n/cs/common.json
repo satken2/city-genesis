@@ -44,7 +44,8 @@
     "8": "Zrušeno",
     "9": "Neobsazeno",
     "10": "Zříceno",
-    "11": "Zahájení stavby odloženo"
+    "11": "Zahájení stavby odloženo",
+    "12": "Čeká na spuštění"
   },
   "reason": {
     "1": "Zřícení po požáru",

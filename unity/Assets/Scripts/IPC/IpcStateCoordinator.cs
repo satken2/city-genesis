@@ -21,7 +21,7 @@ public class IpcStateCoordinator : MonoBehaviour
     public static event Action<string> OnStateApplied;
 
     /// <summary>
-    /// Whether the current state places new roads, a new building, or earthworks. The core accepts these during an epoch run,
+    /// Whether the current state places roads, buildings, earthworks or new transit lines. The core accepts these during an epoch run,
     /// so neither input nor the epoch clock waits for them, unlike edits of what already exists.
     /// </summary>
     public static bool PlacingNew { get; private set; }
@@ -149,6 +149,7 @@ public class IpcStateCoordinator : MonoBehaviour
         Debug.Log($"IpcStateCoordinator: ステート変更 -> {state}");
         PlacingNew = (state == "STATE_EDIT_PATH" && !HasId(ipcParams, "path_id"))
             || (state == "STATE_EDIT_BUILDING" && !HasId(ipcParams, "agent_id"))
+            || (state == "STATE_EDIT_TRANSIT" && !HasId(ipcParams, "line_agent_id"))
             || state == "STATE_EDIT_GRADING";
 
         // 通常表示を挟まずに別の編集へ移るときも、敷設の案内を次の画面へ持ち越さない。

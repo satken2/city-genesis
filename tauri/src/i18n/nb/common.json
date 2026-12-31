@@ -44,7 +44,8 @@
     "8": "Avbrutt",
     "9": "Ledig",
     "10": "Kollapset",
-    "11": "Venter på byggestart"
+    "11": "Venter på byggestart",
+    "12": "Venter på aktivering"
   },
   "reason": {
     "1": "Kollaps etter brann",

@@ -7,12 +7,14 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { useEpochExecuting } from "../../src/hooks/useEpochExecuting";
 import { AgentDetailPanel } from "../../src/components/agent/AgentDetailPanel";
+import { TransitDetailPanel } from "../../src/components/transit/TransitDetailPanel";
 import { PathDetailPanel } from "../../src/components/path/PathDetailPanel";
 import {
   PATH_STREET,
   PLAY_MODE_SCENARIO,
   STATUS_ACTIVE,
   STATUS_PENDING,
+  STATUS_PENDING_ACTIVATION,
   TYPE_STANDARD,
 } from "../../src/constants";
 import type { AgentData, MasterData, PathData } from "../../src/types";
@@ -311,4 +313,59 @@ const pathFixture = {
   await act(async () => { pendingRoot.unmount(); });
 }
 
-console.log("PASS: epoch read-only detail panels (Web shell status, useEpochExecuting, AgentDetailPanel, PathDetailPanel)");
+// 計算中は新設の取り消しだけを許可し、取り消し確認の途中で確定した路線を廃止しない。
+for (const action of ["cancel", "advance", "finish"]) {
+  let pending = true;
+  resetMockState();
+  mockState.epochExecuting = true;
+  const deletes: string[] = [];
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    if (init?.method === "DELETE") deletes.push(url);
+    if (url.endsWith("/api/v1/sessions")) return Response.json({ play_mode: PLAY_MODE_SCENARIO });
+    if (url.endsWith("/api/v1/transit/lines/7")) {
+      return Response.json({
+        line_agent_id: 7, path_variant: 1001, name: "Line 7", line_color: "#114477",
+        status: pending ? STATUS_PENDING_ACTIVATION : STATUS_ACTIVE,
+        stops: [], route_points: [], edges: [], segments: [], path_count: 0, fare_price: 0,
+        target_headway: 10, cars_per_train: 1, vehicle_count: 0, required_vehicle_count: 0,
+        revenues: 0, expenses: 0, ridership: 0, max_utilization: 0,
+      });
+    }
+    return Response.json({});
+  };
+  const panel = createRoot(container);
+  await act(async () => {
+    panel.render(<TransitDetailPanel apiBaseUrl="http://test" pathTemplate="/api/v1/transit/lines/{id}" initialEntityId="7" />);
+    await flush();
+  });
+  const button = (selector: string) => container.querySelector<HTMLButtonElement>(selector);
+  assert.ok(container.textContent?.includes("transit.pendingNotice"));
+  assert.equal(container.querySelector(".transit-detail__notice"), null);
+  await act(async () => { button(".agent-detail-tab:nth-child(2)")!.click(); });
+  assert.equal(button(".transit-detail__route-row button")?.disabled, true);
+  await act(async () => { button(".transit-detail__btn--danger")!.click(); });
+  assert.equal(button(".transit-detail__btn--danger-solid")?.disabled, false);
+  if (action !== "cancel") {
+    pending = false;
+    if (action === "advance") {
+      await act(async () => { deliver("epoch:advanced", { index: 2 }); await flush(); });
+      assert.equal(button(".transit-detail__btn--danger-solid"), null);
+      assert.equal(button(".transit-detail__btn--danger")?.disabled, true);
+      assert.ok(!container.textContent?.includes("transit.pendingNotice"));
+    }
+    mockState.epochExecuting = false;
+    await act(async () => { deliver("epoch:executing", { executing: false }); await flush(); });
+    assert.equal(button(".transit-detail__btn--danger-solid"), null);
+    assert.equal(button(".transit-detail__btn--danger")?.disabled, false);
+    await act(async () => { deliver("epoch:executing", { executing: true }); });
+    assert.equal(button(".transit-detail__btn--danger")?.disabled, true);
+    assert.deepEqual(deletes, []);
+  } else {
+    await act(async () => { button(".transit-detail__btn--danger-solid")!.click(); await flush(); });
+    assert.deepEqual(deletes, ["http://test/api/v1/transit/lines/7?pending_only=true"]);
+  }
+  await act(async () => { panel.unmount(); });
+}
+
+console.log("PASS: epoch detail panels (Web shell status, useEpochExecuting, agents, paths, transit)");

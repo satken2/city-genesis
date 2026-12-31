@@ -55,7 +55,7 @@ import {
   TRANSIT_DEFAULT_HEADWAY_MIN,
   TRANSIT_DEFAULT_CARS_PER_TRAIN,
 } from "../../local-constants";
-import { PLAY_MODE_SCENARIO, STATUS_ACTIVE } from "../../constants";
+import { PLAY_MODE_SCENARIO, STATUS_PAUSED, STATUS_PENDING_ACTIVATION } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { useTransitEstimate } from "../../hooks/useTransitEstimate";
 import { TransitEstimateCard } from "./TransitEstimateCard";
@@ -285,10 +285,12 @@ export function TransitCreationPanel({
       // End Unity line placement mode and reload data to apply the new route.
       await sendEditTransitFinish();
       // Successful creation/update may still suspend a line if stops lack underlying connectivity. Report a warning instead of success.
-      const paused = saved != null && saved.status != null && saved.status !== STATUS_ACTIVE;
-      const message = paused
-        ? t(isEdit ? "transit.routeUpdatedButSuspended" : "transit.createdButSuspended")
-        : t(isEdit ? "transit.routeUpdateSuccess" : "transit.createSuccess");
+      const paused = saved?.status === STATUS_PAUSED;
+      const message = saved?.status === STATUS_PENDING_ACTIVATION
+        ? t("transit.pendingNotice")
+        : paused
+          ? t(isEdit ? "transit.routeUpdatedButSuspended" : "transit.createdButSuspended")
+          : t(isEdit ? "transit.routeUpdateSuccess" : "transit.createSuccess");
       await showNotification({ message, durationMs: paused ? 5000 : 3000 }).catch(() => {});
       onClose();
     } catch (err) {

@@ -44,7 +44,8 @@
     "8": "Anulat",
     "9": "Neocupat",
     "10": "Prăbușit",
-    "11": "Începerea lucrărilor amânată"
+    "11": "Începerea lucrărilor amânată",
+    "12": "În așteptarea activării"
   },
   "reason": {
     "1": "Prăbușire din cauza incendiului",

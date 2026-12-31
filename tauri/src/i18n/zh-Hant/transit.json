@@ -15,6 +15,8 @@
     "colHeadway": "發車間隔（分鐘）",
     "running": "行駛中",
     "suspended": "停駛",
+    "cancelCreation": "取消新設路線",
+    "pendingNotice": "本紀元結束時將確認這條路線能否營運。",
     "save": "儲存",
     "delete": "刪除",
     "selectMode": "路線類型",

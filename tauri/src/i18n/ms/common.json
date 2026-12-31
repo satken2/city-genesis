@@ -44,7 +44,8 @@
     "8": "Dibatalkan",
     "9": "Kosong",
     "10": "Runtuh",
-    "11": "Pembinaan ditangguhkan"
+    "11": "Pembinaan ditangguhkan",
+    "12": "Menunggu pengaktifan"
   },
   "reason": {
     "1": "Runtuh akibat kebakaran",

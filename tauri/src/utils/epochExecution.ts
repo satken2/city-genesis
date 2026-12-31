@@ -59,7 +59,7 @@ export const EPOCH_FINISHED_EVENT = "epoch:finished";
 
 /**
  * 既にある物を3Dか UI のウィンドウ(`useWindowEditing`)で編集中なら理由を知らせて true。エポックは編集を終えてから始める(残り時間が 0 になったときも Unity が編集の
- * 終わりを待つ)。道路・建物・造成の新しい配置は計算中もコアが受け付けるので、編集に数えない。
+ * 終わりを待つ)。道路・建物・造成・路線の新しい配置は計算中もコアが受け付けるので、編集に数えない。
  */
 export async function notifyEditingBeforeEpoch(t: TFunction): Promise<boolean> {
   if (!await invoke<boolean>("is_world_editing")) return false;
@@ -68,7 +68,7 @@ export async function notifyEditingBeforeEpoch(t: TFunction): Promise<boolean> {
 }
 
 /**
- * 実行開始から、結果を描き終えるまで操作を制限する(制限の中身は各ウィンドウ。道路・建物・造成の新しい配置は制限しない)。
+ * 実行開始から、結果を描き終えるまで操作を制限する(制限の中身は各ウィンドウ。道路・建物・造成・路線の新しい配置は制限しない)。
  * Unityが計算中にコアへ問い合わせず描画できるよう、都市の写しの同期完了を待って計算を始める。
  * 計算が終わったら空を止めたまま都市を再取得し、描き終えたら操作を返す。実績を解除していれば花火を打ち上げてから実績を出し、閉じるまで
  * 待つ。その後に結果をカードへ渡し、クエスト達成の祝いを出して演出を終える。演出が終わるとUnityは翌朝へ進む。

@@ -15,6 +15,8 @@
     "colHeadway": "Headway (min)",
     "running": "Running",
     "suspended": "Suspended",
+    "cancelCreation": "Cancel new line",
+    "pendingNotice": "The network at the end of this epoch will determine whether this line can run.",
     "save": "Save",
     "delete": "Delete",
     "selectMode": "Line type",

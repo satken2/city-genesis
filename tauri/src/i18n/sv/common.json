@@ -44,7 +44,8 @@
     "8": "Avbruten",
     "9": "Tom",
     "10": "Rasad",
-    "11": "Byggstart vilande"
+    "11": "Byggstart vilande",
+    "12": "Väntar på aktivering"
   },
   "reason": {
     "1": "Ras efter brand",

@@ -15,6 +15,8 @@
     "colHeadway": "運行間隔(分)",
     "running": "運行中",
     "suspended": "運休",
+    "cancelCreation": "新設を取り消す",
+    "pendingNotice": "エポック終了時にこの路線の運行可否が決まります。",
     "save": "保存",
     "delete": "削除",
     "selectMode": "路線種別",

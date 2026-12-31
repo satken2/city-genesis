@@ -44,7 +44,8 @@
     "8": "Peruttu",
     "9": "Tyhjillään",
     "10": "Romahtanut",
-    "11": "Rakentamisen aloitus odottaa"
+    "11": "Rakentamisen aloitus odottaa",
+    "12": "Odottaa käyttöönottoa"
   },
   "reason": {
     "1": "Tulipalo",

@@ -44,7 +44,8 @@
     "8": "Anulowany",
     "9": "Pustostan",
     "10": "Zawalony",
-    "11": "Oczekuje na rozpoczęcie budowy"
+    "11": "Oczekuje na rozpoczęcie budowy",
+    "12": "Oczekuje na uruchomienie"
   },
   "reason": {
     "1": "Zawalenie wskutek pożaru",

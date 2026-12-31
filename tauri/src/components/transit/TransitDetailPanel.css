@@ -286,6 +286,20 @@
   gap: 10px;
 }
 
+/* 稼働待ちの間はどのタブでも新設を取り消せる。 */
+.transit-detail__pending {
+  padding: 8px 10px;
+  flex-shrink: 0;
+}
+
+.transit-detail__pending .transit-detail__danger-row {
+  flex-wrap: wrap;
+}
+
+.transit-detail__pending .transit-detail__danger-text {
+  flex: 1 1 12rem;
+}
+
 /* ---- Line closure block (end of settings tab) ---- */
 .transit-detail__danger {
   margin-top: 16px;
