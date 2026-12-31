@@ -117,7 +117,14 @@ public class NodeInputHandler : MonoBehaviour, IInputHandler
             // Save through the API if the position changed.
             if (Vector3.Distance(originalPosition, finalPosition) > 0.01f)
             {
-                StartCoroutine(SaveNodePosition(finalPosition));
+                var idInfo = GetComponent<ObjectIdInfo>();
+                if (idInfo != null && IsTerminalRole(idInfo.role))
+                {
+                    // 接続点は表示更新で非アクティブになってもドラッグできるため、保存は編集側で実行する。
+                    ConnectorEditManager.Instance.SaveTerminalPosition(nodeId, transform, originalPosition);
+                    return;
+                }
+                StartCoroutine(SavePathPosition(finalPosition, idInfo));
             }
         }
     }
@@ -213,59 +220,8 @@ public class NodeInputHandler : MonoBehaviour, IInputHandler
         }
     }
 
-    private IEnumerator SaveNodePosition(Vector3 newPosition)
+    private IEnumerator SavePathPosition(Vector3 newPosition, ObjectIdInfo idInfo)
     {
-        var idInfo = GetComponent<ObjectIdInfo>();
-        if (idInfo != null && IsTerminalRole(idInfo.role))
-        {
-            // For infrastructure/vehicle/shared terminals, update the node itself (PATCH /api/v1/nodes/{nodeId}).
-
-            // Backend node positions use [x, relative height above the reference surface, z]
-            // (Utils.GetPathSurfaceHeight; frontend NodeData.GetAbsolutePosition also
-            // adds position[1] to the surface height to restore absolute coordinates).
-            // During dragging, transform.position holds absolute world Y; subtract the surface height
-            // before sending/updating the cache. Storing absolute Y would make
-            // GetAbsolutePosition add the surface height twice, causing the marker to jump on drop.
-            float groundHeight = Utils.GetPathSurfaceHeight(newPosition);
-            float relativeHeight = newPosition.y - groundHeight;
-            Vector3 backendPosition = new Vector3(newPosition.x, relativeHeight, newPosition.z);
-
-            var updateData = new {
-                position = new float[] { backendPosition.x, backendPosition.y, backendPosition.z }
-            };
-
-            string patchJson = JsonConvert.SerializeObject(updateData);
-
-            using (ApiRequest patchCall = ApiClient.Request("PATCH", $"/nodes/{nodeId}", patchJson))
-            {
-                yield return patchCall.Send();
-                UnityWebRequest patchRequest = patchCall.Web;
-
-                if (patchRequest.result == UnityWebRequest.Result.Success)
-                {
-                    Debug.Log($"NodeInputHandler: インフラ端子ノード {nodeId} の位置を保存しました: {backendPosition}");
-
-                    // Update cached relative height as well (GetAbsolutePosition adds terrain height again
-                    // to restore absolute coordinates; passing absolute Y here would double it).
-                    var pathManager = FindAnyObjectByType<PathManager>();
-                    if (pathManager != null)
-                    {
-                        pathManager.UpdateCachedNodePosition(nodeId, backendPosition);
-                    }
-
-                    // Depots (MODEL_RAIL_YARD) draw tracks converging on the terminal,
-                    // so regenerate the owning facility mesh at the new position after committing terminal movement.
-                    BuildingManager.Instance?.OnTerminalNodeMoved(nodeId);
-                }
-                else
-                {
-                    Debug.LogError($"NodeInputHandler: インフラ端子ノード位置の保存に失敗: {patchRequest.error}");
-                    transform.position = originalPosition;
-                }
-            }
-            yield break;
-        }
-
         if (relatedPathId <= 0)
         {
             Debug.LogWarning($"NodeInputHandler: ノード {nodeId} の関連パスIDが不明です");

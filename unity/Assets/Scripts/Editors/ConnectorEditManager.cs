@@ -1,5 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Networking;
 using GeneratedModels;
 
 /// <summary>
@@ -12,7 +15,7 @@ using GeneratedModels;
 ///   <see cref="NodeInputHandler"/> and terminal roles to the target nodes to support dragging and PATCH in MODE_EDIT.
 ///   Terminals are equipment within the facility site, so the facility's parcel is highlighted as the movable area.
 ///   The marker follows the cursor even outside it; the backend rejects a drop outside the parcel
-///   and NodeInputHandler returns the node to its original position.
+///   and this manager returns the node to its original position.
 /// - <see cref="Hide"/> / <see cref="ExitEditMode"/>: Removes markers and restores node visibility.
 ///
 /// Displays only one marker when infrastructure and vehicle network connections share a node
@@ -265,7 +268,7 @@ public class ConnectorEditManager : MonoBehaviour
 
     /// <summary>
     /// Grabs the marker at the specified screen coordinates and starts dragging; false if none can be grabbed.
-    /// Delegates node movement and PATCH requests to NodeInputHandler (updates /nodes/{id} using the terminal role).
+    /// Delegates node movement to NodeInputHandler, which calls SaveTerminalPosition on drop.
     /// </summary>
     private bool TryBeginDrag(Vector2 screenPos)
     {
@@ -314,8 +317,7 @@ public class ConnectorEditManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Ends dragging. NodeInputHandler sends PATCH and returns the node to its original position
-    /// if the backend rejects it (e.g. outside the facility parcel).
+    /// Ends dragging. NodeInputHandler requests a save only if the position changed.
     /// </summary>
     public void ProcessMouseDragEnd(Vector3 worldPos)
     {
@@ -337,6 +339,34 @@ public class ConnectorEditManager : MonoBehaviour
         }
         // Keep pinnedNodeId (prevents flicker during the PATCH round trip); clear only the active drag.
         draggingNodeId = 0;
+    }
+
+    public void SaveTerminalPosition(int nodeId, Transform node, Vector3 originalPosition)
+    {
+        StartCoroutine(SaveTerminalPositionAsync(nodeId, node, originalPosition, node.position));
+    }
+
+    private IEnumerator SaveTerminalPositionAsync(int nodeId, Transform node, Vector3 originalPosition, Vector3 worldPosition)
+    {
+        // ドラッグ中の絶対標高をそのまま保存すると、再表示時に地表高が二重に加算される。
+        Vector3 position = worldPosition;
+        position.y -= Utils.GetPathSurfaceHeight(worldPosition);
+        string patchJson = JsonConvert.SerializeObject(new { position = new[] { position.x, position.y, position.z } });
+        using (ApiRequest patchCall = ApiClient.Request("PATCH", $"/nodes/{nodeId}", patchJson))
+        {
+            yield return patchCall.Send();
+            if (patchCall.Web.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogError($"ConnectorEditManager: 接続端子ノード {nodeId} の位置の保存に失敗: {patchCall.Web.error}");
+                if (node != null && node.position == worldPosition) node.position = originalPosition;
+                yield break;
+            }
+        }
+
+        Debug.Log($"ConnectorEditManager: 接続端子ノード {nodeId} の位置を保存しました: {position}");
+        PathMgr?.UpdateCachedNodePosition(nodeId, position);
+        // 車両基地では構内の線路が端子に集まるため、施設の描画も更新する。
+        BuildingManager.Instance?.OnTerminalNodeMoved(nodeId);
     }
 
     /// <summary>
@@ -461,7 +491,7 @@ public class ConnectorEditManager : MonoBehaviour
     {
         if (entry == null || entry.node == null) return;
 
-        // Set the terminal role (needed for NodeInputHandler.SaveNodePosition to use PATCH /nodes/{id}).
+        // Set the terminal role so NodeInputHandler routes the drop to SaveTerminalPosition.
         var idInfo = entry.node.GetComponent<ObjectIdInfo>();
         if (idInfo != null && !NodeInputHandler.IsTerminalRole(idInfo.role))
         {
