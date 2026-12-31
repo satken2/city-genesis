@@ -1005,7 +1005,7 @@ public class InputHandler : MonoBehaviour
         }
         else if (currentMode == InputMode.MODE_EDIT_TRANSIT)
         {
-            var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
+            var transitPlanManager = TransitPlanManager.Instance;
             if (transitPlanManager != null && transitPlanManager.IsEditingPhase)
             {
                 // Start moving a stop/waypoint when over its marker, or insert/move a waypoint when over a section.
@@ -1077,7 +1077,7 @@ public class InputHandler : MonoBehaviour
             }
             else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
             {
-                var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
+                var transitPlanManager = TransitPlanManager.Instance;
                 transitPlanManager?.ProcessMouseDrag(currentPosition);
             }
             else if (terrainMode == InputMode.MODE_EDIT_CONNECTOR)
@@ -1140,7 +1140,7 @@ public class InputHandler : MonoBehaviour
                 }
                 else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
                 {
-                    var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
+                    var transitPlanManager = TransitPlanManager.Instance;
                     transitPlanManager?.ProcessMouseDragEnd(endPosition);
                 }
                 else if (terrainMode == InputMode.MODE_EDIT_CONNECTOR)

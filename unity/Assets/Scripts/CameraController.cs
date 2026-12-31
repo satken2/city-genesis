@@ -114,7 +114,6 @@ public partial class CameraController : MonoBehaviour
     // look it up again only if not yet created or destroyed (Unity null semantics), including presses immediately after editing starts.
     private ParcelShapeEditManager parcelShapeEditManagerRef;
     private RoadPlanManager roadPlanManagerRef;
-    private TransitPlanManager transitPlanManagerRef;
     private GradingAreaEditManager gradingAreaEditManagerRef;
     private SuburbBlockEditManager suburbBlockEditManagerRef;
     private ResourceAreaEditManager resourceAreaEditManagerRef;
@@ -1567,7 +1566,7 @@ public partial class CameraController : MonoBehaviour
             InputMode.MODE_EDIT_SUBURB => GetEditor(ref suburbBlockEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
             InputMode.MODE_EDIT_RESOURCE => GetEditor(ref resourceAreaEditManagerRef)?.IsMouseOverVertex(mouseScreen, cam) == true,
             InputMode.MODE_ROAD_CONSTRUCTION or InputMode.MODE_EDIT => GetEditor(ref roadPlanManagerRef)?.IsMouseOverEditHandle(mouseScreen, cam) == true,
-            InputMode.MODE_EDIT_TRANSIT => GetEditor(ref transitPlanManagerRef)?.IsMouseOverDraggable(mouseScreen) == true,
+            InputMode.MODE_EDIT_TRANSIT => TransitPlanManager.Instance?.IsMouseOverDraggable(mouseScreen) == true,
             InputMode.MODE_EDIT_CONNECTOR => ConnectorEditManager.Instance != null && ConnectorEditManager.Instance.IsMouseOverConnector(mouseScreen, cam),
             _ => false
         };

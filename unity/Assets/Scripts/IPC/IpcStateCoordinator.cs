@@ -390,7 +390,7 @@ public class IpcStateCoordinator : MonoBehaviour
         }
 
         // End public transport line placement.
-        var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
+        var transitPlanManager = TransitPlanManager.Instance;
         if (transitPlanManager != null)
         {
             transitPlanManager.FinishPlacement();
@@ -1074,7 +1074,7 @@ public class IpcStateCoordinator : MonoBehaviour
         }
 
         // Initialize TransitPlanManager for line placement (create dynamically if absent). Route editing starts from current traversal points.
-        var transitPlanManager = FindAnyObjectByType<TransitPlanManager>();
+        var transitPlanManager = TransitPlanManager.Instance;
         if (transitPlanManager == null)
         {
             var go = new GameObject("TransitPlanManager");

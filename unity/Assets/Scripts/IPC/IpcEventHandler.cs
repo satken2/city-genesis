@@ -302,7 +302,7 @@ public class IpcEventHandler : MonoBehaviour
     /// </summary>
     private void HandleEditTransitFinish()
     {
-        var tpm = FindAnyObjectByType<TransitPlanManager>();
+        var tpm = TransitPlanManager.Instance;
         if (tpm != null)
         {
             tpm.FinishPlacement();

@@ -132,15 +132,6 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
 
 
     /// <summary>
-    /// Dynamically finds TransitPlanManager.
-    /// Created on STATE_EDIT_TRANSIT; search on each call rather than in Start().
-    /// </summary>
-    private TransitPlanManager GetTransitPlanManager()
-    {
-        return FindAnyObjectByType<TransitPlanManager>();
-    }
-
-    /// <summary>
     /// Dynamically finds PropPlacementManager.
     /// Created on STATE_EDIT_PROP; search on each call rather than in Start().
     /// </summary>
@@ -224,13 +215,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetSuburbBlockEditManager()?.OnTerrainLeftClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
-                {
-                    var transitPlanManager = GetTransitPlanManager();
-                    if (transitPlanManager != null)
-                    {
-                        transitPlanManager.OnTerrainLeftClick(clickPosition);
-                    }
-                }
+                TransitPlanManager.Instance?.OnTerrainLeftClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_PROP:
                 {
@@ -307,13 +292,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetSuburbBlockEditManager()?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
-                {
-                    var transitPlanManager = GetTransitPlanManager();
-                    if (transitPlanManager != null)
-                    {
-                        transitPlanManager.OnTerrainRightClick(clickPosition);
-                    }
-                }
+                TransitPlanManager.Instance?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_PROP:
                 {
@@ -441,13 +420,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetSuburbBlockEditManager()?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
-                {
-                    var transitPlanManager = GetTransitPlanManager();
-                    if (transitPlanManager != null)
-                    {
-                        transitPlanManager.OnTerrainHover(finalPosition);
-                    }
-                }
+                TransitPlanManager.Instance?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_EDIT_PROP:
                 {

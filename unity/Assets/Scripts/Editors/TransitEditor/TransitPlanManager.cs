@@ -41,6 +41,8 @@ using UnityEngine;
 /// </summary>
 public class TransitPlanManager : MonoBehaviour
 {
+    internal static TransitPlanManager Instance { get; private set; }
+
     private enum Phase { Inactive, Placing, Editing }
 
     /// <summary>Line traversal point. Waypoint=false for a stop, true for a mandatory pass-through without stopping.</summary>
@@ -151,6 +153,7 @@ public class TransitPlanManager : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         gameCamera = Camera.main;
         pathManager = FindAnyObjectByType<PathManager>();
         EnsureRenderers();
@@ -190,6 +193,7 @@ public class TransitPlanManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (Instance == this) Instance = null;
         if (ipc != null) ipc.OnAmbienceVolume -= SetVolume;
     }
 
