@@ -22,7 +22,7 @@ import type { LogisticsHub } from "../src/components/budget/LogisticsPane";
 import type { PublicFacilityAgent, PublicServiceSupply } from "../src/types";
 
 const facility = (agent_id: number, production_capacity: number | null): PublicFacilityAgent => ({
-  agent_id, production_capacity, name: String(agent_id), variant: 1, status: 1, reserves: 0, balance: 0, utilization_rate: 0.5,
+  agent_id, production_capacity, name: String(agent_id), variant: 1, status: 1, reserves: 0, balance: 0, utilization_rate: 0.5, load: 0.25,
 });
 const supply = (product_id: number, facilities: PublicFacilityAgent[]): PublicServiceSupply => ({
   product_id, free_supply: false, facilities, facility_count: facilities.length, supply_capacity: 10, production: 9, demand: 8,

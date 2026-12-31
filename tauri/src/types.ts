@@ -1017,6 +1017,8 @@ export type PublicFacilityAgent = {
   production_capacity: number | null; // null = facility without a space constraint (space_need<=0).
   balance: number;
   utilization_rate: number;
+  /** Workload pressure this epoch (sales / production capacity, 0-1). */
+  load: number;
 };
 
 /**

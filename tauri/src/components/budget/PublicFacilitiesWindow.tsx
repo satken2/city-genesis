@@ -100,6 +100,8 @@ function pct(v?: number): string {
  * Facility table column definitions.
  * The left price control card shows prices, production, and sales for the whole city,
  * so list only per-facility spare supply capacity (production capacity) and business indicators here.
+ * Show workload pressure (sales / production capacity, matching the map pie charts) instead of utilization,
+ * since standby facilities like police and fire stations produce at full capacity regardless of demand.
  */
 function buildColumns(t: TFn2, unit: string, locale: string): SortableAgentColumn<PublicFacilityAgent>[] {
   return [
@@ -131,11 +133,11 @@ function buildColumns(t: TFn2, unit: string, locale: string): SortableAgentColum
       sortValue: (a) => a.balance,
     },
     {
-      key: "utilization_rate",
-      label: t("publicFacilities.utilizationRate"),
+      key: "load",
+      label: t("statistics.columnUsage"),
       align: "right",
-      render: (a) => pct(a.utilization_rate),
-      sortValue: (a) => a.utilization_rate,
+      render: (a) => pct(a.load),
+      sortValue: (a) => a.load,
     },
   ];
 }
