@@ -47,6 +47,7 @@ public static class IntersectionPolygonUtil
     /// When rendered points are provided, derive cross-sections from that polyline without moving curve controls.
     /// Determine cut distance from node width (widthResolver). If sectionWidthResolver exists, take cross-section width
     /// at the cut's distance from the node because track-joint S-curves vary in width along their length.
+    /// コアの geo_junction_surface が同じ切断位置と外周で交差点の下の地形を造成するので、規則を変えるときは両方を揃える。
     /// </summary>
     public static IntersectionCalculationResult ComputeIntersectionPolygon(int intersectionNodeId,
         Vector2 intersectionPos, List<PathSummary> paths, GeometryFactory gf,

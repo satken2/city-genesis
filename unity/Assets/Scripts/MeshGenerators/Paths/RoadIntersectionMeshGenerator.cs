@@ -588,6 +588,7 @@ public class RoadIntersectionMeshGenerator : INodeMeshGenerator
     /// Intersection surface height. Extend each entrance's main-line grade inward, blending heights with weights inversely proportional
     /// to squared distance to entrances. Height/grade match at entrances without kinks; uniform slopes remain nearly planar.
     /// Smoothly cap extension using twice the entrance-node distance, preventing distant grades from creating peaks/valleys.
+    /// コアの geo_junction_surface が同じ式で交差点の下の地形を造成する。片方だけを変えると斜面で地面が路面を突き抜ける。
     /// </summary>
     private static float SectionHeight(Vector3 point, Dictionary<int, PathEndSection> sections, MainLineSurface mainLine)
     {
