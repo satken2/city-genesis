@@ -5,8 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 着工で整地した敷地の擁壁。区画の縁の帯のうち、縁の地面と平らな地盤の高さの差が MinSlope より急な区間に立てる。
 /// 面は縁に沿って PanelLength ごとに区切った平らな面。地形の格子は帯と同じくらいの細かさで、帯の中の地形は鋸歯になるので、面は地形をなぞらない。
-/// 縁が地盤より高い区間は、縁から地形の急な面が終わる所まで斜めに張り、地形が面から出るぶんだけ面を地盤の側へ寄せる(寄せたぶんは縁の側の天端になる)。
-/// 縁が地盤より低い区間は、地盤を縁まで延ばす天端と、縁に立つ鉛直な面にする。緩い区間は地面のまま残す。
+/// 切土・盛土ともに高い側の縁に細い天端を取り、低い側の裾までの残りの幅を斜面に使う。
 /// 建物の外構と同じ後回しの仕事として作り、遠景では描かない。
 /// </summary>
 public static class RetainingWallBuilder
@@ -17,6 +16,7 @@ public static class RetainingWallBuilder
     const int EdgeWindow = 2;      // 縁の高さを決めるのに見る、前後の点の数
     const float RowSpacing = 0.5f; // 断面の上で地形を測る点の間隔の上限(m)
     const float Lift = 0.05f;      // 面を地形より手前へ出す量(m)
+    const float CrestWidth = .30f;
     const float Sink = 1f;         // 裾と背面を地面の下へ伸ばす深さ(m)。縁の外の地形は縁の読みより低い所がある
 
     static Material material;
@@ -121,8 +121,7 @@ public static class RetainingWallBuilder
             return Vector2.Lerp(origin[a], origin[b], t) + Vector2.Lerp(normal[a], normal[b], t) * c;
         }
 
-        // 縁が地盤より高い区間の面は、帯の斜面の手前に斜めに張る。地形を断面ごとに測るのはこの区間だけで、
-        // 測った値は区画でいちばん大きいものにそろえ、面の上端と裾を縁に平行な線にする。
+        // 切土では区画の内側に裾を置く。地形の格子による凹凸を拾わないよう、裾の位置は区画でそろえる。
         // reach は裾を帯より先の地盤の上へ伸ばす距離で、帯の端の格子が地盤へはみ出して作る急な面が続く所まで(格子1つの対角まで)。
         float reach = 0f;
         foreach (int a in starts)
@@ -142,39 +141,43 @@ public static class RetainingWallBuilder
         }
         float run = strip + reach;
 
-        // shift は面を地盤の側へ寄せる幅。縁と裾を結ぶ線から地形が地盤の側へ出る水平距離に Lift を足す。
-        float shift = Lift;
-        int rows = Mathf.CeilToInt(run / RowSpacing);
-        foreach (int a in starts)
-        {
-            if (side[a] < 0f) continue;
-            int b = (a + PanelSamples) % total;
-            for (int k = 0; k < PanelSamples; k++)
-            {
-                float t = (k + 0.5f) / PanelSamples, step = Mathf.Lerp(Step(a, 1f), Step(b, 1f), t);
-                if (step < 1e-3f) continue;
-                for (int r = 0; r <= rows; r++)
-                {
-                    float c = run * r / rows, above = Mathf.Clamp(Ground(Across(a, t, c)), 0f, step);
-                    shift = Mathf.Max(shift, c - run * (1f - above / step) + Lift);
-                }
-            }
-        }
-
-        // 高い側の線から面の上端まで(天端の幅)と、裾までの水平距離。
-        // 縁が地盤より低い区間は、地盤を縁まで延ばす天端と、縁のすぐ外に立つ鉛直な面にする。帯の地形は天端の下に入るので測らずに済み、
-        // 隣の区画の擁壁とは縁の線で背中合わせになる。
-        float Top(float s) => s > 0f ? shift : strip + Lift;
-        float Foot(float s) => s > 0f ? run + shift : strip + Lift;
-
         // 裾を伸ばした結果、面が MinSlope より緩くなる区間は立てない。
         starts.RemoveAll(a =>
         {
             float s = side[a];
-            bool steep = (Step(a, s) + Step((a + PanelSamples) % total, s)) * 0.5f >= MinSlope * (Foot(s) - Top(s));
+            bool steep = (Step(a, s) + Step((a + PanelSamples) % total, s)) * 0.5f >= MinSlope * (s > 0f ? run : strip);
             if (!steep) side[a] = 0f;
             return !steep;
         });
+
+        float Toe(float s) => (s > 0f ? run : strip) + Lift;
+        float Cap(float s) => Mathf.Min(CrestWidth, Toe(s) * .5f);
+        float High(int j, float s) => (s > 0f ? Step(j, s) : 0f) + Lift;
+        float Low(int j, float s) => s > 0f ? 0f : -Step(j, s);
+
+        // 格子の山が斜面から出る所だけ、斜面から鉛直な裾に切り替わる高さを上げる。
+        // 裾の水平位置は動かさず、隣り合う面の継ぎ目には両方を覆う高さを使う。
+        var toeLift = new float[total];
+        foreach (int a in starts)
+        {
+            int b = (a + PanelSamples) % total;
+            float s = side[a], toe = Toe(s), cap = Cap(s), lift = 0f;
+            int rows = Mathf.CeilToInt((toe - cap) / RowSpacing);
+            for (int k = 0; k < PanelSamples; k++)
+            {
+                float t = (k + .5f) / PanelSamples;
+                float high = Mathf.Lerp(High(a, s), High(b, s), t);
+                float low = Mathf.Lerp(Low(a, s), Low(b, s), t);
+                for (int r = 1; r <= rows; r++)
+                {
+                    float f = (float)r / rows, c = Mathf.Lerp(cap, toe, f);
+                    float ground = Ground(Across(a, t, s > 0f ? c : strip - c));
+                    lift = Mathf.Max(lift, (ground + Lift - Mathf.Lerp(high, low, f)) / f);
+                }
+            }
+            toeLift[a] = Mathf.Max(toeLift[a], lift);
+            toeLift[b] = Mathf.Max(toeLift[b], lift);
+        }
 
         var vertices = new List<Vector3>();
         var normals = new List<Vector3>();
@@ -202,11 +205,20 @@ public static class RetainingWallBuilder
             }
         }
 
+        // 折れ点の両側を同じ長さだけ詰める。直線上の継ぎ目やすぐ隣の短い辺には切り込まない。
+        float CornerTrim(int j)
+        {
+            int prev = (j - PanelSamples + total) % total;
+            if (side[prev] != side[j]) return 0f;
+            Vector2 incoming = origin[j] - origin[prev], outgoing = origin[(j + PanelSamples) % total] - origin[j];
+            if (Vector2.Dot(incoming.normalized, outgoing.normalized) > .999f) return 0f;
+            return Mathf.Min(.06f, .1f * Mathf.Min(incoming.magnitude, outgoing.magnitude));
+        }
+
         foreach (int a in starts)
         {
             int b = (a + PanelSamples) % total;
             float s = side[a];
-            // 継ぎ目 j の断面。順に、高い側の線の上・面の上端・面の下端・裾の下・背面の下。
             Vector3[] Section(int j)
             {
                 Vector3 At(float c, float y)
@@ -214,9 +226,11 @@ public static class RetainingWallBuilder
                     float x = s > 0f ? c : strip - c;
                     return new Vector3(origin[j].x + normal[j].x * x, y, origin[j].y + normal[j].y * x);
                 }
-                float high = s > 0f ? Step(j, s) : 0f, low = high - Step(j, s);
-                Vector3 back = At(0f, high), foot = At(Foot(s), low);
-                return new[] { back, At(Top(s), high), foot, new Vector3(foot.x, low - Sink, foot.z), new Vector3(back.x, low - Sink, back.z) };
+                float high = High(j, s), low = Low(j, s);
+                // 地形が大きく乱れていても、壁の上半分には斜面を残す。
+                float footY = low + Mathf.Min(toeLift[j], (high - low) * .5f);
+                Vector3 back = At(0f, high), foot = At(Toe(s), footY);
+                return new[] { back, At(Cap(s), high), foot, new Vector3(foot.x, low - Sink, foot.z), new Vector3(back.x, low - Sink, back.z) };
             }
             Vector3[] p = Section(a), q = Section(b);
             Vector2 heading = (origin[b] - origin[a]).normalized;
@@ -224,7 +238,16 @@ public static class RetainingWallBuilder
             bool start = side[(a - PanelSamples + total) % total] != s, end = side[b] != s;
             if (close)
             {
-                finish.Panel(p, q, start, end, s > 0f, 0, 0, along, center);
+                float trim = CornerTrim(a);
+                if (trim > 0f)
+                {
+                    Vector2 dir = (origin[a] - origin[(a - PanelSamples + total) % total]).normalized;
+                    Vector3 incoming = new Vector3(dir.x, 0f, dir.y);
+                    finish.Panel(p, p, false, false, s > 0f, 0, 0, along, center,
+                        startTrim: -incoming * trim, endTrim: along * trim);
+                }
+                finish.Panel(p, q, start, end, s > 0f, 0, 0, along, center,
+                    startTrim: along * trim, endTrim: -along * CornerTrim(b));
                 continue;
             }
             // 面と裾・背面は V を高さに取り、ブロックの段が水平に並ぶ。
@@ -242,8 +265,7 @@ public static class RetainingWallBuilder
         mesh.SetVertices(vertices);
         mesh.SetUVs(0, uvs);
         mesh.SetTriangles(faces, 0);
-        if (close) finish.Apply(mesh);
-        else mesh.SetNormals(normals);
+        RetainingWallFinish.Apply(mesh, finish, close ? null : normals);
         mesh.RecalculateBounds();
         meshes.Add(new CombineInstance { mesh = mesh, subMeshIndex = 0, transform = Matrix4x4.identity });
         materials.Add(material);
@@ -270,10 +292,14 @@ internal sealed class RetainingWallFinish
         this.local = local;
     }
 
-    internal void Apply(Mesh mesh)
+    internal static void Apply(Mesh mesh, RetainingWallFinish finish, List<Vector3> normals = null)
     {
-        mesh.SetUVs(2, corners);
-        mesh.RecalculateNormals();
+        // 軽量画質では通常表示でもシェーダーが UV2 を頂点に加える。
+        // 面取りのない壁でも位置の差分を明示し、模様用の UV が移動量として使われるのを防ぐ。
+        if (finish == null) mesh.SetUVs(2, new Vector4[mesh.vertexCount]);
+        else mesh.SetUVs(2, finish.corners);
+        if (normals == null) mesh.RecalculateNormals();
+        else mesh.SetNormals(normals);
     }
 
     readonly struct Point
@@ -284,7 +310,8 @@ internal sealed class RetainingWallFinish
 
     // 断面は背面上端、天端の前縁、斜面の裾、前後の底の順。道路の断面は背面の底から始まる。
     internal void Panel(Vector3[] a, Vector3[] b, bool start, bool end, bool flip, float from, float to,
-        Vector3 along = default, Vector3 center = default, bool bevelStart = true, bool bevelEnd = true)
+        Vector3 along = default, Vector3 center = default, bool bevelStart = true, bool bevelEnd = true,
+        Vector3 startTrim = default, Vector3 endTrim = default)
     {
         bool road = along == Vector3.zero;
         int offset = road ? 1 : 0;
@@ -307,7 +334,7 @@ internal sealed class RetainingWallFinish
             faces.Add(reverse ? j : k);
         }
 
-        Point[] Profile(Vector3[] ring, Vector3[] other, bool cap, bool bevel, bool reverse)
+        Point[] Profile(Vector3[] ring, Vector3[] other, bool cap, bool bevel, bool reverse, Vector3 cornerTrim)
         {
             Vector3 At(int i) => ring[(i + offset) % 5];
             Vector3 back = At(0), lip = At(1), foot = At(2);
@@ -320,7 +347,7 @@ internal sealed class RetainingWallFinish
             {
                 Vector3 v = At(i);
                 if (inset > 0f) shift += (other[(i + offset) % 5] - v) * fraction;
-                return new Point(v, v + shift);
+                return new Point(v, v + shift + cornerTrim);
             }
             var edge = new[]
             {
@@ -361,8 +388,8 @@ internal sealed class RetainingWallFinish
             return edge;
         }
 
-        Point[] left = Profile(a, b, start, bevelStart, flip);
-        Point[] right = Profile(b, a, end, bevelEnd, !flip);
+        Point[] left = Profile(a, b, start, bevelStart, flip, startTrim);
+        Point[] right = Profile(b, a, end, bevelEnd, !flip, endTrim);
         for (int j = 0; j < left.Length; j++)
         {
             int k = (j + 1) % left.Length, n = vertices.Count;
@@ -375,8 +402,10 @@ internal sealed class RetainingWallFinish
                     return new Vector2(Vector3.Dot(world, along), j == 1 ? Vector3.Dot(world,
                         Vector3.Cross(along, Vector3.up) * (flip ? 1f : -1f)) : world.y);
                 }
-                Vertex(edge[j], UV(edge[j]), j <= 2);
-                Vertex(edge[k], UV(edge[k]), j <= 2);
+                // 折れ点の面取りは同じ断面を両隣へずらした帯で、元のUVでは幅がゼロになる。
+                bool plain = j <= 2 || a == b;
+                Vertex(edge[j], UV(edge[j]), plain);
+                Vertex(edge[k], UV(edge[k]), plain);
             }
             Side(left, from);
             Side(right, to);

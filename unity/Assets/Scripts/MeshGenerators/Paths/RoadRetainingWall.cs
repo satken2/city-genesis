@@ -316,8 +316,7 @@ internal static class RoadRetainingWall
         mesh.SetVertices(vertices);
         mesh.SetTriangles(triangles, 0);
         mesh.SetUVs(0, uv);
-        if (finish != null) finish.Apply(mesh);
-        else mesh.RecalculateNormals();
+        RetainingWallFinish.Apply(mesh, finish);
         var wall = new GameObject(mesh.name);
         wall.transform.SetParent(part.transform, false);
         wall.AddComponent<IntersectionMeshOwner>().OwnedMesh = mesh;

@@ -107,6 +107,14 @@ public static class RetainingWallQA
         };
         var scenes = new[]
         {
+            new Scene { Name = "fill", Slope = new Vector2(0, -.15f), Swell = 0, Lots = new[]
+            {
+                new Lot { Ring = Box(-16, -16, 16, 16), Flush = new[] { 0 } },
+            } },
+            new Scene { Name = "cut", Slope = new Vector2(0, .15f), Swell = 0, Lots = new[]
+            {
+                new Lot { Ring = Box(-16, -16, 16, 16), Flush = new[] { 0 } },
+            } },
             new Scene { Name = "rows", Slope = new Vector2(.04f, .25f), Lots = Rows() },
             new Scene { Name = "rows-diagonal", Slope = new Vector2(.04f, .25f), Turn = 27f, Lots = Rows() },
             new Scene { Name = "no-frontage", Slope = new Vector2(.15f, .2f), Turn = 13f, Lots = new[]
@@ -153,11 +161,15 @@ public static class RetainingWallQA
         var spline = assembly.GetType("RoadPath").GetMethod("BuildSpline").Invoke(null, new object[] { road, points, false, null, null });
         var range = new List<Vector2> { new Vector2(0, 1) };
         var context = assembly.GetType("PathDrawContext");
-        context.GetMethod("Begin").Invoke(null, new object[] { Enum.Parse(assembly.GetType("DrawLod"), "Close"), 0d, 1d });
-        assembly.GetType("RoadRetainingWall").GetMethod("Attach", BindingFlags.NonPublic | BindingFlags.Static)
-            .Invoke(null, new object[] { road, spline, 3f, range, range, 0d, 1d });
-        context.GetMethod("End").Invoke(null, null);
-        var renderer = road.GetComponentInChildren<MeshRenderer>();
+        MeshRenderer Attach(string lod)
+        {
+            context.GetMethod("Begin").Invoke(null, new object[] { Enum.Parse(assembly.GetType("DrawLod"), lod), 0d, 1d });
+            assembly.GetType("RoadRetainingWall").GetMethod("Attach", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[] { road, spline, 3f, range, range, 0d, 1d });
+            context.GetMethod("End").Invoke(null, null);
+            return road.GetComponentsInChildren<MeshRenderer>().Last();
+        }
+        var renderer = Attach("Close");
         Require(renderer && renderer.sharedMaterial == wall, "Road wall material mismatch");
         var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
         var corners = new List<Vector4>();
@@ -170,6 +182,9 @@ public static class RetainingWallQA
         var vertices = mesh.vertices;
         Require(vertices.Select((p, i) => p + (Vector3)corners[i]).Where(p => Mathf.Abs(p.x) > 11f)
             .All(p => Mathf.Abs(Mathf.Abs(p.x) - 12f) < .001f), "Low quality must restore the square ends");
+        var normal = Attach("Normal");
+        Require(normal != renderer && normal.sharedMaterial == wall, "Missing normal road wall");
+        CheckUnbeveled(normal.GetComponent<MeshFilter>().sharedMesh, "road");
         var config = assembly.GetType("GraphicsConfig");
         var quality = config.GetField("Quality");
         foreach (string level in new[] { "Low", "High", "Standard" })
@@ -178,6 +193,11 @@ public static class RetainingWallQA
             quality.SetValue(null, value);
             config.GetMethod("ApplyQuality").Invoke(null, null);
             Require(Shader.GetGlobalFloat("_RetainingWallQuality") == (int)value, "Wall quality mismatch");
+            renderer.enabled = false;
+            normal.enabled = true;
+            Capture("normal-" + level, new Vector3(0, 5, 3), 9f, 23f, 36f);
+            normal.enabled = false;
+            renderer.enabled = true;
             Capture("road-" + level, new Vector3(-9, 5.7f, 4.5f), 2.1f, 27f, 36f);
             Capture("edge-" + level, new Vector3(-11.45f, 7f, 5.45f), 1.24f, 29f, 42f);
         }
@@ -326,7 +346,9 @@ public static class RetainingWallQA
             if (meshes.Count == 0) { stats.Add($"{name} lot {i}: no wall"); continue; }
             Mesh mesh = meshes[0].mesh;
             Require(materials[0] == wall && mesh.uv.Length == mesh.vertexCount && mesh.normals.Length == mesh.vertexCount, $"{name} lot {i}: wall mesh incomplete");
-            Require(mesh.HasVertexAttribute(VertexAttribute.TexCoord2) == (resolution == 513), $"{name} lot {i}: wrong wall LOD");
+            if (resolution == 513)
+                Require(mesh.HasVertexAttribute(VertexAttribute.TexCoord2), $"{name} lot {i}: missing close-up finish");
+            else CheckUnbeveled(mesh, $"{name} lot {i}");
             var go = new GameObject("Wall");
             go.transform.position = center;
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
@@ -334,6 +356,7 @@ public static class RetainingWallQA
             renderer.sharedMaterial = wall;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             objects.Add(go);
+            if (scene.Name is "fill" or "cut") CheckProfile(mesh, resolution == 513, scene.Name == "cut");
 
             // Terrain showing through the faces that look up (wall faces and copings), sampled inside every triangle.
             Vector3[] vertices = mesh.vertices; int[] triangles = mesh.triangles; Vector3[] normals = mesh.normals;
@@ -362,7 +385,41 @@ public static class RetainingWallQA
         Capture(name + "-low", new Vector3(0, Ground(0, 5), 5), 13f, 16f, -35f);
         Capture(name + "-top", new Vector3(0, Ground(0, 5), 5), 32f, 89f, 0f);
         Capture(name + "-back", new Vector3(0, Ground(0, 5), 5), 20f, 28f, 190f);
+        if (scene.Name == "fill") Capture(name + "-corner", new Vector3(15, Ground(0, 0) - 1, 15), 4.2f, 26, 220);
+        if (scene.Name == "cut") Capture(name + "-corner", new Vector3(14, Ground(0, 0) + 3.5f, 14), 4.2f, 26, 40);
         foreach (UnityEngine.Object o in objects) UnityEngine.Object.DestroyImmediate(o);
+    }
+
+    static void CheckUnbeveled(Mesh mesh, string name)
+    {
+        var offsets = new List<Vector4>();
+        mesh.GetUVs(2, offsets);
+        Require(offsets.Count == mesh.vertexCount && offsets.All(v => v == Vector4.zero),
+            $"{name}: normal LOD needs an explicit zero offset for every vertex at low quality");
+    }
+
+    static void CheckProfile(Mesh mesh, bool close, bool cut)
+    {
+        var corners = new List<Vector4>();
+        mesh.GetUVs(2, corners);
+        var vertices = mesh.vertices;
+        var normals = mesh.normals;
+        var wall = mesh.GetIndices(0).Distinct().ToArray();
+        Vector3 Sharp(int i) => vertices[i] + (close ? (Vector3)corners[i] : Vector3.zero);
+        var middle = wall.Select(Sharp).Where(p => Mathf.Abs(p.x) < 2 && p.z > 0).ToArray();
+        float crest = middle.Max(p => p.y);
+        var top = middle.Where(p => p.y == crest).ToArray();
+        int facing = cut ? -1 : 1;
+        float front = top.Max(p=>p.z * facing), toe = middle.Max(p=>p.z * facing);
+        Require(Mathf.Abs(front - top.Min(p=>p.z * facing) - .30f) < .002f, "Narrow coping on a wide grading strip");
+        float back = cut ? -16f : 16f - 1.60f;
+        Require(Mathf.Abs(front - back - .30f) < .002f, "Coping starts at the high edge of the strip");
+        // 切土の裾は帯の外に続く急斜面が終わるまで、0.5m刻みで延びる。
+        float width = cut ? 2.15f : 1.65f;
+        Require(Mathf.Abs(toe - back - width) < .002f, $"Expected wall width {width}, got {toe - back}");
+        if (close)
+            Require(wall.Any(i=>normals[i].x*facing>.6f && normals[i].z*facing>.6f && corners[i].w<0 && Sharp(i).x>12 && Sharp(i).z>12),
+                "Missing bevel where two wall panels turn a corner");
     }
 
     static void Capture(string name, Vector3 target, float radius, float elevation, float azimuth)
