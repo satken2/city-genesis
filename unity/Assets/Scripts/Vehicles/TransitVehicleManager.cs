@@ -422,11 +422,18 @@ public sealed partial class TransitVehicleManager : MonoBehaviour
         if (next.path_id!=step.path_id || (next.to_fraction-next.from_fraction)*(step.to_fraction-step.from_fraction)>=0) return;
         double phase=((time%line.motion.Duration)+line.motion.Duration)%line.motion.Duration;
         double elapsed=phase-line.motion.Times[index]-step.duration_seconds;
-        double duration=Math.Min(5,step.dwell_seconds);
+        double duration=Math.Min(BusTurnaroundSeconds,step.dwell_seconds);
         if(duration<=0)return;
-        float t=Mathf.Clamp01((float)((elapsed-(step.dwell_seconds-duration))/duration));
+        SwingAround(step.path_id,Mathf.Clamp01((float)((elapsed-(step.dwell_seconds-duration))/duration)),ref position,ref direction);
+    }
+
+    private const float BusTurnaroundSeconds=5f;
+
+    /// <summary>Swing a standing bus from its lane around to the opposite one. t is the progress (0-1).</summary>
+    private void SwingAround(int path,float t,ref Vector3 position,ref Vector3 direction)
+    {
         Vector3 right=Vector3.Cross(Vector3.up,direction).normalized;
-        float offset=routeGeometry.GetOffset(step.path_id)*(CityInfoStore.TrafficHand==Constants.TRAFFIC_HAND_LEFT?-1:1);
+        float offset=routeGeometry.GetOffset(path)*(CityInfoStore.TrafficHand==Constants.TRAFFIC_HAND_LEFT?-1:1);
         float angle=t*Mathf.PI;
         if(Math.Abs(offset)<.001f) { direction=Quaternion.AngleAxis(t*180,Vector3.up)*direction; return; }
         position+=right*offset*(Mathf.Cos(angle)-1)+direction*Math.Abs(offset)*Mathf.Sin(angle);

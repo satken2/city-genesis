@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Cars, vans, and trucks for <see cref="VehicleRide"/>. A private car gets the citizen sampled for its road and drives that citizen's trip,
 /// because normal traffic picks turns by traffic volume and would not reach the destination shown in the panel.
-/// Vans and trucks keep driving as normal traffic; the core has no destination for each of them.
+/// Vans and trucks keep driving as normal traffic; the core has no destination for each of them. The trip ends when the player starts driving.
 /// </summary>
 public partial class VehicleManager
 {
@@ -26,6 +26,9 @@ public partial class VehicleManager
         public override bool HasSeats => vehicle.vehicleType != Constants.VEHICLE_TRUCK;
         public override string ControlKind => "path";
         public override bool IsManual => manual && cars != null && cars.DrivenVehicle == vehicle;
+        private bool Ridden => cars != null && cars.RiddenVehicle == vehicle;
+        public override bool CanSignal => true;
+        public override int Signal { get => IsManual ? cars.Signal : 0; set { if (IsManual) cars.SetSignal(value); } }
         public override string RideCaption => IsManual ? cars.ManualDriveCaption : "";
         private bool Following => pick != null && cars.FollowedVehicle == vehicle;
 
@@ -54,11 +57,12 @@ public partial class VehicleManager
             if (Following && !CitizenFollow.IsFollowing) cars.StopFollow();
         }
 
-        public override bool Board() { FollowTrip(); return true; }
+        public override bool Board() { FollowTrip(); cars.BeginRide(vehicle); return true; }
 
         public override void Leave()
         {
-            SetManual(false);
+            manual = false;
+            if (Ridden) cars.EndRide();
         }
 
         public override void SetManual(bool enabled)
@@ -66,7 +70,7 @@ public partial class VehicleManager
             if (cars == null) return;
             if (enabled)
             {
-                if (cars.BeginManualDrive(vehicle)) manual = true;
+                if (Ridden && cars.BeginManualDrive()) manual = true;
             }
             else if (manual)
             {

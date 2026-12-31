@@ -3,18 +3,23 @@ using UnityEngine;
 using InputKey = UnityEngine.InputSystem.Key;
 
 /// <summary>
-/// Manual driving for a car boarded through <see cref="VehicleRide"/>.
-/// Keeps lane alignment and intersection geometry while letting the player control throttle/brake/reverse (W/S)
-/// and choose the next branch at junctions (A/D). Ending manual mode hands the car straight back to NPC traffic.
+/// The car boarded through <see cref="VehicleRide"/>, and its manual driving: W/S control throttle/brake/reverse, and the turn signal (A/D) picks the
+/// branches. Without a signal it goes straight on. Lanes and junction geometry stay those of normal traffic.
+/// Outside manual mode the ridden car drives as normal traffic.
 /// </summary>
 public partial class VehicleManager
 {
+    public Vehicle RiddenVehicle { get; private set; }
+    /// <summary>The ridden car while the player drives it.</summary>
     public Vehicle DrivenVehicle { get; private set; }
-    public int RequestedDrivePath { get; set; } = -1;
+    /// <summary>Turn signal of the driven car: -1 left, 0 off, 1 right. It stays on until a turn to that side has been made.</summary>
+    public int Signal { get; private set; }
 
+    private bool signalUsed;    // The signalled turn is being made, so the signal no longer counts for the junction after it.
     private float manualVelocity;
     private int manualBranchPath = -1;
     private float nextManualBranchRefresh;
+    private int nextBranch = -1;   // Road the caption marks as the one to be taken.
     private readonly List<DriveBranch> manualBranches = new();
 
     private const float ManualAccel = 14f;
@@ -23,6 +28,8 @@ public partial class VehicleManager
     private const float ManualReverseAccel = 8f;
     private const float ManualMaxReverse = 8f;
     private const float ManualMinMaxForward = 14f;
+    private const float TurnAngle = 25f;      // A road leaving at more than this many degrees counts as a turn.
+    private const float OrdinaryTurn = 80f;   // Just under a right angle, so that of 45 and 135 degrees the gentler turn is taken.
 
     public readonly struct DriveBranch
     {
@@ -31,21 +38,19 @@ public partial class VehicleManager
         public DriveBranch(int path, float angle) { Path = path; Angle = angle; }
     }
 
-    public string ManualDriveCaption
+    public void BeginRide(Vehicle v) => RiddenVehicle = v;
+
+    /// <summary>Hand the car back to normal traffic without removing it.</summary>
+    public void EndRide()
     {
-        get
-        {
-            if (DrivenVehicle == null) return "";
-            string next = manualBranches.Count > 0 ? FormatBranchArrows(manualBranches, RequestedDrivePath) : "";
-            return string.IsNullOrEmpty(next)
-                ? "Manual | W/S: drive/rev | R-drag: look | Esc: leave"
-                : $"Manual | W/S: drive/rev | A/D: {next} | R-drag: look | Esc: leave";
-        }
+        EndManualDrive();
+        RiddenVehicle = null;
     }
 
-    /// <summary>Take manual control of an already-running vehicle.</summary>
-    public bool BeginManualDrive(Vehicle v)
+    /// <summary>Take manual control of the ridden car. It leaves its trip and cancels a scheduled arrival.</summary>
+    public bool BeginManualDrive()
     {
+        var v = RiddenVehicle;
         if (!IsActive(v)) return false;
         if (FollowedVehicle == v) StopFollow();
         v.arrivalPending = false;
@@ -53,9 +58,6 @@ public partial class VehicleManager
         v.next = null;
         DrivenVehicle = v;
         manualVelocity = v.speed;
-        RequestedDrivePath = -1;
-        manualBranchPath = -1;
-        nextManualBranchRefresh = 0f;
         RefreshManualBranches();
         return true;
     }
@@ -64,24 +66,37 @@ public partial class VehicleManager
     public void EndManualDrive()
     {
         var v = DrivenVehicle;
-        DrivenVehicle = null;
-        RequestedDrivePath = -1;
-        manualBranchPath = -1;
-        manualBranches.Clear();
-        if (v != null && IsActive(v))
-        {
-            v.speed = Mathf.Max(.1f, manualVelocity);
-            v.connectorSpeed = v.speed;
-            SetMotion(v);
-        }
-        manualVelocity = 0f;
+        float speed = manualVelocity;
+        ForgetManualDrive();
+        if (v == null || !IsActive(v)) return;
+        v.speed = Mathf.Max(.1f, speed);
+        v.connectorSpeed = v.speed;
+        SetMotion(v);
     }
 
-    /// <summary>Process W/S throttle-reverse and A/D branch selection once per frame.</summary>
+    private void ForgetManualDrive()
+    {
+        DrivenVehicle = null;
+        Signal = 0; signalUsed = false;
+        manualVelocity = 0f;
+        manualBranches.Clear();
+        manualBranchPath = nextBranch = -1;
+    }
+
+    public void SetSignal(int side)
+    {
+        if (DrivenVehicle == null) return;
+        Signal = side; signalUsed = false;
+        RefreshManualBranches();
+    }
+
+    /// <summary>Process W/S throttle-reverse once per frame.</summary>
     public void UpdateManualInput(float dt)
     {
         var v = DrivenVehicle;
         if (v == null) return;
+        if (v.InIntersection || manualBranchPath != v.pathId || Time.unscaledTime >= nextManualBranchRefresh) RefreshManualBranches();
+        if (dt <= 0f) return;
 
         bool focused = Application.isFocused;
         bool forwardKey = focused && InputUtil.KeyPressed(InputKey.W);
@@ -90,82 +105,84 @@ public partial class VehicleManager
         float free = TryGetMotion(v.pathId, out var timing) ? timing.FreeSpeed : v.motionFreeSpeed;
         float maxForward = Mathf.Max(ManualMinMaxForward, free * 1.4f);
 
-        if (dt > 0f)
+        if (forwardKey && !reverseKey)
         {
-            if (forwardKey && !reverseKey)
-            {
-                float rate = manualVelocity < 0f ? ManualBrakeDecel : ManualAccel;
-                manualVelocity = Mathf.MoveTowards(manualVelocity, maxForward, rate * dt);
-            }
-            else if (reverseKey && !forwardKey)
-            {
-                float rate = manualVelocity > 0f ? ManualBrakeDecel : ManualReverseAccel;
-                manualVelocity = Mathf.MoveTowards(manualVelocity, -ManualMaxReverse, rate * dt);
-            }
-            else
-            {
-                manualVelocity = Mathf.MoveTowards(manualVelocity, 0f, ManualCoastDecel * dt);
-            }
+            float rate = manualVelocity < 0f ? ManualBrakeDecel : ManualAccel;
+            manualVelocity = Mathf.MoveTowards(manualVelocity, maxForward, rate * dt);
         }
-
-        if (v.InIntersection)
+        else if (reverseKey && !forwardKey)
         {
-            manualBranches.Clear();
-            return;
+            float rate = manualVelocity > 0f ? ManualBrakeDecel : ManualReverseAccel;
+            manualVelocity = Mathf.MoveTowards(manualVelocity, -ManualMaxReverse, rate * dt);
         }
-
-        if (manualBranchPath != v.pathId || Time.unscaledTime >= nextManualBranchRefresh)
-        {
-            RefreshManualBranches();
-        }
-
-        if (focused && manualBranches.Count > 1)
-        {
-            int selected = manualBranches.FindIndex(branch => branch.Path == RequestedDrivePath);
-            if (selected < 0) selected = 0;
-            if (InputUtil.KeyWasPressedThisFrame(InputKey.A) || InputUtil.KeyWasPressedThisFrame(InputKey.LeftArrow))
-            {
-                selected = (selected - 1 + manualBranches.Count) % manualBranches.Count;
-                RequestedDrivePath = manualBranches[selected].Path;
-            }
-            else if (InputUtil.KeyWasPressedThisFrame(InputKey.D) || InputUtil.KeyWasPressedThisFrame(InputKey.RightArrow))
-            {
-                selected = (selected + 1) % manualBranches.Count;
-                RequestedDrivePath = manualBranches[selected].Path;
-            }
-        }
-    }
-
-    private void RefreshManualBranches()
-    {
-        manualBranches.Clear();
-        var v = DrivenVehicle;
-        if (v == null || v.InIntersection) return;
-        manualBranchPath = v.pathId;
-        nextManualBranchRefresh = Time.unscaledTime + .2f;
-        var data = pathManager.GetPathData(v.pathId);
-        if (data == null) return;
-        CollectCandidates(v, v.AheadNodeId(data.start_node_id, data.end_node_id));
-        for (int i = 0; i < candidates.Count; i++)
-            manualBranches.Add(new DriveBranch(candidates[i].road.data.path_id, CandidateAngle(v, i)));
-        manualBranches.Sort((a, b) => { int c = a.Angle.CompareTo(b.Angle); return c != 0 ? c : a.Path.CompareTo(b.Path); });
-        if (manualBranches.Count > 0)
-            RequestedDrivePath = candidates[ChooseDriveCandidate(v)].road.data.path_id;
         else
-            RequestedDrivePath = -1;
+        {
+            manualVelocity = Mathf.MoveTowards(manualVelocity, 0f, ManualCoastDecel * dt);
+        }
     }
 
-    public static string FormatBranchArrows(List<DriveBranch> branches, int selectedPath)
+    // ------------------------------------------------------------------
+    // Branches.
+    // ------------------------------------------------------------------
+
+    public string ManualDriveCaption => DrivenVehicle == null ? "" : FormatCaption(manualBranches, nextBranch);
+
+    /// <summary>Manual controls of a vehicle that follows the turn signal, with an arrow per road at the next junction and the one to be taken in brackets.</summary>
+    public static string FormatCaption(List<DriveBranch> branches, int selectedPath)
     {
-        string text = "";
+        string arrows = "";
+        foreach (var b in branches)
+        {
+            string arrow = Mathf.Abs(b.Angle) > 150f ? "↓" : b.Angle < -TurnAngle ? "←" : b.Angle > TurnAngle ? "→" : "↑";
+            arrows += b.Path == selectedPath ? " [" + arrow + "]" : " " + arrow;
+        }
+        return "Manual | W/S: drive/rev | A/D: turn" + arrows + " | R-drag: look | Esc: leave";
+    }
+
+    /// <summary>
+    /// Branch to take: among those leaving to the signalled side, the one closest to an ordinary turn; otherwise the straightest.
+    /// A branch leaves to a side when it lies on that side of the straightest one, which also covers ramps and turnouts parting at a narrow angle.
+    /// The straightest one itself counts only when it clearly turns, as at a T junction. Without a choice of roads a bend is not a turn.
+    /// </summary>
+    public static int PickBranch(List<DriveBranch> branches, int signal, out bool turns)
+    {
+        turns = false;
+        int straight = 0;
+        for (int i = 1; i < branches.Count; i++)
+            if (Mathf.Abs(branches[i].Angle) < Mathf.Abs(branches[straight].Angle)) straight = i;
+        if (signal == 0 || branches.Count < 2) return straight;
+        int chosen = straight;
+        float best = float.PositiveInfinity;
         for (int i = 0; i < branches.Count; i++)
         {
-            var b = branches[i];
-            string arrow = Mathf.Abs(b.Angle) > 150f ? "↓" : b.Angle < -25f ? "←" : b.Angle > 25f ? "→" : "↑";
-            if (i > 0) text += " ";
-            text += b.Path == selectedPath ? "[" + arrow + "]" : arrow;
+            float side = branches[i].Angle * signal;
+            if (side <= (i == straight ? TurnAngle : branches[straight].Angle * signal)) continue;
+            float error = Mathf.Abs(side - OrdinaryTurn);
+            if (error >= best) continue;
+            best = error; chosen = i; turns = true;
         }
-        return text;
+        return chosen;
+    }
+
+    /// <summary>Order branches from left to right, with a fixed order for equal angles.</summary>
+    public static int CompareBranches(DriveBranch a, DriveBranch b)
+    {
+        int c = a.Angle.CompareTo(b.Angle);
+        return c != 0 ? c : a.Path.CompareTo(b.Path);
+    }
+
+    /// <summary>Refresh what the caption shows. Roads change only by scans and edits, so rereading them now and then is enough.</summary>
+    private void RefreshManualBranches()
+    {
+        var v = DrivenVehicle;
+        manualBranches.Clear();
+        nextBranch = -1;
+        manualBranchPath = v.pathId;
+        nextManualBranchRefresh = Time.unscaledTime + .2f;
+        var data = v.InIntersection ? null : pathManager.GetPathData(v.pathId);
+        if (data == null) return;
+        CollectCandidates(v, v.AheadNodeId(data.start_node_id, data.end_node_id));
+        if (candidates.Count > 0) nextBranch = candidates[ChooseDriveCandidate(v, out _)].road.data.path_id;
     }
 
     private float CollectCandidates(Vehicle v, int node)
@@ -203,17 +220,14 @@ public partial class VehicleManager
         return Vector3.SignedAngle(incoming, outgoing, Vector3.up);
     }
 
-    private int ChooseDriveCandidate(Vehicle v)
+    /// <summary>Index into candidates of the road the player's signal leads to. turns is whether that uses up the signal.</summary>
+    private int ChooseDriveCandidate(Vehicle v, out bool turns)
     {
-        int chosen = 0;
-        float best = float.PositiveInfinity;
+        manualBranches.Clear();
         for (int i = 0; i < candidates.Count; i++)
-        {
-            if (candidates[i].road.data.path_id == RequestedDrivePath) return i;
-            float angle = Mathf.Abs(CandidateAngle(v, i));
-            if (angle < best || (Mathf.Approximately(angle, best) && candidates[i].road.data.path_id < candidates[chosen].road.data.path_id))
-            { best = angle; chosen = i; }
-        }
-        return chosen;
+            manualBranches.Add(new DriveBranch(candidates[i].road.data.path_id, CandidateAngle(v, i)));
+        manualBranches.Sort(CompareBranches);
+        int path = manualBranches[PickBranch(manualBranches, signalUsed ? 0 : Signal, out turns)].Path;
+        return candidates.FindIndex(candidate => candidate.road.data.path_id == path);
     }
 }

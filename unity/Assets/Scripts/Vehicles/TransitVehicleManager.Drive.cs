@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Watching and manual driving for trains, buses, trams, monorails, and ferries boarded through <see cref="VehicleRide"/>.
 /// In manual mode, the boarded consist detaches from its timetable clock into a dynamic route over active connected paths,
-/// letting W/S control throttle/brake/reverse and A/D pick the next branch at junctions while reusing normal consist rendering.
+/// letting W/S control throttle/brake/reverse and the turn signal (A/D) pick the next branch at junctions while reusing normal consist rendering.
+/// Where a road ends, a bus turns around; trains, trams, and ferries stop at the end of their track or route and can only back out.
 /// </summary>
 public sealed partial class TransitVehicleManager
 {
@@ -34,6 +35,12 @@ public sealed partial class TransitVehicleManager
         public float consistLength;
         public bool hasPreview;
         public int selectedBranchPath = -1;
+        public int preferredPath = -1;      // Branch to take at the junction ahead unless a turn is signalled; -1 for the straightest.
+        public float nextRefresh;
+        public int signal;                  // Turn signal: -1 left, 0 off, 1 right.
+        public bool turns;                  // Whether the previewed branch is the signalled turn.
+        public double turnEnd = double.PositiveInfinity;   // Distance at which the tail has made the signalled turn; finite only while making it.
+        public float? turnaround;           // Progress (0-1) of a bus turning around where the road ends.
         public readonly TransitRouteGeometry.Route route = new();
         public readonly List<VehicleManager.DriveBranch> branches = new();
         public readonly List<(int pathId, bool forward, float angle)> branchTargets = new();
@@ -46,11 +53,18 @@ public sealed partial class TransitVehicleManager
         get
         {
             if (manual == null) return "";
-            string next = manual.branches.Count > 0 ? VehicleManager.FormatBranchArrows(manual.branches, manual.selectedBranchPath) : "";
-            return string.IsNullOrEmpty(next)
-                ? "Manual | W/S: drive/rev | R-drag: look | Esc: leave"
-                : $"Manual | W/S: drive/rev | A/D: {next} | R-drag: look | Esc: leave";
+            return VehicleManager.FormatCaption(manual.branches, manual.selectedBranchPath);
         }
+    }
+
+    public int ManualSignal => manual?.signal ?? 0;
+
+    public void SetManualSignal(int side)
+    {
+        if (manual == null || !lineById.TryGetValue(manual.lineId, out var line)) return;
+        manual.signal = side;
+        manual.turnEnd = double.PositiveInfinity;
+        if (CanSwitchPreview()) RefreshManualBranches(line, manual.preferredPath);
     }
 
     /// <summary>Watch an existing rendered train, including buses. Keep the clock unchanged so its position does not jump.</summary>
@@ -163,11 +177,21 @@ public sealed partial class TransitVehicleManager
         }
     }
 
-    /// <summary>Advance manual throttle/reverse (W/S) and branch selection (A/D) for the active consist.</summary>
+    /// <summary>Advance manual throttle/reverse (W/S) for the active consist.</summary>
     public void UpdateManualInput(float dt)
     {
         if (manual == null || paths == null || routeGeometry == null) return;
         if (!lineById.TryGetValue(manual.lineId, out var line)) { manual = null; return; }
+
+        // Paths ahead may load only after the consist has entered the current one, so look again until its nose reaches the junction.
+        if (Time.unscaledTime >= manual.nextRefresh && (!manual.hasPreview || CanSwitchPreview())) RefreshManualBranches(line, manual.preferredPath);
+
+        if (manual.turnaround.HasValue)
+        {
+            manual.turnaround += dt / BusTurnaroundSeconds;
+            if (manual.turnaround >= 1f) FinishTurnaround(line);
+            return;
+        }
 
         bool focused = Application.isFocused;
         bool forwardKey = focused && InputUtil.KeyPressed(Key.W);
@@ -202,25 +226,9 @@ public sealed partial class TransitVehicleManager
                 SyncManualRuns(line);
             }
         }
-
-        // Allow A/D branch switching while the consist nose has not entered the previewed branch yet.
-        if (focused && manual.branchTargets.Count > 1 && CanSwitchPreview())
-        {
-            int selected = manual.branches.FindIndex(b => b.Path == manual.selectedBranchPath);
-            if (selected < 0) selected = 0;
-            int nextSelected = selected;
-            if (InputUtil.KeyWasPressedThisFrame(Key.A) || InputUtil.KeyWasPressedThisFrame(Key.LeftArrow))
-                nextSelected = (selected - 1 + manual.branches.Count) % manual.branches.Count;
-            else if (InputUtil.KeyWasPressedThisFrame(Key.D) || InputUtil.KeyWasPressedThisFrame(Key.RightArrow))
-                nextSelected = (selected + 1) % manual.branches.Count;
-            if (nextSelected != selected)
-            {
-                manual.selectedBranchPath = manual.branches[nextSelected].Path;
-                ReplacePreviewRun(nextSelected);
-            }
-        }
     }
 
+    /// <summary>Whether the nose has not entered the previewed branch yet, so that another one can still be taken.</summary>
     private bool CanSwitchPreview()
     {
         if (manual == null || !manual.hasPreview || manual.route.runs.Count < 2) return false;
@@ -239,8 +247,10 @@ public sealed partial class TransitVehicleManager
             var preview = manual.route.runs[manual.route.runs.Count - 1];
             if (manual.distance + half < preview.start) break;
             manual.hasPreview = false;
+            if (manual.turns) manual.turnEnd = preview.start + half;
             RefreshManualBranches(line, -1);
         }
+        if (manual.distance >= manual.turnEnd) { manual.signal = 0; manual.turnEnd = double.PositiveInfinity; }
 
         // Backward progression: if backing out of the latest committed segment, turn it back into a switchable branch.
         for (int guard = 0; guard < 8; guard++)
@@ -256,6 +266,7 @@ public sealed partial class TransitVehicleManager
                 manual.hasPreview = false;
             }
             manual.route.runs.RemoveAt(manual.route.runs.Count - 1);
+            manual.turnEnd = double.PositiveInfinity;
             RefreshManualBranches(line, previousChoice);
         }
 
@@ -275,13 +286,54 @@ public sealed partial class TransitVehicleManager
         if (minDist <= maxDist)
         {
             if (manual.distance < minDist) { manual.distance = minDist; if (manual.velocity < 0f) manual.velocity = 0f; }
-            else if (manual.distance > maxDist) { manual.distance = maxDist; if (manual.velocity > 0f) manual.velocity = 0f; }
+            else if (manual.distance > maxDist)
+            {
+                manual.distance = maxDist;
+                if (manual.velocity > 0f)
+                {
+                    manual.velocity = 0f;
+                    if (CanTurnAround(line)) manual.turnaround = 0f;
+                }
+            }
         }
         else
         {
             manual.distance = (first.start + last.end) * .5;
             manual.velocity = 0f;
         }
+    }
+
+    /// <summary>
+    /// Whether the bus stands where the road really ends and may drive back the same way. Checks the connected paths themselves,
+    /// because the branch list also lacks roads that are merely not loaded yet.
+    /// </summary>
+    private bool CanTurnAround(Line line)
+    {
+        if (line.type != Constants.VEHICLE_BUS) return false;
+        var runs = manual.route.runs;
+        for (int i = FindRunIndex(runs, manual.distance); i < runs.Count; i++)
+            if (!CanManualEnter(line, paths.GetPathData(runs[i].path), !runs[i].Forward)) return false;
+        var last = runs[runs.Count - 1];
+        var data = paths.GetPathData(last.path);
+        int node = last.Forward ? data.end_node_id : data.start_node_id;
+        return !paths.GetPathsConnectedToNode(node).Exists(p => p.path_id != last.path && CanManualEnter(line, p, p.start_node_id == node));
+    }
+
+    /// <summary>Continue on the same road in the opposite direction, mirroring the route at the bus's center so that it stays in place.</summary>
+    private void FinishTurnaround(Line line)
+    {
+        manual.turnaround = null;
+        var runs = manual.route.runs;
+        int center = FindRunIndex(runs, manual.distance);
+        var mirrored = new List<TransitRouteGeometry.Run>();
+        for (int i = runs.Count - 1; i >= center; i--)
+            mirrored.Add(MakeManualRun(runs[i].path, !runs[i].Forward, 2 * manual.distance - runs[i].end, 2 * manual.distance - runs[i].start));
+        runs.Clear();
+        runs.AddRange(mirrored);
+        manual.hasPreview = false;
+        manual.turnEnd = double.PositiveInfinity;
+        RefreshManualBranches(line, -1);
+        SyncManualRuns(line);
     }
 
     private void EnsureRearRuns(Line line, int preferredPath)
@@ -335,6 +387,9 @@ public sealed partial class TransitVehicleManager
     private void RefreshManualBranches(Line line, int preferredPath)
     {
         if (manual == null || manual.route.runs.Count == 0) return;
+        manual.preferredPath = preferredPath;
+        manual.nextRefresh = Time.unscaledTime + .5f;
+        manual.turns = false;
         if (manual.hasPreview)
         {
             manual.route.runs.RemoveAt(manual.route.runs.Count - 1);
@@ -368,24 +423,15 @@ public sealed partial class TransitVehicleManager
             manual.branchTargets.Add((cand.path_id, candForward, angle));
         }
 
-        manual.branchTargets.Sort((a, b) =>
-        {
-            int c = a.angle.CompareTo(b.angle);
-            return c != 0 ? c : a.pathId.CompareTo(b.pathId);
-        });
+        manual.branchTargets.Sort((a, b) => VehicleManager.CompareBranches(new(a.pathId, a.angle), new(b.pathId, b.angle)));
         foreach (var t in manual.branchTargets)
             manual.branches.Add(new VehicleManager.DriveBranch(t.pathId, t.angle));
 
         if (manual.branchTargets.Count == 0) return;
 
-        int chosen = 0;
-        float bestAbs = float.PositiveInfinity;
-        for (int i = 0; i < manual.branchTargets.Count; i++)
-        {
-            if (manual.branchTargets[i].pathId == preferredPath) { chosen = i; break; }
-            float abs = Mathf.Abs(manual.branchTargets[i].angle);
-            if (abs < bestAbs) { bestAbs = abs; chosen = i; }
-        }
+        int chosen = VehicleManager.PickBranch(manual.branches, double.IsPositiveInfinity(manual.turnEnd) ? manual.signal : 0, out manual.turns);
+        int preferred = manual.branchTargets.FindIndex(target => target.pathId == preferredPath);
+        if (!manual.turns && preferred >= 0) chosen = preferred;
         manual.selectedBranchPath = manual.branchTargets[chosen].pathId;
         ReplacePreviewRun(chosen);
     }
@@ -469,6 +515,7 @@ public sealed partial class TransitVehicleManager
             double offset = ((positions.Length - 1) * .5 - car) * spacing;
             if (!routeGeometry.SampleBus(manual.route, manual.distance + offset, manual.distance, fwd, spacing, out positions[car], out directions[car]))
                 return false;
+            if (manual.turnaround.HasValue) SwingAround(manual.route.runs[idx].path, manual.turnaround.Value, ref positions[car], ref directions[car]);
         }
         return true;
     }

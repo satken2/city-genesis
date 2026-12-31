@@ -27,6 +27,8 @@ public sealed partial class TransitVehicleManager
         public override bool HasSeats => TryGetLine(out var line) && line.type != Constants.VEHICLE_FREIGHT_TRAIN;
         public override string ControlKind => "path";
         public override bool IsManual => trains != null && trains.IsManualDriving(lineId, train);
+        public override bool CanSignal => true;
+        public override int Signal { get => IsManual ? trains.ManualSignal : 0; set { if (IsManual) trains.SetManualSignal(value); } }
         public override string RideCaption => IsManual ? trains.ManualDriveCaption : "";
 
         public override void SetManual(bool enabled)

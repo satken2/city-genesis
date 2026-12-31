@@ -860,20 +860,20 @@ public static partial class VehicleQA
             Check(Get(v,"connector")!=null && Property(Get(v,"connector"),"Length")>0,"Intersection curve absent");
         }
         Check(straight>50 && turned>50,"Traffic weighted junction choices biased");
-        foreach (int requested in new[] { -1, 3, 4 })
+        // Straight on without a signal, left into road 3, and straight on again where the only road to the right is one-way against the car.
+        foreach (int signal in new[] { 0, -1, 1 })
         {
             var driver=New("Vehicle"); Set(driver,"vehicleType",10); Set(driver,"speed",12f); Set(driver,"age",100f);
             var line=Get(inbound,"line"); Call(driver,"SetPath",1,line,true,Property(line,"Length")); Call(manager,"SetLane",driver,inbound,false);
-            manager.GetType().GetProperty("DrivenVehicle").SetValue(manager,driver);
-            manager.GetType().GetProperty("RequestedDrivePath").SetValue(manager,requested);
             ((IList)Get(manager,"active")).Add(driver);
+            Call(manager,"BeginRide",driver); Check((bool)Call(manager,"BeginManualDrive"),"Ridden car refused manual driving"); Call(manager,"SetSignal",signal);
             ((IDictionary)Get(manager,"exitRanks")).Add(3L,0);
             Check(!(bool)Call(manager,"ReserveArrival",false),"Driven car was scheduled to disappear");
             Check((bool)Call(manager,"Transition",driver),"Driven car could not cross junction");
-            Check((int)Get(driver,"pathId")== (requested==3?3:2),"Drive branch ignores choice, straight default or one-way restriction");
-            Check((int)manager.GetType().GetProperty("RequestedDrivePath").GetValue(manager)==-1,"Choice leaked to next junction");
-            Call(manager,"EndManualDrive");
-            Check(((IList)Get(manager,"active")).Contains(driver) && manager.GetType().GetProperty("DrivenVehicle").GetValue(manager)==null,"Driven car does not keep driving as NPC after exit");
+            Check((int)Get(driver,"pathId")== (signal==-1?3:2),"Drive branch ignores the signal, straight default or one-way restriction");
+            Check((bool)Get(manager,"signalUsed")==(signal==-1),"Signal leaks to the next junction after its turn, or is lost without one");
+            Call(manager,"EndRide");
+            Check(((IList)Get(manager,"active")).Contains(driver) && manager.GetType().GetProperty("RiddenVehicle").GetValue(manager)==null,"Driven car does not keep driving as NPC after exit");
             ((IList)Get(manager,"active")).Clear(); ((IDictionary)Get(manager,"exitRanks")).Clear();
         }
         UnityEngine.Object.DestroyImmediate(manager.gameObject);UnityEngine.Object.DestroyImmediate(paths.gameObject);UnityEngine.Object.DestroyImmediate(master.gameObject);

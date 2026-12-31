@@ -65,3 +65,13 @@ ffmpeg -i trash.wav -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 trash
 ```powershell
 ffmpeg -i confirm.mp3 -map_metadata -1 -ac 1 -ar 44100 -c:a libvorbis -q:a 4 confirm.ogg
 ```
+
+## turn-signal.ogg
+
+`turn-signal.ogg` は、手動運転中の乗り物のウインカー(`TurnSignalHud`)が点灯・消灯するたびに鳴らすリレーの音。2Dで鳴らし、音量はUIの効果音設定（`ambience:volume`）に従う。消灯時はコード側で音程を下げる。
+
+外部素材も音声の生成AIも使わず、減衰する正弦波を下の式(AIの補助で作成)で重ねて合成した自作の音。44.1 kHz / mono / 0.08秒。Unityでは短い単発音の遅延を避けるため、Decompress On Load・Preload Audio Dataを使用する。
+
+```sh
+ffmpeg -f lavfi -i "aevalsrc='0.55*(0.5*sin(2*PI*1900*t)*exp(-t/0.004)+0.6*sin(2*PI*3400*t)*exp(-t/0.0025)+0.35*sin(2*PI*5200*t)*exp(-t/0.0012)+0.45*sin(2*PI*620*t)*exp(-t/0.008)+gte(t,0.007)*0.35*sin(2*PI*2600*(t-0.007))*exp(-(t-0.007)/0.002))':s=44100:d=0.08" -map_metadata -1 -ac 1 -c:a libvorbis -q:a 4 turn-signal.ogg
+```

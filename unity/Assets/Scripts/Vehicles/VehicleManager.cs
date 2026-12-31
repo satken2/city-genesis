@@ -806,7 +806,7 @@ public partial class VehicleManager : MonoBehaviour
         {
             var v = active[i];
             var data = pathManager.GetPathData(v.pathId);
-            if (!Drivable(data) || !DirectionAllowsEntry(data.travel_direction, v.forward)) { Despawn(i); continue; }
+            if (!Drivable(data) || (v != RiddenVehicle && !DirectionAllowsEntry(data.travel_direction, v.forward))) { Despawn(i); continue; }
             float remaining = dt;
             Vector3 before = v.go.transform.position;
             if (!v.ExitingRoad && !v.fading)
@@ -923,6 +923,7 @@ public partial class VehicleManager : MonoBehaviour
                 if (v.InIntersection && v.connectorS >= v.connector.Length - .001f)
                 {
                     v.connector = null; v.distanceSinceJunction = 0;
+                    if (v == DrivenVehicle && signalUsed) { Signal = 0; signalUsed = false; }
                     continue;
                 }
                 if (!v.InIntersection && v.Remaining < .001f)
@@ -968,6 +969,7 @@ public partial class VehicleManager : MonoBehaviour
         public Road road;
         public bool forward;
         public int lane;
+        public bool turns;   // Whether this is the turn the player signalled.
         public VehiclePolyline connector;
     }
 
@@ -975,16 +977,16 @@ public partial class VehicleManager : MonoBehaviour
     private NextRoad ChooseNext(Vehicle v, PathSummary current, int node)
     {
         float total = v == FollowedVehicle ? 0 : CollectCandidates(v, node);
-        Road next; bool nextForward;
+        Road next; bool nextForward, turns = false;
         if (v == FollowedVehicle)
         {
             if (!NextFollowStep(out next, out nextForward)) return null;
         }
         else if (candidates.Count == 0)
         {
-            if (current.path_type != Constants.PATH_STREET || !DirectionAllowsEntry(current.travel_direction, !v.forward) || !roads.TryGetValue(v.pathId, out next)) return null;
-            // Do not despawn arbitrarily at ends without exits; use permitted street reversals.
-
+            // Turn around where the road ends. The ridden car may do so even on one-way roads and motorways, so that the ride does not get stuck there.
+            bool permitted = current.path_type == Constants.PATH_STREET && DirectionAllowsEntry(current.travel_direction, !v.forward);
+            if ((!permitted && v != RiddenVehicle) || !roads.TryGetValue(v.pathId, out next)) return null;
             nextForward = !v.forward;
         }
         else
@@ -1008,12 +1010,12 @@ public partial class VehicleManager : MonoBehaviour
                     if (ranks.TryGetValue(State(candidates[i].road.data.path_id, candidates[i].forward), out int rank) && rank < best)
                     { best = rank; chosen = i; }
             }
-            if (v == DrivenVehicle) chosen = ChooseDriveCandidate(v);
+            if (v == DrivenVehicle) chosen = ChooseDriveCandidate(v, out turns);
             next = candidates[chosen].road; nextForward = candidates[chosen].forward;
         }
         var merge = pathManager.GetMotorwayMerge(node);
         int lane = merge != null ? merge.TargetLane(current.path_id, next.data.path_id, v.lane, CityInfoStore.TrafficHand) : v.lane;
-        return new NextRoad { road = next, forward = nextForward, lane = Mathf.Clamp(lane, 0, next.lanes.Count - 1) };
+        return new NextRoad { road = next, forward = nextForward, turns = turns, lane = Mathf.Clamp(lane, 0, next.lanes.Count - 1) };
     }
 
     private bool Transition(Vehicle v)
@@ -1030,7 +1032,7 @@ public partial class VehicleManager : MonoBehaviour
             return v.fading;
         }
         if (v == FollowedVehicle) followRun.index++;
-        if (v == DrivenVehicle) { RequestedDrivePath = -1; manualBranchPath = -1; }
+        if (v == DrivenVehicle) signalUsed = next.turns;
         int path = next.road.data.path_id;
         if (path != v.pathId) { v.previousPath2 = v.previousPath; v.previousPath = v.pathId; }
         v.Sample(out Vector3 p0, out Vector3 t0);
@@ -1142,7 +1144,8 @@ public partial class VehicleManager : MonoBehaviour
     private void Despawn(int index)
     {
         var v = active[index];
-        if (v == DrivenVehicle) { DrivenVehicle = null; manualVelocity = 0f; manualBranchPath = -1; manualBranches.Clear(); }
+        if (v == DrivenVehicle) ForgetManualDrive();
+        if (v == RiddenVehicle) RiddenVehicle = null;
         if (v == FollowedVehicle) EndFollowRun();
         if (v.go != null)
         {

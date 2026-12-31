@@ -45,6 +45,10 @@ public abstract class RideTarget
     public virtual bool IsManual => false;
     /// <summary>True for aircraft in manual mode, where driver right-drag turns the heading directly like fly mode.</summary>
     public virtual bool SteersWithLook => false;
+    /// <summary>Whether A/D set the turn signal in manual mode, by which the vehicle picks its branches.</summary>
+    public virtual bool CanSignal => false;
+    /// <summary>Turn signal: -1 left, 0 off, 1 right. The vehicle switches it off after the turn.</summary>
+    public virtual int Signal { get => 0; set { } }
     /// <summary>Short English caption shown in ModeTextDisplay while riding, or empty when none.</summary>
     public virtual string RideCaption => "";
     public virtual void SetManual(bool enabled) { }
@@ -119,6 +123,8 @@ public sealed class VehicleRide : MonoBehaviour
     public static bool IsInCabin => Instance != null && Instance.cabin != null && Instance.cabin.Visible;
     public static string[] KeepWindowTypes => IsRiding ? PanelWindow : null;
     public static string RideCaption => IsRiding ? (Instance.lastCaption ?? "") : "";
+    /// <summary>Turn signal of the ridden vehicle: -1 left, 0 off, 1 right.</summary>
+    public static int Signal => IsRiding ? Instance.target.Signal : 0;
 
     private RideTarget target;
     private Dictionary<string, object> state = new() { ["alive"] = false };
@@ -147,7 +153,7 @@ public sealed class VehicleRide : MonoBehaviour
         return Instance;
     }
 
-    private void Awake() { Instance = this; }
+    private void Awake() { Instance = this; gameObject.AddComponent<TurnSignalHud>(); }
     private void OnDestroy() { RemoveCabin(); UnbindEvents(); if (Instance == this) Instance = null; }
 
     public static bool TryGetLoadCenter(out Vector3 center)
@@ -242,6 +248,7 @@ public sealed class VehicleRide : MonoBehaviour
         ApplyCamera();
         RefreshCaption(true);
         EmitState(false);
+        WindowUtil.BringToForeground();
     }
 
     /// <summary>Toggle manual control while riding. Bringing Unity forward lets WASD/RF keys work immediately after clicking the panel button.</summary>
@@ -300,7 +307,6 @@ public sealed class VehicleRide : MonoBehaviour
         TrafficClock.SetPaused(false);
         RefreshCaption(true);
         CameraCellChecker.Instance?.ResetViewState();
-        WindowUtil.BringToForeground();
         return true;
     }
 
@@ -357,10 +363,20 @@ public sealed class VehicleRide : MonoBehaviour
         if (riding && view != RideView.Outside) HandleLookAround();
         if (riding && target.IsManual)
         {
+            HandleSignal();
             target.UpdateManual(Time.deltaTime * TrafficClock.Scale, cam);
             RefreshCaption(false);
         }
         if (Time.unscaledTime >= nextState) { EmitState(false); UpdatePassengers(); }
+    }
+
+    /// <summary>A/D work like the lever: pressing the side that is already on switches it off.</summary>
+    private void HandleSignal()
+    {
+        if (!Application.isFocused || !target.CanSignal) return;
+        int side = InputUtil.KeyWasPressedThisFrame(Key.A) || InputUtil.KeyWasPressedThisFrame(Key.LeftArrow) ? -1
+            : InputUtil.KeyWasPressedThisFrame(Key.D) || InputUtil.KeyWasPressedThisFrame(Key.RightArrow) ? 1 : 0;
+        if (side != 0) target.Signal = target.Signal == side ? 0 : side;
     }
 
     private void RefreshCaption(bool force)
