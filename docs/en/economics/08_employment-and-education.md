@@ -25,6 +25,8 @@ Skills have boundaries that only education can cross, and skills place workers i
 
 A facility's employment quota (`quota`) and employed labor (`total_labor`) measure effective labor, rather than people. Skills and working hours change the productive contribution of the same headcount. Education therefore improves the city's productive capacity.
 
+Staffed public facilities include a reserve in their employment quotas to cover departures. Facilities that require advanced skills also recruit extra specialists within that quota. An unfilled reserve alone does not reduce planned output as long as the facility has enough labor to operate.
+
 Public facility employment is also constrained by city budgets. Longer scheduled hours increase labor but reduce leisure and burden health ([budgets](15_budgets.md), [scores and achievements](16_scores-and-achievements.md)).
 
 ## 8.4. Education
@@ -37,5 +39,7 @@ Highly skilled workers are normally developed through local higher education. Un
 
 ## 8.5. Highly skilled workers
 
-A highly skilled worker has reached a set level in office work, sales, science and technology, or medicine, the skills offered as university majors. General education and physical labor have no highly skilled tier. Citizens reach this level by studying a specialty at university after basic education; work experience alone is insufficient. Some facilities, including medical facilities and advanced factories, can operate only to the extent that they employ highly skilled workers in the relevant field. Adding general workers cannot replace those specialists.
+A highly skilled worker has reached a set level in office work, sales, science and technology, or medicine, the skills offered as university majors. General education and physical labor have no highly skilled tier. Citizens reach this level by studying a specialty at university after basic education. Work experience alone is insufficient. A shortage of specialists in the relevant field limits output at facilities such as hospitals and advanced factories. Adding general workers cannot replace those specialists.
+
+Public facilities plan production based on recent specialist staffing levels to prevent sharp drops in supply during temporary vacancies. Planned output falls gradually if vacancies persist and takes time to recover after they are filled.
 
