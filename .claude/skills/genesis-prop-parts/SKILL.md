@@ -167,7 +167,7 @@ description: City Genesisの地形プロップ3Dモデル(森の木・岩・茂�
 道路車両・編成車両の制作にも共通のBlender基盤を使うが、保存先は `blender/vehicles.blend` と `Assets/Models/Vehicles/{車種}/{モデル名}.fbx`。自由配置の別名を持つモデルは数値ID 308〜333・350〜367・370〜395で `prop_master` にも登録する。工事車両15の別名はダンプカー15/0の363のみで、15/1〜3とフェリー30/0は走行専用。制作前に公開 `geometries/O_車両の走行描画.md` と `unity/Assets/Scripts/Vehicles/AGENTS.md`、モデルの前提を書いた `Vehicles/VehicleModelResolver.cs` のコメントを読む。
 
 - 原点は接地面・水平中心、Blender -Yが前方。1FBX=1メッシュで既存の車両用 `PROP_*` 材質を共有する。
-- 乗用車・バンの車体とトラックの運転台（工事車両15/0・15/1・15/3を含む）の塗装には `SLOT_CAR_PAINT_{色}` の材質を使う。Unityがこの名前で始まる材質を1台ごとの色へ塗り替えるので、ナンバー・ホイール・荷台や、黄色を固定するクレーン車15/2には使わない。色は自由配置の別名で見える既定の色で、粗さと金属度は全色で揃える。
+- 乗用車・バンの車体とトラックの運転台（工事車両15/0・15/1・15/3を含む）の塗装には、遠景は `SLOT_CAR_PAINT_{色}`、通常・接写は光沢の `SLOT_CAR_PAINT_GLOSS_{色}` の材質を使う。Unityがこの名前で始まる材質を1台ごとの色へ塗り替えるので、ナンバー・ホイール・荷台や、黄色を固定するクレーン車15/2には使わない。色は自由配置の別名で見える既定の色で、粗さと金属度は全色で揃える。光沢の塗装と窓 `MAT_CAR_GLASS` は、FBXの `.meta` で `Assets/Models/Materials` の同名の材質を割り当てる(取り込みで金属度が失われるため)。
 - 先頭・後尾は数値バリアント、中間は `middle` / `middle_{外観}`(外観0が `middle`)。貨物22の貨車は `wagon` / `wagon_1` / `wagon_2`。最後尾の反転はUnityが行う。
 - 外観候補は `Resources/Config/model_weights.json`(Unity の `Tools/Asset Packs/Update Standard Model Weights` で実在のモデルから作り直す)、路線種別の車種は transit_master の `vehicle_type`、貨車の対応は `transit_vehicle_models.json`。既存IDを確認して登録する。
 - トラック11は、出入りする建物の扱う品目で外観を選ぶ(`Resources/Config/truck_bodies.json`)。外観を足す・番号を変えるときは対応表も直す。exportのカテゴリは `vehicles`、検証対象は `Assets/Models/Vehicles/{車種}`、ギャラリーは `Vehicles`。Unity回帰は `Tests/Vehicles/run.ps1 -TransitOnly`。自動生成されたResourcesラッパーとFBXのGUIDが対応することを確認する。

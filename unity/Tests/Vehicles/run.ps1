@@ -50,7 +50,7 @@ foreach ($relativeRoot in @('Assets/Models/Props','Assets/Resources/Models/Props
 $materials = 'Assets/Models/Materials'
 $destination = Join-Path $qaRoot $materials
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
-foreach ($filter in 'SLOT_CAR_PAINT_*.mat*', 'MAT_CAR_GLASS.mat*') {
+foreach ($filter in 'SLOT_CAR_PAINT_*.mat*', 'MAT_CAR_GLASS.mat*', 'MAT_CAR_GLOSS_*.mat*') {
     Get-ChildItem -LiteralPath (Join-Path $unityRoot $materials) -Filter $filter -File |
         Copy-Item -Destination $destination -Force
 }

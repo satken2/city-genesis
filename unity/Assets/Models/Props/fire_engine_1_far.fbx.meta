@@ -3,7 +3,12 @@ guid: 9dc9875b3a7e43d8bb274457fcda40d8
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CAR_GLOSS_RED
+    second: {fileID: 2100000, guid: c2bde74081a64c2a96c68b4974863e59, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

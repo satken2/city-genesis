@@ -12,6 +12,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_CAR_GLOSS_BLACK
+    second: {fileID: 2100000, guid: 32f7052fd81c4125b9d6f0c21aa727f9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_CAR_GLOSS_WHITE
+    second: {fileID: 2100000, guid: 81bb82d7dc7341d39eea932652485354, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_ZINC_ROOF
     second: {fileID: 2100000, guid: bf8085b165e04a5cba2b0cd764dac0ac, type: 2}
   materials:

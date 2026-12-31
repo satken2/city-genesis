@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_CAR_GLOSS_RED
+    second: {fileID: 2100000, guid: c2bde74081a64c2a96c68b4974863e59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_GLASS_CURTAIN
     second: {fileID: 2100000, guid: 3882a9be227645409476412b2f11b740, type: 2}
   - first:

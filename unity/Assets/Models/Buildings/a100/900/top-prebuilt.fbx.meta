@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MAT_CAR_GLASS
+    second: {fileID: 2100000, guid: 1c647862eb521104296844a7b3c148a0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: MAT_GLASS_CURTAIN
     second: {fileID: 2100000, guid: 3882a9be227645409476412b2f11b740, type: 2}
   - first:
@@ -24,6 +29,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: MAT_LIMESTONE_CREAM
     second: {fileID: 2100000, guid: 2890d208949a9e72590cfd6dac35b54c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAT_SHRUB_GREEN
+    second: {fileID: 2100000, guid: 083309c309fc4ae8bdee4d157406af62, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -47,8 +57,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MAT_SHRUB_GREEN
-    second: {fileID: 2100000, guid: 083309c309fc4ae8bdee4d157406af62, type: 2}
+      name: SLOT_CAR_PAINT_GLOSS_BLUE
+    second: {fileID: 2100000, guid: 2771701d577a60e458af32253e79d1f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_CAR_PAINT_GLOSS_CREAM
+    second: {fileID: 2100000, guid: 81c064361c0843a787e014e1812e8ae7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_CAR_PAINT_GLOSS_GREEN
+    second: {fileID: 2100000, guid: 9e45c1a6288b408ca84ae94be7b49ae2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SLOT_CAR_PAINT_GLOSS_WHITE
+    second: {fileID: 2100000, guid: 5c202e8d372441dd9945d55bb53f6b53, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
