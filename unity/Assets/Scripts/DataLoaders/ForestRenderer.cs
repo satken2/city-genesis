@@ -8,6 +8,7 @@ public sealed class ForestRenderer : IDisposable
 {
     public static float DetailDistance => GraphicsConfig.DetailModels ? GraphicsConfig.TreeDetailDistance * GraphicsConfig.FarDistanceScale : 0f;
     public const float TransitionWidth = 30f;
+    private const float ShadowDistance = 150f;
     public const int CandidateBudget = 2000000;
     readonly ComputeShader compute;
     readonly Shader shader, foliageShader;
@@ -67,6 +68,7 @@ public sealed class ForestRenderer : IDisposable
     public sealed class Group : IDisposable
     {
         public readonly Vector2Int cell;
+        public readonly bool groundShadow;
         public readonly PropRenderModel model;
         public GraphicsBuffer points;
         public int instanceCount; // End of the assigned ranges; the rest of the buffer is unassigned and zero.
@@ -81,9 +83,11 @@ public sealed class ForestRenderer : IDisposable
         readonly Action<Group> released;
         bool layoutDirty;
 
-        public Group(Vector2Int cell, PropRenderModel model, Action<Group> released)
+        public Group(Vector2Int cell, int type, PropRenderModel model, Action<Group> released)
         {
             this.cell = cell; this.model = model; this.released = released;
+            groundShadow = ForestOverview.Covers(type);
+            properties.SetFloat("_UseGroundShadow", groundShadow ? 1f : 0f);
         }
 
         public void Attach(Patch p)
@@ -174,7 +178,7 @@ public sealed class ForestRenderer : IDisposable
         var groupKey = (cell, p.sourceId, p.type);
         if (!groups.TryGetValue(groupKey, out var group))
         {
-            groups.Add(groupKey, group = new Group(cell, model, g => { groups.Remove(groupKey); g.Dispose(); }));
+            groups.Add(groupKey, group = new Group(cell, p.type, model, g => { groups.Remove(groupKey); g.Dispose(); }));
             // 同じ個体の幹と葉、通常と遠景には共通の倍率を掛ける。岩などの散布物は変形しない。
             group.properties.SetFloat("_VaryTreeShape", model.normal.Exists(part => part.material.shader == foliageShader) ? 1f : 0f);
             // 幹の長さや樹高に左右されないよう、遠景の葉だけの範囲で陰影の中心と高さを決める。
@@ -335,7 +339,10 @@ public sealed class ForestRenderer : IDisposable
     {
         int draws = 0;
         float shadowDistance = castShadows ? PropRenderPolicy.ShadowDistance : 0f;
-        foreach (var group in groups.Values) draws += Draw(group, camera, planes, shadowDistance, ref shadowInstances);
+        float forestDistance = GraphicsConfig.SunShadows ? Mathf.Min(ShadowDistance, shadowDistance) : 0f;
+        Shader.SetGlobalFloat("_ForestShadowDistance", forestDistance);
+        foreach (var group in groups.Values)
+            draws += Draw(group, camera, planes, group.groundShadow ? forestDistance : shadowDistance, ref shadowInstances);
         return draws;
     }
 
@@ -345,7 +352,8 @@ public sealed class ForestRenderer : IDisposable
         Vector3 position = camera.transform.position;
         // Off-view groups that cast shadows are submitted too; Unity culls them from the view by worldBounds.
         bool shadows = PropRenderPolicy.WithinShadowDistance(g.bounds, position, shadowDistance);
-        if (!shadows && !GeometryUtility.TestPlanesAABB(planes, g.bounds)) return 0;
+        bool inView = GeometryUtility.TestPlanesAABB(planes, g.bounds);
+        if (!shadows && !inView) return 0;
         float nearest = Mathf.Sqrt(g.bounds.SqrDistance(position));
         if (nearest > DrawLodConfig.PropHiddenEnterDistance + g.model.Radius) return 0;
         g.FlushClears();
@@ -365,32 +373,42 @@ public sealed class ForestRenderer : IDisposable
         // Near and Far use the same fixed random values when switching, avoiding duplicate rendering or boundary bands.
         float detail = distance + transition * .5f;
         float detailSquared = detail * detail;
-        if (nearest < detail && (!LodCamera.Fast || g.bounds.SqrDistance(start) < detailSquared))
+        bool normal = nearest < detail && (!LodCamera.Fast || g.bounds.SqrDistance(start) < detailSquared);
+        bool patchFarShadows = g.groundShadow && shadows;
+        if (normal || patchFarShadows)
             foreach (var p in g.Members)
             {
-                if (!p.ready || p.hidden || p.bounds.SqrDistance(position) >= detailSquared) continue;
+                if (!p.ready || p.hidden) continue;
+                float patchDistanceSquared = p.bounds.SqrDistance(position);
+                bool patchShadows = patchDistanceSquared < shadowDistance * shadowDistance;
+                // 遠景の色はセルでまとめる。影までセル全体を送ると、境界にかかるだけで全候補の頂点処理が走る。
+                if (patchFarShadows && patchShadows)
+                    draws += DrawParts(g, g.model.far, camera, 1, ShadowCastingMode.ShadowsOnly, p.offset, p.count, p.bounds, ref shadowInstances);
+                if (!normal || patchDistanceSquared >= detailSquared) continue;
                 if (LodCamera.Fast && p.bounds.SqrDistance(start) >= detailSquared) continue;
-                bool patchShadows = PropRenderPolicy.WithinShadowDistance(p.bounds, position, shadowDistance);
                 if (!patchShadows && !GeometryUtility.TestPlanesAABB(planes, p.bounds)) continue;
-                draws += DrawParts(g, g.model.normal, camera, 0, patchShadows, p.offset, p.count, p.bounds, ref shadowInstances);
+                var mode = patchShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+                draws += DrawParts(g, g.model.normal, camera, 0, mode, p.offset, p.count, p.bounds, ref shadowInstances);
             }
-        draws += DrawParts(g, g.model.far, camera, 1, shadows, 0, g.instanceCount, g.bounds, ref shadowInstances);
+        var farMode = shadows && !patchFarShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+        if (inView || farMode == ShadowCastingMode.On)
+            draws += DrawParts(g, g.model.far, camera, 1, farMode, 0, g.instanceCount, g.bounds, ref shadowInstances);
         return draws;
     }
 
-    int DrawParts(Group g, List<PropRenderModel.Part> parts, Camera camera, int lod, bool shadows, int offset, int count, Bounds bounds, ref int shadowInstances)
+    int DrawParts(Group g, List<PropRenderModel.Part> parts, Camera camera, int lod, ShadowCastingMode mode, int offset, int count, Bounds bounds, ref int shadowInstances)
     {
         int draws = 0;
         g.properties.SetInteger("_ForestLod", lod);
         g.properties.SetInteger("_ForestPointOffset", offset);
         foreach (var part in parts)
         {
-            if (shadows) shadowInstances += count;
+            if (mode != ShadowCastingMode.Off) shadowInstances += count;
             g.properties.SetMatrix("_PartLocal", part.local);
             g.properties.SetMatrix("_PartNormal", part.local.inverse.transpose);
             var rp = new RenderParams(MaterialFor(part.material)) { camera = camera, worldBounds = bounds,
                 matProps = g.properties, receiveShadows = true,
-                shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off };
+                shadowCastingMode = mode };
             Graphics.RenderMeshPrimitives(rp, part.mesh, part.submesh, count);
             draws++;
         }

@@ -34,7 +34,7 @@ Shader "CityGenesis/Forest"
         float3 _ForestCamera;
         float4 _ForestCrown; // xyz は遠景の葉の中心、w は樹冠の半分の高さの逆数。
         float4 _ForestDetailStart; // xyz は移動前の位置、w は高速移動中だけ 1。
-        float _DetailDistance, _TransitionWidth, _MaxDistance, _VaryTreeShape;
+        float _DetailDistance, _TransitionWidth, _MaxDistance, _VaryTreeShape, _UseGroundShadow;
         int _ForestLod, _ForestPointOffset;
         float3 _LightDirection;
         struct Attributes { float3 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
@@ -46,7 +46,7 @@ Shader "CityGenesis/Forest"
             float s,c; sincos(angle,s,c);
             return float3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);
         }
-        Varyings ForestVertex(Attributes input, uint id : SV_InstanceID)
+        Varyings TransformForestVertex(Attributes input, uint id, bool shadow)
         {
             Varyings o = (Varyings)0;
             ForestPoint p = _ForestPoints[id + _ForestPointOffset];
@@ -59,6 +59,9 @@ Shader "CityGenesis/Forest"
                 near = dot(delta, delta) < threshold * threshold;
             }
             float modelWeight = ForestModelWeight(p.positionScale.xyz, _ForestCamera);
+            // 小区画が境界をまたいでも、木の接地点で影だけを切り替える。通常と遠景は同じ乱数を使う。
+            if (shadow && _UseGroundShadow > .5)
+                modelWeight = min(modelWeight, 1 - ForestShadowFade(distance));
             if (p.rotationVisible.y < .5 || distance >= _MaxDistance || near != (_ForestLod == 0)
                 || modelWeight <= p.rotationVisible.w)
             {
@@ -92,6 +95,10 @@ Shader "CityGenesis/Forest"
             o.card = float3(input.uv, (1 - input.color.a) * _Foliage);
             return o;
         }
+        Varyings ForestVertex(Attributes input, uint id : SV_InstanceID)
+        {
+            return TransformForestVertex(input, id, false);
+        }
         half4 ForestFragment(Varyings input) : SV_Target
         {
             // 配置だけを独自処理とし、陰影は本編のURP Litと、葉は他の木の Foliage と共通にする。
@@ -122,7 +129,7 @@ Shader "CityGenesis/Forest"
         }
         Varyings ShadowVertex(Attributes input, uint id : SV_InstanceID)
         {
-            Varyings o = ForestVertex(input,id);
+            Varyings o = TransformForestVertex(input, id, true);
             if (o.positionCS.w == 1 && all(o.positionCS.xyz == 2)) return o;
             o.positionCS = TransformWorldToHClip(ApplyShadowBias(o.positionWS,o.normalWS,_LightDirection));
             #if UNITY_REVERSED_Z

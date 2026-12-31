@@ -31,6 +31,7 @@ public sealed class ForestOverview : IDisposable
     private ulong publishedHash;
     private bool disposed;
     public bool Ready => coverage != null;
+    public static bool Covers(int type) => type == 1 || type == 2;
 
     public static Raster Build(ForestOverviewResponse response, TerrainManager.BackgroundHeightSnapshot background, CancellationToken cancel)
     {
@@ -38,7 +39,7 @@ public sealed class ForestOverview : IDisposable
         Rect bounds = new Rect();
         foreach (var scatter in response.scatters ?? new List<PropScatterItem>())
         {
-            if (scatter.prop_type != 1 && scatter.prop_type != 2) continue;
+            if (!Covers(scatter.prop_type)) continue;
             foreach (var region in PropGeometry.Parse(scatter.region))
             {
                 bounds = regions.Count == 0 ? region.bounds : Union(bounds, region.bounds);

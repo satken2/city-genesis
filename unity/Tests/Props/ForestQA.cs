@@ -391,6 +391,49 @@ public static partial class PropsQA
         UnityEngine.Object.DestroyImmediate(correct);
     }
 
+    static Color32[] shadowOffPixels;
+    static void PrepareForestShadowTest()
+    {
+        // 平地では高度100mで木の影だけを、山では影の距離外から地表の陰りだけを比較する。
+        if (renderFrame == 1 || renderFrame == 2)
+            asm.GetType("GraphicsConfig").GetField("PropShadows").SetValue(null, renderFrame == 2);
+        if (renderStage != 7) return;
+        if (renderFrame == 1)
+        {
+            GameObject.Find("Sun").GetComponent<Light>().shadows = LightShadows.Hard;
+            camera.transform.SetPositionAndRotation(new Vector3(250, 100, 250), Quaternion.Euler(90, 0, 0));
+        }
+        if (renderFrame == 3)
+        {
+            GameObject.Find("Sun").GetComponent<Light>().shadows = LightShadows.None;
+            camera.transform.position = new Vector3(250, 200, -280);
+            camera.transform.LookAt(new Vector3(250, 0, 320));
+        }
+    }
+
+    static void CheckForestShadow(bool enabled)
+    {
+        Check(Shader.GetGlobalFloat("_ForestShadowDistance") == (enabled ? 150f : 0f), "Forest shadow distance or toggle");
+        int shadows = (int)managerType.GetProperty("SubmittedShadowInstances").GetValue(manager);
+        Check((shadows > 0) == (enabled && renderStage == 7), "Forest caster range or toggle");
+        // 画面左の立体の木が残る側で、木の隙間にだけ地表の陰りが出ることを確かめる。
+        var previous = RenderTexture.active;
+        RenderTexture.active = camera.targetTexture;
+        var sample = new Texture2D(300, 180, TextureFormat.RGB24, false);
+        sample.ReadPixels(new Rect(270, 310, 300, 180), 0, 0);
+        var pixels = sample.GetPixels32();
+        RenderTexture.active = previous;
+        UnityEngine.Object.DestroyImmediate(sample);
+        if (!enabled) { shadowOffPixels = pixels; return; }
+        int darker = 0;
+        for (int i = 0; i < pixels.Length; i++)
+            if (shadowOffPixels[i].g - pixels[i].g > 4) darker++;
+        string kind = renderStage == 7 ? "real-time at 100m" : "ground coverage";
+        results.Add($"Forest {kind}: {shadows} shadow instances, {darker}/{pixels.Length} darker pixels");
+        Check(darker > 100 && darker < pixels.Length * .9f, "Missing or excessive forest shadow: " + kind);
+        shadowOffPixels = null;
+    }
+
     static void SetupForestBoundaryRender()
     {
         foreach(Material material in ((IDictionary)Field(Field(manager,"forestRenderer"),"materials")).Values)

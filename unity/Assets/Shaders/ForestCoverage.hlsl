@@ -6,6 +6,7 @@ float4 _ForestCoverageRect, _ForestDetailRect;
 float4 _ForestPineColor, _ForestLeafColor;
 float _ForestOverviewEnabled;
 float _ForestModelDistance;
+float _ForestShadowDistance;
 
 float ForestDetailAt(float2 position)
 {
@@ -56,6 +57,12 @@ float ForestSurfaceWeight(float3 position)
     return ForestSurfaceWeight(position, float3(0, 1, 0));
 }
 
+// 木ごとの影を最後の1割で間引き、同じ割合だけ地表の影を濃くする。
+float ForestShadowFade(float cameraDistance)
+{
+    return smoothstep(.9 * _ForestShadowDistance, _ForestShadowDistance, cameraDistance);
+}
+
 // 樹冠の隙間から見えている地面に落ちる木の影(明度倍率)。
 // 影は葉の色に置き換えず、元の地表色(砂・雪・草など)のまま暗くする。
 float ForestGroundShadow(float2 coverage, float3 position, float3 normalWS)
@@ -63,6 +70,7 @@ float ForestGroundShadow(float2 coverage, float3 position, float3 normalWS)
     float open = saturate((1 - coverage.r) * (1 - coverage.g));
     float lightCos = max(dot(normalWS, _MainLightPosition.xyz), .25);
     float sunOpen = pow(max(open, 1e-5), 1 / lightCos);
-    return lerp(1, lerp(.55, 1, sunOpen), ForestOverviewBlend(position));
+    float weight = max(ForestOverviewBlend(position), ForestShadowFade(distance(position, _WorldSpaceCameraPos)));
+    return lerp(1, lerp(.55, 1, sunOpen), weight);
 }
 #endif

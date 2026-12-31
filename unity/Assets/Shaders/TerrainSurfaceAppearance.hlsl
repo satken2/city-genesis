@@ -394,11 +394,11 @@ half4 CliffTerrainFragmentPBR(InputData inputData, half3 albedo, half metallic, 
     float2 uv = inputData.positionWS.xz / 3.4;
     float width = max(length(ddx(uv)), length(ddy(uv)));
     half4 color = UniversalFragmentPBR(inputData, albedo, metallic, specular, smoothness, occlusion, emission, alpha);
+    // 立体の木が残る距離でも、リアルタイムの影が届かない地面には被覆率から求めた影を乗せる。
+    if (_ForestShadowDistance > 0 && coverage.r + coverage.g > 0)
+        color.rgb *= (half)lerp(1, ForestGroundShadow(coverage, inputData.positionWS, cliffGeoNormalWS), 1 - riverBed);
     if (forest > .001)
     {
-        // 樹冠の隙間から見える地面は葉の色に置き換えず、元の地表色のまま木の影で暗くする。
-        float groundShade = lerp(1, ForestGroundShadow(coverage, inputData.positionWS, cliffGeoNormalWS), 1 - riverBed);
-        color.rgb *= (half)groundShade;
         half3 leaf = lerp(_ForestPineColor.rgb, _ForestLeafColor.rgb, coverage.g / max(.001, coverage.r + coverage.g));
         // 枝先の凹凸で樹冠の縁も崩す。画素より小さくなるときは色と輪郭を一緒に平均化する。
         float fleck = (TerrainMacroNoise(mul(float2x2(4, -5, 5, 4), uv)) - .5) * (1 - smoothstep(.1, .4, width));

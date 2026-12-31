@@ -756,9 +756,19 @@ public static partial class PropsQA
                     camera.transform.position += Vector3.right * (renderFrame % 2 == 1 ? .75f : -.75f);
                 asm.GetType("LodCamera").GetMethod("Sample").Invoke(null, new object[]{camera, renderFrame / 60d, 1f / 60f, false});
             }
+            bool shadowTest = renderStage == 7 || renderStage == 10;
+            if (shadowTest && renderFrame < 4) PrepareForestShadowTest();
             renderTimer.Restart();
             managerType.GetMethod("LateUpdate",flags).Invoke(manager,null);camera.Render();
             renderTimer.Stop();
+            if (renderStage >= 6 && renderFrame == 0)
+            {
+                int shadows = (int)managerType.GetProperty("SubmittedShadowInstances").GetValue(manager);
+                if (renderStage == 6) Check(shadows > 0, "Nearby forest lost shadow casters");
+                if (renderStage == 7 || renderStage == 10) Check(shadows == 0, "Distant forest submitted shadow casters");
+            }
+            if (shadowTest && (renderFrame == 1 || renderFrame == 2))
+                CheckForestShadow(renderFrame == 2);
             if (nearForest && renderFrame <= 3)
             {
                 int batches = (int)managerType.GetProperty("SubmittedForestBatches").GetValue(manager);
