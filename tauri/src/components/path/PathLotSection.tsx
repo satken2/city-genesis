@@ -23,7 +23,7 @@ const PRESET_AREAS = SIZE_PRESETS.map((preset) => ({ nameKey: preset.nameKey, ar
  */
 export function defaultLotAreaForVariant(variant: Pick<PathMasterEntry, "lanes"> | null | undefined): number {
   const lanes = variant?.lanes ?? 1;
-  if (lanes >= 6) return PRESET_AREAS[3].area;
+  if (lanes >= 6) return PRESET_AREAS[4].area;
   if (lanes >= 4) return PRESET_AREAS[2].area;
   return PRESET_AREAS[1].area;
 }
