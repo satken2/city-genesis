@@ -177,6 +177,7 @@
       "buildingAnimations": "Gebouwanimaties",
       "buildingFade": "Gebouwen infaden",
       "vehicles": "Auto's",
+      "carYielding": "Auto's verlenen voorrang",
       "pedestrians": "Voetgangers",
       "signText": "Tekst op borden"
     }

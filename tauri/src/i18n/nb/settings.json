@@ -177,6 +177,7 @@
       "buildingAnimations": "Bygningsanimasjoner",
       "buildingFade": "Inntoning av bygninger",
       "vehicles": "Biler",
+      "carYielding": "Biler viker for hverandre",
       "pedestrians": "Fotgjengere",
       "signText": "Skilttekst"
     }

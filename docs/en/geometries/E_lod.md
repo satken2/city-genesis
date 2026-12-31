@@ -10,7 +10,7 @@ Unity independently decides which cells remain resident, how terrain is rendered
 | Terrain rendering | `TerrainManager` / Unity Terrain | Current-elevation tiles in resident cells; overview land and background terrain outside |
 | Grounding | `Utils.GetGroundHeight` | Displayed terrain tiles, falling back to citywide current elevation or background terrain |
 | Detail generation timing | `CameraCellChecker` / `LodCamera` | Camera translation, rotation, zoom speed, and time at rest |
-| Building and road draw LOD | `DrawLodEvaluator` | Screen coverage for Close and physical distance for Normal |
+| Building and road draw LOD | `DrawLodEvaluator` | Screen coverage for Close and physical distance for Normal (buildings also use screen coverage) |
 | Props | `PropManager` | Screen size and physical distance |
 | Generation time budget | `RenderWorkScheduler` | Total synchronous work across generators |
 
@@ -51,7 +51,7 @@ Use `Utils.GetGroundHeight` for CPU ground queries. It returns visible tile heig
 Buildings and roads choose Close, Normal, or Far individually. Props also support Hidden.
 
 - Close uses projected size as a fraction of screen height. Buildings use the diameter of a sphere enclosing their footprint and height. Roads use their width. Close has no separate distance or altitude cap. Costly Close assemblies are limited to a few of the nearest qualifying objects.
-- When Close does not apply, the 3D distance to the building center or the nearest point on the road's anchor polyline determines Normal or Far. This includes height differences even in orthographic views. Separate promotion and demotion thresholds for both screen coverage and distance prevent oscillation.
+- When Close does not apply, the 3D distance to the building center or the nearest point on the road's anchor polyline determines Normal or Far. This includes height differences even in orthographic views. A building within that distance still stays at Far while it appears small on screen, so dense low-rise neighborhoods do not generate large amounts of indistinguishable detail. Separate promotion and demotion thresholds for both screen coverage and distance prevent oscillation.
 
 `LodCamera` estimates camera speed relative to screen height. During fast motion, new buildings and roads start at Far while existing geometry stays in place to avoid mass rebuilds. As the camera slows, new objects can use Normal. Once the camera settles, the renderer reevaluates candidates for promotion to Close. Objects already shown at Close retain it during small camera adjustments while they meet the screen coverage and other retention criteria. Building detail generation waits until the building bounds intersect the view. Turning in place also updates the visible set.
 
@@ -71,9 +71,13 @@ Area placements, except near-only types, are scattered on the GPU. Other props t
 
 ## Generation budget and lifetime
 
-All generators share a time budget for each frame. While the camera moves, generation uses a fixed fraction of the frame time. Once the camera settles, the budget gradually increases while the game maintains the target frame time and shrinks as the load rises. Initial loading uses a larger budget while the scene is hidden.
+All generators share a time budget for each frame. While the camera moves, generation uses a fixed fraction of the frame time. Once the camera settles, the budget grows gradually and allows longer frames to bring details into view sooner. The budget shrinks under heavy load and returns to its moving-camera allocation as soon as the camera moves again. Initial loading uses a larger budget while the scene is hidden.
 
-Start and stop generation coroutines through `RenderWorkScheduler`. Do not call Unity's `StopCoroutine` directly: it does not dispose nested work. Stop work when its owning GameObject is disabled or destroyed. Publish terrain tiles, place parcels, and take in building data ahead of other work because object detail depends on terrain and building generation waits for parcels and building data. Once a building body is ready, its ground panels and paving run at the same priority as other building bodies. Site decorations, pedestrians and ambient vehicles use the budget left over by normal generation. Build large decorations before smaller details. At each stage of site work, prioritize ready buildings closest to the camera.
+Once the view has settled, spare time in the shared budget goes toward computing the outlines of flat ground for exterior features across the city. Initial loading and display can proceed before this work finishes. Changes to a building or parcel invalidate the corresponding result. At display time, the renderer also checks which edges need a grading strip against the detailed terrain. It runs the same calculation on demand when the result is missing or the conditions differ.
+
+Start and stop generation coroutines through `RenderWorkScheduler`. Do not call Unity's `StopCoroutine` directly: it does not dispose nested work. Stop work when its owning GameObject is disabled or destroyed. Publish terrain tiles, place parcels, and take in building data ahead of other work because object detail depends on terrain and building generation waits for parcels and building data. Once a building body is ready, its ground panels and paving run at the same priority as other building bodies. Site decorations, pedestrians and ambient vehicles use the budget left over by normal generation. Build large decorations before smaller details. At each stage of site work, prioritize ready buildings closest to the camera. When a displayed building is rebuilt in more detail, its previous shape stays visible until the exterior is complete, so that exterior runs at the same priority as building bodies.
+
+Road detail and building exteriors are generated for objects in view first. Objects out of view use only frames with budget left over after all visible work, including low-priority work, has run out. When the camera turns, the remaining work is reordered.
 
 GPU instancing groups building and road parts that share a model into 256 m squares based on each part's position. Even while buildings stay unchanged, parts entering or leaving the visible area or switching draw LOD cause the affected groups to be rebuilt.
 

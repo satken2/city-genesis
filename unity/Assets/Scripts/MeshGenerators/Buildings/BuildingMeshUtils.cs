@@ -963,8 +963,8 @@ public static class BuildingMeshUtils
     private const float RING_COLLINEAR_ANGLE_DEG = 5f;
 
     /// <summary>
-    /// Normalize polygon rings (building footprints/parcels, and the graded flat ground cut from them) for mesh generation. Backend polygons follow
-    /// the closed-ring contract (B_土地形状.md) and may contain a duplicate closing vertex (last=first),
+    /// Normalize polygon rings (building footprints/parcels, and the graded flat ground cut from them) for mesh generation. They
+    /// may contain a duplicate closing vertex (last=first),
     /// or nearly collinear intermediate vertices introduced by road cutouts and parcel shaping
     /// (buildings covering entire parcels inherit the same degeneracy because footprint=parcel polygon).
     /// Using these directly for wall/corner placement (one corner part per vertex) makes interior angles undefined

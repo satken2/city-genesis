@@ -31,6 +31,7 @@
     "resourceEdit": "Chọn loại tài nguyên rồi vẽ vùng trong chế độ xem 3D. Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để khép vùng. Sau đó kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh.",
     "resourceDetail": "Xem diễn biến trữ lượng, lượng phục hồi và sản lượng khai thác của tài nguyên.",
     "zoneEdit": {
+      "merge": "Nhấp vào khu vực muốn giữ lại, rồi nhấp vào khu vực muốn sáp nhập. Nhấp lại vào khu vực đầu tiên để bỏ chọn.",
       "create": {
         "block": "Ctrl+kéo tô khối phố có đường bao quanh để biến chúng cùng lô đất bên trong thành khu vực mới. Thả chuột là áp dụng. Kéo để di chuyển bản đồ, cuộn chuột để thu phóng.",
         "road": "Ctrl+kéo tô một bên đường để biến bên đường đó cùng các lô đất giáp nó thành khu vực mới. Thả chuột là áp dụng. Kéo để di chuyển bản đồ, cuộn chuột để thu phóng."

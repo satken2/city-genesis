@@ -177,6 +177,7 @@
       "buildingAnimations": "Animacje budynków",
       "buildingFade": "Płynne pojawianie budynków",
       "vehicles": "Samochody",
+      "carYielding": "Ustępowanie pierwszeństwa",
       "pedestrians": "Piesi",
       "signText": "Napisy na szyldach"
     }

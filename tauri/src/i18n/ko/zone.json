@@ -18,6 +18,7 @@
     "mergeFailed": "지구 통합에 실패했습니다(인접하지 않은 지구끼리는 통합할 수 없습니다)",
     "mergeNoRequest": "통합할 지구가 선택되지 않았습니다",
     "edit": {
+      "mergeTarget": "유지할 지구",
       "toolHeading": "편집 내용",
       "toolCreate": "새 지구 만들기",
       "toolExpand": "기존 지구 확장",

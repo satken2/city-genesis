@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Магистральные дороги",
       "allRoads": "Все дороги",
+      "infrastructure": "Инфраструктурные сети",
       "parcels": "Участки",
       "buildings": "Здания",
       "buildings3d": "Здания в 3D",
@@ -90,7 +91,8 @@
       "elevation": "Высоты",
       "contours": "Горизонтали",
       "grid": "Сетка",
-      "labels": "Подписи"
+      "labels": "Подписи",
+      "resources": "Подземные ресурсы"
     },
     "overlay": {
       "title": "Наложение",
@@ -99,13 +101,19 @@
       "transitAll": "Все",
       "heatmap": "Тепловая карта",
       "infra": "Инфраструктура",
-      "resources": "Подземные ресурсы",
       "industry": "Отрасли",
       "floors": "Этажность",
-      "landPrice": "Цена земли"
+      "landPrice": "Цена земли",
+      "buildable": "Участки под застройку",
+      "parcelZone": "Районы участков"
     },
-    "resources": {
-      "noData": "В этом городе нет подземных ресурсов"
+    "coloring": {
+      "floor": "Тип этажей",
+      "accidentRisk": "Риск ДТП",
+      "low": "ниже",
+      "high": "выше",
+      "few": "меньше",
+      "many": "больше"
     },
     "heatmap": {
       "sources": "Источники",

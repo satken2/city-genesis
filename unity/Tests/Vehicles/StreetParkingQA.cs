@@ -66,7 +66,7 @@ public static partial class VehicleQA
                     catalog.Add(model);
                 }
             }
-            Check(catalog.Count == 15, "Road parking model catalog must reuse all 15 existing car/van/truck variants");
+            Check(catalog.Count == 18, "Road parking model catalog must reuse all 18 existing car/van/truck variants");
             var count = layout.GetMethod("Count");
             Check((int)count.Invoke(null, new object[] { 0f, 20, 9 }) == 0, "Zero parking creates cars");
             Check((int)count.Invoke(null, new object[] { 7f, 20, 9 }) == 7, "Integer parking changed count");
@@ -117,14 +117,28 @@ public static partial class VehicleQA
                 }
                 Check(occupied > 0, "Two-lane street has no parking");
                 var lanes = New("RoadLaneLayout", 12f, 2f, .5f, 0f, 2, direction);
-                float laneWidth = (8f - occupied) / 2;
-                for (int i = 0; i < 2; i++)
+                foreach (int standing in new[] { 3, slots.Count })
                 {
-                    bool along = direction == 0 ? i == 0 : direction == 1;
-                    float lateral = (float)Call(lanes, "VehicleCenter", direction == 0 ? 0 : i, hand, 1, 1.075f, along, occupied);
-                    float fromCurb = 4f - lateral * (along ? 1 : -1) * expectedSide;
-                    Near(fromCurb, occupied + (i + .5f) * laneWidth, .001f, "Traffic is not centered in the remaining road");
-                    Check(fromCurb - 1.075f > occupied && fromCurb + 1.075f < 8f, "Moving car meets parking or sidewalk");
+                    var obstacles = Obstacles(slots, catalog, standing);
+                    for (int i = 0; i < 2; i++)
+                    {
+                        bool along = direction == 0 ? i == 0 : direction == 1;
+                        float lane = (float)Call(lanes, "VehicleCenter", direction == 0 ? 0 : i, hand, 1, 1.075f) * (along ? 1 : -1);
+                        bool kept = false;
+                        for (float s = 0; s <= 150; s += .5f)
+                        {
+                            float lateral = (float)Call(obstacles, "Avoid", s, lane, 1.075f);
+                            Check(Mathf.Abs(lateral) + 1.075f < 4f, "Moving car leaves the carriageway");
+                            for (int k = 0; k < standing; k++)
+                            {
+                                var size = (Vector3)Get(catalog[(int)Get(slots[k], "model")], "size");
+                                if (Mathf.Abs((float)Get(slots[k], "distance") - s) > size.z * .5f + 2.25f) continue;
+                                Check(lateral * expectedSide + 1.075f < (float)Get(slots[k], "offset") - size.x * .5f - .29f, "Moving car meets parked vehicles");
+                            }
+                            kept |= Mathf.Abs(lateral - lane) < .001f;
+                        }
+                        Check(kept || standing > 3, "Traffic never keeps its lane beside parked vehicles");
+                    }
                 }
                 foreach (int countLanes in new[] { 4, 6 })
                 {
@@ -213,24 +227,29 @@ public static partial class VehicleQA
             Call(manager,"Clear");
             Check(((IDictionary)Get(manager,"roads")).Count==0 && ((IList)Get(manager,"batches")).Count==0,"Session clear retains cars");
             RenderParkingPreview(flatSlots, templates, "parking-preview.png", new Vector3(32,45,18), new Vector3(0,0,61), 36);
+            // One car shown every 6 m on its way past a few parked vehicles, and one coming the other way.
             var traffic = new List<object>();
-            float parkingWidth = 0;
-            foreach (var p in flatSlots)
-            {
-                traffic.Add(p);
-                parkingWidth = Mathf.Max(parkingWidth, ((Vector3)Get(catalog[(int)Get(p,"model")],"size")).x + .02f);
-            }
-            var street = New("RoadLaneLayout",12f,2f,.5f,0f,2,0);
+            for (int i = 0; i < 4; i++) traffic.Add(flatSlots[i]);
+            var around = Obstacles(flatSlots, catalog, 4);
             foreach (bool along in new[] { true, false })
             {
-                var car = New("ParkedVehicleLayout+Placement");
-                float offset = (float)Call(street, "VehicleCenter", 0, 0, 1, 1.075f, along, parkingWidth);
-                Set(car, "position", new Vector3(along ? offset : -offset, .1f, 60f));
-                Set(car, "rotation", Quaternion.LookRotation(along ? Vector3.forward : Vector3.back));
-                Set(car, "model", along ? 1 : 4);
-                traffic.Add(car);
+                var v = New("Vehicle");
+                Set(v, "vehicleType", 10); Set(v, "halfWidth", 1.075f); Set(v, "obstacles", around);
+                Set(v, "laneOffset", (float)Call(New("RoadLaneLayout",12f,2f,.5f,0f,2,0), "VehicleCenter", 0, 0, 1, 1.075f));
+                Call(v, "SetPath", 1, flat, along, 0f);
+                for (float s = 6; s < 148; s += along ? 6 : 24)
+                {
+                    Set(v, "s", s);
+                    object[] pose = { null, null };
+                    Call(v, "Sample", pose);
+                    var car = New("ParkedVehicleLayout+Placement");
+                    Set(car, "position", (Vector3)pose[0] + Vector3.up * .1f);
+                    Set(car, "rotation", Quaternion.LookRotation((Vector3)pose[1]));
+                    Set(car, "model", along ? 1 : 4);
+                    traffic.Add(car);
+                }
             }
-            RenderParkingPreview(traffic, templates, "parking-traffic.png", new Vector3(10,35,45), new Vector3(0,0,60), 8);
+            RenderParkingPreview(traffic, templates, "parking-traffic.png", new Vector3(12,60,60), new Vector3(0,0,75), 45);
             var shown = new List<object>();
             float fill = (float)layout.GetField("RepairFill").GetRawConstantValue();
             for (int i = 0; i < Mathf.CeilToInt(repairSlots.Count * fill); i++) shown.Add(repairSlots[i]);
@@ -244,6 +263,20 @@ public static partial class VehicleQA
             UnityEngine.Object.DestroyImmediate(manager.gameObject);
             UnityEngine.Object.DestroyImmediate(owner.gameObject);
         }
+    }
+
+    /// <summary>What the first vehicles of a layout leave to passing traffic on a road whose carriageway reaches 4 m from the centreline.</summary>
+    static object Obstacles(IList slots, IList catalog, int count)
+    {
+        var item = game.GetType("CurbsideObstacles+Standing");
+        var list = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(item));
+        for (int i = 0; i < count; i++)
+        {
+            var size = (Vector3)Get(catalog[(int)Get(slots[i], "model")], "size");
+            float s = (float)Get(slots[i], "distance");
+            list.Add(Activator.CreateInstance(item, (int)Get(slots[i], "side"), s - size.z * .5f, s + size.z * .5f, (float)Get(slots[i], "offset") - size.x * .5f));
+        }
+        return New("CurbsideObstacles", list, 4f, 0f);
     }
 
     static void StreetParkingRefresh(Component manager, IList catalog, List<IDisposable> sources)
@@ -268,7 +301,14 @@ public static partial class VehicleQA
             ((IDictionary)Get(paths,"pathIdsByCell"))[Vector2Int.zero]=new HashSet<int>{7301};
             Set(manager,"paths",paths);Set(manager,"modelsReady",true);
             Call(manager,"OnEnable");
-            float Occupied() => (float)Call(manager,"OccupiedWidth",7301);
+            // Width from the curb that traffic is kept out of, at its widest.
+            float Occupied()
+            {
+                var obstacles = Call(manager,"Obstacles",7301);
+                float width = 0;
+                if (obstacles != null) foreach (var row in (IList)Get(obstacles,"rows")) width = Mathf.Max(width, 4f - ((float)Get(row,"Inner") + .3f));
+                return width;
+            }
             var models=(IList)Get(manager,"models");var renderModels=(IList)Get(manager,"renderModels");
             foreach(var model in catalog)models.Add(model);
             foreach(var model in sources)renderModels.Add(model);
@@ -287,8 +327,8 @@ public static partial class VehicleQA
                 float width = 0;
                 for (int i = 0; i < count; i++)
                 {
-                    var p = ((IList)slots)[i];
-                    width = Mathf.Max(width, ((Vector3)Get(catalog[(int)Get(p,"model")],"size")).x + .02f);
+                    var p = ((IList)Get(roads[7301],"slots"))[i];
+                    width = Mathf.Max(width, 4f - (float)Get(p,"offset") + ((Vector3)Get(catalog[(int)Get(p,"model")],"size")).x * .5f);
                 }
                 return width;
             }
@@ -309,13 +349,27 @@ public static partial class VehicleQA
                 var route = ConsistRoute(150, !forward);
                 Set(route, "VehicleType", 12);
                 Set(((IList)Get(route,"runs"))[0], "path", 7301);
-                object[] pose = { route, 75.0, 75.0, forward, 10f, null, null };
-                Check((bool)Call(geometry, "SampleBus", pose), "Bus on street with parking disappeared");
-                float expected = -4 + Occupied() + (forward ? .25f : .75f) * (8 - Occupied());
-                Near(((Vector3)pose[5]).x, expected, .001f, "Bus ignores parking");
-                Near((float)Get(v, "laneOffset") * (forward ? 1 : -1), expected, .001f, "Car ignores parking");
+                Near((float)Get(v, "laneOffset"), -1.525f, .001f, "Parked vehicles change the lane of a car");
+                Check(ReferenceEquals(Get(v, "obstacles"), Call(manager, "Obstacles", 7301)), "Car does not know the parked vehicles");
+                bool kept = false;
+                for (float s = 3; s < 147; s++)
+                {
+                    double at = forward ? s : 150 - s;
+                    object[] pose = { route, at, at, forward, 10f, null, null };
+                    Check((bool)Call(geometry, "SampleBus", pose), "Bus on street with parking disappeared");
+                    float x = ((Vector3)pose[5]).x, lane = forward ? -1.525f : 1.525f;
+                    kept |= Mathf.Abs(x - lane) < .001f;
+                    for (int i = 0; i < 5; i++)
+                    {
+                        var p = ((IList)slots)[i];
+                        var size = (Vector3)Get(catalog[(int)Get(p, "model")], "size");
+                        if (Mathf.Abs((float)Get(p, "distance") - s) > size.z * .5f + 2f) continue;
+                        Check((x + lane / 1.525f * 1.25f) * (int)Get(p, "side") < (float)Get(p, "offset") - size.x * .5f, $"Bus meets a parked vehicle at {s}: {x}");
+                    }
+                }
+                Check(kept, "Bus never keeps its lane on a street with parking");
             }
-            Near((float)Call(geometry, "GetOffset", 7301), (8 - Occupied()) * .25f, .001f, "Bus turnaround radius includes parking");
+            Near((float)Call(geometry, "GetOffset", 7301), 1.525f, .001f, "Bus turnaround radius includes parking");
             var unchangedBatches=Get(manager,"batches");
             Refresh(Vector3.zero);
             Check(ReferenceEquals(unchangedBatches,Get(manager,"batches")),"Unchanged parking rebuilds GPU batches");
@@ -325,7 +379,7 @@ public static partial class VehicleQA
             Check(ReferenceEquals(slots,Get(roads[7301],"slots")),"Count-only change rebuilt placement");
             Set(item,"lanes",1);Refresh(Vector3.zero);
             Check(!ReferenceEquals(slots,Get(roads[7301],"slots")),"Lane count change retained the previous curb margin");
-            Near(Occupied(), 0, 0, "Single-lane positions were shifted");
+            Near(Occupied(), Widest(12), .001f, "Parked vehicles on a single-lane street are ignored");
             foreach(var p in (IList)Get(roads[7301],"slots"))
                 Check((int)Get(p,"side")==-1,"Single-lane refresh retains parking on both sides");
             Set(item,"lanes",2);Refresh(Vector3.zero);

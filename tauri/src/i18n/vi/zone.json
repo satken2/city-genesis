@@ -18,6 +18,7 @@
     "mergeFailed": "Không thể gộp khu vực (không thể gộp các khu vực không liền kề)",
     "mergeNoRequest": "Chưa chọn khu vực để gộp",
     "edit": {
+      "mergeTarget": "Khu vực giữ lại",
       "toolHeading": "Nội dung chỉnh sửa",
       "toolCreate": "Tạo khu vực mới",
       "toolExpand": "Mở rộng khu vực hiện có",

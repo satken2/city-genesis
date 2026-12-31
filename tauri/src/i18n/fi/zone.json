@@ -18,6 +18,7 @@
     "mergeFailed": "Kaupunginosien yhdistäminen epäonnistui (vain vierekkäiset kaupunginosat voi yhdistää)",
     "mergeNoRequest": "Yhdistettävää kaupunginosaa ei ole valittu",
     "edit": {
+      "mergeTarget": "Säilytettävä kaupunginosa",
       "toolHeading": "Toiminto",
       "toolCreate": "Uusi kaupunginosa",
       "toolExpand": "Laajenna kaupunginosaa",

@@ -18,6 +18,7 @@
     "mergeFailed": "Det gick inte att slå ihop stadsdelarna (stadsdelar som inte gränsar till varandra kan inte slås ihop)",
     "mergeNoRequest": "Ingen stadsdel har valts för sammanslagning",
     "edit": {
+      "mergeTarget": "Stadsdel att behålla",
       "toolHeading": "Åtgärd",
       "toolCreate": "Skapa ny stadsdel",
       "toolExpand": "Utöka stadsdel",

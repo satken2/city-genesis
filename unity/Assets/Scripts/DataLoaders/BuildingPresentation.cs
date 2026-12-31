@@ -15,6 +15,7 @@ public sealed class BuildingPresentation : MonoBehaviour
 
     private static readonly HashSet<BuildingPresentation> fading = new HashSet<BuildingPresentation>();
     private static readonly List<BuildingPresentation> tickScratch = new List<BuildingPresentation>();
+    internal static bool IsFading => fading.Count > 0;
     private static BuildingPresentationHost host;
 
     private GameObject fallback;
@@ -66,6 +67,7 @@ public sealed class BuildingPresentation : MonoBehaviour
             return;
         }
         state.Hide(next);
+        next.GetComponent<BuildingExteriorRenderer>().Await();
         InstancedPartMember.RefreshObject(next);
     }
 

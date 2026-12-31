@@ -80,6 +80,7 @@ public partial class VehicleManager
         StopFollow();
         v.arrivalPending = false;
         v.ReleaseArrival();
+        v.next = null;
         run.index = 0;
         FollowedVehicle = v; followRun = run;
         if (roads.TryGetValue(v.pathId, out var road)) ApplyFollowArrival(v, road);
@@ -91,6 +92,7 @@ public partial class VehicleManager
     {
         var v = FollowedVehicle;
         if (v != null && v.destinationParcel == FollowArrivalParcel) v.ReleaseArrival();
+        if (v != null) v.next = null;
         FollowedVehicle = null; followRun = null;
     }
 
@@ -104,14 +106,12 @@ public partial class VehicleManager
 
     private const int FollowArrivalParcel = -1;   // The designated car's destination bypasses the entrance table, so use this marker instead of a parcel ID.
 
-    private bool NextFollowStep(Vehicle v, out Road next, out bool nextForward)
+    private bool NextFollowStep(out Road next, out bool nextForward)
     {
-        next = null; nextForward = v.forward;
+        next = null; nextForward = false;
         int index = followRun.index + 1;
-        if (index >= followRun.paths.Count) { v.fading = true; return false; }
-        if (!roads.TryGetValue(followRun.paths[index], out next)) return false;
+        if (index >= followRun.paths.Count || !roads.TryGetValue(followRun.paths[index], out next)) return false;
         nextForward = followRun.forwards[index];
-        followRun.index = index;
         return true;
     }
 

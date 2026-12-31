@@ -42,7 +42,9 @@
     "satisNutrition": "Хранене",
     "satisHealthcare": "Здравеопазване",
     "satisLeisure": "Развлечения и отдих",
-    "satisTourism": "Туризъм",
+    "satisStayConsumption": "Потребление при престоя",
+    "satisTourism": "Туристически преживявания",
+    "satisLodgingComfort": "Удобство на нощувката",
     "tourist": "Туристи",
     "partySize": "Брой хора",
     "members": "Членове на домакинството"

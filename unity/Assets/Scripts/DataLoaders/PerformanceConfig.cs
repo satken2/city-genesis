@@ -46,9 +46,10 @@ public static class PerformanceConfig
         float normal = Mathf.Max(2f, Mathf.Max(targetMs, smoothMs) * .25f);
         if (!settled) return normal;
 
-        // FPS制限の待ち時間もフレーム時間に含まれる。静止中は前回の実費から少しずつ枠を広げ、
-        // 目標を超過した分はすぐに引く。生成が途切れた後に大きな枠を持ち越さない。
+        // 静止中は細部の表示を優先し、30fpsを割り込むときに超過分を引く。
+        // 前回の実費から少しずつ広げ、生成が途切れた後に大きな枠を持ち越さない。
+        float settledFrameMs = Mathf.Max(targetMs, 1000f / 30f);
         float next = Mathf.Min(targetMs * .6f, usedMs + .5f);
-        return Mathf.Max(normal, next - Mathf.Max(0f, elapsedMs - targetMs));
+        return Mathf.Max(normal, next - Mathf.Max(0f, elapsedMs - settledFrameMs));
     }
 }

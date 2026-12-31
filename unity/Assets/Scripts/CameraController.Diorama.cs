@@ -8,8 +8,8 @@ public partial class CameraController
 {
     [Header("ミニチュアモード設定")]
     [SerializeField] private Button dioramaModeButton;
-    [Min(0f)] public float dioramaBlurStrength = 1.5f;             // Blur per unit of (1 - focus / depth), as a fraction of the maximum radius.
-    [Range(0f, 0.05f)] public float dioramaMaxBlurRadius = 0.015f; // Maximum blur radius as a fraction of the screen height.
+    [Min(0f)] public float dioramaBlurStrength = 1.0f;             // Blur per unit of (1 - focus / depth), as a fraction of the maximum radius.
+    [Range(0f, 0.05f)] public float dioramaMaxBlurRadius = 0.010f; // Maximum blur radius as a fraction of the screen height.
 
     private bool isDioramaMode;
     private DioramaBlurPass dioramaPass;

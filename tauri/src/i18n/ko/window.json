@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "간선도로",
       "allRoads": "모든 도로",
+      "infrastructure": "인프라망",
       "parcels": "토지 구획",
       "buildings": "건물",
       "buildings3d": "3D 건물",
@@ -90,7 +91,8 @@
       "elevation": "표고",
       "contours": "등고선",
       "grid": "그리드",
-      "labels": "라벨"
+      "labels": "라벨",
+      "resources": "지하자원"
     },
     "overlay": {
       "title": "오버레이",
@@ -99,13 +101,19 @@
       "transitAll": "전체",
       "heatmap": "히트맵",
       "infra": "인프라",
-      "resources": "지하자원",
       "industry": "산업 분포",
       "floors": "층수",
-      "landPrice": "지가"
+      "landPrice": "지가",
+      "buildable": "건설 가능한 구획",
+      "parcelZone": "구획의 소속 지구"
     },
-    "resources": {
-      "noData": "이 도시에는 지하자원이 없습니다"
+    "coloring": {
+      "floor": "층 유형",
+      "accidentRisk": "사고 위험도",
+      "low": "낮음",
+      "high": "높음",
+      "few": "적음",
+      "many": "많음"
     },
     "heatmap": {
       "sources": "발생원",

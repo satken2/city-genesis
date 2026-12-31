@@ -10,10 +10,8 @@
  * minimum cost of living, 1 the minimum, 2 tier-1 goods up to their maximum demand, 3 tier-1 and tier-2 goods),
  * shown as a word such as "Destitute" or "Affluent".
  *
- * Tourist households (VARIANT_TOURIST) have no citizens; trip satisfaction depends on
- * entertainment/leisure and tourism experiences. Show "Tourist" instead of household type,
- * and show only the entertainment/leisure and tourism satisfaction meters. They have no income, so standard of
- * living is hidden.
+ * For tourists, satis_leisure measures consumption during their stay. Their other two
+ * satisfaction meters show tourism experiences and accommodation comfort.
  */
 
 import { resolveIntlLocale } from "../../utils/locale";
@@ -123,7 +121,7 @@ export function HouseholdInfoPanel({ agent }: HouseholdInfoPanelProps) {
           )}
           {agent.satis_leisure != null && (
             <Meter
-              label={t("household.satisLeisure")}
+              label={t(isTourist ? "household.satisStayConsumption" : "household.satisLeisure")}
               value={agent.satis_leisure}
             />
           )}
@@ -131,6 +129,12 @@ export function HouseholdInfoPanel({ agent }: HouseholdInfoPanelProps) {
             <Meter
               label={t("household.satisTourism")}
               value={agent.satis_tourism}
+            />
+          )}
+          {isTourist && agent.satis_comfort != null && (
+            <Meter
+              label={t("household.satisLodgingComfort")}
+              value={agent.satis_comfort}
             />
           )}
         </div>

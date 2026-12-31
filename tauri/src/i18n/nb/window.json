@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Hovedveier",
       "allRoads": "Alle veier",
+      "infrastructure": "Infrastrukturnett",
       "parcels": "Parseller",
       "buildings": "Bygninger",
       "buildings3d": "Bygninger i 3D",
@@ -90,7 +91,8 @@
       "elevation": "Høyde",
       "contours": "Høydekurver",
       "grid": "Rutenett",
-      "labels": "Etiketter"
+      "labels": "Etiketter",
+      "resources": "Underjordiske ressurser"
     },
     "overlay": {
       "title": "Overlegg",
@@ -99,13 +101,19 @@
       "transitAll": "Alle",
       "heatmap": "Varmekart",
       "infra": "Infrastruktur",
-      "resources": "Underjordiske ressurser",
       "industry": "Næringer",
       "floors": "Etasjer",
-      "landPrice": "Tomtepris"
+      "landPrice": "Tomtepris",
+      "buildable": "Byggbare parseller",
+      "parcelZone": "Parsellenes bydel"
     },
-    "resources": {
-      "noData": "Denne byen har ingen underjordiske ressurser"
+    "coloring": {
+      "floor": "Etasjebruk",
+      "accidentRisk": "Ulykkesrisiko",
+      "low": "lav",
+      "high": "høy",
+      "few": "lite",
+      "many": "mye"
     },
     "heatmap": {
       "sources": "Kilder",

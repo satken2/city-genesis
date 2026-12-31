@@ -21,6 +21,7 @@ export type GraphicsSettings = {
   building_animations: boolean;
   building_fade: boolean;
   vehicles: boolean;
+  car_yielding: boolean;
   pedestrians: boolean;
   sign_text: boolean;
   prop_distance_scale: number;
@@ -43,6 +44,7 @@ export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
   building_animations: true,
   building_fade: true,
   vehicles: true,
+  car_yielding: true,
   pedestrians: true,
   sign_text: true,
   prop_distance_scale: 1,

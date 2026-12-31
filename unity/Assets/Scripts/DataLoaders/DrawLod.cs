@@ -18,13 +18,15 @@ public enum DrawLod
     Close = 3,
 }
 
-/// <summary>接写の画面占有率と通常モデルの実距離は、それぞれ昇格と降格に差を設ける。</summary>
+/// <summary>画面占有率と実距離のしきい値は、それぞれ昇格と降格に差を設ける。</summary>
 public static class DrawLodConfig
 {
     public const float CLOSE_ENTER_RATIO = 0.25f;
     public const float CLOSE_EXIT_RATIO = 0.18f;
     public static float NormalEnterDistance => 450f * GraphicsConfig.FarDistanceScale;
     public static float NormalExitDistance => 550f * GraphicsConfig.FarDistanceScale;
+    public const float BUILDING_NORMAL_ENTER_RATIO = 0.045f; // 建物を通常にする画面占有率。戸建てでは約360mに当たる。
+    public const float BUILDING_NORMAL_EXIT_RATIO = 0.03f;
 
     /// <summary>
     /// Actual camera distance (m) beyond which props become Hidden. Use actual distance rather than projected ratio
@@ -93,6 +95,19 @@ public static class DrawLodEvaluator
 
         float range = current >= DrawLod.Normal ? DrawLodConfig.NormalExitDistance : DrawLodConfig.NormalEnterDistance;
         return distance <= range ? DrawLod.Normal : DrawLod.Far;
+    }
+
+    /// <summary>
+    /// 建物は通常モデルの距離の内側でも、画面に小さく映るうちは遠景にする。
+    /// 低い建物が密集する住宅地で、見分けのつかない細部を大量に組み立てないため。
+    /// </summary>
+    public static DrawLod EvaluateBuilding(float radius, float distance, float tanHalfFov, DrawLod current, bool allowClose, bool orthographic)
+    {
+        DrawLod lod = EvaluateBySize(radius, distance, tanHalfFov, current, allowClose, orthographic);
+        if (lod != DrawLod.Normal) return lod;
+        float ratio = ProjectedRatio(radius, orthographic ? 1f : distance, tanHalfFov) * GraphicsConfig.FarDistanceScale;
+        return ratio >= (current >= DrawLod.Normal ? DrawLodConfig.BUILDING_NORMAL_EXIT_RATIO : DrawLodConfig.BUILDING_NORMAL_ENTER_RATIO)
+            ? DrawLod.Normal : DrawLod.Far;
     }
 
     // 長さにかかわらず、道路の断面が画面に占める幅で接写を判定する。

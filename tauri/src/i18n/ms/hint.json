@@ -31,6 +31,7 @@
     "resourceEdit": "Pilih jenis sumber dan lukis kawasannya dalam paparan 3D. Klik kiri meletakkan bucu, klik kanan menutup kawasan. Kemudian seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam.",
     "resourceDetail": "Baki, pemulihan dan trend perlombongan sumber asli.",
     "zoneEdit": {
+      "merge": "Klik daerah yang mahu dikekalkan, kemudian klik daerah yang mahu digabungkan ke dalamnya. Klik semula daerah pertama untuk membatalkan pilihan.",
       "create": {
         "block": "Ctrl+seret pada blok yang dikelilingi jalan untuk menjadikannya, bersama lotnya, daerah baharu. Berkuat kuasa sebaik dilepas. Seret untuk mengalih peta, tatal untuk zum.",
         "road": "Ctrl+seret di sepanjang satu sisi jalan untuk menjadikan sisi itu dan lot yang menghadapnya daerah baharu. Berkuat kuasa sebaik dilepas. Seret untuk mengalih peta, tatal untuk zum."

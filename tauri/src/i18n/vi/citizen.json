@@ -42,7 +42,9 @@
     "satisNutrition": "Mức đáp ứng dinh dưỡng",
     "satisHealthcare": "Mức đáp ứng y tế",
     "satisLeisure": "Giải trí và nghỉ ngơi",
-    "satisTourism": "Mức đáp ứng du lịch",
+    "satisStayConsumption": "Tiêu dùng khi lưu trú",
+    "satisTourism": "Trải nghiệm du lịch",
+    "satisLodgingComfort": "Tiện nghi nơi ở",
     "tourist": "Khách du lịch",
     "partySize": "Số người",
     "members": "Thành viên trong hộ"

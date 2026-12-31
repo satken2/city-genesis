@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Drumuri principale",
       "allRoads": "Toate drumurile",
+      "infrastructure": "Rețele de infrastructură",
       "parcels": "Parcele",
       "buildings": "Clădiri",
       "buildings3d": "Clădiri în 3D",
@@ -90,7 +91,8 @@
       "elevation": "Altitudine",
       "contours": "Curbe de nivel",
       "grid": "Grilă",
-      "labels": "Etichete"
+      "labels": "Etichete",
+      "resources": "Resurse subterane"
     },
     "overlay": {
       "title": "Suprapunere",
@@ -99,13 +101,19 @@
       "transitAll": "Toate",
       "heatmap": "Hartă termică",
       "infra": "Infrastructură",
-      "resources": "Resurse subterane",
       "industry": "Industrii",
       "floors": "Etaje",
-      "landPrice": "Prețul terenului"
+      "landPrice": "Prețul terenului",
+      "buildable": "Parcele construibile",
+      "parcelZone": "Cartierul parcelelor"
     },
-    "resources": {
-      "noData": "Orașul nu are resurse subterane"
+    "coloring": {
+      "floor": "Tipul etajelor",
+      "accidentRisk": "Risc de accidente",
+      "low": "scăzut",
+      "high": "ridicat",
+      "few": "puțin",
+      "many": "mult"
     },
     "heatmap": {
       "sources": "Surse",

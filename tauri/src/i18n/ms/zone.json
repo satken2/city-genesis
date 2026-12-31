@@ -18,6 +18,7 @@
     "mergeFailed": "Gagal menggabungkan daerah (daerah yang tidak bersebelahan tidak boleh digabungkan)",
     "mergeNoRequest": "Tiada daerah dipilih untuk digabungkan",
     "edit": {
+      "mergeTarget": "Daerah yang dikekalkan",
       "toolHeading": "Operasi",
       "toolCreate": "Cipta daerah baharu",
       "toolExpand": "Besarkan daerah sedia ada",

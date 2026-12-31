@@ -1,15 +1,14 @@
 /**
  * District editor (window_type="zone_edit")
  *
- * Brush road sides on CityMapCanvas to assign them to a district. Roads have separate districts per side;
- * parcels follow the district of the frontage road's parcel-facing side, so targets are road sides
- * (zoneBrushTargets.ts).
+ * 通常区画は接道の面、郊外住宅地は外周の親区画を塗る。内部街路と各戸は取得対象から除く。
  *
  * Tools (destination for brushed sides):
  * - New district: create from picked sides (POST /api/v1/zones/), then switch to Extend so painting can
  *   continue.
  * - Extend existing district: highlight the hovered district and show its name and color on this tool's button,
  *   then start brushing there to add picked sides to it (POST /api/v1/paths/batch-zone).
+ * - 統合では残す地区、取り込む地区の順にクリックし、両方の名前を確認してから実行する。
  * Brush modes:
  * - Whole block: touching a block enclosed by local roads picks every block-facing boundary side.
  * - By road: pick one road section's side, also selectable through frontage parcels. If exactly one road lies
@@ -44,6 +43,7 @@ import {
   type CityMapVectors,
   type CityMapViewState,
 } from "../map/CityMapCanvas";
+import { requestConfirm } from "../../utils/confirmDialog";
 import { describeError, buildApiUrl, fetchApi } from "../../utils/api";
 import { useHintbarText } from "../../utils/hintbar";
 import { useReportEditing } from "../../hooks/useWindowEditing";
@@ -60,6 +60,8 @@ import {
   findSingleRoadGaps,
   parseFaceKey,
   signedArea,
+  ringBounds,
+  pointInRing,
   type Block,
   type FaceKey,
   type Frontage,
@@ -70,13 +72,15 @@ import {
 import { paintThroughScratch } from "../map/paintThroughScratch";
 import "./ZoneEditWindow.css";
 
-type Tool = "create" | "expand";
+type Tool = "create" | "expand" | "merge";
 type PaintMode = "block" | "road";
 type WorldPoint = { x: number; z: number };
 
 type ZoneShape = { zoneId: number; name: string; color: string; polygon: Ring; area: number };
 
-/** One brush stroke. zoneId=null means a new district. Fix radius/mode at press time until the stroke ends. */
+type Suburb = Block & { parcelId: number; zoneId: number; entrances: number[] };
+
+/** zoneId=null は新規作成。押下時にモードと半径を固定する。 */
 type Stroke = {
   zoneId: number | null;
   color: string;
@@ -89,6 +93,7 @@ type Stroke = {
   /** Subset of picked connected to the target district (or the largest component when creating), used for preview. */
   activePicked: Set<Block | RoadTarget>;
   faces: Set<FaceKey>;
+  suburbs: Set<Suburb>;
   /** Submission succeeded; waiting for the map refresh. */
   committed: boolean;
 };
@@ -103,7 +108,7 @@ const PICKED_FILL_ALPHA = 0.5;
 const FALLBACK_ZONE_COLOR = "#888888";
 const BRUSH_EDGE = "rgba(30, 30, 46, 0.85)";
 
-const TOOL_LABELS: Record<Tool, string> = { create: "zone.edit.toolCreate", expand: "zone.edit.toolExpand" };
+const TOOL_LABELS: Record<Tool, string> = { create: "zone.edit.toolCreate", expand: "zone.edit.toolExpand", merge: "zone.mergeAction" };
 const MODE_LABELS: Record<PaintMode, string> = { block: "zone.edit.modeBlock", road: "zone.edit.modeRoad" };
 
 const MAP_LAYERS: Partial<CityMapLayerVisibility> = {
@@ -174,13 +179,14 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const [tool, setTool] = useState<Tool>("expand");
   const [mode, setMode] = useState<PaintMode>("road");
   const [previewColor, setPreviewColor] = useState(randomZoneColor);
+  const [mergeTargetId, setMergeTargetId] = useState<number | null>(null);
   const [hoverZoneId, setHoverZoneId] = useState<number | null>(null);
   const [zones, setZones] = useState<ZoneShape[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [overlayVersion, setOverlayVersion] = useState(0);
 
-  useHintbarText(t(`hint.zoneEdit.${tool}.${mode}`));
+  useHintbarText(tool === "merge" ? t("hint.zoneEdit.merge") : t(`hint.zoneEdit.${tool}.${mode}`));
   useReportEditing(true);
 
   // CityMapCanvas mirrors pointer/drawing callbacks through refs; read latest values from refs.
@@ -197,6 +203,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const zonesRef = useRef(zones);
   zonesRef.current = zones;
   const blocksRef = useRef<Block[]>([]);
+  const suburbsRef = useRef<Suburb[]>([]);
   const streetsRef = useRef<StreetEdge[]>([]);
   const frontagesRef = useRef<Frontage[]>([]);
   const roadTargetsRef = useRef<RoadTarget[]>([]);
@@ -221,6 +228,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   }, [apiBaseUrl]);
 
   const zonesById = useMemo(() => new Map(zones.map((zone) => [zone.zoneId, zone])), [zones]);
+  const mergeTarget = mergeTargetId === null ? undefined : zonesById.get(mergeTargetId);
   const zonesByIdRef = useRef(zonesById);
   zonesByIdRef.current = zonesById;
 
@@ -229,7 +237,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     const faceZones = new Map<FaceKey, number>();
     const mids = new Map<number, WorldPoint>();
     for (const path of vectors.paths) {
-      if (path.path_type !== PATH_STREET) continue;
+      if (path.path_type !== PATH_STREET || (path.suburb_block_id ?? 0) > 0) continue;
       const centerline = pathCenterline(path);
       const mid = polylineMidpoint(centerline);
       if (mid) mids.set(path.path_id, mid);
@@ -245,7 +253,17 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     }
     streetsRef.current = streets;
     blocksRef.current = buildBlocks(streets);
-    frontagesRef.current = buildFrontages(streets, vectors.parcels);
+    suburbsRef.current = vectors.parcels.flatMap((p): Suburb[] => {
+      const ring = p.polygon;
+      if (!p.parcel_id || !ring || ring.length < 3 || !p.suburb_entrance_node_ids?.length) return [];
+      const half = cityHalfRef.current;
+      if (half && p.center_point && (Math.abs(p.center_point[0]) > half.w || Math.abs(p.center_point[1]) > half.h)) return [];
+      return [{ ring, faces: [], bounds: ringBounds([ring]), parcelId: p.parcel_id,
+        zoneId: p.zone_id ?? 0, entrances: p.suburb_entrance_node_ids }];
+    });
+    frontagesRef.current = buildFrontages(streets, vectors.parcels.filter(
+      (p) => (p.suburb_block_id ?? 0) <= 0 && p.suburb_entrance_node_ids == null
+    ));
     roadTargetsRef.current = buildRoadTargets(streets, frontagesRef.current);
     faceZonesRef.current = faceZones;
     roadBandsRef.current = buildRoadBands(frontagesRef.current, faceZones);
@@ -269,13 +287,15 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   /** Prefer road sides; when selecting by outline, return the smaller inner district. */
   const zoneAt = useCallback((p: WorldPoint): number | null => {
+    const parent = suburbsRef.current.find((b) => pointInRing(p.x, p.z, b.ring));
+    if (parent) return parent.zoneId || null;
     return findZoneAt(p.x, p.z, zonesByIdRef.current, frontagesRef.current, faceZonesRef.current);
   }, []);
 
   const handleCursor = useCallback(
     (pos: WorldPoint | null) => {
       cursorRef.current = pos;
-      if (strokeRef.current || toolRef.current !== "expand") return;
+      if (strokeRef.current || toolRef.current === "create") return;
       const zoneId = pos ? zoneAt(pos) : null;
       if (zoneId !== hoverZoneIdRef.current) setHoverZoneId(zoneId);
     },
@@ -284,6 +304,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   const selectTool = useCallback((next: Tool) => {
     setTool(next);
+    setMergeTargetId(null);
     setHoverZoneId(null);
     setError(null);
     // Generate a new color whenever New District is selected again.
@@ -309,7 +330,15 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     (stroke: Stroke, p: WorldPoint) => {
       const targets = stroke.mode === "block" ? blocksRef.current : roadTargetsRef.current;
       const previousCount = stroke.touched.size;
-      for (const target of targets) {
+      let insideSuburb = false;
+      for (const b of suburbsRef.current) {
+        if (!circleTouches(p.x, p.z, stroke.radius, [b.ring], b.bounds)) continue;
+        stroke.touched.add(b);
+        stroke.suburbs.add(b);
+        if (pointInRing(p.x, p.z, b.ring)) insideSuburb = true;
+      }
+      // 外周を囲む道路の街区まで同時に拾うと、住宅地単体を塗れなくなる。
+      for (const target of insideSuburb && stroke.mode === "block" ? [] : targets) {
         if (stroke.touched.has(target)) continue;
         const rings = "ring" in target ? [target.ring] : target.rings;
         if (!circleTouches(p.x, p.z, stroke.radius, rings, target.bounds)) continue;
@@ -334,13 +363,31 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         streetsRef.current,
         faceZonesRef.current,
         pickedPathIds,
-        stroke.zoneId
+        stroke.zoneId,
+        new Set(suburbsRef.current.filter((b) => b.zoneId === stroke.zoneId).flatMap((b) => b.entrances)),
+        [...stroke.suburbs].map((b) => b.entrances)
       );
       stroke.activePicked = new Set(
         [...stroke.picked].filter((target) =>
           target.faces.some((face) => isInsideCity(face) && connectedIds.has(parseFaceKey(face).pathId))
         )
       );
+      const nodes = new Set<number>();
+      for (const edge of streetsRef.current) {
+        if (connectedIds.has(edge.pathId) ||
+            faceZonesRef.current.get(faceKey(edge.pathId, PATH_SIDE_LEFT)) === stroke.zoneId ||
+            faceZonesRef.current.get(faceKey(edge.pathId, PATH_SIDE_RIGHT)) === stroke.zoneId) {
+          nodes.add(edge.startNodeId);
+          nodes.add(edge.endNodeId);
+        }
+      }
+      for (const b of stroke.suburbs) {
+        if (stroke.zoneId === null && !connectedIds.size) {
+          stroke.activePicked.add(b);
+          break;
+        }
+        if (b.zoneId === stroke.zoneId || b.entrances.some((n) => nodes.has(n))) stroke.activePicked.add(b);
+      }
     },
     [isInsideCity]
   );
@@ -361,7 +408,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
 
   const handlePointerDown = useCallback(
     (e: CityMapPointerEvent): boolean => {
-      if (!e.event.ctrlKey || busyRef.current || (strokeRef.current && !strokeRef.current.committed)) return false;
+      if (toolRef.current === "merge" || !e.event.ctrlKey || busyRef.current || (strokeRef.current && !strokeRef.current.committed)) return false;
       let zoneId: number | null = null;
       let color = previewColorRef.current;
       if (toolRef.current === "expand") {
@@ -379,6 +426,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
         picked: new Set(),
         activePicked: new Set(),
         faces: new Set(),
+        suburbs: new Set(),
         committed: false,
       };
       stampAt(stroke, e.world);
@@ -402,17 +450,56 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
     [t]
   );
 
+  const refreshDistricts = useCallback(() => {
+    setHoverZoneId(null);
+    mapRef.current?.reloadVectors("districts");
+    void sendSessionReload().catch(console.error);
+  }, []);
+
+  const handleMergeClick = useCallback(async (e: CityMapPointerEvent) => {
+    if (busyRef.current || e.event.button !== 0) return;
+    const id = zoneAt(e.world);
+    const selected = id === null ? undefined : zonesById.get(id);
+    if (!selected) return;
+    setError(null);
+    if (!mergeTarget || selected.zoneId === mergeTarget.zoneId) {
+      setMergeTargetId(mergeTarget ? null : selected.zoneId);
+      return;
+    }
+    setBusy(true);
+    try {
+      const confirmed = await requestConfirm({
+        message: t("zone.mergeConfirm", { source: selected.name, target: mergeTarget.name }),
+        confirmLabel: t("zone.mergeAction"),
+        tone: "danger",
+      });
+      if (!confirmed) return;
+      await fetchApi(buildApiUrl(apiBaseUrl, "/api/v1/zones/" + mergeTarget.zoneId + "/merge"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_zone_id: selected.zoneId }),
+      });
+      refreshDistricts();
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }, [apiBaseUrl, errorMessage, mergeTarget, refreshDistricts, t, zoneAt, zonesById]);
+
   const handlePointerUp = useCallback(async () => {
     const stroke = strokeRef.current;
     if (!stroke || stroke.committed) return;
     const faces = [...stroke.faces]
       .filter((face) => stroke.zoneId === null || faceZonesRef.current.get(face) !== stroke.zoneId)
       .map(parseFaceKey);
-    if (faces.length === 0) {
+    const parents = [...stroke.suburbs].filter((b) => b.zoneId !== stroke.zoneId).map((b) => b.parcelId);
+    if (!faces.length && !parents.length) {
       strokeRef.current = null;
       return;
     }
-    const assignment = { path_ids: faces.map((face) => face.pathId), sides: faces.map((face) => face.side) };
+    const assignment = { path_ids: faces.map((face) => face.pathId), sides: faces.map((face) => face.side),
+      ...(parents.length ? { suburb_parcel_ids: parents } : {}) };
     setBusy(true);
     try {
       if (stroke.zoneId === null) {
@@ -435,15 +522,14 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       }
       // Retain the stroke result until map refresh, when handleVectorsLoaded clears it.
       stroke.committed = true;
-      mapRef.current?.reloadVectors("districts");
-      void sendSessionReload().catch(console.error);
+      refreshDistricts();
     } catch (err) {
       strokeRef.current = null;
       setError(errorMessage(err));
     } finally {
       setBusy(false);
     }
-  }, [apiBaseUrl, errorMessage]);
+  }, [apiBaseUrl, errorMessage, refreshDistricts]);
 
   /* ---- Drawing ---- */
 
@@ -468,7 +554,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   const drawLive = useCallback((ctx: CanvasRenderingContext2D, view: CityMapViewState) => {
     const px = (v: number) => v / view.zoom;
     const stroke = strokeRef.current;
-    const targetZoneId = stroke ? stroke.zoneId : toolRef.current === "expand" ? hoverZoneIdRef.current : null;
+    const targetZoneId = stroke ? stroke.zoneId : toolRef.current === "create" ? null : hoverZoneIdRef.current;
     const target = targetZoneId !== null ? zonesByIdRef.current.get(targetZoneId) : undefined;
     if (target) {
       targetScratchRef.current ??= document.createElement("canvas");
@@ -512,7 +598,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
       }
     }
     const cursor = cursorRef.current;
-    if (cursor) {
+    if (cursor && toolRef.current !== "merge") {
       ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.arc(cursor.x, cursor.z, px(BRUSH_RADIUS_PX), 0, Math.PI * 2);
@@ -528,38 +614,55 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
   return (
     <div className="zone-edit">
       <div className="zone-edit__toolbar">
-        <div className="zone-edit__group">
-          <span className="zone-edit__heading">{t("zone.edit.modeHeading")}</span>
-          <div className="zone-edit__tools" role="group">
-            {(["block", "road"] as const).map((key) => (
-              <button
-                key={key}
-                type="button"
-                className={`zone-edit__tool${mode === key ? " zone-edit__tool--active" : ""}`}
-                aria-pressed={mode === key}
-                data-guide="zone_edit.mode"
-                data-guide-value={key}
-                onClick={() => selectMode(key)}
-              >
-                {t(MODE_LABELS[key])}
-              </button>
-            ))}
+        {tool === "merge" ? (
+          <div className="zone-edit__group">
+            <span className="zone-edit__heading">{t("zone.edit.mergeTarget")}</span>
+            <button
+              type="button"
+              className="zone-edit__tool"
+              disabled={!mergeTarget || busy}
+              onClick={() => { setMergeTargetId(null); setError(null); }}
+              data-guide="zone_edit.merge_target"
+            >
+              {mergeTarget && <span className="zone-edit__chip" style={{ background: mergeTarget.color }} />}
+              {mergeTarget ? mergeTarget.name + " ×" : "—"}
+            </button>
           </div>
-        </div>
+        ) : (
+          <div className="zone-edit__group">
+            <span className="zone-edit__heading">{t("zone.edit.modeHeading")}</span>
+            <div className="zone-edit__tools" role="group">
+              {(["block", "road"] as const).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`zone-edit__tool${mode === key ? " zone-edit__tool--active" : ""}`}
+                  aria-pressed={mode === key}
+                  data-guide="zone_edit.mode"
+                  data-guide-value={key}
+                  onClick={() => selectMode(key)}
+                >
+                  {t(MODE_LABELS[key])}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="zone-edit__group">
           <span className="zone-edit__heading">{t("zone.edit.toolHeading")}</span>
           <div className="zone-edit__tools" role="group">
-            {(["create", "expand"] as const).map((key) => (
+            {(["create", "expand", "merge"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
                 className={`zone-edit__tool${tool === key ? " zone-edit__tool--active" : ""}`}
                 aria-pressed={tool === key}
+                disabled={busy}
                 data-guide="zone_edit.tool"
                 data-guide-value={key}
                 onClick={() => selectTool(key)}
               >
-                {key === "expand" && hoverZone ? (
+                {key === "expand" && tool === "expand" && hoverZone ? (
                   <>
                     <span className="zone-edit__chip" style={{ background: hoverZone.color }} />
                     {t("zone.edit.toolExpandZone", { name: hoverZone.name })}
@@ -577,6 +680,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
           ref={mapRef}
           apiBaseUrl={apiBaseUrl}
           layers={MAP_LAYERS}
+          districtEditing
           interactive
           showCompass
           overlayDraw={drawZones}
@@ -584,6 +688,7 @@ export function ZoneEditWindow({ apiBaseUrl }: { apiBaseUrl: string }) {
           animatedOverlayDraw={drawLive}
           onVectorsLoaded={handleVectorsLoaded}
           onCursorWorldPos={handleCursor}
+          onMapClick={tool === "merge" ? handleMergeClick : undefined}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={() => void handlePointerUp()}

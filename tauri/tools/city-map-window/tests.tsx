@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { CityMapWindow } from "../../src/components/map/CityMapWindow";
+import { BUILDING_APARTMENT, BUILDING_FACTORY, SPACE_FACTORY, SPACE_RESIDENCE } from "../../src/constants";
 import type { MasterData } from "../../src/types";
 import { master } from "../path-rebuild/mock-master";
 import { mapActions, mapProps } from "./mock-map";
@@ -16,7 +17,7 @@ master.data = {
   products: {},
   paths: {},
   transit: {},
-  resource_types: {},
+  resource_types: { 1: { display_name: "Ore deposit", product_id: 10 } },
 } as unknown as MasterData;
 
 const container = document.createElement("div");
@@ -68,6 +69,11 @@ globalThis.fetch = (async (input: RequestInfo | URL) => {
   if (url.includes("/api/v1/infrastructure/products")) {
     return Response.json({ products: [] });
   }
+  if (url.includes("/api/v1/resources")) {
+    return Response.json({
+      resources: [{ resource_type: 1, product_id: 10, polygon: [[0, 0], [10, 0], [10, 10]], center_point: [7, 3] }],
+    });
+  }
   if (url.includes("/api/v1/city/industry-locations")) {
     return Response.json({
       locations: [
@@ -99,8 +105,8 @@ try {
   assert.equal(mapProps.onCursorWorldPos, undefined, "cursor coordinates callback removed");
 
   // 1b. Bottom-left Google Maps-style base map toggle (without aerial photo: flat -> terrain -> aerial placeholder -> flat).
-  const baseMapBtn = container.querySelector<HTMLButtonElement>(".city-map-window__corner .city-map-window__basemap-toggle");
-  assert.ok(baseMapBtn, "framed base map toggle exists in bottom-left corner");
+  const baseMapBtn = container.querySelector<HTMLButtonElement>(".city-map-window__bottom-row .city-map-window__basemap-toggle");
+  assert.ok(baseMapBtn, "framed base map toggle exists on the bottom row");
   assert.equal(baseMapBtn.textContent?.trim(), "", "no Layers or text label rendered inside thumbnail");
   assert.ok(baseMapBtn.querySelector("svg"), "thumbnail preview SVG rendered");
   assert.equal(baseMapBtn.dataset.basemap, "flat");
@@ -282,7 +288,7 @@ try {
   });
   await flush();
 
-  const aerialCycleBtn = container.querySelector<HTMLButtonElement>(".city-map-window__corner .city-map-window__basemap-toggle");
+  const aerialCycleBtn = container.querySelector<HTMLButtonElement>(".city-map-window__bottom-row .city-map-window__basemap-toggle");
   assert.ok(aerialCycleBtn, "base map toggle exists with aerial photo");
   assert.equal(aerialCycleBtn.dataset.basemap, "flat");
   assert.equal(aerialCycleBtn.dataset.nextBasemap, "terrain");
@@ -352,6 +358,84 @@ try {
   });
   await flush();
   assert.ok(container.querySelector(".city-map-window__legend .city-map-window__legend-bar"), "land price legend bar rendered");
+
+  // 8. Parcel color coding overlays: buildable parcels by building category, and the district of each parcel.
+  await act(async () => { setSelectValue(overlaySelect, "buildable"); });
+  await flush();
+  assert.equal(mapProps.parcelMetric, "none");
+  assert.deepEqual(mapProps.parcelColoring, { mode: "buildable", buildingType: BUILDING_APARTMENT, color: "#2e7d32" });
+  const buildableSelect = container.querySelector<HTMLSelectElement>("select[aria-label='cityMap.overlay.buildable']");
+  assert.ok(buildableSelect, "building category dropdown rendered");
+  await act(async () => { setSelectValue(buildableSelect, "BUILDING_FACTORY"); });
+  assert.deepEqual(mapProps.parcelColoring, { mode: "buildable", buildingType: BUILDING_FACTORY, color: "#fbc02d" });
+
+  await act(async () => { setSelectValue(overlaySelect, "parcelZone"); });
+  assert.deepEqual(mapProps.parcelColoring, { mode: "zone" });
+  assert.equal(container.querySelector(".city-map-window__overlay .map-color-swatch"), null, "district colors need no legend");
+
+  // 9. Underground resources are only a layer button, shown together with any overlay.
+  const resourceBtn = container.querySelector<HTMLButtonElement>("button[aria-label='cityMap.layers.resources']");
+  assert.ok(resourceBtn, "resource button sits among the layer buttons");
+  assert.ok(![...overlaySelect.options].some((option) => option.value === "resources"));
+  await act(async () => { resourceBtn.click(); });
+  await flush();
+  assert.deepEqual(mapProps.resourceAreas,
+    [{ productId: 10, name: "Ore deposit", polygon: [[0, 0], [10, 0], [10, 10]], center_point: [7, 3] }]);
+  assert.deepEqual(mapProps.parcelColoring, { mode: "zone" }, "the overlay stays on");
+
+  const infraBtn = container.querySelector<HTMLButtonElement>(".city-map-window__toolbar button[aria-label='cityMap.layers.infrastructure']");
+  assert.ok(infraBtn);
+  assert.equal(mapProps.layers?.infrastructure, false);
+  await act(async () => { infraBtn.click(); });
+  assert.equal(infraBtn.getAttribute("aria-pressed"), "true");
+  assert.equal(mapProps.layers?.infrastructure, true);
+  assert.deepEqual(mapProps.parcelColoring, { mode: "zone" });
+  await act(async () => { infraBtn.click(); });
+  assert.equal(mapProps.layers?.infrastructure, false);
+
+  // 10. Building and road color coding: independent checkboxes in one row each on the bottom edge.
+  const [buildingCheck, roadCheck] = container.querySelectorAll<HTMLInputElement>(".map-color-row input");
+  assert.equal(mapProps.buildingColoring, null);
+  assert.equal(mapProps.roadColoring, null);
+  assert.equal(container.querySelector(".map-color-row__panel"), null, "no settings while both are off");
+  assert.equal(container.querySelectorAll(".city-map-window__toolbar :is(select, input)").length, 0, "the top holds only layer buttons");
+
+  await act(async () => { buildingCheck.click(); });
+  await act(async () => { roadCheck.click(); });
+  assert.deepEqual(mapProps.buildingColoring, { mode: "floor", space: SPACE_RESIDENCE, color: "#4caf50" });
+  assert.equal(mapProps.roadColoring, "traffic");
+  assert.deepEqual(
+    [...container.querySelector(".city-map-window__bottom-row")!.children].map((el) => el.className.split(" ").at(-1)),
+    ["city-map-window__basemap-toggle", "city-map-window__overlay", "map-color-row", "map-color-row"],
+    "bottom row order"
+  );
+
+  const row = (index: number) => container.querySelectorAll<HTMLElement>(".map-color-row")[index];
+  const choose = async (index: number, label: string) => {
+    const button = [...row(index).querySelectorAll<HTMLButtonElement>(".map-color-row__choice")]
+      .find((el) => el.textContent === label);
+    assert.ok(button, `${label} is offered`);
+    await act(async () => { button.click(); });
+  };
+  await choose(0, "display.subSpaceFactory");
+  assert.deepEqual(mapProps.buildingColoring, { mode: "floor", space: SPACE_FACTORY, color: "#fbc02d" });
+  assert.deepEqual([...row(0).children].slice(0, -1).map((el) => el.textContent),
+    ["display.layerBuilding", "cityMap.coloring.floor", "", "display.subSpaceFactory"], "the line shows the choice and its color");
+  await choose(1, "display.subPedestrian");
+  assert.equal(mapProps.roadColoring, "pedestrian");
+  await choose(1, "cityMap.coloring.accidentRisk");
+  assert.equal(mapProps.roadColoring, "accidentRisk");
+  assert.ok(![...row(1).querySelectorAll("button")].some((el) => el.textContent === "display.subPedestrian"),
+    "traffic options are hidden for other kinds");
+  await choose(0, "path.zoneName");
+  assert.deepEqual(mapProps.buildingColoring, { mode: "zone" });
+
+  // Turning a color coding off keeps its choice.
+  await act(async () => { roadCheck.click(); });
+  assert.equal(mapProps.roadColoring, null);
+  assert.equal(container.querySelectorAll(".map-color-row__panel").length, 1);
+  await act(async () => { roadCheck.click(); });
+  assert.equal(mapProps.roadColoring, "accidentRisk");
 
   console.log("PASS: city-map-window");
 } finally {

@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { buildApiUrl, fetchApi } from "../../utils/api";
 import { describeError } from "../../utils/errors";
 import { EpochLockedFields } from "../common/EpochLockedFields";
 import { buildPolygonPath, type CityMapPolygonItem, type CityMapViewState } from "../map/CityMapCanvas";
+import { paintThroughScratch } from "../map/paintThroughScratch";
 
 type District = CityMapPolygonItem & { zone_id: number; name: string };
 type Settings = { priority_zones: Record<number, number[]> };
 const endpoint = "/api/v1/city/public-service-priority-zones";
+const PRIORITY_FILL_ALPHA = 0.28;
 
 export function usePriorityZones(apiBaseUrl: string, productId: number | undefined, refreshKey: number, enabled: boolean) {
   const [districts, setDistricts] = useState<District[]>([]);
@@ -15,6 +17,7 @@ export function usePriorityZones(apiBaseUrl: string, productId: number | undefin
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [overlayVersion, setOverlayVersion] = useState(0);
+  const scratchRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     if (!enabled) return;
@@ -44,13 +47,22 @@ export function usePriorityZones(apiBaseUrl: string, productId: number | undefin
   function draw(ctx: CanvasRenderingContext2D, view: CityMapViewState) {
     if (!outlines.length) return;
     const style = getComputedStyle(document.documentElement);
+    const fill = style.getPropertyValue("--flat-warn").trim();
+    const wellBg = style.getPropertyValue("--ui-well-bg").trim();
+    const accent = style.getPropertyValue("--ui-accent").trim();
+    // Fill with a uniform translucent yellow separate from district colors so priority areas stand out over coverage blue/red.
+    scratchRef.current ??= document.createElement("canvas");
+    paintThroughScratch(ctx, scratchRef.current, PRIORITY_FILL_ALPHA, s => {
+      s.fillStyle = fill;
+      for (const { path } of outlines) s.fill(path);
+    });
     ctx.save();
     ctx.lineJoin = "round";
     for (const { color, path } of outlines) {
-      ctx.strokeStyle = style.getPropertyValue("--ui-well-bg").trim();
+      ctx.strokeStyle = wellBg;
       ctx.lineWidth = 5 / view.zoom;
       ctx.stroke(path);
-      ctx.strokeStyle = color || style.getPropertyValue("--ui-accent").trim();
+      ctx.strokeStyle = color || accent;
       ctx.lineWidth = 3 / view.zoom;
       ctx.stroke(path);
     }

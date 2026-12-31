@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Drogi główne",
       "allRoads": "Wszystkie drogi",
+      "infrastructure": "Sieci infrastruktury",
       "parcels": "Działki",
       "buildings": "Budynki",
       "buildings3d": "Budynki w 3D",
@@ -90,7 +91,8 @@
       "elevation": "Wysokość terenu",
       "contours": "Poziomice",
       "grid": "Siatka",
-      "labels": "Etykiety"
+      "labels": "Etykiety",
+      "resources": "Zasoby podziemne"
     },
     "overlay": {
       "title": "Nakładka",
@@ -99,13 +101,19 @@
       "transitAll": "Wszystkie",
       "heatmap": "Mapa cieplna",
       "infra": "Infrastruktura",
-      "resources": "Zasoby podziemne",
       "industry": "Branże",
       "floors": "Piętra",
-      "landPrice": "Cena gruntu"
+      "landPrice": "Cena gruntu",
+      "buildable": "Działki pod zabudowę",
+      "parcelZone": "Dzielnica działek"
     },
-    "resources": {
-      "noData": "W tym mieście nie ma zasobów podziemnych"
+    "coloring": {
+      "floor": "Rodzaj kondygnacji",
+      "accidentRisk": "Ryzyko wypadków",
+      "low": "niskie",
+      "high": "wysokie",
+      "few": "mało",
+      "many": "dużo"
     },
     "heatmap": {
       "sources": "Źródła",

@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Κύριοι δρόμοι",
       "allRoads": "Όλοι οι δρόμοι",
+      "infrastructure": "Δίκτυα υποδομών",
       "parcels": "Οικόπεδα",
       "buildings": "Κτίρια",
       "buildings3d": "Κτίρια σε 3D",
@@ -90,7 +91,8 @@
       "elevation": "Υψόμετρο",
       "contours": "Ισοϋψείς",
       "grid": "Πλέγμα",
-      "labels": "Ετικέτες"
+      "labels": "Ετικέτες",
+      "resources": "Υπόγειοι πόροι"
     },
     "overlay": {
       "title": "Επικάλυψη",
@@ -99,13 +101,19 @@
       "transitAll": "Όλα",
       "heatmap": "Θερμικός χάρτης",
       "infra": "Υποδομές",
-      "resources": "Υπόγειοι πόροι",
       "industry": "Κλάδοι",
       "floors": "Όροφοι",
-      "landPrice": "Τιμή γης"
+      "landPrice": "Τιμή γης",
+      "buildable": "Οικοδομήσιμα οικόπεδα",
+      "parcelZone": "Συνοικία οικοπέδων"
     },
-    "resources": {
-      "noData": "Η πόλη δεν διαθέτει υπόγειους πόρους"
+    "coloring": {
+      "floor": "Χρήση ορόφων",
+      "accidentRisk": "Κίνδυνος ατυχημάτων",
+      "low": "χαμηλό",
+      "high": "υψηλό",
+      "few": "λίγο",
+      "many": "πολύ"
     },
     "heatmap": {
       "sources": "Πηγές",

@@ -31,6 +31,7 @@
     "resourceEdit": "Válassz erőforrástípust, és rajzold meg a területét a 3D nézetben. Bal gombbal tegyél le csúcsokat, jobb gombbal zárd le a területet. Ezután húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj.",
     "resourceDetail": "A természeti erőforrás maradék készlete, megújulása és a kitermelés alakulása.",
     "zoneEdit": {
+      "merge": "Kattints először a megtartandó kerületre, majd arra, amelyiket hozzá szeretnéd csatolni. A kijelölés törléséhez kattints újra az elsőre.",
       "create": {
         "block": "Ctrl+húzással fesd át az utakkal körülvett háztömböket: telkeikkel együtt új kerületté válnak. Elengedéskor érvénybe lép. Húzva mozgasd a térképet, görgővel nagyíts.",
         "road": "Ctrl+húzással fesd át egy út egyik oldalát: az út azon oldala és a felé néző telkek új kerületté válnak. Elengedéskor érvénybe lép. Húzva mozgasd a térképet, görgővel nagyíts."

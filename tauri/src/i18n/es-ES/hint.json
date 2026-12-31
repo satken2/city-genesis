@@ -31,6 +31,7 @@
     "resourceEdit": "Elige un tipo de recurso y dibuja su área en la vista 3D. Clic izquierdo: colocar vértices; clic derecho: cerrar. Después, arrastrar: mover un vértice, clic en un lado: añadir un vértice, clic derecho: eliminar.",
     "resourceDetail": "Reservas restantes, recuperación y evolución de la extracción del recurso natural.",
     "zoneEdit": {
+      "merge": "Haz clic en el distrito que quieres conservar y luego en el que quieres incorporar. Vuelve a hacer clic en el primero para cancelar la selección.",
       "create": {
         "block": "Ctrl+arrastrar para pintar manzanas rodeadas de vías: con sus parcelas, pasan a ser un nuevo distrito al soltar. Arrastrar: mover el mapa, rueda: zoom.",
         "road": "Ctrl+arrastrar para pintar un lado de una vía: ese lado y las parcelas que dan a él pasan a ser un nuevo distrito al soltar. Arrastrar: mover el mapa, rueda: zoom."

@@ -82,13 +82,13 @@ public partial class VehicleManager : MonoBehaviour
     internal static VehicleManager Instance { get; private set; }
     internal List<Vehicle> ActiveCars => active;
     private const float SpawnClearance = 8f;   // Do not spawn in lanes without this much clearance ahead/behind; overlapping spawns would stop following cars immediately.
-    private const float StuckSeconds = 10f;    // Remove cars immobile for this long past their deadline, resolving mutual waits across intersections.
+    private const float PassThroughDistance = 30f;   // How far a car that stood for too long drives regardless of others: across a junction and clear of it.
     private Vector3 lastCenter;
     private bool hasCenter;
     private int densityTick;
     private int lastTrafficHand;
 
-    private sealed class Road
+    internal sealed class Road
     {
         public PathSummary data;
         public VehiclePolyline line;
@@ -101,6 +101,8 @@ public partial class VehicleManager : MonoBehaviour
         public float scanRadius;
         public int spawnPointGeneration = -1;   // accessGeneration when the flags below were calculated.
         public bool hasSpawnPoint, hasTruckSpawnPoint;
+        public bool near;                       // Whether oncoming cars watch each other here; reevaluated from nearExpires on.
+        public float nearExpires = float.NegativeInfinity;
     }
 
     private sealed class Bucket
@@ -241,6 +243,7 @@ public partial class VehicleManager : MonoBehaviour
         RenderWorkScheduler.Stop(this, roadWorker); roadWorker = null;
         RenderWorkScheduler.Stop(this, accessWorker); accessWorker = null;
         entrances.Clear(); exitRanks.Clear(); truckExitRanks.Clear(); accessCache.Clear(); seeding = false; accessReady = false; accessGeneration++;
+        Junctions.Clear();
     }
 
     /// <summary>
@@ -328,6 +331,7 @@ public partial class VehicleManager : MonoBehaviour
         if (length <= 0) return null;
         var road = new Road { data = data, line = line, intervals = intervals, insideLength = length,
             geometryRevision = revision, scanCenter = center, scanRadius = radius };
+        if (prev != null) { road.near = prev.near; road.nearExpires = prev.nearExpires; }
         if (prev != null && prev.data == data) { road.lanes = prev.lanes; road.halfWidth = prev.halfWidth; }
         else
         {
@@ -691,7 +695,7 @@ public partial class VehicleManager : MonoBehaviour
             if (score > best) { selected = v; best = score; }
         }
         if (selected == null) return false;
-        selected.arrivalPending = true; selected.searchedPath = -1;
+        selected.arrivalPending = true; selected.searchedPath = -1; selected.next = null;
         if (bucketByKey.TryGetValue(Key(selected.pathId, selected.vehicleType), out var chosen)) chosen.pending++;
         return true;
     }
@@ -708,10 +712,8 @@ public partial class VehicleManager : MonoBehaviour
         float mean=MeanSpeed(v.pathId,v.vehicleType);
         v.motionRemaining=(v.Remaining+connectorLength)/mean;
         v.motionFreeSpeed=TryGetMotion(v.pathId,out var data)?data.FreeSpeed:mean;
-        var path=pathManager.GetPathData(v.pathId);
-        v.holdAtEnd=path!=null && pathManager.GetPathsConnectedToNode(v.AheadNodeId(path.start_node_id,path.end_node_id)).Count!=2;
     }
-    private void BuildFollowingGaps() => queue.Build(active,TransitVehicleManager.Instance?.Buses);
+    private void BuildFollowingGaps() => queue.Build(active,TransitVehicleManager.Instance?.Buses,DrivenVehicle);
 
     /// <summary>
     /// Spawn one car, trying lanes from a random choice onward. If a same-lane car lies within SpawnClearance ahead/behind, try another lane.
@@ -789,8 +791,8 @@ public partial class VehicleManager : MonoBehaviour
     {
         if (choose) v.lane = ChooseLane(v.vehicleType, road);
         v.lane = Mathf.Clamp(v.lane, 0, road.lanes.Count - 1);
-        v.laneOffset = road.lanes.VehicleCenter(v.lane, CityInfoStore.TrafficHand, road.data.path_type, v.HalfWidth,
-            v.forward, ParkedVehicleManager.OccupiedWidth(road.data.path_id));
+        v.laneOffset = road.lanes.VehicleCenter(v.lane, CityInfoStore.TrafficHand, road.data.path_type, v.HalfWidth);
+        v.obstacles = ParkedVehicleManager.Obstacles(road.data.path_id);
         v.shoulderOffset = road.lanes.Outer * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);
         v.roadHalfWidth = Mathf.Max(road.halfWidth, road.lanes.Outer);
     }
@@ -799,6 +801,7 @@ public partial class VehicleManager : MonoBehaviour
     {
         float radius = Mathf.Max(1, renderRadius + despawnMargin);
         BuildFollowingGaps();
+        PrepareYielding();
         for (int i = active.Count - 1; i >= 0; i--)
         {
             var v = active[i];
@@ -820,11 +823,11 @@ public partial class VehicleManager : MonoBehaviour
                         gap = Mathf.Min(gap, v.Remaining - v.queue.Length*.5f
                             - LevelCrossingCycle.StopOffset + RoadMotionControl.StopMargin);
                     }
-                    if (v != DrivenVehicle && v.holdAtEnd && (crossing == null || v.Remaining > v.queue.Length*.5f + .28f))
-                    {
-                        float stop = v.Remaining - (crossing == null ? 0 : LevelCrossingCycle.StopOffset);
-                        gap = Mathf.Min(gap,RoadMotionControl.StopLineGap(stop,v.motionRemaining,free));
-                    }
+                }
+                if (v != DrivenVehicle)
+                {
+                    if (yielding.MustWait(v.ahead)) gap = Mathf.Min(gap, Mathf.Max(0, v.ahead.Entrance) + RoadMotionControl.StopMargin);
+                    if (yielding.MustWait(v.passage)) gap = Mathf.Min(gap, Mathf.Max(0, v.passage.Entrance) + RoadMotionControl.StopMargin);
                 }
                 if (v == DrivenVehicle)
                 {
@@ -858,12 +861,13 @@ public partial class VehicleManager : MonoBehaviour
                 }
                 else
                 {
-                    v.speed=RoadMotionControl.FollowingSpeed(free,v.speed,gap,dt);
+                    float cruise=RoadMotionControl.CruiseSpeed(v.DistanceToEnd,v.motionRemaining,free);
+                    v.speed=RoadMotionControl.FollowingSpeed(Mathf.Min(cruise,v.speedLimit),v.speed,gap,dt);
                     v.connectorSpeed=v.speed;
                 }
                 v.motionRemaining-=dt;
             }
-            bool invalid = false;
+            bool invalid = false, noExit = false;
             int transitions = 0;
             while (remaining > .00001f)
             {
@@ -926,8 +930,8 @@ public partial class VehicleManager : MonoBehaviour
                     if (++transitions > 128) { invalid = true; break; }
                     if (!Transition(v))
                     {
-                        // Do not remove cars immediately at dead ends without exits or use them to balance counts. If immobile past the deadline, remove as blocked cars.
                         if (v == DrivenVehicle) manualVelocity = 0f;
+                        noExit = true;
                         v.age += remaining; remaining = 0; break;
                     }
                     continue;
@@ -935,13 +939,19 @@ public partial class VehicleManager : MonoBehaviour
                 break;
             }
             Place(v, before);
-            // Treat cars that remain stationary past their deadline as mutually blocked across an intersection and remove them.
-            // Do not count pre-deadline stop-line waiting, preserving long queues with sparse traffic and isolated waiting cars.
+            // Cars waiting for each other in a circle would never move again, so the first of a queue that stood for too long drives on through the others.
+            // Waiting at a closed level crossing or behind a bus at its stop does not count. Where the road ends without an exit, the car disappears.
             if (!v.ExitingRoad && !v.fading)
             {
-                bool stuck = !v.queue.Waiting && v.motionRemaining < 0 && Utils.XZDistanceSquared(before, v.go.transform.position) < 1e-6f;
-                v.stuckSeconds = stuck ? v.stuckSeconds + dt : 0;
-                if (v.stuckSeconds >= StuckSeconds && !IsProtected(v)) v.fading = true;
+                float moved = Mathf.Sqrt(Utils.XZDistanceSquared(before, v.go.transform.position));
+                v.passThrough = Mathf.Max(0, v.passThrough - moved);
+                if (!v.InIntersection) v.MoveAside(moved);
+                v.stuckSeconds = !v.queue.Waiting && moved < .3f * dt ? v.stuckSeconds + dt : 0;
+                if (v.stuckSeconds >= RoadYielding.ForceSeconds && !v.queue.Queued && v != DrivenVehicle)
+                {
+                    if (!noExit) { v.passThrough = PassThroughDistance; v.stuckSeconds = 0; }
+                    else if (!IsProtected(v)) v.fading = true;
+                }
             }
             if (invalid || v.fadeElapsed >= Mathf.Max(.01f, fadeDuration) || (!IsProtected(v) && !v.ExitingRoad && Utils.XZDistanceSquared(v.go.transform.position, center) > radius * radius))
                 Despawn(i);
@@ -952,21 +962,27 @@ public partial class VehicleManager : MonoBehaviour
     private bool IsProtected(Vehicle v)
         => v == DrivenVehicle || (v == FollowedVehicle && (CitizenFollow.IsFollowing || VehicleRide.IsRiding));
 
-    private bool Transition(Vehicle v)
+    /// <summary>A car's way across the junction ahead. Chosen before the car gets there, so that others can tell whether their ways cross.</summary>
+    internal sealed class NextRoad
     {
-        PathSummary current = pathManager.GetPathData(v.pathId);
-        if (current == null) return false;
-        int node = v.AheadNodeId(current.start_node_id, current.end_node_id);
+        public Road road;
+        public bool forward;
+        public int lane;
+        public VehiclePolyline connector;
+    }
+
+    /// <summary>Choose where v goes at the end of its road without moving it, or null if it cannot go on.</summary>
+    private NextRoad ChooseNext(Vehicle v, PathSummary current, int node)
+    {
         float total = v == FollowedVehicle ? 0 : CollectCandidates(v, node);
         Road next; bool nextForward;
         if (v == FollowedVehicle)
         {
-            // At itinerary section end, enter fading and continue the loop; wait for roads scanning has not yet reached.
-            if (!NextFollowStep(v, out next, out nextForward)) return v.fading;
+            if (!NextFollowStep(out next, out nextForward)) return null;
         }
         else if (candidates.Count == 0)
         {
-            if (current.path_type != Constants.PATH_STREET || !DirectionAllowsEntry(current.travel_direction, !v.forward) || !roads.TryGetValue(v.pathId, out next)) return false;
+            if (current.path_type != Constants.PATH_STREET || !DirectionAllowsEntry(current.travel_direction, !v.forward) || !roads.TryGetValue(v.pathId, out next)) return null;
             // Do not despawn arbitrarily at ends without exits; use permitted street reversals.
 
             nextForward = !v.forward;
@@ -995,26 +1011,56 @@ public partial class VehicleManager : MonoBehaviour
             if (v == DrivenVehicle) chosen = ChooseDriveCandidate(v);
             next = candidates[chosen].road; nextForward = candidates[chosen].forward;
         }
+        var merge = pathManager.GetMotorwayMerge(node);
+        int lane = merge != null ? merge.TargetLane(current.path_id, next.data.path_id, v.lane, CityInfoStore.TrafficHand) : v.lane;
+        return new NextRoad { road = next, forward = nextForward, lane = Mathf.Clamp(lane, 0, next.lanes.Count - 1) };
+    }
+
+    private bool Transition(Vehicle v)
+    {
+        PathSummary current = pathManager.GetPathData(v.pathId);
+        if (current == null) return false;
+        int node = v.AheadNodeId(current.start_node_id, current.end_node_id);
+        var next = StillValid(v.next) ? v.next : ChooseNext(v, current, node);
+        v.next = null;
+        if (next == null)
+        {
+            // At itinerary section end, enter fading and continue the loop; wait for roads scanning has not yet reached.
+            if (v == FollowedVehicle && followRun.index + 1 >= followRun.paths.Count) v.fading = true;
+            return v.fading;
+        }
+        if (v == FollowedVehicle) followRun.index++;
         if (v == DrivenVehicle) { RequestedDrivePath = -1; manualBranchPath = -1; }
-        if (next.data.path_id != v.pathId) { v.previousPath2 = v.previousPath; v.previousPath = v.pathId; }
+        int path = next.road.data.path_id;
+        if (path != v.pathId) { v.previousPath2 = v.previousPath; v.previousPath = v.pathId; }
         v.Sample(out Vector3 p0, out Vector3 t0);
         v.entryPath = v.pathId; v.entryForward = v.forward; v.entryLane = v.lane; v.entryLength = v.TotalLength;
-        var merge = pathManager.GetMotorwayMerge(node);
-        if (merge != null) v.lane = merge.TargetLane(current.path_id, next.data.path_id, v.lane, CityInfoStore.TrafficHand);
-        v.SetPath(next.data.path_id, next.line, nextForward);
+        v.lane = next.lane;
+        v.SetPath(path, next.road.line, next.forward);
         v.spawnBlendRemaining = 0; v.arrivalDistance = -1; v.destinationParcel = 0;
-        SetLane(v, next, false);
+        SetLane(v, next.road, false);
         v.Sample(out Vector3 p1, out Vector3 t1);
-        v.connector = VehiclePolyline.Connector(p0, t0, p1, t1, intersectionCurveTension, pathManager.GetLevelCrossing(node));
+        // Rebuild the curve if the car left its lane or the parked vehicles changed since it was chosen.
+        var points = next.connector?.points;
+        v.connector = points != null && (points[0] - p0).sqrMagnitude < 1e-4f && (points[points.Length - 1] - p1).sqrMagnitude < 1e-4f
+            ? next.connector : Connect(p0, t0, p1, t1, node);
         v.connectorS = 0;
         v.connectorSpeed = v.speed;
-        // Carry deadlines across roads. Unused delay at joints waits at the next intersection; lateness shortens the next wait to catch up.
-        float carried = v.motionRemaining;
+        EnterJunction(v, node);
+        // Lateness carries over until the car has caught up. A car ahead of the core's time does not slow down later roads for it.
+        float late = Mathf.Min(0, v.motionRemaining);
         SetMotion(v,v.connector.Length);
-        v.motionRemaining += carried;
-        if (v == FollowedVehicle) ApplyFollowArrival(v, next);
+        v.motionRemaining += late;
+        if (v == FollowedVehicle) ApplyFollowArrival(v, next.road);
         return true;
     }
+
+    private bool StillValid(NextRoad next)
+        => next != null && roads.TryGetValue(next.road.data.path_id, out var road) && road.line == next.road.line
+            && Drivable(road.data) && DirectionAllowsEntry(road.data.travel_direction, next.forward);
+
+    private VehiclePolyline Connect(Vector3 p0, Vector3 t0, Vector3 p1, Vector3 t1, int node)
+        => VehiclePolyline.Connector(p0, t0, p1, t1, intersectionCurveTension, pathManager.GetLevelCrossing(node));
 
     private void Place(Vehicle v, Vector3? previous = null)
     {

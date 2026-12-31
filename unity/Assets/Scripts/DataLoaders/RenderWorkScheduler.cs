@@ -118,6 +118,11 @@ public static class RenderWorkScheduler
         return false;
     }
     public static double UsedMs { get { BeginFrame(); return usedMs; } }
+    /// <summary>
+    /// 前のフレームで進められる仕事が尽き、予算が余ったか。画面外の物はこのときだけ作る。
+    /// 優先度の低い列に残る画面内の仕事も、画面外の仕事より先に終わらせるため。
+    /// </summary>
+    public static bool HasSpareBudget { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reset()
@@ -130,6 +135,7 @@ public static class RenderWorkScheduler
         Application.quitting += OnQuitting;
         frame = pumpedFrame = -1;
         usedMs = LastFrameMs = MaximumStepMs = 0;
+        HasSpareBudget = false;
         MaximumStepName = "";
         Steps = 0;
         waiting.Clear();
@@ -248,6 +254,7 @@ public static class RenderWorkScheduler
         PumpQueue(priorityWaiting, started);
         PumpQueue(waiting, started);
         PumpQueue(lowWaiting, started);
+        HasSpareBudget = WithinBudget(started);
         if (LocalConstants.UNITY_LOG_TIMING)
         {
             CountQueueFrames(priorityWaiting);
@@ -256,12 +263,14 @@ public static class RenderWorkScheduler
         }
     }
 
+    // Limit total pump time too, preventing unbounded waiting checks and iterator transitions.
+    private static bool WithinBudget(long started) => usedMs < PerformanceConfig.FrameBudgetMs
+        && (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency < PerformanceConfig.FrameBudgetMs;
+
     private static void PumpQueue(LinkedList<Operation> queue, long started)
     {
         int skipped = 0;
-        // Limit total pump time too, preventing unbounded waiting checks and iterator transitions.
-        while (queue.Count > 0 && usedMs < PerformanceConfig.FrameBudgetMs &&
-            (Stopwatch.GetTimestamp() - started) * 1000.0 / Stopwatch.Frequency < PerformanceConfig.FrameBudgetMs)
+        while (queue.Count > 0 && WithinBudget(started))
         {
             Operation operation = queue.First.Value;
             queue.Remove(operation.ticket);

@@ -18,6 +18,7 @@
     "mergeFailed": "Bydelene kunne ikke lægges sammen (kun naboer kan lægges sammen)",
     "mergeNoRequest": "Der er ikke valgt nogen bydel at lægge sammen",
     "edit": {
+      "mergeTarget": "Bydel, der bevares",
       "toolHeading": "Handling",
       "toolCreate": "Opret ny bydel",
       "toolExpand": "Udvid bydel",

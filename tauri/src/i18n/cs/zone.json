@@ -18,6 +18,7 @@
     "mergeFailed": "Čtvrti se nepodařilo sloučit (nesousedící čtvrti nelze sloučit)",
     "mergeNoRequest": "Není vybrána žádná čtvrť ke sloučení",
     "edit": {
+      "mergeTarget": "Zachovaná čtvrť",
       "toolHeading": "Úprava",
       "toolCreate": "Vytvořit novou čtvrť",
       "toolExpand": "Rozšířit čtvrť",

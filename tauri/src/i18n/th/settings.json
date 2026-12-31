@@ -177,6 +177,7 @@
       "buildingAnimations": "แอนิเมชันอาคาร",
       "buildingFade": "ค่อยๆ ปรากฏอาคาร",
       "vehicles": "รถยนต์",
+      "carYielding": "รถยนต์ให้ทางกัน",
       "pedestrians": "คนเดินเท้า",
       "signText": "ข้อความป้าย"
     }

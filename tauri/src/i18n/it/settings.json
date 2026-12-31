@@ -177,6 +177,7 @@
       "buildingAnimations": "Animazioni edifici",
       "buildingFade": "Dissolvenza edifici",
       "vehicles": "Auto",
+      "carYielding": "Le auto danno la precedenza",
       "pedestrians": "Pedoni",
       "signText": "Testo delle insegne"
     }

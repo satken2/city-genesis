@@ -44,7 +44,7 @@ export function pointInRing(x: number, z: number, ring: Ring): boolean {
   return inside;
 }
 
-function ringBounds(rings: Ring[]): Bounds {
+export function ringBounds(rings: Ring[]): Bounds {
   const b = { x1: Infinity, z1: Infinity, x2: -Infinity, z2: -Infinity };
   for (const ring of rings) {
     for (const [x, z] of ring) {
@@ -290,7 +290,9 @@ export function connectedBrushPathIds(
   streets: StreetEdge[],
   faceZones: ReadonlyMap<FaceKey, number>,
   pickedPathIds: number[],
-  zoneId: number | null
+  zoneId: number | null,
+  entrances: ReadonlySet<number> = new Set(),
+  pickedEntrances: readonly (readonly number[])[] = []
 ): Set<number> {
   const streetById = new Map<number, StreetEdge>();
   const pathsByNode = new Map<number, number[]>();
@@ -302,6 +304,13 @@ export function connectedBrushPathIds(
       if (list) list.push(street.pathId);
       else pathsByNode.set(nodeId, [street.pathId]);
     }
+  }
+
+  // 塗った住宅地ごとに出入口を結ぶ。別の住宅地や選択外の街路は経由しない。
+  const viaSuburb = new Map<number, number[]>();
+  for (const gates of pickedEntrances) {
+    const roads = gates.flatMap((node) => pathsByNode.get(node) ?? []);
+    for (const node of gates) viaSuburb.set(node, roads);
   }
 
   const order = new Map<number, number>();
@@ -322,7 +331,7 @@ export function connectedBrushPathIds(
     const out: number[] = [];
     for (const nodeId of [street.startNodeId, street.endNodeId]) {
       if (nodeId <= 0) continue;
-      for (const next of pathsByNode.get(nodeId) ?? []) {
+      for (const next of viaSuburb.get(nodeId) ?? pathsByNode.get(nodeId) ?? []) {
         if (next !== id && allowed.has(next)) out.push(next);
       }
     }
@@ -339,8 +348,13 @@ export function connectedBrushPathIds(
         seeds.add(street.pathId);
       }
     }
-    // Keep all brushed roads when none of the district's streets are inside the current map bbox.
-    if (seeds.size === 0) return new Set(order.keys());
+    // 拡張先の道路がすでにあるときも、所属する全住宅地の出入口から塗り始められる。
+    for (const node of entrances) {
+      for (const id of pathsByNode.get(node) ?? []) {
+        if (order.has(id)) seeds.add(id);
+      }
+    }
+    if (seeds.size === 0) return entrances.size ? unwelded : new Set(order.keys());
     const allowed = new Set<number>([...seeds, ...order.keys()]);
     const visited = new Set<number>(seeds);
     const queue = [...seeds];

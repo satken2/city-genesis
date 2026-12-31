@@ -18,6 +18,7 @@
     "mergeFailed": "No se pudieron fusionar los distritos (los distritos no colindantes no pueden fusionarse)",
     "mergeNoRequest": "No se ha seleccionado un distrito para fusionar",
     "edit": {
+      "mergeTarget": "Distrito que se conserva",
       "toolHeading": "Operación",
       "toolCreate": "Crear distrito nuevo",
       "toolExpand": "Ampliar distrito",

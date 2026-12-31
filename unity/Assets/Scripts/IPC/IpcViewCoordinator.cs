@@ -811,7 +811,7 @@ public class IpcViewCoordinator : MonoBehaviour
 
         // Toggle contour visibility.
         bool showContours = (subMode == "contour_on");
-        var tm = FindAnyObjectByType<TerrainManager>();
+        var tm = Utils.CachedTerrainManager;
         if (tm != null)
         {
             tm.SetContourLinesVisible(showContours);

@@ -31,6 +31,7 @@
     "resourceEdit": "Kies een hulpbron en teken het gebied in de 3D-weergave. Linksklik plaatst hoekpunten, rechtsklik sluit de vorm. Daarna: slepen verplaatst hoekpunten, een klik op een zijde voegt er een toe, rechtsklik verwijdert.",
     "resourceDetail": "Resterende voorraad, herstel en winning van de hulpbron door de tijd.",
     "zoneEdit": {
+      "merge": "Klik eerst op de wijk die je wilt behouden en daarna op de wijk die je eraan wilt toevoegen. Klik opnieuw op de eerste wijk om de selectie te wissen.",
       "create": {
         "block": "Ctrl+sleep over door wegen omsloten bouwblokken: ze worden met hun percelen een nieuwe wijk. Geldt meteen bij loslaten. Sleep om te verschuiven, scrol om te zoomen.",
         "road": "Ctrl+sleep langs één kant van een weg om die kant en de percelen eraan tot een nieuwe wijk te maken. Geldt meteen bij loslaten. Sleep om te verschuiven, scrol om te zoomen."

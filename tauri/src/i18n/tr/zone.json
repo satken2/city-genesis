@@ -18,6 +18,7 @@
     "mergeFailed": "Mahalleler birleştirilemedi (bitişik olmayan mahalleler birleştirilemez)",
     "mergeNoRequest": "Birleştirilecek mahalle seçilmedi",
     "edit": {
+      "mergeTarget": "Korunacak mahalle",
       "toolHeading": "Düzenleme işlemi",
       "toolCreate": "Yeni mahalle oluştur",
       "toolExpand": "Mevcut mahalleyi genişlet",

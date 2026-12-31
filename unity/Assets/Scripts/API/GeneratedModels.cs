@@ -238,12 +238,14 @@ namespace GeneratedModels
         public float? satis_nutrition;
         /// <summary>Degree to which the household's healthcare needs are met (0.0 to 1.0).</summary>
         public float? satis_healthcare;
-        /// <summary>Degree to which the household's entertainment and leisure needs are met (0.0 to 1.0).</summary>
+        /// <summary>Fulfillment of leisure needs for residents or of dining, shopping and other consumption during a tourist stay (0.0 to 1.0).</summary>
         public float? satis_leisure;
-        /// <summary>Household satisfaction with its living environment (0.0 to 1.0).</summary>
+        /// <summary>Ratio of occupied floor area to required home or guest room area, capped at 2.0.</summary>
         public float? satis_residential;
         /// <summary>Satisfaction with the tourism experience (0.0 to 1.0). Contributes to overall tourism satisfaction for tourist households.</summary>
         public float? satis_tourism;
+        /// <summary>Comfort of the home or tourist accommodation, including floor space and local environmental conditions (0.0 to 1.0).</summary>
+        public float? satis_comfort;
         /// <summary>Household type, such as single person, couple, or household with children. See the shared FAMILY_* constants.</summary>
         public int? family_type;
         /// <summary>List of citizens in this household.</summary>

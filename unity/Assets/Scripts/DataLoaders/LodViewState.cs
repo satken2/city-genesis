@@ -158,6 +158,7 @@ public static class LodCamera
         Settled = settled;
     }
 
-    public static bool InView(Vector3 center, float radius) =>
-        source == null || GeometryUtility.TestPlanesAABB(planes, new Bounds(center, Vector3.one * (2f * radius)));
+    public static bool InView(Vector3 center, float radius) => BoundsInView(new Bounds(center, Vector3.one * (2f * radius)));
+
+    public static bool BoundsInView(Bounds bounds) => source == null || GeometryUtility.TestPlanesAABB(planes, bounds);
 }

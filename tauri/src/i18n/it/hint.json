@@ -31,6 +31,7 @@
     "resourceEdit": "Scegli un tipo di risorsa e disegnane l'area nella vista 3D. Clic sinistro: posiziona i vertici, clic destro: chiudi. Poi, trascina: sposta un vertice, clic su un lato: aggiungi un vertice, clic destro: elimina.",
     "resourceDetail": "Quantità residua, rigenerazione e andamento dell'estrazione della risorsa naturale.",
     "zoneEdit": {
+      "merge": "Fai clic sul quartiere da mantenere e poi su quello da incorporare. Fai di nuovo clic sul primo per annullare la selezione.",
       "create": {
         "block": "Ctrl+trascina per dipingere isolati delimitati da strade: con i loro lotti diventano un nuovo quartiere al rilascio. Trascina: sposta la mappa, rotellina: zoom.",
         "road": "Ctrl+trascina per dipingere un lato di strada: quel lato e i lotti che vi si affacciano diventano un nuovo quartiere al rilascio. Trascina: sposta la mappa, rotellina: zoom."

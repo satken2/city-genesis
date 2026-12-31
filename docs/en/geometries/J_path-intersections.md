@@ -6,7 +6,9 @@ This page explains crossings and connections, and how to handle Unity placement 
 
 The road network is a graph of nodes and paths. Lines crossing in plan are distinct from traversable connections. Unity uses the retrieved node–path relationships rather than reconstructing connections from visual overlap. Planned and under-construction paths do not necessarily have the same connection information as the completed road network.
 
-A level crossing connects at the same height, as at road intersections and railway crossings. A grade-separated crossing passes independently at different heights. Overlapping passage space is treated as placement interference. Infrastructure, station buildings, and other path types have different connection meanings, so road intersection rendering does not apply to every path.
+A level crossing connects at the same height, as at road intersections and railway crossings. A grade-separated crossing passes independently at different heights. Overlapping passage space is treated as placement interference. When two roads meet at the same elevation, the overlap of their widths that extends continuously from the connection is part of the intersection. On a slope, the road surface can be at a different elevation at the shoulder than at the connection.
+
+Infrastructure, station buildings, and other path types have different connection meanings, so road intersection rendering does not apply to every path.
 
 Infrastructure path endpoints may have Y values different from their connected nodes. Adding visual connection equipment does not change the saved endpoint heights or connections.
 

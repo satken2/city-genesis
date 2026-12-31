@@ -140,6 +140,9 @@ public static class RoadMarkingRules
 {
     public static Func<int, List<PathSummary>> ConnectedPaths;
     public static Func<PathSummary, bool, Vector3, bool> IsApproachEndpoint;
+    public const float StopLine = 1.5f, CrosswalkStopLine = 5f;   // Distance from the road end to the stop line, without and with a crosswalk between them.
+    public static bool HasCrosswalk(PathSummary path, int node, float sidewalk) => sidewalk > 0f && ConnectedPaths(node).Exists(p => p.path_id != path.path_id
+        && p.path_type == Constants.PATH_STREET && p.status == Constants.STATUS_ACTIVE && (MasterDataStore.Instance?.GetPathMaster(p.path_variant)?.sidewalk_width ?? 0f) > 0);
     public static bool IsRoad(PathSummary p) => p != null && (p.path_type == Constants.PATH_STREET || p.path_type == Constants.PATH_MOTORWAY);
     public static bool HasPaint(PathSummary p) => IsRoad(p) && (MasterDataStore.Instance?.GetPathMaster(p.path_variant)?.side_width ?? 0f) > 0;
     public static bool IsSmallStreet(PathSummary path) => path.path_type == Constants.PATH_STREET

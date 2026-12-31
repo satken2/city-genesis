@@ -2,9 +2,13 @@
 
 ## 4.1. Districts
 
-Districts divide the city into units for aggregating economic activity and applying building regulations. They are defined by groups of roads; roadside parcels, their buildings, and occupants belong to the same district. Opposite sides of a road can belong to different districts, making that road a boundary. Districts follow road connections and split as the city grows. Players can also select roads to edit district boundaries.
+Districts divide the city into units for aggregating economic activity and applying building regulations. A district consists of local road sides and the outer parcels of suburban residential blocks. Ordinary parcels belong to the district on their side of the adjoining road. Buildings and occupants inherit the parcel’s district. A road forms a boundary when its two sides belong to different districts.
 
-The district outline on the map represents its roads and parcels. Membership depends on relationships to roads, rather than whether something lies inside the outline. Each district has a representative agent that obtains construction services for road building and maintenance, and a relocation agent that receives households and facilities awaiting premises.
+Local roads and suburban residential blocks in the same district determine whether it is contiguous. A block can form a district on its own, and players can extend the district onto local roads at any of its entrances. Once the site is finalized, players can assign a district even before annexation. Internal streets and individual lots are excluded from district editing. Residents can use any entrance available to their mode of travel, regardless of district. Even when roads at different entrances belong to the same district, outside traffic cannot pass through the block.
+
+To merge two neighboring districts, choose **Merge** in the district painting window. On the map, click the district to keep, then the district to absorb. A district consisting of a single suburban residential block can also be selected. Confirming the merge keeps the first district's name, color, and regulations and discards the second district's regulations. The first district stays selected so you can absorb another neighbor.
+
+The map outline is derived from the roads and parcels in the district. Each district has a representative agent that obtains construction services for road building and maintenance, and a relocation agent that receives households and facilities awaiting premises.
 
 ## 4.2. Parcels
 

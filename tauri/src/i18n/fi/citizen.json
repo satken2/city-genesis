@@ -42,7 +42,9 @@
     "satisNutrition": "Ravitsemus",
     "satisHealthcare": "Terveydenhuolto",
     "satisLeisure": "Vapaa-aika",
-    "satisTourism": "Matkailu",
+    "satisStayConsumption": "Kulutus vierailun aikana",
+    "satisTourism": "Matkailuelämykset",
+    "satisLodgingComfort": "Majoituksen mukavuus",
     "tourist": "Matkailijat",
     "partySize": "Seurueen koko",
     "members": "Jäsenet"

@@ -31,6 +31,7 @@
     "resourceEdit": "Alege resursa și desenează-i zona în vizualizarea 3D. Clic stânga ca să plasezi vârfuri, clic dreapta ca să închizi. Apoi trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta ca să ștergi.",
     "resourceDetail": "Arată ce a rămas din resursa naturală, refacerea ei și evoluția extracției.",
     "zoneEdit": {
+      "merge": "Dă clic pe cartierul pe care vrei să îl păstrezi, apoi pe cel pe care vrei să îl încorporezi. Dă din nou clic pe primul pentru a anula selecția.",
       "create": {
         "block": "Cu Ctrl+tragere, colorează cvartale înconjurate de drumuri ca să devină, cu parcelele lor, un cartier nou. Se aplică când eliberezi. Trage ca să muți harta; rotița face zoom.",
         "road": "Cu Ctrl+tragere, colorează o parte a unui drum: acea parte și parcelele orientate spre ea devin un cartier nou. Se aplică când eliberezi. Trage ca să muți harta; rotița face zoom."

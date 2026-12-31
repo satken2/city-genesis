@@ -18,6 +18,7 @@
     "mergeFailed": "Die Stadtbezirke konnten nicht zusammengeführt werden (nicht benachbarte Stadtbezirke lassen sich nicht zusammenführen)",
     "mergeNoRequest": "Kein Stadtbezirk zum Zusammenführen ausgewählt",
     "edit": {
+      "mergeTarget": "Verbleibender Stadtbezirk",
       "toolHeading": "Bearbeitung",
       "toolCreate": "Neuen Stadtbezirk anlegen",
       "toolExpand": "Bestehenden Stadtbezirk erweitern",

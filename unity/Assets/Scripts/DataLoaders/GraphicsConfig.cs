@@ -44,6 +44,7 @@ public static class GraphicsConfig
     public static bool BuildingAnimations = true; // Motion of buildings (BuildingAnimation). Off leaves every animation at rest.
     public static bool BuildingFade = true;       // 建物の入れ替えと後から出る部品を網点で徐々に出す(BuildingPresentation)。オフでは一度に切り替える。
     public static bool Vehicles = true;           // Cars moving on roads and parked along streets.
+    public static bool CarYielding = true;        // Cars and buses near the camera wait for each other at junctions and narrow stretches.
     public static bool Pedestrians = true;        // Pedestrians, including people at stations and stops.
     private static bool signText = true;
     public static bool SignText
@@ -91,6 +92,7 @@ public static class GraphicsConfig
         public bool BuildingAnimations = GraphicsConfig.BuildingAnimations;
         public bool BuildingFade = GraphicsConfig.BuildingFade;
         public bool Vehicles = GraphicsConfig.Vehicles;
+        public bool CarYielding = GraphicsConfig.CarYielding;
         public bool Pedestrians = GraphicsConfig.Pedestrians;
         public bool SignText = GraphicsConfig.SignText;
         public bool RedBlueIndicators = GraphicsConfig.RedBlueIndicators;
@@ -124,6 +126,7 @@ public static class GraphicsConfig
             BuildingAnimations = saved.BuildingAnimations;
             BuildingFade = saved.BuildingFade;
             Vehicles = saved.Vehicles;
+            CarYielding = saved.CarYielding;
             Pedestrians = saved.Pedestrians;
             SignText = saved.SignText;
             RedBlueIndicators = saved.RedBlueIndicators;
@@ -174,6 +177,7 @@ public static class GraphicsConfig
         BuildingAnimations = ReadBool(payload, "building_animations", BuildingAnimations);
         BuildingFade = ReadBool(payload, "building_fade", BuildingFade);
         Vehicles = ReadBool(payload, "vehicles", Vehicles);
+        CarYielding = ReadBool(payload, "car_yielding", CarYielding);
         Pedestrians = ReadBool(payload, "pedestrians", Pedestrians);
         SignText = ReadBool(payload, "sign_text", SignText);
         bool redBlue = ReadBool(payload, "red_blue_indicators", RedBlueIndicators);

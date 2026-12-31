@@ -177,6 +177,7 @@
       "buildingAnimations": "건물 애니메이션",
       "buildingFade": "건물 페이드인",
       "vehicles": "차량",
+      "carYielding": "차량 양보",
       "pedestrians": "보행자",
       "signText": "간판 텍스트"
     }

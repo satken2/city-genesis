@@ -31,6 +31,7 @@
     "resourceEdit": "Vyberte typ zdroje a nakreslete jeho plochu ve 3D zobrazení. Levým kliknutím pokládáte vrcholy, pravým plochu uzavřete. Pak tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím smažete.",
     "resourceDetail": "Zbývající zásoba přírodního zdroje, jeho obnova a vývoj těžby.",
     "zoneEdit": {
+      "merge": "Klikněte na čtvrť, kterou chcete zachovat, a poté na tu, kterou k ní chcete připojit. Opětovným kliknutím na první čtvrť výběr zrušíte.",
       "create": {
         "block": "Ctrl+tažením natřete bloky obklopené silnicemi – i s parcelami se stanou novou čtvrtí. Projeví se hned po puštění. Tažením posunete mapu, kolečkem přiblížíte.",
         "road": "Ctrl+tažením natřete jednu stranu silnice – tato strana a parcely k ní přiléhající se stanou novou čtvrtí. Projeví se hned po puštění. Tažením posunete mapu, kolečkem přiblížíte."

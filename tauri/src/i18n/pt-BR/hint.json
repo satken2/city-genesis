@@ -31,6 +31,7 @@
     "resourceEdit": "Escolha um recurso e desenhe a área na visualização 3D. Clique com o botão esquerdo para colocar vértices e com o direito para fechar. Depois, arraste vértices para movê-los, clique em um lado para adicionar e clique com o direito para excluir.",
     "resourceDetail": "Reserva restante, recuperação e histórico de extração do recurso natural.",
     "zoneEdit": {
+      "merge": "Clique no bairro que deseja manter e depois no que deseja incorporar. Clique novamente no primeiro para desfazer a seleção.",
       "create": {
         "block": "Pinte com Ctrl+arrastar os quarteirões cercados por vias: ao soltar, eles viram um novo bairro junto com seus lotes. Arraste para mover o mapa e use a roda do mouse para dar zoom.",
         "road": "Pinte com Ctrl+arrastar um lado da via: ao soltar, esse lado e os lotes voltados para ele viram um novo bairro. Arraste para mover o mapa e use a roda do mouse para dar zoom."

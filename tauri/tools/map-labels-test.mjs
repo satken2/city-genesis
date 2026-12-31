@@ -14,6 +14,7 @@ function load(file) {
 }
 imports["../../constants"] = load("../src/constants.ts");
 imports["./mapSymbols"] = load("../src/components/map/mapSymbols.ts");
+imports["../display/resourceColors"] = load("../src/components/display/resourceColors.ts");
 const { facilitySymbol, drawMapLabels, roadLabelScreenAngle } = load("../src/components/map/mapLabels.ts");
 const { PRODUCT_EDUCATION } = imports["../../constants"];
 for (const [variant, symbol] of [[100, "cityHall"], [1051, "hospital"], [1052, "fire"], [1053, "police"],
@@ -87,4 +88,9 @@ drawMapLabels(ctx, { offsetX: -100, offsetY: 100, zoom: 2 }, 800, 600, [],
   [{ roadId: 5, name: "Ring", color: "#7F77DD", x: -45, z: 0, angleDeg: 0 }]);
 assert.ok(drawn.some((label) => label.name === "Interchange 6"), "the interchange name must win over the road name");
 assert.ok(!drawn.some((label) => label.name === "Ring"), "the road name over the interchange name must be dropped");
+// 地下資源の名前は地区名より先に場所を取る。
+drawn.length = 0;
+drawMapLabels(ctx, { offsetX: -100, offsetY: 100, zoom: 2 }, 800, 600, [{ name: "District", center_point: [0, 0] }], [], [],
+  [{ name: "Water", center_point: [0, 0], productId: 5 }, { name: undefined, center_point: [100, 0], productId: 5 }]);
+assert.deepEqual(drawn.map((label) => label.name), ["Water"]);
 console.log("PASS: facility classification, international school symbol, district coordinates, label collisions, viewport culling, station/interchange symbols and names > road name > facility priority, unnamed roads skipped, upright road name rotation");

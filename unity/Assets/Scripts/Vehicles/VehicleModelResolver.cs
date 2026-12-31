@@ -125,12 +125,14 @@ public static class VehicleModelResolver
         return Mathf.Max(1,Mathf.Max(bounds.size.x,bounds.size.z));
     }
 
-    public static float GetVehicleWidth(int type, int variant = 0)
+    public static float GetVehicleWidth(int type, int variant = 0) => GetVehicleSize(type,variant).width;
+
+    public static (float width, float length) GetVehicleSize(int type, int variant)
     {
         var prefab = ResolvePrefab(type,variant);
-        if(prefab == null)return BoxSize.x;
+        if(prefab == null)return (BoxSize.x,BoxSize.z);
         var bounds=ModelBounds(prefab.transform);
-        return Mathf.Min(bounds.size.x,bounds.size.z);
+        return (Mathf.Min(bounds.size.x,bounds.size.z),Mathf.Max(bounds.size.x,bounds.size.z));
     }
 
     /// <summary>

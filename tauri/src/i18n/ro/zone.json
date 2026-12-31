@@ -18,6 +18,7 @@
     "mergeFailed": "Cartierele nu au putut fi unite (cartierele care nu sunt învecinate nu pot fi unite)",
     "mergeNoRequest": "Nu este selectat niciun cartier de unit",
     "edit": {
+      "mergeTarget": "Cartier de păstrat",
       "toolHeading": "Operație",
       "toolCreate": "Creează un cartier nou",
       "toolExpand": "Extinde un cartier existent",

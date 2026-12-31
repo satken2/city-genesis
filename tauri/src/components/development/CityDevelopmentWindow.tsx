@@ -23,7 +23,7 @@ import "./CityDevelopmentWindow.css";
 type DevelopmentTab = "auto_growth" | "area_fill";
 
 const NO_VARIANTS: number[] = [];
-const MAP_LAYERS = { elevation: true, parcels: true, buildings: false };
+const MAP_LAYERS = { elevation: true, parcels: true, buildings: false, infrastructure: true };
 
 // APIの既定と同じく、勾配制限が厳しい規格を優先し、同じ制限なら幅が広い規格を選ぶ。
 function defaultRoad(choices: PathVariantOption[], lanes: number) {

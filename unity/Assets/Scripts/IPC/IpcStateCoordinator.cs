@@ -26,6 +26,8 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     public static bool PlacingNew { get; private set; }
 
+    private GradingAreaEditManager gradingAreaEditManager;
+
     private void OnEnable()
     {
         if (IpcClient.Instance != null)
@@ -189,12 +191,12 @@ public class IpcStateCoordinator : MonoBehaviour
         // (ApplyStateNormal also ends them on STATE_NORMAL; idempotence makes this safe).
         if (state != "STATE_EDIT_GRADING")
         {
-            FindAnyObjectByType<GradingAreaEditManager>()?.FinishEditMode();
+            if (gradingAreaEditManager != null) gradingAreaEditManager.FinishEditMode();
         }
 
         if (state != "STATE_EDIT_SUBURB")
         {
-            FindAnyObjectByType<SuburbBlockEditManager>()?.FinishEditMode();
+            SuburbBlockEditManager.Instance?.FinishEditMode();
         }
 
         // On direct transitions from connector editing, stop accepting terminal drags and return
@@ -305,7 +307,7 @@ public class IpcStateCoordinator : MonoBehaviour
         }
 
         // Notify the UI of display mode changes accompanying state changes.
-        var coordinator = FindAnyObjectByType<IpcViewCoordinator>();
+        var coordinator = GetComponent<IpcViewCoordinator>();
         if (coordinator != null)
         {
             coordinator.SyncFromState(state, ipcParams);
@@ -333,7 +335,7 @@ public class IpcStateCoordinator : MonoBehaviour
         PlacingNew = false;
         ApplyStateNormal();
 
-        var coordinator = FindAnyObjectByType<IpcViewCoordinator>();
+        var coordinator = GetComponent<IpcViewCoordinator>();
         if (coordinator != null)
         {
             coordinator.SyncFromState("STATE_NORMAL");
@@ -376,14 +378,13 @@ public class IpcStateCoordinator : MonoBehaviour
         }
 
         // End earthworks area drawing.
-        var gradingAreaEditManager = FindAnyObjectByType<GradingAreaEditManager>();
         if (gradingAreaEditManager != null)
         {
             gradingAreaEditManager.FinishEditMode();
         }
 
         // End suburb block drawing.
-        var suburbBlockEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        var suburbBlockEditManager = SuburbBlockEditManager.Instance;
         if (suburbBlockEditManager != null)
         {
             suburbBlockEditManager.FinishEditMode();
@@ -661,7 +662,7 @@ public class IpcStateCoordinator : MonoBehaviour
         // IpcViewCoordinator.SyncFromState applies VisualMode (state-specific display presets).
 
         // Initialize RoadPlanManager in road construction mode.
-        var roadPlanManager = FindAnyObjectByType<RoadPlanManager>();
+        var roadPlanManager = InputHandler.Instance?.RoadEditor;
         if (roadPlanManager != null)
         {
             // Read and set path_type / path_variant / path_id from IPC parameters.
@@ -929,7 +930,6 @@ public class IpcStateCoordinator : MonoBehaviour
 
         // IpcViewCoordinator.SyncFromState applies VisualMode (state-specific display presets).
 
-        var gradingAreaEditManager = FindAnyObjectByType<GradingAreaEditManager>();
         if (gradingAreaEditManager == null)
         {
             var go = new GameObject("GradingAreaEditManager");
@@ -952,7 +952,6 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     private void HandleEditGradingFinish()
     {
-        var gradingAreaEditManager = FindAnyObjectByType<GradingAreaEditManager>();
         if (gradingAreaEditManager != null && gradingAreaEditManager.IsEditMode)
         {
             gradingAreaEditManager.FinishEditMode();
@@ -971,7 +970,6 @@ public class IpcStateCoordinator : MonoBehaviour
     /// </summary>
     private void HandleEditGradingPreviewHeight(float? height)
     {
-        var gradingAreaEditManager = FindAnyObjectByType<GradingAreaEditManager>();
         if (gradingAreaEditManager != null && gradingAreaEditManager.IsEditMode)
         {
             gradingAreaEditManager.SetPreviewHeight(height);
@@ -985,7 +983,7 @@ public class IpcStateCoordinator : MonoBehaviour
             InputSystemManager.Instance.SetModePreset(InputModePreset.EDIT_SUBURB);
         }
 
-        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        var suburbEditManager = SuburbBlockEditManager.Instance;
         if (suburbEditManager == null)
         {
             var go = new GameObject("SuburbBlockEditManager");
@@ -998,7 +996,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
     private void HandleEditSuburbFinish()
     {
-        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        var suburbEditManager = SuburbBlockEditManager.Instance;
         if (suburbEditManager != null && suburbEditManager.IsEditMode)
         {
             suburbEditManager.FinishEditMode();
@@ -1009,7 +1007,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
     private void HandleEditSuburbSetTool(string tool)
     {
-        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        var suburbEditManager = SuburbBlockEditManager.Instance;
         if (suburbEditManager != null && suburbEditManager.IsEditMode)
         {
             suburbEditManager.SetTool(tool);
@@ -1018,7 +1016,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
     private void HandleEditSuburbPreview(GeneratedModels.SuburbPreviewPayload preview)
     {
-        var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+        var suburbEditManager = SuburbBlockEditManager.Instance;
         if (suburbEditManager != null && suburbEditManager.IsEditMode)
         {
             suburbEditManager.SetPreview(preview);
@@ -1483,7 +1481,7 @@ public class IpcStateCoordinator : MonoBehaviour
 
     private static void EndPathPlacement()
     {
-        var editor = FindAnyObjectByType<RoadPlanManager>();
+        var editor = InputHandler.Instance?.RoadEditor;
         if (editor != null && editor.IsSessionActive) editor.FinishRoadPlacement();
     }
 
@@ -1495,7 +1493,7 @@ public class IpcStateCoordinator : MonoBehaviour
         Debug.Log("IpcStateCoordinator: セッションリセットを実行します");
 
         // Clear remembered display state.
-        var viewCoordinator = FindAnyObjectByType<IpcViewCoordinator>();
+        var viewCoordinator = GetComponent<IpcViewCoordinator>();
         viewCoordinator?.ClearNormalStateMemory();
 
         // Clear direction arrow flags on resets during road construction
@@ -1577,7 +1575,7 @@ public class IpcStateCoordinator : MonoBehaviour
     {
         if (paths != null)
         {
-            FindAnyObjectByType<RoadPlanManager>()?.FinishRoadPlacement();
+            InputHandler.Instance?.RoadEditor?.FinishRoadPlacement();
             CellDataLoader.Instance?.ShowPlacement(id, paths);
             return;
         }
@@ -1611,7 +1609,7 @@ public class IpcStateCoordinator : MonoBehaviour
         float startedAt = Time.realtimeSinceStartup;
         while (cityReloads > 0 || (CellDataLoader.Instance != null && !CellDataLoader.Instance.IsReloadApplied)) yield return null;
         Debug.Log($"IpcStateCoordinator: epoch:redraw id={id} took {Time.realtimeSinceStartup - startedAt:F2}s");
-        FindAnyObjectByType<RoadPlanManager>()?.RefreshAfterRedraw();
+        InputHandler.Instance?.RoadEditor?.RefreshAfterRedraw();
         FindAnyObjectByType<BuildingPlanManager>()?.RefreshAfterRedraw();
         IpcClient.Instance?.EmitEpochRedrawn(id);
     }
@@ -1640,7 +1638,7 @@ public class IpcStateCoordinator : MonoBehaviour
         {
             // A first identity lookup can complete after the user already chose a view.
             if (preparedSessionId != null)
-                FindAnyObjectByType<IpcViewCoordinator>()?.ClearNormalStateMemory();
+                GetComponent<IpcViewCoordinator>()?.ClearNormalStateMemory();
             // Do not retain render objects/caches resolved using the previous city's master data/asset packs/traffic side.
             CellDataLoader.Instance?.ClearAllManagerDataForSessionReset();
             yield return AssetPackStore.PrepareForCity();
@@ -1671,7 +1669,7 @@ public class IpcStateCoordinator : MonoBehaviour
         Debug.Log("IpcStateCoordinator: セッション強制全リロードを実行します（全オブジェクト消去→再取得）");
 
         // Clear remembered display state.
-        var viewCoordinator = FindAnyObjectByType<IpcViewCoordinator>();
+        var viewCoordinator = GetComponent<IpcViewCoordinator>();
         viewCoordinator?.ClearNormalStateMemory();
 
         if (CellDataLoader.Instance != null)

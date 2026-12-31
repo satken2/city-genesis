@@ -556,6 +556,8 @@ public partial class RoadPlanManager
         bool drawingInfraCarrier = InfraNetworkUtil.IsInfraPathType(PathType)
             || InfraNetworkUtil.GetPathInfraProducts(PathSubtype) != null;
 
+        float pathHeight = GetPathHeightFromMaster(PathSubtype);
+        var footprint = new List<Vector2>();
         foreach (int buildingId in candidates)
         {
             var summary = BuildingManager.Instance.GetBuildingSummary(buildingId);
@@ -585,12 +587,21 @@ public partial class RoadPlanManager
             float[] cp = summary.centerPointArray;
             if (cp == null || cp.Length < 2) continue;
 
-            var footprint = new List<Vector2>(poly.Length);
+            // セル内には道路から離れた建物も多い。建物の外接矩形に道幅と余裕を加え、接触し得る区間だけ精査する。
+            footprint.Clear();
+            Vector2 lower = Vector2.positiveInfinity, upper = Vector2.negativeInfinity;
             foreach (var v in poly)
             {
-                if (v != null && v.Length >= 2) footprint.Add(new Vector2(v[0] + cp[0], v[1] + cp[1]));
+                if (v == null || v.Length < 2) continue;
+                var point = new Vector2(v[0] + cp[0], v[1] + cp[1]);
+                footprint.Add(point);
+                lower = Vector2.Min(lower, point);
+                upper = Vector2.Max(upper, point);
             }
             if (footprint.Count < 3) continue;
+            lower -= Vector2.one * margin;
+            upper += Vector2.one * margin;
+            if (maxX < lower.x || minX > upper.x || maxZ < lower.y || minZ > upper.y) continue;
 
             float buildingBottom = Utils.GetGroundHeight(new Vector3(cp[0], 0f, cp[1]));
             float buildingTop = buildingBottom + (summary.height ?? 0f);
@@ -599,8 +610,10 @@ public partial class RoadPlanManager
             {
                 var a = centerline[i - 1];
                 var b = centerline[i];
-                if (Mathf.Min(a.y, b.y) >= buildingTop || Mathf.Max(a.y, b.y) + GetPathHeightFromMaster(PathSubtype) <= buildingBottom) continue;
-                overlaps = CorridorOverlapsPolygon(new List<Vector3> { a, b }, halfWidth, footprint);
+                if ((a.x < lower.x && b.x < lower.x) || (a.x > upper.x && b.x > upper.x)
+                    || (a.z < lower.y && b.z < lower.y) || (a.z > upper.y && b.z > upper.y)) continue;
+                if (Mathf.Min(a.y, b.y) >= buildingTop || Mathf.Max(a.y, b.y) + pathHeight <= buildingBottom) continue;
+                overlaps = CorridorOverlapsPolygon(a, b, halfWidth, footprint);
             }
             if (overlaps)
             {
@@ -622,42 +635,22 @@ public partial class RoadPlanManager
     /// Overlap occurs if (a) a footprint vertex is within halfWidth of the centerline, (b) a centerline vertex is inside the footprint,
     /// or (c) a centerline segment crosses a footprint edge.
     /// </summary>
-    private static bool CorridorOverlapsPolygon(List<Vector3> centerline, float halfWidth, List<Vector2> footprint)
+    private static bool CorridorOverlapsPolygon(Vector3 a, Vector3 b, float halfWidth, List<Vector2> footprint)
     {
+        var start = new Vector2(a.x, a.z);
+        var end = new Vector2(b.x, b.z);
         float halfWidthSq = halfWidth * halfWidth;
+        foreach (var point in footprint)
+            if (PolylineUtils.DistanceToSegmentSq(point, start, end) <= halfWidthSq) return true;
 
-        // (a) A footprint vertex lies in the centerline corridor (within halfWidth of any segment).
-        for (int fi = 0; fi < footprint.Count; fi++)
-        {
-            Vector2 fp = footprint[fi];
-            for (int ci = 0; ci < centerline.Count - 1; ci++)
-            {
-                Vector2 a = new Vector2(centerline[ci].x, centerline[ci].z);
-                Vector2 b = new Vector2(centerline[ci + 1].x, centerline[ci + 1].z);
-                if (PolylineUtils.DistanceToSegmentSq(fp, a, b) <= halfWidthSq) return true;
-            }
-        }
+        if (PolygonUtils.Contains(footprint, start) || PolygonUtils.Contains(footprint, end)) return true;
 
-        // (b) A centerline vertex is inside the footprint.
-        for (int ci = 0; ci < centerline.Count; ci++)
+        for (int i = 0; i < footprint.Count; i++)
         {
-            if (PolygonUtils.Contains(footprint, new Vector2(centerline[ci].x, centerline[ci].z))) return true;
-        }
-
-        // (c) A centerline segment crosses a footprint edge.
-        for (int ci = 0; ci < centerline.Count - 1; ci++)
-        {
-            Vector3 a = centerline[ci];
-            Vector3 b = centerline[ci + 1];
-            for (int fi = 0; fi < footprint.Count; fi++)
-            {
-                Vector2 f0 = footprint[fi];
-                Vector2 f1 = footprint[(fi + 1) % footprint.Count];
-                if (SegmentsIntersectXZ(a, b,
-                        new Vector3(f0.x, 0f, f0.y), new Vector3(f1.x, 0f, f1.y),
-                        out _, out _))
-                    return true;
-            }
+            Vector2 f0 = footprint[i];
+            Vector2 f1 = footprint[(i + 1) % footprint.Count];
+            if (SegmentsIntersectXZ(a, b, new Vector3(f0.x, 0f, f0.y), new Vector3(f1.x, 0f, f1.y),
+                out _, out _)) return true;
         }
 
         return false;

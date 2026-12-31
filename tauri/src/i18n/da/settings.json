@@ -177,6 +177,7 @@
       "buildingAnimations": "Bygningsanimationer",
       "buildingFade": "Indtoning af bygninger",
       "vehicles": "Biler",
+      "carYielding": "Biler holder tilbage for hinanden",
       "pedestrians": "Fodgængere",
       "signText": "Skiltetekst"
     }

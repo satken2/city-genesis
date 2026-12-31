@@ -138,6 +138,7 @@ export type AgentData = {
   satis_residential?: number;
   /** Tourism experience fulfillment, a component of tourist household (VARIANT_TOURIST) satisfaction. */
   satis_tourism?: number;
+  satis_comfort?: number;
   discretionary_income?: number;
   env_score?: number;
   qol_score?: number;

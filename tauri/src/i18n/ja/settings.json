@@ -177,6 +177,7 @@
       "buildingAnimations": "建物の動き",
       "buildingFade": "建物のフェードイン",
       "vehicles": "車",
+      "carYielding": "車の譲り合い",
       "pedestrians": "歩行者",
       "signText": "看板の文字"
     }

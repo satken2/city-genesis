@@ -42,7 +42,9 @@
     "satisNutrition": "Nutrition",
     "satisHealthcare": "Healthcare",
     "satisLeisure": "Leisure",
-    "satisTourism": "Tourism",
+    "satisStayConsumption": "Dining, shopping and leisure",
+    "satisTourism": "Tourism experiences",
+    "satisLodgingComfort": "Accommodation comfort",
     "tourist": "Tourists",
     "partySize": "Party Size",
     "members": "Members"

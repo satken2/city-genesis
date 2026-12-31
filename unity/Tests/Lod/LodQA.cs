@@ -98,6 +98,7 @@ public static class LodQA
         LargeMapCameraRange();
         yield return OverviewSessionSwitch();
         yield return CityOverviewInterruptedBuild();
+        SitePrecomputation();
         yield return CacheLifetime();
         yield return BuildingCameraRoundTrip();
         yield return PendingRenderWork();
@@ -120,6 +121,8 @@ public static class LodQA
         yield return AtomicTerrain();
         yield return BuildingBatches();
         yield return BuildingExterior();
+        BuildingDetailRange();
+        yield return ViewFirstGeneration();
         yield return RoadSegments();
         yield return RoadSegmentsCameraMoves();
         PathMaterials();
@@ -1250,18 +1253,26 @@ public static class LodQA
         int completed = 0;
         var progress = new int[4];
         var frames = new HashSet<int>();
-        double maxWork = 0;
+        var frameBudget = Type("PerformanceConfig").GetProperty("FrameBudgetMs");
+        double maxWork = 0, maxOverrun = 0;
+        float budget = 0;
         int previousFrame = -1;
         double frameWork = 0;
         IEnumerator Work(int worker)
         {
             for (int i = 0; i < 220; i++)
             {
-                if (previousFrame != Time.frameCount) { previousFrame = Time.frameCount; frameWork = 0; }
+                if (previousFrame != Time.frameCount)
+                {
+                    previousFrame = Time.frameCount;
+                    frameWork = 0;
+                    budget = (float)frameBudget.GetValue(null);
+                }
                 var watch = Stopwatch.StartNew();
                 while (watch.Elapsed.TotalMilliseconds < .1) { }
                 frameWork += watch.Elapsed.TotalMilliseconds;
                 maxWork = Math.Max(maxWork, frameWork);
+                maxOverrun = Math.Max(maxOverrun, frameWork - budget);
                 frames.Add(Time.frameCount);
                 progress[worker]++;
                 yield return resume;
@@ -1274,8 +1285,9 @@ public static class LodQA
         while (completed < 4 && Time.realtimeSinceStartup < deadline) yield return null;
         Check(completed == 4, "Cooperative work failed to finish");
         Check(frames.Count < 100, "Small items still pay one frame each");
-        Check(frames.Count >= 20, "Cooperative work ignored the shared frame budget");
-        Check(maxWork < 8, "Small cooperative steps exceeded frame budget excessively");
+        // 880件 × 0.1ms は静止時の最大枠でも9フレームを要する。各フレームでは実際の配分と照合する。
+        Check(frames.Count >= 9, "Cooperative work ignored the shared frame budget");
+        Check(maxOverrun < 1, "Small cooperative steps exceeded frame budget excessively");
 
         bool resumed = false, nestedDisposed = false;
         int startFrame = 0, afterNull = 0;
@@ -1405,12 +1417,84 @@ public static class LodQA
         meshes.Add(new CombineInstance { mesh = mesh, transform = Matrix4x4.Translate(Vector3.right*2) });
         materials.Add(exteriorMaterial); materials.Add(exteriorMaterial);
     }
+
+    static void SitePrecomputation()
+    {
+        var city = Static("CityDataCache", "Ensure");
+        var singleton = Type("MasterDataStore").GetProperty("Instance");
+        var previous = singleton.GetValue(null);
+        singleton.SetValue(null, null);
+        var root = new GameObject("SitePrecomputationQA");
+        var master = root.AddComponent(Type("MasterDataStore"));
+        Set(master, "backendInitialized", true);
+        ((IDictionary)Field(master, "agentMasterById"))[2001] = Activator.CreateInstance(Type("MasterDataStore+AgentMasterItem"));
+        var building = Activator.CreateInstance(Type("GeneratedModels.BuildingSummary"));
+        var parcel = Activator.CreateInstance(Type("GeneratedModels.ParcelSummary"));
+        var sites = (IDictionary)Field(city, "PreparedSites");
+        var pending = (Queue<int>)Field(city, "pendingSites");
+        void Register(object value) => city.GetType().GetMethod("Register", new[] { value.GetType() }).Invoke(city, new[] { value });
+        try
+        {
+            Call(city, "Clear");
+            Set(building, "agent_id", 12);
+            Set(building, "parcel_id", 34);
+            Set(building, "variant", 2001);
+            Set(building, "center_point", new List<object> { 0f, 0f });
+            Set(parcel, "usage_id", 12);
+            Set(parcel, "parcel_id", 34);
+            Set(parcel, "parcel_type", 1);
+            Set(parcel, "site_strip_width", 1f);
+            Set(parcel, "polygon", new List<object> { new List<object> { -5f,-5f }, new List<object> { 5f,-5f },
+                new List<object> { 5f,5f }, new List<object> { -5f,5f } });
+            Register(building);
+            Register(parcel);
+            Check(pending.Count == 1, "Duplicate site precomputation");
+            for (int i = 0; i < 20 && sites.Count == 0; i++) Call(city, "PrepareNextSite");
+            Check(sites.Count == 1 && pending.Count == 0, "Site not prepared");
+            var lot = (Vector2[])Static("BuildingMeshUtils", "LocalParcel", parcel, Vector3.zero);
+            Vector2[] Flat(float height) => (Vector2[])Static("SiteGrading", "Flat", building, parcel, lot, Vector3.up * height);
+            float y = (float)Static("Utils", "GetGroundHeight", Vector3.zero);
+            Check(ReferenceEquals(Field(sites[12], "flat"), Flat(y)), "Prepared site not reused");
+            // 先に読み込まれた区画と全市同期の区画は、同じ内容でも別のオブジェクトになり得る。
+            var copy = Activator.CreateInstance(parcel.GetType());
+            foreach (var name in new[] { "usage_id", "parcel_id", "parcel_type", "site_strip_width", "polygon" })
+                Set(copy, name, Field(parcel, name));
+            var cached = Field(sites[12], "flat");
+            Check(ReferenceEquals(cached, Static("SiteGrading", "Flat", building, copy, lot, Vector3.up * y)), "Equivalent parcel missed cache");
+            var preview = Activator.CreateInstance(building.GetType());
+            foreach (var name in new[] { "agent_id", "parcel_id", "variant", "center_point" })
+                Set(preview, name, Field(building, name));
+            Set(preview, "polygon", new List<object> { new List<object> { -1f,-1f }, new List<object> { 1f,-1f },
+                new List<object> { 1f,1f }, new List<object> { -1f,1f } });
+            Static("SiteGrading", "Flat", preview, copy, lot, Vector3.up * (y + 10));
+            Check(ReferenceEquals(cached, Field(sites[12], "flat")), "Preview replaced city site");
+            var changed = Flat(y + 10);
+            Check(Mathf.Abs(changed[0].x + 4) < .001f && Mathf.Abs(changed[0].y + 4) < .001f, "Terrain change reused stale site");
+            Register(parcel);
+            Check(sites.Count == 0 && pending.Count == 1, "Parcel change kept old site");
+            Flat(y);
+            Check(sites.Count == 1, "Display waited for idle work");
+            Register(building);
+            Check(sites.Count == 0 && pending.Count == 1, "Building change kept old site");
+            Call(city, "Clear");
+            Check(sites.Count == 0 && pending.Count == 0 && Field(city, "preparingSite") == null, "Site queue survived city switch");
+            results.Add("Site precomputation passed");
+        }
+        finally
+        {
+            Call(city, "Clear");
+            Object.DestroyImmediate(root);
+            singleton.SetValue(null, previous);
+        }
+    }
+
     static void GenerationBudget()
     {
         float Budget(float used, float elapsed, bool settled = true) =>
             (float)Static("PerformanceConfig", "InteractiveBudget", 16f, 16f, elapsed, used, settled);
         Check(Budget(4f, 16f) > 4f && Budget(10f, 16f) < 10f, "Settled budget growth or cap failed");
-        Check(Budget(9f, 19f) < 9f && Budget(35f, 40f) == 4f, "Slow frames kept extra work");
+        Check(Budget(9f, 25f) > 9f, "Settled camera did not use available generation time");
+        Check(Budget(9f, 35f) < 9f && Budget(35f, 40f) == 4f, "Slow frames kept extra work");
         Check(Budget(9f, 16f, false) == 4f && Budget(0f, 16f) == 4f, "Motion or idle kept extra work");
     }
     static IEnumerator SettledGeneration()
@@ -1437,6 +1521,7 @@ public static class LodQA
                 var jobs = (IList)Activator.CreateInstance(Type("BuildingExteriorRenderer+Jobs"));
                 jobs.Add(job);
                 Set(jobs, "GroundCount", 1);
+                Set(component, "Area", new Rect(-1, 10, 2, 2)); // カメラの正面。視野外の敷地は後回しになる。
                 Call(component, "Configure", jobs);
                 panels.Add(component);
                 while (timer.Elapsed.TotalMilliseconds < .5) { }
@@ -1498,6 +1583,98 @@ public static class LodQA
         Check(owned == null,"Exterior generated mesh leaked");
         results.Add("Building exterior: deferred jobs, material merge, park/resume and mesh release passed");
     }
+    static void BuildingDetailRange()
+    {
+        var scale = Type("GraphicsConfig").GetField("FarDistanceScale");
+        float previous = (float)scale.GetValue(null);
+        int Level(float radius, float distance, int current = 1) =>
+            (int)Static("DrawLodEvaluator", "EvaluateBuilding", radius, distance, Mathf.Tan(30 * Mathf.Deg2Rad), Lod(current), false, false);
+        try
+        {
+            scale.SetValue(null, 1f);
+            Check(Level(9.4f, 355) == 2 && Level(9.4f, 370) == 1, "Small building ignored its size on screen");
+            Check(Level(9.4f, 530, 2) == 2 && Level(9.4f, 548, 2) == 1, "Small building lost its exit margin");
+            Check(Level(60, 449) == 2 && Level(60, 451) == 1, "Large building exceeded the detail distance");
+            scale.SetValue(null, 2f);
+            Check(Level(9.4f, 710) == 2 && Level(9.4f, 740) == 1, "Distance setting did not scale the building size rule");
+        }
+        finally { scale.SetValue(null, previous); }
+        results.Add("Building detail range: size on screen and distance limits passed");
+    }
+
+    // 視野外の外構を後回しにし、入れ替えを待たせている外構を本体と同じ列へ移すか。
+    static IEnumerator ViewFirstGeneration()
+    {
+        var cameraObject = new GameObject("ViewFirstCamera") { tag = "MainCamera" };
+        var camera = cameraObject.AddComponent<Camera>();
+        camera.transform.position = new Vector3(0, 10, 0);
+        Static("LodCamera", "Reset");
+        Static("LodCamera", "Sample", camera, 0d, .1f, false);
+        var type = Type("BuildingExteriorRenderer");
+        var job = Delegate.CreateDelegate(type.GetNestedType("Build"), typeof(LodQA).GetMethod("ExteriorJob", BindingFlags.Static | BindingFlags.NonPublic));
+        exteriorMaterial = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        var made = new List<GameObject>();
+        Component Add(float z, int ground)
+        {
+            var go = new GameObject("ViewFirst" + z);
+            go.transform.position = new Vector3(0, 0, z);
+            made.Add(go);
+            var component = go.AddComponent(type);
+            Set(component, "Area", new Rect(-5, z - 5, 10, 10));
+            var jobs = (IList)Activator.CreateInstance(Type("BuildingExteriorRenderer+Jobs"));
+            jobs.Add(job);
+            Set(jobs, "GroundCount", ground);
+            Call(component, "Configure", jobs);
+            return component;
+        }
+        object Queue(string name) => Field(type.GetField(name, BindingFlags.Static | BindingFlags.NonPublic).GetValue(null), "pending");
+        bool Waits(string name, Component item) => (bool)Queue(name).GetType().GetMethod("Contains").Invoke(Queue(name), new object[] { item });
+        object First(params Component[] items)
+        {
+            var set = Activator.CreateInstance(typeof(HashSet<>).MakeGenericType(type));
+            foreach (var item in items) set.GetType().GetMethod("Add").Invoke(set, new object[] { item });
+            return Static("BuildingExteriorRenderer", "Nearest", set);
+        }
+        bool Done(Component item) => (bool)type.GetProperty("IsComplete").GetValue(item);
+
+        // 優先度の低い画面内の仕事が予算を使い切っている間は、画面外の外構を始めない。
+        object resume = Type("RenderWorkScheduler").GetField("Continue").GetValue(null);
+        var low = Enum.ToObject(Type("RenderWorkPriority"), 2);
+        bool busy = true;
+        IEnumerator Visible()
+        {
+            while (busy)
+            {
+                var timer = Stopwatch.StartNew();
+                while (timer.Elapsed.TotalMilliseconds < .5) { }
+                yield return resume;
+            }
+        }
+        Static("RenderWorkScheduler", "Start", host, Visible(), "QA", null, low);
+        for (int i = 0; i < 4; i++) yield return null;
+
+        Component behind = Add(-30, 1), details = Add(60, 0), paving = Add(200, 1), waiting = Add(40, 0);
+        Check(ReferenceEquals(First(behind, details), details), "Out-of-view paving preceded visible details");
+        Check(ReferenceEquals(First(behind, details, paving), paving), "Visible paving no longer precedes details");
+        Check(Waits("decorations", waiting), "Details did not start in the leftover queue");
+        Call(waiting, "Await");
+        Check(Waits("ground", waiting) && !Waits("decorations", waiting), "Awaited exterior stayed in the leftover queue");
+        Check(ReferenceEquals(First(details, paving, waiting), waiting), "Awaited exterior did not follow the camera distance");
+
+        for (int i = 0; i < 60 && !(Done(details) && Done(paving) && Done(waiting)); i++) yield return null;
+        Check(Done(details) && Done(paving) && Done(waiting) && !Done(behind), "Out-of-view exterior used the visible budget");
+        busy = false;
+        for (int i = 0; i < 60 && !Done(behind); i++) yield return null;
+        Check(Done(behind), "Out-of-view exterior never finished");
+
+        foreach (var go in made) Object.Destroy(go);
+        Object.Destroy(cameraObject);
+        Object.Destroy(exteriorMaterial);
+        Static("LodCamera", "Reset");
+        yield return null;
+        results.Add("View-first generation: visible order, awaited exterior and spare-budget rule passed");
+    }
+
     static void TerrainBenchmark()
     {
         var data=new TerrainData { heightmapResolution=513, size=new Vector3(500,1200,500), alphamapResolution=16 };

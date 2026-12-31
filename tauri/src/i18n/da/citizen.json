@@ -42,7 +42,9 @@
     "satisNutrition": "Ernæring",
     "satisHealthcare": "Sundhed",
     "satisLeisure": "Fritid og underholdning",
-    "satisTourism": "Turisme",
+    "satisStayConsumption": "Forbrug under opholdet",
+    "satisTourism": "Turistoplevelser",
+    "satisLodgingComfort": "Komfort på overnatningsstedet",
     "tourist": "Turister",
     "partySize": "Antal personer",
     "members": "Husstandens medlemmer"

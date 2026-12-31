@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Jalan arteri",
       "allRoads": "Semua jalan",
+      "infrastructure": "Jaringan infrastruktur",
       "parcels": "Kavling",
       "buildings": "Bangunan",
       "buildings3d": "Tampilan 3D bangunan",
@@ -90,7 +91,8 @@
       "elevation": "Elevasi",
       "contours": "Garis kontur",
       "grid": "Grid",
-      "labels": "Label"
+      "labels": "Label",
+      "resources": "Sumber daya bawah tanah"
     },
     "overlay": {
       "title": "Overlay",
@@ -99,13 +101,19 @@
       "transitAll": "Semua",
       "heatmap": "Peta panas",
       "infra": "Infrastruktur",
-      "resources": "Sumber daya bawah tanah",
       "industry": "Industri",
       "floors": "Lantai",
-      "landPrice": "Harga tanah"
+      "landPrice": "Harga tanah",
+      "buildable": "Kavling yang dapat dibangun",
+      "parcelZone": "Distrik kavling"
     },
-    "resources": {
-      "noData": "Kota ini tidak memiliki sumber daya bawah tanah"
+    "coloring": {
+      "floor": "Jenis lantai",
+      "accidentRisk": "Risiko kecelakaan",
+      "low": "rendah",
+      "high": "tinggi",
+      "few": "sedikit",
+      "many": "banyak"
     },
     "heatmap": {
       "sources": "Sumber",

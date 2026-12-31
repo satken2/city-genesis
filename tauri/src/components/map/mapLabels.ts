@@ -1,9 +1,10 @@
 import { PRODUCT_EDUCATION, VARIANT_CITY, VARIANT_FIRE_STATION, VARIANT_POLICE_STATION, VARIANT_SUBSTATION } from "../../constants";
+import { resourceNameColor } from "../display/resourceColors";
 import { MAP_SYMBOLS, type MapSymbol } from "./mapSymbols";
 
 /** station / interchange determine label priority and symbol colors (stations → interchanges → facilities). */
 export type MapPlace = { id: number; x: number; z: number; name: string; symbol: MapSymbol; station?: boolean; interchange?: boolean };
-export type MapDistrict = { name?: string | null; center_point?: number[] | null };
+export type MapAreaName = { name?: string | null; center_point?: number[] | null };
 /** One road name label position. angleDeg is road orientation in world XZ (atan2(dz, dx) in degrees). */
 export type MapRoadLabel = { roadId: number; name: string; color: string; x: number; z: number; angleDeg: number };
 
@@ -39,11 +40,11 @@ const placeRank = (place: MapPlace) => (place.station ? 2 : place.interchange ? 
 
 /**
  * Keep screen dimensions fixed and omit only overlapping names.
- * Placement priority: district names → station/interchange symbols → station/interchange names → road names → facility symbols → facility names.
+ * Placement priority: resource area names → district names → station/interchange symbols → station/interchange names → road names → facility symbols → facility names.
  * Do not draw unnamed roads (empty name).
  */
 export function drawMapLabels(ctx: CanvasRenderingContext2D, view: { offsetX: number; offsetY: number; zoom: number },
-  width: number, height: number, districts: MapDistrict[], places: MapPlace[], roads: MapRoadLabel[] = []): void {
+  width: number, height: number, districts: MapAreaName[], places: MapPlace[], roads: MapRoadLabel[] = [], resources: (MapAreaName & { productId: number })[] = []): void {
   const occupied: Box[] = [];
   const overlaps = (box: Box) => occupied.some((b) => box.x < b.x + b.w && box.x + box.w > b.x && box.y < b.y + b.h && box.y + box.h > b.y);
   const visible = (x: number, y: number) => x >= 20 && y >= 16 && x <= width - 20 && y <= height - 16;
@@ -63,18 +64,19 @@ export function drawMapLabels(ctx: CanvasRenderingContext2D, view: { offsetX: nu
   ctx.textAlign = "center";
   ctx.lineJoin = "round";
   ctx.font = '600 16px system-ui, sans-serif';
-  for (const district of districts) {
-    const point = district.center_point;
-    if (!district.name || !point || point.length < 2) continue;
+  const drawAreaName = ({ name, center_point: point }: MapAreaName, color: string) => {
+    if (!name || !point || point.length < 2) return;
     const x = (point[0] - view.offsetX) * view.zoom;
     const y = (view.offsetY - point[point.length >= 3 ? 2 : 1]) * view.zoom;
-    if (!visible(x, y)) continue;
-    const w = ctx.measureText(district.name).width;
+    if (!visible(x, y)) return;
+    const w = ctx.measureText(name).width;
     const box = { x: x - w / 2 - 5, y: y - 12, w: w + 10, h: 24 };
-    if (overlaps(box)) continue;
+    if (overlaps(box)) return;
     occupied.push(box);
-    text(district.name, x, y, "#49595c");
-  }
+    text(name, x, y, color);
+  };
+  for (const resource of resources) drawAreaName(resource, resourceNameColor(resource.productId));
+  for (const district of districts) drawAreaName(district, "#49595c");
   const shown: { place: MapPlace; x: number; y: number; color: string }[] = [];
   // Keep ID order so fetch order does not affect label priority.
   const sorted = view.zoom >= 0.04 ? [...places].sort((a, b) => placeRank(b) - placeRank(a) || a.id - b.id) : [];

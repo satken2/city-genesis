@@ -1001,6 +1001,19 @@ public partial class PathManager : BaseApiDataManager
             ? DrawLod.Close : DrawLodEvaluator.EvaluatePath(path.width, distance, current, false);
     }
 
+    private bool IsPathInView(PathSummary path)
+    {
+        List<Vector3> anchors = GetAnchorPolyline(path, out _);
+        for (int i = 1; i < anchors.Count; i++)
+        {
+            var span = new Bounds(anchors[i - 1], Vector3.zero);
+            span.Encapsulate(anchors[i]);
+            span.Expand(path.width);
+            if (LodCamera.BoundsInView(span)) return true;
+        }
+        return false;
+    }
+
     private bool IsAmongNearestClosePaths(int pathId, float distance, Vector3 camPos)
     {
         RefreshCloseRanking(camPos, distance);
@@ -1145,7 +1158,7 @@ public partial class PathManager : BaseApiDataManager
     // 地上ビューで遠景を描かないトンネルも、移動後に坑口の再表示が必要になる。
     // 表示オブジェクトがまだ無い場合も、常駐範囲内なら通常の再評価に含める。
     private readonly HashSet<int> hiddenFarPathIds = new HashSet<int>();
-    private readonly List<(float distance, int id)> drawLodChangeIds = new List<(float distance, int id)>();
+    private readonly List<(bool outside, float distance, int id)> drawLodChangeIds = new List<(bool outside, float distance, int id)>();
     private readonly System.Diagnostics.Stopwatch drawLodScanWatch = new System.Diagnostics.Stopwatch();
     private bool rescanAfterBatch;
     private bool isReevaluatingDrawLod;
@@ -1165,7 +1178,6 @@ public partial class PathManager : BaseApiDataManager
     private IEnumerator PathDrawLodReevaluationWorker()
     {
         int nextScanFrame = 0;
-        float moveSqr = DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE * DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE;
         while (true)
         {
             bool waited = false;
@@ -1192,6 +1204,8 @@ public partial class PathManager : BaseApiDataManager
             int scanVersion = LodCamera.Version;
             Vector3 camPos = cam.transform.position;
             Vector3 scanPos = camPos;
+            var orderView = new LodViewState();
+            orderView.Update(cam);
             bool aborted = false;
             bool interrupted = false;
             isReevaluatingDrawLod = true;
@@ -1228,7 +1242,7 @@ public partial class PathManager : BaseApiDataManager
                     if (!pathDataCache.TryGetValue(id, out PathSummary path)) continue;
                     DrawLod desired = DeterminePathDrawLod(path, LodTier.Near, camPos, out double from, out double to, out float distance);
                     if (hiddenFar ? desired == DrawLod.Far : DrawLodMatches(obj, desired, from, to, DrawPathWithFarShape(path, desired))) continue;
-                    drawLodChangeIds.Add((distance, id));
+                    drawLodChangeIds.Add((!IsPathInView(path), distance, id));
                 }
                 drawLodScanIds.Clear();
                 if (aborted)
@@ -1239,13 +1253,20 @@ public partial class PathManager : BaseApiDataManager
                 drawLodChangeIds.Sort();
                 // Count the interval from the end of the scan so a scan slower than the interval still leaves time to rebuild.
                 nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
-                for (int i = 0; i < drawLodChangeIds.Count; i++)
+                for (int next = 0; next < drawLodChangeIds.Count;)
                 {
                     cam = Camera.main;
                     if (cam == null || LodCamera.Fast) { interrupted = true; break; }
-                    // drawViewState still holds scanPos, so the next cycle rescans immediately.
-                    if (Time.frameCount >= nextScanFrame && (cam.transform.position - scanPos).sqrMagnitude >= moveSqr) { interrupted = true; break; }
-                    int id = drawLodChangeIds[i].id;
+                    // 残りがあるうちは向きの変化でも並べ直す。基準の視点を消し、次の周回で必ず走査させる。
+                    if (Time.frameCount >= nextScanFrame && orderView.Update(cam, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE))
+                    {
+                        interrupted = true;
+                        drawViewState = default;
+                        break;
+                    }
+                    var (outside, _, id) = drawLodChangeIds[next];
+                    if (outside && !RenderWorkScheduler.HasSpareBudget) { yield return null; continue; }
+                    next++;
                     // Building before the batch finalizes cut points would be wasted; the batch builds these itself.
                     if (isLodPathBatchActive && (lodBatchPendingBuildIds.Contains(id) || deferredIntersectionPathRebuildIds.Contains(id)))
                     {

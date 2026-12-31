@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Ana yollar",
       "allRoads": "Tüm yollar",
+      "infrastructure": "Altyapı ağları",
       "parcels": "Parseller",
       "buildings": "Binalar",
       "buildings3d": "Binaların 3D gösterimi",
@@ -90,7 +91,8 @@
       "elevation": "Rakım",
       "contours": "Eş yükselti eğrileri",
       "grid": "Izgara",
-      "labels": "Etiketler"
+      "labels": "Etiketler",
+      "resources": "Yeraltı kaynakları"
     },
     "overlay": {
       "title": "Katman",
@@ -99,13 +101,19 @@
       "transitAll": "Tümü",
       "heatmap": "Isı haritası",
       "infra": "Altyapı",
-      "resources": "Yeraltı kaynakları",
       "industry": "Sektörler",
       "floors": "Kat sayısı",
-      "landPrice": "Arsa fiyatı"
+      "landPrice": "Arsa fiyatı",
+      "buildable": "İnşaata uygun parseller",
+      "parcelZone": "Parsellerin mahallesi"
     },
-    "resources": {
-      "noData": "Bu şehirde yeraltı kaynağı yok"
+    "coloring": {
+      "floor": "Kat türü",
+      "accidentRisk": "Kaza riski",
+      "low": "düşük",
+      "high": "yüksek",
+      "few": "az",
+      "many": "çok"
     },
     "heatmap": {
       "sources": "Kaynak noktaları",

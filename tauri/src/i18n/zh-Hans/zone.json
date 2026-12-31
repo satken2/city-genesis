@@ -18,6 +18,7 @@
     "mergeFailed": "地区合并失败（不相邻的地区无法合并）",
     "mergeNoRequest": "尚未选择要合并的地区",
     "edit": {
+      "mergeTarget": "保留的地区",
       "toolHeading": "编辑内容",
       "toolCreate": "创建新地区",
       "toolExpand": "扩展现有地区",

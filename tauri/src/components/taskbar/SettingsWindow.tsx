@@ -88,6 +88,7 @@ const GRAPHICS_TOGGLES: readonly { key: GraphicsToggleKey; i18nKey: string }[] =
   { key: "building_animations", i18nKey: "buildingAnimations" },
   { key: "building_fade", i18nKey: "buildingFade" },
   { key: "vehicles", i18nKey: "vehicles" },
+  { key: "car_yielding", i18nKey: "carYielding" },
   { key: "pedestrians", i18nKey: "pedestrians" },
   { key: "sign_text", i18nKey: "signText" },
 ];

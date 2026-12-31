@@ -42,7 +42,9 @@
     "satisNutrition": "Voeding",
     "satisHealthcare": "Zorg",
     "satisLeisure": "Vrije tijd",
-    "satisTourism": "Toerisme",
+    "satisStayConsumption": "Consumptie tijdens verblijf",
+    "satisTourism": "Toeristische ervaringen",
+    "satisLodgingComfort": "Comfort van het verblijf",
     "tourist": "Toeristen",
     "partySize": "Groepsgrootte",
     "members": "Leden"

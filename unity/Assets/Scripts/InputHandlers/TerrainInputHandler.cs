@@ -45,9 +45,6 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
     private GameObject currentMarker;
     private Vector3 lastMarkerPosition;
     
-    // RoadPlanManager reference
-    private RoadPlanManager roadPlanManager;
-
     // BuildingPlanManager reference (for direct placement hover ghosts; cached to avoid per-frame searches).
     private BuildingPlanManager buildingPlanManager;
 
@@ -58,19 +55,6 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         {
             markerMaterial = Resources.Load<Material>("MarkerMaterial");
         }
-    }
-
-    /// <summary>
-    /// Finds RoadPlanManager when an input first needs it and returns the cached reference.
-    /// Every terrain tile has this component, so a scene-wide search in Start would run for each created tile.
-    /// </summary>
-    private RoadPlanManager GetRoadPlanManager()
-    {
-        if (roadPlanManager == null)
-        {
-            roadPlanManager = FindAnyObjectByType<RoadPlanManager>();
-        }
-        return roadPlanManager;
     }
 
     /// <summary>
@@ -124,12 +108,6 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
     {
         return FindAnyObjectByType<GradingAreaEditManager>();
     }
-
-    private SuburbBlockEditManager GetSuburbBlockEditManager()
-    {
-        return FindAnyObjectByType<SuburbBlockEditManager>();
-    }
-
 
     /// <summary>
     /// Dynamically finds PropPlacementManager.
@@ -212,7 +190,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetGradingAreaEditManager()?.OnTerrainLeftClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_SUBURB:
-                GetSuburbBlockEditManager()?.OnTerrainLeftClick(clickPosition);
+                SuburbBlockEditManager.Instance?.OnTerrainLeftClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
                 TransitPlanManager.Instance?.OnTerrainLeftClick(clickPosition);
@@ -264,7 +242,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         {
             case InputMode.MODE_ROAD_CONSTRUCTION:
                 // Right click during road construction: finalize the road.
-                GetRoadPlanManager()?.OnTerrainRightClick(clickPosition);
+                InputHandler.Instance.RoadEditor?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_PARCEL_SHAPE_EDIT:
                 {
@@ -289,7 +267,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetGradingAreaEditManager()?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_SUBURB:
-                GetSuburbBlockEditManager()?.OnTerrainRightClick(clickPosition);
+                SuburbBlockEditManager.Instance?.OnTerrainRightClick(clickPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
                 TransitPlanManager.Instance?.OnTerrainRightClick(clickPosition);
@@ -340,7 +318,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         }
         else if (mode == InputMode.MODE_EDIT_SUBURB)
         {
-            GetSuburbBlockEditManager()?.OnTerrainHoverEnd();
+            SuburbBlockEditManager.Instance?.OnTerrainHoverEnd();
         }
     }
 
@@ -380,7 +358,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
         switch (mode)
         {
             case InputMode.MODE_ROAD_CONSTRUCTION:
-                GetRoadPlanManager()?.OnTerrainHover(finalPosition);
+                InputHandler.Instance.RoadEditor?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_BUILDING_CONSTRUCTION:
                 // Free/roadside placement ghosts. Do not apply shared road-centerline snapping.
@@ -417,7 +395,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
                 GetGradingAreaEditManager()?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_EDIT_SUBURB:
-                GetSuburbBlockEditManager()?.OnTerrainHover(finalPosition);
+                SuburbBlockEditManager.Instance?.OnTerrainHover(finalPosition);
                 break;
             case InputMode.MODE_EDIT_TRANSIT:
                 TransitPlanManager.Instance?.OnTerrainHover(finalPosition);
@@ -476,7 +454,7 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
 
     private void HandleRoadConstructionClick(Vector3 position)
     {
-        RoadPlanManager roadPlan = GetRoadPlanManager();
+        RoadPlanManager roadPlan = InputHandler.Instance.RoadEditor;
         if (roadPlan == null)
         {
             Debug.LogError("RoadPlanManagerが見つかりません");
@@ -545,9 +523,6 @@ public class TerrainInputHandler : MonoBehaviour, IInputHandler
 
     private void OnDestroy()
     {
-        if (roadPlanManager != null)
-        {
-        }
         HideMarker();
     }
 

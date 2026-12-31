@@ -92,8 +92,44 @@ for (const polygon of [null, undefined, [], [[0, 0]], [[0, 0], [1, 1]]] as const
   assert.equal(paints.length, 2, "the valid target retains its fill and border");
   assert.ok(paints.every(paint => paint.style === outer.color));
 }
+const merges: [string, unknown][] = [];
+globalThis.fetch = async (input, init) => {
+  if (init?.method === "POST") merges.push([String(input), JSON.parse(String(init.body))]);
+  return Response.json({ zone_id: 33, merged_zone_id: 58 });
+};
+await act(async () => {
+  mapProps.onVectorsLoaded!({
+    paths: [], buildings: [],
+    zones: [{ ...outer, zone_id: 33, name: "Linwood" }, { zone_id: 58, name: "Northgate", polygon: [] }],
+    parcels: [{ parcel_id: 28703, zone_id: 58, suburb_entrance_node_ids: [4455],
+      polygon: [[60, 10], [70, 10], [70, 20], [60, 20]] }],
+  });
+  editContainer.querySelector<HTMLButtonElement>('[data-guide-value="merge"]')!.click();
+});
+const clickDistrict = async (x: number) => {
+  const e = { world: { x, z: 15 }, screen: { x, y: 0 }, view, event: { button: 0, ctrlKey: true } as PointerEvent };
+  await act(async () => {
+    assert.equal(mapProps.onPointerDown!(e), false);
+    await mapProps.onMapClick!(e);
+  });
+};
+const selected = () => editContainer.querySelector('[data-guide="zone_edit.merge_target"]')!.textContent;
+await clickDistrict(25);
+assert.ok(selected()?.includes("Linwood"));
+await clickDistrict(25);
+assert.ok(!selected()?.includes("Linwood"));
+await clickDistrict(25);
+state.confirmed = false;
+await clickDistrict(65);
+assert.equal(merges.length, 0);
+state.confirmed = true;
+await clickDistrict(65);
+assert.deepEqual(merges, [["http://test/api/v1/zones/33/merge", { source_zone_id: 58 }]]);
+assert.deepEqual(state.calls.filter(c => c.command === "send_window_action").map(c => c.args.action), ["session:reload"]);
+state.calls.length = 0;
+assert.ok(selected()?.includes("Linwood"));
+console.log("PASS: district merging retains the first district and requires confirmation before absorbing a suburban district");
 await act(async () => { editRoot.unmount(); });
-window.HTMLCanvasElement.prototype.getContext = originalGetContext;
 console.log("PASS: district editing renders outlines and colored road sides, and still selects empty districts by road side");
 
 let zone = { zone_id: 7, name: "District", color: "#abcdef", auto_managed: true, area: 100, polygon: [] as Ring,
@@ -166,3 +202,4 @@ await act(async () => { root.unmount(); });
 console.log("PASS: district color, name and restrictions notify Unity; legacy management state is absent; failed/unchanged saves do not");
 
 await import("./road-brush-tests");
+window.HTMLCanvasElement.prototype.getContext = originalGetContext;

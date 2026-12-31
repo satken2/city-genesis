@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Đường trục chính",
       "allRoads": "Tất cả đường",
+      "infrastructure": "Mạng lưới hạ tầng",
       "parcels": "Lô đất",
       "buildings": "Tòa nhà",
       "buildings3d": "Tòa nhà 3D",
@@ -90,7 +91,8 @@
       "elevation": "Độ cao",
       "contours": "Đường đồng mức",
       "grid": "Lưới",
-      "labels": "Nhãn"
+      "labels": "Nhãn",
+      "resources": "Tài nguyên ngầm"
     },
     "overlay": {
       "title": "Lớp phủ",
@@ -99,13 +101,19 @@
       "transitAll": "Tất cả",
       "heatmap": "Bản đồ nhiệt",
       "infra": "Hạ tầng",
-      "resources": "Tài nguyên ngầm",
       "industry": "Ngành nghề",
       "floors": "Số tầng",
-      "landPrice": "Giá đất"
+      "landPrice": "Giá đất",
+      "buildable": "Lô đất có thể xây dựng",
+      "parcelZone": "Khu vực của lô đất"
     },
-    "resources": {
-      "noData": "Thành phố này không có tài nguyên ngầm"
+    "coloring": {
+      "floor": "Loại sàn",
+      "accidentRisk": "Nguy cơ tai nạn",
+      "low": "thấp",
+      "high": "cao",
+      "few": "ít",
+      "many": "nhiều"
     },
     "heatmap": {
       "sources": "Nguồn phát sinh",

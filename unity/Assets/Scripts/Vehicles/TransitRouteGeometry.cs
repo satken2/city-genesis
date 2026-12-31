@@ -47,9 +47,7 @@ public sealed class TransitRouteGeometry
         /// <summary>Island-platform station. Reversing trains cross over after leaving the path to avoid crossing the platform between tracks.</summary>
         public bool island;
         public RoadLaneLayout lanes;
-        public float parkingWidth, busShift;
-        public float BusOffset(bool forward) =>
-            offset * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1) + (forward ? busShift : -busShift);
+        public CurbsideObstacles obstacles;
         public RoadMarkingTurns startTurns, endTurns;
         public Vector2 startIncoming, endIncoming;
     }
@@ -165,12 +163,8 @@ public sealed class TransitRouteGeometry
         {
             RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out float side, out _, out int lanes, out _, out float divider, out _, out _, out _, out _);
             g.lanes = new RoadLaneLayout(width,sidewalk,side,divider,lanes,data.travel_direction);
-            g.parkingWidth = ParkedVehicleManager.OccupiedWidth(data.path_id);
-            float outward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, true, g.parkingWidth);
-            float inward = g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth, false, g.parkingWidth);
-            // 折り返しの半径は往復の走行位置の間隔の半分。片側駐車による中心の移動は半径に含めない。
-            g.offset = Mathf.Abs(outward + inward) * .5f;
-            g.busShift = (outward - inward) * .5f;
+            g.obstacles = ParkedVehicleManager.Obstacles(data.path_id);
+            g.offset = Mathf.Abs(g.lanes.VehicleCenter(0, CityInfoStore.TrafficHand, data.path_type, busHalfWidth));
             g.startIncoming = -RoadMarkingRules.Outward(data, data.start_node_id);
             g.endIncoming = -RoadMarkingRules.Outward(data, data.end_node_id);
             if (RoadMarkingRules.HasPaint(data) && g.trimmed.Length >= 25f)
@@ -374,7 +368,7 @@ public sealed class TransitRouteGeometry
         if (line.runs[index].Forward != forward && index > 0 && Math.Abs(line.runs[index].start-reference)<.001) index--;
         var run = line.runs[index]; var g = geometry[run.path];
         float s = (run.from+(float)((distance-run.start)/Math.Max(.001,run.end-run.start))*(run.to-run.from))*g.full.Length;
-        g.full.SampleOffsetPose(s,run.Forward,g.BusOffset(run.Forward),length,out _,out tangent);
+        g.full.SampleOffsetPose(s,run.Forward,BusLateral(line,index,g,s,TurnLane(line,index,g)),length,out _,out tangent);
         return true;
     }
 
@@ -449,7 +443,6 @@ public sealed class TransitRouteGeometry
             g.full.SampleOffset(s, forward, forward ? lateral : -lateral, out p, out t);
             t = (t + Vector3.Cross(Vector3.up, t).normalized * g.lateral.Slope(track, s, fromEnd)).normalized;
         }
-        else if (!g.rail && !tram) g.full.SampleOffset(s, forward, g.BusOffset(forward), out p, out t);
         else g.full.SampleOffset(s,forward,offset*sign*(arrivalTrack ? -1 : 1),out p,out t);
         p.y += tram ? LrtRoadParts.RailTopAboveSpline(g.data.path_variant)
             : g.rail ? RoadPartHeights.TRACK_ABOVE_SPLINE + RunningSurface(g) : RoadPartHeights.BODY_ABOVE_SPLINE;
@@ -479,6 +472,12 @@ public sealed class TransitRouteGeometry
         bus.Node = run.Forward ? g.data.end_node_id : g.data.start_node_id;
         bus.Remaining = remaining;
         bus.Adjacent = null;
+        bus.Run = index;
+        bus.Road = g.data;
+        bus.RoadLength = g.trimmed.Length;
+        bus.RoadEnd = g.trimmed.points[run.Forward ? g.trimmed.points.Length-1 : 0];
+        bus.Body.HalfWidth = busHalfWidth;
+        bus.Body.Outward = g.offset;
         // 車体が接続部をまたぐ間は前後両方の道路の車列に載せる。
         float reach = bus.Body.Length * .5f + RoadMotionControl.StopMargin;
         bool exit = remaining < reach;
@@ -497,6 +496,22 @@ public sealed class TransitRouteGeometry
         if (bus.Adjacent == null && target != 0 && blend > .05f && blend < .95f)
             bus.Adjacent = new RoadQueue.Lane(run.path,run.Forward,lane == 0 ? target : 0,progress);
         return true;
+    }
+
+    /// <summary>The bus's way across the junction at the end of section index. length is the route distance it covers there.</summary>
+    internal bool TryJunction(Route route, int index, out VehiclePolyline way, out float length, out int nextPath)
+    {
+        way = null; length = 0; nextPath = 0;
+        if (index + 1 >= route.runs.Count) return false;
+        var run = route.runs[index]; var other = route.runs[index + 1];
+        if (other.path == run.path || !geometry.TryGetValue(run.path, out var g) || !geometry.TryGetValue(other.path, out var next)) return false;
+        if ((run.Forward ? g.data.end_node_id : g.data.start_node_id) != (other.Forward ? next.data.start_node_id : next.data.end_node_id)) return false;
+        SampleRun(route, index, run.Forward ? g.trimEnd : g.trimStart, false, false, out var p0, out var t0);
+        SampleRun(route, index + 1, other.Forward ? next.trimStart : next.trimEnd, false, false, out var p1, out var t1);
+        way = VehiclePolyline.Connector(p0, t0, p1, t1, 1f/3f);
+        length = (run.Forward ? g.full.Length - g.trimEnd : g.trimStart) + (other.Forward ? next.trimStart : next.full.Length - next.trimEnd);
+        nextPath = other.path;
+        return length > 0;
     }
 
     private int TurnLane(Route route, int index, Geometry g)
@@ -521,23 +536,27 @@ public sealed class TransitRouteGeometry
     private void SampleRun(Route route, int index, float s, bool tram, bool arrivalTrack, out Vector3 position, out Vector3 tangent)
     {
         var run = route.runs[index]; var g = geometry[run.path];
-        SampleTrack(g, run.Forward, s, tram, arrivalTrack, out position, out tangent);
-        if (g.rail || tram) return;
+        if (g.rail || tram) { SampleTrack(g, run.Forward, s, tram, arrivalTrack, out position, out tangent); return; }
         int lane = TurnLane(route,index,g);
-        if (lane == 0) return;
-        float target = g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth, run.Forward, g.parkingWidth);
-        float original = g.BusOffset(run.Forward);
-        float remaining = run.Forward ? g.trimEnd - s : s - g.trimStart;
-        float length = Mathf.Min(30f, g.trimmed.Length * .4f);
-        float blend = LaneBlend(g,remaining);
-        // Also interpolate lane offsets on vertex cross-sections to prevent lateral jumps at centerline segment transitions.
-        g.full.SampleOffset(s,run.Forward,Mathf.Lerp(original,target,blend),out position,out tangent);
+        g.full.SampleOffset(s,run.Forward,BusLateral(route,index,g,s,lane),out position,out tangent);
         position.y += RoadPartHeights.BODY_ABOVE_SPLINE;
-        g.full.SampleOffset(s,run.Forward,1f,out var side,out _);
-        g.full.SampleOffset(s,run.Forward,0f,out var center,out _);
-        Vector3 right = side - center;
-        float progress = Mathf.Clamp01(1f - (remaining - 12f) / Mathf.Max(1f, length));
-        tangent = (tangent + right * ((target - original) * 6f * progress * (1f - progress) / Mathf.Max(1f, length))).normalized;
+        // Turn the body with the lateral movement of lane changes and of steering around parked vehicles.
+        const float Span = 1f;
+        float slope = (BusLateral(route,index,g,s+Span,lane) - BusLateral(route,index,g,s-Span,lane)) / (2*Span) * (run.Forward ? 1 : -1);
+        tangent = (tangent + Vector3.Cross(Vector3.up,tangent).normalized * slope).normalized;
+    }
+
+    /// <summary>Lateral position of a bus in its direction of travel: the outer lane, then the lane of its next turn, moved out around parked vehicles.</summary>
+    private float BusLateral(Route route, int index, Geometry g, float s, int lane)
+    {
+        bool forward = route.runs[index].Forward;
+        float lateral = g.offset * (CityInfoStore.TrafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);
+        if (lane != 0) lateral = Mathf.Lerp(lateral, g.lanes.VehicleCenter(lane, CityInfoStore.TrafficHand, g.data.path_type, busHalfWidth),
+            LaneBlend(g, forward ? g.trimEnd - s : s - g.trimStart));
+        if (g.obstacles == null) return lateral;
+        // Obstacles are measured along the clipped road, which starts trimStart into the full one.
+        int sign = forward ? 1 : -1;
+        return g.obstacles.Avoid(s - g.trimStart, lateral * sign, busHalfWidth) * sign;
     }
     private static int FindRun(List<Run> runs,double distance)
     {

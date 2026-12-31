@@ -31,6 +31,7 @@
     "resourceEdit": "Choisissez une ressource et dessinez sa zone en 3D. Clic gauche : poser des sommets, clic droit : fermer. Ensuite, glisser : déplacer un sommet, clic sur un côté : ajouter un sommet, clic droit : supprimer.",
     "resourceDetail": "Stock restant, régénération et évolution de l'extraction de la ressource naturelle.",
     "zoneEdit": {
+      "merge": "Cliquez sur le quartier à conserver, puis sur celui à y rattacher. Cliquez à nouveau sur le premier pour annuler la sélection.",
       "create": {
         "block": "Ctrl+glisser pour peindre des îlots bordés de routes : avec leurs parcelles, ils forment un nouveau quartier au relâchement. Glisser : déplacer la carte, molette : zoom.",
         "road": "Ctrl+glisser pour peindre un côté de route : ce côté et les parcelles qui le bordent forment un nouveau quartier au relâchement. Glisser : déplacer la carte, molette : zoom."

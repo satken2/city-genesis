@@ -202,7 +202,7 @@ public class InputHandler : MonoBehaviour
     private static bool IsEditingLocked => IpcClient.Instance != null && IpcClient.Instance.EditingLocked && !IpcStateCoordinator.PlacingNew;
 
     // Cached manager references
-    private RoadPlanManager cachedRoadPlanManager;
+    internal RoadPlanManager RoadEditor { get; private set; }
     private TerrainManager cachedTerrainManager;
     private ParcelEditorManager cachedParcelEditorManager;
     private ParcelShapeEditManager cachedParcelShapeEditManager;
@@ -221,7 +221,7 @@ public class InputHandler : MonoBehaviour
 
     private void Start()
     {
-        cachedRoadPlanManager = FindAnyObjectByType<RoadPlanManager>();
+        RoadEditor = FindAnyObjectByType<RoadPlanManager>();
         cachedTerrainManager = FindAnyObjectByType<TerrainManager>();
         cachedParcelEditorManager = FindAnyObjectByType<ParcelEditorManager>();
         cachedParcelShapeEditManager = FindAnyObjectByType<ParcelShapeEditManager>();
@@ -908,9 +908,9 @@ public class InputHandler : MonoBehaviour
         if (currentMode == InputMode.MODE_ROAD_CONSTRUCTION || currentMode == InputMode.MODE_EDIT)
         {
             // Start an editor drag if the mouse is over a handle while editing roads.
-            if (cachedRoadPlanManager != null && cachedRoadPlanManager.IsEditMode)
+            if (RoadEditor != null && RoadEditor.IsEditMode)
             {
-                if (cachedRoadPlanManager.IsMouseOverEditHandle(InputUtil.MousePosition, Camera.main))
+                if (RoadEditor.IsMouseOverEditHandle(InputUtil.MousePosition, Camera.main))
                 {
                     isDragging = true;
                     dragStartPosition = new Vector3(posX, 0, posZ);
@@ -989,7 +989,7 @@ public class InputHandler : MonoBehaviour
         }
         else if (currentMode == InputMode.MODE_EDIT_SUBURB)
         {
-            var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+            var suburbEditManager = SuburbBlockEditManager.Instance;
             if (suburbEditManager != null && suburbEditManager.IsEditingPhase)
             {
                 if (suburbEditManager.IsMouseOverVertex(InputUtil.MousePosition, Camera.main))
@@ -1072,7 +1072,7 @@ public class InputHandler : MonoBehaviour
             }
             else if (terrainMode == InputMode.MODE_EDIT_SUBURB)
             {
-                var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+                var suburbEditManager = SuburbBlockEditManager.Instance;
                 suburbEditManager?.ProcessMouseDrag(currentPosition);
             }
             else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
@@ -1085,17 +1085,17 @@ public class InputHandler : MonoBehaviour
                 var connectorEditManager = FindAnyObjectByType<ConnectorEditManager>();
                 connectorEditManager?.ProcessMouseDrag(currentPosition);
             }
-            else if (cachedRoadPlanManager != null)
+            else if (RoadEditor != null)
             {
-                cachedRoadPlanManager.ProcessMouseDrag(currentPosition);
+                RoadEditor.ProcessMouseDrag(currentPosition);
             }
         }
         else
         {
             // Send drag information to RoadPlanManager.
-            if (cachedRoadPlanManager != null)
+            if (RoadEditor != null)
             {
-                cachedRoadPlanManager.ProcessMouseDrag(currentPosition);
+                RoadEditor.ProcessMouseDrag(currentPosition);
             }
         }
     }
@@ -1135,7 +1135,7 @@ public class InputHandler : MonoBehaviour
                 }
                 else if (terrainMode == InputMode.MODE_EDIT_SUBURB)
                 {
-                    var suburbEditManager = FindAnyObjectByType<SuburbBlockEditManager>();
+                    var suburbEditManager = SuburbBlockEditManager.Instance;
                     suburbEditManager?.ProcessMouseDragEnd(endPosition);
                 }
                 else if (terrainMode == InputMode.MODE_EDIT_TRANSIT)
@@ -1148,17 +1148,17 @@ public class InputHandler : MonoBehaviour
                     var connectorEditManager = FindAnyObjectByType<ConnectorEditManager>();
                     connectorEditManager?.ProcessMouseDragEnd(endPosition);
                 }
-                else if (cachedRoadPlanManager != null)
+                else if (RoadEditor != null)
                 {
-                    cachedRoadPlanManager.ProcessMouseDragEnd(endPosition);
+                    RoadEditor.ProcessMouseDragEnd(endPosition);
                 }
             }
             else
             {
                 // Send drag-end information to RoadPlanManager.
-                if (cachedRoadPlanManager != null)
+                if (RoadEditor != null)
                 {
-                    cachedRoadPlanManager.ProcessMouseDragEnd(endPosition);
+                    RoadEditor.ProcessMouseDragEnd(endPosition);
                 }
             }
 

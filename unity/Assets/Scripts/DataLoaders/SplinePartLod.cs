@@ -37,7 +37,7 @@ public sealed class SplinePartLod : MonoBehaviour
     private VisualModeObject visual;
 
     /// <summary>
-    /// Enabled parts. One shared worker switches sections of every part nearest the camera first;
+    /// Enabled parts. One shared worker switches in-view sections of every part nearest the camera first;
     /// per-part workers would take turns regardless of distance, letting distant roads delay the sections in front of the camera.
     /// </summary>
     private static readonly HashSet<SplinePartLod> active = new HashSet<SplinePartLod>();
@@ -64,7 +64,8 @@ public sealed class SplinePartLod : MonoBehaviour
         }
     }
     private static LodViewState sharedView; // This is a struct; readonly would make UpdatePosition affect only a defensive copy, losing recorded state.
-    private static readonly Comparison<(float distance, SplinePartLod part, Segment segment)> ByDistance = (a, b) => a.distance.CompareTo(b.distance);
+    private static readonly Comparison<(bool outside, float distance, SplinePartLod part, Segment segment)> InViewThenNearest =
+        (a, b) => (a.outside, a.distance).CompareTo((b.outside, b.distance));
     private static readonly StageMarker applyMarker = new StageMarker("Path.Segment.Apply");
     private static readonly StageMarker buildMarker = new StageMarker("Path.Segment.Build");
     private static readonly StageMarker parkMarker = new StageMarker("Path.Segment.Park");
@@ -154,13 +155,14 @@ public sealed class SplinePartLod : MonoBehaviour
     }
 
     /// <summary>
-    /// Shared worker. After camera movement or part enabling, collect sections of all enabled parts whose LOD differs and switch them nearest first.
-    /// After switching for REEVALUATE_INTERVAL_FRAMES, discard the rest of the list on further changes and recollect from the current camera.
+    /// Shared worker. After camera movement or part enabling, collect sections of all enabled parts whose LOD differs and switch them in view first, then nearest first.
+    /// Out-of-view sections use only spare budget. After switching for REEVALUATE_INTERVAL_FRAMES, discard the rest of the list on further changes
+    /// (including rotation) and recollect from the current camera.
     /// </summary>
     private static IEnumerator Worker()
     {
         var parts = new List<SplinePartLod>();
-        var order = new List<(float distance, SplinePartLod part, Segment segment)>();
+        var order = new List<(bool outside, float distance, SplinePartLod part, Segment segment)>();
         var watch = new System.Diagnostics.Stopwatch();
         int seenEpoch = -1;
         var waitChange = new WaitUntil(() => { Tick(); return cameraEpoch != seenEpoch || partsChanged; });
@@ -177,6 +179,8 @@ public sealed class SplinePartLod : MonoBehaviour
             try
             {
                 Vector3 cameraPosition = camera.transform.position;
+                var orderView = new LodViewState();
+                orderView.Update(camera);
                 parts.Clear();
                 parts.AddRange(active);
                 order.Clear();
@@ -195,19 +199,26 @@ public sealed class SplinePartLod : MonoBehaviour
                     {
                         float distance = Mathf.Sqrt(segment.bounds.SqrDistance(position));
                         if (part.Desired(segment, distance) != segment.lod)
-                            order.Add((distance, part, segment));
+                            order.Add((part.IsOutside(segment), distance, part, segment));
                     }
                 }
-                order.Sort(ByDistance);
+                order.Sort(InViewThenNearest);
                 // Count the interval from the end of collection so a collection slower than the interval still leaves time to switch sections.
                 int nextScanFrame = Time.frameCount + DrawLodConfig.REEVALUATE_INTERVAL_FRAMES;
-                foreach (var (_, part, segment) in order)
+                for (int next = 0; next < order.Count;)
                 {
                     Tick();
-                    if ((cameraEpoch != seenEpoch || partsChanged) && Time.frameCount >= nextScanFrame) break;
-                    if (part == null || !part.isActiveAndEnabled) continue;
                     camera = Camera.main;
-                    if (camera == null) { seenEpoch = -1; workerSeenEpoch = -1; break; }
+                    if (camera == null || (Time.frameCount >= nextScanFrame && (cameraEpoch != seenEpoch || partsChanged
+                        || orderView.Update(camera, DrawLodConfig.REEVALUATE_CAMERA_MOVE_DISTANCE))))
+                    {
+                        seenEpoch = workerSeenEpoch = -1;
+                        break;
+                    }
+                    var (outside, _, part, segment) = order[next];
+                    if (outside && !RenderWorkScheduler.HasSpareBudget) { yield return null; continue; }
+                    next++;
+                    if (part == null || !part.isActiveAndEnabled) continue;
                     if (part.Apply(segment, camera.transform.position)) yield return RenderWorkScheduler.Continue;
                 }
             }
@@ -217,6 +228,10 @@ public sealed class SplinePartLod : MonoBehaviour
             }
         }
     }
+
+    // 未表示の区間は道路全体の表示を待たせている(PathPresentation)ので、視野外でも後回しにしない。
+    private bool IsOutside(Segment segment) => segment.lod != DrawLod.Hidden
+        && !LodCamera.BoundsInView(new Bounds(transform.TransformPoint(segment.bounds.center), segment.bounds.size));
 
     // 差し替え待ちの道路は最初の表示を完了させる。表示済みの区間は高速移動中に作り直さない。
     private DrawLod Desired(Segment segment, float distance) =>

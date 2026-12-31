@@ -31,6 +31,7 @@
     "resourceEdit": "Choose a resource type and draw its area in the 3D view. Left-click to place points, right-click to close. Then drag a point to move it, click an edge to add one, right-click to delete.",
     "resourceDetail": "Shows the resource's remaining amount, recovery and extraction over time.",
     "zoneEdit": {
+      "merge": "Click the district to keep, then the district to absorb. Click the first district again to clear the selection.",
       "create": {
         "block": "Ctrl+drag over blocks enclosed by roads to make them, with their parcels, a new district. It applies when you release. Drag to pan; scroll to zoom.",
         "road": "Ctrl+drag along one side of a road to make that side of the road and the parcels facing it a new district. It applies when you release. Drag to pan; scroll to zoom."

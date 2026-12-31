@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import { resolveDisplayIcon, DISPLAY_LAYERS, FLOOR_TYPES } from "./displayConstants";
+import { resolveDisplayIcon, BUILDABLE_TYPES, DISPLAY_LAYERS, FLOOR_TYPES } from "./displayConstants";
 import type { DisplayLayer, DisplayMode } from "./displayConstants";
 import type { DisplaySelection } from "./useDisplayOptions";
 import { useDisplayOptions } from "./useDisplayOptions";
@@ -193,18 +193,7 @@ function getLegendInfo(layerId: string, modeId: string, t: TFunction, masterData
         return {
           type: "color",
           description: t("display.descParcelBuildable"),
-          items: [
-            { color: "#a5d6a7", label: t("display.subBdHouse") },
-            { color: "#2e7d32", label: t("display.subBdApartment") },
-            { color: "#2196f3", label: t("display.subBdRetail") },
-            { color: "#fbc02d", label: t("display.subBdFactory") },
-            { color: "#9c27b0", label: t("display.subBdOffice") },
-            { color: "#795548", label: t("display.subBdFarm") },
-            { color: "#ff9800", label: t("display.subBdMine") },
-            { color: "#00bcd4", label: t("display.subBdPort") },
-            { color: "#9e9e9e", label: t("display.subBdOther") },
-            { color: "#f44336", label: t("display.subBdPublic") },
-          ],
+          items: BUILDABLE_TYPES.map(({ color, tooltipKey }) => ({ color, label: t(tooltipKey) })),
         };
       // Environmental scores are sampled at parcel centers. Noise, air pollution, and public safety colors
       // are relative values stretched across the epoch's full minimum-to-maximum range (relative severity

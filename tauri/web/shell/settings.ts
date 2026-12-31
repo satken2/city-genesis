@@ -79,6 +79,7 @@ function normalizeGraphics(raw: unknown): GraphicsSettings {
     building_animations: flag("building_animations"),
     building_fade: flag("building_fade"),
     vehicles: flag("vehicles"),
+    car_yielding: flag("car_yielding"),
     pedestrians: flag("pedestrians"),
     sign_text: flag("sign_text"),
     prop_distance_scale: scale("prop_distance_scale"),

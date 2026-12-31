@@ -18,6 +18,14 @@ using UnityEngine.InputSystem;
 /// </summary>
 public class SuburbBlockEditManager : PolygonAreaEditManager
 {
+    internal static SuburbBlockEditManager Instance { get; private set; }
+
+    private void OnEnable() => Instance = this;
+    private void OnDisable()
+    {
+        if (Instance == this) Instance = null;
+    }
+
     protected override string OverlayCanvasName => "SuburbBlockEditOverlayCanvas";
     protected override Color EdgeColor => new Color(0.18f, 0.82f, 0.65f);
     protected override Color VertexColor => new Color(0.35f, 0.92f, 0.78f);

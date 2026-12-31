@@ -177,6 +177,7 @@
       "buildingAnimations": "Épületanimációk",
       "buildingFade": "Épületek előtűnése",
       "vehicles": "Autók",
+      "carYielding": "Autók elsőbbségadása",
       "pedestrians": "Gyalogosok",
       "signText": "Táblafeliratok"
     }

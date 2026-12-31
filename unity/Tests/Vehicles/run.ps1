@@ -1,4 +1,4 @@
-param([string]$UnityExe, [switch]$PedestrianModelsOnly, [switch]$TransitOnly, [switch]$DriveOnly, [switch]$ParkingOnly)
+﻿param([string]$UnityExe, [switch]$PedestrianModelsOnly, [switch]$TransitOnly, [switch]$DriveOnly, [switch]$ParkingOnly, [switch]$TrafficOnly)
 $ErrorActionPreference = 'Stop'
 $unityRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $project = Join-Path $unityRoot 'Assembly-CSharp.csproj'
@@ -14,6 +14,7 @@ $editorAssets = Join-Path $qaRoot 'Assets/Editor'
 New-Item -ItemType Directory -Path $editorAssets -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'VehicleQA.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'StreetParkingQA.cs') -Destination $editorAssets -Force
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TrafficQA.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TransitConsistQA.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TransitLiveryQA.cs') -Destination $editorAssets -Force
 Copy-Item -LiteralPath (Join-Path $unityRoot 'Assets/Editor/ModelPrefabGenerator.cs') -Destination $editorAssets -Force
@@ -45,6 +46,14 @@ foreach ($relativeRoot in @('Assets/Models/Props','Assets/Resources/Models/Props
         }
     }
 }
+# 車両FBXが外部参照する塗装と窓は、自由配置の別名も同じGUIDで参照する。
+$materials = 'Assets/Models/Materials'
+$destination = Join-Path $qaRoot $materials
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+foreach ($filter in 'SLOT_CAR_PAINT_*.mat*', 'MAT_CAR_GLASS.mat*') {
+    Get-ChildItem -LiteralPath (Join-Path $unityRoot $materials) -Filter $filter -File |
+        Copy-Item -Destination $destination -Force
+}
 $configDestination = Join-Path $qaRoot 'Assets/Resources/Config'
 New-Item -ItemType Directory -Path $configDestination -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $unityRoot 'Assets/Resources/Config/transit_vehicle_models.json') -Destination $configDestination -Force
@@ -65,6 +74,7 @@ if ($PedestrianModelsOnly) { $qaArguments += '-pedestrianModelsOnly' }
 if ($TransitOnly) { $qaArguments += '-transitOnly' }
 if ($DriveOnly) { $qaArguments += '-driveOnly' }
 if ($ParkingOnly) { $qaArguments += '-parkingOnly' }
+if ($TrafficOnly) { $qaArguments += '-trafficOnly' }
 $process = Start-Process -FilePath $UnityExe -ArgumentList $qaArguments -WindowStyle Hidden -PassThru
 $process.WaitForExit()
 $result = Get-Content -LiteralPath $resultPath -Raw

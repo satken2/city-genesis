@@ -42,7 +42,9 @@
     "satisNutrition": "Mat",
     "satisHealthcare": "Vård",
     "satisLeisure": "Nöje och fritid",
-    "satisTourism": "Turism",
+    "satisStayConsumption": "Konsumtion under vistelsen",
+    "satisTourism": "Turistupplevelser",
+    "satisLodgingComfort": "Boendekomfort",
     "tourist": "Turister",
     "partySize": "Antal i sällskapet",
     "members": "Medlemmar"

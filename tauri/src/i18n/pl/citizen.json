@@ -42,7 +42,9 @@
     "satisNutrition": "Wyżywienie",
     "satisHealthcare": "Opieka zdrowotna",
     "satisLeisure": "Rozrywka i wypoczynek",
-    "satisTourism": "Turystyka",
+    "satisStayConsumption": "Konsumpcja podczas pobytu",
+    "satisTourism": "Wrażenia turystyczne",
+    "satisLodgingComfort": "Komfort zakwaterowania",
     "tourist": "Turyści",
     "partySize": "Liczba osób",
     "members": "Członkowie gospodarstwa"

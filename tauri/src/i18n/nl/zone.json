@@ -18,6 +18,7 @@
     "mergeFailed": "Kan de wijken niet samenvoegen (alleen aangrenzende wijken kunnen worden samengevoegd)",
     "mergeNoRequest": "Geen wijk gekozen om samen te voegen",
     "edit": {
+      "mergeTarget": "Te behouden wijk",
       "toolHeading": "Bewerking",
       "toolCreate": "Nieuwe wijk maken",
       "toolExpand": "Wijk uitbreiden",

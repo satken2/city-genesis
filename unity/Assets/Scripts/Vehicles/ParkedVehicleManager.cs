@@ -51,7 +51,8 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         public VehiclePolyline line;
         public long geometryRevision = -1;   // PathManager.GetPathGeometryRevision; -1 means unknown, requiring point-list comparison.
         public List<ParkedVehicleLayout.Placement> slots;
-        public float width, sidewalk, divider, parkingWidth;
+        public float width, sidewalk, divider;
+        public CurbsideObstacles obstacles;  // Null while nothing stands there. Roadworks do not count: traffic keeps its lanes past them.
         public int lanes, direction, hand, count;
         public bool repair;
         public float wrecks;                 // Share of slots taken by wrecks.
@@ -75,10 +76,9 @@ public sealed class ParkedVehicleManager : MonoBehaviour
 
     private void OnEnable() => instance = this;
 
-    // カメラに入る車だけで幅を決めると、視点の移動で走行中の車列が横に動く。
-    // 道路全体の採用済みの枠から、縁石と最も幅の広い車の内側との距離を共有する。
-    public static float OccupiedWidth(int pathId) =>
-        instance != null && instance.roads.TryGetValue(pathId, out var road) ? road.parkingWidth : 0f;
+    /// <summary>What passing traffic must avoid on a road, or null. It covers the whole road whatever the camera shows, so moving the view never shifts traffic.</summary>
+    public static CurbsideObstacles Obstacles(int pathId) =>
+        instance != null && instance.roads.TryGetValue(pathId, out var road) ? road.obstacles : null;
 
     private void Update()
     {
@@ -134,6 +134,21 @@ public sealed class ParkedVehicleManager : MonoBehaviour
         if (road.wrecks > 0f && wreckModels.Count > 0 && ParkedVehicleLayout.Unit(slot.priority, 1) < road.wrecks)
             return wreckModels[(int)(ParkedVehicleLayout.Unit(slot.priority, 2) * wreckModels.Count)];
         return i < road.count ? slot.model : -1;
+    }
+
+    private CurbsideObstacles FindObstacles(Road road)
+    {
+        var standing = new List<CurbsideObstacles.Standing>();
+        for (int i = 0; i < road.slots.Count; i++)
+        {
+            int index = Standing(road, i);
+            if (index < 0) continue;
+            var slot = road.slots[i];
+            Vector3 size = models[index].size;
+            float skew = models[index].type == ParkedVehicleLayout.Wreck ? size.z * Mathf.Sin(WreckSkew * Mathf.Deg2Rad) : 0f;
+            standing.Add(new CurbsideObstacles.Standing(slot.side, slot.distance - size.z * .5f, slot.distance + size.z * .5f, slot.offset - (size.x + skew) * .5f));
+        }
+        return standing.Count > 0 ? new CurbsideObstacles(standing, road.width * .5f - Mathf.Max(0, road.sidewalk), road.divider) : null;
     }
 
     private IEnumerator Refresh(Vector3 center)
@@ -222,11 +237,7 @@ public sealed class ParkedVehicleManager : MonoBehaviour
                 {
                     road.count = count;
                     road.wrecks = wrecks;
-                    road.parkingWidth = 0f;
-                    if (lanes == 2 && !repair)
-                        for (int i = 0; i < road.slots.Count; i++)
-                            if (Standing(road, i) is >= 0 and int standing)
-                                road.parkingWidth = Mathf.Max(road.parkingWidth, models[standing].size.x + ParkedVehicleLayout.CurbMargin);
+                    road.obstacles = repair ? null : FindObstacles(road);
                     changed = true;
                 }
                 yield return RenderWorkScheduler.Continue;

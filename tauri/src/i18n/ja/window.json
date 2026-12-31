@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "幹線道路",
       "allRoads": "すべての道路",
+      "infrastructure": "インフラ網",
       "parcels": "土地区画",
       "buildings": "建物",
       "buildings3d": "建物の3D表示",
@@ -90,7 +91,8 @@
       "elevation": "標高",
       "contours": "等高線",
       "grid": "グリッド",
-      "labels": "ラベル"
+      "labels": "ラベル",
+      "resources": "地下資源"
     },
     "overlay": {
       "title": "オーバーレイ",
@@ -99,13 +101,19 @@
       "transitAll": "すべて",
       "heatmap": "ヒートマップ",
       "infra": "インフラ",
-      "resources": "地下資源",
       "industry": "産業の集積",
       "floors": "階数",
-      "landPrice": "地価"
+      "landPrice": "地価",
+      "buildable": "建設できる区画",
+      "parcelZone": "区画の所属地区"
     },
-    "resources": {
-      "noData": "この都市に地下資源はありません"
+    "coloring": {
+      "floor": "フロアタイプ",
+      "accidentRisk": "事故リスク",
+      "low": "低",
+      "high": "高",
+      "few": "少",
+      "many": "多"
     },
     "heatmap": {
       "sources": "発生源",

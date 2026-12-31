@@ -4,8 +4,8 @@
  * Fill the window with the shared CityMapCanvas and float controls directly over it:
  *   - Top-start: a small toggle button switching between search and pins beside a rounded floating search bar,
  *     with search results, place details, directions, or the pins panel appearing in a separate vertical card below.
- *   - Top: transparent floating layer toggle buttons and overlay controls from CityMapControls.
- *   - Bottom-start: overlay legend and a framed square thumbnail button cycling base maps (flat -> terrain -> aerial).
+ *   - Top: transparent floating layer toggle buttons from CityMapControls.
+ *   - Bottom edge: base map switcher, overlay selection, and building/road color coding lined up from the start side.
  *   - Bottom-end: fit-view and reload buttons stacked above a Google Maps-style metric scale bar and zoom percentage.
  *
  * Overlay the 3D view camera's position and direction as a marker (see "Camera marker" below).
@@ -212,6 +212,9 @@ export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUr
         transitVariant={controls.transitVariant}
         infraSelection={controls.infraSelection}
         resourceAreas={controls.resourceAreas}
+        buildingColoring={controls.buildingColoring}
+        roadColoring={controls.roadColoring}
+        parcelColoring={controls.parcelColoring}
         interactive
         onZoomChange={handleZoom}
         onHeatmapStats={controls.onHeatmapStats}
@@ -246,28 +249,26 @@ export function CityMapWindow({ apiBaseUrl, initialInfraProductId }: { apiBaseUr
         {controls.toolbar}
       </div>
 
-      <div className="city-map-window__corner">
-        {controls.legend}
-        {controls.baseMapToggle}
-      </div>
-
-      <div className="city-map-window__bottom-end">
-        {controls.actions}
-        <div className="city-map-window__status">
-          <span className="city-map-window__scale">
-            <span ref={scaleLabelRef} className="city-map-window__scale-label">
-              {INITIAL_SCALE.label}
+      <div className="city-map-window__bottom">
+        {controls.bottomRow}
+        <div className="city-map-window__bottom-end">
+          {controls.actions}
+          <div className="city-map-window__status">
+            <span className="city-map-window__scale">
+              <span ref={scaleLabelRef} className="city-map-window__scale-label">
+                {INITIAL_SCALE.label}
+              </span>
+              <span
+                ref={scaleBarRef}
+                className="city-map-window__scale-bar"
+                style={{ width: `${Math.round(INITIAL_SCALE.widthPx)}px` }}
+                aria-hidden="true"
+              />
             </span>
-            <span
-              ref={scaleBarRef}
-              className="city-map-window__scale-bar"
-              style={{ width: `${Math.round(INITIAL_SCALE.widthPx)}px` }}
-              aria-hidden="true"
-            />
-          </span>
-          <span ref={zoomRef} className="city-map-window__status-zoom">
-            100%
-          </span>
+            <span ref={zoomRef} className="city-map-window__status-zoom">
+              100%
+            </span>
+          </div>
         </div>
       </div>
     </div>

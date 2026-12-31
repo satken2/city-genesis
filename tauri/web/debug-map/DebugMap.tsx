@@ -99,6 +99,9 @@ export function DebugMap({ apiBaseUrl }: { apiBaseUrl: string }) {
         transitVariant={controls.transitVariant}
         infraSelection={controls.infraSelection}
         resourceAreas={controls.resourceAreas}
+        buildingColoring={controls.buildingColoring}
+        roadColoring={controls.roadColoring}
+        parcelColoring={controls.parcelColoring}
         aerialPhoto={controls.aerialPhoto}
         aerialPlaceholder={controls.aerialPlaceholder}
         interactive
@@ -109,12 +112,11 @@ export function DebugMap({ apiBaseUrl }: { apiBaseUrl: string }) {
       <div className="city-map-window__top">
         {controls.toolbar}
       </div>
-      <div className="city-map-window__corner">
-        {controls.legend}
-        {controls.baseMapToggle}
-      </div>
-      <div className="city-map-window__bottom-end">
-        {controls.actions}
+      <div className="city-map-window__bottom">
+        {controls.bottomRow}
+        <div className="city-map-window__bottom-end">
+          {controls.actions}
+        </div>
       </div>
     </div>
   );

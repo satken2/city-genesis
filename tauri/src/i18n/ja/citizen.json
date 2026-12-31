@@ -42,7 +42,9 @@
     "satisNutrition": "栄養充足度",
     "satisHealthcare": "医療充足度",
     "satisLeisure": "娯楽・余暇",
-    "satisTourism": "観光充足度",
+    "satisStayConsumption": "滞在消費",
+    "satisTourism": "観光体験",
+    "satisLodgingComfort": "宿泊先の快適さ",
     "tourist": "観光客",
     "partySize": "人数",
     "members": "世帯構成員"

@@ -72,6 +72,8 @@ public sealed partial class PedestrianManager : MonoBehaviour
         public float insideLength, halfWidth;
         public float inner, outer, surface;   // Walking-band inner/outer offsets from the centerline and height.
         public bool centered;                 // Pedestrian-only roads without LRT tracks use one full-width band instead of separate sides.
+        public bool onCarriageway;            // No sidewalk, so people walk along the edge of the carriageway where vehicles park.
+        public CurbsideObstacles Obstacles => onCarriageway ? ParkedVehicleManager.Obstacles(data.path_id) : null;
         public long geometryRevision = -1;    // PathManager.GetPathGeometryRevision; -1 means unknown, requiring point-list comparison.
         public Vector3 scanCenter;
         public float scanRadius;
@@ -297,12 +299,13 @@ public sealed partial class PedestrianManager : MonoBehaviour
         if (prev != null && prev.data == data)
         {
             walk.halfWidth = prev.halfWidth; walk.inner = prev.inner; walk.outer = prev.outer;
-            walk.surface = prev.surface; walk.centered = prev.centered;
+            walk.surface = prev.surface; walk.centered = prev.centered; walk.onCarriageway = prev.onCarriageway;
         }
         else
         {
             RoadPath.GetPathMasterParams(data, out float width, out float sidewalk, out _, out _, out _, out _, out _, out _, out _, out _, out _);
             walk.halfWidth = width * .5f;
+            walk.onCarriageway = data.path_type != Constants.PATH_WALKWAY && sidewalk <= 0;
             ResolveBand(data.path_type, data.path_variant, width, sidewalk, bandMargin, shoulderWidth, out walk.inner, out walk.outer, out walk.surface, out walk.centered);
             walk.inner = Mathf.Min(walk.outer, walk.inner + RoadEquipmentGenerator.SidewalkHedgeWidth(data, sidewalk));
         }
@@ -759,6 +762,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
     private void PlaceOnBand(Pedestrian p, Walk walk, bool choose)
     {
         p.surface = walk.surface;
+        p.obstacles = walk.Obstacles;
         if (walk.centered)
         {
             p.side = 0;
@@ -896,6 +900,7 @@ public sealed partial class PedestrianManager : MonoBehaviour
         p.SetPath(next.data.path_id, next.line, nextForward);
         p.arrivalDistance = -1; p.destinationParcel = 0;
         p.surface = next.surface;
+        p.obstacles = next.Obstacles;
         if (next.centered) { p.side = 0; p.lateral = Random.Range(-next.outer, next.outer); }
         else { p.side = travelSide * (nextForward ? 1 : -1); p.lateral = p.side * Random.Range(next.inner, next.outer); }
         p.Sample(out Vector3 p1, out Vector3 t1);

@@ -177,6 +177,7 @@
       "buildingAnimations": "Building Animations",
       "buildingFade": "Building Fade-In",
       "vehicles": "Cars",
+      "carYielding": "Cars Give Way",
       "pedestrians": "Pedestrians",
       "signText": "Sign Text"
     }

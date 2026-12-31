@@ -15,23 +15,37 @@ public class RoadMotionData
 public class RoadMotionResponse { public List<RoadMotionData> paths; public float active_hours; }
 
 /// <summary>
-/// Speed control for ordinary cars. Cars travel at free-flow speed; congestion delays appear as waits before intersections rather than uniform slowing.
-/// Following forms queues behind waiting cars. They clear by the core's congestion-inclusive deadline, preserving average travel time.
+/// Speed control for ordinary cars. Delays in the core's travel time lower the running speed along the whole road instead of adding stops,
+/// and a car that lost time to others runs faster, up to free flow, until it has caught up. Travel times match the core only on average.
 /// </summary>
 public static class RoadMotionControl
 {
-    public const float CarLength = 4.5f;   // Reference vehicle length for following and stop-line checks.
+    public const float CarLength = 4.5f;   // Standard vehicle length.
     public const float StopMargin = 2f;   // Gap retained to the car ahead when stopped.
+    private const float Braking = 3f, Acceleration = 1.5f;   // m/s2
+    private const float SlowestCruise = 15f / 3.6f;   // An open road never crawls: beyond this, the core's delay is left unmatched.
 
-    /// <summary>While free-flow travel to the end would beat the deadline, treat the road-end position of the front bumper as a leading vehicle.</summary>
-    public static float StopLineGap(float distanceToEnd,float remainingSeconds,float freeSpeed)
-        => remainingSeconds > distanceToEnd/Mathf.Max(.1f,freeSpeed) ? Mathf.Max(0,distanceToEnd-CarLength*.5f)+StopMargin : float.PositiveInfinity;
+    /// <summary>Speed that covers the distance in the remaining time, between the slowest cruise and free flow.</summary>
+    public static float CruiseSpeed(float distance,float remainingSeconds,float freeSpeed)
+        => remainingSeconds <= 0 ? freeSpeed : Mathf.Clamp(distance/remainingSeconds,Mathf.Min(SlowestCruise,freeSpeed),freeSpeed);
+    public static float StoppingDistance(float speed) => speed*speed/(2*Braking);
+    /// <summary>Highest speed from which a car can still slow to the given speed over the distance, braking gently.</summary>
+    public static float ApproachSpeed(float speed,float distance) => Mathf.Sqrt(speed*speed+2*Acceleration*Mathf.Max(0,distance));
+    /// <summary>Seconds to cover a distance from the current speed, picking up speed to at least that of ordinary city driving.</summary>
+    public static float TravelTime(float distance,float speed)
+    {
+        const float City = 8f;
+        if (distance <= 0) return 0;
+        float gained = Mathf.Max(0,City*City-speed*speed)/(2*Acceleration);
+        return distance < gained ? (Mathf.Sqrt(speed*speed+2*Acceleration*distance)-speed)/Acceleration
+            : (gained > 0 ? (City-speed)/Acceleration : 0)+(distance-gained)/Mathf.Max(City,speed);
+    }
     public static float FollowingSpeed(float desired,float current,float gap,float dt)
     {
         float safe = Mathf.Max(0,gap-StopMargin);
-        float stoppingSpeed = Mathf.Sqrt(2*3*safe);
+        float stoppingSpeed = Mathf.Sqrt(2*Braking*safe);
         float target = Mathf.Min(desired,stoppingSpeed);
-        float next = Mathf.MoveTowards(current,target,(target<current?3:1.5f)*dt);
+        float next = Mathf.MoveTowards(current,target,(target<current?Braking:Acceleration)*dt);
         return Mathf.Min(next,safe/Mathf.Max(.0001f,dt));
     }
 }

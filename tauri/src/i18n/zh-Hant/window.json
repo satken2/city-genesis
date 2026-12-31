@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "主幹道",
       "allRoads": "所有道路",
+      "infrastructure": "基礎設施網",
       "parcels": "地塊",
       "buildings": "建築",
       "buildings3d": "3D 建築",
@@ -90,7 +91,8 @@
       "elevation": "海拔",
       "contours": "等高線",
       "grid": "格線",
-      "labels": "標籤"
+      "labels": "標籤",
+      "resources": "地下資源"
     },
     "overlay": {
       "title": "疊加層",
@@ -99,13 +101,19 @@
       "transitAll": "全部",
       "heatmap": "熱力圖",
       "infra": "基礎設施",
-      "resources": "地下資源",
       "industry": "產業集聚",
       "floors": "樓層數",
-      "landPrice": "地價"
+      "landPrice": "地價",
+      "buildable": "可建設地塊",
+      "parcelZone": "地塊所屬地區"
     },
-    "resources": {
-      "noData": "這座城市沒有地下資源"
+    "coloring": {
+      "floor": "樓層類型",
+      "accidentRisk": "事故風險",
+      "low": "低",
+      "high": "高",
+      "few": "少",
+      "many": "多"
     },
     "heatmap": {
       "sources": "排放源",

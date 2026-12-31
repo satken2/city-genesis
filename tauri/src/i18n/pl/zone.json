@@ -18,6 +18,7 @@
     "mergeFailed": "Nie udało się połączyć dzielnic (nie można łączyć dzielnic, które ze sobą nie sąsiadują)",
     "mergeNoRequest": "Nie wybrano dzielnicy do połączenia",
     "edit": {
+      "mergeTarget": "Zachowywana dzielnica",
       "toolHeading": "Rodzaj edycji",
       "toolCreate": "Utwórz nową dzielnicę",
       "toolExpand": "Rozszerz istniejącą dzielnicę",

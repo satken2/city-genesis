@@ -249,17 +249,31 @@ public class Vehicle
     public int previousPath = -1, previousPath2 = -1;   // Previous one and two paths traversed, passed to citizen sampling for a clicked entity.
     public bool forward;
     public float s, speed, age, distanceSinceJunction;
-    public float motionRemaining, motionFreeSpeed;   // motionRemaining is remaining seconds to road end using core travel time, carried across roads; negative means late.
-    public bool holdAtEnd;   // Whether the next node is an intersection with connection count other than 2. Do not wait at simple split joints; carry delay to the next intersection.
-    public float stuckSeconds;   // Time without position changes after the deadline, on the traffic-animation clock.
+    public float motionRemaining, motionFreeSpeed;   // motionRemaining is remaining seconds to road end using core travel time; negative means late, which carries over to the next road.
+    public float stuckSeconds;   // Time standing still for others, on the traffic-animation clock.
+    public float passThrough;    // Distance left to drive regardless of other vehicles, after standing for too long.
     public int entryPath = -1, entryLane;   // Road/lane before entering the intersection, retained while inside so the car remains the leader for following traffic there.
     public bool entryForward;
     public float entryLength;
     public float laneOffset, shoulderOffset;
     public float roadHalfWidth;
-    private float halfWidth = -1;
-    /// <summary>車体の半幅。外観は生成後に変わらないため、最初の参照で一度だけ測る。</summary>
-    public float HalfWidth => halfWidth >= 0 ? halfWidth : halfWidth = VehicleModelResolver.GetVehicleWidth(vehicleType, variantId) * .5f;
+    private float halfWidth = -1, length;
+    /// <summary>車体の半幅と全長。外観は生成後に変わらないため、最初の参照で一度だけ測る。</summary>
+    public float HalfWidth { get { Measure(); return halfWidth; } }
+    public float Length { get { Measure(); return length; } }
+    private void Measure()
+    {
+        if (halfWidth >= 0) return;
+        (float width, float size) = VehicleModelResolver.GetVehicleSize(vehicleType, variantId);
+        halfWidth = width * .5f; length = size;
+    }
+    internal void CopySize(Vehicle other) { halfWidth = other.HalfWidth; length = other.Length; }
+    internal CurbsideObstacles obstacles;   // Parked vehicles to steer around on the current road; null if none.
+    internal VehicleManager.NextRoad next;  // Where to go at the end of the road once chosen; null before.
+    internal YieldClaim inside = new(), ahead = new();   // Junction being crossed or just left, and the next one.
+    internal readonly YieldClaim passage = new();        // Stretch narrowed by parked vehicles.
+    public float asideTarget, speedLimit = float.PositiveInfinity;   // Room and speed for passing oncoming traffic, decided at every movement step.
+    private float aside, asideSlope;        // Current shift toward the road edge, and its change per metre driven.
     public int destinationParcel, destinationBuilding;
     public int accessGeneration = -1, searchedPath = -1;
     public Vector3 destinationPoint;
@@ -281,6 +295,8 @@ public class Vehicle
     internal float Progress => InIntersection ? connectorS - connector.Length : forward ? s : TotalLength - s;
     public float TotalLength => road.Length;
     public float Remaining => forward ? TotalLength - s : s;
+    /// <summary>Distance to the end of the current road, including the rest of the junction before it.</summary>
+    public float DistanceToEnd => InIntersection ? connector.Length - connectorS + TotalLength : Remaining;
     /// <summary>Lane-to-shoulder blend for a scheduled arrival (0 to 1); 0 without an arrival.</summary>
     public float ArrivalBlend => arrivalDistance >= 0 ? 1 - Mathf.Clamp01(arrivalDistance / Mathf.Max(.1f, arrivalBlendLength)) : 0;
 
@@ -300,6 +316,7 @@ public class Vehicle
         pathId = id; road = points; forward = travelForward;
         s = startS < 0 ? (forward ? 0 : TotalLength) : Mathf.Clamp(startS, 0, TotalLength);
         distanceSinceJunction = 0;
+        aside = asideSlope = 0;
     }
 
     public void Sample(out Vector3 position, out Vector3 tangent)
@@ -311,10 +328,34 @@ public class Vehicle
             return;
         }
         if (InIntersection) { connector.Sample(connectorS, true, out position, out tangent); return; }
-        float blend = Mathf.Max(Mathf.Clamp01(spawnBlendRemaining / 15f), ArrivalBlend);
-        float offset = Mathf.Lerp(laneOffset, shoulderOffset, blend);
-        // Directly using short terrain-following segment slopes would jump pitch at vertices; derive pose from points a standard car length apart.
-        road.SampleOffsetPose(s, forward, offset, 4.5f, out position, out tangent);
+        Pose(s, aside, asideSlope, Mathf.Max(Mathf.Clamp01(spawnBlendRemaining / 15f), ArrivalBlend), out position, out tangent);
+    }
+
+    /// <summary>Pose this car would have at distance at when driving in its lane.</summary>
+    internal void SampleLane(float at, out Vector3 position, out Vector3 tangent) => Pose(at, 0, 0, 0, out position, out tangent);
+
+    // Directly using short terrain-following segment slopes would jump pitch at vertices; derive pose from points a standard car length apart.
+    private void Pose(float at, float shift, float slope, float shoulder, out Vector3 position, out Vector3 tangent)
+    {
+        float sign = forward ? 1 : -1, outward = shoulderOffset < 0 ? -1 : 1;
+        Vector3 Point(float ahead, out Vector3 direction)
+        {
+            float t = Mathf.Clamp(at + ahead * sign, 0, TotalLength);
+            float lateral = laneOffset + (shift + slope * (t - at) * sign) * outward;
+            if (obstacles != null) lateral = obstacles.Avoid(t, lateral * sign, HalfWidth) * sign;
+            road.SampleOffset(t, forward, Mathf.Lerp(lateral, shoulderOffset, shoulder), out var point, out direction);
+            return point;
+        }
+        position = Point(0, out tangent);
+        Vector3 rear = Point(-RoadMotionControl.CarLength * .5f, out _), front = Point(RoadMotionControl.CarLength * .5f, out _);
+        if ((front - rear).sqrMagnitude > .000001f) tangent = (front - rear).normalized;
+    }
+
+    /// <summary>Drift toward asideTarget over the distance driven, steering in and out gradually. A standing car does not move sideways.</summary>
+    public void MoveAside(float distance)
+    {
+        asideSlope = Mathf.MoveTowards(asideSlope, Mathf.Clamp((asideTarget - aside) / 4f, -.2f, .2f), .08f * distance);
+        aside = Mathf.Max(0, aside + asideSlope * distance);
     }
 
     /// <summary>Advance to the end of the state and return unused time, preserving travel time even on short paths.</summary>

@@ -18,6 +18,7 @@
     "mergeFailed": "Kunne ikke slå sammen bydelene (bydeler som ikke grenser til hverandre, kan ikke slås sammen)",
     "mergeNoRequest": "Ingen bydel er valgt for sammenslåing",
     "edit": {
+      "mergeTarget": "Bydel som beholdes",
       "toolHeading": "Handling",
       "toolCreate": "Opprett ny bydel",
       "toolExpand": "Utvid bydel",

@@ -2,14 +2,14 @@
  * Floating controls for city map layers, overlays, overview reset, reload, and overlay legends.
  *
  * CityMapWindow and the browser's development map page (web/debug-map/) share these controls.
- * This hook owns display state; callers pass it to CityMapCanvas and place toolbar, actions, and legend on the map.
+ * This hook owns display state; callers pass it to CityMapCanvas and place toolbar, bottomRow, and actions on the map.
  *
- * The toolbar floats transparently over the map in two rows: layer toggles and overlay selection first, then settings
- * for the selected overlay (public transport type, heatmap type, or infrastructure goods). Hide the second row for
- * overlays without settings. Overlays all color the map, so select only one at a time.
- * Base map switching (flat -> terrain -> aerial, showing a tiled notice when no aerial photo exists yet) is returned
- * separately as baseMapToggle for the bottom-left corner, and overview reset / reload are returned as actions for the
- * bottom-right corner.
+ * The toolbar floats transparently over the map and holds only layer toggles, including underground resources.
+ * bottomRow lines up everything that chooses or explains the map's colors along the bottom edge: base map switching (flat
+ * -> terrain -> aerial, showing a tiled notice when no aerial photo exists yet), overlay selection, and building and road
+ * color coding (MapColorCoding.tsx). Overlays all color the same areas, so select only one at a time; its settings (public
+ * transport type, heatmap type, infrastructure goods, industry, or building category) and legend share one plate with the
+ * selection. Overview reset / reload are returned as actions for the bottom-end corner.
  * Infrastructure choices (useInfraProducts) and the legend (InfraMapLegend) are shared with the public facility map.
  */
 
@@ -25,8 +25,8 @@ import {
   type CityMapHeatmapMode,
   type CityMapHeatmapStats,
   type CityMapLayerVisibility,
-  type CityMapResourceArea,
   type IndustryLocation,
+  type ParcelColoring,
   type ParcelMetricKind,
   type ParcelMetricStats,
 } from "./CityMapCanvas";
@@ -36,13 +36,19 @@ import { BaseMapPreview, type BaseMapMode } from "./BaseMapPreview";
 import type { AerialPhoto } from "./aerialPhoto";
 import { useInfraSelection, type InfraSelection } from "./infraOverlay";
 import { InfraMapLegend } from "./InfraMapLegend";
+import type { CityMapResourceArea } from "./resourceOverlay";
+import { MapColorSwatch, useMapColorCoding, type MapColorCoding } from "./MapColorCoding";
+import { BUILDABLE_TYPES } from "../display/displayConstants";
 import {
   filterIndustryLocations,
   industryStyle,
   summarizeIndustryOptions,
 } from "./industryOverlay";
 import { useMasterData } from "../../contexts/MasterDataContext";
-import { RESOURCE_WATER } from "../../constants";
+import {
+  BUILDING_APARTMENT, BUILDING_FACTORY, BUILDING_FARM, BUILDING_HOUSE, BUILDING_MINE, BUILDING_OFFICE, BUILDING_OTHER,
+  BUILDING_PORT, BUILDING_PUBLIC, BUILDING_RETAIL,
+} from "../../constants";
 import type { MasterData } from "../../types";
 import { buildApiUrl, describeError, fetchApi } from "../../utils/api";
 import { useCurrencyUnit } from "../../hooks/useCurrencyUnit";
@@ -84,38 +90,39 @@ const LAYER_BUTTONS: { symbol: MapSymbol; layers: (keyof CityMapLayerVisibility)
   { symbol: "interchange", layers: ["interchanges"] },
   { symbol: "allRoads", layers: ["allRoads"] },
   { symbol: "trunkRoads", layers: ["trunkRoads", "railways"] },
+  { symbol: "substation", layers: ["infrastructure"] },
   { symbol: "labels", layers: ["labels"] },
 ];
 
-type CityMapOverlay = "none" | "transit" | "heatmap" | "infra" | "resources" | "industry" | "floors" | "landPrice";
-const OVERLAYS: CityMapOverlay[] = ["none", "transit", "heatmap", "infra", "resources", "industry", "floors", "landPrice"];
+const OVERLAYS = [
+  "none", "transit", "heatmap", "infra", "industry", "floors", "landPrice", "buildable", "parcelZone",
+] as const;
+type CityMapOverlay = (typeof OVERLAYS)[number];
+
+const BUILDING_BITS: Record<string, number> = {
+  BUILDING_APARTMENT, BUILDING_HOUSE, BUILDING_RETAIL, BUILDING_FACTORY, BUILDING_OFFICE, BUILDING_FARM, BUILDING_MINE,
+  BUILDING_PORT, BUILDING_OTHER, BUILDING_PUBLIC,
+};
 
 type ApiResourceArea = {
   resource_type: number;
-  resource_type_label: string;
   product_id: number;
   polygon: [number, number][];
+  center_point: [number, number] | null;
 };
 
-type ResourceArea = CityMapResourceArea & { resourceType: number; label: string };
-
-function buildResourceAreas(resources: ApiResourceArea[], resourceTypes?: MasterData["resource_types"]): ResourceArea[] {
-  // 水源の種別 ID はマスターに従う。マスター取得前も同じ種別には同じ色を付ける。
-  const waterTypes = new Set(resources
-    .filter(({ resource_type, product_id }) => (resourceTypes?.[resource_type]?.product_id ?? product_id) === RESOURCE_WATER)
-    .map(({ resource_type }) => resource_type));
+function buildResourceAreas(resources: ApiResourceArea[], resourceTypes?: MasterData["resource_types"]): CityMapResourceArea[] {
   return resources
     .filter(({ polygon }) => polygon.length >= 3)
-    .map(({ resource_type, resource_type_label, polygon }) => ({
-      resourceType: resource_type,
-      label: resourceTypes?.[resource_type]?.display_name ?? resource_type_label,
+    .map(({ resource_type, product_id, polygon, center_point }) => ({
+      productId: product_id,
+      name: resourceTypes?.[resource_type]?.display_name,
       polygon,
-      // 水源以外は種別 ID ごとに色相を黄金角ずつずらす。
-      color: waterTypes.has(resource_type) ? "#38bdf8" : `hsl(${(resource_type * 137.508) % 360}, 62%, 42%)`,
+      center_point,
     }));
 }
 
-/** Cycle order for the bottom-left base map switcher. */
+/** Cycle order for the base map switcher. */
 const BASE_MAP_MODES: BaseMapMode[] = ["flat", "terrain", "aerial"];
 
 /** Display order of heatmap types. */
@@ -136,6 +143,10 @@ export type CityMapControls = {
   /** Pass to CityMapCanvas's infraSelection. */
   infraSelection: InfraSelection | null;
   resourceAreas: CityMapResourceArea[] | undefined;
+  /** Pass to CityMapCanvas's buildingColoring, roadColoring, and parcelColoring. */
+  buildingColoring: MapColorCoding["buildingColoring"];
+  roadColoring: MapColorCoding["roadColoring"];
+  parcelColoring: ParcelColoring | null;
   /** Pass to CityMapCanvas's aerialPhoto. */
   aerialPhoto: AerialPhoto | null;
   /** Pass to CityMapCanvas's aerialPlaceholder (non-null when aerial mode is active without a photo). */
@@ -143,13 +154,11 @@ export type CityMapControls = {
   /** Pass to CityMapCanvas's onHeatmapStats. */
   onHeatmapStats: (stats: CityMapHeatmapStats | null) => void;
   toolbar: ReactNode;
-  /** Framed thumbnail button cycling base maps (flat -> terrain -> aerial) placed in the bottom-left corner. */
-  baseMapToggle: ReactNode;
+  /** Base map switcher, overlay selection, and color coding rows along the bottom edge. */
+  bottomRow: ReactNode;
   /** Fit-view and reload action buttons placed above the bottom-right scale/zoom status. */
   actions: ReactNode;
   reload: () => void;
-  /** Legend for the selected overlay. */
-  legend: ReactNode;
 };
 
 export function useCityMapControls(
@@ -164,6 +173,7 @@ export function useCityMapControls(
   const locale = resolveIntlLocale(i18n.language);
   const masterData = useMasterData();
   const infra = useInfraSelection(apiBaseUrl, initialInfraProductId);
+  const colorCoding = useMapColorCoding();
   const [layers, setLayers] = useState<CityMapLayerVisibility>({ ...DEFAULT_CITY_MAP_LAYERS });
   const [baseMap, setBaseMap] = useState<BaseMapMode>("flat");
   const [overlay, setOverlay] = useState<CityMapOverlay>(initialInfraProductId == null ? "none" : "infra");
@@ -173,16 +183,17 @@ export function useCityMapControls(
   const [heatmapMode, setHeatmapMode] = useState<CityMapHeatmapMode>("overlay");
   const [heatmapStats, setHeatmapStats] = useState<CityMapHeatmapStats | null>(null);
   const [parcelMetricStats, setParcelMetricStats] = useState<ParcelMetricStats | null>(null);
+  const [buildableId, setBuildableId] = useState(BUILDABLE_TYPES[0].id);
   const [selectedIndustry, setSelectedIndustry] = useState<number | null>(null);
   const [selectedVariant, setSelectedVariant] = useState<number | null>(null);
   const [industryResult, setIndustryResult] = useState<{ locations: IndustryLocation[] } | { error: unknown } | null>(null);
-  const [resourceResult, setResourceResult] = useState<{ resources: ApiResourceArea[] } | { error: unknown } | null>(null);
+  const [resources, setResources] = useState<ApiResourceArea[]>();
+  const [showResources, setShowResources] = useState(false);
   const [overlayReloadVersion, setOverlayReloadVersion] = useState(0);
-  const showResources = overlay === "resources";
   const showIndustry = overlay === "industry";
 
   useEffect(() => {
-    setResourceResult(null);
+    setResources(undefined);
     if (!showResources || !apiBaseUrl) return;
 
     const controller = new AbortController();
@@ -191,10 +202,10 @@ export function useCityMapControls(
       cache: "reload",
     })
       .then(({ resources }) => {
-        if (!controller.signal.aborted) setResourceResult({ resources });
+        if (!controller.signal.aborted) setResources(resources);
       })
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setResourceResult({ error });
+        if (!controller.signal.aborted) console.error("[CityMapControls] failed to load resources:", error);
       });
     return () => controller.abort();
   }, [apiBaseUrl, showResources, overlayReloadVersion]);
@@ -218,7 +229,6 @@ export function useCityMapControls(
   }, [apiBaseUrl, showIndustry, overlayReloadVersion]);
 
   const reload = useCallback(() => {
-    setResourceResult(null);
     setIndustryResult(null);
     setOverlayReloadVersion((version) => version + 1);
     onReload();
@@ -337,6 +347,15 @@ export function useCityMapControls(
         </option>
       ))}
     </select>
+  ) : overlay === "buildable" ? (
+    <select
+      className="city-map-window__select"
+      aria-label={t("cityMap.overlay.buildable")}
+      value={buildableId}
+      onChange={(e) => setBuildableId(e.target.value)}
+    >
+      {BUILDABLE_TYPES.map(({ id, tooltipKey }) => <option key={id} value={id}>{t(tooltipKey)}</option>)}
+    </select>
   ) : overlay === "industry" ? (
     <div className="city-map-window__industry">
       <select
@@ -389,36 +408,29 @@ export function useCityMapControls(
 
   const toolbar = (
     <div className="city-map-window__toolbar">
-      <div className="city-map-window__toolbar-row">
-        <div className="city-map-window__layer-toggles">
-          {LAYER_BUTTONS.map(({ symbol, layers: keys }) => (
-            <button
-              key={keys[0]}
-              type="button"
-              className={`city-map-toggle ${layers[keys[0]] ? "city-map-toggle--on" : ""}`}
-              aria-pressed={layers[keys[0]]}
-              aria-label={t(`cityMap.layers.${keys[0]}`)}
-              title={t(`cityMap.layers.${keys[0]}`)}
-              onClick={() => toggleLayer(keys)}
-            >
-              <MapIcon name={symbol} />
-            </button>
-          ))}
-        </div>
-        <label className="city-map-window__overlay">
-          <span className="city-map-window__overlay-label">{t("cityMap.overlay.title")}</span>
-          <select
-            className="city-map-window__select city-map-window__select--inline"
-            value={overlay}
-            onChange={(e) => setOverlay(e.target.value as CityMapOverlay)}
-          >
-            {OVERLAYS.map((mode) => (
-              <option key={mode} value={mode}>{t(`cityMap.overlay.${mode}`)}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {overlayContent && <div className="city-map-window__toolbar-row">{overlayContent}</div>}
+      {LAYER_BUTTONS.map(({ symbol, layers: keys }) => (
+        <button
+          key={keys[0]}
+          type="button"
+          className={`city-map-toggle ${layers[keys[0]] ? "city-map-toggle--on" : ""}`}
+          aria-pressed={layers[keys[0]]}
+          aria-label={t(`cityMap.layers.${keys[0]}`)}
+          title={t(`cityMap.layers.${keys[0]}`)}
+          onClick={() => toggleLayer(keys)}
+        >
+          <MapIcon name={symbol} />
+        </button>
+      ))}
+      <button
+        type="button"
+        className={`city-map-toggle ${showResources ? "city-map-toggle--on" : ""}`}
+        aria-pressed={showResources}
+        aria-label={t("cityMap.layers.resources")}
+        title={t("cityMap.layers.resources")}
+        onClick={() => setShowResources((on) => !on)}
+      >
+        <MapIcon name="resources" />
+      </button>
     </div>
   );
 
@@ -478,13 +490,17 @@ export function useCityMapControls(
   );
   const aerialPlaceholder = baseMap === "aerial" && !aerial ? t("cityMap.aerial.unavailable") : null;
   const infraSelection = overlay === "infra" ? infra.option?.selection ?? null : null;
-  const resources = showResources && resourceResult && "resources" in resourceResult ? resourceResult.resources : undefined;
   const resourceTypes = masterData?.resource_types;
   const resourceAreas = useMemo(() => resources && buildResourceAreas(resources, resourceTypes), [resources, resourceTypes]);
-  const resourceKeys = [...new Map(resourceAreas?.map((area) => [area.resourceType, area])).values()]
-    .sort((a, b) => a.resourceType - b.resourceType);
 
   const parcelMetric: ParcelMetricKind = overlay === "floors" ? "floors" : overlay === "landPrice" ? "land_price" : "none";
+  const buildable = BUILDABLE_TYPES.find(({ id }) => id === buildableId)!;
+  const parcelColoring = useMemo<ParcelColoring | null>(
+    () => overlay === "buildable" ? { mode: "buildable", buildingType: BUILDING_BITS[buildable.id], color: buildable.color }
+      : overlay === "parcelZone" ? { mode: "zone" }
+      : null,
+    [overlay, buildable]
+  );
   const parcelMetricGradient = useMemo(() => `linear-gradient(to right, ${getParcelMetricRampStops().join(", ")})`, []);
   const selectedIndustryCount = useMemo(
     () => (industryLocations ?? []).reduce((sum, loc) => sum + loc.count, 0),
@@ -498,17 +514,6 @@ export function useCityMapControls(
   const legend = infraSelection ? (
     <div className="city-map-window__legend city-map-window__legend--infra">
       <InfraMapLegend selection={infraSelection} />
-    </div>
-  ) : showResources ? (
-    <div className="city-map-window__legend city-map-window__legend--resources">
-      {resourceKeys.length > 0 ? resourceKeys.map(({ resourceType, label, color }) => (
-        <span key={resourceType} className="city-map-window__resource-key">
-          <span className="city-map-window__resource-swatch" style={{ backgroundColor: color }} />
-          {label}
-        </span>
-      )) : resourceAreas ? t("cityMap.resources.noData")
-        : resourceResult && "error" in resourceResult ? describeError(resourceResult.error, t)
-        : t("common.loading")}
     </div>
   ) : showIndustry ? (
     <div className="city-map-window__legend city-map-window__legend--industry">
@@ -557,9 +562,9 @@ export function useCityMapControls(
         <span className="city-map-window__legend-empty">{t("cityMap.parcelMetric.noData")}</span>
       ) : (
         <>
-          <span className="city-map-window__legend-title">
-            {t(parcelMetric === "floors" ? "cityMap.overlay.floors" : "cityMap.parcelMetric.landPricePerSqm")}
-          </span>
+          {parcelMetric === "land_price" && (
+            <span className="city-map-window__legend-title">{t("cityMap.parcelMetric.landPricePerSqm")}</span>
+          )}
           <span className="city-map-window__legend-value">
             {parcelMetric === "floors"
               ? t("cityMap.parcelMetric.floorValue", { count: Math.round(parcelMetricStats.min) })
@@ -574,6 +579,8 @@ export function useCityMapControls(
         </>
       )}
     </div>
+  ) : overlay === "buildable" ? (
+    <MapColorSwatch color={buildable.color} />
   ) : overlay === "heatmap" && heatmapStats && (
     <div className="city-map-window__legend">
       {heatmapStats.count === 0 ? (
@@ -605,6 +612,29 @@ export function useCityMapControls(
     </div>
   );
 
+  const bottomRow = (
+    <div className="city-map-window__bottom-row">
+      {baseMapToggle}
+      <div className="city-map-window__plate city-map-window__overlay">
+        <label className="city-map-window__overlay-choice">
+          {t("cityMap.overlay.title")}
+          <select
+            className="city-map-window__select"
+            value={overlay}
+            onChange={(e) => setOverlay(e.target.value as CityMapOverlay)}
+          >
+            {OVERLAYS.map((mode) => (
+              <option key={mode} value={mode}>{t(`cityMap.overlay.${mode}`)}</option>
+            ))}
+          </select>
+        </label>
+        {overlayContent}
+        {legend}
+      </div>
+      {colorCoding.rows}
+    </div>
+  );
+
   return {
     layers: canvasLayers,
     heatmap: overlay === "heatmap" ? heatmapKind : "none",
@@ -615,13 +645,15 @@ export function useCityMapControls(
     transitVariant,
     infraSelection,
     resourceAreas,
+    buildingColoring: colorCoding.buildingColoring,
+    roadColoring: colorCoding.roadColoring,
+    parcelColoring,
     aerialPhoto,
     aerialPlaceholder,
     onHeatmapStats: setHeatmapStats,
     toolbar,
-    baseMapToggle,
+    bottomRow,
     actions,
     reload,
-    legend,
   };
 }

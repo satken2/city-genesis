@@ -22,6 +22,8 @@ let nearRequests = 0;
 const requests = [];
 const heatmapRequests = [];
 const images = [];
+const patterns = [];
+const arcs = [];
 const grid = { origin_x: -500, origin_z: -500, width_m: 1000, height_m: 1000, min: 0, max: 1,
   levels: [{ rows: 200, cols: 200, spacing: 5 }, { rows: 50, cols: 50, spacing: 20 }, { rows: 12, cols: 12, spacing: 1000 / 12 }] };
 const handle = {};
@@ -48,10 +50,12 @@ function context() {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
     putImageData: function (image) { this.imageData = image; },
     drawImage: function (image, x, z, width, height) { images.push({ image, x, z, width, height, south: this.point(x, z), north: this.point(x, z + height) }); },
+    createPattern: (tile) => { patterns.push(tile); return { setTransform() {} }; },
     measureText: (text) => ({ width: text.length * 8 }),
     fill: function () { paints.push({ op: "fill", style: this.fillStyle, alpha: this.globalAlpha ?? 1 }); },
     fillRect: function () { paints.push({ op: "fillRect", style: this.fillStyle, alpha: this.globalAlpha ?? 1 }); },
-    stroke: function () { paints.push({ op: "stroke", style: this.strokeStyle, alpha: this.globalAlpha ?? 1 }); },
+    setLineDash: function (dash) { this.dash = dash; },
+    stroke: function () { paints.push({ op: "stroke", style: this.strokeStyle, alpha: this.globalAlpha ?? 1, dash: this.dash }); },
   }, { get: (obj, key) => obj[key] ?? (() => {}) });
 }
 function canvas() {
@@ -67,7 +71,7 @@ function jsx(type, props) {
   }
   return { type, props };
 }
-const windowMock = { ...eventTarget(), devicePixelRatio: 2, setTimeout, clearTimeout,
+const windowMock = { ...eventTarget(), getComputedStyle: () => ({ getPropertyValue: () => "" }), devicePixelRatio: 2, setTimeout, clearTimeout,
   requestAnimationFrame: (cb) => { frame = cb; return 1; }, cancelAnimationFrame() {} };
 const imports = {
   "react": { forwardRef: (fn) => fn, useRef: (current) => ({ current }),
@@ -86,6 +90,7 @@ const imports = {
         : grid)
       : url.endsWith("settings")
       ? { map_width: 100, map_height: 200, near_map_spacing: 100, cell_size: 100 }
+      : url.endsWith("/accident-risk") ? { path_ids: [1], risks: [1] }
       : url.startsWith("/api/v1/paths") ? pathsResponse
       : url.startsWith("/api/v1/zones") ? zonesResponse
       : url.startsWith("/api/v1/parcels") ? parcelsResponse
@@ -95,7 +100,10 @@ const imports = {
   },
   "../terrain/terrainData": { computePixelRGB: () => [0, 0, 0], decodeFloat16Array: () => new Float32Array(6), normalizeGroundCover: () => 1 },
   "../../constants": { PATH_MOTORWAY: 1, PATH_STREET: 2, PATH_WALKWAY: 3, PATH_TRACK: 4, ROAD_COLOR_PALETTE: ["#7F77DD"],
-    VALUE_NONE: -1, PATH_TYPES_NAMED_ROAD: [2, 1] },
+    PATH_ELECTRICITY: 11, PATH_WATER: 12, PATH_PIPELINE: 13,
+    RESOURCE_OIL: 1, RESOURCE_ORE: 2, RESOURCE_WATER: 5, RESOURCE_NONMETALLIC: 6,
+    VALUE_NONE: -1, PATH_TYPES_NAMED_ROAD: [2, 1], PARCEL_TEMPORARY: 9, VEHICLE_PEDESTRIAN: 0,
+    MODEL_PARK: 4, MODEL_MODULAR_GROUND: 5 },
   "../../utils/ipc": { sendRefreshRoads: async () => {} },
   "@tauri-apps/api/window": { getCurrentWindow: () => ({ isVisible: async () => true, onFocusChanged: async () => () => {} }) },
 };
@@ -106,9 +114,9 @@ function load(path) {
   const exports = {};
   vm.runInNewContext(outputText, {
     exports, require: (name) => { assert.ok(name in imports, name); return imports[name]; },
-    window: windowMock, document: { createElement: canvas }, console, AbortController,
+    window: windowMock, document: { createElement: canvas, documentElement: {} }, console, AbortController,
     ResizeObserver: class { observe() {} disconnect() {} },
-    Path2D: class { rect() {} moveTo() {} lineTo() {} closePath() {} addPath() {} bezierCurveTo() {} },
+    Path2D: class { rect() {} moveTo() {} lineTo() {} closePath() {} arcTo(...args) { arcs.push(args); } addPath() {} bezierCurveTo() {} },
     fetch: async (url) => {
       if (url.endsWith("/terrain/near")) nearRequests++;
       if (url.startsWith("/api/v1/city/heatmaps/")) {
@@ -127,6 +135,7 @@ imports["./roadSurface"] = load("../src/components/map/roadSurface.ts");
 imports["./mapHeatmap"] = load("../src/components/map/mapHeatmap.ts");
 imports["../terrain/terrainRelief"] = load("../src/components/terrain/terrainRelief.ts");
 imports["./mapSymbols"] = load("../src/components/map/mapSymbols.ts");
+imports["../display/resourceColors"] = load("../src/components/display/resourceColors.ts");
 imports["./mapLabels"] = load("../src/components/map/mapLabels.ts");
 imports["@tauri-apps/api/event"] = { listen: async () => () => {}, emit: async () => {} };
 // 幹線の判定は本物の hasRoad で検査する(一覧の取得だけ差し替える)
@@ -143,6 +152,10 @@ imports["../constants"] = { MASHUP_CELL_SIZE: 8 };
 imports["../../utils/subBuilding"] = load("../src/utils/subBuilding.ts");
 imports["./parcelMetricOverlay"] = load("../src/components/map/parcelMetricOverlay.ts");
 imports["./industryOverlay"] = { drawIndustryOverlay() {} };
+imports["./resourceOverlay"] = load("../src/components/map/resourceOverlay.ts");
+imports["../../utils/indicatorScale"] = load("../src/utils/indicatorScale.ts");
+imports["../zone/zoneBrushTargets"] = load("../src/components/zone/zoneBrushTargets.ts");
+imports["./featureColors"] = load("../src/components/map/featureColors.ts");
 const { CityMapCanvas, DEFAULT_CITY_MAP_LAYERS } = load("../src/components/map/CityMapCanvas.tsx");
 assert.deepEqual(Object.keys(DEFAULT_CITY_MAP_LAYERS).filter((key) => DEFAULT_CITY_MAP_LAYERS[key]).sort(),
   ["allRoads", "buildings", "interchanges", "labels", "railways", "stations", "trunkRoads"]);
@@ -282,6 +295,67 @@ assert.ok(heatmapRequests.includes("/api/v1/city/environment-sources/noise"));
 assert.ok(!heatmapRequests.some((url) => url.includes("/heatmaps/")), "sources do not request a raster");
 assert.ok(paints.some((paint) => paint.op === "fill" && paint.style?.startsWith("rgb(")), "sources color road and building surfaces");
 
+// Color coding: colored features appear even in far views, and uncolored ones keep their normal color.
+const farView = { initialBounds: { x1: -5000, z1: -5000, x2: 5000, z2: 5000 } };
+const box = [[-2, -2], [2, -2], [2, 2], [-2, 2]];
+const RESIDENCE = 2, OFFICE = 16, BAD = "rgb(255, 68, 68)", GOOD = "rgb(0, 255, 0)";
+buildingsResponse = { buildings: [
+  { agent_id: 10, variant: 20, polygon: box, center_point: [0, 0], space_types: RESIDENCE, zone_id: 1 },
+  { agent_id: 11, variant: 20, polygon: box, center_point: [20, 0], space_types: OFFICE, zone_id: 0 },
+] };
+pathsResponse = { paths: [{ ...street(1, 0, -1), utilization: 1 }, { ...street(2, 10, -1), utilization: 0 }, { ...street(4, 30, 0, 4), utilization: 0 }] };
+zonesResponse = { zones: [{ zone_id: 1, color: "#123456", polygon: [[-50, -50], [50, -50], [50, 50], [-50, 50]] }] };
+parcelsResponse = { parcels: [{ polygon: box, center_point: [0, 0], allowed_bd_mask: 2 }, { polygon: box, center_point: [500, 0], allowed_bd_mask: 8 }] };
+const everything = { allRoads: true, buildings: true, railways: true };
+const paintStyles = async (props, op = "fill") => {
+  paints.length = 0;
+  await renderMap({ ...farView, ...props }, everything);
+  return new Set(paints.filter((paint) => paint.op === op).map((paint) => paint.style));
+};
+const homes = { mode: "floor", space: RESIDENCE, color: "#4caf50" };
+let styles = await paintStyles({});
+assert.ok(!styles.has("#e4e7ed") && !styles.has("#c6ced3"), "far views omit buildings and minor roads without color coding");
+styles = await paintStyles({ buildingColoring: homes, roadColoring: "traffic" });
+for (const color of ["#4caf50", "#e4e7ed", BAD, GOOD]) assert.ok(styles.has(color), `${color} is drawn in the far view`);
+assert.ok((await paintStyles({ roadColoring: "rail" }, "stroke")).has(GOOD), "rail traffic colors tracks");
+styles = await paintStyles({ roadColoring: "accidentRisk" });
+assert.ok(styles.has(BAD) && styles.has("#c6ced3"), "roads without a risk keep their normal color");
+styles = await paintStyles({ buildingColoring: { mode: "zone" } });
+assert.ok(styles.has("#123456") && styles.has("#e4e7ed"), "district colors are applied after districts load");
+styles = await paintStyles({ buildingColoring: homes, heatmap: "noise", heatmapMode: "sources" });
+assert.ok(!styles.has("#4caf50"), "heatmap sources take precedence over color coding");
+styles = await paintStyles({ parcelColoring: { mode: "buildable", buildingType: 8, color: "#fbc02d" }, buildingColoring: homes });
+assert.ok(styles.has("#fbc02d") && styles.has("#4caf50"), "color-coded buildings are drawn over parcel colors");
+assert.ok(!styles.has("#e4e7ed"), "buildings in the normal color do not mask parcel colors");
+assert.ok((await paintStyles({ parcelColoring: { mode: "zone" } })).has("#123456"), "parcels take the color of their district");
+styles = await paintStyles({ aerialPlaceholder: "photo", buildingColoring: homes, roadColoring: "accidentRisk" });
+assert.ok(styles.has("#4caf50") && styles.has(BAD), "color-coded features are drawn over the aerial photo");
+assert.ok(!styles.has("#e4e7ed") && !styles.has("#c6ced3"), "features without a color are left to the aerial photo");
+
+// 地下資源は産出物の色の塗り・模様・枠線で描き、地名レイヤーが OFF でも名前を書く。模様の画像は産出物ごとに1枚を使い回す。
+paints.length = 0;
+texts.length = 0;
+await renderMap({ resourceAreas: [
+  { productId: 2, name: "Ore", polygon: [[-40, -40], [0, -40], [0, 0]], center_point: [-10, -30] },
+  { productId: 5, name: "Water", polygon: [[0, 40], [40, 40], [40, 80]], center_point: [30, 50] },
+  { productId: 5, name: undefined, polygon: [[0, -90], [40, -90], [40, -60]], center_point: null },
+] });
+for (const color of ["#e6991a", "#0099e6"]) {
+  for (const op of ["fill", "stroke"]) assert.ok(paints.some((paint) => paint.op === op && paint.style === color), `${op} ${color}`);
+}
+assert.equal(new Set(patterns).size, 2, "one pattern image per product");
+// 鋭角も直角と同じ半径で丸め、丸めの始点が辺の中央を越えるときだけ小さくする。
+arcs.length = 0;
+const { drawResourceAreas } = imports["./resourceOverlay"];
+const spike = [[0, 0], [1000, 0], [1000, 1000]];
+drawResourceAreas(context(), [{ productId: 5, name: "", polygon: spike, center_point: null }], 1);
+assert.equal(arcs.length, 3, "every corner has an arc");
+assert.ok(arcs.every((arc) => arc[4] === arcs[0][4] && arc[4] > 0), "acute and right corners share one radius");
+arcs.length = 0;
+drawResourceAreas(context(), [{ productId: 5, name: "", polygon: [[0, 0], [10, 0], [10, 10], [0, 10]], center_point: null }], 1);
+for (const arc of arcs) near(arc[4], 5);
+assert.deepEqual([...new Set(texts.map((entry) => entry.text))].sort(), ["Ore", "Water"]);
+
 // 航空写真が未作成のときは白背景へ薄い灰色の案内文をタイル状に繰り返し描き、道路・建物は描かない。
 texts.length = 0;
 paints.length = 0;
@@ -302,5 +376,18 @@ for (const kind of ["crime", "sunshine"]) {
   assert.ok(!heatmapRequests.some((url) => url.includes("environment-sources")));
   assert.equal(stats.mode, "overlay");
 }
+const { PATH_ELECTRICITY, PATH_WATER, PATH_PIPELINE } = imports["../../constants"];
+pathsResponse = { paths: [street(5, 0, -1, PATH_WATER), street(6, 10, -1, PATH_ELECTRICITY), street(7, 20, -1, PATH_PIPELINE)] };
+paints.length = 0;
+await renderMap({});
+const utilityStroke = (color) => paints.find((p) => p.op === "stroke" && p.style === color);
+assert.ok(!utilityStroke("#1072ce") && !utilityStroke("#d95b00") && !utilityStroke("#8547a8"));
+await renderMap({}, { trunkRoads: false, infrastructure: true });
+assert.equal(utilityStroke("#1072ce")?.dash.length, 0);
+assert.equal(utilityStroke("#d95b00")?.dash.length, 2);
+assert.equal(utilityStroke("#8547a8")?.dash.length, 0);
+console.log("PASS: utility networks without road layers or flow data");
 console.log("PASS: overlay orientation and alpha, far LOD fetching, source surface colors, sunshine/crime fallback");
+console.log("PASS: underground resource fill, pattern, boundary, and names without the labels layer");
+console.log("PASS: building, road, and parcel color coding: far views, precedence, missing values, aerial photo");
 console.log("PASS: north-up, upright labels, click coordinates, path editor coordinates, pan, cursor zoom, fitBounds, animated overlay (DPR=2), trunk roads = motorways + road members, road focus band");

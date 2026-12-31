@@ -157,10 +157,14 @@ internal static class BuildingWindowLights
         if (result.Materials != null)
             foreach (var material in result.Materials)
                 if (NightLights.IsWindow(material)) { glass = true; break; }
+        MasterDataStore.AgentMasterItem master = null;
+        MasterDataStore.Instance?.GetAgentMasterDictionary().TryGetValue(building.variant, out master);
         bool stadium = active && building.variant == Constants.VARIANT_STADIUM;
         bool parkGround = active && far && building.variant == SportsPark;
-        // 棟が収まらない砂浜には、窓を省略した遠景の代わりになる壁もない。
-        bool hasWindows = active && (glass || (far && pattern != 4 && building.variant != OpenSpaceLayout.BeachResort));
+        // 棟が収まらない砂浜と、屋根や看板を並べるガソリンスタンドの遠景には、窓を省略した代わりになる壁がない。
+        bool hasWindows = active && (glass || (far && pattern != 4
+            && building.variant != OpenSpaceLayout.BeachResort
+            && master?.model_type != Constants.MODEL_GAS_STATION));
         float? roofHeight = BeaconRoofHeight(building);
         mesh.GetVertices(vertices);
         if (roofHeight >= CityInfoStore.ObstructionLightHeight) AddRooftopBeacons(result, building, roofHeight.Value);
@@ -171,8 +175,7 @@ internal static class BuildingWindowLights
         // 閉めた店や工場は1階のガラスにシャッターを下ろす。住宅は窓のまま残す。
         float shutterTop = closed && glass && pattern != 1 ? floorHeight : 0f;
         // 地形に沿う敷地では、高い所の地面を屋根と見分けられない。
-        bool roofs = MasterDataStore.Instance == null
-            || !MasterDataStore.Instance.GetAgentMasterDictionary().TryGetValue(building.variant, out var master) || master.keep_terrain != true;
+        bool roofs = master?.keep_terrain != true;
         var fire = !far && glass && FireEffectManager.IsBlazing(building.agent_id) ? new WindowFireMesh() : null;
         // 本体と結合する柵には、地形に沿わせる前の高さで既に座標が入っている。
         ResetWindows(vertices.Count);

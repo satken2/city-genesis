@@ -18,6 +18,7 @@
     "mergeFailed": "تعذّر دمج الحيين (لا يمكن دمج أحياء غير متجاورة)",
     "mergeNoRequest": "لم يُحدَّد حي لدمجه",
     "edit": {
+      "mergeTarget": "الحي الذي سيبقى",
       "toolHeading": "نوع التعديل",
       "toolCreate": "إنشاء حي جديد",
       "toolExpand": "توسيع حي قائم",

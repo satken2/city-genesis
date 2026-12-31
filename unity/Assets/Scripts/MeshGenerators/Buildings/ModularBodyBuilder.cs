@@ -594,7 +594,8 @@ public static class ModularBodyBuilder
                     void AddRun(float inset)
                     {
                         int before = wallSegments.Count;
-                        wallSegments.AddRange(GenerateFenceSegments(p1, p2, wallModule, wallMaterials, standing, inset));
+                        wallSegments.AddRange(BuildWallRun(p1, p2, 0f, wallModule, wallMaterials, NO_Y_SCALE,
+                            standing, inset, batchFence: true));
                         float runLength = length - inset - standing;
                         if (wallSegments.Count <= before || runLength <= bestLength) return;
                         bestStart = standing;
@@ -1615,7 +1616,7 @@ public static class ModularBodyBuilder
         GameObject wallModule, Material[] sharedMaterials,
         float targetHeight,
         float startOffset, float endOffset,
-        Dictionary<GameObject, Mesh> sharedSources = null, List<Mesh> temporaryMeshes = null)
+        Dictionary<GameObject, Mesh> sharedSources = null, List<Mesh> temporaryMeshes = null, bool batchFence = false)
     {
         using var scope = wallRunMarker.Auto();
         List<SegmentMeshData> segments = new List<SegmentMeshData>();
@@ -1697,6 +1698,10 @@ public static class ModularBodyBuilder
             $"[MBB-WALL]   finalScale=({scale.x:F4},{scale.y:F4},{scale.z:F4}) pivotShift={pivotShift:F4}"
         );
 
+        // 門と角で区切った塀は直線ごとに結合し、表面情報と接地を一度に処理する。
+        // 材質ごとに並べると、外構に結合するときに他の材質の頂点まで複製されない。
+        var run = batchFence && numUnits > 1 && smr == null
+            ? new CombineInstance[numUnits * sourceMesh.subMeshCount] : null;
         Mesh sharedSource = sourceMesh;
         if (sharedSources != null && !sharedSources.TryGetValue(wallModule, out sharedSource))
         {
@@ -1714,6 +1719,12 @@ public static class ModularBodyBuilder
         {
             Vector3 unitPos = start + direction * (clampedStart + i * slotLength + pivotShift);
             Matrix4x4 matrix = Matrix4x4.TRS(unitPos, rotation, scale);
+            if (run != null)
+            {
+                for (int sub = 0; sub < sourceMesh.subMeshCount; sub++)
+                    run[sub * numUnits + i] = new CombineInstance { mesh = sourceMesh, subMeshIndex = sub, transform = matrix };
+                continue;
+            }
             if (sharedSources != null)
             {
                 segments.Add(new SegmentMeshData { Mesh = sharedSource, Materials = sharedMaterials, Transform = matrix, Shared = true });
@@ -1749,6 +1760,26 @@ public static class ModularBodyBuilder
             });
         }
 
+        if (run != null)
+        {
+            var mesh = new Mesh();
+            if ((long)sourceMesh.vertexCount * run.Length >= 65535)
+                mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            mesh.CombineMeshes(run, mergeSubMeshes: true, useMatrices: true);
+            if (sourceMesh.subMeshCount > 1)
+            {
+                mesh.subMeshCount = sourceMesh.subMeshCount;
+                int startIndex = 0;
+                for (int sub = 0; sub < sourceMesh.subMeshCount; sub++)
+                {
+                    int count = (int)sourceMesh.GetIndexCount(sub) * numUnits;
+                    mesh.SetSubMesh(sub, new UnityEngine.Rendering.SubMeshDescriptor(startIndex, count));
+                    startIndex += count;
+                }
+            }
+            BuildingMeshUtils.UpdateNormals(mesh, sharedMaterials);
+            segments.Add(new SegmentMeshData { Mesh = mesh, Materials = sharedMaterials });
+        }
         return segments;
     }
 

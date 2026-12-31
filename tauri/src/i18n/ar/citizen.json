@@ -42,7 +42,9 @@
     "satisNutrition": "كفاية التغذية",
     "satisHealthcare": "كفاية الرعاية الصحية",
     "satisLeisure": "الترفيه وأوقات الفراغ",
-    "satisTourism": "كفاية السياحة",
+    "satisStayConsumption": "الاستهلاك أثناء الإقامة",
+    "satisTourism": "التجارب السياحية",
+    "satisLodgingComfort": "راحة السكن",
     "tourist": "سائح",
     "partySize": "عدد الأفراد",
     "members": "أفراد الأسرة"

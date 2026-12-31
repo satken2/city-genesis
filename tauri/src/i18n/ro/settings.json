@@ -177,6 +177,7 @@
       "buildingAnimations": "Animații clădiri",
       "buildingFade": "Apariție treptată clădiri",
       "vehicles": "Mașini",
+      "carYielding": "Mașinile cedează trecerea",
       "pedestrians": "Pietoni",
       "signText": "Text pe indicatoare"
     }

@@ -42,7 +42,9 @@
     "satisNutrition": "Strava",
     "satisHealthcare": "Zdravotní péče",
     "satisLeisure": "Zábava a volný čas",
-    "satisTourism": "Cestovní ruch",
+    "satisStayConsumption": "Spotřeba během pobytu",
+    "satisTourism": "Turistické zážitky",
+    "satisLodgingComfort": "Pohodlí ubytování",
     "tourist": "Turisté",
     "partySize": "Počet osob",
     "members": "Členové domácnosti"

@@ -194,25 +194,27 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
 
     /// <summary>
     /// Terrain left click.
-    /// Placing: append a vertex.
+    /// Placing: append a vertex, unless the click lands on one already placed (e.g. a double click).
     /// Editing: start dragging a vertex or insert a vertex on an edge.
     /// </summary>
     public virtual void OnTerrainLeftClick(Vector3 worldPos)
     {
         if (!IsEditMode) return;
 
+        Camera cam = gameCamera != null ? gameCamera : Camera.main;
+        if (cam == null) return;
+
+        Vector2 mouseScreen = InputUtil.MousePosition;
+
         if (phase == PolygonEditPhase.Placing)
         {
+            if (VertexAt(mouseScreen, cam) >= 0) return;
             vertices.Add(worldPos);
             EmitShapeUpdate();
             Debug.Log($"{GetType().Name}: 頂点配置 {worldPos} (total: {vertices.Count})");
             return;
         }
 
-        Camera cam = gameCamera != null ? gameCamera : Camera.main;
-        if (cam == null) return;
-
-        Vector2 mouseScreen = InputUtil.MousePosition;
         var hit = TestHit(mouseScreen, cam);
 
         if (hit.type == HitTargetType.Point)
@@ -418,6 +420,18 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
         public int index;
     }
 
+    /// <summary>Index of the vertex whose circle is under the screen position, or -1.</summary>
+    private int VertexAt(Vector2 screenPos, Camera cam)
+    {
+        float hitRadius = pointCircleRadius + 4f;
+        for (int i = 0; i < vertices.Count; i++)
+        {
+            Vector3 screen = cam.WorldToScreenPoint(vertices[i]);
+            if (screen.z >= 0 && Vector2.Distance(screenPos, screen) <= hitRadius) return i;
+        }
+        return -1;
+    }
+
     /// <summary>
     /// Hit-tests in screen coordinates.
     /// Prioritizes vertices (circles), then edges (segments).
@@ -430,16 +444,8 @@ public abstract class PolygonAreaEditManager : MonoBehaviour
         }
 
         // Vertex hits (priority)
-        float pointHitRadius = pointCircleRadius + 4f;
-        for (int i = 0; i < vertices.Count; i++)
-        {
-            Vector3 screen = cam.WorldToScreenPoint(vertices[i]);
-            if (screen.z < 0) continue;
-            if (Vector2.Distance(mouseScreen, screen) <= pointHitRadius)
-            {
-                return new HitResult { type = HitTargetType.Point, index = i };
-            }
-        }
+        int vertex = VertexAt(mouseScreen, cam);
+        if (vertex >= 0) return new HitResult { type = HitTargetType.Point, index = vertex };
 
         // Edge hits
         float edgeHitThreshold = 8f;

@@ -5,8 +5,9 @@ using UnityEngine;
 using LotPass = OpenSpaceBuildingMeshBuilder.LotPass;
 
 /// <summary>
-/// 本体の後に、準備が済んだ地面・舗装、大型の配置物、細部の順に作る。同じ段階ではカメラに近い建物を優先する。
-/// 地面・舗装は本体と同じ優先度で進め、敷地装飾は余った時間で作る。退避した建物は再表示時に途中から再開する。
+/// 本体の後に、視野内の建物から、準備が済んだ地面・舗装、大型の配置物、細部の順に作る。同じ段階ではカメラに近い建物を優先する。
+/// 地面・舗装と、入れ替えを待たせている建物の外構は本体と同じ優先度で進め、ほかの敷地装飾は余った時間で作る。
+/// 視野外の建物は、画面内の仕事が済んでから作る。退避した建物は再表示時に途中から再開する。
 /// </summary>
 public sealed class BuildingExteriorRenderer : MonoBehaviour
 {
@@ -41,11 +42,17 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
     private OpenSpaceBuildingMeshBuilder.DeferredLot lot;
     private int completed;
     private Vector3 position;
+    private bool awaited;
+    /// <summary>外構が届く範囲(XZ)。視野に掛かるかの判定に使う。</summary>
+    internal Rect Area;
     /// <summary>すべての仕事が済んだか。建物の入れ替え(<see cref="BuildingPresentation"/>)はこれを待つ。</summary>
     public bool IsComplete => jobs == null;
     private bool HasGround => jobs is Jobs queue && completed < queue.GroundCount;
     private LotPass Stage => HasGround ? LotPass.Paving : lot?.Pass ?? LotPass.Details;
-    private WorkQueue Queue => Stage == LotPass.Paving ? ground : decorations;
+    // 入れ替えを待つ建物は外構が揃うまで隠れているので、残りの段階も地面と同じ扱いにする。
+    private LotPass Urgency => awaited ? LotPass.Paving : Stage;
+    private WorkQueue Queue => Urgency == LotPass.Paving ? ground : decorations;
+    private bool Outside => !LodCamera.InView(new Vector3(Area.center.x, position.y, Area.center.y), Area.size.magnitude * .5f);
 
     /// <summary>Persistent host running site decoration jobs for all buildings. Recreated if destroyed.</summary>
     private static ExteriorWorkHost Host
@@ -77,8 +84,16 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         Queue.Add(this);
     }
 
+    /// <summary>建物の入れ替えがこの外構の完成を待つことを伝える。</summary>
+    internal void Await()
+    {
+        awaited = true;
+        if (decorations.pending.Remove(this)) Queue.Add(this);
+    }
+
     private void OnDisable()
     {
+        awaited = false;
         ground.pending.Remove(this);
         decorations.pending.Remove(this);
     }
@@ -106,7 +121,7 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
                 while (pending.Count > 0)
                 {
                     var next = LodCamera.Fast ? null : Nearest(pending);
-                    if (next == null) { yield return null; continue; }
+                    if (next == null || (next.Outside && !RenderWorkScheduler.HasSpareBudget)) { yield return null; continue; }
                     next.BuildNext();
                     // 舗装の生成中にも地面パネルが追加されるので、生成後の段階で振り分ける。
                     if (next.IsComplete) pending.Remove(next);
@@ -127,34 +142,30 @@ public sealed class BuildingExteriorRenderer : MonoBehaviour
         Vector3 camPos = cam != null ? cam.transform.position : Vector3.zero;
         BuildingExteriorRenderer best = null;
         BuildingExteriorRenderer start = null;
-        float bestDistance = float.MaxValue;
-        float startDistance = float.MaxValue;
-        LotPass stage = LotPass.Details;
+        var bestOrder = (outside: true, stage: int.MaxValue, distance: float.MaxValue);
+        var startOrder = bestOrder;
         foreach (var candidate in pending)
         {
-            var candidateStage = candidate.Stage;
-            if (candidateStage > stage) continue;
-            float distance = (candidate.position - camPos).sqrMagnitude;
+            var order = (outside: candidate.Outside, stage: (int)candidate.Urgency, distance: (candidate.position - camPos).sqrMagnitude);
             if (candidate.lot != null && !candidate.lot.Entry.Ready)
             {
-                if (!candidate.lot.Entry.Waiting && distance < startDistance)
+                if (!candidate.lot.Entry.Waiting && order.CompareTo(startOrder) < 0)
                 {
-                    startDistance = distance;
+                    startOrder = order;
                     start = candidate;
                 }
                 if (!candidate.HasGround) continue;
             }
-            if (candidateStage < stage || distance < bestDistance)
+            if (order.CompareTo(bestOrder) < 0)
             {
-                stage = candidateStage;
-                bestDistance = distance;
+                bestOrder = order;
                 best = candidate;
             }
         }
         if (start != null)
         {
             start.lot.Entry.TryStart();
-            if (start.lot.Entry.Ready && (stage > LotPass.Paving || startDistance < bestDistance)) return start;
+            if (start.lot.Entry.Ready && startOrder.CompareTo(bestOrder) < 0) return start;
         }
         return best;
     }

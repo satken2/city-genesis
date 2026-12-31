@@ -31,6 +31,7 @@
     "resourceEdit": "Velg ressurstype og tegn området i 3D-visningen. Venstreklikk plasserer hjørner, høyreklikk lukker formen. Deretter: dra hjørner for å flytte, klikk på en side for å legge til, høyreklikk for å slette.",
     "resourceDetail": "Viser ressursens gjenværende mengde, gjenvekst og utvinning over tid.",
     "zoneEdit": {
+      "merge": "Klikk først på bydelen du vil beholde, og deretter på den du vil innlemme. Klikk på den første igjen for å oppheve valget.",
       "create": {
         "block": "Ctrl+dra over kvartaler omgitt av veier for å gjøre dem, med parseller, til en ny bydel. Gjelder når du slipper. Dra for å panorere, rull for å zoome.",
         "road": "Ctrl+dra langs den ene siden av en vei for å gjøre den siden og parsellene mot den til en ny bydel. Gjelder når du slipper. Dra for å panorere, rull for å zoome."

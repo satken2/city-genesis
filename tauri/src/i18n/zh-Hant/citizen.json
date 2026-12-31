@@ -42,7 +42,9 @@
     "satisNutrition": "營養滿足度",
     "satisHealthcare": "醫療滿足度",
     "satisLeisure": "娛樂與休閒",
-    "satisTourism": "觀光滿足度",
+    "satisStayConsumption": "停留期間的消費",
+    "satisTourism": "旅遊體驗",
+    "satisLodgingComfort": "住宿舒適度",
     "tourist": "遊客",
     "partySize": "人數",
     "members": "家庭成員"

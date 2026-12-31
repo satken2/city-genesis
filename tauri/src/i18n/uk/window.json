@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Магістралі",
       "allRoads": "Усі дороги",
+      "infrastructure": "Інфраструктурні мережі",
       "parcels": "Ділянки",
       "buildings": "Будівлі",
       "buildings3d": "Будівлі в 3D",
@@ -90,7 +91,8 @@
       "elevation": "Висота",
       "contours": "Горизонталі",
       "grid": "Сітка",
-      "labels": "Підписи"
+      "labels": "Підписи",
+      "resources": "Підземні ресурси"
     },
     "overlay": {
       "title": "Накладення",
@@ -99,13 +101,19 @@
       "transitAll": "Усі",
       "heatmap": "Теплова карта",
       "infra": "Інфраструктура",
-      "resources": "Підземні ресурси",
       "industry": "Галузі",
       "floors": "Поверховість",
-      "landPrice": "Ціна землі"
+      "landPrice": "Ціна землі",
+      "buildable": "Ділянки під забудову",
+      "parcelZone": "Райони ділянок"
     },
-    "resources": {
-      "noData": "У цьому місті немає підземних ресурсів"
+    "coloring": {
+      "floor": "Тип поверхів",
+      "accidentRisk": "Ризик ДТП",
+      "low": "нижче",
+      "high": "вище",
+      "few": "менше",
+      "many": "більше"
     },
     "heatmap": {
       "sources": "Джерела",

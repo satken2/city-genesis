@@ -177,6 +177,7 @@
       "buildingAnimations": "Анімації будівель",
       "buildingFade": "Плавна поява будівель",
       "vehicles": "Автомобілі",
+      "carYielding": "Автомобілі поступаються дорогою",
       "pedestrians": "Пішоходи",
       "signText": "Написи на вивісках"
     }

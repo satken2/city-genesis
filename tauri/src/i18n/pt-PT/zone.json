@@ -18,6 +18,7 @@
     "mergeFailed": "Não foi possível fundir os bairros (só é possível fundir bairros contíguos)",
     "mergeNoRequest": "Não foi selecionado nenhum bairro para fundir",
     "edit": {
+      "mergeTarget": "Bairro a manter",
       "toolHeading": "Operação",
       "toolCreate": "Criar novo bairro",
       "toolExpand": "Expandir bairro existente",

@@ -42,7 +42,9 @@
     "satisNutrition": "Харчування",
     "satisHealthcare": "Медицина",
     "satisLeisure": "Розваги та дозвілля",
-    "satisTourism": "Туризм",
+    "satisStayConsumption": "Споживання під час поїздки",
+    "satisTourism": "Туристичні враження",
+    "satisLodgingComfort": "Комфорт проживання",
     "tourist": "Туристи",
     "partySize": "Кількість осіб",
     "members": "Члени домогосподарства"

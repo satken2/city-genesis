@@ -177,6 +177,7 @@
       "buildingAnimations": "Byggnadsanimationer",
       "buildingFade": "Toning av byggnader",
       "vehicles": "Bilar",
+      "carYielding": "Bilar lämnar företräde",
       "pedestrians": "Fotgängare",
       "signText": "Skylttext"
     }

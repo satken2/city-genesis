@@ -177,6 +177,7 @@
       "buildingAnimations": "Animace budov",
       "buildingFade": "Plynulé zobrazování budov",
       "vehicles": "Auta",
+      "carYielding": "Auta si dávají přednost",
       "pedestrians": "Chodci",
       "signText": "Text na cedulích"
     }

@@ -44,9 +44,17 @@ public static class BuildingCornerQA
         {
             Matrix4x4 matrix = (Matrix4x4)type.GetField("Transform").GetValue(shared);
             Vector3[] expected = reference.vertices, actual = mesh.vertices;
-            Require(expected.Length == actual.Length, "Shared corner vertex count changed");
-            for (int i = 0; i < actual.Length; i++)
-                Require(Vector3.Distance(expected[i], matrix.MultiplyPoint3x4(actual[i])) < .002f, "Shared corner geometry changed");
+            // 共有部品は材質ごとに頂点を詰め直すため、描画に使う三角形の順に位置を照合する。
+            Require(reference.subMeshCount == mesh.subMeshCount, "Shared corner material groups changed");
+            for (int sub = 0; sub < mesh.subMeshCount; sub++)
+            {
+                var before = reference.GetTriangles(sub);
+                var after = mesh.GetTriangles(sub);
+                Require(before.Length == after.Length, "Shared corner triangle count changed");
+                for (int i = 0; i < after.Length; i++)
+                    Require(Vector3.Distance(expected[before[i]], matrix.MultiplyPoint3x4(actual[after[i]])) < .002f,
+                        "Shared corner geometry changed");
+            }
             int owned = temporary.Count;
             object upper = placement.Invoke(null, new object[] { previous, Vector2.zero, next, 3f, prefab, new Material[0], 4f, cache, temporary });
             Require(ReferenceEquals(mesh, type.GetField("Mesh").GetValue(upper)) && owned == temporary.Count,
@@ -130,7 +138,7 @@ public static class BuildingCornerQA
             }
             Require(jobs.Count == 1 && combines.Count == 0, "Fence was not deferred");
             ((Delegate)jobs[0]).DynamicInvoke(combines, materials, meshes);
-            Require(combines.Count > 0, "Deferred fence missing");
+            Require(combines.Count == 4, "Expected one mesh per edge of a square without openings");
             var uv = new List<Vector4>();
             foreach (var part in combines)
             {
@@ -140,6 +148,32 @@ public static class BuildingCornerQA
             }
             closeFence.GetComponent<MeshFilter>().sharedMesh.GetUVs(4, uv);
             Require(uv.Count == 0, "Shared fence mesh changed");
+
+            // 側面と残りの面を別材質にし、複数の部品を並べても材質の境界が残ることを確認する。
+            var filter = closeFence.GetComponent<MeshFilter>();
+            var original = filter.sharedMesh;
+            var split = UnityEngine.Object.Instantiate(original);
+            meshes.Add(split);
+            int[] faces = split.triangles;
+            split.subMeshCount = 2;
+            split.SetTriangles(faces, 0, 6, 0);
+            split.SetTriangles(faces, 6, faces.Length - 6, 1);
+            filter.sharedMesh = split;
+            combines.Clear();
+            materials.Clear();
+            ((Delegate)jobs[0]).DynamicInvoke(combines, materials, meshes);
+            Require(combines.Count == 8, "Expected two submeshes per edge");
+            for (int i = 0; i < combines.Count; i += 2)
+            {
+                Mesh run = combines[i].mesh;
+                Require(run == combines[i + 1].mesh && run.subMeshCount == 2, "Fence material boundaries were lost");
+                int units = (int)run.GetIndexCount(0) / 6;
+                Require(units > 1 && run.GetIndexCount(1) == units * (faces.Length - 6), "Fence index counts changed");
+                var first = run.GetSubMesh(0);
+                var second = run.GetSubMesh(1);
+                Require(first.firstVertex + first.vertexCount <= second.firstVertex, "Fence vertex ranges overlap");
+            }
+            filter.sharedMesh = original;
 
             // 正面の門は x=10 を中心に幅3m。2つ目の開口で左半分を塞ぎ、右の直線区間だけを残す。
             var front = new[] { new Vector2(5, 5), new Vector2(15, 5), new Vector2(15, 15), new Vector2(5, 15) };

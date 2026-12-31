@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Jalan utama",
       "allRoads": "Semua jalan",
+      "infrastructure": "Rangkaian infrastruktur",
       "parcels": "Lot",
       "buildings": "Bangunan",
       "buildings3d": "Paparan 3D bangunan",
@@ -90,7 +91,8 @@
       "elevation": "Ketinggian",
       "contours": "Garis kontur",
       "grid": "Grid",
-      "labels": "Label"
+      "labels": "Label",
+      "resources": "Sumber bawah tanah"
     },
     "overlay": {
       "title": "Tindanan",
@@ -99,13 +101,19 @@
       "transitAll": "Semua",
       "heatmap": "Peta haba",
       "infra": "Infrastruktur",
-      "resources": "Sumber bawah tanah",
       "industry": "Industri",
       "floors": "Tingkat",
-      "landPrice": "Harga tanah"
+      "landPrice": "Harga tanah",
+      "buildable": "Lot yang boleh dibina",
+      "parcelZone": "Daerah lot"
     },
-    "resources": {
-      "noData": "Bandar ini tiada sumber bawah tanah"
+    "coloring": {
+      "floor": "Jenis lantai",
+      "accidentRisk": "Risiko kemalangan",
+      "low": "rendah",
+      "high": "tinggi",
+      "few": "sedikit",
+      "many": "banyak"
     },
     "heatmap": {
       "sources": "Punca",

@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Főutak",
       "allRoads": "Minden út",
+      "infrastructure": "Infrastruktúra-hálózatok",
       "parcels": "Telkek",
       "buildings": "Épületek",
       "buildings3d": "Épületek 3D-ben",
@@ -90,7 +91,8 @@
       "elevation": "Domborzat",
       "contours": "Szintvonalak",
       "grid": "Rács",
-      "labels": "Feliratok"
+      "labels": "Feliratok",
+      "resources": "Föld alatti erőforrások"
     },
     "overlay": {
       "title": "Rétegek",
@@ -99,13 +101,19 @@
       "transitAll": "Összes",
       "heatmap": "Hőtérkép",
       "infra": "Infrastruktúra",
-      "resources": "Föld alatti erőforrások",
       "industry": "Iparágak",
       "floors": "Emeletek",
-      "landPrice": "Telekár"
+      "landPrice": "Telekár",
+      "buildable": "Beépíthető telkek",
+      "parcelZone": "Telkek kerülete"
     },
-    "resources": {
-      "noData": "Ebben a városban nincsenek föld alatti erőforrások"
+    "coloring": {
+      "floor": "Szintrendeltetés",
+      "accidentRisk": "Baleseti kockázat",
+      "low": "alacsony",
+      "high": "magas",
+      "few": "kevés",
+      "many": "sok"
     },
     "heatmap": {
       "sources": "Források",

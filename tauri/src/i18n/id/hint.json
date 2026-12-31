@@ -31,6 +31,7 @@
     "resourceEdit": "Pilih jenis sumber daya dan gambar areanya di tampilan 3D. Klik kiri menaruh titik sudut, klik kanan menutup area. Lalu seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus.",
     "resourceDetail": "Menampilkan sisa, pemulihan, dan perkembangan penambangan sumber daya alam.",
     "zoneEdit": {
+      "merge": "Klik distrik yang akan dipertahankan, lalu klik distrik yang akan digabungkan ke dalamnya. Klik lagi distrik pertama untuk membatalkan pilihan.",
       "create": {
         "block": "Ctrl+seret di atas blok yang dikelilingi jalan untuk menjadikannya distrik baru beserta kavlingnya. Berlaku saat dilepas. Seret untuk menggeser peta, gulir untuk zoom.",
         "road": "Ctrl+seret di sepanjang satu sisi jalan untuk menjadikan sisi itu dan kavling yang menghadapnya distrik baru. Berlaku saat dilepas. Seret untuk menggeser peta, gulir untuk zoom."

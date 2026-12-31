@@ -80,6 +80,20 @@ export const FLOOR_TYPES = [
   { id: "SPACE_OTHER", tooltipKey: "display.subSpaceOther", icon: "spaces/space_0.png", color: "#9e9e9e" },
 ];
 
+/** Building categories for "where can this be built" colors. */
+export const BUILDABLE_TYPES = [
+  { id: "BUILDING_APARTMENT", tooltipKey: "display.subBdApartment", icon: "buildings/bd_1.png", color: "#2e7d32" },
+  { id: "BUILDING_HOUSE", tooltipKey: "display.subBdHouse", icon: "buildings/bd_2.png", color: "#a5d6a7" },
+  { id: "BUILDING_RETAIL", tooltipKey: "display.subBdRetail", icon: "buildings/bd_4.png", color: "#2196f3" },
+  { id: "BUILDING_FACTORY", tooltipKey: "display.subBdFactory", icon: "buildings/bd_8.png", color: "#fbc02d" },
+  { id: "BUILDING_OFFICE", tooltipKey: "display.subBdOffice", icon: "buildings/bd_16.png", color: "#9c27b0" },
+  { id: "BUILDING_FARM", tooltipKey: "display.subBdFarm", icon: "buildings/bd_32.png", color: "#795548" },
+  { id: "BUILDING_MINE", tooltipKey: "display.subBdMine", icon: "buildings/bd_64.png", color: "#ff9800" },
+  { id: "BUILDING_PORT", tooltipKey: "display.subBdPort", icon: "buildings/bd_128.png", color: "#00bcd4" },
+  { id: "BUILDING_OTHER", tooltipKey: "display.subBdOther", icon: "buildings/bd_256.png", color: "#9e9e9e" },
+  { id: "BUILDING_PUBLIC", tooltipKey: "display.subBdPublic", icon: "buildings/bd_512.png", color: "#f44336" },
+];
+
 /**
  * Visibility toggles independent of color modes (modes).
  * Send the enabled toggle IDs to Unity as flags (CSV) in view:change_view.
@@ -193,18 +207,7 @@ export const DISPLAY_LAYERS: DisplayLayer[] = [
         id: "buildable_color",
         tooltipKey: "display.modeParcelBuildable",
         icon: "visual/zoning.png",
-        subModes: [
-          { id: "BUILDING_APARTMENT", tooltipKey: "display.subBdApartment", icon: "buildings/bd_1.png" },
-          { id: "BUILDING_HOUSE", tooltipKey: "display.subBdHouse", icon: "buildings/bd_2.png" },
-          { id: "BUILDING_RETAIL", tooltipKey: "display.subBdRetail", icon: "buildings/bd_4.png" },
-          { id: "BUILDING_FACTORY", tooltipKey: "display.subBdFactory", icon: "buildings/bd_8.png" },
-          { id: "BUILDING_OFFICE", tooltipKey: "display.subBdOffice", icon: "buildings/bd_16.png" },
-          { id: "BUILDING_FARM", tooltipKey: "display.subBdFarm", icon: "buildings/bd_32.png" },
-          { id: "BUILDING_MINE", tooltipKey: "display.subBdMine", icon: "buildings/bd_64.png" },
-          { id: "BUILDING_PORT", tooltipKey: "display.subBdPort", icon: "buildings/bd_128.png" },
-          { id: "BUILDING_OTHER", tooltipKey: "display.subBdOther", icon: "buildings/bd_256.png" },
-          { id: "BUILDING_PUBLIC", tooltipKey: "display.subBdPublic", icon: "buildings/bd_512.png" },
-        ],
+        subModes: BUILDABLE_TYPES,
       },
     ],
   },

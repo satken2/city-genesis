@@ -177,6 +177,7 @@
       "buildingAnimations": "Hoạt ảnh công trình",
       "buildingFade": "Hiệu ứng hiện dần công trình",
       "vehicles": "Ô tô",
+      "carYielding": "Ô tô nhường đường",
       "pedestrians": "Người đi bộ",
       "signText": "Chữ trên biển hiệu"
     }

@@ -177,6 +177,7 @@
       "buildingAnimations": "Animasi Bangunan",
       "buildingFade": "Pudar Masuk Bangunan",
       "vehicles": "Kereta",
+      "carYielding": "Kereta saling memberi laluan",
       "pedestrians": "Pejalan Kaki",
       "signText": "Teks Papan Tanda"
     }

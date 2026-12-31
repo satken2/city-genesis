@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Hovedveje",
       "allRoads": "Alle veje",
+      "infrastructure": "Infrastrukturnet",
       "parcels": "Parceller",
       "buildings": "Bygninger",
       "buildings3d": "Bygninger i 3D",
@@ -90,7 +91,8 @@
       "elevation": "Højde",
       "contours": "Højdekurver",
       "grid": "Gitter",
-      "labels": "Navne"
+      "labels": "Navne",
+      "resources": "Undergrundsressourcer"
     },
     "overlay": {
       "title": "Overlag",
@@ -99,13 +101,19 @@
       "transitAll": "Alle",
       "heatmap": "Varmekort",
       "infra": "Infrastruktur",
-      "resources": "Undergrundsressourcer",
       "industry": "Erhverv",
       "floors": "Etager",
-      "landPrice": "Grundpris"
+      "landPrice": "Grundpris",
+      "buildable": "Bebyggelige parceller",
+      "parcelZone": "Parcellernes bydel"
     },
-    "resources": {
-      "noData": "Byen har ingen ressourcer i undergrunden"
+    "coloring": {
+      "floor": "Etagetype",
+      "accidentRisk": "Ulykkesrisiko",
+      "low": "lav",
+      "high": "høj",
+      "few": "lidt",
+      "many": "meget"
     },
     "heatmap": {
       "sources": "Kilder",

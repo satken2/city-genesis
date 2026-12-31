@@ -177,6 +177,7 @@
       "buildingAnimations": "Bina Animasyonları",
       "buildingFade": "Bina Yumuşak Geçişi",
       "vehicles": "Arabalar",
+      "carYielding": "Arabalar birbirine yol verir",
       "pedestrians": "Yayalar",
       "signText": "Tabela Yazıları"
     }

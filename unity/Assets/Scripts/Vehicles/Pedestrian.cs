@@ -13,6 +13,7 @@ public sealed class Pedestrian
     public float s, speed, age;
     public int side;                 // Side relative to path geometry: +1=right, -1=left; 0 for pedestrian-only roads using a central band.
     public float lateral;            // Signed lateral offset from centerline (m).
+    public CurbsideObstacles obstacles;   // Parked vehicles to walk around on a road without sidewalks; null if none.
     public float surface;            // Height above the polyline's spline reference surface.
     public float walked;             // Accumulated walking distance for gait phase (m), initialized randomly per entity so footsteps do not synchronize.
     public bool moving;              // Whether the latest movement step advanced. Stand upright while stopped.
@@ -40,7 +41,15 @@ public sealed class Pedestrian
     {
         if (InConnector) { connector.Sample(connectorS, true, out position, out tangent); return; }
         road.Sample(s, true, out position, out Vector3 geometry);
-        position += Vector3.Cross(Vector3.up, geometry).normalized * lateral + Vector3.up * surface;
+        Vector3 right = Vector3.Cross(Vector3.up, geometry).normalized;
+        float shifted = lateral;
+        if (obstacles != null)
+        {
+            const float HalfWidth = .3f, Span = .5f;
+            shifted = obstacles.Avoid(s, lateral, HalfWidth);
+            geometry = (geometry + right * (obstacles.Avoid(s + Span, lateral, HalfWidth) - obstacles.Avoid(s - Span, lateral, HalfWidth))).normalized;
+        }
+        position += right * shifted + Vector3.up * surface;
         tangent = forward ? geometry : -geometry;
     }
 

@@ -18,6 +18,7 @@
     "mergeFailed": "Nem sikerült összevonni a kerületeket (nem szomszédos kerületek nem vonhatók össze)",
     "mergeNoRequest": "Nincs kijelölve összevonandó kerület",
     "edit": {
+      "mergeTarget": "Megtartandó kerület",
       "toolHeading": "Művelet",
       "toolCreate": "Új kerület létrehozása",
       "toolExpand": "Kerület bővítése",

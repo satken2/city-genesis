@@ -42,7 +42,9 @@
     "satisNutrition": "Táplálkozás",
     "satisHealthcare": "Egészségügy",
     "satisLeisure": "Szórakozás, szabadidő",
-    "satisTourism": "Turizmus",
+    "satisStayConsumption": "Helyi fogyasztás",
+    "satisTourism": "Turisztikai élmények",
+    "satisLodgingComfort": "A szállás kényelme",
     "tourist": "Turisták",
     "partySize": "Létszám",
     "members": "Háztartástagok"

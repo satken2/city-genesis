@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "主干道",
       "allRoads": "所有道路",
+      "infrastructure": "基础设施网",
       "parcels": "地块",
       "buildings": "建筑",
       "buildings3d": "3D 建筑",
@@ -90,7 +91,8 @@
       "elevation": "海拔",
       "contours": "等高线",
       "grid": "网格",
-      "labels": "标签"
+      "labels": "标签",
+      "resources": "地下资源"
     },
     "overlay": {
       "title": "叠加层",
@@ -99,13 +101,19 @@
       "transitAll": "全部",
       "heatmap": "热力图",
       "infra": "基础设施",
-      "resources": "地下资源",
       "industry": "产业集聚",
       "floors": "楼层数",
-      "landPrice": "地价"
+      "landPrice": "地价",
+      "buildable": "可建设地块",
+      "parcelZone": "地块所属地区"
     },
-    "resources": {
-      "noData": "这座城市没有地下资源"
+    "coloring": {
+      "floor": "楼层类型",
+      "accidentRisk": "事故风险",
+      "low": "低",
+      "high": "高",
+      "few": "少",
+      "many": "多"
     },
     "heatmap": {
       "sources": "排放源",

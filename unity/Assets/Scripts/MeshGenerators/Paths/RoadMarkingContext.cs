@@ -64,7 +64,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
         int slots = context.Lanes.OneWay ? (context.Lanes.Count + 1) / 2 : context.Lanes.Count;
         for (int i = 0; i < Mathf.Min(4, slots); i++)
             centers[i] = context.PavedHalfWidth < 1.8f ? 0f : Mathf.Abs(context.Lanes.VehicleCenter(
-                i, CityInfoStore.TrafficHand, path.path_type, .9f, true, 0f));
+                i, CityInfoStore.TrafficHand, path.path_type, .9f));
         context.WheelCenters = centers;
         context.LineWidth = Mathf.Max(.1f, side * .3f);
         int count = Mathf.Clamp(Mathf.CeilToInt(spline.CalculateLength()), 2, 32768);
@@ -195,8 +195,7 @@ public sealed class RoadMarkingContext : MonoBehaviour
         float approach = Mathf.Min(18f, Length * .4f);
         var values = Approaches;
         if (start) values.x = approach; else values.y = approach;
-        bool crossing = sidewalk > 0f && RoadMarkingRules.ConnectedPaths(node).Exists(p => p.path_id != path.path_id && p.path_type == Constants.PATH_STREET && p.status == Constants.STATUS_ACTIVE
-            && (MasterDataStore.Instance?.GetPathMaster(p.path_variant)?.sidewalk_width ?? 0f) > 0);
+        bool crossing = RoadMarkingRules.HasCrosswalk(path, node, sidewalk);
         if (crossing)
         {
             // Keep markings on road surfaces outside intersections, off medians.
@@ -213,7 +212,8 @@ public sealed class RoadMarkingContext : MonoBehaviour
         float directionSign = start ? -1 : 1;
         float outer = Lanes.OneWay ? Lanes.Outer : Lanes.Outer * sideSign * directionSign;
         float inner = Lanes.OneWay ? -Lanes.Outer : Lanes.Inner * sideSign * directionSign;
-        Plan.Strip(new Vector2(S(crossing ? 5f : 1.5f), inner), new Vector2(S(crossing ? 5f : 1.5f), outer), .35f);
+        float stopLine = S(crossing ? RoadMarkingRules.CrosswalkStopLine : RoadMarkingRules.StopLine);
+        Plan.Strip(new Vector2(stopLine, inner), new Vector2(stopLine, outer), .35f);
         if (Length < 25f) return;
         for (int lane = 0; lane < Lanes.Count; lane++)
         {

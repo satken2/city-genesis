@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Hauptverkehrsstraßen",
       "allRoads": "Alle Straßen",
+      "infrastructure": "Infrastrukturnetze",
       "parcels": "Grundstücke",
       "buildings": "Gebäude",
       "buildings3d": "Gebäude in 3D",
@@ -90,7 +91,8 @@
       "elevation": "Höhe",
       "contours": "Höhenlinien",
       "grid": "Raster",
-      "labels": "Beschriftungen"
+      "labels": "Beschriftungen",
+      "resources": "Bodenschätze"
     },
     "overlay": {
       "title": "Überlagerung",
@@ -99,13 +101,19 @@
       "transitAll": "Alle",
       "heatmap": "Heatmap",
       "infra": "Infrastruktur",
-      "resources": "Bodenschätze",
       "industry": "Branchen",
       "floors": "Stockwerke",
-      "landPrice": "Bodenpreis"
+      "landPrice": "Bodenpreis",
+      "buildable": "Bebaubare Grundstücke",
+      "parcelZone": "Stadtbezirk der Grundstücke"
     },
-    "resources": {
-      "noData": "In dieser Stadt gibt es keine Bodenschätze"
+    "coloring": {
+      "floor": "Geschossart",
+      "accidentRisk": "Unfallrisiko",
+      "low": "niedrig",
+      "high": "hoch",
+      "few": "wenig",
+      "many": "viel"
     },
     "heatmap": {
       "sources": "Quellen",

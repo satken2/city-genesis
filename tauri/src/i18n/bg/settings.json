@@ -177,6 +177,7 @@
       "buildingAnimations": "Анимации на сгради",
       "buildingFade": "Плавно появяване на сгради",
       "vehicles": "Автомобили",
+      "carYielding": "Автомобилите си дават път",
       "pedestrians": "Пешеходци",
       "signText": "Текст на табели"
     }

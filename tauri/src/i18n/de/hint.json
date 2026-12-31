@@ -31,6 +31,7 @@
     "resourceEdit": "Ressourcentyp wählen und Bereich in der 3D-Ansicht zeichnen. Linksklick setzt Eckpunkte, Rechtsklick schließt die Form. Danach: Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick löscht.",
     "resourceDetail": "Zeigt Restmenge, Regeneration und Abbaumenge der Ressource im Verlauf.",
     "zoneEdit": {
+      "merge": "Klicke zuerst auf den Stadtbezirk, der bestehen bleiben soll, dann auf den einzugliedernden Bezirk. Klicke erneut auf den ersten Bezirk, um die Auswahl aufzuheben.",
       "create": {
         "block": "Strg+Ziehen über von Straßen umschlossene Blöcke macht sie samt Grundstücken zum neuen Stadtbezirk. Gilt beim Loslassen. Ziehen verschiebt die Karte, Mausrad zoomt.",
         "road": "Strg+Ziehen entlang einer Straßenseite macht diese Seite samt angrenzenden Grundstücken zum neuen Stadtbezirk. Gilt beim Loslassen. Ziehen verschiebt die Karte, Mausrad zoomt."

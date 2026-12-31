@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Huvudvägar",
       "allRoads": "Alla vägar",
+      "infrastructure": "Infrastrukturnät",
       "parcels": "Tomter",
       "buildings": "Byggnader",
       "buildings3d": "Byggnader i 3D",
@@ -90,7 +91,8 @@
       "elevation": "Höjd",
       "contours": "Höjdkurvor",
       "grid": "Rutnät",
-      "labels": "Etiketter"
+      "labels": "Etiketter",
+      "resources": "Underjordiska resurser"
     },
     "overlay": {
       "title": "Överlägg",
@@ -99,13 +101,19 @@
       "transitAll": "Alla",
       "heatmap": "Värmekarta",
       "infra": "Infrastruktur",
-      "resources": "Underjordiska resurser",
       "industry": "Branscher",
       "floors": "Våningar",
-      "landPrice": "Markpris"
+      "landPrice": "Markpris",
+      "buildable": "Byggbara tomter",
+      "parcelZone": "Tomternas stadsdel"
     },
-    "resources": {
-      "noData": "Staden har inga underjordiska resurser"
+    "coloring": {
+      "floor": "Våningstyp",
+      "accidentRisk": "Olycksrisk",
+      "low": "låg",
+      "high": "hög",
+      "few": "lite",
+      "many": "mycket"
     },
     "heatmap": {
       "sources": "Källor",

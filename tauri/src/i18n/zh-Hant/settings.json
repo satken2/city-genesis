@@ -177,6 +177,7 @@
       "buildingAnimations": "建築動畫",
       "buildingFade": "建築淡入",
       "vehicles": "車輛",
+      "carYielding": "車輛互相讓行",
       "pedestrians": "行人",
       "signText": "招牌文字"
     }

@@ -18,6 +18,7 @@
     "mergeFailed": "Falha ao unir os bairros (bairros que não são vizinhos não podem ser unidos)",
     "mergeNoRequest": "Nenhum bairro selecionado para unir",
     "edit": {
+      "mergeTarget": "Bairro a manter",
       "toolHeading": "Operação",
       "toolCreate": "Criar novo bairro",
       "toolExpand": "Expandir bairro existente",

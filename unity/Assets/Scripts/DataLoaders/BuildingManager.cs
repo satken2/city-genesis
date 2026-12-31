@@ -228,6 +228,7 @@ public class BuildingManager : BaseApiDataManager
         // Persistent worker moving buildings in departing cells into the parked cache within the frame budget.
         RenderWorkScheduler.Start(this, CellUnloadWorker(), "BuildingManager", () => false);
         RenderWorkScheduler.Start(this, FacilityNameplate.Work(this), "FacilityNameplate", () => false, RenderWorkPriority.Low);
+        RenderWorkScheduler.Start(this, PrepareSitesWhenIdle(), "BuildingManager", () => false, RenderWorkPriority.Low);
     }
 
     /// <summary>Previous camera state for the LRU visibility sweep. Check in Update, including rotation, because view depends on direction.</summary>
@@ -785,6 +786,8 @@ public class BuildingManager : BaseApiDataManager
     /// </summary>
     private void PrepareBuildingRepresentation(BuildingSummary data, bool isDynamic, DrawLod lod)
     {
+        // 道路側の出入口登録と直後の遠景生成で、同じ既成建物の縮尺に使う整地範囲を共有する。
+        using var grading = new SiteGrading.GenerationScope(data);
         RegisterBuildingDataToCache(data);
         if (lod != DrawLod.Far && RestoreBuildingDetail(data, lod, keepCurrentNormal: true)) return;
         // A kept detailed object still draws the previous version, so leave it unrecorded: a request dropped before generation
@@ -963,6 +966,34 @@ public class BuildingManager : BaseApiDataManager
         if (point == null || point.Length < 2) return true;
         var cell = TerrainManager.WorldToCell(point[0], point[1]);
         return loadedCells.Contains(cell) || preparedDynamicCells.ContainsKey(cell);
+    }
+
+    // 表示待ちの仕事には数えず、地形・建物・道路・敷地装飾が落ち着いたフレームだけ使う。
+    IEnumerator PrepareSitesWhenIdle()
+    {
+        var watch = new System.Diagnostics.Stopwatch();
+        double debt = 0;
+        while (true)
+        {
+            yield return null;
+            var city = CityDataCache.Instance;
+            if (city == null || !city.HasPendingSites || !LodCamera.Settled || BuildingPresentation.IsFading || PendingDetailCount != 0
+                || GameStateManager.Instance == null || !GameStateManager.Instance.IsWorldVisible
+                || MasterDataStore.Instance == null || !MasterDataStore.Instance.IsInitialized
+                || CellDataLoader.Instance == null || !CellDataLoader.Instance.IsInitialSceneReady) continue;
+
+            // 1回の図形演算は途中で止められない。超過分を後続のフレームで取り戻す。
+            double remaining = PerformanceConfig.FrameBudgetMs - RenderWorkScheduler.UsedMs;
+            if (remaining < 1 || Time.unscaledDeltaTime > 1f / 30f) continue;
+            if (debt >= 1) { debt -= 1; continue; }
+            watch.Restart();
+            do
+            {
+                try { city.PrepareNextSite(); }
+                catch (Exception e) { Debug.LogException(e); }
+            } while (city.HasPendingSites && debt + watch.Elapsed.TotalMilliseconds < 1);
+            debt = Math.Max(0, debt + watch.Elapsed.TotalMilliseconds - 1);
+        }
     }
 
     private bool HasPendingInitialDetails
@@ -1355,7 +1386,7 @@ public class BuildingManager : BaseApiDataManager
         var (radius, halfHeight) = GetBuildingDimensions(data);
         Vector3 center = new Vector3(cp[0], baseY + halfHeight, cp[1]);
         distance = Vector3.Distance(camPos, center);
-        DrawLod lod = DrawLodEvaluator.EvaluateBySize(radius, distance, tanHalfFov, current, true, orthographic);
+        DrawLod lod = DrawLodEvaluator.EvaluateBuilding(radius, distance, tanHalfFov, current, true, orthographic);
         if (lod == DrawLod.Far) return lod;
 
         // 視野外へ出た瞬間に作り直さず、未生成の詳細だけを見送る。境界に掛かる建物は残す。
@@ -1363,7 +1394,7 @@ public class BuildingManager : BaseApiDataManager
         if (lod != DrawLod.Close || !limitClose) return lod;
         RefreshCloseRanking(camPos, tanHalfFov, orthographic, distance);
         return DrawLodEvaluator.IsAmongNearest(closeRanking, data.agent_id, distance, DrawLodConfig.MAX_CLOSE_BUILDINGS)
-            ? lod : DrawLodEvaluator.EvaluateBySize(radius, distance, tanHalfFov, current, false, orthographic);
+            ? lod : DrawLodEvaluator.EvaluateBuilding(radius, distance, tanHalfFov, current, false, orthographic);
     }
 
     // 候補自身より近い建物だけで順位が決まる。検索範囲は候補に応じて広げ、同じフレーム内では使い回す。
@@ -2941,7 +2972,11 @@ public class BuildingManager : BaseApiDataManager
         }
 
         if (BuildingExteriorRenderer.HasWork(meshResult?.ExteriorJobs))
-            buildingGO.AddComponent<BuildingExteriorRenderer>().Configure(meshResult.ExteriorJobs);
+        {
+            var exterior = buildingGO.AddComponent<BuildingExteriorRenderer>();
+            exterior.Area = GetBuildingTerrainBounds(buildingData, GetParcelManager()?.GetParcelSummary(buildingData.parcel_id));
+            exterior.Configure(meshResult.ExteriorJobs);
+        }
 
         if (mr != null && (buildingData.status == Constants.STATUS_SCHEDULED_CONSTRUCTION || buildingData.status == Constants.STATUS_PENDING))
         {

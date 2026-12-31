@@ -42,7 +42,9 @@
     "satisNutrition": "Διατροφή",
     "satisHealthcare": "Υγειονομική περίθαλψη",
     "satisLeisure": "Ψυχαγωγία και ελεύθερος χρόνος",
-    "satisTourism": "Τουρισμός",
+    "satisStayConsumption": "Κατανάλωση κατά τη διαμονή",
+    "satisTourism": "Τουριστικές εμπειρίες",
+    "satisLodgingComfort": "Άνεση καταλύματος",
     "tourist": "Τουρίστες",
     "partySize": "Άτομα",
     "members": "Μέλη νοικοκυριού"

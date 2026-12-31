@@ -16,7 +16,7 @@ public static partial class VehicleQA
     static void Set(object o, string name, object value) => o.GetType().GetField(name, Flags).SetValue(o, value);
     static object Call(object o, string name, params object[] args) => o.GetType().GetMethod(name, Flags).Invoke(o, args);
     static object New(string type, params object[] args) => Activator.CreateInstance(game.GetType(type), args);
-    static float Property(object o, string name) => Convert.ToSingle(o.GetType().GetProperty(name).GetValue(o));
+    static float Property(object o, string name) => Convert.ToSingle(o.GetType().GetProperty(name, Flags).GetValue(o));
     static void Check(bool ok, string message) { if (!ok) throw new Exception(message); }
     static void Near(float a, float b, float tolerance, string message) => Check(Mathf.Abs(a-b) <= tolerance, message + $" ({a} vs {b})");
     static object Line(params Vector3[] points) => New("VehiclePolyline", new object[] { points });
@@ -89,6 +89,12 @@ public static partial class VehicleQA
                 File.WriteAllText(result,"PASS\nPublic transport: motion, models, turnback, shared curved geometry, missing paths, vehicle selection and occlusion");
                 EditorApplication.Exit(0); return;
             }
+            if (Array.IndexOf(args,"-trafficOnly")>=0)
+            {
+                Geometry(); Junction(); Congestion(); MotionContract(); Traffic();
+                File.WriteAllText(result,"PASS\nTraffic: speeds, parked vehicles, junctions, narrow roads, jams and cost\n"+string.Join("\n",accessTimings));
+                EditorApplication.Exit(0); return;
+            }
             if (Array.IndexOf(args,"-driveOnly")>=0)
             {
                 Geometry(); Junction(); MotionContract(); TransitPlacement(); DriveCamera();
@@ -96,7 +102,7 @@ public static partial class VehicleQA
                 EditorApplication.Exit(0); return;
             }
             StreetParking();
-            Geometry(); Budget(); PopulationCoverage(); Junction(); Congestion(); RoadsideExit(); MotionContract(); TransitModels(); TransitPlacement(); TransitConsistGeometry(); TransitHighlightSelection(); DriveCamera();
+            Geometry(); Budget(); PopulationCoverage(); Junction(); Congestion(); Traffic(); RoadsideExit(); MotionContract(); TransitModels(); TransitPlacement(); TransitConsistGeometry(); TransitHighlightSelection(); DriveCamera();
             PedestrianBands(); PedestrianModels(); accessTimings.Add(PedestrianDrawTiming());
             var report = new List<string>();
             foreach(int split in new[]{1,5}) report.Add(PedestrianNetwork(split,12,1200,false,true));
@@ -148,13 +154,13 @@ public static partial class VehicleQA
                 var constants=game.GetType("Constants");
                 int street=(int)constants.GetField("PATH_STREET").GetRawConstantValue();
                 int motorway=(int)constants.GetField("PATH_MOTORWAY").GetRawConstantValue();
-                float driving=(float)Call(layout,"VehicleCenter",i,hand,street,.9f,true,0f);
+                float driving=(float)Call(layout,"VehicleCenter",i,hand,street,.9f);
                 bool shared=direction==0 && lanes<=1;
                 if(shared)
                 {
                     Near(Mathf.Abs(driving),outer-.9f,.001f,"Two-way single-lane traffic does not keep to the band edge");
                     Check(driving*(hand==0?-1:1)>0,"Two-way single-lane traffic keeps to the wrong side");
-                    Near((float)Call(layout,"VehicleCenter",i,hand,street,outer+1f,true,0f),0,0,"Car wider than the band leaves the centre");
+                    Near((float)Call(layout,"VehicleCenter",i,hand,street,outer+1f),0,0,"Car wider than the band leaves the centre");
                 }
                 else if(lanes>=2 && middle!=0)
                 {
@@ -162,7 +168,7 @@ public static partial class VehicleQA
                     Check(driving*middle>=0 && Mathf.Abs(driving-middle)<=.351f,"Street traffic crosses the centerline or shifts too far");
                 }
                 else Near(driving,middle,0,"Centered traffic position changed");
-                Near((float)Call(layout,"VehicleCenter",i,hand,motorway,.9f,true,0f),shared?driving:middle,0,"Motorway traffic position changed");
+                Near((float)Call(layout,"VehicleCenter",i,hand,motorway,.9f),shared?driving:middle,0,"Motorway traffic position changed");
             }
         }
         var four=New("RoadLaneLayout",24f,3f,.5f,0f,4,0);
@@ -807,10 +813,8 @@ public static partial class VehicleQA
             Near(Convert.ToSingle(args[1]),(float)pair[1],.001f,"Shared acceleration/time position");
         }
         var control=game.GetType("RoadMotionControl");
-        float early=(float)control.GetMethod("StopLineGap").Invoke(null,new object[]{100f,20f,12f});
-        Near(early,99.75f,0.0001f,"Early car does not stop with its front at the stop line");
-        float late=(float)control.GetMethod("StopLineGap").Invoke(null,new object[]{100f,5f,12f});
-        Check(float.IsPositiveInfinity(late),"Late vehicle waits at the stop line");
+        foreach(var (remaining,speed) in new[]{(20f,5f),(5f,12f),(-3f,12f),(600f,15f/3.6f)})
+            Near((float)control.GetMethod("CruiseSpeed").Invoke(null,new object[]{100f,remaining,12f}),speed,.001f,"Cruise speed with "+remaining+" s left");
         float stopped=(float)control.GetMethod("FollowingSpeed").Invoke(null,new object[]{12f,12f,2f,.1f});
         Near(stopped,0,0.0001f,"Following vehicle overlaps stopped leader");
         var v=New("Vehicle");Call(v,"SetPath",1,Line(Vector3.zero,Vector3.forward*100),true,50f);
@@ -868,22 +872,10 @@ public static partial class VehicleQA
             Check((bool)Call(manager,"Transition",driver),"Driven car could not cross junction");
             Check((int)Get(driver,"pathId")== (requested==3?3:2),"Drive branch ignores choice, straight default or one-way restriction");
             Check((int)manager.GetType().GetProperty("RequestedDrivePath").GetValue(manager)==-1,"Choice leaked to next junction");
-            Call(manager,"StopDrive");
-            Check(((IList)Get(manager,"active")).Count==0,"Driven car remains after exit");
-            ((IDictionary)Get(manager,"exitRanks")).Clear();
+            Call(manager,"EndManualDrive");
+            Check(((IList)Get(manager,"active")).Contains(driver) && manager.GetType().GetProperty("DrivenVehicle").GetValue(manager)==null,"Driven car does not keep driving as NPC after exit");
+            ((IList)Get(manager,"active")).Clear(); ((IDictionary)Get(manager,"exitRanks")).Clear();
         }
-        var watched=New("Vehicle"); Set(watched,"vehicleType",10); Set(watched,"speed",12f); Set(watched,"age",100f);
-        var watchedLine=Get(inbound,"line"); Call(watched,"SetPath",1,watchedLine,true,Property(watchedLine,"Length")*.5f); Call(manager,"SetLane",watched,inbound,false);
-        ((IList)Get(manager,"active")).Add(watched);
-        ((IDictionary)Get(manager,"exitRanks")).Add(3L,0);
-        Check((bool)Call(manager,"Watch",watched),"Running car cannot be watched");
-        Check((bool)Call(manager,"ReserveArrival",false) && (bool)Get(watched,"arrivalPending"),"Watched car is exempted from NPC arrivals");
-        Call(manager,"StopDrive");
-        Check(((IList)Get(manager,"active")).Contains(watched) && manager.GetType().GetProperty("WatchedVehicle").GetValue(manager)==null,"Watched car does not keep driving as NPC after exit");
-        Check((bool)Call(manager,"Watch",watched),"Running car cannot be watched again");
-        Call(manager,"Despawn",((IList)Get(manager,"active")).IndexOf(watched));
-        Check(manager.GetType().GetProperty("WatchedVehicle").GetValue(manager)==null,"Despawned car stays watched");
-        ((IDictionary)Get(manager,"exitRanks")).Clear();
         UnityEngine.Object.DestroyImmediate(manager.gameObject);UnityEngine.Object.DestroyImmediate(paths.gameObject);UnityEngine.Object.DestroyImmediate(master.gameObject);
     }
 
@@ -935,38 +927,40 @@ public static partial class VehicleQA
         };
 
         var leader=car(1,length(1),false);
-        Check((bool)Get(leader,"holdAtEnd"),"Junction ahead is not a stop line");
         Check((bool)Call(manager,"Transition",leader),"Leader could not enter the junction");
         var follower=car(1,length(1)-10,false);
         Call(manager,"BuildFollowingGaps");
-        Near((float)Get(Get(follower,"queue"),"Gap"),5.5f,.01f,"Car behind does not follow the car inside the junction");
+        float half=(Property(leader,"Length")+Property(follower,"Length"))*.5f;
+        Near((float)Get(Get(follower,"queue"),"Gap"),10-half,.01f,"Car behind does not follow the car inside the junction");
         active.Clear();
 
-        var joined=car(4,length(4),false);
-        Check(!(bool)Get(joined,"holdAtEnd"),"Split point is treated as a stop line");
-        Set(joined,"motionRemaining",5f);
-        Check((bool)Call(manager,"Transition",joined),"Car could not cross the split point");
-        Near((float)Get(joined,"motionRemaining"),5f+(length(5)+Property(Get(joined,"connector"),"Length"))/12f,.001f,"Unspent delay is not carried past the split point");
-        active.Clear();
+        // Lateness carries over to the next road; a car ahead of the core's time starts the next road fresh.
+        foreach(float left in new[]{5f,-5f})
+        {
+            var joined=car(4,length(4),false);
+            Set(joined,"motionRemaining",left);
+            Check((bool)Call(manager,"Transition",joined),"Car could not cross the split point");
+            Near((float)Get(joined,"motionRemaining"),Mathf.Min(0,left)+(length(5)+Property(Get(joined,"connector"),"Length"))/12f,.001f,"Time carried past the split point from "+left);
+            active.Clear();
+        }
 
         var queued=car(1,0f,true);var stuck=car(6,length(6)-30,true);var driven=car(7,length(7)-30,true);
         manager.GetType().GetProperty("DrivenVehicle").SetValue(manager,driven);
         const int hz=30;
-        float departed=-1,waitSpeed=-1,waitRemaining=-1;
+        float departed=-1,slowest=float.PositiveInfinity;
         for(int tick=1;tick<=70*hz;tick++)
         {
             Call(manager,"MoveVehicles",1f/hz,Vector3.zero);
-            if(departed<0 && (int)Get(queued,"pathId")!=1)departed=(float)tick/hz;
-            if(tick==40*hz){waitSpeed=(float)Get(queued,"speed");waitRemaining=Property(queued,"Remaining");Check(active.Contains(queued),"Car waiting before its deadline was removed");}
-            if(tick==11*hz)Check(active.Contains(stuck),"Stuck car removed before 10 seconds");
-            if(tick==14*hz)Check(!active.Contains(stuck),"Car stuck past its deadline was not removed");
+            if((int)Get(queued,"pathId")!=1){if(departed<0)departed=(float)tick/hz;}
+            else if(tick>10*hz)slowest=Mathf.Min(slowest,(float)Get(queued,"speed"));
+            if(tick==11*hz)Check(active.Contains(stuck),"Car at a dead end removed before 10 seconds");
+            if(tick==18*hz)Check(!active.Contains(stuck),"Car at a dead end was not removed");
         }
-        Near(waitSpeed,0,.001f,"Congested car does not stop before the junction");
-        Near(waitRemaining,2.25f,.3f,"Congested car does not wait with its front at the stop line");
-        Near(departed,65,3,"Congested car does not leave at the core travel time");
+        Check(slowest>15f/3.6f-.01f,"Congested car stops or crawls on an open road: "+slowest);
+        Near(departed,length(1)/(15f/3.6f),8,"Congested car does not run at the slowest cruise");
         Check(active.Contains(driven),"Driven car was removed as stuck");
-        accessTimings.Add($"congestion departed={departed:F2}s wait={waitRemaining:F2}m");
-        Call(manager,"StopDrive");Call(manager,"ClearVehicles");
+        accessTimings.Add($"congestion departed={departed:F2}s slowest={slowest*3.6f:F1}km/h");
+        manager.GetType().GetProperty("DrivenVehicle").SetValue(manager,null);Call(manager,"ClearVehicles");
         foreach(var body in bodies)if(body!=null)UnityEngine.Object.DestroyImmediate(body);
         UnityEngine.Object.DestroyImmediate(manager.gameObject);UnityEngine.Object.DestroyImmediate(paths.gameObject);UnityEngine.Object.DestroyImmediate(master.gameObject);
         game.GetType("CityDataCache").GetField("<Instance>k__BackingField",Flags).SetValue(null,null);UnityEngine.Object.DestroyImmediate(cityData.gameObject);

@@ -209,14 +209,18 @@ internal sealed class PathConnectionView
         {
             if (roadMaterial == null || IsCandidate(path))
             {
-                var points = editor.pathManager.CalculatePathPoints(path, false);
-                if (state.underground)
+                // 吸着用の索引と同じく郊外住宅地の内部街路を除く。入口は街路の所属と独立に判定する。
+                if (path.suburb_block_id <= 0)
                 {
-                    foreach (var run in TunnelSectionUtil.CollectTunnelRuns(points, TunnelSectionUtil.GetClearanceHeight(path.path_variant),
-                        PathManager.GetPathFollowTerrain(path))) AddLine(path, run);
+                    var points = editor.pathManager.CalculatePathPoints(path, false);
+                    if (state.underground)
+                    {
+                        foreach (var run in TunnelSectionUtil.CollectTunnelRuns(points, TunnelSectionUtil.GetClearanceHeight(path.path_variant),
+                            PathManager.GetPathFollowTerrain(path))) AddLine(path, run);
+                    }
+                    else AddLine(path, points);
                 }
-                else AddLine(path, points);
-                if (roadNodes != null && batchInProgress != null)
+                if (roadNodes != null)
                 {
                     AddRoadNode(path.start_node_id, roadNodes);
                     AddRoadNode(path.end_node_id, roadNodes);
@@ -232,13 +236,22 @@ internal sealed class PathConnectionView
     // カメラ移動のたびに吸着用の細かいグリッドを広範囲に検索する必要がない。
     private void AddRoadNode(int id, HashSet<int> seen)
     {
-        if (id <= 0 || !seen.Add(id) || terminals.ContainsKey(id) || !city.TryGetNode(id, out var node)
+        if (id <= 0 || !seen.Add(id) || terminals.ContainsKey(id) || !city.TryGetNode(id, out var node) || node.suburb_block_id > 0
             || !InfraNetworkUtil.IsNodeSnappable(node, variant, editor.pathManager)
             || !TerrainInputHandler.IsNodeSnapVisible(node, editor.pathManager)) return;
         var p = editor.pathManager.GetNodeSnapPosition(node) + Vector3.up * .1f;
         if (!InRoadRange(p, p, builtAt)) return;
+        EnsureBatch();
         batchInProgress.AddSquare(p, editor.ExistingNodeHalfSize + 1.5f, Border);
         batchInProgress.AddSquare(p, editor.ExistingNodeHalfSize, Color);
+    }
+
+    private void EnsureBatch()
+    {
+        if (batchInProgress != null) return;
+        batchInProgress = roadMaterial != null ? OverlayMeshRenderer.CreateStatic("PathConnections", roadMaterial)
+            : OverlayMeshRenderer.CreateStatic("PathConnections", true);
+        batchInProgress.SetManualDraw(true);
     }
 
     private void FinishBatch()
@@ -259,12 +272,7 @@ internal sealed class PathConnectionView
             var a = points[i - 1] + lift;
             var b = points[i] + lift;
             if (roadMaterial != null && !InRoadRange(a, b, builtAt)) continue;
-            if (batchInProgress == null)
-            {
-                batchInProgress = roadMaterial != null ? OverlayMeshRenderer.CreateStatic("PathConnections", roadMaterial)
-                    : OverlayMeshRenderer.CreateStatic("PathConnections", true);
-                batchInProgress.SetManualDraw(true);
-            }
+            EnsureBatch();
             batchInProgress.AddSolidLine(a, b, Border, 6f);
             batchInProgress.AddSolidLine(a, b, Color, 3.5f);
         }

@@ -31,6 +31,7 @@
     "resourceEdit": "Wybierz rodzaj zasobu i narysuj jego obszar w widoku 3D. LPM stawia wierzchołki, PPM zamyka obszar. Potem przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM usuwa.",
     "resourceDetail": "Pozostała ilość zasobu naturalnego, jego odnawianie i wydobycie w czasie.",
     "zoneEdit": {
+      "merge": "Kliknij najpierw dzielnicę, którą chcesz zachować, a następnie tę, którą chcesz do niej przyłączyć. Kliknij ponownie pierwszą dzielnicę, aby cofnąć wybór.",
       "create": {
         "block": "Zamaluj Ctrl+przeciąganiem kwartały między drogami – wraz z działkami staną się nową dzielnicą. Działa po puszczeniu. Przeciąganie przesuwa mapę, kółko przybliża i oddala.",
         "road": "Zamaluj Ctrl+przeciąganiem jedną stronę drogi – ta strona i przylegające działki staną się nową dzielnicą. Działa po puszczeniu. Przeciąganie przesuwa mapę, kółko przybliża i oddala."

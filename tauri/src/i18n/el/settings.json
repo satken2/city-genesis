@@ -177,6 +177,7 @@
       "buildingAnimations": "Κινήσεις κτιρίων",
       "buildingFade": "Ομαλή εμφάνιση κτιρίων",
       "vehicles": "Αυτοκίνητα",
+      "carYielding": "Παραχώρηση προτεραιότητας",
       "pedestrians": "Πεζοί",
       "signText": "Κείμενο πινακίδων"
     }

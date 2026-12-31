@@ -18,6 +18,7 @@
     "mergeFailed": "Gagal menggabungkan distrik (distrik yang tidak bersebelahan tidak dapat digabungkan)",
     "mergeNoRequest": "Belum ada distrik yang dipilih untuk digabungkan",
     "edit": {
+      "mergeTarget": "Distrik yang dipertahankan",
       "toolHeading": "Jenis edit",
       "toolCreate": "Buat distrik baru",
       "toolExpand": "Perluas distrik yang ada",

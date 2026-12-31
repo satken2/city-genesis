@@ -68,6 +68,7 @@ public class BuildingMeshBuilder : IBuildingMeshGenerator
             Debug.LogError("BuildingMeshBuilder.Generate: BuildingSummary が null です。");
             return null;
         }
+        using var grading = new SiteGrading.GenerationScope(buildingData);
         bool far = drawLod == DrawLod.Far || drawLod == DrawLod.Hidden;
         if (far && !AssemblesAtFar(buildingData))
         {

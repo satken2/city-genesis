@@ -18,6 +18,7 @@
     "mergeFailed": "Échec de la fusion des quartiers (des quartiers non adjacents ne peuvent pas être fusionnés)",
     "mergeNoRequest": "Aucun quartier sélectionné pour la fusion",
     "edit": {
+      "mergeTarget": "Quartier à conserver",
       "toolHeading": "Opération",
       "toolCreate": "Créer un quartier",
       "toolExpand": "Agrandir un quartier",

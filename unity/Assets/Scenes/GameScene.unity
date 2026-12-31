@@ -869,8 +869,8 @@ MonoBehaviour:
   cinematicManualMoveSpeed: 20
   cinematicHeightSpeed: 5
   dioramaModeButton: {fileID: 1083742308}
-  dioramaBlurStrength: 1.5
-  dioramaMaxBlurRadius: 0.015
+  dioramaBlurStrength: 1
+  dioramaMaxBlurRadius: 0.01
   baseMoveSpeed: 250
   rotationSpeed: 50
   baseHeightSpeed: 750

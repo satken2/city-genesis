@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Hoofdwegen",
       "allRoads": "Alle wegen",
+      "infrastructure": "Infrastructuurnetten",
       "parcels": "Percelen",
       "buildings": "Gebouwen",
       "buildings3d": "Gebouwen in 3D",
@@ -90,7 +91,8 @@
       "elevation": "Hoogte",
       "contours": "Hoogtelijnen",
       "grid": "Raster",
-      "labels": "Labels"
+      "labels": "Labels",
+      "resources": "Ondergrondse hulpbronnen"
     },
     "overlay": {
       "title": "Overlay",
@@ -99,13 +101,19 @@
       "transitAll": "Alle",
       "heatmap": "Hittekaart",
       "infra": "Infrastructuur",
-      "resources": "Ondergrondse hulpbronnen",
       "industry": "Sectoren",
       "floors": "Verdiepingen",
-      "landPrice": "Grondprijs"
+      "landPrice": "Grondprijs",
+      "buildable": "Bebouwbare percelen",
+      "parcelZone": "Wijk van percelen"
     },
-    "resources": {
-      "noData": "Deze stad heeft geen ondergrondse hulpbronnen"
+    "coloring": {
+      "floor": "Vloergebruik",
+      "accidentRisk": "Ongevalsrisico",
+      "low": "laag",
+      "high": "hoog",
+      "few": "weinig",
+      "many": "veel"
     },
     "heatmap": {
       "sources": "Bronnen",

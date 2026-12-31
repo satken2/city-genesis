@@ -177,6 +177,7 @@
       "buildingAnimations": "Rakennusten animaatiot",
       "buildingFade": "Rakennusten häivytys",
       "vehicles": "Autot",
+      "carYielding": "Autot väistävät toisiaan",
       "pedestrians": "Jalankulkijat",
       "signText": "Kylttien tekstit"
     }

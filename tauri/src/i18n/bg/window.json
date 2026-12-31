@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Главни пътища",
       "allRoads": "Всички пътища",
+      "infrastructure": "Инфраструктурни мрежи",
       "parcels": "Парцели",
       "buildings": "Сгради",
       "buildings3d": "3D сгради",
@@ -90,7 +91,8 @@
       "elevation": "Надморска височина",
       "contours": "Хоризонтали",
       "grid": "Решетка",
-      "labels": "Етикети"
+      "labels": "Етикети",
+      "resources": "Подземни ресурси"
     },
     "overlay": {
       "title": "Наслагване",
@@ -99,13 +101,19 @@
       "transitAll": "Всички",
       "heatmap": "Топлинна карта",
       "infra": "Инфраструктура",
-      "resources": "Подземни ресурси",
       "industry": "Отрасли",
       "floors": "Етажи",
-      "landPrice": "Цена на земята"
+      "landPrice": "Цена на земята",
+      "buildable": "Парцели за строеж",
+      "parcelZone": "Райони на парцелите"
     },
-    "resources": {
-      "noData": "В този град няма подземни ресурси"
+    "coloring": {
+      "floor": "Вид етажи",
+      "accidentRisk": "Риск от произшествия",
+      "low": "ниско",
+      "high": "високо",
+      "few": "малко",
+      "many": "много"
     },
     "heatmap": {
       "sources": "Източници",

@@ -31,6 +31,7 @@
     "resourceEdit": "Välj resurstyp och rita dess område i 3D-vyn. Vänsterklick placerar hörn, högerklick stänger formen. Sedan: dra hörn för att flytta, klicka på en sida för att lägga till, högerklicka för att ta bort.",
     "resourceDetail": "Visar resursens återstående mängd, återhämtning och utvinning över tid.",
     "zoneEdit": {
+      "merge": "Klicka först på stadsdelen du vill behålla och sedan på den du vill införliva. Klicka på den första igen för att avmarkera den.",
       "create": {
         "block": "Ctrl+dra över kvarter som omges av vägar för att göra dem, med tomter, till en ny stadsdel. Gäller när du släpper. Dra för att panorera, scrolla för att zooma.",
         "road": "Ctrl+dra längs ena sidan av en väg för att göra den sidan och tomterna mot den till en ny stadsdel. Gäller när du släpper. Dra för att panorera, scrolla för att zooma."

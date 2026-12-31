@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Trunk Roads",
       "allRoads": "All Roads",
+      "infrastructure": "Utility networks",
       "parcels": "Parcels",
       "buildings": "Buildings",
       "buildings3d": "3D buildings",
@@ -90,7 +91,8 @@
       "elevation": "Elevation",
       "contours": "Contour Lines",
       "grid": "Grid",
-      "labels": "Labels"
+      "labels": "Labels",
+      "resources": "Underground resources"
     },
     "overlay": {
       "title": "Overlay",
@@ -99,13 +101,19 @@
       "transitAll": "All",
       "heatmap": "Heatmap",
       "infra": "Infrastructure",
-      "resources": "Underground resources",
       "industry": "Industry",
       "floors": "Floors",
-      "landPrice": "Land price"
+      "landPrice": "Land price",
+      "buildable": "Buildable parcels",
+      "parcelZone": "Parcel districts"
     },
-    "resources": {
-      "noData": "This city has no underground resources"
+    "coloring": {
+      "floor": "Floor type",
+      "accidentRisk": "Accident risk",
+      "low": "Low",
+      "high": "High",
+      "few": "Light",
+      "many": "Heavy"
     },
     "heatmap": {
       "sources": "Sources",

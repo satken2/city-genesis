@@ -42,7 +42,9 @@
     "satisNutrition": "Pemakanan",
     "satisHealthcare": "Kesihatan",
     "satisLeisure": "Hiburan dan riadah",
-    "satisTourism": "Pelancongan",
+    "satisStayConsumption": "Penggunaan semasa menginap",
+    "satisTourism": "Pengalaman pelancongan",
+    "satisLodgingComfort": "Keselesaan penginapan",
     "tourist": "Pelancong",
     "partySize": "Bil. orang",
     "members": "Ahli isi rumah"

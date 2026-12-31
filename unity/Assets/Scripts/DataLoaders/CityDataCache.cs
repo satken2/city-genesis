@@ -98,6 +98,38 @@ public sealed class CityDataCache : MonoBehaviour
     private Coroutine syncCoroutine;
     private float retryAt;
 
+    // 都市データの差分から先読み対象を作る。同じ建物に区画と建物の通知が続いても一度だけ処理する。
+    readonly Queue<int> pendingSites = new();
+    readonly HashSet<int> queuedSites = new();
+    internal readonly Dictionary<int, SiteGrading.PreparedSite> PreparedSites = new();
+
+    void QueueSite(int id)
+    {
+        if (id <= 0) return;
+        PreparedSites.Remove(id);
+        if (queuedSites.Add(id)) pendingSites.Enqueue(id);
+    }
+
+    IEnumerator preparingSite;
+
+    internal bool HasPendingSites => (preparingSite != null || pendingSites.Count > 0)
+        && IsSettled && !epochComputing && pendingEpochId == null;
+
+    internal void PrepareNextSite()
+    {
+        var steps = preparingSite;
+        preparingSite = null;
+        if (steps == null)
+        {
+            int id = pendingSites.Dequeue();
+            queuedSites.Remove(id);
+            if (PreparedSites.ContainsKey(id) || !TryGetBuilding(id, out var data) ||
+                !TryGetParcel(data.parcel_id, out var parcel)) return;
+            steps = SiteGrading.Prepare(this, data, parcel);
+        }
+        if (steps.MoveNext()) preparingSite = steps;
+    }
+
     public static CityDataCache Ensure()
     {
         if (Instance == null)
@@ -114,6 +146,9 @@ public sealed class CityDataCache : MonoBehaviour
         Instance = this;
         buildings.Updated = BuildingWindowLights.Refresh;
         buildings.Updated += FacilityNameplate.Refresh;
+        buildings.Updated += b => QueueSite(b.agent_id);
+        buildings.Removed += id => PreparedSites.Remove(id);
+        parcels.Updated += p => QueueSite(p.usage_id);
         buildings.Updated += b =>
         {
             if (b.infra_node_id > 0 || b.depot_node_id > 0) connectionFacilities[b.agent_id] = b;
@@ -201,6 +236,10 @@ public sealed class CityDataCache : MonoBehaviour
         BuildingWindowLights.Clear();
         RoadCondition.Clear();
         buildings.Clear(); paths.Clear(); parcels.Clear(); nodes.Clear(); scatters.Clear(); instances.Clear();
+        preparingSite = null;
+        pendingSites.Clear();
+        queuedSites.Clear();
+        PreparedSites.Clear();
         connectionFacilities.Clear();
         protectedSites.Clear();
         networkPathIds.Clear();

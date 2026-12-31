@@ -18,6 +18,7 @@
     "mergeFailed": "Failed to merge districts (districts that are not adjacent cannot be merged)",
     "mergeNoRequest": "No district selected to merge",
     "edit": {
+      "mergeTarget": "District to keep",
       "toolHeading": "Operation",
       "toolCreate": "Create New District",
       "toolExpand": "Expand District",

@@ -177,6 +177,7 @@
       "buildingAnimations": "Gebäudeanimationen",
       "buildingFade": "Gebäude einblenden",
       "vehicles": "Autos",
+      "carYielding": "Autos gewähren Vorfahrt",
       "pedestrians": "Fußgänger",
       "signText": "Schildertext"
     }

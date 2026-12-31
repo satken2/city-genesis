@@ -31,6 +31,7 @@
     "resourceEdit": "Kaynak türünü seçip 3D görünümde alanını çizin. Köşe noktalarını sol tıkla yerleştirin, sağ tıkla kapatın. Ardından noktaları sürükleyerek taşıyın, kenara tıklayarak nokta ekleyin, sağ tıkla silin.",
     "resourceDetail": "Doğal kaynağın kalan miktarını, yenilenmesini ve çıkarım geçmişini gösterir.",
     "zoneEdit": {
+      "merge": "Önce korunacak mahalleye, ardından ona katılacak mahalleye tıklayın. Seçimi kaldırmak için ilk mahalleye tekrar tıklayın.",
       "create": {
         "block": "Ctrl+sürükle ile yollarla çevrili blokları boyayın; içindeki parsellerle birlikte yeni mahalle olur. Bırakınca uygulanır. Sürükleyerek kaydırın, tekerlekle yakınlaştırın.",
         "road": "Ctrl+sürükle ile yolun bir yanını boyayın; o yandaki yol ve ona bakan parseller yeni mahalle olur. Bırakınca uygulanır. Sürükleyerek kaydırın, tekerlekle yakınlaştırın."

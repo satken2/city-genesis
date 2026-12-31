@@ -29,7 +29,7 @@ public static class ParkedVehicleLayout
     public sealed class Placement
     {
         public int model, side;
-        public float distance;
+        public float distance, offset;   // offset: distance of the center from the road's centerline.
         public Vector3 position;
         public Quaternion rotation;
         public uint priority;
@@ -108,11 +108,11 @@ public static class ParkedVehicleLayout
                 if (s + length * .5f > line.Length - EndMargin) break;
                 bool forward = direction == Constants.DIR_FORWARD || (direction == Constants.DIR_BOTH &&
                     side == (trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1));
-                float offset = side * (outer - curbMargin - model.size.x * .5f);
+                float offset = outer - curbMargin - model.size.x * .5f;
                 line.Sample(s, true, out var center, out var tangent);
                 Vector3 right = Vector3.Cross(Vector3.up, tangent).normalized;
-                var p = new Placement { model = index, side = side, distance = s, priority = Hash(seed + 2),
-                    position = center + right * offset + Vector3.up * RoadPartHeights.BODY_ABOVE_SPLINE,
+                var p = new Placement { model = index, side = side, distance = s, offset = offset, priority = Hash(seed + 2),
+                    position = center + right * (side * offset) + Vector3.up * RoadPartHeights.BODY_ABOVE_SPLINE,
                     rotation = Quaternion.LookRotation(forward ? tangent : -tangent, Vector3.up) };
                 if (!FitsRoad(line, p, model.size, outer, inner)) continue;
                 bool overlaps = false;

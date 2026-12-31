@@ -2717,15 +2717,18 @@ public readonly struct RoadLaneLayout
     public float Inner { get; }
     public int Count { get; }
     public bool OneWay { get; }
+    /// <summary>Distance from the centerline to the edge of the carriageway.</summary>
+    public float Curb { get; }
+    /// <summary>Whether both directions run next to each other without anything between them, so that wide vehicles may have to yield.</summary>
+    public bool MeetsOncoming => !OneWay && Count == 1 && Inner <= 0;
     private readonly bool centered;
-    private readonly int totalLanes, direction;
-    private readonly float divider, curb;
+    private readonly int totalLanes;
+    private readonly float divider;
 
     public RoadLaneLayout(float width, float sidewalk, float side, float center, int lanes, int direction)
     {
-        curb = width * .5f - Mathf.Max(0, sidewalk);
-        Outer = Mathf.Max(0, curb - Mathf.Max(0, side) * .5f);
-        this.direction = direction;
+        Curb = width * .5f - Mathf.Max(0, sidewalk);
+        Outer = Mathf.Max(0, Curb - Mathf.Max(0, side) * .5f);
         OneWay = direction != Constants.DIR_BOTH;
         totalLanes = Mathf.Max(1, lanes);
         divider = Mathf.Max(0, center) * .5f;
@@ -2749,18 +2752,9 @@ public readonly struct RoadLaneLayout
     public static int ParkingSide(int direction, int trafficHand) =>
         (trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1) * (direction == Constants.DIR_BACKWARD ? -1 : 1);
 
-    // 区画線は動かさず、路駐のある2車線街路では残りの車道を二等分して通る。
-    // 駐車側は敷設方向基準、返す横位置は進行方向基準なので、逆走行時には中心のずれだけ符号を反転する。
-    public float VehicleCenter(int lane, int trafficHand, int pathType, float halfWidth, bool forward, float parkingWidth)
+    // 路上駐車を避ける横ずれは CurbsideObstacles が場所ごとに加える。ここは障害物の無い区間の走行位置だけを返す。
+    public float VehicleCenter(int lane, int trafficHand, int pathType, float halfWidth)
     {
-        if (pathType == Constants.PATH_STREET && totalLanes == 2 && divider == 0 && parkingWidth > 0)
-        {
-            float shift = parkingWidth * .5f;
-            float center = ParkingSide(direction, trafficHand) * (forward ? -shift : shift);
-            float side = trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1;
-            if (OneWay && lane > 0) side = -side;
-            return center + side * (curb - shift) * .5f;
-        }
         // 中央線のない対面通行では、対向車との重なりを減らすため車体の外側を走行帯の外縁に合わせる。
         if (centered && !OneWay && totalLanes <= 1)
             return Mathf.Max(0, Outer - halfWidth) * (trafficHand == Constants.TRAFFIC_HAND_LEFT ? -1 : 1);

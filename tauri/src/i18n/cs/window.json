@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Hlavní silnice",
       "allRoads": "Všechny silnice",
+      "infrastructure": "Infrastrukturní sítě",
       "parcels": "Parcely",
       "buildings": "Budovy",
       "buildings3d": "Budovy ve 3D",
@@ -90,7 +91,8 @@
       "elevation": "Nadmořská výška",
       "contours": "Vrstevnice",
       "grid": "Mřížka",
-      "labels": "Popisky"
+      "labels": "Popisky",
+      "resources": "Podzemní zdroje"
     },
     "overlay": {
       "title": "Překryv",
@@ -99,13 +101,19 @@
       "transitAll": "Vše",
       "heatmap": "Teplotní mapa",
       "infra": "Infrastruktura",
-      "resources": "Podzemní zdroje",
       "industry": "Odvětví",
       "floors": "Podlaží",
-      "landPrice": "Cena pozemku"
+      "landPrice": "Cena pozemku",
+      "buildable": "Zastavitelné parcely",
+      "parcelZone": "Čtvrti parcel"
     },
-    "resources": {
-      "noData": "Toto město nemá žádné podzemní zdroje"
+    "coloring": {
+      "floor": "Typ podlaží",
+      "accidentRisk": "Riziko nehod",
+      "low": "nízké",
+      "high": "vysoké",
+      "few": "málo",
+      "many": "hodně"
     },
     "heatmap": {
       "sources": "Zdroje",

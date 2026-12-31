@@ -225,12 +225,14 @@ export type AgentData = {
   satis_nutrition?: number;
   /** Degree to which the household's healthcare needs are met (0.0 to 1.0). */
   satis_healthcare?: number;
-  /** Degree to which the household's entertainment and leisure needs are met (0.0 to 1.0). */
+  /** Fulfillment of leisure needs for residents or of dining, shopping and other consumption during a tourist stay (0.0 to 1.0). */
   satis_leisure?: number;
-  /** Household satisfaction with its living environment (0.0 to 1.0). */
+  /** Ratio of occupied floor area to required home or guest room area, capped at 2.0. */
   satis_residential?: number;
   /** Satisfaction with the tourism experience (0.0 to 1.0). Contributes to overall tourism satisfaction for tourist households. */
   satis_tourism?: number;
+  /** Comfort of the home or tourist accommodation, including floor space and local environmental conditions (0.0 to 1.0). */
+  satis_comfort?: number;
   /** Household type, such as single person, couple, or household with children. See the shared FAMILY_* constants. */
   family_type?: number;
   /** List of citizens in this household. */

@@ -42,7 +42,9 @@
     "satisNutrition": "Beslenme",
     "satisHealthcare": "Sağlık hizmeti",
     "satisLeisure": "Eğlence ve boş zaman",
-    "satisTourism": "Turizm",
+    "satisStayConsumption": "Konaklama süresince tüketim",
+    "satisTourism": "Turistik deneyimler",
+    "satisLodgingComfort": "Konaklama konforu",
     "tourist": "Turistler",
     "partySize": "Kişi sayısı",
     "members": "Hane üyeleri"

@@ -50,6 +50,7 @@ public partial class VehicleManager
         if (FollowedVehicle == v) StopFollow();
         v.arrivalPending = false;
         v.ReleaseArrival();
+        v.next = null;
         DrivenVehicle = v;
         manualVelocity = v.speed;
         RequestedDrivePath = -1;

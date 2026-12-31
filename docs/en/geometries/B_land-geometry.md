@@ -6,7 +6,7 @@ This page defines parcel geometry and the meanings of values Unity and Tauri use
 
 A parcel is a polygonal area of ground on which buildings stand. The front end uses shapes received from APIs for both previews and confirmed parcels. Roads and tracks do not have parcels.
 
-The boundary `polygon` is a sequence of world-horizontal `[x, z]` vertices, counterclockwise from above and repeating the first point at the end to close the ring. It has no height and may include nearly collinear vertices. Coordinate conventions follow [terrain](D_terrain.md).
+The boundary `polygon` is a sequence of world-horizontal `[x, z]` vertices, counterclockwise from above. The first point is not repeated at the end, and neighboring vertices are at least 10 cm apart. It has no height and may include nearly collinear vertices. Coordinate conventions follow [terrain](D_terrain.md).
 
 Reference elevation `altitude` is absolute. It is not used to ground land-based buildings; follow [building meshes](F_building-meshes.md) for the relationship between buildings and ground.
 
@@ -22,7 +22,7 @@ Water parcels are sites for offshore equipment and have no road access. Unity pl
 
 ## Frontage edges and road access
 
-`facade_edge_index` identifies which parcel edges face roads. Index i is the edge from vertex i to the next vertex, excluding the repeated closing point. There may be multiple frontage edges or none.
+`facade_edge_index` identifies which parcel edges face roads. Index i is the edge from vertex i to the next vertex; the last vertex index is the edge back to the first vertex. There may be multiple frontage edges or none.
 
 `front_path_id` identifies the street providing road access, with `VALUE_NONE` meaning unset. Frontage edges and road access serve different purposes. Use their respective retrieved values for rendering and interaction rather than selecting them again from nearby roads in the front end.
 

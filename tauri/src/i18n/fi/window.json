@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Pääkadut",
       "allRoads": "Kaikki tiet",
+      "infrastructure": "Infraverkot",
       "parcels": "Tontit",
       "buildings": "Rakennukset",
       "buildings3d": "Rakennukset 3D:nä",
@@ -90,7 +91,8 @@
       "elevation": "Korkeus",
       "contours": "Korkeuskäyrät",
       "grid": "Ruudukko",
-      "labels": "Nimiöt"
+      "labels": "Nimiöt",
+      "resources": "Maanalaiset luonnonvarat"
     },
     "overlay": {
       "title": "Lisätaso",
@@ -99,13 +101,19 @@
       "transitAll": "Kaikki",
       "heatmap": "Lämpökartta",
       "infra": "Infra",
-      "resources": "Maanalaiset luonnonvarat",
       "industry": "Toimialat",
       "floors": "Kerrokset",
-      "landPrice": "Maan hinta"
+      "landPrice": "Maan hinta",
+      "buildable": "Rakennettavat tontit",
+      "parcelZone": "Tonttien kaupunginosa"
     },
-    "resources": {
-      "noData": "Kaupungissa ei ole maanalaisia luonnonvaroja"
+    "coloring": {
+      "floor": "Tilatyyppi",
+      "accidentRisk": "Onnettomuusriski",
+      "low": "matala",
+      "high": "korkea",
+      "few": "vähän",
+      "many": "paljon"
     },
     "heatmap": {
       "sources": "Lähteet",

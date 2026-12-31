@@ -177,6 +177,7 @@
       "buildingAnimations": "حركات المباني",
       "buildingFade": "تلاشي ظهور المباني",
       "vehicles": "السيارات",
+      "carYielding": "إفساح السيارات الطريق لبعضها",
       "pedestrians": "المشاة",
       "signText": "نصوص اللوحات"
     }

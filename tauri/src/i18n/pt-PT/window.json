@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "Estradas principais",
       "allRoads": "Todas as estradas",
+      "infrastructure": "Redes de infraestruturas",
       "parcels": "Lotes",
       "buildings": "Edifícios",
       "buildings3d": "Edifícios em 3D",
@@ -90,7 +91,8 @@
       "elevation": "Altitude",
       "contours": "Curvas de nível",
       "grid": "Grelha",
-      "labels": "Etiquetas"
+      "labels": "Etiquetas",
+      "resources": "Recursos do subsolo"
     },
     "overlay": {
       "title": "Sobreposição",
@@ -99,13 +101,19 @@
       "transitAll": "Todos",
       "heatmap": "Mapa de calor",
       "infra": "Infraestruturas",
-      "resources": "Recursos do subsolo",
       "industry": "Indústrias",
       "floors": "Pisos",
-      "landPrice": "Preço do terreno"
+      "landPrice": "Preço do terreno",
+      "buildable": "Lotes edificáveis",
+      "parcelZone": "Bairro dos lotes"
     },
-    "resources": {
-      "noData": "Esta cidade não tem recursos no subsolo"
+    "coloring": {
+      "floor": "Tipo de piso",
+      "accidentRisk": "Risco de acidentes",
+      "low": "baixo",
+      "high": "alto",
+      "few": "pouco",
+      "many": "muito"
     },
     "heatmap": {
       "sources": "Fontes",

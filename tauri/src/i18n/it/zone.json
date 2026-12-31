@@ -18,6 +18,7 @@
     "mergeFailed": "Unione dei quartieri non riuscita (non si possono unire quartieri non adiacenti)",
     "mergeNoRequest": "Nessun quartiere selezionato da unire",
     "edit": {
+      "mergeTarget": "Quartiere da mantenere",
       "toolHeading": "Operazione",
       "toolCreate": "Crea nuovo quartiere",
       "toolExpand": "Espandi quartiere esistente",

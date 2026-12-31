@@ -177,6 +177,7 @@
       "buildingAnimations": "Animations des bâtiments",
       "buildingFade": "Fondu des bâtiments",
       "vehicles": "Voitures",
+      "carYielding": "Les voitures cèdent le passage",
       "pedestrians": "Piétons",
       "signText": "Texte des enseignes"
     }

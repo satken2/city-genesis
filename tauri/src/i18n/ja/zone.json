@@ -18,6 +18,7 @@
     "mergeFailed": "地区の統合に失敗しました（隣接していない地区同士は統合できません）",
     "mergeNoRequest": "統合する地区が選択されていません",
     "edit": {
+      "mergeTarget": "残す地区",
       "toolHeading": "編集内容",
       "toolCreate": "新規地区の作成",
       "toolExpand": "既存地区の拡張",

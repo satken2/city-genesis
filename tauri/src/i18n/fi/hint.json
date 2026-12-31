@@ -31,6 +31,7 @@
     "resourceEdit": "Valitse luonnonvaran tyyppi ja piirrä sen alue 3D-näkymään. Vasen napsautus lisää kärkipisteen, oikea sulkee alueen. Sen jälkeen veto siirtää kärkipistettä, sivun napsautus lisää uuden ja oikea napsautus poistaa.",
     "resourceDetail": "Luonnonvaran jäljellä oleva määrä, palautuminen ja louhinnan kehitys.",
     "zoneEdit": {
+      "merge": "Napsauta ensin säilytettävää kaupunginosaa ja sitten siihen liitettävää kaupunginosaa. Poista valinta napsauttamalla ensimmäistä uudelleen.",
       "create": {
         "block": "Maalaa Ctrl+vedolla teiden rajaamia kortteleita: niistä tulee tontteineen uusi kaupunginosa. Muutos tehdään, kun päästät irti. Veto siirtää karttaa, rulla zoomaa.",
         "road": "Maalaa Ctrl+vedolla tien toista puolta: se ja sitä kohti olevat tontit muodostavat uuden kaupunginosan. Muutos tehdään, kun päästät irti. Veto siirtää karttaa, rulla zoomaa."

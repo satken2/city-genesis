@@ -38,6 +38,7 @@
  *     Arterial roads comprise highways and streets belonging to roads (named roads; sections with road_id).
  *     Road name labels follow the arterial road layer (drawn at label_points from GET /api/v1/roads/, rotated to match
  *     the road direction; placement and collision avoidance are in mapLabels.ts).
+ *   - infrastructure: utility centerlines by type, including paths with no flow. Independent of infraSelection.
  *   - transitLines: public transport lines. Draw the actual running geometry along underlying roads/tracks returned by
  *     GET /api/v1/transit/lines/geometry as bands in each line's color, rather than straight segments between stops.
  *     Mark stops with rings. Drawing rules are in transitLineDraw.ts. transitFocusLineId emphasizes one line
@@ -52,7 +53,8 @@
  * Aerial photo (aerialPhoto, tiles in aerialPhoto.ts):
  *   The photo replaces everything it shows inside the city: terrain, coastline, parks, roads, tracks, stations, and buildings
  *   are not drawn. Layers the photo cannot show (districts, parcels, contours, grid, transit lines, heatmaps, infrastructure,
- *   labels, highlights) still follow their settings on top of it.
+ *   labels, highlights) still follow their settings on top of it. Color-coded buildings, roads, and tracks are among them;
+ *   those keeping their normal color are left to the photo.
  *
  * Land outside the city:
  *   For maps with background terrain, fill the distant coastline (GET /api/v1/terrain/background/coastline, a coarse
@@ -81,7 +83,14 @@
  *
  * Parcel metrics (parcelMetric selects "floors" or "land_price"):
  *   Fetch citywide parcel polygons and values from GET /api/v1/city/parcel-metrics/{kind} and draw quantized white-to-red
- *   fills beneath roads and outlines. While active, omit 2D building fills (keeping outlines) so parcel colors remain clear.
+ *   fills beneath roads and outlines. While active, omit 2D building fills in the normal color (keeping outlines) so parcel
+ *   colors remain clear.
+ *
+ * Feature color coding (buildingColoring / roadColoring / parcelColoring; color rules are in featureColors.ts):
+ *   Recolor individual buildings, roads/tracks, and parcels by one item each; all three can be active at once. Features
+ *   without a value keep their normal color. Infrastructure coverage and heatmap sources also recolor buildings and roads
+ *   and take precedence. Parcel colors are drawn like parcel metrics, so do not use both at once. While buildings or roads
+ *   are colored, draw them at every zoom level so the whole city can be compared.
  *
  * Industry agglomeration (industryLocations supplies filtered locations):
  *   Cluster and draw map-symbol SVG markers in screen space above labels so dense hubs scale with counts and expand on zoom.
@@ -117,6 +126,9 @@ import { decodeFloat16Array } from "../terrain/terrainData";
 import { ELEVATION_RAMP, buildTerrainHillshade, terrainReliefColor } from "../terrain/terrainRelief";
 import {
   PARCEL_TEMPORARY,
+  PATH_ELECTRICITY,
+  PATH_WATER,
+  PATH_PIPELINE,
   PATH_MOTORWAY,
   PATH_STREET,
   PATH_WALKWAY,
@@ -162,7 +174,14 @@ import {
 } from "./parcelMetricOverlay";
 export { getParcelMetricRampStops } from "./parcelMetricOverlay";
 export type { ParcelMetricKind, ParcelMetricActiveKind, ParcelMetricStats } from "./parcelMetricOverlay";
+import {
+  buildingColorOf, goodnessScale, groupParcelsByColor, pathColorOf, zoneColorMap,
+  type BuildingColoring, type ParcelColoring, type RoadColoring,
+} from "./featureColors";
+export type { BuildingColoring, ParcelColoring, RoadColoring } from "./featureColors";
+import { INDICATOR_PALETTE_EVENT } from "../../utils/indicatorScale";
 import { drawIndustryOverlay, type IndustryLocation } from "./industryOverlay";
+import { drawResourceAreas, type CityMapResourceArea } from "./resourceOverlay";
 export type { IndustryLocation } from "./industryOverlay";
 
 /* Public types */
@@ -177,6 +196,7 @@ export type CityMapLayerVisibility = {
   allRoads: boolean;
   /** Tracks */
   railways: boolean;
+  infrastructure: boolean;
   /** Public transport lines (actual running geometry along roads/tracks, and stops). */
   transitLines: boolean;
   /** Parcel outlines */
@@ -210,6 +230,7 @@ export const DEFAULT_CITY_MAP_LAYERS: CityMapLayerVisibility = {
   trunkRoads: true,
   allRoads: true,
   railways: true,
+  infrastructure: false,
   transitLines: false,
   parcels: false,
   buildings: true,
@@ -295,11 +316,6 @@ export type CityMapVectors = {
   buildings: CityMapPolygonItem[];
 };
 
-export type CityMapResourceArea = {
-  color: string;
-  polygon: [number, number][];
-};
-
 export type CityMapCanvasProps = {
   apiBaseUrl: string;
   /** Layer visibility. Omitted keys use DEFAULT_CITY_MAP_LAYERS. */
@@ -349,6 +365,10 @@ export type CityMapCanvasProps = {
   parcelMetric?: ParcelMetricKind;
   /** Notification of the parcel metric's citywide range and count for legends. Receives null when hidden. */
   onParcelMetricStats?: (stats: ParcelMetricStats | null) => void;
+  /** Items to color buildings, roads/tracks, and parcels by (null keeps the normal colors). Pass stable objects. */
+  buildingColoring?: BuildingColoring | null;
+  roadColoring?: RoadColoring | null;
+  parcelColoring?: ParcelColoring | null;
   /** Filtered industry locations clustered and plotted as SVG map symbols above map labels. */
   industryLocations?: IndustryLocation[];
   /** 地下資源の範囲。地形の上に重ね、道路や建物はその上に描く。 */
@@ -414,6 +434,8 @@ export type CityMapCanvasProps = {
  * Districts are fetched only when zoneBorders is on, parcels when parcels is on, and buildings when buildings is on.
  */
   onVectorsLoaded?: (vectors: CityMapVectors) => void;
+  /** 地区編集では、親区画と通常の道路・区画を表示範囲の末尾まで取得する。 */
+  districtEditing?: boolean;
   className?: string;
 };
 
@@ -447,9 +469,15 @@ type ApiPathItem = {
   /** District ID when both sides belong to the same district. Roads between two districts and unassigned roads use 0 or less. */
   zone_id?: number;
   /** District IDs for the left side (in the start → end direction) and right side. Unassigned sides use 0 or less. */
+  suburb_block_id?: number;
   left_zone_id?: number;
   right_zone_id?: number;
   status?: number;
+  /** Values for color coding: traffic relative to capacity, passages by VEHICLE_*, travel speed (km/h), and condition (0–1). */
+  utilization?: number;
+  path_traffic?: Record<string, number>;
+  base_speed?: number;
+  durability?: number;
 };
 
 /** Common shape for entities with polygons (parcels, districts, buildings). */
@@ -466,14 +494,21 @@ type ApiPolygonItem = {
   landmark?: number;
   /** Buildings only: wings of a mashup building, with each wing's floor count and floor height (m). */
   sub_buildings?: (SubBuildingPlacement & { floors?: number; height_per_floor?: number })[] | null;
+  /** Buildings only: floor types (SPACE_* bits) and condition (0–1). */
+  space_types?: number;
+  durability?: number;
   /** Parcels only: parcel ID, used for selection and matching caller-provided values. */
   parcel_id?: number;
+  suburb_block_id?: number;
+  suburb_entrance_node_ids?: number[];
   /** Parcels only: parcel type (PARCEL_*). */
   parcel_type?: number;
   /** Parcels only: adjoining path ID (0 or less if none) and which side of the road the parcel is on (PATH_SIDE_*; -1 if undetermined). */
   front_path_id?: number;
   front_path_side?: number;
-  /** Districts only: district ID, used to match district value fills. */
+  /** Parcels only: building categories (BUILDING_* bits) allowed by the building regulations. */
+  allowed_bd_mask?: number;
+  /** Districts: own ID, used to match district value fills. Buildings: ID of the district they belong to. */
   zone_id?: number;
   /** Districts only: identifying color ("#rrggbb"). */
   color?: string | null;
@@ -519,14 +554,18 @@ type VectorState = {
   /** Path2D caches built after data fetching or master data changes. */
   roadBands: RoadBand[];
   railPath: Path2D | null;
-  railSourceBands: { path: Path2D; color: string }[];
-  /** 敷地は芝生を含む。滑走路と誘導路はそれぞれの中心線から実幅で描く。 */
-  runways: { field: Path2D; centerline: Path2D; taxiway: Path2D } | null;
-  /** Building footprints grouped by fill color (normal light gray, source colors, or inside/outside coverage). */
+  infrastructure: Map<number, Path2D>;
+  /** Tracks given a color by heatmap sources or color coding, drawn over railPath. */
+  railColorBands: { path: Path2D; color: string }[];
+  /** Runway and taxiway centerlines stroked at actual width with arterial roads, omitting grass fields. */
+  runways: { centerline: Path2D; taxiway: Path2D } | null;
+  /** Building footprints grouped by fill color (COLOR_BUILDING, or a color from coverage, sources, or color coding). */
   buildingBands: { path: Path2D; color: string }[];
   /** Buildings extruded into simple 3D (excluding parks). */
   buildingSolids: BuildingSolid[];
   parcelPath: Path2D | null;
+  /** Color-coded parcels and their outlines. */
+  parcelFill: Pick<ParcelMetricRender, "bands" | "outlinePath"> | null;
   buildingPath: Path2D | null;
   parkPath: Path2D | null;
   /** Station convex hulls (platforms grouped by station building), drawn as translucent surfaces. */
@@ -677,10 +716,11 @@ const COLOR_STREET = "#c6ced3";
 const COLOR_STREET_TRUNK = "#aab7c1";
 const COLOR_MOTORWAY = "#778896";
 const COLOR_RAIL = "#7c8389";
-/** Runway pavement and its centreline dashes (m), drawn at actual size like roads. */
-const COLOR_RUNWAY = "#8f989e";
-const COLOR_RUNWAY_MARKING = "#ffffff";
-const RUNWAY_DASH_M = [30, 20];
+const INFRASTRUCTURE_COLORS: Record<number, string> = {
+  [PATH_WATER]: "#1072ce",
+  [PATH_ELECTRICITY]: "#d95b00",
+  [PATH_PIPELINE]: "#8547a8",
+};
 /** Color of the dotted city boundary (detailed terrain rectangle), and dot diameter/spacing (screen px, independent of zoom). */
 const COLOR_CITY_BOUNDARY = "#5f666c";
 const CITY_BOUNDARY_DOT_PX = 3;
@@ -744,6 +784,25 @@ const ROADS_REFRESH_DEBOUNCE_MS = 150;
 const CONTOUR_REFINE_ZOOM_THRESHOLD = 6;
 /** Maximum result count for bbox fetches. */
 const FETCH_LIMIT = 10000;
+
+// 地区の輪郭は全市分あるため、区画の取得上限で親区画が抜けると見えている地区を塗れなくなる。
+// 編集に使わない住宅地内部の道路と各戸は、件数を区切る前に除く。
+export async function fetchMapGeometry<T>(
+  url: string, kind: "paths" | "parcels", districtEditing: boolean, signal: AbortSignal
+): Promise<T[]> {
+  type Page = Partial<Record<typeof kind, T[]>> & { next_cursor?: number | null };
+  const items: T[] = [];
+  let cursor: number | null = districtEditing ? 0 : null;
+  do {
+    const pageUrl: string = cursor === null ? url
+      : url + "&filter=" + encodeURIComponent("[suburb_block_id][lte]0") + "&cursor=" + cursor;
+    const page: Page = await fetchApi<Page>(pageUrl, { signal });
+    for (const item of page[kind] ?? []) items.push(item);
+    if (cursor === null || page.next_cursor == null || page.next_cursor <= cursor) break;
+    cursor = page.next_cursor;
+  } while (true);
+  return items;
+}
 
 /** Fallback road widths (m) by path_type before master data loads. */
 const FALLBACK_ROAD_WIDTH: Record<number, number> = {
@@ -1384,10 +1443,14 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       onZoomChange,
       onHeatmapStats,
       onVectorsLoaded,
+      districtEditing = false,
       zoneFill,
       infraSelection = null,
       parcelMetric = "none",
       onParcelMetricStats,
+      buildingColoring = null,
+      roadColoring = null,
+      parcelColoring = null,
       industryLocations,
       resourceAreas,
       aerialPhoto = null,
@@ -1424,8 +1487,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     const vectorsCbRef = useRef<CityMapCanvasProps["onVectorsLoaded"]>(onVectorsLoaded);
     const infraSelectionRef = useRef<InfraSelection | null>(infraSelection);
     const parcelMetricRef = useRef<ParcelMetricKind>(parcelMetric);
+    const buildingColoringRef = useRef<BuildingColoring | null>(buildingColoring);
+    const roadColoringRef = useRef<RoadColoring | null>(roadColoring);
+    const parcelColoringRef = useRef<ParcelColoring | null>(parcelColoring);
     const industryLocationsRef = useRef<IndustryLocation[]>([]);
-    const resourcePathsRef = useRef<{ color: string; path: Path2D }[]>([]);
+    const resourceAreasRef = useRef<CityMapResourceArea[]>([]);
     const aerialRef = useRef<AerialTiles | null>(null);
     const aerialPlaceholderRef = useRef<string | null>(aerialPlaceholder ?? null);
     const masterDataRef = useRef<MasterData | null>(masterData);
@@ -1456,6 +1522,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       ensureHeatmap: () => void;
       ensureInfra: () => void;
       ensureParcelMetric: () => void;
+      ensureAccidentRisk: () => void;
+      rebuildParcelFill: () => void;
       rebuildPathClassification: () => void;
       rebuildZoneFill: () => void;
       rebuildRoadFocus: () => void;
@@ -1525,6 +1593,32 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       engineRef.current?.ensureParcelMetric();
     }, [parcelMetric]);
 
+    /* ---- Building and road color coding changes: regroup shapes by color and redraw. ---- */
+    useEffect(() => {
+      buildingColoringRef.current = buildingColoring;
+      roadColoringRef.current = roadColoring;
+      engineRef.current?.ensureAccidentRisk();
+      engineRef.current?.rebuildPathClassification();
+      engineRef.current?.draw();
+    }, [buildingColoring, roadColoring]);
+
+    useEffect(() => {
+      const recolor = () => {
+        engineRef.current?.rebuildPathClassification();
+        engineRef.current?.draw();
+      };
+      window.addEventListener(INDICATOR_PALETTE_EVENT, recolor);
+      return () => window.removeEventListener(INDICATOR_PALETTE_EVENT, recolor);
+    }, []);
+
+    /* ---- Parcel color coding changes: load parcels, regroup them by color, and redraw. ---- */
+    useEffect(() => {
+      parcelColoringRef.current = parcelColoring;
+      engineRef.current?.ensureVectors();
+      engineRef.current?.rebuildParcelFill();
+      engineRef.current?.draw();
+    }, [parcelColoring]);
+
     /* ---- Industry agglomeration locations: redraw markers above labels. ---- */
     useEffect(() => {
       industryLocationsRef.current = industryLocations ?? [];
@@ -1552,11 +1646,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
     }, [overlayVersion]);
 
     useEffect(() => {
-      // 輪郭の向きが異なる資源エリア同士が重なっても、塗りが相殺されないよう個別に描く。
-      resourcePathsRef.current = resourceAreas?.map((area) => ({
-        color: area.color,
-        path: buildPolygonPath([area], false),
-      })) ?? [];
+      resourceAreasRef.current = resourceAreas ?? [];
       engineRef.current?.draw();
     }, [resourceAreas]);
 
@@ -1636,11 +1726,13 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         zones: [],
         roadBands: [],
         railPath: null,
-        railSourceBands: [],
+        infrastructure: new Map(),
+        railColorBands: [],
         runways: null,
         buildingBands: [],
         buildingSolids: [],
         parcelPath: null,
+        parcelFill: null,
         buildingPath: null,
         parkPath: null,
         stationHullPath: null,
@@ -1677,6 +1769,11 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         generation: number;
         render: ParcelMetricRender | null;
       } = { requestKey: "none", generation: 0, render: null };
+
+      /** Accident risk (0–1) by path_id, fetched separately from paths only while roads are colored by it. */
+      const accidentRisk: { requested: boolean; generation: number; values: Map<number, number> } = {
+        requested: false, generation: 0, values: new Map(),
+      };
       const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
       let vectorTimer: number | null = null;
@@ -1836,13 +1933,19 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         const z = view.zoom;
         const px = (w: number) => w / z; // Convert stroke widths from screen pixels to world units.
+        const buildingsColored = buildingColoringRef.current !== null;
+        const roadsColored = roadColoringRef.current !== null;
         // Layers for what the aerial photo already shows. Labels keep following L.
         const shown: CityMapLayerVisibility = isAerialView
-          ? { ...L, elevation: false, coastline: false, trunkRoads: false, allRoads: false, railways: false, stations: false, buildings: false, buildings3d: false }
+          ? {
+              ...L, elevation: false, coastline: false, stations: false, buildings3d: false,
+              trunkRoads: L.trunkRoads && roadsColored, allRoads: L.allRoads && roadsColored, railways: L.railways && roadsColored,
+              buildings: L.buildings && buildingsColored,
+            }
           : L;
         // Draw detailed shapes only at readable scales. Facility symbols/names use a separate zoom threshold.
-        const showMinorRoads = shown.allRoads && (z > 0.3 || heat.mode === "sources");
-        const showBuildingShapes = shown.buildings && (z > 0.7 || heat.mode === "sources");
+        const showMinorRoads = shown.allRoads && (z > 0.3 || heat.mode === "sources" || roadsColored);
+        const showBuildingShapes = shown.buildings && (z > 0.7 || heat.mode === "sources" || buildingsColored);
         const showParcels = L.parcels && z > 1;
 
         // Land outside the city. Fill outside a city rectangle shrunk by 1 px so boundary pixels extend beneath city land,
@@ -1892,20 +1995,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           ctx.fill(coastPath, "evenodd");
         }
 
-        const resourcePaths = resourcePathsRef.current;
-        if (resourcePaths.length > 0) {
-          ctx.save();
-          // 縮小時は細い資源エリアがにじみで消えないよう、ぼかしも地図と同じ比率で縮める。
-          ctx.filter = `blur(${5 * Math.min(z, 1) * dpr}px)`;
-          ctx.globalAlpha = 0.35;
-          for (const { color, path } of resourcePaths) {
-            ctx.fillStyle = color;
-            ctx.fill(path);
-          }
-          ctx.restore();
-        }
+        drawResourceAreas(ctx, resourceAreasRef.current, z);
 
-        if (showBuildingShapes && vec.parkPath) {
+        if (!isAerialView && showBuildingShapes && vec.parkPath) {
           ctx.fillStyle = COLOR_PARK;
           ctx.fill(vec.parkPath);
         }
@@ -1952,23 +2044,23 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         // Coverage fills. Draw before roads, buildings, and outlines to keep them visible.
         if (infra.coverage) drawCoverageFill(ctx, infra.coverage);
 
-        // Parcel metric fills (floors / land price). Drawn beneath roads and outlines; while active, 2D building
-        // fills are omitted below so parcel colors stay clearly legible across the entire city.
-        const parcelMetricRender = parcelMetricState.render;
-        const hasParcelMetricFill = parcelMetricRender !== null && parcelMetricRender.bands.length > 0;
-        if (hasParcelMetricFill) {
+        // Parcel fills (floors / land price / color coding). Drawn beneath roads and outlines; while active, 2D building
+        // fills in the normal color are omitted below so parcel colors stay clearly legible across the entire city.
+        const parcelFill = parcelMetricState.render ?? vec.parcelFill;
+        const hasParcelFill = parcelFill !== null && parcelFill.bands.length > 0;
+        if (hasParcelFill) {
           ctx.save();
           ctx.globalAlpha = isAerialView ? 0.72 : 0.92;
-          for (const band of parcelMetricRender.bands) {
+          for (const band of parcelFill.bands) {
             ctx.fillStyle = band.color;
             ctx.fill(band.path);
           }
           ctx.restore();
-          if (parcelMetricRender.outlinePath) {
+          if (parcelFill.outlinePath) {
             ctx.strokeStyle = PARCEL_METRIC_OUTLINE;
             ctx.lineWidth = px(0.8);
             ctx.setLineDash([]);
-            ctx.stroke(parcelMetricRender.outlinePath);
+            ctx.stroke(parcelFill.outlinePath);
           }
         }
 
@@ -2012,17 +2104,18 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
 
         // Building footprints (surfaces grouped by fill color, plus thin outlines).
-        // Skip solid 2D fills while a parcel metric overlay is active so parcel colors are not masked.
+        // Skip fills in the normal color where they would mask parcel colors or the aerial photo.
         if (showBuildingShapes && vec.buildingPath) {
-          if (!hasParcelMetricFill) {
-            for (const band of vec.buildingBands) {
-              ctx.fillStyle = band.color;
-              ctx.fill(band.path);
-            }
+          for (const band of vec.buildingBands) {
+            if (band.color === COLOR_BUILDING && (hasParcelFill || isAerialView)) continue;
+            ctx.fillStyle = band.color;
+            ctx.fill(band.path);
           }
-          ctx.strokeStyle = COLOR_BUILDING_BORDER;
-          ctx.lineWidth = px(1);
-          ctx.stroke(vec.buildingPath);
+          if (!isAerialView) {
+            ctx.strokeStyle = COLOR_BUILDING_BORDER;
+            ctx.lineWidth = px(1);
+            ctx.stroke(vec.buildingPath);
+          }
         }
 
         ctx.lineJoin = "round";
@@ -2034,7 +2127,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const dimmed = focus.focusDimOthers && (vec.focusPath !== null || vec.previewPath !== null);
         if (dimmed) ctx.globalAlpha = FOCUS_DIM_ALPHA;
         for (const band of vec.roadBands) {
-          if (!(band.trunk ? shown.trunkRoads : showMinorRoads)) continue;
+          if (!(band.trunk ? shown.trunkRoads : showMinorRoads) || (isAerialView && !band.color)) continue;
           const color = band.color ?? (band.kind === "motorway" ? COLOR_MOTORWAY
             : band.trunk ? COLOR_STREET_TRUNK : COLOR_STREET);
           ctx.fillStyle = color;
@@ -2045,29 +2138,19 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             ctx.stroke(band.path);
           }
         }
-        if (shown.trunkRoads && vec.runways) {
-          ctx.fillStyle = "#a3ba88";
-          ctx.fill(vec.runways.field);
-          ctx.strokeStyle = COLOR_RUNWAY;
+        if (!isAerialView && shown.trunkRoads && vec.runways) {
+          ctx.strokeStyle = COLOR_STREET_TRUNK;
           ctx.lineWidth = RUNWAY_TAXIWAY_WIDTH_M;
           ctx.stroke(vec.runways.taxiway);
           ctx.lineWidth = Math.max(RUNWAY_BODY_WIDTH_M, px(1));
           ctx.stroke(vec.runways.centerline);
-          if (RUNWAY_BODY_WIDTH_M * z >= 1) {
-            // Centreline dashes at actual size, kept at least 1 px wide so they stay visible when zoomed out.
-            ctx.strokeStyle = COLOR_RUNWAY_MARKING;
-            ctx.lineWidth = Math.max(1, px(1));
-            ctx.setLineDash(RUNWAY_DASH_M);
-            ctx.stroke(vec.runways.centerline);
-            ctx.setLineDash([]);
-          }
         }
         if (shown.railways && vec.railPath) {
           ctx.strokeStyle = COLOR_RAIL;
           ctx.lineWidth = px(1.6);
           ctx.setLineDash([]);
-          ctx.stroke(vec.railPath);
-          for (const band of vec.railSourceBands) {
+          if (!isAerialView) ctx.stroke(vec.railPath);
+          for (const band of vec.railColorBands) {
             ctx.strokeStyle = band.color;
             ctx.stroke(band.path);
           }
@@ -2076,6 +2159,21 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
 
         // Simple 3D buildings overlap roads/tracks, so draw after them and before reading overlays (lines, highlights, labels).
         if (showBuildingShapes && shown.buildings3d) drawBuildingSolids();
+
+        // 送電線は開発プレビューの道路と色が近いため、縮尺によらず破線で区別する。
+        if (L.infrastructure) {
+          ctx.save();
+          for (const [type, path] of vec.infrastructure) {
+            ctx.setLineDash(type === PATH_ELECTRICITY ? [px(7), px(4)] : []);
+            ctx.strokeStyle = "rgba(255,255,255,0.85)";
+            ctx.lineWidth = px(4);
+            ctx.stroke(path);
+            ctx.strokeStyle = INFRASTRUCTURE_COLORS[type];
+            ctx.lineWidth = px(2.5);
+            ctx.stroke(path);
+          }
+          ctx.restore();
+        }
 
         // Public transport lines (bands along actual roads/tracks and stops), above tracks/roads and below overlays.
         const variant = transitVariantRef.current;
@@ -2140,7 +2238,10 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           }
         }
 
-        if (L.labels) {
+        // Resource names belong to the resource areas, so they appear regardless of the labels layer.
+        if (!L.labels) {
+          drawMapLabels(ctx, view, canvasW, canvasH, [], [], [], resourceAreasRef.current);
+        } else {
           const places = vec.places.filter((place) => place.station ? L.stations : L.buildings);
           if (L.interchanges) {
             for (const ic of vec.interchanges) {
@@ -2158,7 +2259,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
               }
             }
           }
-          drawMapLabels(ctx, view, canvasW, canvasH, vec.zones, places, roadLabels);
+          drawMapLabels(ctx, view, canvasW, canvasH, vec.zones, places, roadLabels, resourceAreasRef.current);
         }
 
         // Clustered industry map symbols, drawn above labels and below parent interaction overlays.
@@ -2464,6 +2565,26 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         }
       };
 
+      const loadAccidentRisk = async () => {
+        const requested = roadColoringRef.current === "accidentRisk";
+        if (accidentRisk.requested === requested) return;
+        accidentRisk.requested = requested;
+        const generation = ++accidentRisk.generation;
+        accidentRisk.values.clear();
+        if (!requested) return;
+        try {
+          const data = await fetchApi<{ path_ids: number[]; risks: number[] }>(
+            buildApiUrl(apiBaseUrl, "/api/v1/paths/accident-risk"), { signal: abort.signal });
+          if (disposed || generation !== accidentRisk.generation) return;
+          data.path_ids.forEach((id, i) => accidentRisk.values.set(id, data.risks[i]));
+          rebuildPathClassification();
+          draw();
+        } catch (err) {
+          if (accidentRisk.generation === generation) accidentRisk.requested = false;
+          if (!abort.signal.aborted) console.warn("[CityMapCanvas] failed to load accident risk:", err);
+        }
+      };
+
       /**
  * Fetch infrastructure display data. Fetch networks and coverage in parallel and discard stale responses
  * after the goods or reload generation changes.
@@ -2509,9 +2630,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const L = layersRef.current;
         const kinds: VectorKind[] = [];
         const focus = roadFocusRef.current;
-        if (L.trunkRoads || L.allRoads || L.railways || L.stations
+        if (L.trunkRoads || L.allRoads || L.railways || L.stations || L.infrastructure
           || (focus.focusPathIds?.length ?? 0) > 0 || (focus.previewPathIds?.length ?? 0) > 0) kinds.push("paths");
-        if (L.parcels) kinds.push("parcels");
+        if (L.parcels || parcelColoringRef.current) kinds.push("parcels");
         if (L.buildings) kinds.push("buildings");
         // Show district name labels independently of boundary visibility.
         kinds.push("zones");
@@ -2519,6 +2640,15 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         if (L.interchanges) kinds.push("interchanges");
         if (L.trunkRoads) kinds.push("roads");
         return kinds;
+      };
+
+      const rebuildParcelFill = () => {
+        const coloring = parcelColoringRef.current;
+        const groups = coloring && groupParcelsByColor(vec.parcels, coloring, vec.zones);
+        vec.parcelFill = groups && {
+          bands: [...groups].map(([color, parcels]) => ({ path: buildPolygonPath(parcels, false), color })),
+          outlinePath: buildPolygonPath([...groups.values()].flat(), false),
+        };
       };
 
       /** Build centerlines for highlighted sections and candidates from fetched paths. */
@@ -2581,14 +2711,19 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         const sourceBin = (value: number | undefined) => heat.mode === "sources" && value && value > 0
           ? Math.min(HEATMAP_BIN_COUNT - 1, Math.floor(value * HEATMAP_BIN_COUNT)) : -1;
         const coverage = infra.coverage;
-        // Building fill color, shared by 2D footprints and simple 3D roofs. Parks remain green unless coverage/source colors apply.
+        const buildingColoring = buildingColoringRef.current;
+        const roadColoring = roadColoringRef.current;
+        const goodness = goodnessScale();
+        const zoneColors = zoneColorMap(vec.zones);
+        // Building fill color, shared by 2D footprints and simple 3D roofs. Parks remain green unless another color applies.
         const buildingColor = (building: ApiPolygonItem): string | null => {
           const id = building.agent_id ?? 0;
           if (coverage?.covered.has(id)) return COVERAGE_IN_RANGE_COLOR;
           if (coverage?.uncovered.has(id)) return COVERAGE_OUT_OF_RANGE_COLOR;
           const bin = sourceBin(heat.buildingValues.get(id));
           if (bin >= 0) return heat.binColors[bin];
-          return isPark(building) ? null : COLOR_BUILDING;
+          return (buildingColoring && buildingColorOf(building, buildingColoring, goodness, zoneColors))
+            ?? (isPark(building) ? null : COLOR_BUILDING);
         };
         const colorGroups = new Map<string, BuildingBody[]>();
         const wallColors = new Map<string, string>();
@@ -2614,7 +2749,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           }
         }
         vec.buildingBands = [...colorGroups].map(([color, items]) => ({ path: buildPolygonPath(items, true), color }));
-        const railBins = new Map<number, Path2D>();
+        const railColors = new Map<string, Path2D>();
         const bands = new Map<string, RoadBand>();
         const roadTypes = [PATH_STREET, PATH_MOTORWAY, PATH_WALKWAY];
         const widthOf = (p: ApiPathItem) => md?.paths?.[p.path_variant]?.width ?? FALLBACK_ROAD_WIDTH[p.path_type] ?? 8;
@@ -2653,6 +2788,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           return { width: Math.min(widthOf(p), widthOf(other)), normal: [-dz / length * sign, dx / length * sign] };
         };
         const rail = new Path2D();
+        vec.infrastructure.clear();
         let hasRail = false;
         let runways: VectorState["runways"] = null;
 
@@ -2666,13 +2802,21 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           const append = p.curved
             ? (target: Pick<Path2D, "moveTo" | "lineTo" | "bezierCurveTo">, ap: [number, number][]) => appendSmoothPolyline(target, ap, controls)
             : appendPolyline;
+          if (INFRASTRUCTURE_COLORS[p.path_type]) {
+            const path = vec.infrastructure.get(p.path_type) ?? new Path2D();
+            append(path, pts);
+            vec.infrastructure.set(p.path_type, path);
+            continue;
+          }
           const bin = sourceBin(heat.pathValues.get(p.path_id));
+          const color = bin >= 0 ? heat.binColors[bin]
+            : roadColoring && pathColorOf(p, roadColoring, goodness, zoneColors, accidentRisk.values);
           if (p.path_type === PATH_TRACK) {
             append(rail, pts);
-            if (bin >= 0) {
-              const sourcePath = railBins.get(bin) ?? new Path2D();
-              append(sourcePath, pts);
-              railBins.set(bin, sourcePath);
+            if (color) {
+              const colorPath = railColors.get(color) ?? new Path2D();
+              append(colorPath, pts);
+              railColors.set(color, colorPath);
             }
             hasRail = true;
           } else if (p.path_type === PATH_RUNWAY) {
@@ -2682,12 +2826,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             const ux = (endX - x) / length, uz = (endZ - z) / length;
             const at = (s: number, right: number): [number, number] =>
               [x + ux * s + uz * right, z + uz * s - ux * right];
-            runways ??= { field: new Path2D(), centerline: new Path2D(), taxiway: new Path2D() };
+            runways ??= { centerline: new Path2D(), taxiway: new Path2D() };
             const parallel = p.path_variant === RUNWAY_WITH_TAXIWAY;
             const axis = parallel ? -RUNWAY_AXIS_LEFT_M : 0;
-            const width = widthOf(p);
-            const polygon = p.polygon && p.polygon.length >= 3 ? p.polygon : roadSurface(pts, width, width, width);
-            runways.field.addPath(buildPolygonPath([{ polygon }], false));
             appendPolyline(runways.centerline, [at(0, axis), at(length, axis)]);
             if (parallel && length > 3 * RUNWAY_TAXIWAY_WIDTH_M) {
               const taxi = RUNWAY_TAXIWAY_RIGHT_M, turn = Math.min(35, length * .22);
@@ -2708,10 +2849,10 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
             const trunk = p.path_type === PATH_MOTORWAY || hasRoad(p.road_id);
             const kind: RoadBandKind = p.path_type === PATH_MOTORWAY ? "motorway" : "street";
             const width = master?.width ?? FALLBACK_ROAD_WIDTH[p.path_type] ?? 8;
-            const key = `${kind}:${trunk ? 1 : 0}:${width}:${bin}`;
+            const key = `${kind}:${trunk ? 1 : 0}:${width}:${color ?? ""}`;
             let band = bands.get(key);
             if (!band) {
-              band = { kind, trunk, width, path: new Path2D(), surface: new Path2D(), color: bin >= 0 ? heat.binColors[bin] : undefined };
+              band = { kind, trunk, width, path: new Path2D(), surface: new Path2D(), color: color ?? undefined };
               bands.set(key, band);
             }
             append(band.path, pts);
@@ -2732,7 +2873,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         vec.roadBands = [...bands.values()].sort((a, b) => rank(a) - rank(b));
         vec.railPath = hasRail ? rail : null;
         vec.runways = runways;
-        vec.railSourceBands = [...railBins].map(([bin, path]) => ({ path, color: heat.binColors[bin] }));
+        vec.railColorBands = [...railColors].map(([color, path]) => ({ path, color }));
         // Stations (convex hulls of platforms grouped by station building). The platform_width check requires
         // master data, so rebuild at the same time as road classification.
         vec.stationHullPath = buildStationHullPath(vec.paths, md);
@@ -2832,11 +2973,9 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
                 `/api/v1/${kind}?limit=${FETCH_LIMIT}&bbox=${encodeURIComponent(bbox)}`
               );
               if (kind === "paths") {
-                const data = await fetchApi<{ paths: ApiPathItem[] }>(url, { signal: abort.signal });
-                vec.paths = data.paths ?? [];
+                vec.paths = await fetchMapGeometry(url, kind, districtEditing, abort.signal);
               } else if (kind === "parcels") {
-                const data = await fetchApi<{ parcels: ApiPolygonItem[] }>(url, { signal: abort.signal });
-                vec.parcels = data.parcels ?? [];
+                vec.parcels = await fetchMapGeometry(url, kind, districtEditing, abort.signal);
                 // 暫定利用区画は開発前の農地用の枠であり、通常区画の区画線レイヤーには描かない。
                 vec.parcelPath = buildPolygonPath(
                   vec.parcels.filter((p) => p.parcel_type !== PARCEL_TEMPORARY),
@@ -2850,7 +2989,12 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           );
           if (disposed) return;
           // Classification builds both street and building geometry. Run it once with the complete batch.
-          if (kinds.includes("paths") || kinds.includes("buildings")) rebuildPathClassification();
+          const zonesChanged = kinds.includes("zones") || kinds.includes("districts");
+          const zoneColors = buildingColoringRef.current?.mode === "zone" || roadColoringRef.current === "zone";
+          if (kinds.includes("paths") || kinds.includes("buildings") || (zonesChanged && zoneColors)) {
+            rebuildPathClassification();
+          }
+          if (zonesChanged || kinds.includes("parcels")) rebuildParcelFill();
           for (const k of kinds) vec.fetchedKinds.add(k === "districts" ? "zones" : k);
           vec.fetchedBounds = bounds;
           draw();
@@ -3136,6 +3280,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         infra.generation++;
         parcelMetricState.requestKey = "none";
         parcelMetricState.generation++;
+        accidentRisk.requested = false;
+        accidentRisk.generation++;
         void (async () => {
           await Promise.all([loadSettings(), loadCoastline(), loadBackgroundLand(), loadReclaimedLands()]);
           if (disposed) return;
@@ -3144,6 +3290,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
           void loadHeatmap(heatmapRef.current);
           void loadInfra();
           void loadParcelMetric(parcelMetricRef.current);
+          void loadAccidentRisk();
           draw();
         })();
       };
@@ -3225,6 +3372,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         void loadHeatmap(heatmapRef.current);
         void loadInfra();
         void loadParcelMetric(parcelMetricRef.current);
+        void loadAccidentRisk();
         draw();
       })();
 
@@ -3246,6 +3394,8 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
         ensureHeatmap,
         ensureInfra: () => { void loadInfra(); },
         ensureParcelMetric: () => { void loadParcelMetric(parcelMetricRef.current); },
+        ensureAccidentRisk: () => { void loadAccidentRisk(); },
+        rebuildParcelFill,
         rebuildPathClassification,
         rebuildZoneFill,
         rebuildRoadFocus,
@@ -3274,7 +3424,7 @@ export const CityMapCanvas = forwardRef<CityMapCanvasHandle, CityMapCanvasProps>
       };
       // Compare initialBounds using a value-based key (boundsKey).
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [apiBaseUrl, interactive, boundsKey]);
+    }, [apiBaseUrl, interactive, boundsKey, districtEditing]);
 
     /*
  * ---- Animation overlay rAF loop ----

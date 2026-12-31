@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "ถนนสายหลัก",
       "allRoads": "ถนนทั้งหมด",
+      "infrastructure": "โครงข่ายสาธารณูปโภค",
       "parcels": "แปลงที่ดิน",
       "buildings": "อาคาร",
       "buildings3d": "แสดงอาคารแบบ 3D",
@@ -90,7 +91,8 @@
       "elevation": "ระดับความสูง",
       "contours": "เส้นชั้นความสูง",
       "grid": "ตาราง",
-      "labels": "ป้ายชื่อ"
+      "labels": "ป้ายชื่อ",
+      "resources": "ทรัพยากรใต้ดิน"
     },
     "overlay": {
       "title": "โอเวอร์เลย์",
@@ -99,13 +101,19 @@
       "transitAll": "ทั้งหมด",
       "heatmap": "ฮีตแมป",
       "infra": "สาธารณูปโภค",
-      "resources": "ทรัพยากรใต้ดิน",
       "industry": "อุตสาหกรรม",
       "floors": "จำนวนชั้น",
-      "landPrice": "ราคาที่ดิน"
+      "landPrice": "ราคาที่ดิน",
+      "buildable": "แปลงที่ดินที่ก่อสร้างได้",
+      "parcelZone": "เขตของแปลงที่ดิน"
     },
-    "resources": {
-      "noData": "เมืองนี้ไม่มีทรัพยากรใต้ดิน"
+    "coloring": {
+      "floor": "ประเภทพื้นที่",
+      "accidentRisk": "ความเสี่ยงอุบัติเหตุ",
+      "low": "ต่ำ",
+      "high": "สูง",
+      "few": "น้อย",
+      "many": "มาก"
     },
     "heatmap": {
       "sources": "แหล่งกำเนิด",

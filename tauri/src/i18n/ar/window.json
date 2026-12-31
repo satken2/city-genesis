@@ -81,6 +81,7 @@
     "layers": {
       "trunkRoads": "الطرق الرئيسية",
       "allRoads": "كل الطرق",
+      "infrastructure": "شبكات البنية التحتية",
       "parcels": "قطع الأراضي",
       "buildings": "المباني",
       "buildings3d": "عرض المباني ثلاثي الأبعاد",
@@ -90,7 +91,8 @@
       "elevation": "الارتفاع",
       "contours": "خطوط الكنتور",
       "grid": "الشبكة",
-      "labels": "التسميات"
+      "labels": "التسميات",
+      "resources": "الموارد الجوفية"
     },
     "overlay": {
       "title": "الطبقة المعروضة",
@@ -99,13 +101,19 @@
       "transitAll": "الكل",
       "heatmap": "خريطة حرارية",
       "infra": "البنية التحتية",
-      "resources": "الموارد الجوفية",
       "industry": "الصناعات",
       "floors": "الطوابق",
-      "landPrice": "سعر الأرض"
+      "landPrice": "سعر الأرض",
+      "buildable": "قطع الأراضي القابلة للبناء",
+      "parcelZone": "أحياء قطع الأراضي"
     },
-    "resources": {
-      "noData": "لا توجد موارد جوفية في هذه المدينة"
+    "coloring": {
+      "floor": "نوع الطابق",
+      "accidentRisk": "خطر الحوادث",
+      "low": "منخفض",
+      "high": "مرتفع",
+      "few": "قليل",
+      "many": "كثير"
     },
     "heatmap": {
       "sources": "المصادر",

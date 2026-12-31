@@ -9,3 +9,7 @@ const RESOURCE_COLORS: Record<number, string> = {
 };
 
 export const resourceColor = (productId: number) => RESOURCE_COLORS[productId] ?? "#808080";
+
+/** Darker shade for names written over an area filled with the resource color. */
+export const resourceNameColor = (productId: number) =>
+  `rgb(${resourceColor(productId).match(/[0-9a-f]{2}/gi)!.map((hex) => Math.round(parseInt(hex, 16) * 0.55)).join(", ")})`;
