@@ -300,7 +300,7 @@ public class RoadPath : IPathMeshGenerator
         SuspensionBridgeGenerator.Generate(container, points, pathData, width);
 
         // Generate collider mesh.
-        Mesh colliderMesh = BuildColliderMeshFromSpline(spline, width);
+        Mesh colliderMesh = BuildColliderMeshFromSpline(spline, width, heightOffset: RoadPartHeights.COLLIDER_ABOVE_SPLINE);
         if (colliderMesh != null)
         {
             colliderMesh.name = $"RoadCollider_{pathData.path_id}";
@@ -1125,9 +1125,9 @@ public class RoadPath : IPathMeshGenerator
     /// lateralOffset shifts its center horizontally right
     /// (Cross(up, forward)). For asymmetric paths such as stations with platforms
     /// projecting on one side, use width=full width (tracks+platforms), lateralOffset=center displacement
-    /// to create an asymmetric collider.
+    /// to create an asymmetric collider. heightOffset raises the strip above the spline.
     /// </summary>
-    public static Mesh BuildColliderMeshFromSpline(SplineComputer spline, float width, float lateralOffset = 0f)
+    public static Mesh BuildColliderMeshFromSpline(SplineComputer spline, float width, float lateralOffset = 0f, float heightOffset = 0f)
     {
         try
         {
@@ -1142,7 +1142,7 @@ public class RoadPath : IPathMeshGenerator
             {
                 double percent = (double)i / (sampleCount - 1);
                 SplineSample sample = spline.Evaluate(percent);
-                Vector3 position = sample.position;
+                Vector3 position = sample.position + Vector3.up * heightOffset;
                 if (lateralOffset != 0f)
                 {
                     // Use horizontal right so terrain slopes do not shift the strip sideways.
@@ -2292,11 +2292,12 @@ public class RoadPath : IPathMeshGenerator
     private Mesh BuildColliderMeshForSegments(List<Vector3> points, float width)
     {
         List<CombineInstance> combineInstances = new List<CombineInstance>();
+        Vector3 lift = Vector3.up * RoadPartHeights.COLLIDER_ABOVE_SPLINE;
 
         for (int i = 0; i < points.Count - 1; i++)
         {
-            Vector3 segStart = points[i];
-            Vector3 segEnd = points[i + 1];
+            Vector3 segStart = points[i] + lift;
+            Vector3 segEnd = points[i + 1] + lift;
             if (Vector3.Distance(segStart, segEnd) < 0.01f) continue;
 
             List<Vector3> segPoints = new List<Vector3> { segStart, segEnd };

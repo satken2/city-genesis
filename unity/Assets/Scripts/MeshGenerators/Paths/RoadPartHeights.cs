@@ -53,6 +53,12 @@ public static class RoadPartHeights
     public const float WALL_ABOVE_SPLINE = 0.1f;
 
     /// <summary>
+    /// Picking-collider height of roads above spline. A planned road joined to another road is drawn at its excavated design height
+    /// before the ground is excavated, so its spline lies below the terrain.
+    /// </summary>
+    public const float COLLIDER_ABOVE_SPLINE = 0.5f;
+
+    /// <summary>
     /// Height above spline of track parts (two rails+sleepers for one track) and
     /// intersection rail-connector bottoms (rail). Place 2cm above bed body top (BODY_ABOVE_SPLINE)
     /// to avoid Z-fighting.
