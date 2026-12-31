@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "請確認遊戲平衡變更。",
     "SCENARIO_UPLOAD_UNCONFIGURED": "尚未設定上傳位址。",
     "SCENARIO_UPLOAD_FAILED": "上傳失敗。本機場景仍已儲存。",
+    "SCENARIO_DOWNLOAD_FAILED": "場景下載失敗。請檢查網路連線和磁碟空間，然後再試一次。",
     "SCENARIO_METADATA_REQUIRED": "請輸入英文標題和作者。",
     "SCENARIO_PACKAGE_INVALID": "無法讀取圖片。請選擇 10MB 以下的圖片。",
     "SCENARIO_REQUIRED": "請選取場景。",

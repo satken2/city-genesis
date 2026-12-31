@@ -199,6 +199,7 @@
     "loading": "Se încarcă…",
     "noScenarios": "Nu există scenarii disponibile",
     "starting": "Se pornește…",
+    "downloading": "Se descarcă {{received}} / {{total}}",
     "startFailed": "Pornirea a eșuat",
     "confirmTitle": "Confirmă setările jocului",
     "confirmStartTitle": "Începi jocul?",

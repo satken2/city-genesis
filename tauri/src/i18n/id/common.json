@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Perubahan keseimbangan permainan perlu dikonfirmasi.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Tujuan unggahan belum diatur.",
     "SCENARIO_UPLOAD_FAILED": "Gagal mengunggah. Data lokal tetap tersimpan.",
+    "SCENARIO_DOWNLOAD_FAILED": "Gagal mengunduh skenario. Periksa koneksi internet dan ruang kosong, lalu coba lagi.",
     "SCENARIO_METADATA_REQUIRED": "Masukkan judul dan nama pembuat dalam bahasa Inggris.",
     "SCENARIO_PACKAGE_INVALID": "Gambar tidak dapat dimuat. Pilih gambar berukuran 10 MB atau kurang.",
     "SCENARIO_REQUIRED": "Pilih skenario.",

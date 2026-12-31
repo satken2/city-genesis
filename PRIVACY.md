@@ -2,7 +2,7 @@ English | [日本語 (original)](PRIVACY.ja.md)
 
 # City Genesis Privacy Policy
 
-Last updated: November 11, 2026
+Last updated: December 31, 2026
 
 This policy explains what information Sato Kenta ("the developer") receives in connection with the game "City Genesis" ("the game") and how that information is handled.
 
@@ -14,6 +14,8 @@ Each time the Steam version of the game starts, it communicates with the develop
 - The list of the developer's Steam apps that the account owns (the game, the Playtest, and DLC)
 - The IP address the request came from and the time of the request
 
+When you select one of the game's scenarios or terrains in the New Game list and its data is not on your PC yet, the game downloads it from the developer's download server. The server receives the IP address the request came from, the time of the request, and the name of the downloaded file.
+
 Authentication uses a temporary ticket issued by Steam. The ticket is used only for the check and is not stored.
 
 The game does not ask you to create an account and does not receive your name, email address, postal address, or payment information. Steam handles purchases and payments. The game shows no advertising and has no feature that sends analytics or crash reports to the developer.
@@ -24,6 +26,7 @@ The information is used only for the following purposes:
 
 - To confirm that you own the game and its DLC, and to make the DLC you own available
 - To prevent unauthorized use and to investigate authentication failures
+- To deliver scenario and terrain data
 
 It is not used for advertising or marketing, and it is not sold.
 
@@ -36,6 +39,7 @@ The authentication result (including your SteamID and the list of owned apps) is
 ## External services
 
 - **Google Cloud** (Google LLC): Used to operate the authentication server. The server is located in the Tokyo region, but records may be stored on servers outside Japan, such as in the United States. See [Google Cloud Privacy](https://cloud.google.com/privacy) for details.
+- **Cloudflare** (Cloudflare, Inc.): Used to deliver scenario and terrain data. Its servers are located around the world, and requests are handled by a server near you. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/) for details.
 - **Steam** (Valve Corporation): Purchase and delivery of the game, and Steam features such as the overlay and the Workshop, are handled under the [Steam Privacy Policy](https://store.steampowered.com/privacy_agreement/).
 
 Except as required by law, the developer does not share the information it receives with third parties.

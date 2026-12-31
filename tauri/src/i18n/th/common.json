@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "ต้องยืนยันการเปลี่ยนแปลงสมดุลของเกม",
     "SCENARIO_UPLOAD_UNCONFIGURED": "ยังไม่ได้ตั้งค่าปลายทางอัปโหลด",
     "SCENARIO_UPLOAD_FAILED": "อัปโหลดไม่สำเร็จ ข้อมูลในเครื่องยังบันทึกไว้อยู่",
+    "SCENARIO_DOWNLOAD_FAILED": "ดาวน์โหลดฉากไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและพื้นที่ว่าง แล้วลองอีกครั้ง",
     "SCENARIO_METADATA_REQUIRED": "โปรดป้อนชื่อเรื่องและชื่อผู้สร้างเป็นภาษาอังกฤษ",
     "SCENARIO_PACKAGE_INVALID": "โหลดรูปภาพไม่ได้ โปรดเลือกรูปภาพขนาดไม่เกิน 10MB",
     "SCENARIO_REQUIRED": "โปรดเลือกฉาก",

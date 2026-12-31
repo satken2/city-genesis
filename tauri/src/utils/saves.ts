@@ -49,6 +49,8 @@ export type ScenarioEntry = CommonSaveEntry & {
   origin?: ScenarioOrigin;
   tag?: ScenarioTag | null;
   read_only?: boolean;
+  /** Bytes to download before a bundled scenario can start (startScenarioDownload); null once it is ready. */
+  download_size?: number | null;
   /** Whether the official signature is valid. */
   official?: boolean;
   /** Description and initial city name: author-written multilingual text; resolveLocalizedText selects the display language. */
@@ -80,6 +82,29 @@ export type ScenarioStartOption = "play_mode" | "city_name" | "language" | "simu
 
 /** Available asset packs (owned and installed), excluding standard. */
 export type AssetPackEntry = { pack_id: string; display_name: LocalizedText };
+
+/** State of one scenario download run by the core (/api/v1/scenarios/download). */
+export type ScenarioDownload = {
+  scenario_id: string;
+  status: "running" | "done" | "failed";
+  received: number;
+  total: number;
+  code: string | null;
+};
+
+/** Have the core download a bundled scenario in the background. It keeps running after the window closes. */
+export function startScenarioDownload(apiBaseUrl: string, scenarioId: string): Promise<ScenarioDownload> {
+  return fetchApi<ScenarioDownload>(buildApiUrl(apiBaseUrl, "/api/v1/scenarios/download"), {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scenario_id: scenarioId }),
+  });
+}
+
+/** Downloads started since the core launched, keyed by scenario ID. */
+export async function fetchScenarioDownloads(apiBaseUrl: string): Promise<Record<string, ScenarioDownload>> {
+  const { downloads } = await fetchApi<{ downloads: ScenarioDownload[] }>(
+    buildApiUrl(apiBaseUrl, "/api/v1/scenarios/download"), { cache: "no-store" });
+  return Object.fromEntries(downloads.map(state => [state.scenario_id, state]));
+}
 
 export async function fetchAssetPacks(apiBaseUrl: string): Promise<AssetPackEntry[]> {
   const { asset_packs } = await fetchApi<{ asset_packs: AssetPackEntry[] }>(buildApiUrl(apiBaseUrl, "/api/v1/system/asset_packs"), { cache: "reload" });

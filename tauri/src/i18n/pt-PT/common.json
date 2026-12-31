@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "É necessário confirmar a alteração ao equilíbrio do jogo.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Não está definido nenhum destino de envio.",
     "SCENARIO_UPLOAD_FAILED": "Não foi possível enviar. Os dados locais continuam guardados.",
+    "SCENARIO_DOWNLOAD_FAILED": "Não foi possível transferir o cenário. Verifique a ligação à Internet e o espaço livre e tente novamente.",
     "SCENARIO_METADATA_REQUIRED": "Introduza o título em inglês e o nome do autor.",
     "SCENARIO_PACKAGE_INVALID": "Não é possível carregar a imagem. Escolha uma imagem com 10 MB ou menos.",
     "SCENARIO_REQUIRED": "Selecione um cenário.",

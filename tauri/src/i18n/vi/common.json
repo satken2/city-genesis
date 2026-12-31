@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Cần xác nhận thay đổi cân bằng trò chơi.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Chưa thiết lập nơi tải lên.",
     "SCENARIO_UPLOAD_FAILED": "Không tải lên được. Dữ liệu trên máy vẫn được lưu.",
+    "SCENARIO_DOWNLOAD_FAILED": "Không tải xuống được kịch bản. Hãy kiểm tra kết nối internet và dung lượng trống rồi thử lại.",
     "SCENARIO_METADATA_REQUIRED": "Hãy nhập tiêu đề tiếng Anh và tên tác giả.",
     "SCENARIO_PACKAGE_INVALID": "Không thể tải ảnh. Hãy chọn ảnh dung lượng tối đa 10 MB.",
     "SCENARIO_REQUIRED": "Hãy chọn kịch bản.",

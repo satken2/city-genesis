@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Vahvista pelitasapainon muutos.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Lähetyskohdetta ei ole määritetty.",
     "SCENARIO_UPLOAD_FAILED": "Lataus palvelimelle epäonnistui. Paikallinen skenaario on yhä tallessa.",
+    "SCENARIO_DOWNLOAD_FAILED": "Skenaarion lataaminen epäonnistui. Tarkista internetyhteys ja vapaa levytila ja yritä uudelleen.",
     "SCENARIO_METADATA_REQUIRED": "Anna englanninkielinen nimi ja tekijä.",
     "SCENARIO_PACKAGE_INVALID": "Kuvaa ei voi ladata. Valitse enintään 10 Mt:n kuva.",
     "SCENARIO_REQUIRED": "Valitse skenaario.",

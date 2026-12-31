@@ -199,6 +199,7 @@
     "loading": "جارٍ التحميل...",
     "noScenarios": "لا توجد سيناريوهات متاحة",
     "starting": "جارٍ البدء...",
+    "downloading": "جارٍ التنزيل {{received}} / {{total}}",
     "startFailed": "تعذّر البدء",
     "confirmTitle": "تأكيد إعدادات اللعبة",
     "confirmStartTitle": "هل تريد بدء اللعبة؟",

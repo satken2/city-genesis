@@ -199,6 +199,7 @@
     "loading": "Chargement...",
     "noScenarios": "Aucun scénario disponible",
     "starting": "Démarrage...",
+    "downloading": "Téléchargement {{received}} / {{total}}",
     "startFailed": "Échec du démarrage",
     "confirmTitle": "Confirmation des réglages de la partie",
     "confirmStartTitle": "Démarrer la partie ?",

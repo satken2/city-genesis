@@ -199,6 +199,7 @@
     "loading": "Indlæser…",
     "noScenarios": "Der er ingen tilgængelige scenarier",
     "starting": "Starter…",
+    "downloading": "Downloader {{received}} / {{total}}",
     "startFailed": "Kunne ikke starte",
     "confirmTitle": "Bekræft spilindstillinger",
     "confirmStartTitle": "Vil du starte spillet?",

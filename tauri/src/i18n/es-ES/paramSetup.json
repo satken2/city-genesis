@@ -199,6 +199,7 @@
     "loading": "Cargando...",
     "noScenarios": "No hay escenarios disponibles",
     "starting": "Iniciando...",
+    "downloading": "Descargando {{received}} / {{total}}",
     "startFailed": "No se pudo iniciar",
     "confirmTitle": "Confirmación de la configuración del juego",
     "confirmStartTitle": "¿Iniciar la partida?",

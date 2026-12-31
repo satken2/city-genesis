@@ -199,6 +199,7 @@
     "loading": "กำลังโหลด...",
     "noScenarios": "ไม่มีฉากที่ใช้ได้",
     "starting": "กำลังเริ่ม...",
+    "downloading": "กำลังดาวน์โหลด {{received}} / {{total}}",
     "startFailed": "เริ่มไม่สำเร็จ",
     "confirmTitle": "ยืนยันการตั้งค่าเกม",
     "confirmStartTitle": "ต้องการเริ่มเกมหรือไม่",

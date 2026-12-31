@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Perubahan keseimbangan permainan perlu disahkan.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Destinasi muat naik belum ditetapkan.",
     "SCENARIO_UPLOAD_FAILED": "Gagal memuat naik. Data tempatan anda masih tersimpan.",
+    "SCENARIO_DOWNLOAD_FAILED": "Gagal memuat turun senario. Semak sambungan internet dan ruang kosong cakera, kemudian cuba lagi.",
     "SCENARIO_METADATA_REQUIRED": "Masukkan tajuk dalam bahasa Inggeris dan nama pengarang.",
     "SCENARIO_PACKAGE_INVALID": "Imej tidak dapat dimuatkan. Pilih imej bersaiz 10MB atau kurang.",
     "SCENARIO_REQUIRED": "Pilih senario.",

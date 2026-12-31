@@ -199,6 +199,7 @@
     "loading": "Wczytywanie...",
     "noScenarios": "Brak dostępnych scenariuszy",
     "starting": "Uruchamianie...",
+    "downloading": "Pobieranie {{received}} / {{total}}",
     "startFailed": "Nie udało się rozpocząć",
     "confirmTitle": "Potwierdź ustawienia gry",
     "confirmStartTitle": "Rozpocząć grę?",

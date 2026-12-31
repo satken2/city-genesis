@@ -199,6 +199,7 @@
     "loading": "Завантаження...",
     "noScenarios": "Немає доступних сценаріїв",
     "starting": "Запуск...",
+    "downloading": "Завантаження: {{received}} / {{total}}",
     "startFailed": "Не вдалося почати",
     "confirmTitle": "Підтвердження налаштувань гри",
     "confirmStartTitle": "Почати гру?",

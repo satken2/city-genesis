@@ -111,12 +111,20 @@ function saveMenuResponse(url: string, init?: RequestInit): Response | null {
 // 3列×2行(20m×10m)の小さな地形。行0が南で、南西だけ海。
 const terrainDocument = { settings: { map_width: 20, map_height: 10, near_spacing: 10, far_spacing: 200, cell_size: 500, grid_rows: 2, grid_cols: 3 },
   near_base64: uint8ToBase64(encodeFloat16Array(new Float32Array([-5, 3, 8, 2, 12, 40]))), ground_cover: 2 };
+const downloads: Record<string, Record<string, unknown>> = {};
+const downloadStarts: string[] = [];
 globalThis.fetch = async (input, init) => {
   const url = String(input);
   const headers = new Headers(init?.headers);
   const saveMenu = saveMenuResponse(url, init);
   if (saveMenu) return saveMenu;
   if (url.endsWith("/api/v1/profile")) return new Response(JSON.stringify(profile));
+  if (url.endsWith("/api/v1/scenarios/download")) {
+    if (init?.method !== "POST") return new Response(JSON.stringify({ downloads: Object.values(downloads) }));
+    const { scenario_id } = JSON.parse(String(init.body));
+    downloadStarts.push(scenario_id);
+    return new Response(JSON.stringify(downloads[scenario_id] = { scenario_id, status: "running", received: 0, total: 100, code: null }));
+  }
   if (url.includes("/validation?scenario=true&full=false")) return new Response(JSON.stringify(rejectLoad
     ? { code: "SAVE_CORRUPT", message: "corrupt" } : { compatibility: validation }), { status: rejectLoad ? 422 : 200 });
   if (url.includes("/thumbnail") && init?.method === "PUT") {
@@ -945,6 +953,47 @@ assert.ok(!container.querySelector(".new-game-detail-cleared"), "a scenario that
 await act(async () => { clearedTiles[0].click(); });
 assert.ok(container.querySelector(".new-game-detail-head .new-game-detail-cleared"), "a cleared tutorial shows the badge in its detail");
 await act(async () => { root.unmount(); });
+
+// 本体が手元に無い同梱シナリオ: タイルを灰色にし、クリックでダウンロードを始めて円グラフを出す。済むまで開始は押せない。
+const remote = ["a", "b"].map(key => ({ ...bundled, id: `bundled~${key}`, tag: "standard", scenario_title: { en: `Remote ${key}` }, download_size: 100 as number | null }));
+entries.push(...remote);
+root = createRoot(container);
+await act(async () => { root.render(<NewGameWindow apiBaseUrl="http://test" onClose={() => {}} />); });
+await settle();
+const nextPoll = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 600)); }); await settle(); };
+const pie = (title: string) => tile(title).querySelector("[role=progressbar]");
+const isRemote = (title: string) => tile(title).classList.contains("new-game-tile--remote");
+assert.deepEqual([isRemote("Remote a"), isRemote("My scenario"), pie("Remote a")], [true, false, null]);
+for (const title of ["Remote a", "Remote b", "My scenario"]) { await act(async () => { tile(title).click(); }); await settle(); }
+assert.deepEqual(downloadStarts, ["bundled~a", "bundled~b"], "only scenarios that are not on this PC are downloaded");
+downloads["bundled~a"] = { ...downloads["bundled~a"], received: 40 };
+await nextPoll();
+assert.deepEqual([pie("Remote a")?.getAttribute("aria-valuenow"), pie("Remote b")?.getAttribute("aria-valuenow")], ["40", "0"]);
+await act(async () => { root.unmount(); });
+root = createRoot(container);
+await act(async () => { root.render(<NewGameWindow apiBaseUrl="http://test" onClose={() => {}} />); });
+await settle();
+assert.equal(pie("Remote a")?.getAttribute("aria-valuenow"), "40", "reopening the window picks up a running download");
+await act(async () => { tile("Remote a").click(); });
+await settle();
+assert.ok(button("newGame.startScenarioButton").disabled, "a scenario cannot start while it is downloading");
+downloads["bundled~a"] = { ...downloads["bundled~a"], status: "done", received: 100 };
+remote[0].download_size = null;
+await nextPoll();
+assert.deepEqual([pie("Remote a"), isRemote("Remote a"), button("newGame.startScenarioButton").disabled], [null, false, false]);
+downloads["bundled~b"] = { ...downloads["bundled~b"], status: "failed", code: "SCENARIO_DOWNLOAD_FAILED" };
+await nextPoll();
+assert.deepEqual([pie("Remote b"), isRemote("Remote b")], [null, true]);
+const failureShown = () => container.querySelector(".new-game-detail .save-dialog-error")?.textContent;
+assert.equal(failureShown(), undefined, "the failure belongs to the other scenario");
+await act(async () => { tile("Remote b").click(); });
+await settle();
+assert.equal(downloadStarts.at(-1), "bundled~b", "clicking again retries");
+downloads["bundled~b"] = { ...downloads["bundled~b"], status: "failed", code: "SCENARIO_DOWNLOAD_FAILED" };
+await nextPoll();
+assert.equal(failureShown(), "errors.SCENARIO_DOWNLOAD_FAILED");
+await act(async () => { root.unmount(); });
+entries.splice(-2);
 
 validation = { balance_changed: true, balance_core_version: "1.0.0", core_version: "1.1.0" };
 state.confirmed = false;

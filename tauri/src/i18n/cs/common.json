@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Je třeba potvrdit změnu herní rovnováhy.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Není nastaven cíl nahrávání.",
     "SCENARIO_UPLOAD_FAILED": "Nahrání se nezdařilo. Místní data zůstávají uložena.",
+    "SCENARIO_DOWNLOAD_FAILED": "Scénář se nepodařilo stáhnout. Zkontrolujte připojení k internetu a volné místo na disku a zkuste to znovu.",
     "SCENARIO_METADATA_REQUIRED": "Zadejte anglický název a jméno autora.",
     "SCENARIO_PACKAGE_INVALID": "Obrázek nelze načíst. Vyberte obrázek o velikosti nejvýše 10 MB.",
     "SCENARIO_REQUIRED": "Vyberte scénář.",

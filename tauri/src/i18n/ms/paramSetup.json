@@ -199,6 +199,7 @@
     "loading": "Memuatkan...",
     "noScenarios": "Tiada senario tersedia",
     "starting": "Memulakan...",
+    "downloading": "Memuat turun {{received}} / {{total}}",
     "startFailed": "Gagal dimulakan",
     "confirmTitle": "Sahkan tetapan permainan",
     "confirmStartTitle": "Mulakan permainan?",

@@ -199,6 +199,7 @@
     "loading": "読み込み中...",
     "noScenarios": "利用可能なシナリオがありません",
     "starting": "開始中...",
+    "downloading": "ダウンロード中 {{received}} / {{total}}",
     "startFailed": "開始に失敗しました",
     "confirmTitle": "ゲーム設定の確認",
     "confirmStartTitle": "ゲームを開始しますか？",

@@ -199,6 +199,7 @@
     "loading": "Φόρτωση…",
     "noScenarios": "Δεν υπάρχουν διαθέσιμα σενάρια",
     "starting": "Έναρξη…",
+    "downloading": "Λήψη {{received}} / {{total}}",
     "startFailed": "Η έναρξη απέτυχε",
     "confirmTitle": "Επιβεβαίωση ρυθμίσεων παιχνιδιού",
     "confirmStartTitle": "Να ξεκινήσει το παιχνίδι;",

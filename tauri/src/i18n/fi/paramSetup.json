@@ -199,6 +199,7 @@
     "loading": "Ladataan…",
     "noScenarios": "Skenaarioita ei ole saatavilla",
     "starting": "Aloitetaan…",
+    "downloading": "Ladataan {{received}} / {{total}}",
     "startFailed": "Aloitus epäonnistui",
     "confirmTitle": "Vahvista pelin asetukset",
     "confirmStartTitle": "Aloitetaanko peli?",

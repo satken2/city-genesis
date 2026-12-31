@@ -15,7 +15,10 @@
  * reports it loadable; never assume compatibility when that is unknown.
  *
  * Tiles use full-surface images with names/source badges; descriptions and completion conditions belong in the
- * right column. Add completion badge images to cleared tutorial/scenario tiles and details, using the
+ * right column. Bundled scenarios ship without their contents: the image stays gray until they are downloaded.
+ * Clicking such a tile starts the download, a pie on the tile shows the progress, and Start waits until it is done.
+ * The core keeps downloading after the window closes, so opening the window picks the progress up again.
+ * Add completion badge images to cleared tutorial/scenario tiles and details, using the
  * city-independent player profile (GET /api/v1/profile).
  * The fixed-width detail panel reaches the window's top/right/bottom edges. Its top image carries the title at
  * the lower edge, followed by description, map facts (size, ground cover, climate; scenarios only), completion
@@ -44,9 +47,9 @@ import { PLAY_MODE_DIORAMA, PLAY_MODE_NORMAL, PLAY_MODE_TUTORIAL } from "../../c
 import { useState, useEffect, useCallback, useMemo, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { invoke } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
+import { emit, listen } from "@tauri-apps/api/event";
 import { loadAppSettings } from "../../utils/settings";
-import { SUPPORTED_LANGUAGES, resolveLocalizedText, resolveSupportedLanguage } from "../../utils/locale";
+import { SUPPORTED_LANGUAGES, resolveIntlLocale, resolveLocalizedText, resolveSupportedLanguage } from "../../utils/locale";
 import { TUTORIAL_SCENARIOS } from "../tutorial/tutorialSteps";
 import { ScenarioThumbnail } from "../common/ScenarioThumbnail";
 import { normalizeGroundCover } from "../terrain/terrainData";
@@ -60,8 +63,8 @@ import { BackIcon, NewGameIcon, ScenarioIcon } from "./SaveIcons";
 import clearedBadgeImage from "../../assets/images/ui/badge.png";
 import newGameBgImage from "../../assets/images/quest_complete_bg.jpg";
 import "./NewGameWindow.css";
-import { fetchApi } from "../../utils/api";
-import { AssetPackEntry, SaveCompatibility, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, prepareSaveLoad, saveError, scenarioDisplayTitle } from "../../utils/saves";
+import { describeError, errorInfo, fetchApi } from "../../utils/api";
+import { AssetPackEntry, SaveCompatibility, ScenarioDownload, ScenarioEntry, ScenarioStartOption, fetchAssetPacks, fetchScenarioDownloads, prepareSaveLoad, saveError, scenarioDisplayTitle, startScenarioDownload } from "../../utils/saves";
 import { ASSET_PACK_STANDARD, FREE_SUPPLY_OPTIONS, GROUND_COVER_TYPES, SIMULATION_DAYS_CHOICES, SKIP_CONSTRUCTION_OPTIONS } from "../../constants";
 import { SaveCompatibilityReason } from "../common/SaveVersionInfo";
 import type { ScenarioIntro } from "../common/InfoDialogWindow";
@@ -80,6 +83,8 @@ type ProfileEntry = {
 };
 
 type NewGameTab = "select" | "browse" | "terrain";
+
+const DOWNLOAD_POLL_MS = 500;
 
 /**
  * Selection displayed in the detail panel.
@@ -191,6 +196,26 @@ function TutorialBadge() {
   );
 }
 
+/** Pie over the tile image showing how much of the scenario has been downloaded. */
+function DownloadPie({ received, total }: ScenarioDownload) {
+  const { t, i18n } = useTranslation();
+  const format = new Intl.NumberFormat(resolveIntlLocale(i18n.language), { maximumFractionDigits: 0 });
+  const megabytes = (bytes: number) => `${format.format(Math.ceil(bytes / 1e6))}MB`;
+  const label = t("newGame.downloading", { received: megabytes(received), total: megabytes(total) });
+  return (
+    <span
+      className="new-game-tile-download"
+      style={{ "--new-game-download": `${received / total * 100}%` } as CSSProperties}
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={received}
+      aria-label={label}
+      title={label}
+    />
+  );
+}
+
 /**
  * List tile with a full-surface image (children) and name overlaid at the bottom.
  * index staggers tile fade-ins when the list opens.
@@ -231,6 +256,7 @@ export function NewGameWindow({
   // Keyed by tutorial ID, matching tutorial_id in POST /api/v1/sessions
   const [tutorialEntries, setTutorialEntries] = useState<Record<string, ScenarioEntry>>({});
   const [loading, setLoading] = useState(true);
+  const [downloads, setDownloads] = useState<Record<string, ScenarioDownload>>({});
   const [profile, setProfile] = useState<ProfileEntry | null>(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState("");
@@ -295,6 +321,31 @@ export function NewGameWindow({
     void fetchScenarios().catch(() => {}).finally(() => { if (active) setLoading(false); });
     const listener = listen("scenarios:changed", () => { void fetchScenarios().catch(() => {}); });
     return () => { active = false; void listener.then(unlisten => unlisten()); };
+  }, [apiBaseUrl]);
+
+  // Poll only while something is downloading. The first fetch finds downloads started before the window opened.
+  const downloading = Object.values(downloads).some((state) => state.status === "running");
+  useEffect(() => {
+    if (!apiBaseUrl) return;
+    let active = true;
+    const refresh = () => void fetchScenarioDownloads(apiBaseUrl).then(states => { if (active) setDownloads(current => ({ ...current, ...states })); }).catch(() => {});
+    refresh();
+    const timer = downloading ? setInterval(refresh, DOWNLOAD_POLL_MS) : undefined;
+    return () => { active = false; clearInterval(timer); };
+  }, [apiBaseUrl, downloading]);
+
+  // The list still holds these as not downloaded; fetch it again.
+  const finished = allScenarios.filter((entry) => entry.download_size != null && downloads[entry.id]?.status === "done")
+    .map((entry) => entry.id).join();
+  useEffect(() => { if (finished) void emit("scenarios:changed"); }, [finished]);
+
+  /** Select a tile, and start downloading the scenario if it is not on this PC yet. */
+  const handleSelectScenario = useCallback(async (entry: ScenarioEntry) => {
+    setSelection({ kind: "scenario", id: entry.id });
+    if (entry.download_size == null) return;
+    const state = await startScenarioDownload(apiBaseUrl, entry.id).catch((error): ScenarioDownload => (
+      { scenario_id: entry.id, status: "failed", received: 0, total: entry.download_size!, code: errorInfo(error).code }));
+    setDownloads((current) => ({ ...current, [entry.id]: state }));
   }, [apiBaseUrl]);
 
   /** Fetch completion records on initialization. Failure still permits opening/selecting lessons. */
@@ -500,14 +551,16 @@ export function NewGameWindow({
   const scenarioTile = (entry: ScenarioEntry, index: number) => (
     <ScenarioTile
       key={entry.id}
+      className={entry.download_size != null ? "new-game-tile--remote" : undefined}
       title={scenarioDisplayTitle(entry, i18n.language)}
       selected={isSelected("scenario", entry.id)}
       cleared={isScenarioCleared(entry.id)}
       disabled={busy}
       index={index}
-      onSelect={() => setSelection({ kind: "scenario", id: entry.id })}
+      onSelect={() => void handleSelectScenario(entry)}
     >
       <ScenarioThumbnail apiBaseUrl={apiBaseUrl} scenarioId={entry.id} revision={entry.content_revision} />
+      {downloads[entry.id]?.status === "running" && <DownloadPie {...downloads[entry.id]} />}
       <ScenarioOriginBadges entry={entry} />
     </ScenarioTile>
   );
@@ -544,6 +597,7 @@ export function NewGameWindow({
     ...scenarios.map((entry, index) => scenarioTile(entry, debugCities.length + TUTORIAL_SCENARIOS.length + index)),
   ]);
 
+  const detailDownload = detail?.scenario ? downloads[detail.scenario.id] : undefined;
   const confirmScenario = confirmSelection?.scenario ?? null;
   const fixedOptions = new Set<ScenarioStartOption>(confirmSelection?.fixedOptions ?? []);
   const extraOptions = confirmScenario ? EXTRA_START_OPTIONS.filter(({ key }) => !fixedOptions.has(key)) : [];
@@ -627,6 +681,9 @@ export function NewGameWindow({
             <div className="new-game-detail-content">
               {detail.scenario && <RequiredPacks entry={detail.scenario} />}
               <SaveCompatibilityReason compatibility={detail.compatibility} />
+              {detailDownload?.status === "failed" && (
+                <p className="save-dialog-error" role="alert">{describeError(detailDownload, t)}</p>
+              )}
               <p className="new-game-detail-desc">{detail.description}</p>
 
               {detail.terrain && <TerrainFacts {...detail.terrain} />}
@@ -658,7 +715,7 @@ export function NewGameWindow({
           <button
             className="new-game-start"
             onClick={detail?.onStart}
-            disabled={busy || detail?.compatibility?.loadable !== true}
+            disabled={busy || detail?.compatibility?.loadable !== true || detail.scenario?.download_size != null}
             type="button"
           >
             <span>{t("newGame.startScenarioButton")}</span>

@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Die Änderung der Spielbalance muss bestätigt werden.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Es ist kein Upload-Ziel festgelegt.",
     "SCENARIO_UPLOAD_FAILED": "Der Upload ist fehlgeschlagen. Die lokalen Daten bleiben gespeichert.",
+    "SCENARIO_DOWNLOAD_FAILED": "Das Szenario konnte nicht heruntergeladen werden. Prüfen Sie die Internetverbindung und den freien Speicherplatz und versuchen Sie es erneut.",
     "SCENARIO_METADATA_REQUIRED": "Geben Sie einen englischen Titel und den Namen des Autors ein.",
     "SCENARIO_PACKAGE_INVALID": "Das Bild kann nicht geladen werden. Wählen Sie ein Bild mit höchstens 10 MB.",
     "SCENARIO_REQUIRED": "Wählen Sie ein Szenario aus.",

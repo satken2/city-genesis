@@ -199,6 +199,7 @@
     "loading": "Caricamento...",
     "noScenarios": "Nessuno scenario disponibile",
     "starting": "Avvio in corso...",
+    "downloading": "Download in corso: {{received}} / {{total}}",
     "startFailed": "Avvio non riuscito",
     "confirmTitle": "Conferma delle impostazioni di gioco",
     "confirmStartTitle": "Vuoi iniziare la partita?",

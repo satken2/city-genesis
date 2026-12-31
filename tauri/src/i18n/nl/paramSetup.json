@@ -199,6 +199,7 @@
     "loading": "Laden…",
     "noScenarios": "Geen scenario's beschikbaar",
     "starting": "Starten…",
+    "downloading": "Downloaden: {{received}} / {{total}}",
     "startFailed": "Starten mislukt",
     "confirmTitle": "Spelinstellingen bevestigen",
     "confirmStartTitle": "Spel starten?",

@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Veuillez confirmer le changement d’équilibrage.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Aucune destination de publication configurée.",
     "SCENARIO_UPLOAD_FAILED": "Échec de la publication. Le scénario local reste enregistré.",
+    "SCENARIO_DOWNLOAD_FAILED": "Échec du téléchargement du scénario. Vérifiez la connexion Internet et l’espace disque, puis réessayez.",
     "SCENARIO_METADATA_REQUIRED": "Saisissez un titre en anglais et un auteur.",
     "SCENARIO_PACKAGE_INVALID": "Impossible de charger l’image. Choisissez une image de 10 Mo maximum.",
     "SCENARIO_REQUIRED": "Choisissez un scénario.",

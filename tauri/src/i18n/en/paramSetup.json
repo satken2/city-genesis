@@ -199,6 +199,7 @@
     "loading": "Loading...",
     "noScenarios": "No scenarios available",
     "starting": "Starting...",
+    "downloading": "Downloading {{received}} / {{total}}",
     "startFailed": "Failed to start",
     "confirmTitle": "Confirm Game Settings",
     "confirmStartTitle": "Start the game?",

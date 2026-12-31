@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Wymagane jest potwierdzenie zmiany balansu gry.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Nie skonfigurowano miejsca docelowego przesyłania.",
     "SCENARIO_UPLOAD_FAILED": "Nie udało się przesłać. Dane lokalne zostały zachowane.",
+    "SCENARIO_DOWNLOAD_FAILED": "Nie udało się pobrać scenariusza. Sprawdź połączenie z internetem i wolne miejsce na dysku, a następnie spróbuj ponownie.",
     "SCENARIO_METADATA_REQUIRED": "Wpisz angielski tytuł i nazwę autora.",
     "SCENARIO_PACKAGE_INVALID": "Nie można wczytać obrazu. Wybierz obraz o rozmiarze do 10 MB.",
     "SCENARIO_REQUIRED": "Wybierz scenariusz.",

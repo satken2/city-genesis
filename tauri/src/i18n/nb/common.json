@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Du må bekrefte endringen i spillbalansen.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Ingen opplastingsmål er angitt.",
     "SCENARIO_UPLOAD_FAILED": "Opplastingen mislyktes. Scenarioet er fortsatt lagret lokalt.",
+    "SCENARIO_DOWNLOAD_FAILED": "Scenarioet kunne ikke lastes ned. Kontroller internettforbindelsen og ledig diskplass, og prøv igjen.",
     "SCENARIO_METADATA_REQUIRED": "Skriv inn en engelsk tittel og navnet på forfatteren.",
     "SCENARIO_PACKAGE_INVALID": "Bildet kan ikke lastes. Velg et bilde på maks. 10 MB.",
     "SCENARIO_REQUIRED": "Velg et scenario.",

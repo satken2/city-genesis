@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Please confirm the balance change.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "No upload destination is configured.",
     "SCENARIO_UPLOAD_FAILED": "Upload failed. Your local scenario is still saved.",
+    "SCENARIO_DOWNLOAD_FAILED": "The scenario could not be downloaded. Check your internet connection and free disk space, then try again.",
     "SCENARIO_METADATA_REQUIRED": "Enter an English title and the author.",
     "SCENARIO_PACKAGE_INVALID": "The image cannot be loaded. Choose an image of 10 MB or less.",
     "SCENARIO_REQUIRED": "Select a scenario.",

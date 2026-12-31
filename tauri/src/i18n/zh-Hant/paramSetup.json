@@ -199,6 +199,7 @@
     "loading": "載入中...",
     "noScenarios": "沒有可用的劇本",
     "starting": "開始中...",
+    "downloading": "正在下載 {{received}} / {{total}}",
     "startFailed": "開始失敗",
     "confirmTitle": "遊戲設定確認",
     "confirmStartTitle": "要開始遊戲嗎？",

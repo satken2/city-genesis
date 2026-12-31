@@ -199,6 +199,7 @@
     "loading": "Wird geladen...",
     "noScenarios": "Keine Szenarien verfügbar",
     "starting": "Wird gestartet...",
+    "downloading": "Wird heruntergeladen: {{received}} / {{total}}",
     "startFailed": "Start fehlgeschlagen",
     "confirmTitle": "Spieleinstellungen bestätigen",
     "confirmStartTitle": "Spiel starten?",

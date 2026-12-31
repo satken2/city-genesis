@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Erősítsd meg a játékegyensúly változását.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Nincs beállítva feltöltési cél.",
     "SCENARIO_UPLOAD_FAILED": "A feltöltés sikertelen. A helyi adatok mentve maradtak.",
+    "SCENARIO_DOWNLOAD_FAILED": "A forgatókönyv letöltése sikertelen. Ellenőrizd az internetkapcsolatot és a szabad tárhelyet, majd próbáld újra.",
     "SCENARIO_METADATA_REQUIRED": "Add meg az angol címet és a szerző nevét.",
     "SCENARIO_PACKAGE_INVALID": "A kép nem tölthető be. Válassz legfeljebb 10 MB-os képet.",
     "SCENARIO_REQUIRED": "Válassz forgatókönyvet.",

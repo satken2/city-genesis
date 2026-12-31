@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Потвърдете промяната в баланса на играта.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Не е зададено място за качване.",
     "SCENARIO_UPLOAD_FAILED": "Качването не бе успешно. Локалните данни са запазени.",
+    "SCENARIO_DOWNLOAD_FAILED": "Сценарият не можа да бъде изтеглен. Проверете интернет връзката и свободното място и опитайте отново.",
     "SCENARIO_METADATA_REQUIRED": "Въведете заглавие на английски и име на автора.",
     "SCENARIO_PACKAGE_INVALID": "Изображението не може да се зареди. Изберете изображение до 10 MB.",
     "SCENARIO_REQUIRED": "Изберете сценарий.",

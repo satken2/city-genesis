@@ -199,6 +199,7 @@
     "loading": "Đang tải…",
     "noScenarios": "Không có kịch bản nào",
     "starting": "Đang bắt đầu…",
+    "downloading": "Đang tải xuống {{received}} / {{total}}",
     "startFailed": "Không thể bắt đầu",
     "confirmTitle": "Xác nhận thiết lập trò chơi",
     "confirmStartTitle": "Bắt đầu trò chơi?",

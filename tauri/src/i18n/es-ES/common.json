@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Confirma el cambio de equilibrio.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "No hay un destino de subida configurado.",
     "SCENARIO_UPLOAD_FAILED": "La subida falló. Tu escenario local sigue guardado.",
+    "SCENARIO_DOWNLOAD_FAILED": "No se pudo descargar el escenario. Revisa la conexión a internet y el espacio disponible, y vuelve a intentarlo.",
     "SCENARIO_METADATA_REQUIRED": "Introduce un título en inglés y el autor.",
     "SCENARIO_PACKAGE_INVALID": "No se puede cargar la imagen. Elige una imagen de 10 MB o menos.",
     "SCENARIO_REQUIRED": "Selecciona un escenario.",

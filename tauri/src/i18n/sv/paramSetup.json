@@ -199,6 +199,7 @@
     "loading": "Läser in…",
     "noScenarios": "Inga scenarier tillgängliga",
     "starting": "Startar…",
+    "downloading": "Laddar ner {{received}} / {{total}}",
     "startFailed": "Det gick inte att starta",
     "confirmTitle": "Bekräfta spelinställningar",
     "confirmStartTitle": "Vill du starta spelet?",

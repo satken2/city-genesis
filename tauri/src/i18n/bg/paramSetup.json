@@ -199,6 +199,7 @@
     "loading": "Зареждане…",
     "noScenarios": "Няма налични сценарии",
     "starting": "Стартиране…",
+    "downloading": "Изтегляне: {{received}} / {{total}}",
     "startFailed": "Играта не можа да започне",
     "confirmTitle": "Потвърждение на настройките",
     "confirmStartTitle": "Да започне ли играта?",

@@ -199,6 +199,7 @@
     "loading": "Memuat...",
     "noScenarios": "Tidak ada skenario yang tersedia",
     "starting": "Memulai...",
+    "downloading": "Mengunduh {{received}} / {{total}}",
     "startFailed": "Gagal memulai",
     "confirmTitle": "Konfirmasi pengaturan permainan",
     "confirmStartTitle": "Mulai permainan?",

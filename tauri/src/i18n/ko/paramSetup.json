@@ -199,6 +199,7 @@
     "loading": "불러오는 중...",
     "noScenarios": "사용 가능한 시나리오가 없습니다",
     "starting": "시작 중...",
+    "downloading": "다운로드 중 {{received}} / {{total}}",
     "startFailed": "시작에 실패했습니다",
     "confirmTitle": "게임 설정 확인",
     "confirmStartTitle": "게임을 시작하시겠습니까?",

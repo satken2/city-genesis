@@ -199,6 +199,7 @@
     "loading": "Laster …",
     "noScenarios": "Ingen tilgjengelige scenarioer",
     "starting": "Starter …",
+    "downloading": "Laster ned {{received}} / {{total}}",
     "startFailed": "Kunne ikke starte",
     "confirmTitle": "Bekreft spillinnstillinger",
     "confirmStartTitle": "Vil du starte spillet?",

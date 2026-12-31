@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Bevestig de wijziging in de spelbalans.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Er is geen uploadbestemming ingesteld.",
     "SCENARIO_UPLOAD_FAILED": "Uploaden mislukt. Je lokale gegevens zijn wel opgeslagen.",
+    "SCENARIO_DOWNLOAD_FAILED": "Het scenario kon niet worden gedownload. Controleer de internetverbinding en de vrije schijfruimte en probeer het opnieuw.",
     "SCENARIO_METADATA_REQUIRED": "Vul een Engelse titel en de naam van de maker in.",
     "SCENARIO_PACKAGE_INVALID": "De afbeelding kan niet worden geladen. Kies een afbeelding van maximaal 10 MB.",
     "SCENARIO_REQUIRED": "Kies een scenario.",

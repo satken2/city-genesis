@@ -199,6 +199,7 @@
     "loading": "Yükleniyor...",
     "noScenarios": "Kullanılabilir senaryo yok",
     "starting": "Başlatılıyor...",
+    "downloading": "İndiriliyor: {{received}} / {{total}}",
     "startFailed": "Başlatılamadı",
     "confirmTitle": "Oyun ayarlarını onayla",
     "confirmStartTitle": "Oyun başlatılsın mı?",

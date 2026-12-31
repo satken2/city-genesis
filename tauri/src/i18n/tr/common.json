@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Oyun dengesi değişikliğinin onaylanması gerekiyor.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Yükleme hedefi ayarlanmamış.",
     "SCENARIO_UPLOAD_FAILED": "Yüklenemedi. Yerel veriler kaydedilmiş durumda.",
+    "SCENARIO_DOWNLOAD_FAILED": "Senaryo indirilemedi. İnternet bağlantınızı ve boş alanı kontrol edip yeniden deneyin.",
     "SCENARIO_METADATA_REQUIRED": "İngilizce başlığı ve yazar adını girin.",
     "SCENARIO_PACKAGE_INVALID": "Görsel yüklenemiyor. 10 MB veya daha küçük bir görsel seçin.",
     "SCENARIO_REQUIRED": "Bir senaryo seçin.",

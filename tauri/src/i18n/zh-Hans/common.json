@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "请确认游戏平衡变更。",
     "SCENARIO_UPLOAD_UNCONFIGURED": "尚未配置上传地址。",
     "SCENARIO_UPLOAD_FAILED": "上传失败。本地场景仍已保存。",
+    "SCENARIO_DOWNLOAD_FAILED": "场景下载失败。请检查网络连接和磁盘空间，然后重试。",
     "SCENARIO_METADATA_REQUIRED": "请输入英文标题和作者。",
     "SCENARIO_PACKAGE_INVALID": "无法读取图片。请选择 10MB 以下的图片。",
     "SCENARIO_REQUIRED": "请选择场景。",

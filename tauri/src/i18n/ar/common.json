@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "يلزم تأكيد تغيير توازن اللعبة.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "لم تُحدَّد وجهة الرفع.",
     "SCENARIO_UPLOAD_FAILED": "تعذّر الرفع. البيانات المحلية ما زالت محفوظة.",
+    "SCENARIO_DOWNLOAD_FAILED": "تعذّر تنزيل السيناريو. تحقق من اتصال الإنترنت والمساحة الخالية ثم حاول مرة أخرى.",
     "SCENARIO_METADATA_REQUIRED": "أدخل العنوان باللغة الإنجليزية واسم المؤلف.",
     "SCENARIO_PACKAGE_INVALID": "تعذّر تحميل الصورة. اختر صورة لا يتجاوز حجمها 10 ميغابايت.",
     "SCENARIO_REQUIRED": "اختر سيناريو.",

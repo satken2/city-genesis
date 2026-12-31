@@ -199,6 +199,7 @@
     "loading": "Načítání…",
     "noScenarios": "Nejsou k dispozici žádné scénáře",
     "starting": "Spouštění…",
+    "downloading": "Stahování: {{received}} / {{total}}",
     "startFailed": "Spuštění se nezdařilo",
     "confirmTitle": "Potvrzení nastavení hry",
     "confirmStartTitle": "Spustit hru?",

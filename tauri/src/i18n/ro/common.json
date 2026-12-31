@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "Trebuie să confirmi modificarea echilibrului jocului.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Nu este setată nicio destinație pentru încărcare.",
     "SCENARIO_UPLOAD_FAILED": "Încărcarea a eșuat. Datele locale sunt în continuare salvate.",
+    "SCENARIO_DOWNLOAD_FAILED": "Scenariul nu a putut fi descărcat. Verifică conexiunea la internet și spațiul liber, apoi încearcă din nou.",
     "SCENARIO_METADATA_REQUIRED": "Introdu titlul în engleză și numele autorului.",
     "SCENARIO_PACKAGE_INVALID": "Imaginea nu poate fi încărcată. Alege o imagine de cel mult 10 MB.",
     "SCENARIO_REQUIRED": "Selectează un scenariu.",

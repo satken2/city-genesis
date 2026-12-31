@@ -104,6 +104,7 @@
     "SAVE_BALANCE_CONFIRMATION_REQUIRED": "È necessario confermare la modifica al bilanciamento del gioco.",
     "SCENARIO_UPLOAD_UNCONFIGURED": "Nessuna destinazione di upload configurata.",
     "SCENARIO_UPLOAD_FAILED": "Upload non riuscito. I dati locali restano salvati.",
+    "SCENARIO_DOWNLOAD_FAILED": "Download dello scenario non riuscito. Controlla la connessione a Internet e lo spazio libero, poi riprova.",
     "SCENARIO_METADATA_REQUIRED": "Inserisci un titolo in inglese e il nome dell'autore.",
     "SCENARIO_PACKAGE_INVALID": "Impossibile caricare l'immagine. Scegli un'immagine di 10 MB o meno.",
     "SCENARIO_REQUIRED": "Seleziona uno scenario.",
