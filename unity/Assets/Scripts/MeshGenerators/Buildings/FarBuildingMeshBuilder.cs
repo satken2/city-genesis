@@ -12,7 +12,7 @@ using UnityEngine;
 ///   (MashupBuildingMeshBuilder.WingHeight), where the normal assembly draws the wing (MashupBuildingMeshBuilder.ResolveDrawnPlacement).
 ///   Wings without distant models stretch a unit cube to the occupied cells (sub-building master width×height cells).
 /// - Site that draws its ground (<see cref="BuildingMeshBuilder.HasGroundSite"/>): the floor of master draw_floor over the site the detailed mesh covers,
-///   laid on the terrain as a crop is, under everything else. A park also stands plain pyramids on it so it does not read as a flat board.
+///   laid on the terrain as a crop is, under everything else.
 ///   Such a site with nothing to show from afar is the terrain itself, never a box.
 /// - 農地は地形に沿う作付けと作業場の面に畝と草の模様を残す。株のメッシュは遠景では使わない。
 /// - A landfill's garbage, soil, and roads (<see cref="OpenSpaceLayout.Surface.FarLift"/>) cover the hill the backend has raised.
@@ -83,6 +83,7 @@ public static class FarBuildingMeshBuilder
         string prefix = BuildingMeshUtils.GetGlbPrefix1(buildingData);
         var parts = new BuildingMeshParts();
 
+        List<Color32> shades = null;
         int modelType = BuildingMeshBuilder.GetModelType(buildingData);
         bool site = BuildingMeshBuilder.HasGroundSite(modelType);
         Vector3 center = Vector3.zero;
@@ -97,7 +98,14 @@ public static class FarBuildingMeshBuilder
             if (floor != null && ground != null && ground.Length >= 3)
             {
                 AddGround(ground, floor, Ground, parts);
-                if (modelType == Constants.MODEL_PARK) AddTrees(ground, center, Ground, parts);
+                if (modelType == Constants.MODEL_PARK)
+                {
+                    int modelId = BuildingMeshUtils.ResolveModelId(prefix, buildingData.visual_variant);
+                    var tree = BuildingMeshUtils.GetPartBySuffixScan(prefix, "site_tree1_far", modelId);
+                    var materials = BuildingMeshUtils.GetModuleMaterials(tree);
+                    var leaves = materials == null ? null : System.Array.Find(materials, m => m != null && m.shader.name == "CityGenesis/Foliage");
+                    shades = AddTrees(ground, center, Ground, parts, leaves ?? AssetPackStore.LoadNamedMaterial("PATH_TREE"));
+                }
             }
         }
         if (modelType == Constants.MODEL_PORT)
@@ -121,7 +129,13 @@ public static class FarBuildingMeshBuilder
         {
             return site ? new BuildingMeshResult(new Mesh(), new Material[0]) : null;
         }
-        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(parts.ToMesh(), parts.materials.ToArray()));
+        Mesh mesh = parts.ToMesh();
+        if (shades != null)
+        {
+            while (shades.Count < mesh.vertexCount) shades.Add(Color.white);
+            mesh.SetColors(shades);
+        }
+        return BuildingMeshBuilder.MergeSubMeshes(new BuildingMeshResult(mesh, parts.materials.ToArray()));
     }
 
     internal static void AddGround(Vector2[] polygon, Material material, System.Func<Vector2, float> ground, BuildingMeshParts parts, float uvScale = 1f)
@@ -478,60 +492,63 @@ public static class FarBuildingMeshBuilder
         }
     }
 
-    private const float TreeStep = 15f;              // Spacing of a park's distant pyramids, on a grid fixed to the world (m).
-    private const float TreeHalfBase = 5f;           // Half the base width of a distant pyramid (m).
-    private const float TreeHeight = 9f;             // Apex height above the ground at the pyramid's center (m).
-    private const float TreeSink = .3f;              // Base corners sit this far below the ground so slopes show no gap (m).
-    private const string TreeMaterial = "PATH_TREE"; // Plain opaque green. The trees' leaf shader needs vertex colors, which the distant mesh lacks.
+    private const float TreeStep = 15f;
+    private static readonly Vector3[] Crown = {
+        new(0, -.04f, 0), new(.12f, 1, 0), new(1, .56f, 0), new(.3f, .61f, .95f),
+        new(-.83f, .53f, .55f), new(-.78f, .6f, -.6f), new(.35f, .52f, -.89f)
+    };
+    private static readonly int[] CrownTriangles = {
+        2,1,3, 3,1,4, 4,1,5, 5,1,6, 6,1,2,
+        2,3,0, 3,4,0, 4,5,0, 5,6,0, 6,2,0
+    };
 
-    /// <summary>
-    /// A park's trees from afar: a plain pyramid at each point of a grid fixed to the world whose base lies within the site, so the park
-    /// does not read as a flat board. They are not where the detailed mesh's trees are.
-    /// </summary>
-    private static void AddTrees(Vector2[] site, Vector3 center, System.Func<Vector2, float> ground, BuildingMeshParts parts)
+    // 遠景では園路や競技場の配置を解かず、地形プロップと同じ乱数で木の位置と大きさを固定する。
+    // 広い敷地の中央は芝を残し、地形標高は樹冠の中心で一度だけ読む。
+    private static List<Color32> AddTrees(Vector2[] site, Vector3 center, System.Func<Vector2, float> ground, BuildingMeshParts parts, Material material)
     {
-        Material material = AssetPackStore.LoadNamedMaterial(TreeMaterial);
-        if (material == null) return;
-        var min = new Vector2(float.MaxValue, float.MaxValue);
-        var max = new Vector2(float.MinValue, float.MinValue);
+        if (material == null) return null;
+        Vector2 min = site[0], max = site[0], origin = new Vector2(center.x, center.z);
         foreach (Vector2 point in site)
         {
             min = Vector2.Min(min, point);
             max = Vector2.Max(max, point);
         }
-        List<int> triangles = null;
+        var first = Vector2Int.FloorToInt((min + origin) / TreeStep);
+        var last = Vector2Int.FloorToInt((max + origin) / TreeStep);
         var corners = new Vector2[4];
-        float startX = Mathf.Ceil((min.x + center.x) / TreeStep) * TreeStep - center.x;
-        float startZ = Mathf.Ceil((min.y + center.z) / TreeStep) * TreeStep - center.z;
-        for (float x = startX; x <= max.x; x += TreeStep)
+        List<int> triangles = null;
+        List<Color32> shades = null;
+        for (int x = first.x; x <= last.x; x++)
+        for (int z = first.y; z <= last.y; z++)
         {
-            for (float z = startZ; z <= max.y; z += TreeStep)
+            var sample = PropGeometry.Sample(x, z, TreeStep, 0);
+            Vector2 at = sample.position - origin;
+            Vector2 edge = Vector2.Min(at - min, max - at);
+            if (Mathf.Min(edge.x, edge.y) > TreeStep * (1f + sample.edgeRank)) continue;
+            float r = 4.6f * sample.scale;
+            corners[0] = at + new Vector2(-r, -r);
+            corners[1] = at + new Vector2(r, -r);
+            corners[2] = at + new Vector2(r, r);
+            corners[3] = at + new Vector2(-r, r);
+            if (!OpenSpaceLayout.ContainsPolygon(site, corners)) continue;
+
+            triangles ??= parts.TrianglesFor(material);
+            shades ??= new List<Color32>();
+            int start = parts.vertices.Count;
+            while (shades.Count < start) shades.Add(Color.white);
+            var foot = new Vector3(at.x, ground(at), at.y);
+            var size = new Vector3(r, (7f + 4f * sample.waterRank) * sample.scale, r);
+            // 葉の材質は頂点色の赤を陰影、アルファを葉の塊と抜き板の区別に使う。
+            foreach (Vector3 v in Crown)
             {
-                var at = new Vector2(x, z);
-                corners[0] = at + new Vector2(-TreeHalfBase, -TreeHalfBase);
-                corners[1] = at + new Vector2(TreeHalfBase, -TreeHalfBase);
-                corners[2] = at + new Vector2(TreeHalfBase, TreeHalfBase);
-                corners[3] = at + new Vector2(-TreeHalfBase, TreeHalfBase);
-                if (!OpenSpaceLayout.ContainsPolygon(site, corners)) continue;
-                var apex = new Vector3(x, ground(at) + TreeHeight, z);
-                triangles ??= parts.TrianglesFor(material);
-                for (int i = 0; i < 4; i++)
-                {
-                    // Each face has its own vertices so it shades flat, and the corners go counterclockwise in XZ, so (corner, apex, next) faces out.
-                    Vector2 a = corners[i], b = corners[(i + 1) % 4];
-                    int first = parts.vertices.Count;
-                    parts.vertices.Add(new Vector3(a.x, ground(a) - TreeSink, a.y));
-                    parts.vertices.Add(apex);
-                    parts.vertices.Add(new Vector3(b.x, ground(b) - TreeSink, b.y));
-                    parts.uvs.Add(Vector2.zero);
-                    parts.uvs.Add(Vector2.zero);
-                    parts.uvs.Add(Vector2.zero);
-                    triangles.Add(first);
-                    triangles.Add(first + 1);
-                    triangles.Add(first + 2);
-                }
+                parts.vertices.Add(foot + Vector3.Scale(v, size));
+                parts.uvs.Add(Vector2.zero);
+                byte shade = (byte)(58 + 185 * v.y);
+                shades.Add(new Color32(shade, shade, shade, 255));
             }
+            foreach (int index in CrownTriangles) triangles.Add(start + index);
         }
+        return shades;
     }
 
     internal static System.Action<Matrix4x4> PartPlacer(GameObject model, BuildingMeshParts parts, out Bounds bounds)
