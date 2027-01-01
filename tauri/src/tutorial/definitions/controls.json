@@ -148,13 +148,14 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -221.2,
-                1.65,
-                12.9
+                -227.3,
+                2.35,
+                7
               ],
-              "distance": 16,
-              "yaw": 344,
-              "pitch": 5
+              "distance": 8,
+              "yaw": 28,
+              "pitch": 5,
+              "lookUp": true
             }
           },
           "until": {
@@ -174,13 +175,14 @@
             "mode": "observe",
             "camera": {
               "target": [
-                -197.2,
-                1.65,
-                12.9
+                -203.3,
+                2.35,
+                7
               ],
-              "distance": 16,
-              "yaw": 344,
-              "pitch": 5
+              "distance": 8,
+              "yaw": 28,
+              "pitch": 5,
+              "lookUp": true
             }
           },
           "until": {
