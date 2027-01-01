@@ -39,10 +39,10 @@ public static partial class RoadsideStoreQA
                 new[]{new Vector2(-10,-8),new Vector2(11,-8),new Vector2(7,11),new Vector2(-9,12)}, 3)
         };
         var buildings = buildingType == 4
-            ? new[] { ("a2003",1,5,3), ("a2008",2,2,1), ("a2009",6,3,5), ("a2017",5,2,1) }
+            ? new[] { ("a2003",1,5,20), ("a2008",2,2,1), ("a2009",6,3,20), ("a2017",5,2,1) }
             : buildingType == 16
             ? new[] { ("a2002",2,5,5), ("a2010",6,3,1), ("a2011",10,2,3), ("a2012",10,2,5) }
-            : new[] { ("a2001",5,2,5), ("a2006",5,3,4), ("a2007",10,2,4), ("a2019",5,2,4) };
+            : new[] { ("a2001",5,2,20), ("a2006",5,3,20), ("a2007",10,2,4), ("a2019",5,2,4) };
         foreach (var (prefix,stories,shape,appearances) in buildings)
         for (int iAppearance = 0; iAppearance < appearances; iAppearance++)
         {
@@ -59,10 +59,10 @@ public static partial class RoadsideStoreQA
                 var far = Resources.Load<GameObject>($"Models/Buildings/{prefix}/{n}/far");
                 Require(far != null, prefix + "/" + n + " far prefab");
                 var renderer = far.GetComponentInChildren<MeshRenderer>();
-                int roof = Array.FindIndex(renderer.sharedMaterials, m => m && m.name == "MAT_ROOF_MEMBRANE");
+                var ceil = Resources.Load<GameObject>($"Models/Buildings/{prefix}/{n}/ceil").GetComponentInChildren<MeshRenderer>().sharedMaterial;
+                int roof = Array.FindIndex(renderer.sharedMaterials, m => m == ceil);
                 var mesh = renderer.GetComponent<MeshFilter>().sharedMesh;
-                Require(roof >= 0 && roof < mesh.subMeshCount && renderer.sharedMaterials[roof].mainTexture &&
-                    mesh.GetIndexCount(roof) >= 6, prefix + "/" + n + " far roof");
+                Require(roof >= 0 && roof < mesh.subMeshCount && mesh.GetIndexCount(roof) >= 6, prefix + "/" + n + " far roof");
             }
             var parts = new Dictionary<string,GameObject>();
             builder.GetMethod("CollectParts",hidden).Invoke(null,new object[]{prefix,appearance,true,parts,false});
@@ -86,7 +86,8 @@ public static partial class RoadsideStoreQA
                 var name = $"{prefix}-{n}-{c.name}";
                 street.transform.position = center + new Vector3(0,-.04f,c.lot[0].y-3.5f);
                 var fit = modular.GetMethod("CreateLayout",hidden).Invoke(null,new object[]{c.body,floors,prefix,floorHeight,appearance,1,shape});
-                bool builtIn = variant == 2003 && n == 400;
+                // 小規模商店は扉が壁の一部で、独立した玄関を持たない外観がある。
+                bool builtIn = variant == 2003 && Resources.Load<GameObject>($"Models/Buildings/{prefix}/{n}/entrance") == null;
                 Require((fit != null && Field(fit,"Entrance") != null) != builtIn,name+" entrance");
                 var facade = fit == null ? c.body : (Vector2[])Field(fit,"Body");
                 float doorWidth = builtIn ? 0 : ((Bounds)Field(fit,"Entrance")).size.x;

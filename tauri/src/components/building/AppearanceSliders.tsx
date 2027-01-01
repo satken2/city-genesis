@@ -4,19 +4,14 @@ import "./AppearanceSliders.css";
 
 /**
  * Appearance variant sliders (visual_variant1/2/3), shared by the appearance window and the footprint editor.
- * visual_variant selects one exterior model by its weight (ModelWeights in Unity). Building types have up to 20 models,
- * so stop every 1/20 of the 0-1000 scale: each model can then be reached and no two stops differ only by rounding.
+ * The 0-1000 scale matches Unity's appearance selection number (floor of value × 1000).
  */
-const APPEARANCE_SLIDERS = [
-  { key: "visual_variant", step: 50 },
-  { key: "visual_variant2", step: 1 },
-  { key: "visual_variant3", step: 1 },
-] as const;
+const APPEARANCE_SLIDERS = ["visual_variant", "visual_variant2", "visual_variant3"] as const;
 
-export type AppearanceKey = (typeof APPEARANCE_SLIDERS)[number]["key"];
+export type AppearanceKey = (typeof APPEARANCE_SLIDERS)[number];
 /** A building's appearance values: the sliders' variants and the colors (BuildingColorPickers). */
 export type Appearance = Record<AppearanceKey, number> & BuildingColors;
-export const APPEARANCE_KEYS: readonly (keyof Appearance)[] = [...APPEARANCE_SLIDERS.map(({ key }) => key), ...BUILDING_COLOR_KEYS];
+export const APPEARANCE_KEYS: readonly (keyof Appearance)[] = [...APPEARANCE_SLIDERS, ...BUILDING_COLOR_KEYS];
 
 export function AppearanceSliders({ value, onChange }: {
   value: Appearance;
@@ -25,7 +20,7 @@ export function AppearanceSliders({ value, onChange }: {
   const { t } = useTranslation();
   return (
     <div className="appearance-sliders">
-      {APPEARANCE_SLIDERS.map(({ key, step }, index) => (
+      {APPEARANCE_SLIDERS.map((key, index) => (
         <label key={key} className="appearance-slider-row">
           <span className="appearance-slider-label">
             {t("building_appearance.variantLabel", { index: index + 1 })}
@@ -35,8 +30,7 @@ export function AppearanceSliders({ value, onChange }: {
             className="appearance-slider"
             min={0}
             max={1000}
-            step={step}
-            value={Math.floor(Math.floor(value[key] * 1000) / step) * step}
+            value={Math.floor(value[key] * 1000)}
             onChange={(e) => onChange(key, Number(e.target.value) / 1000)}
           />
         </label>
