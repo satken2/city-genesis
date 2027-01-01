@@ -11,6 +11,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
 
     private const string PARCEL_PREFIX = "Parcel_";
     private const string PARCEL_TAG = "ParcelObject";
+    private const string RESERVED_FENCE_NAME = "ReservedFence";
     private const float LandPriceHalfColorPerSquareMeter = 10000f;
 
     /// <summary>
@@ -871,6 +872,55 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
 
             parcelObjectsCache[parcelData.parcel_id] = parcelGO;
         }
+        RefreshReservedFence(parcelData);
+    }
+
+    /// <summary>
+    /// Place, realign, or remove the fence of a parcel kept vacant: nothing stands on it and private construction is not allowed.
+    /// That setting and the front street change without a version bump, and terrain along the edges can change without moving
+    /// the corners, so call this whenever the record or the terrain may have changed. A fence that would come out the same is kept.
+    /// </summary>
+    private void RefreshReservedFence(ParcelSummary parcelData)
+    {
+        GameObject parcelGO = GetParcelObject(parcelData.parcel_id);
+        if (parcelGO == null) return;
+        bool reserved = !parcelData.allow_private_construction && parcelData.usage_id == Constants.VALUE_NONE
+            && parcelData.status == Constants.STATUS_ACTIVE && parcelData.parcel_type != Constants.PARCEL_WATER;
+        Transform current = parcelGO.transform.Find(RESERVED_FENCE_NAME);
+        if (!reserved && current == null) return;
+
+        List<InstancedPartRenderer.Instance> parts = null;
+        if (reserved && TryGetParcelPolygon(parcelData.parcel_id, out float[][] polygon))
+        {
+            ConstructionPathSummary road = null;
+            CityDataCache.Instance?.TryGetPath(parcelData.GetFrontPathId(), out road);
+            parts = ReservedParcelFence.Place(polygon, GeneratedModelUtils.ToFloatJaggedArray(road?.polygon), parcelGO.transform.position);
+            if (current != null && SameParts(current.GetComponent<InstancedPartMember>().instances, parts)) return;
+        }
+
+        if (current != null)
+        {
+            // Destroy takes effect at the end of the frame; hide the old fence and free its name now.
+            current.gameObject.SetActive(false);
+            current.name = "";
+            Destroy(current.gameObject);
+        }
+        if (parts == null || parts.Count == 0) return;
+        var fence = new GameObject(RESERVED_FENCE_NAME);
+        fence.transform.SetParent(parcelGO.transform, false);
+        InstancedPartMember.Add(fence, parts, road: true);
+    }
+
+    private static bool SameParts(List<InstancedPartRenderer.Instance> placed, List<InstancedPartRenderer.Instance> parts)
+    {
+        if (placed.Count != parts.Count) return false;
+        for (int i = 0; i < parts.Count; i++)
+        {
+            if (placed[i].path != parts[i].path) return false;
+            for (int k = 0; k < 16; k++)
+                if (Mathf.Abs(placed[i].local[k] - parts[i].local[k]) > TerrainHeightEpsilon) return false;
+        }
+        return true;
     }
 
     /// <summary>
@@ -1066,6 +1116,7 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
         parcelCache[parcelData.parcel_id] = parcelData;
         UpdateParcelStats(parcelData.parcel_id, parcelData);
         UpdateFrontPathIndex(parcelData.parcel_id, parcelData.GetFrontPathId());
+        RefreshReservedFence(parcelData);
     }
 
     private void UpdateParcelStats(int parcelId, ParcelSummary parcelData)
@@ -1246,7 +1297,9 @@ public class ParcelManager : BaseApiDataManager, IVisualModeHandler
                 // Do not rebuild parcels at overview heights if tiles left before processing (requeue when tiles arrive on reentry)
                 if (!TouchesAnySurfaceTile(parcelId)) continue;
 
-                if (RefreshParcelConformingToTerrain(summary) || ++unchangedSinceYield >= TerrainRefreshSkipBatch)
+                bool rebuilt = RefreshParcelConformingToTerrain(summary);
+                RefreshReservedFence(summary);
+                if (rebuilt || ++unchangedSinceYield >= TerrainRefreshSkipBatch)
                 {
                     unchangedSinceYield = 0;
                     yield return RenderWorkScheduler.Continue;

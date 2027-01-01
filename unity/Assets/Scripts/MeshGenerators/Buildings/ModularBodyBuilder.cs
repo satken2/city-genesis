@@ -122,7 +122,7 @@ public static class ModularBodyBuilder
     /// Distance (m) the fence line runs inside the parcel perimeter. Fence parts, the entry opening, gates, and trails all follow this line;
     /// tiles, ground panels, and scatter parts still use the parcel itself.
     /// </summary>
-    private const float FENCE_INSET = 0.3f;
+    internal const float FENCE_INSET = 0.3f;
 
     /// <summary>
     /// Threshold (m) for detecting implausibly small actual-size parts.

@@ -593,6 +593,8 @@ export type ParcelSummary = {
   sanitation_load: number;
   /** ID of the suburban block that manages this object, or VALUE_NONE for an independent object. */
   suburb_block_id: number;
+  /** Whether private agents may build on the parcel. Set to false when the parcel becomes the site of a public facility. The player can change this setting. */
+  allow_private_construction: boolean;
 };
 
 export type ParcelData = {

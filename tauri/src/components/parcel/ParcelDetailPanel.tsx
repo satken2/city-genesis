@@ -52,6 +52,7 @@ import {
   sendViewApplyPreset,
   sendViewRestorePreset,
   VIEW_PRESET_PARCEL_DETAIL,
+  sendObjectsCommitted,
 } from "../../utils/ipc";
 import { IPC_EVENT_EDIT_PARCEL_UPDATE_SHAPE } from "../../utils/ipc";
 import { STATUS_ACTIVE } from "../../constants";
@@ -356,6 +357,8 @@ export function ParcelDetailPanel({
         body: JSON.stringify(body),
       });
       setParcelData(updated);
+      // Graphics fences vacant parcels that do not allow private construction.
+      void sendObjectsCommitted([parcelData.parcel_id]).catch(console.error);
       setAllowPrivateConstruction(Boolean(updated.allow_private_construction));
       setRestrictionOverride(updated.restriction_override);
       setRestrictionValues({

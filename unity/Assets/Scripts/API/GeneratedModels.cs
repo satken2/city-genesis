@@ -612,6 +612,8 @@ namespace GeneratedModels
         public float sanitation_load;
         /// <summary>ID of the suburban block that manages this object, or VALUE_NONE for an independent object.</summary>
         public int suburb_block_id;
+        /// <summary>Whether private agents may build on the parcel. Set to false when the parcel becomes the site of a public facility. The player can change this setting.</summary>
+        public bool allow_private_construction;
     }
 
     [Serializable]
