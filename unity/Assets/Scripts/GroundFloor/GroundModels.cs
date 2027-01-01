@@ -29,7 +29,8 @@ public sealed class GroundPart
             if (child.GetComponent<MeshFilter>() != null) continue;
             // The importer may turn the axes of an empty, so take the extents in the axes of the mesh.
             Matrix4x4 m = filter.transform.worldToLocalMatrix * child.localToWorldMatrix;
-            part.markers[child.name] = (m.GetColumn(3), new Vector3(
+            // Blender adds the collection name after a dot to keep object names unique.
+            part.markers[child.name.Split('.')[0]] = (m.GetColumn(3), new Vector3(
                 Mathf.Abs(m.m00) + Mathf.Abs(m.m01) + Mathf.Abs(m.m02),
                 Mathf.Abs(m.m10) + Mathf.Abs(m.m11) + Mathf.Abs(m.m12),
                 Mathf.Abs(m.m20) + Mathf.Abs(m.m21) + Mathf.Abs(m.m22)));
