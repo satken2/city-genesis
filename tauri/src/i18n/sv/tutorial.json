@@ -97,6 +97,8 @@
       "step13": {
         "title": "Anslut en väg till förorten",
         "description": "Nu ska du dra en väg på egen hand. Förortsbostadsområdet utanför staden har ännu ingen vägförbindelse. Dra en väg från huvudgatan till förortsbostadsområdet längre bort. Tryck på ”Vägar, järnväg och infrastruktur” i panelen till vänster för att öppna byggpanelen.",
+        "propose": "Mellan punkterna finns en liten kulle. Tryck på ”Föreslå sträckning” i byggpanelen så ritas en sträckning utan branta backar och tvära kurvor automatiskt.",
+        "confirm": "Sträckningen är klar. Dra reglaget mot ”Följ terrängen” och tryck på ”Rita om” för att svänga runt kullen, eller mot ”Jämn” för att skära nästan rakt igenom den. Ju mer jord som grävs bort eller fylls på, och ju fler broar och tunnlar, desto högre blir kostnaden. Prova fler sträckningar och tryck på ”Bekräfta” när du är nöjd.",
         "confirmed": "Vägens byggplan har skapats. Fram till byggstarten kan du när som helst ändra vägens form eller ta bort den."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Välj den tvåfiliga vägen i marknivå under ”Gator”.",
       "placeStart": "Vänsterklicka inuti den blå cirkeln för att placera vägens startpunkt.",
       "placeEnd": "Vänsterklicka inuti den röda cirkeln för att placera vägens slutpunkt.",
-      "finalizeRoad": "Högerklicka var som helst på skärmen för att fastställa vägens form.",
-      "confirmRoad": "Vill du ändra formen kan du göra det nu. Marken är plan här, men om du bygger en väg i en sluttning, på viadukt eller i tunnel varierar byggkostnaden med formen. Prova olika former och leta efter den dragning som blir billigast att bygga. När du är nöjd trycker du på ”Bekräfta” i byggpanelen.",
       "failed": "Förberedelsen eller kommunikationen misslyckades. Om det inte hjälper att försöka igen kan du avsluta och starta handledningen i en ny stad.",
       "retry": "Försök igen",
       "placementRequired": "Placera med den typ och på den plats som guiden visar.",

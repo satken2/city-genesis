@@ -88,6 +88,12 @@ public partial class RoadPlanManager
             UpdateGridPreview();
             return;
         }
+        if (IsAutoPlacing)
+        {
+            earthworkPreview?.Clear();
+            roadRenderer?.ResetPreview();
+            return;
+        }
         UpdateEarthworkPreview();
         // Recalculate warnings from the same geometry when the expected completed profile arrives asynchronously.
         cachedAlignmentViolations = null;

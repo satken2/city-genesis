@@ -90,7 +90,7 @@ public static class PreviewQA
             CheckElevatedTerrainIndependence(asm, item);
             CheckAlignmentLabels(asm);
             CheckAuthoritativeAlignment(asm);
-            CheckRouteProposals(asm, item);
+            CheckAutoRoute(asm, item);
             CheckMaxSpan(asm, item);
             CheckSeaLakeCrossings(asm);
             CheckPowerLinePreview(asm, renderer);
@@ -838,59 +838,50 @@ public static class PreviewQA
         }
     }
 
-    private static void CheckRouteProposals(Assembly asm, object master)
+    private static void CheckAutoRoute(Assembly asm, object master)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
         var type = asm.GetType("RoadPlanManager");
-        var manager = new GameObject("ProposalManager").AddComponent(type);
+        var manager = new GameObject("AutoRouteManager").AddComponent(type);
         master.GetType().GetField("curve_allowed").SetValue(master, true);
         master.GetType().GetField("height_editable").SetValue(master, true);
         type.GetField("PathSubtype").SetValue(manager, 100);
+        int auto = (int)asm.GetType("Constants").GetField("PATH_BUILD_METHOD_AUTO").GetValue(null);
+        int single = (int)asm.GetType("Constants").GetField("PATH_BUILD_METHOD_SINGLE").GetValue(null);
+        var method = type.GetField("BuildMethod");
         var phase = type.GetField("phase", flags);
-        phase.SetValue(manager, Enum.Parse(phase.FieldType, "Editing"));
+        phase.SetValue(manager, Enum.Parse(phase.FieldType, "Placing"));
         var pointType = asm.GetType("PathBuildPoint");
         var roleType = asm.GetType("PathPointRole");
         var points = (IList)type.GetField("points", flags).GetValue(manager);
-        points.Add(Activator.CreateInstance(pointType, new object[] { new Vector3(0, 10, 0), Enum.Parse(roleType, "Start") }));
-        points.Add(Activator.CreateInstance(pointType, new object[] { new Vector3(200, 15, 0), Enum.Parse(roleType, "End") }));
-        string Revision() => (string)type.GetField("routeRevision", flags).GetValue(manager);
-        string json = "{\"points\":[[0,10,0],[100,12,30],[200,15,0]],\"controls_in\":[[0,10,0],[70,11,30],[170,14,0]],\"controls_out\":[[30,11,0],[130,13,30],[200,15,0]],\"embankments\":[0,0,0],\"generated\":[0,1,0],\"height_mode\":\"fixed\"}";
-        void Command(string op, string revision, string route = null)
+        points.Add(Activator.CreateInstance(pointType, new object[] { new Vector3(0, 0, 0), Enum.Parse(roleType, "Start") }));
+        points.Add(Activator.CreateInstance(pointType, new object[] { new Vector3(200, 0, 0), Enum.Parse(roleType, "Waypoint") }));
+        string json = "{\"anchors\":[{\"position\":[0,0,0],\"control_in\":null,\"control_out\":[30,1,0]},{\"position\":[100,12,30],\"control_in\":[70,11,30],\"control_out\":[130,13,30]},{\"position\":[200,0,0],\"control_in\":[170,-1,0],\"control_out\":null}],\"follow_terrain\":1,\"grade_smoothness\":3}";
+        void Apply(string route)
         {
             var commandType = type.GetNestedType("ShapeCommand");
             var command = Activator.CreateInstance(commandType);
-            commandType.GetField("op").SetValue(command, op);
-            commandType.GetField("revision").SetValue(command, revision);
+            commandType.GetField("op").SetValue(command, "apply_route");
             commandType.GetField("routeJson").SetValue(command, route);
             type.GetMethod("ApplyShapeCommand").Invoke(manager, new[] { command });
         }
         try
         {
-            string before = Revision();
-            Command("apply_route", "stale", json);
-            Require(points.Count == 2, "Stale proposal changed points");
-            Command("apply_route", before, json.Replace("[0,10,0]", "[1,10,0]"));
-            Require(points.Count == 2, "Proposal moved a fixed endpoint");
-            Command("apply_route", before, json);
-            Require(points.Count == 3, "Proposal was not applied");
-            Require((bool)pointType.GetField("proposalGenerated").GetValue(points[1]), "Generated point lost provenance");
-            Require((bool)pointType.GetField("control_out_manual").GetValue(points[0]), "Optimizer controls will be overwritten");
-            Require(((Vector3)GetMember(pointType, points[0], "control_out")).y == 11, "Proposal control height changed");
-            Require((bool)pointType.GetField("control_height_manual").GetValue(points[0]), "Proposal control height is not fixed");
-            Command("undo_route", before);
-            Require(points.Count == 3, "Stale undo changed shape");
-            Command("undo_route", Revision());
-            Require(points.Count == 2 && !(bool)type.GetField("Curved").GetValue(manager), "Undo did not restore geometry and mode");
-            Command("apply_route", Revision(), json);
-            type.GetMethod("MoveAnchorPosition", flags).Invoke(manager, new object[] { 1, new Vector3(100, 13, 30) });
-            type.GetMethod("InvalidateShapeCache", flags).Invoke(manager, null);
-            Require(!(bool)pointType.GetField("proposalGenerated").GetValue(points[1]), "Manual edit did not promote generated point");
-            Require(!(bool)pointType.GetField("control_height_manual").GetValue(points[0]), "Moving a neighbour kept the proposal height");
-            Command("undo_route", Revision());
-            Require(points.Count == 3, "Undo erased a later manual edit");
-            phase.SetValue(manager, Enum.Parse(phase.FieldType, "Placing"));
-            Command("apply_route", Revision(), json);
-            Require(((Vector3)GetMember(pointType, points[1], "position")).y == 13, "Proposal applied in placing phase");
+            method.SetValue(manager, single);
+            Apply(json);
+            Require(points.Count == 2, "Route applied to manual construction");
+            method.SetValue(manager, auto);
+            Apply(json.Replace("[170,-1,0]", "[170,-1]"));
+            Require(points.Count == 2, "Malformed route changed points");
+            Apply(json);
+            Require(points.Count == 3 && phase.GetValue(manager).ToString() == "Editing", "Route did not start editing");
+            Require((bool)type.GetField("Curved").GetValue(manager) && (int)type.GetProperty("GradeSmoothness").GetValue(manager) == 3, "Route settings were not applied");
+            Require((bool)pointType.GetField("control_out_manual").GetValue(points[0]), "Automatic tangents will overwrite the route");
+            Require((bool)pointType.GetField("control_height_manual").GetValue(points[1]), "Route control height is not fixed");
+            type.GetMethod("MoveAnchorPosition", flags).Invoke(manager, new object[] { 1, new Vector3(100, 13, 30), false });
+            Require(!(bool)pointType.GetField("control_height_manual").GetValue(points[0]), "Moving a neighbour kept the route height");
+            Apply(json);
+            Require(points.Count == 3, "Route cannot be replaced while editing");
         }
         finally { UnityEngine.Object.DestroyImmediate(manager.gameObject); }
     }

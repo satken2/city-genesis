@@ -39,7 +39,10 @@ export function allowsPathBody(body: unknown, state = snapshot()): boolean {
   if (paths?.length !== 1) return false;
   const p = paths[0];
   const equal = (v: unknown, expected: number[]) => Array.isArray(v) && v.length === 3 && v.every((n, i) => typeof n === "number" && Math.abs(n - expected[i]) < 0.05);
-  return p.path_variant === rule.variant && p.curved === false && equal(p.start_point, rule.points[0]) && equal(p.end_point, rule.points[1])
+  if (p.path_variant !== rule.variant || !equal(p.start_point, rule.points[0]) || !equal(p.end_point, rule.points[1])) return false;
+  // An automatic route may take any shape between the guided ends.
+  if (rule.auto) return true;
+  return p.curved === false
     && (!Array.isArray(p.waypoints) || p.waypoints.length === 0)
     && p.start_control == null && p.end_control == null
     && p.follow_terrain == null && (!Array.isArray(p.waypoint_controls) || p.waypoint_controls.length === 0)

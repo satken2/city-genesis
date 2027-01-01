@@ -97,6 +97,8 @@
       "step13": {
         "title": "Sluit een weg aan op de buitenwijk",
         "description": "Nu ga je zelf een weg aanleggen. De buitenwijk ligt buiten de stad en is nog niet met een weg verbonden. Trek een weg van de hoofdstraat naar de buitenwijk achteraan. Klik in het paneel links op “Wegen, spoor en infrastructuur” om het bouwpaneel te openen.",
+        "propose": "Tussen de twee punten ligt een kleine heuvel. Druk in het bouwpaneel op \"Route voorstellen\" om automatisch een route zonder steile hellingen of scherpe bochten te laten tekenen.",
+        "confirm": "De route is klaar. Schuif de regelaar richting \"Terrein volgen\" en druk op \"Route opnieuw tekenen\" om de heuvel te ontwijken, of richting \"Vloeiend\" om er bijna recht doorheen te snijden. Hoe meer grond je afgraaft of ophoogt en hoe meer bruggen en tunnels er zijn, hoe hoger de kosten. Probeer ook andere routes en druk op \"Bevestigen\" als je tevreden bent.",
         "confirmed": "Het bouwplan voor de weg is gemaakt. Tot de bouw begint, kun je de vorm op elk moment vrij aanpassen of het plan verwijderen."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Kies bij “Straten” de gelijkvloerse tweestrooksweg.",
       "placeStart": "Klik met links in de blauwe cirkel om het beginpunt van de weg te plaatsen.",
       "placeEnd": "Klik met links in de rode cirkel om het eindpunt van de weg te plaatsen.",
-      "finalizeRoad": "Klik met de rechtermuisknop ergens op het scherm om de vorm van de weg vast te leggen.",
-      "confirmRoad": "Wil je de vorm nog aanpassen, dan kan dat nu. Hier is het terrein vlak, maar bij wegen op een helling, verhoogde wegen en tunnels hangen de bouwkosten af van de vorm. Probeer verschillende vormen uit en zoek de route die zo min mogelijk kost. Als alles goed is, klik je in het bouwpaneel op “Bevestigen”.",
       "failed": "Voorbereiden of verbinden is mislukt. Helpt opnieuw proberen niet, sluit dan af en start de tutorial in een nieuwe stad.",
       "retry": "Opnieuw proberen",
       "placementRequired": "Plaats het aangegeven type op de aangegeven plek.",

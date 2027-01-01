@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Rakennustapa",
-      "single": "Yksittäinen",
-      "grid": "Ruutukaava"
+      "single": "Manuaalinen",
+      "grid": "Ruutukaava",
+      "auto": "Automaattinen"
     },
     "grid": {
       "divisionsFirst": "Jako sivulla 1",
@@ -271,6 +272,15 @@
       "extending": "Jatketaan tietä: {{name}}",
       "newNote": "Kun vahvistat, rakennetuista osuuksista luodaan uusi tie.",
       "createFailed": "Osuudet rakennettiin, mutta uuden tien luominen epäonnistui."
+    },
+    "auto": {
+      "winding": "Maastoa seuraava",
+      "smooth": "Sujuva",
+      "smoothness": "Mutkaisuus",
+      "propose": "Ehdota reittiä",
+      "redraw": "Piirrä uudelleen",
+      "waiting": "Odota hetki…",
+      "notFound": "Mikään reitti ei täytä näitä ehtoja. Siirrä pisteitä tai lisää niiden väliin uusia."
     }
   },
   "path_shape_editor": {

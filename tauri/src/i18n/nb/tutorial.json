@@ -97,6 +97,8 @@
       "step13": {
         "title": "Koble en vei til forstaden",
         "description": "Nå skal du trekke en vei på egen hånd. Forstadsboligområdet utenfor byen har ennå ingen veiforbindelse. Trekk en vei fra hovedgaten til forstadsboligområdet lenger borte. Trykk på «Vei, jernbane og infrastruktur» i panelet til venstre for å åpne byggepanelet.",
+        "propose": "Det ligger en liten bakke mellom de to punktene. Trykk på «Foreslå trasé» i byggepanelet for å få tegnet en trasé uten bratte stigninger og skarpe svinger automatisk.",
+        "confirm": "Traseen er klar. Dra glidebryteren mot «Følg terrenget» og trykk på «Tegn på nytt» for å svinge rundt bakken, eller mot «Jevn» for å skjære nesten rett gjennom den. Jo mer jord som graves ut eller fylles på, og jo flere bruer og tunneler, desto høyere blir kostnaden. Prøv andre traseer, og trykk på «Bekreft» når du er fornøyd.",
         "confirmed": "Byggeplanen for veien er opprettet. Frem til byggestart kan du når som helst endre formen på veien eller slette den."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Velg tofeltsveien på bakkenivå under «Gater».",
       "placeStart": "Venstreklikk inne i den blå sirkelen for å sette startpunktet for veien.",
       "placeEnd": "Venstreklikk inne i den røde sirkelen for å sette sluttpunktet for veien.",
-      "finalizeRoad": "Høyreklikk hvor som helst på skjermen for å fastsette formen på veien.",
-      "confirmRoad": "Vil du endre formen, kan du gjøre det nå. Her er terrenget flatt, men hvis du bygger en vei i en skråning, på bro eller i tunnel, varierer byggekostnaden med formen. Prøv ulike former, og let etter den traseen som blir billigst å bygge. Når du er fornøyd, trykker du på «Bekreft» i byggepanelet.",
       "failed": "Klargjøringen eller kommunikasjonen mislyktes. Hvis det ikke hjelper å prøve igjen, avslutter du og starter opplæringen i en ny by.",
       "retry": "Prøv igjen",
       "placementRequired": "Plasser med typen og posisjonene som veiledningen viser.",

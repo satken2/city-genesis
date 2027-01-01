@@ -97,6 +97,8 @@
       "step13": {
         "title": "Nối đường tới khu ngoại ô",
         "description": "Tiếp theo, hãy tự tay làm một con đường. Khu dân cư ngoại ô bên ngoài thành phố vẫn chưa có đường nối tới. Hãy kéo một con đường từ đại lộ tới khu dân cư ngoại ô ở phía trong. Nhấn “Đường, đường sắt và hạ tầng” trên bảng bên trái để mở bảng xây dựng.",
+        "propose": "Giữa hai điểm có một ngọn đồi nhỏ. Nhấn \"Đề xuất tuyến\" trong bảng xây dựng để tự động vẽ một tuyến không có dốc đứng hay khúc cua gắt.",
+        "confirm": "Tuyến đã sẵn sàng. Kéo thanh trượt về phía \"Theo địa hình\" rồi nhấn \"Vẽ lại tuyến\" để vòng qua ngọn đồi, hoặc về phía \"Mượt\" để xẻ đồi đi gần như thẳng. Càng đào đắp nhiều đất, càng nhiều cầu và hầm thì chi phí càng cao. Hãy thử các tuyến khác, rồi nhấn \"Xác nhận\" khi đã ưng ý.",
         "confirmed": "Kế hoạch làm đường đã được tạo. Cho đến khi khởi công, bạn có thể tự do sửa hình dạng hoặc xóa kế hoạch bất cứ lúc nào."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Hãy chọn đường 2 làn mặt đất trong mục “Đường phố”.",
       "placeStart": "Nhấp chuột trái bên trong vòng tròn màu xanh dương để đặt điểm đầu của con đường.",
       "placeEnd": "Nhấp chuột trái bên trong vòng tròn màu đỏ để đặt điểm cuối của con đường.",
-      "finalizeRoad": "Nhấp chuột phải vào chỗ bất kỳ trên màn hình để chốt hình dạng con đường.",
-      "confirmRoad": "Nếu muốn sửa hình dạng, bạn có thể sửa ngay lúc này. Chỗ này bằng phẳng, nhưng khi làm đường trên đất dốc, đường trên cao hoặc đường hầm, chi phí xây dựng sẽ thay đổi theo hình dạng. Hãy thử nhiều hình dạng khác nhau để tìm lộ trình có chi phí thấp hơn. Nếu đã ổn, hãy nhấn “Xác nhận” trên bảng xây dựng.",
       "failed": "Chuẩn bị hoặc kết nối thất bại. Nếu thử lại vẫn không được, hãy thoát ra và bắt đầu phần hướng dẫn trong một thành phố mới.",
       "retry": "Thử lại",
       "placementRequired": "Hãy đặt đúng loại và vị trí được chỉ dẫn.",

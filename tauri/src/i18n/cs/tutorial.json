@@ -97,6 +97,8 @@
       "step13": {
         "title": "Připojte silnici k předměstí",
         "description": "Teď si vyzkoušejte vést silnici vlastníma rukama. K příměstské obytné oblasti za městem zatím žádná silnice nevede. Protáhněte ji od hlavní ulice dozadu až k této oblasti. Na panelu vlevo stiskněte tlačítko „Silnice, železnice a infrastruktura“ a otevřete stavební panel.",
+        "propose": "Mezi oběma body je malý kopec. Stiskněte ve stavebním panelu „Navrhnout trasu“ a automaticky se nakreslí trasa bez prudkých stoupání a ostrých zatáček.",
+        "confirm": "Trasa je hotová. Posuňte jezdec směrem k „Podle terénu“ a stiskněte „Překreslit trasu“, aby se kopci vyhnula, nebo směrem k „Plynule“, aby ho prořízla téměř rovně. Čím více zeminy se odkope nebo navrší a čím více je mostů a tunelů, tím je stavba dražší. Vyzkoušejte i jiné trasy, a až budete spokojeni, stiskněte „Potvrdit“.",
         "confirmed": "Plán stavby silnice je vytvořený. Dokud stavba nezačne, můžete kdykoli změnit tvar silnice nebo ji smazat."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "V části „Ulice“ vyberte pozemní dvoupruhovou silnici.",
       "placeStart": "Kliknutím levým tlačítkem do modrého kruhu umístěte začátek silnice.",
       "placeEnd": "Kliknutím levým tlačítkem do červeného kruhu umístěte konec silnice.",
-      "finalizeRoad": "Kliknutím pravým tlačítkem myši kdekoli na obrazovce dokončete tvar silnice.",
-      "confirmRoad": "Pokud chcete tvar silnice upravit, můžete to udělat teď. Tady je terén rovný, ale ve svahu, na estakádě nebo v tunelu se stavební náklady mění podle tvaru. Vyzkoušejte různé tvary a hledejte trasu, která vyjde co nejlevněji. Pokud je vše v pořádku, stiskněte na stavebním panelu tlačítko „Potvrdit“.",
       "failed": "Příprava nebo komunikace selhala. Pokud opakování nepomůže, ukončete tutoriál a spusťte ho v novém městě.",
       "retry": "Zkusit znovu",
       "placementRequired": "Použijte typ a umístění podle průvodce.",

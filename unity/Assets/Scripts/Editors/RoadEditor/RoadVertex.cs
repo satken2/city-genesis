@@ -52,9 +52,6 @@ public struct PathBuildPoint
         }
     }
 
-    /// <summary>Point inserted by a route proposal. Moving it promotes it to a player-specified point.</summary>
-    public bool proposalGenerated;
-
     /// <summary>
     /// Snapped to an existing or planned path, or a terminal, when it was placed. Sent for the end anchors so that the core can
     /// attach them again if what they were snapped to moves before the path is registered.
@@ -87,7 +84,7 @@ public struct PathBuildPoint
     public bool control_in_manual;
 
     /// <summary>
-    /// True to fix manually adjusted control heights (Y). Set only for route proposal results and controls whose saved
+    /// True to fix manually adjusted control heights (Y). Set only for automatic routes and controls whose saved
     /// heights differ from the automatic longitudinal grade when reopening existing paths; not for handle dragging.
     /// Clear when this anchor or either neighbor moves (automatic grade changes).
     /// </summary>
@@ -109,7 +106,6 @@ public struct PathBuildPoint
         controlOutRelative = null;
         controlInRelative = null;
         role = r;
-        proposalGenerated = false;
         snapped = false;
         control_out_manual = false;
         control_in_manual = false;

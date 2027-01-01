@@ -3,6 +3,7 @@
     "pathBuildSelect": "Stavba silnic, kolejí, elektrického vedení aj. Vyberte typ a nakreslete jeho tvar ve 3D zobrazení.",
     "pathBuild": "Levým kliknutím pokládáte vrcholy, pravým potvrdíte tvar. Pak tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím smažete. Ctrl přepíná oblouky, přichycení aj., 3/4 zvedá a snižuje násep.",
     "pathBuildElevated": "Levým kliknutím pokládáte vrcholy, pravým potvrdíte tvar. Pak tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím smažete. Ctrl přepíná oblouky, přichycení aj., 1/2 mění výšku, 3/4 násep.",
+    "pathBuildAuto": "Levým tlačítkem postupně klikejte na místa, kudy má trasa vést, a pak v panelu stiskněte „Navrhnout trasu“ (spustí ji i pravé tlačítko). Body mohou být od sebe nejvýše 500 m. Hotovou trasu lze upravovat stejně jako ručně nakreslený tvar.",
     "pathBuildGrid": "Pokládka silnic do mřížky. Dvěma levými kliknutími určíte jednu stranu, třetím ji kolmo roztáhnete na plochu. Počet dílů zadejte v panelu; znovu začnete tlačítkem „Zrušit“.",
     "pathBuildStationHouse": "Nádražní budovu kreslíte čarou; nástupiště, která protíná, patří k této stanici. Levým kliknutím pokládáte vrcholy, pravým potvrdíte tvar. Funguje jen přichycení k mřížce.",
     "pathBuildEdit": "Úprava tvaru liniové stavby před zahájením stavby. Tažením vrcholu ho přesunete, kliknutím na hranu přidáte nový, pravým kliknutím na vrchol ho smažete. Ctrl přepíná oblouky, přichycení aj.",

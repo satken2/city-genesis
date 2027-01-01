@@ -482,7 +482,13 @@ public static class Constants
     public const float ROAD_TRACE_MAX_DEFLECTION_DEG = 30.0f;
     public const int PATH_BUILD_METHOD_SINGLE = 0;
     public const int PATH_BUILD_METHOD_GRID = 1;
+    public const int PATH_BUILD_METHOD_AUTO = 2;
     public const int PATH_GRID_BUILD_MAX_DIVISIONS = 10;
+    public const float PATH_AUTO_MAX_POINT_DISTANCE = 500.0f;
+    public const int PATH_SMOOTHNESS_NONE = 0;
+    public const int PATH_SMOOTHNESS_MIN = 1;
+    public const int PATH_SMOOTHNESS_MAX = 4;
+    public const int PATH_SMOOTHNESS_DEFAULT = 2;
     public const int PAYMENT_MARKET = 0;
     public const int PAYMENT_RENT = 1;
     public const int PAYMENT_SALARY = 2;
@@ -674,6 +680,8 @@ public static class Constants
     public static readonly string[] ROAD_COLOR_PALETTE = new string[] { "#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D" };
 
     public static readonly int[] PATH_TYPES_GRID_BUILD = new int[] { PATH_STREET };
+
+    public static readonly int[] PATH_TYPES_AUTO_BUILD = new int[] { PATH_STREET, PATH_MOTORWAY, PATH_TRACK };
 
     public static readonly string[] SUBURB_PROFILES = new string[] { SUBURB_PROFILE_LOW_SKILL, SUBURB_PROFILE_STANDARD, SUBURB_PROFILE_HIGH_SKILL, SUBURB_PROFILE_MEDICAL, SUBURB_PROFILE_TECHNOLOGY, SUBURB_PROFILE_OFFICE, SUBURB_PROFILE_RETAIL };
 

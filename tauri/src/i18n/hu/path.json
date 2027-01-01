@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Elrendezési mód",
-      "single": "Egyetlen",
-      "grid": "Sakktábla"
+      "single": "Kézi",
+      "grid": "Sakktábla",
+      "auto": "Automatikus"
     },
     "grid": {
       "divisionsFirst": "Osztások száma az 1. oldalon",
@@ -271,6 +272,15 @@
       "extending": "Meghosszabbítandó út: „{{name}}”",
       "newNote": "Jóváhagyáskor az épített szakaszokból új út jön létre.",
       "createFailed": "A szakaszok elkészültek, de az új utat nem sikerült létrehozni."
+    },
+    "auto": {
+      "winding": "Domborzatot követő",
+      "smooth": "Sima",
+      "smoothness": "Kanyargósság",
+      "propose": "Útvonal javaslása",
+      "redraw": "Újrarajzolás",
+      "waiting": "Kis türelmet…",
+      "notFound": "Nincs a feltételeknek megfelelő útvonal. Mozgasd a pontokat, vagy adj hozzá újakat közéjük."
     }
   },
   "path_shape_editor": {

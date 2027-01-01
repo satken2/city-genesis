@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Método de trazado",
-      "single": "Individual",
-      "grid": "Cuadrícula"
+      "single": "Manual",
+      "grid": "Cuadrícula",
+      "auto": "Automático"
     },
     "grid": {
       "divisionsFirst": "Divisiones del lado 1",
@@ -271,6 +272,15 @@
       "extending": "Se prolonga {{name}}",
       "newNote": "Al confirmar, se creará una nueva carretera con los tramos construidos.",
       "createFailed": "Los tramos se construyeron, pero no se pudo crear la nueva carretera."
+    },
+    "auto": {
+      "winding": "Seguir el terreno",
+      "smooth": "Suave",
+      "smoothness": "Sinuosidad",
+      "propose": "Proponer trazado",
+      "redraw": "Volver a trazar",
+      "waiting": "Espera un momento…",
+      "notFound": "Ningún trazado cumple estas condiciones. Mueve los puntos o añade otros entre ellos."
     }
   },
   "path_shape_editor": {

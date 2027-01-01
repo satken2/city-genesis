@@ -26,6 +26,8 @@ Surface-path fill and excavation are specified through `embankment_heights`: one
 
 A design profile (`station_grade_profile`) is a road-surface reference independent of terrain, with points `[x, absolute elevation, z]`. When rendering a path with a profile, it takes precedence over anchor relative heights and terrain; use the elevation at the horizontal projection onto the reference line. Use the retrieved shape without assuming uniformly spaced points.
 
+For a path being laid, `grade_smoothness` (0 means unspecified) is the smoothness from which the core designs the fill and excavation of surface sections. Send the value returned by automatic placement (`POST /api/v1/paths/auto-route`) in the same way for validation, cost estimates, earthwork previews, and creation. A request that omits it is calculated with a profile that follows the terrain, so what is displayed would differ from the completed road.
+
 ## Length and occupancy
 
 `length` is the straight-line start–end distance, or the anchor polyline length when `curved` is false, rather than curve length. `polygon` represents the path's horizontal occupancy for overlaps and interference. The road surface is drawn with master dimensions around the path line itself as the roadway center. A road widened on one side keeps its nodes in place and shifts its own centerline sideways, so its endpoint coordinates can differ from the connected node's coordinates within half the roadway width. Junction cuts, lanes, and connection snapping all use the path's own endpoints as their reference.

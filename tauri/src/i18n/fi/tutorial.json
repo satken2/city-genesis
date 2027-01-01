@@ -97,6 +97,8 @@
       "step13": {
         "title": "Yhdistä tie esikaupunkialueeseen",
         "description": "Seuraavaksi vedät tien omin käsin. Kaupungin ulkopuolella olevalle esikaupunkiasuinalueelle ei ole vielä tieyhteyttä. Vedä tie pääkadulta kauempana olevalle esikaupunkiasuinalueelle. Avaa rakennuspaneeli painamalla vasemmanpuoleisen paneelin ”Tiet, raiteet ja infra” -painiketta.",
+        "propose": "Pisteiden välissä on pieni mäki. Paina rakennuspaneelin painiketta ”Ehdota reittiä”, niin reitti piirretään automaattisesti ilman jyrkkiä nousuja ja tiukkoja mutkia.",
+        "confirm": "Reitti on valmis. Siirrä liukusäädintä kohti valintaa ”Maastoa seuraava” ja paina ”Piirrä uudelleen”, niin reitti kiertää mäen, tai kohti valintaa ”Sujuva”, niin se leikkaa mäen läpi lähes suoraan. Mitä enemmän maata kaivetaan tai täytetään ja mitä enemmän siltoja ja tunneleita on, sitä kalliimmaksi rakentaminen tulee. Kokeile muitakin reittejä ja paina ”Vahvista”, kun olet tyytyväinen.",
         "confirmed": "Tien rakennussuunnitelma on luotu. Voit vapaasti muuttaa tien muotoa tai poistaa sen milloin tahansa ennen rakentamisen aloitusta."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Valitse kohdasta ”Kadut” maantason kaksikaistainen tie.",
       "placeStart": "Aseta tien alkupiste napsauttamalla hiiren vasemmalla painikkeella sinisen ympyrän sisällä.",
       "placeEnd": "Aseta tien loppupiste napsauttamalla hiiren vasemmalla painikkeella punaisen ympyrän sisällä.",
-      "finalizeRoad": "Vahvista tien muoto napsauttamalla mitä tahansa näytön kohtaa hiiren oikealla painikkeella.",
-      "confirmRoad": "Jos haluat muuttaa muotoa, voit tehdä sen nyt. Tämä paikka on tasainen, mutta jos rakennat tien rinteeseen, sillalle tai tunneliin, rakennuskustannukset vaihtelevat muodon mukaan. Kokeile erilaisia muotoja ja etsi reitti, joka tulee mahdollisimman halvaksi rakentaa. Kun olet tyytyväinen, paina rakennuspaneelin ”Vahvista”-painiketta.",
       "failed": "Valmistelu tai tiedonsiirto epäonnistui. Jos uusi yritys ei auta, lopeta ja aloita opetusohjelma uudessa kaupungissa.",
       "retry": "Yritä uudelleen",
       "placementRequired": "Sijoita opastuksen osoittamaa tyyppiä opastettuihin kohtiin.",

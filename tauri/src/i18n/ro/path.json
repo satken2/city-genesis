@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Mod de trasare",
-      "single": "Simplu",
-      "grid": "Grilă"
+      "single": "Manual",
+      "grid": "Grilă",
+      "auto": "Automat"
     },
     "grid": {
       "divisionsFirst": "Diviziuni pe latura 1",
@@ -271,6 +272,15 @@
       "extending": "Se prelungește „{{name}}”",
       "newNote": "La confirmare se creează un drum nou din tronsoanele construite.",
       "createFailed": "Tronsoanele au fost construite, dar drumul nou nu a putut fi creat."
+    },
+    "auto": {
+      "winding": "Urmează relieful",
+      "smooth": "Lin",
+      "smoothness": "Sinuozitate",
+      "propose": "Propune traseul",
+      "redraw": "Redesenează traseul",
+      "waiting": "Așteaptă…",
+      "notFound": "Niciun traseu nu respectă aceste condiții. Mută punctele sau adaugă altele între ele."
     }
   },
   "path_shape_editor": {

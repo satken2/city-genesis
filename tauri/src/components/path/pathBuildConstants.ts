@@ -137,28 +137,6 @@ export type PathShapeUpdatePayload = {
   /** Minimum relative height (m; master min_height; negative permits underground construction). */
   min_height?: number;
   alignment?: PathAlignmentSyncPayload;
-  route_proposal?: RouteProposalShape;
-};
-
-export type RouteProposalShape = {
-  revision: string;
-  points: number[][];
-  controls_in: number[][];
-  controls_out: number[][];
-  embankments: number[];
-  generated: number[];
-  can_undo: boolean;
-  enabled: boolean;
-  height_editable: boolean;
-  path_variant: number;
-  follow_terrain: number;
-  components: Array<{
-    path_variant: number;
-    lateral_offset: number;
-    height_offset: number;
-    travel_direction: number;
-  }>;
-  platform_side: number;
-  align_station_tracks: boolean;
-  exclude_path_id: number | null;
+  /** Longitudinal smoothness (PATH_SMOOTHNESS_*) of the shape, set by an applied automatic route. */
+  grade_smoothness?: number;
 };

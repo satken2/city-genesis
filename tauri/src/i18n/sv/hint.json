@@ -3,6 +3,7 @@
     "pathBuildSelect": "Bygg vägar, spår, kraftledningar m.m. Välj en typ och rita formen i 3D-vyn.",
     "pathBuild": "Vänsterklick placerar hörn, högerklick bestämmer formen. Sedan: dra hörn för att flytta, klicka på en kant för att lägga till, högerklicka för att ta bort. Ctrl växlar kurvor, fästfunktion m.m.; 3/4 höjer eller sänker banken.",
     "pathBuildElevated": "Vänsterklick placerar hörn, högerklick bestämmer formen. Sedan: dra hörn för att flytta, klicka på en kant för att lägga till, högerklicka för att ta bort. Ctrl växlar kurvor, fästfunktion m.m.; 1/2 ändrar höjden, 3/4 banken.",
+    "pathBuildAuto": "Vänsterklicka i ordning på de platser som ska passeras och tryck sedan på ”Föreslå sträckning” i panelen (högerklick startar också). Punkterna får ligga högst 500 m från varandra. När sträckningen är klar kan du ändra den som en form du ritat för hand.",
     "pathBuildGrid": "Lägg ut ett rutnät av gator. Två vänsterklick bestämmer en sida, ett tredje drar ut den i rät vinkel till ett område. Ange antalet delar i panelen; tryck på ”Avbryt” för att börja om.",
     "pathBuildStationHouse": "Rita stationsbyggnaden som en linje; plattformar som den korsar hör till stationen. Vänsterklick placerar hörn, högerklick bestämmer formen. Bara fästfunktionen mot rutnätet gäller.",
     "pathBuildEdit": "Ändra formen på en sträckning före byggstart. Dra hörn för att flytta, klicka på en kant för att lägga till, högerklicka på ett hörn för att ta bort det. Ctrl växlar kurvor, fästfunktion m.m.",

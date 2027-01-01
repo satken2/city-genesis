@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Metodo di posa",
-      "single": "Singolo",
-      "grid": "A griglia"
+      "single": "Manuale",
+      "grid": "A griglia",
+      "auto": "Automatico"
     },
     "grid": {
       "divisionsFirst": "Suddivisioni sul lato 1",
@@ -271,6 +272,15 @@
       "extending": "Prolungamento di “{{name}}”",
       "newNote": "Alla conferma verrà creata una nuova strada con le tratte posate.",
       "createFailed": "Le tratte sono state posate, ma non è stato possibile creare la nuova strada."
+    },
+    "auto": {
+      "winding": "Segui il terreno",
+      "smooth": "Regolare",
+      "smoothness": "Tortuosità",
+      "propose": "Proponi percorso",
+      "redraw": "Ridisegna percorso",
+      "waiting": "Attendere…",
+      "notFound": "Nessun percorso soddisfa queste condizioni. Sposta i punti o aggiungine altri in mezzo."
     }
   },
   "path_shape_editor": {

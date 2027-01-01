@@ -97,6 +97,8 @@
       "step13": {
         "title": "Forbind en vej til forstaden",
         "description": "Nu skal du selv trække en vej. Forstadsboligområdet uden for byen har endnu ingen vejforbindelse. Træk en vej fra hovedgaden til forstadsboligområdet længere væk. Tryk på »Veje, jernbane og infrastruktur« i panelet til venstre for at åbne byggepanelet.",
+        "propose": "Der ligger en lille bakke mellem de to punkter. Tryk på \"Foreslå linjeføring\" i byggepanelet for automatisk at få tegnet en linjeføring uden stejle stigninger og skarpe sving.",
+        "confirm": "Linjeføringen er klar. Træk skyderen mod \"Følg terrænet\", og tryk på \"Tegn igen\" for at svinge uden om bakken, eller mod \"Jævn\" for at skære næsten lige igennem den. Jo mere jord der graves væk eller fyldes på, og jo flere broer og tunneler, desto højere bliver prisen. Prøv andre linjeføringer, og tryk på \"Bekræft\", når du er tilfreds.",
         "confirmed": "Vejens byggeplan er oprettet. Indtil byggestart kan du når som helst ændre vejens form eller slette den."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Vælg den tosporede vej i terrænniveau under »Gade«.",
       "placeStart": "Venstreklik inde i den blå cirkel for at placere vejens startpunkt.",
       "placeEnd": "Venstreklik inde i den røde cirkel for at placere vejens slutpunkt.",
-      "finalizeRoad": "Højreklik hvor som helst på skærmen for at fastlægge vejens form.",
-      "confirmRoad": "Vil du ændre formen, kan du gøre det nu. Her er terrænet fladt, men hvis du bygger en vej på en skråning, på en viadukt eller i en tunnel, afhænger byggeomkostningerne af formen. Prøv forskellige former, og find den linjeføring, der bliver billigst at bygge. Når du er tilfreds, trykker du på »Bekræft« i byggepanelet.",
       "failed": "Forberedelsen eller kommunikationen mislykkedes. Hvis det ikke hjælper at prøve igen, så afslut og start tutorialen i en ny by.",
       "retry": "Prøv igen",
       "placementRequired": "Brug den type og de positioner, som vejledningen viser.",

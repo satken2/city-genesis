@@ -3,6 +3,7 @@
     "pathBuildSelect": "Bina jalan, landasan, talian elektrik dan lain-lain. Pilih jenis, kemudian lukis bentuknya dalam paparan 3D.",
     "pathBuild": "Klik kiri meletakkan bucu, klik kanan menetapkan bentuk. Kemudian seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam. Ctrl menukar mod lengkung, lekapan, dsb.; 3/4 menaikkan atau menurunkan benteng.",
     "pathBuildElevated": "Klik kiri meletakkan bucu, klik kanan menetapkan bentuk. Kemudian seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam. Ctrl menukar mod lengkung, lekapan, dsb.; 1/2 menukar ketinggian, 3/4 benteng.",
+    "pathBuildAuto": "Klik kiri tempat yang ingin dilalui mengikut turutan, kemudian tekan \"Cadangkan laluan\" pada panel (klik kanan juga memulakannya). Jarak antara titik maksimum 500 m. Selepas laluan siap, anda boleh mengubahnya seperti bentuk yang dilukis secara manual.",
     "pathBuildGrid": "Bina jalan berbentuk grid. Dua klik kiri menetapkan satu sisi, klik ketiga melanjutkannya bersudut tegak untuk menetapkan kawasan. Tetapkan bilangan bahagian dalam panel; tekan Batal untuk mula semula.",
     "pathBuildStationHouse": "Lukis bangunan stesen sebagai garisan; platform yang dilintasinya masuk ke stesen ini. Klik kiri meletakkan bucu, klik kanan menetapkan bentuk. Hanya lekapan grid yang berfungsi.",
     "pathBuildEdit": "Ubah bentuk jajaran yang belum dibina. Seret bucu untuk mengalih, klik sisi untuk menambah, klik kanan untuk memadam. Ctrl menukar mod lengkung, lekapan, dsb.",

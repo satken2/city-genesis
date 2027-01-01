@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Layout method",
-      "single": "Single",
-      "grid": "Grid"
+      "single": "Manual",
+      "grid": "Grid",
+      "auto": "Automatic"
     },
     "grid": {
       "divisionsFirst": "Divisions along side 1",
@@ -271,6 +272,15 @@
       "extending": "Extends {{name}}",
       "newNote": "When you confirm, a new road is created from the sections you build.",
       "createFailed": "The sections were built, but the new road could not be created."
+    },
+    "auto": {
+      "winding": "Follow terrain",
+      "smooth": "Smooth",
+      "smoothness": "Curviness",
+      "propose": "Suggest route",
+      "redraw": "Redraw route",
+      "waiting": "Please wait…",
+      "notFound": "No route meets these conditions. Move the points or add more between them."
     }
   },
   "path_shape_editor": {

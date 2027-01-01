@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "부설 방식",
-      "single": "단일",
-      "grid": "바둑판"
+      "single": "수동",
+      "grid": "바둑판",
+      "auto": "자동"
     },
     "grid": {
       "divisionsFirst": "1변 분할 수",
@@ -271,6 +272,15 @@
       "extending": "{{name}}을(를) 연장합니다",
       "newNote": "확정하면 부설한 구간으로 새 도로를 만듭니다.",
       "createFailed": "구간은 부설했지만 새 도로를 만들지 못했습니다."
+    },
+    "auto": {
+      "winding": "지형을 따라",
+      "smooth": "매끄럽게",
+      "smoothness": "굽은 정도",
+      "propose": "경로 제안",
+      "redraw": "경로 다시 그리기",
+      "waiting": "잠시만 기다려 주세요…",
+      "notFound": "이 조건에 맞는 경로를 찾지 못했습니다. 점을 옮기거나 사이에 점을 추가해 주세요."
     }
   },
   "path_shape_editor": {

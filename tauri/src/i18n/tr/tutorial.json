@@ -97,6 +97,8 @@
       "step13": {
         "title": "Banliyöye Yol Bağlayın",
         "description": "Şimdi de kendi elinizle bir yol çekin. Kasabanın dışındaki banliyö konut bölgesine henüz yol bağlı değil. Ana caddeden arkadaki banliyö konut bölgesine kadar bir yol çekin. İnşaat panelini açmak için sol taraftaki panelden “Yol, demiryolu ve altyapı” düğmesine basın.",
+        "propose": "İki nokta arasında küçük bir tepe var. Yapım panelindeki \"Güzergâh öner\" düğmesine basın; dik yokuşu ve keskin virajı olmayan bir güzergâh otomatik olarak çizilir.",
+        "confirm": "Güzergâh hazır. Kaydırıcıyı \"Araziye uyan\" yönüne çekip \"Yeniden çiz\" düğmesine basarsanız yol tepenin etrafından dolanır, \"Düzgün\" yönüne çekerseniz tepeyi yararak neredeyse düz geçer. Ne kadar çok toprak kazılır veya doldurulursa, ne kadar çok köprü ve tünel olursa maliyet o kadar artar. Başka güzergâhları da deneyin ve beğendiğinizde \"Onayla\" düğmesine basın.",
         "confirmed": "Yolun inşaat planı oluşturuldu. İnşaat başlayana kadar şeklini istediğiniz zaman değiştirebilir veya planı silebilirsiniz."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "“Caddeler” altından zemin seviyesindeki 2 şeritli yolu seçin.",
       "placeStart": "Mavi dairenin içine sol tıklayarak yolun başlangıç noktasını yerleştirin.",
       "placeEnd": "Kırmızı dairenin içine sol tıklayarak yolun bitiş noktasını yerleştirin.",
-      "finalizeRoad": "Ekranın herhangi bir yerine sağ tıklayarak yolun şeklini kesinleştirin.",
-      "confirmRoad": "Şekli düzeltmek isterseniz bunu şimdi yapabilirsiniz. Burası düz, ancak eğimli arazide yol yaptığınızda veya yükseltilmiş yol ya da tünel inşa ettiğinizde inşaat maliyeti şekle göre değişir. Farklı şekiller deneyin ve inşaat maliyetini olabildiğince düşüren güzergâhı arayın. Sorun yoksa inşaat panelindeki “Onayla” düğmesine basın.",
       "failed": "Hazırlık veya iletişim başarısız oldu. Yeniden denemek sorunu çözmezse eğitimden çıkın ve eğitimi yeni bir şehirde baştan başlatın.",
       "retry": "Yeniden dene",
       "placementRequired": "Rehberde gösterilen tür ve konumlarla yerleştirin.",

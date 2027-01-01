@@ -2,9 +2,9 @@
  * Shared construction-screen body for PathConstructionPanel.
  *
  * Draw sections below the primary settings: shape (elevation/terrain following/embankment/platform side),
- * construction cost card (path length/estimated cost/construction time), grid settings, placement method,
+ * construction cost card (path length/estimated cost/construction time), grid settings,
  * per-variant equipment/appearance defaults, and the sticky confirm/cancel action bar.
- * The panel places type-specific settings (parallel track configuration, station building ends, project tag,
+ * The panel places the placement method and type-specific settings (parallel track configuration, station building ends, project tag,
  * roadside lots, etc.) above this.
  * Receives the usePathConstruction result, grid state, and confirm/cancel handlers.
  *
@@ -26,7 +26,6 @@ import { CityFundsCard } from "../common/CityFundsCard";
 import { isConstructionAffordable } from "../../utils/constructionFunding";
 import { GridSettingsPanel } from "./GridSettingsPanel";
 import type { GridDisplayMode } from "./GridSettingsPanel";
-import { PathBuildMethodSection } from "./PathBuildMethodSection";
 import { PathBuildDefaultsSection } from "./PathBuildDefaultsSection";
 import { FOLLOW_TERRAIN_UNSET, usePathConstruction } from "./usePathConstruction";
 import {
@@ -92,7 +91,6 @@ export function PathBuildSections({
 }: PathBuildSectionsProps) {
   const { t } = useTranslation();
   const isNewBuild = editPathId === null;
-  const selectedPathType = pc.selectedVariantData?.type ?? null;
 
   /**
  * Elevation stepper change handler. Do not force focus to Unity with sendFocusGraphic() here,
@@ -129,9 +127,10 @@ export function PathBuildSections({
  * and embankment steppers for precise numeric adjustment of selected existing nodes.
  * Platform side belongs here because it can be set only during construction.
  * Embankments are available even when elevation is not editable (streets) and the path is not infrastructure,
- * so show this if either setting applies. Hide for expanding placement methods (grids), which follow the surface.
+ * so show this if either setting applies. Hide for expanding placement methods (grids), which follow the surface,
+ * and while collecting points for an automatic route, which decides these values.
  */}
-      {pc.selectedVariant !== null && !pc.isLayoutBuild &&
+      {pc.selectedVariant !== null && !pc.isLayoutBuild && !pc.isAutoPlacing &&
         (pc.heightEditable || !pc.isInfrastructure || pc.hasPlatformSide) && (
         <div className="pc-section">
           <div className="agent-detail-section-title">{t("path_construction.shape", "形状")}</div>
@@ -255,7 +254,7 @@ export function PathBuildSections({
           <div className="agent-detail-section-title">
             {t("path_construction.costInfo", "建設費用")}
           </div>
-          {pc.nodes.length < 2 ? (
+          {pc.nodes.length < 2 || pc.isAutoPlacing ? (
             <div className="pc-no-nodes-message">
               {t("path_construction.noNodesYet")}
             </div>
@@ -323,17 +322,6 @@ export function PathBuildSections({
         </div>
       )}
 
-      {/* Choose the placement method only for new paths (existing path editing changes the polyline itself). */}
-      {isNewBuild && (
-        <PathBuildMethodSection
-          pathType={selectedPathType}
-          buildMethod={pc.buildMethod}
-          gridDivisions={pc.gridDivisions}
-          onChangeBuildMethod={pc.changeBuildMethod}
-          onChangeGridDivision={pc.changeGridDivision}
-        />
-      )}
-
       {isNewBuild && pc.selectedVariant !== null && (
         <PathBuildDefaultsSection
           key={pc.selectedVariant}
@@ -350,7 +338,7 @@ export function PathBuildSections({
  */}
       {pc.selectedVariant !== null && (
         <div className="pc-action-bar">
-          {pc.nodes.length >= 2 && (!pc.canConfirm || !pc.alignmentOk || pc.pendingPlacement) && (
+          {pc.nodes.length >= 2 && !pc.isAutoPlacing && (!pc.canConfirm || !pc.alignmentOk || pc.pendingPlacement) && (
             <div className="pc-validation-message" role="status">
               {(pc.canConfirm && !pc.pendingPlacement ? [t("path_construction.shapeError")] : pc.confirmMessages)
                 .map((message, index) => <p key={index}>{message}</p>)}
@@ -362,7 +350,7 @@ export function PathBuildSections({
             </div>
           )}
           <div className="pc-actions">
-            {!pc.isLayoutBuild && (
+            {!pc.isLayoutBuild && !pc.isAutoPlacing && (
               <button data-guide="path.shapeEditor" className="pc-btn" type="button" onClick={handleOpenShapeEditor}>
                 {t("path_construction.openShapeEditor")}
               </button>

@@ -3,6 +3,7 @@
     "pathBuildSelect": "Buduj drogi, tory, linie energetyczne i inne trasy. Wybierz rodzaj i narysuj kształt w widoku 3D.",
     "pathBuild": "LPM stawia wierzchołki, PPM zatwierdza kształt. Potem przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM usuwa. Ctrl przełącza łuki, przyciąganie itp., 3/4 podnosi lub obniża nasyp.",
     "pathBuildElevated": "LPM stawia wierzchołki, PPM zatwierdza kształt. Potem przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM usuwa. Ctrl przełącza łuki, przyciąganie itp., 1/2 zmienia wysokość, 3/4 nasyp.",
+    "pathBuildAuto": "Klikaj po kolei lewym przyciskiem miejsca, przez które ma przebiegać trasa, a następnie naciśnij „Zaproponuj trasę” w panelu (prawy przycisk też ją uruchamia). Odległość między punktami może wynosić najwyżej 500 m. Gotową trasę można poprawiać tak samo jak kształt narysowany ręcznie.",
     "pathBuildGrid": "Wytycz siatkę ulic. Dwa kliknięcia LPM wyznaczają jeden bok, trzecie rozciąga go pod kątem prostym w obszar. Liczbę podziałów ustaw w panelu; aby zacząć od nowa, naciśnij „Anuluj”.",
     "pathBuildStationHouse": "Budynek stacji rysujesz linią; perony, które przecina, należą do tej stacji. LPM stawia wierzchołki, PPM zatwierdza kształt. Działa tylko przyciąganie do siatki.",
     "pathBuildEdit": "Zmień kształt trasy przed rozpoczęciem budowy. Przeciągnij wierzchołek, by go przesunąć, kliknij krawędź, by dodać nowy, PPM na wierzchołku usuwa. Ctrl przełącza łuki, przyciąganie itp.",

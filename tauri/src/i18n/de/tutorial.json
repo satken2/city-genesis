@@ -97,6 +97,8 @@
       "step13": {
         "title": "Straße zum Vorort verbinden",
         "description": "Als Nächstes ziehen Sie selbst eine Straße. Das Vorort-Wohngebiet außerhalb der Stadt hat noch keinen Straßenanschluss. Ziehen Sie eine Straße von der Hauptstraße nach hinten bis zum Vorort-Wohngebiet. Klicken Sie im Panel auf der linken Seite auf „Straßen, Bahnen und Infrastruktur“, um das Baupanel zu öffnen.",
+        "propose": "Zwischen den beiden Punkten liegt ein kleiner Hügel. Drücke im Baupanel auf „Route vorschlagen“, dann wird automatisch eine Route ohne steile Anstiege und scharfe Kurven gezeichnet.",
+        "confirm": "Die Route ist fertig. Schiebe den Regler Richtung „Dem Gelände folgen“ und drücke „Route neu zeichnen“, um dem Hügel auszuweichen, oder Richtung „Glatt“, um ihn fast gerade zu durchschneiden. Je mehr Erde abgetragen oder aufgeschüttet wird und je mehr Brücken und Tunnel es gibt, desto teurer wird der Bau. Probiere andere Varianten aus und drücke dann „Bestätigen“.",
         "confirmed": "Der Bauplan für die Straße ist erstellt. Bis zum Baubeginn können Sie die Form jederzeit frei ändern oder den Plan löschen."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Wählen Sie unter „Stadtstraßen“ die ebenerdige zweispurige Straße.",
       "placeStart": "Klicken Sie mit der linken Maustaste in den blauen Kreis, um den Anfangspunkt der Straße zu setzen.",
       "placeEnd": "Klicken Sie mit der linken Maustaste in den roten Kreis, um den Endpunkt der Straße zu setzen.",
-      "finalizeRoad": "Klicken Sie mit der rechten Maustaste auf eine beliebige Stelle des Bildschirms, um die Form der Straße festzulegen.",
-      "confirmRoad": "Wenn Sie die Form noch ändern möchten, können Sie das jetzt tun. Hier ist das Gelände eben, aber bei Straßen am Hang, Hochstraßen und Tunneln hängen die Baukosten von der Form ab. Probieren Sie verschiedene Formen aus und suchen Sie die Route, die möglichst wenig kostet. Wenn alles passt, klicken Sie im Baupanel auf „Bestätigen“.",
       "failed": "Die Vorbereitung oder die Kommunikation ist fehlgeschlagen. Falls ein erneuter Versuch nicht hilft, beenden Sie das Tutorial und starten Sie es in einer neuen Stadt.",
       "retry": "Erneut versuchen",
       "placementRequired": "Bitte verwenden Sie den vorgegebenen Typ und die vorgegebene Position.",

@@ -97,6 +97,8 @@
       "step13": {
         "title": "Relier une route à la banlieue",
         "description": "Traçons maintenant une route à la main. La zone résidentielle de banlieue, hors de la ville, n’est pas encore reliée par la route. Tracez une route de l’avenue jusqu’à cette zone, au fond. Appuyez sur « Routes, voies ferrées et infrastructures » dans le panneau de gauche pour ouvrir le panneau de construction.",
+        "propose": "Il y a une petite colline entre les deux points. Appuyez sur « Proposer un tracé » dans le panneau de construction : un tracé sans pente raide ni virage serré sera dessiné automatiquement.",
+        "confirm": "Le tracé est prêt. Déplacez le curseur vers « Suivre le relief » et appuyez sur « Redessiner le tracé » pour contourner la colline, ou vers « Lisse » pour l’entailler et passer presque tout droit. Plus vous creusez ou remblayez, et plus il y a de ponts et de tunnels, plus la construction coûte cher. Essayez d’autres tracés, puis appuyez sur « Valider » quand il vous convient.",
         "confirmed": "Le projet de construction de la route est créé. Jusqu’au lancement du chantier, vous pouvez à tout moment modifier librement son tracé ou le supprimer."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Sélectionnez la route à deux voies au niveau du sol sous « Rues ».",
       "placeStart": "Faites un clic gauche dans le cercle bleu pour placer le début de la route.",
       "placeEnd": "Faites un clic gauche dans le cercle rouge pour placer la fin de la route.",
-      "finalizeRoad": "Faites un clic droit n’importe où sur l’écran pour fixer le tracé de la route.",
-      "confirmRoad": "Si vous voulez modifier le tracé, c’est le moment. Ici, le terrain est plat, mais sur un terrain en pente, en hauteur ou en tunnel, le coût de construction d’une route varie selon sa forme. Essayez différents tracés pour trouver l’itinéraire le moins cher possible. Si tout vous convient, appuyez sur « Valider » dans le panneau de construction.",
       "failed": "Échec de la préparation ou de la communication. Réessayez ; si le problème persiste, quittez et lancez le tutoriel dans une nouvelle ville.",
       "retry": "Réessayer",
       "placementRequired": "Utilisez la variante et les positions indiquées.",

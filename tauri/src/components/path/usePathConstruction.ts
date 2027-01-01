@@ -17,9 +17,10 @@ import { describeError } from "../../utils/errors";
  *     bidirectional DIR_BOTH path like roads, without expansion (railBuild.isSingleRailPathVariant).
  *     Combined double-track stations have no platform side selection.
  *
- * For new paths, placement methods (pathBuildMethods) are available by type. Single placement builds request geometry
- * from Unity's polyline as above. Other methods (grids) pass Unity's points/settings to core expansion (POST /paths/layout)
- * and use the returned paths directly. Return expansion results with the edit generation to Unity for preview.
+ * For new paths, placement methods (pathBuildMethods) are available by variant. Manual placement builds request geometry
+ * from Unity's polyline as above. Automatic placement (useAutoRoute) has the core draw that polyline through the clicked points first.
+ * Grids pass Unity's points/settings to core expansion (POST /paths/layout) and use the returned paths directly.
+ * Return expansion results with the edit generation to Unity for preview.
  *
  * State:
  *   selectedVariant: single variant ID to place (representative centerline variant for tracks).
@@ -70,8 +71,11 @@ import { notifyRoadsChanged } from "../road/roadApi";
 import {
   DIR_BOTH,
   PASSAGE_ELEVATED,
+  PATH_BUILD_METHOD_AUTO,
+  PATH_BUILD_METHOD_GRID,
   PATH_BUILD_METHOD_SINGLE,
   PATH_GRID_BUILD_MAX_DIVISIONS,
+  PATH_SMOOTHNESS_NONE,
   PATH_STATION_HOUSE,
   PATH_TRACK,
   PATH_VARIANT_ROPEWAY,
@@ -82,6 +86,7 @@ import {
   TRAFFIC_HAND_LEFT,
 } from "../../constants";
 import { buildMethodsFor, DEFAULT_GRID_DIVISIONS } from "./pathBuildMethods";
+import { useAutoRoute } from "./useAutoRoute";
 import { isInfraPathType } from "../../local-constants";
 import {
   computeAnchorOffsetDirs,
@@ -305,12 +310,22 @@ export function usePathConstruction(
   const [shapePhase, setShapePhase] = useState<string>();
 
   /* ---- Placement method ---- */
-  // New path placement method (PATH_BUILD_METHOD_*). Existing shape editing always uses single placement.
-  const [buildMethod, setBuildMethod] = useState<number>(PATH_BUILD_METHOD_SINGLE);
+  // Method chosen for new paths (PATH_BUILD_METHOD_*), kept across variants. Variants that do not support it use their
+  // default, and existing shape editing is always manual.
+  const [chosenMethod, setChosenMethod] = useState<number>(PATH_BUILD_METHOD_AUTO);
+  const methodFor = useCallback((variant: PathMasterEntry | null | undefined, method: number): number => {
+    if (pathId != null) return PATH_BUILD_METHOD_SINGLE;
+    const methods = buildMethodsFor(variant);
+    return methods.includes(method) ? method : methods[0];
+  }, [pathId]);
+  const buildMethod = methodFor(selectedVariant === null ? null : masterData?.paths?.[selectedVariant], chosenMethod);
+  // Longitudinal smoothness of the current shape, set in Unity by an applied route.
+  const [gradeSmoothness, setGradeSmoothness] = useState(PATH_SMOOTHNESS_NONE);
+  const isAutoPlacing = buildMethod === PATH_BUILD_METHOD_AUTO && shapePhase !== "editing";
   const [gridDivisions, setGridDivisions] = useState<[number, number]>(DEFAULT_GRID_DIVISIONS);
   // Core expansion result. key is the request body; use only when it matches the request for current geometry/settings.
   const [layout, setLayout] = useState<{ key: string; paths?: Record<string, unknown>[]; error?: string } | null>(null);
-  const isLayoutBuild = pathId == null && buildMethod !== PATH_BUILD_METHOD_SINGLE;
+  const isLayoutBuild = buildMethod === PATH_BUILD_METHOD_GRID;
   // Unity advances to editing only after all points required by the method are placed.
   const layoutRequest = isLayoutBuild && selectedVariant !== null && shapePhase === "editing"
     ? JSON.stringify({ build_method: buildMethod, path_variant: selectedVariant, points: rawPoints, divisions: gridDivisions })
@@ -517,10 +532,7 @@ export function usePathConstruction(
     const variantData = masterData?.paths?.[variantId];
     const initialHeight = pathId == null && variantId === PATH_VARIANT_ROPEWAY ? 6 : 0;
     setHeight(initialHeight);
-    // Revert to single placement if the selected type does not support the current method.
-    const method = pathId == null && buildMethodsFor(variantData?.type).includes(buildMethod)
-      ? buildMethod : PATH_BUILD_METHOD_SINGLE;
-    setBuildMethod(method);
+    const method = methodFor(variantData, chosenMethod);
     sendChangeState("STATE_EDIT_PATH", {
       path_type: variantData?.type ?? null,
       path_variant: variantId,
@@ -543,7 +555,7 @@ export function usePathConstruction(
     }).catch((err) => {
       console.error("[usePathConstruction] sendChangeState failed:", err);
     });
-  }, [masterData, pathId, chosenStartExit, chosenEndExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, buildMethod, gridDivisions]);
+  }, [masterData, pathId, chosenStartExit, chosenEndExit, savedPassageMode, platformSide, lateralOffsetsForVariant, travelDirectionsForVariant, methodFor, chosenMethod, gridDivisions]);
 
   /** Clear variant selection and placement state, restoring Unity's normal state (panel back button). */
   const deselectVariant = useCallback(() => {
@@ -676,7 +688,7 @@ export function usePathConstruction(
   /** Switch placement methods and ask Unity to restart placement with the new method. */
   const changeBuildMethod = useCallback((method: number) => {
     if (method === buildMethod) return;
-    setBuildMethod(method);
+    setChosenMethod(method);
     continuePlacement(method);
   }, [buildMethod, continuePlacement]);
 
@@ -703,8 +715,10 @@ export function usePathConstruction(
     if (isLayoutBuild) {
       return currentLayout?.paths?.length ? { paths: currentLayout.paths, align_station_tracks: false } : null;
     }
-    if (selectedVariant === null || rawPoints.length < 2) return null;
+    // Points collected for an automatic route are not a shape yet.
+    if (selectedVariant === null || rawPoints.length < 2 || isAutoPlacing) return null;
     const isCurved = curveMode !== "straight";
+    const smoothness = pathId == null && gradeSmoothness !== PATH_SMOOTHNESS_NONE ? { grade_smoothness: gradeSmoothness } : {};
     if (railComponents) {
       const anchorDirs = computeAnchorOffsetDirs(
         rawPoints.map((p) => ({ x: p[0], z: p[2] }))
@@ -725,6 +739,7 @@ export function usePathConstruction(
           travel_direction: comp.travel_direction ?? DIR_BOTH,
           path_temp_id: `${tempIdBase}_${idx}`,
           ...snappedEnds,
+          ...smoothness,
         };
         // For station variants with platform side selection, apply the same side to all tracks.
         if (hasPlatformSide) {
@@ -806,7 +821,7 @@ export function usePathConstruction(
     // Assign temporary IDs only for new creation.
     if (pathId == null) {
       pathData.path_temp_id = "build";
-      Object.assign(pathData, snappedEnds);
+      Object.assign(pathData, snappedEnds, smoothness);
     }
 
     // Station platform side can be set only during construction; omit for existing path updates.
@@ -856,7 +871,23 @@ export function usePathConstruction(
       paths.push(attachedPathData(pathData, effectiveAttachedVariant, selectedVariantData?.attach_offset ?? 0));
     }
     return { paths, align_station_tracks: false };
-  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, startExit, endExit, passageMode, platformSide, followTerrain, effectiveAttachedVariant, snappedEnds]);
+  }, [isLayoutBuild, currentLayout, selectedVariant, selectedVariantData, rawPoints, rawEmbankmentHeights, curveMode, startControl, endControl, rawWaypointControls, pathId, railComponents, hasPlatformSide, startExit, endExit, passageMode, platformSide, followTerrain, effectiveAttachedVariant, snappedEnds, isAutoPlacing, gradeSmoothness]);
+
+  const lateralOffsets = useMemo(() => railComponents?.map((c) => c.lateral_offset ?? 0) ?? [], [railComponents]);
+  const autoRoute = useAutoRoute({
+    apiBaseUrl,
+    variant: buildMethod === PATH_BUILD_METHOD_AUTO ? selectedVariant : null,
+    points: rawPoints,
+    placing: isAutoPlacing,
+    lateralOffsets,
+  });
+  // A right click ends automatic placement as it ends manual placement, so it also starts the search.
+  const [finishedPlacing, setFinishedPlacing] = useState(0);
+  const proposeRoute = useRef(autoRoute.propose);
+  proposeRoute.current = autoRoute.propose;
+  useEffect(() => {
+    if (finishedPlacing > 0) void proposeRoute.current();
+  }, [finishedPlacing]);
 
   const [localCanConfirm, setLocalCanConfirm] = useState(false);
   const [maxSpanViolations, setMaxSpanViolations] = useState<PathMaxSpanViolation[]>([]);
@@ -1150,6 +1181,7 @@ export function usePathConstruction(
         localCanConfirmRef.current = event.payload.can_confirm === true && spanViolations.length === 0;
         setLocalCanConfirm(localCanConfirmRef.current);
         setShapePhase(event.payload.phase);
+        setGradeSmoothness(event.payload.grade_smoothness ?? PATH_SMOOTHNESS_NONE);
 
         // Unity is the curve-mode source of truth. Always synchronize, even without points
         // (immediately after placement initialization, only empty points and is_curved arrive).
@@ -1159,7 +1191,9 @@ export function usePathConstruction(
         // After shape confirmation (right-click in 3D), automatically open the 2D shape editor only for shapes
         // with waypoints; a plain two-point path opens it with the button instead.
         // Do not open for expanding placement methods, whose points specify an area.
-        if (event.payload.is_finalized === true && (event.payload.selected_points?.length ?? 0) > 2 && !isLayoutBuildRef.current) {
+        if (event.payload.is_finalized === true && event.payload.phase === "placing") {
+          setFinishedPlacing((n) => n + 1);
+        } else if (event.payload.is_finalized === true && (event.payload.selected_points?.length ?? 0) > 2 && !isLayoutBuildRef.current) {
           void invoke("open_registered_window", { windowType: "path_shape_editor" }).catch(console.error);
         }
 
@@ -1281,7 +1315,7 @@ export function usePathConstruction(
         fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(req),
+          body: JSON.stringify(pathId == null ? req : { ...req, exclude_path_id: pathId }),
           signal: controller.signal,
         }).then(async (res) => {
           await requireApiSuccess(res);
@@ -1352,7 +1386,7 @@ export function usePathConstruction(
       });
 
     return () => controller.abort();
-  }, [apiBaseUrl, selectedVariant, constructionBody]);
+  }, [apiBaseUrl, selectedVariant, constructionBody, pathId]);
 
   return {
     selectedVariant,
@@ -1384,6 +1418,8 @@ export function usePathConstruction(
     // Placement method.
     buildMethod,
     isLayoutBuild,
+    isAutoPlacing,
+    autoRoute,
     gridDivisions,
     changeBuildMethod,
     changeGridDivision,

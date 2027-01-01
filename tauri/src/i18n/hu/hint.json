@@ -3,6 +3,7 @@
     "pathBuildSelect": "Utak, vágányok, távvezetékek és más nyomvonalak építése. Válassz típust, és rajzold meg a 3D nézetben.",
     "pathBuild": "Bal gombbal tegyél le csúcsokat, jobb gombbal véglegesítsd az alakot. Ezután húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj. A Ctrl az ívet, illesztést stb. váltja, a 3/4 a töltést emeli vagy süllyeszti.",
     "pathBuildElevated": "Bal gombbal tegyél le csúcsokat, jobb gombbal véglegesítsd az alakot. Ezután húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj. A Ctrl az ívet, illesztést stb. váltja, az 1/2 a magasságot, a 3/4 a töltést állítja.",
+    "pathBuildAuto": "Kattints bal gombbal sorban azokra a helyekre, amelyeken át kell haladnia, majd nyomd meg a panelen az „Útvonal javaslása” gombot (a jobb kattintás is elindítja). A pontok legfeljebb 500 m-re lehetnek egymástól. Az elkészült útvonal ugyanúgy módosítható, mint a kézzel rajzolt alak.",
     "pathBuildGrid": "Sakktábla-elrendezésű utak építése. Két bal kattintás kijelöli az egyik oldalt, a harmadik derékszögben kihúzza a területet. Az osztások számát a panelen add meg, újrakezdéshez nyomd meg a Mégse gombot.",
     "pathBuildStationHouse": "Rajzold meg vonalként az állomásépületet; a keresztezett peronok az állomáshoz kerülnek. Bal gombbal tegyél le csúcsokat, jobb gombbal véglegesítsd az alakot. Csak rácsra illeszt.",
     "pathBuildEdit": "Tervezett nyomvonal alakjának módosítása. Húzd a csúcsokat, élre kattintva adj hozzá újat, jobb gombbal törölj. A Ctrl az ívet, illesztést stb. váltja.",

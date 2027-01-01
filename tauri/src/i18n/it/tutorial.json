@@ -97,6 +97,8 @@
       "step13": {
         "title": "Collega una strada al sobborgo",
         "description": "Ora prova a tracciare una strada a mano. La zona residenziale suburbana fuori città non è ancora collegata da nessuna strada. Traccia una strada dal viale fino a quella zona in fondo. Premi “Strade, ferrovie e infrastrutture” nel pannello a sinistra per aprire il pannello di costruzione.",
+        "propose": "Tra i due punti c’è una piccola collina. Premi \"Proponi percorso\" nel pannello di costruzione per far disegnare automaticamente un percorso senza salite ripide né curve strette.",
+        "confirm": "Il percorso è pronto. Sposta il cursore verso \"Segui il terreno\" e premi \"Ridisegna percorso\" per aggirare la collina, oppure verso \"Regolare\" per tagliarla passando quasi dritto. Più terreno scavi o riporti, e più ponti e gallerie ci sono, più alto è il costo. Prova altri percorsi e, quando ti va bene, premi \"Conferma\".",
         "confirmed": "Il progetto di costruzione della strada è stato creato. Fino all'inizio dei lavori puoi modificarne liberamente la forma o eliminarlo in qualsiasi momento."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Scegli la strada a 2 corsie in superficie in “Strade urbane”.",
       "placeStart": "Fai clic sinistro dentro il cerchio blu per posizionare l'inizio della strada.",
       "placeEnd": "Fai clic sinistro dentro il cerchio rosso per posizionare la fine della strada.",
-      "finalizeRoad": "Fai clic destro in un punto qualsiasi dello schermo per confermare la forma della strada.",
-      "confirmRoad": "Se vuoi correggere la forma, puoi farlo adesso. Qui il terreno è pianeggiante, ma quando costruisci una strada in pendenza, sopraelevata o in galleria, il costo di costruzione cambia in base alla forma. Prova varie forme e cerca il percorso che riduca il più possibile il costo di costruzione. Se va tutto bene, premi “Conferma” nel pannello di costruzione.",
       "failed": "Preparazione o comunicazione non riuscita. Se riprovando il problema persiste, esci e avvia il tutorial in una nuova città.",
       "retry": "Riprova",
       "placementRequired": "Usa il tipo e le posizioni indicati dalla guida.",

@@ -14,7 +14,7 @@ public partial class RoadPlanManager
     /// <summary>Parameters for edit_path:shape_command. Fields used depend on op.</summary>
     public struct ShapeCommand
     {
-        /// <summary>select_node / move_node / move_control / insert_node / remove_node</summary>
+        /// <summary>select_node / move_node / move_control / insert_node / remove_node / apply_*</summary>
         public string op;
         /// <summary>Target node index (select_node / move_node / move_control / remove_node).</summary>
         public int index;
@@ -27,6 +27,7 @@ public partial class RoadPlanManager
         /// <summary>World Z (move_node / move_control / insert_node).</summary>
         public float z;
         public string revision;
+        /// <summary>apply_route: anchors and settings returned by the core for automatic construction (JSON).</summary>
         public string routeJson;
         public string alignmentJson;
         public string junctionJson;
@@ -184,6 +185,12 @@ public partial class RoadPlanManager
     /// </summary>
     public void ApplyShapeCommand(ShapeCommand cmd)
     {
+        // The route ends automatic placement, so it arrives before Editing. Guided placement also waits for it.
+        if (cmd.op == "apply_route")
+        {
+            ApplyAutoRoute(cmd.routeJson);
+            return;
+        }
         if (phase != RoadEditorPhase.Editing) return;
         // Accept validation replies if a point was only grabbed without shape changes. Generation changes when it moves.
         if (cmd.op == "apply_alignment")
@@ -208,12 +215,6 @@ public partial class RoadPlanManager
 
         switch (cmd.op)
         {
-            case "apply_route":
-                ApplyRouteProposal(cmd.revision, cmd.routeJson);
-                break;
-            case "undo_route":
-                UndoRouteProposal(cmd.revision);
-                break;
             case "select_node":
                 SelectPoint(cmd.index >= 0 && cmd.index < points.Count ? cmd.index : -1);
                 EmitSelectNode();
@@ -293,10 +294,10 @@ public partial class RoadPlanManager
             // Whether to show the 2D panel profile (height editing) strip and its lower height limit (master min_height).
             ["height_editable"] = IsHeightEditable(),
             ["min_height"] = GetMinHeightFromMaster(),
-            ["route_proposal"] = BuildRouteProposalPayload(),
-            ["max_span_violations"] = BuildMaxSpanViolationsPayload(),
+            ["grade_smoothness"] = GradeSmoothness,
+            ["max_span_violations"] = IsAutoPlacing ? new List<Dictionary<string, object>>() : BuildMaxSpanViolationsPayload(),
         };
-        var alignment = IsGridBuild ? null : BuildAlignmentPayload();
+        var alignment = IsGridBuild || IsAutoPlacing ? null : BuildAlignmentPayload();
         if (alignment != null) extras["alignment"] = alignment;
         return extras;
     }

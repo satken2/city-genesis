@@ -97,6 +97,8 @@
       "step13": {
         "title": "Conectează un drum la suburbie",
         "description": "Acum trage un drum cu mâna ta. Zona rezidențială suburbană din afara orașului nu este încă legată prin drum. Trage un drum de la bulevard până la zona rezidențială suburbană din spate. Apasă „Drumuri, căi ferate și infrastructură” pe panoul din stânga ca să deschizi panoul de construcție.",
+        "propose": "Între cele două puncte este un deal mic. Apasă „Propune traseul” în panoul de construcție și va fi desenat automat un traseu fără pante abrupte sau curbe strânse.",
+        "confirm": "Traseul este gata. Mută cursorul spre „Urmează relieful” și apasă „Redesenează traseul” ca să ocolești dealul, sau spre „Lin” ca să îl tai și să treci aproape drept. Cu cât se sapă sau se umple mai mult pământ și cu cât sunt mai multe poduri și tuneluri, cu atât costul e mai mare. Încearcă și alte trasee, apoi apasă „Confirmă” când ești mulțumit.",
         "confirmed": "Planul de construcție a drumului a fost creat. Până la începerea lucrărilor îi poți modifica forma în voie sau îl poți șterge oricând."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Alege drumul de suprafață cu 2 benzi din „Străzi”.",
       "placeStart": "Fă clic stânga în interiorul cercului albastru ca să pui începutul drumului.",
       "placeEnd": "Fă clic stânga în interiorul cercului roșu ca să pui capătul drumului.",
-      "finalizeRoad": "Fă clic dreapta oriunde pe ecran ca să fixezi forma drumului.",
-      "confirmRoad": "Dacă vrei să modifici forma, o poți face acum. Terenul de aici este plat, dar la drumurile în pantă, la cele suspendate și la tuneluri costul de construcție se schimbă în funcție de formă. Încearcă diferite forme și caută traseul care costă cât mai puțin. Dacă totul e în regulă, apasă „Confirmă” în panoul de construcție.",
       "failed": "Pregătirea sau comunicarea a eșuat. Dacă problema persistă după ce reîncerci, ieși și începe tutorialul într-un oraș nou.",
       "retry": "Reîncearcă",
       "placementRequired": "Amplasează tipul indicat de ghid, în pozițiile indicate.",

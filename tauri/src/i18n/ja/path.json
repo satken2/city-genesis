@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "敷設方法",
-      "single": "単一",
-      "grid": "碁盤状"
+      "single": "手動",
+      "grid": "碁盤状",
+      "auto": "自動"
     },
     "grid": {
       "divisionsFirst": "1辺目の分割数",
@@ -271,6 +272,15 @@
       "extending": "「{{name}}」を延長します",
       "newNote": "確定すると、敷設した区間で新しい道路を作成します。",
       "createFailed": "道路は敷設しましたが、新しい道路を作成できませんでした。"
+    },
+    "auto": {
+      "winding": "地形に沿う",
+      "smooth": "なめらか",
+      "smoothness": "曲がり具合",
+      "propose": "経路を提案",
+      "redraw": "経路を引き直す",
+      "waiting": "しばらくお待ちください…",
+      "notFound": "この条件で通れる経路が見つかりませんでした。点を動かすか、間に点を足してください。"
     }
   },
   "path_shape_editor": {

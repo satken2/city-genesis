@@ -1538,6 +1538,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1602,6 +1603,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1664,6 +1666,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1724,6 +1727,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1743,15 +1747,19 @@
           }
         },
         {
-          "id": "finalize",
-          "textKey": "tutorial.guide.finalizeRoad",
+          "id": "propose",
+          "textKey": "tutorial.controls.step13.propose",
           "ui": {
             "policy": "strict",
             "allow": [
               "hud.road",
-              "path.cancel"
+              "path.cancel",
+              "path.route",
+              "path.smoothness"
             ],
-            "highlight": []
+            "highlight": [
+              "path.route"
+            ]
           },
           "world": {
             "mode": "path",
@@ -1784,6 +1792,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1805,13 +1814,15 @@
         },
         {
           "id": "confirm",
-          "textKey": "tutorial.guide.confirmRoad",
+          "textKey": "tutorial.controls.step13.confirm",
           "ui": {
             "policy": "strict",
             "allow": [
               "hud.road",
               "path.cancel",
-              "path.confirm"
+              "path.confirm",
+              "path.route",
+              "path.smoothness"
             ],
             "highlight": [
               "path.confirm"
@@ -1848,6 +1859,7 @@
               "variant": {
                 "$constant": "TUTORIAL_STREET"
               },
+              "auto": true,
               "bind": "controls.road"
             },
             "camera": {
@@ -1887,10 +1899,6 @@
                   0,
                   210
                 ]
-              },
-              {
-                "field": "curved",
-                "equals": false
               },
               {
                 "field": "status",
@@ -1961,10 +1969,6 @@
               0,
               210
             ]
-          },
-          {
-            "field": "curved",
-            "equals": false
           },
           {
             "field": "status",

@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Bygningsmåte",
-      "single": "Enkel",
-      "grid": "Rutenett"
+      "single": "Manuelt",
+      "grid": "Rutenett",
+      "auto": "Automatisk"
     },
     "grid": {
       "divisionsFirst": "Inndelinger langs side 1",
@@ -271,6 +272,15 @@
       "extending": "Forlenger {{name}}",
       "newNote": "Når du bekrefter, blir delstrekningene du bygger, til en ny vei.",
       "createFailed": "Delstrekningene ble bygd, men den nye veien kunne ikke opprettes."
+    },
+    "auto": {
+      "winding": "Følg terrenget",
+      "smooth": "Jevn",
+      "smoothness": "Svingete",
+      "propose": "Foreslå trasé",
+      "redraw": "Tegn på nytt",
+      "waiting": "Vent litt…",
+      "notFound": "Ingen trasé oppfyller disse vilkårene. Flytt punktene, eller legg til flere mellom dem."
     }
   },
   "path_shape_editor": {

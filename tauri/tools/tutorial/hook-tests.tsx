@@ -26,7 +26,7 @@ await observation({ pathShape: { selected_points: [[73, 0, 0]], phase: "placing"
 await settle(() => emit("tutorial:window_visibility", { label: "road", window: "path_build", visible: false }));
 assert.equal(snapshot()?.phaseId, "open");
 await observation({ label: "road", window: "path_build", visible: true, pathVariant: 221 }); assert.equal(snapshot()?.phaseId, "start");
-await observation({ pathShape: { selected_points: [[73, 0, 0], [73, 0, 210]], phase: "placing" } }); assert.equal(snapshot()?.phaseId, "finalize");
+await observation({ pathShape: { selected_points: [[73, 0, 0], [73, 0, 210]], phase: "placing" } }); assert.equal(snapshot()?.phaseId, "propose");
 await settle(async () => { assert.equal(await guide!.check(), false); });
 await observation({ pathShape: { selected_points: [[73, 0, 0], [73, 0, 210]], phase: "editing" } }); assert.equal(snapshot()?.phaseId, "confirm");
 fixture.records.set("paths:9", { path_id: 9, path_variant: 221, start_point: [73, 0, 0], end_point: [73, 0, 210], curved: false, status: 3 });

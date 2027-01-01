@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Kaedah bina",
-      "single": "Tunggal",
-      "grid": "Grid"
+      "single": "Manual",
+      "grid": "Grid",
+      "auto": "Automatik"
     },
     "grid": {
       "divisionsFirst": "Bilangan bahagian sisi pertama",
@@ -271,6 +272,15 @@
       "extending": "Memanjangkan “{{name}}”",
       "newNote": "Apabila disahkan, jalan baharu dicipta daripada segmen yang dibina.",
       "createFailed": "Segmen telah dibina, tetapi jalan baharu tidak dapat dicipta."
+    },
+    "auto": {
+      "winding": "Ikut rupa bumi",
+      "smooth": "Licin",
+      "smoothness": "Kelokan",
+      "propose": "Cadangkan laluan",
+      "redraw": "Lukis semula laluan",
+      "waiting": "Sila tunggu…",
+      "notFound": "Tiada laluan yang memenuhi syarat ini. Alihkan titik atau tambah titik di antaranya."
     }
   },
   "path_shape_editor": {

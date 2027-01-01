@@ -66,6 +66,15 @@ public partial class RoadPlanManager
             return;
         }
 
+        // The shape between the points is undecided, so show only the points and the pointer.
+        if (IsAutoPlacing)
+        {
+            DrawPlacingMarker(cam);
+            DrawPoints(cam);
+            overlayRenderer.EndFrame(cam);
+            return;
+        }
+
         DrawPlacedEdges(cam);
 
         if (phase == RoadEditorPhase.Placing)

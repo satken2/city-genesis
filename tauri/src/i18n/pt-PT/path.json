@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Método de construção",
-      "single": "Único",
-      "grid": "Quadrícula"
+      "single": "Manual",
+      "grid": "Quadrícula",
+      "auto": "Automático"
     },
     "grid": {
       "divisionsFirst": "Divisões no 1.º lado",
@@ -271,6 +272,15 @@
       "extending": "Vai prolongar «{{name}}»",
       "newNote": "Ao confirmar, é criada uma nova estrada com os troços construídos.",
       "createFailed": "Os troços foram construídos, mas não foi possível criar a nova estrada."
+    },
+    "auto": {
+      "winding": "Seguir o relevo",
+      "smooth": "Suave",
+      "smoothness": "Sinuosidade",
+      "propose": "Sugerir traçado",
+      "redraw": "Refazer traçado",
+      "waiting": "Aguarde um momento…",
+      "notFound": "Nenhum traçado cumpre estas condições. Mova os pontos ou adicione outros entre eles."
     }
   },
   "path_shape_editor": {

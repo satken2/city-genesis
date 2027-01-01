@@ -3,6 +3,7 @@
     "pathBuildSelect": "Bygg veier, spor, kraftledninger m.m. Velg en type og tegn formen i 3D-visningen.",
     "pathBuild": "Venstreklikk plasserer hjørner, høyreklikk fastsetter formen. Deretter: dra hjørner for å flytte, klikk på en kant for å legge til, høyreklikk for å slette. Ctrl slår kurver, festing m.m. av og på; 3/4 hever eller senker fyllingen.",
     "pathBuildElevated": "Venstreklikk plasserer hjørner, høyreklikk fastsetter formen. Deretter: dra hjørner for å flytte, klikk på en kant for å legge til, høyreklikk for å slette. Ctrl slår kurver, festing m.m. av og på; 1/2 endrer høyden, 3/4 fyllingen.",
+    "pathBuildAuto": "Venstreklikk i rekkefølge på stedene traseen skal gå gjennom, og trykk deretter på «Foreslå trasé» i panelet (høyreklikk starter den også). Punktene kan ligge høyst 500 m fra hverandre. Når traseen er tegnet, kan du endre den som en form du har tegnet selv.",
     "pathBuildGrid": "Legg et rutenett av gater. To venstreklikk fastsetter én side, det tredje trekker den ut i rett vinkel til et område. Angi antall inndelinger i panelet; trykk «Avbryt» for å begynne på nytt.",
     "pathBuildStationHouse": "Tegn stasjonsbygningen som en linje; plattformer den krysser, hører til denne stasjonen. Venstreklikk plasserer hjørner, høyreklikk fastsetter formen. Bare festing til rutenettet virker.",
     "pathBuildEdit": "Endre formen på en trasé før byggestart. Dra hjørner for å flytte, klikk på en kant for å legge til, høyreklikk på et hjørne for å slette det. Ctrl slår kurver, festing m.m. av og på.",

@@ -97,6 +97,8 @@
       "step13": {
         "title": "Sambungkan Jalan ke Pinggir Bandar",
         "description": "Seterusnya, mari tarik jalan dengan tangan anda sendiri. Kawasan pinggir bandar di luar pekan belum dihubungkan dengan jalan. Tarik jalan dari jalan utama hingga ke kawasan pinggir bandar di belakang. Tekan “Jalan, kereta api & infrastruktur” pada panel di sebelah kiri untuk membuka panel pembinaan.",
+        "propose": "Terdapat bukit kecil di antara kedua-dua titik. Tekan \"Cadangkan laluan\" pada panel pembinaan supaya laluan tanpa cerun curam dan selekoh tajam dilukis secara automatik.",
+        "confirm": "Laluan sudah siap. Gerakkan gelangsar ke arah \"Ikut rupa bumi\" dan tekan \"Lukis semula laluan\" untuk mengelilingi bukit, atau ke arah \"Licin\" untuk memotong bukit hampir lurus. Semakin banyak tanah dikorek atau ditambak, dan semakin banyak jambatan serta terowong, semakin tinggi kosnya. Cuba laluan lain, kemudian tekan \"Sahkan\" apabila anda berpuas hati.",
         "confirmed": "Pelan pembinaan jalan telah dibuat. Selagi pembinaan belum bermula, anda bebas mengubah bentuknya atau memadamkannya pada bila-bila masa."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Pilih jalan aras tanah 2 lorong di bawah “Jalan bandar”.",
       "placeStart": "Klik kiri di dalam bulatan biru untuk meletakkan titik mula jalan.",
       "placeEnd": "Klik kiri di dalam bulatan merah untuk meletakkan titik akhir jalan.",
-      "finalizeRoad": "Klik kanan di mana-mana pada skrin untuk menetapkan bentuk jalan.",
-      "confirmRoad": "Jika anda mahu mengubah bentuknya, lakukannya sekarang. Kawasan ini rata, tetapi apabila anda membina jalan di cerun, jalan bertingkat atau terowong, kos pembinaannya berubah mengikut bentuk. Cuba pelbagai bentuk dan cari haluan yang kos pembinaannya serendah mungkin. Jika sudah berpuas hati, tekan “Sahkan” pada panel pembinaan.",
       "failed": "Persediaan atau komunikasi gagal. Jika masalah berterusan selepas mencuba semula, keluar dan mulakan tutorial dalam bandar baharu.",
       "retry": "Cuba semula",
       "placementRequired": "Letakkan dengan jenis dan kedudukan yang ditunjukkan oleh panduan.",

@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Anlægsmetode",
-      "single": "Enkelt",
-      "grid": "Gitter"
+      "single": "Manuelt",
+      "grid": "Gitter",
+      "auto": "Automatisk"
     },
     "grid": {
       "divisionsFirst": "Inddelinger langs side 1",
@@ -271,6 +272,15 @@
       "extending": "Forlænger »{{name}}«",
       "newNote": "Når du bekræfter, oprettes en ny vej af de strækninger, du anlægger.",
       "createFailed": "Strækningerne er anlagt, men den nye vej kunne ikke oprettes."
+    },
+    "auto": {
+      "winding": "Følg terrænet",
+      "smooth": "Jævn",
+      "smoothness": "Kurvethed",
+      "propose": "Foreslå linjeføring",
+      "redraw": "Tegn igen",
+      "waiting": "Vent venligst…",
+      "notFound": "Ingen linjeføring opfylder betingelserne. Flyt punkterne, eller tilføj flere imellem dem."
     }
   },
   "path_shape_editor": {

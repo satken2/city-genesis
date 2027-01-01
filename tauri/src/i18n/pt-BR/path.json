@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Método de construção",
-      "single": "Único",
-      "grid": "Quadriculado"
+      "single": "Manual",
+      "grid": "Quadriculado",
+      "auto": "Automático"
     },
     "grid": {
       "divisionsFirst": "Divisões no 1º lado",
@@ -271,6 +272,15 @@
       "extending": "Prolonga “{{name}}”",
       "newNote": "Ao confirmar, uma nova via será criada com os trechos implantados.",
       "createFailed": "Os trechos foram implantados, mas não foi possível criar a nova via."
+    },
+    "auto": {
+      "winding": "Seguir o relevo",
+      "smooth": "Suave",
+      "smoothness": "Sinuosidade",
+      "propose": "Sugerir traçado",
+      "redraw": "Refazer traçado",
+      "waiting": "Aguarde um momento…",
+      "notFound": "Nenhum traçado atende a essas condições. Mova os pontos ou adicione outros entre eles."
     }
   },
   "path_shape_editor": {

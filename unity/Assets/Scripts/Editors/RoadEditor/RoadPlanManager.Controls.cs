@@ -100,14 +100,13 @@ public partial class RoadPlanManager
         Vector3 oldPosition = pt.position;
         Vector3 deltaXZ = new Vector3(newPosition.x - oldPosition.x, 0f, newPosition.z - oldPosition.z);
         pt.position = newPosition;
-        pt.proposalGenerated = false;
         pt.snapped = snapped;
 
         if (pt.control_out_manual && pt.control_out.HasValue) pt.control_out = pt.control_out.Value + deltaXZ;
         if (pt.control_in_manual && pt.control_in.HasValue) pt.control_in = pt.control_in.Value + deltaXZ;
         points[index] = pt;
 
-        // Automatic tangents change at both neighbors. The moved anchor also prioritizes the new layout's grade over the route proposal's fixed grade.
+        // Automatic tangents change at both neighbors. The moved anchor also prioritizes the new layout's grade over an automatic route's fixed grade.
         ReleaseControlHeights(index - 1, index + 1);
         ConstrainJunctionPlaneHeights();
         RecomputeAllControlPoints();
@@ -127,7 +126,7 @@ public partial class RoadPlanManager
     /// <summary>
     /// Moves control handle XZ. Shared by 3D dragging and the 2D panel.
     /// Only XZ becomes manual; recalculate both heights from the anchor's longitudinal grade
-    /// (also releases heights fixed by route proposals, etc.). Handles adjust horizontal curvature;
+    /// (also releases heights fixed by automatic routes, etc.). Handles adjust horizontal curvature;
     /// fixing their heights would prevent grade changes when node heights change.
     /// At track connection endpoints, project onto the main line tangent to adjust length while preserving connection direction.
     /// </summary>

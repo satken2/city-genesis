@@ -97,6 +97,8 @@
       "step13": {
         "title": "Podłącz drogę do przedmieścia",
         "description": "Teraz samodzielnie poprowadź drogę. Do podmiejskiego osiedla za miastem nie dochodzi jeszcze żadna droga. Poprowadź ją od głównej ulicy do osiedla w głębi. Naciśnij przycisk „Drogi, kolej i infrastruktura” w panelu po lewej, aby otworzyć panel budowy.",
+        "propose": "Między dwoma punktami jest niewielkie wzgórze. Naciśnij „Zaproponuj trasę” w panelu budowy, a trasa bez stromych podjazdów i ostrych zakrętów zostanie wytyczona automatycznie.",
+        "confirm": "Trasa jest gotowa. Przesuń suwak w stronę „Zgodnie z terenem” i naciśnij „Wytycz ponownie”, aby ominąć wzgórze, albo w stronę „Gładko”, aby je przekopać i przejść niemal prosto. Im więcej ziemi trzeba wykopać lub nasypać oraz im więcej mostów i tuneli, tym wyższy koszt. Wypróbuj inne warianty, a potem naciśnij „Zatwierdź”.",
         "confirmed": "Plan budowy drogi jest gotowy. Do rozpoczęcia budowy możesz w każdej chwili zmienić kształt drogi albo ją usunąć."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "W kategorii „Ulice” wybierz naziemną drogę dwupasową.",
       "placeStart": "Kliknij lewym przyciskiem myszy wewnątrz niebieskiego okręgu, aby umieścić początek drogi.",
       "placeEnd": "Kliknij lewym przyciskiem myszy wewnątrz czerwonego okręgu, aby umieścić koniec drogi.",
-      "finalizeRoad": "Kliknij prawym przyciskiem myszy w dowolnym miejscu ekranu, aby ustalić kształt drogi.",
-      "confirmRoad": "Jeśli chcesz poprawić kształt drogi, możesz to zrobić teraz. Teren jest tu płaski, ale na zboczu, na estakadzie lub w tunelu koszt budowy zależy od kształtu drogi. Wypróbuj różne kształty i poszukaj trasy, której budowa będzie jak najtańsza. Jeśli wszystko się zgadza, naciśnij przycisk „Zatwierdź” w panelu budowy.",
       "failed": "Przygotowanie lub komunikacja nie powiodły się. Jeśli ponowna próba nie pomoże, zakończ samouczek i rozpocznij go w nowym mieście.",
       "retry": "Ponów",
       "placementRequired": "Użyj rodzaju i położenia wskazanych przez przewodnik.",

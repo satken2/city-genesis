@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Cách bố trí",
-      "single": "Đơn lẻ",
-      "grid": "Bàn cờ"
+      "single": "Thủ công",
+      "grid": "Bàn cờ",
+      "auto": "Tự động"
     },
     "grid": {
       "divisionsFirst": "Số phần chia theo cạnh 1",
@@ -271,6 +272,15 @@
       "extending": "Kéo dài “{{name}}”",
       "newNote": "Khi xác nhận, các đoạn vừa xây sẽ tạo thành một đường mới.",
       "createFailed": "Đã xây các đoạn nhưng không thể tạo đường mới."
+    },
+    "auto": {
+      "winding": "Theo địa hình",
+      "smooth": "Mượt",
+      "smoothness": "Độ uốn lượn",
+      "propose": "Đề xuất tuyến",
+      "redraw": "Vẽ lại tuyến",
+      "waiting": "Vui lòng chờ…",
+      "notFound": "Không tìm thấy tuyến nào thỏa các điều kiện này. Hãy di chuyển các điểm hoặc thêm điểm ở giữa."
     }
   },
   "path_shape_editor": {

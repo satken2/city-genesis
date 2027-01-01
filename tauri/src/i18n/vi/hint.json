@@ -3,6 +3,7 @@
     "pathBuildSelect": "Xây đường, đường ray, đường dây điện, v.v. Chọn loại rồi vẽ hình dạng trong chế độ xem 3D.",
     "pathBuild": "Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để chốt hình dạng. Sau đó kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh. Ctrl đổi đường cong, bám dính…; 3/4 nâng hạ nền đắp.",
     "pathBuildElevated": "Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để chốt hình dạng. Sau đó kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh. Ctrl đổi đường cong, bám dính…; 1/2 nâng hạ độ cao, 3/4 nâng hạ nền đắp.",
+    "pathBuildAuto": "Nhấp chuột trái lần lượt vào những nơi muốn đi qua, rồi nhấn \"Đề xuất tuyến\" trong bảng (nhấp chuột phải cũng bắt đầu). Các điểm cách nhau tối đa 500 m. Sau khi tuyến được vẽ, bạn có thể chỉnh sửa như hình tự vẽ.",
     "pathBuildGrid": "Đặt đường theo kiểu bàn cờ. Nhấp chuột trái 2 lần để định một cạnh, lần thứ 3 mở vuông góc để định vùng. Đặt số phần chia trong bảng; nhấn “Hủy” để làm lại.",
     "pathBuildStationHouse": "Vẽ nhà ga thành một đường; sân ga nào cắt đường này sẽ thuộc nhà ga này. Nhấp chuột trái để đặt đỉnh, nhấp chuột phải để chốt hình dạng. Chỉ bám dính theo lưới.",
     "pathBuildEdit": "Sửa hình dạng đường dẫn chưa khởi công. Kéo đỉnh để di chuyển, nhấp cạnh để thêm đỉnh, nhấp chuột phải để xóa đỉnh. Ctrl đổi đường cong, bám dính…",

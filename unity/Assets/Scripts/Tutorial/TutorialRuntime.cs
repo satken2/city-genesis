@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>Guidance and input constraints kept out of city data. Tauri owns scenario progression.</summary>
 public sealed class TutorialRuntime : MonoBehaviour
 {
-    [Serializable] public sealed class PathRule { public float[][] points; public float radius; public int variant; public string bind; }
+    [Serializable] public sealed class PathRule { public float[][] points; public float radius; public int variant; public string bind; public bool auto; }
     [Serializable] public sealed class BuildingRule { public float[] point; public float radius; public int variant; }
     [Serializable] public sealed class CameraRule
     {
@@ -121,9 +121,15 @@ public sealed class TutorialRuntime : MonoBehaviour
     public static bool AcceptsPath(IList<PathBuildPoint> points, int variant, bool curved)
     {
         if (!PathRestricted) return !BlocksWorldInput;
-        if (Instance.current.world.mode != "path" || points.Count != 2 || curved || variant != CurrentPath.variant) return false;
+        if (Instance.current.world.mode != "path" || variant != CurrentPath.variant) return false;
+        // An automatic route may take any shape between the guided ends.
+        if (!CurrentPath.auto && (points.Count != 2 || curved)) return false;
+        if (points.Count < 2) return false;
         for (int i = 0; i < 2; i++)
-            if (Vector3.Distance(points[i].position, GroundPoint(CurrentPath.points[i])) > .05f || Mathf.Abs(points[i].embankmentHeight) > .001f) return false;
+        {
+            var point = points[i == 0 ? 0 : points.Count - 1];
+            if (Vector3.Distance(point.position, GroundPoint(CurrentPath.points[i])) > .05f || Mathf.Abs(point.embankmentHeight) > .001f) return false;
+        }
         return true;
     }
     /// <summary>Move the camera to a step's guidance target only when it differs from the previous target.</summary>
@@ -167,7 +173,8 @@ public sealed class TutorialRuntime : MonoBehaviour
             // Draw the actual acceptance radius on the surface, rather than a fixed screen size. Even for elevated points, acceptance uses horizontal distance.
             for (int index = 0; index < 2; index++)
                 AddRing(SurfacePoint(current.world.path.points[index]) + Vector3.up * .1f, current.world.path.radius, index == 0 ? StartMarkerColor : MarkerColor);
-            overlay.AddDashedLine(GroundPoint(current.world.path.points[0]) + Vector3.up * .1f, GroundPoint(current.world.path.points[1]) + Vector3.up * .1f, MarkerColor, 3);
+            // A straight guide line would contradict an automatic route.
+            if (!current.world.path.auto) overlay.AddDashedLine(GroundPoint(current.world.path.points[0]) + Vector3.up * .1f, GroundPoint(current.world.path.points[1]) + Vector3.up * .1f, MarkerColor, 3);
         }
         else foreach (var marker in current.world.markers ?? Array.Empty<float[]>()) overlay.AddCircle(GroundPoint(marker) + Vector3.up * .1f, 14f, MarkerColor);
         if (current.world.building != null) AddRing(SurfacePoint(current.world.building.point) + Vector3.up * .1f, current.world.building.radius, MarkerColor);

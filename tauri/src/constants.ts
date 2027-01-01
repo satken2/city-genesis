@@ -477,7 +477,13 @@ export const ROAD_NAME_MAX_LENGTH: number = 64;
 export const ROAD_TRACE_MAX_DEFLECTION_DEG: number = 30.0;
 export const PATH_BUILD_METHOD_SINGLE: number = 0;
 export const PATH_BUILD_METHOD_GRID: number = 1;
+export const PATH_BUILD_METHOD_AUTO: number = 2;
 export const PATH_GRID_BUILD_MAX_DIVISIONS: number = 10;
+export const PATH_AUTO_MAX_POINT_DISTANCE: number = 500.0;
+export const PATH_SMOOTHNESS_NONE: number = 0;
+export const PATH_SMOOTHNESS_MIN: number = 1;
+export const PATH_SMOOTHNESS_MAX: number = 4;
+export const PATH_SMOOTHNESS_DEFAULT: number = 2;
 export const PAYMENT_MARKET: number = 0;
 export const PAYMENT_RENT: number = 1;
 export const PAYMENT_SALARY: number = 2;
@@ -665,6 +671,8 @@ export const PATH_TYPES_SECTION_OFFSET: number[] = [1, 2];
 export const ROAD_COLOR_PALETTE: string[] = ["#7F77DD", "#E4572E", "#1D9E75", "#D4537E", "#2E86DE", "#BA7517", "#0F6E56", "#993C1D"];
 
 export const PATH_TYPES_GRID_BUILD: number[] = [1];
+
+export const PATH_TYPES_AUTO_BUILD: number[] = [1, 2, 4];
 
 export const SUBURB_PROFILES: string[] = ["low_skill", "standard", "high_skill", "medical", "technology", "office", "retail"];
 

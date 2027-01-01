@@ -57,6 +57,7 @@ public partial class RoadPlanManager
         if (cam == null || Event.current.type != EventType.Repaint) return;
         // Always draw node numbers (RoadPlanManager.NodeLabels), regardless of violations.
         DrawNodeNumberLabels(cam);
+        if (IsAutoPlacing) return;
         CheckAlignmentViolations();
         int labelCount = alignmentLabels.Count + junctionLabels.Count;
         if (labelCount == 0) return;

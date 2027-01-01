@@ -6,6 +6,7 @@ public partial class RoadPlanManager
     public void ApplyTutorialPathSettings()
     {
         if (!TutorialRuntime.PathRestricted || phase == RoadEditorPhase.Inactive) return;
+        if (TutorialRuntime.CurrentPath.auto && phase == RoadEditorPhase.Editing) return; // Keep the shape and settings of the applied route.
         Curved = false;
         currentEmbankmentHeight = 0;
         PathFollowTerrainOverride = Constants.VALUE_NONE;

@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Způsob pokládky",
-      "single": "Jednotlivě",
-      "grid": "Pravoúhlá síť"
+      "single": "Ručně",
+      "grid": "Pravoúhlá síť",
+      "auto": "Automaticky"
     },
     "grid": {
       "divisionsFirst": "Počet dílů na 1. straně",
@@ -271,6 +272,15 @@
       "extending": "Prodlužuje se silnice „{{name}}“",
       "newNote": "Po potvrzení se z položených úseků vytvoří nová silnice.",
       "createFailed": "Úseky byly položeny, ale novou silnici se nepodařilo vytvořit."
+    },
+    "auto": {
+      "winding": "Podle terénu",
+      "smooth": "Plynule",
+      "smoothness": "Klikatost",
+      "propose": "Navrhnout trasu",
+      "redraw": "Překreslit trasu",
+      "waiting": "Čekejte prosím…",
+      "notFound": "Těmto podmínkám nevyhovuje žádná trasa. Posuňte body nebo mezi ně přidejte další."
     }
   },
   "path_shape_editor": {

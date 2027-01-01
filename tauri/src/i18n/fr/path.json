@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Mode de tracé",
-      "single": "Simple",
-      "grid": "Quadrillage"
+      "single": "Manuel",
+      "grid": "Quadrillage",
+      "auto": "Automatique"
     },
     "grid": {
       "divisionsFirst": "Divisions du côté 1",
@@ -271,6 +272,15 @@
       "extending": "Prolonge {{name}}",
       "newNote": "À la confirmation, une nouvelle route sera créée avec les tronçons construits.",
       "createFailed": "Les tronçons ont été construits, mais la nouvelle route n'a pas pu être créée."
+    },
+    "auto": {
+      "winding": "Suivre le relief",
+      "smooth": "Lisse",
+      "smoothness": "Sinuosité",
+      "propose": "Proposer un tracé",
+      "redraw": "Redessiner le tracé",
+      "waiting": "Veuillez patienter…",
+      "notFound": "Aucun tracé ne respecte ces conditions. Déplacez les points ou ajoutez-en d’autres entre eux."
     }
   },
   "path_shape_editor": {

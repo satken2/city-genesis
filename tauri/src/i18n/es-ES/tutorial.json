@@ -97,6 +97,8 @@
       "step13": {
         "title": "Conecta una vía al suburbio",
         "description": "Ahora traza una vía a mano. La zona residencial suburbana que está fuera de la ciudad todavía no está conectada por ninguna vía. Traza una desde la avenida hasta esa zona del fondo. Pulsa «Vías, ferrocarril e infraestructura» en el panel de la izquierda para abrir el panel de construcción.",
+        "propose": "Entre los dos puntos hay una pequeña colina. Pulsa «Proponer trazado» en el panel de construcción para que se dibuje automáticamente un trazado sin pendientes fuertes ni curvas cerradas.",
+        "confirm": "El trazado está listo. Mueve el control hacia «Seguir el terreno» y pulsa «Volver a trazar» para rodear la colina, o hacia «Suave» para cortarla y pasar casi en línea recta. Cuanta más tierra se excave o se rellene, y cuantos más puentes y túneles haya, mayor será el coste. Prueba otros trazados y, cuando te guste, pulsa «Confirmar».",
         "confirmed": "Se ha creado el plan de construcción de la vía. Hasta que empiecen las obras, puedes modificar su forma o eliminarlo cuando quieras."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Selecciona la calle de dos carriles a nivel del suelo en «Calles».",
       "placeStart": "Haz clic izquierdo dentro del círculo azul para colocar el inicio de la vía.",
       "placeEnd": "Haz clic izquierdo dentro del círculo rojo para colocar el final de la vía.",
-      "finalizeRoad": "Haz clic derecho en cualquier punto de la pantalla para finalizar la forma de la vía.",
-      "confirmRoad": "Si quieres corregir la forma, puedes hacerlo ahora. Este lugar es llano, pero cuando construyes una vía en una pendiente, elevada o en túnel, el coste de construcción cambia según la forma. Prueba distintas formas y busca la ruta que reduzca al máximo el coste de construcción. Si todo está bien, pulsa «Confirmar» en el panel de construcción.",
       "failed": "Falló la preparación o la comunicación. Reintenta; si el problema persiste, sal e inicia el tutorial en una ciudad nueva.",
       "retry": "Reintentar",
       "placementRequired": "Usa la variante y las posiciones indicadas.",

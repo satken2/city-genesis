@@ -205,6 +205,9 @@
                         "variant": {
                           "$ref": "#/definitions/value"
                         },
+                        "auto": {
+                          "const": true
+                        },
                         "bind": {
                           "type": "string",
                           "minLength": 1

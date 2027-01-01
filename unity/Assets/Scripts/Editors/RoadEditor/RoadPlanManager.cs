@@ -499,7 +499,6 @@ public partial class RoadPlanManager : MonoBehaviour
     public void InitializeRoadPlacement(int? existingPathId = null, float? initialHeight = null, float? initialEmbankment = null, bool? initialCurved = null, int? initialFollowTerrain = null)
     {
         earthworkPreview?.Clear();
-        routeUndoPoints = null;
         ResetParallelSnap();
         hasRawSnapPosition = false;
         Debug.Log($"RoadPlanManager: 道路敷設モードを初期化 (existingPathId={existingPathId})");
@@ -519,6 +518,7 @@ public partial class RoadPlanManager : MonoBehaviour
         currentEmbankmentHeight = Mathf.Clamp(initialEmbankment ?? 0f, -5f, 5f);
         // Existing path settings are replaced with saved values by the subsequent LoadExistingPath.
         PathFollowTerrainOverride = IsHeightEditable() ? initialFollowTerrain ?? Constants.VALUE_NONE : Constants.VALUE_NONE;
+        GradeSmoothness = Constants.PATH_SMOOTHNESS_NONE;
         Curved = IsCurveAllowed() && (initialCurved ?? true);
         ApplyTutorialPathSettings();
         // Straight-extension snapping always starts OFF, regardless of curved/straight or road/track/infrastructure type.
@@ -669,7 +669,7 @@ public partial class RoadPlanManager : MonoBehaviour
                     // Saved values also include automatic results (aligned controls are explicitly submitted on confirmation), so
                     // treat controls matching automatic values as unadjusted, allowing recalculation on later vertex moves.
                     // Retain as manual only controls whose XZ differs. For controls whose heights deviate from the grade rule
-                    // (e.g. route proposal results), fix that anchor's control heights to reproduce saved values.
+                    // (e.g. automatic routes), fix that anchor's control heights to reproduce saved values.
                     var savedControlIn = new Vector3?[points.Count];
                     var savedControlOut = new Vector3?[points.Count];
                     for (int i = 0; i < points.Count; i++)
@@ -789,6 +789,11 @@ public partial class RoadPlanManager : MonoBehaviour
             OnGridLeftClick(worldPos);
             return;
         }
+        if (IsAutoPlacing)
+        {
+            OnAutoLeftClick(worldPos);
+            return;
+        }
         if (phase == RoadEditorPhase.Placing)
         {
             AddPathAnchor(worldPos, points.Count == 0 ? PathPointRole.Start : PathPointRole.Waypoint);
@@ -813,7 +818,11 @@ public partial class RoadPlanManager : MonoBehaviour
     {
         if (!TutorialRuntime.AllowRoadClick(worldPos, points.Count, true, PathSubtype, phase == RoadEditorPhase.Placing)) return;
         if (IsGridBuild) return;
-        if (phase == RoadEditorPhase.Placing)
+        if (IsAutoPlacing)
+        {
+            OnAutoRightClick(worldPos);
+        }
+        else if (phase == RoadEditorPhase.Placing)
         {
             FinalizePath(worldPos);
         }
@@ -831,6 +840,7 @@ public partial class RoadPlanManager : MonoBehaviour
         if (phase == RoadEditorPhase.Placing)
         {
             UpdateHoverSnapping(worldPos);
+            if (IsAutoPlacing) return; // The pointer does not change the collected points.
             if (IsGridBuild && points.Count == 2)
             {
                 var corner = ConstrainGridCorner(hoverWorldPosition);
@@ -1276,7 +1286,6 @@ public partial class RoadPlanManager : MonoBehaviour
         var point = points[nodeIndex];
         if (Mathf.Approximately(point.embankmentHeight, embankmentHeight)) return;
         point.embankmentHeight = embankmentHeight;
-        point.proposalGenerated = false;
         points[nodeIndex] = point;
         CommitShapeChange();
         EmitSelectNode();

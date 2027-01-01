@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Metoda układania",
-      "single": "Pojedynczo",
-      "grid": "Siatka"
+      "single": "Ręcznie",
+      "grid": "Siatka",
+      "auto": "Automatycznie"
     },
     "grid": {
       "divisionsFirst": "Liczba podziałów 1. boku",
@@ -271,6 +272,15 @@
       "extending": "Przedłużasz drogę „{{name}}”",
       "newNote": "Po zatwierdzeniu z wybudowanych odcinków powstanie nowa droga.",
       "createFailed": "Odcinki zostały wybudowane, ale nie udało się utworzyć nowej drogi."
+    },
+    "auto": {
+      "winding": "Zgodnie z terenem",
+      "smooth": "Gładko",
+      "smoothness": "Krętość",
+      "propose": "Zaproponuj trasę",
+      "redraw": "Wytycz ponownie",
+      "waiting": "Proszę czekać…",
+      "notFound": "Żadna trasa nie spełnia tych warunków. Przesuń punkty lub dodaj kolejne między nimi."
     }
   },
   "path_shape_editor": {

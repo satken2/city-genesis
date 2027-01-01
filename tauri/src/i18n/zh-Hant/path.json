@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "鋪設方式",
-      "single": "單條",
-      "grid": "棋盤式"
+      "single": "手動",
+      "grid": "棋盤式",
+      "auto": "自動"
     },
     "grid": {
       "divisionsFirst": "第1邊分割數",
@@ -271,6 +272,15 @@
       "extending": "將延長「{{name}}」",
       "newNote": "確定後，將以鋪設的路段新增道路。",
       "createFailed": "路段已鋪設，但無法新增道路。"
+    },
+    "auto": {
+      "winding": "順應地形",
+      "smooth": "平滑",
+      "smoothness": "彎曲程度",
+      "propose": "建議路線",
+      "redraw": "重新產生路線",
+      "waiting": "請稍候…",
+      "notFound": "找不到符合條件的路線。請移動這些點，或在中間加入更多點。"
     }
   },
   "path_shape_editor": {

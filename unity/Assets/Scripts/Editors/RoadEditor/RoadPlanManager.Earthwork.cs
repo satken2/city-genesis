@@ -47,11 +47,13 @@ public partial class RoadPlanManager
                 start_control=Control(points[0].control_out,0),
                 end_control=last<points.Count ? Control(points[last].control_in,last) : null,
                 curved=Curved, embankment_heights=embankments, follow_terrain=PathFollowTerrainOverride,
+                // An existing plan keeps its saved smoothness, which Unity does not receive.
+                grade_smoothness=pathId == 0 ? GradeSmoothness : (int?)null,
                 platform_side=PlatformSide,
                 travel_direction=TravelDirections != null && line<TravelDirections.Length ? TravelDirections[line] : Constants.DIR_BOTH
             });
         }
-        earthworkPreview.Request(new {paths});
+        earthworkPreview.Request(new {paths, exclude_path_id = pathId == 0 ? (int?)null : pathId});
     }
 
     private void OnEarthworkPreviewChanged()

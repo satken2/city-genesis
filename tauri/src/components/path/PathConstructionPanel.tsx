@@ -14,7 +14,8 @@ import { describeError } from "../../utils/errors";
  *
  * Construction flow:
  *   1. Select a card → notify the graphics program of placement mode (STATE_EDIT_PATH) through IPC.
- *   2. Place nodes in the graphics program → receive node information through IPC.
+ *   2. Place nodes in the graphics program → receive node information through IPC. With automatic placement (the default where
+ *      available), the core draws the route through the clicked points and placement continues as manual from there.
  *   3. Confirm → send to the backend (new placement continues with the same variant for the next path).
  *
  * Settings depend on the selected variant's type. Single-track rail/monorail variants have track count, directions, spacing,
@@ -50,7 +51,7 @@ import { useVariantAffordability } from "../../hooks/useVariantAffordability";
 import { sendEditPathFinish, sendSetGrid, sendChangeDisplay, sendChangeState, sendFocusGraphic, IPC_EVENT_VIEW_GRID_TOGGLED } from "../../utils/ipc";
 import type { GridDisplayMode } from "./GridSettingsPanel";
 import { isInfraPathType } from "../../local-constants";
-import { PATH_BUILD_METHOD_GRID, PATH_STATION_HOUSE, PATH_STREET, PLAY_MODE_SCENARIO } from "../../constants";
+import { PATH_BUILD_METHOD_AUTO, PATH_BUILD_METHOD_GRID, PATH_STATION_HOUSE, PATH_STREET, PLAY_MODE_SCENARIO } from "../../constants";
 import { usePlayMode } from "../../hooks/usePlayMode";
 import { tutorialVariantAllowed } from "../../tutorial/TutorialLayer";
 import { finishedGuidedPath, snapshot } from "../../tutorial/bus";
@@ -63,6 +64,7 @@ import { UnaffordableOverlay } from "../common/UnaffordableOverlay";
 import { RailTrackLayoutSettings } from "./RailTrackLayoutSettings";
 import { StationExitsSelect } from "./StationExitsSelect";
 import { PathAttachedVariantSelect } from "./PathAttachedVariantSelect";
+import { AutoRouteWaiting, PathBuildMethodSection } from "./PathBuildMethodSection";
 import { PathBuildSections } from "./PathBuildSections";
 import { PathTagSection } from "./PathTagSection";
 import { defaultLotAreaForVariant, PathLotSection, type LotAreas } from "./PathLotSection";
@@ -383,6 +385,8 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
       ? "hint.pathBuildStationHouse"
     : pathConstruction.buildMethod === PATH_BUILD_METHOD_GRID
       ? "hint.pathBuildGrid"
+    : pathConstruction.buildMethod === PATH_BUILD_METHOD_AUTO && pathConstruction.isAutoPlacing
+      ? "hint.pathBuildAuto"
     : pathConstruction.heightEditable
       ? "hint.pathBuildElevated"
       : "hint.pathBuild";
@@ -506,6 +510,20 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
         <PathVariantCard entry={selectedVariantData} variantId={pathConstruction.selectedVariant ?? undefined} />
       </div>
 
+      {/* Choose the placement method only for new paths (existing path editing changes the polyline itself). */}
+      {isNewBuild && (
+        <PathBuildMethodSection
+          variant={selectedVariantData}
+          buildMethod={pathConstruction.buildMethod}
+          gridDivisions={pathConstruction.gridDivisions}
+          autoRoute={pathConstruction.autoRoute}
+          isAutoPlacing={pathConstruction.isAutoPlacing}
+          onChangeBuildMethod={pathConstruction.changeBuildMethod}
+          onChangeGridDivision={pathConstruction.changeGridDivision}
+        />
+      )}
+      <AutoRouteWaiting autoRoute={pathConstruction.autoRoute} />
+
       {/* Choose the exits of a new station building (they cannot change after construction starts). */}
       {isNewBuild && selectedPathType === PATH_STATION_HOUSE && (
         <div className="pc-section">
@@ -565,7 +583,7 @@ export function PathConstructionPanel({ apiBaseUrl, onClose, editPathId, initial
       )}
 
       {/*
- * Shared body below the primary settings (shape, cost, grid, placement method, equipment/appearance, confirm/cancel).
+ * Shared body below the primary settings (shape, cost, grid, equipment/appearance, confirm/cancel).
  * Platform sides can only be specified during construction, so show them only for new track placement
  * (and only station variants with selectable sides).
  */}

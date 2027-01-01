@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Döşeme yöntemi",
-      "single": "Tekli",
-      "grid": "Izgara"
+      "single": "Elle",
+      "grid": "Izgara",
+      "auto": "Otomatik"
     },
     "grid": {
       "divisionsFirst": "1. kenardaki bölme sayısı",
@@ -271,6 +272,15 @@
       "extending": "“{{name}}” uzatılacak",
       "newNote": "Onayladığınızda, döşenen kesimlerden yeni bir yol oluşturulur.",
       "createFailed": "Kesimler döşendi ancak yeni yol oluşturulamadı."
+    },
+    "auto": {
+      "winding": "Araziye uyan",
+      "smooth": "Düzgün",
+      "smoothness": "Kıvrımlılık",
+      "propose": "Güzergâh öner",
+      "redraw": "Yeniden çiz",
+      "waiting": "Lütfen bekleyin…",
+      "notFound": "Bu koşullara uyan bir güzergâh bulunamadı. Noktaları taşıyın veya aralarına yenilerini ekleyin."
     }
   },
   "path_shape_editor": {

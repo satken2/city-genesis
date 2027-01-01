@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Aanlegmethode",
-      "single": "Enkel",
-      "grid": "Raster"
+      "single": "Handmatig",
+      "grid": "Raster",
+      "auto": "Automatisch"
     },
     "grid": {
       "divisionsFirst": "Verdeling langs zijde 1",
@@ -271,6 +272,15 @@
       "extending": "Verlengt “{{name}}”",
       "newNote": "Bij bevestigen wordt van de aangelegde deeltrajecten een nieuwe weg gemaakt.",
       "createFailed": "De deeltrajecten zijn aangelegd, maar de nieuwe weg kon niet worden aangemaakt."
+    },
+    "auto": {
+      "winding": "Terrein volgen",
+      "smooth": "Vloeiend",
+      "smoothness": "Bochtigheid",
+      "propose": "Route voorstellen",
+      "redraw": "Route opnieuw tekenen",
+      "waiting": "Even geduld…",
+      "notFound": "Geen enkele route voldoet aan deze voorwaarden. Verplaats de punten of voeg er meer tussen toe."
     }
   },
   "path_shape_editor": {

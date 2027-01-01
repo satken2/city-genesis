@@ -97,6 +97,8 @@
       "step13": {
         "title": "Hubungkan Jalan ke Pinggiran Kota",
         "description": "Berikutnya, mari menarik jalan dengan tangan Anda sendiri. Kawasan pinggiran kota yang ada di luar kota ini belum terhubung dengan jalan. Tariklah jalan dari jalan utama ke kawasan pinggiran kota di belakang. Tekan “Jalan, rel, dan infrastruktur” di panel sebelah kiri untuk membuka panel konstruksi.",
+        "propose": "Ada bukit kecil di antara kedua titik. Tekan \"Sarankan rute\" di panel konstruksi agar rute tanpa tanjakan curam dan tikungan tajam digambar secara otomatis.",
+        "confirm": "Rute sudah jadi. Geser penggeser ke arah \"Ikuti medan\" lalu tekan \"Gambar ulang rute\" untuk memutari bukit, atau ke arah \"Mulus\" untuk memotong bukit hampir lurus. Makin banyak tanah yang digali atau ditimbun, serta makin banyak jembatan dan terowongan, makin mahal biayanya. Coba rute lain, lalu tekan \"Konfirmasi\" jika sudah cocok.",
         "confirmed": "Rencana pembangunan jalan telah dibuat. Sebelum pembangunannya dimulai, Anda bebas mengubah bentuknya atau menghapusnya kapan saja."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Pilih jalan 2 lajur di permukaan tanah dari “Jalan kota”.",
       "placeStart": "Klik kiri di dalam lingkaran biru untuk meletakkan titik awal jalan.",
       "placeEnd": "Klik kiri di dalam lingkaran merah untuk meletakkan titik akhir jalan.",
-      "finalizeRoad": "Klik kanan di mana saja di layar untuk menetapkan bentuk jalan.",
-      "confirmRoad": "Jika ingin mengubah bentuknya, Anda bisa melakukannya sekarang. Tempat ini datar, tetapi jika Anda membuat jalan di lereng, jalan layang, atau terowongan, biaya pembangunannya berubah sesuai bentuknya. Cobalah berbagai bentuk dan cari jalur yang biayanya semurah mungkin. Jika sudah sesuai, tekan “Konfirmasi” di panel konstruksi.",
       "failed": "Persiapan atau komunikasi gagal. Jika masalahnya tetap ada setelah mencoba lagi, keluarlah dan mulai tutorial di kota baru.",
       "retry": "Coba lagi",
       "placementRequired": "Letakkan dengan jenis dan posisi sesuai panduan.",

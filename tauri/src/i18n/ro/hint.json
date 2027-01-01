@@ -3,6 +3,7 @@
     "pathBuildSelect": "Construiește drumuri, căi ferate, linii electrice etc. Alege un tip și desenează-l în vizualizarea 3D.",
     "pathBuild": "Clic stânga ca să plasezi vârfuri, clic dreapta ca să fixezi forma. Apoi trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta ca să ștergi. Ctrl comută curbe, aliniere etc.; 3/4 ridică sau coboară rambleul.",
     "pathBuildElevated": "Clic stânga ca să plasezi vârfuri, clic dreapta ca să fixezi forma. Apoi trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta ca să ștergi. Ctrl comută curbe, aliniere etc.; 1/2 schimbă înălțimea, 3/4 rambleul.",
+    "pathBuildAuto": "Dă clic stânga, pe rând, pe locurile prin care trebuie să treacă, apoi apasă „Propune traseul” în panou (pornește și cu clic dreapta). Punctele pot fi la cel mult 500 m unul de altul. După ce traseul este creat, îl poți ajusta ca pe o formă desenată manual.",
     "pathBuildGrid": "Trasează o rețea de străzi în grilă. Două clicuri stânga fixează o latură, al treilea o extinde în unghi drept și fixează zona. Setează diviziunile în panou; ca s-o iei de la capăt, apasă „Anulează”.",
     "pathBuildStationHouse": "Desenează clădirea stației ca linie; peroanele traversate intră în această stație. Clic stânga ca să plasezi vârfuri, clic dreapta ca să fixezi forma. Merge doar alinierea la grilă.",
     "pathBuildEdit": "Modifică forma unui traseu încă neînceput. Trage un vârf ca să-l muți, clic pe o latură ca să adaugi unul, clic dreapta pe un vârf ca să-l ștergi. Ctrl comută curbe, aliniere etc.",

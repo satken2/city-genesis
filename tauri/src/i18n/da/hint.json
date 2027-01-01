@@ -3,6 +3,7 @@
     "pathBuildSelect": "Byg veje, spor, elledninger m.m. Vælg en type, og tegn formen i 3D-visningen.",
     "pathBuild": "Venstreklik sætter punkter, højreklik fastlægger formen. Derefter: træk punkter for at flytte dem, klik på en kant for at tilføje et, højreklik for at slette. Ctrl slår kurver, fastgørelse m.m. til og fra; 3/4 hæver eller sænker dæmningen.",
     "pathBuildElevated": "Venstreklik sætter punkter, højreklik fastlægger formen. Derefter: træk punkter for at flytte dem, klik på en kant for at tilføje et, højreklik for at slette. Ctrl slår kurver, fastgørelse m.m. til og fra; 1/2 ændrer højden, 3/4 dæmningen.",
+    "pathBuildAuto": "Venstreklik i rækkefølge på de steder, der skal passeres, og tryk derefter på \"Foreslå linjeføring\" i panelet (højreklik starter den også). Punkterne må højst ligge 500 m fra hinanden. Når linjeføringen er tegnet, kan du rette den som en form, du selv har tegnet.",
     "pathBuildGrid": "Anlæg et gitter af gader. To venstreklik fastlægger én side, et tredje trækker den ud i ret vinkel til et område. Angiv antal inddelinger i panelet; tryk på »Annuller« for at starte forfra.",
     "pathBuildStationHouse": "Tegn stationsbygningen som en linje; perroner, den krydser, hører til stationen. Venstreklik sætter punkter, højreklik fastlægger formen. Kun fastgørelse til gitteret virker.",
     "pathBuildEdit": "Ret formen på et tracé før byggestart. Træk punkter for at flytte dem, klik på en kant for at tilføje et, højreklik på et punkt for at slette det. Ctrl slår kurver, fastgørelse m.m. til og fra.",

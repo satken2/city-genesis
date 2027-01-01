@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Verlegeart",
-      "single": "Einzeln",
-      "grid": "Schachbrett"
+      "single": "Manuell",
+      "grid": "Schachbrett",
+      "auto": "Automatisch"
     },
     "grid": {
       "divisionsFirst": "Teilungen entlang Seite 1",
@@ -271,6 +272,15 @@
       "extending": "„{{name}}“ wird verlängert",
       "newNote": "Beim Bestätigen wird aus den gebauten Abschnitten eine neue Straße erstellt.",
       "createFailed": "Die Abschnitte wurden gebaut, aber die neue Straße konnte nicht erstellt werden."
+    },
+    "auto": {
+      "winding": "Dem Gelände folgen",
+      "smooth": "Glatt",
+      "smoothness": "Kurvigkeit",
+      "propose": "Route vorschlagen",
+      "redraw": "Route neu zeichnen",
+      "waiting": "Bitte warten…",
+      "notFound": "Keine Route erfüllt diese Bedingungen. Verschiebe die Punkte oder füge dazwischen weitere hinzu."
     }
   },
   "path_shape_editor": {

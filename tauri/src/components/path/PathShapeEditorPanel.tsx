@@ -55,8 +55,6 @@ import {
   type ShapeHit,
 } from "./pathShapeOverlay";
 import { PathProfileStrip } from "./PathProfileStrip";
-import { RouteProposalControls } from "./RouteProposalControls";
-import { useRouteProposal } from "./useRouteProposal";
 import "./PathShapeEditorPanel.css";
 import { useHintbarText } from "../../utils/hintbar";
 
@@ -96,7 +94,6 @@ export function PathShapeEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
   // overwriting any earlier fitBounds call. Determine bounds from the first shape (or camera position
   // when no points exist) before mounting the map to fit the entire path being placed.
   const [initialBounds, setInitialBounds] = useState<CityMapBounds | null>(null);
-  const routeProposal = useRouteProposal({ apiBaseUrl, payload: shape });
 
   // CityMapCanvas mirrors pointer handlers in refs, but the handlers also need current shape, hover,
   // and drag state without being recreated, so keep those in refs.
@@ -411,7 +408,6 @@ export function PathShapeEditorPanel({ apiBaseUrl }: { apiBaseUrl: string }) {
           onLocalHeightChange={handleLocalHeightChange}
         />
       )}
-      <RouteProposalControls state={routeProposal} />
     </div>
   );
 }

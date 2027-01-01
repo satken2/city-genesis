@@ -97,6 +97,8 @@
       "step13": {
         "title": "Connect a Road to the Suburb",
         "description": "Next, let's draw a road by hand. The suburban residential area outside the city isn't connected by road yet. Draw a road from the avenue to the suburban residential area at the back. Press “Roads, Rail & Infrastructure” in the panel on the left to open the construction panel.",
+        "propose": "There is a small hill between the two points. Press \"Suggest route\" in the construction panel to have a route drawn for you without steep slopes or sharp curves.",
+        "confirm": "The route is ready. Move the slider toward \"Follow terrain\" and press \"Redraw route\" to bend around the hill, or toward \"Smooth\" to cut through it almost straight. The more ground you cut or fill, and the more bridges and tunnels you use, the higher the cost. Try other routes, then press \"Confirm\" when you are happy.",
         "confirmed": "The road's construction plan has been created. You can freely change its shape or delete it at any time until construction starts."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Select the ground-level two-lane road under “Streets”.",
       "placeStart": "Left-click inside the blue circle to place the start of the road.",
       "placeEnd": "Left-click inside the red circle to place the end of the road.",
-      "finalizeRoad": "Right-click anywhere on the screen to finalize the shape of the road.",
-      "confirmRoad": "If you want to adjust the shape, you can do it now. The ground here is flat, but when you build a road on a slope, or an elevated road or a tunnel, the construction cost changes with the shape. Try different shapes and look for the route that costs the least. When you are happy with it, press “Confirm” in the construction panel.",
       "failed": "Setup or communication failed. Retry; if the problem persists, exit and start the tutorial in a new city.",
       "retry": "Retry",
       "placementRequired": "Use the variant and positions shown by the guide.",

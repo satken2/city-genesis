@@ -3,6 +3,7 @@
     "pathBuildSelect": "Bangun jalan, rel, saluran listrik, dan lainnya. Pilih jenisnya, lalu gambar bentuknya di tampilan 3D.",
     "pathBuild": "Klik kiri menaruh titik sudut, klik kanan menetapkan bentuk. Lalu seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus. Ctrl mengganti mode lengkung, tempel, dll.; 3/4 menaikkan/menurunkan timbunan.",
     "pathBuildElevated": "Klik kiri menaruh titik sudut, klik kanan menetapkan bentuk. Lalu seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus. Ctrl mengganti mode lengkung, tempel, dll.; 1/2 mengatur ketinggian, 3/4 timbunan.",
+    "pathBuildAuto": "Klik kiri tempat-tempat yang ingin dilewati secara berurutan, lalu tekan \"Sarankan rute\" di panel (klik kanan juga memulainya). Jarak antartitik maksimal 500 m. Setelah rute jadi, Anda dapat mengubahnya seperti bentuk yang digambar manual.",
     "pathBuildGrid": "Bangun jalan berpola kisi. Dua klik kiri menentukan satu sisi, klik ketiga memperluasnya tegak lurus untuk menentukan area. Atur jumlah pembagian di panel; tekan Batal untuk mengulang.",
     "pathBuildStationHouse": "Gambar bangunan stasiun sebagai garis; peron yang dilintasinya masuk ke stasiun ini. Klik kiri menaruh titik sudut, klik kanan menetapkan bentuk. Hanya tempel ke grid yang berlaku.",
     "pathBuildEdit": "Ubah bentuk jalur yang belum dibangun. Seret titik untuk memindahkan, klik sisi untuk menambah, klik kanan untuk menghapus. Ctrl mengganti mode lengkung, tempel, dll.",

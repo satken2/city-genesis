@@ -3,6 +3,7 @@
     "pathBuildSelect": "Build roads, railways, power lines and more. Pick a type, then draw its shape in the 3D view.",
     "pathBuild": "Left-click to place points, right-click to set the shape. Then drag points to move them, click a segment to add one, right-click to delete. Ctrl toggles curves and snapping; 3/4 raise or lower the embankment.",
     "pathBuildElevated": "Left-click to place points, right-click to set the shape. Then drag points to move them, click a segment to add one, right-click to delete. Ctrl toggles curves and snapping; 1/2 change the height, 3/4 the embankment.",
+    "pathBuildAuto": "Left-click the places to pass through in order, then press \"Suggest route\" in the panel (right-clicking also starts it). Keep points within 500 m of each other. Once the route is drawn, you can adjust it like a manually drawn shape.",
     "pathBuildGrid": "Lay out a grid of streets. Two left-clicks set one side, a third extends it at a right angle to set the area. Set the number of divisions in the panel; press Cancel to start over.",
     "pathBuildStationHouse": "Draw the station building as a line; platforms it crosses join this station. Left-click to place points, right-click to set the shape. Only grid snapping applies.",
     "pathBuildEdit": "Reshape a path that is not yet under construction. Drag a point to move it, click a segment to add one, right-click a point to delete it. Ctrl toggles curves and snapping.",

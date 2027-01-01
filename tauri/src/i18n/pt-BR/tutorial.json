@@ -97,6 +97,8 @@
       "step13": {
         "title": "Conecte uma via ao subúrbio",
         "description": "Agora, trace uma via à mão. A área residencial suburbana fora da cidade ainda não está ligada a nenhuma via. Trace uma via da avenida até essa área ao fundo. Clique em “Vias, ferrovias e infraestrutura” no painel à esquerda para abrir o painel de construção.",
+        "propose": "Há uma pequena colina entre os dois pontos. Pressione \"Sugerir traçado\" no painel de construção para que um traçado sem subidas íngremes nem curvas fechadas seja desenhado automaticamente.",
+        "confirm": "O traçado está pronto. Mova o controle para \"Seguir o relevo\" e pressione \"Refazer traçado\" para contornar a colina, ou para \"Suave\" para cortá-la e passar quase em linha reta. Quanto mais terra for escavada ou aterrada, e quanto mais pontes e túneis houver, maior será o custo. Experimente outros traçados e, quando gostar, pressione \"Confirmar\".",
         "confirmed": "O plano de construção da via foi criado. Até a obra começar, você pode alterar a forma da via ou excluir o plano quando quiser."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Em “Ruas”, escolha a via de 2 faixas no nível do solo.",
       "placeStart": "Clique com o botão esquerdo dentro do círculo azul para colocar o início da via.",
       "placeEnd": "Clique com o botão esquerdo dentro do círculo vermelho para colocar o fim da via.",
-      "finalizeRoad": "Clique com o botão direito em qualquer ponto da tela para confirmar a forma da via.",
-      "confirmRoad": "Se quiser corrigir a forma, este é o momento. O terreno aqui é plano, mas, ao construir uma via em uma encosta, elevada ou em túnel, o custo de construção muda conforme a forma. Experimente várias formas e procure a rota que deixe a construção o mais barata possível. Se estiver tudo certo, clique em “Confirmar” no painel de construção.",
       "failed": "Falha na preparação ou na comunicação. Se tentar novamente não resolver, saia e inicie o tutorial em uma nova cidade.",
       "retry": "Tentar novamente",
       "placementRequired": "Posicione usando o tipo e as posições indicados pelo guia.",

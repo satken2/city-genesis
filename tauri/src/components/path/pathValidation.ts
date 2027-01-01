@@ -9,7 +9,7 @@ export function pathValidationShapeKey(shape: PathShapeUpdatePayload): string {
   return JSON.stringify([
     shape.revision, shape.phase, shape.can_confirm, shape.unsent_paths_count, shape.path_type,
     shape.is_curved, shape.follow_terrain, shape.selected_points, shape.start_control, shape.end_control,
-    shape.waypoint_controls, shape.embankment_heights, shape.lateral_offsets, shape.max_span_violations,
+    shape.waypoint_controls, shape.embankment_heights, shape.lateral_offsets, shape.max_span_violations, shape.grade_smoothness,
   ]);
 }
 

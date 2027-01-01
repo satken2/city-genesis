@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Utläggningssätt",
-      "single": "Enstaka",
-      "grid": "Rutnät"
+      "single": "Manuellt",
+      "grid": "Rutnät",
+      "auto": "Automatiskt"
     },
     "grid": {
       "divisionsFirst": "Indelningar längs sida 1",
@@ -271,6 +272,15 @@
       "extending": "Förlänger ”{{name}}”",
       "newNote": "När du bekräftar skapas en ny väg av de delsträckor du bygger.",
       "createFailed": "Delsträckorna byggdes, men den nya vägen kunde inte skapas."
+    },
+    "auto": {
+      "winding": "Följ terrängen",
+      "smooth": "Jämn",
+      "smoothness": "Kurvighet",
+      "propose": "Föreslå sträckning",
+      "redraw": "Rita om",
+      "waiting": "Vänta…",
+      "notFound": "Ingen sträckning uppfyller villkoren. Flytta punkterna eller lägg till fler mellan dem."
     }
   },
   "path_shape_editor": {

@@ -31,7 +31,8 @@ export type CameraGuide = {
 export type WorldGuide = {
   mode: "observe" | "blocked" | "path";
   markers?: number[][];
-  path?: { points: number[][]; radius: number; variant: Value; bind?: string };
+  /** With auto, the player draws an automatic route, which may take any shape between the two points. */
+  path?: { points: number[][]; radius: number; variant: Value; auto?: true; bind?: string };
   /** Where the given building is placed. Unity places it freely and snaps the center onto point within radius. */
   building?: { point: number[]; radius: number; variant: Value };
   camera?: CameraGuide;

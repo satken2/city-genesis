@@ -97,6 +97,8 @@
       "step13": {
         "title": "Köss utat az elővároshoz",
         "description": "Most húzz egy utat saját kezűleg. A városon kívül fekvő elővárosi lakóövezethez még nem vezet út. Húzz utat a főúttól a hátul lévő elővárosi lakóövezetig. Nyomd meg a bal oldali panelen az „Utak, vasút, infrastruktúra” gombot az építési panel megnyitásához.",
+        "propose": "A két pont között van egy kis domb. Nyomd meg az építési panelen a(z) „Útvonal javaslása” gombot, és automatikusan elkészül egy meredek emelkedők és éles kanyarok nélküli útvonal.",
+        "confirm": "Az útvonal elkészült. Húzd a csúszkát a(z) „Domborzatot követő” felé, majd nyomd meg a(z) „Újrarajzolás” gombot, hogy megkerülje a dombot, vagy a(z) „Sima” felé, hogy szinte egyenesen átvágjon rajta. Minél több földet kell elhordani vagy feltölteni, és minél több a híd és az alagút, annál drágább az építés. Próbálj ki más útvonalakat is, majd nyomd meg a(z) „Jóváhagyás” gombot.",
         "confirmed": "Létrejött az út építési terve. Az építés megkezdéséig bármikor szabadon módosíthatod az út alakját, vagy törölheted az utat."
       },
       "step14": {
@@ -217,8 +219,6 @@
       "selectRoad": "Válaszd az „Utcák” közül a talajszinti kétsávos utat.",
       "placeStart": "Kattints bal gombbal a kék körön belülre, hogy letedd az út kezdőpontját.",
       "placeEnd": "Kattints bal gombbal a piros körön belülre, hogy letedd az út végpontját.",
-      "finalizeRoad": "Kattints jobb gombbal bárhová a képernyőn az út alakjának véglegesítéséhez.",
-      "confirmRoad": "Ha módosítani szeretnéd az út alakját, most megteheted. Itt sík a terep, de ha lejtőre, felüljáróra vagy alagútba építesz utat, az építési költség az alaktól függően változik. Próbálj ki többféle alakot, és keresd meg a legolcsóbban megépíthető útvonalat. Ha elégedett vagy vele, nyomd meg az építési panel „Jóváhagyás” gombját.",
       "failed": "Az előkészítés vagy a kommunikáció nem sikerült. Ha az újrapróbálkozás sem segít, lépj ki, és kezdd újra az oktatóanyagot egy új városban.",
       "retry": "Újra",
       "placementRequired": "Az útmutatóban jelzett típussal és helyre építs.",

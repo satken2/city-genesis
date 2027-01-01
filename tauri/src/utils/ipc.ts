@@ -1281,10 +1281,9 @@ export async function sendEditPathChangeGridDivisions(gridDivisions: [number, nu
  */
 export type PathShapeCommand =
   | { op: "apply_alignment"; revision: string; alignment_json: string; junction_json: string }
-  | { op: "apply_route"; revision: string; route_json: string }
+  | { op: "apply_route"; route_json: string }
   | { op: "apply_layout"; revision: string; layout_json: string }
   | { op: "apply_lots"; revision: string; lots_json: string }
-  | { op: "undo_route"; revision: string }
   | { op: "select_node"; index: number }
   | { op: "move_node"; index: number; x: number; z: number }
   | { op: "move_control"; index: number; which: "in" | "out"; x: number; z: number }

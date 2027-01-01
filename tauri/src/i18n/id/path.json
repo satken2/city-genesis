@@ -151,8 +151,9 @@
     },
     "buildMethod": {
       "title": "Metode pemasangan",
-      "single": "Tunggal",
-      "grid": "Kisi"
+      "single": "Manual",
+      "grid": "Kisi",
+      "auto": "Otomatis"
     },
     "grid": {
       "divisionsFirst": "Jumlah pembagian sisi ke-1",
@@ -271,6 +272,15 @@
       "extending": "Memperpanjang “{{name}}”",
       "newNote": "Saat ditetapkan, jalan baru akan dibuat dari segmen yang Anda bangun.",
       "createFailed": "Segmen telah dibangun, tetapi jalan baru tidak dapat dibuat."
+    },
+    "auto": {
+      "winding": "Ikuti medan",
+      "smooth": "Mulus",
+      "smoothness": "Kelokan",
+      "propose": "Sarankan rute",
+      "redraw": "Gambar ulang rute",
+      "waiting": "Mohon tunggu…",
+      "notFound": "Tidak ada rute yang memenuhi syarat ini. Pindahkan titik atau tambahkan titik di antaranya."
     }
   },
   "path_shape_editor": {

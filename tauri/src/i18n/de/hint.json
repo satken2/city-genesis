@@ -3,6 +3,7 @@
     "pathBuildSelect": "Straßen, Gleise, Stromleitungen usw. anlegen. Typ wählen und die Form in der 3D-Ansicht zeichnen.",
     "pathBuild": "Linksklick setzt Eckpunkte, Rechtsklick legt die Form fest. Danach: Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick löscht. Strg schaltet Kurven, Ausrichten usw. um; 3/4 heben oder senken den Damm.",
     "pathBuildElevated": "Linksklick setzt Eckpunkte, Rechtsklick legt die Form fest. Danach: Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick löscht. Strg schaltet Kurven, Ausrichten usw. um; 1/2 ändern die Höhe, 3/4 den Damm.",
+    "pathBuildAuto": "Klicke nacheinander mit links auf die Orte, durch die die Strecke führen soll, und drücke dann im Panel auf „Route vorschlagen“ (ein Rechtsklick startet sie ebenfalls). Die Punkte dürfen höchstens 500 m auseinanderliegen. Danach lässt sich die Route wie eine manuell gezeichnete Form anpassen.",
     "pathBuildGrid": "Straßen als Raster anlegen. Zwei Linksklicks legen eine Seite fest, der dritte zieht die Fläche rechtwinklig auf. Teilungen im Panel einstellen; zum Neubeginn „Abbrechen“ drücken.",
     "pathBuildStationHouse": "Bahnhofsgebäude als Linie zeichnen; gekreuzte Bahnsteige gehören zu diesem Bahnhof. Linksklick setzt Eckpunkte, Rechtsklick legt die Form fest. Nur Ausrichten am Raster wirkt.",
     "pathBuildEdit": "Form einer Trasse vor Baubeginn ändern. Ziehen verschiebt Eckpunkte, Klick auf Kante fügt einen ein, Rechtsklick auf Eckpunkt löscht ihn. Strg schaltet Kurven, Ausrichten usw. um.",
