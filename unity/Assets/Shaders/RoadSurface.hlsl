@@ -108,6 +108,16 @@ float RoadLines(float2 st)
     return coverage;
 }
 
+// 遠景の区画線。UV3 は PathFarModel.LineCoordinates の値で、破線も実線で描く。
+float RoadFarLines(float4 paint)
+{
+    float fromFirst = abs(paint.y) - paint.w;
+    float offset = abs(fromFirst - paint.x * max(0, round(fromFirst / paint.x)));
+    float across = max(fwidth(paint.y), .0001);
+    // 隣の線とつながって路面全体が白くなる前に消す。
+    return saturate((.075 - offset) / across + .5) * (1 - smoothstep(.3, .7, across / paint.x));
+}
+
 // SplineMesh による伸縮や UV0 を持たない交差点メッシュでもアスファルト・コンクリートの
 // 粒度と法線が均一に連続するよう、ワールド空間の三方向(トライプラナー)で投影する。
 half3 RoadTriplanarWeights(half3 normalWS)
@@ -239,7 +249,7 @@ half RoadWear(float3 position, float4 st, float3 state, float distanceToCamera, 
     surface.smoothness = saturate(surface.smoothness + patch * .18 + scatter * .11);
     if (_RoadDistances.z <= 0 || st.z < .99)
     {
-        // 交差点と遠景には車線座標がない。遠景では割れ目を省き、退色と路盤の色を残す。
+        // 交差点と遠景には車線に沿った距離がない。遠景では割れ目を省き、退色と路盤の色を残す。
         if (_RoadDistances.z <= 0 && state.x > 0 && (_RoadPaintEnabled < .5 || st.z > .99))
             paintLeft = RoadDecay(p, state.x, 1, 10000, 0, _RoadPaintEnabled * detail, grit, scatter, patch, surface, normalWS, depression);
         return .67h;
@@ -314,10 +324,15 @@ half4 RoadFragment(RoadVaryings input) : SV_Target
         retention = lerp(retention, lerp(.75h, 1, shoulder), soil);
         paintLeft *= 1 - soil;
     }
-    float fade = 1 - smoothstep(400, 540, distanceToCamera);
     float paint = 0;
-    if (_RoadPaintEnabled > .5 && input.paint.z > .99)
-        paint = max(RoadLines(input.paint.xy), RoadMask(input.paint.xy)) * fade * paintLeft;
+    if (input.paint.z > .99)
+    {
+        if (_RoadPaintEnabled > .5)
+            paint = max(RoadLines(input.paint.xy), RoadMask(input.paint.xy) * (1 - smoothstep(400, 540, distanceToCamera)));
+        else
+            paint = RoadFarLines(input.paint);
+        paint *= paintLeft;
+    }
     surface.albedo = lerp(surface.albedo, half3(.78,.78,.72), paint);
     surface.smoothness = lerp(surface.smoothness, .28, paint);
     normalWS = normalize(lerp(normalWS, geomNormalWS, paint * 0.4h));

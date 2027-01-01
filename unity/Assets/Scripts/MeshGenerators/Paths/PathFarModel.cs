@@ -26,6 +26,7 @@ public static class PathFarModel
     {
         public Vector3[] vertices;
         public Vector2[] uv;
+        public Vector4[] lines; // LineCoordinates
         public int[][] triangles;
         public Material[] materials;
         public float minZ, length;
@@ -83,9 +84,10 @@ public static class PathFarModel
     {
         private readonly List<Vector3> vertices = new List<Vector3>();
         private readonly List<Vector2> uv = new List<Vector2>();
+        private readonly List<Vector4> lines = new List<Vector4>();
         private readonly List<Material> materials = new List<Material>();
         private readonly List<List<int>> triangles = new List<List<int>>();
-        private bool hasUv;
+        private bool hasUv, hasLines;
 
         public void Append(int variant, int appearance, float width, bool elevated, List<Vector3> points, double from, double to,
             List<PowerLinePath.Support> supports = null)
@@ -130,6 +132,8 @@ public static class PathFarModel
             }
             hasUv |= tile.uv != null;
             Vector2[] tileUv = tile.uv ?? new Vector2[tile.vertices.Length];
+            hasLines |= tile.lines != null;
+            Vector4[] tileLines = tile.lines ?? new Vector4[tile.vertices.Length];
             int count = supports != null ? supports.Count - 1 : Mathf.Max(1, Mathf.RoundToInt(total / tile.length));
             float step = total / count;
             for (int i = 0; i < count; i++)
@@ -146,6 +150,7 @@ public static class PathFarModel
                     }
                 }
                 uv.AddRange(tileUv);
+                lines.AddRange(tileLines);
                 for (int s = 0; s < slots.Length; s++)
                 {
                     foreach (int index in tile.triangles[s])
@@ -190,6 +195,10 @@ public static class PathFarModel
             if (hasUv)
             {
                 mesh.SetUVs(0, uv);
+            }
+            if (hasLines)
+            {
+                mesh.SetUVs(3, lines);
             }
             mesh.subMeshCount = triangles.Count;
             for (int s = 0; s < triangles.Count; s++)
@@ -264,12 +273,31 @@ public static class PathFarModel
             Material elevatedMaterial = FarPrefab(folder, "far") == null ? ElevatedBodyMaterial(folder) : null;
             tile = elevatedMaterial != null ? PlateTile(variant, appearance, width, elevatedMaterial) : GetTile(variant, appearance, width, false);
         }
+        if (tile != null) tile.lines = LineCoordinates(variant, width, tile.vertices);
         // Caching results before models/masters are ready would leave that variant permanently absent in distant rendering.
         if (ModelManager.Instance != null && MasterDataStore.Instance != null && MasterDataStore.Instance.IsInitialized)
         {
             tiles[(variant, appearance, width, elevated)] = tile;
         }
         return tile;
+    }
+
+    /// <summary>
+    /// UV3 from which the road surface shader draws distant lane lines: line spacing (m), lateral offset (m), 1 as on painted surfaces
+    /// of detailed roads, and distance from the centerline to the first line (m). Null for paths without lane lines.
+    /// Travel direction is ignored: it only shifts lines by about half a median.
+    /// </summary>
+    private static Vector4[] LineCoordinates(int variant, float width, Vector3[] vertices)
+    {
+        PathMasterItem master = MasterDataStore.Instance?.GetPathMaster(variant);
+        if (master == null || !(master.type is Constants.PATH_STREET or Constants.PATH_MOTORWAY) || !(master.side_width > 0f))
+        {
+            return null;
+        }
+        var layout = new RoadLaneLayout(width, master.sidewalk_width ?? 0f, master.side_width.Value, master.center_width ?? 0f,
+            master.lanes ?? Mathf.RoundToInt(width / 3.5f), Constants.DIR_BOTH);
+        var (first, spacing) = layout.EvenLines;
+        return System.Array.ConvertAll(vertices, v => new Vector4(spacing, v.x, 1f, first));
     }
 
     private static GameObject FarPrefab(string folder, string part)

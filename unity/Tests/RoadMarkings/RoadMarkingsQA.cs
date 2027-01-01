@@ -724,7 +724,7 @@ public static class RoadMarkingsQA
             Require(slots.Count>0 && slots.All(v=>v.x==(int)Call("RoadCondition","Slot",path)),"全LODで耐久度の参照先が一致する");
         }
         Call("RoadCondition","Upload");
-        Require(far.GetComponent(Type("RoadMarkingSurface"))==null,"Far segment omits markings");
+        Require(far.GetComponent(Type("RoadMarkingSurface"))==null,"遠景の区画線は標示の画像を使わない");
         Material FarMaterial(Component part)
         {
             ((IDictionary)Type("PathFarModel").GetField("tiles",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null)).Clear();
@@ -766,14 +766,15 @@ public static class RoadMarkingsQA
         var full = Capture("far-blizzard.png");
         Shader.SetGlobalFloat("_CitySnowCover", 0);
         report.Add($"Far road shaders: {far.GetComponent<Renderer>().sharedMaterial.shader.name}, {dirt.GetComponent<Renderer>().sharedMaterial.shader.name}");
-        foreach (int x in new[] { 384, 544 })
+        Require(dry[384 * 768 + 384].g > dry[384 * 768 + 400].g + 30, "遠景の道路にも中央線を引く");
+        foreach (int x in new[] { 400, 544 })
         {
             int i = 384 * 768 + x;
             Require(dry[i].g > 0 && Math.Abs(light[i].g - dry[i].g) < 3 && full[i].g > dry[i].g + 10,
                 $"遠景でも小雪は積もらず、吹雪で白くなる x={x}, G={dry[i].g}/{light[i].g}/{full[i].g}");
         }
         report.Add("PASS: four-lane Far asphalt, configurable concrete, missing-material fallback and unchanged detail materials");
-        report.Add("PASS: 400m graded road, Close/Normal coordinate continuity, fixed LOD boundary, Far omission");
+        report.Add("PASS: 400m graded road, Close/Normal coordinate continuity, fixed LOD boundary, Far center line");
     }
 
     static Color32[] Capture(string name)

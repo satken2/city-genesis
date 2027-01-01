@@ -2740,6 +2740,12 @@ public readonly struct RoadLaneLayout
         Count = centered ? 1 : (OneWay ? totalLanes : Mathf.Max(1, totalLanes / 2));
     }
 
+    /// <summary>
+    /// Lines of a two-way road as equal spacing on both sides: |offset| = first + k * spacing, from the center (or the median edges) to the edge lines.
+    /// The next line past the edge lines falls outside the road.
+    /// </summary>
+    public (float first, float spacing) EvenLines => centered ? (Outer, Outer) : (Inner, (Outer - Inner) / Count);
+
     public float Center(int lane, int trafficHand)
     {
         if (centered) return 0;
