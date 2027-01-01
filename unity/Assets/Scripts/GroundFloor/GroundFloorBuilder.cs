@@ -20,6 +20,7 @@ public sealed class GroundFloorBuilder
     private const float SignMargin = .45f, MaxSignWidth = 4.6f, SignThickness = .1f, SignFrame = .025f;
     private const float SignPixels = 220f;                        // Per meter.
     private const float PanelWidth = .95f, PanelHeight = .79f, PanelThickness = .24f, PanelGap = .25f;
+    private const float BladeSize = .42f, BladeThickness = .07f, BladeGap = .12f, BladeBelow = .05f;     // Small sign of each shop, just under the band.
     private const int MaxPanels = 10, PanelPixels = 224;
     private const string DefaultPoster = "en";
     private static readonly Color LobbyLight = new(1f, .96f, .88f);
@@ -134,7 +135,11 @@ public sealed class GroundFloorBuilder
         foreach (var item in ShopLayout.Place(look, tenant?.id ?? 0, width, depth, height))
             (item.Outdoors ? street : room).Add(GroundModels.Part("item/" + item.model, language), At(center + item.x, item.y, item.z, item.yaw));
         if (tenant == null) Poster(left, width);
-        else Sign(tenant, look, band, center, Mathf.Min(unit.width - SignMargin, MaxSignWidth), lit);
+        else if (look.signs.Length > 0)
+        {
+            Sign(tenant, look, band, center, Mathf.Min(unit.width - SignMargin, MaxSignWidth), lit);
+            Blade(tenant, look, right + (unit.x + unit.width - right) * .5f, top, lit);
+        }
         return room;
     }
 
@@ -157,7 +162,6 @@ public sealed class GroundFloorBuilder
 
     private void Sign(Tenant tenant, ShopLook look, GroundPart band, float center, float width, bool lit)
     {
-        if (look.signs.Length == 0) return;
         var (at, size) = band.markers["sign"];
         var (back, ink) = Colors(look, tenant.id);
         var image = SignFacePainter.PaintShop(tenant.name, back, ink, config.emblems.IndexOf(look.emblem),
@@ -189,17 +193,37 @@ public sealed class GroundFloorBuilder
             panels.Add((floor, tenant.name, back, ink));
         }
         var image = SignFacePainter.PaintFloors(panels, PanelPixels, Mathf.RoundToInt(PanelPixels * PanelHeight / PanelWidth));
-        float x = site.length - .35f, bottom = site.floorHeight + .5f, height = count * PanelHeight, half = PanelThickness * .5f;
-        const float frame = .02f;
-        street.Box(site.Point(x, -PanelGap - PanelWidth * .5f, bottom + height * .5f), site.right * half, Vector3.up * (height * .5f),
-            site.outward * (PanelWidth * .5f), GroundModels.Surface("black"));
-        for (float z = .5f; z < height; z += 1.6f)
-            street.Box(site.Point(x, -PanelGap * .5f, bottom + z), site.right * .03f, Vector3.up * .03f, site.outward * (PanelGap * .5f), GroundModels.Surface("grey"));
-        var material = Painted(image, building.has_power);
-        Vector3 across = site.outward * (PanelWidth - frame * 2f), tall = Vector3.up * (height - frame * 2f);
-        street.Picture(site.Point(x - half - .0015f, -PanelGap - frame, bottom + frame), across, tall, material);
-        street.Picture(site.Point(x + half + .0015f, -PanelGap - PanelWidth + frame, bottom + frame), -across, tall, material);
+        float height = count * PanelHeight, bottom = site.floorHeight + .5f;
+        Projecting(site.length - .35f, bottom, height, PanelWidth, PanelThickness, PanelGap, Painted(image, building.has_power));
+        for (float z = .5f; z < height; z += 1.6f) Bracket(site.length - .35f, bottom + z, .03f, PanelGap);
     }
+
+    /// <summary>The shop's emblem on the pier beside it, for those who come along the pavement.</summary>
+    private void Blade(Tenant tenant, ShopLook look, float x, float top, bool lit)
+    {
+        var (back, ink) = Colors(look, tenant.id);
+        int pixels = Mathf.RoundToInt(BladeSize * SignPixels);
+        var image = SignFacePainter.PaintShop(null, back, ink, config.emblems.IndexOf(look.emblem), pixels, pixels);
+        float bottom = top - BladeBelow - BladeSize;
+        Projecting(x, bottom, BladeSize, BladeSize, BladeThickness, BladeGap, Painted(image, lit));
+        Bracket(x, bottom + BladeSize * .2f, .012f, BladeGap);
+        Bracket(x, bottom + BladeSize * .8f, .012f, BladeGap);
+    }
+
+    /// <summary>A board standing out from the wall with the same picture on both sides.</summary>
+    private void Projecting(float x, float bottom, float height, float width, float thickness, float gap, Material picture)
+    {
+        const float frame = .02f;
+        float half = thickness * .5f;
+        street.Box(site.Point(x, -gap - width * .5f, bottom + height * .5f), site.right * half, Vector3.up * (height * .5f),
+            site.outward * (width * .5f), GroundModels.Surface("black"));
+        Vector3 across = site.outward * (width - frame * 2f), tall = Vector3.up * (height - frame * 2f);
+        street.Picture(site.Point(x - half - .0015f, -gap - frame, bottom + frame), across, tall, picture);
+        street.Picture(site.Point(x + half + .0015f, -gap - width + frame, bottom + frame), -across, tall, picture);
+    }
+
+    private void Bracket(float x, float z, float half, float gap)
+        => street.Box(site.Point(x, -gap * .5f, z), site.right * half, Vector3.up * half, site.outward * (gap * .5f), GroundModels.Surface("grey"));
 
     /// <summary>A notice on the glass of a vacant unit, in the city's language.</summary>
     private void Poster(float left, float width)

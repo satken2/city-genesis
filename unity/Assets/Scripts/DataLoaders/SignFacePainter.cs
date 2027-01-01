@@ -95,7 +95,10 @@ public static class SignFacePainter
     private const int EmblemColumns = 4, SolidCell = EmblemColumns * EmblemColumns - 1;
     private static Texture2D emblems;
 
-    /// <summary>A shop's sign: an emblem and the name on one line. A narrow sign gives up the emblem, and a name the font cannot write leaves the emblem alone.</summary>
+    /// <summary>
+    /// A shop's sign: an emblem and the name on one line. A narrow sign gives up the emblem, and a name the font cannot write, or none, leaves the emblem
+    /// alone in the middle.
+    /// </summary>
     internal static RenderTexture PaintShop(string name, Color back, Color ink, int emblem, int width, int height)
     {
         var shapes = new Builder();
@@ -111,7 +114,7 @@ public static class SignFacePainter
             size = Mathf.Min(size, fitted);
         }
         float left = (width - natural * size - icon) * .5f;
-        if (icon > 0f) Emblem(shapes, emblem, new Vector2(left + icon * .38f, height * .5f), Vector2.one * (height * .3f), ink);
+        if (icon > 0f) Emblem(shapes, emblem, new Vector2(natural > 0f ? left + icon * .38f : width * .5f, height * .5f), Vector2.one * (height * .3f), ink);
         if (natural > 0f) Text(text, font, name, new Vector2(left + icon + natural * size * .5f, height * .5f), natural * size + 1f, size, ink);
         return Render(width, height, shapes, Emblems, text, font);
     }
